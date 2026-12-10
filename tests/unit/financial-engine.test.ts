@@ -21,6 +21,7 @@ describe('shared financial calculation engine regression cases', () => {
     expect(result.carrierOnlyProfitGapTo15PercentTarget).toBe(127742.25);
     expect(result.carrierOnlyFreightMarginPercent).toBe(13.3);
     expect(result.carrierOnlyRequiredRetentionPercentToTarget).toBe(24.7);
+    expect(result.workingCapitalRequirement).toBe(1356000);
   });
 
   it('preserves trailer-inclusive contractor comparison baselines', () => {
