@@ -48,7 +48,6 @@ export async function inviteUserAction(_previous: InviteState, formData: FormDat
       );
       const userId = user.rows[0]!.id;
       await db.query('insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,$3) on conflict do nothing', [context.organizationId, userId, 'invited']);
-      await db.query('insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,$4,$5) on conflict(organization_id,user_id,role_code,scope_type,scope_id) do update set revoked_at=null', [context.organizationId, userId, parsed.roleCode, 'organization', context.organizationId]);
       await db.query('update auth_invitations set revoked_at=now() where organization_id=$1 and email=$2 and accepted_at is null and revoked_at is null', [context.organizationId, parsed.email.toLowerCase()]);
       const invitation = await db.query<{ id: string }>(
         `insert into auth_invitations(organization_id,email,role_code,contractor_id,token_hash,invited_by,expires_at)
@@ -88,6 +87,12 @@ export async function acceptInvitationAction(formData: FormData) {
     const passwordHash = await bcrypt.hash(password, 12);
     await db.query(`update users set password_hash=$1,status='active',updated_at=now() where email=$2`, [passwordHash, row.email]);
     await db.query(`update organization_memberships set membership_status='active' where organization_id=$1 and user_id=(select id from users where email=$2)`, [row.organization_id, row.email]);
+    await db.query(
+      `insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id)
+       values($1,(select id from users where email=$2),$3,'organization',$1)
+       on conflict(organization_id,user_id,role_code,scope_type,scope_id) do update set revoked_at=null`,
+      [row.organization_id, row.email, row.role_code]
+    );
     if (row.role_code === 'contractor' && row.contractor_id) {
       await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,(select id from users where email=$3),'active') on conflict do nothing`, [row.organization_id, row.contractor_id, row.email]);
     }
