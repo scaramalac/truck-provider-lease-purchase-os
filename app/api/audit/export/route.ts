@@ -1,0 +1,27 @@
+import { NextResponse } from 'next/server';
+import { getSessionUser, getUserContext } from '@/lib/auth/session';
+import { withDbContext } from '@/lib/db';
+
+function csvEscape(value: unknown) {
+  const raw = String(value ?? '');
+  const text = /^[=+\-@]/.test(raw) ? `'${raw}` : raw;
+  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+export async function GET(request: Request) {
+  const session = await getSessionUser();
+  if (!session) return new NextResponse('Unauthorized', { status: 401 });
+  const context = await getUserContext(session.userId);
+  if (!context.organizationId || !context.permissions.has('audit.read_scoped') || !context.permissions.has('reports.export_scoped')) return new NextResponse('Forbidden', { status: 403 });
+  const url = new URL(request.url);
+  const action = url.searchParams.get('action') ?? '';
+  const entityType = url.searchParams.get('entityType') ?? '';
+  const rows = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query(
+    `select created_at event_time,actor_type,action,entity_type,entity_id,approval_reference,application_version,business_config_version_id,contract_instance_id,request_id
+     from audit_events where organization_id=$3 and ($1='' or action ilike '%'||$1||'%') and ($2='' or entity_type=$2) order by created_at desc limit 1000`,
+    [action, entityType, context.organizationId]
+  ));
+  const header = 'event_time,actor_type,action,entity_type,entity_id,approval_reference,application_version,business_config_version_id,contract_instance_id,request_id\n';
+  const body = rows.rows.map((row) => [row.event_time,row.actor_type,row.action,row.entity_type,row.entity_id,row.approval_reference,row.application_version,row.business_config_version_id,row.contract_instance_id,row.request_id].map(csvEscape).join(',')).join('\n');
+  return new NextResponse(header + body + '\n', { headers: { 'content-type': 'text/csv', 'content-disposition': 'attachment; filename="audit-evidence.csv"', 'cache-control': 'private,no-store' } });
+}

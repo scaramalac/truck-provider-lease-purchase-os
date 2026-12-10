@@ -1,2 +1,56 @@
-# truck-provider-lease-purchase-os
-Private production foundation for Truck Provider lease-purchase operations; synthetic-data Phase 2 implementation.
+# Truck Provider Lease-Purchase OS
+
+Private Phase 2 application foundation for Truck Provider lease-purchase operations. The application uses synthetic development data only. Production contractor activation, binding contract execution, settlement posting, escrow movement, bank payments, title-transfer workflows, live Datatruck access, and production write-back remain disabled.
+
+## Technology
+
+- Next.js App Router, React, strict TypeScript
+- PostgreSQL with version-controlled SQL migrations and row-level security
+- Custom server-side sessions, invitations, reset tokens, TOTP MFA, and RBAC for the current foundation
+- Tailwind CSS
+- Vitest and Playwright
+- Private local development document storage outside `public/`
+
+Documented deviations from the preferred managed production stack are in `docs/ENVIRONMENTS.md`; implemented security controls and limits are in `docs/SECURITY_CONTROLS.md`.
+
+## Local setup
+
+1. Install PostgreSQL 14+ and create a local development database/user. Alternatively use `npm run db:up`; the compose file maps container PostgreSQL to host port `54329`, so adjust `DATABASE_URL` accordingly.
+2. Copy `.env.example` to `.env` and fill local values. Never commit `.env`.
+3. Install dependencies: `npm ci`.
+4. Apply migrations: `npm run db:migrate`.
+5. Seed synthetic data with a private local owner password:
+
+   ```bash
+   SEED_OWNER_PASSWORD='<local-only-password>' npm run db:seed
+   ```
+
+6. Start the application: `npm run dev`.
+7. Sign in as `info@truckprovider.com`, enroll TOTP MFA, and use synthetic data only.
+
+To reset local data:
+
+```bash
+ALLOW_DESTRUCTIVE_RESET=1 npm run db:reset
+npm run db:migrate
+SEED_OWNER_PASSWORD='<local-only-password>' npm run db:seed
+```
+
+`db:reset` refuses to run when `APP_ENV=production`, when the database host is non-local, or when `ALLOW_DESTRUCTIVE_RESET=1` is not explicitly set.
+
+## Validation
+
+```bash
+npm run lint
+npm run typecheck
+npm run test
+npm run build
+npm run export:public
+E2E_OWNER_PASSWORD='<local-only-password>' npm run test:e2e
+```
+
+The Vitest suite applies checks against a real PostgreSQL database, including tenant isolation, contractor-scoped document RLS, equipment-assignment concurrency, escrow principal/interest separation, balanced journal posting, rollback of unbalanced entries, duplicate integration protection, immutable configuration/audit/document controls, canonical commercial options, launch gates, and separation of duties.
+
+## Repository boundaries
+
+Do not copy private implementation files, internal assumptions, legal research, credentials, security architecture, or confidential business records into the public recruiting/education repository. Public exports require an explicit allowlist and management approval. See `docs/PROVENANCE.md` and `docs/TABLE_DISPOSITION.md`.

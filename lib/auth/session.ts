@@ -1,0 +1,117 @@
+import { cookies } from 'next/headers';
+import { cache } from 'react';
+import bcrypt from 'bcryptjs';
+import { query, systemDb } from '@/lib/db';
+import { hashToken, randomToken } from '@/lib/crypto';
+
+export const SESSION_COOKIE = 'lpos_session';
+const SESSION_HOURS = 12;
+
+export type SessionUser = {
+  userId: string;
+  email: string;
+  fullName: string;
+  status: string;
+  mfaRequired: boolean;
+  mfaEnabled: boolean;
+  sessionId: string;
+  mfaVerified: boolean;
+};
+
+export async function createSession(userId: string, options: { mfaVerified: boolean; ip?: string; userAgent?: string }) {
+  const token = randomToken(32);
+  const tokenHash = hashToken(token);
+  const expires = new Date(Date.now() + SESSION_HOURS * 60 * 60 * 1000);
+  const result = await query<{ id: string }>(
+    `insert into auth_sessions(user_id,session_token_hash,mfa_verified,ip_address,user_agent,expires_at)
+     values($1,$2,$3,$4,$5,$6) returning id`,
+    [userId, tokenHash, options.mfaVerified, options.ip ?? null, options.userAgent ?? null, expires]
+  );
+  const store = await cookies();
+  store.set(SESSION_COOKIE, token, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/',
+    expires
+  });
+  return { token, sessionId: result.rows[0]!.id, expires };
+}
+
+export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
+  const store = await cookies();
+  const token = store.get(SESSION_COOKIE)?.value;
+  if (!token) return null;
+  const tokenHash = hashToken(token);
+  const result = await query<{
+    id: string; email: string; full_name: string; status: string; mfa_required: boolean; mfa_enabled: boolean; session_id: string; session_mfa_verified: boolean;
+  }>(
+    `select u.id,u.email,u.full_name,u.status,u.mfa_required,u.mfa_enabled,s.id session_id,s.mfa_verified session_mfa_verified
+     from auth_sessions s join users u on u.id=s.user_id
+     where s.session_token_hash=$1 and s.revoked_at is null and s.expires_at>now() and u.status='active'
+     limit 1`,
+    [tokenHash]
+  );
+  const row = result.rows[0];
+  if (!row) return null;
+  await query('update auth_sessions set last_seen_at=now() where id=$1', [row.session_id]);
+  return {
+    userId: row.id,
+    email: row.email,
+    fullName: row.full_name,
+    status: row.status,
+    mfaRequired: row.mfa_required,
+    mfaEnabled: row.mfa_enabled,
+    sessionId: row.session_id,
+    mfaVerified: row.session_mfa_verified
+  };
+});
+
+export async function revokeCurrentSession() {
+  const store = await cookies();
+  const token = store.get(SESSION_COOKIE)?.value;
+  if (token) await query('update auth_sessions set revoked_at=now() where session_token_hash=$1', [hashToken(token)]);
+  store.delete(SESSION_COOKIE);
+}
+
+export async function markSessionMfaVerified(sessionId: string) {
+  await query('update auth_sessions set mfa_verified=true where id=$1', [sessionId]);
+}
+
+export async function verifyPassword(userId: string, password: string) {
+  const result = await query<{ password_hash: string | null }>('select password_hash from users where id=$1', [userId]);
+  const hash = result.rows[0]?.password_hash;
+  return Boolean(hash && await bcrypt.compare(password, hash));
+}
+
+export async function getUserContext(userId: string) {
+  return systemDb(async (db) => {
+    const memberships = await db.query<{ organization_id: string; legal_name: string }>(
+      `select om.organization_id,o.legal_name from organization_memberships om join organizations o on o.id=om.organization_id
+       where om.user_id=$1 and om.membership_status='active'`, [userId]
+    );
+    const organizationId = memberships.rows[0]?.organization_id ?? null;
+    const roles = organizationId ? await db.query<{ role_code: string }>(
+      `select role_code from user_roles where organization_id=$1 and user_id=$2 and revoked_at is null`, [organizationId, userId]
+    ) : { rows: [] as { role_code: string }[] };
+    const permissions = organizationId ? await db.query<{ permission_code: string }>(
+      `select distinct rp.permission_code from user_roles ur join role_permissions rp on rp.role_code=ur.role_code
+       where ur.organization_id=$1 and ur.user_id=$2 and ur.revoked_at is null`, [organizationId, userId]
+    ) : { rows: [] as { permission_code: string }[] };
+    const contractorRows = organizationId ? await db.query<{ contractor_id: string }>(
+      `select contractor_id from contractor_users where user_id=$1 and portal_status='active'`, [userId]
+    ) : { rows: [] as { contractor_id: string }[] };
+    return {
+      organizationId,
+      organizationIds: memberships.rows.map((row) => row.organization_id),
+      organizationName: memberships.rows[0]?.legal_name ?? null,
+      contractorIds: contractorRows.rows.map((row) => row.contractor_id),
+      roles: roles.rows.map((row) => row.role_code),
+      permissions: new Set(permissions.rows.map((row) => row.permission_code))
+    };
+  });
+}
+
+export function hasPermission(permissions: Set<string>, permission: string) {
+  return permissions.has(permission);
+}

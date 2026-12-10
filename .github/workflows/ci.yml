@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm audit
+      - name: Configure ephemeral CI environment
+        run: |
+          AUTH_SECRET=$(openssl rand -hex 32)
+          OWNER_PASSWORD=$(openssl rand -base64 24 | tr -dc 'A-Za-z0-9' | head -c 24)
+          printf '%s\n' "DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres" "APP_ENV=test" "APP_URL=http://127.0.0.1:3100" "AUTH_SECRET=${AUTH_SECRET}" "APP_VERSION=${GITHUB_SHA::12}" > .env
+          echo "SEED_OWNER_PASSWORD=${OWNER_PASSWORD}" >> "$GITHUB_ENV"
+          echo "E2E_OWNER_PASSWORD=${OWNER_PASSWORD}" >> "$GITHUB_ENV"
+      - run: npm run db:migrate
+      - name: Verify migration repeatability
+        run: npm run db:migrate
+      - run: npm run db:seed
+        env:
+          SEED_OWNER_PASSWORD: ${{ env.SEED_OWNER_PASSWORD }}
+      - run: npm run lint
+      - run: npm run export:public
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
+      - run: npx playwright install chromium
+      - run: npm run test:e2e
+        env:
+          E2E_OWNER_PASSWORD: ${{ env.E2E_OWNER_PASSWORD }}
