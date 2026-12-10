@@ -73,7 +73,7 @@ export async function approveDatatruckImportAction(formData: FormData) {
     if (Number(invalid.rows[0]?.count ?? 0) > 0) throw new Error('Import cannot be approved until validation and duplicate exceptions are resolved');
     const control = await db.query<{ row_count: string; gross_amount_cents: string | null; expected_row_count: number; expected_gross_amount_cents: string | null }>(
       `select count(r.id)::text row_count,
-              coalesce(sum(case when r.raw_payload->>'gross_amount_cents' ~ '^[0-9-]+$' then (r.raw_payload->>'gross_amount_cents')::bigint else 0 end),0)::text gross_amount_cents,
+              coalesce(sum(case when r.raw_payload->>'gross_amount_cents' ~ '^-?[0-9]+$' then (r.raw_payload->>'gross_amount_cents')::bigint else 0 end),0)::text gross_amount_cents,
               b.row_count expected_row_count,
               coalesce(b.control_totals->>'gross_amount_cents','0') expected_gross_amount_cents
          from integration_import_batches b
