@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { logoutAction } from '@/lib/actions/auth';
 import { requireManagementContext } from '@/lib/auth/guard';
+import { withDbContext } from '@/lib/db';
 import { NavLink, Pill } from '@/components/ui/primitives';
 
 const navigation = [
@@ -26,6 +27,7 @@ export default async function AuthenticatedLayout({ children }: { children: Reac
   if (context.session.mfaRequired && !context.session.mfaVerified) {
     return <main className="flex min-h-screen items-center justify-center p-6"><div className="max-w-lg rounded-xl border border-border bg-card p-8 text-center shadow-sm"><Pill tone="amber">MFA required</Pill><h1 className="mt-4 text-2xl font-bold">Multifactor authentication is required</h1><p className="mt-3 text-sm text-muted">This privileged account cannot access management records until MFA is enrolled and verified.</p><Link className="mt-5 inline-block rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white" href="/mfa-setup">Set up MFA</Link></div></main>;
   }
+  const unread = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ count: string }>('select count(*)::text count from notifications where recipient_user_id=$1 and read_at is null', [context.session.userId]));
   return <div className="min-h-screen lg:flex">
     <aside className="bg-slate-950 text-white lg:fixed lg:inset-y-0 lg:w-72 lg:overflow-y-auto">
       <div className="border-b border-slate-800 p-5">
@@ -45,6 +47,7 @@ export default async function AuthenticatedLayout({ children }: { children: Reac
         </div>
         <div className="flex items-center gap-3">
           <Link href="/select-organization" className="text-sm text-primary">Organization</Link>
+          <Link href="/compliance#workflows" className="text-sm text-primary">Notifications{Number(unread.rows[0]?.count ?? 0) ? ` (${unread.rows[0]!.count})` : ''}</Link>
           <Link href="/portal" className="text-sm text-primary">Contractor portal shell</Link>
           <form action={logoutAction}><button className="rounded-lg border border-border px-3 py-1.5 text-sm" type="submit">Sign out</button></form>
         </div>

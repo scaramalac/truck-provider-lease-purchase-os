@@ -24,7 +24,7 @@ export async function firstUser() {
 
 export async function firstContractor(organizationId: string) {
   return systemDb(async (db) => {
-    const result = await db.query<{ id: string }>(`select id from contractors where organization_id=$1 order by created_at limit 1`, [organizationId]);
+    const result = await db.query<{ id: string }>(`select id from contractors where organization_id=$1 and legal_name='Synthetic Contractor 1 LLC' limit 1`, [organizationId]);
     if (!result.rows[0]) throw new Error('seed contractor missing');
     return result.rows[0].id;
   });

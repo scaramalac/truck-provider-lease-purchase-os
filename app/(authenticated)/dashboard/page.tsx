@@ -12,12 +12,12 @@ const modules = [
   ['Private document metadata/storage', 'foundation implemented'],
   ['Audit logging/workflow foundation', 'foundation implemented'],
   ['Double-entry ledger foundation', 'models implemented; operational workflows not implemented'],
-  ['Settlements', 'not yet implemented'],
-  ['Escrow/reserves', 'foundation tables only; operational workflow not implemented'],
+  ['Settlements', 'synthetic settlement generation, deduction basis enforcement, three-person posting separation, disputes, reversals and reconciliation implemented'],
+  ['Escrow/reserves', 'synthetic account ledgers, daily interest, funding/refund tracking, journal linkage and reconciliation implemented'],
   ['Ownership progress/title', 'synthetic schedules, installments, payment allocation, balances, legal blockers, and title milestones implemented; production transfer disabled'],
-  ['Legal document lifecycle', '32-template library, immutable versions, decisions, approvals, packages implemented; counsel approval still required'],
+  ['Legal document lifecycle', '35-template library, immutable versions, decisions, approvals, packages implemented; counsel approval still required'],
   ['Profitability analytics', 'interactive synthetic scenario dashboard implemented'],
-  ['Operating KPIs/compliance operations', 'not yet implemented'],
+  ['Operating KPIs/compliance operations', 'synthetic KPI scorecards, governance register, workflow engine, notifications, corrective actions and evidence-gated verification implemented'],
   ['Datatruck integration', 'CSV foundation only; live API disabled']
 ];
 
@@ -31,7 +31,9 @@ export default async function DashboardPage() {
     const integrations = await db.query<{ provider: string; status: string; environment: string }>('select provider,status,environment from integration_connections order by created_at desc limit 1');
     const gates = await db.query<{ status: string; count: string }>('select status,count(*)::text count from launch_gates group by status order by status');
     const documents = await db.query<{ count: string }>('select count(*)::text count from document_objects');
-    return { contractors, equipment, users, config: config.rows[0], integration: integrations.rows[0], gates: gates.rows, documents };
+    const notifications = await db.query<{ count: string }>('select count(*)::text count from notifications where recipient_user_id=$1 and read_at is null', [context.session.userId]);
+    const openWorkflows = await db.query<{ count: string }>(`select count(*)::text count from workflow_instances where status in ('open','in_progress','blocked')`);
+    return { contractors, equipment, users, config: config.rows[0], integration: integrations.rows[0], gates: gates.rows, documents, notifications, openWorkflows };
   });
   const migrations = await query<{ filename: string; applied_at: string }>('select filename,applied_at::text from schema_migrations order by filename desc limit 1');
   return <div className="space-y-6">
@@ -45,6 +47,8 @@ export default async function DashboardPage() {
       <Card title="Synthetic contractors"><div className="text-3xl font-bold">{data.contractors.rows[0]!.count}</div><div className="text-sm text-muted">development records only</div></Card>
       <Card title="Synthetic equipment"><div className="text-3xl font-bold">{data.equipment.rows[0]!.count}</div><div className="text-sm text-muted">tractors and trailers</div></Card>
       <Card title="User administration"><div className="text-3xl font-bold">{data.users.rows[0]!.count}</div><div className="text-sm text-muted">active organization memberships</div></Card>
+      <Card title="Unread notifications"><div className="text-3xl font-bold">{data.notifications.rows[0]!.count}</div><div className="text-sm text-muted">in-app only; external delivery not configured</div></Card>
+      <Card title="Open workflows"><div className="text-3xl font-bold">{data.openWorkflows.rows[0]!.count}</div><div className="text-sm text-muted">synthetic workflow instances</div></Card>
     </div>
     <div className="grid gap-4 xl:grid-cols-2">
       <Card title="Release and configuration identity">

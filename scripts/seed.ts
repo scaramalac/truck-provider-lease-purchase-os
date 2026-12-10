@@ -22,7 +22,7 @@ const roles = [
 ] as const;
 
 const permissions = [
-  'dashboard.executive.read', 'finance.profitability.read', 'operations.kpi.read', 'contractor.read', 'contractor.write',
+  'dashboard.executive.read', 'finance.profitability.read', 'operations.kpi.read', 'operations.kpi.manage', 'contractor.read', 'contractor.write',
   'contractor.financial_sensitive.read', 'contractor.onboarding.manage', 'config.read', 'config.propose',
   'config.approve', 'contracts.read', 'contracts.draft', 'contracts.generate', 'contracts.counsel_approve',
   'contracts.business_approve', 'contracts.execute', 'equipment.read', 'equipment.write', 'equipment.assign',
@@ -38,10 +38,10 @@ const permissions = [
 
 const rolePermissionMap: Record<string, string[]> = {
   company_owner: [...permissions],
-  executive_management: ['decisions.manage','dashboard.executive.read','finance.profitability.read','operations.kpi.read','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','title.read','dispute.read','governance.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
+  executive_management: ['decisions.manage','dashboard.executive.read','finance.profitability.read','operations.kpi.read','operations.kpi.manage','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','title.read','dispute.read','governance.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
   financial_controller: ['ledger.prepare','ledger.approve','ledger.post','dashboard.executive.read','finance.profitability.read','contractor.read','config.read','settlement.read','settlement.approve','settlement.correct','escrow.read','escrow.approve_disbursement','escrow.verify_interest','escrow.reconcile','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read','launch_gate.approve_financial'],
   accounting: ['ledger.prepare','ledger.post','contractor.read','settlement.read','settlement.import','settlement.draft','settlement.post','escrow.read','escrow.post_draft','purchase.read','documents.read','documents.write','launch_gate.read'],
-  compliance: ['decisions.manage','contractor.read','contractor.write','contractor.onboarding.manage','config.read','equipment.read','dispute.read','dispute.manage','governance.read','governance.manage','risk.manage','audit.read_scoped','documents.read','launch_gate.read'],
+  compliance: ['decisions.manage','operations.kpi.manage','contractor.read','contractor.write','contractor.onboarding.manage','config.read','equipment.read','dispute.read','dispute.manage','governance.read','governance.manage','risk.manage','audit.read_scoped','documents.read','launch_gate.read'],
   legal_counsel: ['decisions.manage','decisions.legal_resolve','contracts.read','contracts.draft','contracts.counsel_approve','governance.read','litigation_hold.manage','documents.read','documents.download','launch_gate.read','launch_gate.approve_legal'],
   dispatcher: ['contractor.read','equipment.read'],
   maintenance_personnel: ['equipment.read','equipment.maintenance.write'],
@@ -575,14 +575,154 @@ async function main() {
     }
 
     const workflowDefinitions = [
-      ['launch_gate_evidence_review', 'Launch gate evidence review', 'compliance', { requiredEvidence: true, blocksConsequentialActions: true }],
-      ['integration_import_review', 'Integration import review', 'integrations', { requireValidationBeforeApproval: true, replayProtection: true }]
-    ];
-    for (const [code, name, module, definition] of workflowDefinitions) {
+      ['launch_gate_evidence_review', 'Launch gate evidence review', 'compliance', 'governance', 'manual', 72, true],
+      ['integration_import_review', 'Integration import review', 'integrations', 'integrations', 'import_submitted', 72, true],
+      ['contractor_onboarding', 'Contractor onboarding', 'contractors', 'contractor_lifecycle', 'application_qualified', 336, true],
+      ['document_collection', 'Document collection', 'contractors', 'contractor_lifecycle', 'missing_required_document', 168, true],
+      ['contract_approval', 'Contract approval', 'contracts', 'legal', 'draft_contract_created', 168, true],
+      ['insurance_renewal', 'Insurance renewal', 'compliance', 'compliance', 'expiration_approaching', 720, true],
+      ['registration_renewal', 'Registration renewal', 'compliance', 'compliance', 'expiration_approaching', 720, true],
+      ['maintenance_requirement', 'Maintenance requirement', 'equipment', 'equipment', 'maintenance_event_or_interval', 336, true],
+      ['payment_monitoring', 'Payment monitoring', 'settlements', 'financial', 'settlement_or_invoice_posted', 168, false],
+      ['negative_settlement', 'Negative settlement review', 'settlements', 'financial', 'negative_net_settlement', 72, true],
+      ['escrow_funding', 'Escrow funding review', 'escrow', 'financial', 'escrow_account_opened_or_reconciled', 168, true],
+      ['quarterly_interest_payment', 'Quarterly interest payment', 'escrow', 'financial', 'quarter_end', 720, true],
+      ['escrow_refund', 'Escrow refund', 'escrow', 'financial', 'termination_or_account_closure', 720, true],
+      ['complaint_dispute', 'Complaint or dispute', 'disputes', 'contractor_relations', 'complaint_submitted', 168, true],
+      ['equipment_assignment', 'Equipment assignment', 'equipment', 'equipment', 'assignment_requested', 72, true],
+      ['equipment_return', 'Equipment return', 'equipment', 'equipment', 'lease_end_or_substitution', 168, true],
+      ['early_payoff', 'Early payoff review', 'ownership', 'financial', 'payoff_requested', 168, true],
+      ['lease_completion', 'Lease completion', 'ownership', 'ownership', 'final_payment_cleared', 240, true],
+      ['title_transfer', 'Title transfer', 'ownership', 'legal', 'purchase_obligation_completed', 240, true],
+      ['regulatory_review', 'Quarterly regulatory review', 'governance', 'governance', 'quarterly_schedule', 2160, true],
+      ['annual_audit', 'Annual independent audit', 'governance', 'governance', 'annual_schedule', 4320, true],
+      ['corrective_action', 'Corrective action verification', 'governance', 'governance', 'deficiency_identified', 720, true]
+    ] as const;
+    for (const [code, name, module, domain, triggerType, deadlineHours, requiresEvidence] of workflowDefinitions) {
       await db.query(
-        `insert into workflow_definitions(organization_id,code,name,module,definition)
-         values($1,$2,$3,$4,$5) on conflict(organization_id,code) do nothing`,
-        [organizationId, code, name, module, definition]
+        `insert into workflow_definitions(organization_id,code,name,module,workflow_domain,trigger_type,default_deadline_hours,escalation_rules,requires_evidence,definition)
+         values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+         on conflict(organization_id,code) do update set name=excluded.name,module=excluded.module,workflow_domain=excluded.workflow_domain,trigger_type=excluded.trigger_type,default_deadline_hours=excluded.default_deadline_hours,escalation_rules=excluded.escalation_rules,requires_evidence=excluded.requires_evidence,definition=excluded.definition`,
+        [organizationId, code, name, module, domain, triggerType, deadlineHours, JSON.stringify({ warningBeforeHours: 24, escalateToRole: 'executive_management', prohibitAutomaticPunitiveAction: true }), requiresEvidence, JSON.stringify({ requiredEvidence: requiresEvidence, blocksConsequentialActions: true, syntheticDevelopmentOnly: true })]
+      );
+    }
+
+    const governanceControls = [
+      ['legal_compliance_matrix', 'Truth-in-Leasing deduction and settlement control matrix', '49 CFR Part 376 payment, deduction, escrow and documentation requirements; exact applicability subject to counsel', 'compliance', 'software_implemented', 'pending_evidence', 'Counsel verification and operational evidence remain outstanding', 'Map every deduction type to executed authorization and counsel-reviewed agreement language'],
+      ['compliance_control', 'Settlement deduction documentation control', 'Every deduction requires documented contractual or legal basis and immutable audit history', 'compliance', 'software_implemented', 'pending_evidence', 'Operational verification evidence not yet available', 'Perform sampled settlement/deduction audit before production activation'],
+      ['independent_attorney_approval', 'Independent attorney contract package approval', 'No production contract execution until licensed counsel approves exact package/version/hash', 'legal_counsel', 'documented_policy', 'unverified', 'No independent attorney approval exists', 'Engage counsel and record exact version/hash approval evidence'],
+      ['annual_independent_audit', 'Annual independent audit workflow', 'Annual independent financial/control audit with evidence export and corrective action tracking', 'executive_management', 'documented_policy', 'unverified', 'No independent audit has occurred', 'Schedule audit after controlled pilot design is complete'],
+      ['quarterly_regulatory_review', 'Quarterly regulatory review', 'Quarterly review of federal/state legal and regulatory changes affecting lease-purchase operations', 'compliance', 'documented_policy', 'unverified', 'First quarterly evidence package not yet produced', 'Assign quarterly regulatory review workflow'],
+      ['regulatory_change', 'Regulatory change intake and assessment', 'Material regulatory changes must be logged, assessed, assigned and implemented before reliance', 'compliance', 'software_implemented', 'pending_evidence', 'No completed regulatory review cycle exists', 'Populate counsel-reviewed initial regulatory baseline'],
+      ['risk_management', 'Enterprise risk register', 'Material legal, financial, operational, safety, privacy and integration risks must have owners, mitigation and review dates', 'executive_management', 'software_implemented', 'pending_evidence', 'Risk treatment evidence incomplete', 'Complete initial management risk review'],
+      ['corrective_action', 'Corrective action tracking', 'Deficiencies require owner, due date, corrective plan, evidence and effectiveness verification', 'compliance', 'software_implemented', 'pending_evidence', 'No corrective action has been independently verified effective', 'Verify first corrective-action evidence package'],
+      ['contractor_complaints', 'Contractor complaint intake and confidential handling', 'Complaints must be tracked without dispatcher access to confidential details or retaliatory use', 'compliance', 'software_implemented', 'pending_evidence', 'Operational handling evidence incomplete', 'Audit access and closure-time evidence'],
+      ['non_retaliation', 'Non-retaliation monitoring', 'No punishment for rejecting freight, complaints, or exercising lawful contractual rights', 'compliance', 'documented_policy', 'unverified', 'Monitoring methodology not yet independently verified', 'Define measurable adverse-action review and counsel-approved safeguards'],
+      ['deduction_documentation', 'Deduction documentation register', 'All chargebacks and deductions need contractual basis, support, duplicate prevention and contractor visibility', 'financial_controller', 'software_implemented', 'pending_evidence', 'No production-sample verification exists', 'Perform synthetic end-to-end deduction audit then production control design review'],
+      ['escrow_compliance', 'Escrow compliance control', 'Escrow principal, interest, refund deadlines and contractor funds must remain separately accounted', 'financial_controller', 'software_implemented', 'pending_evidence', 'Treasury methodology and custody design remain counsel/accounting gated', 'Obtain counsel/accounting approval and reconcile pilot evidence'],
+      ['ownership_outcome_tracking', 'Ownership outcome tracking', 'Track completion, payoff, title transfer and post-title retention without fabricating missing outcomes', 'executive_management', 'software_implemented', 'pending_evidence', 'No mature real cohort exists', 'Validate synthetic lifecycle then collect real pilot data only after activation'],
+      ['repeated_failed_lease_monitoring', 'Repeated failed lease monitoring', 'Repeat defaults/early exits require fair-cause review and program correction rather than automatic punitive action', 'compliance', 'documented_policy', 'unverified', 'No production cohort exists', 'Define review thresholds and management investigation process'],
+      ['equipment_repossession_tracking', 'Equipment repossession tracking', 'Repossession/default events require legal basis, notices, condition evidence, no breach of peace and accounting reconciliation', 'equipment_management', 'documented_policy', 'unverified', 'No counsel-approved repossession workflow exists', 'Complete counsel review and evidence checklist'],
+      ['conflict_of_interest', 'Affiliated equipment ownership conflict control', 'Truck Provider and Equipment Group relationships/independence must be documented and conflicts mitigated', 'executive_management', 'documented_policy', 'unverified', 'Independence and conflict evidence remains unverified', 'Document ownership, financing, pricing, allocation and independent decision controls'],
+      ['recruiting_integrity', 'Recruiting integrity control', 'Recruiting statements must match approved blank documents and must not promise profit, ownership, or legal compliance', 'compliance', 'documented_policy', 'unverified', 'No approved recruiting script/package exists', 'Create counsel-approved recruiting materials and audit usage'],
+      ['management_incentive_safeguards', 'Management incentive safeguards', 'Management incentives must not reward unsafe freight coercion, unsupported deductions, escrow misuse, or contractor misclassification', 'executive_management', 'documented_policy', 'unverified', 'No incentive plan review exists', 'Document incentive restrictions and committee/counsel review'],
+      ['record_retention', 'Record retention and preservation control', 'Operational, financial, contract, dispute and audit evidence must be preserved according to approved retention and litigation-hold rules', 'compliance', 'software_implemented', 'pending_evidence', 'Retention schedule and legal-hold execution evidence incomplete', 'Approve retention schedule and test restoration/evidence export'],
+      ['litigation_hold', 'Litigation hold control', 'Litigation holds must prevent ordinary deletion/overwrite of relevant evidence', 'legal_counsel', 'software_implemented', 'pending_evidence', 'No independent legal verification exists', 'Review hold scope, storage controls and audit export'],
+      ['evidence_export', 'Evidence export control', 'Authorized audit/compliance exports must be scoped, logged, CSV-safe and reproducible', 'compliance', 'software_implemented', 'pending_evidence', 'Independent export verification incomplete', 'Perform audit export reconciliation test'],
+      ['production_launch_readiness', 'Production launch readiness control', 'All legal, accounting, security, operational and technical gates must be approved before production activation', 'executive_management', 'software_implemented', 'pending_evidence', 'Production launch remains blocked', 'Complete evidence-backed multi-domain approvals']
+    ] as const;
+    for (const [controlType, title, requirement, roleCode, implementationStatus, verificationStatus, deficiency, corrective] of governanceControls) {
+      const control = await db.query<{ id: string }>(
+        `insert into governance_controls(organization_id,control_type,title,applicable_requirement,responsible_owner_user_id,responsible_role_code,implementation_status,verification_status,review_deadline,outstanding_deficiency,corrective_action_summary,independent_approval_status,synthetic)
+         values($1,$2,$3,$4,$5,$6,$7,$8,date '2027-03-31',$9,$10,'pending',true)
+         on conflict(organization_id,control_type,title) do update set applicable_requirement=excluded.applicable_requirement,implementation_status=excluded.implementation_status,verification_status=excluded.verification_status,outstanding_deficiency=excluded.outstanding_deficiency,corrective_action_summary=excluded.corrective_action_summary,updated_at=now()
+         returning id`,
+        [organizationId, controlType, title, requirement, ownerId, roleCode, implementationStatus, verificationStatus, deficiency, corrective]
+      );
+      if (control.rows[0]) {
+        await db.query(
+          `insert into governance_control_events(organization_id,governance_control_id,actor_user_id,event_type,payload)
+           values($1,$2,$3,'synthetic_control_seeded',$4)`,
+          [organizationId, control.rows[0].id, ownerId, JSON.stringify({ implementationStatus, verificationStatus })]
+        );
+      }
+    }
+
+    const riskRows = [
+      ['legal', 'Contractor misclassification or lease characterization challenge', 'Independent-contractor and true-lease/security-interest outcomes remain counsel-gated across Illinois/Indiana and federal requirements.', 'high', 'critical', 'open', 'Independent structure, counsel review, accurate disclosures, no retroactive document changes', 'high'],
+      ['financial', 'Negative settlement and deduction dispute exposure', 'High fixed deductions can create negative settlements, disputes, Truth-in-Leasing risk and contractor harm if unsupported.', 'high', 'high', 'mitigating', 'Deduction basis enforcement, transparent statements, negative-settlement workflow, management review', 'medium'],
+      ['operational', 'Insufficient real operational history', 'Synthetic lifecycle validation cannot establish real completion rates, contractor earnings or operational compliance.', 'high', 'high', 'open', 'Controlled pilot, data-quality indicators, no fabricated outcomes, independent audit', 'high'],
+      ['data_security', 'Sensitive contractor and financial data exposure', 'Private documents, audit evidence and settlement data require strong access controls, immutable storage and secure operations.', 'medium', 'critical', 'mitigating', 'MFA, RBAC, RLS, private storage, immutable audit, scoped service credentials', 'medium'],
+      ['compliance', 'Escrow interest/refund noncompliance', 'Incorrect interest methodology, refund timing or commingling could create contractor liability and regulatory exposure.', 'medium', 'critical', 'mitigating', 'Exact ledger controls, Treasury evidence framework, deadline tracking, counsel/accounting approval', 'medium']
+    ] as const;
+    for (const [category, title, description, likelihood, impact, status, mitigation, residual] of riskRows) {
+      await db.query(
+        `insert into risk_register(organization_id,category,title,description,likelihood,impact,status,owner_user_id,owner_role_code,mitigation_summary,residual_risk,review_deadline,synthetic)
+         values($1,$2,$3,$4,$5,$6,$7,$8,'executive_management',$9,$10,date '2027-01-31',true)
+         on conflict(organization_id,category,title) do update set description=excluded.description,likelihood=excluded.likelihood,impact=excluded.impact,status=excluded.status,mitigation_summary=excluded.mitigation_summary,residual_risk=excluded.residual_risk,updated_at=now()`,
+        [organizationId, category, title, description, likelihood, impact, status, ownerId, mitigation, residual]
+      );
+    }
+
+    await db.query(
+      `insert into corrective_actions(organization_id,title,deficiency_description,corrective_plan,owner_user_id,owner_role_code,due_date,status,synthetic)
+       values($1,'Complete independent counsel and operational verification baseline','Most governance controls are documented or software-implemented but not independently verified.','Assign counsel, compliance, accounting and operational owners; collect evidence; verify effectiveness before production activation.',$2,'compliance',date '2027-02-28','open',true)
+       on conflict do nothing`, [organizationId, ownerId]
+    );
+    await db.query(
+      `insert into regulatory_change_register(organization_id,jurisdiction,topic,source_title,source_url,change_summary,impact_assessment,status,owner_user_id,owner_role_code,review_deadline,synthetic)
+       values($1,'Federal/Illinois/Indiana','Lease-purchase deductions, escrow, contractor classification and relocation','Synthetic initial counsel-review placeholder','', 'No regulatory conclusion is represented. This row tracks required counsel review of Truth-in-Leasing, state classification, escrow, tax, insurance and relocation requirements.','Potentially material to contract execution, deductions, escrow and Indiana relocation.','counsel_review',$2,'legal_counsel',date '2027-01-31',true)
+       on conflict(organization_id,jurisdiction,topic,source_title) do nothing`, [organizationId, ownerId]
+    );
+    await db.query(
+      `insert into conflict_of_interest_register(organization_id,person_name,role_description,relationship_type,related_party,disclosure_summary,status,mitigation_controls,review_deadline,synthetic)
+       values($1,'Vlad Ursu','Management signer / ownership influence','affiliated_entity_ownership','Equipment Group LLC','Equipment Group LLC is independently owned according to management direction but may have related-party or control relationships requiring documentation, independent pricing, allocation review and conflict controls.','under_review','Document ownership/control, financing independence, equipment pricing, entity allocation, decision separation and counsel/accounting review.',date '2027-01-31',true)
+       on conflict(organization_id,person_name,relationship_type,related_party) do nothing`, [organizationId]
+    );
+
+    const kpiDefinitions = [
+      ['lease_completion_rate','Lease completion rate','ownership','Above 60% for mature cohorts','Completed lease-purchase outcomes divided by mature started cohort; no zero substitution for missing maturity data','lt',60],
+      ['early_exit_rate','Early exits','ownership','Investigate above 40%','Early termination/default/void exits divided by started cohort before expected completion maturity','gt',40],
+      ['median_weekly_contractor_net','Median weekly contractor net earnings','contractor_success','$2,000+ before income tax at 2,400–2,700 miles','Median posted net settlement per active week; mileage eligibility requires authoritative miles and is separated when unavailable','lt',2000],
+      ['negative_settlement_frequency','Negative settlement frequency','financial','Below 3%','Posted settlements with negative net divided by posted settlements','gt',3],
+      ['maintenance_reserve_sufficiency','Maintenance reserve sufficiency','equipment','Adequate for projected obligations','Reserve balance divided by documented projected maintenance obligations; insufficient data when projections are absent','lt',100],
+      ['load_decline_rate','Load decline rate','operations','Track without punishment','Period-over-period decline in accepted loads/miles; management investigation only and never automatic punishment','gt',20],
+      ['average_deadhead_percent','Average deadhead','operations','Ideally below 10%, target maximum 12%','Empty miles divided by total miles from authoritative source records','gt',12],
+      ['time_to_ownership_days','Time to ownership','ownership','Lease commencement to completed title transfer','Days from executed lease commencement to completed title transfer for completed ownership outcomes',null,null],
+      ['title_administration_days','Title administration time','ownership','Ten business days after cleared final payment, subject to counsel confirmation','Days from cleared final payment to completed title transfer/document submission milestone','gt',14],
+      ['escrow_refund_cycle_days','Escrow refund cycle','escrow','Internal 30-day target and applicable legal deadline','Days from legally relevant termination/account closure date to refund completion','gt',30],
+      ['dispute_closure_days','Dispute closure time','disputes','Under seven days','Days from dispute creation to resolution/closure','gt',7],
+      ['post_title_retention_6m','Post-title retention at six months','contractor_success','Track at six months','Percentage of completed title recipients still active/retained at six months where measurable',null,null],
+      ['post_title_retention_12m','Post-title retention at twelve months','contractor_success','Track at twelve months','Percentage of completed title recipients still active/retained at twelve months where measurable',null,null],
+      ['ifta_deadline_compliance','IFTA deadline compliance','compliance','No overdue synthetic compliance deadlines','Completed/filed IFTA events by due date divided by due events','lt',100],
+      ['insurance_evidence_currency','Insurance evidence currency','compliance','No expired required insurance evidence','Verified/unexpired insurance records divided by required insurance records','lt',100]
+    ] as const;
+    for (const [key, name, category, target, methodology, operator, threshold] of kpiDefinitions) {
+      await db.query(
+        `insert into kpi_metric_definitions(organization_id,metric_key,name,category,target_text,methodology,alert_operator,alert_threshold)
+         values($1,$2,$3,$4,$5,$6,$7,$8)
+         on conflict(organization_id,metric_key) do update set name=excluded.name,category=excluded.category,target_text=excluded.target_text,methodology=excluded.methodology,alert_operator=excluded.alert_operator,alert_threshold=excluded.alert_threshold`,
+        [organizationId, key, name, category, target, methodology, operator, threshold]
+      );
+    }
+
+    const reviewDefinition = await db.query<{ id: string }>(`select id from workflow_definitions where organization_id=$1 and code='regulatory_review'`, [organizationId]);
+    if (reviewDefinition.rows[0]) {
+      const workflow = await db.query<{ id: string }>(
+        `insert into workflow_instances(organization_id,workflow_definition_id,owner_user_id,status,deadline_at,trigger_description,escalation_level)
+         values($1,$2,$3,'open',now()+interval '90 days','Synthetic initial quarterly regulatory review cycle',0)
+         returning id`,
+        [organizationId, reviewDefinition.rows[0].id, ownerId]
+      );
+      await db.query(
+        `insert into workflow_events(organization_id,workflow_instance_id,actor_user_id,event_type,payload)
+         values($1,$2,$3,'workflow_opened',$4)`,
+        [organizationId, workflow.rows[0]!.id, ownerId, JSON.stringify({ synthetic: true, trigger: 'seed' })]
+      );
+      await db.query(
+        `insert into notifications(organization_id,recipient_user_id,workflow_instance_id,severity,title,body,action_url)
+         values($1,$2,$3,'warning','Synthetic regulatory review workflow open','Initial quarterly regulatory review requires evidence before production reliance. Email delivery is not configured or claimed.','/compliance')`,
+        [organizationId, ownerId, workflow.rows[0]!.id]
       );
     }
 
@@ -690,11 +830,20 @@ async function main() {
       );
     }
 
-    await db.query(
-      `insert into integration_connections(organization_id,provider,environment,status,capabilities)
-       values($1,'datatruck','development','disabled','{"mode":"csv_foundation_only","writeback":false}')
-       on conflict do nothing`, [organizationId]
-    );
+    const integrationConnections = [
+      ['datatruck', { mode: 'csv_foundation_only', writeback: false }],
+      ['transactional_email', { mode: 'adapter_interface_only', deliveryOperational: false, credentialsConfigured: false, productionClaim: false }],
+      ['sms_notifications', { mode: 'adapter_interface_only', deliveryOperational: false, credentialsConfigured: false, productionClaim: false }],
+      ['object_storage', { mode: 'private_local_development_storage', managedProductionStorageConfigured: false }]
+    ] as const;
+    for (const [provider, capabilities] of integrationConnections) {
+      await db.query(
+        `insert into integration_connections(organization_id,provider,environment,status,capabilities)
+         values($1,$2,'development','disabled',$3)
+         on conflict(organization_id,provider,environment) do update set capabilities=excluded.capabilities,status='disabled',updated_at=now()`,
+        [organizationId, provider, JSON.stringify(capabilities)]
+      );
+    }
 
     console.log('synthetic seed complete');
     if (!process.env.SEED_OWNER_PASSWORD) {

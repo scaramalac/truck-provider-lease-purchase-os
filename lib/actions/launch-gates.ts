@@ -39,9 +39,9 @@ export async function submitLaunchGateApprovalAction(formData: FormData) {
     const definition = await db.query<{ id: string }>(`select id from workflow_definitions where organization_id=$1 and code='launch_gate_evidence_review' and active=true`, [context.organizationId]);
     if (definition.rows[0]) {
       const workflow = await db.query<{ id: string }>(
-        `insert into workflow_instances(organization_id,workflow_definition_id,owner_user_id,status,closed_at,launch_gate_id)
-         values($1,$2,$3,'completed',now(),$4) returning id`,
-        [context.organizationId, definition.rows[0].id, context.session.userId, launchGateId]
+        `insert into workflow_instances(organization_id,workflow_definition_id,owner_user_id,status,closed_at,launch_gate_id,evidence_document_id)
+         values($1,$2,$3,'completed',now(),$4,$5) returning id`,
+        [context.organizationId, definition.rows[0].id, context.session.userId, launchGateId, evidenceDocumentId]
       );
       await db.query(
         `insert into workflow_events(organization_id,workflow_instance_id,actor_user_id,event_type,payload)

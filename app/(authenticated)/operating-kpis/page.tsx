@@ -1,7 +1,65 @@
 import { requireManagementContext } from '@/lib/auth/guard';
-import { EmptyModule } from '@/components/ui/primitives';
+import { withDbContext } from '@/lib/db';
+import { acknowledgeKpiAlertAction, recalculateKpiSnapshotsAction } from '@/lib/actions/governance';
+import { computeOperatingKpis } from '@/lib/kpi';
+import { Card, DataTable, Field, inputClass, buttonClass, Pill } from '@/components/ui/primitives';
+import { KpiTrendChart } from '@/components/kpi/kpi-trend-chart';
 
-export default async function Page() {
-  await requireManagementContext('operations.kpi.read');
-  return <EmptyModule module="Operating KPIs" />;
+function quarterDefaults() {
+  const now = new Date();
+  const quarter = Math.floor(now.getUTCMonth() / 3);
+  return {
+    start: new Date(Date.UTC(now.getUTCFullYear(), quarter * 3, 1)).toISOString().slice(0, 10),
+    end: new Date(Date.UTC(now.getUTCFullYear(), quarter * 3 + 3, 0)).toISOString().slice(0, 10)
+  };
+}
+
+export default async function OperatingKpisPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const context = await requireManagementContext('operations.kpi.read');
+  const params = await searchParams;
+  const defaults = quarterDefaults();
+  const periodStart = params.periodStart && /^\d{4}-\d{2}-\d{2}$/.test(params.periodStart) ? params.periodStart : defaults.start;
+  const periodEnd = params.periodEnd && /^\d{4}-\d{2}-\d{2}$/.test(params.periodEnd) ? params.periodEnd : defaults.end;
+  const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const live = await computeOperatingKpis(db, context.organizationId, periodStart, periodEnd);
+    const definitions = await db.query(`select id,metric_key,name,category,target_text,methodology,alert_operator,alert_threshold::text from kpi_metric_definitions order by category,metric_key`);
+    const snapshots = await db.query(`select s.id,d.metric_key,d.name,s.period_start::text,s.period_end::text,s.value_numeric::text,s.value_text,s.data_quality_status,s.source_summary,s.computed_at::text from kpi_snapshots s join kpi_metric_definitions d on d.id=s.metric_definition_id and d.organization_id=s.organization_id where s.period_start=$1::date and s.period_end=$2::date order by d.category,d.metric_key`, [periodStart, periodEnd]);
+    const trend = await db.query(`select d.name,s.period_end::text,s.value_numeric::text from kpi_snapshots s join kpi_metric_definitions d on d.id=s.metric_definition_id and d.organization_id=s.organization_id where d.metric_key in ('negative_settlement_frequency','dispute_closure_days','escrow_refund_cycle_days','early_exit_rate','lease_completion_rate') and s.value_numeric is not null order by s.period_end`);
+    const alerts = await db.query(`select a.id,a.severity,a.title,a.message,a.status,a.created_at::text,d.name from kpi_alert_events a join kpi_snapshots s on s.id=a.kpi_snapshot_id and s.organization_id=a.organization_id join kpi_metric_definitions d on d.id=s.metric_definition_id and d.organization_id=s.organization_id order by a.created_at desc limit 50`);
+    const settlementRows = await db.query(`select c.legal_name,s.period_start::text,s.period_end::text,s.net_settlement_cents,s.status from settlement_statements s join contractors c on c.id=s.contractor_id and c.organization_id=s.organization_id order by s.period_end desc limit 12`);
+    const disputeRows = await db.query(`select c.legal_name,d.subject,d.status,d.created_at::text,d.resolved_at::text,d.non_retaliation_status from contractor_disputes d join contractors c on c.id=d.contractor_id and c.organization_id=d.organization_id order by d.created_at desc limit 12`);
+    const escrowRows = await db.query(`select c.legal_name,a.refund_status,a.termination_date::text,a.internal_refund_due_date::text,a.legal_refund_due_date::text from escrow_accounts a join contractors c on c.id=a.contractor_id and c.organization_id=a.organization_id where a.refund_status <> 'not_applicable' order by a.legal_refund_due_date nulls last limit 12`);
+    return { live, definitions, snapshots, trend, alerts, settlementRows, disputeRows, escrowRows };
+  });
+  const liveByKey = new Map(data.live.map((row) => [row.metricKey, row]));
+  const snapshotByKey = new Map(data.snapshots.rows.map((row) => [row.metric_key, row]));
+  const rows = data.definitions.rows.map((definition) => {
+    const live = liveByKey.get(definition.metric_key);
+    const snapshot = snapshotByKey.get(definition.metric_key);
+    return { definition, live, snapshot };
+  });
+  const trendPoints = data.trend.rows.map((row) => ({ period: row.period_end, metric: row.name, value: row.value_numeric === null ? null : Number(row.value_numeric) }));
+  return <div className="space-y-6">
+    <div><Pill tone="amber">Synthetic data quality separated from actual results</Pill><h1 className="mt-3 text-3xl font-bold">Operating KPIs</h1><p className="mt-2 max-w-4xl text-sm text-muted">Metrics use source records in the development database. Missing data is shown as insufficient rather than zero. Alerts are management investigation signals only and must never trigger automatic punishment for freight rejection, complaints, or contractual rights.</p></div>
+    {params.error ? <p className="rounded-lg bg-red-50 p-3 text-sm text-red-900">KPI validation failed: {params.error}</p> : null}
+    {params.recalculated ? <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic KPI snapshot recalculated ({params.recalculated} metrics).</p> : null}
+    {params.acknowledged ? <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">KPI alert acknowledged.</p> : null}
+    <Card title="Calculate synthetic KPI snapshot"><form action={recalculateKpiSnapshotsAction} className="grid gap-3 md:grid-cols-3"><Field label="Period start"><input className={inputClass} name="periodStart" type="date" defaultValue={periodStart} required /></Field><Field label="Period end"><input className={inputClass} name="periodEnd" type="date" defaultValue={periodEnd} required /></Field><div className="flex items-end"><button className={buttonClass} type="submit">Recalculate snapshot</button></div></form><p className="mt-3 text-xs text-muted">Snapshots preserve period methodology, source counts and data-quality state. They are synthetic control evidence, not actual operating results.</p></Card>
+    <div className="grid gap-4 xl:grid-cols-2">
+      <Card title="KPI scorecard"><DataTable headers={['KPI', 'Target/trigger', 'Current value', 'Data quality', 'Status']} rows={rows.map(({ definition, live, snapshot }) => {
+        const result = snapshot ?? live;
+        const quality = result?.data_quality_status ?? live?.dataQualityStatus ?? 'insufficient_data';
+        const value = result?.value_text ?? live?.valueText ?? 'insufficient data';
+        return [definition.name, definition.target_text, value, quality, quality === 'insufficient_data' ? <Pill key="q" tone="amber">insufficient data</Pill> : <Pill key="q" tone="blue">synthetic measurement</Pill>];
+      })} /></Card>
+      <Card title="KPI methodology and source drill-down"><DataTable headers={['KPI', 'Methodology', 'Source/data quality']} rows={rows.map(({ definition, live }) => [definition.name, definition.methodology, live ? JSON.stringify(live.sourceSummary) : 'not computed'])} /></Card>
+      <Card title="Trend chart"><KpiTrendChart points={trendPoints} /><p className="mt-3 text-xs text-muted">Trend lines require snapshots across multiple periods. A single-period snapshot is not a trend.</p></Card>
+      <Card title="Management alerts"><DataTable headers={['Alert', 'Severity', 'Status', 'Created', 'Action']} rows={data.alerts.rows.length ? data.alerts.rows.map((row) => [row.title, row.severity, row.status, row.created_at, row.status === 'open' ? <form key={row.id} action={acknowledgeKpiAlertAction}><input type="hidden" name="alertId" value={row.id} /><button className="rounded bg-slate-800 px-2 py-1 text-xs text-white" type="submit">Acknowledge</button></form> : '—']) : [['No KPI alerts', '—', '—', '—', '—']]} /><p className="mt-3 text-xs text-muted">Alerts require human investigation and data-quality review. They are not automated adverse-action triggers.</p></Card>
+    </div>
+    <div className="grid gap-4 xl:grid-cols-3">
+      <Card title="Settlement drill-down"><DataTable headers={['Contractor', 'Period', 'Net', 'Status']} rows={data.settlementRows.rows.length ? data.settlementRows.rows.map((row) => [row.legal_name, `${row.period_start} – ${row.period_end}`, `$${(Number(row.net_settlement_cents) / 100).toFixed(2)}`, row.status]) : [['No settlement rows', 'insufficient data', '—', '—']]} /></Card>
+      <Card title="Dispute drill-down"><DataTable headers={['Contractor', 'Subject', 'Status', 'Non-retaliation']} rows={data.disputeRows.rows.length ? data.disputeRows.rows.map((row) => [row.legal_name, row.subject, row.status, row.non_retaliation_status]) : [['No disputes', 'insufficient data', '—', '—']]} /></Card>
+      <Card title="Escrow refund drill-down"><DataTable headers={['Contractor', 'Status', 'Termination', 'Deadlines']} rows={data.escrowRows.rows.length ? data.escrowRows.rows.map((row) => [row.legal_name, row.refund_status, row.termination_date ?? '—', `internal ${row.internal_refund_due_date ?? '—'} / legal ${row.legal_refund_due_date ?? '—'}`]) : [['No refund-tracked accounts', 'insufficient data', '—', '—']]} /></Card>
+    </div>
+  </div>;
 }
