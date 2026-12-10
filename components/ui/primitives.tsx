@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { clsx } from 'clsx';
 
 export function Card({ title, children, className }: { title?: string; children: React.ReactNode; className?: string }) {
-  return <section className={clsx('rounded-xl border border-border bg-card p-5 shadow-sm', className)}>{title ? <h2 className="mb-3 text-base font-semibold">{title}</h2> : null}{children}</section>;
+  return <section className={clsx('min-w-0 rounded-xl border border-border bg-card p-5 shadow-sm', className)}>{title ? <h2 className="mb-3 text-base font-semibold">{title}</h2> : null}{children}</section>;
 }
 
 export function Pill({ tone = 'gray', children }: { tone?: 'gray' | 'green' | 'amber' | 'red' | 'blue'; children: React.ReactNode }) {

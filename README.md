@@ -49,7 +49,7 @@ npm run export:public
 E2E_OWNER_PASSWORD='<local-only-password>' npm run test:e2e
 ```
 
-The Vitest suite applies checks against a real PostgreSQL database, including tenant isolation, contractor-scoped document RLS, equipment-assignment concurrency, escrow principal/interest separation, balanced journal posting, rollback of unbalanced entries, duplicate integration protection, immutable configuration/audit/document controls, canonical commercial options, launch gates, and separation of duties.
+The Vitest suite applies checks against a real PostgreSQL database, including tenant isolation, contractor-scoped document RLS, equipment-assignment concurrency, lifecycle legal/title launch blockers, contractor audit-evidence scoping, escrow principal/interest separation, balanced journal posting, rollback of unbalanced entries, duplicate integration protection, immutable configuration/audit/document controls, canonical commercial options, launch gates, and separation of duties.
 
 ## Repository boundaries
 

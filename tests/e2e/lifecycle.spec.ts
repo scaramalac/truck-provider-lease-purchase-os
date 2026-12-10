@@ -1,0 +1,108 @@
+import { expect, test, type Page } from '@playwright/test';
+import '../load-env-helper';
+import { systemDb } from '../../lib/db';
+import { decryptSecret } from '../../lib/crypto';
+import { generateTotpCode } from '../../lib/mfa';
+
+const ownerEmail = 'info@truckprovider.com';
+
+function password() {
+  const value = process.env.E2E_OWNER_PASSWORD;
+  if (!value) throw new Error('E2E_OWNER_PASSWORD is required');
+  return value;
+}
+
+async function signInOwner(page: Page) {
+  const enrollment = await systemDb(async (db) => db.query<{ secret_ciphertext: string }>(`select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 and me.confirmed_at is not null and me.disabled_at is null limit 1`, [ownerEmail]));
+  await systemDb(async (db) => db.query(`update mfa_enrollments set last_otp_step=null where user_id=(select id from users where email=$1)`, [ownerEmail]));
+  await page.goto('/login');
+  await page.locator('input[name="email"]').fill(ownerEmail);
+  await page.locator('input[name="password"]').fill(password());
+  if (enrollment.rows[0]) await page.locator('input[name="otp"]').fill(generateTotpCode(decryptSecret(enrollment.rows[0].secret_ciphertext)));
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.waitForURL(/dashboard/);
+}
+
+test.setTimeout(90_000);
+
+test('owner can manage synthetic contractor application, equipment history, and ownership progress', async ({ page }) => {
+  await signInOwner(page);
+  await page.goto('/contractors');
+  await expect(page.getByRole('heading', { name: 'Contractor lifecycle management' })).toBeVisible();
+  const legalName = `Lifecycle Test ${Date.now()} LLC`;
+  await page.locator('input[name="legalName"]').fill(legalName);
+  await page.locator('input[name="businessEntityType"]').fill('LLC');
+  await page.locator('input[name="dotNumber"]').fill('SYN-DOT-E2E');
+  await page.locator('input[name="mcNumber"]').fill('SYN-MC-E2E');
+  await page.locator('input[name="yearsExperience"]').fill('4');
+  await page.locator('select[name="programInterest"]').selectOption('B_STANDARD');
+  await page.locator('input[name="disclosureNotes"]').fill('Synthetic disclosure');
+  await page.getByRole('button', { name: 'Submit application' }).click();
+  await expect(page.getByText(legalName).first()).toBeVisible();
+  const row = page.locator('tr', { hasText: legalName }).first();
+  await row.locator('select[name="decision"]').selectOption('approved');
+  await row.getByRole('button', { name: 'Apply' }).click();
+  await expect(page.getByText(/approved|onboarding/).first()).toBeVisible();
+  await expect(page.getByText('Collect and verify insurance records').first()).toBeVisible();
+
+  await page.goto('/equipment');
+  await expect(page.getByRole('heading', { name: 'Equipment management' })).toBeVisible();
+  await expect(page.getByText('Newer-model trailer eligibility rule')).toBeVisible();
+  await page.locator('select[aria-label="Equipment"]').selectOption({ index: 1 });
+  await page.locator('select[aria-label="Event type"]').selectOption('inspection');
+  await page.locator('input[aria-label="History mileage"]').fill('186000');
+  await page.locator('input[aria-label="History notes"]').fill('Synthetic passing inspection');
+  await page.getByRole('button', { name: 'Record event' }).click();
+  await expect(page.getByText('Synthetic passing inspection').first()).toBeVisible();
+
+  await page.goto('/ownership-progress');
+  await expect(page.getByRole('heading', { name: 'Ownership and purchase balance management' })).toBeVisible();
+  await expect(page.getByText('Synthetic Contractor 1 LLC / TR-SYN-1').first()).toBeVisible();
+  await page.locator('select[aria-label="Purchase schedule"]').first().selectOption({ index: 0 });
+  await page.locator('input[aria-label="Payment date"]').fill('2026-12-03');
+  await page.locator('input[placeholder="Amount cents"]').fill('65000');
+  await page.locator('input[placeholder="Principal cents"]').fill('64103');
+  await page.locator('input[placeholder="Financing/interest cents"]').fill('897');
+  await page.locator('input[placeholder="Fee cents"]').fill('0');
+  await page.locator('input[placeholder="Synthetic source reference"]').fill(`e2e-payment-${Date.now()}`);
+  await page.getByRole('button', { name: 'Record payment' }).click();
+  await expect(page.getByText('Append-only payment events')).toBeVisible();
+  await expect(page.getByText('Payment progress is not characterized as vested ownership equity')).toBeVisible();
+  await expect(page.locator('td', { hasText: 'counsel_review_required' }).first()).toBeVisible();
+});
+
+test('contractor portal shows scoped lifecycle, ownership, documents, statement, and dispute workflow', async ({ page }) => {
+  await page.goto('/login');
+  await page.locator('input[name="email"]').fill('synthetic.contractor1@example.invalid');
+  await page.locator('input[name="password"]').fill(password());
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.waitForURL(/dashboard|portal/);
+  await page.goto('/portal');
+  await expect(page.getByRole('heading', { name: 'Contractor Portal' })).toBeVisible();
+  await expect(page.getByText('Synthetic Contractor 1 LLC')).toBeVisible();
+  await expect(page.getByText('TR-SYN-1').first()).toBeVisible();
+  await expect(page.getByText('Truck payment history, remaining purchase obligations, and ownership progress')).toBeVisible();
+  await expect(page.getByText('$50,000.00').first()).toBeVisible();
+  await expect(page.getByText('Management profitability, other contractors, internal legal analysis, and privileged workflows are excluded.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Profitability' })).toHaveCount(0);
+  const statement = await page.request.get('/portal/statement.csv');
+  expect(statement.status()).toBe(200);
+  expect(await statement.text()).toContain('Synthetic contractor account statement');
+  const subject = `Portal dispute ${Date.now()}`;
+  await page.locator('select[name="category"]').selectOption('settlement');
+  await page.locator('input[name="subject"]').fill(subject);
+  await page.locator('textarea[name="description"]').fill('Synthetic settlement deduction dispute for regression testing.');
+  await page.getByRole('button', { name: 'Submit confidential dispute' }).click();
+  await expect(page.getByText('Dispute submitted for management review.')).toBeVisible();
+  await expect(page.getByText(subject)).toBeVisible();
+
+  await page.goto('/dashboard');
+  await page.waitForURL(/portal/);
+});
+
+test('owner can review contractor disputes while unauthorized roles remain scoped by permissions', async ({ page }) => {
+  await signInOwner(page);
+  await page.goto('/disputes');
+  await expect(page.getByRole('heading', { name: 'Complaints and disputes' })).toBeVisible();
+  await expect(page.getByText('Confidential contractor dispute workflow')).toBeVisible();
+});

@@ -48,8 +48,8 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
   await expect(page.getByText('Production enrollment/execution/posting', { exact: false }).first()).toBeVisible();
 
   await page.getByRole('link', { name: 'Contractors' }).click();
-  await expect(page.getByRole('heading', { name: 'Contractors' })).toBeVisible();
-  await expect(page.getByText('Synthetic Contractor 1 LLC')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Contractor lifecycle management' })).toBeVisible();
+  await expect(page.getByText('Synthetic Contractor 1 LLC').first()).toBeVisible();
 
   await page.getByRole('link', { name: 'Compliance' }).click();
   await expect(page.getByRole('heading', { name: 'Compliance' })).toBeVisible();
@@ -139,8 +139,8 @@ test('contractor portal is scoped and contractor-only users cannot enter managem
   await page.waitForURL(/dashboard|portal/);
   await page.goto('/portal');
   await expect(page.getByRole('heading', { name: 'Contractor Portal' })).toBeVisible();
-  await expect(page.getByText('Synthetic Contractor 1 LLC')).toBeVisible();
-  await expect(page.getByText('TR-SYN-1')).toBeVisible();
+  await expect(page.getByText('Synthetic Contractor 1 LLC').first()).toBeVisible();
+  await expect(page.getByText('TR-SYN-1').first()).toBeVisible();
   await page.goto('/dashboard');
   await page.waitForURL(/portal/);
   await expect(page.getByRole('heading', { name: 'Contractor Portal' })).toBeVisible();

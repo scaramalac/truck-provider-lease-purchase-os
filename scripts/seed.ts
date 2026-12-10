@@ -274,6 +274,106 @@ async function main() {
       }
     }
 
+    // Synthetic lifecycle seed records. These rows are development fixtures only and do not
+    // represent real enrollment, executed contracts, actual payment history, or production title transfer.
+    if (contractors[0]) {
+      const contractorId = contractors[0];
+      const application = await db.query<{ id: string }>(
+        `insert into contractor_applications(organization_id,contractor_id,application_number,status,business_entity_type,dot_number,mc_number,years_experience,program_interest,agreement_selection,financial_disclosure,synthetic)
+         values($1,$2,'SYN-APP-0001','approved','LLC','SYN-DOT-0001','SYN-MC-0001',5,'B_STANDARD','B_STANDARD','{"synthetic":true,"note":"seed disclosure only"}',true)
+         on conflict(organization_id,application_number) do update set status=excluded.status returning id`,
+        [organizationId, contractorId]
+      );
+      const applicationId = application.rows[0]!.id;
+      const seedTasks = [
+        ['insurance', 'Collect and verify insurance records'],
+        ['registration', 'Collect registration/authority records'],
+        ['financial_disclosure', 'Review financial disclosures'],
+        ['agreement_selection', 'Confirm agreement and program selection'],
+        ['equipment_assignment', 'Complete tractor/trailer assignment'],
+        ['contract_preparation', 'Prepare counsel-controlled contract package']
+      ];
+      for (const [taskType, title] of seedTasks) {
+        await db.query(
+          `insert into contractor_onboarding_tasks(organization_id,contractor_id,contractor_application_id,task_type,title,status,completed_by,completed_at)
+           values($1,$2,$3,$4,$5,'completed',$6,now()) on conflict do nothing`,
+          [organizationId, contractorId, applicationId, taskType, title, ownerId]
+        );
+      }
+      const complianceRows = [
+        ['insurance', 'verified', 'SYN-INS-0001', '2026-01-01', '2027-01-01'],
+        ['registration', 'verified', 'SYN-REG-0001', '2026-01-01', '2026-12-31'],
+        ['operating_authority', 'verified', 'SYN-MC-0001', '2026-01-01', null],
+        ['financial_disclosure', 'verified', 'SYN-FIN-0001', '2026-01-01', null]
+      ];
+      for (const [recordType, status, identifier, effectiveDate, expirationDate] of complianceRows) {
+        const existing = await db.query('select id from contractor_compliance_records where organization_id=$1 and contractor_id=$2 and record_type=$3 and identifier=$4', [organizationId, contractorId, recordType, identifier]);
+        if (!existing.rows[0]) {
+          await db.query(
+            `insert into contractor_compliance_records(organization_id,contractor_id,record_type,status,identifier,effective_date,expiration_date,verified_by,verified_at,synthetic)
+             values($1,$2,$3,$4,$5,$6::date,$7::date,$8,now(),true)`,
+            [organizationId, contractorId, recordType, status, identifier, effectiveDate, expirationDate, ownerId]
+          );
+        }
+      }
+      const lifecycleExists = await db.query(`select id from contractor_lifecycle_events where organization_id=$1 and contractor_id=$2 and event_type='synthetic_seed_lifecycle_complete'`, [organizationId, contractorId]);
+      if (!lifecycleExists.rows[0]) {
+        await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'synthetic_seed_lifecycle_complete','{"source":"seed"}')`, [organizationId, contractorId, ownerId]);
+      }
+    }
+
+    await db.query(
+      `update equipment_units set acquisition_date=date '2025-01-15',acquisition_cost_cents=case when unit_type='tractor' then 6500000 else 4200000 end,financing_source='synthetic independent third-party financing evidence pending',mileage=case when unit_type='tractor' then 185000 else 62000 end,condition_status='serviceable',title_status='held_by_lessor',updated_at=now()
+       where organization_id=$1 and synthetic=true`,
+      [organizationId]
+    );
+
+    const configForContract = await db.query<{ id: string }>(`select id from business_config_versions where organization_id=$1 order by created_at desc limit 1`, [organizationId]);
+    const tractorOne = await db.query<{ id: string }>(`select id from equipment_units where organization_id=$1 and unit_number='TR-SYN-1'`, [organizationId]);
+    if (contractors[0] && configForContract.rows[0] && tractorOne.rows[0]) {
+      let contract = await db.query<{ id: string }>(`select id from contract_instances where organization_id=$1 and contractor_id=$2 order by created_at limit 1`, [organizationId, contractors[0]]);
+      if (!contract.rows[0]) {
+        contract = await db.query<{ id: string }>(
+          `insert into contract_instances(organization_id,contractor_id,config_version_id,contract_package_version,transaction_type,status,executable,synthetic)
+           values($1,$2,$3,'verified-32-document-blank-package','counsel_unresolved','draft',false,true) returning id`,
+          [organizationId, contractors[0], configForContract.rows[0]!.id]
+        );
+      }
+      const contractId = contract.rows[0]!.id;
+      let schedule = await db.query<{ id: string }>(`select id from purchase_schedules where organization_id=$1 and contract_instance_id=$2 and equipment_unit_id=$3`, [organizationId, contractId, tractorOne.rows[0]!.id]);
+      if (!schedule.rows[0]) {
+        schedule = await db.query<{ id: string }>(
+          `insert into purchase_schedules(organization_id,contract_instance_id,equipment_unit_id,agreed_equipment_value_cents,initial_payment_cents,weekly_payment_cents,term_weeks,deferred_payment_weeks,financing_charge_cents,purchase_option_cents,residual_obligation_cents,prepayment_penalty_cents,status,transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,title_transfer_status)
+           values($1,$2,$3,5000000,0,65000,78,0,70000,0,0,0,'draft','purchase_option_lease','counsel_review_required',(current_date + interval '78 weeks')::date,(current_date + interval '78 weeks')::date,'blocked_legal_review') returning id`,
+          [organizationId, contractId, tractorOne.rows[0]!.id]
+        );
+      }
+      const scheduleId = schedule.rows[0]!.id;
+      const installmentCount = await db.query<{ count: string }>(`select count(*)::text count from purchase_schedule_installments where organization_id=$1 and purchase_schedule_id=$2`, [organizationId, scheduleId]);
+      if (installmentCount.rows[0]!.count === '0') {
+        const baseFinancing = Math.floor(70000 / 78);
+        let financingRemainder = 70000 - baseFinancing * 78;
+        for (let installment = 1; installment <= 78; installment += 1) {
+          const financing = baseFinancing + (financingRemainder > 0 ? 1 : 0);
+          if (financingRemainder > 0) financingRemainder -= 1;
+          const adjustedPrincipal = 65000 - financing;
+          await db.query(
+            `insert into purchase_schedule_installments(organization_id,purchase_schedule_id,installment_number,due_date,scheduled_amount_cents,principal_cents,financing_charge_cents,fee_cents)
+             values($1,$2,$3,(current_date + (($4)::text || ' weeks')::interval)::date,65000,$5,$6,0)`,
+            [organizationId, scheduleId, installment, installment, adjustedPrincipal, financing]
+          );
+        }
+      }
+      const paymentExists = await db.query(`select id from purchase_payment_events where organization_id=$1 and purchase_schedule_id=$2 and source_reference='synthetic-seed-week-1'`, [organizationId, scheduleId]);
+      if (!paymentExists.rows[0]) {
+        await db.query(
+          `insert into purchase_payment_events(organization_id,purchase_schedule_id,payment_date,amount_cents,principal_cents,interest_cents,fee_cents,source_reference)
+           values($1,$2,current_date - interval '7 days',65000,64103,897,0,'synthetic-seed-week-1')`,
+          [organizationId, scheduleId]
+        );
+      }
+    }
+
     const gates = [
       ['contract_execution', 'Contract execution', 'Counsel exact package/version/hash approval and owner activation approval'],
       ['settlement_posting', 'Settlement posting', 'Controller/accounting approval, reconciliation evidence, and production activation approval'],

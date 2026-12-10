@@ -1,26 +1,98 @@
 import { redirect } from 'next/navigation';
 import { getSessionUser, getUserContext } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
-import { Card, DataTable, Pill } from '@/components/ui/primitives';
+import { submitContractorDisputeAction } from '@/lib/actions/lifecycle';
+import { formatCents, purchaseScheduleSummary } from '@/lib/lifecycle';
+import { buttonClass, Card, DataTable, Field, inputClass, Pill } from '@/components/ui/primitives';
 
-export default async function ContractorPortalPage() {
+export default async function ContractorPortalPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const params = await searchParams;
   const session = await getSessionUser();
   if (!session) redirect('/login');
   const context = await getUserContext(session.userId, session.selectedOrganizationId);
   const contractorId = context.roles.includes('contractor') ? context.contractorIds[0] : undefined;
   const contractorData = contractorId && context.organizationId ? await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId }, async (db) => {
-    const contractor = await db.query(`select legal_name,status,synthetic from contractors where id=$1 and organization_id=$2`, [contractorId, context.organizationId]);
-    const assignments = await db.query(`select eu.unit_type,eu.unit_number,eu.model_year,ea.status,ea.assigned_at::text from equipment_assignments ea join equipment_units eu on eu.id=ea.equipment_unit_id where ea.contractor_id=$1 and ea.organization_id=$2 and ea.status='active'`, [contractorId, context.organizationId]);
-    return { contractor: contractor.rows[0], assignments: assignments.rows };
+    const contractor = await db.query(`select legal_name,status,synthetic,activated_at::text from contractors where id=$1 and organization_id=$2`, [contractorId, context.organizationId]);
+    const assignments = await db.query(`select eu.unit_type,eu.unit_number,eu.vin,eu.model_year,eu.make,eu.model,eu.condition_status,eu.title_status,ea.status,ea.assigned_at::text,ea.ended_at::text from equipment_assignments ea join equipment_units eu on eu.id=ea.equipment_unit_id and eu.organization_id=ea.organization_id where ea.contractor_id=$1 and ea.organization_id=$2 order by ea.assigned_at desc`, [contractorId, context.organizationId]);
+    const contracts = await db.query(`select ci.id,ci.status,ci.transaction_type,ci.executable,ci.executed_at::text,po.label program_label,po.contractor_percent,po.weekly_trailer_rent_cents,po.ordinary_trailer_tires_included from contract_instances ci join program_options po on po.config_version_id=ci.config_version_id and po.organization_id=ci.organization_id where ci.contractor_id=$1 and ci.organization_id=$2 order by ci.created_at desc`, [contractorId, context.organizationId]);
+    const settlements = await db.query(`select id,period_start::text,period_end::text,status,gross_linehaul_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,created_at::text from settlement_statements where contractor_id=$1 and organization_id=$2 order by period_end desc limit 52`, [contractorId, context.organizationId]);
+    const escrowAccounts = await db.query(`select id,account_type,status,opened_at::text from escrow_accounts where contractor_id=$1 and organization_id=$2`, [contractorId, context.organizationId]);
+    const escrowTransactions = await db.query(`select t.*,a.account_type from escrow_transactions t join escrow_accounts a on a.id=t.escrow_account_id and a.organization_id=t.organization_id where a.contractor_id=$1 and t.organization_id=$2 order by t.transaction_date desc,t.sequence_number desc limit 200`, [contractorId, context.organizationId]);
+    const purchaseSchedules = await db.query(`select ps.*,eu.unit_number,eu.unit_type from purchase_schedules ps join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.organization_id join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id where ci.contractor_id=$1 and ps.organization_id=$2 order by ps.created_at desc`, [contractorId, context.organizationId]);
+    const purchasePayments = await db.query(`select ppe.* from purchase_payment_events ppe join purchase_schedules ps on ps.id=ppe.purchase_schedule_id and ps.organization_id=ppe.organization_id join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id where ci.contractor_id=$1 and ppe.organization_id=$2 order by ppe.payment_date desc limit 200`, [contractorId, context.organizationId]);
+    const compliance = await db.query(`select record_type,status,identifier,effective_date::text,expiration_date::text,verified_at::text from contractor_compliance_records where contractor_id=$1 and organization_id=$2 order by created_at desc`, [contractorId, context.organizationId]);
+    const documents = await db.query(`select id,original_filename,content_type,classification,created_at::text from document_objects where contractor_id=$1 and organization_id=$2 order by created_at desc limit 100`, [contractorId, context.organizationId]);
+    const disputes = await db.query(`select id,category,subject,description,status,priority,resolution_summary,created_at::text,resolved_at::text from contractor_disputes where contractor_id=$1 and organization_id=$2 order by created_at desc`, [contractorId, context.organizationId]);
+    const notices = await db.query(`select event_type,occurred_at::text,payload from contractor_lifecycle_events where contractor_id=$1 and organization_id=$2 order by occurred_at desc limit 20`, [contractorId, context.organizationId]);
+    return { contractor: contractor.rows[0], assignments: assignments.rows, contracts: contracts.rows, settlements: settlements.rows, escrowAccounts: escrowAccounts.rows, escrowTransactions: escrowTransactions.rows, purchaseSchedules: purchaseSchedules.rows, purchasePayments: purchasePayments.rows, compliance: compliance.rows, documents: documents.rows, disputes: disputes.rows, notices: notices.rows };
   }) : null;
-  return <main className="min-h-screen p-5 md:p-8">
-    <div className="mx-auto max-w-5xl space-y-6">
-      <div><Pill tone="blue">Mobile-responsive contractor portal shell</Pill><h1 className="mt-3 text-3xl font-bold">Contractor Portal</h1><p className="mt-2 text-sm text-muted">Portal navigation is present. Operational settlement, escrow, document, dispute, and ownership workflows are not yet implemented.</p></div>
-      {!contractorId ? <Card title="Access boundary"><Pill tone="amber">Management session</Pill><p className="mt-3 text-sm text-muted">You are signed in with a management account. Contractor-scoped data is not shown through this shell. Cross-contractor access is restricted by server authorization and database row-level security.</p></Card> : null}
-      {contractorData?.contractor ? <Card title="My contractor record"><div className="flex flex-wrap items-center gap-3"><strong>{contractorData.contractor.legal_name}</strong><Pill tone="blue">{contractorData.contractor.status}</Pill>{contractorData.contractor.synthetic ? <Pill tone="amber">synthetic</Pill> : null}</div><div className="mt-4"><DataTable headers={['Equipment', 'Unit', 'Model year', 'Assignment status', 'Assigned at']} rows={contractorData.assignments.length ? contractorData.assignments.map((row) => [row.unit_type, row.unit_number, row.model_year, row.status, row.assigned_at]) : [['—', 'No active assignment', '—', '—', '—']]} /></div></Card> : null}
-      <div className="grid gap-4 md:grid-cols-2">
-        {['My settlements', 'My escrow and reserves', 'My documents', 'My ownership progress', 'Submit dispute'].map((module) => <Card key={module} title={module}><Pill tone="amber">Not yet implemented</Pill><p className="mt-3 text-sm text-muted">This contractor workflow will be implemented in a later phase and will only display records owned by the authenticated contractor.</p></Card>)}
-      </div>
+
+  const escrowSummaries = contractorData?.escrowAccounts.map((account) => {
+    const rows = contractorData.escrowTransactions.filter((row) => row.escrow_account_id === account.id);
+    return { ...account, principal: rows.reduce((sum, row) => sum + Number(row.principal_effect_cents), 0), interestPayable: rows.reduce((sum, row) => sum + Number(row.interest_effect_cents), 0), interestPaid: rows.filter((row) => row.transaction_type === 'interest_payment').reduce((sum, row) => sum + Number(row.amount_cents), 0) };
+  }) ?? [];
+
+  return <main className="min-h-screen p-4 md:p-8">
+    <div className="mx-auto max-w-7xl space-y-6">
+      <div><Pill tone="blue">Secure contractor portal</Pill><h1 className="mt-3 text-3xl font-bold">Contractor Portal</h1><p className="mt-2 max-w-3xl text-sm text-muted">Only records owned by the authenticated contractor are shown. Management profitability, other contractors, internal legal analysis, and privileged workflows are excluded.</p>{params.dispute === 'submitted' ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Dispute submitted for management review.</p> : null}</div>
+      {!contractorId ? <Card title="Access boundary"><Pill tone="amber">Management session</Pill><p className="mt-3 text-sm text-muted">You are signed in with a management account. Contractor-scoped data is not shown through this portal.</p></Card> : null}
+      {contractorData?.contractor ? <>
+        <Card title="My contractor record">
+          <div className="flex flex-wrap items-center gap-3"><strong>{contractorData.contractor.legal_name}</strong><Pill tone="blue">{contractorData.contractor.status}</Pill>{contractorData.contractor.synthetic ? <Pill tone="amber">synthetic</Pill> : null}</div>
+          <div className="mt-4"><DataTable headers={['Equipment', 'Unit', 'VIN/year', 'Condition', 'Assignment status', 'Title status']} rows={contractorData.assignments.length ? contractorData.assignments.map((row) => [row.unit_type, row.unit_number, `${row.vin ?? '—'} / ${row.model_year}`, row.condition_status, row.status, row.title_status]) : [['—', 'No assignment', '—', '—', '—', '—']]} /></div>
+        </Card>
+
+        <div className="grid gap-4 xl:grid-cols-2">
+          <Card title="Current agreements and compensation structure">
+            <DataTable headers={['Program', 'Contract status', 'Contractor share', 'Trailer rent/week', 'Tires', 'Executed']} rows={contractorData.contracts.length ? contractorData.contracts.map((row) => [row.program_label, row.status, `${row.contractor_percent}%`, formatCents(row.weekly_trailer_rent_cents), row.ordinary_trailer_tires_included ? 'included' : 'excluded', row.executed_at ?? 'not executed']) : [['No agreement', 'not yet created', '—', '—', '—', '—']]} />
+          </Card>
+          <Card title="Registration, insurance, authority, tax and safety records">
+            <DataTable headers={['Type', 'Status', 'Identifier', 'Effective', 'Expires', 'Verified']} rows={contractorData.compliance.length ? contractorData.compliance.map((row) => [row.record_type, row.status, row.identifier ?? '—', row.effective_date ?? '—', row.expiration_date ?? '—', row.verified_at ?? '—']) : [['No records yet', 'insufficient data', '—', '—', '—', '—']]} />
+          </Card>
+        </div>
+
+        <div className="grid gap-4 xl:grid-cols-2">
+          <Card title="Settlement history and deductions">
+            {contractorData.settlements.length ? <DataTable headers={['Period', 'Status', 'Gross linehaul', 'Compensation', 'Deductions', 'Net settlement']} rows={contractorData.settlements.map((row) => [`${row.period_start} – ${row.period_end}`, row.status, formatCents(row.gross_linehaul_cents), formatCents(row.contractor_compensation_cents), formatCents(row.total_deductions_cents), formatCents(row.net_settlement_cents)])} /> : <p className="text-sm text-muted">No settlement history is available. Missing settlement data is not treated as zero earnings.</p>}
+          </Card>
+          <Card title="Escrow and maintenance reserves">
+            {escrowSummaries.length ? <DataTable headers={['Account', 'Status', 'Principal balance', 'Interest payable', 'Interest paid']} rows={escrowSummaries.map((row) => [row.account_type, row.status, formatCents(row.principal), formatCents(row.interestPayable), formatCents(row.interestPaid)])} /> : <p className="text-sm text-muted">No escrow or reserve account is available. No balance is fabricated.</p>}
+          </Card>
+        </div>
+
+        <Card title="Truck payment history, remaining purchase obligations, and ownership progress">
+          {contractorData.purchaseSchedules.length ? <DataTable headers={['Equipment', 'Purchase price', 'Paid', 'Principal paid', 'Remaining principal', 'Remaining obligation', 'Projected payoff', 'Title transfer']} rows={contractorData.purchaseSchedules.map((schedule) => {
+            const payments = contractorData.purchasePayments.filter((payment) => payment.purchase_schedule_id === schedule.id);
+            const summary = purchaseScheduleSummary({ agreedEquipmentValueCents: Number(schedule.agreed_equipment_value_cents), initialPaymentCents: Number(schedule.initial_payment_cents), weeklyPaymentCents: Number(schedule.weekly_payment_cents), termWeeks: Number(schedule.term_weeks), deferredPaymentWeeks: Number(schedule.deferred_payment_weeks), financingChargeCents: Number(schedule.financing_charge_cents), purchaseOptionCents: Number(schedule.purchase_option_cents), residualObligationCents: Number(schedule.residual_obligation_cents), contractualMaturityDate: schedule.contractual_maturity_date?.toISOString?.() ?? schedule.contractual_maturity_date, projectedOwnershipDate: schedule.projected_ownership_date?.toISOString?.() ?? schedule.projected_ownership_date }, payments.map((payment) => ({ amountCents: Number(payment.amount_cents), principalCents: Number(payment.principal_cents), interestCents: Number(payment.interest_cents), feeCents: Number(payment.fee_cents) })));
+            return [schedule.unit_number, formatCents(schedule.agreed_equipment_value_cents), formatCents(summary.paidAmount), formatCents(summary.principalPaid), formatCents(summary.remainingPrincipal), formatCents(summary.remainingContractualObligation), summary.projectedOwnershipDate?.slice(0, 10) ?? '—', schedule.title_transfer_status];
+          })} /> : <p className="text-sm text-muted">No purchase schedule is available yet. Ownership progress is not implied.</p>}
+          <p className="mt-3 text-xs text-muted">Payment progress is contractual progress only and is not represented as vested ownership equity unless the approved transaction structure expressly provides it.</p>
+        </Card>
+
+        <div className="grid gap-4 xl:grid-cols-2">
+          <Card title="Supporting documents">
+            {contractorData.documents.length ? <DataTable headers={['Document', 'Type', 'Classification', 'Uploaded', 'Download']} rows={contractorData.documents.map((row) => [row.original_filename, row.content_type, row.classification, row.created_at, <a key={row.id} className="text-blue-700 underline" href={`/api/documents/${row.id}/download`}>secure download</a>])} /> : <p className="text-sm text-muted">No contractor-owned documents are available.</p>}
+            <a className="mt-3 inline-block rounded-lg border border-border px-3 py-2 text-sm font-semibold" href="/portal/statement.csv">Download synthetic account statement CSV</a>
+          </Card>
+          <Card title="Notices and lifecycle events">
+            {contractorData.notices.length ? <DataTable headers={['Event', 'Date']} rows={contractorData.notices.map((row) => [row.event_type, row.occurred_at])} /> : <p className="text-sm text-muted">No notices yet.</p>}
+          </Card>
+        </div>
+
+        <div className="grid gap-4 xl:grid-cols-2">
+          <Card title="Submit complaint or dispute">
+            <form action={submitContractorDisputeAction} className="grid gap-3">
+              <div className="grid gap-3 md:grid-cols-2"><Field label="Category"><select className={inputClass} name="category"><option value="settlement">Settlement</option><option value="equipment">Equipment</option><option value="maintenance">Maintenance</option><option value="escrow">Escrow</option><option value="contract">Contract</option><option value="safety">Safety</option><option value="service">Service</option><option value="title">Title</option><option value="other">Other</option></select></Field><Field label="Priority"><select className={inputClass} name="priority"><option value="normal">Normal</option><option value="low">Low</option><option value="high">High</option><option value="urgent">Urgent</option></select></Field></div>
+              <Field label="Subject"><input className={inputClass} name="subject" required minLength={3} /></Field>
+              <Field label="Description"><textarea className={inputClass} name="description" required minLength={10} rows={4} /></Field>
+              <button className={buttonClass} type="submit">Submit confidential dispute</button>
+            </form>
+          </Card>
+          <Card title="My dispute tracking">
+            {contractorData.disputes.length ? <DataTable headers={['Subject', 'Category', 'Priority', 'Status', 'Resolution']} rows={contractorData.disputes.map((row) => [row.subject, row.category, row.priority, row.status, row.resolution_summary ?? '—'])} /> : <p className="text-sm text-muted">No disputes submitted.</p>}
+          </Card>
+        </div>
+      </> : null}
     </div>
   </main>;
 }

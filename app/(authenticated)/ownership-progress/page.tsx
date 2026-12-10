@@ -1,7 +1,87 @@
 import { requireManagementContext } from '@/lib/auth/guard';
-import { EmptyModule } from '@/components/ui/primitives';
+import { withDbContext } from '@/lib/db';
+import { createPurchaseScheduleAction, recordPurchasePaymentAction, recordTitleTransferEventAction } from '@/lib/actions/lifecycle';
+import { formatCents, purchaseScheduleSummary } from '@/lib/lifecycle';
+import { buttonClass, Card, DataTable, Field, inputClass, Pill } from '@/components/ui/primitives';
 
-export default async function Page() {
-  await requireManagementContext('purchase.read');
-  return <EmptyModule module="Ownership Progress" />;
+export default async function OwnershipProgressPage() {
+  const context = await requireManagementContext('purchase.read');
+  const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const contracts = await db.query(`select ci.id,c.legal_name,ci.status,ci.transaction_type from contract_instances ci join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id order by ci.created_at desc limit 100`);
+    const equipment = await db.query(`select id,unit_type,unit_number,model_year,condition_status from equipment_units order by unit_number`);
+    const schedules = await db.query(`select ps.*,c.legal_name,eu.unit_number,eu.unit_type,ci.status contract_status from purchase_schedules ps join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.organization_id order by ps.created_at desc`);
+    const payments = await db.query(`select * from purchase_payment_events order by payment_date desc,created_at desc limit 100`);
+    const installments = await db.query(`select * from purchase_schedule_installments order by purchase_schedule_id,installment_number limit 100`);
+    const titleEvents = await db.query(`select t.*,c.legal_name,eu.unit_number from title_transfer_events t join purchase_schedules ps on ps.id=t.purchase_schedule_id and ps.organization_id=t.organization_id join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.organization_id order by t.created_at desc limit 100`);
+    return { contracts: contracts.rows, equipment: equipment.rows, schedules: schedules.rows, payments: payments.rows, installments: installments.rows, titleEvents: titleEvents.rows };
+  });
+  return <div className="space-y-6">
+    <div><Pill tone="amber">Synthetic purchase-progress modeling only</Pill><h1 className="mt-3 text-3xl font-bold">Ownership and purchase balance management</h1><p className="mt-2 max-w-3xl text-sm text-muted">Tracks purchase price, schedule, deferrals, installments, actual payment allocation, remaining obligations, payoff, lien release and title-transfer status. Payment progress is not characterized as vested ownership equity unless the counsel-approved transaction structure supports it.</p></div>
+
+    <Card title="Create synthetic purchase schedule — zero prepayment penalty preserved">
+      <form action={createPurchaseScheduleAction} className="grid gap-3 md:grid-cols-4 xl:grid-cols-6">
+        <Field label="Contract"><select className={inputClass} name="contractInstanceId">{data.contracts.map((row) => <option key={row.id} value={row.id}>{row.legal_name} — {row.status}</option>)}</select></Field>
+        <Field label="Equipment"><select className={inputClass} name="equipmentUnitId">{data.equipment.map((row) => <option key={row.id} value={row.id}>{row.unit_number} ({row.unit_type})</option>)}</select></Field>
+        <Field label="Agreed value cents"><input className={inputClass} name="agreedEquipmentValueCents" type="number" min="0" required /></Field>
+        <Field label="Initial payment cents"><input className={inputClass} name="initialPaymentCents" type="number" min="0" defaultValue="0" /></Field>
+        <Field label="Weekly payment cents"><input className={inputClass} name="weeklyPaymentCents" type="number" min="0" required /></Field>
+        <Field label="Term weeks"><input className={inputClass} name="termWeeks" type="number" min="1" max="260" required /></Field>
+        <Field label="Deferred weeks"><input className={inputClass} name="deferredPaymentWeeks" type="number" min="0" defaultValue="0" /></Field>
+        <Field label="Financing charge cents"><input className={inputClass} name="financingChargeCents" type="number" min="0" defaultValue="0" /></Field>
+        <Field label="Purchase option cents"><input className={inputClass} name="purchaseOptionCents" type="number" min="0" defaultValue="0" /></Field>
+        <Field label="Residual obligation cents"><input className={inputClass} name="residualObligationCents" type="number" min="0" defaultValue="0" /></Field>
+        <Field label="Transaction structure"><select className={inputClass} name="transactionStructure"><option value="counsel_unresolved">Counsel unresolved</option><option value="true_lease">True lease</option><option value="purchase_option_lease">Purchase-option lease</option><option value="secured_financing">Secured financing</option></select></Field>
+        <div className="flex items-end"><button className={buttonClass} type="submit">Create schedule</button></div>
+      </form>
+    </Card>
+
+    <Card title="Purchase schedules and ownership balances">
+      <DataTable headers={['Contractor/equipment', 'Structure/legal status', 'Purchase price', 'Required obligation', 'Paid/principal', 'Remaining principal', 'Remaining obligation', 'Progress', 'Projected ownership', 'Title status']} rows={data.schedules.map((row) => {
+        const payments = data.payments.filter((payment) => payment.purchase_schedule_id === row.id);
+        const summary = purchaseScheduleSummary({
+          agreedEquipmentValueCents: Number(row.agreed_equipment_value_cents), initialPaymentCents: Number(row.initial_payment_cents), weeklyPaymentCents: Number(row.weekly_payment_cents), termWeeks: Number(row.term_weeks), deferredPaymentWeeks: Number(row.deferred_payment_weeks), financingChargeCents: Number(row.financing_charge_cents), purchaseOptionCents: Number(row.purchase_option_cents), residualObligationCents: Number(row.residual_obligation_cents), contractualMaturityDate: row.contractual_maturity_date?.toISOString?.() ?? row.contractual_maturity_date, projectedOwnershipDate: row.projected_ownership_date?.toISOString?.() ?? row.projected_ownership_date
+        }, payments.map((payment) => ({ amountCents: Number(payment.amount_cents), principalCents: Number(payment.principal_cents), interestCents: Number(payment.interest_cents), feeCents: Number(payment.fee_cents) })));
+        return [
+          `${row.legal_name} / ${row.unit_number}`, `${row.transaction_structure} / ${row.legal_characterization_status}`, formatCents(row.agreed_equipment_value_cents), formatCents(summary.totalContractualObligation), `${formatCents(summary.paidAmount)} / ${formatCents(summary.principalPaid)}`, formatCents(summary.remainingPrincipal), formatCents(summary.remainingContractualObligation), `${summary.paymentProgressPercent}% contractual / ${summary.ownershipProgressPercent}% principal`, summary.projectedOwnershipDate?.slice(0, 10) ?? '—', row.title_transfer_status
+        ];
+      })} />
+    </Card>
+
+    <div className="grid gap-4 xl:grid-cols-2">
+      <Card title="Record synthetic actual payment — append-only allocation">
+        <form action={recordPurchasePaymentAction} className="grid gap-3 md:grid-cols-3">
+          <select className={inputClass} name="purchaseScheduleId" aria-label="Purchase schedule">{data.schedules.map((row) => <option key={row.id} value={row.id}>{row.legal_name} — {row.unit_number}</option>)}</select>
+          <input className={inputClass} name="paymentDate" type="date" required aria-label="Payment date" />
+          <input className={inputClass} name="amountCents" type="number" min="0" placeholder="Amount cents" required />
+          <input className={inputClass} name="principalCents" type="number" min="0" placeholder="Principal cents" required />
+          <input className={inputClass} name="interestCents" type="number" min="0" defaultValue="0" placeholder="Financing/interest cents" />
+          <input className={inputClass} name="feeCents" type="number" min="0" defaultValue="0" placeholder="Fee cents" />
+          <input className={inputClass} name="sourceReference" placeholder="Synthetic source reference" />
+          <button className={buttonClass} type="submit">Record payment</button>
+        </form>
+      </Card>
+      <Card title="Record title-transfer milestone — production transfer remains disabled">
+        <form action={recordTitleTransferEventAction} className="grid gap-3 md:grid-cols-3">
+          <select className={inputClass} name="purchaseScheduleId" aria-label="Purchase schedule">{data.schedules.map((row) => <option key={row.id} value={row.id}>{row.legal_name} — {row.unit_number}</option>)}</select>
+          <select className={inputClass} name="eventType" aria-label="Title event">{['legal_review','final_payment_confirmed','documentation_started','lien_release','title_submitted','title_transfer_completed','title_issue'].map((value) => <option key={value} value={value}>{value}</option>)}</select>
+          <select className={inputClass} name="status" aria-label="Event status">{['open','completed','blocked','rejected'].map((value) => <option key={value} value={value}>{value}</option>)}</select>
+          <input className={inputClass} name="notes" placeholder="Synthetic notes/evidence reference" />
+          <button className={buttonClass} type="submit">Record milestone</button>
+        </form>
+      </Card>
+    </div>
+
+    <div className="grid gap-4 xl:grid-cols-2">
+      <Card title="Payment schedule installments">
+        <DataTable headers={['Schedule', '#', 'Due date', 'Scheduled', 'Principal', 'Financing', 'Status']} rows={data.installments.map((row) => { const schedule = data.schedules.find((item) => item.id === row.purchase_schedule_id); return [schedule ? `${schedule.legal_name} / ${schedule.unit_number}` : '—', row.installment_number, row.due_date?.toISOString?.().slice(0, 10) ?? String(row.due_date).slice(0, 10), formatCents(row.scheduled_amount_cents), formatCents(row.principal_cents), formatCents(row.financing_charge_cents), row.status]; })} />
+      </Card>
+      <Card title="Append-only payment events">
+        <DataTable headers={['Schedule', 'Date', 'Amount', 'Principal', 'Financing', 'Fees', 'Source']} rows={data.payments.map((row) => { const schedule = data.schedules.find((item) => item.id === row.purchase_schedule_id); return [schedule ? `${schedule.legal_name} / ${schedule.unit_number}` : '—', row.payment_date?.toISOString?.().slice(0, 10) ?? String(row.payment_date).slice(0, 10), formatCents(row.amount_cents), formatCents(row.principal_cents), formatCents(row.interest_cents), formatCents(row.fee_cents), row.source_reference ?? '—']; })} />
+      </Card>
+    </div>
+
+    <Card title="Title-transfer milestone history">
+      <DataTable headers={['Contractor/equipment', 'Event', 'Status', 'Date', 'Notes']} rows={data.titleEvents.map((row) => [`${row.legal_name} / ${row.unit_number}`, row.event_type, row.status, row.event_date?.toISOString?.().slice(0, 10) ?? String(row.event_date).slice(0, 10), row.notes ?? '—'])} />
+    </Card>
+  </div>;
 }
