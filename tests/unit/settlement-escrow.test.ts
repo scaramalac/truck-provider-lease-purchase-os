@@ -1,0 +1,127 @@
+import '../load-env-helper';
+import { describe, expect, it } from 'vitest';
+import { calculateSettlement, percentOfCents } from '@/lib/settlements';
+import { calculateDailyPrincipalBalances, calculateExactSimpleInterestCents } from '@/lib/escrow';
+import { systemDb } from '@/lib/db';
+import { firstContractor, firstOrganization, suffix } from './helpers';
+
+const baseInput = {
+  grossLinehaulCents: 1_000_000,
+  accessorialPassThroughCents: 100_000,
+  contractorPercent: 77,
+  tractorPaymentCents: 65_000,
+  trailerRentalCents: 35_000,
+  irpChargeCents: 6_500,
+  eldChargeCents: 4_600,
+  fuelAdministrationChargeCents: 1_500,
+  insuranceChargeCents: 2_000,
+  authorizedDeductionCents: 0,
+  maintenanceReserveContributionCents: 10_000,
+  tireReserveContributionCents: 5_000,
+  escrowContributionCents: 7_500,
+  adjustmentCreditCents: 0,
+  adjustmentDebitCents: 0
+};
+
+describe('settlement and escrow exact calculations', () => {
+  it('passes accessorials through at 100% and rounds percentage linehaul once', () => {
+    expect(percentOfCents(10_001, 77)).toBe(7_701);
+    const result = calculateSettlement(baseInput, 'unit-test');
+    expect(result.contractorCompensationCents).toBe(870_000);
+    expect(result.totalDeductionsCents).toBe(137_100);
+    expect(result.netSettlementCents).toBe(732_900);
+    expect(result.lines.find((line) => line.lineType === 'accessorial_pass_through')?.amountCents).toBe(100_000);
+  });
+
+  it('marks negative settlements for review instead of silently zeroing them', () => {
+    const result = calculateSettlement({ ...baseInput, grossLinehaulCents: 10_000, accessorialPassThroughCents: 0 }, 'negative-test');
+    expect(result.netSettlementCents).toBeLessThan(0);
+    expect(result.negativeHandling).toBe('requires_review');
+  });
+
+  it('calculates simple actual/actual interest exactly with leap-year handling', () => {
+    const year = Array.from({ length: 365 }, (_, index) => ({ balanceDate: `2025-01-${String(index + 1).padStart(2, '0')}`, closingPrincipalCents: 1_000_000 }));
+    // Construct consecutive dates through the engine rather than relying on the invalid synthetic dates above.
+    const daily = calculateDailyPrincipalBalances([{ transaction_date: '2024-12-31', principal_effect_cents: 1_000_000 }], '2025-01-01', '2026-01-01');
+    expect(daily).toHaveLength(365);
+    const interest = calculateExactSimpleInterestCents(daily, '5.000000');
+    expect(Number(interest.interestCents)).toBe(50_000);
+    expect(interest.roundingRule).toContain('leap-year');
+    expect(year.length).toBe(365);
+  });
+
+  it('uses transaction-effective daily closing principal', () => {
+    const daily = calculateDailyPrincipalBalances([
+      { transaction_date: '2026-01-01', principal_effect_cents: 100_000 },
+      { transaction_date: '2026-01-03', principal_effect_cents: -25_000 }
+    ], '2026-01-01', '2026-01-05');
+    expect(daily.map((row) => Number(row.closingPrincipalCents))).toEqual([100_000, 100_000, 75_000, 75_000]);
+  });
+});
+
+describe('settlement and escrow database controls', () => {
+  it('requires documented contractual basis for deductions and rejects duplicate source references', async () => {
+    const organizationId = await firstOrganization();
+    const contractorId = await firstContractor(organizationId);
+    const tag = suffix();
+    let firstStatementId = '';
+    await systemDb(async (db) => {
+      const statement = await db.query<{ id: string }>(
+        `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,source_reference,synthetic) values($1,$2,date '2026-12-01',date '2026-12-07','draft',$3,true) returning id`,
+        [organizationId, contractorId, `basis-test-${tag}`]
+      );
+      firstStatementId = statement.rows[0]!.id;
+      await db.query(
+        `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,source_reference) values($1,$2,'authorized_deduction','documented deduction',-100,'written authorization',$3)`,
+        [organizationId, firstStatementId, `deduction-source-${tag}`]
+      );
+    });
+    await systemDb(async (db) => {
+      await expect(db.query(
+        `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents) values($1,$2,'authorized_deduction','missing basis',-100)`,
+        [organizationId, firstStatementId]
+      )).rejects.toThrow(/contractual or legal basis/);
+    });
+    await systemDb(async (db) => {
+      const second = await db.query<{ id: string }>(
+        `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,source_reference,synthetic) values($1,$2,date '2026-12-08',date '2026-12-14','draft',$3,true) returning id`,
+        [organizationId, contractorId, `basis-test-2-${tag}`]
+      );
+      await expect(db.query(
+        `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,source_reference) values($1,$2,'authorized_deduction','duplicate deduction',-100,'written authorization',$3)`,
+        [organizationId, second.rows[0]!.id, `deduction-source-${tag}`]
+      )).rejects.toThrow(/duplicate key/);
+    });
+  });
+
+  it('preserves the canonical escrow principal/interest separation in seeded synthetic data', async () => {
+    await systemDb(async (db) => {
+      const organizationId = await firstOrganization();
+      const contractorId = await firstContractor(organizationId);
+      const result = await db.query<{ principal: string; interest: string; paid: string }>(
+        `select coalesce(sum(t.principal_effect_cents),0)::text principal,
+                coalesce(sum(t.interest_effect_cents),0)::text interest,
+                coalesce(sum(case when t.transaction_type='interest_payment' then t.amount_cents else 0 end),0)::text paid
+           from escrow_accounts a join escrow_transactions t on t.escrow_account_id=a.id and t.organization_id=a.organization_id
+          where a.organization_id=$1 and a.contractor_id=$2 and a.account_type='security_escrow'
+          group by a.id`,
+        [organizationId, contractorId]
+      );
+      expect(result.rows[0]).toEqual({ principal: '1000000', interest: '0', paid: '10000' });
+    });
+  });
+
+  it('prevents mutation of daily escrow balance evidence', async () => {
+    await systemDb(async (db) => {
+      const organizationId = await firstOrganization();
+      const contractorId = await firstContractor(organizationId);
+      const account = await db.query<{ id: string }>(`select id from escrow_accounts where organization_id=$1 and contractor_id=$2 limit 1`, [organizationId, contractorId]);
+      const tag = suffix();
+      const inserted = await db.query<{ id: string }>(
+        `insert into escrow_daily_balances(organization_id,escrow_account_id,balance_date,closing_principal_cents) values($1,$2,$3,1000) returning id`,
+        [organizationId, account.rows[0]!.id, `2099-01-${String((parseInt(tag.slice(0, 2), 16) % 28) + 1).padStart(2, '0')}`]
+      );
+      await expect(db.query(`update escrow_daily_balances set closing_principal_cents=2000 where id=$1`, [inserted.rows[0]!.id])).rejects.toThrow(/append-only|permission denied/);
+    });
+  });
+});

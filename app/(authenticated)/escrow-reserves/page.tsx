@@ -1,16 +1,107 @@
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
-import { Card, DataTable, Pill } from '@/components/ui/primitives';
+import { calculateEscrowInterestAction, closeEscrowAccountAction, payEscrowInterestAction, processEscrowRefundAction, recordTreasuryRateAction, reverseEscrowTransactionAction } from '@/lib/actions/escrow';
+import { buttonClass, Card, DataTable, Field, Pill, inputClass } from '@/components/ui/primitives';
 
-export default async function EscrowPage() {
+function money(value: unknown) {
+  return `$${(Number(value ?? 0) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
+export default async function EscrowPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const params = await searchParams;
   const context = await requireManagementContext('escrow.read');
-  const accounts = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query(
-    `select ea.id,c.legal_name,ea.account_type,ea.status,
-      coalesce(sum(et.principal_effect_cents),0) principal_cents,
-      coalesce(sum(et.interest_effect_cents),0) interest_cents
-     from escrow_accounts ea join contractors c on c.id=ea.contractor_id left join escrow_transactions et on et.escrow_account_id=ea.id
-     group by ea.id,c.legal_name,ea.account_type,ea.status order by c.legal_name`
-  ));
-  return <div className="space-y-6"><div><Pill tone="red">Real escrow contributions and disbursements disabled</Pill><h1 className="mt-3 text-3xl font-bold">Escrow and Reserves</h1><p className="mt-2 text-sm text-muted">Database controls preserve principal and interest payable separately. Operational escrow workflows, reconciliation and interest methodology remain not yet implemented.</p></div>
-  <Card title="Escrow accounts"><DataTable headers={['Contractor', 'Account', 'Status', 'Principal effects', 'Interest effects']} rows={accounts.rows.length ? accounts.rows.map((row) => [row.legal_name, row.account_type, row.status, `$${(Number(row.principal_cents) / 100).toFixed(2)}`, `$${(Number(row.interest_cents) / 100).toFixed(2)}`]) : [['—', 'No escrow accounts yet', '—', '—', '—']]} /></Card></div>;
+  const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const accounts = await db.query(
+      `select ea.id,c.legal_name,ea.account_type,ea.status,ea.refund_status,ea.termination_date::text,ea.internal_refund_due_date::text,ea.legal_refund_due_date::text,ea.synthetic,
+        coalesce(sum(et.principal_effect_cents),0)::text principal_cents,
+        coalesce(sum(et.interest_effect_cents),0)::text interest_payable_cents,
+        coalesce(sum(case when et.transaction_type='interest_payment' then et.amount_cents else 0 end),0)::text interest_paid_cents
+       from escrow_accounts ea join contractors c on c.id=ea.contractor_id and c.organization_id=ea.organization_id left join escrow_transactions et on et.escrow_account_id=ea.id and et.organization_id=ea.organization_id
+       where ea.organization_id=$1
+       group by ea.id,c.legal_name order by c.legal_name,ea.account_type`, [context.organizationId]
+    );
+    const transactions = await db.query(
+      `select et.id,c.legal_name,ea.account_type,et.transaction_date::text,et.transaction_type,et.amount_cents::text,et.principal_effect_cents::text,et.interest_effect_cents::text,et.description
+         from escrow_transactions et join escrow_accounts ea on ea.id=et.escrow_account_id and ea.organization_id=et.organization_id join contractors c on c.id=ea.contractor_id and c.organization_id=ea.organization_id
+        where et.organization_id=$1 order by et.transaction_date desc,et.sequence_number desc limit 200`, [context.organizationId]
+    );
+    const rates = await db.query(`select id,auction_date::text,security_term,yield_percent::text,source_record_identifier,source_url,retrieval_date::text from treasury_rate_records where organization_id=$1 order by auction_date desc limit 50`, [context.organizationId]);
+    const periods = await db.query(`select p.id,c.legal_name,ea.account_type,p.period_start::text,p.period_end::text,p.applicable_rate_percent::text,p.interest_cents::text,p.methodology_status,p.day_count_convention from escrow_interest_periods p join escrow_accounts ea on ea.id=p.escrow_account_id and ea.organization_id=p.organization_id join contractors c on c.id=ea.contractor_id and c.organization_id=ea.organization_id where p.organization_id=$1 order by p.period_end desc limit 100`, [context.organizationId]);
+    const reconciliations = await db.query(`select reconciliation_type,period_start::text,period_end::text,source_control_total_cents::text,ledger_control_total_cents::text,variance_cents::text,status from reconciliation_records where organization_id=$1 and reconciliation_type ilike '%escrow%' order by created_at desc limit 50`, [context.organizationId]);
+    return { accounts, transactions, rates, periods, reconciliations };
+  });
+  const totals = data.accounts.rows.reduce((acc, row) => ({
+    principal: acc.principal + Number(row.principal_cents),
+    interestPayable: acc.interestPayable + Number(row.interest_payable_cents),
+    interestPaid: acc.interestPaid + Number(row.interest_paid_cents),
+    pendingRefunds: acc.pendingRefunds + (row.refund_status === 'pending' ? 1 : 0),
+    overdueRefunds: acc.overdueRefunds + (row.refund_status === 'pending' && row.legal_refund_due_date && row.legal_refund_due_date < new Date().toISOString().slice(0, 10) ? 1 : 0)
+  }), { principal: 0, interestPayable: 0, interestPaid: 0, pendingRefunds: 0, overdueRefunds: 0 });
+  const errorMessages: Record<string, string> = {
+    'unofficial-rate-source': 'Treasury rate rejected: source URL must be an official treasury.gov record.',
+    'duplicate-rate-record': 'Treasury source record already exists.',
+    'rate-not-found': 'Treasury rate record was not found in this organization.',
+    'overlapping-interest-period': 'Interest calculation rejected: overlapping interest periods are not permitted.',
+    'insufficient-interest-payable': 'Interest payment exceeds interest payable; principal cannot be reduced for interest.',
+    'insufficient-principal': 'Refund exceeds available contractor escrow principal.',
+    'transaction-not-found': 'Escrow transaction not found.',
+    'reversal-already-exists': 'A reversal already exists for that escrow transaction.'
+  };
+  return <div className="space-y-6">
+    <div><Pill tone="red">Real escrow contributions and disbursements disabled</Pill><h1 className="mt-3 text-3xl font-bold">Escrow and Reserves</h1><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic contractor-owned escrow/reserve accounting. Principal remains a contractor liability, never carrier revenue. Interest calculations are provisional pending counsel-approved production methodology.</p>{params.error ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{errorMessages[params.error] ?? params.error}</p> : null}{params.rate || params.interest || params.closing || params.refund || params.reversal ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic escrow workflow update recorded.</p> : null}</div>
+
+    <div className="grid gap-4 md:grid-cols-3 xl:grid-cols-6">
+      <Card title="Escrow principal"><div className="text-2xl font-bold">{money(totals.principal)}</div><p className="text-xs text-muted">synthetic contractor liability</p></Card>
+      <Card title="Interest payable"><div className="text-2xl font-bold">{money(totals.interestPayable)}</div><p className="text-xs text-muted">separate from principal</p></Card>
+      <Card title="Interest paid"><div className="text-2xl font-bold">{money(totals.interestPaid)}</div><p className="text-xs text-muted">synthetic payment history</p></Card>
+      <Card title="Funding status"><div className="text-2xl font-bold">{totals.principal >= 0 ? 'funded' : 'exception'}</div><p className="text-xs text-muted">no negative principal fabricated</p></Card>
+      <Card title="Pending refunds"><div className="text-2xl font-bold">{totals.pendingRefunds}</div><p className="text-xs text-muted">termination workflows</p></Card>
+      <Card title="Overdue refunds"><div className="text-2xl font-bold">{totals.overdueRefunds}</div><p className="text-xs text-muted">legal deadlines never extended</p></Card>
+    </div>
+
+    <div className="grid gap-5 xl:grid-cols-2">
+      {context.permissions.has('escrow.verify_interest') ? <Card title="Record official Treasury rate evidence">
+        <form action={recordTreasuryRateAction} className="grid gap-3 md:grid-cols-2">
+          <Field label="Auction date"><input className={inputClass} name="auctionDate" type="date" required /></Field>
+          <Field label="Security term"><input className={inputClass} name="securityTerm" placeholder="13-week Treasury bill" required /></Field>
+          <Field label="Yield percent"><input className={inputClass} name="yieldPercent" inputMode="decimal" placeholder="5.000000" required /></Field>
+          <Field label="Source record identifier"><input className={inputClass} name="sourceRecordIdentifier" required /></Field>
+          <Field label="Official source URL"><input className={inputClass} name="sourceUrl" type="url" required /></Field>
+          <Field label="Retrieval date"><input className={inputClass} name="retrievalDate" type="date" required /></Field>
+          <div className="flex items-end"><button className={buttonClass} type="submit">Record rate</button></div>
+        </form>
+      </Card> : null}
+      {context.permissions.has('escrow.post_draft') ? <Card title="Calculate provisional Treasury-based interest">
+        <form action={calculateEscrowInterestAction} className="grid gap-3 md:grid-cols-2">
+          <Field label="Escrow account"><select className={inputClass} name="escrowAccountId" required>{data.accounts.rows.map((row) => <option key={row.id} value={row.id}>{row.legal_name} — {row.account_type}</option>)}</select></Field>
+          <Field label="Treasury rate"><select className={inputClass} name="treasuryRateRecordId" required>{data.rates.rows.map((row) => <option key={row.id} value={row.id}>{row.security_term} {row.yield_percent}% ({row.auction_date})</option>)}</select></Field>
+          <Field label="Period start"><input className={inputClass} name="periodStart" type="date" required /></Field>
+          <Field label="Period end exclusive"><input className={inputClass} name="periodEnd" type="date" required /></Field>
+          <div className="flex items-end"><button className={buttonClass} type="submit">Calculate interest</button></div>
+          <p className="text-xs text-muted md:col-span-2">Actual daily closing principal, actual/actual leap-year denominator, simple interest, exact rational arithmetic, one final half-up cent rounding. Production use remains counsel-gated.</p>
+        </form>
+      </Card> : null}
+    </div>
+
+    <Card title="Individual escrow and reserve accounts"><DataTable headers={['Contractor', 'Account', 'Status', 'Principal', 'Interest payable', 'Interest paid', 'Refund deadline/status', 'Actions']} rows={data.accounts.rows.length ? data.accounts.rows.map((row) => [
+      row.legal_name, row.account_type, <span key={row.id}><Pill tone={row.status === 'closed' ? 'green' : row.status === 'closing' ? 'amber' : 'blue'}>{row.status}</Pill>{row.synthetic ? <><br /><Pill tone="amber">synthetic</Pill></> : null}</span>, money(row.principal_cents), money(row.interest_payable_cents), money(row.interest_paid_cents), <span key={`${row.id}-deadline`}>internal {row.internal_refund_due_date ?? '—'}<br />legal {row.legal_refund_due_date ?? '—'}<br />{row.refund_status}</span>,
+      <span key={`${row.id}-actions`} className="space-y-2">
+        {context.permissions.has('escrow.approve_disbursement') ? <>
+          <form action={payEscrowInterestAction} className="flex flex-wrap gap-1"><input type="hidden" name="escrowAccountId" value={row.id} /><input aria-label="Interest payment cents" className="w-24 rounded border border-border px-2 py-1 text-xs" name="amountCents" placeholder="cents" required /><input aria-label="Interest payment date" className="rounded border border-border px-2 py-1 text-xs" name="paymentDate" type="date" required /><button className="text-primary" type="submit">Pay interest</button></form>
+          <form action={processEscrowRefundAction} className="flex flex-wrap gap-1"><input type="hidden" name="escrowAccountId" value={row.id} /><input aria-label="Refund cents" className="w-24 rounded border border-border px-2 py-1 text-xs" name="amountCents" placeholder="cents" required /><input aria-label="Refund date" className="rounded border border-border px-2 py-1 text-xs" name="refundDate" type="date" required /><button className="text-primary" type="submit">Record refund</button></form>
+        </> : null}
+        {row.status === 'open' && context.permissions.has('escrow.post_draft') ? <form action={closeEscrowAccountAction} className="flex gap-1"><input type="hidden" name="escrowAccountId" value={row.id} /><input aria-label="Termination date" className="rounded border border-border px-2 py-1 text-xs" name="terminationDate" type="date" required /><button className="text-primary" type="submit">Start termination refund</button></form> : null}
+      </span>
+    ]) : [['—', 'No escrow accounts yet', '—', '—', '—', '—', '—', '—']]} /></Card>
+
+    <div className="grid gap-5 xl:grid-cols-2">
+      <Card title="Interest periods and methodology"><DataTable headers={['Contractor', 'Account', 'Period', 'Rate', 'Interest', 'Methodology']} rows={data.periods.rows.length ? data.periods.rows.map((row) => [row.legal_name, row.account_type, `${row.period_start} – ${row.period_end}`, `${row.applicable_rate_percent}% ${row.day_count_convention}`, money(row.interest_cents), row.methodology_status]) : [['—', 'No interest periods yet', '—', '—', '—', '—']]} /></Card>
+      <Card title="Treasury source records"><DataTable headers={['Auction', 'Term', 'Yield', 'Source record', 'Retrieved']} rows={data.rates.rows.length ? data.rates.rows.map((row) => [row.auction_date, row.security_term, `${row.yield_percent}%`, <a key={row.id} className="text-primary" href={row.source_url}>{row.source_record_identifier}</a>, row.retrieval_date]) : [['—', 'No Treasury rates recorded', '—', '—', '—']]} /></Card>
+    </div>
+
+    <Card title="Account transaction history"><DataTable headers={['Contractor', 'Account', 'Date', 'Type', 'Amount', 'Principal effect', 'Interest effect', 'Description', 'Correction']} rows={data.transactions.rows.length ? data.transactions.rows.map((row) => [
+      row.legal_name, row.account_type, row.transaction_date, row.transaction_type, money(row.amount_cents), money(row.principal_effect_cents), money(row.interest_effect_cents), row.description ?? '—',
+      context.permissions.has('escrow.post_draft') ? <form key={row.id} action={reverseEscrowTransactionAction}><input type="hidden" name="transactionId" value={row.id} /><button className="text-primary" type="submit">Reverse</button></form> : '—'
+    ]) : [['—', 'No escrow transactions yet', '—', '—', '—', '—', '—', '—', '—']]} /></Card>
+  </div>;
 }

@@ -27,7 +27,7 @@ const permissions = [
   'config.approve', 'contracts.read', 'contracts.draft', 'contracts.generate', 'contracts.counsel_approve',
   'contracts.business_approve', 'contracts.execute', 'equipment.read', 'equipment.write', 'equipment.assign',
   'equipment.maintenance.write', 'settlement.read', 'settlement.import', 'settlement.draft', 'settlement.approve',
-  'settlement.correct', 'escrow.read', 'escrow.post_draft', 'escrow.approve_disbursement', 'escrow.verify_interest',
+  'settlement.post', 'settlement.correct', 'escrow.read', 'escrow.post_draft', 'escrow.approve_disbursement', 'escrow.verify_interest',
   'escrow.reconcile', 'purchase.read', 'purchase.manage', 'title.read', 'title.manage', 'dispute.read',
   'dispute.create_self', 'dispute.manage', 'governance.read', 'governance.manage', 'risk.manage',
   'litigation_hold.manage', 'users.manage', 'users.assign_privileged', 'integrations.manage', 'audit.read_scoped', 'reports.export_scoped',
@@ -40,7 +40,7 @@ const rolePermissionMap: Record<string, string[]> = {
   company_owner: [...permissions],
   executive_management: ['decisions.manage','dashboard.executive.read','finance.profitability.read','operations.kpi.read','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','title.read','dispute.read','governance.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
   financial_controller: ['ledger.prepare','ledger.approve','ledger.post','dashboard.executive.read','finance.profitability.read','contractor.read','config.read','settlement.read','settlement.approve','settlement.correct','escrow.read','escrow.approve_disbursement','escrow.verify_interest','escrow.reconcile','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read','launch_gate.approve_financial'],
-  accounting: ['ledger.prepare','ledger.post','contractor.read','settlement.read','settlement.import','settlement.draft','escrow.read','escrow.post_draft','purchase.read','documents.read','documents.write','launch_gate.read'],
+  accounting: ['ledger.prepare','ledger.post','contractor.read','settlement.read','settlement.import','settlement.draft','settlement.post','escrow.read','escrow.post_draft','purchase.read','documents.read','documents.write','launch_gate.read'],
   compliance: ['decisions.manage','contractor.read','contractor.write','contractor.onboarding.manage','config.read','equipment.read','dispute.read','dispute.manage','governance.read','governance.manage','risk.manage','audit.read_scoped','documents.read','launch_gate.read'],
   legal_counsel: ['decisions.manage','decisions.legal_resolve','contracts.read','contracts.draft','contracts.counsel_approve','governance.read','litigation_hold.manage','documents.read','documents.download','launch_gate.read','launch_gate.approve_legal'],
   dispatcher: ['contractor.read','equipment.read'],
@@ -341,6 +341,7 @@ async function main() {
         );
       }
       const contractId = contract.rows[0]!.id;
+      await db.query(`update contract_instances set program_option_code='B_STANDARD' where id=$1 and organization_id=$2 and program_option_code is null`, [contractId, organizationId]);
       let schedule = await db.query<{ id: string }>(`select id from purchase_schedules where organization_id=$1 and contract_instance_id=$2 and equipment_unit_id=$3`, [organizationId, contractId, tractorOne.rows[0]!.id]);
       if (!schedule.rows[0]) {
         schedule = await db.query<{ id: string }>(
@@ -409,7 +410,9 @@ async function main() {
     if (legalEntityId) {
       const accounts = [
         ['1000', 'Cash', 'asset', 'debit'],
+        ['1100', 'Contractor receivable', 'asset', 'debit'],
         ['2000', 'Contractor settlement payable', 'liability', 'credit'],
+        ['2200', 'Contractor deductions clearing', 'liability', 'credit'],
         ['2100', 'Escrow principal liability', 'liability', 'credit'],
         ['2110', 'Escrow interest payable', 'liability', 'credit'],
         ['4000', 'Freight revenue clearing', 'clearing', 'credit'],
@@ -430,6 +433,41 @@ async function main() {
         `insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status)
          values($1,$2,date '2026-12-01',date '2026-12-31','open') on conflict do nothing`,
         [organizationId, legalEntityId]
+      );
+    }
+
+
+    const settlementContract = contractors[0] ? await db.query<{ id: string }>(`select id from contract_instances where organization_id=$1 and contractor_id=$2 order by created_at limit 1`, [organizationId, contractors[0]]) : { rows: [] as { id: string }[] };
+    if (contractors[0] && settlementContract.rows[0]) {
+      const freightRows = [
+        ['SYN-FREIGHT-001', '2026-12-01', 650000, 75000, 2450, 210],
+        ['SYN-FREIGHT-002', '2026-12-03', 600000, 50000, 2380, 190]
+      ] as const;
+      for (const [externalId, freightDate, linehaul, accessorial, loaded, empty] of freightRows) {
+        await db.query(
+          `insert into freight_transactions(organization_id,contractor_id,contract_instance_id,provider,external_record_id,freight_date,linehaul_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,status,synthetic)
+           values($1,$2,$3,'synthetic',$4,$5,$6,$7,$8,$9,$5,'approved_for_settlement',true)
+           on conflict do nothing`,
+          [organizationId, contractors[0], settlementContract.rows[0]!.id, externalId, freightDate, linehaul, accessorial, loaded, empty]
+        );
+      }
+      const securityAccount = await db.query<{ id: string }>(
+        `insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'security_escrow',true)
+         on conflict(organization_id,contractor_id,account_type) do update set contractor_id=excluded.contractor_id returning id`,
+        [organizationId, contractors[0]]
+      );
+      const accountId = securityAccount.rows[0]!.id;
+      const existingEscrow = await db.query<{ count: string }>(`select count(*)::text count from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, accountId]);
+      if (existingEscrow.rows[0]!.count === '0') {
+        await db.query(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2026-01-01',1,'deposit',1000000,1000000,0,'Canonical synthetic opening escrow principal',true)`, [organizationId, accountId]);
+        await db.query(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2026-03-31',2,'interest_accrual',10000,0,10000,'Canonical synthetic accrued interest payable',true)`, [organizationId, accountId]);
+        await db.query(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2026-04-05',3,'interest_payment',10000,0,-10000,'Canonical synthetic interest payment leaving zero interest payable',true)`, [organizationId, accountId]);
+      }
+      await db.query(
+        `insert into treasury_rate_records(organization_id,auction_date,security_term,yield_percent,source_record_identifier,source_url,retrieval_date,synthetic)
+         values($1,date '2026-12-01','13-week Treasury bill','5.000000','SYNTHETIC-TREASURY-13W-2026-12-01','https://home.treasury.gov/resource-center/data-chart-center/interest-rates',current_date,true)
+         on conflict(organization_id,source_record_identifier) do nothing`,
+        [organizationId]
       );
     }
 
