@@ -34,6 +34,7 @@ test('owner can search, preview, download, assemble, and inspect legal decision 
   await page.getByRole('link', { name: 'Security Escrow Agreement' }).click();
   await expect(page.getByRole('heading', { name: 'Security Escrow Agreement' })).toBeVisible();
   await expect(page.locator('iframe[title="Security Escrow Agreement preview"]')).toBeVisible();
+  await expect(page.frameLocator('iframe[title="Security Escrow Agreement preview"]').getByText('Optional security escrow terms')).toBeVisible();
   await expect(page.getByText('Required input validation')).toBeVisible();
 
   const docxStatus = await page.evaluate(async (href) => (await fetch(href!)).status, await page.locator('a', { hasText: 'DOCX' }).first().getAttribute('href'));
