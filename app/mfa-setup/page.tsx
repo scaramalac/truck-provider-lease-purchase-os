@@ -31,7 +31,14 @@ export default async function MfaSetupPage({ searchParams }: { searchParams: Pro
           <Field label="6-digit authenticator code"><input className={inputClass} name="code" inputMode="numeric" required /></Field>
           <button className={buttonClass} type="submit">Confirm MFA</button>
         </form>
-      </> : <p className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">MFA is enrolled for this account. The confirmed authenticator secret is not redisplayed. Use rotation below with your password and current MFA code if enrollment must be replaced.</p>}
+      </> : <>
+        <p className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">MFA is enrolled for this account. The confirmed authenticator secret is not redisplayed.</p>
+        {!session.mfaVerified ? <form action={confirmMfaAction} className="mt-4 flex gap-3 rounded-lg border border-border p-3">
+          <Field label="Current 6-digit authenticator code"><input className={inputClass} name="code" inputMode="numeric" autoComplete="one-time-code" required /></Field>
+          <button className={buttonClass} type="submit">Verify this session</button>
+        </form> : null}
+        <p className="mt-4 text-sm text-muted">Use rotation below with your password and current MFA code if enrollment must be replaced.</p>
+      </>}
       <form action={rotateMfaSecretAction} className="mt-4 grid gap-3 rounded-lg border border-border p-3">
         <p className="text-xs text-muted">Rotating MFA requires the current password and, once enabled, the current authenticator code.</p>
         <Field label="Current password"><input className={inputClass} name="password" type="password" autoComplete="current-password" required /></Field>
