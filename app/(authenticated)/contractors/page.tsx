@@ -21,7 +21,7 @@ export default async function ContractorsPage({ searchParams }: { searchParams: 
     <div><Pill tone="amber">Synthetic lifecycle records only — real enrollment disabled</Pill><h1 className="mt-3 text-3xl font-bold">Contractor lifecycle management</h1><p className="mt-2 max-w-3xl text-sm text-muted">Application, qualification, onboarding, compliance records, program selection, activation status, disputes, termination and post-title lifecycle are tracked without authorizing real contractor enrollment.</p>{params.error ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">{params.error === 'invalid-application' ? 'Application rejected. Check required fields, email format, experience, and program selection.' : 'Action failed. Verify required onboarding/compliance state and references.'}</p> : null}</div>
 
     <Card title="Submit synthetic contractor application">
-      <form action={submitContractorApplicationAction} className="grid gap-4 md:grid-cols-4 xl:grid-cols-5">
+      <form action={submitContractorApplicationAction} className="grid gap-4 md:grid-cols-4 xl:grid-cols-5"><input type="hidden" name="organizationId" value={context.organizationId} />
         <Field label="Legal name"><input className={inputClass} name="legalName" required /></Field>
         <Field label="Email"><input className={inputClass} name="email" type="email" /></Field>
         <Field label="Phone"><input className={inputClass} name="phone" /></Field>

@@ -11,6 +11,7 @@ const uuid = z.string().uuid();
 
 export async function submitContractorApplicationAction(formData: FormData) {
   const context = await requirePermission('contractor.onboarding.manage');
+  if (String(formData.get('organizationId') ?? '') !== context.organizationId) redirect('/contractors?error=organization-changed');
   const rawApplication = Object.fromEntries(formData);
   if (rawApplication.programInterest === '') delete rawApplication.programInterest;
   if (rawApplication.email === '') delete rawApplication.email;

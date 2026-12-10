@@ -14,6 +14,7 @@ const contractorSchema = z.object({
 
 export async function createContractorAction(formData: FormData) {
   const context = await requirePermission('contractor.write');
+  if (String(formData.get('organizationId') ?? '') !== context.organizationId) redirect('/contractors?error=organization-changed');
   const parsed = contractorSchema.parse({
     legalName: formData.get('legalName'),
     email: formData.get('email'),
