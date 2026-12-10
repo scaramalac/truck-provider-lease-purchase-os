@@ -3,7 +3,7 @@
 import { redirect } from 'next/navigation';
 import bcrypt from 'bcryptjs';
 import { query, systemDb } from '@/lib/db';
-import { createSession, revokeCurrentSession, getSessionUser, markSessionMfaVerified, verifyPassword } from '@/lib/auth/session';
+import { createSession, revokeCurrentSession, getSessionUser, markSessionMfaVerified, verifyPassword, getUserContext, landingPathForAccess } from '@/lib/auth/session';
 import { decryptSecret, encryptSecret } from '@/lib/crypto';
 import { verifyTotp } from '@/lib/mfa';
 import { auditLog } from '@/lib/audit';
@@ -65,7 +65,8 @@ export async function loginAction(formData: FormData) {
   const contractorScope = await systemDb(async (db) => db.query<{ count: string }>('select count(*)::text count from contractor_users where user_id=$1 and portal_status=$2', [user.id, 'active']));
   await auditLog({ organizationId: await primaryOrganizationId(user.id), actorUserId: user.id, actorType: Number(contractorScope.rows[0]?.count ?? 0) > 0 ? 'contractor' : 'management', action: 'auth.login_success', entityType: 'user', entityId: user.id });
   if (user.mfa_required && !user.mfa_enabled) redirect('/mfa-setup');
-  redirect('/dashboard');
+  const access = await getUserContext(user.id);
+  redirect(landingPathForAccess(access.roles, access.permissions));
 }
 
 export async function logoutAction() {
@@ -86,7 +87,8 @@ export async function confirmMfaAction(formData: FormData) {
   await query('update users set mfa_enabled=true where id=$1', [session.userId]);
   await markSessionMfaVerified(session.sessionId);
   await auditLog({ organizationId: await primaryOrganizationId(session.userId), actorUserId: session.userId, actorType: 'management', action: 'auth.mfa_enabled', entityType: 'user', entityId: session.userId });
-  redirect('/dashboard');
+  const access = await getUserContext(session.userId);
+  redirect(landingPathForAccess(access.roles, access.permissions));
 }
 
 export async function rotateMfaSecretAction(formData: FormData) {

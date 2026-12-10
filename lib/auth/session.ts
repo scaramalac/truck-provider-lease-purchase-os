@@ -112,6 +112,30 @@ export async function getUserContext(userId: string) {
   });
 }
 
+
+export function landingPathForAccess(roles: string[], permissions: Set<string>) {
+  const managementRole = roles.some((role) => role !== 'contractor');
+  if (!managementRole && roles.includes('contractor')) return '/portal';
+  const candidates: [string, string][] = [
+    ['dashboard.executive.read', '/dashboard'],
+    ['contractor.read', '/contractors'],
+    ['equipment.read', '/equipment'],
+    ['contracts.read', '/lease-agreements'],
+    ['purchase.read', '/ownership-progress'],
+    ['finance.profitability.read', '/profitability'],
+    ['settlement.read', '/settlements'],
+    ['escrow.read', '/escrow-reserves'],
+    ['operations.kpi.read', '/operating-kpis'],
+    ['governance.read', '/compliance'],
+    ['dispute.read', '/disputes'],
+    ['documents.read', '/legal-documents'],
+    ['audit.read_scoped', '/reports'],
+    ['integrations.manage', '/integrations'],
+    ['users.manage', '/administration']
+  ];
+  return candidates.find(([permission]) => permissions.has(permission))?.[1] ?? '/forbidden';
+}
+
 export function hasPermission(permissions: Set<string>, permission: string) {
   return permissions.has(permission);
 }
