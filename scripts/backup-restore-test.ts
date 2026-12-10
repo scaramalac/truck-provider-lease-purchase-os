@@ -102,6 +102,9 @@ async function main() {
 
   const client = await connectSystemClient(url);
   const beforeDb = await fingerprints(client);
+  for (const table of ['organizations', 'contractors', 'equipment_units']) {
+    if (Number(beforeDb[table]?.count ?? 0) === 0) throw new Error(`backup verification requires seeded ${table} records`);
+  }
   const beforeFiles = await walkFiles(storageRoot);
   await client.end();
 
