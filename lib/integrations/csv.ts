@@ -24,18 +24,16 @@ export function parseCsv(text: string): Record<string, string>[] {
     }
     if (afterQuote) {
       if (char === ',') closeField();
-      else if (char === '
-') closeRow();
-      else if (char !== '') throw new Error('Malformed CSV: characters follow a closing quote');
+      else if (char === '\n') closeRow();
+      else if (char !== '\r') throw new Error('Malformed CSV: characters follow a closing quote');
       continue;
     }
     if (char === '"') {
       if (field !== '') throw new Error('Malformed CSV: quote inside an unquoted field');
       inQuotes = true;
     } else if (char === ',') closeField();
-    else if (char === '
-') closeRow();
-    else if (char !== '') field += char;
+    else if (char === '\n') closeRow();
+    else if (char !== '\r') field += char;
   }
   if (inQuotes) throw new Error('Malformed CSV: unclosed quoted field');
   closeRow();
