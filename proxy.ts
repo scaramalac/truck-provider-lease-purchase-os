@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 const legalHtmlPreviewPattern = /^\/api\/legal-documents\/version\/[^/]+\/html$/;
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const response = NextResponse.next();
   response.headers.set('X-Frame-Options', legalHtmlPreviewPattern.test(request.nextUrl.pathname) ? 'SAMEORIGIN' : 'DENY');
   response.headers.set('X-Content-Type-Options', 'nosniff');
