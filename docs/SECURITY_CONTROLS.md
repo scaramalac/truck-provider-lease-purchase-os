@@ -7,9 +7,11 @@ This document records implemented controls and honest limitations. It is not a p
 - Server-side session cookies are HttpOnly, SameSite=Lax, and Secure in production; database stores only SHA-256 session-token hashes.
 - Passwords are bcrypt-hashed. Invitation and reset tokens are random, hashed at rest, expiring, single-use, and revocable.
 - TOTP MFA enrollment is encrypted at rest using `AUTH_SECRET`; privileged seeded roles require MFA.
+- TOTP replay consumption is tracked by time step; a successfully consumed code cannot be reused for the same enrollment. MFA secret rotation resets the replay marker only after password and current-OTP verification.
 - Failed-password and failed-MFA attempts are throttled after five failures within fifteen minutes since the most recent success.
 - Every protected management page/action uses server-side permission checks. Contractors are constrained to contractor-scoped portal records.
 - PostgreSQL row-level security is forced on tenant tables. Contractor actors are denied internal integration, accounting, configuration, launch-gate, RBAC, and audit tables; they can see only owned settlement/escrow/purchase/document records and currently assigned equipment.
+- Explicit organization selection is stored on the authenticated session, is validated against active organization membership, and is passed into server-side authorization context.
 - Tenant-aware composite foreign keys prevent material cross-organization references for contractor, equipment, contract, document, settlement, escrow, workflow, integration, configuration, launch-gate, and ledger relationships.
 - Executed document metadata/content cannot be overwritten or deleted through ordinary application database operations. Documents are stored outside `public/`; downloads require server-side authorization plus a short-lived single-use token.
 - Audit events have database update/delete triggers and are contractor-invisible through RLS. Application audit records use hashes/references rather than secret values.
@@ -41,7 +43,8 @@ The current immutable-executed-document controls are metadata/database triggers 
 
 - Email delivery is not implemented; non-production development links are intentionally visible only to authorized administrators for local testing.
 - Malware scanning is not implemented locally.
-- Managed object storage, server-side scheduled jobs, structured monitoring, independent audit export, backup restoration evidence, and least-privileged production runtime database roles are not yet implemented.
+- Local coordinated backup/restoration validation is implemented by `npm run test:backup-restore`; see `docs/BACKUP_RESTORE.md`. CI separates the migration/database-owner role from the application runtime role and validates tests using the runtime role.
+- Managed object storage, server-side scheduled jobs, structured monitoring, independent audit export, production point-in-time recovery evidence, and production least-privileged role provisioning are not yet implemented.
 - Custom authentication should be reviewed against Supabase Auth or an equivalent managed provider before production. Migration must preserve MFA, invitation, reset, revocation, contractor scoping, throttling, audit, and authorization behavior.
 
 ## Role-assignment boundary

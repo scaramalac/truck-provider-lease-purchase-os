@@ -62,3 +62,6 @@ Management should create these accounts using company-owned email aliases and a 
 - monitoring configuration with sensitive-data scrubbing
 - backups and restore test evidence
 - launch gates still disabled until required legal, financial, security, and management approvals are recorded with evidence
+
+
+`MIGRATION_DATABASE_URL` may identify a separate migration/database-owner role; if omitted, migration scripts use `DATABASE_URL`. Application runtime validation should use a lower-privilege runtime role that cannot execute schema migrations.

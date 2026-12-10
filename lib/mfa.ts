@@ -54,14 +54,19 @@ export function generateTotpCode(secret: string, at = new Date()) {
   return hotp(secret, BigInt(Math.floor(at.getTime() / 1000 / 30)));
 }
 
-export function verifyTotp(secret: string, code: string, at = new Date(), window = 1) {
+export function verifyTotpStep(secret: string, code: string, at = new Date(), window = 1) {
   const normalized = code.replace(/\s/g, '');
-  if (!/^\d{6}$/.test(normalized)) return false;
+  if (!/^\d{6}$/.test(normalized)) return null;
   const step = BigInt(Math.floor(at.getTime() / 1000 / 30));
   for (let offset = -window; offset <= window; offset += 1) {
-    if (hotp(secret, step + BigInt(offset)) === normalized) return true;
+    const candidate = step + BigInt(offset);
+    if (hotp(secret, candidate) === normalized) return candidate;
   }
-  return false;
+  return null;
+}
+
+export function verifyTotp(secret: string, code: string, at = new Date(), window = 1) {
+  return verifyTotpStep(secret, code, at, window) !== null;
 }
 
 export function totpUri(secret: string, email: string) {

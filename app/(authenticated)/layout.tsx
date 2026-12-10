@@ -44,6 +44,7 @@ export default async function AuthenticatedLayout({ children }: { children: Reac
           <div className="text-xs text-muted">Roles: {context.roles.join(', ') || 'none'}</div>
         </div>
         <div className="flex items-center gap-3">
+          <Link href="/select-organization" className="text-sm text-primary">Organization</Link>
           <Link href="/portal" className="text-sm text-primary">Contractor portal shell</Link>
           <form action={logoutAction}><button className="rounded-lg border border-border px-3 py-1.5 text-sm" type="submit">Sign out</button></form>
         </div>

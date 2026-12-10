@@ -6,7 +6,7 @@ import { Card, DataTable, Pill } from '@/components/ui/primitives';
 export default async function ContractorPortalPage() {
   const session = await getSessionUser();
   if (!session) redirect('/login');
-  const context = await getUserContext(session.userId);
+  const context = await getUserContext(session.userId, session.selectedOrganizationId);
   const contractorId = context.roles.includes('contractor') ? context.contractorIds[0] : undefined;
   const contractorData = contractorId && context.organizationId ? await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId }, async (db) => {
     const contractor = await db.query(`select legal_name,status,synthetic from contractors where id=$1 and organization_id=$2`, [contractorId, context.organizationId]);

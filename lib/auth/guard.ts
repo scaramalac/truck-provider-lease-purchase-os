@@ -9,7 +9,7 @@ export async function requireSession() {
 
 export async function requireManagementContext(requiredPermission?: string) {
   const session = await requireSession();
-  const context = await getUserContext(session.userId);
+  const context = await getUserContext(session.userId, session.selectedOrganizationId);
   if (!context.organizationId) redirect('/login?error=no-organization');
   const hasManagementRole = context.roles.some((role) => role !== 'contractor');
   if (context.roles.includes('contractor') && !hasManagementRole) redirect('/portal');

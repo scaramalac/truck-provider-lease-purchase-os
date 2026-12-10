@@ -30,6 +30,7 @@ jobs:
         run: |
           psql postgresql://postgres:postgres@localhost:5432/postgres -v ON_ERROR_STOP=1 -c "create user lpos_ci password 'ci-local-only'"
           psql postgresql://postgres:postgres@localhost:5432/postgres -v ON_ERROR_STOP=1 -c "create database lease_purchase_os owner lpos_ci"
+          psql postgresql://postgres:postgres@localhost:5432/postgres -v ON_ERROR_STOP=1 -c "create user lpos_runtime_ci password 'ci-local-only'"
           psql postgresql://postgres:postgres@localhost:5432/lease_purchase_os -v ON_ERROR_STOP=1 -c "create extension if not exists btree_gist"
       - name: Configure ephemeral CI environment
         run: |
@@ -44,6 +45,24 @@ jobs:
       - run: npm run db:seed
         env:
           SEED_OWNER_PASSWORD: ${{ env.SEED_OWNER_PASSWORD }}
+      - name: Grant least-privilege CI runtime database access
+        run: |
+          psql postgresql://postgres:postgres@localhost:5432/lease_purchase_os -v ON_ERROR_STOP=1 <<'SQL'
+          grant usage on schema public to lpos_runtime_ci;
+          grant select, insert, update, delete on all tables in schema public to lpos_runtime_ci;
+          grant execute on all functions in schema public to lpos_runtime_ci;
+          revoke update, delete on audit_events, escrow_transactions, escrow_interest_postings, purchase_payment_events from lpos_runtime_ci;
+SQL
+      - name: Verify coordinated database and document backup restoration
+        run: npm run test:backup-restore
+      - name: Upload backup restoration evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: backup-restore-evidence
+          path: .backup-evidence/*-evidence.json
+          retention-days: 30
+      - name: Switch application validation to runtime database role
+        run: sed -i "s|^DATABASE_URL=.*|DATABASE_URL=postgresql://lpos_runtime_ci:ci-local-only@localhost:5432/lease_purchase_os|" .env
       - run: npm run lint
       - run: npm run export:public
       - run: npm run typecheck

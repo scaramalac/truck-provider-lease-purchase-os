@@ -18,7 +18,8 @@
     "db:up": "docker compose up -d postgres",
     "db:down": "docker compose down",
     "validate": "npm run lint && npm run typecheck && npm run test && npm run build",
-    "export:public": "tsx scripts/export-public-allowlist.ts"
+    "export:public": "tsx scripts/export-public-allowlist.ts",
+    "test:backup-restore": "tsx scripts/backup-restore-test.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -32,6 +33,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.11.1",
     "@playwright/test": "^1.49.1",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22.10.2",

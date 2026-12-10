@@ -11,7 +11,7 @@ function csvEscape(value: unknown) {
 export async function GET(request: Request) {
   const session = await getSessionUser();
   if (!session) return new NextResponse('Unauthorized', { status: 401 });
-  const context = await getUserContext(session.userId);
+  const context = await getUserContext(session.userId, session.selectedOrganizationId);
   if (!context.organizationId || !context.permissions.has('audit.read_scoped') || !context.permissions.has('reports.export_scoped')) return new NextResponse('Forbidden', { status: 403 });
   const url = new URL(request.url);
   const action = url.searchParams.get('action') ?? '';

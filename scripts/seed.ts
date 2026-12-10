@@ -1,4 +1,5 @@
 import './load-env';
+import { migrationDatabaseUrl } from './migration-env';
 import bcrypt from 'bcryptjs';
 import crypto from 'node:crypto';
 import { systemDb } from '@/lib/db';
@@ -318,7 +319,7 @@ async function main() {
     if (!process.env.SEED_OWNER_PASSWORD) {
       console.log('Generated owner password was not requested through env; set SEED_OWNER_PASSWORD and rerun seed for a known local password.');
     }
-  });
+  }, migrationDatabaseUrl());
 }
 
 main().catch((error) => {

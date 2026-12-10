@@ -5,7 +5,7 @@ import bcrypt from 'bcryptjs';
 import { query, systemDb } from '@/lib/db';
 import { createSession, revokeCurrentSession, getSessionUser, markSessionMfaVerified, verifyPassword, getUserContext, landingPathForAccess } from '@/lib/auth/session';
 import { decryptSecret, encryptSecret } from '@/lib/crypto';
-import { verifyTotp } from '@/lib/mfa';
+import { verifyTotpStep } from '@/lib/mfa';
 import { auditLog } from '@/lib/audit';
 
 const dummyPasswordHash = '$2a$12$vN8AG4aDbRwcAEWhnYzJ5OuH9z8qNzsGchEmxle1J7P5xTdB7uuNu';
@@ -35,6 +35,28 @@ async function recordLoginAttempt(email: string, success: boolean) {
   await query('insert into auth_login_attempts(email,success) values($1,$2)', [email, success]);
 }
 
+
+async function consumeTotpCode(userId: string, otp: string, enrollmentId?: string) {
+  const enrollment = await query<{ id: string; secret_ciphertext: string }>(
+    enrollmentId
+      ? 'select id,secret_ciphertext from mfa_enrollments where user_id=$1 and id=$2 and disabled_at is null'
+      : 'select id,secret_ciphertext from mfa_enrollments where user_id=$1 and confirmed_at is not null and disabled_at is null',
+    enrollmentId ? [userId, enrollmentId] : [userId]
+  );
+  const row = enrollment.rows[0];
+  if (!row) return false;
+  const step = verifyTotpStep(decryptSecret(row.secret_ciphertext), otp);
+  if (step === null) return false;
+  const consumed = await query<{ id: string }>(
+    `update mfa_enrollments
+        set last_otp_step=$2
+      where id=$1 and (last_otp_step is null or last_otp_step < $2)
+      returning id`,
+    [row.id, step.toString()]
+  );
+  return Boolean(consumed.rows[0]);
+}
+
 export async function loginAction(formData: FormData) {
   const email = String(formData.get('email') ?? '').trim().toLowerCase();
   const password = String(formData.get('password') ?? '');
@@ -53,8 +75,7 @@ export async function loginAction(formData: FormData) {
   let mfaVerified = !user.mfa_required;
   if (user.mfa_enabled) {
     const enrollment = await query<{ secret_ciphertext: string }>('select secret_ciphertext from mfa_enrollments where user_id=$1 and confirmed_at is not null and disabled_at is null', [user.id]);
-    const secret = enrollment.rows[0] ? decryptSecret(enrollment.rows[0].secret_ciphertext) : null;
-    if (!secret || !verifyTotp(secret, otp)) {
+    if (!enrollment.rows[0] || !(await consumeTotpCode(user.id, otp))) {
       await recordLoginAttempt(email, false);
       redirect('/login?error=mfa');
     }
@@ -69,6 +90,21 @@ export async function loginAction(formData: FormData) {
   redirect(landingPathForAccess(access.roles, access.permissions));
 }
 
+
+export async function selectOrganizationAction(formData: FormData) {
+  const session = await getSessionUser();
+  if (!session) redirect('/login');
+  const organizationId = String(formData.get('organizationId') ?? '');
+  const membership = await query<{ organization_id: string }>(
+    `select organization_id from organization_memberships where user_id=$1 and organization_id=$2 and membership_status='active'`,
+    [session.userId, organizationId]
+  );
+  if (!membership.rows[0]) redirect('/select-organization?error=unauthorized');
+  await query('update auth_sessions set selected_organization_id=$1 where id=$2', [organizationId, session.sessionId]);
+  await auditLog({ organizationId, actorUserId: session.userId, actorType: 'management', action: 'auth.organization_selected', entityType: 'organization', entityId: organizationId });
+  redirect('/dashboard');
+}
+
 export async function logoutAction() {
   await revokeCurrentSession();
   redirect('/login');
@@ -81,13 +117,12 @@ export async function confirmMfaAction(formData: FormData) {
   const enrollment = await query<{ id: string; secret_ciphertext: string }>('select id,secret_ciphertext from mfa_enrollments where user_id=$1 and disabled_at is null order by created_at desc limit 1', [session.userId]);
   const row = enrollment.rows[0];
   if (!row) redirect('/mfa-setup?error=missing');
-  const secret = decryptSecret(row.secret_ciphertext);
-  if (!verifyTotp(secret, code)) redirect('/mfa-setup?error=invalid');
+  if (!(await consumeTotpCode(session.userId, code, row.id))) redirect('/mfa-setup?error=invalid');
   await query('update mfa_enrollments set confirmed_at=coalesce(confirmed_at,now()) where id=$1', [row.id]);
   await query('update users set mfa_enabled=true where id=$1', [session.userId]);
   await markSessionMfaVerified(session.sessionId);
   await auditLog({ organizationId: await primaryOrganizationId(session.userId), actorUserId: session.userId, actorType: 'management', action: 'auth.mfa_enabled', entityType: 'user', entityId: session.userId });
-  const access = await getUserContext(session.userId);
+  const access = await getUserContext(session.userId, session.selectedOrganizationId);
   redirect(landingPathForAccess(access.roles, access.permissions));
 }
 
@@ -98,16 +133,15 @@ export async function rotateMfaSecretAction(formData: FormData) {
   if (!password || !(await verifyPassword(session.userId, password))) redirect('/mfa-setup?error=invalid');
   if (session.mfaEnabled) {
     const otp = String(formData.get('otp') ?? '').trim();
-    const enrollment = await query<{ secret_ciphertext: string }>('select secret_ciphertext from mfa_enrollments where user_id=$1 and confirmed_at is not null and disabled_at is null', [session.userId]);
-    const currentSecret = enrollment.rows[0] ? decryptSecret(enrollment.rows[0].secret_ciphertext) : null;
-    if (!currentSecret || !verifyTotp(currentSecret, otp)) redirect('/mfa-setup?error=invalid');
+    const enrollment = await query<{ id: string; secret_ciphertext: string }>('select id,secret_ciphertext from mfa_enrollments where user_id=$1 and confirmed_at is not null and disabled_at is null', [session.userId]);
+    if (!enrollment.rows[0] || !(await consumeTotpCode(session.userId, otp, enrollment.rows[0].id))) redirect('/mfa-setup?error=invalid');
   }
   const { generateTotpSecret } = await import('@/lib/mfa');
   const secret = generateTotpSecret();
   await query(
     `insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at,disabled_at)
      values($1,$2,null,null)
-     on conflict(user_id) do update set secret_ciphertext=excluded.secret_ciphertext,confirmed_at=null,disabled_at=null`,
+     on conflict(user_id) do update set secret_ciphertext=excluded.secret_ciphertext,confirmed_at=null,disabled_at=null,last_otp_step=null`,
     [session.userId, encryptSecret(secret)]
   );
   await query('update users set mfa_enabled=false where id=$1', [session.userId]);

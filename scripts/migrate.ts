@@ -1,10 +1,11 @@
 import './load-env';
+import { migrationDatabaseUrl } from './migration-env';
 import fs from 'node:fs';
 import path from 'node:path';
 import { getPool } from '@/lib/db';
 
 async function main() {
-  const pool = getPool();
+  const pool = getPool(migrationDatabaseUrl());
   const client = await pool.connect();
   try {
     await client.query('begin');

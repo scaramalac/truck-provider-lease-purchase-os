@@ -2,18 +2,20 @@ import { Pool, PoolClient, QueryResult, QueryResultRow } from 'pg';
 import { getEnv } from '@/lib/env';
 
 declare global {
-  var __lposPgPool: Pool | undefined;
+  var __lposPgPools: Map<string, Pool> | undefined;
 }
 
-export function getPool(): Pool {
-  if (!global.__lposPgPool) {
-    global.__lposPgPool = new Pool({
-      connectionString: getEnv().DATABASE_URL,
-      max: 8,
-      idleTimeoutMillis: 10_000
-    });
-  }
-  return global.__lposPgPool;
+export function getPool(connectionString = getEnv().DATABASE_URL): Pool {
+  if (!global.__lposPgPools) global.__lposPgPools = new Map<string, Pool>();
+  const existing = global.__lposPgPools.get(connectionString);
+  if (existing) return existing;
+  const pool = new Pool({
+    connectionString,
+    max: 8,
+    idleTimeoutMillis: 10_000
+  });
+  global.__lposPgPools.set(connectionString, pool);
+  return pool;
 }
 
 export type ActorContext = {
@@ -24,8 +26,8 @@ export type ActorContext = {
   requestId?: string | null;
 };
 
-export async function withDbContext<T>(context: ActorContext, fn: (client: PoolClient) => Promise<T>): Promise<T> {
-  const client = await getPool().connect();
+export async function withDbContext<T>(context: ActorContext, fn: (client: PoolClient) => Promise<T>, connectionString?: string): Promise<T> {
+  const client = await getPool(connectionString).connect();
   try {
     await client.query('begin');
     await client.query('select set_config($1,$2,true)', ['app.organization_id', context.organizationId ?? '']);
@@ -42,8 +44,8 @@ export async function withDbContext<T>(context: ActorContext, fn: (client: PoolC
   }
 }
 
-export async function systemDb<T>(fn: (client: PoolClient) => Promise<T>): Promise<T> {
-  return withDbContext({ actorType: 'system' }, fn);
+export async function systemDb<T>(fn: (client: PoolClient) => Promise<T>, connectionString?: string): Promise<T> {
+  return withDbContext({ actorType: 'system' }, fn, connectionString);
 }
 
 export async function query<T extends QueryResultRow = QueryResultRow>(text: string, params: unknown[] = []): Promise<QueryResult<T>> {

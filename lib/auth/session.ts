@@ -16,16 +16,21 @@ export type SessionUser = {
   mfaEnabled: boolean;
   sessionId: string;
   mfaVerified: boolean;
+  selectedOrganizationId: string | null;
 };
 
 export async function createSession(userId: string, options: { mfaVerified: boolean; ip?: string; userAgent?: string }) {
   const token = randomToken(32);
   const tokenHash = hashToken(token);
   const expires = new Date(Date.now() + SESSION_HOURS * 60 * 60 * 1000);
+  const defaultOrganization = await query<{ organization_id: string }>(
+    `select organization_id from organization_memberships where user_id=$1 and membership_status='active' order by created_at asc limit 1`,
+    [userId]
+  );
   const result = await query<{ id: string }>(
-    `insert into auth_sessions(user_id,session_token_hash,mfa_verified,ip_address,user_agent,expires_at)
-     values($1,$2,$3,$4,$5,$6) returning id`,
-    [userId, tokenHash, options.mfaVerified, options.ip ?? null, options.userAgent ?? null, expires]
+    `insert into auth_sessions(user_id,session_token_hash,mfa_verified,ip_address,user_agent,expires_at,selected_organization_id)
+     values($1,$2,$3,$4,$5,$6,$7) returning id`,
+    [userId, tokenHash, options.mfaVerified, options.ip ?? null, options.userAgent ?? null, expires, defaultOrganization.rows[0]?.organization_id ?? null]
   );
   const store = await cookies();
   store.set(SESSION_COOKIE, token, {
@@ -44,9 +49,9 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
   if (!token) return null;
   const tokenHash = hashToken(token);
   const result = await query<{
-    id: string; email: string; full_name: string; status: string; mfa_required: boolean; mfa_enabled: boolean; session_id: string; session_mfa_verified: boolean;
+    id: string; email: string; full_name: string; status: string; mfa_required: boolean; mfa_enabled: boolean; session_id: string; session_mfa_verified: boolean; selected_organization_id: string | null;
   }>(
-    `select u.id,u.email,u.full_name,u.status,u.mfa_required,u.mfa_enabled,s.id session_id,s.mfa_verified session_mfa_verified
+    `select u.id,u.email,u.full_name,u.status,u.mfa_required,u.mfa_enabled,s.id session_id,s.mfa_verified session_mfa_verified,s.selected_organization_id
      from auth_sessions s join users u on u.id=s.user_id
      where s.session_token_hash=$1 and s.revoked_at is null and s.expires_at>now() and u.status='active'
      limit 1`,
@@ -63,7 +68,8 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
     mfaRequired: row.mfa_required,
     mfaEnabled: row.mfa_enabled,
     sessionId: row.session_id,
-    mfaVerified: row.session_mfa_verified
+    mfaVerified: row.session_mfa_verified,
+    selectedOrganizationId: row.selected_organization_id
   };
 });
 
@@ -84,13 +90,17 @@ export async function verifyPassword(userId: string, password: string) {
   return Boolean(hash && await bcrypt.compare(password, hash));
 }
 
-export async function getUserContext(userId: string) {
+export async function getUserContext(userId: string, selectedOrganizationId?: string | null) {
   return systemDb(async (db) => {
     const memberships = await db.query<{ organization_id: string; legal_name: string }>(
       `select om.organization_id,o.legal_name from organization_memberships om join organizations o on o.id=om.organization_id
        where om.user_id=$1 and om.membership_status='active'`, [userId]
     );
-    const organizationId = memberships.rows[0]?.organization_id ?? null;
+    const organizationIds = memberships.rows.map((row) => row.organization_id);
+    const organizationId = selectedOrganizationId && organizationIds.includes(selectedOrganizationId)
+      ? selectedOrganizationId
+      : organizationIds[0] ?? null;
+    const selectedMembership = memberships.rows.find((row) => row.organization_id === organizationId);
     const roles = organizationId ? await db.query<{ role_code: string }>(
       `select role_code from user_roles where organization_id=$1 and user_id=$2 and revoked_at is null`, [organizationId, userId]
     ) : { rows: [] as { role_code: string }[] };
@@ -103,8 +113,8 @@ export async function getUserContext(userId: string) {
     ) : { rows: [] as { contractor_id: string }[] };
     return {
       organizationId,
-      organizationIds: memberships.rows.map((row) => row.organization_id),
-      organizationName: memberships.rows[0]?.legal_name ?? null,
+      organizationIds,
+      organizationName: selectedMembership?.legal_name ?? null,
       contractorIds: contractorRows.rows.map((row) => row.contractor_id),
       roles: roles.rows.map((row) => row.role_code),
       permissions: new Set(permissions.rows.map((row) => row.permission_code))

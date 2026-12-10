@@ -1,7 +1,7 @@
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb } from '@/lib/db';
-import { generateTotpCode, generateTotpSecret, verifyTotp, base32Decode } from '@/lib/mfa';
+import { generateTotpCode, generateTotpSecret, verifyTotp, verifyTotpStep, base32Decode } from '@/lib/mfa';
 import { encryptSecret, decryptSecret, hashToken, randomToken } from '@/lib/crypto';
 
 describe('authentication and authorization controls', () => {
@@ -14,6 +14,15 @@ describe('authentication and authorization controls', () => {
     expect(verifyTotp(secret, '')).toBe(false);
   });
 
+
+  it('returns the exact matching TOTP time step for replay consumption', () => {
+    const secret = generateTotpSecret();
+    const at = new Date('2026-12-10T12:00:00Z');
+    const code = generateTotpCode(secret, at);
+    expect(verifyTotpStep(secret, code, at)).toBe(BigInt(Math.floor(at.getTime() / 1000 / 30)));
+    expect(verifyTotpStep(secret, '000000', at, 0)).not.toBe(BigInt(Math.floor(at.getTime() / 1000 / 30)));
+  });
+
   it('encrypts MFA secrets reversibly without storing plaintext shape', () => {
     const encrypted = encryptSecret('TESTSECRET');
     expect(encrypted).not.toContain('TESTSECRET');
@@ -24,6 +33,28 @@ describe('authentication and authorization controls', () => {
     const token = randomToken();
     expect(hashToken(token)).toMatch(/^[0-9a-f]{64}$/);
     expect(hashToken(token)).not.toBe(token);
+  });
+
+
+  it('uses only an explicitly selected active organization membership for session context', async () => {
+    const userId = await systemDb(async (db) => {
+      const user = await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com'`);
+      const secondOrg = await db.query<{ id: string }>(`insert into organizations(legal_name,organization_type) values('Synthetic Second Organization','equipment_lessor') on conflict do nothing returning id`);
+      let secondOrgId = secondOrg.rows[0]?.id;
+      if (!secondOrgId) {
+        secondOrgId = (await db.query<{ id: string }>(`select id from organizations where legal_name='Synthetic Second Organization'`)).rows[0]!.id;
+      }
+      await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active') on conflict do nothing`, [secondOrgId, user.rows[0]!.id]);
+      return user.rows[0]!.id;
+    });
+    const secondOrgId = await systemDb(async (db) => (await db.query<{ id: string }>(`select id from organizations where legal_name='Synthetic Second Organization'`)).rows[0]!.id);
+    const { getUserContext } = await import('@/lib/auth/session');
+    const selected = await getUserContext(userId, secondOrgId);
+    expect(selected.organizationId).toBe(secondOrgId);
+    expect(selected.organizationName).toBe('Synthetic Second Organization');
+    const random = '00000000-0000-0000-0000-000000000001';
+    const fallback = await getUserContext(userId, random);
+    expect(fallback.organizationId).not.toBe(random);
   });
 
   it('dispatcher role lacks sensitive financial, complaint, escrow, litigation, and profitability permissions', async () => {
