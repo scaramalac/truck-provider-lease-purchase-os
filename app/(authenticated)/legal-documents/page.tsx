@@ -29,7 +29,7 @@ export default async function LegalDocumentsPage({ searchParams }: { searchParam
   return <div className="space-y-6">
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div><Pill tone="blue">32-document authoritative legal package</Pill><h1 className="mt-3 text-3xl font-bold">Legal Documents</h1><p className="mt-2 max-w-3xl text-sm text-muted">Versioned blank templates migrated from the verified corrective package. They remain pending counsel/business approval and are not executable agreements.</p></div>
-      <div className="flex gap-3"><Link className={buttonClass} href="/api/legal-documents/package-zip">Download package ZIP</Link><Link className="rounded-lg border border-border px-4 py-2 text-sm font-semibold" href="/administration/decisions">Decision register</Link></div>
+      <div className="flex gap-3">{context.permissions.has('documents.download') ? <Link className={buttonClass} href="/api/legal-documents/package-zip">Download package ZIP</Link> : null}<Link className="rounded-lg border border-border px-4 py-2 text-sm font-semibold" href="/administration/decisions">Decision register</Link></div>
     </div>
     <Card title="Search legal document library">
       <form className="grid gap-3 md:grid-cols-[1fr_260px_auto]" method="get">
@@ -51,7 +51,7 @@ export default async function LegalDocumentsPage({ searchParams }: { searchParam
       <span key={`${row.id}-version`}>{row.version}<br /><Pill tone="amber">pending approval</Pill></span>,
       <code key={`${row.id}-hash`} className="text-xs">HTML {row.html_sha256.slice(0, 10)}…<br />DOCX {row.docx_sha256.slice(0, 10)}…<br />PDF {row.pdf_sha256?.slice(0, 10) ?? 'missing'}…</code>,
       row.dependency_count,
-      <span key={`${row.id}-formats`} className="space-x-2"><a className="text-primary" href={`/api/legal-documents/version/${row.version_id}/docx`}>DOCX</a><a className="text-primary" href={`/api/legal-documents/version/${row.version_id}/pdf`}>PDF</a><a className="text-primary" href={`/api/legal-documents/version/${row.version_id}/html`}>HTML</a></span>
+      <span key={`${row.id}-formats`} className="space-x-2">{context.permissions.has('documents.download') ? <><a className="text-primary" href={`/api/legal-documents/version/${row.version_id}/docx`}>DOCX</a> <a className="text-primary" href={`/api/legal-documents/version/${row.version_id}/pdf`}>PDF</a> </> : <span className="text-xs text-muted">download permission required </span>}<a className="text-primary" href={`/api/legal-documents/version/${row.version_id}/html`}>HTML</a></span>
     ]) : [['—', 'No documents match the search', '—', '—', '—', '—', '—']]} /></Card>
     <Card title="Upload transaction-specific document"><DocumentUploadForm contractors={data.contractors.rows} /></Card>
     <Card title="Uploaded private document inventory"><DataTable headers={['Filename', 'Classification', 'Type', 'Bytes', 'SHA-256', 'Protection', 'Download']} rows={data.uploaded.rows.length ? data.uploaded.rows.map((row) => [
