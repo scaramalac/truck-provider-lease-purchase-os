@@ -79,7 +79,10 @@ export async function acceptInvitationAction(formData: FormData) {
   const tokenHash = hashToken(token);
   await systemDb(async (db) => {
     const invite = await db.query<{ id: string; organization_id: string; email: string; role_code: string; contractor_id: string | null }>(
-      `select id,organization_id,email,role_code,contractor_id from auth_invitations where token_hash=$1 and accepted_at is null and revoked_at is null and expires_at>now() limit 1`,
+      `update auth_invitations
+          set accepted_at=now()
+        where token_hash=$1 and accepted_at is null and revoked_at is null and expires_at>now()
+        returning id,organization_id,email,role_code,contractor_id`,
       [tokenHash]
     );
     const row = invite.rows[0];
@@ -96,7 +99,6 @@ export async function acceptInvitationAction(formData: FormData) {
     if (row.role_code === 'contractor' && row.contractor_id) {
       await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,(select id from users where email=$3),'active') on conflict do nothing`, [row.organization_id, row.contractor_id, row.email]);
     }
-    await db.query('update auth_invitations set accepted_at=now() where id=$1', [row.id]);
     await auditLog({ organizationId: row.organization_id, actorType: 'system', action: 'user.invitation_accepted', entityType: 'auth_invitation', entityId: row.id }, db);
   });
 }
@@ -191,14 +193,16 @@ export async function confirmPasswordResetAction(formData: FormData) {
   if (!token || password.length < 12) throw new Error('A valid token and password of at least 12 characters are required');
   await systemDb(async (db) => {
     const reset = await db.query<{ id: string; user_id: string }>(
-      `select id,user_id from password_reset_tokens where token_hash=$1 and used_at is null and revoked_at is null and expires_at>now() limit 1`,
+      `update password_reset_tokens
+          set used_at=now()
+        where token_hash=$1 and used_at is null and revoked_at is null and expires_at>now()
+        returning id,user_id`,
       [hashToken(token)]
     );
     const row = reset.rows[0];
     if (!row) throw new Error('Reset token is invalid or expired');
     const passwordHash = await bcrypt.hash(password, 12);
     await db.query('update users set password_hash=$1,updated_at=now() where id=$2', [passwordHash, row.user_id]);
-    await db.query('update password_reset_tokens set used_at=now() where id=$1', [row.id]);
     await db.query('update auth_sessions set revoked_at=now() where user_id=$1 and revoked_at is null', [row.user_id]);
     const membership = await db.query<{ organization_id: string }>(`select organization_id from organization_memberships where user_id=$1 and membership_status='active' order by created_at limit 1`, [row.user_id]);
     await auditLog({ organizationId: membership.rows[0]?.organization_id ?? null, actorUserId: row.user_id, actorType: 'system', action: 'auth.password_reset', entityType: 'user', entityId: row.user_id }, db);
