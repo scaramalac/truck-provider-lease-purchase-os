@@ -107,19 +107,26 @@ export async function createSettlementDraftAction(formData: FormData) {
         irpChargeCents: weekProratedCents(6500, periodStart, periodEnd),
         eldChargeCents: Math.round(20000 * (Math.round((new Date(`${periodEnd}T00:00:00Z`).getTime() - new Date(`${periodStart}T00:00:00Z`).getTime()) / 86400000) + 1) * 12 / 365),
         fuelAdministrationChargeCents: integerCents(formData, 'fuelAdministrationChargeCents'),
+        fuelAdministrationBasis: optionalString(formData, 'fuelAdministrationBasis') ?? undefined,
         insuranceChargeCents: integerCents(formData, 'insuranceChargeCents'),
+        insuranceBasis: optionalString(formData, 'insuranceBasis') ?? undefined,
         authorizedDeductionCents: integerCents(formData, 'authorizedDeductionCents'),
         authorizedDeductionBasis: optionalString(formData, 'authorizedDeductionBasis') ?? undefined,
         maintenanceReserveContributionCents: integerCents(formData, 'maintenanceReserveContributionCents'),
+        maintenanceReserveBasis: optionalString(formData, 'maintenanceReserveBasis') ?? undefined,
         tireReserveContributionCents: integerCents(formData, 'tireReserveContributionCents'),
+        tireReserveBasis: optionalString(formData, 'tireReserveBasis') ?? undefined,
         escrowContributionCents: integerCents(formData, 'escrowContributionCents'),
+        escrowBasis: optionalString(formData, 'escrowBasis') ?? undefined,
         adjustmentCreditCents: integerCents(formData, 'adjustmentCreditCents'),
-        adjustmentDebitCents: integerCents(formData, 'adjustmentDebitCents')
+        adjustmentCreditBasis: optionalString(formData, 'adjustmentCreditBasis') ?? undefined,
+        adjustmentDebitCents: integerCents(formData, 'adjustmentDebitCents'),
+        adjustmentDebitBasis: optionalString(formData, 'adjustmentDebitBasis') ?? undefined
       }, sourceReference);
       const statement = await db.query<{ id: string }>(
-        `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,prepared_by,payment_due_date,negative_handling,delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,synthetic)
-         values($1,$2,$3,$4,$5,'draft',$6,$7,$8,$9,$10,'synthetic_freight',$11,$12,$13,$14,$15,$16,$17,true) returning id`,
-        [context.organizationId, contractorId, contractInstanceId, periodStart, periodEnd, calculated.grossLinehaulCents, calculated.accessorialPassThroughCents, calculated.contractorCompensationCents, calculated.totalDeductionsCents, calculated.netSettlementCents, sourceReference, context.session.userId, addDaysIso(latestDocs, 15), calculated.negativeHandling, latestDocs, grossLinehaul, accessorial]
+        `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,prepared_by,payment_due_date,negative_handling,final_settlement,delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,synthetic)
+         values($1,$2,$3,$4,$5,'draft',$6,$7,$8,$9,$10,'synthetic_freight',$11,$12,$13,$14,$15,$16,$17,$18,true) returning id`,
+        [context.organizationId, contractorId, contractInstanceId, periodStart, periodEnd, calculated.grossLinehaulCents, calculated.accessorialPassThroughCents, calculated.contractorCompensationCents, calculated.totalDeductionsCents, calculated.netSettlementCents, sourceReference, context.session.userId, addDaysIso(latestDocs, 15), calculated.negativeHandling, formData.get('finalSettlement') === 'on', latestDocs, grossLinehaul, accessorial]
       );
       const statementId = statement.rows[0]!.id;
       for (const line of calculated.lines) {
@@ -143,6 +150,7 @@ export async function createSettlementDraftAction(formData: FormData) {
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     if (message.includes('duplicate key')) redirect('/settlements?error=duplicate-settlement');
+    if (message.includes('requires documented contractual or legal basis')) redirect('/settlements?error=deduction-basis-required');
     if (message.includes('requires documented contractual')) redirect('/settlements?error=deduction-basis-required');
     throw error;
   }

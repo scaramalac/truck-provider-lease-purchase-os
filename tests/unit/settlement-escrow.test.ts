@@ -20,7 +20,12 @@ const baseInput = {
   tireReserveContributionCents: 5_000,
   escrowContributionCents: 7_500,
   adjustmentCreditCents: 0,
-  adjustmentDebitCents: 0
+  adjustmentDebitCents: 0,
+  fuelAdministrationBasis: 'documented fuel authorization',
+  insuranceBasis: 'documented insurance authorization',
+  maintenanceReserveBasis: 'documented maintenance authorization',
+  tireReserveBasis: 'documented tire authorization',
+  escrowBasis: 'documented escrow authorization'
 };
 
 describe('settlement and escrow exact calculations', () => {
@@ -31,6 +36,11 @@ describe('settlement and escrow exact calculations', () => {
     expect(result.totalDeductionsCents).toBe(137_100);
     expect(result.netSettlementCents).toBe(732_900);
     expect(result.lines.find((line) => line.lineType === 'accessorial_pass_through')?.amountCents).toBe(100_000);
+  });
+
+  it('requires documented basis for every variable deduction, reserve, and adjustment', () => {
+    expect(() => calculateSettlement({ ...baseInput, escrowBasis: undefined }, 'basis-test')).toThrow(/security escrow contribution requires documented/);
+    expect(() => calculateSettlement({ ...baseInput, adjustmentDebitCents: 100 }, 'basis-test')).toThrow(/adjustment debit requires documented/);
   });
 
   it('marks negative settlements for review instead of silently zeroing them', () => {

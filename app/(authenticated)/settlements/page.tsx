@@ -66,14 +66,22 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
           <Field label="Period start"><input className={inputClass} name="periodStart" type="date" required /></Field>
           <Field label="Period end"><input className={inputClass} name="periodEnd" type="date" required /></Field>
           <Field label="Fuel administration cents"><input className={inputClass} name="fuelAdministrationChargeCents" inputMode="numeric" defaultValue="0" /></Field>
+          <Field label="Fuel basis"><input className={inputClass} name="fuelAdministrationBasis" placeholder="Required when amount is nonzero" /></Field>
           <Field label="Insurance cents"><input className={inputClass} name="insuranceChargeCents" inputMode="numeric" defaultValue="0" /></Field>
+          <Field label="Insurance basis"><input className={inputClass} name="insuranceBasis" placeholder="Required when amount is nonzero" /></Field>
           <Field label="Other authorized deduction cents"><input className={inputClass} name="authorizedDeductionCents" inputMode="numeric" defaultValue="0" /></Field>
           <Field label="Other deduction contractual/legal basis"><input className={inputClass} name="authorizedDeductionBasis" placeholder="Required when other deduction is nonzero" /></Field>
           <Field label="Maintenance reserve cents"><input className={inputClass} name="maintenanceReserveContributionCents" inputMode="numeric" defaultValue="0" /></Field>
+          <Field label="Maintenance reserve basis"><input className={inputClass} name="maintenanceReserveBasis" placeholder="Required when amount is nonzero" /></Field>
           <Field label="Tire reserve cents"><input className={inputClass} name="tireReserveContributionCents" inputMode="numeric" defaultValue="0" /></Field>
+          <Field label="Tire reserve basis"><input className={inputClass} name="tireReserveBasis" placeholder="Required when amount is nonzero" /></Field>
           <Field label="Security escrow cents"><input className={inputClass} name="escrowContributionCents" inputMode="numeric" defaultValue="0" /></Field>
+          <Field label="Security escrow basis"><input className={inputClass} name="escrowBasis" placeholder="Required when amount is nonzero" /></Field>
           <Field label="Adjustment credit cents"><input className={inputClass} name="adjustmentCreditCents" inputMode="numeric" defaultValue="0" /></Field>
+          <Field label="Adjustment credit basis"><input className={inputClass} name="adjustmentCreditBasis" placeholder="Required when amount is nonzero" /></Field>
           <Field label="Adjustment debit cents"><input className={inputClass} name="adjustmentDebitCents" inputMode="numeric" defaultValue="0" /></Field>
+          <Field label="Adjustment debit basis"><input className={inputClass} name="adjustmentDebitBasis" placeholder="Required when amount is nonzero" /></Field>
+          <label className="flex items-center gap-2 text-sm"><input name="finalSettlement" type="checkbox" /> Final termination settlement</label>
           <div className="flex items-end"><button className={buttonClass} type="submit">Create draft</button></div>
         </form>
       </Card> : null}

@@ -11,9 +11,10 @@ This module implements synthetic-only settlement, ledger, escrow, and reserve ac
 - Contract instances must reference an exact configured program option.
 - Contractor percentage applies to linehaul only; documented customer-billed accessorials pass through at 100%.
 - Tractor payments, trailer rent, IRP, and ELD amounts derive from contract/configuration terms.
-- Other deductions require positive integer-cent input and documented contractual or legal basis.
+- Variable fuel, insurance, other deduction, reserve, escrow, credit, and debit amounts require positive integer-cent input and explicit documented contractual or legal basis.
 - Database constraints require negative amounts and a documented basis for deduction/reserve lines.
 - Source-reference uniqueness prevents duplicate settlement and deduction postings.
+- Approved synthetic Datatruck freight CSV rows materialize into settlement staging with exact control totals, duplicate/replay protection, contractor/contract ownership validation, and correction-revision voiding of unsettled superseded rows.
 - Draft creation writes source-to-statement control-total reconciliation records.
 - Negative settlements require an explicit handling method before approval.
 - Settlement preparation, approval, and posting require distinct users.
@@ -44,6 +45,8 @@ Implemented transaction types include deposits, settlement contributions, author
 
 Treasury rate records require auction date, security term, yield, source record identifier, official treasury.gov URL, and retrieval date. Development rows are explicitly synthetic. Production methodology remains provisional and counsel-gated.
 
+Escrow reconciliation compares append-only principal/interest subledger control totals with posted `2100`/`2110` general-ledger balances. Variances create exception records and are never silently plugged.
+
 Interest calculation uses:
 
 - daily closing principal;
@@ -57,7 +60,7 @@ Overlapping interest periods are rejected. Accruals are linked to rate evidence,
 
 ## Refund workflow
 
-Termination starts a closing workflow using the original termination date. The internal target is 30 days and the federal 45-day deadline is separately stored where applicable. Administrative edits do not extend either deadline. Refund transactions cannot exceed available contractor principal. Account closure and refund status are derived after synthetic refund recording.
+Termination starts a closing workflow using the original termination date. The internal target is 30 days and the federal 45-day deadline is separately stored where applicable. Administrative edits do not extend either deadline. Refund transactions cannot exceed available contractor principal. Account closure and refund status are derived after synthetic refund recording. Termination closing creates a confidential synthetic accounting document; a full refund regenerates final accounting including the complete transaction history.
 
 ## Known limits
 

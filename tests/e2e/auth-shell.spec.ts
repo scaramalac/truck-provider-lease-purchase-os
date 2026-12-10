@@ -103,7 +103,8 @@ test('owner can upload/download a private document and validate/approve a synthe
   await expect(page.getByText(/CSV rejected before preview: Malformed CSV: unclosed quoted field/)).toBeVisible();
 
   const unique = Date.now().toString();
-  const csv = `entity_type,external_record_id,legal_name\ncontractor,csv-${unique},"Playwright Synthetic Carrier"\n`;
+  const contractorId = await systemDb(async (db) => (await db.query<{ id: string }>(`select id from contractors order by created_at limit 1`)).rows[0]!.id);
+  const csv = `entity_type,external_record_id,legal_name,transaction_date,gross_amount_cents,contractor_external_record_id,accessorial_cents\ncontractor,csv-${unique},"Playwright Synthetic Carrier",,,,\nfreight_transaction,freight-${unique},,2026-12-11,123456,${contractorId},1234\n`;
   await page.locator('input[name="file"]').setInputFiles({ name: 'datatruck.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) });
   await page.getByRole('button', { name: 'Preview CSV import' }).click();
   await page.waitForURL(/integrations\?batch=/);
@@ -120,6 +121,8 @@ test('owner can upload/download a private document and validate/approve a synthe
      )`, [`csv-${unique}`]
   ));
   expect(workflowCount.rows[0]!.count).toBe('1');
+  const freightCount = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from freight_transactions where provider='datatruck' and external_record_id=$1 and status='approved_for_settlement'`, [`freight-${unique}`]));
+  expect(freightCount.rows[0]!.count).toBe('1');
 
   await page.goto('/reports');
   await expect(page.getByRole('heading', { name: 'Reports', exact: true })).toBeVisible();

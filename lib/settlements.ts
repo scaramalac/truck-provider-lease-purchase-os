@@ -17,6 +17,13 @@ export type SettlementComponentInput = {
   insuranceChargeCents: number;
   authorizedDeductionCents: number;
   authorizedDeductionBasis?: string | undefined;
+  fuelAdministrationBasis?: string | undefined;
+  insuranceBasis?: string | undefined;
+  maintenanceReserveBasis?: string | undefined;
+  tireReserveBasis?: string | undefined;
+  escrowBasis?: string | undefined;
+  adjustmentCreditBasis?: string | undefined;
+  adjustmentDebitBasis?: string | undefined;
   maintenanceReserveContributionCents: number;
   tireReserveContributionCents: number;
   escrowContributionCents: number;
@@ -54,6 +61,18 @@ export function calculateSettlement(input: SettlementComponentInput, sourceRefer
   for (const [key, value] of Object.entries(input)) {
     if (key.endsWith('Cents') && (!Number.isSafeInteger(value as number) || (value as number) < 0)) throw new Error(`${key} must be nonnegative integer cents`);
   }
+  const documentedVariableDeductions: Array<[string, number, string | undefined]> = [
+    ['fuel administration charge', input.fuelAdministrationChargeCents, input.fuelAdministrationBasis],
+    ['insurance charge', input.insuranceChargeCents, input.insuranceBasis],
+    ['maintenance reserve contribution', input.maintenanceReserveContributionCents, input.maintenanceReserveBasis],
+    ['tire reserve contribution', input.tireReserveContributionCents, input.tireReserveBasis],
+    ['security escrow contribution', input.escrowContributionCents, input.escrowBasis],
+    ['adjustment credit', input.adjustmentCreditCents, input.adjustmentCreditBasis],
+    ['adjustment debit', input.adjustmentDebitCents, input.adjustmentDebitBasis]
+  ];
+  for (const [label, amount, basis] of documentedVariableDeductions) {
+    if (amount > 0 && !basis?.trim()) throw new Error(`${label} requires documented contractual or legal basis`);
+  }
   const linehaulCompensation = percentOfCents(input.grossLinehaulCents, input.contractorPercent);
   const contractorCompensation = linehaulCompensation + input.accessorialPassThroughCents;
   const lines: SettlementLineInput[] = [
@@ -66,15 +85,15 @@ export function calculateSettlement(input: SettlementComponentInput, sourceRefer
     ...deductionLine('trailer_rental', input.trailerRentalCents, 'Program trailer rental deduction', 'Compensation and Accessorial Addendum trailer-program selection', `${sourceReference}:trailer-rent`),
     ...deductionLine('irp_charge', input.irpChargeCents, 'IRP registration charge', 'Approved settlement deduction authorization: IRP charge', `${sourceReference}:irp`),
     ...deductionLine('eld_charge', input.eldChargeCents, 'ELD charge', 'Approved settlement deduction authorization: ELD charge', `${sourceReference}:eld`),
-    ...deductionLine('fuel_administration_charge', input.fuelAdministrationChargeCents, 'Fuel administration charge', 'Approved settlement deduction authorization: fuel administration', `${sourceReference}:fuel-admin`),
-    ...deductionLine('insurance_charge', input.insuranceChargeCents, 'Contractor-elected insurance charge', 'Insurance Election Form and deduction authorization', `${sourceReference}:insurance`),
+    ...deductionLine('fuel_administration_charge', input.fuelAdministrationChargeCents, 'Fuel administration charge', input.fuelAdministrationBasis ?? '', `${sourceReference}:fuel-admin`),
+    ...deductionLine('insurance_charge', input.insuranceChargeCents, 'Contractor-elected insurance charge', input.insuranceBasis ?? '', `${sourceReference}:insurance`),
     ...deductionLine('authorized_deduction', input.authorizedDeductionCents, 'Other authorized deduction', input.authorizedDeductionBasis ?? '', `${sourceReference}:authorized-deduction`),
-    ...deductionLine('maintenance_reserve_contribution', input.maintenanceReserveContributionCents, 'Maintenance reserve contribution', 'Maintenance reserve authorization; contractor-owned refundable reserve', `${sourceReference}:maintenance-reserve`),
-    ...deductionLine('tire_reserve_contribution', input.tireReserveContributionCents, 'Tire reserve contribution', 'Tire reserve authorization; contractor-owned refundable reserve', `${sourceReference}:tire-reserve`),
-    ...deductionLine('escrow_contribution', input.escrowContributionCents, 'Security escrow contribution', 'Security Escrow Agreement; contractor-owned refundable escrow', `${sourceReference}:security-escrow`)
+    ...deductionLine('maintenance_reserve_contribution', input.maintenanceReserveContributionCents, 'Maintenance reserve contribution', input.maintenanceReserveBasis ?? '', `${sourceReference}:maintenance-reserve`),
+    ...deductionLine('tire_reserve_contribution', input.tireReserveContributionCents, 'Tire reserve contribution', input.tireReserveBasis ?? '', `${sourceReference}:tire-reserve`),
+    ...deductionLine('escrow_contribution', input.escrowContributionCents, 'Security escrow contribution', input.escrowBasis ?? '', `${sourceReference}:security-escrow`)
   );
-  if (input.adjustmentCreditCents) lines.push({ lineType: 'adjustment_credit', description: 'Documented settlement credit adjustment', amountCents: input.adjustmentCreditCents, contractualBasis: 'Documented correction or credit approval', sourceReference: `${sourceReference}:adjustment-credit` });
-  if (input.adjustmentDebitCents) lines.push({ lineType: 'adjustment_debit', description: 'Documented settlement debit adjustment', amountCents: -input.adjustmentDebitCents, contractualBasis: 'Documented correction or debit approval', sourceReference: `${sourceReference}:adjustment-debit` });
+  if (input.adjustmentCreditCents) lines.push({ lineType: 'adjustment_credit', description: 'Documented settlement credit adjustment', amountCents: input.adjustmentCreditCents, contractualBasis: input.adjustmentCreditBasis ?? '', sourceReference: `${sourceReference}:adjustment-credit` });
+  if (input.adjustmentDebitCents) lines.push({ lineType: 'adjustment_debit', description: 'Documented settlement debit adjustment', amountCents: -input.adjustmentDebitCents, contractualBasis: input.adjustmentDebitBasis ?? '', sourceReference: `${sourceReference}:adjustment-debit` });
   const totalDeductions = -lines.filter((line) => SETTLEMENT_DEDUCTION_TYPES.includes(line.lineType as SettlementDeductionType) || line.lineType === 'adjustment_debit').reduce((sum, line) => sum + line.amountCents, 0);
   const adjustmentCredits = lines.filter((line) => line.lineType === 'adjustment_credit').reduce((sum, line) => sum + line.amountCents, 0);
   const netSettlement = contractorCompensation - totalDeductions + adjustmentCredits;

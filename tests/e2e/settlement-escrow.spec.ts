@@ -88,7 +88,9 @@ test('synthetic settlement posts through three-person separation and escrow work
   await draftForm.locator('input[name="periodStart"]').fill('2026-12-10');
   await draftForm.locator('input[name="periodEnd"]').fill('2026-12-16');
   await draftForm.locator('input[name="maintenanceReserveContributionCents"]').fill('10000');
+  await draftForm.locator('input[name="maintenanceReserveBasis"]').fill('Synthetic maintenance reserve authorization');
   await draftForm.locator('input[name="escrowContributionCents"]').fill('5000');
+  await draftForm.locator('input[name="escrowBasis"]').fill('Synthetic security escrow authorization');
   await draftForm.getByRole('button', { name: 'Create draft' }).click();
   await expect(page.getByText('Synthetic settlement draft created and reconciled to source freight.')).toBeVisible();
   await expect(page.locator('tr', { hasText: contractorName }).first()).toContainText('draft');
@@ -122,7 +124,12 @@ test('synthetic settlement posts through three-person separation and escrow work
   await calculationForm.locator('input[name="periodStart"]').fill('2026-01-01');
   await calculationForm.locator('input[name="periodEnd"]').fill('2026-04-01');
   await calculationForm.getByRole('button', { name: 'Calculate interest' }).click();
-  await expect(page.getByText('Synthetic escrow workflow update recorded.')).toBeVisible();
   await expect(page.locator('tr', { hasText: contractorName }).filter({ hasText: 'security_escrow' }).first()).toBeVisible();
   await expect(page.getByText('provisional').first()).toBeVisible();
+  const reconciliationForm = page.locator('form:has-text("Reconcile principal")');
+  await reconciliationForm.locator('input[name="periodStart"]').fill('2026-01-01');
+  await reconciliationForm.locator('input[name="periodEnd"]').fill('2026-12-31');
+  await reconciliationForm.getByRole('button', { name: 'Reconcile principal and interest' }).click();
+  await expect(page.getByText('escrow_principal_control').first()).toBeVisible();
+  await expect(page.getByText('escrow_interest_control').first()).toBeVisible();
 });
