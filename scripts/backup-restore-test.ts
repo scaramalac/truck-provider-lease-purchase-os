@@ -61,6 +61,14 @@ async function walkFiles(root: string, base = root): Promise<Record<string, stri
   return result;
 }
 
+
+async function connectSystemClient(url: URL) {
+  const client = new Client({ connectionString: url.toString() });
+  await client.connect();
+  await client.query(`select set_config('app.actor_type','system',false)`);
+  return client;
+}
+
 async function fingerprints(client: Client) {
   const tables = ['organizations', 'users', 'contractors', 'equipment_units', 'document_objects', 'settlement_statements', 'escrow_accounts', 'purchase_schedules', 'audit_events'];
   const output: Record<string, TableFingerprint> = {};
@@ -91,8 +99,7 @@ async function main() {
   const preservedStorage = path.join(backupRoot, `${stamp}-live-storage`);
   const evidencePath = path.join(backupRoot, `${stamp}-evidence.json`);
 
-  const client = new Client({ connectionString: url.toString() });
-  await client.connect();
+  const client = await connectSystemClient(url);
   const beforeDb = await fingerprints(client);
   const beforeFiles = await walkFiles(storageRoot);
   await client.end();
@@ -100,8 +107,7 @@ async function main() {
   await run('pg_dump', ['--format=custom', '--compress=6', '--enable-row-security', '--file', dbDump], env);
   await run('tar', ['-cf', storageArchive, '-C', storageRoot, '.'], process.env);
 
-  const restoreClient = new Client({ connectionString: url.toString() });
-  await restoreClient.connect();
+  const restoreClient = await connectSystemClient(url);
   await restoreClient.query('begin');
   await restoreClient.query('drop schema public cascade');
   await restoreClient.query('create schema public');
@@ -122,8 +128,7 @@ async function main() {
   await fs.mkdir(storageRoot, { recursive: true, mode: 0o700 });
   await run('tar', ['-xf', storageArchive, '-C', storageRoot], process.env);
 
-  const verifyClient = new Client({ connectionString: url.toString() });
-  await verifyClient.connect();
+  const verifyClient = await connectSystemClient(url);
   const afterDb = await fingerprints(verifyClient);
   await verifyClient.end();
   const afterFiles = await walkFiles(storageRoot);
