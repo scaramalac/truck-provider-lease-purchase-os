@@ -272,8 +272,7 @@ export function breakEvenTrailerCost(programKey: ProgramKey, overrides?: Partial
   if (!program.trailerCostKey) return null;
   const inputs = mergedInputs(overrides);
   const zeroCostInputs = { ...inputs, [program.trailerCostKey]: 0 } as FinancialInputs;
-  let profitAtZero = calculateProgram(programKey, zeroCostInputs).profitBeforeSeparatelyModeledCostsAnnual;
-  if (program.rentalWeekly === 0) profitAtZero += inputs.annual_trailer_tire_expense_all_inclusive;
+  const profitAtZero = calculateProgram(programKey, zeroCostInputs).profitBeforeSeparatelyModeledCostsAnnual;
   return roundMoney(profitAtZero / WEEKS_PER_YEAR);
 }
 
