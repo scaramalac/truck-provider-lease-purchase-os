@@ -21,6 +21,11 @@ export default async function IntegrationsPage({ searchParams }: { searchParams:
       const errors = Array.isArray(row.validation_errors) ? row.validation_errors.length : 0;
       return [row.batch_reference, row.status, row.row_count, <code key={row.id} className="text-xs">{JSON.stringify(row.control_totals)}</code>, errors, <code key={row.id} className="text-xs">{String(row.file_sha256).slice(0, 16)}…</code>, row.approved_at ? 'approved' : errors === 0 ? <form key={row.id} action={approveDatatruckImportAction}><input type="hidden" name="batchId" value={row.id} /><button className="text-primary" type="submit">Approve import batch</button></form> : 'resolve exceptions'];
     }) : [['—', 'No import batches yet', '—', '—', '—', '—', '—']]} /></Card>
-    <Card title="Import row validation and mapping exceptions"><DataTable headers={['Batch', 'Entity', 'External ID', 'Revision', 'Validation status', 'Errors']} rows={importRows.rows.length ? importRows.rows.map((row) => [row.batch_reference, row.entity_type, row.external_record_id, row.revision_identifier, row.validation_status, Array.isArray(row.validation_errors) && row.validation_errors.length ? JSON.stringify(row.validation_errors) : '—']) : [['—', 'No imported rows yet', '—', '—', '—', '—']]} /></Card>
+    <Card title="Import row validation and mapping exceptions"><DataTable headers={['Batch', 'Row/Entity', 'External ID', 'Revision', 'Validation status', 'Errors']} rows={(() => {
+      const batchExceptions = batches.rows.flatMap((batch) => Array.isArray(batch.validation_errors) ? batch.validation_errors.map((exception: { line?: number; errors?: string[] }, index: number) => [batch.batch_reference, `CSV row ${exception.line ?? index + 1}`, 'not imported', '—', 'batch_exception', JSON.stringify(exception.errors ?? [])]) : []);
+      const savedRows = importRows.rows.map((row) => [row.batch_reference, row.entity_type, row.external_record_id, row.revision_identifier, row.validation_status, Array.isArray(row.validation_errors) && row.validation_errors.length ? JSON.stringify(row.validation_errors) : '—']);
+      const combined = [...batchExceptions, ...savedRows];
+      return combined.length ? combined : [['—', 'No imported rows or validation exceptions yet', '—', '—', '—', '—']];
+    })()} /></Card>
   </div>;
 }
