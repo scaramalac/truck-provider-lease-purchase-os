@@ -13,8 +13,14 @@ export async function uploadDatatruckCsvAction(formData: FormData) {
   if (!file.name.toLowerCase().endsWith('.csv')) throw new Error('Only CSV files are supported');
   if (file.size > 5 * 1024 * 1024) throw new Error('CSV exceeds the 5 MB foundation limit');
   const text = await file.text();
-  const rows = parseCsv(text);
-  if (!rows.length) throw new Error('CSV contains no data rows');
+  let rows: Record<string, string>[];
+  try {
+    rows = parseCsv(text);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Malformed CSV';
+    redirect(`/integrations?csvError=${encodeURIComponent(message)}`);
+  }
+  if (!rows.length) redirect('/integrations?csvError=CSV contains no data rows');
   const presentHeaders = new Set(rows.flatMap((row) => Object.keys(row)));
   const missingHeaders = ['entity_type', 'external_record_id'].filter((header) => !presentHeaders.has(header));
   if (missingHeaders.length) redirect(`/integrations?missingHeaders=${encodeURIComponent(missingHeaders.join(','))}`);

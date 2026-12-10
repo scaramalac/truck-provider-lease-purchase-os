@@ -95,6 +95,12 @@ test('owner can upload/download a private document and validate/approve a synthe
   expect(replayUse.status()).toBe(403);
 
   await page.goto('/integrations');
+  const malformedCsv = 'entity_type,external_record_id,legal_name\ncontractor,bad-1,"Unclosed name\ncontractor,bad-2,Valid Name\n';
+  await page.locator('input[name="file"]').setInputFiles({ name: 'malformed.csv', mimeType: 'text/csv', buffer: Buffer.from(malformedCsv) });
+  await page.getByRole('button', { name: 'Preview CSV import' }).click();
+  await page.waitForURL(/csvError=/);
+  await expect(page.getByText(/CSV rejected before preview: Malformed CSV: unclosed quoted field/)).toBeVisible();
+
   const unique = Date.now().toString();
   const csv = `entity_type,external_record_id,legal_name\ncontractor,csv-${unique},"Playwright Synthetic Carrier"\n`;
   await page.locator('input[name="file"]').setInputFiles({ name: 'datatruck.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) });
