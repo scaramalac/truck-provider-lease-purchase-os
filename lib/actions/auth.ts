@@ -102,7 +102,8 @@ export async function selectOrganizationAction(formData: FormData) {
   if (!membership.rows[0]) redirect('/select-organization?error=unauthorized');
   await systemDb(async (db) => db.query('update auth_sessions set selected_organization_id=$1 where id=$2', [organizationId, session.sessionId]));
   await auditLog({ organizationId, actorUserId: session.userId, actorType: 'management', action: 'auth.organization_selected', entityType: 'organization', entityId: organizationId });
-  redirect('/dashboard');
+  const access = await getUserContext(session.userId, organizationId);
+  redirect(landingPathForAccess(access.roles, access.permissions));
 }
 
 export async function logoutAction() {
