@@ -169,7 +169,7 @@ test('owner can invite an auditor who accepts, enrolls MFA, and is denied admini
   await page.getByRole('button', { name: 'Confirm MFA' }).click();
   await page.waitForURL(/dashboard/);
   await page.goto('/administration');
-  await page.waitForURL(/dashboard\?error=unauthorized/);
+  await page.waitForURL(/forbidden/);
 });
 
 test('owner can issue and use a password reset token', async ({ page }) => {
@@ -219,7 +219,7 @@ test('legal approver can record evidence-backed approval without unlocking missi
   const secret = new URL(uri).searchParams.get('secret');
   await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
   await page.getByRole('button', { name: 'Confirm MFA' }).click();
-  await page.waitForURL(/dashboard/);
+  await page.waitForURL(/lease-agreements/);
 
   await page.goto('/compliance');
   await page.locator('select[name="launchGateId"]').selectOption({ label: 'Contract execution' });
