@@ -11,12 +11,19 @@ const uuid = z.string().uuid();
 
 export async function submitContractorApplicationAction(formData: FormData) {
   const context = await requirePermission('contractor.onboarding.manage');
-  const parsed = z.object({
-    legalName: z.string().min(2).max(200), email: z.string().email().or(z.literal('')).optional(), phone: z.string().max(50).optional(),
+  const rawApplication = Object.fromEntries(formData);
+  if (rawApplication.programInterest === '') delete rawApplication.programInterest;
+  if (rawApplication.email === '') delete rawApplication.email;
+  if (rawApplication.yearsExperience === '') delete rawApplication.yearsExperience;
+  const applicationSchema = z.object({
+    legalName: z.string().min(2).max(200), email: z.string().email().optional(), phone: z.string().max(50).optional(),
     businessEntityType: z.string().max(80).optional(), dotNumber: z.string().max(30).optional(), mcNumber: z.string().max(30).optional(),
     yearsExperience: z.coerce.number().min(0).max(80).optional(), programInterest: z.enum(['A_OWNER','B_STANDARD','C_NEWER','D_INCLUSIVE']).optional(),
     disclosureNotes: z.string().max(3000).optional()
-  }).parse(Object.fromEntries(formData));
+  });
+  const applicationResult = applicationSchema.safeParse(rawApplication);
+  if (!applicationResult.success) redirect('/contractors?error=invalid-application');
+  const parsed = applicationResult.data;
   const id = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,email,phone,status,synthetic) values($1,$2,$3,$4,'prospect',true) returning id`, [context.organizationId, parsed.legalName, parsed.email || null, parsed.phone || null]);
     const contractorId = contractor.rows[0]!.id;
@@ -159,12 +166,17 @@ export async function updateEquipmentDetailsAction(formData: FormData) {
 
 export async function addEquipmentHistoryEventAction(formData: FormData) {
   const context = await requirePermission('equipment.maintenance.write');
-  const parsed = z.object({ equipmentId: uuid, eventType: z.enum(['valuation','mileage','condition','inspection','maintenance','tire','warranty','downtime','utilization','lease','payment','repossession','return','reconditioning','remarketing','disposition','title']), mileage: z.coerce.number().min(0).optional(), costCents: z.coerce.number().int().min(0).optional(), valuationCents: z.coerce.number().int().min(0).optional(), conditionStatus: z.string().optional(), notes: z.string().max(1000).optional() }).parse(Object.fromEntries(formData));
+  const rawEvent = Object.fromEntries(formData);
+  for (const key of ['mileage','costCents','valuationCents','conditionStatus','notes']) if (rawEvent[key] === '') delete rawEvent[key];
+  const eventSchema = z.object({ equipmentId: uuid, eventType: z.enum(['valuation','mileage','condition','inspection','maintenance','tire','warranty','downtime','utilization','lease','payment','repossession','return','reconditioning','remarketing','disposition','title']), mileage: z.coerce.number().min(0).optional(), costCents: z.coerce.number().int().min(0).optional(), valuationCents: z.coerce.number().int().min(0).optional(), conditionStatus: z.string().optional(), notes: z.string().max(1000).optional() });
+  const eventResult = eventSchema.safeParse(rawEvent);
+  if (!eventResult.success) redirect('/equipment?error=invalid-equipment-event');
+  const parsed = eventResult.data;
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     await db.query(`insert into equipment_history_events(organization_id,equipment_unit_id,actor_user_id,event_type,mileage,cost_cents,valuation_cents,condition_status,notes,synthetic) values($1,$2,$3,$4,$5,$6,$7,$8,$9,true)`, [context.organizationId, parsed.equipmentId, context.session.userId, parsed.eventType, parsed.mileage ?? null, parsed.costCents ?? null, parsed.valuationCents ?? null, parsed.conditionStatus || null, parsed.notes || null]);
     if (parsed.mileage !== undefined || parsed.conditionStatus) await db.query(`update equipment_units set mileage=coalesce($3,mileage),condition_status=coalesce($4,condition_status),updated_at=now() where organization_id=$1 and id=$2`, [context.organizationId, parsed.equipmentId, parsed.mileage ?? null, parsed.conditionStatus || null]);
   });
-  redirect('/equipment');
+  redirect('/equipment?event=recorded');
 }
 
 export async function endEquipmentAssignmentAction(formData: FormData) {
@@ -183,6 +195,11 @@ export async function endEquipmentAssignmentAction(formData: FormData) {
 export async function createPurchaseScheduleAction(formData: FormData) {
   const context = await requirePermission('purchase.manage');
   const parsed = z.object({ contractInstanceId: uuid, equipmentUnitId: uuid, agreedEquipmentValueCents: z.coerce.number().int().min(0), initialPaymentCents: z.coerce.number().int().min(0).default(0), weeklyPaymentCents: z.coerce.number().int().min(0), termWeeks: z.coerce.number().int().min(1).max(260), deferredPaymentWeeks: z.coerce.number().int().min(0).default(0), financingChargeCents: z.coerce.number().int().min(0).default(0), purchaseOptionCents: z.coerce.number().int().min(0).default(0), residualObligationCents: z.coerce.number().int().min(0).default(0), transactionStructure: z.enum(['counsel_unresolved','true_lease','purchase_option_lease','secured_financing']).default('counsel_unresolved') }).parse(Object.fromEntries(formData));
+  try {
+    allocateLevelPayment(parsed);
+  } catch {
+    redirect('/ownership-progress?error=inconsistent-schedule');
+  }
   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const maturity = await db.query<{ maturity: string }>(`select (current_date + (($2)::text || ' weeks')::interval)::date::text maturity`, [parsed.contractInstanceId, parsed.termWeeks + parsed.deferredPaymentWeeks]);
     const schedule = await db.query<{ id: string }>(
@@ -209,7 +226,7 @@ export async function createPurchaseScheduleAction(formData: FormData) {
 export async function recordPurchasePaymentAction(formData: FormData) {
   const context = await requirePermission('purchase.manage');
   const parsed = z.object({ purchaseScheduleId: uuid, paymentDate: z.string().min(8), amountCents: z.coerce.number().int().min(0), principalCents: z.coerce.number().int().min(0), interestCents: z.coerce.number().int().min(0).default(0), feeCents: z.coerce.number().int().min(0).default(0), sourceReference: z.string().max(120).optional() }).parse(Object.fromEntries(formData));
-  if (parsed.principalCents + parsed.interestCents + parsed.feeCents !== parsed.amountCents) throw new Error('Payment allocation must equal amount');
+  if (parsed.principalCents + parsed.interestCents + parsed.feeCents !== parsed.amountCents) redirect('/ownership-progress?error=payment-allocation');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const inserted = await db.query<{ id: string }>(`insert into purchase_payment_events(organization_id,purchase_schedule_id,payment_date,amount_cents,principal_cents,interest_cents,fee_cents,source_reference) values($1,$2,$3::date,$4,$5,$6,$7,$8) returning id`, [context.organizationId, parsed.purchaseScheduleId, parsed.paymentDate, parsed.amountCents, parsed.principalCents, parsed.interestCents, parsed.feeCents, parsed.sourceReference || null]);
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'purchase.payment_recorded', entityType: 'purchase_payment_event', entityId: inserted.rows[0]!.id, afterHash: objectHash(parsed) }, db);

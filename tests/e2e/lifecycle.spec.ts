@@ -29,6 +29,12 @@ test('owner can manage synthetic contractor application, equipment history, and 
   await signInOwner(page);
   await page.goto('/contractors');
   await expect(page.getByRole('heading', { name: 'Contractor lifecycle management' })).toBeVisible();
+  const undecidedName = `Undecided Program ${Date.now()} LLC`;
+  await page.locator('input[name="legalName"]').fill(undecidedName);
+  await page.getByRole('button', { name: 'Submit application' }).click();
+  await expect(page.getByText(undecidedName).first()).toBeVisible();
+  await expect(page.getByText(/Application error|ERROR \d+/)).toHaveCount(0);
+
   const legalName = `Lifecycle Test ${Date.now()} LLC`;
   await page.locator('input[name="legalName"]').fill(legalName);
   await page.locator('input[name="businessEntityType"]').fill('LLC');
@@ -51,13 +57,24 @@ test('owner can manage synthetic contractor application, equipment history, and 
   await page.locator('select[aria-label="Equipment"]').selectOption({ index: 1 });
   await page.locator('select[aria-label="Event type"]').selectOption('inspection');
   await page.locator('input[aria-label="History mileage"]').fill('186000');
-  await page.locator('input[aria-label="History notes"]').fill('Synthetic passing inspection');
+  const inspectionNote = `Synthetic passing inspection ${Date.now()}`;
+  await page.locator('input[aria-label="History notes"]').fill(inspectionNote);
   await page.getByRole('button', { name: 'Record event' }).click();
-  await expect(page.getByText('Synthetic passing inspection').first()).toBeVisible();
+  await expect(page.getByText('Equipment history event recorded.')).toBeVisible();
+  await expect(page.getByText(inspectionNote).first()).toBeVisible();
 
   await page.goto('/ownership-progress');
   await expect(page.getByRole('heading', { name: 'Ownership and purchase balance management' })).toBeVisible();
   await expect(page.getByText('Synthetic Contractor 1 LLC / TR-SYN-1').first()).toBeVisible();
+  await page.locator('select[aria-label="Purchase schedule"]').first().selectOption({ index: 0 });
+  await page.locator('input[aria-label="Payment date"]').fill('2026-12-03');
+  await page.locator('input[placeholder="Amount cents"]').fill('50000');
+  await page.locator('input[placeholder="Principal cents"]').fill('99999');
+  await page.locator('input[placeholder="Financing/interest cents"]').fill('0');
+  await page.locator('input[placeholder="Fee cents"]').fill('0');
+  await page.getByRole('button', { name: 'Record payment' }).click();
+  await expect(page.getByText('Payment rejected: principal + financing/interest + fees must exactly equal the payment amount.')).toBeVisible();
+  await expect(page.getByText(/Application error|ERROR \d+/)).toHaveCount(0);
   await page.locator('select[aria-label="Purchase schedule"]').first().selectOption({ index: 0 });
   await page.locator('input[aria-label="Payment date"]').fill('2026-12-03');
   await page.locator('input[placeholder="Amount cents"]').fill('65000');
@@ -79,6 +96,7 @@ test('contractor portal shows scoped lifecycle, ownership, documents, statement,
   await page.waitForURL(/dashboard|portal/);
   await page.goto('/portal');
   await expect(page.getByRole('heading', { name: 'Contractor Portal' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
   await expect(page.getByText('Synthetic Contractor 1 LLC')).toBeVisible();
   await expect(page.getByText('TR-SYN-1').first()).toBeVisible();
   await expect(page.getByText('Truck payment history, remaining purchase obligations, and ownership progress')).toBeVisible();

@@ -4,7 +4,8 @@ import { createPurchaseScheduleAction, recordPurchasePaymentAction, recordTitleT
 import { formatCents, purchaseScheduleSummary } from '@/lib/lifecycle';
 import { buttonClass, Card, DataTable, Field, inputClass, Pill } from '@/components/ui/primitives';
 
-export default async function OwnershipProgressPage() {
+export default async function OwnershipProgressPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const params = await searchParams;
   const context = await requireManagementContext('purchase.read');
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const contracts = await db.query(`select ci.id,c.legal_name,ci.status,ci.transaction_type from contract_instances ci join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id order by ci.created_at desc limit 100`);
@@ -16,7 +17,7 @@ export default async function OwnershipProgressPage() {
     return { contracts: contracts.rows, equipment: equipment.rows, schedules: schedules.rows, payments: payments.rows, installments: installments.rows, titleEvents: titleEvents.rows };
   });
   return <div className="space-y-6">
-    <div><Pill tone="amber">Synthetic purchase-progress modeling only</Pill><h1 className="mt-3 text-3xl font-bold">Ownership and purchase balance management</h1><p className="mt-2 max-w-3xl text-sm text-muted">Tracks purchase price, schedule, deferrals, installments, actual payment allocation, remaining obligations, payoff, lien release and title-transfer status. Payment progress is not characterized as vested ownership equity unless the counsel-approved transaction structure supports it.</p></div>
+    <div><Pill tone="amber">Synthetic purchase-progress modeling only</Pill><h1 className="mt-3 text-3xl font-bold">Ownership and purchase balance management</h1><p className="mt-2 max-w-3xl text-sm text-muted">Tracks purchase price, schedule, deferrals, installments, actual payment allocation, remaining obligations, payoff, lien release and title-transfer status. Payment progress is not characterized as vested ownership equity unless the counsel-approved transaction structure supports it.</p>{params.error === 'payment-allocation' ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">Payment rejected: principal + financing/interest + fees must exactly equal the payment amount.</p> : null}{params.error === 'inconsistent-schedule' ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">Schedule rejected: weekly payment × term must exactly equal financed principal plus financing charges.</p> : null}</div>
 
     <Card title="Create synthetic purchase schedule — zero prepayment penalty preserved">
       <form action={createPurchaseScheduleAction} className="grid gap-3 md:grid-cols-4 xl:grid-cols-6">
