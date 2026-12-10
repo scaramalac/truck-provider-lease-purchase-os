@@ -216,7 +216,7 @@ export function fleetMix(counts: FleetCounts, overrides?: Partial<FinancialInput
   const equipmentNet = keys.reduce((sum, key) => sum + perProgram[key].equipmentLessorNetIndependentScenarioAnnual * (counts[key] || 0), 0);
   const targetProfit = annualFreight * inputs.target_operating_profit_margin_percent / 100;
   const weeklyFreight = inputs.active_working_week_freight_revenue * totalTrucks;
-  const contractorWeightedComp = keys.reduce((sum, key) => sum + weeklyFreight * PROGRAMS[key].contractorPercent / 100 * (counts[key] || 0), 0);
+  const contractorWeightedComp = keys.reduce((sum, key) => sum + inputs.active_working_week_freight_revenue * PROGRAMS[key].contractorPercent / 100 * (counts[key] || 0), 0);
   const workingCapital = weeklyFreight * inputs.dso_weeks + contractorWeightedComp * inputs.settlement_float_weeks + inputs.claims_risk_reserve_percent / 100 * weeklyFreight * inputs.claims_reserve_weeks;
   return {
     totalTrucks,
