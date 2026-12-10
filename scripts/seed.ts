@@ -4,6 +4,7 @@ import bcrypt from 'bcryptjs';
 import crypto from 'node:crypto';
 import { systemDb } from '@/lib/db';
 import { getEnv } from '@/lib/env';
+import { importLegalPackage } from '@/lib/legal-package';
 
 const roles = [
   ['company_owner', 'Company owner'],
@@ -30,18 +31,18 @@ const permissions = [
   'escrow.reconcile', 'purchase.read', 'purchase.manage', 'title.read', 'title.manage', 'dispute.read',
   'dispute.create_self', 'dispute.manage', 'governance.read', 'governance.manage', 'risk.manage',
   'litigation_hold.manage', 'users.manage', 'users.assign_privileged', 'integrations.manage', 'audit.read_scoped', 'reports.export_scoped',
-  'documents.read', 'documents.write', 'documents.download', 'launch_gate.read', 'launch_gate.approve_business',
+  'documents.read', 'documents.write', 'documents.download', 'decisions.manage', 'decisions.legal_resolve', 'launch_gate.read', 'launch_gate.approve_business',
   'launch_gate.approve_financial', 'launch_gate.approve_legal', 'launch_gate.approve_technical',
   'ledger.prepare', 'ledger.approve', 'ledger.post'
 ] as const;
 
 const rolePermissionMap: Record<string, string[]> = {
   company_owner: [...permissions],
-  executive_management: ['dashboard.executive.read','finance.profitability.read','operations.kpi.read','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','title.read','dispute.read','governance.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
+  executive_management: ['decisions.manage','dashboard.executive.read','finance.profitability.read','operations.kpi.read','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','title.read','dispute.read','governance.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
   financial_controller: ['ledger.prepare','ledger.approve','ledger.post','dashboard.executive.read','finance.profitability.read','contractor.read','config.read','settlement.read','settlement.approve','settlement.correct','escrow.read','escrow.approve_disbursement','escrow.verify_interest','escrow.reconcile','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read','launch_gate.approve_financial'],
   accounting: ['ledger.prepare','ledger.post','contractor.read','settlement.read','settlement.import','settlement.draft','escrow.read','escrow.post_draft','purchase.read','documents.read','documents.write','launch_gate.read'],
-  compliance: ['contractor.read','contractor.write','contractor.onboarding.manage','config.read','equipment.read','dispute.read','dispute.manage','governance.read','governance.manage','risk.manage','audit.read_scoped','documents.read','launch_gate.read'],
-  legal_counsel: ['contracts.read','contracts.draft','contracts.counsel_approve','governance.read','litigation_hold.manage','documents.read','documents.download','launch_gate.read','launch_gate.approve_legal'],
+  compliance: ['decisions.manage','contractor.read','contractor.write','contractor.onboarding.manage','config.read','equipment.read','dispute.read','dispute.manage','governance.read','governance.manage','risk.manage','audit.read_scoped','documents.read','launch_gate.read'],
+  legal_counsel: ['decisions.manage','decisions.legal_resolve','contracts.read','contracts.draft','contracts.counsel_approve','governance.read','litigation_hold.manage','documents.read','documents.download','launch_gate.read','launch_gate.approve_legal'],
   dispatcher: ['contractor.read','equipment.read'],
   maintenance_personnel: ['equipment.read','equipment.maintenance.write'],
   equipment_management: ['contractor.read','equipment.read','equipment.write','equipment.assign','purchase.read','title.read','title.manage','documents.read','launch_gate.read'],
@@ -192,6 +193,28 @@ async function main() {
         `insert into program_options(organization_id,config_version_id,code,label,contractor_percent,gross_pool_percent,weekly_trailer_rent_cents,ordinary_trailer_tires_included,tractor_tires_included)
          values($1,$2,$3,$4,$5,$6,$7,$8,false) on conflict do nothing`,
         [organizationId, configId, code, label, contractor, pool, rent, tires]
+      );
+    }
+
+    const legalImport = await importLegalPackage(db, organizationId, ownerId);
+    if (legalImport.templates !== 32) throw new Error(`expected 32 legal document templates, imported ${legalImport.templates}`);
+
+    const managementSelections = [
+      ['MD-0001', 'Early payoff penalty', 'Zero prepayment penalty selected by management, subject to applicable counsel approval.', 'resolved'],
+      ['MD-0002', 'Lessor-controlled title documentation deadline', 'Ten business days after cleared final payment and satisfaction of specified purchase obligations, subject to counsel confirmation.', 'management_selected'],
+      ['MD-0003', 'Production application repository', 'Separate private production application repository selected; temporary public development does not waive production privacy launch gates.', 'management_selected'],
+      ['MD-0004', 'Newer-model trailer eligibility', 'Three model years old or newer using contract-effective-date reference year, documented equipment condition, and no retroactive downgrade merely because the calendar year changes.', 'management_selected'],
+      ['MD-0005', 'Equipment financing structure', 'Genuinely independent third-party equipment financing selected subject to legal verification.', 'management_selected'],
+      ['MD-0006', 'Public website scope', 'Public website limited to approved recruiting materials, educational information, and approved blank documents.', 'management_selected'],
+      ['MD-0007', 'Initial controlled pilot', 'Initial controlled pilot limited to five contractors.', 'management_selected'],
+      ['MD-0008', 'Target carrier operating profit margin', 'Target carrier operating profit margin is 15%.', 'management_selected']
+    ] as const;
+    for (const [identifier, title, resolution, status] of managementSelections) {
+      await db.query(
+        `insert into management_decisions(organization_id,decision_identifier,affected_agreements,affected_calculations,affected_workflows,description,category,responsible_approver,required_evidence,legal_significance,financial_significance,available_alternatives,recommended_resolution,status,execution_blocking,resolution_text,resolved_by,resolved_at)
+         values($1,$2,$3,$4,$5,$6,'management_direction','Vlad Ursu','written management selection plus applicable counsel/accounting approval where required','material_program_structure','material_financial_assumption','[]',$7,$8,true,$7,$9,now())
+         on conflict(organization_id,decision_identifier) do update set resolution_text=excluded.resolution_text,status=excluded.status,updated_at=now()`,
+        [organizationId, identifier, [title], ['profitability'], ['contract_preparation','launch_gate'], `${title}: ${resolution}`, resolution, status, ownerId]
       );
     }
 

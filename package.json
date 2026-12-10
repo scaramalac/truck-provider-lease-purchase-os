@@ -19,13 +19,16 @@
     "db:down": "docker compose down",
     "validate": "npm run lint && npm run typecheck && npm run test && npm run build",
     "export:public": "tsx scripts/export-public-allowlist.ts",
-    "test:backup-restore": "tsx scripts/backup-restore-test.ts"
+    "test:backup-restore": "tsx scripts/backup-restore-test.ts",
+    "validate:legal": "tsx scripts/validate-legal-package.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "jszip": "^3.10.1",
     "next": "^16.5.1",
+    "pdfkit": "^0.17.2",
     "pg": "^8.13.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
@@ -37,6 +40,7 @@
     "@playwright/test": "^1.49.1",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22.10.2",
+    "@types/pdfkit": "^0.17.4",
     "@types/pg": "^8.11.10",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",

@@ -1,18 +1,70 @@
+import Link from 'next/link';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
-import { Card, DataTable, Pill } from '@/components/ui/primitives';
+import { assembleContractPackageAction, createDraftContractAction } from '@/lib/actions/contracts';
+import { Card, DataTable, Pill, inputClass, buttonClass } from '@/components/ui/primitives';
 
-export default async function LeaseAgreementsPage() {
+export default async function LeaseAgreementsPage({ searchParams }: { searchParams: Promise<{ created?: string; assembled?: string; error?: string }> }) {
   const context = await requireManagementContext('contracts.read');
+  const params = await searchParams;
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const optionsResult = await db.query(`select po.code,po.label,po.contractor_percent::text,po.gross_pool_percent::text,po.weekly_trailer_rent_cents,po.ordinary_trailer_tires_included,po.tractor_tires_included from program_options po where po.config_version_id=(select id from business_config_versions order by created_at desc limit 1) order by po.code`);
-    const contractsResult = await db.query(`select ci.status,ci.transaction_type,ci.contract_package_version,c.legal_name,ci.executable,ci.synthetic from contract_instances ci join contractors c on c.id=ci.contractor_id order by ci.created_at desc`);
-    return { options: optionsResult, contracts: contractsResult };
+    const optionsResult = await db.query(`select po.code,po.label,po.contractor_percent::text,po.gross_pool_percent::text,po.weekly_trailer_rent_cents,po.ordinary_trailer_tires_included,po.tractor_tires_included from program_options po where po.config_version_id=(select id from business_config_versions where organization_id=$1 order by created_at desc limit 1) order by po.code`, [context.organizationId]);
+    const contractorsResult = await db.query(`select id,legal_name,status from contractors where synthetic=true order by legal_name`);
+    const contractsResult = await db.query(
+      `select ci.id,ci.status,ci.transaction_type,ci.contract_package_version,c.legal_name,ci.executable,ci.synthetic,ci.input_hash,ci.rendered_hash,ci.created_at,
+              (select count(*)::text from contract_package_assemblies cpa where cpa.contract_instance_id=ci.id and cpa.organization_id=ci.organization_id) assembly_count
+         from contract_instances ci join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id
+        where ci.organization_id=$1 order by ci.created_at desc`,
+      [context.organizationId]
+    );
+    const assembliesResult = await db.query(
+      `select cpa.id,cpa.package_name,cpa.status,cpa.manifest_sha256,cpa.created_at,c.legal_name,d.original_filename,d.id document_object_id
+         from contract_package_assemblies cpa join contractors c on c.id=cpa.contractor_id and c.organization_id=cpa.organization_id
+         left join document_objects d on d.id=cpa.package_document_id and d.organization_id=cpa.organization_id
+        where cpa.organization_id=$1 order by cpa.created_at desc limit 25`,
+      [context.organizationId]
+    );
+    const blockers = await db.query(`select count(*)::text count from management_decisions where organization_id=$1 and execution_blocking=true and status not in ('resolved','not_applicable')`, [context.organizationId]);
+    return { options: optionsResult, contractors: contractorsResult, contracts: contractsResult, assemblies: assembliesResult, blockers };
   });
-  const { options, contracts } = data;
+  const canDraft = context.permissions.has('contracts.draft');
+  const canGenerate = context.permissions.has('contracts.generate');
   return <div className="space-y-6">
-    <div><Pill tone="red">Execution disabled pending counsel and launch gates</Pill><h1 className="mt-3 text-3xl font-bold">Lease Agreements</h1></div>
-    <Card title="Canonical business program options"><DataTable headers={['Code', 'Program', 'Contractor', 'Carrier/economic pool', 'Trailer rent', 'Trailer tires', 'Tractor tires']} rows={options.rows.map((row) => [row.code, row.label, `${row.contractor_percent}%`, `${row.gross_pool_percent}%`, row.weekly_trailer_rent_cents ? `$${(row.weekly_trailer_rent_cents / 100).toFixed(0)}/week` : 'None', row.ordinary_trailer_tires_included ? 'Included' : 'Contractor responsibility/excluded', row.tractor_tires_included ? 'Included' : 'Contractor responsibility'])} /></Card>
-    <Card title="Contract instances"><DataTable headers={['Contractor', 'Status', 'Transaction type', 'Package version', 'Executable', 'Data']} rows={contracts.rows.length ? contracts.rows.map((row) => [row.legal_name, row.status, row.transaction_type, row.contract_package_version, row.executable ? 'yes' : 'no', row.synthetic ? 'synthetic' : 'production']) : [['—', 'No contract instances yet', '—', '—', '—', '—']]} /></Card>
+    <div><Pill tone="red">Execution disabled pending counsel and launch gates</Pill><h1 className="mt-3 text-3xl font-bold">Lease Agreements</h1><p className="mt-2 max-w-3xl text-sm text-muted">Synthetic contract drafting and package assembly are implemented for workflow validation. Generated packages are blank-template drafts, not executable agreements.</p></div>
+    {params.created ? <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Synthetic draft contract instance created.</div> : null}
+    {params.assembled ? <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Synthetic contract package assembled into immutable private storage.</div> : null}
+    {params.error ? <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">Contract workflow input was invalid or unauthorized.</div> : null}
+    <div className="grid gap-4 md:grid-cols-3">
+      <Card title="Execution blockers"><div className="text-3xl font-bold">{data.blockers.rows[0]?.count ?? '0'}</div><p className="text-xs text-muted">unresolved decision-register items blocking execution</p></Card>
+      <Card title="Contract instances"><div className="text-3xl font-bold">{data.contracts.rows.length}</div><p className="text-xs text-muted">synthetic drafts and lifecycle records</p></Card>
+      <Card title="Package assemblies"><div className="text-3xl font-bold">{data.assemblies.rows.length}</div><p className="text-xs text-muted">hash-manifest ZIP assemblies</p></Card>
+    </div>
+    <Card title="Canonical business program options"><DataTable headers={['Code', 'Program', 'Contractor', 'Carrier/economic pool', 'Trailer rent', 'Trailer tires', 'Tractor tires']} rows={data.options.rows.map((row) => [row.code, row.label, `${row.contractor_percent}%`, `${row.gross_pool_percent}%`, row.weekly_trailer_rent_cents ? `$${(row.weekly_trailer_rent_cents / 100).toFixed(0)}/week` : 'None', row.ordinary_trailer_tires_included ? 'Included' : 'Contractor responsibility/excluded', row.tractor_tires_included ? 'Included' : 'Contractor responsibility'])} /></Card>
+    <Card title="Create synthetic draft contract">
+      {canDraft ? <form action={createDraftContractAction} className="grid gap-3 md:grid-cols-[1fr_260px_auto]">
+        <select className={inputClass} name="contractorId" required><option value="">Select synthetic contractor</option>{data.contractors.rows.map((row) => <option key={row.id} value={row.id}>{row.legal_name} ({row.status})</option>)}</select>
+        <select className={inputClass} name="programCode" required><option value="">Select program</option>{data.options.rows.map((row) => <option key={row.code} value={row.code}>{row.label}</option>)}</select>
+        <button className={buttonClass} type="submit">Create draft</button>
+      </form> : <p className="text-sm text-muted">Your role does not include contract drafting permission.</p>}
+      <p className="mt-3 text-xs text-muted">Transaction characterization remains counsel-unresolved. This workflow never creates a binding or production agreement.</p>
+    </Card>
+    <Card title="Contract lifecycle tracking"><DataTable headers={['Contractor', 'Status', 'Transaction type', 'Package version', 'Hashes', 'Assemblies', 'Package action']} rows={data.contracts.rows.length ? data.contracts.rows.map((row) => [
+      row.legal_name,
+      <span key={`${row.id}-status`}><Pill tone="amber">{row.status}</Pill><br /><span className="text-xs text-muted">{row.synthetic ? 'synthetic' : 'production'}</span></span>,
+      row.transaction_type,
+      row.contract_package_version,
+      <code key={`${row.id}-hash`} className="text-xs">input {(row.input_hash ?? '—').slice(0, 12)}…<br />rendered {(row.rendered_hash ?? '—').slice(0, 12)}{row.rendered_hash ? '…' : ''}</code>,
+      row.assembly_count,
+      canGenerate ? <form key={`${row.id}-assemble`} action={assembleContractPackageAction}><input type="hidden" name="contractInstanceId" value={row.id} /><button className="text-sm font-semibold text-primary" type="submit">Assemble package</button></form> : '—'
+    ]) : [['—', 'No contract instances yet', '—', '—', '—', '—', '—']]} /></Card>
+    <Card title="Package assembly archive"><DataTable headers={['Contractor', 'Package', 'Status', 'Manifest hash', 'Created', 'Download']} rows={data.assemblies.rows.length ? data.assemblies.rows.map((row) => [
+      row.legal_name,
+      row.package_name,
+      row.status,
+      <code key={row.id} className="text-xs">{row.manifest_sha256.slice(0, 20)}…</code>,
+      String(row.created_at),
+      row.document_object_id ? <a key={row.id} className="text-primary" href={`/api/documents/${row.document_object_id}/download`}>{row.original_filename}</a> : '—'
+    ]) : [['—', 'No packages assembled', '—', '—', '—', '—']]} /></Card>
+    <Card title="Legal template library"><p className="text-sm text-muted">Review authoritative templates, redlines, dependencies, approvals, and decision blockers before assembling contract packages.</p><Link className="mt-3 inline-block text-sm font-semibold text-primary" href="/legal-documents">Open legal document library</Link></Card>
   </div>;
 }

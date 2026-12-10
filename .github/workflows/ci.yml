@@ -52,7 +52,7 @@ jobs:
           grant select, insert, update, delete on all tables in schema public to lpos_runtime_ci;
           grant execute on all functions in schema public to lpos_runtime_ci;
           revoke update, delete on audit_events, escrow_transactions, escrow_interest_postings, purchase_payment_events from lpos_runtime_ci;
-SQL
+          SQL
       - name: Verify coordinated database and document backup restoration
         run: npm run test:backup-restore
       - name: Upload backup restoration evidence
@@ -66,6 +66,7 @@ SQL
       - run: npm run lint
       - run: npm run export:public
       - run: npm run typecheck
+      - run: npm run validate:legal
       - run: npm run test
       - run: npm run build
       - run: npx playwright install chromium

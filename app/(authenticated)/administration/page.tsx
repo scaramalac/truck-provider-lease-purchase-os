@@ -21,6 +21,7 @@ export default async function AdministrationPage() {
   return <div className="space-y-6">
     <div><Pill tone="blue">Administrative controls</Pill><h1 className="mt-3 text-3xl font-bold">Administration</h1></div>
     <Card title="Invite user"><InviteUserForm roles={assignableRoles} contractors={contractors.rows} /></Card>
+    <Card title="Management decision register"><p className="text-sm text-muted">Review and resolve business, legal, financial, and technical decision blockers.</p><a className="mt-3 inline-block text-sm font-semibold text-primary" href="/administration/decisions">Open decision register</a></Card>
     <Card title="Organization and legal entities">
       <p className="mb-3 text-sm text-muted">Organization: <strong>{context.organizationName}</strong>. Equipment ownership/independence evidence remains unverified until approved evidence is recorded.</p>
       <DataTable headers={['Legal entity', 'Type', 'Status', 'Independence evidence']} rows={legalEntities.rows.map((row) => [row.legal_name, row.entity_type, row.status, row.independence_evidence_status])} />

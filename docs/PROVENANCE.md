@@ -21,3 +21,8 @@ Public artifact exports must use an explicit allowlist. Excluding files from a p
 ## Public export control
 
 `npm run export:public` is the only repository-supported public artifact export path. It reads `public-export.allowlist.json`; the baseline allowlist is intentionally empty, so nothing is exported. Every future entry requires an explicit source, target, and management approval reference. The script rejects secret, credential, migration, application-source, legal/control, security, and internal paths and writes a SHA-256 manifest for any approved export.
+
+
+## Legal package migration
+
+The 32-document blank legal package, redlines, inventory, structured authoritative content, decision workbook, and prior assessments are preserved under `legal-package/` and imported into PostgreSQL by the seed process. These are synthetic blank templates only; no executed agreements or contractor-private information are included.

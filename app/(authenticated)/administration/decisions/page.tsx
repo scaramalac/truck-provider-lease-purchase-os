@@ -1,0 +1,48 @@
+import Link from 'next/link';
+import { requireManagementContext } from '@/lib/auth/guard';
+import { withDbContext } from '@/lib/db';
+import { updateManagementDecisionAction } from '@/lib/actions/decisions';
+import { Card, DataTable, Pill, inputClass, buttonClass } from '@/components/ui/primitives';
+
+export default async function ManagementDecisionsPage({ searchParams }: { searchParams: Promise<{ q?: string; status?: string; updated?: string; error?: string }> }) {
+  const context = await requireManagementContext('decisions.manage');
+  const params = await searchParams;
+  const q = (params.q ?? '').trim();
+  const status = (params.status ?? '').trim();
+  const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const decisions = await db.query(
+      `select id,decision_identifier,document_identifier,affected_agreements,description,category,responsible_approver,required_evidence,legal_significance,financial_significance,recommended_resolution,status,execution_blocking,resolution_text,updated_at
+         from management_decisions
+        where organization_id=$1
+          and ($2='' or description ilike '%'||$2||'%' or decision_identifier ilike '%'||$2||'%' or document_identifier ilike '%'||$2||'%')
+          and ($3='' or status=$3)
+        order by execution_blocking desc, decision_identifier
+        limit 200`,
+      [context.organizationId, q, status]
+    );
+    const stats = await db.query(`select status,count(*)::text count from management_decisions where organization_id=$1 group by status order by status`, [context.organizationId]);
+    return { decisions, stats };
+  });
+  const total = data.stats.rows.reduce((sum, row) => sum + Number(row.count), 0);
+  return <div className="space-y-6">
+    <div className="flex flex-wrap items-start justify-between gap-4"><div><Pill tone="blue">management decision register</Pill><h1 className="mt-3 text-3xl font-bold">Management Decisions</h1><p className="mt-2 max-w-3xl text-sm text-muted">Tracks unresolved business, legal, financial, and technical decisions. Management selection does not substitute for required legal or accounting approval, and execution-blocking status is preserved.</p></div><Link className="rounded-lg border border-border px-4 py-2 text-sm" href="/legal-documents">Legal document library</Link></div>
+    {params.updated ? <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Decision updated and audit event recorded.</div> : null}
+    {params.error ? <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">Decision update rejected: {params.error}</div> : null}
+    <div className="grid gap-4 md:grid-cols-4"><Card title="Total decisions"><div className="text-3xl font-bold">{total}</div></Card>{data.stats.rows.slice(0, 3).map((row) => <Card key={row.status} title={row.status}><div className="text-3xl font-bold">{row.count}</div></Card>)}</div>
+    <Card title="Filter decisions"><form method="get" className="grid gap-3 md:grid-cols-[1fr_240px_auto]"><input className={inputClass} name="q" defaultValue={q} placeholder="Search ID, document, or description" /><select className={inputClass} name="status" defaultValue={status}><option value="">All statuses</option>{['open','management_selected','pending_counsel','pending_accounting','resolved','deferred','not_applicable'].map((value) => <option key={value} value={value}>{value}</option>)}</select><button className={buttonClass} type="submit">Filter</button></form></Card>
+    <Card title={`Decision rows (${data.decisions.rows.length}${data.decisions.rows.length === 200 ? ' maximum shown' : ''})`}>
+      <DataTable headers={['ID', 'Decision', 'Required evidence', 'Status', 'Resolution update']} rows={data.decisions.rows.length ? data.decisions.rows.map((row) => [
+        <span key={`${row.id}-id`}><strong>{row.decision_identifier}</strong><br /><span className="text-xs text-muted">{row.document_identifier ?? 'program-level'}</span></span>,
+        <span key={`${row.id}-description`} className="block max-w-xl"><span className="font-medium">{row.description}</span><br /><span className="text-xs text-muted">{row.category} · {row.responsible_approver}</span>{row.execution_blocking ? <span className="ml-2"><Pill tone="red">blocks execution</Pill></span> : null}</span>,
+        <span key={`${row.id}-evidence`} className="block max-w-xs text-xs">{row.required_evidence}<br /><br />Legal: {row.legal_significance}<br />Financial: {row.financial_significance}</span>,
+        <span key={`${row.id}-status`}><Pill tone={row.status === 'resolved' ? 'green' : row.status === 'open' ? 'red' : 'amber'}>{row.status}</Pill>{row.resolution_text ? <span className="mt-2 block max-w-xs text-xs text-muted">{row.resolution_text}</span> : null}</span>,
+        <form key={`${row.id}-form`} action={updateManagementDecisionAction} className="min-w-72 space-y-2">
+          <input type="hidden" name="decisionId" value={row.decision_identifier} />
+          <select className={inputClass} name="status" defaultValue={row.status === 'open' ? 'management_selected' : row.status}>{['management_selected','pending_counsel','pending_accounting','resolved','deferred','not_applicable'].map((value) => <option key={value} value={value}>{value}</option>)}</select>
+          <textarea className={inputClass} rows={3} name="resolutionText" required placeholder="Decision, evidence reference, and approval basis" />
+          <button className={buttonClass} type="submit">Record</button>
+        </form>
+      ]) : [['—', 'No decisions match the filter', '—', '—', '—']]} />
+    </Card>
+  </div>;
+}
