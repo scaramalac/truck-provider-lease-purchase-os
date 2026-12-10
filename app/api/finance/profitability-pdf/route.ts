@@ -5,19 +5,36 @@ import { calculateAllPrograms, fleetMix, mergedInputs, type FinancialInputs, typ
 
 export async function POST(request: Request) {
   await requireManagementContext('finance.profitability.read');
+  const contentLength = Number(request.headers.get('content-length') ?? 0);
+  if (contentLength > 65536) return new Response('Payload too large', { status: 413 });
   const body = await request.json() as { inputs?: Partial<FinancialInputs>; fleetCounts?: FleetCounts; scenarioName?: string };
+  const scenarioName = String(body.scenarioName ?? 'Unsaved scenario').replace(/[\x00-\x1f\x7f]/g, ' ').slice(0, 120);
+  for (const value of Object.values(body.inputs ?? {})) {
+    if (typeof value !== 'number' || !Number.isFinite(value) || Math.abs(value) > 1000000000) return new Response('Invalid scenario input', { status: 400 });
+  }
+  for (const value of Object.values(body.fleetCounts ?? {})) {
+    if (!Number.isInteger(value) || value < 0 || value > 500) return new Response('Invalid fleet count', { status: 400 });
+  }
   const inputs = mergedInputs(body.inputs);
   const programs = calculateAllPrograms(inputs);
   const fleet = fleetMix(body.fleetCounts ?? { contractor_owned: 0, standard_rental: 5, newer_rental: 5, all_inclusive: 5 }, inputs);
   const pdf = await new Promise<Buffer>((resolve, reject) => {
     const doc = new PDFDocument({ size: 'letter', font: pdfRegularFont, margins: { top: 54, bottom: 54, left: 54, right: 54 } });
     const chunks: Buffer[] = [];
-    doc.on('data', (chunk: Buffer) => chunks.push(chunk));
+    let outputBytes = 0;
+    doc.on('data', (chunk: Buffer) => {
+      outputBytes += chunk.length;
+      if (outputBytes > 2 * 1024 * 1024) {
+        reject(new Error('Profitability PDF exceeded the output safety limit'));
+        return;
+      }
+      chunks.push(chunk);
+    });
     doc.on('error', reject);
     doc.on('end', () => resolve(Buffer.concat(chunks)));
     doc.font(pdfBoldFont).fontSize(16).text('Truck Provider Lease-Purchase OS — Synthetic Profitability Scenario', { align: 'center' });
     doc.moveDown();
-    doc.font(pdfRegularFont).fontSize(10).text(`Scenario: ${body.scenarioName ?? 'Unsaved scenario'}`);
+    doc.font(pdfRegularFont).fontSize(10).text(`Scenario: ${scenarioName}`);
     doc.text('Synthetic modeling output only. This is not accounting advice, legal approval, actual operating performance, or an executable contract term.');
     doc.moveDown();
     doc.font(pdfBoldFont).text('Fleet summary');
