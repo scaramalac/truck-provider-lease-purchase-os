@@ -16,4 +16,8 @@ describe('private document validation', () => {
     expect(() => validateDocumentFile('application/pdf', 0, 'contract.pdf')).toThrow(/empty/);
     expect(() => validateDocumentFile('application/pdf', maxDocumentBytes + 1, 'contract.pdf')).toThrow(/20 MB/);
   });
+
+  it('accepts .jpeg as a valid JPEG extension', () => {
+    expect(() => validateDocumentFile('image/jpeg', 10, 'scan.jpeg', Buffer.from([0xff, 0xd8, 0xff, 0x00, 0x00]))).not.toThrow();
+  });
 });

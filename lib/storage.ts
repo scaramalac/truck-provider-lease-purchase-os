@@ -16,7 +16,8 @@ export function validateDocumentFile(contentType: string, sizeBytes: number, fil
   if (!extension) throw new Error('Unsupported file type. Allowed: PDF, PNG, JPEG, TXT.');
   if (sizeBytes <= 0) throw new Error('Document is empty');
   if (sizeBytes > maxDocumentBytes) throw new Error('Document exceeds the 20 MB limit');
-  if (!filename.toLowerCase().endsWith(extension)) throw new Error('File extension must match content type');
+  const lowerFilename = filename.toLowerCase();
+  if (!lowerFilename.endsWith(extension) && !(extension === '.jpg' && lowerFilename.endsWith('.jpeg'))) throw new Error('File extension must match content type');
   if (bytes) {
     const signatures: Record<string, number[][]> = {
       'application/pdf': [[0x25, 0x50, 0x44, 0x46]],
