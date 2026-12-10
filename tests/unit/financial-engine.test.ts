@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { actualVsProjected, calculateAllPrograms, fleetMix, inclusiveOptionContractorComparison, sensitivitySeries, breakEvenTrailerCost } from '@/lib/finance/engine';
+import { actualVsProjected, calculateAllPrograms, calculateProgram, fleetMix, inclusiveOptionContractorComparison, sensitivitySeries, breakEvenTrailerCost } from '@/lib/finance/engine';
 
 describe('shared financial calculation engine regression cases', () => {
   it('preserves canonical per-program profitability baselines', () => {
@@ -40,6 +40,9 @@ describe('shared financial calculation engine regression cases', () => {
     expect(rows[0]!.profit).not.toBe(rows[1]!.profit);
     expect(rows[1]!.profit).toBe(74283.85);
     expect(breakEvenTrailerCost('standard_rental')).toBeGreaterThan(350);
+    const inclusiveBreakEven = breakEvenTrailerCost('all_inclusive')!;
+    expect(inclusiveBreakEven).toBe(1913.15);
+    expect(Math.abs(calculateProgram('all_inclusive', { all_inclusive_trailer_ownership_nontire_cost_weekly: inclusiveBreakEven }).profitBeforeSeparatelyModeledCostsAnnual)).toBeLessThan(0.1);
     expect(actualVsProjected(1200000, 1250000).result).toBe('favorable_above_forecast');
     expect(actualVsProjected(1200000, 1150000).result).toBe('unfavorable_below_forecast');
     expect(actualVsProjected(1200000, 1200000).result).toBe('on_forecast');
