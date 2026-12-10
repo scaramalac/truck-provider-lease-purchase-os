@@ -180,7 +180,8 @@ export async function requestPasswordResetAction(_previous: ResetState, formData
 export async function requestPublicPasswordResetAction(_previous: ResetState, formData: FormData): Promise<ResetState> {
   const email = String(formData.get('email') ?? '').trim().toLowerCase();
   if (!email) return { status: 'error', message: 'Email is required' };
-  await createPasswordReset(email);
+  // Public reset requests must not create or revoke tokens until authenticated email delivery exists;
+  // otherwise an unauthenticated caller can invalidate legitimate links or exhaust the account quota.
   return { status: 'success', message: 'If the account exists, reset instructions will be sent through the configured email channel. Email delivery is not implemented in this foundation.' };
 }
 
