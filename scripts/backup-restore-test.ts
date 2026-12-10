@@ -89,7 +89,8 @@ async function main() {
 
   const storageRoot = path.resolve(process.cwd(), process.env.PRIVATE_STORAGE_ROOT ?? '.storage/documents');
   const backupRoot = path.resolve(process.cwd(), '.backup-evidence');
-  await fs.mkdir(backupRoot, { recursive: true });
+  await fs.mkdir(backupRoot, { recursive: true, mode: 0o700 });
+  await fs.chmod(backupRoot, 0o700);
   await fs.mkdir(storageRoot, { recursive: true, mode: 0o700 });
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
   const dbDump = path.join(backupRoot, `${stamp}-database.dump`);
@@ -105,7 +106,9 @@ async function main() {
   await client.end();
 
   await run('pg_dump', ['--format=custom', '--compress=6', '--enable-row-security', '--file', dbDump], env);
+  await fs.chmod(dbDump, 0o600);
   await run('tar', ['-cf', storageArchive, '-C', storageRoot, '.'], process.env);
+  await fs.chmod(storageArchive, 0o600);
 
   const restoreClient = await connectSystemClient(url);
   await restoreClient.query('begin');
@@ -115,6 +118,7 @@ async function main() {
   await restoreClient.end();
 
   await run('pg_restore', ['--no-owner', '--no-privileges', '--file', restoreSql, dbDump], env);
+  await fs.chmod(restoreSql, 0o600);
   const unfilteredSql = await fs.readFile(restoreSql, 'utf8');
   const filteredSql = unfilteredSql.split('\n').filter((line) => !/^SET transaction_timeout\b/.test(line)).join('\n');
   await fs.writeFile(filteredRestoreSql, filteredSql, { mode: 0o600 });
