@@ -12,8 +12,8 @@ export type LegalVersionRow = {
   pdf_bytes: Buffer | null;
 };
 
-export async function getAuthorizedLegalVersion(versionId: string) {
-  const context = await requireManagementContext('documents.read');
+export async function getAuthorizedLegalVersion(versionId: string, requiredPermission = 'documents.read') {
+  const context = await requireManagementContext(requiredPermission);
   return withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const result = await db.query<LegalVersionRow>(
       `select v.id,v.template_id,t.slug,t.title,v.version,v.html_content,v.docx_bytes,v.pdf_bytes

@@ -2,7 +2,7 @@ import { getAuthorizedLegalVersion, safeFilename } from '@/lib/legal-document-ac
 
 export async function GET(_request: Request, { params }: { params: Promise<{ versionId: string }> }) {
   const { versionId } = await params;
-  const document = await getAuthorizedLegalVersion(versionId);
+  const document = await getAuthorizedLegalVersion(versionId, 'documents.download');
   if (!document?.pdf_bytes) return new Response('Not found', { status: 404 });
   const filename = `${safeFilename(document.slug)}.pdf`;
   return new Response(new Uint8Array(document.pdf_bytes), {
