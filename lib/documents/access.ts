@@ -16,6 +16,7 @@ export type AuthorizedDocument = {
 export async function authorizeDocumentAccess(documentId: string): Promise<AuthorizedDocument | null> {
   const session = await getSessionUser();
   if (!session) return null;
+  if ((session.mfaRequired || session.mfaEnabled) && !session.mfaVerified) return null;
   const context = await getUserContext(session.userId);
   const documents = await systemDb(async (db) => db.query<AuthorizedDocument>('select id,organization_id,contractor_id,storage_key,original_filename,content_type,sha256 from document_objects where id=$1', [documentId]));
   const document = documents.rows[0];

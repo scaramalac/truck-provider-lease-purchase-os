@@ -13,6 +13,7 @@ export async function requireManagementContext(requiredPermission?: string) {
   if (!context.organizationId) redirect('/login?error=no-organization');
   const hasManagementRole = context.roles.some((role) => role !== 'contractor');
   if (context.roles.includes('contractor') && !hasManagementRole) redirect('/portal');
+  if (hasManagementRole && (session.mfaRequired || session.mfaEnabled) && !session.mfaVerified) redirect('/mfa-setup');
   if (requiredPermission && !hasPermission(context.permissions, requiredPermission)) redirect('/forbidden');
   return { session, ...context, organizationId: context.organizationId as string };
 }
