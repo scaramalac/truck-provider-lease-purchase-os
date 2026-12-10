@@ -84,6 +84,8 @@ async function main() {
   await fs.mkdir(storageRoot, { recursive: true, mode: 0o700 });
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
   const dbDump = path.join(backupRoot, `${stamp}-database.dump`);
+  const restoreSql = path.join(backupRoot, `${stamp}-restore.sql`);
+  const filteredRestoreSql = path.join(backupRoot, `${stamp}-restore-filtered.sql`);
   const storageArchive = path.join(backupRoot, `${stamp}-documents.tar`);
   const preservedStorage = path.join(backupRoot, `${stamp}-live-storage`);
   const evidencePath = path.join(backupRoot, `${stamp}-evidence.json`);
@@ -105,7 +107,11 @@ async function main() {
   await restoreClient.query('commit');
   await restoreClient.end();
 
-  await run('pg_restore', ['--dbname', databaseName, '--no-owner', '--no-privileges', dbDump], env);
+  await run('pg_restore', ['--no-owner', '--no-privileges', '--file', restoreSql, dbDump], env);
+  const unfilteredSql = await fs.readFile(restoreSql, 'utf8');
+  const filteredSql = unfilteredSql.split('\n').filter((line) => !/^SET transaction_timeout\b/.test(line)).join('\n');
+  await fs.writeFile(filteredRestoreSql, filteredSql, { mode: 0o600 });
+  await run('psql', ['-v', 'ON_ERROR_STOP=1', '--dbname', databaseName, '--file', filteredRestoreSql], env);
 
   if (beforeFiles && Object.keys(beforeFiles).length) {
     await fs.rename(storageRoot, preservedStorage);
@@ -128,6 +134,7 @@ async function main() {
     verified_at: new Date().toISOString(),
     database_fingerprints: afterDb,
     database_dump_sha256: await sha256File(dbDump),
+    restore_sql_sha256: await sha256File(filteredRestoreSql),
     document_archive_sha256: await sha256File(storageArchive),
     document_file_count: Object.keys(afterFiles).length,
     document_hashes: afterFiles,
