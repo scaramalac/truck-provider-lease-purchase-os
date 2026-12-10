@@ -31,7 +31,7 @@ export async function updateManagementDecisionAction(formData: FormData) {
       `update management_decisions
           set status=$1,resolution_text=$2,resolved_by=$3,resolved_at=$4,updated_at=now()
         where organization_id=$5 and id=$6`,
-      [status, resolutionText, resolved ? context.session.userId : null, resolved ? new Date() : null, context.organizationId, row.id]
+      [status, resolved ? resolutionText : null, resolved ? context.session.userId : null, resolved ? new Date() : null, context.organizationId, row.id]
     );
     await db.query(
       `insert into management_decision_events(organization_id,management_decision_id,actor_user_id,event_type,before_status,after_status,notes)
