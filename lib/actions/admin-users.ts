@@ -143,9 +143,26 @@ async function createPasswordReset(email: string) {
 }
 
 export async function requestPasswordResetAction(_previous: ResetState, formData: FormData): Promise<ResetState> {
-  await requirePermission('users.manage');
+  const context = await requirePermission('users.manage');
   const email = String(formData.get('email') ?? '').trim().toLowerCase();
   if (!email) return { status: 'error', message: 'Email is required' };
+  const authorization = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const target = await db.query<{ id: string }>(
+      `select u.id from users u join organization_memberships om on om.user_id=u.id
+        where u.email=$1 and u.status='active' and om.organization_id=$2 and om.membership_status='active' limit 1`,
+      [email, context.organizationId]
+    );
+    if (!target.rows[0]) return { allowed: false, reason: 'not-found' as const, roles: [] as string[] };
+    const roles = await db.query<{ role_code: string }>('select role_code from user_roles where organization_id=$1 and user_id=$2 and revoked_at is null', [context.organizationId, target.rows[0].id]);
+    return { allowed: true, reason: null, roles: roles.rows.map((row) => row.role_code) };
+  });
+  if (!authorization.allowed) return { status: 'error', message: 'No active account belongs to this organization for that email' };
+  if (authorization.roles.includes('company_owner') && !context.roles.includes('company_owner')) {
+    return { status: 'error', message: 'Only a company owner can initiate a reset for another company owner' };
+  }
+  if (authorization.roles.some((role) => privilegedRoles.has(role)) && !context.permissions.has('users.assign_privileged')) {
+    return { status: 'error', message: 'Resetting privileged or launch-gate-critical roles requires users.assign_privileged' };
+  }
   const token = await createPasswordReset(email);
   const isNonProduction = getEnv().APP_ENV !== 'production';
   return {
