@@ -18,18 +18,20 @@ export default async function MfaSetupPage({ searchParams }: { searchParams: Pro
     await query('insert into mfa_enrollments(user_id,secret_ciphertext) values($1,$2) on conflict(user_id) do update set secret_ciphertext=excluded.secret_ciphertext,confirmed_at=null', [session.userId, encryptSecret(secret)]);
     row = { secret_ciphertext: encryptSecret(secret), confirmed_at: null };
   }
-  const secret = decryptSecret(row.secret_ciphertext);
-  const uri = totpUri(secret, session.email);
+  const secret = row.confirmed_at ? null : decryptSecret(row.secret_ciphertext);
+  const uri = secret ? totpUri(secret, session.email) : null;
   return <main className="flex min-h-screen items-center justify-center p-6">
     <Card className="w-full max-w-2xl" title="Multifactor authentication setup">
       <Pill tone="amber">Required before privileged access</Pill>
       {params.error ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">Invalid or missing setup information.</p> : null}
-      <p className="mt-4 text-sm text-muted">Add this otpauth URI to an authenticator application that supports manual entry. In production this should be rendered as a QR code or managed by the selected authentication provider.</p>
-      <textarea readOnly className="mt-3 h-28 w-full rounded-lg border border-border bg-slate-50 p-3 text-xs" value={uri} />
-      <form action={confirmMfaAction} className="mt-4 flex gap-3">
-        <Field label="6-digit authenticator code"><input className={inputClass} name="code" inputMode="numeric" required /></Field>
-        <button className={buttonClass} type="submit">Confirm MFA</button>
-      </form>
+      {uri ? <>
+        <p className="mt-4 text-sm text-muted">Add this otpauth URI to an authenticator application that supports manual entry. In production this should be rendered as a QR code or managed by the selected authentication provider.</p>
+        <textarea readOnly className="mt-3 h-28 w-full rounded-lg border border-border bg-slate-50 p-3 text-xs" value={uri} />
+        <form action={confirmMfaAction} className="mt-4 flex gap-3">
+          <Field label="6-digit authenticator code"><input className={inputClass} name="code" inputMode="numeric" required /></Field>
+          <button className={buttonClass} type="submit">Confirm MFA</button>
+        </form>
+      </> : <p className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">MFA is enrolled for this account. The confirmed authenticator secret is not redisplayed. Use rotation below with your password and current MFA code if enrollment must be replaced.</p>}
       <form action={rotateMfaSecretAction} className="mt-4 grid gap-3 rounded-lg border border-border p-3">
         <p className="text-xs text-muted">Rotating MFA requires the current password and, once enabled, the current authenticator code.</p>
         <Field label="Current password"><input className={inputClass} name="password" type="password" autoComplete="current-password" required /></Field>
