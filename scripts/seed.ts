@@ -168,6 +168,40 @@ async function main() {
         fuel_administration_per_gallon_cents: 15,
         annual_eligible_freight_baseline_cents: 50000000,
         accessorial_pass_through_percent: '100',
+        supplemental_programs_modeling_only: {
+          ifta: {
+            quarterly_return_preparation_and_filing: true,
+            mileage_and_fuel_tax_reconciliation: true,
+            annual_registration_and_renewal_administration: true,
+            decals_and_replacements: true,
+            administration_processing: true,
+            additional_permits: true,
+            proposed_administration_charge_monthly_cents: 4000,
+            estimated_servicing_cost_monthly_cents: 1500,
+            annual_registration_administration_fee_cents: 5000,
+            replacement_decal_processing_fee_cents: 1500,
+            government_taxes_and_fees_are_pass_through_not_carrier_profit: true,
+            every_amount_separately_configurable: true,
+            activation_status: 'legal_truth_in_leasing_and_state_review_required'
+          },
+          physical_damage_insurance: {
+            optional_tractor_coverage: true,
+            optional_trailer_coverage: true,
+            illustrative_tractor_actual_premium_monthly_cents: 30000,
+            illustrative_trailer_actual_premium_monthly_cents: 5000,
+            proposed_markup_percent: '15',
+            editable_markup_scenarios_percent: ['0','10','15','20','25'],
+            contractor_choice_preserved_where_required: true,
+            cancellation_and_prorated_refunds_required: true,
+            activation_status: 'insurer_counsel_and_insurance_licensing_review_required'
+          },
+          indiana_relocation: {
+            illinois_and_indiana_records_must_be_effective_dated: true,
+            address_change_alone_does_not_establish_eligibility_or_governing_law: true,
+            editable_insurance_savings_scenarios_percent: ['0','10','15','20','25','30','35','40'],
+            activation_status: 'actual_indiana_addresses_effective_dates_operations_filings_and_counsel_review_required'
+          }
+        },
         financial_rounding_rules_subject_to_accounting_approval: {
           authoritative_posted_amounts: 'integer cents',
           intermediate_amounts: 'exact decimal/numeric until final posting',
@@ -187,7 +221,7 @@ async function main() {
       }
     };
     const configHash = sha256(terms);
-    const configVersion = '1.0.3-approved-business-input-2026-12-10';
+    const configVersion = '1.0.4-supplemental-modeling-input-2026-12-10';
     let configId = (await db.query<{ id: string }>('select id from business_config_versions where organization_id=$1 and version=$2', [organizationId, configVersion])).rows[0]?.id as string | undefined;
     if (!configId) {
       await db.query(`update business_config_versions set status='superseded',superseded_at=coalesce(superseded_at,now()) where organization_id=$1 and status in ('approved_for_modeling','active')`, [organizationId]);
@@ -215,7 +249,7 @@ async function main() {
     }
 
     const legalImport = await importLegalPackage(db, organizationId, ownerId);
-    if (legalImport.templates !== 32) throw new Error(`expected 32 legal document templates, imported ${legalImport.templates}`);
+    if (legalImport.templates !== 35) throw new Error(`expected 35 legal document templates, imported ${legalImport.templates}`);
 
     const managementSelections = [
       ['MD-0001', 'Early payoff penalty', 'Zero prepayment penalty selected by management, subject to applicable counsel approval.', 'resolved'],
@@ -234,6 +268,35 @@ async function main() {
          values($1,$2,$3,$4,$5,$6,'management_direction','Vlad Ursu','written management selection plus applicable counsel/accounting approval where required','material_program_structure','material_financial_assumption','[]',$7,$8,true,$9,$10,$11)
          on conflict(organization_id,decision_identifier) do nothing`,
         [organizationId, identifier, [title], ['profitability'], ['contract_preparation','launch_gate'], `${title}: ${resolution}`, resolution, status, finalStatus ? resolution : null, finalStatus ? ownerId : null, finalStatus ? new Date() : null]
+      );
+    }
+
+    const supplementalSelections = [
+      {
+        identifier: 'MD-0009',
+        title: 'IFTA commercial administration model',
+        resolution: 'Model a transparent flat administration charge with separately recorded government pass-through amounts and servicing costs; activation remains blocked pending Truth-in-Leasing/state/counsel review.',
+        alternatives: ['No carrier IFTA service; contractor self-manages directly', 'Pass-through-only reimbursement of documented government fees without commercial markup', 'Transparent flat administration fee with editable assumptions', 'Use an independent third-party IFTA service provider', 'Lawful referral arrangement if licensing/disclosure requirements permit']
+      },
+      {
+        identifier: 'MD-0010',
+        title: 'Supplemental insurance compensation model',
+        resolution: 'Model optional physical-damage coverage using actual premium, contractor charge, markup, servicing cost, gross and net contribution; no compensation is active pending insurer/licensing/counsel approval.',
+        alternatives: ['No carrier participation; contractor independently obtains required coverage', 'Licensed commission model if legally and contractually permitted', 'Documented administration or service fee subject to counsel and insurer approval', 'Insurer-approved group-program allocation with written evidence', 'Transparent premium markup only if lawful, disclosed, and approved']
+      },
+      {
+        identifier: 'MD-0011',
+        title: 'Illinois/Indiana relocation structure',
+        resolution: 'Retain effective-dated Illinois history and evaluate a genuine Indiana relocation only after actual operations, addresses, filings, insurance eligibility, tax and counsel verification.',
+        alternatives: ['Remain based in Illinois', 'Genuinely relocate qualifying operations to Indiana after verification', 'Operate in both states with accurate registrations and tax/jurisdiction treatment', 'Defer relocation indefinitely']
+      }
+    ];
+    for (const selection of supplementalSelections) {
+      await db.query(
+        `insert into management_decisions(organization_id,decision_identifier,affected_agreements,affected_calculations,affected_workflows,description,category,responsible_approver,required_evidence,legal_significance,financial_significance,available_alternatives,recommended_resolution,status,execution_blocking)
+         values($1,$2,$3,$4,$5,$6,'supplemental_management_direction','Vlad Ursu','written management selection plus counsel, insurer, licensing, tax and accounting evidence as applicable','material_program_structure','material_financial_assumption',$7::jsonb,$8,'management_selected',true)
+         on conflict(organization_id,decision_identifier) do nothing`,
+        [organizationId, selection.identifier, [selection.title], ['profitability','settlements'], ['contract_preparation','launch_gate','compliance'], `${selection.title}: ${selection.resolution}`, JSON.stringify(selection.alternatives), selection.resolution]
       );
     }
 
@@ -354,7 +417,7 @@ async function main() {
       if (!contract.rows[0]) {
         contract = await db.query<{ id: string }>(
           `insert into contract_instances(organization_id,contractor_id,config_version_id,contract_package_version,transaction_type,status,executable,synthetic)
-           values($1,$2,$3,'verified-32-document-blank-package','counsel_unresolved','draft',false,true) returning id`,
+           values($1,$2,$3,'verified-35-document-blank-package','counsel_unresolved','draft',false,true) returning id`,
           [organizationId, contractors[0], configForContract.rows[0]!.id]
         );
       }
@@ -392,6 +455,103 @@ async function main() {
           [organizationId, scheduleId]
         );
       }
+
+      let iftaEnrollment = await db.query<{ id: string }>(`select id from ifta_service_enrollments where organization_id=$1 and contractor_id=$2 order by created_at limit 1`, [organizationId, contractors[0]]);
+      if (!iftaEnrollment.rows[0]) {
+        iftaEnrollment = await db.query<{ id: string }>(
+          `insert into ifta_service_enrollments(organization_id,contractor_id,contract_instance_id,status,effective_date,monthly_administration_charge_cents,monthly_servicing_cost_cents,annual_registration_administration_fee_cents,replacement_decal_processing_fee_cents,synthetic)
+           values($1,$2,$3,'approved_for_modeling',date '2026-01-01',4000,1500,5000,1500,true) returning id`,
+          [organizationId, contractors[0], contractId]
+        );
+      }
+      const iftaEnrollmentId = iftaEnrollment.rows[0]!.id;
+      const iftaEvents = [
+        ['quarterly_return', '', 2026, 1, '2026-04-30', null, 'in_preparation', 250000, 12000, 4500],
+        ['annual_registration', '', null, null, '2026-11-30', null, 'not_started', 45000, 5000, 0],
+        ['decal_replacement', 'synthetic-example', null, null, null, null, 'not_started', 1000, 1500, 0]
+      ];
+      for (const [eventType, subtype, year, quarter, dueDate, completedDate, status, governmentPassThrough, adminRevenue, serviceCost] of iftaEvents) {
+        const existingEvent = await db.query(`select id from ifta_compliance_events where organization_id=$1 and ifta_service_enrollment_id=$2 and event_type=$3 and event_subtype=$4 and period_year is not distinct from $5 and period_quarter is not distinct from $6`, [organizationId, iftaEnrollmentId, eventType, subtype, year, quarter]);
+        if (!existingEvent.rows[0]) {
+          await db.query(
+            `insert into ifta_compliance_events(organization_id,ifta_service_enrollment_id,contractor_id,event_type,event_subtype,period_year,period_quarter,due_date,completed_date,status,government_pass_through_cents,administration_revenue_cents,servicing_cost_cents,synthetic)
+             values($1,$2,$3,$4,$5,$6,$7,$8::date,$9::date,$10,$11,$12,$13,true)`,
+            [organizationId, iftaEnrollmentId, contractors[0], eventType, subtype, year, quarter, dueDate, completedDate, status, governmentPassThrough, adminRevenue, serviceCost]
+          );
+        }
+      }
+
+      const trailerOne = await db.query<{ id: string }>(`select id from equipment_units where organization_id=$1 and unit_type='trailer' order by created_at limit 1`, [organizationId]);
+      const insuranceRows = [
+        ['tractor_physical_damage', tractorOne.rows[0]!.id, 6500000, 250000, 30000, 34500, '15', '5.5385', 500],
+        ['trailer_physical_damage', trailerOne.rows[0]?.id ?? null, 4200000, 100000, 5000, 5750, '15', '1.4286', 100]
+      ];
+      for (const [coverageType, equipmentId, insuredValue, deductible, premium, charge, markup, premiumRate, servicingCost] of insuranceRows) {
+        const existingCoverage = await db.query(`select id from supplemental_insurance_enrollments where organization_id=$1 and contractor_id=$2 and coverage_type=$3 and equipment_unit_id is not distinct from $4`, [organizationId, contractors[0], coverageType, equipmentId]);
+        if (!existingCoverage.rows[0]) {
+          await db.query(
+            `insert into supplemental_insurance_enrollments(organization_id,contractor_id,equipment_unit_id,coverage_type,status,insurer_name,policy_or_program_reference,insured_value_cents,deductible_cents,actual_monthly_premium_cents,contractor_monthly_charge_cents,markup_percent,premium_rate_percent,servicing_cost_monthly_cents,compensation_model,effective_date,prorated_refund_method,synthetic)
+             values($1,$2,$3,$4,'insurer_counsel_licensing_review_required','Synthetic Insurer Example','SYN-PD-MODEL',$5,$6,$7,$8,$9,$10,$11,'premium_markup',date '2026-01-01','daily pro-rata subject to insurer and counsel approval',true)`,
+            [organizationId, contractors[0], equipmentId, coverageType, insuredValue, deductible, premium, charge, markup, premiumRate, servicingCost]
+          );
+        }
+      }
+    }
+
+    const truckProviderEntity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
+    if (truckProviderEntity.rows[0]) {
+      const entityId = truckProviderEntity.rows[0].id;
+      const locations = [
+        ['principal', 'IL', '601 N East St', '', 'Gardner', '60424', '2026-01-01', null, 'active_synthetic'],
+        ['operations', 'IN', 'Indiana address pending', '', 'Pending', '00000', '2027-01-01', null, 'pending_verification']
+      ];
+      for (const [locationType, state, line1, line2, city, postal, effectiveFrom, effectiveTo, status] of locations) {
+        const existingLocation = await db.query(`select id from company_location_records where organization_id=$1 and legal_entity_id=$2 and location_type=$3 and state_code=$4 and effective_from=$5`, [organizationId, entityId, locationType, state, effectiveFrom]);
+        if (!existingLocation.rows[0]) {
+          await db.query(
+            `insert into company_location_records(organization_id,legal_entity_id,location_type,state_code,address_line_1,address_line_2,city,postal_code,effective_from,effective_to,status,notes,synthetic)
+             values($1,$2,$3,$4,$5,$6,$7,$8,$9::date,$10::date,$11,$12,true)`,
+            [organizationId, entityId, locationType, state, line1, line2, city, postal, effectiveFrom, effectiveTo, status, state === 'IN' ? 'Placeholder only; actual Indiana address and effective date must be obtained before activation.' : 'Synthetic representation of current management-provided Illinois address.']
+          );
+        }
+      }
+      const jurisdictionRows = [
+        ['formation', 'IL', '2026-01-01', null, 'active_synthetic', 'Synthetic representation of current Illinois formation/jurisdiction baseline; verify against formation records.'],
+        ['principal_operations', 'IL', '2026-01-01', null, 'active_synthetic', 'Synthetic representation of current Illinois operations baseline.'],
+        ['principal_operations', 'IN', '2027-01-01', null, 'pending_verification', 'Placeholder only; actual Indiana operations and effective date required.'],
+        ['irp_base', 'IL', '2026-01-01', null, 'active_synthetic', 'Current base jurisdiction requires verification before any transition.'],
+        ['ifta_base', 'IL', '2026-01-01', null, 'active_synthetic', 'Current base jurisdiction requires verification before any transition.']
+      ];
+      for (const [jurisdictionType, jurisdictionCode, effectiveFrom, effectiveTo, status, notes] of jurisdictionRows) {
+        await db.query(
+          `insert into entity_jurisdiction_records(organization_id,legal_entity_id,jurisdiction_type,jurisdiction_code,effective_from,effective_to,status,notes,synthetic)
+           values($1,$2,$3,$4,$5::date,$6::date,$7,$8,true)
+           on conflict(organization_id,legal_entity_id,jurisdiction_type,jurisdiction_code,effective_from) do nothing`,
+          [organizationId, entityId, jurisdictionType, jurisdictionCode, effectiveFrom, effectiveTo, status, notes]
+        );
+      }
+      const relocationTasks = [
+        ['entity_registration', 'Indiana', 'Confirm Indiana registration/foreign qualification'],
+        ['fmcsa_usdot', 'Federal', 'Update FMCSA/USDOT registration after genuine qualifying operations'],
+        ['operating_authority', 'Federal', 'Review operating authority and process-agent records'],
+        ['irp_ifta', 'Multi-state', 'Determine IRP/IFTA base jurisdiction and filing transition'],
+        ['insurance_filings', 'Indiana', 'Obtain accurate insurance rating and filing review'],
+        ['garaging_operations', 'Indiana', 'Verify genuine garaging and operational presence'],
+        ['titles_liens', 'Multi-state', 'Review equipment titles, liens, and lessor records'],
+        ['tax_registration', 'Indiana', 'Register applicable Indiana tax accounts'],
+        ['contractor_classification', 'Multi-state', 'Compare Illinois/Indiana contractor classification requirements'],
+        ['governing_law', 'Multi-state', 'Counsel review of governing law and dispute jurisdiction'],
+        ['escrow_interest', 'Multi-state', 'Counsel review of escrow interest/refund obligations by jurisdiction'],
+        ['financing_ucc', 'Multi-state', 'Review financing statements, UCC filings, and fixture/lien implications']
+      ];
+      for (const [category, jurisdiction, title] of relocationTasks) {
+        await db.query(
+          `insert into business_relocation_tasks(organization_id,legal_entity_id,category,jurisdiction,title,status,required_evidence,blocks_activation,synthetic)
+           values($1,$2,$3,$4,$5,'not_started','licensed counsel, agency filing, insurer confirmation, or actual address/effective-date evidence as applicable',true,true)
+           on conflict(organization_id,category,jurisdiction,title) do nothing`,
+          [organizationId, entityId, category, jurisdiction, title]
+        );
+      }
     }
 
     const gates = [
@@ -401,7 +561,10 @@ async function main() {
       ['escrow_disbursements', 'Escrow disbursements', 'Controller approval, support evidence, and reconciliation controls'],
       ['bank_payments', 'Bank payments', 'Approved banking integration, dual control, and reconciliation'],
       ['title_transfer', 'Title transfer', 'Counsel-approved title/lien/default workflow'],
-      ['production_enrollment', 'Production contractor enrollment', 'All legal, security, accounting, operational, data, and technical launch gates']
+      ['production_enrollment', 'Production contractor enrollment', 'All legal, security, accounting, operational, data, and technical launch gates'],
+      ['ifta_charge_activation', 'IFTA administration charge activation', 'Truth-in-Leasing/state/counsel review, exact contractor disclosure, reconciliation/refund controls, duplicate-charge review, and written management approval'],
+      ['supplemental_insurance_charge_activation', 'Supplemental insurance charge activation', 'Insurer approval, applicable insurance licensing evidence, counsel-approved compensation/disclosure structure, contractor choice preservation, cancellation/proration controls, and written management approval'],
+      ['indiana_relocation_activation', 'Indiana relocation activation', 'Actual Indiana addresses/effective dates, genuine operations evidence, all activation-blocking relocation checklist evidence, agency/insurance/tax/counsel verification, and written management approval']
     ];
     for (const [code, name, evidence] of gates) {
       await db.query(
@@ -431,6 +594,8 @@ async function main() {
         ['1100', 'Contractor receivable', 'asset', 'debit'],
         ['2000', 'Contractor settlement payable', 'liability', 'credit'],
         ['2200', 'Contractor deductions clearing', 'liability', 'credit'],
+        ['2210', 'Supplemental insurance clearing', 'liability', 'credit'],
+        ['4100', 'IFTA administration revenue', 'revenue', 'credit'],
         ['2100', 'Escrow principal liability', 'liability', 'credit'],
         ['2110', 'Escrow interest payable', 'liability', 'credit'],
         ['2120', 'Maintenance reserve liability', 'liability', 'credit'],

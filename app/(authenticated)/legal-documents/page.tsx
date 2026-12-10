@@ -28,7 +28,7 @@ export default async function LegalDocumentsPage({ searchParams }: { searchParam
   });
   return <div className="space-y-6">
     <div className="flex flex-wrap items-start justify-between gap-4">
-      <div><Pill tone="blue">32-document authoritative legal package</Pill><h1 className="mt-3 text-3xl font-bold">Legal Documents</h1><p className="mt-2 max-w-3xl text-sm text-muted">Versioned blank templates migrated from the verified corrective package. They remain pending counsel/business approval and are not executable agreements.</p></div>
+      <div><Pill tone="blue">35-document authoritative legal package</Pill><h1 className="mt-3 text-3xl font-bold">Legal Documents</h1><p className="mt-2 max-w-3xl text-sm text-muted">Versioned blank templates migrated from the verified corrective package. They remain pending counsel/business approval and are not executable agreements.</p></div>
       <div className="flex gap-3">{context.permissions.has('documents.download') ? <Link className={buttonClass} href="/api/legal-documents/package-zip">Download package ZIP</Link> : null}<Link className="rounded-lg border border-border px-4 py-2 text-sm font-semibold" href="/administration/decisions">Decision register</Link></div>
     </div>
     <Card title="Search legal document library">

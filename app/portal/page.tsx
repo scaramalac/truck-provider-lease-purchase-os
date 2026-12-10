@@ -26,7 +26,10 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
     const documents = await db.query(`select id,original_filename,content_type,classification,created_at::text from document_objects where contractor_id=$1 and organization_id=$2 order by created_at desc limit 100`, [contractorId, context.organizationId]);
     const disputes = await db.query(`select id,category,subject,description,status,priority,resolution_summary,created_at::text,resolved_at::text from contractor_disputes where contractor_id=$1 and organization_id=$2 order by created_at desc`, [contractorId, context.organizationId]);
     const notices = await db.query(`select event_type,occurred_at::text,payload from contractor_lifecycle_events where contractor_id=$1 and organization_id=$2 order by occurred_at desc limit 20`, [contractorId, context.organizationId]);
-    return { contractor: contractor.rows[0], assignments: assignments.rows, contracts: contracts.rows, settlements: settlements.rows, escrowAccounts: escrowAccounts.rows, escrowTransactions: escrowTransactions.rows, purchaseSchedules: purchaseSchedules.rows, purchasePayments: purchasePayments.rows, compliance: compliance.rows, documents: documents.rows, disputes: disputes.rows, notices: notices.rows };
+    const ifta = await db.query(`select status,effective_date::text,monthly_administration_charge_cents,contractor_disclosure_text from ifta_service_enrollments where contractor_id=$1 and organization_id=$2 order by created_at desc limit 10`, [contractorId, context.organizationId]);
+    const insurance = await db.query(`select coverage_type,status,actual_monthly_premium_cents,contractor_monthly_charge_cents,deductible_cents,participation_voluntary,contractor_choice_disclosure from supplemental_insurance_enrollments where contractor_id=$1 and organization_id=$2 order by created_at desc limit 20`, [contractorId, context.organizationId]);
+    const iftaEvents = await db.query(`select event_type,event_subtype,period_year,period_quarter,due_date::text,status,government_pass_through_cents,administration_revenue_cents,refund_cents from ifta_compliance_events where contractor_id=$1 and organization_id=$2 order by due_date nulls last,created_at desc limit 50`, [contractorId, context.organizationId]);
+    return { contractor: contractor.rows[0], assignments: assignments.rows, contracts: contracts.rows, settlements: settlements.rows, escrowAccounts: escrowAccounts.rows, escrowTransactions: escrowTransactions.rows, purchaseSchedules: purchaseSchedules.rows, purchasePayments: purchasePayments.rows, compliance: compliance.rows, documents: documents.rows, disputes: disputes.rows, notices: notices.rows, ifta: ifta.rows, insurance: insurance.rows, iftaEvents: iftaEvents.rows };
   }) : null;
 
   const escrowSummaries = contractorData?.escrowAccounts.map((account) => {
@@ -50,6 +53,14 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
           </Card>
           <Card title="Registration, insurance, authority, tax and safety records">
             <DataTable headers={['Type', 'Status', 'Identifier', 'Effective', 'Expires', 'Verified']} rows={contractorData.compliance.length ? contractorData.compliance.map((row) => [row.record_type, row.status, row.identifier ?? '—', row.effective_date ?? '—', row.expiration_date ?? '—', row.verified_at ?? '—']) : [['No records yet', 'insufficient data', '—', '—', '—', '—']]} />
+          </Card>
+          <Card title="Optional IFTA and supplemental insurance disclosures">
+            <DataTable headers={['Program/coverage', 'Status', 'Modeled monthly charge', 'Control']} rows={[
+              ...contractorData.ifta.map((row) => ['IFTA administration', row.status, formatCents(row.monthly_administration_charge_cents), row.contractor_disclosure_text]),
+              ...contractorData.insurance.map((row) => [row.coverage_type, row.status, formatCents(row.contractor_monthly_charge_cents), row.participation_voluntary ? 'voluntary; choice preserved' : 'choice review required'])
+            ]} />
+            {contractorData.iftaEvents.length ? <div className="mt-4"><h3 className="text-sm font-semibold">IFTA deadlines and pass-through items</h3><DataTable headers={['Event', 'Period/due', 'Status', 'Government pass-through', 'Admin charge']} rows={contractorData.iftaEvents.map((row) => [`${row.event_type}${row.event_subtype ? ` / ${row.event_subtype}` : ''}`, `${row.period_year ?? '—'}${row.period_quarter ? ` Q${row.period_quarter}` : ''}${row.due_date ? ` due ${row.due_date}` : ''}`, row.status, formatCents(row.government_pass_through_cents), formatCents(row.administration_revenue_cents)])} /></div> : null}
+            <p className="mt-3 text-xs text-muted">These are synthetic modeling disclosures only. No IFTA administration fee, insurance charge, markup, commission, referral fee, or supplemental product is active. Government taxes/fees are pass-through items and are not company profit.</p>
           </Card>
         </div>
 

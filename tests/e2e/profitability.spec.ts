@@ -33,6 +33,12 @@ test('profitability dashboard recalculates, saves scenarios, compares, and expor
     '1. Profitability per truck by program','2. Monthly and annual profitability','3. Carrier-only versus combined economics','4. Freight and consolidated margins','5. Revenue-to-profit waterfall','6. Operating expense breakdown','7. Ancillary contribution breakdown','8. Fleet growth projections','9. Fleet mix profitability','10. Freight revenue sensitivity','11. Trailer ownership cost sensitivity','12. Tire expense sensitivity','13. Rental utilization sensitivity','14. Retained compensation sensitivity','15. Required cost savings to achieve 15%','16. Break-even analysis','17. Contractor earnings','18. Escrow interest projections','19. Working capital forecasts','20. Financial sensitivity heatmap'
   ]) await expect(page.getByRole('heading', { name: title })).toBeVisible();
   await expect(page.locator('svg.recharts-surface').first()).toBeVisible();
+  await expect(page.getByText('IFTA and optional supplemental insurance modeling')).toBeVisible();
+  await expect(page.getByText('Indiana versus Illinois relocation sensitivity')).toBeVisible();
+  await expect(page.getByText('Government taxes and fees are pass-through amounts and are never classified as carrier profit.')).toBeVisible();
+  await expect(page.getByLabel('IFTA admin charge / month numeric input')).toHaveValue('40');
+  await page.getByLabel('IN liability savings % numeric input').fill('20');
+  await expect(page.getByText('IN liability savings', { exact: true })).toBeVisible();
   const before = await page.getByText('Combined annual contribution').locator('xpath=following-sibling::*[1]').textContent();
   await page.getByLabel('Annual freight / truck numeric input').fill('600000');
   const after = await page.getByText('Combined annual contribution').locator('xpath=following-sibling::*[1]').textContent();

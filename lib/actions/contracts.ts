@@ -55,7 +55,7 @@ export async function assembleContractPackageAction(formData: FormData) {
         where v.organization_id=$1 order by t.document_identifier`,
       [context.organizationId]
     );
-    if (versions.rows.length !== 32) throw new Error('contract package requires exactly 32 current legal templates');
+    if (versions.rows.length !== 35) throw new Error('contract package requires exactly 35 current legal templates');
     const zip = new JSZip();
     const manifest = versions.rows.map((row) => ({
       document_identifier: row.document_identifier,
@@ -85,7 +85,7 @@ export async function assembleContractPackageAction(formData: FormData) {
     );
     const assembly = await db.query<{ id: string }>(
       `insert into contract_package_assemblies(organization_id,contractor_id,contract_instance_id,package_name,status,manifest,manifest_sha256,package_document_id,created_by)
-       values($1,$2,$3,'32-document synthetic contract package','assembled',$4,$5,$6,$7) returning id`,
+       values($1,$2,$3,'35-document synthetic contract package','assembled',$4,$5,$6,$7) returning id`,
       [context.organizationId, contract.rows[0].contractor_id, contractInstanceId, JSON.stringify({ documents: manifest, zip_sha256: zipHash }), manifestHash, documentObject.rows[0]!.id, context.session.userId]
     );
     await db.query(`update contract_instances set rendered_hash=$1 where organization_id=$2 and id=$3`, [manifestHash, context.organizationId, contractInstanceId]);

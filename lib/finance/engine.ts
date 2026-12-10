@@ -31,6 +31,26 @@ export type FinancialInputs = {
   equipment_recovery_remarketing_cost_annual: number;
   defaults_uncollectible_cost_annual: number;
   additional_management_cost_annual: number;
+  ifta_participation_rate_percent: number;
+  ifta_administration_charge_monthly: number;
+  ifta_service_cost_monthly: number;
+  ifta_registration_events_per_year: number;
+  ifta_annual_registration_administration_fee: number;
+  ifta_replacement_decals_per_year: number;
+  ifta_replacement_decal_processing_fee: number;
+  ifta_additional_permits_administration_revenue_annual: number;
+  ifta_additional_permits_service_cost_annual: number;
+  ifta_government_fee_passthrough_annual: number;
+  tractor_physical_damage_participation_rate_percent: number;
+  trailer_physical_damage_participation_rate_percent: number;
+  tractor_physical_damage_actual_premium_monthly: number;
+  trailer_physical_damage_actual_premium_monthly: number;
+  physical_damage_markup_percent: number;
+  physical_damage_service_cost_monthly: number;
+  indiana_liability_insurance_savings_percent: number;
+  indiana_physical_damage_savings_percent: number;
+  indiana_other_operating_savings_monthly: number;
+  indiana_relocation_one_time_cost: number;
   dso_weeks: number;
   settlement_float_weeks: number;
   claims_reserve_weeks: number;
@@ -66,6 +86,26 @@ export const DEFAULT_FINANCIAL_INPUTS: FinancialInputs = {
   equipment_recovery_remarketing_cost_annual: 0,
   defaults_uncollectible_cost_annual: 0,
   additional_management_cost_annual: 0,
+  ifta_participation_rate_percent: 100,
+  ifta_administration_charge_monthly: 40,
+  ifta_service_cost_monthly: 15,
+  ifta_registration_events_per_year: 1,
+  ifta_annual_registration_administration_fee: 50,
+  ifta_replacement_decals_per_year: 0,
+  ifta_replacement_decal_processing_fee: 15,
+  ifta_additional_permits_administration_revenue_annual: 0,
+  ifta_additional_permits_service_cost_annual: 0,
+  ifta_government_fee_passthrough_annual: 0,
+  tractor_physical_damage_participation_rate_percent: 100,
+  trailer_physical_damage_participation_rate_percent: 100,
+  tractor_physical_damage_actual_premium_monthly: 300,
+  trailer_physical_damage_actual_premium_monthly: 50,
+  physical_damage_markup_percent: 15,
+  physical_damage_service_cost_monthly: 0,
+  indiana_liability_insurance_savings_percent: 0,
+  indiana_physical_damage_savings_percent: 0,
+  indiana_other_operating_savings_monthly: 0,
+  indiana_relocation_one_time_cost: 0,
   dso_weeks: 6,
   settlement_float_weeks: 2,
   claims_reserve_weeks: 8
@@ -106,13 +146,70 @@ export function ancillaryContribution(inputs: FinancialInputs) {
   const eldCost = inputs.estimated_eld_cost_monthly * MONTHS_PER_YEAR + inputs.incremental_eld_admin_expense;
   const fuelGross = inputs.fuel_administration_fee_per_gallon * inputs.illustrative_annual_fuel_consumption_gallons;
   const fuelCost = inputs.incremental_fuel_admin_expense;
+  const iftaParticipation = inputs.ifta_participation_rate_percent / 100;
+  const iftaCommercialGross = (inputs.ifta_administration_charge_monthly * MONTHS_PER_YEAR + inputs.ifta_annual_registration_administration_fee * inputs.ifta_registration_events_per_year + inputs.ifta_replacement_decal_processing_fee * inputs.ifta_replacement_decals_per_year + inputs.ifta_additional_permits_administration_revenue_annual) * iftaParticipation;
+  const iftaCost = (inputs.ifta_service_cost_monthly * MONTHS_PER_YEAR + inputs.ifta_additional_permits_service_cost_annual) * iftaParticipation;
+  const tractorParticipation = inputs.tractor_physical_damage_participation_rate_percent / 100;
+  const trailerParticipation = inputs.trailer_physical_damage_participation_rate_percent / 100;
+  const tractorPremiumAnnual = inputs.tractor_physical_damage_actual_premium_monthly * MONTHS_PER_YEAR * tractorParticipation;
+  const trailerPremiumAnnual = inputs.trailer_physical_damage_actual_premium_monthly * MONTHS_PER_YEAR * trailerParticipation;
+  const insuranceServiceCostAnnual = inputs.physical_damage_service_cost_monthly * MONTHS_PER_YEAR * Math.max(tractorParticipation, trailerParticipation);
+  const insuranceCost = tractorPremiumAnnual + trailerPremiumAnnual + insuranceServiceCostAnnual;
+  const insuranceGross = (tractorPremiumAnnual + trailerPremiumAnnual) * (1 + inputs.physical_damage_markup_percent / 100);
+  const totalParticipatingPremiumAnnual = tractorPremiumAnnual + trailerPremiumAnnual;
+  const tractorInsuranceGross = tractorPremiumAnnual * (1 + inputs.physical_damage_markup_percent / 100);
+  const trailerInsuranceGross = trailerPremiumAnnual * (1 + inputs.physical_damage_markup_percent / 100);
+  const tractorServiceCostAllocation = totalParticipatingPremiumAnnual > 0 ? insuranceServiceCostAnnual * tractorPremiumAnnual / totalParticipatingPremiumAnnual : 0;
+  const trailerServiceCostAllocation = totalParticipatingPremiumAnnual > 0 ? insuranceServiceCostAnnual * trailerPremiumAnnual / totalParticipatingPremiumAnnual : 0;
+  const grossRevenue = irpGross + eldGross + fuelGross + iftaCommercialGross + insuranceGross;
+  const expenses = irpCost + eldCost + fuelCost + iftaCost + insuranceCost;
   return {
     irpGross, irpCost, irpNet: irpGross - irpCost,
     eldGross, eldCost, eldNet: eldGross - eldCost,
     fuelGross, fuelCost, fuelNet: fuelGross - fuelCost,
-    grossRevenue: irpGross + eldGross + fuelGross,
-    expenses: irpCost + eldCost + fuelCost,
-    net: irpGross - irpCost + eldGross - eldCost + fuelGross - fuelCost
+    iftaGross: iftaCommercialGross,
+    iftaCost,
+    iftaNet: iftaCommercialGross - iftaCost,
+    iftaRecurringAdministrationNet: (inputs.ifta_administration_charge_monthly - inputs.ifta_service_cost_monthly) * MONTHS_PER_YEAR * iftaParticipation,
+    iftaRegistrationAdministrationProfit: inputs.ifta_annual_registration_administration_fee * inputs.ifta_registration_events_per_year * iftaParticipation,
+    iftaReplacementDecalProcessingProfit: inputs.ifta_replacement_decal_processing_fee * inputs.ifta_replacement_decals_per_year * iftaParticipation,
+    iftaAdditionalPermitsNet: (inputs.ifta_additional_permits_administration_revenue_annual - inputs.ifta_additional_permits_service_cost_annual) * iftaParticipation,
+    iftaParticipationRatePercent: inputs.ifta_participation_rate_percent,
+    iftaGovernmentPassThroughExcludedFromCarrierRevenue: inputs.ifta_government_fee_passthrough_annual * iftaParticipation,
+    physicalDamageInsuranceGross: insuranceGross,
+    physicalDamageInsuranceCost: insuranceCost,
+    physicalDamageInsuranceNet: insuranceGross - insuranceCost,
+    tractorPhysicalDamageInsuranceNet: tractorInsuranceGross - tractorPremiumAnnual - tractorServiceCostAllocation,
+    trailerPhysicalDamageInsuranceNet: trailerInsuranceGross - trailerPremiumAnnual - trailerServiceCostAllocation,
+    tractorPhysicalDamageParticipationRatePercent: inputs.tractor_physical_damage_participation_rate_percent,
+    trailerPhysicalDamageParticipationRatePercent: inputs.trailer_physical_damage_participation_rate_percent,
+    grossRevenue,
+    expenses,
+    net: grossRevenue - expenses
+  };
+}
+
+export function indianaRelocationComparison(inputs: FinancialInputs) {
+  const ancillary = ancillaryContribution(inputs);
+  const illinoisLiabilityAnnual = inputs.liability_insurance_weekly * WEEKS_PER_YEAR;
+  const illinoisPhysicalDamageAnnual = inputs.tractor_physical_damage_actual_premium_monthly * MONTHS_PER_YEAR * inputs.tractor_physical_damage_participation_rate_percent / 100 + inputs.trailer_physical_damage_actual_premium_monthly * MONTHS_PER_YEAR * inputs.trailer_physical_damage_participation_rate_percent / 100;
+  const liabilitySavings = illinoisLiabilityAnnual * inputs.indiana_liability_insurance_savings_percent / 100;
+  const physicalDamageSavings = illinoisPhysicalDamageAnnual * inputs.indiana_physical_damage_savings_percent / 100;
+  const otherSavings = inputs.indiana_other_operating_savings_monthly * MONTHS_PER_YEAR;
+  const annualSavings = liabilitySavings + physicalDamageSavings + otherSavings;
+  const monthlySavings = annualSavings / MONTHS_PER_YEAR;
+  return {
+    illinoisLiabilityInsuranceAnnual: roundMoney(illinoisLiabilityAnnual),
+    illinoisPhysicalDamageActualPremiumAnnual: roundMoney(illinoisPhysicalDamageAnnual),
+    indianaModeledLiabilitySavingsAnnual: roundMoney(liabilitySavings),
+    indianaModeledPhysicalDamageSavingsAnnual: roundMoney(physicalDamageSavings),
+    indianaOtherOperatingSavingsAnnual: roundMoney(otherSavings),
+    indianaTotalModeledAnnualSavings: roundMoney(annualSavings),
+    indianaTotalModeledMonthlySavings: roundMoney(monthlySavings),
+    relocationOneTimeCost: roundMoney(inputs.indiana_relocation_one_time_cost),
+    relocationBreakEvenMonths: monthlySavings > 0 ? roundMoney(inputs.indiana_relocation_one_time_cost / monthlySavings) : null,
+    supplementalNetContributionBeforeRelocationSavings: roundMoney(ancillary.iftaNet + ancillary.physicalDamageInsuranceNet),
+    status: 'MODELING ONLY — genuine Indiana operations, filings, insurance eligibility, licensing, tax, employment/contractor-classification, and counsel review required before activation'
   };
 }
 
@@ -191,6 +288,11 @@ export function calculateProgram(programKey: ProgramKey, overrides?: Partial<Fin
     contractorModeledTrailerCostAnnual: roundMoney(contractorTrailerCost),
     contractorModeledNetBeforeOtherDeductionsAndTaxAnnual: roundMoney(contractorCompensation - contractorTrailerCost),
     contractorModeledNetWeeklyBeforeOtherDeductionsAndTax: roundMoney((contractorCompensation - contractorTrailerCost) / WEEKS_PER_YEAR),
+    supplementalIftaCommercialNetAnnual: roundMoney(ancillary.iftaNet),
+    supplementalPhysicalDamageInsuranceNetAnnual: roundMoney(ancillary.physicalDamageInsuranceNet),
+    supplementalCombinedNetAnnual: roundMoney(ancillary.iftaNet + ancillary.physicalDamageInsuranceNet),
+    iftaGovernmentPassThroughExcludedFromCarrierRevenueAnnual: roundMoney(ancillary.iftaGovernmentPassThroughExcludedFromCarrierRevenue),
+    indianaRelocationComparison: indianaRelocationComparison(inputs),
     entityAllocationStatus: 'COUNSEL/ACCOUNTING ALLOCATION UNRESOLVED — combined economics are not automatically Truck Provider profit or consolidated revenue'
   };
 }
@@ -210,7 +312,8 @@ export function fleetMix(counts: FleetCounts, overrides?: Partial<FinancialInput
   const profitBefore = keys.reduce((sum, key) => sum + perProgram[key].profitBeforeSeparatelyModeledCostsAnnual * (counts[key] || 0), 0);
   const profitAfter = keys.reduce((sum, key) => sum + perProgram[key].profitAfterSeparatelyModeledCostsAnnual * (counts[key] || 0), 0);
   const rentalRevenue = keys.reduce((sum, key) => sum + perProgram[key].trailerRentalRevenue * (counts[key] || 0), 0);
-  const ancillaryGrossPerTruck = ancillaryContribution(inputs).grossRevenue;
+  const ancillaryPerTruck = ancillaryContribution(inputs);
+  const ancillaryGrossPerTruck = ancillaryPerTruck.grossRevenue;
   const consolidatedRevenue = annualFreight + rentalRevenue + ancillaryGrossPerTruck * totalTrucks;
   const carrierOnlyProfit = keys.reduce((sum, key) => sum + perProgram[key].carrierOnlyModeledProfitIndependentEquipmentScenarioAnnual * (counts[key] || 0), 0);
   const equipmentNet = keys.reduce((sum, key) => sum + perProgram[key].equipmentLessorNetIndependentScenarioAnnual * (counts[key] || 0), 0);
@@ -237,6 +340,11 @@ export function fleetMix(counts: FleetCounts, overrides?: Partial<FinancialInput
     carrierOnlyRequiredExpenseReductionToTarget: roundMoney(Math.max(0, targetProfit - carrierOnlyProfit)),
     carrierOnlyRequiredRetentionPercentToTarget: annualFreight ? roundPercent(23 + (targetProfit - carrierOnlyProfit) / annualFreight * 100) : 0,
     trailerRentalRevenue: roundMoney(rentalRevenue),
+    supplementalIftaCommercialNetAnnual: roundMoney(ancillaryPerTruck.iftaNet * totalTrucks),
+    supplementalPhysicalDamageInsuranceNetAnnual: roundMoney(ancillaryPerTruck.physicalDamageInsuranceNet * totalTrucks),
+    supplementalCombinedNetAnnual: roundMoney((ancillaryPerTruck.iftaNet + ancillaryPerTruck.physicalDamageInsuranceNet) * totalTrucks),
+    indianaRelocationComparison: indianaRelocationComparison(inputs),
+    indianaModeledFleetSavingsAnnual: roundMoney(indianaRelocationComparison(inputs).indianaTotalModeledAnnualSavings * totalTrucks),
     workingCapitalRequirement: roundMoney(workingCapital),
     monthlyOperatingCashFlowBeforeWorkingCapital: roundMoney(profitBefore / MONTHS_PER_YEAR),
     perProgram

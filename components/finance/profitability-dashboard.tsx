@@ -7,7 +7,7 @@ import {
 } from 'recharts';
 import {
   DEFAULT_FINANCIAL_INPUTS, PROGRAMS, actualVsProjected, ancillaryContribution, breakEvenTrailerCost,
-  calculateAllPrograms, fleetMix, inclusiveOptionContractorComparison, mergedInputs, operatingExpenses,
+  calculateAllPrograms, fleetMix, inclusiveOptionContractorComparison, mergedInputs, operatingExpenses, roundPercent,
   sensitivitySeries, type FinancialInputs, type FleetCounts, type ProgramKey
 } from '@/lib/finance/engine';
 import { rowsToCsv, rowsToXlsx, downloadBlob } from '@/lib/finance/exporters';
@@ -41,6 +41,21 @@ const inputControls: { key: keyof FinancialInputs; label: string; min: number; m
   { key: 'onboarding_recruiting_cost_annual', label: 'Onboarding cost / year', min: 0, max: 15000, step: 100, group: 'Separate costs' },
   { key: 'legal_compliance_cost_annual', label: 'Legal/compliance cost / year', min: 0, max: 25000, step: 100, group: 'Separate costs' },
   { key: 'defaults_uncollectible_cost_annual', label: 'Defaults/uncollectible / year', min: 0, max: 25000, step: 100, group: 'Separate costs' },
+  { key: 'ifta_participation_rate_percent', label: 'IFTA participation %', min: 0, max: 100, step: 5, group: 'IFTA' },
+  { key: 'ifta_administration_charge_monthly', label: 'IFTA admin charge / month', min: 0, max: 150, step: 5, group: 'IFTA' },
+  { key: 'ifta_service_cost_monthly', label: 'IFTA servicing cost / month', min: 0, max: 100, step: 5, group: 'IFTA' },
+  { key: 'ifta_annual_registration_administration_fee', label: 'IFTA registration admin fee', min: 0, max: 250, step: 5, group: 'IFTA' },
+  { key: 'ifta_replacement_decals_per_year', label: 'Replacement decals / year', min: 0, max: 10, step: 1, group: 'IFTA' },
+  { key: 'ifta_government_fee_passthrough_annual', label: 'IFTA government pass-through', min: 0, max: 2000, step: 10, group: 'IFTA' },
+  { key: 'tractor_physical_damage_participation_rate_percent', label: 'Tractor PD participation %', min: 0, max: 100, step: 5, group: 'Insurance' },
+  { key: 'trailer_physical_damage_participation_rate_percent', label: 'Trailer PD participation %', min: 0, max: 100, step: 5, group: 'Insurance' },
+  { key: 'tractor_physical_damage_actual_premium_monthly', label: 'Tractor premium / month', min: 0, max: 800, step: 10, group: 'Insurance' },
+  { key: 'trailer_physical_damage_actual_premium_monthly', label: 'Trailer premium / month', min: 0, max: 300, step: 5, group: 'Insurance' },
+  { key: 'physical_damage_markup_percent', label: 'Physical damage markup %', min: 0, max: 25, step: 5, group: 'Insurance' },
+  { key: 'indiana_liability_insurance_savings_percent', label: 'IN liability savings %', min: 0, max: 40, step: 1, group: 'Indiana relocation' },
+  { key: 'indiana_physical_damage_savings_percent', label: 'IN physical damage savings %', min: 0, max: 40, step: 1, group: 'Indiana relocation' },
+  { key: 'indiana_other_operating_savings_monthly', label: 'IN other savings / month', min: 0, max: 1000, step: 25, group: 'Indiana relocation' },
+  { key: 'indiana_relocation_one_time_cost', label: 'Relocation one-time cost', min: 0, max: 100000, step: 1000, group: 'Indiana relocation' },
   { key: 'target_operating_profit_margin_percent', label: 'Target margin %', min: 5, max: 25, step: 0.5, group: 'Targets' },
   { key: 'dso_weeks', label: 'DSO weeks', min: 0, max: 12, step: 0.5, group: 'Working capital' },
   { key: 'settlement_float_weeks', label: 'Settlement float weeks', min: 0, max: 6, step: 0.5, group: 'Working capital' },
@@ -97,8 +112,11 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios }: { scenar
   const ancillaryData = [
     { name: 'IRP', gross: ancillary.irpGross, cost: ancillary.irpCost, net: ancillary.irpNet },
     { name: 'ELD', gross: ancillary.eldGross, cost: ancillary.eldCost, net: ancillary.eldNet },
-    { name: 'Fuel admin', gross: ancillary.fuelGross, cost: ancillary.fuelCost, net: ancillary.fuelNet }
+    { name: 'Fuel admin', gross: ancillary.fuelGross, cost: ancillary.fuelCost, net: ancillary.fuelNet },
+    { name: 'IFTA admin', gross: ancillary.iftaGross, cost: ancillary.iftaCost, net: ancillary.iftaNet },
+    { name: 'Physical damage', gross: ancillary.physicalDamageInsuranceGross, cost: ancillary.physicalDamageInsuranceCost, net: ancillary.physicalDamageInsuranceNet }
   ];
+  const relocation = programs.standard_rental.indianaRelocationComparison;
   const waterfall = useMemo(() => {
     const share = programs.standard_rental.economicShareRevenue;
     const ancillaryNet = programs.standard_rental.ancillary.net;
@@ -173,7 +191,12 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios }: { scenar
       ['Combined economic contribution', fleet.annualCombinedEconomicContributionBeforeEntityAllocation],
       ['Carrier-only modeled profit', fleet.annualCarrierOnlyModeledProfitIndependentEquipmentScenario],
       ['Independent equipment lessor net', fleet.annualEquipmentLessorNetIndependentScenario],
-      ['Working capital requirement', fleet.workingCapitalRequirement]
+      ['Working capital requirement', fleet.workingCapitalRequirement],
+      ['IFTA commercial administration net fleet', fleet.supplementalIftaCommercialNetAnnual],
+      ['Supplemental insurance net fleet', fleet.supplementalPhysicalDamageInsuranceNetAnnual],
+      ['Government pass-through excluded from carrier revenue', ancillary.iftaGovernmentPassThroughExcludedFromCarrierRevenue],
+      ['Indiana modeled fleet savings annual', fleet.indianaModeledFleetSavingsAnnual],
+      ['Indiana relocation break-even months', fleet.indianaRelocationComparison.relocationBreakEvenMonths ?? 'insufficient savings']
     ];
   }
 
@@ -198,6 +221,7 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios }: { scenar
       <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Combined annual contribution</div><div className="text-3xl font-bold">{money(fleet.annualCombinedEconomicContributionBeforeEntityAllocation)}</div></div>
       <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Carrier-only modeled profit</div><div className="text-3xl font-bold">{money(fleet.annualCarrierOnlyModeledProfitIndependentEquipmentScenario)}</div><div className="text-xs text-muted">{fleet.carrierOnlyFreightMarginPercent}% freight margin</div></div>
       <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Working capital requirement</div><div className="text-3xl font-bold">{money(fleet.workingCapitalRequirement)}</div></div>
+      <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Supplemental IFTA/insurance net</div><div className="text-3xl font-bold">{money(fleet.supplementalCombinedNetAnnual)}</div><div className="mt-1 text-xs text-muted">Commercial administration only; government pass-throughs excluded</div></div>
     </div>
 
     <section className="rounded-xl border border-border bg-card p-5 shadow-sm">
@@ -253,6 +277,8 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios }: { scenar
     <div className="grid gap-5 xl:grid-cols-2">
       <section className="rounded-xl border border-border bg-card p-5 shadow-sm"><h3 className="font-semibold">Monthly cash flow forecast</h3><div className="mt-3 h-64"><ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={200}><ComposedChart data={cashFlowData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="month" /><YAxis tickFormatter={(v) => `$${Number(v) / 1000}k`} /><Tooltip formatter={(v) => money(Number(v))} /><Legend /><Bar dataKey="operatingCash" fill="#2563eb" /><Bar dataKey="workingCapitalInvestment" fill="#dc2626" /><Line dataKey="net" stroke="#059669" strokeWidth={2} /></ComposedChart></ResponsiveContainer></div></section>
       <section className="rounded-xl border border-border bg-card p-5 shadow-sm"><h3 className="font-semibold">Actual versus forecast</h3><label className="mt-3 block text-sm font-medium">Actual annual profit input (optional synthetic actual)<input aria-label="Actual annual profit input" className={inputClass} type="number" value={actualAnnualProfit} onChange={(event) => setActualAnnualProfit(event.target.value)} placeholder="Leave blank when actual data is unavailable" /></label><div className="mt-4 rounded-lg bg-slate-50 p-4 text-sm">{actualComparison.status === 'insufficient_data' ? <span><strong>Insufficient data.</strong> Missing actual results are not treated as zero and no actual-versus-forecast variance is fabricated.</span> : <span>Projected {money2(Number(actualComparison.projected ?? 0))}; actual {money2(Number(actualComparison.actual ?? 0))}; variance {money2(Number(actualComparison.variance ?? 0))} ({actualComparison.variancePercent}%) — {actualComparison.result}</span>}</div></section>
+      <section className="rounded-xl border border-border bg-card p-5 shadow-sm xl:col-span-2"><h3 className="font-semibold">IFTA and optional supplemental insurance modeling</h3><div className="mt-3 grid gap-3 md:grid-cols-4 xl:grid-cols-6">{Object.entries({ 'IFTA commercial net / truck': { value: ancillary.iftaNet, type: 'money' }, 'IFTA registration profit / truck': { value: ancillary.iftaRegistrationAdministrationProfit, type: 'money' }, 'IFTA decal profit / truck': { value: ancillary.iftaReplacementDecalProcessingProfit, type: 'money' }, 'IFTA participation': { value: ancillary.iftaParticipationRatePercent, type: 'percent' }, 'Physical damage net / truck': { value: ancillary.physicalDamageInsuranceNet, type: 'money' }, 'Tractor insurance net / truck': { value: ancillary.tractorPhysicalDamageInsuranceNet, type: 'money' }, 'Trailer insurance net / truck': { value: ancillary.trailerPhysicalDamageInsuranceNet, type: 'money' }, 'Tractor participation': { value: ancillary.tractorPhysicalDamageParticipationRatePercent, type: 'percent' }, 'Trailer participation': { value: ancillary.trailerPhysicalDamageParticipationRatePercent, type: 'percent' }, 'Combined net / truck': { value: ancillary.iftaNet + ancillary.physicalDamageInsuranceNet, type: 'money' }, 'Fleet supplemental net': { value: fleet.supplementalCombinedNetAnnual, type: 'money' }, 'Government pass-through excluded': { value: ancillary.iftaGovernmentPassThroughExcludedFromCarrierRevenue, type: 'money' } }).map(([label, item]) => <div key={label} className="rounded-lg bg-slate-50 p-3"><div className="text-xs text-muted">{label}</div><div className="text-lg font-bold">{item.type === 'percent' ? `${roundPercent(Number(item.value))}%` : money(Number(item.value))}</div></div>)}</div><p className="mt-3 text-xs text-amber-800">Modeling only. IFTA charges, insurance markups, commissions, referral fees, group policies, licensing, contractor choice, refunds, and cancellation/proration require insurer/counsel/licensing approval before activation. Government taxes and fees are pass-through amounts and are never classified as carrier profit.</p></section>
+      <section className="rounded-xl border border-border bg-card p-5 shadow-sm xl:col-span-2"><h3 className="font-semibold">Indiana versus Illinois relocation sensitivity</h3><div className="mt-3 grid gap-3 md:grid-cols-5">{Object.entries({ 'IL liability baseline': relocation.illinoisLiabilityInsuranceAnnual, 'IN liability savings': relocation.indianaModeledLiabilitySavingsAnnual, 'IN physical damage savings': relocation.indianaModeledPhysicalDamageSavingsAnnual, 'Total modeled annual savings': relocation.indianaTotalModeledAnnualSavings, 'Break-even months': relocation.relocationBreakEvenMonths ?? 'insufficient savings' }).map(([label, value]) => <div key={label} className="rounded-lg bg-slate-50 p-3"><div className="text-xs text-muted">{label}</div><div className="text-lg font-bold">{typeof value === 'number' ? money(value) : value}</div></div>)}</div><p className="mt-3 text-xs text-muted">{relocation.status}. Address changes alone do not establish insurance eligibility, tax nexus, operating authority, or governing-law outcomes.</p></section>
       <section className="rounded-xl border border-border bg-card p-5 shadow-sm xl:col-span-2"><h3 className="font-semibold">Trailer-inclusive contractor comparison</h3><div className="mt-3 grid gap-3 md:grid-cols-4">{Object.entries({ '7-point difference': inclusiveComparison.sevenPointImpliedCompensationDifference, 'Standard rent': inclusiveComparison.standardRentAnnual, 'Newer rent': inclusiveComparison.newerRentAnnual, 'Standard fixed cost': inclusiveComparison.standardFixedRentalEconomicCost, 'Newer fixed cost': inclusiveComparison.newerFixedRentalEconomicCost, 'Incremental vs standard': inclusiveComparison.incrementalCostVsStandard, 'Incremental vs newer': inclusiveComparison.incrementalCostVsNewer }).map(([label, value]) => <div key={label} className="rounded-lg bg-slate-50 p-3"><div className="text-xs text-muted">{label}</div><div className="text-lg font-bold">{money(Number(value))}</div></div>)}</div><p className="mt-3 text-xs text-muted">Transparent contractor-facing comparison before any genuine additional included services. It does not represent the inclusive option as necessarily cheaper.</p></section>
     </div>
   </div>;

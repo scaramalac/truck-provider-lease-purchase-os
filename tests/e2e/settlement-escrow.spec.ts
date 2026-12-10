@@ -119,6 +119,10 @@ test('synthetic settlement posts through three-person separation and escrow work
   await draftForm.locator('input[name="maintenanceReserveBasis"]').fill('Synthetic maintenance reserve authorization');
   await draftForm.locator('input[name="escrowContributionCents"]').fill('5000');
   await draftForm.locator('input[name="escrowBasis"]').fill('Synthetic security escrow authorization');
+  await draftForm.locator('input[name="iftaAdministrationChargeCents"]').fill('923');
+  await draftForm.locator('input[name="iftaAdministrationBasis"]').fill('Synthetic IFTA enrollment/version disclosure');
+  await draftForm.locator('input[name="supplementalInsuranceChargeCents"]').fill('7958');
+  await draftForm.locator('input[name="supplementalInsuranceBasis"]').fill('Synthetic voluntary physical damage enrollment pending activation');
   await draftForm.getByRole('button', { name: 'Create draft' }).click();
   await expect(page.getByText('Synthetic settlement draft created and reconciled to source freight.')).toBeVisible();
   await expect(page.locator('tr', { hasText: contractorName }).first()).toContainText('draft');
@@ -142,6 +146,8 @@ test('synthetic settlement posts through three-person separation and escrow work
   await posterPage.locator('tr', { hasText: contractorName }).first().getByRole('link', { name: 'View statement' }).click();
   await expect(posterPage.getByRole('heading', { name: 'Contractor Settlement Statement' })).toBeVisible();
   await expect(posterPage.getByText('Deductions and contractor-owned reserve contributions')).toBeVisible();
+  await expect(posterPage.getByText('IFTA administration service charge')).toBeVisible();
+  await expect(posterPage.getByText('Optional supplemental insurance charge')).toBeVisible();
   await posterContext.close();
 
   const correctorContext = await browser.newContext();

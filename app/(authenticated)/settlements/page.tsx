@@ -69,6 +69,10 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
           <Field label="Fuel basis"><input className={inputClass} name="fuelAdministrationBasis" placeholder="Required when amount is nonzero" /></Field>
           <Field label="Insurance cents"><input className={inputClass} name="insuranceChargeCents" inputMode="numeric" defaultValue="0" /></Field>
           <Field label="Insurance basis"><input className={inputClass} name="insuranceBasis" placeholder="Required when amount is nonzero" /></Field>
+          <Field label="IFTA administration cents"><input className={inputClass} name="iftaAdministrationChargeCents" inputMode="numeric" defaultValue="0" /></Field>
+          <Field label="IFTA administration basis"><input className={inputClass} name="iftaAdministrationBasis" placeholder="Enrollment/version required when nonzero" /></Field>
+          <Field label="Supplemental insurance cents"><input className={inputClass} name="supplementalInsuranceChargeCents" inputMode="numeric" defaultValue="0" /></Field>
+          <Field label="Supplemental insurance basis"><input className={inputClass} name="supplementalInsuranceBasis" placeholder="Voluntary enrollment required when nonzero" /></Field>
           <Field label="Other authorized deduction cents"><input className={inputClass} name="authorizedDeductionCents" inputMode="numeric" defaultValue="0" /></Field>
           <Field label="Other deduction contractual/legal basis"><input className={inputClass} name="authorizedDeductionBasis" placeholder="Required when other deduction is nonzero" /></Field>
           <Field label="Maintenance reserve cents"><input className={inputClass} name="maintenanceReserveContributionCents" inputMode="numeric" defaultValue="0" /></Field>

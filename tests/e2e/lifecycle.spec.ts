@@ -102,6 +102,10 @@ test('contractor portal shows scoped lifecycle, ownership, documents, statement,
   await expect(page.getByText('Truck payment history, remaining purchase obligations, and ownership progress')).toBeVisible();
   await expect(page.getByText('$50,000.00').first()).toBeVisible();
   await expect(page.getByText('Management profitability, other contractors, internal legal analysis, and privileged workflows are excluded.')).toBeVisible();
+  await expect(page.getByText('Optional IFTA and supplemental insurance disclosures')).toBeVisible();
+  await expect(page.getByText('IFTA administration').first()).toBeVisible();
+  await expect(page.getByText('tractor_physical_damage').first()).toBeVisible();
+  await expect(page.getByText('No IFTA administration fee, insurance charge, markup, commission, referral fee, or supplemental product is active.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Profitability' })).toHaveCount(0);
   const statement = await page.request.get('/portal/statement.csv');
   expect(statement.status()).toBe(200);

@@ -52,9 +52,31 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
   await expect(page.getByText('Synthetic Contractor 1 LLC').first()).toBeVisible();
 
   await page.getByRole('link', { name: 'Compliance' }).click();
-  await expect(page.getByRole('heading', { name: 'Compliance' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Compliance', exact: true })).toBeVisible();
   await expect(page.getByText('Production consequential actions remain disabled')).toBeVisible();
   await expect(page.getByRole('cell', { name: 'contract_execution' })).toBeVisible();
+  await expect(page.getByText('IFTA administration control status')).toBeVisible();
+  await expect(page.getByText('Optional supplemental insurance control status')).toBeVisible();
+  await expect(page.getByText('Effective-dated Illinois/Indiana location records')).toBeVisible();
+  await expect(page.getByText('Indiana relocation activation checklist')).toBeVisible();
+  const iftaEventForm = page.locator('form:has(select[name="iftaEnrollmentId"])');
+  await iftaEventForm.locator('select[name="eventType"]').selectOption('additional_permit');
+  await iftaEventForm.locator('input[name="eventSubtype"]').fill(`pw-permit-${Date.now()}`);
+  await iftaEventForm.locator('input[name="governmentPassThroughCents"]').fill('5000');
+  await iftaEventForm.locator('input[name="administrationRevenueCents"]').fill('1000');
+  await iftaEventForm.locator('input[name="servicingCostCents"]').fill('500');
+  await iftaEventForm.getByRole('button', { name: 'Record synthetic event' }).click();
+  await expect(page.getByText('Synthetic supplemental control update recorded')).toBeVisible();
+  const insuranceCancelForm = page.locator('form:has(select[name="insuranceEnrollmentId"])');
+  await insuranceCancelForm.locator('input[name="cancellationDate"]').fill('2026-06-30');
+  await insuranceCancelForm.locator('input[name="cancellationRefundCents"]').fill('1250');
+  await insuranceCancelForm.getByRole('button', { name: 'Record modeling cancellation' }).click();
+  await expect(page.getByText('Synthetic supplemental control update recorded')).toBeVisible();
+  const relocationForm = page.locator('form:has(select[name="relocationTaskId"])');
+  await relocationForm.locator('select[name="status"]').selectOption('in_progress');
+  await relocationForm.locator('input[name="completionNotes"]').fill('Synthetic checklist workflow regression note.');
+  await relocationForm.getByRole('button', { name: 'Update checklist' }).click();
+  await expect(page.getByText('Synthetic supplemental control update recorded')).toBeVisible();
 
   await page.getByRole('link', { name: 'Integrations' }).click();
   await expect(page.getByRole('heading', { name: 'Integrations' })).toBeVisible();
@@ -232,11 +254,12 @@ test('legal approver can record evidence-backed approval without unlocking missi
   await page.waitForURL(/lease-agreements/);
 
   await page.goto('/compliance');
-  await page.locator('select[name="launchGateId"]').selectOption({ label: 'Contract execution' });
-  await page.locator('select[name="domain"]').selectOption('legal');
-  await page.locator('input[name="evidenceDocumentId"]').fill(evidence.rows[0]!.id);
-  await page.locator('input[name="artifactHash"]').fill(evidence.rows[0]!.sha256);
-  await page.getByRole('button', { name: 'Record approval' }).click();
+  const launchApprovalForm = page.locator('form:has(select[name="launchGateId"])');
+  await launchApprovalForm.locator('select[name="launchGateId"]').selectOption({ label: 'Contract execution' });
+  await launchApprovalForm.locator('select[name="domain"]').selectOption('legal');
+  await launchApprovalForm.locator('input[name="evidenceDocumentId"]').fill(evidence.rows[0]!.id);
+  await launchApprovalForm.locator('input[name="artifactHash"]').fill(evidence.rows[0]!.sha256);
+  await launchApprovalForm.getByRole('button', { name: 'Record approval' }).click();
   await page.waitForURL(/approval=submitted/);
   const gateStatus = await systemDb(async (db) => db.query<{ status: string }>(`select status from launch_gates where organization_id=$1 and code='contract_execution'`, [organizationId]));
   expect(gateStatus.rows[0]!.status).toBe('evidence_submitted');

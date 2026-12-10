@@ -11,7 +11,7 @@ This module implements synthetic-only settlement, ledger, escrow, and reserve ac
 - Contract instances must reference an exact configured program option.
 - Contractor percentage applies to linehaul only; documented customer-billed accessorials pass through at 100%.
 - Tractor payments, trailer rent, IRP, and ELD amounts derive from contract/configuration terms.
-- Variable fuel, insurance, other deduction, reserve, escrow, credit, and debit amounts require positive integer-cent input and explicit documented contractual or legal basis.
+- Variable fuel, insurance, IFTA administration, supplemental insurance, other deduction, reserve, escrow, credit, and debit amounts require positive integer-cent input and explicit documented contractual or legal basis.
 - Database constraints require negative amounts and a documented basis for deduction/reserve lines.
 - Source-reference uniqueness prevents duplicate settlement and deduction postings.
 - Approved synthetic Datatruck freight CSV rows materialize into settlement staging with exact control totals, duplicate/replay protection, contractor/contract ownership validation, and correction-revision voiding of unsettled superseded rows.
@@ -34,6 +34,8 @@ Synthetic settlement postings use these seeded accounts:
 - `2120` Maintenance reserve liability.
 - `2130` Tire reserve liability.
 - `2200` Contractor deductions clearing.
+- `2210` Supplemental insurance clearing pending insurer-approved allocation.
+- `4100` IFTA commercial administration revenue; government pass-through amounts remain excluded.
 
 Authoritative amounts are integer cents. Percentage compensation uses exact integer arithmetic with a single half-up rounding step. The general-ledger CSV export is permission-controlled and neutralizes spreadsheet formulas.
 

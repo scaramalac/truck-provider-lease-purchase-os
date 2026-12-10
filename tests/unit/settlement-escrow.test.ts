@@ -15,6 +15,8 @@ const baseInput = {
   eldChargeCents: 4_600,
   fuelAdministrationChargeCents: 1_500,
   insuranceChargeCents: 2_000,
+  iftaAdministrationChargeCents: 0,
+  supplementalInsuranceChargeCents: 0,
   authorizedDeductionCents: 0,
   maintenanceReserveContributionCents: 10_000,
   tireReserveContributionCents: 5_000,
@@ -41,6 +43,16 @@ describe('settlement and escrow exact calculations', () => {
   it('requires documented basis for every variable deduction, reserve, and adjustment', () => {
     expect(() => calculateSettlement({ ...baseInput, escrowBasis: undefined }, 'basis-test')).toThrow(/security escrow contribution requires documented/);
     expect(() => calculateSettlement({ ...baseInput, adjustmentDebitCents: 100 }, 'basis-test')).toThrow(/adjustment debit requires documented/);
+  });
+
+
+  it('separates documented IFTA administration and supplemental insurance deductions', () => {
+    const result = calculateSettlement({ ...baseInput, iftaAdministrationChargeCents: 923, iftaAdministrationBasis: 'IFTA administration enrollment SYN-IFTA-1', supplementalInsuranceChargeCents: 7958, supplementalInsuranceBasis: 'Voluntary physical damage enrollment SYN-PD-1 pending activation controls' }, 'supplemental-test');
+    expect(result.lines.find((line) => line.lineType === 'ifta_administration_charge')?.amountCents).toBe(-923);
+    expect(result.lines.find((line) => line.lineType === 'supplemental_insurance_charge')?.amountCents).toBe(-7958);
+    expect(result.totalDeductionsCents).toBe(137_100 + 923 + 7958);
+    expect(() => calculateSettlement({ ...baseInput, iftaAdministrationChargeCents: 923 }, 'missing-ifta-basis')).toThrow(/IFTA administration charge requires documented/);
+    expect(() => calculateSettlement({ ...baseInput, supplementalInsuranceChargeCents: 100 }, 'missing-insurance-basis')).toThrow(/supplemental insurance charge requires documented/);
   });
 
   it('marks negative settlements for review instead of silently zeroing them', () => {

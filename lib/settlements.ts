@@ -1,6 +1,6 @@
 export const SETTLEMENT_DEDUCTION_TYPES = [
   'tractor_payment','trailer_rental','irp_charge','eld_charge','fuel_administration_charge','insurance_charge',
-  'authorized_deduction','maintenance_reserve_contribution','tire_reserve_contribution','escrow_contribution'
+  'ifta_administration_charge','supplemental_insurance_charge','authorized_deduction','maintenance_reserve_contribution','tire_reserve_contribution','escrow_contribution'
 ] as const;
 
 export type SettlementDeductionType = typeof SETTLEMENT_DEDUCTION_TYPES[number];
@@ -15,10 +15,14 @@ export type SettlementComponentInput = {
   eldChargeCents: number;
   fuelAdministrationChargeCents: number;
   insuranceChargeCents: number;
+  iftaAdministrationChargeCents: number;
+  supplementalInsuranceChargeCents: number;
   authorizedDeductionCents: number;
   authorizedDeductionBasis?: string | undefined;
   fuelAdministrationBasis?: string | undefined;
   insuranceBasis?: string | undefined;
+  iftaAdministrationBasis?: string | undefined;
+  supplementalInsuranceBasis?: string | undefined;
   maintenanceReserveBasis?: string | undefined;
   tireReserveBasis?: string | undefined;
   escrowBasis?: string | undefined;
@@ -64,6 +68,8 @@ export function calculateSettlement(input: SettlementComponentInput, sourceRefer
   const documentedVariableDeductions: Array<[string, number, string | undefined]> = [
     ['fuel administration charge', input.fuelAdministrationChargeCents, input.fuelAdministrationBasis],
     ['insurance charge', input.insuranceChargeCents, input.insuranceBasis],
+    ['IFTA administration charge', input.iftaAdministrationChargeCents, input.iftaAdministrationBasis],
+    ['supplemental insurance charge', input.supplementalInsuranceChargeCents, input.supplementalInsuranceBasis],
     ['maintenance reserve contribution', input.maintenanceReserveContributionCents, input.maintenanceReserveBasis],
     ['tire reserve contribution', input.tireReserveContributionCents, input.tireReserveBasis],
     ['security escrow contribution', input.escrowContributionCents, input.escrowBasis],
@@ -87,6 +93,8 @@ export function calculateSettlement(input: SettlementComponentInput, sourceRefer
     ...deductionLine('eld_charge', input.eldChargeCents, 'ELD charge', 'Approved settlement deduction authorization: ELD charge', `${sourceReference}:eld`),
     ...deductionLine('fuel_administration_charge', input.fuelAdministrationChargeCents, 'Fuel administration charge', input.fuelAdministrationBasis ?? '', `${sourceReference}:fuel-admin`),
     ...deductionLine('insurance_charge', input.insuranceChargeCents, 'Contractor-elected insurance charge', input.insuranceBasis ?? '', `${sourceReference}:insurance`),
+    ...deductionLine('ifta_administration_charge', input.iftaAdministrationChargeCents, 'IFTA administration service charge', input.iftaAdministrationBasis ?? '', `${sourceReference}:ifta-admin`),
+    ...deductionLine('supplemental_insurance_charge', input.supplementalInsuranceChargeCents, 'Optional supplemental insurance charge', input.supplementalInsuranceBasis ?? '', `${sourceReference}:supplemental-insurance`),
     ...deductionLine('authorized_deduction', input.authorizedDeductionCents, 'Other authorized deduction', input.authorizedDeductionBasis ?? '', `${sourceReference}:authorized-deduction`),
     ...deductionLine('maintenance_reserve_contribution', input.maintenanceReserveContributionCents, 'Maintenance reserve contribution', input.maintenanceReserveBasis ?? '', `${sourceReference}:maintenance-reserve`),
     ...deductionLine('tire_reserve_contribution', input.tireReserveContributionCents, 'Tire reserve contribution', input.tireReserveBasis ?? '', `${sourceReference}:tire-reserve`),

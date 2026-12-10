@@ -24,7 +24,7 @@ async function main() {
   const warnings: string[] = [];
   const rows = [];
 
-  if (inventory.length !== 32) errors.push(`inventory count ${inventory.length}; expected 32`);
+  if (inventory.length !== 35) errors.push(`inventory count ${inventory.length}; expected 35`);
   const dataBySlug = new Map(data.map((entry) => [entry.slug, entry]));
   const bannedPatterns = [
     /\bAFC Transport\b/i,
@@ -87,7 +87,7 @@ async function main() {
   if (!/prepayment penalty[^.]*\$0|\$0[^.]*prepayment penalty/i.test(combined)) warnings.push('zero prepayment penalty is present but phrasing should receive counsel confirmation');
 
   const decisions = parseManagementDecisionWorkbook(fs.readFileSync(path.join(root, 'management-decision-workbook.html'), 'utf8'));
-  if (decisions.length !== 171) errors.push(`decision workbook row count ${decisions.length}; expected 171`);
+  if (decisions.length !== 174) errors.push(`decision workbook row count ${decisions.length}; expected 174`);
 
   const report = {
     generated_at: new Date().toISOString(),

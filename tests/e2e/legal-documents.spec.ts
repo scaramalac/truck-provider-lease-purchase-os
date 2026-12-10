@@ -25,7 +25,7 @@ test('owner can search, preview, download, assemble, and inspect legal decision 
   await signInOwner(page);
   await page.goto('/legal-documents');
   await expect(page.getByRole('heading', { name: 'Legal Documents' })).toBeVisible();
-  await expect(page.getByText('32-document authoritative legal package')).toBeVisible();
+  await expect(page.getByText('35-document authoritative legal package')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Independent Contractor Operating Agreement' })).toBeVisible();
 
   await page.locator('input[name="q"]').fill('security escrow');
@@ -63,7 +63,7 @@ test('owner can create a synthetic draft contract and assemble an immutable pack
   await expect(page.getByText('Synthetic draft contract instance created.')).toBeVisible();
   await page.getByRole('button', { name: 'Assemble package' }).first().click();
   await expect(page.getByText('Synthetic contract package assembled into immutable private storage.')).toBeVisible();
-  await expect(page.getByText('32-document synthetic contract package').first()).toBeVisible();
+  await expect(page.getByText('35-document synthetic contract package').first()).toBeVisible();
   const downloadPromise = page.waitForEvent('download');
   await page.locator('a', { hasText: 'contract-package-' }).first().click();
   const download = await downloadPromise;

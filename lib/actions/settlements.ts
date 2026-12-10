@@ -110,6 +110,10 @@ export async function createSettlementDraftAction(formData: FormData) {
         fuelAdministrationBasis: optionalString(formData, 'fuelAdministrationBasis') ?? undefined,
         insuranceChargeCents: integerCents(formData, 'insuranceChargeCents'),
         insuranceBasis: optionalString(formData, 'insuranceBasis') ?? undefined,
+        iftaAdministrationChargeCents: integerCents(formData, 'iftaAdministrationChargeCents'),
+        iftaAdministrationBasis: optionalString(formData, 'iftaAdministrationBasis') ?? undefined,
+        supplementalInsuranceChargeCents: integerCents(formData, 'supplementalInsuranceChargeCents'),
+        supplementalInsuranceBasis: optionalString(formData, 'supplementalInsuranceBasis') ?? undefined,
         authorizedDeductionCents: integerCents(formData, 'authorizedDeductionCents'),
         authorizedDeductionBasis: optionalString(formData, 'authorizedDeductionBasis') ?? undefined,
         maintenanceReserveContributionCents: integerCents(formData, 'maintenanceReserveContributionCents'),
@@ -270,8 +274,10 @@ export async function postSettlementAction(formData: FormData) {
     const maintenanceReserveTotal = reserveAmount('maintenance_reserve_contribution');
     const tireReserveTotal = reserveAmount('tire_reserve_contribution');
     const escrowReserveTotal = reserveAmount('escrow_contribution');
+    const iftaAdministrationTotal = reserveAmount('ifta_administration_charge');
+    const supplementalInsuranceTotal = reserveAmount('supplemental_insurance_charge');
     const reserveTotal = maintenanceReserveTotal + tireReserveTotal + escrowReserveTotal;
-    const otherDeductions = Number(statement.total_deductions_cents) - reserveTotal;
+    const otherDeductions = Number(statement.total_deductions_cents) - reserveTotal - iftaAdministrationTotal - supplementalInsuranceTotal;
     const compensationDebit = Number(statement.contractor_compensation_cents) + lines.rows.filter((row) => row.line_type === 'adjustment_credit').reduce((sum, row) => sum + Number(row.amount_cents), 0);
     const net = Number(statement.net_settlement_cents);
     const postings = [
@@ -281,6 +287,8 @@ export async function postSettlementAction(formData: FormData) {
       { code: '2100', debit: 0, credit: escrowReserveTotal, memo: 'Contractor-owned security escrow principal liability' },
       { code: '2120', debit: 0, credit: maintenanceReserveTotal, memo: 'Contractor-owned maintenance reserve liability' },
       { code: '2130', debit: 0, credit: tireReserveTotal, memo: 'Contractor-owned tire reserve liability' },
+      { code: '4100', debit: 0, credit: iftaAdministrationTotal, memo: 'IFTA commercial administration revenue; government pass-through excluded' },
+      { code: '2210', debit: 0, credit: supplementalInsuranceTotal, memo: 'Supplemental insurance clearing pending insurer-approved premium allocation' },
       { code: '2200', debit: 0, credit: otherDeductions, memo: 'Other authorized contractor deductions clearing' }
     ].filter((row) => row.debit || row.credit);
     const journalLineInputs = [];

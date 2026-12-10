@@ -32,7 +32,7 @@ describe('PostgreSQL foundation controls', () => {
   it('has versioned migrations and critical foundation tables', async () => {
     await systemDb(async (db) => {
       const migrations = await db.query('select filename from schema_migrations order by filename');
-      expect(migrations.rows.map((row) => row.filename)).toEqual(['0001_foundation.sql', '0002_financial_document_integrity.sql', '0003_concurrency_exclusion_constraints.sql', '0004_separation_of_duties.sql', '0005_contractor_invitations.sql', '0006_posting_batch_double_posting.sql', '0007_production_activation_gates.sql', '0008_evidence_backed_gate_checks.sql', '0009_multi_domain_launch_approvals.sql', '0010_organization_seed_identity.sql', '0011_contractor_rls_hardening.sql', '0012_journal_reversal_integrity.sql', '0013_reversal_posting_function.sql', '0014_integration_file_replay_protection.sql', '0015_equipment_owner_legal_entity.sql', '0016_integration_hash_validation.sql', '0017_workflow_subjects.sql', '0018_approved_batch_posting_controls.sql', '0019_login_throttling.sql', '0020_journal_entry_balance_enforcement.sql', '0021_contractor_internal_access_deny.sql', '0022_journal_legal_entity_allocation.sql', '0023_ledger_actor_permissions.sql', '0024_privileged_role_mfa_enforcement.sql', '0025_retroactive_mfa_enforcement.sql', '0026_totp_replay_protection.sql', '0027_backup_search_path_hardening.sql', '0028_explicit_organization_selection.sql', '0029_legal_document_lifecycle.sql', '0030_legal_document_pdf_bytes.sql', '0031_generated_document_immutability.sql', '0032_financial_scenarios.sql', '0033_contractor_equipment_ownership_lifecycle.sql', '0034_onboarding_task_deduplication.sql', '0035_portal_child_record_rls.sql', '0036_contractor_audit_insert.sql', '0037_audit_update_delete_tripwire.sql', '0038_purchase_title_launch_gates.sql', '0039_contractor_completion_statuses.sql', '0040_settlement_escrow_operational_accounting.sql', '0041_settlement_freight_contract_reconciliation.sql', '0042_freight_contractor_rls.sql', '0043_reconciliation_settlement_linkage.sql', '0044_escrow_settlement_line_linkage.sql', '0045_reserve_liability_accounts.sql']);
+      expect(migrations.rows.map((row) => row.filename)).toEqual(['0001_foundation.sql', '0002_financial_document_integrity.sql', '0003_concurrency_exclusion_constraints.sql', '0004_separation_of_duties.sql', '0005_contractor_invitations.sql', '0006_posting_batch_double_posting.sql', '0007_production_activation_gates.sql', '0008_evidence_backed_gate_checks.sql', '0009_multi_domain_launch_approvals.sql', '0010_organization_seed_identity.sql', '0011_contractor_rls_hardening.sql', '0012_journal_reversal_integrity.sql', '0013_reversal_posting_function.sql', '0014_integration_file_replay_protection.sql', '0015_equipment_owner_legal_entity.sql', '0016_integration_hash_validation.sql', '0017_workflow_subjects.sql', '0018_approved_batch_posting_controls.sql', '0019_login_throttling.sql', '0020_journal_entry_balance_enforcement.sql', '0021_contractor_internal_access_deny.sql', '0022_journal_legal_entity_allocation.sql', '0023_ledger_actor_permissions.sql', '0024_privileged_role_mfa_enforcement.sql', '0025_retroactive_mfa_enforcement.sql', '0026_totp_replay_protection.sql', '0027_backup_search_path_hardening.sql', '0028_explicit_organization_selection.sql', '0029_legal_document_lifecycle.sql', '0030_legal_document_pdf_bytes.sql', '0031_generated_document_immutability.sql', '0032_financial_scenarios.sql', '0033_contractor_equipment_ownership_lifecycle.sql', '0034_onboarding_task_deduplication.sql', '0035_portal_child_record_rls.sql', '0036_contractor_audit_insert.sql', '0037_audit_update_delete_tripwire.sql', '0038_purchase_title_launch_gates.sql', '0039_contractor_completion_statuses.sql', '0040_settlement_escrow_operational_accounting.sql', '0041_settlement_freight_contract_reconciliation.sql', '0042_freight_contractor_rls.sql', '0043_reconciliation_settlement_linkage.sql', '0044_escrow_settlement_line_linkage.sql', '0045_reserve_liability_accounts.sql', '0046_supplemental_ifta_insurance_relocation.sql', '0047_supplemental_settlement_lines_and_accounts.sql', '0048_ifta_null_safe_deduplication.sql', '0049_supplemental_insurance_contribution_jurisdictions.sql']);
       const tables = await db.query<{ count: string }>(`select count(*)::text count from information_schema.tables where table_schema='public' and table_name in ('organizations','contractors','equipment_units','business_config_versions','journal_entries','journal_lines','escrow_transactions','document_objects','audit_events','launch_gates')`);
       expect(Number(tables.rows[0]!.count)).toBe(10);
     });
@@ -651,11 +651,14 @@ describe('PostgreSQL foundation controls', () => {
       `select version,terms from business_config_versions order by created_at desc limit 1`
     ));
     const terms = row.rows[0]!.terms as any;
-    expect(row.rows[0]!.version).toBe('1.0.3-approved-business-input-2026-12-10');
+    expect(row.rows[0]!.version).toBe('1.0.4-supplemental-modeling-input-2026-12-10');
     expect(terms.management_decisions_subject_to_counsel.newer_model_trailer_rule.qualification_formula).toBe('trailer_model_year >= reference_model_year - 3 and trailer_model_year <= reference_model_year + 1');
     expect(terms.management_decisions_subject_to_counsel.newer_model_trailer_rule.reference_date).toBe('contract_effective_date');
     expect(terms.management_decisions_subject_to_counsel.newer_model_trailer_rule.non_retroactive_calendar_change).toBe(true);
     expect(terms.additional_terms.financial_rounding_rules_subject_to_accounting_approval.authoritative_posted_amounts).toBe('integer cents');
+    expect(terms.additional_terms.supplemental_programs_modeling_only.ifta.proposed_administration_charge_monthly_cents).toBe(4000);
+    expect(terms.additional_terms.supplemental_programs_modeling_only.physical_damage_insurance.proposed_markup_percent).toBe('15');
+    expect(terms.additional_terms.supplemental_programs_modeling_only.indiana_relocation.address_change_alone_does_not_establish_eligibility_or_governing_law).toBe(true);
     expect(terms.contract_package_version_reference).toBe('1.0.0-final-form-pending-counsel-2026-12-09');
     expect(terms.feature_gates.contract_execution_enabled).toBe(false);
   });
@@ -675,6 +678,53 @@ describe('PostgreSQL foundation controls', () => {
       return enforced.rows[0]!;
     });
     expect(result).toEqual({ mfa_required: true, active_verified_sessions: '0' });
+  });
+
+
+  it('enforces supplemental IFTA and insurance duplicate-charge controls', async () => {
+    const organizationId = await firstOrganization();
+    const contractorId = await firstContractor(organizationId);
+    const tag = suffix();
+    const setup = await systemDb(async (db) => {
+      const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Supplemental Controls ${tag}`]);
+      const enrollment = await db.query<{ id: string }>(
+        `insert into ifta_service_enrollments(organization_id,contractor_id,status,effective_date) values($1,$2,'approved_for_modeling',current_date) returning id`,
+        [organizationId, contractor.rows[0]!.id]
+      );
+      return { testContractorId: contractor.rows[0]!.id, enrollmentId: enrollment.rows[0]!.id };
+    });
+    await expect(systemDb(async (db) => db.query(
+      `insert into ifta_service_enrollments(organization_id,contractor_id,status,effective_date) values($1,$2,'approved_for_modeling',current_date)`,
+      [organizationId, setup.testContractorId]
+    ))).rejects.toThrow(/duplicate key/);
+    await systemDb(async (db) => db.query(
+      `insert into ifta_compliance_events(organization_id,ifta_service_enrollment_id,contractor_id,event_type,period_year,period_quarter,administration_revenue_cents) values($1,$2,$3,'quarterly_return',2026,1,12000)`,
+      [organizationId, setup.enrollmentId, setup.testContractorId]
+    ));
+    await expect(systemDb(async (db) => db.query(
+      `insert into ifta_compliance_events(organization_id,ifta_service_enrollment_id,contractor_id,event_type,period_year,period_quarter,administration_revenue_cents) values($1,$2,$3,'quarterly_return',2026,1,12000)`,
+      [organizationId, setup.enrollmentId, setup.testContractorId]
+    ))).rejects.toThrow(/duplicate key/);
+    await systemDb(async (db) => db.query(
+      `insert into ifta_compliance_events(organization_id,ifta_service_enrollment_id,contractor_id,event_type,event_subtype,administration_revenue_cents) values($1,$2,$3,'annual_registration','',5000)`,
+      [organizationId, setup.enrollmentId, setup.testContractorId]
+    ));
+    await expect(systemDb(async (db) => db.query(
+      `insert into ifta_compliance_events(organization_id,ifta_service_enrollment_id,contractor_id,event_type,event_subtype,administration_revenue_cents) values($1,$2,$3,'annual_registration','',5000)`,
+      [organizationId, setup.enrollmentId, setup.testContractorId]
+    ))).rejects.toThrow(/duplicate key/);
+    await systemDb(async (db) => db.query(
+      `insert into supplemental_insurance_enrollments(organization_id,contractor_id,coverage_type,status,insured_value_cents,actual_monthly_premium_cents,contractor_monthly_charge_cents,markup_percent,compensation_model) values($1,$2,'tractor_physical_damage','approved_for_modeling',5000000,30000,34500,15,'premium_markup')`,
+      [organizationId, setup.testContractorId]
+    ));
+    await expect(systemDb(async (db) => db.query(
+      `insert into supplemental_insurance_enrollments(organization_id,contractor_id,coverage_type,status,insured_value_cents,actual_monthly_premium_cents,contractor_monthly_charge_cents,markup_percent,compensation_model) values($1,$2,'tractor_physical_damage','approved_for_modeling',5000000,30000,34500,15,'premium_markup')`,
+      [organizationId, setup.testContractorId]
+    ))).rejects.toThrow(/duplicate key/);
+    const scopedCount = await withDbContext({ actorType: 'contractor', organizationId, contractorId: setup.testContractorId }, async (db) => db.query<{ count: string }>(`select count(*)::text count from supplemental_insurance_enrollments`));
+    expect(scopedCount.rows[0]!.count).toBe('1');
+    const crossContractorCount = await withDbContext({ actorType: 'contractor', organizationId, contractorId }, async (db) => db.query<{ count: string }>(`select count(*)::text count from supplemental_insurance_enrollments where contractor_id=$1`, [setup.testContractorId]));
+    expect(crossContractorCount.rows[0]!.count).toBe('0');
   });
 
 });
