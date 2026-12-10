@@ -28,6 +28,19 @@ export async function uploadDatatruckCsvAction(formData: FormData) {
     const errors = duplicate ? [...entry.errors, 'duplicate external record/revision within file'] : entry.errors;
     return { ...entry, errors };
   });
+  const priorRows = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) =>
+    db.query<{ entity_type: string; external_record_id: string; revision_identifier: string }>(
+      `select entity_type,external_record_id,revision_identifier from integration_import_rows where organization_id=$1 and provider='datatruck' and environment='development'`,
+      [context.organizationId]
+    )
+  );
+  const priorKeys = new Set(priorRows.rows.map((row) => `${row.entity_type}|${row.external_record_id}|${row.revision_identifier}`));
+  for (const entry of annotated) {
+    const key = `${entry.row.entity_type}|${entry.row.external_record_id}|${entry.row.revision_identifier || 'original'}`;
+    if (!entry.errors.some((error) => error.includes('duplicate external record/revision')) && priorKeys.has(key)) {
+      entry.errors.push('duplicate external record/revision already exists in an earlier import batch');
+    }
+  }
   const invalidCount = annotated.filter((entry) => entry.errors.length).length;
   const existing = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) =>
     db.query<{ id: string }>(`select id from integration_import_batches where organization_id=$1 and provider='datatruck' and environment='development' and batch_reference=$2`, [context.organizationId, batchReference])
@@ -41,6 +54,7 @@ export async function uploadDatatruckCsvAction(formData: FormData) {
       [context.organizationId, connection.rows[0]?.id ?? null, batchReference, fileHash, invalidCount ? 'needs_review' : 'validated', rows.length, JSON.stringify(controlTotals(rows)), JSON.stringify(annotated.filter((entry) => entry.errors.length).map((entry) => ({ line: entry.index, errors: entry.errors })))]
     );
     for (const entry of annotated) {
+      if (entry.errors.some((error) => error.includes('duplicate external record/revision'))) continue;
       await db.query(
         `insert into integration_import_rows(organization_id,batch_id,provider,environment,entity_type,external_record_id,revision_identifier,raw_payload,payload_hash,validation_status,validation_errors)
          values($1,$2,'datatruck','development',$3,$4,$5,$6::jsonb,$7,$8,$9::jsonb)`,
@@ -70,7 +84,10 @@ export async function approveDatatruckImportAction(formData: FormData) {
   const batchId = String(formData.get('batchId') ?? '');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const invalid = await db.query<{ count: string }>(`select count(*)::text count from integration_import_rows where batch_id=$1 and organization_id=$2 and validation_errors <> '[]'::jsonb`, [batchId, context.organizationId]);
-    if (Number(invalid.rows[0]?.count ?? 0) > 0) throw new Error('Import cannot be approved until validation and duplicate exceptions are resolved');
+    const batchExceptions = await db.query<{ validation_errors: unknown }>(`select validation_errors from integration_import_batches where id=$1 and organization_id=$2`, [batchId, context.organizationId]);
+    if (Number(invalid.rows[0]?.count ?? 0) > 0 || (Array.isArray(batchExceptions.rows[0]?.validation_errors) && batchExceptions.rows[0].validation_errors.length > 0)) {
+      throw new Error('Import cannot be approved until validation and duplicate exceptions are resolved');
+    }
     const control = await db.query<{ row_count: string; gross_amount_cents: string | null; expected_row_count: number; expected_gross_amount_cents: string | null }>(
       `select count(r.id)::text row_count,
               coalesce(sum(case when r.raw_payload->>'gross_amount_cents' ~ '^-?[0-9]+$' then (r.raw_payload->>'gross_amount_cents')::bigint else 0 end),0)::text gross_amount_cents,
