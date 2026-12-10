@@ -210,11 +210,12 @@ async function main() {
       ['MD-0008', 'Target carrier operating profit margin', 'Target carrier operating profit margin is 15%.', 'management_selected']
     ] as const;
     for (const [identifier, title, resolution, status] of managementSelections) {
+      const finalStatus = ['resolved', 'not_applicable'].includes(status);
       await db.query(
         `insert into management_decisions(organization_id,decision_identifier,affected_agreements,affected_calculations,affected_workflows,description,category,responsible_approver,required_evidence,legal_significance,financial_significance,available_alternatives,recommended_resolution,status,execution_blocking,resolution_text,resolved_by,resolved_at)
-         values($1,$2,$3,$4,$5,$6,'management_direction','Vlad Ursu','written management selection plus applicable counsel/accounting approval where required','material_program_structure','material_financial_assumption','[]',$7,$8,true,$7,$9,now())
-         on conflict(organization_id,decision_identifier) do update set resolution_text=excluded.resolution_text,status=excluded.status,updated_at=now()`,
-        [organizationId, identifier, [title], ['profitability'], ['contract_preparation','launch_gate'], `${title}: ${resolution}`, resolution, status, ownerId]
+         values($1,$2,$3,$4,$5,$6,'management_direction','Vlad Ursu','written management selection plus applicable counsel/accounting approval where required','material_program_structure','material_financial_assumption','[]',$7,$8,true,$9,$10,$11)
+         on conflict(organization_id,decision_identifier) do nothing`,
+        [organizationId, identifier, [title], ['profitability'], ['contract_preparation','launch_gate'], `${title}: ${resolution}`, resolution, status, finalStatus ? resolution : null, finalStatus ? ownerId : null, finalStatus ? new Date() : null]
       );
     }
 
