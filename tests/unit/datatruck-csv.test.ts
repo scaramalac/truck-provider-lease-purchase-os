@@ -24,4 +24,13 @@ describe('Datatruck CSV adapter foundation', () => {
     expect(totals.gross_amount_cents).toBe('75');
     expect(totals.entity_counts).toEqual({ freight_transaction: 2 });
   });
+
+  it('rejects unclosed quoted fields instead of swallowing records', () => {
+    expect(() => parseCsv('entity_type,external_record_id,legal_name\ncontractor,c-1,"Unclosed name\ncontractor,c-2,Valid Name\n')).toThrow(/unclosed quoted field/);
+  });
+
+  it('rejects malformed quotes and inconsistent record width', () => {
+    expect(() => parseCsv('entity_type,external_record_id\ncontractor,"c-1"extra\n')).toThrow(/characters follow a closing quote/);
+    expect(() => parseCsv('entity_type,external_record_id\ncontractor,c-1,unexpected\n')).toThrow(/expected 2/);
+  });
 });

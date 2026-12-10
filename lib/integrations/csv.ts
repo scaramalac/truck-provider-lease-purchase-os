@@ -9,23 +9,42 @@ export function parseCsv(text: string): Record<string, string>[] {
   const rows: string[][] = [];
   let row: string[] = [];
   let field = '';
-  let quoted = false;
+  let inQuotes = false;
+  let afterQuote = false;
+  const closeField = () => { row.push(field); field = ''; afterQuote = false; };
+  const closeRow = () => { closeField(); rows.push(row); row = []; };
   for (let index = 0; index < text.length; index += 1) {
     const char = text[index]!;
     const next = text[index + 1];
-    if (quoted) {
+    if (inQuotes) {
       if (char === '"' && next === '"') { field += '"'; index += 1; }
-      else if (char === '"') quoted = false;
+      else if (char === '"') { inQuotes = false; afterQuote = true; }
       else field += char;
-    } else if (char === '"') quoted = true;
-    else if (char === ',') { row.push(field); field = ''; }
-    else if (char === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
-    else if (char !== '\r') field += char;
+      continue;
+    }
+    if (afterQuote) {
+      if (char === ',') closeField();
+      else if (char === '
+') closeRow();
+      else if (char !== '') throw new Error('Malformed CSV: characters follow a closing quote');
+      continue;
+    }
+    if (char === '"') {
+      if (field !== '') throw new Error('Malformed CSV: quote inside an unquoted field');
+      inQuotes = true;
+    } else if (char === ',') closeField();
+    else if (char === '
+') closeRow();
+    else if (char !== '') field += char;
   }
-  row.push(field);
-  rows.push(row);
+  if (inQuotes) throw new Error('Malformed CSV: unclosed quoted field');
+  closeRow();
   const nonEmpty = rows.filter((line) => line.some((value) => value.trim() !== ''));
   const headers = nonEmpty[0]?.map((header) => header.trim()) ?? [];
+  if (!headers.length) return [];
+  for (const [index, line] of nonEmpty.slice(1).entries()) {
+    if (line.length !== headers.length) throw new Error(`Malformed CSV: row ${index + 2} has ${line.length} fields; expected ${headers.length}`);
+  }
   return nonEmpty.slice(1).map((line) => Object.fromEntries(headers.map((header, index) => [header, line[index]?.trim() ?? ''])));
 }
 
