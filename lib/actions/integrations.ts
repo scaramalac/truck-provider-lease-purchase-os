@@ -62,7 +62,7 @@ export async function uploadDatatruckCsvAction(formData: FormData) {
        values($1,$2,'datatruck','development','csv',$3,$4,$5,$6,$7::jsonb,$8::jsonb) returning id`,
       [context.organizationId, connection.rows[0]?.id ?? null, batchReference, fileHash, invalidCount ? 'needs_review' : 'validated', rows.length, JSON.stringify(controlTotals(rows)), JSON.stringify(annotated.filter((entry) => entry.errors.length).map((entry) => ({ line: entry.index, errors: entry.errors })))]
     );
-    for (const entry of annotated) {
+    for (const entry of invalidCount ? [] : annotated) {
       if (!entry.row.entity_type || !entry.row.external_record_id) continue;
       if (entry.errors.some((error) => error.includes('duplicate external record/revision'))) continue;
       await db.query(
