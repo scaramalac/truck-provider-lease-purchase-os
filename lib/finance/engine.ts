@@ -299,6 +299,6 @@ export function actualVsProjected(projected?: number | null, actual?: number | n
     actual: roundMoney(actual),
     variance: roundMoney(variance),
     variancePercent: projected ? roundPercent(variance / projected * 100) : null,
-    result: variance > 0 ? 'unfavorable_over_budget' : variance < 0 ? 'favorable_under_budget' : 'on_budget'
+    result: variance > 0 ? 'favorable_above_forecast' : variance < 0 ? 'unfavorable_below_forecast' : 'on_forecast'
   };
 }
