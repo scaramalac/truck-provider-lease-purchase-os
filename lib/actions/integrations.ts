@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { auditLog } from '@/lib/audit';
-import { controlTotals, parseCsv, payloadHash, sha256Text, validateDatatruckCsvRows } from '@/lib/integrations/csv';
+import { controlTotals, integrationIdentityKey, parseCsv, payloadHash, sha256Text, validateDatatruckCsvRows } from '@/lib/integrations/csv';
 
 export async function uploadDatatruckCsvAction(formData: FormData) {
   const context = await requirePermission('integrations.manage');
@@ -30,7 +30,7 @@ export async function uploadDatatruckCsvAction(formData: FormData) {
   const seen = new Set<string>();
   let duplicateCount = 0;
   const annotated = validated.map((entry) => {
-    const key = `${entry.row.entity_type}|${entry.row.external_record_id}|${entry.row.revision_identifier || 'original'}`;
+    const key = integrationIdentityKey(entry.row.entity_type ?? '', entry.row.external_record_id ?? '', entry.row.revision_identifier);
     const duplicate = seen.has(key);
     seen.add(key);
     if (duplicate) duplicateCount += 1;
@@ -43,9 +43,9 @@ export async function uploadDatatruckCsvAction(formData: FormData) {
       [context.organizationId]
     )
   );
-  const priorKeys = new Set(priorRows.rows.map((row) => `${row.entity_type}|${row.external_record_id}|${row.revision_identifier}`));
+  const priorKeys = new Set(priorRows.rows.map((row) => integrationIdentityKey(row.entity_type, row.external_record_id, row.revision_identifier)));
   for (const entry of annotated) {
-    const key = `${entry.row.entity_type}|${entry.row.external_record_id}|${entry.row.revision_identifier || 'original'}`;
+    const key = integrationIdentityKey(entry.row.entity_type ?? '', entry.row.external_record_id ?? '', entry.row.revision_identifier);
     if (!entry.errors.some((error) => error.includes('duplicate external record/revision')) && priorKeys.has(key)) {
       entry.errors.push('duplicate external record/revision already exists in an earlier import batch');
     }

@@ -1,6 +1,11 @@
 import crypto from 'crypto';
 import { z } from 'zod';
 
+
+export function integrationIdentityKey(entityType: string, externalRecordId: string, revisionIdentifier?: string | null) {
+  return JSON.stringify([entityType, externalRecordId, revisionIdentifier || 'original']);
+}
+
 export function sha256Text(value: string) {
   return crypto.createHash('sha256').update(value).digest('hex');
 }
