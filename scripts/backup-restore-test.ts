@@ -5,14 +5,15 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { Client } from 'pg';
+import { migrationDatabaseUrl } from './migration-env';
 
 const execFileAsync = promisify(execFile);
 
 type TableFingerprint = { count: string; id_hash: string | null };
 
 function requiredLocalDatabaseUrl() {
-  const raw = process.env.DATABASE_URL;
-  if (!raw) throw new Error('DATABASE_URL is required');
+  const raw = migrationDatabaseUrl();
+  if (!raw) throw new Error('DATABASE_URL or MIGRATION_DATABASE_URL is required');
   const url = new URL(raw);
   if (!['localhost', '127.0.0.1', '::1'].includes(url.hostname)) {
     throw new Error('backup restore test refuses a non-local database host');
