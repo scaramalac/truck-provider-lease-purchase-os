@@ -61,7 +61,7 @@ export default async function LegalDocumentsPage({ searchParams }: { searchParam
       row.size_bytes,
       <code key={row.id} className="text-xs">{row.sha256.slice(0, 16)}…</code>,
       `${row.immutable_executed ? 'executed-immutable' : 'standard'}${row.legal_hold ? ' + legal hold' : ''}`,
-      <a key={row.id} className="text-primary" href={`/api/documents/${row.id}/download`}>authorized download</a>
+      context.permissions.has('documents.download') ? <a key={row.id} className="text-primary" href={`/api/documents/${row.id}/download`}>authorized download</a> : <span key={row.id} className="text-xs text-muted">download permission required</span>
     ]) : [['—', 'No uploaded documents', '—', '—', '—', '—', '—']]} /></Card>
   </div>;
 }
