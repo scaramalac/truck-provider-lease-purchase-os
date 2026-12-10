@@ -95,12 +95,12 @@ export async function selectOrganizationAction(formData: FormData) {
   const session = await getSessionUser();
   if (!session) redirect('/login');
   const organizationId = String(formData.get('organizationId') ?? '');
-  const membership = await query<{ organization_id: string }>(
+  const membership = await systemDb(async (db) => db.query<{ organization_id: string }>(
     `select organization_id from organization_memberships where user_id=$1 and organization_id=$2 and membership_status='active'`,
     [session.userId, organizationId]
-  );
+  ));
   if (!membership.rows[0]) redirect('/select-organization?error=unauthorized');
-  await query('update auth_sessions set selected_organization_id=$1 where id=$2', [organizationId, session.sessionId]);
+  await systemDb(async (db) => db.query('update auth_sessions set selected_organization_id=$1 where id=$2', [organizationId, session.sessionId]));
   await auditLog({ organizationId, actorUserId: session.userId, actorType: 'management', action: 'auth.organization_selected', entityType: 'organization', entityId: organizationId });
   redirect('/dashboard');
 }

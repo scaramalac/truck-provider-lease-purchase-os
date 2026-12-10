@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import { getSessionUser } from '@/lib/auth/session';
-import { query } from '@/lib/db';
+import { systemDb } from '@/lib/db';
 import { selectOrganizationAction } from '@/lib/actions/auth';
 import { Card, Pill } from '@/components/ui/primitives';
 
@@ -8,13 +8,13 @@ export default async function SelectOrganizationPage({ searchParams }: { searchP
   const session = await getSessionUser();
   if (!session) redirect('/login');
   const params = await searchParams;
-  const memberships = await query<{ organization_id: string; legal_name: string; organization_type: string }>(
+  const memberships = await systemDb(async (db) => db.query<{ organization_id: string; legal_name: string; organization_type: string }>(
     `select om.organization_id,o.legal_name,o.organization_type
        from organization_memberships om join organizations o on o.id=om.organization_id
       where om.user_id=$1 and om.membership_status='active'
       order by o.legal_name`,
     [session.userId]
-  );
+  ));
   return <main className="flex min-h-screen items-center justify-center bg-slate-50 p-5">
     <div className="w-full max-w-2xl">
       <Card title="Select organization">
