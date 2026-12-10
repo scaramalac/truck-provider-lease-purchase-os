@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getSessionUser, getUserContext } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
@@ -35,7 +36,7 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
 
   return <main className="min-h-screen p-4 md:p-8">
     <div className="mx-auto max-w-7xl space-y-6">
-      <div className="flex items-start justify-between gap-4"><div><Pill tone="blue">Secure contractor portal</Pill><h1 className="mt-3 text-3xl font-bold">Contractor Portal</h1><p className="mt-2 max-w-3xl text-sm text-muted">Only records owned by the authenticated contractor are shown. Management profitability, other contractors, internal legal analysis, and privileged workflows are excluded.</p>{params.dispute === 'submitted' ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Dispute submitted for management review.</p> : null}</div><form action={logoutAction}><button className="rounded-lg border border-border bg-white px-3 py-2 text-sm font-semibold" type="submit">Sign out</button></form></div>
+      <div className="flex items-start justify-between gap-4"><div><Pill tone="blue">Secure contractor portal</Pill><h1 className="mt-3 text-3xl font-bold">Contractor Portal</h1><p className="mt-2 max-w-3xl text-sm text-muted">Only records owned by the authenticated contractor are shown. Management profitability, other contractors, internal legal analysis, and privileged workflows are excluded.</p>{params.dispute === 'submitted' ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Dispute submitted for management review.</p> : null}</div><div className="flex items-center gap-3"><Link className="rounded-lg border border-border bg-white px-3 py-2 text-sm font-semibold" href="/select-organization">Organization</Link><form action={logoutAction}><button className="rounded-lg border border-border bg-white px-3 py-2 text-sm font-semibold" type="submit">Sign out</button></form></div></div>
       {!contractorId ? <Card title="Access boundary"><Pill tone="amber">Management session</Pill><p className="mt-3 text-sm text-muted">You are signed in with a management account. Contractor-scoped data is not shown through this portal.</p></Card> : null}
       {contractorData?.contractor ? <>
         <Card title="My contractor record">
