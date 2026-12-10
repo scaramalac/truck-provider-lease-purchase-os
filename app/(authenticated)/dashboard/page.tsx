@@ -13,7 +13,9 @@ const modules = [
   ['Settlements', 'not yet implemented'],
   ['Escrow/reserves', 'foundation tables only; operational workflow not implemented'],
   ['Ownership progress/title', 'not yet implemented'],
-  ['Profitability/KPIs/compliance', 'not yet implemented'],
+  ['Legal document lifecycle', '32-template library, immutable versions, decisions, approvals, packages implemented; counsel approval still required'],
+  ['Profitability analytics', 'interactive synthetic scenario dashboard implemented'],
+  ['Operating KPIs/compliance operations', 'not yet implemented'],
   ['Datatruck integration', 'CSV foundation only; live API disabled']
 ];
 

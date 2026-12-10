@@ -1,0 +1,59 @@
+import { expect, test, type Page } from '@playwright/test';
+import '../load-env-helper';
+import { systemDb } from '../../lib/db';
+import { decryptSecret } from '../../lib/crypto';
+import { generateTotpCode } from '../../lib/mfa';
+
+const ownerEmail = 'info@truckprovider.com';
+function ownerPassword() {
+  const password = process.env.E2E_OWNER_PASSWORD;
+  if (!password) throw new Error('E2E_OWNER_PASSWORD is required');
+  return password;
+}
+async function signInOwner(page: Page) {
+  const enrollment = await systemDb(async (db) => db.query<{ secret_ciphertext: string }>(
+    `select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 and me.confirmed_at is not null and me.disabled_at is null limit 1`, [ownerEmail]
+  ));
+  await systemDb(async (db) => db.query(`update mfa_enrollments set last_otp_step=null where user_id=(select id from users where email=$1)`, [ownerEmail]));
+  await page.goto('/login');
+  await page.locator('input[name="email"]').fill(ownerEmail);
+  await page.locator('input[name="password"]').fill(ownerPassword());
+  if (enrollment.rows[0]) await page.locator('input[name="otp"]').fill(generateTotpCode(decryptSecret(enrollment.rows[0].secret_ciphertext)));
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.waitForURL(/dashboard/);
+}
+
+test.setTimeout(75_000);
+
+test('profitability dashboard recalculates, saves scenarios, compares, and exports synthetic data', async ({ page }) => {
+  await signInOwner(page);
+  await page.goto('/profitability');
+  await expect(page.getByRole('heading', { name: 'Profitability and financial analytics' })).toBeVisible();
+  for (const title of [
+    '1. Profitability per truck by program','2. Monthly and annual profitability','3. Carrier-only versus combined economics','4. Freight and consolidated margins','5. Revenue-to-profit waterfall','6. Operating expense breakdown','7. Ancillary contribution breakdown','8. Fleet growth projections','9. Fleet mix profitability','10. Freight revenue sensitivity','11. Trailer ownership cost sensitivity','12. Tire expense sensitivity','13. Rental utilization sensitivity','14. Retained compensation sensitivity','15. Required cost savings to achieve 15%','16. Break-even analysis','17. Contractor earnings','18. Escrow interest projections','19. Working capital forecasts','20. Financial sensitivity heatmap'
+  ]) await expect(page.getByRole('heading', { name: title })).toBeVisible();
+  await expect(page.locator('svg.recharts-surface').first()).toBeVisible();
+  const before = await page.getByText('Combined annual contribution').locator('xpath=following-sibling::*[1]').textContent();
+  await page.getByLabel('Annual freight / truck numeric input').fill('600000');
+  const after = await page.getByText('Combined annual contribution').locator('xpath=following-sibling::*[1]').textContent();
+  expect(after).not.toBe(before);
+
+  await page.getByLabel('77% standard trailer at $350 fleet count').fill('4');
+  await page.getByLabel('Scenario name').fill(`Playwright synthetic scenario ${Date.now()}`);
+  await page.getByRole('button', { name: 'Save' }).click();
+  await expect(page.getByText(/Saved version \d+/)).toBeVisible();
+
+  const csvDownload = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'CSV' }).click();
+  expect((await csvDownload).suggestedFilename()).toBe('synthetic-profitability.csv');
+  const xlsxDownload = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'XLSX' }).click();
+  expect((await xlsxDownload).suggestedFilename()).toBe('synthetic-profitability.xlsx');
+  const pdfDownload = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'PDF' }).click();
+  expect((await pdfDownload).suggestedFilename()).toBe('synthetic-profitability.pdf');
+
+  await expect(page.getByText('Insufficient data.')).toBeVisible();
+  await page.getByLabel('Actual annual profit input').fill('1250000');
+  await expect(page.getByText(/favorable_under_budget|unfavorable_over_budget|on_budget/)).toBeVisible();
+});
