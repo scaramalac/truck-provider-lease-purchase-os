@@ -39,9 +39,12 @@ test('profitability dashboard recalculates, saves scenarios, compares, and expor
   expect(after).not.toBe(before);
 
   await page.getByLabel('77% standard trailer at $350 fleet count').fill('4');
-  await page.getByLabel('Scenario name').fill(`Playwright synthetic scenario ${Date.now()}`);
+  const scenarioName = `Playwright synthetic scenario ${Date.now()}`;
+  await page.getByLabel('Scenario name').fill(scenarioName);
   await page.getByRole('button', { name: 'Save' }).click();
   await expect(page.getByText(/Saved version \d+/)).toBeVisible();
+  await expect(page.getByLabel('Load scenario').locator('option', { hasText: scenarioName })).toHaveCount(1);
+  await expect(page.getByLabel('Comparison scenario').locator('option', { hasText: scenarioName })).toHaveCount(1);
 
   const csvDownload = page.waitForEvent('download');
   await page.getByRole('button', { name: 'CSV' }).click();

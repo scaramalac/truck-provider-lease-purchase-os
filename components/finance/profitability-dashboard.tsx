@@ -63,7 +63,8 @@ function WaterfallChart({ data }: { data: { name: string; base: number; value: n
   return <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={200}><BarChart data={data}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="name" tick={{ fontSize: 10 }} interval={0} angle={-25} textAnchor="end" height={70} /><YAxis tickFormatter={(value) => `$${Number(value) / 1000}k`} /><Tooltip formatter={(value) => money(Number(value))} /><Bar dataKey="base" stackId="waterfall" fill="transparent" /><Bar dataKey="value" stackId="waterfall">{data.map((entry) => <Cell key={entry.name} fill={entry.fill} />)}</Bar></BarChart></ResponsiveContainer>;
 }
 
-export function ProfitabilityDashboard({ scenarios }: { scenarios: ScenarioRow[] }) {
+export function ProfitabilityDashboard({ scenarios: initialScenarios }: { scenarios: ScenarioRow[] }) {
+  const [scenarios, setScenarios] = useState(initialScenarios);
   const [inputs, setInputs] = useState<FinancialInputs>(DEFAULT_FINANCIAL_INPUTS);
   const [fleetCounts, setFleetCounts] = useState<FleetCounts>({ contractor_owned: 0, standard_rental: 5, newer_rental: 5, all_inclusive: 5 });
   const [scenarioName, setScenarioName] = useState('Base synthetic scenario');
@@ -205,7 +206,7 @@ export function ProfitabilityDashboard({ scenarios }: { scenarios: ScenarioRow[]
         <input className={inputClass} value={scenarioName} onChange={(event) => setScenarioName(event.target.value)} aria-label="Scenario name" />
         <select className={inputClass} value={scenarioType} onChange={(event) => setScenarioType(event.target.value as typeof scenarioType)} aria-label="Scenario type">{['base','conservative','optimistic','stress','custom'].map((type) => <option key={type} value={type}>{type}</option>)}</select>
         <select className={inputClass} value="" onChange={(event) => loadScenario(event.target.value)} aria-label="Load scenario"><option value="">Load saved scenario</option>{scenarios.map((scenario) => <option key={scenario.id} value={scenario.id}>{scenario.name} v{scenario.version} ({scenario.scenario_type})</option>)}</select>
-        <button className={buttonClass} disabled={pending} onClick={() => startTransition(async () => { const result = await saveFinancialScenarioAction({ name: scenarioName, scenarioType, inputs, fleetCounts }); setSaveMessage(`Saved version ${result.version}`); })} type="button">Save</button>
+        <button className={buttonClass} disabled={pending} onClick={() => startTransition(async () => { const result = await saveFinancialScenarioAction({ name: scenarioName, scenarioType, inputs, fleetCounts }); setScenarios((current) => [{ id: result.id, name: scenarioName, version: result.version, scenario_type: scenarioType, inputs, fleet_counts: fleetCounts, created_at: new Date().toISOString() }, ...current.filter((scenario) => scenario.id !== result.id)]); setSaveMessage(`Saved version ${result.version}`); })} type="button">Save</button>
         <button className="rounded-lg border border-border px-3 py-2 text-sm" onClick={exportCsv} type="button">CSV</button>
         <button className="rounded-lg border border-border px-3 py-2 text-sm" onClick={exportXlsx} type="button">XLSX</button>
         <button className="rounded-lg border border-border px-3 py-2 text-sm" onClick={exportPdf} type="button">PDF</button>
