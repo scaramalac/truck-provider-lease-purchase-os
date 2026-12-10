@@ -51,7 +51,7 @@ export async function createEquipmentAction(formData: FormData) {
   const context = await requirePermission('equipment.write');
   const parsed = equipmentSchema.parse({
     unitType: formData.get('unitType'), unitNumber: formData.get('unitNumber'), vin: formData.get('vin'),
-    modelYear: formData.get('modelYear'), make: formData.get('make'), model: formData.get('model')
+    modelYear: formData.get('modelYear'), make: formData.get('make'), model: formData.get('model') ?? ''
   });
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const owner = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Equipment Group LLC' limit 1`, [context.organizationId]);
