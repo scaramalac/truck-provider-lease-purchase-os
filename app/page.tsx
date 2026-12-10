@@ -1,7 +1,9 @@
 import { redirect } from 'next/navigation';
-import { getSessionUser } from '@/lib/auth/session';
+import { getSessionUser, getUserContext, landingPathForAccess } from '@/lib/auth/session';
 
 export default async function Home() {
   const session = await getSessionUser();
-  redirect(session ? '/dashboard' : '/login');
+  if (!session) redirect('/login');
+  const access = await getUserContext(session.userId);
+  redirect(landingPathForAccess(access.roles, access.permissions));
 }
