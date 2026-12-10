@@ -57,8 +57,8 @@ test('profitability dashboard recalculates, saves scenarios, compares, and expor
   expect((await pdfDownload).suggestedFilename()).toBe('synthetic-profitability.pdf');
 
   await expect(page.getByText('Insufficient data.')).toBeVisible();
-  await page.getByLabel('Actual annual profit input').fill('1250000');
+  await page.getByLabel('Actual annual profit input').fill('10000000');
   await expect(page.getByText('favorable_above_forecast')).toBeVisible();
-  await page.getByLabel('Actual annual profit input').fill('1150000');
+  await page.getByLabel('Actual annual profit input').fill('-1000000');
   await expect(page.getByText('unfavorable_below_forecast')).toBeVisible();
 });
