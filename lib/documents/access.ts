@@ -24,7 +24,7 @@ export async function authorizeDocumentAccess(documentId: string): Promise<Autho
   if (!context.organizationIds.includes(document.organization_id)) return null;
   if (context.roles.includes('contractor')) {
     if (!context.contractorIds.includes(document.contractor_id ?? '')) return null;
-  } else if (!context.permissions.has('documents.read')) {
+  } else if (!context.permissions.has('documents.download')) {
     return null;
   }
   return document;
