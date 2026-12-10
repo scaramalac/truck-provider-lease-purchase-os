@@ -15,6 +15,9 @@ export async function uploadDatatruckCsvAction(formData: FormData) {
   const text = await file.text();
   const rows = parseCsv(text);
   if (!rows.length) throw new Error('CSV contains no data rows');
+  const presentHeaders = new Set(rows.flatMap((row) => Object.keys(row)));
+  const missingHeaders = ['entity_type', 'external_record_id'].filter((header) => !presentHeaders.has(header));
+  if (missingHeaders.length) redirect(`/integrations?missingHeaders=${encodeURIComponent(missingHeaders.join(','))}`);
   const fileHash = sha256Text(text);
   const batchReference = `csv-${fileHash.slice(0, 24)}`;
   const validated = validateDatatruckCsvRows(rows);
@@ -54,6 +57,7 @@ export async function uploadDatatruckCsvAction(formData: FormData) {
       [context.organizationId, connection.rows[0]?.id ?? null, batchReference, fileHash, invalidCount ? 'needs_review' : 'validated', rows.length, JSON.stringify(controlTotals(rows)), JSON.stringify(annotated.filter((entry) => entry.errors.length).map((entry) => ({ line: entry.index, errors: entry.errors })))]
     );
     for (const entry of annotated) {
+      if (!entry.row.entity_type || !entry.row.external_record_id) continue;
       if (entry.errors.some((error) => error.includes('duplicate external record/revision'))) continue;
       await db.query(
         `insert into integration_import_rows(organization_id,batch_id,provider,environment,entity_type,external_record_id,revision_identifier,raw_payload,payload_hash,validation_status,validation_errors)
