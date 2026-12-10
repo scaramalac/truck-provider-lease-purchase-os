@@ -105,6 +105,24 @@ async function main() {
     await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id)
       values($1,$2,'company_owner','organization',$1) on conflict do nothing`, [organizationId, ownerId]);
 
+    const financeUsers: Record<string, string> = {};
+    for (const [email, fullName, role] of [
+      ['synthetic.controller@example.invalid', 'Synthetic Financial Controller', 'financial_controller'],
+      ['synthetic.accounting@example.invalid', 'Synthetic Accounting Poster', 'accounting']
+    ] as const) {
+      const user = await db.query<{ id: string }>(
+        `insert into users(email,full_name,password_hash,status,mfa_required)
+         values($1,$2,$3,'active',true)
+         on conflict(email) do update set full_name=excluded.full_name,status='active'
+         returning id`, [email, fullName, await bcrypt.hash(crypto.randomBytes(18).toString('base64url'), 12)]
+      );
+      const userId = user.rows[0]!.id;
+      financeUsers[role] = userId;
+      await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing', [organizationId, userId]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id)
+        values($1,$2,$3,'organization',$1) on conflict do nothing`, [organizationId, userId, role]);
+    }
+
     const contractorPassword = process.env.SEED_CONTRACTOR_PASSWORD || ownerPassword;
     const contractorPasswordHash = await bcrypt.hash(contractorPassword, 12);
     const contractorUser = await db.query<{ id: string }>(
@@ -415,6 +433,8 @@ async function main() {
         ['2200', 'Contractor deductions clearing', 'liability', 'credit'],
         ['2100', 'Escrow principal liability', 'liability', 'credit'],
         ['2110', 'Escrow interest payable', 'liability', 'credit'],
+        ['2120', 'Maintenance reserve liability', 'liability', 'credit'],
+        ['2130', 'Tire reserve liability', 'liability', 'credit'],
         ['4000', 'Freight revenue clearing', 'clearing', 'credit'],
         ['5000', 'Contractor compensation expense', 'expense', 'debit'],
         ['6000', 'Escrow interest expense', 'expense', 'debit']
@@ -429,11 +449,13 @@ async function main() {
         if (!chartId) chartId = (await db.query<{ id: string }>('select id from chart_of_accounts where organization_id=$1 and legal_entity_id=$2 and code=$3', [organizationId, legalEntityId, code])).rows[0]?.id;
         await db.query('insert into ledger_accounts(organization_id,chart_account_id,legal_entity_id,name) values($1,$2,$3,$4) on conflict do nothing', [organizationId, chartId, legalEntityId, name]);
       }
-      await db.query(
-        `insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status)
-         values($1,$2,date '2026-12-01',date '2026-12-31','open') on conflict do nothing`,
-        [organizationId, legalEntityId]
-      );
+      for (let month = 0; month < 12; month += 1) {
+        await db.query(
+          `insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status)
+           values($1,$2,(date '2026-01-01' + ($3::int * interval '1 month'))::date,(date '2026-01-01' + (($3::int + 1) * interval '1 month') - interval '1 day')::date,'open') on conflict do nothing`,
+          [organizationId, legalEntityId, month]
+        );
+      }
     }
 
 
@@ -462,6 +484,38 @@ async function main() {
         await db.query(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2026-01-01',1,'deposit',1000000,1000000,0,'Canonical synthetic opening escrow principal',true)`, [organizationId, accountId]);
         await db.query(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2026-03-31',2,'interest_accrual',10000,0,10000,'Canonical synthetic accrued interest payable',true)`, [organizationId, accountId]);
         await db.query(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2026-04-05',3,'interest_payment',10000,0,-10000,'Canonical synthetic interest payment leaving zero interest payable',true)`, [organizationId, accountId]);
+      }
+      const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
+      const legalEntityId = entity.rows[0]?.id;
+      const accountFor = async (code: string) => (await db.query<{ id: string }>(`select la.id from ledger_accounts la join chart_of_accounts ca on ca.id=la.chart_account_id and ca.organization_id=la.organization_id where la.organization_id=$1 and la.legal_entity_id=$2 and ca.code=$3 limit 1`, [organizationId, legalEntityId, code])).rows[0]!.id;
+      const postOpeningEntry = async (date: string, sourceReference: string, memo: string, lines: unknown[]) => {
+        if (!legalEntityId) return;
+        const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [organizationId, legalEntityId, date]);
+        const batch = await db.query<{ id: string }>(
+          `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
+           values($1,$2,'escrow_opening_balance',$3,'approved',$4,$5,true) on conflict do nothing returning id`,
+          [organizationId, legalEntityId, sourceReference, financeUsers.financial_controller, ownerId]
+        );
+        if (!batch.rows[0] || !period.rows[0]) return;
+        await db.query(`select post_journal_entry($1,$2,$3,$4,$5,$6,$7::jsonb,$8,null)`, [organizationId, legalEntityId, batch.rows[0].id, period.rows[0].id, date, memo, JSON.stringify(lines), financeUsers.accounting]);
+      };
+      if (legalEntityId) {
+        const cash = await accountFor('1000');
+        const escrowPrincipal = await accountFor('2100');
+        const interestPayable = await accountFor('2110');
+        const interestExpense = await accountFor('6000');
+        await postOpeningEntry('2026-01-01', 'canonical-escrow-opening-principal', 'Canonical synthetic escrow opening principal', [
+          { ledger_account_id: cash, debit_cents: 1000000, credit_cents: 0, memo: 'Synthetic cash funding of contractor escrow principal' },
+          { ledger_account_id: escrowPrincipal, contractor_id: contractors[0], debit_cents: 0, credit_cents: 1000000, memo: 'Contractor-owned escrow principal liability' }
+        ]);
+        await postOpeningEntry('2026-03-31', 'canonical-escrow-interest-accrual', 'Canonical synthetic escrow interest accrual', [
+          { ledger_account_id: interestExpense, debit_cents: 10000, credit_cents: 0, memo: 'Synthetic escrow interest expense' },
+          { ledger_account_id: interestPayable, contractor_id: contractors[0], debit_cents: 0, credit_cents: 10000, memo: 'Contractor escrow interest payable' }
+        ]);
+        await postOpeningEntry('2026-04-05', 'canonical-escrow-interest-payment', 'Canonical synthetic escrow interest payment', [
+          { ledger_account_id: interestPayable, contractor_id: contractors[0], debit_cents: 10000, credit_cents: 0, memo: 'Synthetic escrow interest payment liability reduction' },
+          { ledger_account_id: cash, debit_cents: 0, credit_cents: 10000, memo: 'Synthetic cash payment; no real funds moved' }
+        ]);
       }
       await db.query(
         `insert into treasury_rate_records(organization_id,auction_date,security_term,yield_percent,source_record_identifier,source_url,retrieval_date,synthetic)

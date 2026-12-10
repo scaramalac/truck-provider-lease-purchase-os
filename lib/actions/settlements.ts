@@ -222,6 +222,22 @@ export async function reverseSettlementAction(formData: FormData) {
       [context.organizationId, originalEntry.legal_entity_id, batch.rows[0]!.id, period.rows[0]!.id, statement.period_end, `Reversal of synthetic settlement ${settlementId}: ${reason}`, JSON.stringify(reversalLines), context.session.userId, statement.journal_entry_id]
     );
     await db.query(`update journal_entries set status='reversed' where id=$1 and organization_id=$2`, [statement.journal_entry_id, context.organizationId]);
+    const reserveContributions = await db.query<{ id: string; escrow_account_id: string; amount_cents: string; principal_effect_cents: string; interest_effect_cents: string; settlement_line_id: string | null; source_reference: string | null }>(
+      `select et.id,et.escrow_account_id,et.amount_cents::text,et.principal_effect_cents::text,et.interest_effect_cents::text,et.settlement_line_id,et.source_reference
+         from escrow_transactions et join settlement_lines sl on sl.id=et.settlement_line_id and sl.organization_id=et.organization_id
+        where sl.settlement_statement_id=$1 and et.organization_id=$2 and et.transaction_type='contribution'`,
+      [settlementId, context.organizationId]
+    );
+    for (const contribution of reserveContributions.rows) {
+      const existingCorrection = await db.query<{ count: string }>(`select count(*)::text count from escrow_transactions where reversal_of_id=$1 and organization_id=$2`, [contribution.id, context.organizationId]);
+      if (Number(existingCorrection.rows[0]!.count) > 0) continue;
+      const seq = await db.query<{ next: string }>(`select coalesce(max(sequence_number),0)+1 next from escrow_transactions where escrow_account_id=$1 and organization_id=$2`, [contribution.escrow_account_id, context.organizationId]);
+      await db.query(
+        `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,authorized_by,reversal_of_id,settlement_line_id,source_reference,synthetic)
+         values($1,$2,current_date,$3,'correction',$4,$5,$6,$7,$8,$9,$10,$11,true)`,
+        [context.organizationId, contribution.escrow_account_id, seq.rows[0]!.next, contribution.amount_cents, -Number(contribution.principal_effect_cents), -Number(contribution.interest_effect_cents), `Escrow/reserve correction from settlement reversal ${settlementId}: ${reason}`, context.session.userId, contribution.id, contribution.settlement_line_id, contribution.source_reference ? `${contribution.source_reference}:reversal` : null]
+      );
+    }
     await db.query(`update settlement_statements set status='corrected' where id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
     await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.reversed_corrected', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ reversalJournalEntryId: posted.rows[0]!.post_journal_entry, reason }) }, db);
   });
@@ -249,8 +265,12 @@ export async function postSettlementAction(formData: FormData) {
        values($1,$2,'settlement',$3,'approved',$4,$5,true) returning id`,
       [context.organizationId, legalEntityId, `settlement-${settlementId}`, statement.prepared_by, statement.approved_by]
     );
-    const lines = await db.query<{ line_type: string; amount_cents: string }>(`select line_type,amount_cents::text from settlement_lines where settlement_statement_id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
-    const reserveTotal = lines.rows.filter((row) => ['maintenance_reserve_contribution','tire_reserve_contribution','escrow_contribution'].includes(row.line_type)).reduce((sum, row) => sum + -Number(row.amount_cents), 0);
+    const lines = await db.query<{ id: string; line_type: string; amount_cents: string; source_reference: string | null }>(`select id,line_type,amount_cents::text,source_reference from settlement_lines where settlement_statement_id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
+    const reserveAmount = (lineType: string) => lines.rows.filter((row) => row.line_type === lineType).reduce((sum, row) => sum + -Number(row.amount_cents), 0);
+    const maintenanceReserveTotal = reserveAmount('maintenance_reserve_contribution');
+    const tireReserveTotal = reserveAmount('tire_reserve_contribution');
+    const escrowReserveTotal = reserveAmount('escrow_contribution');
+    const reserveTotal = maintenanceReserveTotal + tireReserveTotal + escrowReserveTotal;
     const otherDeductions = Number(statement.total_deductions_cents) - reserveTotal;
     const compensationDebit = Number(statement.contractor_compensation_cents) + lines.rows.filter((row) => row.line_type === 'adjustment_credit').reduce((sum, row) => sum + Number(row.amount_cents), 0);
     const net = Number(statement.net_settlement_cents);
@@ -258,7 +278,9 @@ export async function postSettlementAction(formData: FormData) {
       { code: '5000', debit: compensationDebit, credit: 0, memo: 'Contractor compensation and credits' },
       { code: '2000', debit: 0, credit: Math.max(0, net), memo: 'Net contractor settlement payable' },
       { code: '1100', debit: Math.max(0, -net), credit: 0, memo: 'Negative settlement contractor receivable' },
-      { code: '2100', debit: 0, credit: reserveTotal, memo: 'Contractor-owned reserve and escrow principal liability' },
+      { code: '2100', debit: 0, credit: escrowReserveTotal, memo: 'Contractor-owned security escrow principal liability' },
+      { code: '2120', debit: 0, credit: maintenanceReserveTotal, memo: 'Contractor-owned maintenance reserve liability' },
+      { code: '2130', debit: 0, credit: tireReserveTotal, memo: 'Contractor-owned tire reserve liability' },
       { code: '2200', debit: 0, credit: otherDeductions, memo: 'Other authorized contractor deductions clearing' }
     ].filter((row) => row.debit || row.credit);
     const journalLineInputs = [];
@@ -287,9 +309,9 @@ export async function postSettlementAction(formData: FormData) {
       );
       const seq = await db.query<{ next: string }>(`select coalesce(max(sequence_number),0)+1 next from escrow_transactions where escrow_account_id=$1 and organization_id=$2`, [account.rows[0]!.id, context.organizationId]);
       await db.query(
-        `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,authorized_by,approved_by,synthetic)
-         values($1,$2,current_date,$3,'contribution',$4,$4,0,$5,$6,$7,true)`,
-        [context.organizationId, account.rows[0]!.id, seq.rows[0]!.next, -Number(row.amount_cents), `Reserve contribution from settlement ${settlementId}`, context.session.userId, statement.approved_by]
+        `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,authorized_by,approved_by,settlement_line_id,source_reference,synthetic)
+         values($1,$2,current_date,$3,'contribution',$4,$4,0,$5,$6,$7,$8,$9,true)`,
+        [context.organizationId, account.rows[0]!.id, seq.rows[0]!.next, -Number(row.amount_cents), `Reserve contribution from settlement ${settlementId}`, context.session.userId, statement.approved_by, row.id, row.source_reference]
       );
     }
     await db.query(

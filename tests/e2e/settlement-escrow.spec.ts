@@ -2,8 +2,8 @@ import { expect, test, type Browser, type Page } from '@playwright/test';
 import bcrypt from 'bcryptjs';
 import '../load-env-helper';
 import { systemDb } from '../../lib/db';
-import { decryptSecret } from '../../lib/crypto';
-import { generateTotpCode } from '../../lib/mfa';
+import { decryptSecret, encryptSecret } from '../../lib/crypto';
+import { generateTotpCode, generateTotpSecret } from '../../lib/mfa';
 import { suffix } from '../unit/helpers';
 
 const ownerEmail = 'info@truckprovider.com';
@@ -15,7 +15,13 @@ function password() {
 }
 
 async function signIn(page: Page, email: string) {
-  const enrollment = await systemDb(async (db) => db.query<{ secret_ciphertext: string }>(`select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 and me.confirmed_at is not null and me.disabled_at is null limit 1`, [email]));
+  let enrollment = await systemDb(async (db) => db.query<{ secret_ciphertext: string }>(`select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 and me.confirmed_at is not null and me.disabled_at is null limit 1`, [email]));
+  if (!enrollment.rows[0] && email === ownerEmail) {
+    const secret = generateTotpSecret();
+    await systemDb(async (db) => db.query(`insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at) select id,$2,now() from users where email=$1`, [email, encryptSecret(secret)]));
+    await systemDb(async (db) => db.query(`update users set mfa_enabled=true where email=$1`, [email]));
+    enrollment = await systemDb(async (db) => db.query<{ secret_ciphertext: string }>(`select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 and me.confirmed_at is not null and me.disabled_at is null limit 1`, [email]));
+  }
   if (!enrollment.rows[0]) throw new Error(`confirmed MFA enrollment missing for ${email}`);
   await systemDb(async (db) => db.query(`update mfa_enrollments set last_otp_step=null where user_id=(select id from users where email=$1)`, [email]));
   await page.goto('/login');
@@ -28,7 +34,13 @@ async function signIn(page: Page, email: string) {
 
 async function createPrivilegedUser(email: string, role = 'company_owner') {
   const organizationId = await systemDb(async (db) => (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id);
-  const ownerSecret = await systemDb(async (db) => (await db.query<{ secret_ciphertext: string }>(`select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 limit 1`, [ownerEmail])).rows[0]!.secret_ciphertext);
+  let ownerSecretRow = await systemDb(async (db) => (await db.query<{ secret_ciphertext: string }>(`select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 limit 1`, [ownerEmail])).rows[0]);
+  if (!ownerSecretRow) {
+    await systemDb(async (db) => db.query(`insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at) select id,$2,now() from users where email=$1`, [ownerEmail, encryptSecret(generateTotpSecret())]));
+    await systemDb(async (db) => db.query(`update users set mfa_enabled=true where email=$1`, [ownerEmail]));
+    ownerSecretRow = await systemDb(async (db) => (await db.query<{ secret_ciphertext: string }>(`select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 limit 1`, [ownerEmail])).rows[0]);
+  }
+  const ownerSecret = ownerSecretRow!.secret_ciphertext;
   const hash = await bcrypt.hash(password(), 10);
   await systemDb(async (db) => {
     const user = await db.query<{ id: string }>(`insert into users(email,full_name,password_hash,status,mfa_required,mfa_enabled) values($1,$2,$3,'active',true,true) returning id`, [email, `Synthetic privileged ${email}`, hash]);
@@ -50,7 +62,21 @@ async function createSyntheticContract(contractorName: string) {
     );
     await db.query(`insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'security_escrow',true)`, [organizationId, contractor.rows[0]!.id]);
     const account = await db.query<{ id: string }>(`select id from escrow_accounts where organization_id=$1 and contractor_id=$2`, [organizationId, contractor.rows[0]!.id]);
-    await db.query(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2025-12-31',1,'deposit',100000,100000,0,'Synthetic opening principal for workflow test',true)`, [organizationId, account.rows[0]!.id]);
+    const deposit = await db.query<{ id: string }>(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2026-01-01',1,'deposit',100000,100000,0,'Synthetic opening principal for workflow test',true) returning id`, [organizationId, account.rows[0]!.id]);
+    const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
+    const users = await db.query<{ email: string; id: string }>(`select email::text,id from users where email in ('info@truckprovider.com','synthetic.controller@example.invalid','synthetic.accounting@example.invalid')`);
+    const owner = users.rows.find((row) => row.email === 'info@truckprovider.com')!.id;
+    const controller = users.rows.find((row) => row.email === 'synthetic.controller@example.invalid')!.id;
+    const accounting = users.rows.find((row) => row.email === 'synthetic.accounting@example.invalid')!.id;
+    const accountFor = async (code: string) => (await db.query<{ id: string }>(`select la.id from ledger_accounts la join chart_of_accounts ca on ca.id=la.chart_account_id and ca.organization_id=la.organization_id where la.organization_id=$1 and la.legal_entity_id=$2 and ca.code=$3 limit 1`, [organizationId, entity.rows[0]!.id, code])).rows[0]!.id;
+    const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=date '2026-01-01' and period_end>=date '2026-01-01' and status='open' limit 1`, [organizationId, entity.rows[0]!.id]);
+    const batch = await db.query<{ id: string }>(`insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic) values($1,$2,'escrow_opening_balance',$3,'approved',$4,$5,true) returning id`, [organizationId, entity.rows[0]!.id, `workflow-opening-${deposit.rows[0]!.id}`, controller, owner]);
+    const cash = await accountFor('1000');
+    const escrowPrincipal = await accountFor('2100');
+    await db.query(`select post_journal_entry($1,$2,$3,$4,date '2026-01-01',$5,$6::jsonb,$7,null)`, [organizationId, entity.rows[0]!.id, batch.rows[0]!.id, period.rows[0]!.id, 'Synthetic workflow escrow opening principal', JSON.stringify([
+      { ledger_account_id: cash, debit_cents: 100000, credit_cents: 0, memo: 'Synthetic cash funding of contractor escrow principal' },
+      { ledger_account_id: escrowPrincipal, contractor_id: contractor.rows[0]!.id, debit_cents: 0, credit_cents: 100000, memo: 'Contractor-owned escrow principal liability' }
+    ]), accounting]);
     return { contractorId: contractor.rows[0]!.id, contractId: contract.rows[0]!.id };
   });
 }
@@ -60,11 +86,13 @@ test.setTimeout(150_000);
 test('synthetic settlement posts through three-person separation and escrow workflow calculates provisional interest', async ({ page, browser }) => {
   const tag = suffix();
   const contractorName = `Settlement Workflow ${tag} LLC`;
-  await createSyntheticContract(contractorName);
+  const contract = await createSyntheticContract(contractorName);
   const approverEmail = `settlement-approver-${tag}@example.invalid`;
   const posterEmail = `settlement-poster-${tag}@example.invalid`;
+  const correctorEmail = `settlement-corrector-${tag}@example.invalid`;
   await createPrivilegedUser(approverEmail);
   await createPrivilegedUser(posterEmail);
+  await createPrivilegedUser(correctorEmail);
 
   await signIn(page, ownerEmail);
   await page.goto('/settlements');
@@ -116,20 +144,68 @@ test('synthetic settlement posts through three-person separation and escrow work
   await expect(posterPage.getByText('Deductions and contractor-owned reserve contributions')).toBeVisible();
   await posterContext.close();
 
+  const correctorContext = await browser.newContext();
+  const correctorPage = await correctorContext.newPage();
+  await signIn(correctorPage, correctorEmail);
+  await correctorPage.goto('/settlements');
+  const postedRow = correctorPage.locator('tr', { hasText: contractorName }).first();
+  await postedRow.locator('input[name="reversalReason"]').fill('Synthetic correction validation');
+  await postedRow.getByRole('button', { name: 'Reverse' }).click();
+  await expect(correctorPage.getByText('Settlement correction reversal posted; original history preserved.')).toBeVisible();
+  await expect(correctorPage.locator('tr', { hasText: contractorName }).first()).toContainText('corrected');
+  await correctorContext.close();
+  const correctedEscrow = await systemDb(async (db) => db.query<{ principal: string }>(`select coalesce(sum(et.principal_effect_cents),0)::text principal from escrow_transactions et join escrow_accounts ea on ea.id=et.escrow_account_id and ea.organization_id=et.organization_id where ea.contractor_id=$1 and ea.account_type='security_escrow'`, [contract.contractorId]));
+  expect(correctedEscrow.rows[0]!.principal).toBe('100000');
+
   await page.goto('/escrow-reserves');
   await expect(page.getByRole('heading', { name: 'Escrow and Reserves' })).toBeVisible();
   const calculationForm = page.locator('form:has(input[name="periodEnd"])').first();
   await calculationForm.locator('select[name="escrowAccountId"]').selectOption({ label: `${contractorName} — security_escrow` });
   await calculationForm.locator('select[name="treasuryRateRecordId"]').selectOption({ index: 0 });
+  await calculationForm.locator('select[name="preparedByUserId"]').selectOption({ label: `Synthetic privileged ${approverEmail}` });
+  await calculationForm.locator('select[name="postingUserId"]').selectOption({ label: `Synthetic privileged ${posterEmail}` });
   await calculationForm.locator('input[name="periodStart"]').fill('2026-01-01');
   await calculationForm.locator('input[name="periodEnd"]').fill('2026-04-01');
   await calculationForm.getByRole('button', { name: 'Calculate interest' }).click();
   await expect(page.locator('tr', { hasText: contractorName }).filter({ hasText: 'security_escrow' }).first()).toBeVisible();
   await expect(page.getByText('provisional').first()).toBeVisible();
+  await page.waitForLoadState('networkidle');
   const reconciliationForm = page.locator('form:has-text("Reconcile principal")');
   await reconciliationForm.locator('input[name="periodStart"]').fill('2026-01-01');
   await reconciliationForm.locator('input[name="periodEnd"]').fill('2026-12-31');
   await reconciliationForm.getByRole('button', { name: 'Reconcile principal and interest' }).click();
   await expect(page.getByText('escrow_principal_control').first()).toBeVisible();
   await expect(page.getByText('escrow_interest_control').first()).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(1000);
+
+  const securityRow = page.locator('tr', { hasText: contractorName }).filter({ hasText: 'security_escrow' }).first();
+  const closeForm = page.locator(`form[data-action="close"][data-account-type="security_escrow"][data-account-name="${contractorName}"]`);
+  await closeForm.locator('input[aria-label="Termination date"]').fill('2026-01-15');
+  await closeForm.getByRole('button', { name: 'Start termination refund' }).click();
+  await expect(securityRow).toContainText('closing');
+  const interestForm = page.locator(`form[data-action="pay-interest"][data-account-type="security_escrow"][data-account-name="${contractorName}"]`);
+  await interestForm.locator('select[aria-label="Preparer user"]').selectOption({ label: `Synthetic privileged ${approverEmail}` });
+  await interestForm.locator('select[aria-label="Posting user"]').selectOption({ label: `Synthetic privileged ${posterEmail}` });
+  await interestForm.locator('input[aria-label="Interest payment cents"]').fill('1233');
+  await interestForm.locator('input[aria-label="Interest payment date"]').fill('2026-01-20');
+  await interestForm.getByRole('button', { name: 'Pay interest' }).click();
+  await expect(page.getByText('Synthetic interest payment recorded; no real funds moved.')).toBeVisible();
+  const refundForm = page.locator(`form[data-action="refund"][data-account-type="security_escrow"][data-account-name="${contractorName}"]`);
+  await refundForm.locator('select[aria-label="Preparer user"]').selectOption({ label: `Synthetic privileged ${approverEmail}` });
+  await refundForm.locator('select[aria-label="Posting user"]').selectOption({ label: `Synthetic privileged ${posterEmail}` });
+  await refundForm.locator('input[aria-label="Refund cents"]').fill('100000');
+  await refundForm.locator('input[aria-label="Refund date"]').fill('2026-01-20');
+  await refundForm.getByRole('button', { name: 'Record refund' }).click();
+  await expect(page.getByText('Synthetic escrow refund recorded; no real funds moved.')).toBeVisible();
+  await expect(securityRow).toContainText('closed');
+  await page.waitForLoadState('networkidle');
+  await reconciliationForm.locator('select[name="escrowAccountId"]').selectOption({ label: `${contractorName} — security_escrow` });
+  await reconciliationForm.locator('input[name="periodStart"]').fill('2026-01-01');
+  await reconciliationForm.locator('input[name="periodEnd"]').fill('2026-12-31');
+  await reconciliationForm.getByRole('button', { name: 'Reconcile principal and interest' }).click();
+  await expect(page.locator('tr', { hasText: 'escrow_account_principal_control' }).first()).toContainText('matched');
+  await expect(page.locator('tr', { hasText: 'escrow_account_interest_control' }).first()).toContainText('matched');
+  const finalDocument = await systemDb(async (db) => db.query<{ final_accounting_document_id: string | null }>(`select final_accounting_document_id from escrow_accounts where contractor_id=$1 and account_type='security_escrow'`, [contract.contractorId]));
+  expect(finalDocument.rows[0]!.final_accounting_document_id).toBeTruthy();
 });
