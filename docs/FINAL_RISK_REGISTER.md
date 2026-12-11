@@ -25,7 +25,7 @@ Status date: 2026-12-11. This register separates confirmed defects from external
 | DEF-017 | escrow overlap control treated contiguous end dates as overlapping | end-exclusive `[)` periods in migration `0068` plus regression | closed |
 | DEF-018 | production purchase activation controls could be bypassed for unresolved synthetic/legal characterization | migration `0067` database gate plus regression | closed |
 | DEF-019 | high-volume operational tables lacked tenant-aware performance indexes | migrations `0069`–`0070`; smoke performance evidence improved | closed |
-| DEF-020 | responsive charts could emit width/height initialization warnings | measured chart containers; full browser regression had zero warnings | closed |
+| DEF-020 | responsive charts emitted width/height initialization warnings | measured positive dimensions passed as Recharts `initialDimension`; console regression plus independent retest found zero warnings | closed |
 | DEF-021 | lifecycle evidence confused evidence-backed approval rows with a fully unlocked production execution gate | canonical `launch_gate_approved()` reconciliation check | closed |
 | DEF-022 | backup validation destructively restored the live development database and sampled only selected tables | non-destructive temporary-database/document restoration with every-table and schema-object fingerprints | closed |
 | DEF-023 | contractor-scoped audit inserts could start new audit-chain genesis roots under RLS | security-definer chain lookup in migration `0071`, strict multi-root verification, contractor/management chain regression | closed |
@@ -38,6 +38,7 @@ Status date: 2026-12-11. This register separates confirmed defects from external
 | DEF-030 | contractor settlement page ran an inaccessible internal reconciliation query | dead query removed; contractor statement uses settlement summary; regression assertion | closed |
 | DEF-031 | final delivery package listed stale migration range `0001`–`0070` | corrected to `0001`–`0071` | closed |
 | DEF-032 | strict audit-chain verifier could miss a single post-backfill genesis root in an upgraded database | pre-strict-row-aware genesis detection plus regression assertion; clean-chain verification passed | closed |
+| DEF-033 | multi-organization users could land in an unintended organization because membership fallback ordering was nondeterministic | deterministic oldest-membership ordering plus regression assertion | closed |
 
 ## Open technical limitations
 

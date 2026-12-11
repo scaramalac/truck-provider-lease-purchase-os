@@ -31,7 +31,7 @@ Status date: 2026-12-11. This inventory maps the required 40 delivery items to a
 | 23 | Complete synthetic lifecycle simulation | `scripts/simulate-lifecycle.ts`; `docs/SYNTHETIC_LIFECYCLE_SIMULATION.md`; `docs/evidence/synthetic-lifecycle-evidence.json` | present |
 | 24 | Automated test results | local/CI validation output; final delivery message summarizes exact counts | present after final run |
 | 25 | Browser test results | Playwright tests plus independent testing evidence attached to PR | present after final run |
-| 26 | Mobile and desktop screenshots | independent testing evidence attached to PR/session artifacts | present in review evidence; final attachment pending |
+| 26 | Mobile and desktop screenshots | independent testing evidence attached to PR/session artifacts | present |
 | 27 | Security assessment | `docs/SECURITY_ASSESSMENT.md`, `docs/SECURITY_CONTROLS.md` | present |
 | 28 | Performance test results | `docs/PERFORMANCE.md`, `docs/evidence/performance-smoke.json`, CI artifact | present |
 | 29 | Backup and restoration evidence | `docs/BACKUP_RESTORE.md`, `.backup-evidence` CI artifact | present |
@@ -55,6 +55,7 @@ Status date: 2026-12-11. This inventory maps the required 40 delivery items to a
 - Audit-chain verification: `npm run verify:audit-chain` output.
 - Legal validation: `npm run validate:legal` output.
 - Browser/independent UI evidence: PR attachments and session artifacts.
+- Independent static review evidence: final review child session `5e850d04c0d24e22977e6aad8bd91879`; verified zero confirmed implementable defects after corrections.
 - CI validation: GitHub Actions `validate` workflow.
 
 ## Known delivery limitations
@@ -62,5 +63,5 @@ Status date: 2026-12-11. This inventory maps the required 40 delivery items to a
 1. Devin Review can skip the cumulative PR because the unmerged diff exceeds its size limit. Smaller PRs should be used after the baseline is merged; CI and independent/manual review evidence remain available.
 2. Production services are not configured; preparation is documented but not represented as completed integration.
 3. Legal, accounting, insurance, tax, financing, contractor-classification, and production security approvals remain external.
-4. Mobile/desktop screenshots and final browser evidence must be attached to the final delivery after final independent UI validation.
+4. Browser compatibility evidence remains Chromium-centered even though mobile viewport and desktop evidence exist.
 5. This package is synthetic-data development evidence, not approval to operate.
