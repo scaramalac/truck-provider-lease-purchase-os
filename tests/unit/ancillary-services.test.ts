@@ -24,6 +24,8 @@ describe('ancillary service economics', () => {
     expect(service.annualGrossContributionCents).toBe(2000);
     expect(service.annualNetContributionCents).toBe(2000);
     expect(service.grossMarginPercent).toBeCloseTo(66.6667, 3);
+    const portfolio = calculateAncillaryPortfolio([permitRegressionInput(1 / 12, 1)]);
+    expect(portfolio.blendedGrossMarginPercent).toBeCloseTo(66.6667, 3);
   });
 
   it('separates pass-through government fees and premiums from commercial profit', () => {

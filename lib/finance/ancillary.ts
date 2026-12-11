@@ -130,8 +130,8 @@ export function calculateAncillaryPortfolio(inputs: AncillaryServiceModelInput[]
   const services = inputs.map(calculateAncillaryServiceEconomics);
   const included = services.filter((service) => service.includedInModel);
   const sum = (selector: (service: AncillaryServiceEconomics) => number) => included.reduce((total, service) => total + selector(service), 0);
-  const monthlyCommercial = sum((service) => service.monthlyCommercialRevenueCents);
-  const monthlyGross = sum((service) => service.monthlyGrossContributionCents);
+  const annualCommercial = sum((service) => service.annualCommercialRevenueCents);
+  const annualGross = sum((service) => service.annualGrossContributionCents);
   return {
     services,
     totalMonthlyBillableRevenueCents: sum((service) => service.monthlyBillableRevenueCents),
@@ -140,13 +140,13 @@ export function calculateAncillaryPortfolio(inputs: AncillaryServiceModelInput[]
     totalAnnualPassThroughCents: sum((service) => service.annualPassThroughCents),
     totalMonthlyDirectCostCents: sum((service) => service.monthlyDirectCostCents),
     totalAnnualDirectCostCents: sum((service) => service.annualDirectCostCents),
-    totalMonthlyCommercialRevenueCents: monthlyCommercial,
+    totalMonthlyCommercialRevenueCents: sum((service) => service.monthlyCommercialRevenueCents),
     totalAnnualCommercialRevenueCents: sum((service) => service.annualCommercialRevenueCents),
-    totalMonthlyGrossContributionCents: monthlyGross,
+    totalMonthlyGrossContributionCents: sum((service) => service.monthlyGrossContributionCents),
     totalAnnualGrossContributionCents: sum((service) => service.annualGrossContributionCents),
     totalMonthlyNetContributionCents: sum((service) => service.monthlyNetContributionCents),
     totalAnnualNetContributionCents: sum((service) => service.annualNetContributionCents),
-    blendedGrossMarginPercent: monthlyCommercial > 0 ? monthlyGross * 100 / monthlyCommercial : 0,
+    blendedGrossMarginPercent: annualCommercial > 0 ? annualGross * 100 / annualCommercial : 0,
     recurringMonthlyRevenueCents: sum((service) => service.recurringMonthlyRevenueCents),
     recurringAnnualRevenueCents: sum((service) => service.recurringAnnualRevenueCents)
   };
