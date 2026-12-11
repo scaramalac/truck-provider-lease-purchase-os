@@ -53,9 +53,14 @@ describe('authentication and authorization controls', () => {
     const selected = await getUserContext(userId, secondOrgId);
     expect(selected.organizationId).toBe(secondOrgId);
     expect(selected.organizationName).toBe('Synthetic Second Organization');
+    const primaryOrganizationId = await systemDb(async (db) => (await db.query<{ organization_id: string }>(
+      `select organization_id from organization_memberships where user_id=$1 and membership_status='active' order by created_at asc, organization_id asc limit 1`, [userId]
+    )).rows[0]!.organization_id);
     const random = '00000000-0000-0000-0000-000000000001';
     const fallback = await getUserContext(userId, random);
     expect(fallback.organizationId).not.toBe(random);
+    expect(fallback.organizationId).toBe(primaryOrganizationId);
+    expect(fallback.organizationName).toBe('Truck Provider LLC');
   });
 
   it('dispatcher role lacks sensitive financial, complaint, escrow, litigation, and profitability permissions', async () => {

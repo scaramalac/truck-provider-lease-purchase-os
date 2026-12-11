@@ -24,7 +24,7 @@ export async function createSession(userId: string, options: { mfaVerified: bool
   const tokenHash = hashToken(token);
   const expires = new Date(Date.now() + SESSION_HOURS * 60 * 60 * 1000);
   const defaultOrganization = await query<{ organization_id: string }>(
-    `select organization_id from organization_memberships where user_id=$1 and membership_status='active' order by created_at asc limit 1`,
+    `select organization_id from organization_memberships where user_id=$1 and membership_status='active' order by created_at asc, organization_id asc limit 1`,
     [userId]
   );
   const result = await query<{ id: string }>(
@@ -94,7 +94,7 @@ export async function getUserContext(userId: string, selectedOrganizationId?: st
   return systemDb(async (db) => {
     const memberships = await db.query<{ organization_id: string; legal_name: string }>(
       `select om.organization_id,o.legal_name from organization_memberships om join organizations o on o.id=om.organization_id
-       where om.user_id=$1 and om.membership_status='active'`, [userId]
+       where om.user_id=$1 and om.membership_status='active' order by om.created_at asc, om.organization_id asc`, [userId]
     );
     const organizationIds = memberships.rows.map((row) => row.organization_id);
     const organizationId = selectedOrganizationId && organizationIds.includes(selectedOrganizationId)
