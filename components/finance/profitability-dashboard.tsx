@@ -3,7 +3,7 @@
 import { useMemo, useState, useTransition } from 'react';
 import {
   Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, ComposedChart, Legend, Line, LineChart,
-  Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis
+  Pie, PieChart, Tooltip, XAxis, YAxis
 } from 'recharts';
 import {
   DEFAULT_FINANCIAL_INPUTS, PROGRAMS, actualVsProjected, ancillaryContribution, breakEvenTrailerCost,
@@ -14,6 +14,7 @@ import { rowsToCsv, rowsToXlsx, downloadBlob } from '@/lib/finance/exporters';
 import { saveFinancialScenarioAction } from '@/lib/actions/financial-scenarios';
 import { buttonClass, inputClass } from '@/components/ui/primitives';
 import { MeasuredChart } from '@/components/charts/measured-chart';
+import { MeasuredResponsiveContainer as ResponsiveContainer } from '@/components/charts/measured-responsive-container';
 
 type ScenarioRow = {
   id: string; name: string; version: number; scenario_type: string; inputs: Partial<FinancialInputs>; fleet_counts: FleetCounts; created_at: string;

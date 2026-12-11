@@ -1,7 +1,8 @@
 'use client';
 
-import { Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, Tooltip, XAxis, YAxis } from 'recharts';
 import { MeasuredChart } from '@/components/charts/measured-chart';
+import { MeasuredResponsiveContainer as ResponsiveContainer } from '@/components/charts/measured-responsive-container';
 
 const colors = ['#2563eb','#059669','#d97706','#dc2626','#7c3aed','#0891b2','#4f46e5','#65a30d','#be185d','#475569'];
 

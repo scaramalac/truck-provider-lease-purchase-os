@@ -1,7 +1,8 @@
 'use client';
 
-import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis, Legend } from 'recharts';
+import { CartesianGrid, Line, LineChart, Tooltip, XAxis, YAxis, Legend } from 'recharts';
 import { MeasuredChart } from '@/components/charts/measured-chart';
+import { MeasuredResponsiveContainer as ResponsiveContainer } from '@/components/charts/measured-responsive-container';
 
 type TrendPoint = { period: string; metric: string; value: number | null };
 
