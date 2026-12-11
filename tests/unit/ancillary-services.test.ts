@@ -18,6 +18,14 @@ describe('ancillary service economics', () => {
     expect(oneTruck.monthlyCommercialRevenueCents - oneTruck.monthlyDirectCostCents).toBe(monthlyPerTruck);
   });
 
+
+  it('uses exact annual economics for fractional monthly permit volume', () => {
+    const service = calculateAncillaryServiceEconomics(permitRegressionInput(1 / 12, 1));
+    expect(service.annualGrossContributionCents).toBe(2000);
+    expect(service.annualNetContributionCents).toBe(2000);
+    expect(service.grossMarginPercent).toBeCloseTo(66.6667, 3);
+  });
+
   it('separates pass-through government fees and premiums from commercial profit', () => {
     const service = calculateAncillaryServiceEconomics({
       key: 'ny_hut', name: 'NY HUT reporting', category: 'tax_registration', fleetSize: 10, participationRatePercent: 50,

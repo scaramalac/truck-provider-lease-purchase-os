@@ -30,6 +30,7 @@ test('owner can review ancillary catalog, economics, compliance and profitabilit
   await expect(page.getByText('Configurable service catalog')).toBeVisible();
   await expect(page.getByText('Oversize and overweight permits').first()).toBeVisible();
   await expect(page.getByText('Ancillary profitability calculator')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Export ancillary CSV' })).toBeVisible();
   await expect(page.getByText('Tax, registration and permit compliance')).toBeVisible();
   await expect(page.getByText('Rental equipment inventory and assignments')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Insurance compensation controls' })).toBeVisible();
@@ -51,7 +52,7 @@ test('contractor portal exposes safe optional-service disclosures without intern
   await page.waitForURL(/dashboard|portal/);
   await page.goto('/portal');
   await expect(page.getByText('Optional services and equipment rentals')).toBeVisible();
-  await expect(page.getByText('internal costs, margins and compensation details are excluded')).toBeVisible();
+  await expect(page.getByText('internal margins, compensation arrangements and entity economics are excluded')).toBeVisible();
   await expect(page.getByText('Additional equipment rental').first()).toBeVisible();
   const row = page.locator('tr', { hasText: 'Additional equipment rental' }).first();
   await row.locator('input[name="affirmativeElection"]').check();
@@ -59,4 +60,6 @@ test('contractor portal exposes safe optional-service disclosures without intern
   await expect(page.getByText('Optional service election recorded as pending legal/activation review.')).toBeVisible();
   await expect(page.getByText('Additional equipment rental').first()).toBeVisible();
   await expect(page.getByText('elected_pending_activation').first()).toBeVisible();
+  await expect(row.getByRole('button', { name: 'Elect' })).toHaveCount(0);
+  await expect(row.getByText('election recorded: elected_pending_activation')).toBeVisible();
 });

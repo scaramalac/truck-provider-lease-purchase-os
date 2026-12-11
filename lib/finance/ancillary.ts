@@ -89,6 +89,15 @@ export function calculateAncillaryServiceEconomics(input: AncillaryServiceModelI
   const monthlyIncremental = Math.round(incremental * monthlyEvents);
   const monthlyGross = monthlyCommercial - monthlyDirect;
   const monthlyNet = monthlyGross - monthlyIncremental;
+  const annualBillable = Math.round(billablePerEvent * annualEvents);
+  const annualPassThrough = Math.round(passThroughPerEvent * annualEvents);
+  const annualCommercial = Math.round(commercialPerEvent * annualEvents);
+  const annualDirect = Math.round(input.actualCostCents * annualEvents);
+  const annualIncremental = Math.round(incremental * annualEvents);
+  const annualGross = annualCommercial - annualDirect;
+  const annualNet = annualGross - annualIncremental;
+  const exactCommercial = commercialPerEvent * annualEvents;
+  const exactGross = exactCommercial - input.actualCostCents * annualEvents;
   const recurring = ['weekly','monthly','quarterly','annual'].includes(input.billingFrequency);
   return {
     key: input.key,
@@ -98,21 +107,21 @@ export function calculateAncillaryServiceEconomics(input: AncillaryServiceModelI
     monthlyEvents,
     annualEvents,
     monthlyBillableRevenueCents: monthlyBillable,
-    annualBillableRevenueCents: monthlyBillable * 12,
+    annualBillableRevenueCents: annualBillable,
     monthlyPassThroughCents: monthlyPassThrough,
-    annualPassThroughCents: monthlyPassThrough * 12,
+    annualPassThroughCents: annualPassThrough,
     monthlyDirectCostCents: monthlyDirect,
-    annualDirectCostCents: monthlyDirect * 12,
+    annualDirectCostCents: annualDirect,
     monthlyCommercialRevenueCents: monthlyCommercial,
-    annualCommercialRevenueCents: monthlyCommercial * 12,
+    annualCommercialRevenueCents: annualCommercial,
     monthlyGrossContributionCents: monthlyGross,
-    annualGrossContributionCents: monthlyGross * 12,
+    annualGrossContributionCents: annualGross,
     monthlyNetContributionCents: monthlyNet,
-    annualNetContributionCents: monthlyNet * 12,
-    grossMarginPercent: monthlyCommercial > 0 ? monthlyGross * 100 / monthlyCommercial : 0,
-    markupOnCostPercent: monthlyDirect > 0 ? (monthlyCommercial - monthlyDirect) * 100 / monthlyDirect : 0,
+    annualNetContributionCents: annualNet,
+    grossMarginPercent: exactCommercial > 0 ? exactGross * 100 / exactCommercial : 0,
+    markupOnCostPercent: input.actualCostCents * annualEvents > 0 ? exactGross * 100 / (input.actualCostCents * annualEvents) : 0,
     recurringMonthlyRevenueCents: recurring ? monthlyBillable : 0,
-    recurringAnnualRevenueCents: recurring ? monthlyBillable * 12 : 0,
+    recurringAnnualRevenueCents: recurring ? annualBillable : 0,
     includedInModel: input.alreadyIncludedInLegacyModel !== true
   };
 }
