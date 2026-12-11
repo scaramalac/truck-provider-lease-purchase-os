@@ -28,6 +28,9 @@ test('interactive management UAT walkthrough covers sixteen controlled lifecycle
   await expect(page.getByText('credentials must come from the approved local secret store', { exact: false })).toBeVisible();
   await expect(page.getByRole('heading', { name: /1\. Create synthetic contractor/ })).toBeVisible();
   await expect(page.getByText('synthetic contractor records')).toBeVisible();
+  await page.getByRole('button', { name: /8\. Import synthetic freight/ }).click();
+  await expect(page.getByRole('link', { name: 'Download synthetic freight CSV fixture' })).toHaveAttribute('href', '/uat/synthetic-datatruck-freight-uat.csv');
+  await page.getByRole('button', { name: /1\. Create synthetic contractor/ }).click();
   const fixture = await page.request.get('/uat/synthetic-datatruck-freight-uat.csv');
   expect(fixture.status()).toBe(200);
   const fixtureText = await fixture.text();

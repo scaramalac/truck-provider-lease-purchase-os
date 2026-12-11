@@ -13,6 +13,7 @@ export type UatStep = {
   evidenceLabel: string;
   evidenceCount: number;
   syntheticExample: string;
+  fixtureHref?: string;
 };
 
 export function UatWalkthrough({ steps }: { steps: UatStep[] }) {
@@ -50,7 +51,7 @@ export function UatWalkthrough({ steps }: { steps: UatStep[] }) {
       </div>
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
         <div className="space-y-4">
-          <section><h3 className="text-sm font-semibold">Action for management tester</h3><p className="mt-1 text-sm text-muted">{step.action}</p></section>
+          <section><h3 className="text-sm font-semibold">Action for management tester</h3><p className="mt-1 text-sm text-muted">{step.action}</p>{step.fixtureHref ? <a className="mt-2 inline-block text-sm font-semibold text-primary" href={step.fixtureHref}>Download synthetic freight CSV fixture</a> : null}</section>
           <section><h3 className="text-sm font-semibold">Suggested synthetic input</h3><p className="mt-1 whitespace-pre-line text-sm text-muted">{step.syntheticExample}</p></section>
           <section><h3 className="text-sm font-semibold">Responsible demo roles</h3><div className="mt-2 flex flex-wrap gap-2">{step.roles.map((role) => <Pill key={role} tone="blue">{role}</Pill>)}</div></section>
         </div>
