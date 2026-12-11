@@ -81,7 +81,7 @@ function money2(value: number) {
 }
 
 function ChartCard({ title, children, note }: { title: string; children: React.ReactNode; note?: string }) {
-  return <section className="rounded-xl border border-border bg-card p-4 shadow-sm"><h3 className="text-sm font-semibold">{title}</h3>{note ? <p className="mt-1 text-xs text-muted">{note}</p> : null}<MeasuredChart className="mt-3 h-64 min-w-0">{children}</MeasuredChart></section>;
+  return <section className="min-w-0 rounded-xl border border-border bg-card p-4 shadow-sm"><h3 className="text-sm font-semibold">{title}</h3>{note ? <p className="mt-1 text-xs text-muted">{note}</p> : null}<MeasuredChart className="mt-3 h-64 w-full min-w-0 overflow-hidden">{children}</MeasuredChart></section>;
 }
 
 function WaterfallChart({ data }: { data: { name: string; base: number; value: number; fill: string }[] }) {

@@ -40,7 +40,7 @@ SEED_OWNER_PASSWORD='<local-only-password>' npm run db:seed
 
 ## Validation
 
-Current implementation scale: migrations `0001`–`0087`; final local validation passed 156/156 unit tests and 20/20 browser tests. Corrective evidence is in `docs/FINAL_ACCEPTANCE_AUDIT_CORRECTIONS.md` and the final delivery message. Production startup fails closed if synthetic seed users or preview-only authentication exceptions are present.
+Current implementation scale: migrations `0001`–`0087`; final local validation passed 156/156 unit tests and 21/21 browser tests. Corrective evidence is in `docs/FINAL_ACCEPTANCE_AUDIT_CORRECTIONS.md` and the final delivery message. Production startup fails closed if synthetic seed users or preview-only authentication exceptions are present.
 
 ```bash
 npm run lint

@@ -41,16 +41,16 @@ export default async function AuthenticatedLayout({ children }: { children: Reac
       </nav>
     </aside>
     <div className="min-w-0 flex-1 lg:pl-72">
-      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-white/95 px-5 py-3 backdrop-blur">
-        <div>
-          <div className="text-sm font-semibold">{context.session.fullName}</div>
-          <div className="text-xs text-muted">Roles: {context.roles.join(', ') || 'none'}</div>
+      <header className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-border bg-white/95 px-4 py-3 backdrop-blur sm:px-5">
+        <div className="min-w-0">
+          <div className="truncate text-sm font-semibold">{context.session.fullName}</div>
+          <div className="truncate text-xs text-muted">Roles: {context.roles.join(', ') || 'none'}</div>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-2">
           <Link href="/select-organization" className="text-sm text-primary">Organization</Link>
           <Link href="/help" className="text-sm text-primary">Help</Link>
           <Link href="/compliance#workflows" className="text-sm text-primary">Notifications{Number(unread.rows[0]?.count ?? 0) ? ` (${unread.rows[0]!.count})` : ''}</Link>
-          <Link href="/portal" className="text-sm text-primary">Contractor portal shell</Link>
+          <Link href="/portal" className="text-sm text-primary">Contractor portal</Link>
           <form action={logoutAction}><button className="rounded-lg border border-border px-3 py-1.5 text-sm" type="submit">Sign out</button></form>
         </div>
       </header>

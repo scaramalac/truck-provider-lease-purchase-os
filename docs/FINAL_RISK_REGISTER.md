@@ -83,4 +83,5 @@ Status date: 2026-12-11. This register separates confirmed defects from external
 The compliance module contains a database-backed risk and corrective-action register. This document is the point-in-time final development snapshot; operational users must keep the application register current.
 
 | DEF-039 | fresh-database migration ordering depended on seed roles | corrected migrations `0077`/`0079`; clean migrations applied twice and regression added | closed |
+| DEF-040 | management mobile pages overflowed horizontally and hid header actions | responsive header/chart containment corrected; 390px regression added | closed |
 | ACCEPT-RISK-001 | Temporary public development repository exposure | inadvertent disclosure of synthetic implementation details or future sensitive additions | transition repository/infrastructure to private before production; keep synthetic data only; preserve evidence and assess historical exposure |

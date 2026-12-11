@@ -115,6 +115,7 @@ All findings below were confirmed during Devin Review, CI, or independent advers
 | DR-037 | Strict audit verifier single-genesis gap after backfill | pre-strict-aware verifier logic; regression assertion and clean-chain verification | Closed | independent immutable retention |
 | DR-038 | Multi-organization membership fallback ordering nondeterministic | deterministic oldest-membership ordering plus unit regression; full browser regression passed | Closed | production auth review |
 | DR-039 | Fresh-database migration ordering failed because scenario permission migrations depended on seed roles | migrations `0077`/`0079` made self-contained; clean migrations `0001`–`0087` applied twice; source regression added | Closed | production migration rehearsal |
+| DR-040 | Management mobile pages overflowed horizontally and hid sign-out/header actions | responsive header wrapping/truncation plus chart `min-w-0`/overflow containment; mobile regression covers dashboard/profitability/lease-agreements | Closed | continuing browser-compatibility expansion |
 
 ## Final independent acceptance audit corrective register
 
