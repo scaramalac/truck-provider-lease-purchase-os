@@ -33,4 +33,15 @@ describe('Datatruck CSV adapter foundation', () => {
     expect(() => parseCsv('entity_type,external_record_id\ncontractor,"c-1"extra\n')).toThrow(/characters follow a closing quote/);
     expect(() => parseCsv('entity_type,external_record_id\ncontractor,c-1,unexpected\n')).toThrow(/expected 2/);
   });
+  it('validates dates, mileage precision, accessorial cents, and email format', () => {
+    const rows = validateDatatruckCsvRows([
+      { entity_type: 'freight_transaction', external_record_id: 'f', transaction_date: '12/11/2026', gross_amount_cents: '100', accessorial_cents: '1.5', loaded_miles: '-4', contractor_external_record_id: 'c' },
+      { entity_type: 'contractor', external_record_id: 'c', legal_name: 'Carrier', email: 'not-an-email' }
+    ]);
+    expect(rows[0]?.errors.join(' ')).toMatch(/transaction_date/);
+    expect(rows[0]?.errors.join(' ')).toMatch(/accessorial_cents/);
+    expect(rows[0]?.errors.join(' ')).toMatch(/loaded_miles/);
+    expect(rows[1]?.errors.join(' ')).toMatch(/email/);
+  });
+
 });

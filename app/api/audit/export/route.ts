@@ -18,11 +18,11 @@ export async function GET(request: Request) {
   const action = url.searchParams.get('action') ?? '';
   const entityType = url.searchParams.get('entityType') ?? '';
   const rows = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query(
-    `select created_at event_time,actor_type,action,entity_type,entity_id,approval_reference,application_version,business_config_version_id,contract_instance_id,request_id
+    `select created_at event_time,actor_type,action,entity_type,entity_id,approval_reference,application_version,business_config_version_id,contract_instance_id,request_id,previous_chain_hash,chain_hash
      from audit_events where organization_id=$3 and ($1='' or action ilike '%'||$1||'%') and ($2='' or entity_type=$2) order by created_at desc limit 1000`,
     [action, entityType, context.organizationId]
   ));
-  const header = 'event_time,actor_type,action,entity_type,entity_id,approval_reference,application_version,business_config_version_id,contract_instance_id,request_id\n';
-  const body = rows.rows.map((row) => [row.event_time,row.actor_type,row.action,row.entity_type,row.entity_id,row.approval_reference,row.application_version,row.business_config_version_id,row.contract_instance_id,row.request_id].map(csvEscape).join(',')).join('\n');
+  const header = 'event_time,actor_type,action,entity_type,entity_id,approval_reference,application_version,business_config_version_id,contract_instance_id,request_id,previous_chain_hash,chain_hash\n';
+  const body = rows.rows.map((row) => [row.event_time,row.actor_type,row.action,row.entity_type,row.entity_id,row.approval_reference,row.application_version,row.business_config_version_id,row.contract_instance_id,row.request_id,row.previous_chain_hash,row.chain_hash].map(csvEscape).join(',')).join('\n');
   return new NextResponse(header + body + '\n', { headers: { 'content-type': 'text/csv', 'content-disposition': 'attachment; filename="audit-evidence.csv"', 'cache-control': 'private,no-store' } });
 }

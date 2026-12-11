@@ -906,17 +906,27 @@ async function main() {
     }
 
     const integrationConnections = [
-      ['datatruck', { mode: 'csv_foundation_only', writeback: false }],
-      ['transactional_email', { mode: 'adapter_interface_only', deliveryOperational: false, credentialsConfigured: false, productionClaim: false }],
-      ['sms_notifications', { mode: 'adapter_interface_only', deliveryOperational: false, credentialsConfigured: false, productionClaim: false }],
-      ['object_storage', { mode: 'private_local_development_storage', managedProductionStorageConfigured: false }]
+      ['datatruck', 'csv_import', 'inbound', ['contractor','truck','trailer','equipment_assignment','freight_transaction','settlement_line','delivery_document'], { mode: 'versioned_csv_foundation', writeback: false, liveApiDocumentationAvailable: false, syntheticFixtures: true }],
+      ['accounting_system', 'general_ledger_export', 'outbound', ['journal_entry','account_mapping','reconciliation'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],
+      ['bank_statement', 'statement_import', 'inbound', ['bank_transaction','reconciliation'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],
+      ['fuel_card', 'transaction_import', 'inbound', ['fuel_transaction','fuel_tax_allocation'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],
+      ['eld_provider', 'telemetry_import', 'inbound', ['eld_status','mileage','location_event'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],
+      ['maintenance_system', 'repair_order_import', 'inbound', ['maintenance_order','parts_labor_cost'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],
+      ['electronic_signature', 'envelope_api', 'bidirectional', ['contract_envelope','signature_evidence'], { mode: 'adapter_interface_only', sendingDisabled: true, liveConnectionConfigured: false }],
+      ['official_treasury', 'reference_data_import', 'inbound', ['treasury_rate'], { mode: 'manual_reference_import', syntheticFixtureOnly: true }],
+      ['insurance_provider', 'policy_data_adapter', 'inbound', ['coverage','premium','proof_of_insurance'], { mode: 'adapter_interface_only', purchaseDisabled: true, liveConnectionConfigured: false }],
+      ['registration_service', 'filing_adapter', 'bidirectional', ['registration','permit','filing_evidence'], { mode: 'adapter_interface_only', filingDisabled: true, liveConnectionConfigured: false }],
+      ['transactional_email', 'notification_provider', 'notification', ['email_notification'], { mode: 'adapter_interface_only', deliveryOperational: false, credentialsConfigured: false, productionClaim: false }],
+      ['sms_notifications', 'notification_provider', 'notification', ['sms_notification'], { mode: 'adapter_interface_only', deliveryOperational: false, credentialsConfigured: false, productionClaim: false }],
+      ['object_storage', 'private_document_storage', 'storage', ['document_object'], { mode: 'private_local_development_storage', managedProductionStorageConfigured: false, versioningRequired: true, retentionLockRequired: true }],
+      ['monitoring', 'observability_exporter', 'monitoring', ['application_log','metric','alert'], { mode: 'adapter_interface_only', productionMonitoringConfigured: false }]
     ] as const;
-    for (const [provider, capabilities] of integrationConnections) {
+    for (const [provider, adapterType, direction, supportedEntityTypes, configuration] of integrationConnections) {
       await db.query(
-        `insert into integration_connections(organization_id,provider,environment,status,capabilities)
-         values($1,$2,'development','disabled',$3)
-         on conflict(organization_id,provider,environment) do update set capabilities=excluded.capabilities,status='disabled',updated_at=now()`,
-        [organizationId, provider, JSON.stringify(capabilities)]
+        `insert into integration_connections(organization_id,provider,environment,status,capabilities,adapter_type,direction,supported_entity_types,configuration)
+         values($1,$2,'development','disabled',$3,$4,$5,$6::jsonb,$7::jsonb)
+         on conflict(organization_id,provider,environment) do update set capabilities=excluded.capabilities,adapter_type=excluded.adapter_type,direction=excluded.direction,supported_entity_types=excluded.supported_entity_types,configuration=excluded.configuration,status='disabled',updated_at=now()`,
+        [organizationId, provider, JSON.stringify(configuration), adapterType, direction, JSON.stringify(supportedEntityTypes), JSON.stringify(configuration)]
       );
     }
 

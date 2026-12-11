@@ -80,7 +80,7 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
 
   await page.getByRole('link', { name: 'Integrations' }).click();
   await expect(page.getByRole('heading', { name: 'Integrations' })).toBeVisible();
-  await expect(page.getByText('csv_foundation_only')).toBeVisible();
+  await expect(page.getByText('versioned_csv_foundation').first()).toBeVisible();
 
   for (const href of ['/equipment','/lease-agreements','/ownership-progress','/profitability','/settlements','/escrow-reserves','/operating-kpis','/disputes','/legal-documents','/reports','/administration']) {
     const response = await page.goto(href);
@@ -117,7 +117,25 @@ test('owner can upload/download a private document and validate/approve a synthe
   const replayUse = await page.request.get(signedPath!);
   expect(replayUse.status()).toBe(403);
 
+  await page.goto('/legal-documents');
+  await page.locator('input[name="file"]').setInputFiles({ name: 'active-content.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n/JavaScript /OpenAction\n%%EOF') });
+  await page.getByRole('button', { name: 'Upload private document' }).click();
+  await page.waitForURL(/legal-documents\?uploaded=1/);
+  const quarantinedDocument = await systemDb(async (db) => db.query<{ id: string; scan_status: string; quarantined: boolean }>(`select id,malware_scan_status scan_status,(quarantined_at is not null) quarantined from document_objects where original_filename='active-content.pdf' order by created_at desc limit 1`));
+  expect(quarantinedDocument.rows[0]?.scan_status).toBe('suspicious');
+  expect(quarantinedDocument.rows[0]?.quarantined).toBe(true);
+  const quarantinedIssue = await page.request.get(`/api/documents/${quarantinedDocument.rows[0]!.id}/download`, { maxRedirects: 0 });
+  expect(quarantinedIssue.status()).toBe(403);
+
   await page.goto('/integrations');
+  await expect(page.getByText('bank_statement').first()).toBeVisible();
+  await expect(page.getByText('monitoring').first()).toBeVisible();
+  await page.getByLabel('transactional_email credential reference').fill('secretref:TRANSACTIONAL_EMAIL_CREDENTIAL');
+  await page.getByLabel('transactional_email configuration').fill(JSON.stringify({ mode: 'adapter_interface_only', deliveryOperational: false, productionClaim: false }));
+  const emailForm = page.locator('form').filter({ has: page.getByLabel('transactional_email credential reference') });
+  await emailForm.getByRole('button', { name: 'Save development adapter configuration' }).click();
+  await page.waitForURL(/configured=1/);
+  await expect(page.getByText('Development adapter configuration saved; production activation remains disabled.')).toBeVisible();
   const malformedCsv = 'entity_type,external_record_id,legal_name\ncontractor,bad-1,"Unclosed name\ncontractor,bad-2,Valid Name\n';
   await page.locator('input[name="file"]').setInputFiles({ name: 'malformed.csv', mimeType: 'text/csv', buffer: Buffer.from(malformedCsv) });
   await page.getByRole('button', { name: 'Preview CSV import' }).click();
@@ -125,8 +143,14 @@ test('owner can upload/download a private document and validate/approve a synthe
   await expect(page.getByText(/CSV rejected before preview: Malformed CSV: unclosed quoted field/)).toBeVisible();
 
   const unique = Date.now().toString();
-  const contractorId = await systemDb(async (db) => (await db.query<{ id: string }>(`select id from contractors order by created_at limit 1`)).rows[0]!.id);
-  const csv = `entity_type,external_record_id,legal_name,transaction_date,gross_amount_cents,contractor_external_record_id,accessorial_cents\ncontractor,csv-${unique},"Playwright Synthetic Carrier",,,,\nfreight_transaction,freight-${unique},,2026-12-11,123456,${contractorId},1234\n`;
+  const csvRows = [
+    ['entity_type','external_record_id','legal_name','unit_number','model_year','truck_external_record_id','contractor_external_record_id','assigned_at','transaction_date','gross_amount_cents','accessorial_cents'],
+    ['contractor',`csv-${unique}`,'Playwright Synthetic Carrier','','','','','','','',''],
+    ['truck',`truck-${unique}`,'',`T-${unique}`,'2024','','','','','',''],
+    ['equipment_assignment',`assign-${unique}`,'','','',`truck-${unique}`,`csv-${unique}`,'2026-12-10T12:00:00Z','','',''],
+    ['freight_transaction',`freight-${unique}`,'','','','',`csv-${unique}`,'','2026-12-11','123456','1234']
+  ];
+  const csv = `${csvRows.map((row) => row.map((value) => /[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value).join(',')).join('\n')}\n`;
   await page.locator('input[name="file"]').setInputFiles({ name: 'datatruck.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) });
   await page.getByRole('button', { name: 'Preview CSV import' }).click();
   await page.waitForURL(/integrations\?batch=/);
@@ -143,8 +167,13 @@ test('owner can upload/download a private document and validate/approve a synthe
      )`, [`csv-${unique}`]
   ));
   expect(workflowCount.rows[0]!.count).toBe('1');
-  const freightCount = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from freight_transactions where provider='datatruck' and external_record_id=$1 and status='approved_for_settlement'`, [`freight-${unique}`]));
-  expect(freightCount.rows[0]!.count).toBe('1');
+  const integrationResults = await systemDb(async (db) => ({
+    freightCount: (await db.query<{ count: string }>(`select count(*)::text count from freight_transactions ft join integration_entity_mappings em on em.internal_freight_transaction_id=ft.id and em.organization_id=ft.organization_id where ft.provider='datatruck' and ft.external_record_id=$1 and ft.status='approved_for_settlement'`, [`freight-${unique}`])).rows[0]!.count,
+    contractorMapped: (await db.query<{ count: string }>(`select count(*)::text count from integration_entity_mappings where entity_type='contractor' and external_record_id=$1 and internal_contractor_id is not null`, [`csv-${unique}`])).rows[0]!.count,
+    equipmentMapped: (await db.query<{ count: string }>(`select count(*)::text count from integration_entity_mappings where entity_type='truck' and external_record_id=$1 and internal_equipment_unit_id is not null`, [`truck-${unique}`])).rows[0]!.count,
+    assignmentMapped: (await db.query<{ count: string }>(`select count(*)::text count from integration_entity_mappings where entity_type='equipment_assignment' and external_record_id=$1 and internal_equipment_assignment_id is not null`, [`assign-${unique}`])).rows[0]!.count
+  }));
+  expect(integrationResults).toEqual({ freightCount: '1', contractorMapped: '1', equipmentMapped: '1', assignmentMapped: '1' });
 
   await page.goto('/reports');
   await expect(page.getByRole('heading', { name: 'Reports', exact: true })).toBeVisible();
@@ -206,8 +235,19 @@ test('owner can invite an auditor who accepts, enrolls MFA, and is denied admini
 
 test('owner can issue and use a password reset token', async ({ page }) => {
   await signInOwner(page);
+  const resetEmail = `reset-${Date.now()}@example.invalid`;
+  await systemDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,password_hash,status,mfa_required)
+       select $1,'Synthetic Reset Target',password_hash,'active',false from users where email=$2 returning id`,
+      [resetEmail, ownerEmail]
+    );
+    await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
+    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'accounting','organization',$1)`, [organizationId, user.rows[0]!.id]);
+  });
   await page.goto('/administration');
-  await page.getByTestId('password-reset-request-form').locator('input[name="email"]').fill(ownerEmail);
+  await page.getByTestId('password-reset-request-form').locator('input[name="email"]').fill(resetEmail);
   await page.getByTestId('password-reset-request-form').getByRole('button', { name: 'Request reset' }).click();
   await expect(page.getByText(/reset link ready/i)).toBeVisible();
   const resetUrl = await page.locator('textarea').last().inputValue();

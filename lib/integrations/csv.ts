@@ -78,6 +78,14 @@ export function validateDatatruckCsvRows(rows: Record<string, string>[]) {
     if (row.model_year && !/^\d{4}$/.test(row.model_year)) errors.push('model_year: must be four digits');
     if (row.gross_amount_cents && !/^-?\d+$/.test(row.gross_amount_cents)) errors.push('gross_amount_cents: must be integer cents');
     if (row.amount_cents && !/^-?\d+$/.test(row.amount_cents)) errors.push('amount_cents: must be integer cents');
+    if (row.accessorial_cents && !/^-?\d+$/.test(row.accessorial_cents)) errors.push('accessorial_cents: must be integer cents');
+    if (row.transaction_date && !/^\d{4}-\d{2}-\d{2}$/.test(row.transaction_date)) errors.push('transaction_date: must use YYYY-MM-DD');
+    if (row.delivery_documents_submitted_at && !/^\d{4}-\d{2}-\d{2}$/.test(row.delivery_documents_submitted_at)) errors.push('delivery_documents_submitted_at: must use YYYY-MM-DD');
+    if (row.assigned_at && Number.isNaN(Date.parse(row.assigned_at))) errors.push('assigned_at: must be a valid timestamp');
+    for (const mileageField of ['loaded_miles', 'empty_miles']) {
+      if (row[mileageField] && (!/^\d+(\.\d{1,2})?$/.test(row[mileageField]) || Number(row[mileageField]) < 0)) errors.push(`${mileageField}: must be nonnegative miles with at most two decimals`);
+    }
+    if (row.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(row.email)) errors.push('email: invalid format');
     return { row, index: index + 2, errors };
   });
 }

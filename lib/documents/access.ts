@@ -11,15 +11,17 @@ export type AuthorizedDocument = {
   original_filename: string;
   content_type: string;
   sha256: string;
+  quarantined_at: string | null;
+  malware_scan_status: string;
 };
 
 export async function authorizeDocumentAccess(documentId: string): Promise<AuthorizedDocument | null> {
   const session = await getSessionUser();
   if (!session) return null;
   if ((session.mfaRequired || session.mfaEnabled) && !session.mfaVerified) return null;
-  const documents = await systemDb(async (db) => db.query<AuthorizedDocument>('select id,organization_id,contractor_id,storage_key,original_filename,content_type,sha256 from document_objects where id=$1', [documentId]));
+  const documents = await systemDb(async (db) => db.query<AuthorizedDocument>('select id,organization_id,contractor_id,storage_key,original_filename,content_type,sha256,quarantined_at,malware_scan_status from document_objects where id=$1', [documentId]));
   const document = documents.rows[0];
-  if (!document) return null;
+  if (!document || document.quarantined_at) return null;
   const context = await getUserContext(session.userId, document.organization_id);
   if (!context.organizationIds.includes(document.organization_id)) return null;
   if (context.roles.includes('contractor')) {
@@ -54,7 +56,8 @@ export async function consumeDocumentDownloadToken(token: string) {
           and t.expires_at>now()
           and d.id=t.document_object_id
           and d.organization_id=t.organization_id
-        returning d.id,d.organization_id,d.contractor_id,d.storage_key,d.original_filename,d.content_type,d.sha256,t.id token_id`,
+          and d.quarantined_at is null
+        returning d.id,d.organization_id,d.contractor_id,d.storage_key,d.original_filename,d.content_type,d.sha256,d.quarantined_at,d.malware_scan_status,t.id token_id`,
       [hashToken(token)]
     );
     const row = result.rows[0];

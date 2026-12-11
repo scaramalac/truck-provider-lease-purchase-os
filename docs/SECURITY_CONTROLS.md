@@ -14,7 +14,7 @@ This document records implemented controls and honest limitations. It is not a p
 - Explicit organization selection is stored on the authenticated session, is validated against active organization membership, and is passed into server-side authorization context.
 - Tenant-aware composite foreign keys prevent material cross-organization references for contractor, equipment, contract, document, settlement, escrow, workflow, integration, configuration, launch-gate, and ledger relationships.
 - Executed document metadata/content cannot be overwritten or deleted through ordinary application database operations. Documents are stored outside `public/`; downloads require server-side authorization plus a short-lived single-use token.
-- Audit events have database update/delete triggers and are contractor-invisible through RLS. Application audit records use hashes/references rather than secret values.
+- Audit events have database update/delete triggers and are contractor-invisible through RLS. Application audit records use hashes/references rather than secret values. New audit events also carry database-generated previous/current SHA-256 chain hashes, which are exported with audit evidence.
 - Journal posting is transactional, balanced, batch-controlled, period-controlled, reversal-linked, legal-entity constrained, and separation-of-duties controlled. Posted ledger records reject ordinary mutation/deletion.
 - Production consequential actions are blocked server-side and in database triggers until evidence-backed multi-domain launch-gate approvals exist.
 
@@ -42,9 +42,9 @@ The current immutable-executed-document controls are metadata/database triggers 
 ## Remaining production gaps
 
 - Email delivery is not implemented; non-production development links are intentionally visible only to authorized administrators for local testing.
-- Malware scanning is not implemented locally.
+- Production-grade malware scanning is not configured. A local development heuristic scanner now quarantine-classifies executable signatures, active PDF content and executable-looking archive filenames, with append-only scan evidence; it is not a substitute for an independent malware engine.
 - Local coordinated backup/restoration validation is implemented by `npm run test:backup-restore`; see `docs/BACKUP_RESTORE.md`. CI separates the migration/database-owner role from the application runtime role and validates tests using the runtime role.
-- Managed object storage, server-side scheduled jobs, structured monitoring, independent audit export, production point-in-time recovery evidence, and production least-privileged role provisioning are not yet implemented.
+- Managed object storage, server-side scheduled jobs, structured monitoring, production point-in-time recovery evidence, and production least-privileged role provisioning are not yet implemented. Audit-chain export exists, but independent immutable/off-platform audit retention is not configured.
 - Custom authentication should be reviewed against Supabase Auth or an equivalent managed provider before production. Migration must preserve MFA, invitation, reset, revocation, contractor scoping, throttling, audit, and authorization behavior.
 
 ## Role-assignment boundary

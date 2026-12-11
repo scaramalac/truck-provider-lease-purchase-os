@@ -26,6 +26,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm audit
+      - run: npm run scan:secrets
       - name: Create non-superuser CI database role
         run: |
           psql postgresql://postgres:postgres@localhost:5432/postgres -v ON_ERROR_STOP=1 -c "create user lpos_ci password 'ci-local-only'"

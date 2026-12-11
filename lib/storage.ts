@@ -35,22 +35,71 @@ export function validateDocumentFile(contentType: string, sizeBytes: number, fil
   return extension;
 }
 
+export type LocalMalwareScanResult = {
+  status: 'clean' | 'suspicious' | 'infected';
+  evidenceReference: string;
+  detail: string;
+};
+
+export function scanDocumentBytesLocally(contentType: string, bytes: Buffer): LocalMalwareScanResult {
+  const prefix = bytes.subarray(0, 4).toString('hex');
+  if (bytes.subarray(0, 2).toString('latin1') === 'MZ' || prefix === '7f454c46') {
+    return { status: 'infected', evidenceReference: 'local-heuristic-executable-signature-v1', detail: 'Executable binary signature detected in uploaded document payload' };
+  }
+  const ascii = bytes.toString('latin1');
+  if (contentType.toLowerCase() === 'application/pdf' && /\/JavaScript|\/JS\b|\/OpenAction/i.test(ascii)) {
+    return { status: 'suspicious', evidenceReference: 'local-heuristic-pdf-active-content-v1', detail: 'PDF contains active-content markers and requires malware-scanning review before download' };
+  }
+  if (contentType.toLowerCase() === 'application/zip' && /\.(exe|dll|bat|cmd|scr|msi)(\x00|\s|$)/i.test(ascii)) {
+    return { status: 'suspicious', evidenceReference: 'local-heuristic-archive-executable-name-v1', detail: 'Archive appears to contain executable filenames and requires malware-scanning review before download' };
+  }
+  return { status: 'clean', evidenceReference: 'local-heuristic-no-active-content-v1', detail: 'No local executable or active-content heuristic matched; production malware scanning remains unconfigured' };
+}
+
+export type StoredObject = {
+  storageKey: string;
+  sha256: string;
+};
+
+export interface PrivateObjectStorageBackend {
+  putObject(organizationId: string, bytes: Buffer): Promise<StoredObject>;
+  getObject(storageKey: string): Promise<Buffer>;
+}
+
+class LocalPrivateObjectStorageBackend implements PrivateObjectStorageBackend {
+  async putObject(organizationId: string, bytes: Buffer): Promise<StoredObject> {
+    const id = crypto.randomUUID();
+    const directory = path.join(storageRoot, organizationId);
+    await fs.mkdir(directory, { recursive: true, mode: 0o700 });
+    const filename = `${id}.bin`;
+    const fullPath = path.join(/* turbopackIgnore: true */ directory, filename);
+    await fs.writeFile(fullPath, bytes, { mode: 0o600 });
+    return {
+      storageKey: path.posix.join(organizationId, filename),
+      sha256: crypto.createHash('sha256').update(bytes).digest('hex')
+    };
+  }
+
+  async getObject(storageKey: string): Promise<Buffer> {
+    const normalized = path.normalize(storageKey).replace(/^([.][.][/\\])+/, '');
+    const fullPath = path.join(/* turbopackIgnore: true */ storageRoot, normalized);
+    if (!fullPath.startsWith(storageRoot)) throw new Error('Invalid document storage key');
+    return fs.readFile(fullPath);
+  }
+}
+
+export function getPrivateObjectStorageBackend(): PrivateObjectStorageBackend {
+  const backend = process.env.PRIVATE_OBJECT_STORAGE_BACKEND ?? 'local_private_development';
+  if (backend !== 'local_private_development') {
+    throw new Error(`Private object storage backend ${backend} is registered as an adapter boundary but is not configured in this environment`);
+  }
+  return new LocalPrivateObjectStorageBackend();
+}
+
 export async function storeDocumentBytes(organizationId: string, bytes: Buffer) {
-  const id = crypto.randomUUID();
-  const directory = path.join(storageRoot, organizationId);
-  await fs.mkdir(directory, { recursive: true, mode: 0o700 });
-  const filename = `${id}.bin`;
-  const fullPath = path.join(/* turbopackIgnore: true */ directory, filename);
-  await fs.writeFile(fullPath, bytes, { mode: 0o600 });
-  return {
-    storageKey: path.posix.join(organizationId, filename),
-    sha256: crypto.createHash('sha256').update(bytes).digest('hex')
-  };
+  return getPrivateObjectStorageBackend().putObject(organizationId, bytes);
 }
 
 export async function readDocumentBytes(storageKey: string) {
-  const normalized = path.normalize(storageKey).replace(/^([.][.][/\\])+/, '');
-  const fullPath = path.join(/* turbopackIgnore: true */ storageRoot, normalized);
-  if (!fullPath.startsWith(storageRoot)) throw new Error('Invalid document storage key');
-  return fs.readFile(fullPath);
+  return getPrivateObjectStorageBackend().getObject(storageKey);
 }
