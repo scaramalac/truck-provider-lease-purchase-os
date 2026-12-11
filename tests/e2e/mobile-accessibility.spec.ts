@@ -55,7 +55,7 @@ test('mobile contractor portal renders without horizontal overflow or serious ac
 
 test('mobile management shell keeps header actions within viewport', async ({ page }) => {
   await signInOwnerForMobile(page);
-  for (const path of ['/dashboard', '/profitability', '/lease-agreements', '/uat']) {
+  for (const path of ['/dashboard', '/profitability', '/equipment-financing', '/lease-agreements', '/uat']) {
     await page.goto(path);
     await page.waitForLoadState('networkidle');
     const measurement = await page.evaluate(() => ({
@@ -78,7 +78,7 @@ test('mobile management shell keeps header actions within viewport', async ({ pa
     if (measurement.overflow > 1) console.log('mobile overflow offenders', JSON.stringify(measurement.offenders, null, 2));
     expect(measurement.overflow, `${path} horizontal overflow`).toBeLessThanOrEqual(1);
     expect(measurement.signOutRight, `${path} sign-out action must remain visible`).toBeLessThanOrEqual(measurement.viewport + 1);
-    if (path === '/dashboard') {
+    if (path === '/dashboard' || path === '/profitability' || path === '/equipment-financing') {
       const dashboardAccessibility = await new AxeBuilder({ page }).analyze();
       expect(dashboardAccessibility.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? ''))).toEqual([]);
     }
