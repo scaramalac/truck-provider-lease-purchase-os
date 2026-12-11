@@ -29,8 +29,8 @@ Status date: 2026-12-11. This inventory maps the required 40 delivery items to a
 | 21 | Workflow and notification engine | Compliance workflow/notification center, `lib/actions/governance.ts` | present for in-app workflows/notifications |
 | 22 | Integration adapters | Datatruck CSV/provider adapter foundation, `lib/integrations/csv.ts` | present for validated CSV; live API pending externally |
 | 23 | Complete synthetic lifecycle simulation | `scripts/simulate-lifecycle.ts`; `docs/SYNTHETIC_LIFECYCLE_SIMULATION.md`; `docs/evidence/synthetic-lifecycle-evidence.json` | present |
-| 24 | Automated test results | 156/156 unit tests; validation logs and final delivery message | present |
-| 25 | Browser test results | 21/21 Playwright tests plus independent testing evidence attached to PR/session artifacts | present |
+| 24 | Automated test results | 182/182 unit tests; validation logs and final delivery message | present |
+| 25 | Browser test results | 23/23 Playwright tests plus independent testing evidence attached to PR/session artifacts | present |
 | 26 | Mobile and desktop screenshots | independent testing evidence attached to PR/session artifacts | present |
 | 27 | Security assessment | `docs/SECURITY_ASSESSMENT.md`, `docs/SECURITY_CONTROLS.md` | present |
 | 28 | Performance test results | `docs/PERFORMANCE.md`, `docs/evidence/performance-smoke.json`, CI artifact | present |

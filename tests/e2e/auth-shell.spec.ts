@@ -42,7 +42,7 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
   await signInOwner(page);
   await expect(page.getByRole('heading', { name: 'Executive Dashboard' })).toBeVisible();
   for (const label of ['Contractors','Equipment','Lease Agreements','Ownership Progress','Profitability','Settlements','Escrow and Reserves','Operating KPIs','Compliance','Disputes','Legal Documents','Reports','Integrations','Administration']) {
-    await expect(page.getByRole('link', { name: label })).toBeVisible();
+    await expect(page.getByRole('link', { name: label, exact: true })).toBeVisible();
   }
   await expect(page.getByText('Synthetic data', { exact: false }).first()).toBeVisible();
   await expect(page.getByText('Production enrollment/execution/posting', { exact: false }).first()).toBeVisible();
