@@ -24,11 +24,13 @@ export default async function ContractorsPage({ searchParams }: { searchParams: 
     const events = await db.query(`select c.legal_name,e.event_type,e.occurred_at::text,e.payload from contractor_lifecycle_events e join contractors c on c.id=e.contractor_id and c.organization_id=e.organization_id order by e.occurred_at desc limit 50`);
     return { contractors: contractors.rows, applications: applications.rows, tasks: tasks.rows, compliance: compliance.rows, events: events.rows };
   });
+  const canReadDisputes = context.permissions.has('dispute.read');
+  const directoryRows = data.contractors.map((row) => ({ ...row, open_dispute_count: canReadDisputes ? row.open_dispute_count : '0' }));
   const metrics = {
     total: data.contractors.length,
     active: data.contractors.filter((row) => row.status === 'active').length,
     onboarding: data.contractors.filter((row) => row.status === 'onboarding').length,
-    attention: data.contractors.reduce((sum, row) => sum + Number(row.open_dispute_count) + Number(row.expiring_compliance_count), 0),
+    attention: data.contractors.reduce((sum, row) => sum + (canReadDisputes ? Number(row.open_dispute_count) : 0) + Number(row.expiring_compliance_count), 0),
     executed: data.contractors.reduce((sum, row) => sum + Number(row.active_contract_count), 0)
   };
 
@@ -45,10 +47,10 @@ export default async function ContractorsPage({ searchParams }: { searchParams: 
       <MetricCard label="Active" value={metrics.active} detail="activated contractor businesses" tone="green" icon={<UserRoundCheck className="h-5 w-5" />} />
       <MetricCard label="Onboarding" value={metrics.onboarding} detail="in onboarding workflow" tone="amber" icon={<ClipboardCheck className="h-5 w-5" />} />
       <MetricCard label="Executed agreements" value={metrics.executed} detail="synthetic executed contract instances" tone="violet" icon={<FileCheck2 className="h-5 w-5" />} />
-      <MetricCard label="Attention indicators" value={metrics.attention} detail="open disputes plus compliance expiring within 45 days" tone="red" icon={<AlertTriangle className="h-5 w-5" />} />
+      <MetricCard label="Attention indicators" value={metrics.attention} detail={canReadDisputes ? 'open disputes plus compliance expiring within 45 days' : 'compliance expiring within 45 days; dispute counts restricted'} tone="red" icon={<AlertTriangle className="h-5 w-5" />} />
     </div>
 
-    <ContractorDirectory rows={data.contractors} />
+    <ContractorDirectory rows={directoryRows} />
 
     <Card title="Submit synthetic contractor application">
       <form action={submitContractorApplicationAction} className="grid gap-4 md:grid-cols-4 xl:grid-cols-5"><input type="hidden" name="organizationId" value={context.organizationId} />
