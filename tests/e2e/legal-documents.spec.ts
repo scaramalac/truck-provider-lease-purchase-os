@@ -53,19 +53,29 @@ test('owner can search, preview, download, assemble, and inspect legal decision 
   await expect(page.getByText(/DISPUTE FORUM|dispute/i).first()).toBeVisible();
 });
 
-test('owner can create a synthetic draft contract and assemble an immutable package archive', async ({ page }) => {
+test('owner can prepare transaction inputs and generate a populated applicable package archive', async ({ page }) => {
   await signInOwner(page);
   await page.goto('/lease-agreements');
   await expect(page.getByRole('heading', { name: 'Lease Agreements' })).toBeVisible();
   await page.locator('select[name="contractorId"]').selectOption({ index: 1 });
   await page.locator('select[name="programCode"]').selectOption('B_STANDARD');
   await page.getByRole('button', { name: 'Create draft' }).click();
-  await expect(page.getByText('Synthetic draft contract instance created.')).toBeVisible();
-  await page.getByRole('button', { name: 'Assemble package' }).first().click();
-  await expect(page.getByText('Synthetic contract package assembled into immutable private storage.')).toBeVisible();
-  await expect(page.getByText('37-document synthetic contract package').first()).toBeVisible();
+  await page.waitForURL(/\/lease-agreements\/[0-9a-f-]+\/prepare/);
+  await expect(page.getByRole('heading', { name: 'Guided transaction-specific contract preparation' })).toBeVisible();
+  await expect(page.getByText('Structured field dictionary')).toBeVisible();
+  await page.locator('select[name="tractorEquipmentUnitId"]').selectOption({ index: 1 });
+  await page.locator('select[name="trailerEquipmentUnitId"]').selectOption({ index: 1 });
+  const contractorEmailFallback = page.locator('input[name="contractorEmail"]');
+  if ((await contractorEmailFallback.inputValue()) === '') await contractorEmailFallback.fill('synthetic.contractor@example.invalid');
+  await page.locator('input[name="lessorIndependenceConfirmed"]').check();
+  await page.getByRole('button', { name: 'Validate and save transaction input' }).click();
+  await expect(page.getByText('Transaction input validated and saved.')).toBeVisible();
+  await page.getByRole('button', { name: 'Generate populated applicable package' }).click();
+  await page.waitForURL(/\/lease-agreements\?assembled=1/);
+  await expect(page.getByText(/Synthetic transaction-specific contract package assembled/)).toBeVisible();
+  await expect(page.getByText(/applicable populated documents/)).toBeVisible();
   const downloadPromise = page.waitForEvent('download');
-  await page.locator('a', { hasText: 'contract-package-' }).first().click();
+  await page.locator('a', { hasText: 'transaction-contract-package-' }).first().click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toMatch(/^contract-package-.*\.zip$/);
+  expect(download.suggestedFilename()).toMatch(/^transaction-contract-package-.*\.zip$/);
 });

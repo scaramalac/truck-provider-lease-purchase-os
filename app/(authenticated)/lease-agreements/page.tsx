@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
-import { assembleContractPackageAction, createDraftContractAction } from '@/lib/actions/contracts';
+import { createDraftContractAction } from '@/lib/actions/contracts';
 import { Card, DataTable, Pill, inputClass, buttonClass } from '@/components/ui/primitives';
 
-export default async function LeaseAgreementsPage({ searchParams }: { searchParams: Promise<{ created?: string; assembled?: string; error?: string }> }) {
+export default async function LeaseAgreementsPage({ searchParams }: { searchParams: Promise<{ created?: string; assembled?: string; documents?: string; error?: string }> }) {
   const context = await requireManagementContext('contracts.read');
   const params = await searchParams;
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
@@ -30,14 +30,14 @@ export default async function LeaseAgreementsPage({ searchParams }: { searchPara
   const canDraft = context.permissions.has('contracts.draft');
   const canGenerate = context.permissions.has('contracts.generate');
   return <div className="space-y-6">
-    <div><Pill tone="red">Execution disabled pending counsel and launch gates</Pill><h1 className="mt-3 text-3xl font-bold">Lease Agreements</h1><p className="mt-2 max-w-3xl text-sm text-muted">Synthetic contract drafting and package assembly are implemented for workflow validation. Generated packages are blank-template drafts, not executable agreements.</p></div>
+    <div><Pill tone="red">Execution disabled pending counsel and launch gates</Pill><h1 className="mt-3 text-3xl font-bold">Lease Agreements</h1><p className="mt-2 max-w-3xl text-sm text-muted">Synthetic contract drafting and package assembly are implemented for workflow validation. Generated packages are populated transaction-specific synthetic drafts, not executable agreements.</p></div>
     {params.created ? <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Synthetic draft contract instance created.</div> : null}
-    {params.assembled ? <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Synthetic contract package assembled into immutable private storage.</div> : null}
+    {params.assembled ? <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Synthetic transaction-specific contract package assembled into immutable private storage{params.documents ? ` with ${params.documents} applicable populated documents` : ''}.</div> : null}
     {params.error ? <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">Contract workflow input was invalid or unauthorized.</div> : null}
     <div className="grid gap-4 md:grid-cols-3">
       <Card title="Execution blockers"><div className="text-3xl font-bold">{data.blockers.rows[0]?.count ?? '0'}</div><p className="text-xs text-muted">unresolved decision-register items blocking execution</p></Card>
       <Card title="Contract instances"><div className="text-3xl font-bold">{data.contracts.rows.length}</div><p className="text-xs text-muted">synthetic drafts and lifecycle records</p></Card>
-      <Card title="Package assemblies"><div className="text-3xl font-bold">{data.assemblies.rows.length}</div><p className="text-xs text-muted">hash-manifest ZIP assemblies</p></Card>
+      <Card title="Package assemblies"><div className="text-3xl font-bold">{data.assemblies.rows.length}</div><p className="text-xs text-muted">hash-manifest ZIP assemblies of applicable populated agreements</p></Card>
     </div>
     <Card title="Canonical business program options"><DataTable headers={['Code', 'Program', 'Contractor', 'Carrier/economic pool', 'Trailer rent', 'Trailer tires', 'Tractor tires']} rows={data.options.rows.map((row) => [row.code, row.label, `${row.contractor_percent}%`, `${row.gross_pool_percent}%`, row.weekly_trailer_rent_cents ? `$${(row.weekly_trailer_rent_cents / 100).toFixed(0)}/week` : 'None', row.ordinary_trailer_tires_included ? 'Included' : 'Contractor responsibility/excluded', row.tractor_tires_included ? 'Included' : 'Contractor responsibility'])} /></Card>
     <Card title="Create synthetic draft contract">
@@ -55,7 +55,7 @@ export default async function LeaseAgreementsPage({ searchParams }: { searchPara
       row.contract_package_version,
       <code key={`${row.id}-hash`} className="text-xs">input {(row.input_hash ?? '—').slice(0, 12)}…<br />rendered {(row.rendered_hash ?? '—').slice(0, 12)}{row.rendered_hash ? '…' : ''}</code>,
       row.assembly_count,
-      canGenerate ? <form key={`${row.id}-assemble`} action={assembleContractPackageAction}><input type="hidden" name="contractInstanceId" value={row.id} /><button className="text-sm font-semibold text-primary" type="submit">Assemble package</button></form> : '—'
+      canGenerate ? <Link key={`${row.id}-prepare`} className="text-sm font-semibold text-primary" href={`/lease-agreements/${row.id}/prepare`}>Prepare transaction</Link> : '—'
     ]) : [['—', 'No contract instances yet', '—', '—', '—', '—', '—']]} /></Card>
     <Card title="Package assembly archive"><DataTable headers={['Contractor', 'Package', 'Status', 'Manifest hash', 'Created', 'Download']} rows={data.assemblies.rows.length ? data.assemblies.rows.map((row) => [
       row.legal_name,
