@@ -34,8 +34,8 @@ export async function postEquipmentGroupJournal(db: PoolClient, input: {
   const preparedBy = await actorFor('ledger.prepare', [input.actorUserId]);
   const postedBy = await actorFor('ledger.post', [input.actorUserId, preparedBy]);
   const batch = await db.query<{ id: string }>(
-    `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
-     values($1,$2,'equipment_group_in_house_financing',$3,'approved',$4,$5,true) returning id`,
+    `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic,synthetic_actor_assignment,synthetic_actor_assignment_reason)
+     values($1,$2,'equipment_group_in_house_financing',$3,'approved',$4,$5,true,true,'Synthetic lifecycle simulation selected surrogate actors solely to test separation-of-duties arithmetic; this is not human preparation, approval, posting authorization, accounting approval or production authorization') returning id`,
     [input.organizationId, legalEntityId, input.sourceReference, preparedBy, input.actorUserId]
   );
   const lines = [] as Record<string, unknown>[];
@@ -46,7 +46,7 @@ export async function postEquipmentGroupJournal(db: PoolClient, input: {
       contractor_id: line.contractorId ?? null,
       debit_cents: line.debitCents ?? 0,
       credit_cents: line.creditCents ?? 0,
-      memo: `${line.memo}; synthetic management-model posting pending transaction-characterization and accounting approval`
+      memo: `${line.memo}; synthetic management-model posting with system-selected surrogate actors only; not human preparation, approval, posting authorization, transaction-characterization approval or accounting approval`
     });
   }
   const result = await db.query<{ post_journal_entry: string }>(`select post_journal_entry($1,$2,$3,$4,$5::date,$6,$7::jsonb,$8,null)`, [input.organizationId, legalEntityId, batch.rows[0]!.id, period.rows[0]!.id, input.entryDate, input.memo, JSON.stringify(lines), postedBy]);

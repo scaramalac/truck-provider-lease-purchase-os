@@ -39,8 +39,8 @@ export function UatWalkthrough({ steps }: { steps: UatStep[] }) {
   }
   return <div className="space-y-5">
     <div className="grid gap-3 md:grid-cols-3">
-      <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Interactive review progress</div><div className="text-3xl font-bold">{reviewedCount}/16</div><div className="text-xs text-muted">Local browser checklist only; not approval evidence</div></div>
-      <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Steps with synthetic system evidence</div><div className="text-3xl font-bold">{evidenceCount}/16</div><div className="text-xs text-muted">Live tenant record counts shown below</div></div>
+      <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Interactive review progress</div><div className="text-3xl font-bold">{reviewedCount}/{steps.length}</div><div className="text-xs text-muted">Local browser checklist only; not approval evidence</div></div>
+      <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Steps with synthetic system evidence</div><div className="text-3xl font-bold">{evidenceCount}/{steps.length}</div><div className="text-xs text-muted">Live tenant record counts shown below</div></div>
       <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Current step</div><div className="text-3xl font-bold">{step.id}</div><div className="truncate text-xs text-muted">{step.title}</div></div>
     </div>
 

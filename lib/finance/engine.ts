@@ -86,12 +86,14 @@ export type FinancialInputs = {
   equipment_financing_startup_deferral_weeks: number;
   equipment_financing_interest_rate_percent: number;
   equipment_financing_residual_payment: number;
+  equipment_financing_early_payoff_month: number;
   equipment_financing_default_rate_percent: number;
   equipment_financing_credit_loss_percent: number;
   equipment_financing_cost_of_capital_percent: number;
   equipment_financing_repossession_recovery_cost_per_default: number;
   equipment_reinvest_collections_enabled: number;
   equipment_minimum_liquidity_reserve: number;
+  equipment_external_funding_available: number;
   equipment_group_valuation_evidence?: EquipmentGroupValuationEvidence;
   ancillary_service_catalog?: AncillaryServiceModelInput[];
   separately_modeled_cost_entity_allocations?: Partial<Record<'escrow_interest_expense_annual' | 'onboarding_recruiting_cost_annual' | 'legal_compliance_cost_annual' | 'equipment_recovery_remarketing_cost_annual' | 'defaults_uncollectible_cost_annual' | 'additional_management_cost_annual', 'carrier' | 'equipment_owner' | 'other'>>;
@@ -179,12 +181,14 @@ export const DEFAULT_FINANCIAL_INPUTS: FinancialInputs = {
   equipment_financing_startup_deferral_weeks: 0,
   equipment_financing_interest_rate_percent: 0,
   equipment_financing_residual_payment: 0.32,
+  equipment_financing_early_payoff_month: 0,
   equipment_financing_default_rate_percent: 5,
   equipment_financing_credit_loss_percent: 2,
   equipment_financing_cost_of_capital_percent: 6,
   equipment_financing_repossession_recovery_cost_per_default: 5000,
   equipment_reinvest_collections_enabled: 1,
-  equipment_minimum_liquidity_reserve: 50000,
+  equipment_minimum_liquidity_reserve: 0,
+  equipment_external_funding_available: 0,
   equipment_group_valuation_evidence: {
     comparableEquipmentDescription: 'Synthetic comparable flatbed tractor baseline',
     mileage: 450000,

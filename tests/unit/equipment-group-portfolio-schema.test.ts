@@ -35,3 +35,12 @@ describe('Equipment Group financing portfolio schema controls', () => {
     expect(Number(policies.rows[0]!.count)).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe('synthetic accounting actor controls', () => {
+  it('marks surrogate-actor accounting batches and forbids them on production batches', async () => {
+    const columns = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from information_schema.columns where table_schema='public' and table_name='posting_batches' and column_name in ('synthetic_actor_assignment','synthetic_actor_assignment_reason')`));
+    expect(Number(columns.rows[0]!.count)).toBe(2);
+    const constraint = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from pg_constraint where conname='posting_batches_synthetic_actor_assignment_requires_synthetic'`));
+    expect(Number(constraint.rows[0]!.count)).toBe(1);
+  });
+});

@@ -9,8 +9,9 @@ Status date: 2026-12-11. This document summarizes the final targeted acceptance 
 3. Transaction-specific contract rendering: structured field dictionary, document-specific mappings, unresolved-field reports, cross-document consistency, immutable exact template/configuration snapshots and representative populated synthetic packages.
 4. Contractor earnings versus spendable cash: settlement cash, outside expenses, operating income before tax, financing principal/expense, refundable reserves, current obligations and ownership economics are separately labeled; missing data is preserved.
 5. Final financial reconciliation: all four programs, entity allocations, ancillary/pass-through economics, Indiana modeling, escrow interest, additional operating costs, one-time Equipment Group sale margin, financing income, principal recovery and documented scenario rounding.
-6. Interactive management UAT: 16-step walkthrough, realistic synthetic records, role instructions without credentials, downloadable synthetic Datatruck CSV fixture, desktop/mobile regression and independent UI verification.
+6. Interactive management UAT: 17-step walkthrough, realistic synthetic records, role instructions without credentials, downloadable synthetic Datatruck CSV fixture, desktop/mobile regression and independent UI verification.
 7. Equipment Group supplemental change order: auction acquisition/landed-cost/resale economics, configurable in-house financing, ledger/portfolio/delinquency/credit-loss/recovery modeling, five-year rolling cohort/stress dashboard, related-party legal controls, 41-document legal architecture and exact 15-truck regression.
+8. Final Equipment Group portfolio reconciliation: actual weekly contractual schedules aggregated monthly; startup-deferred installments moved to term end; down payments, principal/income allocation, balloon/residual payments, final rounding, early payoff, defaults, delayed recoveries, write-offs, uncollected accrued income, cash sales, unsold inventory, capital/liquidity constraints, external funding, cohort receivable reconciliation, terminal values and null-IRR handling. Synthetic surrogate accounting actors are explicitly non-authoritative and cannot be used on production batches.
 
 ## Release-candidate validation gate
 
@@ -41,7 +42,7 @@ GitHub Actions `validate` must pass on the same pushed commit. Devin Review diff
 - Equipment Group in-house financing remains execution-blocked pending actual ownership/control/related-party analysis, transaction characterization, licensing/disclosure/UCC/title/default/remedy review and independent counsel approval.
 - No interest rate or financing charge is approved. Zero prepayment penalty remains the management modeling direction subject to counsel approval.
 - Contractor escrow and refundable maintenance reserves are never acquisition capital.
-- No merge, deployment, equipment purchase, contract execution, charge activation, real financing, production import or actual financial transaction is authorized by this release candidate.
+- This release candidate does not by itself authorize production use. Management separately authorized merge/publication of the synthetic beta after exact-commit validation; equipment purchase, contract execution, charge activation, real financing, production import and actual financial transactions remain prohibited.
 
 ## Concise remaining external dependencies
 

@@ -20,7 +20,7 @@ async function signInOwner(page: import('@playwright/test').Page) {
   await page.waitForURL(/dashboard/);
 }
 
-test('interactive management UAT walkthrough covers sixteen controlled lifecycle steps without exposing credentials', async ({ page }) => {
+test('interactive management UAT walkthrough covers seventeen controlled lifecycle steps without exposing credentials', async ({ page }) => {
   await signInOwner(page);
   await page.goto('/uat');
   await expect(page.getByRole('heading', { name: 'Interactive final acceptance walkthrough' })).toBeVisible();
@@ -42,6 +42,9 @@ test('interactive management UAT walkthrough covers sixteen controlled lifecycle
   await expect(page.getByRole('heading', { name: /16\. Export financial\/compliance reports/ })).toBeVisible();
   await expect(page.getByText('download audit and ancillary CSVs')).toBeVisible();
   await expect(page.getByText('audit-chain events available for filtered export evidence')).toBeVisible();
+  await page.getByRole('button', { name: /17\. Review Equipment Group acquisition/ }).click();
+  await expect(page.getByRole('heading', { name: /17\. Review Equipment Group acquisition/ })).toBeVisible();
+  await expect(page.getByText('unsold trucks remain inventory')).toBeVisible();
   const bodyText = await page.locator('body').innerText();
   expect(bodyText).not.toContain('/tmp/lpos-test-owner-password');
   expect(bodyText).not.toContain('SEED_OWNER_PASSWORD');
