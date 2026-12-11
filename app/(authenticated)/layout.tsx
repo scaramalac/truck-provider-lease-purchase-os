@@ -84,6 +84,7 @@ export default async function AuthenticatedLayout({ children }: { children: Reac
     ...section,
     items: section.items.filter((item) => context.permissions.has(permissions[item.href] ?? ''))
   })).filter((section) => section.items.length > 0);
+  const homeHref = context.permissions.has('dashboard.executive.read') ? '/dashboard' : visibleNavigation[0]?.items[0]?.href ?? '/help';
   const logoutControl = <form action={logoutAction}><button className="w-full rounded-xl border border-border bg-panel px-3 py-2 text-sm font-semibold text-foreground transition hover:border-danger/40 hover:text-danger" type="submit">Sign out</button></form>;
-  return <AppShell organizationName={context.organizationName ?? 'Truck Provider LLC'} userName={context.session.fullName} roles={context.roles} environment={process.env.APP_ENV ?? 'development'} unreadCount={Number(unread.rows[0]?.count ?? 0)} navSections={visibleNavigation} logoutControl={logoutControl}>{children}</AppShell>;
+  return <AppShell organizationName={context.organizationName ?? 'Truck Provider LLC'} userName={context.session.fullName} roles={context.roles} environment={process.env.APP_ENV ?? 'development'} unreadCount={Number(unread.rows[0]?.count ?? 0)} navSections={visibleNavigation} homeHref={homeHref} logoutControl={logoutControl}>{children}</AppShell>;
 }

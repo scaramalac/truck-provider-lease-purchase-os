@@ -305,6 +305,8 @@ test('legal approver can record evidence-backed approval without unlocking missi
   await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
   await page.getByRole('button', { name: 'Confirm MFA' }).click();
   await page.waitForURL(/lease-agreements/);
+  await expect(page.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/lease-agreements');
+  await expect(page.locator('aside a').first()).toHaveAttribute('href', '/lease-agreements');
 
   await page.goto('/compliance');
   const launchApprovalForm = page.locator('form:has(select[name="launchGateId"])');

@@ -21,6 +21,7 @@ type Props = {
   environment: string;
   unreadCount: number;
   navSections: ShellNavSection[];
+  homeHref: string;
   logoutControl: React.ReactNode;
   children: React.ReactNode;
 };
@@ -58,7 +59,7 @@ function pageTitle(pathname: string, items: ReturnType<typeof flatten>) {
   return parent?.label ?? 'Workspace';
 }
 
-export function AppShell({ organizationName, userName, roles, environment, unreadCount, navSections, logoutControl, children }: Props) {
+export function AppShell({ organizationName, userName, roles, environment, unreadCount, navSections, homeHref, logoutControl, children }: Props) {
   const pathname = usePathname();
   const allItems = useMemo(() => flatten(navSections), [navSections]);
   const [collapsed, setCollapsed] = useState(false);
@@ -151,7 +152,7 @@ export function AppShell({ organizationName, userName, roles, environment, unrea
     <aside className={clsx('z-50 flex flex-col text-white shadow-elevated transition-all duration-200 ease-premium max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:w-80 max-lg:max-w-[85vw] lg:fixed lg:inset-y-0', sidebarWidth, mobileOpen ? 'max-lg:translate-x-0' : 'max-lg:-translate-x-full')} style={{ background: 'linear-gradient(180deg, rgb(var(--sidebar-start)), rgb(var(--sidebar-end)))' }}>
       <div className="border-b border-white/10 p-4">
         <div className="flex items-center justify-between gap-3">
-          <Link href="/dashboard" className="flex min-w-0 items-center gap-3">
+          <Link href={homeHref} className="flex min-w-0 items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 via-violet-500 to-cyan-400 shadow-glow"><Truck className="h-5 w-5" aria-hidden="true" /></div>
             <div className={clsx('min-w-0', collapsed && 'lg:hidden')}><div className="truncate text-sm font-bold tracking-tight">Truck Provider OS</div><div className="truncate text-xs text-slate-400">{organizationName}</div></div>
           </Link>
@@ -171,7 +172,7 @@ export function AppShell({ organizationName, userName, roles, environment, unrea
         <div className="flex min-h-16 flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-5 lg:px-7">
           <button type="button" className="rounded-xl border border-border bg-card p-2 shadow-sm lg:hidden" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu className="h-5 w-5" /></button>
           <div className="min-w-0 flex-1">
-            <div className="flex min-w-0 items-center gap-1 text-xs text-muted" aria-label="Breadcrumbs"><Link href="/dashboard" className="hover:text-primary">Home</Link>{crumbs.map((crumb, index) => <span key={`${crumb}-${index}`} className="flex min-w-0 items-center gap-1"><ChevronRight className="h-3 w-3 shrink-0" /><span className="truncate">{decodeURIComponent(crumb).replaceAll('-', ' ')}</span></span>)}</div>
+            <div className="flex min-w-0 items-center gap-1 text-xs text-muted" aria-label="Breadcrumbs"><Link href={homeHref} className="hover:text-primary">Home</Link>{crumbs.map((crumb, index) => <span key={`${crumb}-${index}`} className="flex min-w-0 items-center gap-1"><ChevronRight className="h-3 w-3 shrink-0" /><span className="truncate">{decodeURIComponent(crumb).replaceAll('-', ' ')}</span></span>)}</div>
             <div className="mt-0.5 truncate text-sm font-bold tracking-tight text-foreground sm:text-base">{title}</div>
           </div>
           <button type="button" onClick={() => setPaletteOpen(true)} className="hidden min-w-52 items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-sm text-muted shadow-sm transition hover:border-primary/40 hover:text-primary sm:inline-flex"><Search className="h-4 w-4" /><span>Search workspace</span><kbd className="ml-auto rounded border border-border bg-panel px-1.5 text-[10px]">⌘K</kbd></button>
