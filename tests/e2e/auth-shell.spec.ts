@@ -92,7 +92,7 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
 test('unauthenticated protected page redirects to login', async ({ page }) => {
   await page.goto('/dashboard');
   await page.waitForURL(/login/);
-  await expect(page.getByText('Sign in to the Phase 2 foundation')).toBeVisible();
+  await expect(page.getByText('Production enrollment, binding execution, financial posting, escrow movement, and live integrations remain disabled.')).toBeVisible();
 });
 
 
