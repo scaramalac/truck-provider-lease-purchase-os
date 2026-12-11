@@ -191,7 +191,7 @@ test('owner can upload/download a private document and validate/approve a synthe
   await page.goto('/reports');
   await expect(page.getByRole('heading', { name: 'Reports', exact: true })).toBeVisible();
   await page.locator('input[name="action"]').fill('auth.login_success');
-  await page.getByRole('button', { name: 'Search' }).click();
+  await page.getByRole('button', { name: 'Apply filters' }).click();
   await expect(page.getByText('auth.login_success').first()).toBeVisible();
   const exportResponse = await page.request.get('/api/audit/export');
   expect(exportResponse.status()).toBe(200);
