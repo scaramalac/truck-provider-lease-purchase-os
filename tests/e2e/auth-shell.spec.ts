@@ -1,3 +1,4 @@
+import bcrypt from 'bcryptjs';
 import { expect, test, type Page } from '@playwright/test';
 import '../load-env-helper';
 import { systemDb } from '../../lib/db';
@@ -98,7 +99,9 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
 });
 
 test('financial controller dashboard does not expose restricted operating KPI values', async ({ page }) => {
-  await signInManagementUser(page, 'synthetic.controller@example.invalid');
+  const controllerEmail = 'synthetic.controller@example.invalid';
+  await systemDb(async (db) => db.query('update users set password_hash=$1 where email=$2', [await bcrypt.hash(ownerPassword(), 10), controllerEmail]));
+  await signInManagementUser(page, controllerEmail);
   await expect(page.getByRole('heading', { name: 'Executive Dashboard' })).toBeVisible();
   await expect(page.getByText('KPI values require operations.kpi.read permission and are not exposed on this dashboard.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Open KPI workspace' })).toHaveCount(0);
