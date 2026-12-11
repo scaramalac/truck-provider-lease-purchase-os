@@ -20,20 +20,20 @@ describe('ancillary accounting lifecycle validation', () => {
       for (const [index, category] of categories.entries()) {
         const serviceKey = `lifecycle-${category}-${tag}`;
         const responsible = index % 2 === 0 ? truckProvider : external;
+        const document = await db.query<{ id: string }>(
+          `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256)
+           values($1,$2,'contractor',$2,$3,$4,'text/plain',20,$5) returning id`,
+          [organizationId, contractorId, `test/${tag}/${serviceKey}.txt`, `${serviceKey}.txt`, hash64(`${serviceKey}-doc`)]
+        );
         const service = await db.query<{ id: string }>(
-          `insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,required_legal_approval,legal_approval_status,active,management_approved_by,management_approved_at,contractor_display_price_cents,contractor_display_billing_frequency,synthetic)
-           values($1,$2,$3,$4,'Synthetic lifecycle accounting validation service',$5,false,'not_required',true,$6,now(),5000,'per_transaction',true) returning id`,
-          [organizationId, serviceKey, `Lifecycle ${category} ${tag}`, category, responsible.id, ownerId]
+          `insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,required_legal_approval,legal_approval_status,active,legal_evidence_document_id,management_approved_by,management_approved_at,contractor_display_price_cents,contractor_display_billing_frequency,synthetic)
+           values($1,$2,$3,$4,'Synthetic lifecycle accounting validation service',$5,true,'approved',true,$6,$7,now(),5000,'per_transaction',true) returning id`,
+          [organizationId, serviceKey, `Lifecycle ${category} ${tag}`, category, responsible.id, document.rows[0]!.id, ownerId]
         );
         const version = await db.query<{ id: string }>(
           `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,actual_cost_cents,government_fee_cents,premium_reimbursement_cents,contractor_price_cents,billing_frequency,pricing_mode,terms_summary,version_hash,approved_by,approved_at)
            values($1,$2,1,current_date,'approved_for_modeling',1000,500,250,5000,'per_transaction','fixed_selling_price','synthetic lifecycle price terms',$3,$4,now()) returning id`,
           [organizationId, service.rows[0]!.id, hash64(`${serviceKey}-v1`), ownerId]
-        );
-        const document = await db.query<{ id: string }>(
-          `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256)
-           values($1,$2,'contractor',$2,$3,$4,'text/plain',20,$5) returning id`,
-          [organizationId, contractorId, `test/${tag}/${serviceKey}.txt`, `${serviceKey}.txt`, hash64(`${serviceKey}-doc`)]
         );
         const election = await db.query<{ id: string }>(
           `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,authorization_document_id,eligibility_status,eligibility_evidence_document_id,eligibility_verified_at,synthetic)
@@ -103,10 +103,16 @@ describe('ancillary accounting lifecycle validation', () => {
       const version = await db.query<{ id: string }>(`insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,billing_frequency,version_hash,approved_by,approved_at) values($1,$2,1,current_date,'approved_for_modeling','per_transaction',$3,$4,now()) returning id`, [organizationId, service.rows[0]!.id, hash64(`eligibility-${tag}`), ownerId]);
       const election = await db.query<{ id: string }>(`insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,synthetic) values($1,$2,$3,$4,'active',true,true) returning id`, [organizationId, contractorId, service.rows[0]!.id, version.rows[0]!.id]);
       const charge = await db.query<{ id: string }>(`insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,commercial_revenue_cents,status,contractual_basis,synthetic) values($1,$2,$3,$4,$5,$6,current_date,1000,1000,'pending_authorization','synthetic basis',true) returning id`, [organizationId, election.rows[0]!.id, contractorId, service.rows[0]!.id, entity.rows[0]!.id, `ELIG-${tag}`]);
-      return { election: election.rows[0]!.id, charge: charge.rows[0]!.id };
+      const document = await db.query<{ id: string }>(`insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256) values($1,$2,'contractor',$2,$3,$4,'text/plain',20,$5) returning id`, [organizationId, contractorId, `test/${tag}/legal.txt`, `legal-${tag}.txt`, hash64(`legal-${tag}`)]);
+      const commissionCharge = await db.query<{ id: string }>(`insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,commercial_revenue_cents,commission_revenue_cents,status,contractual_basis,synthetic) values($1,$2,$3,$4,$5,$6,current_date,1000,500,500,'pending_authorization','synthetic regulated compensation basis',true) returning id`, [organizationId, election.rows[0]!.id, contractorId, service.rows[0]!.id, entity.rows[0]!.id, `COMM-${tag}`]);
+      return { election: election.rows[0]!.id, charge: charge.rows[0]!.id, commissionCharge: commissionCharge.rows[0]!.id, service: service.rows[0]!.id, document: document.rows[0]!.id };
     });
     await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [organizationId, ids.charge]))).rejects.toThrow(/verified contractor eligibility/);
     await systemDb(async (db) => db.query(`update contractor_service_elections set eligibility_status='verified',eligibility_verified_at=now() where organization_id=$1 and id=$2`, [organizationId, ids.election]));
     await systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [organizationId, ids.charge]));
+    await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [organizationId, ids.commissionCharge]))).rejects.toThrow(/regulated compensation requires approved legal evidence/);
+    await systemDb(async (db) => db.query(`update ancillary_service_catalog set legal_approval_status='approved',legal_evidence_document_id=$3 where organization_id=$1 and id=$2`, [organizationId, ids.service, ids.document]));
+    await systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [organizationId, ids.commissionCharge]));
   });
 });
+

@@ -257,13 +257,15 @@ export async function authorizeAncillaryChargeAction(formData: FormData) {
   const chargeId = requiredString(formData, 'chargeEventId');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const gate = await db.query<{ active: boolean; legal_approval_status: string; required_legal_approval: boolean; contractor_id: string }>(
-      `select c.active,c.legal_approval_status,c.required_legal_approval,e.contractor_id,e.eligibility_status from ancillary_service_charge_events ce join contractor_service_elections e on e.id=ce.contractor_service_election_id and e.organization_id=ce.organization_id join ancillary_service_catalog c on c.id=ce.service_catalog_id and c.organization_id=ce.organization_id where ce.id=$1 and ce.organization_id=$2`,
+      `select c.active,c.legal_approval_status,c.required_legal_approval,c.legal_evidence_document_id,e.contractor_id,e.eligibility_status,ce.commission_revenue_cents,ce.referral_revenue_cents from ancillary_service_charge_events ce join contractor_service_elections e on e.id=ce.contractor_service_election_id and e.organization_id=ce.organization_id join ancillary_service_catalog c on c.id=ce.service_catalog_id and c.organization_id=ce.organization_id where ce.id=$1 and ce.organization_id=$2`,
       [chargeId, context.organizationId]
     );
     const row = gate.rows[0];
     if (!row) ancillaryError('charge-not-found');
     if (!row.active || (row.required_legal_approval && row.legal_approval_status !== 'approved')) ancillaryError('charge-activation-blocked-legal-approval');
     if (!['verified','not_applicable'].includes(String((row as { eligibility_status?: string }).eligibility_status))) ancillaryError('charge-authorization-requires-verified-eligibility');
+    const regulatedCompensation = Number((row as { commission_revenue_cents?: string | number }).commission_revenue_cents ?? 0) + Number((row as { referral_revenue_cents?: string | number }).referral_revenue_cents ?? 0);
+    if (regulatedCompensation > 0 && (row.legal_approval_status !== 'approved' || !(row as { legal_evidence_document_id?: string | null }).legal_evidence_document_id)) ancillaryError('regulated-compensation-requires-approved-legal-evidence');
     const updated = await db.query(`update ancillary_service_charge_events set status='authorized',updated_at=now() where id=$1 and organization_id=$2 and status='pending_authorization' returning id`, [chargeId, context.organizationId]);
     if (!updated.rows[0]) ancillaryError('charge-not-authorizable');
     await auditLog({ organizationId: context.organizationId, contractorId: row.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.charge_authorized_synthetic', entityType: 'ancillary_service_charge_event', entityId: chargeId }, db);
