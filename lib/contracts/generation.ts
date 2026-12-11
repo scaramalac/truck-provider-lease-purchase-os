@@ -2,9 +2,9 @@ import { createHash } from 'node:crypto';
 import type { PoolClient } from 'pg';
 import JSZip from 'jszip';
 import type { ContractTransactionPayload } from './field-dictionary';
-import { CONTRACT_FIELD_DICTIONARY_VERSION, validateContractTransactionPayload } from './field-dictionary';
+import { CONTRACT_FIELD_DICTIONARY, CONTRACT_FIELD_DICTIONARY_VERSION, validateContractTransactionPayload } from './field-dictionary';
 import { selectApplicableContractDocuments } from './document-selection';
-import { populateTemplateSections, renderGeneratedArtifacts, sha256 } from './rendering';
+import { populateTemplateSections, renderGeneratedArtifacts, scanUnresolvedContractFields, sha256, transactionControlSection, validateCrossDocumentConsistency, DOCUMENT_FIELD_MAPPINGS } from './rendering';
 import { safeFilename } from '@/lib/legal-document-access';
 import { storeDocumentBytes } from '@/lib/storage';
 
@@ -114,8 +114,8 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
   );
   const contract = contractResult.rows[0];
   if (!contract) throw new Error('synthetic contract instance not found');
-  const transaction = await db.query<{ id: string; payload: ContractTransactionPayload; payload_hash: string; locked_at: Date | null }>(
-    `select id,payload,payload_hash,locked_at from contract_transaction_inputs where organization_id=$1 and contract_instance_id=$2`,
+  const transaction = await db.query<{ id: string; payload: ContractTransactionPayload; payload_hash: string; locked_at: Date | null; contractor_id: string; program_option_id: string; tractor_equipment_unit_id: string; trailer_equipment_unit_id: string | null }>(
+    `select id,payload,payload_hash,locked_at,contractor_id,program_option_id,tractor_equipment_unit_id,trailer_equipment_unit_id from contract_transaction_inputs where organization_id=$1 and contract_instance_id=$2`,
     [input.organizationId,input.contractInstanceId]
   );
   const transactionInput = transaction.rows[0];
@@ -147,6 +147,7 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
     applicabilityReason: string;
     classification: string;
     sections: { heading: string; body: string }[];
+    unresolvedFields: ReturnType<typeof scanUnresolvedContractFields>;
     html: string;
     htmlSha256: string;
     docx: Buffer;
@@ -158,8 +159,15 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
     const applicability = applicable.find((document) => document.slug === row.slug)!;
     const sections = populateTemplateSections(row.source_sections, transactionInput.payload, row.slug);
     const artifacts = await renderGeneratedArtifacts(row.title, sections, { documentIdentifier: row.document_identifier, version: row.version, contractInstanceId: input.contractInstanceId });
-    generated.push({ row, applicabilityReason: applicability.reason, classification: applicability.classification, sections, ...artifacts });
+    generated.push({ row, applicabilityReason: applicability.reason, classification: applicability.classification, sections, unresolvedFields: scanUnresolvedContractFields(row.slug, sections), ...artifacts });
   }
+
+  const missingTransactionInputs = generated.flatMap((document) => document.unresolvedFields.filter((entry) => entry.classification === 'missing_transaction_input').map((entry) => `${document.row.slug}: ${entry.line}`));
+  if (missingTransactionInputs.length) throw new Error(`material transaction fields remained unpopulated: ${missingTransactionInputs.slice(0, 5).join(' | ')}`);
+
+  const crossDocumentConsistencyIssues = validateCrossDocumentConsistency(generated.map((document) => ({ slug: document.row.slug, sections: document.sections })), transactionInput.payload);
+  if (crossDocumentConsistencyIssues.length) throw new Error(`cross-document transaction consistency failure: ${crossDocumentConsistencyIssues.join('; ')}`);
+  const controlledTermsHash = sha256(canonicalJson(transactionControlSection(transactionInput.payload)));
 
   const manifestDocuments = generated.map((document) => ({
     document_identifier: document.row.document_identifier,
@@ -177,7 +185,12 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
     generated_html_sha256: document.htmlSha256,
     generated_docx_sha256: document.docxSha256,
     generated_pdf_sha256: document.pdfSha256,
-    approval_status: 'pending independent attorney and business approval; synthetic; not for signature; non-executable'
+    approval_status: 'pending independent attorney and business approval; synthetic; not for signature; non-executable',
+    unresolved_field_count: document.unresolvedFields.length,
+    unresolved_execution_blocker_count: document.unresolvedFields.filter((entry) => entry.classification === 'unresolved_legal_or_business_decision').length,
+    intentional_future_event_blank_count: document.unresolvedFields.filter((entry) => entry.classification === 'intentional_future_event').length,
+    unresolved_fields: document.unresolvedFields,
+    structured_field_keys: DOCUMENT_FIELD_MAPPINGS[document.row.slug] ?? ['effectiveDate','contractorLegalName']
   }));
   const manifest = {
     package_type: 'transaction_specific_synthetic_contract_package',
@@ -191,6 +204,11 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
     not_for_signature: true,
     independent_attorney_approval_required: true,
     document_count: manifestDocuments.length,
+    controlled_terms_sha256: controlledTermsHash,
+    cross_document_consistency: { validated: true, methodology: 'every applicable document contains the same canonical transaction-control section generated only from explicit payload field identifiers', issues: [] },
+    source_record_references: { contractorId: transactionInput.contractor_id, programOptionId: transactionInput.program_option_id, tractorEquipmentUnitId: transactionInput.tractor_equipment_unit_id, trailerEquipmentUnitId: transactionInput.trailer_equipment_unit_id, businessConfigurationVersionId: transactionInput.payload.businessConfigurationSnapshot.configVersionId, ancillaryElectionIds: transactionInput.payload.ancillaryServiceElections.map((service) => service.electionId), ancillaryPriceVersionIds: transactionInput.payload.ancillaryServiceElections.map((service) => service.priceVersionId) },
+    structured_field_sources: CONTRACT_FIELD_DICTIONARY.map((field) => ({ key: field.key, required: field.required, source: field.source, validation: field.validation, crossDocumentDependencies: field.crossDocumentDependencies })),
+    unresolved_field_summary: manifestDocuments.reduce((summary, document) => ({ total: summary.total + document.unresolved_field_count, executionBlockers: summary.executionBlockers + document.unresolved_execution_blocker_count, intentionalFutureEventBlanks: summary.intentionalFutureEventBlanks + document.intentional_future_event_blank_count }), { total: 0, executionBlockers: 0, intentionalFutureEventBlanks: 0 }),
     omitted_internal_policy_or_checklist_documents: ['same-day-launch-readiness-checklist','downtime-repair-market-hardship-policy','indiana-relocation-governance-checklist'],
     documents: manifestDocuments
   };
@@ -222,10 +240,10 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
   for (const document of generated) {
     await db.query(
       `insert into contract_generated_documents(
-         organization_id,contract_instance_id,transaction_input_id,template_snapshot_id,package_assembly_id,document_identifier,slug,title,applicability_reason,populated_sections,
+         organization_id,contract_instance_id,transaction_input_id,template_snapshot_id,package_assembly_id,document_identifier,slug,title,applicability_reason,populated_sections,unresolved_fields,
          html_content,html_sha256,docx_bytes,docx_sha256,pdf_bytes,pdf_sha256,generated_by
-       ) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11,$12,$13,$14,$15,$16,$17)`,
-      [input.organizationId,input.contractInstanceId,transactionInput.id,document.row.snapshot_id,assembly.rows[0]!.id,document.row.document_identifier,document.row.slug,document.row.title,document.applicabilityReason,JSON.stringify(document.sections),document.html,document.htmlSha256,document.docx,document.docxSha256,document.pdf,document.pdfSha256,input.userId]
+       ) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$18::jsonb,$11,$12,$13,$14,$15,$16,$17)`,
+      [input.organizationId,input.contractInstanceId,transactionInput.id,document.row.snapshot_id,assembly.rows[0]!.id,document.row.document_identifier,document.row.slug,document.row.title,document.applicabilityReason,JSON.stringify(document.sections),document.html,document.htmlSha256,document.docx,document.docxSha256,document.pdf,document.pdfSha256,input.userId,JSON.stringify(document.unresolvedFields)]
     );
   }
   await db.query(`update contract_transaction_inputs set locked_at=now() where organization_id=$1 and id=$2 and locked_at is null`, [input.organizationId,transactionInput.id]);

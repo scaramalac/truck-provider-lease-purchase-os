@@ -181,6 +181,18 @@ describe('transaction-specific contract generation', () => {
         docx: stored.rows[0]!.docx_bytes,
         pdf: stored.rows[0]!.pdf_bytes
       })).toEqual([]);
+      const financialDisclosure = await db.query<{ html_content: string; unresolved_fields: unknown[] }>(
+        `select html_content,unresolved_fields from contract_generated_documents where organization_id=$1 and contract_instance_id=$2 and slug='equipment-purchase-financial-disclosure'`,
+        [org.rows[0]!.id, contractId]
+      );
+      expect(financialDisclosure.rows[0]!.html_content).toContain('Payoff quote good through: [date]');
+      expect(financialDisclosure.rows[0]!.html_content).toContain('Opening remaining purchase balance: $45,000.00');
+      expect(financialDisclosure.rows[0]!.unresolved_fields.length).toBeGreaterThan(0);
+      const trailerAddendum = await db.query<{ html_content: string }>(
+        `select html_content from contract_generated_documents where organization_id=$1 and contract_instance_id=$2 and slug='trailer-interchange-lease-addendum'`,
+        [org.rows[0]!.id, contractId]
+      );
+      expect(trailerAddendum.rows[0]!.html_content).toContain('Rental term: [week-to-week / fixed term ending ____]');
       await db.query(`update legal_document_templates set current_version_id=$1 where organization_id=$2 and id=$3`, [firstTemplate.rows[0]!.version_id, org.rows[0]!.id, firstTemplate.rows[0]!.template_id]);
 
       const object = await db.query<{ storage_key: string; sha256: string }>(
@@ -197,6 +209,13 @@ describe('transaction-specific contract generation', () => {
       expect(manifest.executable).toBe(false);
       expect(manifest.not_for_signature).toBe(true);
       expect(manifest.independent_attorney_approval_required).toBe(true);
+      expect(manifest.controlled_terms_sha256).toMatch(/^[0-9a-f]{64}$/);
+      expect(manifest.cross_document_consistency.validated).toBe(true);
+      expect(manifest.structured_field_sources.some((field: { key: string; source: string }) => field.key === 'purchasePriceCents' && field.source === 'management_input')).toBe(true);
+      expect(manifest.documents.find((document: { slug: string }) => document.slug === 'lease-purchase-agreement').structured_field_keys).toContain('purchasePriceCents');
+      expect(manifest.source_record_references.programOptionId).toBeTruthy();
+      expect(manifest.unresolved_field_summary.executionBlockers).toBeGreaterThan(0);
+      expect(manifest.unresolved_field_summary.intentionalFutureEventBlanks).toBeGreaterThan(0);
       expect(manifest.documents.every((document: { approval_status?: string }) => /pending independent attorney and business approval/.test(document.approval_status ?? '') && /non-executable/.test(document.approval_status ?? ''))).toBe(true);
       expect(Object.keys(zip.files).filter((name) => name.endsWith('.html')).length).toBe(generated.documentCount);
       expect(await verifyZipArtifacts(zipBytes, manifest.documents)).toEqual([]);
@@ -206,4 +225,82 @@ describe('transaction-specific contract generation', () => {
     await expect(systemDb(async (db) => generatePopulatedContractPackage(db, { organizationId: generatedResult.organizationId, contractInstanceId: generatedResult.contractId, userId: generatedResult.userId }))).rejects.toThrow('locked');
     await expect(systemDb(async (db) => db.query(`update contract_generated_documents set html_content='mutated' where organization_id=$1 and contract_instance_id=$2`, [generatedResult.organizationId, generatedResult.contractId]))).rejects.toThrow('immutable');
   }, 120_000);
+
+  it('generates representative rendered packages for all four programs and the walk-away financing structure', async () => {
+    await systemDb(async (db) => {
+      const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
+      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
+      const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by created_at limit 1`, [org.rows[0]!.id]);
+      const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='tractor' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
+      const trailer = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='trailer' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
+      const programs = await db.query<{ id: string; code: 'A_OWNER'|'B_STANDARD'|'C_NEWER'|'D_INCLUSIVE'; label: string; contractor_percent: string; gross_pool_percent: string; weekly_trailer_rent_cents: number; config_version_id: string; config_version: string; config_hash: string }>(
+        `select po.id,po.code,po.label,po.contractor_percent::text,po.gross_pool_percent::text,po.weekly_trailer_rent_cents,bcv.id config_version_id,bcv.version config_version,bcv.config_hash
+           from program_options po join business_config_versions bcv on bcv.id=po.config_version_id and bcv.organization_id=po.organization_id
+          where po.organization_id=$1 order by po.code`,
+        [org.rows[0]!.id]
+      );
+      expect(programs.rows.map((row) => row.code)).toEqual(['A_OWNER','B_STANDARD','C_NEWER','D_INCLUSIVE']);
+      const cases: Array<{ program: (typeof programs.rows)[number]; transactionType: 'accelerated_lease_purchase' | 'walkaway_lease' }> = [
+        ...programs.rows.map((program) => ({ program, transactionType: 'accelerated_lease_purchase' as const })),
+        { program: programs.rows.find((row) => row.code === 'B_STANDARD')!, transactionType: 'walkaway_lease' as const }
+      ];
+      for (const testCase of cases) {
+        const program = testCase.program;
+        const contract = await db.query<{ id: string }>(
+          `insert into contract_instances(organization_id,contractor_id,program_option_id,config_version_id,contract_package_version,transaction_type,status,input_hash,executable,synthetic)
+           values($1,$2,$3,$4,'representative-package','counsel_unresolved','draft',repeat('b',64),false,true) returning id`,
+          [org.rows[0]!.id, contractor.rows[0]!.id, program.id, program.config_version_id]
+        );
+        const contractId = contract.rows[0]!.id;
+        await captureTemplateSnapshots(db, org.rows[0]!.id, contractId, user.rows[0]!.id);
+        const payload = basePayload({
+          transactionType: testCase.transactionType,
+          contractorLegalName: contractor.rows[0]!.legal_name,
+          contractorEmail: contractor.rows[0]!.email ?? 'contractor@example.invalid',
+          tractorUnitId: tractor.rows[0]!.id,
+          tractorUnitNumber: tractor.rows[0]!.unit_number,
+          tractorVin: tractor.rows[0]!.vin,
+          tractorYearMakeModel: `${tractor.rows[0]!.model_year} ${tractor.rows[0]!.make} ${tractor.rows[0]!.model}`,
+          trailerUnitId: trailer.rows[0]!.id,
+          trailerUnitNumber: trailer.rows[0]!.unit_number,
+          trailerVin: trailer.rows[0]!.vin,
+          trailerYearMakeModel: `${trailer.rows[0]!.model_year} ${trailer.rows[0]!.make} ${trailer.rows[0]!.model}`,
+          compensationProgramCode: program.code,
+          contractorPercent: Number(program.contractor_percent),
+          carrierPercent: Number(program.gross_pool_percent),
+          weeklyTrailerRentCents: program.weekly_trailer_rent_cents,
+          trailerRentalElection: ['B_STANDARD','C_NEWER'].includes(program.code),
+          businessConfigurationSnapshot: {
+            configVersionId: program.config_version_id,
+            configVersion: program.config_version,
+            configHash: program.config_hash,
+            programCode: program.code,
+            programLabel: program.label,
+            contractorPercent: Number(program.contractor_percent),
+            grossPoolPercent: Number(program.gross_pool_percent),
+            weeklyTrailerRentCents: program.weekly_trailer_rent_cents,
+            ordinaryTrailerTiresIncluded: program.code === 'D_INCLUSIVE',
+            tractorTiresIncluded: false
+          }
+        });
+        await saveTransactionInput(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, contractorId: contractor.rows[0]!.id, programOptionId: program.id, tractorEquipmentUnitId: tractor.rows[0]!.id, trailerEquipmentUnitId: trailer.rows[0]!.id, payload, userId: user.rows[0]!.id });
+        const generated = await generatePopulatedContractPackage(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, userId: user.rows[0]!.id });
+        const slugs = generated.documents.map((document) => document.slug);
+        if (testCase.transactionType === 'accelerated_lease_purchase') expect(slugs).toContain('lease-purchase-agreement');
+        else expect(slugs).not.toContain('lease-purchase-agreement');
+        expect(slugs).toContain('walk-away-lease-option-addendum');
+        if (['B_STANDARD','C_NEWER'].includes(program.code)) expect(slugs).toContain('trailer-interchange-lease-addendum');
+        const rendered = await db.query<{ html_content: string; unresolved_fields: unknown[] }>(
+          `select html_content,unresolved_fields from contract_generated_documents where organization_id=$1 and contract_instance_id=$2 and slug='trailer-program-selection-cost-disclosure'`,
+          [org.rows[0]!.id, contractId]
+        );
+        expect(rendered.rows[0]!.html_content).toContain(program.code);
+        expect(rendered.rows[0]!.html_content).toContain('Transaction-specific controlled terms');
+        expect(rendered.rows[0]!.html_content).toContain(`${Number(program.contractor_percent)}%`);
+        expect(rendered.rows[0]!.html_content).toContain('NOT FOR SIGNATURE');
+        expect(rendered.rows[0]!.unresolved_fields.length).toBeGreaterThan(0);
+      }
+    });
+  }, 180_000);
+
 });

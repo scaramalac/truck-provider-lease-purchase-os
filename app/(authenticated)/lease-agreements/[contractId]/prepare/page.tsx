@@ -5,6 +5,7 @@ import { withDbContext } from '@/lib/db';
 import { assembleContractPackageAction, saveContractTransactionInputAction } from '@/lib/actions/contracts';
 import { CONTRACT_FIELD_DICTIONARY } from '@/lib/contracts/field-dictionary';
 import type { ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
+import type { UnresolvedFieldReportEntry } from '@/lib/contracts/rendering';
 import { Card, DataTable, Pill, inputClass, buttonClass } from '@/components/ui/primitives';
 
 function dollars(cents: number | undefined) {
@@ -14,7 +15,7 @@ function feeLines(payload?: ContractTransactionPayload) {
   return payload?.applicableFees.map((fee) => `${fee.name}|${(fee.amountCents / 100).toFixed(2)}|${fee.responsibleLegalEntity}|${fee.description}`).join('\n') ?? '';
 }
 function deadlineLines(payload?: ContractTransactionPayload) {
-  return payload?.contractualDeadlines.map((deadline) => `${deadline.key}|${deadline.date}|${deadline.description}`).join('\n') ?? 'payment_due|2026-04-15|First regular weekly payment due after startup deferral\ntitle_submission_deadline|2027-04-15|Lessor-controlled title-transfer submission deadline after cleared final payment\nescrow_refund_deadline|2027-05-15|Final escrow/refund accounting completion deadline';
+  return payload?.contractualDeadlines.map((deadline) => `${deadline.key}|${deadline.date}|${deadline.description}`).join('\n') ?? 'payment_due|2026-04-15|First regular weekly payment due after startup deferral\ntitle_submission_deadline|2028-04-15|Lessor-controlled title-transfer submission deadline after cleared final payment\nescrow_refund_deadline|2028-05-15|Final escrow/refund accounting completion deadline';
 }
 function Field({ label, name, defaultValue = '', type = 'text', required = true, step }: { label: string; name: string; defaultValue?: string | number; type?: string; required?: boolean; step?: string }) {
   return <label className="block text-sm font-medium">{label}<input className={`${inputClass} mt-1`} type={type} step={step} name={name} defaultValue={defaultValue} required={required} /></label>;
@@ -59,7 +60,8 @@ export default async function PrepareContractPage({ params, searchParams }: { pa
     );
     const snapshots = await db.query<{ count: string }>(`select count(*)::text count from contract_template_version_snapshots where organization_id=$1 and contract_instance_id=$2`, [context.organizationId, contractId]);
     const generated = await db.query<{ count: string }>(`select count(*)::text count from contract_generated_documents where organization_id=$1 and contract_instance_id=$2`, [context.organizationId, contractId]);
-    return { contract: contract.rows[0]!, equipment: equipment.rows, input: input.rows[0], ancillary: ancillary.rows, snapshotCount: snapshots.rows[0]!.count, generatedCount: generated.rows[0]!.count };
+    const unresolved = await db.query<{ slug: string; title: string; unresolved_fields: UnresolvedFieldReportEntry[] }>(`select slug,title,unresolved_fields from contract_generated_documents where organization_id=$1 and contract_instance_id=$2 order by document_identifier`, [context.organizationId, contractId]);
+    return { contract: contract.rows[0]!, equipment: equipment.rows, input: input.rows[0], ancillary: ancillary.rows, snapshotCount: snapshots.rows[0]!.count, generatedCount: generated.rows[0]!.count, unresolved: unresolved.rows };
   });
   if (!data) notFound();
   const payload = data.input?.payload;
@@ -85,6 +87,10 @@ export default async function PrepareContractPage({ params, searchParams }: { pa
     <Card title="Structured field dictionary">
       <DataTable headers={['Field', 'Type', 'Required', 'Source', 'Validation']} rows={CONTRACT_FIELD_DICTIONARY.map((field) => [field.label, field.type, field.required ? 'yes' : 'no', field.source, field.validation])} />
     </Card>
+    {data.generatedCount !== '0' ? <Card title="Unresolved field report">
+      <DataTable headers={['Document', 'Classification', 'Reason', 'Line']} rows={data.unresolved.flatMap((document) => document.unresolved_fields.map((entry) => [document.title, entry.classification, entry.reason, entry.line])).slice(0, 100)} />
+      <p className="mt-3 text-xs text-muted">Future signatures, observations, approvals, and event dates intentionally remain blank. Unresolved legal/business decisions remain execution blockers; material missing transaction inputs block generation.</p>
+    </Card> : null}
     <Card title="Transaction input">
       <form action={saveContractTransactionInputAction} className="space-y-6">
         <input type="hidden" name="contractInstanceId" value={contractId} />
@@ -93,7 +99,7 @@ export default async function PrepareContractPage({ params, searchParams }: { pa
             <label className="block text-sm font-medium">Transaction type<select className={`${inputClass} mt-1`} name="transactionType" defaultValue={payload?.transactionType ?? 'accelerated_lease_purchase'}><option value="accelerated_lease_purchase">Accelerated lease-purchase</option><option value="walkaway_lease">Walk-away lease</option></select></label>
             <Field label="Effective date" name="effectiveDate" type="date" defaultValue={payload?.effectiveDate ?? '2026-04-01'} />
             <Field label="Commencement date" name="commencementDate" type="date" defaultValue={payload?.commencementDate ?? '2026-04-01'} />
-            <Field label="Scheduled end date" name="endDate" type="date" defaultValue={payload?.endDate ?? '2027-03-31'} />
+            <Field label="Scheduled end date" name="endDate" type="date" defaultValue={payload?.endDate ?? '2028-03-31'} />
             <Field label="Contractor email fallback" name="contractorEmail" type="email" required={false} defaultValue={payload?.contractorEmail ?? ''} />
             <Field label="Contractor phone" name="contractorPhone" required={!data.contract.phone} defaultValue={payload?.contractorPhone ?? data.contract.phone ?? '(555) 010-0100'} />
             <Field label="Carrier legal name" name="carrierLegalName" defaultValue={payload?.carrierLegalName ?? 'Truck Provider LLC'} />
