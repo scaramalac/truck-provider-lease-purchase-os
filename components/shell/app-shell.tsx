@@ -103,6 +103,8 @@ export function AppShell({ organizationName, userName, roles, environment, unrea
       const current = JSON.parse(localStorage.getItem('tp-recent-pages') ?? '[]') as string[];
       const next = [pathname, ...current.filter((href) => href !== pathname)].slice(0, 5);
       localStorage.setItem('tp-recent-pages', JSON.stringify(next));
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- synchronize the shell with navigation history written to local storage
+      setRecent(next);
     } catch { /* ignore unavailable local preferences */ }
   }, [pathname]);
 
