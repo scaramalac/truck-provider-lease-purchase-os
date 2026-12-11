@@ -183,7 +183,7 @@ export async function createDraftContractAction(formData: FormData) {
     const inputHash = sha256(JSON.stringify({ contractorId, programCode, configVersion: config.rows[0].id, synthetic: true }));
     const inserted = await db.query<{ id: string }>(
       `insert into contract_instances(organization_id,contractor_id,program_option_id,config_version_id,contract_package_version,transaction_type,status,input_hash,executable,synthetic)
-       values($1,$2,$3,$4,'1.0.0-final-form-pending-counsel-2026-12-09','counsel_unresolved','draft',$5,false,true) returning id`,
+       values($1,$2,$3,$4,'1.1.0-substantive-review-pending-counsel-2026-12-11','counsel_unresolved','draft',$5,false,true) returning id`,
       [context.organizationId, contractorId, program.rows[0]!.id, config.rows[0].id, inputHash]
     );
     const contractInstanceId = inserted.rows[0]!.id;

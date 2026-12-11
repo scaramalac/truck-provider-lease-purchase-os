@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import JSZip from 'jszip';
 import { systemDb, withDbContext } from '@/lib/db';
 import { parseManagementDecisionWorkbook } from '@/lib/legal-package';
+import { compareAllRenditions } from '@/lib/legal-parity';
 
 describe('legal document package lifecycle foundation', () => {
   it('parses the complete management decision workbook', () => {
@@ -35,22 +36,18 @@ describe('legal document package lifecycle foundation', () => {
     });
   });
 
-  it('verifies substantive source parity across HTML and DOCX renditions', async () => {
-    const rows = await systemDb(async (db) => db.query<{ title: string; html_content: string; docx_bytes: Buffer; source_sections: { heading: string; body: string }[] }>(
-      `select t.title,v.html_content,v.docx_bytes,v.source_sections from legal_document_templates t join legal_document_versions v on v.id=t.current_version_id and v.organization_id=t.organization_id order by t.document_identifier`
+  it('verifies substantive source parity across HTML, DOCX and PDF renditions for all 37 current database versions', async () => {
+    const rows = await systemDb(async (db) => db.query<{ slug: string; title: string; html_content: string; docx_bytes: Buffer; pdf_bytes: Buffer; source_sections: { heading: string; body: string }[] }>(
+      `select t.slug,t.title,v.html_content,v.docx_bytes,v.pdf_bytes,v.source_sections from legal_document_templates t join legal_document_versions v on v.id=t.current_version_id and v.organization_id=t.organization_id order by t.document_identifier`
     ));
     expect(rows.rows).toHaveLength(37);
-    for (const row of rows.rows.slice(0, 6)) {
-      const firstSection = row.source_sections[0]!;
-      expect(row.html_content).toContain(firstSection.heading);
-      const zip = await JSZip.loadAsync(row.docx_bytes);
-      const xml = await zip.file('word/document.xml')?.async('string');
-      expect(xml).toBeTruthy();
-      expect(xml!).toContain(firstSection.heading.replace(/&/g, '&amp;'));
-      const finalSection = row.source_sections[row.source_sections.length - 1]!;
-      expect(row.html_content).toContain(finalSection.heading);
+    const failures: string[] = [];
+    for (const row of rows.rows) {
+      const issues = await compareAllRenditions({ slug: row.slug, title: row.title, html: row.html_content, docx: row.docx_bytes, pdf: row.pdf_bytes, sections: row.source_sections });
+      failures.push(...issues.map((issue) => issue.detail));
     }
-  });
+    expect(failures).toEqual([]);
+  }, 180_000);
 
   it('denies contractor actors direct access to management legal template rows through RLS', async () => {
     const contractor = await systemDb(async (db) => db.query<{ organization_id: string; id: string }>(`select organization_id,id from contractors order by created_at limit 1`));

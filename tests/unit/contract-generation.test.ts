@@ -6,6 +6,7 @@ import { readDocumentBytes } from '@/lib/storage';
 import { validateContractTransactionPayload, type ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
 import { selectApplicableContractDocuments } from '@/lib/contracts/document-selection';
 import { captureTemplateSnapshots, generatePopulatedContractPackage, saveTransactionInput } from '@/lib/contracts/generation';
+import { verifyZipArtifacts } from '@/lib/legal-parity';
 
 function basePayload(overrides: Partial<ContractTransactionPayload> = {}): ContractTransactionPayload {
   return {
@@ -188,6 +189,7 @@ describe('transaction-specific contract generation', () => {
       expect(manifest.executable).toBe(false);
       expect(manifest.not_for_signature).toBe(true);
       expect(Object.keys(zip.files).filter((name) => name.endsWith('.html')).length).toBe(generated.documentCount);
+      expect(await verifyZipArtifacts(zipBytes, manifest.documents)).toEqual([]);
       return { organizationId: org.rows[0]!.id, contractId, userId: user.rows[0]!.id, generated };
     });
     await expect(systemDb(async (db) => generatePopulatedContractPackage(db, { organizationId: generatedResult.organizationId, contractInstanceId: generatedResult.contractId, userId: generatedResult.userId }))).rejects.toThrow('locked');

@@ -20,6 +20,7 @@ type InventoryEntry = {
   cross_references?: string[];
   execution_scope?: string;
   parties?: string;
+  document_type?: string;
 };
 
 type DocumentDataEntry = {
@@ -94,15 +95,22 @@ export async function importLegalPackage(db: PoolClient, organizationId: string,
     const sections = data?.sections ?? [];
     if (!sections.length) throw new Error(`missing authoritative sections for ${entry.slug}`);
     const sourceHash = sha256Bytes(JSON.stringify({ entry, sections }));
+    const documentClassification = /internal policy or checklist/i.test(entry.document_type ?? '')
+      ? 'internal_policy'
+      : /contractor disclosure/i.test(entry.document_type ?? '')
+        ? 'contractor_disclosure'
+        : /administrative form/i.test(entry.document_type ?? '')
+          ? 'administrative_form'
+          : 'operative_agreement';
     const template = await db.query<{ id: string }>(
-      `insert into legal_document_templates(organization_id,document_identifier,slug,title,category,purpose,execution_scope,parties,status,source_path,source_hash)
-       values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
+      `insert into legal_document_templates(organization_id,document_identifier,slug,title,category,purpose,execution_scope,parties,status,source_path,source_hash,document_classification)
+       values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
        on conflict(organization_id,slug) do update set
          document_identifier=excluded.document_identifier,title=excluded.title,category=excluded.category,purpose=excluded.purpose,
          execution_scope=excluded.execution_scope,parties=excluded.parties,status=excluded.status,source_path=excluded.source_path,
-         source_hash=excluded.source_hash,updated_at=now()
+         source_hash=excluded.source_hash,document_classification=excluded.document_classification,updated_at=now()
        returning id`,
-      [organizationId, entry.document_id, entry.slug, entry.title, entry.category, data?.purpose ?? null, entry.execution_scope ?? null, entry.parties ?? null, entry.status, entry.source_path ?? null, sourceHash]
+      [organizationId, entry.document_id, entry.slug, entry.title, entry.category, data?.purpose ?? null, entry.execution_scope ?? null, entry.parties ?? null, entry.status, entry.source_path ?? null, sourceHash, documentClassification]
     );
     const templateId = template.rows[0]!.id;
     templateIds.set(entry.slug, templateId);

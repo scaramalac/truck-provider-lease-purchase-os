@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import JSZip from 'jszip';
 import { parseManagementDecisionWorkbook } from '@/lib/legal-package';
+import { compareAllRenditions } from '@/lib/legal-parity';
+import { renderSectionsPdf } from '@/lib/pdf-renderer';
 
 type InventoryEntry = { document_id: string; slug: string; title: string; version: string; generated_html_path: string; downloadable_docx_path: string };
 type DocumentDataEntry = { slug: string; title: string; sections: { heading: string; body: string }[] };
@@ -55,15 +57,23 @@ async function main() {
       if (!xml) errors.push(`${entry.slug}: DOCX missing word/document.xml`);
       else docxText = stripXml(xml);
     }
-    for (const section of sections) {
-      if (!html.includes(section.heading)) errors.push(`${entry.slug}: HTML missing section heading ${section.heading}`);
-      if (docxText && !docxText.includes(section.heading)) errors.push(`${entry.slug}: DOCX missing section heading ${section.heading}`);
+    if (docx.length && sections.length) {
+      const pdf = await renderSectionsPdf(entry.title, sections);
+      const parityIssues = await compareAllRenditions({ slug: entry.slug, title: entry.title, sections, html, docx, pdf });
+      for (const issue of parityIssues.slice(0, 25)) errors.push(issue.detail);
+      if (parityIssues.length > 25) errors.push(`${entry.slug}: ${parityIssues.length - 25} additional substantive parity issues omitted from report`);
     }
     for (const pattern of bannedPatterns) {
       if (pattern.test(sourceText)) errors.push(`${entry.slug}: prohibited drafting/competitor/AI term matched ${pattern}`);
     }
     const businessInputs = (sourceText.match(/BUSINESS INPUT REQUIRED/g) ?? []).length;
     const blankFields = (sourceText.match(/\[____\]|\b____\b/g) ?? []).length;
+    const documentTypeMatch = sourceText.match(/Document type: ([^.]+)\./);
+    if (!documentTypeMatch) errors.push(`${entry.slug}: missing explicit document type classification`);
+    const internalOnly = /internal policy or checklist/i.test(documentTypeMatch?.[1] ?? '');
+    if (!internalOnly && /execution generation disabled|internal approver|software catalog|the system must|workflow controls|database migration|application module/i.test(sourceText)) {
+      errors.push(`${entry.slug}: operative/disclosure/form document contains software or internal implementation language`);
+    }
     rows.push({
       document_id: entry.document_id,
       slug: entry.slug,
@@ -74,7 +84,8 @@ async function main() {
       section_count: sections.length,
       business_input_markers: businessInputs,
       blank_field_markers: blankFields,
-      execution_blocked: businessInputs + blankFields > 0 || /EXECUTION BLOCKED/.test(sourceText),
+      document_type: documentTypeMatch?.[1] ?? null,
+      execution_blocked: businessInputs + blankFields > 0 || /EXECUTION BLOCKED|execution is blocked/i.test(sourceText),
       counsel_review_required: /COUNSEL REVIEW REQUIRED/.test(sourceText)
     });
   }
@@ -83,6 +94,21 @@ async function main() {
   const requiredCommercialTerms = ['77%', '70%', '$350', '$400', '$65', '$150', '$200', '$0.15', 'ten business days'];
   for (const term of requiredCommercialTerms) {
     if (!combined.includes(term)) errors.push(`approved commercial term missing from legal package source: ${term}`);
+  }
+  const requiredConsistencyTerms = ['IFTA', 'physical damage', 'occupational accident', 'non-trucking liability', 'Form 2290', 'New York HUT', 'Kentucky KYU', 'New Mexico weight-distance', 'Oregon weight-mile', 'oversize', 'maintenance', 'rental equipment', 'Indiana', 'Illinois', 'independent equipment lessor', 'escrow', 'reserve', 'retaliation', 'title transfer'];
+  for (const term of requiredConsistencyTerms) {
+    if (!combined.toLowerCase().includes(term.toLowerCase())) errors.push(`required consistency topic missing from legal package source: ${term}`);
+  }
+  const supplementalTypes: Record<string, string> = {
+    'ifta-administration-service-addendum': 'operative legal agreement',
+    'supplemental-insurance-participation-disclosure': 'contractor disclosure',
+    'indiana-relocation-governance-checklist': 'internal policy or checklist',
+    'optional-services-election-disclosure': 'contractor disclosure',
+    'ancillary-tax-permit-maintenance-rental-terms': 'operative legal agreement schedule'
+  };
+  for (const [slug, expectedType] of Object.entries(supplementalTypes)) {
+    const row = rows.find((item) => item.slug === slug) as { document_type?: string } | undefined;
+    if (row?.document_type !== expectedType) errors.push(`${slug}: document type ${row?.document_type ?? 'missing'}; expected ${expectedType}`);
   }
   if (!/prepayment penalty[^.]*\$0|\$0[^.]*prepayment penalty/i.test(combined)) warnings.push('zero prepayment penalty is present but phrasing should receive counsel confirmation');
 
