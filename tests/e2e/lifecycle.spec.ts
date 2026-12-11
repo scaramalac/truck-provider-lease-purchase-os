@@ -51,6 +51,24 @@ test('owner can manage synthetic contractor application, equipment history, and 
   await expect(page.getByText(/approved|onboarding/).first()).toBeVisible();
   await expect(page.getByText('Collect and verify insurance records').first()).toBeVisible();
 
+  const purchaseFixture = await systemDb(async (db) => {
+    const organization = await db.query<{ id: string }>(`select id from organizations where legal_name='Truck Provider LLC' order by created_at limit 1`);
+    const contractor = await db.query<{ id: string }>(`select id from contractors where legal_name=$1 order by created_at desc limit 1`, [legalName]);
+    const equipment = await db.query<{ id: string; unit_number: string }>(`select id,unit_number from equipment_units where organization_id=$1 and unit_type='tractor' order by unit_number limit 1`, [organization.rows[0]!.id]);
+    const config = await db.query<{ id: string }>(`select id from business_config_versions where organization_id=$1 order by created_at desc limit 1`, [organization.rows[0]!.id]);
+    const contract = await db.query<{ id: string }>(
+      `insert into contract_instances(organization_id,contractor_id,config_version_id,contract_package_version,transaction_type,status,executable,synthetic)
+       values($1,$2,$3,'e2e-controlled-synthetic-package','counsel_unresolved','draft',false,true) returning id`,
+      [organization.rows[0]!.id, contractor.rows[0]!.id, config.rows[0]!.id]
+    );
+    await db.query(
+      `insert into purchase_schedules(organization_id,contract_instance_id,equipment_unit_id,agreed_equipment_value_cents,initial_payment_cents,weekly_payment_cents,term_weeks,deferred_payment_weeks,financing_charge_cents,purchase_option_cents,residual_obligation_cents,prepayment_penalty_cents,status,transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,title_transfer_status,synthetic)
+       values($1,$2,$3,5000000,0,65000,78,0,70000,0,0,0,'draft','purchase_option_lease','counsel_review_required',(current_date + interval '78 weeks')::date,(current_date + interval '78 weeks')::date,'blocked_legal_review',true)`,
+      [organization.rows[0]!.id, contract.rows[0]!.id, equipment.rows[0]!.id]
+    );
+    return { label: `${legalName} — ${equipment.rows[0]!.unit_number}` };
+  });
+
   await page.goto('/equipment');
   await expect(page.getByRole('heading', { name: 'Equipment management' })).toBeVisible();
   await expect(page.getByText('Newer-model trailer eligibility rule')).toBeVisible();
@@ -66,7 +84,7 @@ test('owner can manage synthetic contractor application, equipment history, and 
   await page.goto('/ownership-progress');
   await expect(page.getByRole('heading', { name: 'Ownership and purchase balance management' })).toBeVisible();
   await expect(page.getByText('Synthetic Contractor 1 LLC / TR-SYN-1').first()).toBeVisible();
-  await page.locator('select[aria-label="Purchase schedule"]').first().selectOption({ label: 'Synthetic Contractor 3 LLC — TR-SYN-3' });
+  await page.locator('select[aria-label="Purchase schedule"]').first().selectOption({ label: purchaseFixture.label });
   await page.locator('input[aria-label="Payment date"]').fill('2026-12-03');
   await page.locator('input[placeholder="Amount cents"]').fill('50000');
   await page.locator('input[placeholder="Principal cents"]').fill('99999');
@@ -75,11 +93,11 @@ test('owner can manage synthetic contractor application, equipment history, and 
   await page.getByRole('button', { name: 'Record payment' }).click();
   await expect(page.getByText('Payment rejected: principal + financing/interest + fees must exactly equal the payment amount.')).toBeVisible();
   await expect(page.getByText(/Application error|ERROR \d+/)).toHaveCount(0);
-  await page.locator('select[aria-label="Purchase schedule"]').first().selectOption({ label: 'Synthetic Contractor 3 LLC — TR-SYN-3' });
+  await page.locator('select[aria-label="Purchase schedule"]').first().selectOption({ label: purchaseFixture.label });
   await page.locator('input[aria-label="Payment date"]').fill('2026-12-03');
-  await page.locator('input[placeholder="Amount cents"]').fill('75000');
-  await page.locator('input[placeholder="Principal cents"]').fill('70512');
-  await page.locator('input[placeholder="Financing/interest cents"]').fill('4488');
+  await page.locator('input[placeholder="Amount cents"]').fill('65000');
+  await page.locator('input[placeholder="Principal cents"]').fill('64103');
+  await page.locator('input[placeholder="Financing/interest cents"]').fill('897');
   await page.locator('input[placeholder="Fee cents"]').fill('0');
   await page.locator('input[placeholder="Synthetic source reference"]').fill(`e2e-payment-${Date.now()}`);
   await page.getByRole('button', { name: 'Record payment' }).click();

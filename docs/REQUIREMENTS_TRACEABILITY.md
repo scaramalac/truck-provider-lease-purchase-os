@@ -129,6 +129,8 @@ All findings below were confirmed during Devin Review, CI, or independent advers
 | DR-042 | Tracked lifecycle evidence artifact became stale because simulation wrote only private evidence | simulation now writes synchronized synthetic public artifact; repeated lifecycle evidence regenerated | Closed | none |
 | DR-043 | Disabled ancillary service rows misleadingly displayed nonzero annual net | disabled rows display zero/no-contribution label; final reconciliation regression | Closed | none |
 | DR-044 | UAT mobile layout overflowed horizontally at 390px | responsive containment corrected; UAT included in mobile regression and independently retested | Closed | broader browser matrix |
+| DR-045 | Ownership-payment browser regression depended on post-browser lifecycle rows in fresh CI | deterministic seed schedule/payment allocation restored; CI exact-commit validation required | Closed | none |
+| DR-046 | Ephemeral CI owner passwords appeared in public workflow env output | generated auth/test secrets masked before use; affected public run logs require cleanup; future CI must show masked values | Closed pending log cleanup | verify final CI logs mask secrets |
 
 ## Final independent acceptance audit corrective register
 
