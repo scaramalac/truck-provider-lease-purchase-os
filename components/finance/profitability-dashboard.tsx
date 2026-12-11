@@ -213,7 +213,7 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios, catalogSer
     { name: 'Per-truck economics', auction: equipmentGroup.acquisition.auctionPurchasePrice, landed: equipmentGroup.acquisition.totalLandedAcquisitionCostPerTruck, market: equipmentGroup.acquisition.fairMarketValue, selling: equipmentGroup.acquisition.contractorSellingPrice, grossProfit: equipmentGroup.acquisition.grossEquipmentSaleProfitPerTruck }
   ] : [];
   const equipmentMonthlyData = equipmentGroup ? equipmentGroup.monthly.map((row) => ({
-    month: Number(row.month), collections: Number(row.installmentCollections), outstandingPrincipal: Number(row.outstandingPrincipal), financingIncome: Number(row.financingIncomeCollected), principalRecovered: Number(row.principalRecovered), saleProfit: Number(row.saleProfitRecognizedOnPlacement), netProfit: Number(row.netOperatingProfit), activeTrucks: Number(row.activeFinancedTrucks), availableCapital: Number(row.availableCapital)
+    month: Number(row.month), collections: Number(row.installmentCollections), outstandingPrincipal: Number(row.outstandingPrincipal), financingIncome: Number(row.financingIncomeCollected), principalRecovered: Number(row.principalRecovered), saleProfit: Number(row.saleProfitRecognizedOnPlacement), netProfit: Number(row.netOperatingProfit), activeTrucks: Number(row.activeFinancedTrucks), availableCapital: Number(row.availableCapital), accountsReceivable: Number(row.accountsReceivable), expectedCreditLosses: Number(row.expectedCreditLosses), recoveryCosts: Number(row.repossessionRecoveryCosts), costOfCapital: Number(row.costOfCapital), operatingCashFlow: Number(row.operatingCashFlow), inventoryUnits: Number(row.inventoryUnits)
   })) : [];
   const capitalRecoveryData = equipmentMonthlyData.map((row, index) => ({
     ...row,
@@ -234,6 +234,34 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios, catalogSer
     { name: 'Equipment Group year one', profit: fleet.equipmentGroupYearOneNetOperatingProfit },
     { name: 'Combined contribution', profit: fleet.annualCombinedEconomicContributionBeforeEntityAllocation }
   ];
+
+  const stressInputs: Array<[string, FinancialInputs]> = [
+    ['Base case', inputs],
+    ['Lower auction discount', { ...inputs, equipment_auction_discount_percent: Math.max(0, inputs.equipment_auction_discount_percent - 10) }],
+    ['Higher reconditioning', { ...inputs, equipment_reconditioning_repairs_cost: inputs.equipment_reconditioning_repairs_cost + 5000 }],
+    ['Delayed placement', { ...inputs, equipment_placement_delay_months: inputs.equipment_placement_delay_months + 5 }],
+    ['Early exits / shorter term', { ...inputs, equipment_financing_term_months: 12, equipment_financing_weekly_installment: inputs.equipment_financing_weekly_installment * 2 }],
+    ['Elevated defaults', { ...inputs, equipment_financing_default_rate_percent: Math.min(30, inputs.equipment_financing_default_rate_percent + 10), equipment_financing_credit_loss_percent: Math.min(20, inputs.equipment_financing_credit_loss_percent + 5) }],
+    ['Reduced equipment values', { ...inputs, equipment_fair_market_value: inputs.equipment_fair_market_value * 0.9, equipment_contractor_selling_price: inputs.equipment_contractor_selling_price * 0.9, equipment_auction_purchase_price: inputs.equipment_auction_purchase_price > 0 ? inputs.equipment_auction_purchase_price : inputs.equipment_fair_market_value * (1 - inputs.equipment_auction_discount_percent / 100) }],
+    ['Financing liquidity shortage', { ...inputs, equipment_reinvest_collections_enabled: 0, equipment_minimum_liquidity_reserve: inputs.equipment_minimum_liquidity_reserve + 250000 }]
+  ];
+  const equipmentStressScenarios = equipmentGroup ? stressInputs.map(([name, scenarioInputs]) => {
+    const projection = projectEquipmentGroupPortfolio(scenarioInputs);
+    const enabled = projection.enabled && 'netOperatingProfit' in projection ? projection : null;
+    return {
+      name,
+      saleProfit: enabled?.equipmentSaleProfitRecognized ?? 0,
+      financingIncome: enabled?.financingIncomeCollected ?? 0,
+      creditLosses: enabled?.expectedCreditLosses ?? 0,
+      recoveryAndCapitalCosts: (enabled?.repossessionRecoveryCosts ?? 0) + (enabled?.costOfCapital ?? 0),
+      netProfit: enabled?.netOperatingProfit ?? 0,
+      cashFlow: enabled?.cashFlow ?? 0,
+      availableCapital: enabled?.availableCapitalForAdditionalPurchases ?? 0,
+      capitalRecoveryMonths: enabled?.capitalRecoveryPeriodMonths ?? 'not reached',
+      irr: enabled?.internalRateOfReturnPercent ?? 0,
+      reinvestedUnits: enabled?.fleetGrowthFundedThroughReinvestedCollectionsUnits ?? 0
+    };
+  }) : [];
 
   function updateInput(key: NumericFinancialInputKey, value: number) {
     setInputs((current) => ({ ...current, [key]: value }));
@@ -303,10 +331,25 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios, catalogSer
       ['Equipment Group net operating profit 60 months', equipmentGroup?.netOperatingProfit ?? 0],
       ['Equipment Group available capital', equipmentGroup?.availableCapitalForAdditionalPurchases ?? 0],
       ['Equipment Group financing control', equipmentGroup?.financing.legalControl ?? 'disabled'],
+      ['Equipment Group initial acquisition capital', equipmentGroup?.initialAcquisitionCapital ?? 0],
+      ['Equipment Group capital deployed including rolling reinvestment', equipmentGroup?.capitalDeployed ?? 0],
+      ['Equipment Group ending inventory units', equipmentGroup?.equipmentInventoryUnits ?? 0],
+      ['Equipment Group accounts receivable', equipmentGroup?.accountsReceivable ?? 0],
+      ['Equipment Group modeled delinquency', equipmentGroup?.delinquencyModeledAmount ?? 0],
+      ['Equipment Group repossession/recovery costs', equipmentGroup?.repossessionRecoveryCosts ?? 0],
+      ['Equipment Group cost of capital', equipmentGroup?.costOfCapital ?? 0],
+      ['Equipment Group capital recovery period months', equipmentGroup?.capitalRecoveryPeriodMonths ?? 'not reached'],
+      ['Equipment Group return on invested capital percent', equipmentGroup?.returnOnInvestedCapitalPercent ?? 0],
+      ['Equipment Group net present value', equipmentGroup?.netPresentValue ?? 0],
+      ['Equipment Group internal rate of return percent', equipmentGroup?.internalRateOfReturnPercent ?? 0],
+      [],
+      ['Equipment Group stress scenarios'],
+      ['Scenario', 'Sale profit', 'Financing income', 'Credit losses', 'Recovery and capital costs', 'Net profit', 'Cash flow', 'Available capital', 'Capital recovery months', 'IRR percent', 'Reinvested units'],
+      ...equipmentStressScenarios.map((row) => [row.name, row.saleProfit, row.financingIncome, row.creditLosses, row.recoveryAndCapitalCosts, row.netProfit, row.cashFlow, row.availableCapital, row.capitalRecoveryMonths, row.irr, row.reinvestedUnits]),
       [],
       ['Equipment Group 60-month portfolio projection'],
-      ['Month', 'Installment collections', 'Principal recovered', 'Financing income collected', 'Sale profit recognized', 'Net operating profit', 'Outstanding principal', 'Available capital', 'Active financed trucks'],
-      ...equipmentMonthlyData.map((row) => [row.month, row.collections, row.principalRecovered, row.financingIncome, row.saleProfit, row.netProfit, row.outstandingPrincipal, row.availableCapital, row.activeTrucks]),
+      ['Month', 'Installment collections', 'Principal recovered', 'Financing income collected', 'Sale profit recognized', 'Net operating profit', 'Operating cash flow', 'Outstanding principal', 'Accounts receivable', 'Expected credit losses', 'Available capital', 'Active financed trucks', 'Inventory units'],
+      ...equipmentMonthlyData.map((row) => [row.month, row.collections, row.principalRecovered, row.financingIncome, row.saleProfit, row.netProfit, row.operatingCashFlow, row.outstandingPrincipal, row.accountsReceivable, row.expectedCreditLosses, row.availableCapital, row.activeTrucks, row.inventoryUnits]),
       [],
       ['Ancillary catalog commercial revenue fleet', fleet.ancillaryCatalogCommercialRevenueAnnual],
       ['Ancillary catalog carrier net fleet', fleet.ancillaryCatalogCarrierNetAnnual],
@@ -397,6 +440,29 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios, catalogSer
       })}</tbody></table></div>
     </section>
 
+    <section className="rounded-xl border border-border bg-card p-5 shadow-sm">
+      <h3 className="font-semibold">Equipment Group financing portfolio metrics</h3>
+      <div className="mt-3 grid gap-3 md:grid-cols-4 xl:grid-cols-6">{[
+        ['Initial acquisition capital', money(Number(equipmentGroup?.initialAcquisitionCapital ?? 0))],
+        ['Capital deployed incl. rolling cohorts', money(Number(equipmentGroup?.capitalDeployed ?? 0))],
+        ['Ending inventory units', equipmentGroup?.equipmentInventoryUnits ?? 0],
+        ['Accounts receivable', money(Number(equipmentGroup?.accountsReceivable ?? 0))],
+        ['Modeled delinquency', money(Number(equipmentGroup?.delinquencyModeledAmount ?? 0))],
+        ['Portfolio cash flow', money(Number(equipmentGroup?.cashFlow ?? 0))],
+        ['Capital recovery period', equipmentGroup?.capitalRecoveryPeriodMonths ? `${equipmentGroup.capitalRecoveryPeriodMonths} months` : 'not reached'],
+        ['ROIC', `${equipmentGroup?.returnOnInvestedCapitalPercent ?? 0}%`],
+        ['NPV', money(Number(equipmentGroup?.netPresentValue ?? 0))],
+        ['IRR', `${equipmentGroup?.internalRateOfReturnPercent ?? 0}%`],
+        ['Reinvested units', equipmentGroup?.fleetGrowthFundedThroughReinvestedCollectionsUnits ?? 0],
+        ['Projection months', equipmentGroup?.monthly.length ?? 0]
+      ].map(([label, value]) => <div key={String(label)} className="rounded-lg bg-slate-50 p-3"><div className="text-xs text-muted">{label}</div><div className="text-lg font-bold">{value}</div></div>)}</div>
+      <p className="mt-3 text-xs text-muted">Company-level portfolio costs are separated from per-truck acquisition economics. Principal recovery, inventory value and available liquidity are capital measures rather than profit.</p>
+    </section>
+    <section className="rounded-xl border border-border bg-card p-5 shadow-sm">
+      <h3 className="font-semibold">Equipment Group stress scenarios and five-year rolling-cohort outcomes</h3>
+      <div className="mt-3 overflow-x-auto"><table className="w-full min-w-[1100px] border-collapse text-xs"><thead><tr>{['Scenario','Sale profit','Financing income','Credit losses','Recovery+capital cost','Net profit','Cash flow','Available capital','Capital recovery','IRR','Reinvested units'].map((head) => <th key={head} className="border border-border p-2 text-left">{head}</th>)}</tr></thead><tbody>{equipmentStressScenarios.map((row) => <tr key={row.name}><th className="border border-border p-2 text-left">{row.name}</th><td className="border border-border p-2">{money(row.saleProfit)}</td><td className="border border-border p-2">{money(row.financingIncome)}</td><td className="border border-border p-2">{money(row.creditLosses)}</td><td className="border border-border p-2">{money(row.recoveryAndCapitalCosts)}</td><td className="border border-border p-2">{money(row.netProfit)}</td><td className="border border-border p-2">{money(row.cashFlow)}</td><td className="border border-border p-2">{money(row.availableCapital)}</td><td className="border border-border p-2">{row.capitalRecoveryMonths}</td><td className="border border-border p-2">{row.irr}%</td><td className="border border-border p-2">{row.reinvestedUnits}</td></tr>)}</tbody></table></div>
+      <p className="mt-3 text-xs text-muted">Stress cases are independently recomputed synthetic scenarios. They do not change saved configuration or represent approved financing terms.</p>
+    </section>
     <div className="grid gap-5 xl:grid-cols-2">
       <ChartCard title="1. Profitability per truck by program"><ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={200}><BarChart data={perProgramData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="program" /><YAxis tickFormatter={(v) => `$${Number(v) / 1000}k`} /><Tooltip formatter={(v) => money(Number(v))} /><Bar dataKey="annual" fill="#2563eb" /></BarChart></ResponsiveContainer></ChartCard>
       <ChartCard title="2. Monthly and annual profitability"><ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={200}><ComposedChart data={monthlyAnnualData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="name" tick={{ fontSize: 10 }} /><YAxis yAxisId="left" tickFormatter={(v) => `$${Number(v) / 1000}k`} /><YAxis yAxisId="right" orientation="right" tickFormatter={(v) => `$${Number(v) / 1000}k`} /><Tooltip formatter={(v) => money(Number(v))} /><Legend /><Bar yAxisId="left" dataKey="monthly" fill="#059669" /><Line yAxisId="right" dataKey="annual" stroke="#2563eb" strokeWidth={2} /></ComposedChart></ResponsiveContainer></ChartCard>

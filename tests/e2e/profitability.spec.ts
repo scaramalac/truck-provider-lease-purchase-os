@@ -43,6 +43,10 @@ test('profitability dashboard recalculates, saves scenarios, compares, and expor
   await expect(page.getByText('IFTA and optional supplemental insurance modeling')).toBeVisible();
   await expect(page.getByText('Indiana versus Illinois relocation sensitivity')).toBeVisible();
   await expect(page.getByText('Government taxes and fees are pass-through amounts and are never classified as carrier profit.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Equipment Group financing portfolio metrics' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Equipment Group stress scenarios and five-year rolling-cohort outcomes' })).toBeVisible();
+  await expect(page.getByText('Financing liquidity shortage')).toBeVisible();
+  await expect(page.getByText('Capital recovery period')).toBeVisible();
   await expect(page.getByLabel('IFTA admin charge / month numeric input')).toHaveValue('40');
   await page.getByLabel('IN liability savings % numeric input').fill('20');
   await expect(page.getByText('IN liability savings', { exact: true })).toBeVisible();
@@ -67,6 +71,8 @@ test('profitability dashboard recalculates, saves scenarios, compares, and expor
   expect(csvText).toContain('Equipment Group gross sale contribution before losses/overhead');
   expect(csvText).toContain('Equipment Group 60-month portfolio projection');
   expect(csvText).toContain('Installment collections');
+  expect(csvText).toContain('Equipment Group stress scenarios');
+  expect(csvText).toContain('Financing liquidity shortage');
   const xlsxDownload = page.waitForEvent('download');
   await page.getByRole('button', { name: 'XLSX' }).click();
   expect((await xlsxDownload).suggestedFilename()).toBe('synthetic-profitability.xlsx');

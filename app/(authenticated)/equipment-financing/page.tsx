@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { recordEquipmentAcquisitionAction, recordEquipmentCreditLossAssessmentAction, recordEquipmentFinancingDelinquencyAction, recordEquipmentRecoveryAction } from '@/lib/actions/equipment-group';
@@ -44,7 +45,7 @@ export default async function EquipmentFinancingPage({ searchParams }: { searchP
   const grossEquipmentSaleContribution = portfolio.saleValue - portfolio.capitalDeployed;
 
   return <div className="space-y-6">
-    <div><Pill tone="amber">Synthetic in-house financing only — counsel/accounting approval required</Pill><h1 className="mt-3 text-3xl font-bold">Equipment Group acquisition and financing portfolio</h1><p className="mt-2 max-w-5xl text-sm text-muted">Auction acquisition, documented valuation evidence, landed cost, resale margin, in-house financing schedules, principal recovery, financing income, delinquency, expected credit losses, lawful-recovery workflow evidence and ledger postings. Contractor escrow and refundable maintenance reserves are never acquisition capital.</p>{Object.keys(params).length ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic Equipment Group workflow record saved.</p> : null}</div>
+    <div><Pill tone="amber">Synthetic in-house financing only — counsel/accounting approval required</Pill><h1 className="mt-3 text-3xl font-bold">Equipment Group acquisition and financing portfolio</h1><p className="mt-2 max-w-5xl text-sm text-muted">Auction acquisition, documented valuation evidence, landed cost, resale margin, in-house financing schedules, principal recovery, financing income, delinquency, expected credit losses, lawful-recovery workflow evidence and ledger postings. Contractor escrow and refundable maintenance reserves are never acquisition capital.</p>{Object.keys(params).length ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic Equipment Group workflow record saved.</p> : null}<div className="mt-3 flex flex-wrap gap-2"><Link className="rounded-lg border border-border bg-white px-3 py-1 text-xs font-semibold" href="/profitability">Interactive five-year financing projections and stress scenarios</Link></div></div>
 
     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
       <Card title="Capital deployed"><div className="text-2xl font-bold">{formatCents(portfolio.capitalDeployed)}</div><p className="mt-1 text-xs text-muted">{portfolio.schedules} financed schedules; inventory acquisitions shown below</p></Card>

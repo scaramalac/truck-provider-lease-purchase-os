@@ -71,6 +71,24 @@ describe('Equipment Group auction acquisition, resale and in-house financing eco
     expect(disabled.annualCombinedEconomicContributionBeforeEntityAllocation).toBe(disabled.annualCombinedEconomicContributionExcludingEquipmentGroup);
   });
 
+  it('recomputes delayed-placement, liquidity, reduced-value and early-exit stress cases independently', () => {
+    const base = projectEquipmentGroupPortfolio(DEFAULT_FINANCIAL_INPUTS);
+    const delayed = projectEquipmentGroupPortfolio({ ...DEFAULT_FINANCIAL_INPUTS, equipment_placement_delay_months: 6 });
+    const liquidityShortage = projectEquipmentGroupPortfolio({ ...DEFAULT_FINANCIAL_INPUTS, equipment_reinvest_collections_enabled: 0, equipment_minimum_liquidity_reserve: 300000 });
+    const reducedValue = projectEquipmentGroupPortfolio({ ...DEFAULT_FINANCIAL_INPUTS, equipment_fair_market_value: 54000, equipment_contractor_selling_price: 54000, equipment_auction_purchase_price: 42000 });
+    const earlyExit = projectEquipmentGroupPortfolio({ ...DEFAULT_FINANCIAL_INPUTS, equipment_financing_term_months: 12, equipment_financing_weekly_installment: 1153.85, equipment_reinvest_collections_enabled: 0 });
+    const elevatedDefaults = projectEquipmentGroupPortfolio({ ...DEFAULT_FINANCIAL_INPUTS, equipment_financing_default_rate_percent: 15, equipment_financing_credit_loss_percent: 7 });
+    for (const projection of [base, delayed, liquidityShortage, reducedValue, earlyExit, elevatedDefaults]) if (!projection.enabled) throw new Error('expected enabled portfolio');
+    if (!base.enabled || !delayed.enabled || !liquidityShortage.enabled || !reducedValue.enabled || !earlyExit.enabled || !elevatedDefaults.enabled) return;
+    expect(Number(delayed.monthly[0]!.activeFinancedTrucks)).toBe(0);
+    expect(Number(base.monthly[0]!.activeFinancedTrucks)).toBeGreaterThan(0);
+    expect(liquidityShortage.fleetGrowthFundedThroughReinvestedCollectionsUnits).toBe(0);
+    expect(base.fleetGrowthFundedThroughReinvestedCollectionsUnits).toBeGreaterThan(0);
+    expect(Number(reducedValue.equipmentSaleProfitRecognized)).toBeLessThan(Number(base.equipmentSaleProfitRecognized));
+    expect(Number(earlyExit.monthly[12]!.activeFinancedTrucks)).toBe(0);
+    expect(Number(elevatedDefaults.expectedCreditLosses)).toBeGreaterThan(Number(base.expectedCreditLosses));
+  });
+
   it('requires documented valuation evidence and approved term boundaries', () => {
     expect(() => equipmentAcquisitionModel({ ...DEFAULT_FINANCIAL_INPUTS, equipment_group_valuation_evidence: undefined as never })).toThrow(/documented market valuation evidence/);
     expect(() => validateEquipmentGroupAssumptions({ ...DEFAULT_FINANCIAL_INPUTS, equipment_financing_term_months: 15 })).toThrow(/12, 18, 24, 30, or 36/);
