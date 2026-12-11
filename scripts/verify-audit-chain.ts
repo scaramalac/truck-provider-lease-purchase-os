@@ -56,7 +56,7 @@ async function main() {
        from audit_events
        left join audit_chain_verification_state state on state.organization_key=coalesce(audit_events.organization_id::text,'')
       where chain_hash is not null
-      order by coalesce(organization_id::text,''),chain_sequence`
+      order by coalesce(organization_id::text,''),audit_events.chain_sequence`
   ));
   const failures: string[] = [];
   const rowsByOrganization = new Map<string, AuditChainRow[]>();

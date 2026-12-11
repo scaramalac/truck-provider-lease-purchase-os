@@ -37,7 +37,7 @@ describe('tamper-evident audit chain', () => {
       await auditLog({ organizationId, actorType: 'management', action, entityType: 'test', requestId: `req-${action}` }, db);
     })));
     const rows = await systemDb(async (db) => db.query<{ action: string; previous_chain_hash: string | null; chain_hash: string; chain_sequence: string }>(
-      `select action,previous_chain_hash,chain_hash,chain_sequence::text from audit_events where organization_id=$1 and action = any($2) order by chain_sequence`,
+      `select action,previous_chain_hash,chain_hash,chain_sequence::text from audit_events where organization_id=$1 and action = any($2) order by audit_events.chain_sequence`,
       [organizationId, actions]
     ));
     expect(rows.rows).toHaveLength(actions.length);
