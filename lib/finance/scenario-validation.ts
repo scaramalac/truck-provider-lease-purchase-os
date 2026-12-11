@@ -1,4 +1,5 @@
 import { calculateAncillaryServiceEconomics, type AncillaryServiceModelInput } from '@/lib/finance/ancillary';
+import { validateEquipmentGroupAssumptions } from '@/lib/finance/equipment-group';
 import { DEFAULT_FINANCIAL_INPUTS, PROGRAMS, type FinancialInputs, type FleetCounts } from '@/lib/finance/engine';
 
 export type ScenarioInput = {
@@ -36,6 +37,10 @@ export function validateFinancialScenarioPayload(input: ScenarioInput) {
       value.forEach(validateService);
       continue;
     }
+    if (key === 'equipment_group_valuation_evidence') {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('equipment valuation evidence must be an object');
+      continue;
+    }
     if (key === 'separately_modeled_cost_entity_allocations') {
       if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('cost entity allocations must be an object');
       for (const [costKey, entity] of Object.entries(value)) {
@@ -49,6 +54,9 @@ export function validateFinancialScenarioPayload(input: ScenarioInput) {
     if (key.endsWith('_percent') && Number(value) > 100) throw new Error(`${key} cannot exceed 100%`);
   }
   if (inputs.indiana_relocation_scenario_enabled !== undefined && ![0, 1].includes(Number(inputs.indiana_relocation_scenario_enabled))) throw new Error('Indiana relocation scenario enabled flag must be 0 or 1');
+  if (inputs.equipment_group_enabled !== undefined && ![0, 1].includes(Number(inputs.equipment_group_enabled))) throw new Error('Equipment Group enabled flag must be 0 or 1');
+  if (inputs.equipment_financing_enabled !== undefined && ![0, 1].includes(Number(inputs.equipment_financing_enabled))) throw new Error('Equipment financing enabled flag must be 0 or 1');
+  validateEquipmentGroupAssumptions({ ...DEFAULT_FINANCIAL_INPUTS, ...inputs });
   const expectedProgramKeys = new Set(Object.keys(PROGRAMS));
   for (const [key, count] of Object.entries(input.fleetCounts ?? {})) {
     if (!expectedProgramKeys.has(key)) throw new Error(`unsupported fleet program ${key}`);

@@ -10,6 +10,7 @@ import {
   calculateAllPrograms, fleetMix, inclusiveOptionContractorComparison, mergedInputs, operatingExpenses, roundPercent,
   sensitivitySeries, ancillaryCatalogContribution, type FinancialInputs, type FleetCounts, type ProgramKey
 } from '@/lib/finance/engine';
+import { projectEquipmentGroupPortfolio } from '@/lib/finance/equipment-group';
 import { rowsToCsv, rowsToXlsx, downloadBlob } from '@/lib/finance/exporters';
 import type { AncillaryServiceModelInput } from '@/lib/finance/ancillary';
 import { saveFinancialScenarioAction } from '@/lib/actions/financial-scenarios';
@@ -42,6 +43,36 @@ const inputControls: { key: NumericFinancialInputKey; label: string; min: number
   { key: 'newer_model_trailer_ownership_nontire_cost_weekly', label: 'Newer trailer cost / week', min: 0, max: 400, step: 5, group: 'Equipment' },
   { key: 'all_inclusive_trailer_ownership_nontire_cost_weekly', label: 'Inclusive trailer cost / week', min: 0, max: 400, step: 5, group: 'Equipment' },
   { key: 'annual_trailer_tire_expense_all_inclusive', label: 'Annual tire expense', min: 0, max: 6000, step: 100, group: 'Equipment' },
+  { key: 'equipment_group_enabled', label: 'Enable Equipment Group (0/1)', min: 0, max: 1, step: 1, group: 'Equipment Group acquisition' },
+  { key: 'equipment_trucks_purchased_count', label: 'Trucks purchased', min: 0, max: 100, step: 1, group: 'Equipment Group acquisition' },
+  { key: 'equipment_trucks_sold_count', label: 'Trucks sold/placed', min: 0, max: 100, step: 1, group: 'Equipment Group acquisition' },
+  { key: 'equipment_initial_acquisition_capital', label: 'Initial acquisition capital', min: 0, max: 2000000, step: 5000, group: 'Equipment Group capital' },
+  { key: 'equipment_fair_market_value', label: 'Documented market value', min: 30000, max: 90000, step: 500, group: 'Equipment Group acquisition' },
+  { key: 'equipment_auction_discount_percent', label: 'Auction discount %', min: 0, max: 50, step: 1, group: 'Equipment Group acquisition' },
+  { key: 'equipment_auction_purchase_price', label: 'Actual auction price (0=derive)', min: 0, max: 90000, step: 500, group: 'Equipment Group acquisition' },
+  { key: 'equipment_auction_buyer_fees', label: 'Auction buyer fees', min: 0, max: 10000, step: 100, group: 'Equipment Group acquisition' },
+  { key: 'equipment_transportation_cost', label: 'Transportation cost', min: 0, max: 10000, step: 100, group: 'Equipment Group acquisition' },
+  { key: 'equipment_inspection_certification_cost', label: 'Inspection/certification', min: 0, max: 10000, step: 100, group: 'Equipment Group acquisition' },
+  { key: 'equipment_reconditioning_repairs_cost', label: 'Reconditioning/repairs', min: 0, max: 15000, step: 100, group: 'Equipment Group acquisition' },
+  { key: 'equipment_taxes_title_cost', label: 'Taxes/title cost', min: 0, max: 10000, step: 100, group: 'Equipment Group acquisition' },
+  { key: 'equipment_inventory_holding_cost', label: 'Inventory holding cost', min: 0, max: 10000, step: 100, group: 'Equipment Group acquisition' },
+  { key: 'equipment_depreciation_before_placement', label: 'Depreciation before placement', min: 0, max: 10000, step: 100, group: 'Equipment Group acquisition' },
+  { key: 'equipment_contractor_selling_price', label: 'Contractor selling price', min: 30000, max: 90000, step: 500, group: 'Equipment Group sale' },
+  { key: 'equipment_placement_delay_months', label: 'Placement delay months', min: 0, max: 12, step: 1, group: 'Equipment Group portfolio' },
+  { key: 'equipment_monthly_holding_cost_per_truck', label: 'Holding cost / truck / month', min: 0, max: 1000, step: 25, group: 'Equipment Group portfolio' },
+  { key: 'equipment_financing_enabled', label: 'Enable in-house financing (0/1)', min: 0, max: 1, step: 1, group: 'Equipment Group financing' },
+  { key: 'equipment_financing_down_payment', label: 'Down payment', min: 0, max: 20000, step: 100, group: 'Equipment Group financing' },
+  { key: 'equipment_financing_term_months', label: 'Term months (12/18/24/30/36)', min: 12, max: 36, step: 6, group: 'Equipment Group financing' },
+  { key: 'equipment_financing_weekly_installment', label: 'Weekly installment', min: 0, max: 1000, step: 0.01, group: 'Equipment Group financing' },
+  { key: 'equipment_financing_startup_deferral_weeks', label: 'Startup deferral weeks', min: 0, max: 12, step: 1, group: 'Equipment Group financing' },
+  { key: 'equipment_financing_interest_rate_percent', label: 'Unapproved interest-rate input %', min: 0, max: 30, step: 0.1, group: 'Equipment Group financing' },
+  { key: 'equipment_financing_residual_payment', label: 'Residual/balloon payment', min: 0, max: 20000, step: 0.01, group: 'Equipment Group financing' },
+  { key: 'equipment_financing_default_rate_percent', label: 'Default-rate stress %', min: 0, max: 30, step: 0.5, group: 'Equipment Group portfolio' },
+  { key: 'equipment_financing_credit_loss_percent', label: 'Expected credit loss %', min: 0, max: 20, step: 0.5, group: 'Equipment Group portfolio' },
+  { key: 'equipment_financing_cost_of_capital_percent', label: 'Cost of capital %', min: 0, max: 20, step: 0.25, group: 'Equipment Group portfolio' },
+  { key: 'equipment_financing_repossession_recovery_cost_per_default', label: 'Recovery cost / default', min: 0, max: 20000, step: 250, group: 'Equipment Group portfolio' },
+  { key: 'equipment_reinvest_collections_enabled', label: 'Reinvest collections (0/1)', min: 0, max: 1, step: 1, group: 'Equipment Group capital' },
+  { key: 'equipment_minimum_liquidity_reserve', label: 'Minimum liquidity reserve', min: 0, max: 500000, step: 5000, group: 'Equipment Group capital' },
   { key: 'escrow_interest_expense_annual', label: 'Escrow interest expense / year', min: 0, max: 10000, step: 50, group: 'Separate costs' },
   { key: 'onboarding_recruiting_cost_annual', label: 'Onboarding cost / year', min: 0, max: 15000, step: 100, group: 'Separate costs' },
   { key: 'legal_compliance_cost_annual', label: 'Legal/compliance cost / year', min: 0, max: 25000, step: 100, group: 'Separate costs' },
@@ -176,9 +207,47 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios, catalogSer
     freight,
     values: heatmapTrailerCost.map((cost) => calculateAllPrograms({ ...inputs, annual_freight_revenue_per_truck: freight, standard_trailer_ownership_nontire_cost_weekly: cost }).standard_rental.freightMarginPercentBeforeSeparate)
   }));
+  const equipmentPortfolio = fleet.equipmentGroupPortfolio;
+  const equipmentGroup = equipmentPortfolio.enabled && 'acquisition' in equipmentPortfolio ? equipmentPortfolio : null;
+  const equipmentAcquisitionData = equipmentGroup ? [
+    { name: 'Per-truck economics', auction: equipmentGroup.acquisition.auctionPurchasePrice, landed: equipmentGroup.acquisition.totalLandedAcquisitionCostPerTruck, market: equipmentGroup.acquisition.fairMarketValue, selling: equipmentGroup.acquisition.contractorSellingPrice, grossProfit: equipmentGroup.acquisition.grossEquipmentSaleProfitPerTruck }
+  ] : [];
+  const equipmentMonthlyData = equipmentGroup ? equipmentGroup.monthly.map((row) => ({
+    month: Number(row.month), collections: Number(row.installmentCollections), outstandingPrincipal: Number(row.outstandingPrincipal), financingIncome: Number(row.financingIncomeCollected), principalRecovered: Number(row.principalRecovered), saleProfit: Number(row.saleProfitRecognizedOnPlacement), netProfit: Number(row.netOperatingProfit), activeTrucks: Number(row.activeFinancedTrucks), availableCapital: Number(row.availableCapital)
+  })) : [];
+  const capitalRecoveryData = equipmentMonthlyData.map((row, index) => ({
+    ...row,
+    cumulativePrincipalRecovered: equipmentMonthlyData.slice(0, index + 1).reduce((sum, entry) => sum + entry.principalRecovered, 0),
+    capitalDeployed: equipmentGroup?.capitalDeployed ?? 0
+  }));
+  const equipmentDefaultSensitivity = equipmentGroup ? [0, 2, 5, 10, 15].map((rate) => {
+    const projection = projectEquipmentGroupPortfolio({ ...inputs, equipment_financing_default_rate_percent: rate });
+    return { rate, netProfit: projection.enabled && 'netOperatingProfit' in projection ? projection.netOperatingProfit : 0, outstandingPrincipal: projection.enabled && 'outstandingPrincipal' in projection ? projection.outstandingPrincipal : 0 };
+  }) : [];
+  const equipmentRepairSensitivity = equipmentGroup ? [0, 1000, 3000, 5000, 10000].map((cost) => {
+    const projection = projectEquipmentGroupPortfolio({ ...inputs, equipment_reconditioning_repairs_cost: cost });
+    return { cost, saleProfit: projection.enabled && 'equipmentSaleProfitRecognized' in projection ? projection.equipmentSaleProfitRecognized : 0, netProfit: projection.enabled && 'netOperatingProfit' in projection ? projection.netOperatingProfit : 0 };
+  }) : [];
+  const equipmentCombinedData = [
+    { name: 'Truck Provider carrier-only', profit: fleet.annualCarrierOperatingProfitAfterIncrementalExpenses },
+    { name: 'Trailer/legacy equipment lessor', profit: fleet.annualEquipmentLessorNetIndependentScenario },
+    { name: 'Equipment Group year one', profit: fleet.equipmentGroupYearOneNetOperatingProfit },
+    { name: 'Combined contribution', profit: fleet.annualCombinedEconomicContributionBeforeEntityAllocation }
+  ];
 
   function updateInput(key: NumericFinancialInputKey, value: number) {
     setInputs((current) => ({ ...current, [key]: value }));
+  }
+
+  function updateEquipmentEvidence(key: 'comparableEquipmentDescription' | 'mileage' | 'condition' | 'specifications' | 'valuationDate' | 'source', value: string | number) {
+    setInputs((current) => ({
+      ...current,
+      equipment_group_valuation_evidence: {
+        comparableEquipmentDescription: '', mileage: 0, condition: '', specifications: '', valuationDate: '', source: '',
+        ...(current.equipment_group_valuation_evidence ?? {}),
+        [key]: value
+      }
+    }));
   }
 
   function updateCatalogService(key: string, patch: Partial<AncillaryServiceModelInput>) {
@@ -220,6 +289,20 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios, catalogSer
       ['Indiana subsequent-year fleet profit impact', fleet.indianaSubsequentYearFleetProfitImpact],
       ['Indiana contractor premium savings excluded from carrier profit', fleet.indianaRelocationComparison.contractorPremiumSavingsAnnual],
       ['Indiana relocation break-even months', fleet.indianaRelocationComparison.relocationBreakEvenMonths ?? 'insufficient savings'],
+      ['Equipment Group enabled', inputs.equipment_group_enabled],
+      ['Equipment Group trucks purchased', equipmentGroup?.acquisition.trucksPurchased ?? 0],
+      ['Equipment Group selling value', equipmentGroup?.acquisition.totalSellingValue ?? 0],
+      ['Equipment Group landed capital deployed initial regression', equipmentGroup?.acquisition.capitalDeployedForPurchases ?? 0],
+      ['Equipment Group gross sale contribution before losses/overhead', equipmentGroup?.acquisition.grossEquipmentSaleContributionBeforeExpenses ?? 0],
+      ['Equipment Group financed balance per truck', equipmentGroup?.financing.financedBalance ?? 0],
+      ['Equipment Group total financing charges per truck', equipmentGroup?.financing.totalFinancingCharges ?? 0],
+      ['Equipment Group effective annual rate-equivalent percent', equipmentGroup?.financing.effectiveAnnualRateEquivalentPercent ?? 0],
+      ['Equipment Group principal recovered 60 months', equipmentGroup?.principalRecovered ?? 0],
+      ['Equipment Group financing income collected 60 months', equipmentGroup?.financingIncomeCollected ?? 0],
+      ['Equipment Group expected credit losses 60 months', equipmentGroup?.expectedCreditLosses ?? 0],
+      ['Equipment Group net operating profit 60 months', equipmentGroup?.netOperatingProfit ?? 0],
+      ['Equipment Group available capital', equipmentGroup?.availableCapitalForAdditionalPurchases ?? 0],
+      ['Equipment Group financing control', equipmentGroup?.financing.legalControl ?? 'disabled'],
       ['Ancillary catalog commercial revenue fleet', fleet.ancillaryCatalogCommercialRevenueAnnual],
       ['Ancillary catalog carrier net fleet', fleet.ancillaryCatalogCarrierNetAnnual],
       ['Ancillary catalog equipment-owner net fleet', fleet.ancillaryCatalogEquipmentOwnerNetAnnual],
@@ -254,6 +337,9 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios, catalogSer
       <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Supplemental IFTA/insurance net</div><div className="text-3xl font-bold">{money(fleet.supplementalCombinedNetAnnual)}</div><div className="mt-1 text-xs text-muted">Commercial administration only; government pass-throughs excluded</div></div>
       <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Catalog net contribution</div><div className="text-3xl font-bold">{money(fleet.ancillaryCatalogNetAnnual)}</div><div className="mt-1 text-xs text-muted">Approved {money(fleet.ancillaryCatalogApprovedNetAnnual)}; legally unapproved opportunity {money(fleet.ancillaryCatalogUnapprovedNetAnnual)}</div></div>
       <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Indiana first-year impact</div><div className="text-3xl font-bold">{money(fleet.indianaFirstYearFleetProfitImpact)}</div><div className="mt-1 text-xs text-muted">Subsequent years {money(fleet.indianaSubsequentYearFleetProfitImpact)}; contractor savings are not carrier profit</div></div>
+      <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Equipment sale contribution</div><div className="text-3xl font-bold">{money(equipmentGroup?.acquisition.grossEquipmentSaleContributionBeforeExpenses ?? 0)}</div><div className="mt-1 text-xs text-muted">{equipmentGroup?.acquisition.trucksSold ?? 0} sold/placed; one-time margin, not recurring revenue</div></div>
+      <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">EG financing income / principal recovered</div><div className="text-3xl font-bold">{money(equipmentGroup?.financingIncomeCollected ?? 0)}</div><div className="mt-1 text-xs text-muted">Principal recovered {money(equipmentGroup?.principalRecovered ?? 0)}; principal is never profit</div></div>
+      <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">EG available capital / 5-year growth</div><div className="text-3xl font-bold">{money(equipmentGroup?.availableCapitalForAdditionalPurchases ?? 0)}</div><div className="mt-1 text-xs text-muted">{equipmentGroup?.fleetGrowthFundedThroughReinvestedCollectionsUnits ?? 0} reinvested units; reserves/escrow prohibited</div></div>
     </div>
 
     <section className="rounded-xl border border-border bg-card p-5 shadow-sm">
@@ -280,6 +366,19 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios, catalogSer
       <h2 className="text-base font-semibold">Editable assumptions</h2>
       <div className="mt-4 grid gap-4 xl:grid-cols-2">
         {inputControls.map((control) => <label key={control.key} className="grid gap-2 rounded-lg border border-border/70 p-3 text-sm md:grid-cols-[190px_1fr_110px] md:items-center"><span><span className="block font-medium">{control.label}</span><span className="text-xs text-muted">{control.group}</span></span><input aria-label={`${control.label} slider`} type="range" min={control.min} max={control.max} step={control.step} value={inputs[control.key]} onChange={(event) => updateInput(control.key, Number(event.target.value))} /><input aria-label={`${control.label} numeric input`} className={inputClass} type="number" min={control.min} max={control.max} step={control.step} value={inputs[control.key]} onChange={(event) => updateInput(control.key, Number(event.target.value))} /></label>)}
+      </div>
+    </section>
+
+    <section className="rounded-xl border border-border bg-card p-5 shadow-sm">
+      <h2 className="text-base font-semibold">Documented Equipment Group market valuation evidence</h2>
+      <p className="mt-1 text-xs text-muted">Synthetic valuation evidence is required before acquisition modeling. Do not assume auction units are retail-equivalent without mileage, condition, specifications, repair needs, valuation source and valuation date.</p>
+      <div className="mt-4 grid gap-3 md:grid-cols-3">
+        <label className="text-sm">Comparable equipment<input aria-label="Comparable equipment valuation description" className={inputClass} value={inputs.equipment_group_valuation_evidence?.comparableEquipmentDescription ?? ''} onChange={(event) => updateEquipmentEvidence('comparableEquipmentDescription', event.target.value)} /></label>
+        <label className="text-sm">Mileage<input aria-label="Comparable equipment mileage" className={inputClass} type="number" min="0" value={inputs.equipment_group_valuation_evidence?.mileage ?? 0} onChange={(event) => updateEquipmentEvidence('mileage', Number(event.target.value))} /></label>
+        <label className="text-sm">Condition<input aria-label="Comparable equipment condition" className={inputClass} value={inputs.equipment_group_valuation_evidence?.condition ?? ''} onChange={(event) => updateEquipmentEvidence('condition', event.target.value)} /></label>
+        <label className="text-sm">Specifications<input aria-label="Comparable equipment specifications" className={inputClass} value={inputs.equipment_group_valuation_evidence?.specifications ?? ''} onChange={(event) => updateEquipmentEvidence('specifications', event.target.value)} /></label>
+        <label className="text-sm">Valuation date<input aria-label="Equipment valuation date" className={inputClass} type="date" value={inputs.equipment_group_valuation_evidence?.valuationDate ?? ''} onChange={(event) => updateEquipmentEvidence('valuationDate', event.target.value)} /></label>
+        <label className="text-sm">Valuation source<input aria-label="Equipment valuation source" className={inputClass} value={inputs.equipment_group_valuation_evidence?.source ?? ''} onChange={(event) => updateEquipmentEvidence('source', event.target.value)} /></label>
       </div>
     </section>
 
@@ -314,6 +413,14 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios, catalogSer
       <ChartCard title="18. Escrow interest projections" note="Editable modeling input only; production Treasury methodology remains counsel-controlled."><ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={200}><AreaChart data={escrowProjection}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="year" /><YAxis tickFormatter={(v) => `$${Number(v) / 1000}k`} /><Tooltip formatter={(v) => money(Number(v))} /><Legend /><Area dataKey="annual" fill="#bfdbfe" stroke="#2563eb" /><Area dataKey="cumulative" fill="#bbf7d0" stroke="#059669" /></AreaChart></ResponsiveContainer></ChartCard>
       <ChartCard title="19. Working capital forecasts"><ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={200}><ComposedChart data={growthData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="trucks" /><YAxis tickFormatter={(v) => `$${Number(v) / 1000}k`} /><Tooltip formatter={(v) => money(Number(v))} /><Legend /><Bar dataKey="workingCapital" fill="#d97706" /><Line dataKey="profit" stroke="#2563eb" strokeWidth={2} /></ComposedChart></ResponsiveContainer></ChartCard>
       <ChartCard title="20. Financial sensitivity heatmap" note="Standard rental freight margin %: annual freight revenue rows versus weekly trailer ownership cost columns."><div className="h-full overflow-auto"><table className="w-full border-collapse text-xs"><thead><tr><th className="border p-2 text-left">Freight \ cost</th>{heatmapTrailerCost.map((cost) => <th key={cost} className="border p-2">${cost}/wk</th>)}</tr></thead><tbody>{heatmap.map((row) => <tr key={row.freight}><th className="border p-2 text-left">${row.freight / 1000}k</th>{row.values.map((value, index) => <td key={index} className="border p-2 text-center" style={{ backgroundColor: value >= 15 ? '#bbf7d0' : value >= 10 ? '#fef3c7' : '#fecaca' }}>{value.toFixed(1)}%</td>)}</tr>)}</tbody></table></div></ChartCard>
+      <ChartCard title="21. Auction acquisition versus market selling price" note="Documented synthetic market valuation; auction equipment is not presumed retail-equivalent."><ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={200}><BarChart data={equipmentAcquisitionData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="name" /><YAxis tickFormatter={(v) => `$${Number(v) / 1000}k`} /><Tooltip formatter={(v) => money(Number(v))} /><Legend /><Bar dataKey="auction" name="Auction price" fill="#d97706" /><Bar dataKey="landed" name="Landed cost" fill="#dc2626" /><Bar dataKey="market" name="Market value" fill="#2563eb" /><Bar dataKey="selling" name="Selling price" fill="#059669" /><Bar dataKey="grossProfit" name="Gross sale profit" fill="#7c3aed" /></BarChart></ResponsiveContainer></ChartCard>
+      <ChartCard title="22. Equipment Group profit composition" note="Sale margin, financing income, and net operating profit remain separate; principal is capital recovery."><ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={200}><ComposedChart data={equipmentMonthlyData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="month" /><YAxis tickFormatter={(v) => `$${Number(v) / 1000}k`} /><Tooltip formatter={(v) => money(Number(v))} /><Legend /><Bar dataKey="saleProfit" name="Sale profit on placement" fill="#059669" /><Bar dataKey="financingIncome" name="Financing income" fill="#2563eb" /><Line dataKey="netProfit" name="Net EG profit" stroke="#7c3aed" strokeWidth={2} /></ComposedChart></ResponsiveContainer></ChartCard>
+      <ChartCard title="23. Monthly installment collections and outstanding balances"><ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={200}><ComposedChart data={equipmentMonthlyData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="month" /><YAxis yAxisId="left" tickFormatter={(v) => `$${Number(v) / 1000}k`} /><YAxis yAxisId="right" orientation="right" tickFormatter={(v) => `$${Number(v) / 1000}k`} /><Tooltip formatter={(v) => money(Number(v))} /><Legend /><Bar yAxisId="left" dataKey="collections" name="Installment collections" fill="#2563eb" /><Line yAxisId="right" dataKey="outstandingPrincipal" name="Outstanding principal" stroke="#dc2626" strokeWidth={2} /></ComposedChart></ResponsiveContainer></ChartCard>
+      <ChartCard title="24. Capital recovery and liquidity" note="Contractor escrow/refundable reserves are never acquisition funding."><ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={200}><ComposedChart data={capitalRecoveryData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="month" /><YAxis tickFormatter={(v) => `$${Number(v) / 1000}k`} /><Tooltip formatter={(v) => money(Number(v))} /><Legend /><Line dataKey="cumulativePrincipalRecovered" name="Cumulative principal recovered" stroke="#2563eb" strokeWidth={2} /><Line dataKey="capitalDeployed" name="Capital deployed" stroke="#dc2626" strokeWidth={2} /><Line dataKey="availableCapital" name="Available capital" stroke="#059669" strokeWidth={2} /></ComposedChart></ResponsiveContainer></ChartCard>
+      <ChartCard title="25. Default-rate sensitivity"><ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={200}><ComposedChart data={equipmentDefaultSensitivity}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="rate" unit="%" /><YAxis tickFormatter={(v) => `$${Number(v) / 1000}k`} /><Tooltip formatter={(v) => money(Number(v))} /><Legend /><Line dataKey="netProfit" name="Net EG profit" stroke="#dc2626" strokeWidth={2} /><Line dataKey="outstandingPrincipal" name="Outstanding principal" stroke="#2563eb" strokeWidth={2} /></ComposedChart></ResponsiveContainer></ChartCard>
+      <ChartCard title="26. Reconditioning-cost sensitivity"><ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={200}><ComposedChart data={equipmentRepairSensitivity}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="cost" tickFormatter={(v) => `$${Number(v) / 1000}k`} /><YAxis tickFormatter={(v) => `$${Number(v) / 1000}k`} /><Tooltip formatter={(v) => money(Number(v))} /><Legend /><Line dataKey="saleProfit" name="Sale profit recognized" stroke="#059669" strokeWidth={2} /><Line dataKey="netProfit" name="Net EG profit" stroke="#d97706" strokeWidth={2} /></ComposedChart></ResponsiveContainer></ChartCard>
+      <ChartCard title="27. Five-year financing portfolio growth"><ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={200}><ComposedChart data={equipmentMonthlyData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="month" /><YAxis yAxisId="left" /><YAxis yAxisId="right" orientation="right" tickFormatter={(v) => `$${Number(v) / 1000}k`} /><Tooltip /><Legend /><Bar yAxisId="left" dataKey="activeTrucks" name="Active financed trucks" fill="#2563eb" /><Line yAxisId="right" dataKey="availableCapital" name="Available capital" stroke="#059669" strokeWidth={2} /></ComposedChart></ResponsiveContainer></ChartCard>
+      <ChartCard title="28. Combined business profitability" note="Carrier-only 15% target assessment excludes Equipment Group economics; combined contribution requires legal/accounting approval."><ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={200}><BarChart data={equipmentCombinedData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="name" tick={{ fontSize: 10 }} interval={0} angle={-18} textAnchor="end" height={70} /><YAxis tickFormatter={(v) => `$${Number(v) / 1000}k`} /><Tooltip formatter={(v) => money(Number(v))} /><Bar dataKey="profit" fill="#059669" /></BarChart></ResponsiveContainer></ChartCard>
     </div>
 
     <div className="grid gap-5 xl:grid-cols-2">

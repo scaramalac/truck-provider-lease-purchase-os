@@ -4,7 +4,8 @@ import { actualVsProjected, ancillaryContribution, calculateAllPrograms, mergedI
 const legacySupplementalOff: Partial<FinancialInputs> = {
   ifta_participation_rate_percent: 0,
   tractor_physical_damage_participation_rate_percent: 0,
-  trailer_physical_damage_participation_rate_percent: 0
+  trailer_physical_damage_participation_rate_percent: 0,
+  equipment_group_enabled: 0
 };
 
 describe('shared financial calculation engine regression cases', () => {

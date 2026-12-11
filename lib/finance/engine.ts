@@ -1,4 +1,5 @@
 import { calculateAncillaryPortfolio, type AncillaryServiceModelInput } from '@/lib/finance/ancillary';
+import { projectEquipmentGroupPortfolio, type EquipmentGroupValuationEvidence } from '@/lib/finance/equipment-group';
 
 export const WEEKS_PER_YEAR = 52;
 export const MONTHS_PER_YEAR = 12;
@@ -61,6 +62,37 @@ export type FinancialInputs = {
   indiana_registration_licensing_expense_annual: number;
   indiana_recurring_operating_cost_increase_annual: number;
   indiana_authorized_insurance_compensation_change_annual: number;
+  equipment_group_enabled: number;
+  equipment_trucks_purchased_count: number;
+  equipment_trucks_sold_count: number;
+  equipment_initial_acquisition_capital: number;
+  equipment_fair_market_value: number;
+  equipment_auction_discount_percent: number;
+  equipment_auction_purchase_price: number;
+  equipment_auction_buyer_fees: number;
+  equipment_transportation_cost: number;
+  equipment_inspection_certification_cost: number;
+  equipment_reconditioning_repairs_cost: number;
+  equipment_taxes_title_cost: number;
+  equipment_inventory_holding_cost: number;
+  equipment_depreciation_before_placement: number;
+  equipment_contractor_selling_price: number;
+  equipment_placement_delay_months: number;
+  equipment_monthly_holding_cost_per_truck: number;
+  equipment_financing_enabled: number;
+  equipment_financing_down_payment: number;
+  equipment_financing_term_months: number;
+  equipment_financing_weekly_installment: number;
+  equipment_financing_startup_deferral_weeks: number;
+  equipment_financing_interest_rate_percent: number;
+  equipment_financing_residual_payment: number;
+  equipment_financing_default_rate_percent: number;
+  equipment_financing_credit_loss_percent: number;
+  equipment_financing_cost_of_capital_percent: number;
+  equipment_financing_repossession_recovery_cost_per_default: number;
+  equipment_reinvest_collections_enabled: number;
+  equipment_minimum_liquidity_reserve: number;
+  equipment_group_valuation_evidence?: EquipmentGroupValuationEvidence;
   ancillary_service_catalog?: AncillaryServiceModelInput[];
   separately_modeled_cost_entity_allocations?: Partial<Record<'escrow_interest_expense_annual' | 'onboarding_recruiting_cost_annual' | 'legal_compliance_cost_annual' | 'equipment_recovery_remarketing_cost_annual' | 'defaults_uncollectible_cost_annual' | 'additional_management_cost_annual', 'carrier' | 'equipment_owner' | 'other'>>;
 };
@@ -123,6 +155,44 @@ export const DEFAULT_FINANCIAL_INPUTS: FinancialInputs = {
   indiana_registration_licensing_expense_annual: 0,
   indiana_recurring_operating_cost_increase_annual: 0,
   indiana_authorized_insurance_compensation_change_annual: 0,
+  equipment_group_enabled: 1,
+  equipment_trucks_purchased_count: 15,
+  equipment_trucks_sold_count: 15,
+  equipment_initial_acquisition_capital: 675000,
+  equipment_fair_market_value: 60000,
+  equipment_auction_discount_percent: 30,
+  equipment_auction_purchase_price: 0,
+  equipment_auction_buyer_fees: 1000,
+  equipment_transportation_cost: 500,
+  equipment_inspection_certification_cost: 500,
+  equipment_reconditioning_repairs_cost: 1000,
+  equipment_taxes_title_cost: 0,
+  equipment_inventory_holding_cost: 0,
+  equipment_depreciation_before_placement: 0,
+  equipment_contractor_selling_price: 60000,
+  equipment_placement_delay_months: 1,
+  equipment_monthly_holding_cost_per_truck: 0,
+  equipment_financing_enabled: 1,
+  equipment_financing_down_payment: 0,
+  equipment_financing_term_months: 24,
+  equipment_financing_weekly_installment: 576.92,
+  equipment_financing_startup_deferral_weeks: 0,
+  equipment_financing_interest_rate_percent: 0,
+  equipment_financing_residual_payment: 0.32,
+  equipment_financing_default_rate_percent: 5,
+  equipment_financing_credit_loss_percent: 2,
+  equipment_financing_cost_of_capital_percent: 6,
+  equipment_financing_repossession_recovery_cost_per_default: 5000,
+  equipment_reinvest_collections_enabled: 1,
+  equipment_minimum_liquidity_reserve: 50000,
+  equipment_group_valuation_evidence: {
+    comparableEquipmentDescription: 'Synthetic comparable flatbed tractor baseline',
+    mileage: 450000,
+    condition: 'used - requires documented inspection/reconditioning',
+    specifications: 'synthetic tractor specifications; verify actual VIN-level specifications before any acquisition',
+    valuationDate: '2026-01-01',
+    source: 'Synthetic comparable-market valuation input; not an actual appraisal'
+  },
   ancillary_service_catalog: [],
   separately_modeled_cost_entity_allocations: {}
 };
@@ -458,10 +528,16 @@ export function fleetMix(counts: FleetCounts, overrides?: Partial<FinancialInput
   const weeklyFreight = inputs.active_working_week_freight_revenue * totalTrucks;
   const contractorWeightedComp = keys.reduce((sum, key) => sum + inputs.active_working_week_freight_revenue * PROGRAMS[key].contractorPercent / 100 * (counts[key] || 0), 0);
   const workingCapital = weeklyFreight * inputs.dso_weeks + contractorWeightedComp * inputs.settlement_float_weeks + inputs.claims_risk_reserve_percent / 100 * weeklyFreight * inputs.claims_reserve_weeks;
+  const equipmentGroupPortfolio = projectEquipmentGroupPortfolio(inputs);
+  const equipmentGroupYearOneProfit = equipmentGroupPortfolio.enabled && 'yearOneNetOperatingProfit' in equipmentGroupPortfolio ? Number(equipmentGroupPortfolio.yearOneNetOperatingProfit) : 0;
+  const combinedIncludingEquipmentGroup = profitBefore + equipmentGroupYearOneProfit;
   return {
     totalTrucks,
     annualFreightRevenue: roundMoney(annualFreight),
-    annualCombinedEconomicContributionBeforeEntityAllocation: roundMoney(profitBefore),
+    annualCombinedEconomicContributionBeforeEntityAllocation: roundMoney(combinedIncludingEquipmentGroup),
+    annualCombinedEconomicContributionExcludingEquipmentGroup: roundMoney(profitBefore),
+    equipmentGroupYearOneNetOperatingProfit: roundMoney(equipmentGroupYearOneProfit),
+    equipmentGroupPortfolio,
     annualCarrierContributionBeforeIncrementalExpenses: roundMoney(carrierContributionBeforeIncremental),
     annualCarrierOperatingProfitAfterIncrementalExpenses: roundMoney(carrierOnlyProfit),
     annualCarrierOnlyModeledProfitIndependentEquipmentScenario: roundMoney(carrierOnlyProfit),
