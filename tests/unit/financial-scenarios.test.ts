@@ -1,9 +1,10 @@
 import '../load-env-helper';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { systemDb } from '@/lib/db';
+import { systemDb, withDbContext } from '@/lib/db';
 import { validateFinancialScenarioPayload } from '@/lib/finance/scenario-validation';
 import { permitRegressionInput } from '@/lib/finance/ancillary';
+import { saveFinancialScenarioRecord } from '@/lib/finance/scenario-store';
 
 const validPayload = {
   name: 'validation scenario',
@@ -55,12 +56,45 @@ describe('financial scenario server validation and permission separation', () =>
   });
 
   it('uses serialized scenario version creation and database uniqueness for historical preservation', async () => {
-    const source = readFileSync('lib/actions/financial-scenarios.ts', 'utf8');
+    const source = readFileSync('lib/finance/scenario-store.ts', 'utf8');
     expect(source).toContain('pg_advisory_xact_lock');
-    expect(source).toContain('finance.scenario.create');
     await systemDb(async (db) => {
       const constraint = await db.query(`select 1 from pg_constraint where conrelid='financial_scenarios'::regclass and pg_get_constraintdef(oid) ilike '%organization_id, name, version%' or pg_get_constraintdef(oid) ilike '%organization_id,name,version%' limit 1`);
       expect(constraint.rows.length).toBeGreaterThan(0);
     });
   });
+
+  it('serializes concurrent scenario version creation while preserving every historical version', async () => {
+    const organizationId = (await systemDb(async (db) => db.query<{ id: string }>(`select id from organizations order by created_at asc limit 1`))).rows[0]!.id;
+    const userId = (await systemDb(async (db) => db.query<{ id: string }>(`select id from users where status='active' order by created_at asc limit 1`))).rows[0]!.id;
+    const name = `concurrency-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    const permissions = new Set(['finance.scenario.create', 'finance.scenario.update']);
+    const first = structuredClone(validPayload);
+    const second = structuredClone(validPayload);
+    first.inputs.annual_freight_revenue_per_truck = 500000;
+    second.inputs.annual_freight_revenue_per_truck = 501000;
+    const [a, b] = await Promise.all([
+      withDbContext({ actorType: 'management', organizationId }, (db) => saveFinancialScenarioRecord(db, { organizationId, userId, permissions }, first, name)),
+      withDbContext({ actorType: 'management', organizationId }, (db) => saveFinancialScenarioRecord(db, { organizationId, userId, permissions }, second, name))
+    ]);
+    expect([a.version, b.version].sort()).toEqual([1, 2]);
+    const rows = await systemDb(async (db) => db.query<{ version: number; status: string; scenario_hash: string }>(`select version,status,scenario_hash from financial_scenarios where organization_id=$1 and name=$2 order by version`, [organizationId, name]));
+    expect(rows.rows.map((row) => row.version)).toEqual([1, 2]);
+    expect(rows.rows[0]!.status).toBe('superseded');
+    expect(rows.rows[1]!.status).toBe('active');
+    expect(rows.rows[0]!.scenario_hash).not.toBe(rows.rows[1]!.scenario_hash);
+    const parsed = rows.rows.map((row) => row.scenario_hash);
+    expect(new Set(parsed).size).toBe(2);
+  });
+
+
+  it('keeps financial permission migrations self-contained for clean databases', () => {
+    const permissionMigration = readFileSync('db/migrations/0077_financial_scenario_permissions.sql', 'utf8');
+    expect(permissionMigration.indexOf('insert into roles')).toBeLessThan(permissionMigration.indexOf('insert into role_permissions'));
+    expect(permissionMigration).toContain("'company_owner'");
+    expect(permissionMigration).toContain("'financial_controller'");
+    const auditorMigration = readFileSync('db/migrations/0079_readonly_financial_auditor.sql', 'utf8');
+    expect(auditorMigration.indexOf('insert into permissions')).toBeLessThan(auditorMigration.indexOf('insert into role_permissions'));
+  });
+
 });

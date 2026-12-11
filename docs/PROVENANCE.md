@@ -1,6 +1,6 @@
 # Provenance and migration baseline
 
-This private implementation was initialized from the independently reviewed planning baseline in public PR #3 at commit `ac642f47e7367b302e60b31948f8d87bd3bb68c0`, with corrective context from public PR #2. No public repository history was rewritten and neither PR was merged by this implementation work.
+This implementation, temporarily public during synthetic development by management direction, was initialized from the independently reviewed planning baseline in public PR #3 at commit `ac642f47e7367b302e60b31948f8d87bd3bb68c0`, with corrective context from public PR #2. No public repository history was rewritten and neither PR was merged by this implementation work.
 
 Preserved requirements and fixtures:
 

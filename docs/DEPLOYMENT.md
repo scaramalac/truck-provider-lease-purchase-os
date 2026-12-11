@@ -4,7 +4,7 @@ These instructions prepare staging or a disabled production deployment. They do 
 
 ## 1. Repository and access preparation
 
-1. Confirm the repository remains private: `scaramalac/truck-provider-lease-purchase-os`.
+1. Confirm the repository privacy transition has been completed before staging or production. During synthetic development the repository is temporarily public by management direction.
 2. Protect `main`: require pull request, passing CI, and required human review.
 3. Restrict collaborator access to named company personnel and approved automation.
 4. Enable Dependabot alerts or an approved equivalent if available within budget.

@@ -21,10 +21,10 @@ Illustrative total should remain below `$250/month` if pilot usage stays small. 
 
 1. Create or identify a company-owned administrative email alias for infrastructure ownership.
 2. Create entries in the company password manager for GitHub, hosting, database, email, monitoring, and object storage before opening accounts.
-3. Sign in to GitHub as the repository owner and confirm the application repository is private.
+3. Sign in to GitHub as the repository owner and complete the production privacy transition; the repository is temporarily public only for synthetic development.
 4. Enable branch protection for `main`: require pull request, passing CI, and review/approval appropriate to company policy.
 5. Create a Vercel or equivalent account using the company alias; choose a US region where offered.
-6. Connect the private GitHub repository but do not deploy production until environment variables and launch gates are configured.
+6. Connect only the transitioned private GitHub repository but do not deploy production until environment variables and launch gates are configured.
 7. Create separate Supabase or equivalent projects for staging and production in a US region.
 8. Enable backups on the production database; record backup configuration and restore-test evidence.
 9. Create private storage buckets for staging and production. Disable public access. Enable object versioning and retention/legal-hold capability supported by the selected provider.

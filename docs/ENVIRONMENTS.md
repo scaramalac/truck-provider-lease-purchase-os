@@ -27,12 +27,12 @@ Production credentials and databases must not be shared with development. Use se
 Management should create these accounts using company-owned email aliases and a company password manager. Do not send passwords in chat.
 
 1. GitHub organization/repository access
-   - Confirm `scaramalac/truck-provider-lease-purchase-os` remains private.
+   - Confirm the temporary public development repository has been transitioned to private infrastructure before staging/production use.
    - Require pull requests and CI for `main`.
    - Enable GitHub Advanced Security/Dependabot only if budget-approved; otherwise use standard dependency alerts.
 2. Vercel or equivalent managed hosting
    - Create a company team/account in a US region where available.
-   - Connect only the private repository.
+   - Connect only the transitioned private repository.
    - Create separate production and preview/staging environment variable groups.
    - Do not commit secrets to Git.
 3. Supabase or equivalent managed PostgreSQL/storage

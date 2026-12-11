@@ -1,3 +1,10 @@
+insert into roles(code,name) values
+  ('company_owner','Company owner'),
+  ('executive_management','Executive management'),
+  ('financial_controller','Financial controller'),
+  ('independent_auditor','Independent auditor')
+on conflict(code) do nothing;
+
 insert into permissions(code,description) values
   ('finance.scenario.create','create financial scenarios'),
   ('finance.scenario.update','modify financial scenarios'),

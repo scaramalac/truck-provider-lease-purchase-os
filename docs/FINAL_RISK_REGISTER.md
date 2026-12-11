@@ -36,7 +36,7 @@ Status date: 2026-12-11. This register separates confirmed defects from external
 | DEF-028 | legal template counts and ledger implementation status drifted across UI/docs | corrected to 37 templates (32 core + 5 supplemental) and implemented synthetic ledger workflows | closed |
 | DEF-029 | lifecycle evidence omitted existing journal IDs on idempotent reruns | persisted journal query, evidence invariant, regenerated lifecycle artifact with 69 journal IDs | closed |
 | DEF-030 | contractor settlement page ran an inaccessible internal reconciliation query | dead query removed; contractor statement uses settlement summary; regression assertion | closed |
-| DEF-031 | final delivery package listed stale migration range `0001`–`0070` | corrected to `0001`–`0071` | closed |
+| DEF-031 | final delivery package listed stale migration range `0001`–`0070` | corrected and now synchronized to `0001`–`0087` | closed |
 | DEF-032 | strict audit-chain verifier could miss a single post-backfill genesis root in an upgraded database | pre-strict-row-aware genesis detection plus regression assertion; clean-chain verification passed | closed |
 | DEF-033 | multi-organization users could land in an unintended organization because membership fallback ordering was nondeterministic | deterministic oldest-membership ordering plus regression assertion | closed |
 
@@ -81,3 +81,6 @@ Status date: 2026-12-11. This register separates confirmed defects from external
 ## Register maintenance
 
 The compliance module contains a database-backed risk and corrective-action register. This document is the point-in-time final development snapshot; operational users must keep the application register current.
+
+| DEF-039 | fresh-database migration ordering depended on seed roles | corrected migrations `0077`/`0079`; clean migrations applied twice and regression added | closed |
+| ACCEPT-RISK-001 | Temporary public development repository exposure | inadvertent disclosure of synthetic implementation details or future sensitive additions | transition repository/infrastructure to private before production; keep synthetic data only; preserve evidence and assess historical exposure |

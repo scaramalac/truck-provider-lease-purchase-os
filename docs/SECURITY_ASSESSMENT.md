@@ -1,6 +1,6 @@
 # Security assessment — development checkpoint
 
-Assessment date: 2026-12-11. Scope: private application source, PostgreSQL controls, synthetic-data local/CI validation. This is not a production security certification or penetration-test report.
+Assessment date: 2026-12-11. Scope: application source in the temporarily public synthetic-development repository, PostgreSQL controls, synthetic-data local/CI validation. This is not a production security certification or penetration-test report.
 
 ## Implemented and verified controls
 

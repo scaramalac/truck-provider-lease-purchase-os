@@ -6,11 +6,11 @@ Status date: 2026-12-11. This inventory maps the required 40 delivery items to a
 
 | # | Required item | Artifact / location | Status |
 |---:|---|---|---|
-| 1 | Complete integrated application source | private repository `scaramalac/truck-provider-lease-purchase-os`, branch `devin/1796919640-phase2-application-foundation` | present |
+| 1 | Complete integrated application source | temporarily public development repository `scaramalac/truck-provider-lease-purchase-os`, branch `devin/1796919640-phase2-application-foundation` | present |
 | 2 | Exact stable commit SHA | final delivery message / GitHub PR head | pending final commit |
-| 3 | Reviewable pull requests for all phases | [private PR #1](https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/1); cumulative unmerged phase commits | present, with diff-size review limitation disclosed |
+| 3 | Reviewable pull requests for all phases | [PR #1](https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/1); cumulative unmerged phase commits | present, with diff-size review limitation disclosed |
 | 4 | Complete list of implemented functionality | `docs/REQUIREMENTS_TRACEABILITY.md`, module docs, PR description updates | present |
-| 5 | Database schema and migrations | `db/migrations/0001`–`0071`; `docs/TABLE_DISPOSITION.md`; `docs/MIGRATION_ROLLBACK.md` | present |
+| 5 | Database schema and migrations | `db/migrations/0001`–`0087`; `docs/TABLE_DISPOSITION.md`; `docs/MIGRATION_ROLLBACK.md` | present; clean-database migrations applied twice |
 | 6 | Updated architecture diagrams | `docs/ARCHITECTURE.md` | present |
 | 7 | Complete 37-template legal package (32 core + 5 supplemental) | `legal-package/`; `docs/LEGAL_DOCUMENT_SYSTEM.md`; Legal Documents module | present as blank/synthetic non-approved package |
 | 8 | Legal document quality assessment | `docs/LEGAL_DOCUMENT_SYSTEM.md`; `npm run validate:legal` output; decision register | present, not legal approval |
@@ -29,8 +29,8 @@ Status date: 2026-12-11. This inventory maps the required 40 delivery items to a
 | 21 | Workflow and notification engine | Compliance workflow/notification center, `lib/actions/governance.ts` | present for in-app workflows/notifications |
 | 22 | Integration adapters | Datatruck CSV/provider adapter foundation, `lib/integrations/csv.ts` | present for validated CSV; live API pending externally |
 | 23 | Complete synthetic lifecycle simulation | `scripts/simulate-lifecycle.ts`; `docs/SYNTHETIC_LIFECYCLE_SIMULATION.md`; `docs/evidence/synthetic-lifecycle-evidence.json` | present |
-| 24 | Automated test results | local/CI validation output; final delivery message summarizes exact counts | present after final run |
-| 25 | Browser test results | Playwright tests plus independent testing evidence attached to PR | present after final run |
+| 24 | Automated test results | 156/156 unit tests; validation logs and final delivery message | present |
+| 25 | Browser test results | 20/20 Playwright tests plus independent testing evidence attached to PR/session artifacts | present |
 | 26 | Mobile and desktop screenshots | independent testing evidence attached to PR/session artifacts | present |
 | 27 | Security assessment | `docs/SECURITY_ASSESSMENT.md`, `docs/SECURITY_CONTROLS.md` | present |
 | 28 | Performance test results | `docs/PERFORMANCE.md`, `docs/evidence/performance-smoke.json`, CI artifact | present |
@@ -55,7 +55,7 @@ Status date: 2026-12-11. This inventory maps the required 40 delivery items to a
 - Audit-chain verification: `npm run verify:audit-chain` output.
 - Legal validation: `npm run validate:legal` output.
 - Browser/independent UI evidence: PR attachments and session artifacts.
-- Independent static review evidence: final review child session `5e850d04c0d24e22977e6aad8bd91879`; verified zero confirmed implementable defects after corrections.
+- Independent static review evidence: final review child session `5e850d04c0d24e22977e6aad8bd91879`; corrective acceptance-audit dispositions are in `docs/FINAL_ACCEPTANCE_AUDIT_CORRECTIONS.md`.
 - CI validation: GitHub Actions `validate` workflow.
 
 ## Known delivery limitations

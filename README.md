@@ -1,6 +1,6 @@
 # Truck Provider Lease-Purchase OS
 
-Private Phase 2 application foundation for Truck Provider lease-purchase operations. The application uses synthetic development data only. Production contractor activation, binding contract execution, settlement posting, escrow movement, bank payments, title-transfer workflows, live Datatruck access, and production write-back remain disabled.
+Temporary public development repository for the complete synthetic-data Truck Provider Lease-Purchase OS corrective implementation. Management has temporarily retained public visibility during development; transition to private infrastructure/repository access is a production launch gate. The application uses synthetic development data only. Production contractor activation, binding contract execution, settlement posting, escrow movement, bank payments, title-transfer workflows, live Datatruck access, and production write-back remain disabled.
 
 ## Technology
 
@@ -39,6 +39,8 @@ SEED_OWNER_PASSWORD='<local-only-password>' npm run db:seed
 `db:reset` refuses to run when `APP_ENV=production`, when the database host is non-local, or when `ALLOW_DESTRUCTIVE_RESET=1` is not explicitly set.
 
 ## Validation
+
+Current implementation scale: migrations `0001`–`0087`; final local validation passed 156/156 unit tests and 20/20 browser tests. Corrective evidence is in `docs/FINAL_ACCEPTANCE_AUDIT_CORRECTIONS.md` and the final delivery message. Production startup fails closed if synthetic seed users or preview-only authentication exceptions are present.
 
 ```bash
 npm run lint
