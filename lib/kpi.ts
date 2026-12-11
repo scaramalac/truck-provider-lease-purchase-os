@@ -31,59 +31,189 @@ export async function computeOperatingKpis(db: PoolClient, organizationId: strin
   const add = (metricKey: string, numerator: number | null, denominator: number | null, value: number | null, valueText: string, sourceSummary: Record<string, unknown>, minimumRows = 2) => {
     computations.push({ metricKey, numerator, denominator, value, valueText, dataQualityStatus: quality(denominator, minimumRows), sourceSummary });
   };
-  const insufficient = (metricKey: string, reason: string) => {
-    computations.push({ metricKey, numerator: null, denominator: null, value: null, valueText: 'insufficient data', dataQualityStatus: INSUFFICIENT, sourceSummary: { reason } });
-  };
+  void periodStart;
 
-  const mature = await scalar(db, `select count(*) filter(where contractual_maturity_date <= $3)::text denominator,count(*) filter(where contractual_maturity_date <= $3 and status='completed')::text numerator from purchase_schedules where organization_id=$1 and created_at::date between $2 and $3`, [organizationId, periodStart, periodEnd]);
+  const completion = await scalar(db, `
+    with original_cohorts as (
+      select ps.id,ps.contractual_maturity_date,ci.contractor_id
+      from purchase_schedules ps
+      join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id
+      where ps.organization_id=$1 and ps.original_purchase_schedule_id is null and ps.contractual_maturity_date <= $2::date
+    ), verified_titles as (
+      select distinct ps.original_purchase_schedule_id as cohort_id
+      from purchase_schedules ps
+      join title_transfer_events t on t.purchase_schedule_id=ps.id and t.organization_id=ps.organization_id
+      where ps.organization_id=$1 and t.event_type='title_transfer_completed' and t.status='completed'
+      union
+      select distinct ps.id as cohort_id
+      from purchase_schedules ps
+      join title_transfer_events t on t.purchase_schedule_id=ps.id and t.organization_id=ps.organization_id
+      where ps.organization_id=$1 and ps.original_purchase_schedule_id is null and t.event_type='title_transfer_completed' and t.status='completed'
+    )
+    select count(*)::text denominator,count(*) filter(where verified_titles.cohort_id is not null)::text numerator
+    from original_cohorts left join verified_titles on verified_titles.cohort_id=original_cohorts.id`, [organizationId, periodEnd]);
   {
-    const denominator = Number(mature.denominator ?? 0); const numerator = Number(mature.numerator ?? 0); const value = percent(numerator, denominator);
-    add('lease_completion_rate', numerator, denominator, value, value === null ? 'insufficient mature cohort data' : `${value.toFixed(1)}%`, { source: 'purchase_schedules mature by contractual_maturity_date', maturityCohortOnly: true });
+    const denominator = Number(completion.denominator ?? 0); const numerator = Number(completion.numerator ?? 0); const value = percent(numerator, denominator);
+    add('lease_completion_rate', numerator, denominator, value, value === null ? 'insufficient mature cohort data' : `${value.toFixed(1)}%`, { source: 'original participant cohorts; verified title_transfer_completed evidence required', cohortResetPrevention: 'refinancing, replacement, or recreation rows do not reset original cohort' });
   }
 
-  const exits = await scalar(db, `select count(*)::text denominator,count(*) filter(where status in ('terminated','void'))::text numerator from purchase_schedules where organization_id=$1 and created_at::date between $2 and $3`, [organizationId, periodStart, periodEnd]);
+  const exits = await scalar(db, `
+    select count(*)::text denominator,
+      count(*) filter(where contract_outcome_type is not null)::text numerator,
+      count(*) filter(where contract_outcome_type='voluntary_exit')::text voluntary,
+      count(*) filter(where contract_outcome_type='default_exit')::text defaults,
+      count(*) filter(where contract_outcome_type='repossession')::text repossessions,
+      count(*) filter(where contract_outcome_type='carrier_initiated_termination')::text carrier_initiated,
+      count(*) filter(where contract_outcome_type='refinancing')::text refinancing,
+      count(*) filter(where contract_outcome_type='administrative_void')::text administrative_voids
+    from purchase_schedules ps join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id
+    where ps.organization_id=$1 and ps.original_purchase_schedule_id is null and coalesce(ci.executed_at::date,ps.created_at::date) <= $2::date`, [organizationId, periodEnd]);
   {
     const denominator = Number(exits.denominator ?? 0); const numerator = Number(exits.numerator ?? 0); const value = percent(numerator, denominator);
-    add('early_exit_rate', numerator, denominator, value, value === null ? 'insufficient started cohort data' : `${value.toFixed(1)}%`, { source: 'purchase_schedules terminated_or_void / all schedules', investigationOnly: true });
+    add('early_exit_rate', numerator, denominator, value, value === null ? 'insufficient original participant data' : `${value.toFixed(1)}%`, { source: 'original participant schedules; immature cohorts included immediately', breakdown: { voluntary: Number(exits.voluntary ?? 0), defaults: Number(exits.defaults ?? 0), repossessions: Number(exits.repossessions ?? 0), carrierInitiated: Number(exits.carrier_initiated ?? 0), refinancing: Number(exits.refinancing ?? 0), administrativeVoids: Number(exits.administrative_voids ?? 0) }, investigationOnly: true });
   }
 
-  const settlement = await scalar(db, `select count(*)::text denominator,count(*) filter(where net_settlement_cents < 0)::text numerator,percentile_cont(0.5) within group(order by net_settlement_cents)::text median_net_cents from settlement_statements where organization_id=$1 and status in ('posted','corrected') and period_start >= $2::date and period_end <= $3::date`, [organizationId, periodStart, periodEnd]);
+  const earnings = await scalar(db, `
+    select count(*)::text denominator,
+      percentile_cont(0.5) within group(order by (settlement_cash_cents-outside_business_expense_cents))::text median_operating_cents,
+      count(*) filter(where settlement_statement_id is not null)::text settlement_weeks,
+      count(*) filter(where settlement_statement_id is null)::text calendar_weeks_without_settlement,
+      sum(financing_principal_cents)::text financing_principal_cents,
+      sum(refundable_reserve_contribution_cents)::text refundable_reserve_cents
+    from contractor_weekly_operating_records
+    where organization_id=$1 and week_start <= $2::date and active=true and expense_record_complete=true
+      and settlement_cash_cents is not null and outside_business_expense_cents is not null
+      and qualified_miles between 2400 and 2700`, [organizationId, periodEnd]);
+  const missingExpenses = await scalar(db, `select count(*)::text count from contractor_weekly_operating_records where organization_id=$1 and week_start <= $2::date and active=true and (expense_record_complete=false or outside_business_expense_cents is null)`, [organizationId, periodEnd]);
   {
-    const denominator = Number(settlement.denominator ?? 0);
-    const medianCents = settlement.median_net_cents === null ? null : Number(settlement.median_net_cents);
+    const denominator = Number(earnings.denominator ?? 0);
+    const medianCents = earnings.median_operating_cents === null ? null : Number(earnings.median_operating_cents);
     const medianDollars = medianCents === null ? null : medianCents / 100;
-    add('median_weekly_contractor_net', medianCents, denominator, medianDollars, medianDollars === null ? 'insufficient posted settlement data' : `$${medianDollars.toFixed(2)}`, { source: 'settlement_statements posted/corrected', mileageQualification: 'authoritative mileage source unavailable; 2,400–2,700 mile qualification not applied' });
-    const negative = Number(settlement.numerator ?? 0); const negativePercent = percent(negative, denominator);
-    add('negative_settlement_frequency', negative, denominator, negativePercent, negativePercent === null ? 'insufficient posted settlement data' : `${negativePercent.toFixed(1)}%`, { source: 'settlement_statements negative net / posted settlements' });
+    add('median_weekly_contractor_net', medianCents, denominator, medianDollars, medianDollars === null ? 'insufficient complete mileage-qualified earnings data' : `$${medianDollars.toFixed(2)}`, { source: 'contractor_weekly_operating_records; settlement cash less complete outside business expenses', mileageQualification: '2,400–2,700 qualified miles applied', settlementCashWeeks: Number(earnings.settlement_weeks ?? 0), calendarWeeksWithoutSettlementIncluded: Number(earnings.calendar_weeks_without_settlement ?? 0), missingOutsideExpenseRecordsExcluded: Number(missingExpenses.count ?? 0), financingPrincipalCentsDistinguished: Number(earnings.financing_principal_cents ?? 0), refundableReserveContributionCentsDistinguished: Number(earnings.refundable_reserve_cents ?? 0), warning: 'Do not describe this as verified actual contractor profit until actual expense and mileage imports are validated' });
   }
 
-  insufficient('maintenance_reserve_sufficiency', 'No documented projected maintenance obligation model exists; reserve balances are not substituted for sufficiency.');
-  insufficient('load_decline_rate', 'No authoritative accepted-load time series is available in synthetic foundation data.');
-  insufficient('average_deadhead_percent', 'No authoritative loaded/empty mileage source records are available; Datatruck live integration is disabled.');
+  const negative = await scalar(db, `
+    with authoritative as (
+      select distinct on (contractor_id,period_start,period_end) contractor_id,period_start,period_end,net_settlement_cents
+      from settlement_statements
+      where organization_id=$1 and status='posted' and period_end <= $2::date
+      order by contractor_id,period_start,period_end,(corrected_statement_id is not null) desc,created_at desc,id desc
+    )
+    select count(*)::text denominator,count(*) filter(where net_settlement_cents < 0)::text numerator from authoritative`, [organizationId, periodEnd]);
+  {
+    const denominator = Number(negative.denominator ?? 0); const numerator = Number(negative.numerator ?? 0); const value = percent(numerator, denominator);
+    add('negative_settlement_frequency', numerator, denominator, value, value === null ? 'insufficient posted settlement data' : `${value.toFixed(1)}%`, { source: 'unique contractor settlement weeks; corrected and void statements excluded; replacement statements selected once' });
+  }
 
-  const ownershipTimes = await scalar(db, `select count(distinct ps.id)::text denominator,avg(extract(epoch from (title_completed.event_date::timestamp - ci.executed_at))/86400)::text time_to_ownership,avg(extract(epoch from (title_completed.event_date::timestamp - final_payment.event_date::timestamp))/86400)::text title_days from purchase_schedules ps join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id join title_transfer_events final_payment on final_payment.purchase_schedule_id=ps.id and final_payment.organization_id=ps.organization_id and final_payment.event_type='final_payment_confirmed' and final_payment.status='completed' join title_transfer_events title_completed on title_completed.purchase_schedule_id=ps.id and title_completed.organization_id=ps.organization_id and title_completed.event_type='title_transfer_completed' and title_completed.status='completed' where ps.organization_id=$1 and title_completed.event_date between $2::date and $3::date`, [organizationId, periodStart, periodEnd]);
+  const maintenance = await scalar(db, `
+    with obligations as (
+      select contractor_id,sum(projected_amount_cents)::numeric projected_cents from maintenance_projected_obligations
+      where organization_id=$1 and status='projected' and projected_date <= $2::date group by contractor_id
+    ), balances as (
+      select a.contractor_id,coalesce(sum(t.principal_effect_cents+t.interest_effect_cents),0)::numeric available_cents
+      from escrow_accounts a left join escrow_transactions t on t.escrow_account_id=a.id and t.organization_id=a.organization_id
+      where a.organization_id=$1 and a.account_type='maintenance_reserve' group by a.contractor_id
+    ), coverage as (
+      select o.contractor_id,b.available_cents,o.projected_cents,case when o.projected_cents>0 then b.available_cents/o.projected_cents*100 else null end coverage_percent,greatest(o.projected_cents-b.available_cents,0) shortfall_cents
+      from obligations o join balances b on b.contractor_id=o.contractor_id
+    )
+    select count(*)::text denominator,count(*) filter(where available_cents >= projected_cents)::text numerator,
+      percentile_cont(0.5) within group(order by coverage_percent)::text median_coverage,
+      sum(shortfall_cents)::text shortfall_cents,
+      avg(coverage_percent)::text average_coverage
+    from coverage`, [organizationId, periodEnd]);
+  {
+    const denominator = Number(maintenance.denominator ?? 0); const numerator = Number(maintenance.numerator ?? 0); const value = maintenance.median_coverage === null ? null : Number(maintenance.median_coverage);
+    add('maintenance_reserve_sufficiency', numerator, denominator, value, value === null ? 'insufficient reserve balance or projected obligation data' : `${value.toFixed(1)}% median coverage`, { source: 'individual maintenance reserve balances divided by documented projected obligations', sufficientAccounts: numerator, accountsWithProjectedObligations: denominator, projectedShortfallCents: Number(maintenance.shortfall_cents ?? 0), averageCoveragePercent: maintenance.average_coverage === null ? null : Number(maintenance.average_coverage) });
+  }
+
+  const offers = await scalar(db, `
+    select count(*)::text denominator,count(*) filter(where outcome='declined')::text numerator,
+      count(*) filter(where validity_status='duplicate')::text duplicates,
+      count(*) filter(where validity_status='withdrawn')::text withdrawn,
+      count(*) filter(where validity_status='unavailable')::text unavailable
+    from freight_offer_records
+    where organization_id=$1 and offer_date <= $2::date and validity_status='valid'`, [organizationId, periodEnd]);
+  {
+    const denominator = Number(offers.denominator ?? 0); const numerator = Number(offers.numerator ?? 0); const value = percent(numerator, denominator);
+    add('load_decline_rate', numerator, denominator, value, value === null ? 'insufficient valid freight offer data' : `${value.toFixed(1)}%`, { source: 'valid freight_offer_records; duplicate, withdrawn and unavailable offers excluded', excludedInvalidOffers: { duplicate: Number(offers.duplicates ?? 0), withdrawn: Number(offers.withdrawn ?? 0), unavailable: Number(offers.unavailable ?? 0) }, nonRetaliationSafeguard: 'management investigation only; never automatic punishment or freight-access retaliation' });
+  }
+
+  const miles = await scalar(db, `
+    select count(*)::text denominator,sum(empty_miles)::text empty_miles,sum(loaded_miles+empty_miles)::text total_miles
+    from contractor_weekly_operating_records
+    where organization_id=$1 and week_start <= $2::date and active=true and source_quality <> 'synthetic_incomplete' and (loaded_miles+empty_miles)>0`, [organizationId, periodEnd]);
+  {
+    const denominator = Number(miles.denominator ?? 0); const empty = Number(miles.empty_miles ?? 0); const total = Number(miles.total_miles ?? 0); const value = total > 0 ? empty / total * 100 : null;
+    add('average_deadhead_percent', empty, total > 0 ? total : 0, value, value === null ? 'insufficient validated mileage data' : `${value.toFixed(1)}%`, { source: 'validated synthetic weekly empty miles divided by total miles', denominatorNote: `${denominator} active mileage weeks` });
+  }
+
+  const ownershipTimes = await scalar(db, `
+    with outcomes as (
+      select distinct on (ps.id) ps.id,ci.executed_at,final_payment.event_date final_payment_date,title_completed.event_date title_completed_date
+      from purchase_schedules ps
+      join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id
+      join title_transfer_events final_payment on final_payment.purchase_schedule_id=ps.id and final_payment.organization_id=ps.organization_id and final_payment.event_type='final_payment_confirmed' and final_payment.status='completed'
+      join title_transfer_events title_completed on title_completed.purchase_schedule_id=ps.id and title_completed.organization_id=ps.organization_id and title_completed.event_type='title_transfer_completed' and title_completed.status='completed'
+      where ps.organization_id=$1 and ps.original_purchase_schedule_id is null and title_completed.event_date <= $2::date
+    )
+    select count(*)::text denominator,
+      percentile_cont(0.5) within group(order by extract(epoch from (title_completed_date::timestamp - coalesce(executed_at::timestamp,final_payment_date::timestamp)))/86400/30.4375)::text median_months,
+      percentile_cont(0.5) within group(order by title_completed_date-final_payment_date)::text median_title_days
+    from outcomes`, [organizationId, periodEnd]);
   {
     const denominator = Number(ownershipTimes.denominator ?? 0);
-    const ownershipDays = ownershipTimes.time_to_ownership === null ? null : Number(ownershipTimes.time_to_ownership);
-    add('time_to_ownership_days', null, denominator, ownershipDays, ownershipDays === null ? 'insufficient completed ownership outcomes' : `${ownershipDays.toFixed(1)} days`, { source: 'contract execution to title_transfer_completed' }, 1);
-    const titleDays = ownershipTimes.title_days === null ? null : Number(ownershipTimes.title_days);
-    add('title_administration_days', null, denominator, titleDays, titleDays === null ? 'insufficient completed title-transfer outcomes' : `${titleDays.toFixed(1)} days`, { source: 'final_payment_confirmed to title_transfer_completed', businessDayRule: 'calendar-day approximation; counsel-approved business-day calculation required' }, 1);
+    const months = ownershipTimes.median_months === null ? null : Number(ownershipTimes.median_months);
+    add('time_to_ownership_months', null, denominator, months, months === null ? 'insufficient verified title-transfer outcomes' : `${months.toFixed(1)} months`, { source: 'median months from original lease commencement to verified title_transfer_completed; averages not substituted' }, 1);
+    const titleDays = ownershipTimes.median_title_days === null ? null : Number(ownershipTimes.median_title_days);
+    add('title_administration_days', null, denominator, titleDays, titleDays === null ? 'insufficient completed title-transfer outcomes' : `${titleDays.toFixed(1)} days`, { source: 'median elapsed calendar days from cleared final payment to completed title transfer', lessorControlledDeadlineTrackedSeparately: true, governmentProcessingNotIncludedInLessorControlAssertion: true }, 1);
   }
 
-  const refunds = await scalar(db, `select count(*)::text denominator,avg(t.transaction_date - a.termination_date)::text avg_days from escrow_transactions t join escrow_accounts a on a.id=t.escrow_account_id and a.organization_id=t.organization_id where t.organization_id=$1 and t.transaction_type='refund' and a.termination_date is not null and t.transaction_date between $2::date and $3::date`, [organizationId, periodStart, periodEnd]);
+  const refunds = await scalar(db, `
+    with refund_accounts as (
+      select a.id,a.termination_date,a.refund_status,a.status,
+        coalesce(sum(t.principal_effect_cents+t.interest_effect_cents),0)::numeric remaining_cents,
+        max(t.transaction_date) filter(where t.transaction_type='refund') final_refund_date,
+        count(*) filter(where t.transaction_type='refund') refund_transaction_count
+      from escrow_accounts a left join escrow_transactions t on t.escrow_account_id=a.id and t.organization_id=a.organization_id
+      where a.organization_id=$1 and a.termination_date is not null and a.termination_date <= $2::date
+      group by a.id,a.termination_date,a.refund_status,a.status
+    )
+    select count(*) filter(where refund_status='paid' and remaining_cents=0)::text denominator,
+      percentile_cont(0.5) within group(order by final_refund_date-termination_date) filter(where refund_status='paid' and remaining_cents=0)::text median_days
+    from refund_accounts`, [organizationId, periodEnd]);
+  const refundExceptions = await scalar(db, `
+    select count(*) filter(where a.refund_status='pending' and exists(select 1 from escrow_transactions t where t.escrow_account_id=a.id and t.organization_id=a.organization_id and t.transaction_type='refund'))::text partial_open_accounts,
+      count(*) filter(where a.refund_status='pending' and a.legal_refund_due_date < $2::date)::text overdue_accounts,
+      count(*) filter(where a.refund_status='pending')::text open_accounts
+    from escrow_accounts a where a.organization_id=$1 and a.termination_date is not null`, [organizationId, periodEnd]);
   {
-    const denominator = Number(refunds.denominator ?? 0); const value = refunds.avg_days === null ? null : Number(refunds.avg_days);
-    add('escrow_refund_cycle_days', null, denominator, value, value === null ? 'insufficient refund completion data' : `${value.toFixed(1)} days`, { source: 'escrow refund transaction_date minus legally relevant termination_date' }, 1);
+    const denominator = Number(refunds.denominator ?? 0); const value = refunds.median_days === null ? null : Number(refunds.median_days);
+    add('escrow_refund_cycle_days', null, denominator, value, value === null ? 'insufficient completed final refund data' : `${value.toFixed(1)} days`, { source: 'account-level completed final refund timing; partial refunds do not count as completion', partialOpenAccounts: Number(refundExceptions.partial_open_accounts ?? 0), overdueAccounts: Number(refundExceptions.overdue_accounts ?? 0), openAccounts: Number(refundExceptions.open_accounts ?? 0) }, 1);
   }
 
-  const disputes = await scalar(db, `select count(*)::text denominator,avg(extract(epoch from (coalesce(resolved_at,updated_at)-created_at))/86400)::text avg_days from contractor_disputes where organization_id=$1 and status in ('resolved','closed','withdrawn') and created_at::date between $2::date and $3::date`, [organizationId, periodStart, periodEnd]);
+  const disputes = await scalar(db, `select count(*)::text denominator,percentile_cont(0.5) within group(order by extract(epoch from (coalesce(resolved_at,updated_at)-created_at))/86400)::text median_days from contractor_disputes where organization_id=$1 and status in ('resolved','closed','withdrawn') and created_at::date <= $2::date`, [organizationId, periodEnd]);
   {
-    const denominator = Number(disputes.denominator ?? 0); const value = disputes.avg_days === null ? null : Number(disputes.avg_days);
-    add('dispute_closure_days', null, denominator, value, value === null ? 'insufficient closed dispute data' : `${value.toFixed(1)} days`, { source: 'contractor_disputes creation to resolution/closure' }, 1);
+    const denominator = Number(disputes.denominator ?? 0); const value = disputes.median_days === null ? null : Number(disputes.median_days);
+    add('dispute_closure_days', null, denominator, value, value === null ? 'insufficient closed dispute data' : `${value.toFixed(1)} days`, { source: 'median contractor_disputes creation to resolution/closure' }, 1);
   }
 
-  insufficient('post_title_retention_6m', 'No mature post-title six-month cohort exists.');
-  insufficient('post_title_retention_12m', 'No mature post-title twelve-month cohort exists.');
+  for (const months of [6, 12] as const) {
+    const retention = await scalar(db, `
+      with mature as (
+        select distinct ci.contractor_id,t.event_date
+        from title_transfer_events t
+        join purchase_schedules ps on ps.id=t.purchase_schedule_id and ps.organization_id=t.organization_id
+        join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id
+        where t.organization_id=$1 and t.event_type='title_transfer_completed' and t.status='completed' and t.event_date + ($2 || ' months')::interval <= $3::date
+      )
+      select count(*)::text denominator,count(*) filter(where exists(
+        select 1 from contractor_lifecycle_events e where e.organization_id=$1 and e.contractor_id=mature.contractor_id and e.event_type=$4 and coalesce((e.payload->>'stillOperating')::boolean,false)=true
+      ))::text numerator
+      from mature`, [organizationId, String(months), periodEnd, `post_title_retention_${months}m_verified`]);
+    const denominator = Number(retention.denominator ?? 0); const numerator = Number(retention.numerator ?? 0); const value = percent(numerator, denominator);
+    add(`post_title_retention_${months}m`, numerator, denominator, value, value === null ? `insufficient mature ${months}-month post-title cohort data` : `${value.toFixed(1)}%`, { source: `verified title recipients with mature ${months}-month cohort and explicit retention evidence`, insufficientDataOnlyWhenNoQualifyingRecords: true }, 1);
+  }
 
   const ifta = await scalar(db, `select count(*)::text denominator,count(*) filter(where status in ('filed_synthetic','completed') and (completed_date is null or due_date is null or completed_date <= due_date))::text numerator from ifta_compliance_events where organization_id=$1 and due_date is not null and due_date between $2::date and $3::date`, [organizationId, periodStart, periodEnd]);
   {

@@ -513,6 +513,58 @@ async function main() {
 
     const summaryByIndex = new Map(contractorSummaries.map((row) => [Number(row.index), row]));
 
+
+    for (const spec of specs) {
+      const summary = summaryByIndex.get(spec.index)!;
+      const contractorId = String(summary.contractorId);
+      const activeThrough = spec.outcome === 'scheduled_completion' || spec.outcome === 'post_title_retention'
+        ? spec.termWeeks
+        : Math.max((spec.paidWeeksBeforeOutcome ?? 8) + 4, 20);
+      for (let week = 1; week <= activeThrough; week += 1) {
+        const weekStart = addWeeks(START, week - 1);
+        const weekEnd = addDaysIso(weekStart, 6);
+        const active = week % 13 !== 0;
+        const settlementId = week <= 8 ? await existingId(db, `select id from settlement_statements where organization_id=$1 and source_reference=$2`, [organizationId, `${SIM}-settlement-${spec.index}-week-${week}`]) : null;
+        const settlementCashCents = settlementId
+          ? Number((await one<{ net: string }>(db, `select net_settlement_cents::text net from settlement_statements where organization_id=$1 and id=$2`, [organizationId, settlementId])).net)
+          : active ? 185000 + spec.index * 9000 + (week % 8) * 3500 : null;
+        const completeExpenses = !(spec.index === 4 && week === 5);
+        const outsideExpenseCents = active ? 61000 + spec.index * 1600 + (week % 6) * 900 : 12000;
+        const qualifiedMiles = active ? 2400 + ((week * 13 + spec.index * 17) % 301) : null;
+        const emptyMiles = active && qualifiedMiles ? Math.round(qualifiedMiles * (10 + spec.index) / 100) : 0;
+        const loadedMiles = active && qualifiedMiles ? qualifiedMiles - emptyMiles : 0;
+        const financingPerWeek = Math.floor(spec.financingChargeCents / spec.termWeeks);
+        const principalCents = Math.max(0, spec.weeklyPaymentCents - financingPerWeek);
+        await db.query(
+          `insert into contractor_weekly_operating_records(organization_id,contractor_id,settlement_statement_id,week_start,week_end,active,settlement_cash_cents,outside_business_expense_cents,financing_principal_cents,refundable_reserve_contribution_cents,qualified_miles,loaded_miles,empty_miles,expense_record_complete,source_quality,synthetic)
+           values($1,$2,$3,$4::date,$5::date,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,true)
+           on conflict(organization_id,contractor_id,week_start) do update set settlement_statement_id=excluded.settlement_statement_id,active=excluded.active,settlement_cash_cents=excluded.settlement_cash_cents,outside_business_expense_cents=excluded.outside_business_expense_cents,financing_principal_cents=excluded.financing_principal_cents,refundable_reserve_contribution_cents=excluded.refundable_reserve_contribution_cents,qualified_miles=excluded.qualified_miles,loaded_miles=excluded.loaded_miles,empty_miles=excluded.empty_miles,expense_record_complete=excluded.expense_record_complete,source_quality=excluded.source_quality`,
+          [organizationId, contractorId, settlementId, weekStart, weekEnd, active, active ? settlementCashCents : null, completeExpenses ? outsideExpenseCents : null, active ? principalCents : 0, active ? 6000 : 0, qualifiedMiles, loadedMiles, emptyMiles, completeExpenses, completeExpenses ? 'synthetic_validated' : 'synthetic_incomplete']
+        );
+        if (active && week <= 26) {
+          for (let offer = 1; offer <= 4; offer += 1) {
+            const validity = offer === 4 && week % 7 === 0 ? 'duplicate' : offer === 4 && week % 11 === 0 ? 'withdrawn' : offer === 3 && week % 17 === 0 ? 'unavailable' : 'valid';
+            const outcome = validity === 'valid' && offer === 4 && (week + spec.index) % 3 === 0 ? 'declined' : validity === 'valid' && offer === 3 && (week + spec.index) % 5 === 0 ? 'declined' : 'accepted';
+            await db.query(
+              `insert into freight_offer_records(organization_id,contractor_id,offer_key,offer_date,outcome,validity_status,synthetic)
+               values($1,$2,$3,$4::date,$5,$6,true)
+               on conflict(organization_id,contractor_id,offer_key) do update set outcome=excluded.outcome,validity_status=excluded.validity_status`,
+              [organizationId, contractorId, `${SIM}-offer-${spec.index}-${week}-${offer}`, weekEnd, outcome, validity]
+            );
+          }
+        }
+      }
+      const projectedAmounts = [15000, 24000, 11000, 8500, 21000];
+      for (let obligation = 1; obligation <= 3; obligation += 1) {
+        await db.query(
+          `insert into maintenance_projected_obligations(organization_id,contractor_id,equipment_unit_id,obligation_key,projected_date,projected_amount_cents,status,description,synthetic)
+           values($1,$2,$3,$4,$5::date,$6,'projected',$7,true)
+           on conflict(organization_id,contractor_id,obligation_key) do update set projected_amount_cents=excluded.projected_amount_cents,projected_date=excluded.projected_date,status=excluded.status`,
+          [organizationId, contractorId, summary.tractorId, `${SIM}-maintenance-projection-${obligation}`, addWeeks(START, obligation * 12), (projectedAmounts[spec.index - 1] ?? 15000) + obligation * 2500, `Synthetic projected maintenance obligation ${obligation}`]
+        );
+      }
+    }
+
     async function ensureTitleOutcome(specIndex: number, finalPaymentDate: string) {
       const summary = summaryByIndex.get(specIndex)!;
       const scheduleId = String(summary.purchaseScheduleId);
@@ -577,13 +629,13 @@ async function main() {
     const contractor3 = String(summaryByIndex.get(3)!.contractorId);
     const schedule3 = String(summaryByIndex.get(3)!.purchaseScheduleId);
     await db.query(`update contractors set status='terminated' where organization_id=$1 and id=$2`, [organizationId, contractor3]);
-    await db.query(`update purchase_schedules set status='terminated',title_transfer_status='not_in_process' where organization_id=$1 and id=$2`, [organizationId, schedule3]);
+    await db.query(`update purchase_schedules set status='terminated',title_transfer_status='not_in_process',contract_outcome_type='voluntary_exit',outcome_recorded_at=date '2026-07-06' where organization_id=$1 and id=$2`, [organizationId, schedule3]);
     await ensureLifecycleEvent(db, organizationId, contractor3, owner.id, 'early_termination_processed', '2026-07-06', { reason: 'synthetic voluntary early termination', finalAccountingRequired: true });
 
     const contractor4 = String(summaryByIndex.get(4)!.contractorId);
     const tractor4 = String(summaryByIndex.get(4)!.tractorId);
-    const originalAssignment = await one<{ id: string }>(db, `select id from equipment_assignments where organization_id=$1 and equipment_unit_id=$2 and contractor_id=$3 order by assigned_at limit 1`, [organizationId, tractor4, contractor4]);
-    await db.query(`update equipment_assignments set status='ended',ended_at=$3::timestamptz where organization_id=$1 and id=$2`, [organizationId, originalAssignment.id, isoTime('2026-03-01')]);
+    const originalAssignment = await one<{ id: string }>(db, `select id from equipment_assignments where organization_id=$1 and equipment_unit_id=$2 and contractor_id=$3 order by assigned_at,id limit 1`, [organizationId, tractor4, contractor4]);
+    await db.query(`update equipment_assignments set status='ended',ended_at=$4::timestamptz where organization_id=$1 and equipment_unit_id=$2 and contractor_id=$3 and status in ('active','pending')`, [organizationId, tractor4, contractor4, isoTime('2026-03-01')]);
     await db.query(`update equipment_units set status='available',updated_at=now() where organization_id=$1 and id=$2`, [organizationId, tractor4]);
     const replacementTractorId = (await db.query<{ id: string }>(
       `insert into equipment_units(organization_id,owner_legal_entity_id,unit_type,unit_number,vin,model_year,make,model,status,condition_status,title_status,synthetic)
@@ -591,7 +643,7 @@ async function main() {
        on conflict(organization_id,unit_number) do update set status='assigned' returning id`,
       [organizationId, equipmentEntity.id]
     )).rows[0]!.id;
-    const replacementAssignmentExists = await existingId(db, `select id from equipment_assignments where organization_id=$1 and equipment_unit_id=$2 and contractor_id=$3 and substitution_of_id=$4`, [organizationId, replacementTractorId, contractor4, originalAssignment.id]);
+    const replacementAssignmentExists = await existingId(db, `select id from equipment_assignments where organization_id=$1 and equipment_unit_id=$2 and contractor_id=$3 and status in ('pending','active')`, [organizationId, replacementTractorId, contractor4]);
     if (!replacementAssignmentExists) {
       await db.query(
         `insert into equipment_assignments(organization_id,equipment_unit_id,contractor_id,status,assigned_at,substitution_of_id,assignment_reason)
@@ -614,6 +666,19 @@ async function main() {
     }
     await ensureLifecycleEvent(db, organizationId, contractor4, owner.id, 'equipment_substitution_completed', '2026-03-01', { originalEquipment: 'TR-SYN-4', replacementEquipment: 'TR-SYN-SUB-4' });
 
+    const originalSchedule4 = String(summaryByIndex.get(4)!.purchaseScheduleId);
+    const contract4 = String(summaryByIndex.get(4)!.contractId);
+    await db.query(`update purchase_schedules set contract_outcome_type='refinancing',outcome_recorded_at=date '2026-03-01' where organization_id=$1 and id=$2`, [organizationId, originalSchedule4]);
+    const replacementScheduleExists = await existingId(db, `select id from purchase_schedules where organization_id=$1 and contract_instance_id=$2 and equipment_unit_id=$3`, [organizationId, contract4, replacementTractorId]);
+    if (!replacementScheduleExists) {
+      await db.query(
+        `insert into purchase_schedules(organization_id,contract_instance_id,equipment_unit_id,agreed_equipment_value_cents,initial_payment_cents,weekly_payment_cents,term_weeks,deferred_payment_weeks,financing_charge_cents,purchase_option_cents,residual_obligation_cents,prepayment_penalty_cents,status,transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,title_transfer_status,original_purchase_schedule_id,synthetic)
+         select organization_id,contract_instance_id,$3,agreed_equipment_value_cents,initial_payment_cents,weekly_payment_cents,term_weeks,deferred_payment_weeks,financing_charge_cents,purchase_option_cents,residual_obligation_cents,prepayment_penalty_cents,'active',transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,title_transfer_status,id,true
+         from purchase_schedules where organization_id=$1 and id=$2`,
+        [organizationId, originalSchedule4, replacementTractorId]
+      );
+    }
+
     const negativeSettlement = await existingId(db, `select id from settlement_statements where organization_id=$1 and contractor_id=$2 and net_settlement_cents<0 and source_reference like $3`, [organizationId, contractor4, `${SIM}-settlement-4-week-6%`]);
     const disputeDocId = negativeSettlement ? await ensureDocument(db, {
       organizationId,
@@ -635,6 +700,44 @@ async function main() {
       );
     }
     await ensureLifecycleEvent(db, organizationId, contractor4, owner.id, 'settlement_dispute_resolved', '2026-02-23', { settlementId: negativeSettlement, automaticPunitiveAction: false });
+
+    const security4 = (await one<{ id: string }>(db, `select id from escrow_accounts where organization_id=$1 and contractor_id=$2 and account_type='security_escrow'`, [organizationId, contractor4])).id;
+    const partialRefundDocId = await ensureDocument(db, {
+      organizationId,
+      contractorId: contractor4,
+      ownerType: 'escrow',
+      ownerId: security4,
+      filename: `${SIM}-partial-escrow-refund-4.txt`,
+      text: 'Synthetic partial escrow refund evidence. This intentionally remains incomplete and overdue for KPI control testing.',
+      immutableGenerated: true,
+      uploadedBy: owner.id
+    });
+    documentIds.push(partialRefundDocId);
+    const partialRefundSource = `${SIM}-partial-refund-4`;
+    if (!(await existingId(db, `select id from escrow_transactions where organization_id=$1 and source_reference=$2`, [organizationId, partialRefundSource]))) {
+      const seq = Number((await one<{ next: string }>(db, `select coalesce(max(sequence_number),0)+1 next from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, security4])).next);
+      await db.query(
+        `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,supporting_document_id,authorized_by,approved_by,source_reference,synthetic)
+         values($1,$2,date '2026-04-05',$3,'refund',5000,-5000,0,'Synthetic partial escrow refund; account intentionally remains open',$4,$5,$6,$7,true)`,
+        [organizationId, security4, seq, partialRefundDocId, controller.id, owner.id, partialRefundSource]
+      );
+      journalEntryIds.push(await postJournal(db, {
+        organizationId,
+        legalEntityId: truckProvider.id,
+        date: '2026-04-05',
+        sourceType: 'escrow_refund',
+        sourceReference: `${partialRefundSource}-journal`,
+        memo: 'Synthetic partial escrow refund; not final completion',
+        preparedBy: controller.id,
+        approvedBy: owner.id,
+        postedBy: poster.id,
+        lines: [
+          { accountCode: '2100', contractorId: contractor4, debitCents: 5000, memo: 'Reduce contractor-owned escrow principal liability' },
+          { accountCode: '1000', contractorId: contractor4, creditCents: 5000, memo: 'Synthetic partial refund cash evidence only' }
+        ]
+      }));
+    }
+    await db.query(`update escrow_accounts set status='closing',termination_date=date '2026-04-01',internal_refund_due_date=date '2026-04-10',legal_refund_due_date=date '2026-04-16',refund_status='pending',final_accounting_document_id=$3 where organization_id=$1 and id=$2`, [organizationId, security4, partialRefundDocId]);
 
     const maintenanceAccount4 = (await one<{ id: string }>(db, `select id from escrow_accounts where organization_id=$1 and contractor_id=$2 and account_type='maintenance_reserve'`, [organizationId, contractor4])).id;
     const maintenanceDocId = await ensureDocument(db, {
@@ -958,6 +1061,17 @@ async function main() {
       equipmentSubstitutionCount: await counts(`select count(*)::text count from equipment_assignments where organization_id=$1 and substitution_of_id is not null and assignment_reason like $2`, [organizationId, `${SIM}%`]),
       resolvedDisputeCount: await counts(`select count(*)::text count from contractor_disputes where organization_id=$1 and subject=$2 and status='resolved'`, [organizationId, `${SIM} negative settlement review`]),
       postTitleRetentionEvents: await counts(`select count(*)::text count from contractor_lifecycle_events where organization_id=$1 and event_type in ('post_title_retention_6m_verified','post_title_retention_12m_verified')`, [organizationId]),
+      operatingWeeklyRecordCount: await counts(`select count(*)::text count from contractor_weekly_operating_records where organization_id=$1 and week_start >= date '2026-01-05'`, [organizationId]),
+      activeOperatingWeekCount: await counts(`select count(*)::text count from contractor_weekly_operating_records where organization_id=$1 and week_start >= date '2026-01-05' and active=true`, [organizationId]),
+      mileageQualifiedEarningsWeekCount: await counts(`select count(*)::text count from contractor_weekly_operating_records where organization_id=$1 and week_start >= date '2026-01-05' and active=true and expense_record_complete=true and settlement_cash_cents is not null and outside_business_expense_cents is not null and qualified_miles between 2400 and 2700`, [organizationId]),
+      freightOfferRecordCount: await counts(`select count(*)::text count from freight_offer_records where organization_id=$1`, [organizationId]),
+      validFreightOfferCount: await counts(`select count(*)::text count from freight_offer_records where organization_id=$1 and validity_status='valid'`, [organizationId]),
+      validDeclinedFreightOfferCount: await counts(`select count(*)::text count from freight_offer_records where organization_id=$1 and validity_status='valid' and outcome='declined'`, [organizationId]),
+      maintenanceProjectionCount: await counts(`select count(*)::text count from maintenance_projected_obligations where organization_id=$1 and obligation_key like $2`, [organizationId, `${SIM}-maintenance-projection-%`]),
+      refinancedOriginalScheduleCount: await counts(`select count(*)::text count from purchase_schedules ps join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id where ps.organization_id=$1 and ci.input_hash like $2 and ps.contract_outcome_type='refinancing'`, [organizationId, `${SIM}-contract-%`]),
+      replacementCohortScheduleCount: await counts(`select count(*)::text count from purchase_schedules ps join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id where ps.organization_id=$1 and ci.input_hash like $2 and ps.original_purchase_schedule_id is not null`, [organizationId, `${SIM}-contract-%`]),
+      partialEscrowRefundCount: await counts(`select count(*)::text count from escrow_transactions where organization_id=$1 and source_reference=$2`, [organizationId, `${SIM}-partial-refund-4`]),
+      overdueOpenEscrowAccountCount: await counts(`select count(*)::text count from escrow_accounts where organization_id=$1 and termination_date is not null and refund_status='pending' and legal_refund_due_date < date '2029-01-31'`, [organizationId]),
       kpiSnapshotCount: await counts(`select count(*)::text count from kpi_snapshots where organization_id=$1 and period_start=date '2026-01-01' and period_end=date '2029-01-31'`, [organizationId]),
       journalEntryEvidenceCount: evidencedJournalEntryIds.length,
       productionContractExecutionGateApproved: (await db.query<{ approved: boolean }>(`select launch_gate_approved($1,'contract_execution') approved`, [organizationId])).rows[0]!.approved
@@ -986,6 +1100,12 @@ async function main() {
       ['equipment substitution recorded', invariants.equipmentSubstitutionCount === 1],
       ['dispute resolved', invariants.resolvedDisputeCount === 1],
       ['post-title retention observed', invariants.postTitleRetentionEvents === 2],
+      ['expanded active/inactive weekly operating records', invariants.operatingWeeklyRecordCount === 246 && invariants.activeOperatingWeekCount === 229],
+      ['complete mileage-qualified contractor expense records', invariants.mileageQualifiedEarningsWeekCount === 228],
+      ['valid and invalid freight offer source records', invariants.freightOfferRecordCount === 436 && invariants.validFreightOfferCount === 410 && invariants.validDeclinedFreightOfferCount === 49],
+      ['projected maintenance obligations', invariants.maintenanceProjectionCount === 15],
+      ['refinanced contractor original cohort and replacement schedule', invariants.refinancedOriginalScheduleCount === 1 && invariants.replacementCohortScheduleCount === 1],
+      ['partial and overdue escrow refund control records', invariants.partialEscrowRefundCount === 1 && invariants.overdueOpenEscrowAccountCount >= 1],
       ['KPI snapshots computed', invariants.kpiSnapshotCount > 0],
       ['journal evidence includes lifecycle postings', invariants.journalEntryEvidenceCount >= 40],
       ['production execution gate remains unapproved', !invariants.productionContractExecutionGateApproved]

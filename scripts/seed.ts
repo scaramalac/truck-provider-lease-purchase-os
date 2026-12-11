@@ -755,16 +755,16 @@ async function main() {
     );
 
     const kpiDefinitions = [
-      ['lease_completion_rate','Lease completion rate','ownership','Above 60% for mature cohorts','Completed lease-purchase outcomes divided by mature started cohort; no zero substitution for missing maturity data','lt',60],
+      ['lease_completion_rate','Lease completion rate','ownership','Above 60% for mature cohorts','Verified title-transfer outcomes divided by mature original participant cohorts; refinancing, equipment replacement, or recreation does not reset cohort','lt',60],
       ['early_exit_rate','Early exits','ownership','Investigate above 40%','Early termination/default/void exits divided by started cohort before expected completion maturity','gt',40],
-      ['median_weekly_contractor_net','Median weekly contractor net earnings','contractor_success','$2,000+ before income tax at 2,400–2,700 miles','Median posted net settlement per active week; mileage eligibility requires authoritative miles and is separated when unavailable','lt',2000],
+      ['median_weekly_contractor_net','Median weekly contractor operating earnings','contractor_success','$2,000+ before income tax at 2,400–2,700 miles','Median settlement cash less complete outside business expenses for mileage-qualified active weeks; financing principal and refundable reserves separately distinguished','lt',2000],
       ['negative_settlement_frequency','Negative settlement frequency','financial','Below 3%','Posted settlements with negative net divided by posted settlements','gt',3],
       ['maintenance_reserve_sufficiency','Maintenance reserve sufficiency','equipment','Adequate for projected obligations','Reserve balance divided by documented projected maintenance obligations; insufficient data when projections are absent','lt',100],
-      ['load_decline_rate','Load decline rate','operations','Track without punishment','Period-over-period decline in accepted loads/miles; management investigation only and never automatic punishment','gt',20],
+      ['load_decline_rate','Load decline rate','operations','Track without punishment','Valid declined freight offers divided by valid freight offers; duplicate, withdrawn and unavailable offers excluded; never automatic punishment','gt',20],
       ['average_deadhead_percent','Average deadhead','operations','Ideally below 10%, target maximum 12%','Empty miles divided by total miles from authoritative source records','gt',12],
-      ['time_to_ownership_days','Time to ownership','ownership','Lease commencement to completed title transfer','Days from executed lease commencement to completed title transfer for completed ownership outcomes',null,null],
+      ['time_to_ownership_months','Time to ownership','ownership','Lease commencement to completed title transfer','Median months from original lease commencement to verified title transfer for completed ownership outcomes',null,null],
       ['title_administration_days','Title administration time','ownership','Ten business days after cleared final payment, subject to counsel confirmation','Days from cleared final payment to completed title transfer/document submission milestone','gt',14],
-      ['escrow_refund_cycle_days','Escrow refund cycle','escrow','Internal 30-day target and applicable legal deadline','Days from legally relevant termination/account closure date to refund completion','gt',30],
+      ['escrow_refund_cycle_days','Escrow refund cycle','escrow','Internal 30-day target and applicable legal deadline','Median days from legally relevant termination/account closure date to account-level completed final refund; partial refunds and overdue open accounts tracked separately','gt',30],
       ['dispute_closure_days','Dispute closure time','disputes','Under seven days','Days from dispute creation to resolution/closure','gt',7],
       ['post_title_retention_6m','Post-title retention at six months','contractor_success','Track at six months','Percentage of completed title recipients still active/retained at six months where measurable',null,null],
       ['post_title_retention_12m','Post-title retention at twelve months','contractor_success','Track at twelve months','Percentage of completed title recipients still active/retained at twelve months where measurable',null,null],

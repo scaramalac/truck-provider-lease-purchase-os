@@ -1,6 +1,6 @@
 {
   "simulation": "synthetic-lifecycle-v1",
-  "generatedAt": "2026-12-11T04:00:07.486Z",
+  "generatedAt": "2026-12-11T08:30:42.118Z",
   "syntheticOnly": true,
   "noRealAgreementsPaymentsTitlesOrEscrowMovements": true,
   "organization": {
@@ -79,43 +79,43 @@
     },
     {
       "metricKey": "early_exit_rate",
-      "valueText": "14.3%",
+      "valueText": "15.4%",
       "alert": false,
       "dataQualityStatus": "complete_synthetic"
     },
     {
       "metricKey": "median_weekly_contractor_net",
-      "valueText": "$5826.00",
-      "alert": false,
+      "valueText": "$1634.00",
+      "alert": true,
       "dataQualityStatus": "complete_synthetic"
     },
     {
       "metricKey": "negative_settlement_frequency",
-      "valueText": "2.4%",
+      "valueText": "2.5%",
       "alert": false,
       "dataQualityStatus": "complete_synthetic"
     },
     {
       "metricKey": "maintenance_reserve_sufficiency",
-      "valueText": "insufficient data",
-      "alert": false,
-      "dataQualityStatus": "insufficient_data"
+      "valueText": "25.6% median coverage",
+      "alert": true,
+      "dataQualityStatus": "complete_synthetic"
     },
     {
       "metricKey": "load_decline_rate",
-      "valueText": "insufficient data",
+      "valueText": "12.0%",
       "alert": false,
-      "dataQualityStatus": "insufficient_data"
+      "dataQualityStatus": "complete_synthetic"
     },
     {
       "metricKey": "average_deadhead_percent",
-      "valueText": "insufficient data",
-      "alert": false,
-      "dataQualityStatus": "insufficient_data"
+      "valueText": "13.2%",
+      "alert": true,
+      "dataQualityStatus": "complete_synthetic"
     },
     {
-      "metricKey": "time_to_ownership_days",
-      "valueText": "485.2 days",
+      "metricKey": "time_to_ownership_months",
+      "valueText": "18.3 months",
       "alert": false,
       "dataQualityStatus": "complete_synthetic"
     },
@@ -127,7 +127,7 @@
     },
     {
       "metricKey": "escrow_refund_cycle_days",
-      "valueText": "6.3 days",
+      "valueText": "5.0 days",
       "alert": false,
       "dataQualityStatus": "complete_synthetic"
     },
@@ -139,15 +139,15 @@
     },
     {
       "metricKey": "post_title_retention_6m",
-      "valueText": "insufficient data",
+      "valueText": "33.3%",
       "alert": false,
-      "dataQualityStatus": "insufficient_data"
+      "dataQualityStatus": "complete_synthetic"
     },
     {
       "metricKey": "post_title_retention_12m",
-      "valueText": "insufficient data",
+      "valueText": "33.3%",
       "alert": false,
-      "dataQualityStatus": "insufficient_data"
+      "dataQualityStatus": "complete_synthetic"
     },
     {
       "metricKey": "ifta_deadline_compliance",
@@ -186,8 +186,19 @@
     "equipmentSubstitutionCount": 1,
     "resolvedDisputeCount": 1,
     "postTitleRetentionEvents": 2,
-    "kpiSnapshotCount": 15,
-    "journalEntryEvidenceCount": 69,
+    "operatingWeeklyRecordCount": 246,
+    "activeOperatingWeekCount": 229,
+    "mileageQualifiedEarningsWeekCount": 228,
+    "freightOfferRecordCount": 436,
+    "validFreightOfferCount": 410,
+    "validDeclinedFreightOfferCount": 49,
+    "maintenanceProjectionCount": 15,
+    "refinancedOriginalScheduleCount": 1,
+    "replacementCohortScheduleCount": 1,
+    "partialEscrowRefundCount": 1,
+    "overdueOpenEscrowAccountCount": 1,
+    "kpiSnapshotCount": 16,
+    "journalEntryEvidenceCount": 70,
     "productionContractExecutionGateApproved": false
   },
   "financialTotals": {
@@ -196,7 +207,7 @@
     "totalDeductionsCents": 4322000,
     "netSettlementCents": 22942800,
     "purchasePrincipalPaidCents": 19777424,
-    "escrowPrincipalBalanceCents": 1197000,
+    "escrowPrincipalBalanceCents": 1192000,
     "escrowInterestPayableCents": 81211
   },
   "failures": [],
@@ -267,6 +278,7 @@
     "552c7ef3-0f03-4be1-9168-113f047ada15",
     "57531bf5-65a9-440d-858d-12d82b264359",
     "579b6d80-27fd-4a08-8f0c-d43f142d713b",
+    "57b2689b-5fff-4166-893c-f9eebb60b471",
     "5a1107d9-5a7e-4e1a-a86c-e4285733d659",
     "5c96fb59-3a00-42fb-8c18-5fae37f81753",
     "5cf9ee70-dde4-44f6-94e9-c56db437cafc",
@@ -324,8 +336,9 @@
     "ad3552b5-a7fe-486b-8b44-98a8229829b2",
     "e9f7a589-14aa-4ad9-8dc2-b83ce6d8894a",
     "aef208c2-2893-4a13-9660-ccec76528c52",
+    "6bb69344-8a51-4fcb-805d-89c130cfe2d8",
     "beed3d74-f17b-42d7-845f-136e6f8b2278",
     "df42b78a-e69f-4817-b2bd-314b46109927"
   ],
-  "evidenceHash": "bd119e8cb5797d10243c54af1505120bc5b6ba53a60e5efd4a4caa768c744578"
+  "evidenceHash": "3cc2f66609ff460c60059aa61799a533abb03a28aefffc8ee4234f75ba43d135"
 }
