@@ -95,9 +95,9 @@ describe('authentication and authorization controls', () => {
   it('gates sensitive contractor-profile financial, document, service, and dispute queries by permission', () => {
     const source = readFileSync('app/(authenticated)/contractors/[id]/page.tsx', 'utf8');
     expect(source).toContain('canReadFinancialSensitive');
-    expect(source).toContain('const settlements = canReadFinancialSensitive ?');
-    expect(source).toContain('const escrowAccounts = canReadFinancialSensitive ?');
-    expect(source).toContain('const schedules = canReadFinancialSensitive ?');
+    expect(source).toContain('const settlements = canReadSettlements ?');
+    expect(source).toContain('const escrowAccounts = canReadEscrow ?');
+    expect(source).toContain('const schedules = canReadPurchase ?');
     expect(source).toContain('const documents = canReadDocuments ?');
     expect(source).toContain('const disputes = canReadDisputes ?');
     expect(source).toContain('const services = canReadServices ?');
