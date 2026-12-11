@@ -56,7 +56,7 @@ export async function upsertAncillaryServiceAction(formData: FormData) {
       ];
       const result = serviceId
         ? await db.query<{ id: string }>(
-          `update ancillary_service_catalog set service_key=$2,name=$3,category=$4,service_subtype=$5,description=$6,responsible_legal_entity_id=$7,third_party_provider=$8,inclusion_key=$9,required_legal_approval=$10,legal_approval_status=$11,active=$12,legal_evidence_document_id=$13,contractor_display_price_cents=$15,contractor_display_billing_frequency=$16,contractor_cancellation_summary=coalesce($17,contractor_cancellation_summary),management_approved_by=coalesce($14,management_approved_by),management_approved_at=case when $12 then coalesce(management_approved_at,now()) else null end,updated_at=now() where id=$15 and organization_id=$1 returning id`,
+          `update ancillary_service_catalog set service_key=$2,name=$3,category=$4,service_subtype=$5,description=$6,responsible_legal_entity_id=$7,third_party_provider=$8,inclusion_key=$9,required_legal_approval=$10,legal_approval_status=$11,active=$12,legal_evidence_document_id=$13,contractor_display_price_cents=$15,contractor_display_billing_frequency=$16,contractor_cancellation_summary=coalesce($17,contractor_cancellation_summary),management_approved_by=coalesce($14,management_approved_by),management_approved_at=case when $12 then coalesce(management_approved_at,now()) else null end,updated_at=now() where id=$18 and organization_id=$1 returning id`,
           [...values, serviceId]
         )
         : await db.query<{ id: string }>(

@@ -36,6 +36,9 @@ test('owner can review ancillary catalog, economics, compliance and profitabilit
   await expect(page.getByRole('heading', { name: 'Ancillary Revenue & Optional Services' })).toBeVisible();
   await expect(page.getByText('Configurable service catalog')).toBeVisible();
   await expect(page.getByText('Oversize and overweight permits').first()).toBeVisible();
+  const catalogForm = page.locator('input[name="serviceKey"][value="oversize_overweight_permits"]').locator('xpath=ancestor::form[1]');
+  await catalogForm.getByRole('button', { name: 'Save service' }).click();
+  await page.waitForURL(/service=saved/);
   await expect(page.getByText('Ancillary profitability calculator')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Export ancillary CSV' })).toBeVisible();
   await expect(page.getByText('Tax, registration and permit compliance')).toBeVisible();
