@@ -3,7 +3,9 @@ import { withDbContext } from '@/lib/db';
 import { assignEquipmentAction, createEquipmentAction } from '@/lib/actions/master-data';
 import { addEquipmentHistoryEventAction, endEquipmentAssignmentAction, updateEquipmentDetailsAction } from '@/lib/actions/lifecycle';
 import { formatCents } from '@/lib/lifecycle';
-import { buttonClass, Card, DataTable, Field, inputClass, Pill } from '@/components/ui/primitives';
+import { buttonClass, Card, DataTable, Field, inputClass, MetricCard, PageHeader, Pill } from '@/components/ui/primitives';
+import { EquipmentDirectory } from '@/components/equipment/equipment-directory';
+import { ClipboardCheck, ShieldCheck, Truck, Wrench } from 'lucide-react';
 
 export default async function EquipmentPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
@@ -16,8 +18,25 @@ export default async function EquipmentPage({ searchParams }: { searchParams: Pr
     return { units: unitsResult.rows, contractors: contractorsResult.rows, assignments: assignmentsResult.rows, history: historyResult.rows };
   });
   const { units, contractors, assignments, history } = data;
+  const activeAssignmentCountByUnit = new Map<string, number>();
+  for (const row of assignments.filter((assignment) => assignment.status === 'active')) activeAssignmentCountByUnit.set(row.unit_number, (activeAssignmentCountByUnit.get(row.unit_number) ?? 0) + 1);
+  const directoryRows = units.map((row) => ({ ...row, active_assignments: activeAssignmentCountByUnit.get(row.unit_number) ?? 0 }));
+  const metrics = {
+    units: units.length,
+    tractors: units.filter((row) => row.unit_type === 'tractor').length,
+    activeAssignments: assignments.filter((row) => row.status === 'active').length,
+    titleAttention: units.filter((row) => row.title_status && ['documentation_pending','lien_release_pending','transfer_ready','title_issue'].includes(row.title_status)).length
+  };
   return <div className="space-y-6">
-    <div><Pill tone="amber">Synthetic records only</Pill><h1 className="mt-3 text-3xl font-bold">Equipment management</h1>{params.event === 'recorded' ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Equipment history event recorded.</p> : null}{params.error === 'invalid-equipment-event' ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">Equipment event rejected. Check the equipment, event type, and numeric fields.</p> : null}<p className="mt-2 max-w-3xl text-sm text-muted">Tractor/trailer identity, ownership, financing, condition, inspections, maintenance, tires, utilization, assignment history, title status, returns, reconditioning, remarketing and disposition are tracked without overwriting history.</p>{params.error ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">Assignment failed, likely because the equipment already has a conflicting active assignment.</p> : null}</div>
+    <PageHeader eyebrow={<Pill tone="amber">Synthetic records only</Pill>} title="Equipment management" description="Tractor/trailer identity, ownership, financing, condition, inspections, maintenance, tires, utilization, assignment history, title status, returns, reconditioning, remarketing and disposition are tracked without overwriting history." />
+    {params.event === 'recorded' ? <p className="rounded-2xl border border-success/30 bg-success/10 p-3 text-sm text-foreground">Equipment history event recorded.</p> : null}{params.error ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{params.error === 'invalid-equipment-event' ? 'Equipment event rejected. Check the equipment, event type, and numeric fields.' : 'Assignment failed, likely because the equipment already has a conflicting active assignment.'}</p> : null}
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <MetricCard label="Fleet units" value={metrics.units} detail={`${metrics.tractors} tractors · ${units.length - metrics.tractors} trailers`} tone="blue" icon={<Truck className="h-5 w-5" />} />
+      <MetricCard label="Active assignments" value={metrics.activeAssignments} detail="overlap-prevented database assignments" tone="green" icon={<ClipboardCheck className="h-5 w-5" />} />
+      <MetricCard label="Title attention" value={metrics.titleAttention} detail="units with pending, ready, or issue title state" tone="amber" icon={<ShieldCheck className="h-5 w-5" />} />
+      <MetricCard label="History events" value={history.length} detail="latest append-only lifecycle records" tone="violet" icon={<Wrench className="h-5 w-5" />} />
+    </div>
+    <EquipmentDirectory rows={directoryRows} />
 
     <div className="grid gap-4 xl:grid-cols-2">
       <Card title="Create synthetic equipment">
@@ -43,7 +62,7 @@ export default async function EquipmentPage({ searchParams }: { searchParams: Pr
     <Card title="Equipment master records">
       <DataTable headers={['Type', 'Unit', 'VIN/year', 'Make/model', 'Status/condition', 'Mileage', 'Acquisition/financing', 'Owner entity', 'Title', 'Update details']} rows={units.map((row) => [
         row.unit_type, row.unit_number, `${row.vin ?? '—'} / ${row.model_year}`, `${row.make ?? ''} ${row.model ?? ''}`, `${row.status} / ${row.condition_status}`, row.mileage ?? '—', `${row.acquisition_date ?? '—'} / ${formatCents(row.acquisition_cost_cents)} / ${row.financing_source ?? 'unverified'}`, row.owner_legal_entity_name ?? 'unassigned evidence needed', row.title_status,
-        <details key="details" className="min-w-72"><summary className="cursor-pointer text-blue-700">Edit lifecycle details</summary><form action={updateEquipmentDetailsAction} className="mt-2 grid gap-2"><input type="hidden" name="equipmentId" value={row.id} /><input className={inputClass} type="date" name="acquisitionDate" defaultValue={row.acquisition_date?.slice(0, 10) ?? ''} aria-label="Acquisition date" /><input className={inputClass} type="number" name="acquisitionCostCents" defaultValue={row.acquisition_cost_cents ?? ''} placeholder="Acquisition cost cents" aria-label="Detail acquisition cost cents" /><input className={inputClass} name="financingSource" defaultValue={row.financing_source ?? ''} placeholder="Financing source" /><input className={inputClass} type="number" step="0.1" name="mileage" defaultValue={row.mileage ?? ''} placeholder="Mileage" aria-label="Detail mileage" /><select className={inputClass} name="conditionStatus" defaultValue={row.condition_status}>{['unknown','serviceable','inspection_required','out_of_service','damaged','disposed'].map((value) => <option key={value} value={value}>{value}</option>)}</select><input className={inputClass} type="date" name="warrantyExpiration" defaultValue={row.warranty_expiration?.slice(0, 10) ?? ''} aria-label="Warranty expiration" /><select className={inputClass} name="titleStatus" defaultValue={row.title_status}>{['not_in_process','held_by_lessor','documentation_pending','lien_release_pending','transfer_ready','transferred','title_issue'].map((value) => <option key={value} value={value}>{value}</option>)}</select><button className={buttonClass} type="submit">Save details</button></form></details>
+        <details key="details" className="min-w-72"><summary className="cursor-pointer text-blue-700">Edit lifecycle details</summary><form action={updateEquipmentDetailsAction} className="mt-2 grid gap-2"><input type="hidden" name="equipmentId" value={row.id} /><input className={inputClass} type="date" name="acquisitionDate" defaultValue={row.acquisition_date?.slice(0, 10) ?? ''} aria-label="Acquisition date" /><input className={inputClass} type="number" name="acquisitionCostCents" defaultValue={row.acquisition_cost_cents ?? ''} placeholder="Acquisition cost cents" aria-label="Detail acquisition cost cents" /><input aria-label="Financing source" className={inputClass} name="financingSource" defaultValue={row.financing_source ?? ''} placeholder="Financing source" /><input className={inputClass} type="number" step="0.1" name="mileage" defaultValue={row.mileage ?? ''} placeholder="Mileage" aria-label="Detail mileage" /><select aria-label="Detail condition status" className={inputClass} name="conditionStatus" defaultValue={row.condition_status}>{['unknown','serviceable','inspection_required','out_of_service','damaged','disposed'].map((value) => <option key={value} value={value}>{value}</option>)}</select><input className={inputClass} type="date" name="warrantyExpiration" defaultValue={row.warranty_expiration?.slice(0, 10) ?? ''} aria-label="Warranty expiration" /><select aria-label="Title status" className={inputClass} name="titleStatus" defaultValue={row.title_status}>{['not_in_process','held_by_lessor','documentation_pending','lien_release_pending','transfer_ready','transferred','title_issue'].map((value) => <option key={value} value={value}>{value}</option>)}</select><button className={buttonClass} type="submit">Save details</button></form></details>
       ])} />
     </Card>
 
@@ -59,9 +78,9 @@ export default async function EquipmentPage({ searchParams }: { searchParams: Pr
           <select className={inputClass} name="equipmentId" aria-label="Equipment">{units.map((row) => <option key={row.id} value={row.id}>{row.unit_number}</option>)}</select>
           <select className={inputClass} name="eventType" aria-label="Event type">{['valuation','mileage','condition','inspection','maintenance','tire','warranty','downtime','utilization','lease','payment','repossession','return','reconditioning','remarketing','disposition','title'].map((value) => <option key={value} value={value}>{value}</option>)}</select>
           <input className={inputClass} name="mileage" type="number" step="0.1" placeholder="Mileage" aria-label="History mileage" />
-          <input className={inputClass} name="costCents" type="number" placeholder="Cost cents" />
-          <input className={inputClass} name="valuationCents" type="number" placeholder="Valuation cents" />
-          <input className={inputClass} name="conditionStatus" placeholder="Condition" />
+          <input aria-label="Event cost cents" className={inputClass} name="costCents" type="number" placeholder="Cost cents" />
+          <input aria-label="Event valuation cents" className={inputClass} name="valuationCents" type="number" placeholder="Valuation cents" />
+          <input aria-label="History condition status" className={inputClass} name="conditionStatus" placeholder="Condition" />
           <input className={inputClass} name="notes" placeholder="Synthetic notes" aria-label="History notes" />
           <button className={buttonClass} type="submit">Record event</button>
         </form>
