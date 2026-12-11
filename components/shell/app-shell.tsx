@@ -152,7 +152,7 @@ export function AppShell({ organizationName, userName, roles, environment, unrea
     <aside className={clsx('z-50 flex flex-col text-white shadow-elevated transition-all duration-200 ease-premium max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:w-80 max-lg:max-w-[85vw] lg:fixed lg:inset-y-0', sidebarWidth, mobileOpen ? 'max-lg:translate-x-0' : 'max-lg:-translate-x-full')} style={{ background: 'linear-gradient(180deg, rgb(var(--sidebar-start)), rgb(var(--sidebar-end)))' }}>
       <div className="border-b border-white/10 p-4">
         <div className="flex items-center justify-between gap-3">
-          <Link href={homeHref} className="flex min-w-0 items-center gap-3">
+          <Link href={homeHref} onClick={() => setMobileOpen(false)} className="flex min-w-0 items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 via-violet-500 to-cyan-400 shadow-glow"><Truck className="h-5 w-5" aria-hidden="true" /></div>
             <div className={clsx('min-w-0', collapsed && 'lg:hidden')}><div className="truncate text-sm font-bold tracking-tight">Truck Provider OS</div><div className="truncate text-xs text-slate-400">{organizationName}</div></div>
           </Link>
