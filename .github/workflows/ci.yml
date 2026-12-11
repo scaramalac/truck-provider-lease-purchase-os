@@ -69,6 +69,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run validate:legal
       - run: npm run test
+      - run: npm run verify:audit-chain
       - run: npm run build
       - run: npx playwright install chromium
       - run: npm run test:e2e

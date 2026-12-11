@@ -21,7 +21,8 @@
     "export:public": "tsx scripts/export-public-allowlist.ts",
     "test:backup-restore": "tsx scripts/backup-restore-test.ts",
     "validate:legal": "tsx scripts/validate-legal-package.ts",
-    "scan:secrets": "tsx scripts/secret-scan.ts"
+    "scan:secrets": "tsx scripts/secret-scan.ts",
+    "verify:audit-chain": "tsx scripts/verify-audit-chain.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

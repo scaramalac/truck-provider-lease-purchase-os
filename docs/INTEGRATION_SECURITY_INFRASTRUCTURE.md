@@ -80,7 +80,7 @@ A non-local `PRIVATE_OBJECT_STORAGE_BACKEND` fails closed because the production
 
 ## Audit tamper evidence
 
-New audit events receive `previous_chain_hash` and `chain_hash` values inside the database. The audit CSV export includes both values. This provides tamper evidence for ordinary application-layer modification, but it is not independent immutable storage: a sufficiently privileged database administrator could recompute a chain. Production deployment still requires independent export/immutable evidence storage.
+New audit events receive `previous_chain_hash`, `chain_hash`, and monotonically assigned chain-order values inside the database. `npm run verify:audit-chain` independently recomputes the canonical hash payload and validates chain continuity/fork structure outside the trigger implementation; CI runs the verifier. The audit CSV export includes both hash values. This provides tamper evidence for ordinary application-layer modification, but it is not independent immutable storage: a sufficiently privileged database administrator could recompute a chain. Legacy development records created before monotonic chain ordering may contain disclosed fork structure and are not rewritten; the verifier applies strict fork rejection only after the recorded migration cutoff. Production deployment still requires independent export/immutable evidence storage.
 
 ## Security scanning and CI
 
