@@ -1,0 +1,260 @@
+{
+  "simulation": "synthetic-lifecycle-v1",
+  "generatedAt": "2026-12-11T03:11:31.652Z",
+  "syntheticOnly": true,
+  "noRealAgreementsPaymentsTitlesOrEscrowMovements": true,
+  "organization": {
+    "id": "c7a2e66e-b89b-4f2f-82fa-f61721baa790",
+    "legalName": "Truck Provider LLC"
+  },
+  "configurationVersion": "1.0.4-supplemental-modeling-input-2026-12-10",
+  "programOutcomes": [
+    {
+      "contractorId": "cd2f6078-45b9-413d-9718-85ac16043c9f",
+      "index": 1,
+      "program": "A_OWNER",
+      "outcome": "scheduled_completion",
+      "contractId": "c4ba5852-945d-4f99-8db2-925ed7eb9625",
+      "purchaseScheduleId": "8c338a0a-dd4d-47f5-a5ae-eb95c2aa0efc",
+      "agreedEquipmentValueCents": 5000000,
+      "weeklyPaymentCents": 65000,
+      "termWeeks": 78,
+      "tractorId": "fb1e407d-82e5-4903-8bc4-e115736e6fe2"
+    },
+    {
+      "contractorId": "76621d13-66a6-4524-8305-322793faf7f5",
+      "index": 2,
+      "program": "B_STANDARD",
+      "outcome": "early_payoff",
+      "contractId": "e7a572f5-87f3-4e9b-a6cf-43f8cfd60b88",
+      "purchaseScheduleId": "c1d08042-0aa9-4c4e-b9b5-ba1d8cc31f39",
+      "agreedEquipmentValueCents": 7000000,
+      "weeklyPaymentCents": 70000,
+      "termWeeks": 104,
+      "tractorId": "2d685bf9-bf05-48a4-bc84-d84c9131aa80"
+    },
+    {
+      "contractorId": "20cbc21f-eb62-45f5-a91f-370f3ad5ec33",
+      "index": 3,
+      "program": "C_NEWER",
+      "outcome": "early_termination",
+      "contractId": "335ca62e-1314-44e2-9576-23a21ab79263",
+      "purchaseScheduleId": "4cc98122-af4b-44a4-b871-08824b5b7cde",
+      "agreedEquipmentValueCents": 5500000,
+      "weeklyPaymentCents": 75000,
+      "termWeeks": 78,
+      "tractorId": "26de5939-4200-463a-933e-78df2bd6d64e"
+    },
+    {
+      "contractorId": "7a21e1ac-5d53-477b-9fed-a35cdf45eeb4",
+      "index": 4,
+      "program": "D_INCLUSIVE",
+      "outcome": "negative_dispute_substitution",
+      "contractId": "f5df4026-3692-417f-9d41-3914b73c8fb2",
+      "purchaseScheduleId": "8956eee1-3936-4aac-be5c-80404610c607",
+      "agreedEquipmentValueCents": 4400000,
+      "weeklyPaymentCents": 60000,
+      "termWeeks": 78,
+      "tractorId": "3c66f48a-55b4-4218-a8a5-a56abd941069"
+    },
+    {
+      "contractorId": "2a029929-a3de-4ebb-a60d-2d008d434380",
+      "index": 5,
+      "program": "B_STANDARD",
+      "outcome": "post_title_retention",
+      "contractId": "1fe72c8f-5064-49dc-8ea6-472c7ad37832",
+      "purchaseScheduleId": "f7e5f8a0-17e6-4d58-957b-e713582ca9c6",
+      "agreedEquipmentValueCents": 6480000,
+      "weeklyPaymentCents": 65000,
+      "termWeeks": 104,
+      "tractorId": "6c1a05b8-c5fd-4985-a989-78f37efac90b"
+    }
+  ],
+  "kpis": [
+    {
+      "metricKey": "lease_completion_rate",
+      "valueText": "50.0%",
+      "alert": true,
+      "dataQualityStatus": "complete_synthetic"
+    },
+    {
+      "metricKey": "early_exit_rate",
+      "valueText": "16.7%",
+      "alert": false,
+      "dataQualityStatus": "complete_synthetic"
+    },
+    {
+      "metricKey": "median_weekly_contractor_net",
+      "valueText": "$5833.25",
+      "alert": false,
+      "dataQualityStatus": "complete_synthetic"
+    },
+    {
+      "metricKey": "negative_settlement_frequency",
+      "valueText": "2.5%",
+      "alert": false,
+      "dataQualityStatus": "complete_synthetic"
+    },
+    {
+      "metricKey": "maintenance_reserve_sufficiency",
+      "valueText": "insufficient data",
+      "alert": false,
+      "dataQualityStatus": "insufficient_data"
+    },
+    {
+      "metricKey": "load_decline_rate",
+      "valueText": "insufficient data",
+      "alert": false,
+      "dataQualityStatus": "insufficient_data"
+    },
+    {
+      "metricKey": "average_deadhead_percent",
+      "valueText": "insufficient data",
+      "alert": false,
+      "dataQualityStatus": "insufficient_data"
+    },
+    {
+      "metricKey": "time_to_ownership_days",
+      "valueText": "485.2 days",
+      "alert": false,
+      "dataQualityStatus": "complete_synthetic"
+    },
+    {
+      "metricKey": "title_administration_days",
+      "valueText": "8.0 days",
+      "alert": false,
+      "dataQualityStatus": "complete_synthetic"
+    },
+    {
+      "metricKey": "escrow_refund_cycle_days",
+      "valueText": "9.0 days",
+      "alert": false,
+      "dataQualityStatus": "complete_synthetic"
+    },
+    {
+      "metricKey": "dispute_closure_days",
+      "valueText": "5.0 days",
+      "alert": false,
+      "dataQualityStatus": "complete_synthetic"
+    },
+    {
+      "metricKey": "post_title_retention_6m",
+      "valueText": "insufficient data",
+      "alert": false,
+      "dataQualityStatus": "insufficient_data"
+    },
+    {
+      "metricKey": "post_title_retention_12m",
+      "valueText": "insufficient data",
+      "alert": false,
+      "dataQualityStatus": "insufficient_data"
+    },
+    {
+      "metricKey": "ifta_deadline_compliance",
+      "valueText": "0.0%",
+      "alert": true,
+      "dataQualityStatus": "complete_synthetic"
+    },
+    {
+      "metricKey": "insurance_evidence_currency",
+      "valueText": "100.0%",
+      "alert": false,
+      "dataQualityStatus": "complete_synthetic"
+    }
+  ],
+  "invariants": {
+    "fiveSyntheticContractors": true,
+    "fourProgramStructuresCovered": true,
+    "allContractsSyntheticNonExecutable": true,
+    "settlementCount": 40,
+    "negativeSettlementCount": 1,
+    "postedSettlementCount": 40,
+    "journalImbalanceCount": 0,
+    "simulationJournalImbalanceCount": 0,
+    "settlementMismatchCount": 0,
+    "freightMismatchCount": 0,
+    "reserveMismatchCount": 0,
+    "paymentMismatchCount": 0,
+    "documentHashMismatchCount": 0,
+    "completedSchedules": 3,
+    "terminatedSchedules": 1,
+    "transferredTitles": 3,
+    "escrowRefundCount": 1,
+    "refundCycleDays": 9,
+    "interestAccrualCount": 26,
+    "maintenanceDisbursementCount": 1,
+    "equipmentSubstitutionCount": 1,
+    "resolvedDisputeCount": 1,
+    "postTitleRetentionEvents": 2,
+    "kpiSnapshotCount": 15,
+    "productionContractExecutionGateApproved": false
+  },
+  "financialTotals": {
+    "grossLinehaulCents": 33470000,
+    "contractorCompensationCents": 27264800,
+    "totalDeductionsCents": 4322000,
+    "netSettlementCents": 22942800,
+    "purchasePrincipalPaidCents": 19777424,
+    "escrowPrincipalBalanceCents": 1197000,
+    "escrowInterestPayableCents": 81211
+  },
+  "failures": [],
+  "skippedInterestPeriods": [],
+  "settlementIds": [
+    "dfeaa841-4a14-41a1-b474-ec9e77c5cccb",
+    "1a200dd8-a31c-4d70-a4f4-4d6a77c8bd20",
+    "bcd9832d-0c94-485c-8e73-e2ba70b46255",
+    "e0f63793-c75d-462e-bf43-9a117a4e8591",
+    "3bbab8de-f69e-4f74-8513-2efbbf6678f2",
+    "693675ac-ae50-4215-b93d-55ca4fa171b0",
+    "eeab2188-5262-4550-ab82-7ac263803200",
+    "9a82e8fb-d183-4fed-9a30-82d16a1f1880",
+    "298e997f-7516-478e-a0ad-6ef042e37fd3",
+    "08f78533-9010-4b8a-8022-fb77d996c1ec",
+    "fa9afcf8-0e5b-4303-b7f1-e2b9efb28462",
+    "efc75732-1303-4ad1-bd24-21b325abf06a",
+    "fa192088-1e50-4ddc-b98e-a984dc8faf99",
+    "5d79f033-8f84-40eb-94b7-803482d8492c",
+    "4825f876-835b-40c8-84b8-0cc15f7aab09",
+    "10ddfa63-560f-4484-b8fe-264c7c06190a",
+    "f809dfb0-2020-4b5f-a7cc-68cd9fc0dc05",
+    "220e56b6-6026-4d49-b59d-9bb3130f19c7",
+    "b071d8d0-958f-4c9d-af18-e34df7da12db",
+    "534878d1-5cc9-4b2d-bdb5-e1697d5b63b1",
+    "216b82b1-0cef-4123-8b52-08d4d922e1f4",
+    "db93742f-b476-4e9c-9e31-5a45c7521601",
+    "eb4c39fa-11ab-4d78-a0f1-4c71ac7a09c6",
+    "91d9b58e-3266-49fd-8172-e664635432a4",
+    "c5eed77d-6097-4300-ba75-4d8b71e8b0e1",
+    "daaedee4-09c3-450a-8072-0d372c536c13",
+    "b2518a98-34b1-460c-bdeb-90f62a1ca960",
+    "f4d422c7-1c01-4d26-975f-d2ec48a48346",
+    "3f1d0e42-91e4-44a3-aecc-3d6e082efd55",
+    "8c984c4f-1600-472e-8a1e-7be17909ce33",
+    "53cf53d9-b76b-4101-9a9e-5a306c2c3ed1",
+    "71c21ac9-a159-4701-8979-654c0fa62c41",
+    "0b254f5f-e7c8-4dc0-a2ad-6218eeb70a35",
+    "00f1da7c-9dff-42ac-933d-746c083e9e8a",
+    "0dfe2ade-1fad-40e1-9044-108a821511d9",
+    "1601366f-2374-4c81-8273-8109077aaf9f",
+    "dc8efc4f-95f8-4acb-9103-9fbf10d746b1",
+    "8a056f75-1924-479f-bce2-5875b1eb7e9b",
+    "19196d52-3775-436a-b87a-e4b7c0457ef8",
+    "619df4d5-57cf-4b91-990e-d1ca868c338d"
+  ],
+  "journalEntryIds": [],
+  "documentIds": [
+    "b6bd1cf0-2797-49de-a92e-3d3702eff1d9",
+    "6e13c0e8-fe76-4285-8dab-69a40847d273",
+    "2ac16143-2524-49d8-bf08-6b0dd98bacbb",
+    "cd5b52ca-29a0-4490-8b82-767b2d334b45",
+    "11135c4c-4838-4bd4-904b-de72f05e6af5",
+    "5ea50b04-db60-4ad1-816a-aa1bf6a0a466",
+    "e7b5f799-d1be-4242-95d9-c3b21612e241",
+    "b1d82edd-c052-4cc9-9dcd-b61323bfa571",
+    "8ea9be0b-6b3f-4395-be8d-d91a0b812f21",
+    "f86fd1b8-34fd-46cf-994c-3d01d3180b41",
+    "5d8d3e7b-3b3e-4526-9319-ec1fb3322d00"
+  ],
+  "evidenceHash": "0297e1b774d7bbda76a386571a791220d6046fa051ae0fcfe4a5aa4118a11449"
+}

@@ -37,7 +37,7 @@ jobs:
         run: |
           AUTH_SECRET=$(openssl rand -hex 32)
           OWNER_PASSWORD=$(openssl rand -base64 24 | tr -dc 'A-Za-z0-9' | head -c 24)
-          printf '%s\n' "DATABASE_URL=postgresql://lpos_ci:ci-local-only@localhost:5432/lease_purchase_os" "APP_ENV=test" "APP_URL=http://127.0.0.1:3100" "AUTH_SECRET=${AUTH_SECRET}" "APP_VERSION=${GITHUB_SHA::12}" > .env
+          printf '%s\n' "DATABASE_URL=postgresql://lpos_ci:ci-local-only@localhost:5432/lease_purchase_os" "APP_ENV=test" "APP_URL=http://127.0.0.1:3100" "AUTH_SECRET=${AUTH_SECRET}" "APP_VERSION=${GITHUB_SHA::12}" "MIGRATION_DATABASE_URL=postgresql://lpos_ci:ci-local-only@localhost:5432/lease_purchase_os" > .env
           echo "SEED_OWNER_PASSWORD=${OWNER_PASSWORD}" >> "$GITHUB_ENV"
           echo "E2E_OWNER_PASSWORD=${OWNER_PASSWORD}" >> "$GITHUB_ENV"
       - run: npm run db:migrate
@@ -70,9 +70,18 @@ jobs:
       - run: npm run typecheck
       - run: npm run validate:legal
       - run: npm run test
-      - run: npm run verify:audit-chain
       - run: npm run build
       - run: npx playwright install chromium
       - run: npm run test:e2e
         env:
           E2E_OWNER_PASSWORD: ${{ env.E2E_OWNER_PASSWORD }}
+      - name: Verify comprehensive synthetic lifecycle simulation and idempotent replay
+        run: npm run simulate:lifecycle && npm run simulate:lifecycle
+      - name: Upload synthetic lifecycle evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-lifecycle-evidence
+          path: .simulation-evidence/synthetic-lifecycle-evidence.json
+          retention-days: 30
+      - name: Verify audit-chain integrity after lifecycle simulation
+        run: npm run verify:audit-chain

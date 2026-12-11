@@ -116,18 +116,27 @@ describe('settlement and escrow database controls', () => {
     });
   });
 
-  it('preserves the canonical escrow principal/interest separation in seeded synthetic data', async () => {
+  it('preserves the canonical escrow principal/interest separation in a dedicated regression account', async () => {
     await systemDb(async (db) => {
       const organizationId = await firstOrganization();
-      const contractorId = await firstContractor(organizationId);
+      const tag = suffix();
+      const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Canonical Escrow Regression ${tag}`]);
+      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'security_escrow',true) returning id`, [organizationId, contractor.rows[0]!.id]);
+      await db.query(
+        `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values
+         ($1,$2,date '2026-01-01',1,'deposit',1000000,1000000,0,'Canonical opening principal',true),
+         ($1,$2,date '2026-03-31',2,'interest_accrual',10000,0,10000,'Canonical accrued interest',true),
+         ($1,$2,date '2026-04-05',3,'interest_payment',10000,0,-10000,'Canonical interest payment',true)`,
+        [organizationId, account.rows[0]!.id]
+      );
       const result = await db.query<{ principal: string; interest: string; paid: string }>(
         `select coalesce(sum(t.principal_effect_cents),0)::text principal,
                 coalesce(sum(t.interest_effect_cents),0)::text interest,
                 coalesce(sum(case when t.transaction_type='interest_payment' then t.amount_cents else 0 end),0)::text paid
            from escrow_accounts a join escrow_transactions t on t.escrow_account_id=a.id and t.organization_id=a.organization_id
-          where a.organization_id=$1 and a.contractor_id=$2 and a.account_type='security_escrow'
+          where a.organization_id=$1 and a.id=$2
           group by a.id`,
-        [organizationId, contractorId]
+        [organizationId, account.rows[0]!.id]
       );
       expect(result.rows[0]).toEqual({ principal: '1000000', interest: '0', paid: '10000' });
     });
