@@ -89,13 +89,20 @@ export function EquipmentCapitalSimulator() {
     equipment_minimum_liquidity_reserve: DEFAULT_FINANCIAL_INPUTS.equipment_minimum_liquidity_reserve,
     equipment_external_funding_available: DEFAULT_FINANCIAL_INPUTS.equipment_external_funding_available
   });
-  const projection = useMemo(() => projectEquipmentGroupPortfolio({
-    ...DEFAULT_FINANCIAL_INPUTS,
-    ...state,
-    equipment_group_enabled: 1,
-    equipment_financing_enabled: 1
-  }), [state]);
-  const enabled = projection.enabled && 'netOperatingProfit' in projection ? projection : null;
+  const projectionResult = useMemo<{ projection: ReturnType<typeof projectEquipmentGroupPortfolio> | null; error: string | null }>(() => {
+    try {
+      return { projection: projectEquipmentGroupPortfolio({
+        ...DEFAULT_FINANCIAL_INPUTS,
+        ...state,
+        equipment_group_enabled: 1,
+        equipment_financing_enabled: 1
+      }), error: null };
+    } catch (error) {
+      return { projection: null, error: error instanceof Error ? error.message : 'Invalid Equipment Group simulator assumptions' };
+    }
+  }, [state]);
+  const projection = projectionResult.projection;
+  const enabled = projection?.enabled && projection && 'netOperatingProfit' in projection ? projection : null;
   const monthly = enabled?.monthly.map((row) => ({ month: row.month, collections: row.installmentCollections, availableCapital: row.availableCapital, outstandingPrincipal: row.outstandingPrincipal, netProfit: row.netOperatingProfit, activeTrucks: row.activeFinancedTrucks })) ?? [];
   const metrics = enabled ? {
     capitalDeployed: enabled.capitalDeployed ?? 0,
@@ -124,6 +131,7 @@ export function EquipmentCapitalSimulator() {
 
   return <div className="space-y-5">
     <div className="rounded-2xl border border-warning/40 bg-warning/10 p-4 text-sm text-foreground"><strong>Synthetic capital deployment simulator.</strong> Inputs are modeling assumptions only. They do not approve financing terms, activate funding, purchase equipment, alter contracts, or use contractor escrow/reserve funds.</div>
+    {projectionResult.error ? <div role="alert" className="rounded-2xl border border-danger/40 bg-danger/10 p-4 text-sm text-foreground"><strong>Invalid simulator assumption.</strong> {projectionResult.error}. Choose a supported value to resume the projection; unsupported intermediate input is not treated as a valid financing term.</div> : null}
     <div className="grid gap-3 lg:grid-cols-3">
       {groups.map(({ group, controls: groupControls }) => <section key={group} className="rounded-2xl border border-border bg-panel/40 p-4"><h3 className="text-sm font-bold tracking-tight">{group}</h3><div className="mt-3 space-y-3">{groupControls.map((control) => <label key={control.key} className="block text-xs font-medium"><span className="mb-1 flex items-center justify-between gap-2"><span>{control.label}</span><span className="text-muted">{displayControlValue(state[control.key], control.unit)}</span></span><input aria-label={`${control.label} simulator slider`} className="w-full accent-blue-600" type="range" min={control.min} max={control.max} step={control.step} value={state[control.key]} onChange={(event) => update(control.key, Number(event.target.value))} /><input aria-label={`${control.label} simulator numeric input`} className={inputClass} type="number" min={control.min} max={control.max} step={control.step} value={state[control.key]} onChange={(event) => update(control.key, Number(event.target.value))} /></label>)}</div></section>)}
     </div>
