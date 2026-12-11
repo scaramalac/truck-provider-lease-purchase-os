@@ -10,7 +10,7 @@ Status date: 2026-12-11. This inventory maps the required 40 delivery items to a
 | 2 | Exact stable commit SHA | final delivery message / GitHub PR head | pending final commit |
 | 3 | Reviewable pull requests for all phases | [private PR #1](https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/1); cumulative unmerged phase commits | present, with diff-size review limitation disclosed |
 | 4 | Complete list of implemented functionality | `docs/REQUIREMENTS_TRACEABILITY.md`, module docs, PR description updates | present |
-| 5 | Database schema and migrations | `db/migrations/0001`–`0070`; `docs/TABLE_DISPOSITION.md`; `docs/MIGRATION_ROLLBACK.md` | present |
+| 5 | Database schema and migrations | `db/migrations/0001`–`0071`; `docs/TABLE_DISPOSITION.md`; `docs/MIGRATION_ROLLBACK.md` | present |
 | 6 | Updated architecture diagrams | `docs/ARCHITECTURE.md` | present |
 | 7 | Complete 37-template legal package (32 core + 5 supplemental) | `legal-package/`; `docs/LEGAL_DOCUMENT_SYSTEM.md`; Legal Documents module | present as blank/synthetic non-approved package |
 | 8 | Legal document quality assessment | `docs/LEGAL_DOCUMENT_SYSTEM.md`; `npm run validate:legal` output; decision register | present, not legal approval |
