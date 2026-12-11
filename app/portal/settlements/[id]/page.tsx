@@ -11,9 +11,8 @@ export default async function PortalSettlementStatementPage({ params }: { params
     if (!statement.rows[0]) return null;
     const lines = await db.query(`select id,line_type,description,amount_cents::text,contractual_basis from settlement_lines where settlement_statement_id=$1 and organization_id=$2`, [id, context.organizationId]);
     const freight = await db.query(`select id,external_record_id,freight_date::text,linehaul_cents::text,accessorial_cents::text from freight_transactions where settlement_statement_id=$1 and organization_id=$2`, [id, context.organizationId]);
-    const reconciliation = await db.query(`select reconciliation_type,variance_cents::text,status from reconciliation_records where organization_id=$1 and settlement_statement_id=$2`, [context.organizationId, id]);
-    return { statement: statement.rows[0], lines: lines.rows, freight: freight.rows, reconciliation: reconciliation.rows };
+    return { statement: statement.rows[0], lines: lines.rows, freight: freight.rows };
   });
   if (!data) notFound();
-  return <SettlementStatementDocument statement={data.statement} lines={data.lines} freight={data.freight} reconciliation={data.reconciliation} />;
+  return <SettlementStatementDocument statement={data.statement} lines={data.lines} freight={data.freight} />;
 }

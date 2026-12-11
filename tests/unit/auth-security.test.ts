@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb } from '@/lib/db';
@@ -79,6 +80,11 @@ describe('authentication and authorization controls', () => {
         expect(permissions.has(denied)).toBe(false);
       }
     });
+  });
+
+  it('does not query management-only reconciliation records from contractor settlement pages', () => {
+    const source = readFileSync('app/portal/settlements/[id]/page.tsx', 'utf8');
+    expect(source).not.toContain('reconciliation_records');
   });
 
   it('financial preparation and approval permissions are distinct', async () => {
