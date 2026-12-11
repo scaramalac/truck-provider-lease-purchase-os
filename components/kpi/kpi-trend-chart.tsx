@@ -14,5 +14,5 @@ export function KpiTrendChart({ points }: { points: TrendPoint[] }) {
   const metrics = [...new Set(points.map((point) => point.metric))].slice(0, 5);
   const colors = ['#2563eb', '#059669', '#d97706', '#dc2626', '#7c3aed'];
   if (!rows.length || !metrics.length) return <div className="rounded-lg bg-slate-50 p-6 text-center text-sm text-muted">Insufficient snapshot history for trend chart.</div>;
-  return <div className="h-72"><ResponsiveContainer width="100%" height="100%"><LineChart data={rows} margin={{ top: 10, right: 20, left: 0, bottom: 5 }}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="period" /><YAxis /><Tooltip /><Legend />{metrics.map((metric, index) => <Line key={metric} type="monotone" dataKey={metric} stroke={colors[index % colors.length]} connectNulls dot />)}</LineChart></ResponsiveContainer></div>;
+  return <div className="h-72 min-w-0"><ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={200}><LineChart data={rows} margin={{ top: 10, right: 20, left: 0, bottom: 5 }}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="period" /><YAxis /><Tooltip /><Legend />{metrics.map((metric, index) => <Line key={metric} type="monotone" dataKey={metric} stroke={colors[index % colors.length]} connectNulls dot />)}</LineChart></ResponsiveContainer></div>;
 }

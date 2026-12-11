@@ -25,20 +25,20 @@ Status date: 2026-12-11. This register separates confirmed defects from external
 | DEF-017 | escrow overlap control treated contiguous end dates as overlapping | end-exclusive `[)` periods in migration `0068` plus regression | closed |
 | DEF-018 | production purchase activation controls could be bypassed for unresolved synthetic/legal characterization | migration `0067` database gate plus regression | closed |
 | DEF-019 | high-volume operational tables lacked tenant-aware performance indexes | migrations `0069`–`0070`; smoke performance evidence improved | closed |
+| DEF-020 | responsive charts could emit width/height initialization warnings | min-width/min-height chart container hardening; targeted E2E had zero warnings | closed |
 
 ## Open technical limitations
 
 | ID | Limitation | Risk | Required treatment |
 |---|---|---|---|
-| TECH-001 | Recharts can emit width/height warnings while responsive containers initialize | noisy browser logs; possible transient chart rendering issue | investigate and correct chart container sizing before final pilot UI approval |
-| TECH-002 | Performance evidence is lifecycle-scale smoke data, not production load certification | larger fleets or multi-year data may expose additional bottlenecks | run production-like volume/load test before pilot; keep indexes/statistics under review |
-| TECH-003 | Browser compatibility evidence is Chromium-centered; mobile viewport has automated coverage but limited real-device evidence | Safari/Firefox/mobile browser differences possible | run final matrix on Chrome, Firefox, Safari/WebKit, mobile viewport before UAT |
-| TECH-004 | Custom authentication is implemented locally and not yet independently production-reviewed | authentication migration or hidden security defects possible | choose managed auth or obtain security review; preserve MFA/session/invitation/reset controls |
-| TECH-005 | Audit-chain immutability is database-internal tamper evidence only | privileged database attacker could alter chain/storage | implement independent immutable/off-platform retention before production |
-| TECH-006 | Local malware heuristics are not production malware scanning | malicious document upload risk in real operation | integrate approved scanning/quarantine service before real documents |
-| TECH-007 | Devin Review reports diff-size skip on the cumulative unmerged PR | automated review coverage is limited by platform diff size | use smaller future PRs after baseline merge; retain CI/manual/independent review evidence |
-| TECH-008 | Production monitoring, email delivery, managed object storage, scheduled jobs, bank/accounting/Datatruck production connections are not configured | operational failure or inability to use real workflows | complete external dependencies; do not describe them as integrated |
-| TECH-009 | Lifecycle simulation covers rich synthetic scenarios but cannot prove real-world behavioral/legal outcomes | false confidence risk | use controlled pilot UAT and counsel/accounting review |
+| TECH-001 | Performance evidence is lifecycle-scale smoke data, not production load certification | larger fleets or multi-year data may expose additional bottlenecks | run production-like volume/load test before pilot; keep indexes/statistics under review |
+| TECH-002 | Browser compatibility evidence is Chromium-centered; mobile viewport has automated coverage but limited real-device evidence | Safari/Firefox/mobile browser differences possible | run final matrix on Chrome, Firefox, Safari/WebKit, mobile viewport before UAT |
+| TECH-003 | Custom authentication is implemented locally and not yet independently production-reviewed | authentication migration or hidden security defects possible | choose managed auth or obtain security review; preserve MFA/session/invitation/reset controls |
+| TECH-004 | Audit-chain immutability is database-internal tamper evidence only | privileged database attacker could alter chain/storage | implement independent immutable/off-platform retention before production |
+| TECH-005 | Local malware heuristics are not production malware scanning | malicious document upload risk in real operation | integrate approved scanning/quarantine service before real documents |
+| TECH-006 | Devin Review reports diff-size skip on the cumulative unmerged PR | automated review coverage is limited by platform diff size | use smaller future PRs after baseline merge; retain CI/manual/independent review evidence |
+| TECH-007 | Production monitoring, email delivery, managed object storage, scheduled jobs, bank/accounting/Datatruck production connections are not configured | operational failure or inability to use real workflows | complete external dependencies; do not describe them as integrated |
+| TECH-008 | Lifecycle simulation covers rich synthetic scenarios but cannot prove real-world behavioral/legal outcomes | false confidence risk | use controlled pilot UAT and counsel/accounting review |
 
 ## Business/legal/accounting risks
 

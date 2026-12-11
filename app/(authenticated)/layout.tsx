@@ -48,6 +48,7 @@ export default async function AuthenticatedLayout({ children }: { children: Reac
         </div>
         <div className="flex items-center gap-3">
           <Link href="/select-organization" className="text-sm text-primary">Organization</Link>
+          <Link href="/help" className="text-sm text-primary">Help</Link>
           <Link href="/compliance#workflows" className="text-sm text-primary">Notifications{Number(unread.rows[0]?.count ?? 0) ? ` (${unread.rows[0]!.count})` : ''}</Link>
           <Link href="/portal" className="text-sm text-primary">Contractor portal shell</Link>
           <form action={logoutAction}><button className="rounded-lg border border-border px-3 py-1.5 text-sm" type="submit">Sign out</button></form>

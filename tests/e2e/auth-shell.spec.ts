@@ -319,3 +319,25 @@ test('legal approver can record evidence-backed approval without unlocking missi
   const workflowCount = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from workflow_instances wi join launch_gates lg on lg.id=wi.launch_gate_id and lg.organization_id=wi.organization_id where wi.organization_id=$1 and lg.code='contract_execution' and wi.status='completed'`, [organizationId]));
   expect(Number(workflowCount.rows[0]!.count)).toBeGreaterThan(0);
 });
+
+test('owner can use contextual help and filtered operational reports', async ({ page }) => {
+  await signInOwner(page);
+  await page.goto('/help');
+  await expect(page.getByRole('heading', { name: 'How to use this synthetic workspace' })).toBeVisible();
+  await expect(page.getByText('Preparer, approver and poster must be distinct')).toBeVisible();
+
+  await page.goto('/reports?dateFrom=2026-01-01&dateTo=2028-12-31&action=settlement');
+  await expect(page.getByRole('heading', { name: 'Reports' })).toBeVisible();
+  for (const heading of ['Settlement financial summary','Contractor-owned reserve/escrow activity','Ownership portfolio summary','Integration exception summary','Document control summary','KPI data-quality summary']) {
+    await expect(page.getByRole('heading', { name: heading })).toBeVisible();
+  }
+  const exportLink = page.getByRole('link', { name: 'Export filtered audit evidence as CSV' });
+  await expect(exportLink).toHaveAttribute('href', /dateFrom=2026-01-01/);
+  const response = await page.request.get('/api/audit/export?dateFrom=2026-01-01&dateTo=2028-12-31');
+  expect(response.status()).toBe(200);
+  expect(await response.text()).toContain('chain_hash');
+
+  const invalidResponse = await page.goto('/reports?dateFrom=not-a-date&dateTo=2028-99-99');
+  expect(invalidResponse?.status()).toBeLessThan(500);
+  await expect(page.getByRole('heading', { name: 'Reports' })).toBeVisible();
+});

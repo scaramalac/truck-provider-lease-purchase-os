@@ -8,6 +8,12 @@ function csvEscape(value: unknown) {
   return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
+function validDateInput(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  return Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value ? '' : value;
+}
+
 export async function GET(request: Request) {
   const session = await getSessionUser();
   if (!session) return new NextResponse('Unauthorized', { status: 401 });
@@ -17,10 +23,14 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const action = url.searchParams.get('action') ?? '';
   const entityType = url.searchParams.get('entityType') ?? '';
+  const dateFrom = validDateInput(url.searchParams.get('dateFrom') ?? '');
+  const dateTo = validDateInput(url.searchParams.get('dateTo') ?? '');
   const rows = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query(
     `select created_at event_time,actor_type,action,entity_type,entity_id,approval_reference,application_version,business_config_version_id,contract_instance_id,request_id,previous_chain_hash,chain_hash
-     from audit_events where organization_id=$3 and ($1='' or action ilike '%'||$1||'%') and ($2='' or entity_type=$2) order by created_at desc limit 1000`,
-    [action, entityType, context.organizationId]
+     from audit_events where organization_id=$3 and ($1='' or action ilike '%'||$1||'%') and ($2='' or entity_type=$2)
+       and ($4='' or created_at::date >= nullif($4,'')::date) and ($5='' or created_at::date <= nullif($5,'')::date)
+     order by created_at desc limit 1000`,
+    [action, entityType, context.organizationId, dateFrom, dateTo]
   ));
   const header = 'event_time,actor_type,action,entity_type,entity_id,approval_reference,application_version,business_config_version_id,contract_instance_id,request_id,previous_chain_hash,chain_hash\n';
   const body = rows.rows.map((row) => [row.event_time,row.actor_type,row.action,row.entity_type,row.entity_id,row.approval_reference,row.application_version,row.business_config_version_id,row.contract_instance_id,row.request_id,row.previous_chain_hash,row.chain_hash].map(csvEscape).join(',')).join('\n');
