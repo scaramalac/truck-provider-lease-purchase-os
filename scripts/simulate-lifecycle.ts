@@ -1409,6 +1409,9 @@ async function main() {
     const directory = path.resolve('.simulation-evidence');
     await fs.mkdir(directory, { recursive: true, mode: 0o700 });
     await fs.writeFile(path.join(directory, 'synthetic-lifecycle-evidence.json'), `${JSON.stringify(finalEvidence, null, 2)}\n`, { mode: 0o600 });
+    const publicEvidenceDirectory = path.resolve('docs/evidence');
+    await fs.mkdir(publicEvidenceDirectory, { recursive: true });
+    await fs.writeFile(path.join(publicEvidenceDirectory, 'synthetic-lifecycle-evidence.json'), `${JSON.stringify(finalEvidence, null, 2)}\n`, { mode: 0o644 });
 
     await auditLog({
       organizationId,
