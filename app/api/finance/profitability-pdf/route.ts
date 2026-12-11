@@ -52,6 +52,16 @@ export async function POST(request: Request) {
     doc.text(`IFTA commercial administration net: $${fleet.supplementalIftaCommercialNetAnnual.toLocaleString()}; supplemental insurance net: $${fleet.supplementalPhysicalDamageInsuranceNetAnnual.toLocaleString()}`);
     doc.text(`Indiana modeled fleet savings: $${fleet.indianaModeledFleetSavingsAnnual.toLocaleString()}; relocation break-even months: ${fleet.indianaRelocationComparison.relocationBreakEvenMonths ?? "insufficient savings"}`);
     doc.text('Government taxes/fees are pass-through items excluded from carrier profit. Insurance and IFTA charges remain inactive pending insurer, licensing, counsel, and state review.');
+    if (fleet.equipmentGroupPortfolio.enabled && 'acquisition' in fleet.equipmentGroupPortfolio) {
+      const eg = fleet.equipmentGroupPortfolio;
+      const num = (value: unknown) => Number(value ?? 0);
+      doc.moveDown();
+      doc.font(pdfBoldFont).text('Equipment Group acquisition and in-house financing — unapproved synthetic model');
+      doc.font(pdfRegularFont).text(`Acquisition: ${eg.acquisition.trucksPurchased} purchased / ${eg.acquisition.trucksSold} sold or placed; selling value $${eg.acquisition.totalSellingValue.toLocaleString()}; landed capital $${eg.acquisition.capitalDeployedForPurchases.toLocaleString()}; gross sale contribution $${eg.acquisition.grossEquipmentSaleContributionBeforeExpenses.toLocaleString()} before financing income, credit losses, overhead and expenses.`);
+      doc.text(`Financing: financed balance per truck $${eg.financing.financedBalance.toLocaleString()}; total financing charges per truck $${eg.financing.totalFinancingCharges.toLocaleString()}; effective annual rate-equivalent ${eg.financing.effectiveAnnualRateEquivalentPercent}%. No interest rate, financing charge, remedy or characterization is approved.`);
+      doc.text(`60-month portfolio: principal recovered $${num(eg.principalRecovered).toLocaleString()} (capital recovery, never profit); financing income collected $${num(eg.financingIncomeCollected).toLocaleString()}; expected credit losses $${num(eg.expectedCreditLosses).toLocaleString()}; recovery costs $${num(eg.repossessionRecoveryCosts).toLocaleString()}; cost of capital $${num(eg.costOfCapital).toLocaleString()}; net operating profit $${num(eg.netOperatingProfit).toLocaleString()}; available capital $${num(eg.availableCapitalForAdditionalPurchases).toLocaleString()}.`);
+      doc.text(`Capital recovery period: ${eg.capitalRecoveryPeriodMonths ?? 'not reached within projection'} months; ROIC ${eg.returnOnInvestedCapitalPercent}%; NPV $${num(eg.netPresentValue).toLocaleString()}; IRR ${eg.internalRateOfReturnPercent}%; reinvested fleet growth ${eg.fleetGrowthFundedThroughReinvestedCollectionsUnits} units. Contractor escrow and refundable maintenance reserves are never acquisition capital.`);
+    }
     doc.moveDown();
     for (const program of Object.values(programs)) {
       doc.font(pdfBoldFont).text(program.label);

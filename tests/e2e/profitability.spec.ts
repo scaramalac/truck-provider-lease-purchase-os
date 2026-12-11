@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 import '../load-env-helper';
 import { systemDb } from '../../lib/db';
 import { decryptSecret } from '../../lib/crypto';
@@ -34,7 +36,7 @@ test('profitability dashboard recalculates, saves scenarios, compares, and expor
   await page.goto('/profitability');
   await expect(page.getByRole('heading', { name: 'Profitability and financial analytics' })).toBeVisible();
   for (const title of [
-    '1. Profitability per truck by program','2. Monthly and annual profitability','3. Carrier-only versus combined economics','4. Freight and consolidated margins','5. Revenue-to-profit waterfall','6. Operating expense breakdown','7. Ancillary contribution breakdown','8. Fleet growth projections','9. Fleet mix profitability','10. Freight revenue sensitivity','11. Trailer ownership cost sensitivity','12. Tire expense sensitivity','13. Rental utilization sensitivity','14. Retained compensation sensitivity','15. Required cost savings to achieve 15%','16. Break-even analysis','17. Contractor earnings','18. Escrow interest projections','19. Working capital forecasts','20. Financial sensitivity heatmap'
+    '1. Profitability per truck by program','2. Monthly and annual profitability','3. Carrier-only versus combined economics','4. Freight and consolidated margins','5. Revenue-to-profit waterfall','6. Operating expense breakdown','7. Ancillary contribution breakdown','8. Fleet growth projections','9. Fleet mix profitability','10. Freight revenue sensitivity','11. Trailer ownership cost sensitivity','12. Tire expense sensitivity','13. Rental utilization sensitivity','14. Retained compensation sensitivity','15. Required cost savings to achieve 15%','16. Break-even analysis','17. Contractor earnings','18. Escrow interest projections','19. Working capital forecasts','20. Financial sensitivity heatmap','21. Auction acquisition versus market selling price','22. Equipment Group profit composition','23. Monthly installment collections and outstanding balances','24. Capital recovery and liquidity','25. Default-rate sensitivity','26. Reconditioning-cost sensitivity','27. Five-year financing portfolio growth','28. Combined business profitability'
   ]) await expect(page.getByRole('heading', { name: title })).toBeVisible();
   await expect(page.locator('svg.recharts-surface').first()).toBeVisible();
   expect(chartWarnings).toEqual([]);
@@ -59,17 +61,35 @@ test('profitability dashboard recalculates, saves scenarios, compares, and expor
 
   const csvDownload = page.waitForEvent('download');
   await page.getByRole('button', { name: 'CSV' }).click();
-  expect((await csvDownload).suggestedFilename()).toBe('synthetic-profitability.csv');
+  const csvFile = await csvDownload;
+  expect(csvFile.suggestedFilename()).toBe('synthetic-profitability.csv');
+  const csvText = readFileSync(await csvFile.path()!, 'utf8');
+  expect(csvText).toContain('Equipment Group gross sale contribution before losses/overhead');
+  expect(csvText).toContain('Equipment Group 60-month portfolio projection');
+  expect(csvText).toContain('Installment collections');
   const xlsxDownload = page.waitForEvent('download');
   await page.getByRole('button', { name: 'XLSX' }).click();
   expect((await xlsxDownload).suggestedFilename()).toBe('synthetic-profitability.xlsx');
   const pdfDownload = page.waitForEvent('download');
   await page.getByRole('button', { name: 'PDF' }).click();
-  expect((await pdfDownload).suggestedFilename()).toBe('synthetic-profitability.pdf');
+  const pdfFile = await pdfDownload;
+  expect(pdfFile.suggestedFilename()).toBe('synthetic-profitability.pdf');
+  const pdf = await pdfjs.getDocument({ data: new Uint8Array(readFileSync(await pdfFile.path()!)), useSystemFonts: true }).promise;
+  let pdfText = '';
+  for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+    const pdfPage = await pdf.getPage(pageNumber);
+    pdfText += (await pdfPage.getTextContent()).items.map((item) => 'str' in item ? item.str : '').join(' ');
+  }
+  expect(pdfText).toContain('Equipment Group acquisition and in-house financing');
+  expect(pdfText).toContain('capital recovery, never profit');
 
   await expect(page.getByText('Insufficient data.')).toBeVisible();
   await page.getByLabel('Actual annual profit input').fill('10000000');
   await expect(page.getByText('favorable_above_forecast')).toBeVisible();
   await page.getByLabel('Actual annual profit input').fill('-1000000');
   await expect(page.getByText('unfavorable_below_forecast')).toBeVisible();
+
+  await page.goto('/dashboard');
+  await expect(page.getByRole('heading', { name: 'Equipment Group in-house financing portfolio — synthetic internal economics' })).toBeVisible();
+  await expect(page.getByText(/principal is capital recovery/i).first()).toBeVisible();
 });

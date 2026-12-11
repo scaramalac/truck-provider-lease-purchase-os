@@ -1,6 +1,8 @@
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext, query } from '@/lib/db';
+import Link from 'next/link';
 import { Card, DataTable, Pill } from '@/components/ui/primitives';
+import { formatCents } from '@/lib/lifecycle';
 
 const modules = [
   ['Application shell/auth/RBAC', 'foundation implemented'],
@@ -33,9 +35,28 @@ export default async function DashboardPage() {
     const documents = await db.query<{ count: string }>('select count(*)::text count from document_objects');
     const notifications = await db.query<{ count: string }>('select count(*)::text count from notifications where recipient_user_id=$1 and read_at is null', [context.session.userId]);
     const openWorkflows = await db.query<{ count: string }>(`select count(*)::text count from workflow_instances where status in ('open','in_progress','blocked')`);
-    return { contractors, equipment, users, config: config.rows[0], integration: integrations.rows[0], gates: gates.rows, documents, notifications, openWorkflows };
+    const equipmentSchedules = await db.query<{ id: string; agreed_equipment_value_cents: string; initial_payment_cents: string; total_landed_cost_cents: string | null }>(`select ps.id,ps.agreed_equipment_value_cents,ps.initial_payment_cents,a.total_landed_cost_cents from purchase_schedules ps left join equipment_acquisition_records a on a.id=ps.equipment_acquisition_record_id and a.organization_id=ps.organization_id where ps.in_house_financing=true`);
+    const equipmentPayments = await db.query<{ purchase_schedule_id: string; amount: string; principal: string; financing_income: string }>(`select purchase_schedule_id,coalesce(sum(amount_cents),0)::text amount,coalesce(sum(principal_cents),0)::text principal,coalesce(sum(interest_cents+fee_cents),0)::text financing_income from purchase_payment_events group by purchase_schedule_id`);
+    const acquisitionTotals = await db.query<{ count: string; landed: string; sale_value: string }>(`select count(*)::text count,coalesce(sum(total_landed_cost_cents),0)::text landed,coalesce(sum(fair_market_value_cents),0)::text sale_value from equipment_acquisition_records`);
+    const creditExposure = await db.query<{ ecl: string; delinquent: string; recovery_costs: string }>(`select (select coalesce(sum(expected_credit_loss_cents),0) from equipment_credit_loss_assessments)::text ecl,(select coalesce(sum(amount_due_cents),0) from equipment_financing_delinquency_events where status in ('open','defaulted'))::text delinquent,(select coalesce(sum(cost_cents),0) from equipment_repossession_recovery_events)::text recovery_costs`);
+    return { contractors, equipment, users, config: config.rows[0], integration: integrations.rows[0], gates: gates.rows, documents, notifications, openWorkflows, equipmentSchedules: equipmentSchedules.rows, equipmentPayments: equipmentPayments.rows, acquisitionTotals: acquisitionTotals.rows[0]!, creditExposure: creditExposure.rows[0]! };
   });
   const migrations = await query<{ filename: string; applied_at: string }>('select filename,applied_at::text from schema_migrations order by filename desc limit 1');
+  const paymentBySchedule = new Map(data.equipmentPayments.map((row) => [row.purchase_schedule_id, row]));
+  const equipmentPortfolio = data.equipmentSchedules.reduce((summary, row) => {
+    const payment = paymentBySchedule.get(row.id);
+    const principalPaid = Number(payment?.principal ?? 0);
+    const financedPrincipal = Math.max(0, Number(row.agreed_equipment_value_cents) - Number(row.initial_payment_cents));
+    summary.linkedCapitalDeployed += Number(row.total_landed_cost_cents ?? 0);
+    summary.saleValue += Number(row.agreed_equipment_value_cents);
+    summary.outstandingPrincipal += Math.max(0, financedPrincipal - principalPaid);
+    summary.principalRecovered += principalPaid;
+    summary.financingIncomeCollected += Number(payment?.financing_income ?? 0);
+    summary.collections += Number(payment?.amount ?? 0);
+    summary.schedules += 1;
+    return summary;
+  }, { linkedCapitalDeployed: 0, saleValue: 0, outstandingPrincipal: 0, principalRecovered: 0, financingIncomeCollected: 0, collections: 0, schedules: 0 });
+  const equipmentSaleContribution = equipmentPortfolio.saleValue - equipmentPortfolio.linkedCapitalDeployed;
   return <div className="space-y-6">
     <div>
       <Pill tone="amber">Synthetic development data — not production operations</Pill>
@@ -50,6 +71,17 @@ export default async function DashboardPage() {
       <Card title="Unread notifications"><div className="text-3xl font-bold">{data.notifications.rows[0]!.count}</div><div className="text-sm text-muted">in-app only; external delivery not configured</div></Card>
       <Card title="Open workflows"><div className="text-3xl font-bold">{data.openWorkflows.rows[0]!.count}</div><div className="text-sm text-muted">synthetic workflow instances</div></Card>
     </div>
+    <Card title="Equipment Group in-house financing portfolio — synthetic internal economics">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3 text-sm"><p className="max-w-4xl text-muted">Actual synthetic acquisition, schedule and payment rows. Financed principal is capital recovery, never profit; contractor escrow/refundable reserves are never acquisition capital.</p><div className="flex gap-2"><Link className="rounded-lg border border-border bg-white px-3 py-1 text-xs font-semibold" href="/equipment-financing">Portfolio details</Link><Link className="rounded-lg border border-border bg-white px-3 py-1 text-xs font-semibold" href="/profitability">Scenario dashboard</Link></div></div>
+      <DataTable headers={['Measure', 'Synthetic value']} rows={[
+        ['Acquisition records / total landed capital', `${data.acquisitionTotals.count} / ${formatCents(Number(data.acquisitionTotals.landed))}`],
+        ['In-house financed schedules', equipmentPortfolio.schedules],
+        ['Contractor selling value / gross equipment-sale contribution', `${formatCents(equipmentPortfolio.saleValue)} / ${formatCents(equipmentSaleContribution)}`],
+        ['Principal outstanding / recovered', `${formatCents(equipmentPortfolio.outstandingPrincipal)} / ${formatCents(equipmentPortfolio.principalRecovered)}`],
+        ['Financing income collected / total collections', `${formatCents(equipmentPortfolio.financingIncomeCollected)} / ${formatCents(equipmentPortfolio.collections)}`],
+        ['Expected credit loss / open delinquency / recovery costs', `${formatCents(Number(data.creditExposure.ecl))} / ${formatCents(Number(data.creditExposure.delinquent))} / ${formatCents(Number(data.creditExposure.recovery_costs))}`]
+      ]} />
+    </Card>
     <div className="grid gap-4 xl:grid-cols-2">
       <Card title="Release and configuration identity">
         <DataTable headers={['Item', 'Value']} rows={[
