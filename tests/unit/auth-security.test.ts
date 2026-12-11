@@ -92,6 +92,17 @@ describe('authentication and authorization controls', () => {
     expect(source).not.toContain('reconciliation_records');
   });
 
+  it('gates sensitive contractor-profile financial, document, service, and dispute queries by permission', () => {
+    const source = readFileSync('app/(authenticated)/contractors/[id]/page.tsx', 'utf8');
+    expect(source).toContain('canReadFinancialSensitive');
+    expect(source).toContain('const settlements = canReadFinancialSensitive ?');
+    expect(source).toContain('const escrowAccounts = canReadFinancialSensitive ?');
+    expect(source).toContain('const schedules = canReadFinancialSensitive ?');
+    expect(source).toContain('const documents = canReadDocuments ?');
+    expect(source).toContain('const disputes = canReadDisputes ?');
+    expect(source).toContain('const services = canReadServices ?');
+  });
+
   it('financial preparation and approval permissions are distinct', async () => {
     await systemDb(async (db) => {
       const permissions = await db.query<{ code: string }>(`select code from permissions where code in ('settlement.draft','settlement.approve','escrow.post_draft','escrow.approve_disbursement')`);
