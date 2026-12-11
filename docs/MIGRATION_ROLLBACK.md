@@ -20,6 +20,6 @@ Destructive automatic rollback is not implemented because financial, audit, lega
 - `0002_financial_document_integrity.sql`: can be rolled forward by replacing functions; data rollback still requires restore.
 - `0003_concurrency_exclusion_constraints.sql`: constraints/generated columns can be dropped in a forward corrective migration if required, but doing so weakens concurrency controls and requires compensating controls.
 - `0004_separation_of_duties.sql`: triggers/columns can be superseded by a forward migration; weakening controls requires documented management and control-owner approval.
-- `0005_contractor_invitations.sql` through `0068_escrow_interest_end_exclusive_ranges.sql`: rollback is database restore plus forward corrective migration. Dropping contractor-scope, launch-gate, evidence, separation-of-duties, ancillary activation, typed integration mapping, scan/quarantine, audit-chain, or RLS controls is security-sensitive and must not be used as a routine rollback shortcut.
+- `0005_contractor_invitations.sql` through `0070_contractor_org_id_performance_index.sql`: rollback is database restore plus forward corrective migration. Dropping contractor-scope, launch-gate, evidence, separation-of-duties, ancillary activation, typed integration mapping, scan/quarantine, audit-chain, or RLS controls is security-sensitive and must not be used as a routine rollback shortcut.
 
 No migration may delete audit events, posted journal entries, escrow history, legal-hold records, or authoritative integration history as a shortcut.

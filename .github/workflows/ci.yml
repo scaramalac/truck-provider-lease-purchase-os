@@ -83,5 +83,13 @@ jobs:
           name: synthetic-lifecycle-evidence
           path: .simulation-evidence/synthetic-lifecycle-evidence.json
           retention-days: 30
+      - name: Run database performance smoke test
+        run: npm run test:performance
+      - name: Upload performance smoke evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-smoke-evidence
+          path: .performance-evidence/performance-smoke.json
+          retention-days: 30
       - name: Verify audit-chain integrity after lifecycle simulation
         run: npm run verify:audit-chain

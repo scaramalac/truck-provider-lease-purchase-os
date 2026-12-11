@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-12-11T03:19:59.553Z",
+  "syntheticOnly": true,
+  "databaseHost": "local PostgreSQL",
+  "organization": "Truck Provider LLC",
+  "iterations": 20,
+  "scope": "database query smoke performance using lifecycle-scale synthetic data; not production load certification",
+  "results": [
+    {
+      "name": "dashboard synthetic master counts",
+      "iterations": 20,
+      "rows": 1,
+      "minMs": 2.15,
+      "p50Ms": 2.26,
+      "p95Ms": 2.67,
+      "maxMs": 4.11
+    },
+    {
+      "name": "settlement index list",
+      "iterations": 20,
+      "rows": 50,
+      "minMs": 2.64,
+      "p50Ms": 2.95,
+      "p95Ms": 3.49,
+      "maxMs": 3.95
+    },
+    {
+      "name": "journal balance aggregation",
+      "iterations": 20,
+      "rows": 16,
+      "minMs": 8.16,
+      "p50Ms": 8.78,
+      "p95Ms": 8.95,
+      "maxMs": 9.76
+    },
+    {
+      "name": "escrow reserve balances",
+      "iterations": 20,
+      "rows": 21,
+      "minMs": 1.56,
+      "p50Ms": 1.67,
+      "p95Ms": 1.87,
+      "maxMs": 2.27
+    },
+    {
+      "name": "ownership installment portfolio",
+      "iterations": 20,
+      "rows": 6,
+      "minMs": 4.77,
+      "p50Ms": 4.97,
+      "p95Ms": 5.55,
+      "maxMs": 5.68
+    },
+    {
+      "name": "audit search recent events",
+      "iterations": 20,
+      "rows": 85,
+      "minMs": 1.17,
+      "p50Ms": 1.27,
+      "p95Ms": 1.37,
+      "maxMs": 2.07
+    },
+    {
+      "name": "kpi snapshot retrieval",
+      "iterations": 20,
+      "rows": 30,
+      "minMs": 0.73,
+      "p50Ms": 0.78,
+      "p95Ms": 1.16,
+      "maxMs": 1.69
+    },
+    {
+      "name": "ancillary service profitability",
+      "iterations": 20,
+      "rows": 9,
+      "minMs": 2.82,
+      "p50Ms": 2.93,
+      "p95Ms": 3.09,
+      "maxMs": 3.64
+    }
+  ]
+}

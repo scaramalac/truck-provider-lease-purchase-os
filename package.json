@@ -23,7 +23,8 @@
     "validate:legal": "tsx scripts/validate-legal-package.ts",
     "scan:secrets": "tsx scripts/secret-scan.ts",
     "verify:audit-chain": "tsx scripts/verify-audit-chain.ts",
-    "simulate:lifecycle": "tsx scripts/simulate-lifecycle.ts"
+    "simulate:lifecycle": "tsx scripts/simulate-lifecycle.ts",
+    "test:performance": "tsx scripts/performance-smoke.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
