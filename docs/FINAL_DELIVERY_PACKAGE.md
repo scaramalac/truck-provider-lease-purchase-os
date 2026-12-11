@@ -12,7 +12,7 @@ Status date: 2026-12-11. This inventory maps the required 40 delivery items to a
 | 4 | Complete list of implemented functionality | `docs/REQUIREMENTS_TRACEABILITY.md`, module docs, PR description updates | present |
 | 5 | Database schema and migrations | `db/migrations/0001`–`0070`; `docs/TABLE_DISPOSITION.md`; `docs/MIGRATION_ROLLBACK.md` | present |
 | 6 | Updated architecture diagrams | `docs/ARCHITECTURE.md` | present |
-| 7 | Complete 32-document legal package | `legal-package/`; `docs/LEGAL_DOCUMENT_SYSTEM.md`; Legal Documents module | present as blank/synthetic non-approved package |
+| 7 | Complete 37-template legal package (32 core + 5 supplemental) | `legal-package/`; `docs/LEGAL_DOCUMENT_SYSTEM.md`; Legal Documents module | present as blank/synthetic non-approved package |
 | 8 | Legal document quality assessment | `docs/LEGAL_DOCUMENT_SYSTEM.md`; `npm run validate:legal` output; decision register | present, not legal approval |
 | 9 | HTML/DOCX/PDF parity reports | legal package artifacts and validation output | present |
 | 10 | Financial calculation documentation | `docs/FINANCIAL_ANALYTICS.md`, `lib/finance/engine.ts`, regression tests | present |

@@ -2,7 +2,7 @@
 
 ## Implemented scope
 
-The application imports the verified 32-document blank legal package from `legal-package/` into organization-scoped PostgreSQL records.
+The application imports the verified 37-template blank legal package (32 core + 5 supplemental) from `legal-package/` into organization-scoped PostgreSQL records.
 
 Implemented functionality includes:
 

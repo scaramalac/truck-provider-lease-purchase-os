@@ -11,11 +11,11 @@ const modules = [
   ['Business configuration versioning', 'foundation implemented'],
   ['Private document metadata/storage', 'foundation implemented'],
   ['Audit logging/workflow foundation', 'foundation implemented'],
-  ['Double-entry ledger foundation', 'models implemented; operational workflows not implemented'],
+  ['Double-entry ledger', 'synthetic settlement, escrow, ancillary recognition, reversal and reconciliation workflows implemented'],
   ['Settlements', 'synthetic settlement generation, deduction basis enforcement, three-person posting separation, disputes, reversals and reconciliation implemented'],
   ['Escrow/reserves', 'synthetic account ledgers, daily interest, funding/refund tracking, journal linkage and reconciliation implemented'],
   ['Ownership progress/title', 'synthetic schedules, installments, payment allocation, balances, legal blockers, and title milestones implemented; production transfer disabled'],
-  ['Legal document lifecycle', '35-template library, immutable versions, decisions, approvals, packages implemented; counsel approval still required'],
+  ['Legal document lifecycle', '37-template library (32 core + 5 supplemental), immutable versions, decisions, approvals, packages implemented; counsel approval still required'],
   ['Profitability analytics', 'interactive synthetic scenario dashboard implemented'],
   ['Operating KPIs/compliance operations', 'synthetic KPI scorecards, governance register, workflow engine, notifications, corrective actions and evidence-gated verification implemented'],
   ['Datatruck integration', 'CSV foundation only; live API disabled']
