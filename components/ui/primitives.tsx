@@ -47,7 +47,7 @@ export function MetricCard({ label, value, detail, tone = 'blue', icon }: { labe
   return <div className="premium-panel relative min-w-0 overflow-hidden rounded-2xl p-4">
     <div className={clsx('pointer-events-none absolute inset-0 bg-gradient-to-br', tones[tone])} aria-hidden="true" />
     <div className="relative flex items-start justify-between gap-3">
-      <div className="min-w-0"><div className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">{label}</div><div className="mt-2 truncate text-2xl font-bold tracking-tight text-foreground">{value}</div>{detail ? <div className="mt-1 text-xs leading-5 text-muted">{detail}</div> : null}</div>
+      <div className="min-w-0"><div className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">{label}</div><div className="mt-2 text-2xl font-bold leading-8 tracking-tight text-foreground">{value}</div>{detail ? <div className="mt-1 text-xs leading-5 text-muted">{detail}</div> : null}</div>
       {icon ? <div className="rounded-xl bg-white/50 p-2 text-current shadow-sm dark:bg-white/10">{icon}</div> : null}
     </div>
   </div>;
