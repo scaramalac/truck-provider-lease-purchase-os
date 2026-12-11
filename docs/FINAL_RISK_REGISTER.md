@@ -84,4 +84,8 @@ The compliance module contains a database-backed risk and corrective-action regi
 
 | DEF-039 | fresh-database migration ordering depended on seed roles | corrected migrations `0077`/`0079`; clean migrations applied twice and regression added | closed |
 | DEF-040 | management mobile pages overflowed horizontally and hid header actions | responsive header/chart containment corrected; 390px regression added | closed |
+| DEF-041 | combined annual profitability headline mixed recurring carrier economics with Equipment Group one-time sale economics and omitted separately modeled expenses from combined/cash-flow semantics | recurring versus first-year mixed-period measures separated; incremental expenses included; unit/browser/PDF/export regression | closed |
+| DEF-042 | lifecycle simulation wrote current evidence only to private `.simulation-evidence`, leaving tracked `docs/evidence` artifact stale | simulation now synchronizes the synthetic public evidence artifact; lifecycle rerun regression | closed |
+| DEF-043 | disabled ancillary services still displayed nonzero annual net in the scenario service table even though portfolio totals excluded them | disabled rows display zero and explicit no-contribution label; reconciliation regression | closed |
+| DEF-044 | new UAT page initially overflowed horizontally on a 390px management viewport | responsive wrapping/word containment corrected; automated mobile regression passed | closed |
 | ACCEPT-RISK-001 | Temporary public development repository exposure | inadvertent disclosure of synthetic implementation details or future sensitive additions | transition repository/infrastructure to private before production; keep synthetic data only; preserve evidence and assess historical exposure |

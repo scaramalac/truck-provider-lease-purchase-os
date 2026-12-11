@@ -125,6 +125,10 @@ All findings below were confirmed during Devin Review, CI, or independent advers
 | DR-038 | Multi-organization membership fallback ordering nondeterministic | deterministic oldest-membership ordering plus unit regression; full browser regression passed | Closed | production auth review |
 | DR-039 | Fresh-database migration ordering failed because scenario permission migrations depended on seed roles | migrations `0077`/`0079` made self-contained; clean migrations `0001`–`0096` applied twice; source regression added | Closed | production migration rehearsal |
 | DR-040 | Management mobile pages overflowed horizontally and hid sign-out/header actions | responsive header wrapping/truncation plus chart `min-w-0`/overflow containment; mobile regression covers dashboard/profitability/lease-agreements | Closed | continuing browser-compatibility expansion |
+| DR-041 | Combined profitability headline mixed recurring and Equipment Group one-time economics / omitted incremental expenses | recurring versus first-year mixed-period measures separated; exact unit/browser/PDF/export regression | Closed | accounting approval |
+| DR-042 | Tracked lifecycle evidence artifact became stale because simulation wrote only private evidence | simulation now writes synchronized synthetic public artifact; repeated lifecycle evidence regenerated | Closed | none |
+| DR-043 | Disabled ancillary service rows misleadingly displayed nonzero annual net | disabled rows display zero/no-contribution label; final reconciliation regression | Closed | none |
+| DR-044 | UAT mobile layout overflowed horizontally at 390px | responsive containment corrected; UAT included in mobile regression and independently retested | Closed | broader browser matrix |
 
 ## Final independent acceptance audit corrective register
 
