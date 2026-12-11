@@ -480,6 +480,7 @@ export function calculateProgram(programKey: ProgramKey, overrides?: Partial<Fin
     equipmentOwnerIncrementalExpenseTotalAnnual: roundMoney(separateAllocation.equipmentOwnerTotalAnnual),
     otherLegalEntityIncrementalExpenseTotalAnnual: roundMoney(separateAllocation.otherTotalAnnual),
     combinedEconomicProfitBeforeEntityAllocationAnnual: roundMoney(profitBeforeSeparate),
+    combinedEconomicProfitAfterIncrementalExpensesAnnual: roundMoney(profitAfterSeparate),
     impliedContractorCostOfAllInclusivePercentageReductionAnnual: roundMoney(impliedAllInclusiveValue),
     impliedAllInclusiveEquipmentValueNetScenarioAnnual: programKey === 'all_inclusive' ? roundMoney(impliedAllInclusiveValue - ownershipCost - tireCost) : 0,
     contractorModeledCompensationBeforeDeductionsAnnual: roundMoney(contractorCompensation),
@@ -530,12 +531,15 @@ export function fleetMix(counts: FleetCounts, overrides?: Partial<FinancialInput
   const workingCapital = weeklyFreight * inputs.dso_weeks + contractorWeightedComp * inputs.settlement_float_weeks + inputs.claims_risk_reserve_percent / 100 * weeklyFreight * inputs.claims_reserve_weeks;
   const equipmentGroupPortfolio = projectEquipmentGroupPortfolio(inputs);
   const equipmentGroupYearOneProfit = equipmentGroupPortfolio.enabled && 'yearOneNetOperatingProfit' in equipmentGroupPortfolio ? Number(equipmentGroupPortfolio.yearOneNetOperatingProfit) : 0;
-  const combinedIncludingEquipmentGroup = profitBefore + equipmentGroupYearOneProfit;
+  const recurringCombinedExcludingEquipmentGroup = profitAfter;
+  const firstYearCombinedIncludingEquipmentGroup = profitAfter + equipmentGroupYearOneProfit;
   return {
     totalTrucks,
     annualFreightRevenue: roundMoney(annualFreight),
-    annualCombinedEconomicContributionBeforeEntityAllocation: roundMoney(combinedIncludingEquipmentGroup),
-    annualCombinedEconomicContributionExcludingEquipmentGroup: roundMoney(profitBefore),
+    annualCombinedEconomicContributionBeforeEntityAllocation: roundMoney(firstYearCombinedIncludingEquipmentGroup),
+    annualCombinedEconomicContributionExcludingEquipmentGroup: roundMoney(recurringCombinedExcludingEquipmentGroup),
+    annualRecurringCarrierEquipmentContributionAfterIncrementalExpenses: roundMoney(recurringCombinedExcludingEquipmentGroup),
+    firstYearCombinedEconomicContributionIncludingEquipmentGroupOneTimeSale: roundMoney(firstYearCombinedIncludingEquipmentGroup),
     equipmentGroupYearOneNetOperatingProfit: roundMoney(equipmentGroupYearOneProfit),
     equipmentGroupPortfolio,
     annualCarrierContributionBeforeIncrementalExpenses: roundMoney(carrierContributionBeforeIncremental),
@@ -543,7 +547,7 @@ export function fleetMix(counts: FleetCounts, overrides?: Partial<FinancialInput
     annualCarrierOnlyModeledProfitIndependentEquipmentScenario: roundMoney(carrierOnlyProfit),
     annualEquipmentLessorNetIndependentScenario: roundMoney(equipmentNet),
     consolidatedModeledRevenue: roundMoney(consolidatedRevenue),
-    consolidatedModeledMarginPercent: consolidatedRevenue ? roundPercent(profitBefore / consolidatedRevenue * 100) : 0,
+    consolidatedModeledMarginPercent: consolidatedRevenue ? roundPercent(profitAfter / consolidatedRevenue * 100) : 0,
     annualProfitBeforeSeparatelyModeledCosts: roundMoney(profitBefore),
     annualProfitAfterSeparatelyModeledCosts: roundMoney(profitAfter),
     monthlyProfitBeforeSeparatelyModeledCosts: roundMoney(profitBefore / MONTHS_PER_YEAR),
@@ -571,7 +575,7 @@ export function fleetMix(counts: FleetCounts, overrides?: Partial<FinancialInput
     indianaFirstYearFleetProfitImpact: roundMoney(relocation.carrierRecurringProfitImpactAnnual * totalTrucks - (relocation.scenarioEnabled ? inputs.indiana_relocation_one_time_cost : 0)),
     indianaSubsequentYearFleetProfitImpact: roundMoney(relocation.carrierRecurringProfitImpactAnnual * totalTrucks),
     workingCapitalRequirement: roundMoney(workingCapital),
-    monthlyOperatingCashFlowBeforeWorkingCapital: roundMoney(profitBefore / MONTHS_PER_YEAR),
+    monthlyOperatingCashFlowBeforeWorkingCapital: roundMoney(profitAfter / MONTHS_PER_YEAR),
     perProgram
   };
 }

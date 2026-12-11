@@ -50,9 +50,9 @@ test('profitability dashboard recalculates, saves scenarios, compares, and expor
   await expect(page.getByLabel('IFTA admin charge / month numeric input')).toHaveValue('40');
   await page.getByLabel('IN liability savings % numeric input').fill('20');
   await expect(page.getByText('IN liability savings', { exact: true })).toBeVisible();
-  const before = await page.getByText('Combined annual contribution').locator('xpath=following-sibling::*[1]').textContent();
+  const before = await page.getByText('Recurring carrier/equipment contribution').locator('xpath=following-sibling::*[1]').textContent();
   await page.getByLabel('Annual freight / truck numeric input').fill('600000');
-  const after = await page.getByText('Combined annual contribution').locator('xpath=following-sibling::*[1]').textContent();
+  const after = await page.getByText('Recurring carrier/equipment contribution').locator('xpath=following-sibling::*[1]').textContent();
   expect(after).not.toBe(before);
 
   await page.getByLabel('77% standard trailer at $350 fleet count').fill('4');
@@ -71,6 +71,9 @@ test('profitability dashboard recalculates, saves scenarios, compares, and expor
   expect(csvText).toContain('Equipment Group gross sale contribution before losses/overhead');
   expect(csvText).toContain('Equipment Group 60-month portfolio projection');
   expect(csvText).toContain('Installment collections');
+  expect(csvText).toContain('Equipment Group selling value,900000');
+  expect(csvText).toContain('Equipment Group landed capital deployed initial regression,675000');
+  expect(csvText).toContain('Equipment Group gross sale contribution before losses/overhead,225000');
   expect(csvText).toContain('Equipment Group stress scenarios');
   expect(csvText).toContain('Financing liquidity shortage');
   const xlsxDownload = page.waitForEvent('download');

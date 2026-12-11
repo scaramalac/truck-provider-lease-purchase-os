@@ -45,7 +45,8 @@ export async function POST(request: Request) {
     doc.font(pdfBoldFont).text('Fleet summary');
     doc.font(pdfRegularFont).text(`Trucks: ${fleet.totalTrucks}`);
     doc.text(`Annual freight revenue: $${fleet.annualFreightRevenue.toLocaleString()}`);
-    doc.text(`Combined economic contribution: $${fleet.annualCombinedEconomicContributionBeforeEntityAllocation.toLocaleString()}`);
+    doc.text(`Recurring carrier/equipment contribution after expenses excluding EG: $${fleet.annualRecurringCarrierEquipmentContributionAfterIncrementalExpenses.toLocaleString()}`);
+    doc.text(`First-year combined contribution including EG one-time sale economics: $${fleet.firstYearCombinedEconomicContributionIncludingEquipmentGroupOneTimeSale.toLocaleString()} — mixed-period management economics, not recurring run-rate or approved consolidated GAAP profit.`);
     doc.text(`Carrier-only modeled profit: $${fleet.annualCarrierOnlyModeledProfitIndependentEquipmentScenario.toLocaleString()}`);
     doc.text(`Independent equipment-lessor net: $${fleet.annualEquipmentLessorNetIndependentScenario.toLocaleString()}`);
     doc.text(`Working capital requirement: $${fleet.workingCapitalRequirement.toLocaleString()}`);
@@ -65,7 +66,7 @@ export async function POST(request: Request) {
     doc.moveDown();
     for (const program of Object.values(programs)) {
       doc.font(pdfBoldFont).text(program.label);
-      doc.font(pdfRegularFont).text(`Annual profit before separately modeled costs: $${program.profitBeforeSeparatelyModeledCostsAnnual.toLocaleString()}; monthly: $${program.profitBeforeSeparatelyModeledCostsMonthly.toLocaleString()}; freight margin: ${program.freightMarginPercentBeforeSeparate}%`);
+      doc.font(pdfRegularFont).text(`Annual profit before separately modeled costs: $${program.profitBeforeSeparatelyModeledCostsAnnual.toLocaleString()}; after incremental expenses: $${program.profitAfterSeparatelyModeledCostsAnnual.toLocaleString()}; monthly after expenses: $${program.profitAfterSeparatelyModeledCostsMonthly.toLocaleString()}; freight margin: ${program.freightMarginPercentBeforeSeparate}%`);
       doc.text(`Carrier operating profit after incremental expenses: $${program.carrierOperatingProfitAfterIncrementalExpensesAnnual.toLocaleString()}; pre-expense carrier contribution: $${program.carrierContributionBeforeIncrementalExpensesAnnual.toLocaleString()}; ancillary catalog net: $${program.ancillaryCatalog.totalNetAnnual.toLocaleString()}`);
       doc.text(`Equipment lessor net: $${program.equipmentLessorNetIndependentScenarioAnnual.toLocaleString()}; contractor modeled net weekly before other deductions/tax: $${program.contractorModeledNetWeeklyBeforeOtherDeductionsAndTax.toLocaleString()}`);
       doc.moveDown(0.5);
