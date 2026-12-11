@@ -14,6 +14,10 @@ function quarterDefaults() {
   };
 }
 
+function centsLabel(value: unknown) {
+  return typeof value === 'number' && Number.isFinite(value) ? `$${(value / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : 'insufficient data';
+}
+
 export default async function OperatingKpisPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const context = await requireManagementContext('operations.kpi.read');
   const params = await searchParams;
@@ -49,6 +53,18 @@ export default async function OperatingKpisPage({ searchParams }: { searchParams
     {params.recalculated ? <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic KPI snapshot recalculated ({params.recalculated} metrics).</p> : null}
     {params.acknowledged ? <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">KPI alert acknowledged.</p> : null}
     <Card title="Calculate synthetic KPI snapshot"><form action={recalculateKpiSnapshotsAction} className="grid gap-3 md:grid-cols-4"><Field label="Reporting mode"><select className={inputClass} name="reportingMode" defaultValue={reportingMode}><option value="selected_date_range">Selected date range</option><option value="monthly">Monthly</option><option value="quarterly">Quarterly</option><option value="year_to_date">Year-to-date</option><option value="lifetime_cumulative">Lifetime cumulative</option><option value="original_participant_cohort">Original participant cohort</option><option value="historical_point_in_time">Historical point-in-time</option></select></Field><Field label="Period start"><input className={inputClass} name="periodStart" type="date" defaultValue={periodStart} required /></Field><Field label="Period end"><input className={inputClass} name="periodEnd" type="date" defaultValue={periodEnd} required /></Field><div className="flex items-end"><button className={buttonClass} type="submit">Recalculate snapshot</button></div></form><p className="mt-3 text-xs text-muted">Snapshots preserve reporting mode, period methodology, source counts and data-quality state. Cumulative, original-participant-cohort, and point-in-time modes intentionally use event history through the selected end date while excluding later events. They are synthetic control evidence, not actual operating results.</p></Card>
+    {(() => {
+      const metric = liveByKey.get('median_weekly_contractor_net');
+      const summary = metric?.sourceSummary ?? {};
+      return <Card title="Contractor earnings versus spendable cash methodology">
+        <div className="grid gap-3 md:grid-cols-4">
+          <div><div className="text-xs font-semibold uppercase text-muted">Operating income before income tax</div><div className="mt-1 text-xl font-bold">{metric?.valueText ?? 'insufficient data'}</div><p className="mt-1 text-xs text-muted">Settlement cash less outside expenses, financing expense, and depreciation. Principal and refundable reserves are not deducted as expenses.</p></div>
+          <div><div className="text-xs font-semibold uppercase text-muted">Cash after current obligations</div><div className="mt-1 text-xl font-bold">{centsLabel(summary.medianCashAvailableAfterCurrentPaymentObligationsCents)}</div><p className="mt-1 text-xs text-muted">Separately deducts financing principal, financing expense, refundable reserve contributions, outside expenses, and other current payment obligations.</p></div>
+          <div><div className="text-xs font-semibold uppercase text-muted">Equipment ownership economics</div><div className="mt-1 text-xl font-bold">{centsLabel(summary.medianEquipmentOwnershipEconomicsCents)}</div><p className="mt-1 text-xs text-muted">Principal reduction less depreciation; this is ownership/equity economics, not current spendable cash.</p></div>
+          <div><div className="text-xs font-semibold uppercase text-muted">Distinguished amounts</div><div className="mt-1 text-sm font-semibold">Principal {centsLabel(summary.financingPrincipalCentsDistinguished)} · reserves {centsLabel(summary.refundableReserveContributionCentsDistinguished)}</div><p className="mt-1 text-xs text-muted">Methodology uses the approved 2,400–2,700 mileage qualification and remains subject to final accounting approval before operational use.</p></div>
+        </div>
+      </Card>;
+    })()}
     <div className="grid gap-4 xl:grid-cols-2">
       <Card title="KPI scorecard"><DataTable headers={['KPI', 'Target/trigger', 'Current value', 'Data quality', 'Status']} rows={rows.map(({ definition, live, snapshot }) => {
         const result = snapshot ?? live;

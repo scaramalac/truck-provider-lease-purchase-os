@@ -41,8 +41,8 @@ describe('operating KPI calculations from qualifying synthetic source records', 
       ] as const;
       for (const [weekStart, cash, expense, qualified, loaded, empty] of weekly) {
         await db.query(
-          `insert into contractor_weekly_operating_records(organization_id,contractor_id,week_start,week_end,active,settlement_cash_cents,outside_business_expense_cents,qualified_miles,loaded_miles,empty_miles,expense_record_complete,synthetic)
-           values($1,$2,$3::date,($3::date+6)::date,true,$4,$5,$6,$7,$8,true,true)`,
+          `insert into contractor_weekly_operating_records(organization_id,contractor_id,week_start,week_end,active,settlement_cash_cents,outside_business_expense_cents,financing_principal_cents,refundable_reserve_contribution_cents,financing_expense_cents,depreciation_expense_cents,other_current_payment_obligation_cents,qualified_miles,loaded_miles,empty_miles,expense_record_complete,synthetic)
+           values($1,$2,$3::date,($3::date+6)::date,true,$4,$5,30000,10000,5000,10000,20000,$6,$7,$8,true,true)`,
           [organizationId, contractorId, weekStart, cash, expense, qualified, loaded, empty]
         );
       }
@@ -80,9 +80,12 @@ describe('operating KPI calculations from qualifying synthetic source records', 
     expect(byKey.get('lease_completion_rate')?.denominator).toBe(1);
     expect(byKey.get('lease_completion_rate')?.value).toBe(100);
     expect(byKey.get('early_exit_rate')?.numerator).toBe(0);
-    expect(byKey.get('median_weekly_contractor_net')?.value).toBe(1800);
+    expect(byKey.get('median_weekly_contractor_net')?.value).toBe(1650);
     expect(byKey.get('median_weekly_contractor_net')?.denominator).toBe(3);
     expect(byKey.get('median_weekly_contractor_net')?.sourceSummary.missingOutsideExpenseRecordsExcluded).toBe(1);
+    expect(byKey.get('median_weekly_contractor_net')?.sourceSummary.medianCashAvailableAfterCurrentPaymentObligationsCents).toBe(115000);
+    expect(byKey.get('median_weekly_contractor_net')?.sourceSummary.medianEquipmentOwnershipEconomicsCents).toBe(20000);
+    expect(byKey.get('median_weekly_contractor_net')?.sourceSummary.methodology).toContain('Financing principal reduction is equity');
     expect(byKey.get('negative_settlement_frequency')?.value).toBe(50);
     expect(byKey.get('maintenance_reserve_sufficiency')?.value).toBe(200);
     expect(byKey.get('maintenance_reserve_sufficiency')?.numerator).toBe(1);
@@ -114,7 +117,7 @@ describe('operating KPI calculations from qualifying synthetic source records', 
       const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`, [organizationId, `KPI Period Contractor ${tag}`]);
       const contractorId = contractor.rows[0]!.id;
       for (const [weekStart, cash, expense] of [['2000-01-03',200000,50000],['2000-02-07',300000,100000]] as const) {
-        await db.query(`insert into contractor_weekly_operating_records(organization_id,contractor_id,week_start,week_end,active,settlement_cash_cents,outside_business_expense_cents,qualified_miles,loaded_miles,empty_miles,expense_record_complete,synthetic) values($1,$2,$3::date,($3::date+6)::date,true,$4,$5,2500,2400,100,true,true)`, [organizationId, contractorId, weekStart, cash, expense]);
+        await db.query(`insert into contractor_weekly_operating_records(organization_id,contractor_id,week_start,week_end,active,settlement_cash_cents,outside_business_expense_cents,financing_expense_cents,depreciation_expense_cents,other_current_payment_obligation_cents,qualified_miles,loaded_miles,empty_miles,expense_record_complete,synthetic) values($1,$2,$3::date,($3::date+6)::date,true,$4,$5,0,0,0,2500,2400,100,true,true)`, [organizationId, contractorId, weekStart, cash, expense]);
       }
       for (const [key,outcome,date] of [[`${tag}-jan`,'declined','2000-01-05'],[`${tag}-future`,'declined','2000-02-05']] as const) {
         await db.query(`insert into freight_offer_records(organization_id,contractor_id,offer_key,offer_date,outcome,validity_status,synthetic) values($1,$2,$3,$4::date,$5,'valid',true)`, [organizationId, contractorId, key, date, outcome]);

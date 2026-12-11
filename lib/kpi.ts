@@ -1,4 +1,5 @@
 import type { PoolClient } from 'pg';
+import { CONTRACTOR_EARNINGS_METHODOLOGY } from './contractor-earnings';
 
 export type KpiReportingMode =
   | 'selected_date_range'
@@ -113,21 +114,27 @@ export async function computeOperatingKpis(db: PoolClient, organizationId: strin
 
   const earnings = await scalar(db, `
     select count(*)::text denominator,
-      percentile_cont(0.5) within group(order by (settlement_cash_cents-outside_business_expense_cents))::text median_operating_cents,
+      percentile_cont(0.5) within group(order by (settlement_cash_cents-outside_business_expense_cents-financing_expense_cents-depreciation_expense_cents))::text median_operating_cents,
+      percentile_cont(0.5) within group(order by (settlement_cash_cents-outside_business_expense_cents-financing_principal_cents-financing_expense_cents-refundable_reserve_contribution_cents-other_current_payment_obligation_cents))::text median_cash_available_cents,
+      percentile_cont(0.5) within group(order by (financing_principal_cents-depreciation_expense_cents))::text median_equipment_ownership_cents,
       count(*) filter(where settlement_statement_id is not null)::text settlement_weeks,
       count(*) filter(where settlement_statement_id is null)::text calendar_weeks_without_settlement,
       sum(financing_principal_cents)::text financing_principal_cents,
-      sum(refundable_reserve_contribution_cents)::text refundable_reserve_cents
+      sum(refundable_reserve_contribution_cents)::text refundable_reserve_cents,
+      sum(financing_expense_cents)::text financing_expense_cents,
+      sum(depreciation_expense_cents)::text depreciation_expense_cents,
+      sum(other_current_payment_obligation_cents)::text other_payment_obligation_cents
     from contractor_weekly_operating_records
     where organization_id=$1 and week_start between $3::date and $2::date and active=true and expense_record_complete=true
       and settlement_cash_cents is not null and outside_business_expense_cents is not null
+      and financing_principal_cents is not null and financing_expense_cents is not null and refundable_reserve_contribution_cents is not null and depreciation_expense_cents is not null and other_current_payment_obligation_cents is not null
       and qualified_miles between 2400 and 2700`, [organizationId, periodEnd, activityStart]);
-  const missingExpenses = await scalar(db, `select count(*)::text count from contractor_weekly_operating_records where organization_id=$1 and week_start between $3::date and $2::date and active=true and (expense_record_complete=false or outside_business_expense_cents is null)`, [organizationId, periodEnd, activityStart]);
+  const missingExpenses = await scalar(db, `select count(*)::text count from contractor_weekly_operating_records where organization_id=$1 and week_start between $3::date and $2::date and active=true and (expense_record_complete=false or settlement_cash_cents is null or outside_business_expense_cents is null or financing_principal_cents is null or financing_expense_cents is null or refundable_reserve_contribution_cents is null or depreciation_expense_cents is null or other_current_payment_obligation_cents is null)`, [organizationId, periodEnd, activityStart]);
   {
     const denominator = Number(earnings.denominator ?? 0);
     const medianCents = earnings.median_operating_cents === null ? null : Number(earnings.median_operating_cents);
     const medianDollars = medianCents === null ? null : medianCents / 100;
-    add('median_weekly_contractor_net', medianCents, denominator, medianDollars, medianDollars === null ? 'insufficient complete mileage-qualified earnings data' : `$${medianDollars.toFixed(2)}`, { source: 'contractor_weekly_operating_records; settlement cash less complete outside business expenses', mileageQualification: '2,400–2,700 qualified miles applied', settlementCashWeeks: Number(earnings.settlement_weeks ?? 0), calendarWeeksWithoutSettlementIncluded: Number(earnings.calendar_weeks_without_settlement ?? 0), missingOutsideExpenseRecordsExcluded: Number(missingExpenses.count ?? 0), financingPrincipalCentsDistinguished: Number(earnings.financing_principal_cents ?? 0), refundableReserveContributionCentsDistinguished: Number(earnings.refundable_reserve_cents ?? 0), warning: 'Do not describe this as verified actual contractor profit until actual expense and mileage imports are validated' });
+    add('median_weekly_contractor_net', medianCents, denominator, medianDollars, medianDollars === null ? 'insufficient complete mileage-qualified earnings data' : `$${medianDollars.toFixed(2)}`, { source: 'contractor_weekly_operating_records; complete weekly contractor financial measure components', methodology: CONTRACTOR_EARNINGS_METHODOLOGY, mileageQualification: '2,400–2,700 qualified miles applied', settlementCashWeeks: Number(earnings.settlement_weeks ?? 0), calendarWeeksWithoutSettlementIncluded: Number(earnings.calendar_weeks_without_settlement ?? 0), missingOutsideExpenseRecordsExcluded: Number(missingExpenses.count ?? 0), financingPrincipalCentsDistinguished: Number(earnings.financing_principal_cents ?? 0), refundableReserveContributionCentsDistinguished: Number(earnings.refundable_reserve_cents ?? 0), financingExpenseCentsDistinguished: Number(earnings.financing_expense_cents ?? 0), depreciationExpenseCentsDistinguished: Number(earnings.depreciation_expense_cents ?? 0), otherCurrentPaymentObligationCentsDistinguished: Number(earnings.other_payment_obligation_cents ?? 0), medianCashAvailableAfterCurrentPaymentObligationsCents: earnings.median_cash_available_cents === null ? null : Number(earnings.median_cash_available_cents), medianEquipmentOwnershipEconomicsCents: earnings.median_equipment_ownership_cents === null ? null : Number(earnings.median_equipment_ownership_cents), labels: { operatingIncome: 'operating income before income tax; not spendable cash', cashAvailable: 'cash available after current payment obligations; not operating income', equipmentOwnershipEconomics: 'principal reduction less depreciation; not current cash' }, accountingApprovalRequiredBeforeOperationalUse: true, warning: 'Do not describe this as verified actual contractor profit until actual expense and mileage imports are validated' });
   }
 
   const negative = await scalar(db, `

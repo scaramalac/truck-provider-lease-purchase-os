@@ -6,6 +6,7 @@ import { logoutAction } from '@/lib/actions/auth';
 import { submitContractorDisputeAction } from '@/lib/actions/lifecycle';
 import { electOptionalServiceAction } from '@/lib/actions/ancillary';
 import { formatCents, purchaseScheduleSummary } from '@/lib/lifecycle';
+import { calculateContractorWeeklyFinancialMeasures } from '@/lib/contractor-earnings';
 import { buttonClass, Card, DataTable, Field, inputClass, Pill } from '@/components/ui/primitives';
 
 export default async function ContractorPortalPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
@@ -20,6 +21,7 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
     const assignments = await db.query(`select eu.unit_type,eu.unit_number,eu.vin,eu.model_year,eu.make,eu.model,eu.condition_status,eu.title_status,ea.status,ea.assigned_at::text,ea.ended_at::text from equipment_assignments ea join equipment_units eu on eu.id=ea.equipment_unit_id and eu.organization_id=ea.organization_id where ea.contractor_id=$1 and ea.organization_id=$2 order by ea.assigned_at desc`, [contractorId, context.organizationId]);
     const contracts = await db.query(`select ci.id,ci.status,ci.transaction_type,ci.executable,ci.executed_at::text,po.label program_label,po.contractor_percent,po.weekly_trailer_rent_cents,po.ordinary_trailer_tires_included from contract_instances ci join program_options po on po.config_version_id=ci.config_version_id and po.organization_id=ci.organization_id and po.code=ci.program_option_code where ci.contractor_id=$1 and ci.organization_id=$2 order by ci.created_at desc`, [contractorId, context.organizationId]);
     const settlements = await db.query(`select id,period_start::text,period_end::text,status,gross_linehaul_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,created_at::text from settlement_statements where contractor_id=$1 and organization_id=$2 order by period_end desc limit 52`, [contractorId, context.organizationId]);
+    const weeklyFinancials = await db.query(`select week_start::text,active,expense_record_complete,settlement_cash_cents,outside_business_expense_cents,financing_principal_cents,financing_expense_cents,refundable_reserve_contribution_cents,depreciation_expense_cents,other_current_payment_obligation_cents,qualified_miles::text from contractor_weekly_operating_records where contractor_id=$1 and organization_id=$2 order by week_start desc limit 12`, [contractorId, context.organizationId]);
     const escrowAccounts = await db.query(`select id,account_type,status,opened_at::text from escrow_accounts where contractor_id=$1 and organization_id=$2`, [contractorId, context.organizationId]);
     const escrowTransactions = await db.query(`select t.*,a.account_type from escrow_transactions t join escrow_accounts a on a.id=t.escrow_account_id and a.organization_id=t.organization_id where a.contractor_id=$1 and t.organization_id=$2 order by t.transaction_date desc,t.sequence_number desc limit 200`, [contractorId, context.organizationId]);
     const purchaseSchedules = await db.query(`select ps.*,eu.unit_number,eu.unit_type from purchase_schedules ps join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.organization_id join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id where ci.contractor_id=$1 and ps.organization_id=$2 order by ps.created_at desc`, [contractorId, context.organizationId]);
@@ -33,7 +35,7 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
     const iftaEvents = await db.query(`select event_type,event_subtype,period_year,period_quarter,due_date::text,status,government_pass_through_cents,administration_revenue_cents,refund_cents from ifta_compliance_events where contractor_id=$1 and organization_id=$2 order by due_date nulls last,created_at desc limit 50`, [contractorId, context.organizationId]);
     const serviceCatalog = await db.query(`select id,service_key,name,category,description,third_party_provider,contractor_display_price_cents,contractor_display_billing_frequency,contractor_cancellation_summary,active,legal_approval_status from ancillary_service_catalog where organization_id=$1 order by category,name`, [context.organizationId]);
     const serviceElections = await db.query(`select e.id,e.service_catalog_id,e.status,e.elected_at::text,e.effective_start::text,e.cancellation_refund_cents,c.name service_name,c.category,c.contractor_display_price_cents,c.contractor_display_billing_frequency,c.contractor_cancellation_summary from contractor_service_elections e join ancillary_service_catalog c on c.id=e.service_catalog_id and c.organization_id=e.organization_id where e.contractor_id=$1 and e.organization_id=$2 order by e.created_at desc limit 100`, [contractorId, context.organizationId]);
-    return { contractor: contractor.rows[0], assignments: assignments.rows, contracts: contracts.rows, settlements: settlements.rows, escrowAccounts: escrowAccounts.rows, escrowTransactions: escrowTransactions.rows, purchaseSchedules: purchaseSchedules.rows, purchasePayments: purchasePayments.rows, compliance: compliance.rows, documents: documents.rows, disputes: disputes.rows, notices: notices.rows, ifta: ifta.rows, insurance: insurance.rows, iftaEvents: iftaEvents.rows, serviceCatalog: serviceCatalog.rows, serviceElections: serviceElections.rows };
+    return { contractor: contractor.rows[0], assignments: assignments.rows, contracts: contracts.rows, settlements: settlements.rows, weeklyFinancials: weeklyFinancials.rows, escrowAccounts: escrowAccounts.rows, escrowTransactions: escrowTransactions.rows, purchaseSchedules: purchaseSchedules.rows, purchasePayments: purchasePayments.rows, compliance: compliance.rows, documents: documents.rows, disputes: disputes.rows, notices: notices.rows, ifta: ifta.rows, insurance: insurance.rows, iftaEvents: iftaEvents.rows, serviceCatalog: serviceCatalog.rows, serviceElections: serviceElections.rows };
   }) : null;
 
   const ancillaryPortalData = contractorId && context.organizationId ? await systemDb(async (db) => {
@@ -51,6 +53,19 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
     const rows = contractorData.escrowTransactions.filter((row) => row.escrow_account_id === account.id);
     return { ...account, principal: rows.reduce((sum, row) => sum + Number(row.principal_effect_cents), 0), interestPayable: rows.reduce((sum, row) => sum + Number(row.interest_effect_cents), 0), interestPaid: rows.filter((row) => row.transaction_type === 'interest_payment').reduce((sum, row) => sum + Number(row.amount_cents), 0) };
   }) ?? [];
+
+  const weeklyMeasureRows = (contractorData?.weeklyFinancials ?? []).map((row) => {
+    const measures = calculateContractorWeeklyFinancialMeasures({
+      settlementCashCents: row.settlement_cash_cents === null ? null : Number(row.settlement_cash_cents),
+      outsideBusinessExpenseCents: row.outside_business_expense_cents === null ? null : Number(row.outside_business_expense_cents),
+      financingPrincipalCents: row.financing_principal_cents === null ? null : Number(row.financing_principal_cents),
+      financingExpenseCents: row.financing_expense_cents === null ? null : Number(row.financing_expense_cents),
+      refundableReserveContributionCents: row.refundable_reserve_contribution_cents === null ? null : Number(row.refundable_reserve_contribution_cents),
+      depreciationExpenseCents: row.depreciation_expense_cents === null ? null : Number(row.depreciation_expense_cents),
+      otherCurrentPaymentObligationCents: row.other_current_payment_obligation_cents === null ? null : Number(row.other_current_payment_obligation_cents)
+    });
+    return { row, measures };
+  });
 
   return <main className="min-h-screen p-4 md:p-8">
     <div className="mx-auto max-w-7xl space-y-6">
@@ -94,6 +109,21 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
             <div className="min-w-0"><h3 className="mb-2 text-sm font-semibold">My maintenance service invoices</h3><DataTable headers={['Invoice','Service','Price','Status']} rows={ancillaryPortalData?.maintenance.length ? ancillaryPortalData.maintenance.map((row) => [row.invoice_number,`${row.service_category} — ${row.description}`,row.covered_by_agreement ? 'included/no separate charge' : formatCents(row.selling_price_cents),row.status]) : [['No maintenance invoices','—','—','—']]} /></div>
           </div>
           <p className="mt-3 text-xs text-muted">Optional-service elections are immutable synthetic workflow records pending legal approval and activation. Prices and disclosed service-specific cost components are contractor-facing disclosures; internal margins, compensation arrangements and entity economics are excluded.</p>
+        </Card>
+
+        <Card title="My earnings versus cash available — synthetic methodology">
+          {weeklyMeasureRows.length ? <DataTable headers={['Week', 'Net settlement cash', 'Outside expenses', 'Operating income before tax', 'Principal reduction', 'Financing expense', 'Refundable reserves', 'Cash after current obligations', 'Ownership economics']} rows={weeklyMeasureRows.map(({ row, measures }) => [
+            row.week_start,
+            measures ? formatCents(measures.netSettlementCashCents) : 'missing data',
+            measures ? formatCents(measures.expensesPaidOutsideSettlementCents) : 'missing data',
+            measures ? formatCents(measures.operatingIncomeBeforeIncomeTaxCents) : 'missing data',
+            measures ? formatCents(measures.financingPrincipalReductionCents) : 'missing data',
+            measures ? formatCents(measures.financingExpenseCents) : 'missing data',
+            measures ? formatCents(measures.refundableEscrowReserveContributionCents) : 'missing data',
+            measures ? formatCents(measures.cashAvailableAfterCurrentPaymentObligationsCents) : 'missing data',
+            measures ? formatCents(measures.equipmentOwnershipEconomicsCents) : 'missing data'
+          ])} /> : <p className="text-sm text-muted">No weekly contractor financial-measure records are available. Missing data is not treated as zero earnings.</p>}
+          <p className="mt-3 text-xs text-muted">Operating income before income tax is not spendable cash. Financing principal reduction builds equipment ownership economics but is not an expense; depreciation is an expense but not current cash; refundable escrow/reserve contributions remain contractor-owned allocations. Final accounting approval is required before operational reliance.</p>
         </Card>
 
         <div className="grid gap-4 xl:grid-cols-2">
