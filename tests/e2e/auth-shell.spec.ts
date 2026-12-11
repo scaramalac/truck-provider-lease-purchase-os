@@ -132,7 +132,7 @@ test('owner can upload/download a private document and validate/approve a synthe
   await page.goto('/integrations');
   await expect(page.getByText('bank_statement').first()).toBeVisible();
   await expect(page.getByText('monitoring').first()).toBeVisible();
-  await page.getByLabel('transactional_email credential reference').fill('AKIAIOSFODNN7EXAMPLE-raw-secret-key');
+  await page.getByLabel('transactional_email credential reference').fill('raw-credential-value-not-a-reference');
   const invalidEmailForm = page.locator('form').filter({ has: page.getByLabel('transactional_email credential reference') });
   await invalidEmailForm.getByRole('button', { name: 'Save development adapter configuration' }).click();
   await page.waitForURL(/configError=/);
