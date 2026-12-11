@@ -41,6 +41,15 @@ describe('ownership and lifecycle calculations', () => {
     expect(summary.ownershipControl).toContain('not vested ownership equity');
   });
 
+  it('excludes voided installments from remaining contractual obligations', () => {
+    const summary = purchaseScheduleSummary({ ...schedule, voidedInstallmentCents: 1_000_000 }, [
+      { amountCents: 100_000, principalCents: 96_154, interestCents: 3_846, feeCents: 0 }
+    ]);
+    expect(summary.totalContractualObligation).toBe(5_300_000);
+    expect(summary.adjustedContractualObligation).toBe(4_300_000);
+    expect(summary.remainingContractualObligation).toBe(4_200_000);
+  });
+
   it('locks newer-trailer eligibility to the contract effective year and condition', () => {
     const eligible = newerModelEligibility({ modelYear: 2024, contractEffectiveDate: '2026-06-01T00:00:00Z', conditionStatus: 'serviceable', inspectionPassed: true });
     expect(eligible.eligible).toBe(true);

@@ -34,6 +34,7 @@ export type PurchaseScheduleInput = {
   residualObligationCents: number;
   contractualMaturityDate?: string | null;
   projectedOwnershipDate?: string | null;
+  voidedInstallmentCents?: number;
 };
 
 export type PurchasePaymentInput = { amountCents: number; principalCents: number; interestCents: number; feeCents: number; paymentDate?: string | null };
@@ -46,14 +47,18 @@ export function purchaseScheduleSummary(schedule: PurchaseScheduleInput, payment
   const feesPaid = activePayments.reduce((sum, payment) => sum + payment.feeCents, 0);
   const scheduledInstallmentTotal = schedule.weeklyPaymentCents * schedule.termWeeks;
   const totalContractualObligation = schedule.initialPaymentCents + scheduledInstallmentTotal + schedule.purchaseOptionCents + schedule.residualObligationCents;
+  const voidedInstallmentCents = Math.max(0, schedule.voidedInstallmentCents ?? 0);
+  const adjustedContractualObligation = Math.max(0, totalContractualObligation - voidedInstallmentCents);
   const remainingPrincipal = Math.max(0, schedule.agreedEquipmentValueCents - principalPaid);
-  const remainingContractualObligation = Math.max(0, totalContractualObligation - paidAmount);
-  const paymentProgressPercent = totalContractualObligation ? Math.round(paidAmount / totalContractualObligation * 10000) / 100 : 0;
+  const remainingContractualObligation = Math.max(0, adjustedContractualObligation - paidAmount);
+  const paymentProgressPercent = adjustedContractualObligation ? Math.min(100, Math.round(paidAmount / adjustedContractualObligation * 10000) / 100) : 0;
   const ownershipProgressPercent = schedule.agreedEquipmentValueCents ? Math.round(principalPaid / schedule.agreedEquipmentValueCents * 10000) / 100 : 0;
   const fullyPaid = remainingContractualObligation === 0 && remainingPrincipal === 0;
   return {
     scheduledInstallmentTotal,
     totalContractualObligation,
+    voidedInstallmentCents,
+    adjustedContractualObligation,
     paidAmount,
     principalPaid,
     financingPaid,
