@@ -66,7 +66,7 @@ test('owner can manage synthetic contractor application, equipment history, and 
   await page.goto('/ownership-progress');
   await expect(page.getByRole('heading', { name: 'Ownership and purchase balance management' })).toBeVisible();
   await expect(page.getByText('Synthetic Contractor 1 LLC / TR-SYN-1').first()).toBeVisible();
-  await page.locator('select[aria-label="Purchase schedule"]').first().selectOption({ index: 0 });
+  await page.locator('select[aria-label="Purchase schedule"]').first().selectOption({ label: 'Synthetic Contractor 3 LLC — TR-SYN-3' });
   await page.locator('input[aria-label="Payment date"]').fill('2026-12-03');
   await page.locator('input[placeholder="Amount cents"]').fill('50000');
   await page.locator('input[placeholder="Principal cents"]').fill('99999');
@@ -75,11 +75,11 @@ test('owner can manage synthetic contractor application, equipment history, and 
   await page.getByRole('button', { name: 'Record payment' }).click();
   await expect(page.getByText('Payment rejected: principal + financing/interest + fees must exactly equal the payment amount.')).toBeVisible();
   await expect(page.getByText(/Application error|ERROR \d+/)).toHaveCount(0);
-  await page.locator('select[aria-label="Purchase schedule"]').first().selectOption({ index: 0 });
+  await page.locator('select[aria-label="Purchase schedule"]').first().selectOption({ label: 'Synthetic Contractor 3 LLC — TR-SYN-3' });
   await page.locator('input[aria-label="Payment date"]').fill('2026-12-03');
-  await page.locator('input[placeholder="Amount cents"]').fill('65000');
-  await page.locator('input[placeholder="Principal cents"]').fill('64103');
-  await page.locator('input[placeholder="Financing/interest cents"]').fill('897');
+  await page.locator('input[placeholder="Amount cents"]').fill('75000');
+  await page.locator('input[placeholder="Principal cents"]').fill('70512');
+  await page.locator('input[placeholder="Financing/interest cents"]').fill('4488');
   await page.locator('input[placeholder="Fee cents"]').fill('0');
   await page.locator('input[placeholder="Synthetic source reference"]').fill(`e2e-payment-${Date.now()}`);
   await page.getByRole('button', { name: 'Record payment' }).click();
@@ -127,4 +127,21 @@ test('owner can review contractor disputes while unauthorized roles remain scope
   await page.goto('/disputes');
   await expect(page.getByRole('heading', { name: 'Complaints and disputes' })).toBeVisible();
   await expect(page.getByText('Confidential contractor dispute workflow')).toBeVisible();
+});
+
+test('owner can review Equipment Group acquisition financing portfolio and record a documented synthetic acquisition', async ({ page }) => {
+  await signInOwner(page);
+  await page.goto('/equipment-financing');
+  await expect(page.getByRole('heading', { name: 'Equipment Group acquisition and financing portfolio' })).toBeVisible();
+  await expect(page.getByText('principal is capital recovery, not profit').first()).toBeVisible();
+  await expect(page.getByText('never acquisition capital').first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Financing income collected' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Credit exposure' })).toBeVisible();
+  await page.locator('input[name="acquisitionDate"]').fill('2026-01-10');
+  await page.locator('input[name="valuationDate"]').fill('2026-01-08');
+  await page.locator('input[name="auctionSource"]').fill(`Synthetic browser auction ${Date.now()}`);
+  await page.getByRole('button', { name: 'Record acquisition' }).click();
+  await expect(page.getByText('Synthetic Equipment Group workflow record saved.')).toBeVisible();
+  await expect(page.getByText('FMV less landed cost')).toBeVisible();
+  await expect(page.getByText(/Application error|ERROR \d+/)).toHaveCount(0);
 });

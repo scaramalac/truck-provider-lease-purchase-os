@@ -8,6 +8,7 @@ import { migrationDatabaseUrl } from './migration-env';
 import { calculateSettlement, addDaysIso } from '../lib/settlements';
 import { calculateDailyPrincipalBalances, calculateExactSimpleInterestCents } from '../lib/escrow';
 import { computeAndStoreKpis } from '../lib/kpi';
+import { financingRateEquivalentPercent } from '../lib/finance/equipment-group';
 import { storeDocumentBytes, readDocumentBytes } from '../lib/storage';
 import { auditLog, objectHash } from '../lib/audit';
 
@@ -188,7 +189,7 @@ async function main() {
     const equipmentEntity = await one<{ id: string }>(db, `select id from legal_entities where organization_id=$1 and legal_name='Equipment Group LLC'`, [organizationId]);
 
     for (const entity of [truckProvider.id, equipmentEntity.id]) {
-      for (const year of [2026, 2027, 2028, 2029]) {
+      for (const year of [2025, 2026, 2027, 2028, 2029]) {
         for (let month = 0; month < 12; month += 1) {
           const exists = await existingId(
             db,
@@ -321,15 +322,77 @@ async function main() {
         [organizationId, tractorId, contractorId, isoTime(addDaysIso(START, -3)), `${SIM} initial equipment assignment`]
       );
 
+      let acquisitionId = await existingId(db, `select id from equipment_acquisition_records where organization_id=$1 and equipment_unit_id=$2 order by created_at limit 1`, [organizationId, tractorId]);
+      if (!acquisitionId) {
+        const marketValue = agreedValue;
+        const auctionPrice = Math.round(marketValue * 0.70);
+        const landedCost = Math.round(marketValue * 0.75);
+        const acquisitionGap = landedCost - auctionPrice;
+        const scale = acquisitionGap / 300000;
+        const buyerFees = Math.round(100000 * scale);
+        const transportation = Math.round(50000 * scale);
+        const inspection = Math.round(50000 * scale);
+        const reconditioning = acquisitionGap - buyerFees - transportation - inspection;
+        const valuationId = (await db.query<{ id: string }>(
+          `insert into equipment_market_valuations(organization_id,equipment_unit_id,valuation_date,fair_market_value_cents,comparable_equipment_description,mileage,condition_summary,specifications_summary,valuation_source,synthetic)
+           values($1,$2,date '2025-12-15',$3,$4,$5,$6,$7,$8,true) returning id`,
+          [organizationId, tractorId, marketValue, `Synthetic comparable tractor for contractor ${spec.index}`, 410000 + spec.index * 12000, 'used auction condition; reconditioning required', 'synthetic lifecycle tractor specifications', 'synthetic comparable auction/retail valuation evidence']
+        )).rows[0]!.id;
+        acquisitionId = (await db.query<{ id: string }>(
+          `insert into equipment_acquisition_records(organization_id,equipment_unit_id,market_valuation_id,acquisition_date,auction_source,fair_market_value_cents,auction_discount_percent,auction_purchase_price_cents,auction_buyer_fees_cents,transportation_cents,inspection_certification_cents,reconditioning_repairs_cents,total_landed_cost_cents,status,synthetic)
+           values($1,$2,$3,date '2025-12-20','synthetic auction source',$4,30,$5,$6,$7,$8,$9,$10,'ready_for_placement',true) returning id`,
+          [organizationId, tractorId, valuationId, marketValue, auctionPrice, buyerFees, transportation, inspection, reconditioning, landedCost]
+        )).rows[0]!.id;
+      }
+      const acquisitionLandedCost = Number((await one<{ cost: string }>(db, `select total_landed_cost_cents::text cost from equipment_acquisition_records where organization_id=$1 and id=$2`, [organizationId, acquisitionId])).cost);
+      const financingRate = financingRateEquivalentPercent({ financedBalanceCents: agreedValue, weeklyPaymentCents: spec.weeklyPaymentCents, termWeeks: spec.termWeeks });
+
       let scheduleId = await existingId(db, `select id from purchase_schedules where organization_id=$1 and contract_instance_id=$2 and equipment_unit_id=$3`, [organizationId, contractId, tractorId]);
       const maturityDate = addWeeks(START, spec.termWeeks);
       if (!scheduleId) {
         scheduleId = (await db.query<{ id: string }>(
-          `insert into purchase_schedules(organization_id,contract_instance_id,equipment_unit_id,agreed_equipment_value_cents,initial_payment_cents,weekly_payment_cents,term_weeks,deferred_payment_weeks,financing_charge_cents,purchase_option_cents,residual_obligation_cents,prepayment_penalty_cents,status,transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,title_transfer_status,synthetic)
-           values($1,$2,$3,$4,0,$5,$6,0,$7,0,0,0,'active','purchase_option_lease','counsel_review_required',$8::date,$8::date,'blocked_legal_review',true) returning id`,
-          [organizationId, contractId, tractorId, agreedValue, spec.weeklyPaymentCents, spec.termWeeks, spec.financingChargeCents, maturityDate]
+          `insert into purchase_schedules(organization_id,contract_instance_id,equipment_unit_id,agreed_equipment_value_cents,initial_payment_cents,weekly_payment_cents,term_weeks,deferred_payment_weeks,financing_charge_cents,purchase_option_cents,residual_obligation_cents,prepayment_penalty_cents,status,transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,title_transfer_status,equipment_acquisition_record_id,financing_provider_entity_id,effective_annual_rate_equivalent_bps,financing_disclosure_status,contractor_payment_continuation_permitted,related_party_disclosure_required,in_house_financing,synthetic)
+           values($1,$2,$3,$4,0,$5,$6,0,$7,0,0,0,'active','purchase_option_lease','counsel_review_required',$8::date,$8::date,'blocked_legal_review',$9,$10,$11,'counsel_review_required',true,true,true,true) returning id`,
+          [organizationId, contractId, tractorId, agreedValue, spec.weeklyPaymentCents, spec.termWeeks, spec.financingChargeCents, maturityDate, acquisitionId, equipmentEntity.id, Math.round(financingRate.effectiveAnnualRateEquivalentPercent * 100)]
         )).rows[0]!.id;
       }
+
+      await db.query(
+        `update purchase_schedules set equipment_acquisition_record_id=$3,financing_provider_entity_id=$4,effective_annual_rate_equivalent_bps=$5,in_house_financing=true,related_party_disclosure_required=true,contractor_payment_continuation_permitted=true where organization_id=$1 and id=$2`,
+        [organizationId, scheduleId, acquisitionId, equipmentEntity.id, Math.round(financingRate.effectiveAnnualRateEquivalentPercent * 100)]
+      );
+      journalEntryIds.push(await postJournal(db, {
+        organizationId,
+        legalEntityId: equipmentEntity.id,
+        date: '2025-12-20',
+        sourceType: 'equipment_group_auction_acquisition',
+        sourceReference: `${SIM}-acquisition-${spec.index}`,
+        memo: `Synthetic Equipment Group auction acquisition capitalization contractor tractor ${spec.index}`,
+        lines: [
+          { accountCode: '1300', debitCents: acquisitionLandedCost, memo: 'Equipment inventory at documented landed cost' },
+          { accountCode: '1000', creditCents: acquisitionLandedCost, memo: 'Acquisition capital deployment; never contractor escrow or refundable reserves' }
+        ],
+        preparedBy: controller.id,
+        approvedBy: owner.id,
+        postedBy: poster.id
+      }));
+      journalEntryIds.push(await postJournal(db, {
+        organizationId,
+        legalEntityId: equipmentEntity.id,
+        date: START,
+        sourceType: 'equipment_group_in_house_financing_origination',
+        sourceReference: `${SIM}-origination-${spec.index}`,
+        memo: `Synthetic Equipment Group origination contractor ${spec.index}; accounting characterization unresolved`,
+        lines: [
+          { accountCode: '1310', contractorId, debitCents: agreedValue, memo: 'Equipment financing receivable principal' },
+          { accountCode: '4300', contractorId, creditCents: agreedValue, memo: 'Equipment sale revenue at documented synthetic selling price' },
+          { accountCode: '5200', debitCents: acquisitionLandedCost, memo: 'Equipment cost of sales at documented landed cost' },
+          { accountCode: '1300', creditCents: acquisitionLandedCost, memo: 'Equipment inventory relief' }
+        ],
+        preparedBy: controller.id,
+        approvedBy: owner.id,
+        postedBy: poster.id
+      }));
 
       const installmentCount = Number((await one<{ count: string }>(db, `select count(*)::text count from purchase_schedule_installments where organization_id=$1 and purchase_schedule_id=$2`, [organizationId, scheduleId])).count);
       const financingAllocation = distribute(spec.financingChargeCents, spec.termWeeks);
@@ -357,7 +420,39 @@ async function main() {
              values($1,$2,$3::date,$4,$5,$6,0,$7,true)`,
             [organizationId, scheduleId, addWeeks(START, installment), spec.weeklyPaymentCents, spec.weeklyPaymentCents - financing, financing, sourceReference]
           );
+          journalEntryIds.push(await postJournal(db, {
+            organizationId,
+            legalEntityId: equipmentEntity.id,
+            date: addWeeks(START, installment),
+            sourceType: 'equipment_group_in_house_financing_payment',
+            sourceReference: `${sourceReference}-journal`,
+            memo: `Synthetic Equipment Group installment payment contractor ${spec.index}; principal is capital recovery`,
+            lines: [
+              { accountCode: '1000', contractorId, debitCents: spec.weeklyPaymentCents, memo: 'Installment cash receipt' },
+              { accountCode: '1310', contractorId, creditCents: spec.weeklyPaymentCents - financing, memo: 'Financing receivable principal recovery' },
+              { accountCode: '4310', contractorId, creditCents: financing, memo: 'Equipment financing income' }
+            ],
+            preparedBy: controller.id,
+            approvedBy: owner.id,
+            postedBy: poster.id
+          }));
         }
+        journalEntryIds.push(await postJournal(db, {
+          organizationId,
+          legalEntityId: equipmentEntity.id,
+          date: addWeeks(START, installment),
+          sourceType: 'equipment_group_in_house_financing_payment',
+          sourceReference: `${sourceReference}-journal`,
+          memo: `Synthetic Equipment Group installment payment contractor ${spec.index}; principal is capital recovery`,
+          lines: [
+            { accountCode: '1000', contractorId, debitCents: spec.weeklyPaymentCents, memo: 'Installment cash receipt' },
+            { accountCode: '1310', contractorId, creditCents: spec.weeklyPaymentCents - financing, memo: 'Financing receivable principal recovery' },
+            { accountCode: '4310', contractorId, creditCents: financing, memo: 'Equipment financing income' }
+          ],
+          preparedBy: controller.id,
+          approvedBy: owner.id,
+          postedBy: poster.id
+        }));
         await db.query(
           `update purchase_schedule_installments set status='paid' where organization_id=$1 and purchase_schedule_id=$2 and installment_number=$3`,
           [organizationId, scheduleId, installment]
@@ -381,7 +476,39 @@ async function main() {
              values($1,$2,$3::date,$4,$5,$6,0,$7,true)`,
             [organizationId, scheduleId, payoffDate, Number(remaining.amount), Number(remaining.principal), Number(remaining.financing), sourceReference]
           );
+          journalEntryIds.push(await postJournal(db, {
+            organizationId,
+            legalEntityId: equipmentEntity.id,
+            date: payoffDate,
+            sourceType: 'equipment_group_in_house_financing_payment',
+            sourceReference: `${sourceReference}-journal`,
+            memo: `Synthetic Equipment Group early payoff contractor ${spec.index}; zero prepayment penalty`,
+            lines: [
+              { accountCode: '1000', contractorId, debitCents: Number(remaining.amount), memo: 'Early payoff cash receipt' },
+              { accountCode: '1310', contractorId, creditCents: Number(remaining.principal), memo: 'Financing receivable principal recovery' },
+              { accountCode: '4310', contractorId, creditCents: Number(remaining.financing), memo: 'Equipment financing income' }
+            ],
+            preparedBy: controller.id,
+            approvedBy: owner.id,
+            postedBy: poster.id
+          }));
         }
+        journalEntryIds.push(await postJournal(db, {
+          organizationId,
+          legalEntityId: equipmentEntity.id,
+          date: payoffDate,
+          sourceType: 'equipment_group_in_house_financing_payment',
+          sourceReference: `${sourceReference}-journal`,
+          memo: `Synthetic Equipment Group early payoff contractor ${spec.index}; zero prepayment penalty`,
+          lines: [
+            { accountCode: '1000', contractorId, debitCents: Number(remaining.amount), memo: 'Early payoff cash receipt' },
+            { accountCode: '1310', contractorId, creditCents: Number(remaining.principal), memo: 'Financing receivable principal recovery' },
+            { accountCode: '4310', contractorId, creditCents: Number(remaining.financing), memo: 'Equipment financing income' }
+          ],
+          preparedBy: controller.id,
+          approvedBy: owner.id,
+          postedBy: poster.id
+        }));
         await db.query(`update purchase_schedule_installments set status='paid' where organization_id=$1 and purchase_schedule_id=$2 and installment_number>$3`, [organizationId, scheduleId, paidThrough]);
       } else if (spec.outcome === 'early_termination') {
         await db.query(`update purchase_schedule_installments set status='void' where organization_id=$1 and purchase_schedule_id=$2 and installment_number>$3`, [organizationId, scheduleId, paidThrough]);
@@ -545,7 +672,7 @@ async function main() {
         const settlementCashCents = settlementId
           ? Number((await one<{ net: string }>(db, `select net_settlement_cents::text net from settlement_statements where organization_id=$1 and id=$2`, [organizationId, settlementId])).net)
           : active ? 185000 + spec.index * 9000 + (week % 8) * 3500 : null;
-        const completeExpenses = !(spec.index === 4 && week === 5);
+        const completeExpenses = active && !(spec.index === 4 && week === 5);
         const outsideExpenseCents = active ? 61000 + spec.index * 1600 + (week % 6) * 900 : 12000;
         const qualifiedMiles = active ? 2400 + ((week * 13 + spec.index * 17) % 301) : null;
         const emptyMiles = active && qualifiedMiles ? Math.round(qualifiedMiles * (10 + spec.index) / 100) : 0;
@@ -729,6 +856,32 @@ async function main() {
     const schedule3 = String(summaryByIndex.get(3)!.purchaseScheduleId);
     await db.query(`update contractors set status='terminated' where organization_id=$1 and id=$2`, [organizationId, contractor3]);
     await db.query(`update purchase_schedules set status='terminated',title_transfer_status='not_in_process',contract_outcome_type='voluntary_exit',outcome_recorded_at=date '2026-07-06' where organization_id=$1 and id=$2`, [organizationId, schedule3]);
+    const delinquencyExists = await existingId(db, `select id from equipment_financing_delinquency_events where organization_id=$1 and purchase_schedule_id=$2 and event_type='default' and event_date=date '2026-07-06'`, [organizationId, schedule3]);
+    if (!delinquencyExists) {
+      await db.query(
+        `insert into equipment_financing_delinquency_events(organization_id,purchase_schedule_id,event_type,event_date,amount_due_cents,days_past_due,cure_deadline,status,notes,synthetic)
+         values($1,$2,'default',date '2026-07-06',75000,30,date '2026-07-20','defaulted','Synthetic early-exit default workflow; lawful cure/repossession rights require counsel approval',true)`,
+        [organizationId, schedule3]
+      );
+    }
+    const recoveryExists = await existingId(db, `select id from equipment_repossession_recovery_events where organization_id=$1 and purchase_schedule_id=$2 and event_type='legal_review' and event_date=date '2026-07-07'`, [organizationId, schedule3]);
+    if (!recoveryExists) {
+      await db.query(
+        `insert into equipment_repossession_recovery_events(organization_id,purchase_schedule_id,equipment_acquisition_record_id,event_type,event_date,cost_cents,recovery_value_cents,outstanding_balance_cents,status,legal_review_status,notes,synthetic)
+         select $1,ps.id,ps.equipment_acquisition_record_id,'legal_review',date '2026-07-07',0,0,ps.agreed_equipment_value_cents-coalesce((select sum(principal_cents) from purchase_payment_events where purchase_schedule_id=ps.id and organization_id=ps.organization_id),0),'open','counsel_review_required','Synthetic lawful-recovery review placeholder; no repossession action approved or executed',true
+           from purchase_schedules ps where ps.organization_id=$1 and ps.id=$2`,
+        [organizationId, schedule3]
+      );
+    }
+    const eclExists = await existingId(db, `select id from equipment_credit_loss_assessments where organization_id=$1 and purchase_schedule_id=$2 and assessment_date=date '2026-07-06'`, [organizationId, schedule3]);
+    if (!eclExists) {
+      await db.query(
+        `insert into equipment_credit_loss_assessments(organization_id,purchase_schedule_id,assessment_date,outstanding_principal_cents,expected_credit_loss_cents,probability_of_default_percent,loss_given_default_percent,methodology,accounting_approval_status,synthetic)
+         select $1,ps.id,date '2026-07-06',greatest(0,ps.agreed_equipment_value_cents-coalesce((select sum(principal_cents) from purchase_payment_events where purchase_schedule_id=ps.id and organization_id=ps.organization_id),0)),150000,100,25,'Synthetic lifecycle conservative default assessment; accounting approval required before operational reporting','accounting_review_required',true
+           from purchase_schedules ps where ps.organization_id=$1 and ps.id=$2`,
+        [organizationId, schedule3]
+      );
+    }
     await ensureLifecycleEvent(db, organizationId, contractor3, owner.id, 'early_termination_processed', '2026-07-06', { reason: 'synthetic voluntary early termination', finalAccountingRequired: true });
 
     const contractor4 = String(summaryByIndex.get(4)!.contractorId);
@@ -1168,6 +1321,12 @@ async function main() {
       validDeclinedFreightOfferCount: await counts(`select count(*)::text count from freight_offer_records where organization_id=$1 and validity_status='valid' and outcome='declined'`, [organizationId]),
       maintenanceProjectionCount: await counts(`select count(*)::text count from maintenance_projected_obligations where organization_id=$1 and obligation_key like $2`, [organizationId, `${SIM}-maintenance-projection-%`]),
       refinancedOriginalScheduleCount: await counts(`select count(*)::text count from purchase_schedules ps join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id where ps.organization_id=$1 and ci.input_hash like $2 and ps.contract_outcome_type='refinancing'`, [organizationId, `${SIM}-contract-%`]),
+      equipmentAcquisitionRecordCount: await counts(`select count(*)::text count from equipment_acquisition_records where organization_id=$1 and auction_source='synthetic auction source'`, [organizationId]),
+      inHouseFinancingScheduleCount: await counts(`select count(*)::text count from purchase_schedules ps join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id where ps.organization_id=$1 and ci.input_hash like $2 and ps.in_house_financing=true`, [organizationId, `${SIM}-contract-%`]),
+      equipmentFinancingJournalCount: await counts(`select count(*)::text count from posting_batches where organization_id=$1 and source_type like $2`, [organizationId, `equipment_group_in_house_financing%`]),
+      equipmentDelinquencyEventCount: await counts(`select count(*)::text count from equipment_financing_delinquency_events where organization_id=$1`, [organizationId]),
+      equipmentCreditLossAssessmentCount: await counts(`select count(*)::text count from equipment_credit_loss_assessments where organization_id=$1`, [organizationId]),
+      equipmentRecoveryWorkflowCount: await counts(`select count(*)::text count from equipment_repossession_recovery_events where organization_id=$1`, [organizationId]),
       replacementCohortScheduleCount: await counts(`select count(*)::text count from purchase_schedules ps join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id where ps.organization_id=$1 and ci.input_hash like $2 and ps.original_purchase_schedule_id is not null`, [organizationId, `${SIM}-contract-%`]),
       partialEscrowRefundCount: await counts(`select count(*)::text count from escrow_transactions where organization_id=$1 and source_reference=$2`, [organizationId, `${SIM}-partial-refund-4`]),
       overdueOpenEscrowAccountCount: await counts(`select count(*)::text count from escrow_accounts where organization_id=$1 and termination_date is not null and refund_status='pending' and legal_refund_due_date < date '2029-01-31'`, [organizationId]),
@@ -1209,6 +1368,7 @@ async function main() {
       ['valid and invalid freight offer source records', invariants.freightOfferRecordCount === 436 && invariants.validFreightOfferCount === 410 && invariants.validDeclinedFreightOfferCount === 49],
       ['projected maintenance obligations', invariants.maintenanceProjectionCount === 15],
       ['refinanced contractor original cohort and replacement schedule', invariants.refinancedOriginalScheduleCount === 1 && invariants.replacementCohortScheduleCount === 1],
+      ['Equipment Group acquisitions financing ledger and credit workflow', invariants.equipmentAcquisitionRecordCount >= 5 && invariants.inHouseFinancingScheduleCount >= 5 && invariants.equipmentFinancingJournalCount >= 228 && invariants.equipmentDelinquencyEventCount === 1 && invariants.equipmentCreditLossAssessmentCount === 1 && invariants.equipmentRecoveryWorkflowCount === 1],
       ['partial and overdue escrow refund control records', invariants.partialEscrowRefundCount === 1 && invariants.overdueOpenEscrowAccountCount >= 1],
       ['ancillary elections insurance cancellation permit transaction tax filings and Indiana scenario', invariants.ancillaryLifecycleElectionCount === 5 && invariants.ancillaryCancelledInsuranceCount === 1 && invariants.ancillaryPermitPendingChargeCount === 1 && invariants.ancillaryTaxFilingCount === 5 && invariants.indianaScenarioCount === 1],
       ['KPI snapshots computed', invariants.kpiSnapshotCount > 0],

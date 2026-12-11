@@ -179,6 +179,19 @@ export function equipmentFinancingModel(inputs: EquipmentGroupInputShape) {
   };
 }
 
+export function financingRateEquivalentPercent(input: { financedBalanceCents: number; weeklyPaymentCents: number; termWeeks: number; startupDeferralWeeks?: number; finalPaymentCents?: number }) {
+  const deferral = input.startupDeferralWeeks ?? 0;
+  const payments = Array.from({ length: input.termWeeks }, (_, index) => ({ week: deferral + index + 1, amountCents: input.weeklyPaymentCents }));
+  if (input.finalPaymentCents) payments.push({ week: deferral + input.termWeeks, amountCents: input.finalPaymentCents });
+  const total = payments.reduce((sum, payment) => sum + payment.amountCents, 0);
+  if (total <= input.financedBalanceCents || input.financedBalanceCents <= 0) return { implicitNominalAnnualRatePercent: 0, effectiveAnnualRateEquivalentPercent: 0 };
+  const weeklyRate = solveWeeklyRate(input.financedBalanceCents, payments);
+  return {
+    implicitNominalAnnualRatePercent: roundMoney(weeklyRate * 52 * 100),
+    effectiveAnnualRateEquivalentPercent: roundMoney((Math.pow(1 + weeklyRate, 52) - 1) * 100)
+  };
+}
+
 function irrFromMonthlyCashFlows(cashFlows: number[]) {
   const npv = (rate: number) => cashFlows.reduce((sum, flow, index) => sum + flow / Math.pow(1 + rate, index), 0);
   let low = -0.99;

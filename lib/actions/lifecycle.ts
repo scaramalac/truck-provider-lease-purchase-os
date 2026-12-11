@@ -6,8 +6,11 @@ import { requireContractorContext, requirePermission } from '@/lib/auth/guard';
 import { auditLog, objectHash } from '@/lib/audit';
 import { withDbContext } from '@/lib/db';
 import { allocateLevelPayment } from '@/lib/lifecycle';
+import { financingRateEquivalentPercent } from '@/lib/finance/equipment-group';
+import { postEquipmentFinancingOriginationJournal, postEquipmentFinancingPaymentJournal } from '@/lib/finance/equipment-group-accounting';
 
 const uuid = z.string().uuid();
+const optionalUuid = z.preprocess((value) => value === '' || value === null ? undefined : value, z.string().uuid().optional());
 
 export async function submitContractorApplicationAction(formData: FormData) {
   const context = await requirePermission('contractor.onboarding.manage');
@@ -195,7 +198,7 @@ export async function endEquipmentAssignmentAction(formData: FormData) {
 
 export async function createPurchaseScheduleAction(formData: FormData) {
   const context = await requirePermission('purchase.manage');
-  const parsed = z.object({ contractInstanceId: uuid, equipmentUnitId: uuid, agreedEquipmentValueCents: z.coerce.number().int().min(0), initialPaymentCents: z.coerce.number().int().min(0).default(0), weeklyPaymentCents: z.coerce.number().int().min(0), termWeeks: z.coerce.number().int().min(1).max(260), deferredPaymentWeeks: z.coerce.number().int().min(0).default(0), financingChargeCents: z.coerce.number().int().min(0).default(0), purchaseOptionCents: z.coerce.number().int().min(0).default(0), residualObligationCents: z.coerce.number().int().min(0).default(0), transactionStructure: z.enum(['counsel_unresolved','true_lease','purchase_option_lease','secured_financing']).default('counsel_unresolved') }).parse(Object.fromEntries(formData));
+  const parsed = z.object({ contractInstanceId: uuid, equipmentUnitId: uuid, agreedEquipmentValueCents: z.coerce.number().int().min(0), initialPaymentCents: z.coerce.number().int().min(0).default(0), weeklyPaymentCents: z.coerce.number().int().min(0), termWeeks: z.coerce.number().int().min(1).max(260), deferredPaymentWeeks: z.coerce.number().int().min(0).default(0), financingChargeCents: z.coerce.number().int().min(0).default(0), purchaseOptionCents: z.coerce.number().int().min(0).default(0), residualObligationCents: z.coerce.number().int().min(0).default(0), transactionStructure: z.enum(['counsel_unresolved','true_lease','purchase_option_lease','secured_financing']).default('counsel_unresolved'), equipmentAcquisitionRecordId: optionalUuid, inHouseFinancing: z.preprocess((value) => value === 'on' || value === 'true' || value === true, z.boolean()).default(false) }).parse(Object.fromEntries(formData));
   try {
     allocateLevelPayment(parsed);
   } catch {
@@ -203,12 +206,24 @@ export async function createPurchaseScheduleAction(formData: FormData) {
   }
   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const maturity = await db.query<{ maturity: string }>(`select (current_date + (($2)::text || ' weeks')::interval)::date::text maturity`, [parsed.contractInstanceId, parsed.termWeeks + parsed.deferredPaymentWeeks]);
+    const financedPrincipal = Math.max(0, parsed.agreedEquipmentValueCents - parsed.initialPaymentCents);
+    const rate = financingRateEquivalentPercent({ financedBalanceCents: financedPrincipal, weeklyPaymentCents: parsed.weeklyPaymentCents, termWeeks: parsed.termWeeks, startupDeferralWeeks: parsed.deferredPaymentWeeks });
+    const equipmentGroup = parsed.inHouseFinancing ? await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Equipment Group LLC' limit 1`, [context.organizationId]) : { rows: [] as { id: string }[] };
+    if (parsed.inHouseFinancing && !equipmentGroup.rows[0]) throw new Error('Equipment Group LLC legal entity is required for in-house financing');
+    if (parsed.inHouseFinancing && !parsed.equipmentAcquisitionRecordId) throw new Error('documented equipment acquisition record is required for in-house financing');
+    if (parsed.inHouseFinancing && ![52, 78, 104, 130, 156].includes(parsed.termWeeks)) throw new Error('in-house financing term must correspond to 12, 18, 24, 30, or 36 months');
     const schedule = await db.query<{ id: string }>(
-      `insert into purchase_schedules(organization_id,contract_instance_id,equipment_unit_id,agreed_equipment_value_cents,initial_payment_cents,weekly_payment_cents,term_weeks,deferred_payment_weeks,financing_charge_cents,purchase_option_cents,residual_obligation_cents,prepayment_penalty_cents,status,transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,title_transfer_status)
-       values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,0,'draft',$12,'counsel_review_required',$13,$13,'blocked_legal_review') returning id`,
-      [context.organizationId, parsed.contractInstanceId, parsed.equipmentUnitId, parsed.agreedEquipmentValueCents, parsed.initialPaymentCents, parsed.weeklyPaymentCents, parsed.termWeeks, parsed.deferredPaymentWeeks, parsed.financingChargeCents, parsed.purchaseOptionCents, parsed.residualObligationCents, parsed.transactionStructure, maturity.rows[0]!.maturity]
+      `insert into purchase_schedules(organization_id,contract_instance_id,equipment_unit_id,agreed_equipment_value_cents,initial_payment_cents,weekly_payment_cents,term_weeks,deferred_payment_weeks,financing_charge_cents,purchase_option_cents,residual_obligation_cents,prepayment_penalty_cents,status,transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,title_transfer_status,equipment_acquisition_record_id,financing_provider_entity_id,effective_annual_rate_equivalent_bps,financing_disclosure_status,contractor_payment_continuation_permitted,related_party_disclosure_required,in_house_financing)
+       values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,0,'draft',$12,'counsel_review_required',$13,$13,'blocked_legal_review',$14,$15,$16,'counsel_review_required',true,true,$17) returning id`,
+      [context.organizationId, parsed.contractInstanceId, parsed.equipmentUnitId, parsed.agreedEquipmentValueCents, parsed.initialPaymentCents, parsed.weeklyPaymentCents, parsed.termWeeks, parsed.deferredPaymentWeeks, parsed.financingChargeCents, parsed.purchaseOptionCents, parsed.residualObligationCents, parsed.transactionStructure, maturity.rows[0]!.maturity, parsed.equipmentAcquisitionRecordId ?? null, equipmentGroup.rows[0]?.id ?? null, Math.round(rate.effectiveAnnualRateEquivalentPercent * 100), parsed.inHouseFinancing]
     );
     const scheduleId = schedule.rows[0]!.id;
+    if (parsed.inHouseFinancing) {
+      const acquisition = await db.query<{ total_landed_cost_cents: string }>(`select total_landed_cost_cents::text from equipment_acquisition_records where organization_id=$1 and id=$2`, [context.organizationId, parsed.equipmentAcquisitionRecordId]);
+      const contract = await db.query<{ contractor_id: string }>(`select contractor_id from contract_instances where organization_id=$1 and id=$2`, [context.organizationId, parsed.contractInstanceId]);
+      if (!acquisition.rows[0]) throw new Error('equipment acquisition record not found in organization');
+      await postEquipmentFinancingOriginationJournal(db, { organizationId: context.organizationId, actorUserId: context.session.userId, entryDate: new Date().toISOString().slice(0, 10), purchaseScheduleId: scheduleId, contractorId: contract.rows[0]?.contractor_id ?? null, salePriceCents: parsed.agreedEquipmentValueCents, initialPaymentCents: parsed.initialPaymentCents, landedCostCents: Number(acquisition.rows[0]!.total_landed_cost_cents) });
+    }
     const allocation = allocateLevelPayment(parsed);
     for (const row of allocation) {
       await db.query(
@@ -229,7 +244,13 @@ export async function recordPurchasePaymentAction(formData: FormData) {
   const parsed = z.object({ purchaseScheduleId: uuid, paymentDate: z.string().min(8), amountCents: z.coerce.number().int().min(0), principalCents: z.coerce.number().int().min(0), interestCents: z.coerce.number().int().min(0).default(0), feeCents: z.coerce.number().int().min(0).default(0), sourceReference: z.string().max(120).optional() }).parse(Object.fromEntries(formData));
   if (parsed.principalCents + parsed.interestCents + parsed.feeCents !== parsed.amountCents) redirect('/ownership-progress?error=payment-allocation');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const schedule = await db.query<{ in_house_financing: boolean; agreed_equipment_value_cents: string; initial_payment_cents: string; contractor_id: string }>(`select ps.in_house_financing,ps.agreed_equipment_value_cents::text,ps.initial_payment_cents::text,ci.contractor_id from purchase_schedules ps join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id where ps.organization_id=$1 and ps.id=$2`, [context.organizationId, parsed.purchaseScheduleId]);
+    if (!schedule.rows[0]) throw new Error('purchase schedule not found in organization');
+    const priorPrincipal = await db.query<{ total: string }>(`select coalesce(sum(principal_cents),0)::text total from purchase_payment_events where organization_id=$1 and purchase_schedule_id=$2`, [context.organizationId, parsed.purchaseScheduleId]);
+    const maximumPrincipal = Number(schedule.rows[0]!.agreed_equipment_value_cents) - Number(schedule.rows[0]!.initial_payment_cents);
+    if (parsed.principalCents + Number(priorPrincipal.rows[0]!.total) > maximumPrincipal) throw new Error('principal payment exceeds outstanding financed principal');
     const inserted = await db.query<{ id: string }>(`insert into purchase_payment_events(organization_id,purchase_schedule_id,payment_date,amount_cents,principal_cents,interest_cents,fee_cents,source_reference) values($1,$2,$3::date,$4,$5,$6,$7,$8) returning id`, [context.organizationId, parsed.purchaseScheduleId, parsed.paymentDate, parsed.amountCents, parsed.principalCents, parsed.interestCents, parsed.feeCents, parsed.sourceReference || null]);
+    if (schedule.rows[0]!.in_house_financing) await postEquipmentFinancingPaymentJournal(db, { organizationId: context.organizationId, actorUserId: context.session.userId, paymentId: inserted.rows[0]!.id, paymentDate: parsed.paymentDate, contractorId: schedule.rows[0]!.contractor_id, amountCents: parsed.amountCents, principalCents: parsed.principalCents, financingIncomeCents: parsed.interestCents + parsed.feeCents });
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'purchase.payment_recorded', entityType: 'purchase_payment_event', entityId: inserted.rows[0]!.id, afterHash: objectHash(parsed) }, db);
   });
   redirect('/ownership-progress');

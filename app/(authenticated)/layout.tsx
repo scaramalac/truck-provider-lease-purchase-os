@@ -10,6 +10,7 @@ const navigation = [
   ['Equipment', '/equipment', 'equipment.read'],
   ['Lease Agreements', '/lease-agreements', 'contracts.read'],
   ['Ownership Progress', '/ownership-progress', 'purchase.read'],
+  ['Equipment Financing', '/equipment-financing', 'purchase.read'],
   ['Profitability', '/profitability', 'finance.profitability.read'],
   ['Ancillary Revenue', '/ancillary-revenue', 'ancillary.read'],
   ['Settlements', '/settlements', 'settlement.read'],

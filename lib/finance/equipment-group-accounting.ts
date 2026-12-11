@@ -1,0 +1,87 @@
+import type { PoolClient } from 'pg';
+
+export async function postEquipmentGroupJournal(db: PoolClient, input: {
+  organizationId: string;
+  actorUserId: string;
+  entryDate: string;
+  sourceReference: string;
+  memo: string;
+  lines: { accountCode: string; contractorId?: string | null; debitCents?: number; creditCents?: number; memo: string }[];
+}) {
+  const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Equipment Group LLC' limit 1`, [input.organizationId]);
+  const legalEntityId = entity.rows[0]?.id;
+  if (!legalEntityId) throw new Error('Equipment Group LLC legal entity is missing');
+  const accountFor = async (code: string) => {
+    const account = await db.query<{ id: string }>(`select la.id from ledger_accounts la join chart_of_accounts ca on ca.id=la.chart_account_id and ca.organization_id=la.organization_id where la.organization_id=$1 and la.legal_entity_id=$2 and ca.code=$3 limit 1`, [input.organizationId, legalEntityId, code]);
+    if (!account.rows[0]) throw new Error(`Equipment Group ledger account ${code} is missing`);
+    return account.rows[0]!.id;
+  };
+  const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3::date and period_end>=$3::date and status='open' limit 1`, [input.organizationId, legalEntityId, input.entryDate]);
+  if (!period.rows[0]) throw new Error('open Equipment Group accounting period is missing');
+  const actorFor = async (permission: 'ledger.prepare' | 'ledger.post', excluded: string[]) => {
+    const actor = await db.query<{ id: string }>(
+      `select u.id from users u
+        join organization_memberships om on om.user_id=u.id and om.organization_id=$2 and om.membership_status='active'
+        join user_roles ur on ur.user_id=u.id and ur.organization_id=$2 and ur.revoked_at is null
+        join role_permissions rp on rp.role_code=ur.role_code and rp.permission_code=$3
+        where u.status='active' and not (u.id = any($1::uuid[]))
+        order by u.created_at, u.id limit 1`,
+      [excluded, input.organizationId, permission]
+    );
+    if (!actor.rows[0]) throw new Error(`Equipment Group ${permission} actor separation unavailable`);
+    return actor.rows[0]!.id;
+  };
+  const preparedBy = await actorFor('ledger.prepare', [input.actorUserId]);
+  const postedBy = await actorFor('ledger.post', [input.actorUserId, preparedBy]);
+  const batch = await db.query<{ id: string }>(
+    `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
+     values($1,$2,'equipment_group_in_house_financing',$3,'approved',$4,$5,true) returning id`,
+    [input.organizationId, legalEntityId, input.sourceReference, preparedBy, input.actorUserId]
+  );
+  const lines = [] as Record<string, unknown>[];
+  for (const line of input.lines) {
+    if (!line.debitCents && !line.creditCents) continue;
+    lines.push({
+      ledger_account_id: await accountFor(line.accountCode),
+      contractor_id: line.contractorId ?? null,
+      debit_cents: line.debitCents ?? 0,
+      credit_cents: line.creditCents ?? 0,
+      memo: `${line.memo}; synthetic management-model posting pending transaction-characterization and accounting approval`
+    });
+  }
+  const result = await db.query<{ post_journal_entry: string }>(`select post_journal_entry($1,$2,$3,$4,$5::date,$6,$7::jsonb,$8,null)`, [input.organizationId, legalEntityId, batch.rows[0]!.id, period.rows[0]!.id, input.entryDate, input.memo, JSON.stringify(lines), postedBy]);
+  return result.rows[0]!.post_journal_entry;
+}
+
+export async function postEquipmentFinancingOriginationJournal(db: PoolClient, input: { organizationId: string; actorUserId: string; entryDate: string; purchaseScheduleId: string; contractorId?: string | null; salePriceCents: number; initialPaymentCents: number; landedCostCents: number }) {
+  const financedPrincipal = Math.max(0, input.salePriceCents - input.initialPaymentCents);
+  return postEquipmentGroupJournal(db, {
+    organizationId: input.organizationId,
+    actorUserId: input.actorUserId,
+    entryDate: input.entryDate,
+    sourceReference: `origination-${input.purchaseScheduleId}`,
+    memo: 'Synthetic in-house equipment sale/financing origination; accounting characterization unresolved',
+    lines: [
+      { accountCode: '1310', contractorId: input.contractorId ?? null, debitCents: financedPrincipal, memo: 'Equipment financing receivable principal' },
+      { accountCode: '1000', contractorId: input.contractorId ?? null, debitCents: input.initialPaymentCents, memo: 'Initial payment/down payment cash' },
+      { accountCode: '4300', contractorId: input.contractorId ?? null, creditCents: input.salePriceCents, memo: 'Equipment sale revenue at documented selling price' },
+      { accountCode: '5200', debitCents: input.landedCostCents, memo: 'Equipment cost of sales at landed acquisition cost' },
+      { accountCode: '1300', creditCents: input.landedCostCents, memo: 'Equipment inventory relief' }
+    ]
+  });
+}
+
+export async function postEquipmentFinancingPaymentJournal(db: PoolClient, input: { organizationId: string; actorUserId: string; paymentId: string; paymentDate: string; contractorId?: string | null; amountCents: number; principalCents: number; financingIncomeCents: number }) {
+  return postEquipmentGroupJournal(db, {
+    organizationId: input.organizationId,
+    actorUserId: input.actorUserId,
+    entryDate: input.paymentDate,
+    sourceReference: `payment-${input.paymentId}`,
+    memo: 'Synthetic in-house equipment financing payment allocation; principal is capital recovery, not profit',
+    lines: [
+      { accountCode: '1000', contractorId: input.contractorId ?? null, debitCents: input.amountCents, memo: 'Financing installment cash receipt' },
+      { accountCode: '1310', contractorId: input.contractorId ?? null, creditCents: input.principalCents, memo: 'Financing receivable principal recovery' },
+      { accountCode: '4310', contractorId: input.contractorId ?? null, creditCents: input.financingIncomeCents, memo: 'Equipment financing income' }
+    ]
+  });
+}

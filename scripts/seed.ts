@@ -822,7 +822,15 @@ async function main() {
         ['2120', 'Maintenance reserve liability', 'liability', 'credit'],
         ['2130', 'Tire reserve liability', 'liability', 'credit'],
         ['4000', 'Freight revenue clearing', 'clearing', 'credit'],
+        ['1300', 'Equipment inventory', 'asset', 'debit'],
+        ['1310', 'Equipment financing receivable', 'asset', 'debit'],
+        ['4300', 'Equipment sale revenue', 'revenue', 'credit'],
+        ['4310', 'Equipment financing income', 'revenue', 'credit'],
         ['5000', 'Contractor compensation expense', 'expense', 'debit'],
+        ['5200', 'Equipment cost of sales', 'expense', 'debit'],
+        ['6300', 'Equipment expected credit loss expense', 'expense', 'debit'],
+        ['6310', 'Equipment repossession and recovery expense', 'expense', 'debit'],
+        ['6320', 'Equipment cost of capital expense', 'expense', 'debit'],
         ['6000', 'Escrow interest expense', 'expense', 'debit']
       ];
       for (const ledgerEntity of ledgerEntities.rows) {
