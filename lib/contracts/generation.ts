@@ -60,8 +60,8 @@ export async function saveTransactionInput(db: PoolClient, input: {
   const result = await db.query<{ id: string }>(
     `insert into contract_transaction_inputs(
        organization_id,contract_instance_id,contractor_id,program_option_id,tractor_equipment_unit_id,trailer_equipment_unit_id,
-       field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,startup_deferral_weeks,residual_amount_cents,created_by
-     ) values($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9,$10,$11,$12,$13,$14,$15,$16)
+       field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,startup_deferral_weeks,residual_amount_cents,financing_provider_type,related_party_relationship_summary,financing_charge_cents,nominal_annual_financing_rate_percent,payment_continuation_independent_of_carrier,created_by
+     ) values($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21)
      on conflict (organization_id,contract_instance_id) do update set
        contractor_id=excluded.contractor_id,
        program_option_id=excluded.program_option_id,
@@ -76,10 +76,15 @@ export async function saveTransactionInput(db: PoolClient, input: {
        payment_term_months=excluded.payment_term_months,
        startup_deferral_weeks=excluded.startup_deferral_weeks,
        residual_amount_cents=excluded.residual_amount_cents,
+       financing_provider_type=excluded.financing_provider_type,
+       related_party_relationship_summary=excluded.related_party_relationship_summary,
+       financing_charge_cents=excluded.financing_charge_cents,
+       nominal_annual_financing_rate_percent=excluded.nominal_annual_financing_rate_percent,
+       payment_continuation_independent_of_carrier=excluded.payment_continuation_independent_of_carrier,
        updated_at=now()
      where contract_transaction_inputs.locked_at is null
      returning id`,
-    [input.organizationId,input.contractInstanceId,input.contractorId,input.programOptionId,input.tractorEquipmentUnitId,input.trailerEquipmentUnitId,CONTRACT_FIELD_DICTIONARY_VERSION,JSON.stringify(input.payload),hash,input.payload.purchasePriceCents,input.payload.downPaymentCents,input.payload.weeklyPaymentCents,input.payload.paymentTermMonths,input.payload.startupDeferralWeeks,input.payload.residualAmountCents,input.userId]
+    [input.organizationId,input.contractInstanceId,input.contractorId,input.programOptionId,input.tractorEquipmentUnitId,input.trailerEquipmentUnitId,CONTRACT_FIELD_DICTIONARY_VERSION,JSON.stringify(input.payload),hash,input.payload.purchasePriceCents,input.payload.downPaymentCents,input.payload.weeklyPaymentCents,input.payload.paymentTermMonths,input.payload.startupDeferralWeeks,input.payload.residualAmountCents,input.payload.financingProviderType,input.payload.relatedPartyRelationshipSummary,input.payload.financingChargeCents,input.payload.nominalAnnualFinancingRatePercent,input.payload.paymentContinuationIndependentOfCarrier,input.userId]
   );
   if (!result.rows[0]) throw new Error('transaction input is locked by an existing generated package');
   await db.query(`update contract_instances set transaction_type=$1,input_hash=$2 where organization_id=$3 and id=$4 and status='draft'`, [input.payload.transactionType,hash,input.organizationId,input.contractInstanceId]);

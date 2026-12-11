@@ -102,6 +102,11 @@ async function buildTransactionPayload(db: PoolClient, organizationId: string, c
     lessorAddress: textField(formData, 'lessorAddress'),
     lessorEmail: textField(formData, 'lessorEmail'),
     lessorIndependenceConfirmed: booleanField(formData, 'lessorIndependenceConfirmed'),
+    financingProviderType: textField(formData, 'financingProviderType', 'independent_financing_provider') as ContractTransactionPayload['financingProviderType'],
+    relatedPartyRelationshipSummary: textField(formData, 'relatedPartyRelationshipSummary'),
+    financingChargeCents: moneyCentsField(formData, 'financingChargeDollars'),
+    nominalAnnualFinancingRatePercent: Number(String(formData.get('nominalAnnualFinancingRatePercent') ?? '0')),
+    paymentContinuationIndependentOfCarrier: booleanField(formData, 'paymentContinuationIndependentOfCarrier'),
     tractorUnitId: tractor.id,
     tractorUnitNumber: tractor.unit_number,
     tractorVin: tractor.vin ?? '',
@@ -188,7 +193,7 @@ export async function createDraftContractAction(formData: FormData) {
     );
     const contractInstanceId = inserted.rows[0]!.id;
     const snapshotCount = await captureTemplateSnapshots(db, context.organizationId, contractInstanceId, context.session.userId);
-    if (snapshotCount !== 37) throw new Error(`expected 37 legal template snapshots, captured ${snapshotCount}`);
+    if (snapshotCount !== 41) throw new Error(`expected 41 legal template snapshots, captured ${snapshotCount}`);
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'contract.draft_created', entityType: 'contract_instance', entityId: contractInstanceId, afterHash: inputHash, afterReference: { programCode, synthetic: true, templateSnapshotsCaptured: snapshotCount } }, db);
     return { id: contractInstanceId };
   });

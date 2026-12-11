@@ -37,7 +37,7 @@ export async function GET() {
     const hash = crypto.createHash('sha256').update(bytes).digest('hex');
     const assembly = await db.query<{ id: string }>(
       `insert into contract_package_assemblies(organization_id,package_name,status,manifest,manifest_sha256,created_by)
-       values($1,'37-document legal template package','assembled',$2,$3,$4) returning id`,
+       values($1,'41-document legal template package','assembled',$2,$3,$4) returning id`,
       [context.organizationId, JSON.stringify({ documents: manifest, zip_sha256: hash }), hash, context.session.userId]
     );
     return { bytes, hash, assemblyId: assembly.rows[0]!.id, count: documents.rows.length };

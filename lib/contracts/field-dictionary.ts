@@ -1,4 +1,4 @@
-export const CONTRACT_FIELD_DICTIONARY_VERSION = 'transaction-field-dictionary-v1';
+export const CONTRACT_FIELD_DICTIONARY_VERSION = 'transaction-field-dictionary-v2-in-house-financing';
 
 export type ContractTransactionType = 'accelerated_lease_purchase' | 'walkaway_lease';
 
@@ -43,6 +43,11 @@ export type ContractTransactionPayload = {
   lessorAddress: string;
   lessorEmail: string;
   lessorIndependenceConfirmed: boolean;
+  financingProviderType: 'independent_financing_provider' | 'equipment_group_in_house';
+  relatedPartyRelationshipSummary: string;
+  financingChargeCents: number;
+  nominalAnnualFinancingRatePercent: number;
+  paymentContinuationIndependentOfCarrier: boolean;
   tractorUnitId: string;
   tractorUnitNumber: string;
   tractorVin: string;
@@ -119,7 +124,12 @@ export const CONTRACT_FIELD_DICTIONARY: ContractFieldDefinition[] = [
   { key: 'contractorPhone', label: 'Contractor telephone', type: 'string', required: true, source: 'contractor_record', validation: 'nonempty contractor source snapshot', crossDocumentDependencies: ['operative agreements', 'notice provisions'] },
   { key: 'carrierUsdot', label: 'Carrier USDOT identifier', type: 'string', required: true, source: 'management_input', validation: 'nonempty synthetic identifier pending production evidence', crossDocumentDependencies: ['independent-contractor-operating-agreement'] },
   { key: 'carrierMc', label: 'Carrier MC identifier', type: 'string', required: true, source: 'management_input', validation: 'nonempty synthetic identifier pending production evidence', crossDocumentDependencies: ['independent-contractor-operating-agreement'] },
-  { key: 'lessorIndependenceConfirmed', label: 'Lessor independence acknowledgment', type: 'boolean', required: true, source: 'management_input', validation: 'must be true for preparation; does not substitute counsel verification', crossDocumentDependencies: ['lease-purchase-agreement', 'equipment-group-tri-party-lease-consent', 'illinois-compliance-structural-addendum'] },
+  { key: 'lessorIndependenceConfirmed', label: 'Independent financing-provider verification acknowledgment', type: 'boolean', required: true, source: 'management_input', validation: 'must be true only for independent financing; must not be used to represent Equipment Group LLC as independent', crossDocumentDependencies: ['lease-purchase-agreement', 'contractor-equipment-financing-election-acknowledgment', 'illinois-compliance-structural-addendum'] },
+  { key: 'financingProviderType', label: 'Equipment financing provider type', type: 'string', required: true, source: 'management_input', validation: 'independent_financing_provider or equipment_group_in_house; Equipment Group affiliation remains counsel-reviewed', crossDocumentDependencies: ['contractor-equipment-financing-election-acknowledgment', 'equipment-purchase-agreement', 'equipment-financing-cost-payment-disclosure'] },
+  { key: 'relatedPartyRelationshipSummary', label: 'Related-party relationship summary', type: 'string', required: true, source: 'management_input', validation: 'nonempty factual summary or explicit independent-provider statement; never a false independence representation', crossDocumentDependencies: ['contractor-equipment-financing-election-acknowledgment', 'equipment-group-tri-party-lease-consent'] },
+  { key: 'financingChargeCents', label: 'Total financing charge', type: 'integer_cents', required: true, source: 'management_input', validation: 'safe nonnegative integer cents; must reconcile to scheduled payments, residual and cash price; zero-interest scenarios use 0', crossDocumentDependencies: ['equipment-financing-cost-payment-disclosure', 'equipment-purchase-financial-disclosure'] },
+  { key: 'nominalAnnualFinancingRatePercent', label: 'Nominal annual financing-rate input', type: 'decimal_percent', required: true, source: 'management_input', validation: '0–100; unapproved modeling input only, not an approved rate or APR disclosure', crossDocumentDependencies: ['equipment-financing-cost-payment-disclosure'] },
+  { key: 'paymentContinuationIndependentOfCarrier', label: 'Equipment payments can continue after carrier exit', type: 'boolean', required: true, source: 'management_input', validation: 'must be true where legally feasible; final enforceability remains counsel-reviewed', crossDocumentDependencies: ['contractor-equipment-financing-election-acknowledgment', 'equipment-purchase-agreement'] },
   { key: 'tractorOdometerMiles', label: 'Tractor odometer miles', type: 'integer', required: true, source: 'management_input', validation: 'nonnegative finite number', crossDocumentDependencies: ['equipment-schedule', 'equipment-delivery-condition-report'] },
   { key: 'purchaseOptionType', label: 'Purchase option type', type: 'string', required: true, source: 'management_input', validation: 'nonempty; legal characterization remains counsel unresolved', crossDocumentDependencies: ['lease-purchase-agreement', 'equipment-purchase-financial-disclosure'] },
   { key: 'trailerRentalElection', label: 'Trailer rental election', type: 'boolean', required: true, source: 'management_input', validation: 'explicit boolean election', crossDocumentDependencies: ['trailer-interchange-lease-addendum', 'trailer-program-selection-cost-disclosure'] },
@@ -130,9 +140,9 @@ export const CONTRACT_FIELD_DICTIONARY: ContractFieldDefinition[] = [
   { key: 'tractorVin', label: 'Tractor VIN', type: 'string', required: true, source: 'equipment_record', validation: '8–32 characters after trimming', crossDocumentDependencies: ['equipment-schedule', 'lease-purchase-agreement', 'title-transfer-bill-sale-lien-release'] },
   { key: 'trailerVin', label: 'Trailer VIN', type: 'string', required: true, source: 'equipment_record', validation: '8–32 characters after trimming', crossDocumentDependencies: ['equipment-schedule', 'trailer-interchange-lease-addendum'] },
   { key: 'purchasePriceCents', label: 'Purchase price', type: 'integer_cents', required: true, source: 'management_input', validation: `$${30000}–$${70000}; ${moneyValidation}`, crossDocumentDependencies: ['lease-purchase-agreement', 'equipment-purchase-financial-disclosure', 'driver-facing-total-cost-disclosure'] },
-  { key: 'downPaymentCents', label: 'Down payment', type: 'integer_cents', required: true, source: 'management_input', validation: `approved program requires $0; ${moneyValidation}`, crossDocumentDependencies: ['lease-purchase-agreement', 'equipment-purchase-financial-disclosure'] },
+  { key: 'downPaymentCents', label: 'Down payment', type: 'integer_cents', required: true, source: 'management_input', validation: `configurable down payment; zero remains the default program baseline; ${moneyValidation}`, crossDocumentDependencies: ['lease-purchase-agreement', 'equipment-purchase-financial-disclosure'] },
   { key: 'weeklyPaymentCents', label: 'Weekly payment', type: 'integer_cents', required: true, source: 'management_input', validation: `$500–$750 per week; ${moneyValidation}`, crossDocumentDependencies: ['lease-purchase-agreement', 'settlement-deduction-chargeback-authorization'] },
-  { key: 'paymentTermMonths', label: 'Payment term', type: 'integer', required: true, source: 'management_input', validation: '12, 18, 24, or 30 months', crossDocumentDependencies: ['lease-purchase-agreement', 'equipment-schedule'] },
+  { key: 'paymentTermMonths', label: 'Payment term', type: 'integer', required: true, source: 'management_input', validation: '12, 18, 24, 30, or 36 months', crossDocumentDependencies: ['lease-purchase-agreement', 'equipment-schedule'] },
   { key: 'startupDeferralWeeks', label: 'Startup deferral weeks', type: 'integer', required: true, source: 'management_input', validation: 'integer 0–8', crossDocumentDependencies: ['lease-purchase-agreement', 'equipment-purchase-financial-disclosure'] },
   { key: 'residualAmountCents', label: 'Residual amount', type: 'integer_cents', required: true, source: 'management_input', validation: moneyValidation, crossDocumentDependencies: ['equipment-purchase-financial-disclosure', 'title-transfer-bill-sale-lien-release'] },
   { key: 'compensationProgramCode', label: 'Compensation program', type: 'string', required: true, source: 'program_configuration', validation: 'approved program option code', crossDocumentDependencies: ['compensation-accessorial-addendum', 'trailer-program-selection-cost-disclosure'] },
@@ -167,13 +177,13 @@ export function validateContractTransactionPayload(input: ContractTransactionPay
   if (!['accelerated_lease_purchase','walkaway_lease'].includes(input.transactionType)) errors.push('transactionType is unsupported');
   for (const key of ['purchasePriceCents','downPaymentCents','weeklyPaymentCents','residualAmountCents','weeklyTrailerRentCents'] as const) if (!cents(input[key])) errors.push(`${key} must be safe nonnegative integer cents`);
   if (cents(input.purchasePriceCents) && (input.purchasePriceCents < 3_000_000 || input.purchasePriceCents > 7_000_000)) errors.push('purchasePriceCents must be between $30,000 and $70,000');
-  if (cents(input.downPaymentCents) && input.downPaymentCents !== 0) errors.push('approved zero-down program requires downPaymentCents=0');
+  if (cents(input.downPaymentCents) && input.downPaymentCents < 0) errors.push('downPaymentCents must be nonnegative');
   if (cents(input.downPaymentCents) && cents(input.purchasePriceCents) && input.downPaymentCents > input.purchasePriceCents) errors.push('down payment cannot exceed purchase price');
   if (cents(input.weeklyPaymentCents) && (input.weeklyPaymentCents < 50_000 || input.weeklyPaymentCents > 75_000)) errors.push('weeklyPaymentCents must be between $500 and $750');
-  if (![12,18,24,30].includes(input.paymentTermMonths)) errors.push('paymentTermMonths must be 12, 18, 24, or 30');
+  if (![12,18,24,30,36].includes(input.paymentTermMonths)) errors.push('paymentTermMonths must be 12, 18, 24, 30, or 36');
   if (!Number.isSafeInteger(input.startupDeferralWeeks) || input.startupDeferralWeeks < 0 || input.startupDeferralWeeks > 8) errors.push('startupDeferralWeeks must be an integer from 0 through 8');
   if (!Number.isSafeInteger(input.paymentTermWeeks) || input.paymentTermWeeks <= 0) errors.push('paymentTermWeeks must be a positive integer');
-  if (Number.isSafeInteger(input.paymentTermWeeks) && [12,18,24,30].includes(input.paymentTermMonths)) {
+  if (Number.isSafeInteger(input.paymentTermWeeks) && [12,18,24,30,36].includes(input.paymentTermMonths)) {
     const expectedWeeks = Math.round(input.paymentTermMonths * 52 / 12);
     if (input.paymentTermWeeks !== expectedWeeks) errors.push(`paymentTermWeeks must equal the exact 52-week-year conversion (${expectedWeeks}) for the selected month term`);
   }
@@ -183,7 +193,20 @@ export function validateContractTransactionPayload(input: ContractTransactionPay
   if (!Number.isFinite(input.contractorPercent) || input.contractorPercent <= 0 || input.contractorPercent >= 100) errors.push('contractorPercent must be between 0 and 100');
   if (!Number.isFinite(input.carrierPercent) || input.carrierPercent <= 0 || input.carrierPercent >= 100) errors.push('carrierPercent must be between 0 and 100');
   if (Number.isFinite(input.contractorPercent) && Number.isFinite(input.carrierPercent) && Math.abs(input.contractorPercent + input.carrierPercent - 100) > 0.0001) errors.push('contractorPercent and carrierPercent must total 100');
-  if (input.lessorIndependenceConfirmed !== true) errors.push('lessorIndependenceConfirmed must be affirmatively acknowledged for synthetic preparation; this does not substitute for counsel verification');
+  if (!['independent_financing_provider','equipment_group_in_house'].includes(input.financingProviderType)) errors.push('financingProviderType must be independent_financing_provider or equipment_group_in_house');
+  if (input.financingProviderType === 'independent_financing_provider' && input.lessorIndependenceConfirmed !== true) errors.push('independent financing requires lessorIndependenceConfirmed=true; this does not substitute for counsel verification');
+  if (input.financingProviderType === 'equipment_group_in_house' && input.lessorIndependenceConfirmed === true) errors.push('Equipment Group LLC must not be represented as independent');
+  if (input.financingProviderType === 'equipment_group_in_house' && !/equipment group/i.test(input.lessorLegalName)) errors.push('equipment_group_in_house requires the financing provider legal name to identify Equipment Group');
+  if (input.financingProviderType === 'independent_financing_provider' && /equipment group/i.test(input.lessorLegalName)) errors.push('Equipment Group must not be labeled as an independent financing provider');
+  if (!nonempty(input.relatedPartyRelationshipSummary)) errors.push('relatedPartyRelationshipSummary is required');
+  if (input.financingProviderType === 'equipment_group_in_house' && /no equipment group affiliation|independent third-party/i.test(input.relatedPartyRelationshipSummary)) errors.push('Equipment Group in-house financing requires an actual related-party relationship summary, not an independence disclaimer');
+  if (!cents(input.financingChargeCents)) errors.push('financingChargeCents must be safe nonnegative integer cents');
+  if (!Number.isFinite(input.nominalAnnualFinancingRatePercent) || input.nominalAnnualFinancingRatePercent < 0 || input.nominalAnnualFinancingRatePercent > 100) errors.push('nominalAnnualFinancingRatePercent must be 0–100');
+  if (input.paymentContinuationIndependentOfCarrier !== true) errors.push('paymentContinuationIndependentOfCarrier must be preserved where legally feasible');
+  if (cents(input.purchasePriceCents) && cents(input.downPaymentCents) && cents(input.weeklyPaymentCents) && Number.isSafeInteger(input.paymentTermWeeks) && cents(input.residualAmountCents) && cents(input.financingChargeCents)) {
+    const scheduledFinancingExcess = input.downPaymentCents + input.weeklyPaymentCents * input.paymentTermWeeks + input.residualAmountCents - input.purchasePriceCents;
+    if (scheduledFinancingExcess !== input.financingChargeCents) errors.push('financingChargeCents must reconcile exactly to down payment + scheduled payments + residual - purchase price');
+  }
   if (!input.insuranceElections || typeof input.insuranceElections !== 'object') errors.push('insuranceElections object is required');
   if (!input.escrowReserveElections || typeof input.escrowReserveElections !== 'object') errors.push('escrowReserveElections object is required');
   if (!input.operationalElections || typeof input.operationalElections !== 'object') errors.push('operationalElections object is required');

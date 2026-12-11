@@ -26,7 +26,11 @@ const alwaysApplicable: DocumentApplicability[] = [
 
 const ownershipDocuments: DocumentApplicability[] = [
   { slug: 'equipment-schedule', classification: 'operative_agreement', reason: 'Transaction-specific equipment and payment schedule' },
+  { slug: 'equipment-purchase-agreement', classification: 'operative_agreement', reason: 'Equipment purchase agreement and ownership requirements' },
   { slug: 'equipment-purchase-financial-disclosure', classification: 'contractor_disclosure', reason: 'Purchase and financing economics disclosure' },
+  { slug: 'equipment-financing-cost-payment-disclosure', classification: 'contractor_disclosure', reason: 'Financing cost and payment schedule disclosure' },
+  { slug: 'contractor-equipment-financing-election-acknowledgment', classification: 'contractor_disclosure', reason: 'Financing election and related-party acknowledgment' },
+  { slug: 'equipment-default-cure-repossession-disposition-procedure', classification: 'operative_agreement', reason: 'Default, cure, repossession and disposition controls' },
   { slug: 'security-interest-ucc-authorization', classification: 'operative_agreement', reason: 'Lessor security-interest authorization for financed ownership path' },
   { slug: 'title-transfer-bill-sale-lien-release', classification: 'administrative_form', reason: 'Completion/title-transfer documentation' }
 ];
@@ -44,12 +48,13 @@ export function selectApplicableContractDocuments(payload: ContractTransactionPa
   } else if (payload.transactionType === 'walkaway_lease') {
     selected.push(
       { slug: 'walk-away-lease-option-addendum', classification: 'operative_agreement', reason: 'Walk-away lease transaction selected' },
-      { slug: 'walk-away-voluntary-termination-notice', classification: 'administrative_form', reason: 'Voluntary walk-away form is required for walk-away lease' }
+      { slug: 'walk-away-voluntary-termination-notice', classification: 'administrative_form', reason: 'Voluntary walk-away form is required for walk-away lease' },
+      ...ownershipDocuments
     );
   }
 
   if (payload.trailerRentalElection || payload.weeklyTrailerRentCents > 0) {
-    selected.push({ slug: 'trailer-interchange-lease-addendum', classification: 'operative_agreement', reason: 'Program includes carrier/independent-lessor trailer rental' });
+    selected.push({ slug: 'trailer-interchange-lease-addendum', classification: 'operative_agreement', reason: 'Program includes carrier/equipment-provider trailer rental' });
   }
   if (payload.escrowReserveElections.maintenanceReserve) {
     selected.push({ slug: 'maintenance-reserve-agreement', classification: 'operative_agreement', reason: 'Contractor elected maintenance reserve' });
@@ -76,9 +81,7 @@ export function selectApplicableContractDocuments(payload: ContractTransactionPa
   if (ancillaryKeys.some((key) => key.includes('ifta'))) {
     selected.push({ slug: 'ifta-administration-service-addendum', classification: 'operative_agreement', reason: 'IFTA administration service is elected' });
   }
-  if (payload.transactionType === 'accelerated_lease_purchase') {
-    selected.push({ slug: 'equipment-group-tri-party-lease-consent', classification: 'operative_agreement', reason: 'Independent-lessor tri-party consent is required for carrier acknowledgment' });
-  }
+  selected.push({ slug: 'equipment-group-tri-party-lease-consent', classification: 'operative_agreement', reason: 'Financing election, related-party disclosure and carrier consent are required' });
 
   const seen = new Set<string>();
   return selected.filter((document) => {

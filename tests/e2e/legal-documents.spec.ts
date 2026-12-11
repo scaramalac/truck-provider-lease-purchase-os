@@ -63,11 +63,17 @@ test('owner can prepare transaction inputs and generate a populated applicable p
   await page.waitForURL(/\/lease-agreements\/[0-9a-f-]+\/prepare/);
   await expect(page.getByRole('heading', { name: 'Guided transaction-specific contract preparation' })).toBeVisible();
   await expect(page.getByText('Structured field dictionary')).toBeVisible();
+  await expect(page.getByText('Financing provider type').first()).toBeVisible();
+  await expect(page.getByText('Related-party ownership/control summary')).toBeVisible();
+  await expect(page.getByText('Total financing charge dollars')).toBeVisible();
+  await expect(page.getByText(/continue equipment payments directly/)).toBeVisible();
+  await page.locator('select[name="financingProviderType"]').selectOption('equipment_group_in_house');
+  await page.locator('input[name="lessorLegalName"]').fill('Equipment Group LLC');
+  await page.locator('textarea[name="relatedPartyRelationshipSummary"]').fill('Synthetic Equipment Group common ownership/control matrix incomplete; execution blocked pending counsel.');
   await page.locator('select[name="tractorEquipmentUnitId"]').selectOption({ index: 1 });
   await page.locator('select[name="trailerEquipmentUnitId"]').selectOption({ index: 1 });
   const contractorEmailFallback = page.locator('input[name="contractorEmail"]');
   if ((await contractorEmailFallback.inputValue()) === '') await contractorEmailFallback.fill('synthetic.contractor@example.invalid');
-  await page.locator('input[name="lessorIndependenceConfirmed"]').check();
   await page.getByRole('button', { name: 'Validate and save transaction input' }).click();
   await expect(page.getByText('Transaction input validated and saved.')).toBeVisible();
   await page.getByRole('button', { name: 'Generate populated applicable package' }).click();

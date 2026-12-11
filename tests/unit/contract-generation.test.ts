@@ -27,6 +27,7 @@ function basePayload(overrides: Partial<ContractTransactionPayload> = {}): Contr
     lessorAddress: '100 Synthetic Lease Way, Joliet, IL 60435',
     lessorEmail: 'lessor@example.invalid',
     lessorIndependenceConfirmed: true,
+    financingProviderType: 'independent_financing_provider', relatedPartyRelationshipSummary: 'Independent third-party financing provider; no Equipment Group affiliation represented in this synthetic input.', financingChargeCents: 2260100, nominalAnnualFinancingRatePercent: 43.5789, paymentContinuationIndependentOfCarrier: true,
     tractorUnitId: '00000000-0000-0000-0000-000000000101',
     tractorUnitNumber: 'T-101',
     tractorVin: 'SYNTHETICTRACTOR1',
@@ -82,21 +83,29 @@ function basePayload(overrides: Partial<ContractTransactionPayload> = {}): Contr
 describe('transaction-specific contract generation', () => {
   it('validates required structured fields, approved economics, dependencies, and integer-cent inputs', () => {
     expect(validateContractTransactionPayload(basePayload())).toEqual([]);
-    const invalid = basePayload({ purchasePriceCents: 2_999_999, downPaymentCents: 1, weeklyPaymentCents: 49_999, paymentTermMonths: 36, startupDeferralWeeks: 9, tractorVin: 'bad', lessorIndependenceConfirmed: false, noAdditionalFeesAttested: false, contractualDeadlines: [] });
+    const invalid = basePayload({ purchasePriceCents: 2_999_999, downPaymentCents: -1, weeklyPaymentCents: 49_999, paymentTermMonths: 48, startupDeferralWeeks: 9, tractorVin: 'bad', lessorIndependenceConfirmed: false, noAdditionalFeesAttested: false, contractualDeadlines: [] });
     const errors = validateContractTransactionPayload(invalid);
     expect(errors.join('\n')).toContain('purchasePriceCents must be between $30,000 and $70,000');
-    expect(errors.join('\n')).toContain('approved zero-down program requires downPaymentCents=0');
+    expect(errors.join('\n')).toContain('downPaymentCents must be safe nonnegative integer cents');
     expect(errors.join('\n')).toContain('weeklyPaymentCents must be between $500 and $750');
-    expect(errors.join('\n')).toContain('paymentTermMonths must be 12, 18, 24, or 30');
+    expect(errors.join('\n')).toContain('paymentTermMonths must be 12, 18, 24, 30, or 36');
     expect(errors.join('\n')).toContain('tractorVin must be 8–32 characters');
     expect(errors.join('\n')).toContain('lessorIndependenceConfirmed');
     expect(errors.join('\n')).toContain('contractualDeadlines are required');
+    const affiliatedErrors = validateContractTransactionPayload(basePayload({ financingProviderType: 'equipment_group_in_house', lessorIndependenceConfirmed: true, financingChargeCents: 0 }));
+    expect(affiliatedErrors.join('\n')).toContain('Equipment Group LLC must not be represented as independent');
+    expect(affiliatedErrors.join('\n')).toContain('financingChargeCents must reconcile exactly');
+    expect(validateContractTransactionPayload(basePayload({ financingProviderType: 'equipment_group_in_house', lessorLegalName: 'Equipment Group LLC', lessorIndependenceConfirmed: false, relatedPartyRelationshipSummary: 'Synthetic common ownership/control matrix incomplete; execution blocked pending counsel.' }))).toEqual([]);
   });
 
   it('selects only transaction-applicable documents and omits internal policies', () => {
     const selected = selectApplicableContractDocuments(basePayload());
     const slugs = selected.map((document) => document.slug);
     expect(slugs).toContain('lease-purchase-agreement');
+    expect(slugs).toContain('equipment-purchase-agreement');
+    expect(slugs).toContain('equipment-financing-cost-payment-disclosure');
+    expect(slugs).toContain('contractor-equipment-financing-election-acknowledgment');
+    expect(slugs).toContain('equipment-default-cure-repossession-disposition-procedure');
     expect(slugs).toContain('trailer-interchange-lease-addendum');
     expect(slugs).toContain('maintenance-reserve-agreement');
     expect(slugs).not.toContain('tire-reserve-agreement');
@@ -126,7 +135,7 @@ describe('transaction-specific contract generation', () => {
         [org.rows[0]!.id, contractor.rows[0]!.id, program.rows[0]!.id, program.rows[0]!.config_version_id]
       );
       const contractId = contract.rows[0]!.id;
-      expect(await captureTemplateSnapshots(db, org.rows[0]!.id, contractId, user.rows[0]!.id)).toBe(37);
+      expect(await captureTemplateSnapshots(db, org.rows[0]!.id, contractId, user.rows[0]!.id)).toBe(41);
 
       const firstTemplate = await db.query<{ template_id: string; version_id: string; version: string }>(`select template_id,version_id,version from contract_template_version_snapshots where organization_id=$1 and contract_instance_id=$2 and slug='lease-purchase-agreement'`, [org.rows[0]!.id, contractId]);
       const replacement = await db.query<{ id: string }>(
@@ -157,7 +166,7 @@ describe('transaction-specific contract generation', () => {
       expect(saved.hash).toMatch(/^[0-9a-f]{64}$/);
       const generated = await generatePopulatedContractPackage(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, userId: user.rows[0]!.id });
       expect(generated.documentCount).toBeGreaterThanOrEqual(20);
-      expect(generated.documentCount).toBeLessThan(37);
+      expect(generated.documentCount).toBeLessThan(41);
       const leaseDocument = generated.documents.find((document) => document.slug === 'lease-purchase-agreement')!;
       expect(leaseDocument.template_version).toBe(firstTemplate.rows[0]!.version);
       expect(generated.documents.some((document) => document.slug === 'same-day-launch-readiness-checklist')).toBe(false);
@@ -253,8 +262,16 @@ describe('transaction-specific contract generation', () => {
         );
         const contractId = contract.rows[0]!.id;
         await captureTemplateSnapshots(db, org.rows[0]!.id, contractId, user.rows[0]!.id);
+        const useEquipmentGroupFinancing = program.code === 'D_INCLUSIVE' || testCase.transactionType === 'walkaway_lease';
+        const relatedPartySummary = useEquipmentGroupFinancing
+          ? 'Synthetic Equipment Group common ownership/control matrix incomplete; execution blocked pending counsel.'
+          : 'Independent third-party financing provider; no Equipment Group affiliation represented in this synthetic input.';
         const payload = basePayload({
           transactionType: testCase.transactionType,
+          financingProviderType: useEquipmentGroupFinancing ? 'equipment_group_in_house' : 'independent_financing_provider',
+          lessorLegalName: useEquipmentGroupFinancing ? 'Equipment Group LLC' : 'Synthetic Independent Equipment Lessor LLC',
+          lessorIndependenceConfirmed: !useEquipmentGroupFinancing,
+          relatedPartyRelationshipSummary: relatedPartySummary,
           contractorLegalName: contractor.rows[0]!.legal_name,
           contractorEmail: contractor.rows[0]!.email ?? 'contractor@example.invalid',
           tractorUnitId: tractor.rows[0]!.id,
@@ -289,7 +306,11 @@ describe('transaction-specific contract generation', () => {
         if (testCase.transactionType === 'accelerated_lease_purchase') expect(slugs).toContain('lease-purchase-agreement');
         else expect(slugs).not.toContain('lease-purchase-agreement');
         expect(slugs).toContain('walk-away-lease-option-addendum');
-        if (['B_STANDARD','C_NEWER'].includes(program.code)) expect(slugs).toContain('trailer-interchange-lease-addendum');
+        if (['B_STANDARD','C_NEWER'].includes(program.code)) expect(slugs).toContain('equipment-purchase-agreement');
+    expect(slugs).toContain('equipment-financing-cost-payment-disclosure');
+    expect(slugs).toContain('contractor-equipment-financing-election-acknowledgment');
+    expect(slugs).toContain('equipment-default-cure-repossession-disposition-procedure');
+    if ((program.weekly_trailer_rent_cents ?? 0) > 0) expect(slugs).toContain('trailer-interchange-lease-addendum');
         const rendered = await db.query<{ html_content: string; unresolved_fields: unknown[] }>(
           `select html_content,unresolved_fields from contract_generated_documents where organization_id=$1 and contract_instance_id=$2 and slug='trailer-program-selection-cost-disclosure'`,
           [org.rows[0]!.id, contractId]
@@ -299,6 +320,14 @@ describe('transaction-specific contract generation', () => {
         expect(rendered.rows[0]!.html_content).toContain(`${Number(program.contractor_percent)}%`);
         expect(rendered.rows[0]!.html_content).toContain('NOT FOR SIGNATURE');
         expect(rendered.rows[0]!.unresolved_fields.length).toBeGreaterThan(0);
+        const financingRendered = await db.query<{ html_content: string }>(
+          `select html_content from contract_generated_documents where organization_id=$1 and contract_instance_id=$2 and slug='equipment-financing-cost-payment-disclosure'`,
+          [org.rows[0]!.id, contractId]
+        );
+        expect(financingRendered.rows[0]!.html_content).toContain('$22,601.00');
+        expect(financingRendered.rows[0]!.html_content).toContain('43.5789%');
+        expect(financingRendered.rows[0]!.html_content).toContain('effective annual rate equivalent');
+        expect(financingRendered.rows[0]!.html_content).toContain(relatedPartySummary);
       }
     });
   }, 180_000);

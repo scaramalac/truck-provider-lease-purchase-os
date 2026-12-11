@@ -2,8 +2,16 @@ import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { submitLaunchGateApprovalAction } from '@/lib/actions/launch-gates';
 import { cancelSupplementalInsuranceAction, recordIftaComplianceEventAction, updateRelocationTaskAction } from '@/lib/actions/supplemental';
-import { createCorrectiveActionAction, createWorkflowInstanceAction, markNotificationReadAction, updateCorrectiveActionAction, updateGovernanceControlAction, updateWorkflowInstanceAction } from '@/lib/actions/governance';
+import { createCorrectiveActionAction, createWorkflowInstanceAction, markNotificationReadAction, updateCorrectiveActionAction, updateGovernanceControlAction, updateRelatedPartyFinancingControlAction, updateWorkflowInstanceAction } from '@/lib/actions/governance';
 import { buttonClass, Card, DataTable, Field, inputClass, Pill } from '@/components/ui/primitives';
+
+function triStateValue(value: boolean | null) {
+  return value === null ? 'unknown' : value ? 'true' : 'false';
+}
+
+function triStateText(value: boolean | null) {
+  return value === null ? 'unknown' : value ? 'yes' : 'no';
+}
 
 export default async function CompliancePage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
@@ -21,7 +29,7 @@ export default async function CompliancePage({ searchParams }: { searchParams: P
     const risks = await db.query(`select id,category,title,likelihood,impact,status,mitigation_summary,residual_risk,review_deadline::text from risk_register order by impact desc,category,title limit 50`);
     const correctiveActions = await db.query(`select id,title,deficiency_description,corrective_plan,due_date::text,status,effectiveness_notes from corrective_actions order by created_at desc limit 50`);
     const regulatoryChanges = await db.query(`select jurisdiction,topic,source_title,status,impact_assessment,review_deadline::text from regulatory_change_register order by created_at desc limit 30`);
-    const conflicts = await db.query(`select person_name,relationship_type,related_party,status,mitigation_controls,review_deadline::text from conflict_of_interest_register order by created_at desc limit 30`);
+    const conflicts = await db.query(`select id,person_name,relationship_type,related_party,status,mitigation_controls,review_deadline::text,common_ownership,common_management,common_control,guarantee_or_credit_support,financial_support,family_proxy_nominee_relationship,decision_independence,ownership_percent::text,evidence_source,evidence_date::text,counsel_review_status,execution_blocking,evidence_document_id from conflict_of_interest_register order by created_at desc limit 30`);
     const workflowDefinitions = await db.query(`select id,code,name,workflow_domain,trigger_type,default_deadline_hours,requires_evidence from workflow_definitions where active=true order by workflow_domain,name`);
     const workflowInstances = await db.query(`select wi.id,wd.name,wi.status,wi.trigger_description,wi.deadline_at::text,wi.escalation_level,coalesce(c.legal_name,'organization-level') contractor_name,coalesce(u.full_name,'unassigned') owner_name,count(we.id)::text event_count from workflow_instances wi join workflow_definitions wd on wd.id=wi.workflow_definition_id and wd.organization_id=wi.organization_id left join contractors c on c.id=wi.contractor_id and c.organization_id=wi.organization_id left join users u on u.id=wi.owner_user_id left join workflow_events we on we.workflow_instance_id=wi.id and we.organization_id=wi.organization_id group by wi.id,wd.name,wi.status,wi.trigger_description,wi.deadline_at,wi.escalation_level,c.legal_name,u.full_name order by wi.opened_at desc limit 100`);
     const users = await db.query(`select u.id,u.full_name from users u join organization_memberships om on om.user_id=u.id where om.organization_id=$1 order by u.full_name`, [context.organizationId]);
@@ -96,6 +104,32 @@ export default async function CompliancePage({ searchParams }: { searchParams: P
         ...regulatoryChanges.rows.map((row) => [`${row.jurisdiction} regulatory`, `${row.topic}: ${row.source_title}`, row.status, row.review_deadline ?? '—']),
         ...conflicts.rows.map((row) => ['Conflict of interest', `${row.person_name} / ${row.related_party}: ${row.relationship_type}`, row.status, row.review_deadline ?? '—'])
       ]} /></Card>
+      <Card title="Related-party financing control matrix" >
+        <div id="related-party-controls"><DataTable headers={['Person / related party', 'Ownership/control facts', 'Support and independence facts', 'Counsel / execution status']} rows={conflicts.rows.length ? conflicts.rows.map((row) => [
+          `${row.person_name} / ${row.related_party}`,
+          `common ownership ${triStateText(row.common_ownership)}; management ${triStateText(row.common_management)}; control ${triStateText(row.common_control)}; ownership ${row.ownership_percent ?? 'unknown'}%`,
+          `guarantees ${triStateText(row.guarantee_or_credit_support)}; financial support ${triStateText(row.financial_support)}; family/proxy/nominee ${triStateText(row.family_proxy_nominee_relationship)}; decision independence ${triStateText(row.decision_independence)}`,
+          `${row.counsel_review_status}; execution ${row.execution_blocking ? 'blocked' : 'unblocked with evidence'}; evidence ${row.evidence_source ?? 'missing'} ${row.evidence_date ?? ''}`
+        ]) : [['No related-party entries', 'insufficient data', '—', '—']]} /></div>
+        <div className="mt-4 space-y-4">{conflicts.rows.map((row) => <form key={row.id} action={updateRelatedPartyFinancingControlAction} className="rounded-lg border border-border p-3">
+          <input type="hidden" name="conflictId" value={row.id} />
+          <div className="mb-2 text-sm font-semibold">{row.person_name} / {row.related_party}</div>
+          <div className="grid gap-2 md:grid-cols-4">
+            {([
+              ['commonOwnership','Common ownership',row.common_ownership],['commonManagement','Common management',row.common_management],['commonControl','Common control',row.common_control],['guaranteeOrCreditSupport','Guarantee/credit support',row.guarantee_or_credit_support],['financialSupport','Financial support',row.financial_support],['familyProxyNomineeRelationship','Family/proxy/nominee',row.family_proxy_nominee_relationship],['decisionIndependence','Decision independence',row.decision_independence]
+            ] as const).map(([name,label,value]) => <label key={name} className="text-xs font-medium">{label}<select className={`${inputClass} mt-1`} name={name} defaultValue={triStateValue(value)}><option value="unknown">unknown</option><option value="true">yes</option><option value="false">no</option></select></label>)}
+            <label className="text-xs font-medium">Ownership percent<input className={`${inputClass} mt-1`} name="ownershipPercent" type="number" step="0.01" min="0" max="100" defaultValue={row.ownership_percent ?? ''} /></label>
+            <label className="text-xs font-medium">Evidence source<input className={`${inputClass} mt-1`} name="evidenceSource" defaultValue={row.evidence_source ?? ''} placeholder="corporate records / counsel matrix" /></label>
+            <label className="text-xs font-medium">Evidence date<input className={`${inputClass} mt-1`} name="evidenceDate" type="date" defaultValue={row.evidence_date ?? ''} /></label>
+            <label className="text-xs font-medium">Evidence document ID<input className={`${inputClass} mt-1`} name="evidenceDocumentId" defaultValue={row.evidence_document_id ?? ''} /></label>
+            <label className="text-xs font-medium">Counsel review<select className={`${inputClass} mt-1`} name="counselReviewStatus" defaultValue={row.counsel_review_status}>{['unreviewed','under_review','approved_with_controls','rejected'].map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
+            <label className="text-xs font-medium">Execution status<select className={`${inputClass} mt-1`} name="executionBlocking" defaultValue={row.execution_blocking ? 'true' : 'false'}><option value="true">blocked</option><option value="false">unblocked only with complete evidence/counsel approval</option></select></label>
+          </div>
+          <label className="mt-2 block text-xs font-medium">Mitigation and conflict controls<textarea className={`${inputClass} mt-1 min-h-16`} name="mitigationControls" defaultValue={row.mitigation_controls ?? ''} /></label>
+          <button className={`${buttonClass} mt-3`} type="submit">Save control matrix</button>
+        </form>)}</div>
+        <p className="mt-3 text-xs text-muted">Unknown facts remain execution-blocking. Equipment Group LLC is never treated as independent merely because it is a separate LLC or Indiana entity; unblock requires complete evidence, an evidence document, and counsel-approved controls.</p>
+      </Card>
     </div>
     <div id="workflows" className="grid gap-4 xl:grid-cols-2">
       <Card title="Shared workflow instances"><DataTable headers={['Workflow', 'Owner/subject', 'Status', 'Deadline', 'Escalation', 'Update']} rows={workflowInstances.rows.length ? workflowInstances.rows.map((row) => [

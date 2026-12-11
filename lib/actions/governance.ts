@@ -194,3 +194,52 @@ export async function markNotificationReadAction(formData: FormData) {
   revalidatePath('/compliance');
   redirect('/dashboard?notification=read');
 }
+
+function triState(formData: FormData, key: string) {
+  const value = String(formData.get(key) ?? 'unknown');
+  if (!['unknown','true','false'].includes(value)) throw new Error(`${key} must be unknown, true, or false`);
+  return value === 'unknown' ? null : value === 'true';
+}
+
+export async function updateRelatedPartyFinancingControlAction(formData: FormData) {
+  const context = await requirePermission('governance.manage');
+  const conflictId = requiredString(formData, 'conflictId');
+  const evidenceDocumentId = optionalString(formData, 'evidenceDocumentId');
+  const evidenceSource = optionalString(formData, 'evidenceSource');
+  const evidenceDate = optionalString(formData, 'evidenceDate');
+  const mitigationControls = optionalString(formData, 'mitigationControls');
+  const counselReviewStatus = requiredString(formData, 'counselReviewStatus');
+  const ownershipPercentRaw = optionalString(formData, 'ownershipPercent');
+  const ownershipPercent = ownershipPercentRaw === null ? null : Number(ownershipPercentRaw);
+  const executionBlocking = String(formData.get('executionBlocking') ?? 'true') === 'true';
+  if (!['unreviewed','under_review','approved_with_controls','rejected'].includes(counselReviewStatus)) redirect('/compliance?governance_error=invalid-counsel-review-status#related-party-controls');
+  if (evidenceDate && !validDate(evidenceDate)) redirect('/compliance?governance_error=invalid-related-party-evidence-date#related-party-controls');
+  if (ownershipPercent !== null && (!Number.isFinite(ownershipPercent) || ownershipPercent < 0 || ownershipPercent > 100)) redirect('/compliance?governance_error=invalid-ownership-percent#related-party-controls');
+  const matrix = {
+    commonOwnership: triState(formData, 'commonOwnership'),
+    commonManagement: triState(formData, 'commonManagement'),
+    commonControl: triState(formData, 'commonControl'),
+    guaranteeOrCreditSupport: triState(formData, 'guaranteeOrCreditSupport'),
+    financialSupport: triState(formData, 'financialSupport'),
+    familyProxyNomineeRelationship: triState(formData, 'familyProxyNomineeRelationship'),
+    decisionIndependence: triState(formData, 'decisionIndependence')
+  };
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      const updated = await db.query<{ id: string }>(
+        `update conflict_of_interest_register set
+           common_ownership=$3,common_management=$4,common_control=$5,guarantee_or_credit_support=$6,financial_support=$7,family_proxy_nominee_relationship=$8,decision_independence=$9,
+           ownership_percent=$10,evidence_document_id=$11,evidence_source=$12,evidence_date=$13::date,counsel_review_status=$14,execution_blocking=$15,mitigation_controls=$16,updated_at=now()
+         where id=$1 and organization_id=$2 returning id`,
+        [conflictId, context.organizationId, matrix.commonOwnership, matrix.commonManagement, matrix.commonControl, matrix.guaranteeOrCreditSupport, matrix.financialSupport, matrix.familyProxyNomineeRelationship, matrix.decisionIndependence, ownershipPercent, evidenceDocumentId, evidenceSource, evidenceDate, counselReviewStatus, executionBlocking, mitigationControls]
+      );
+      if (!updated.rows[0]) redirect('/compliance?governance_error=related-party-control-not-found#related-party-controls');
+      await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'governance.related_party_financing_control_updated', entityType: 'conflict_of_interest_register', entityId: conflictId, afterHash: objectHash({ counselReviewStatus, executionBlocking, matrixComplete: Object.values(matrix).every((value) => value !== null) }), afterReference: { counselReviewStatus, executionBlocking, matrix } }, db);
+    });
+  } catch (error) {
+    if (String(error instanceof Error ? error.message : error).includes('conflict_related_party_unblock_requires_evidence')) redirect('/compliance?governance_error=complete-evidence-and-counsel-approval-required-before-unblocking#related-party-controls');
+    throw error;
+  }
+  revalidatePath('/compliance');
+  redirect('/compliance?governance=related-party-updated#related-party-controls');
+}

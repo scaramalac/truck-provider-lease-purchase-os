@@ -88,7 +88,7 @@ async function main() {
     );
     await db.query(
       `insert into legal_entities(organization_id,legal_name,entity_type,independence_evidence_status)
-       values($1,'Equipment Group LLC','independent_equipment_lessor_unverified','unverified')
+       values($1,'Equipment Group LLC','equipment_provider_or_financing_party_unverified','unverified')
        on conflict do nothing`, [organizationId]
     );
     await db.query(
@@ -309,14 +309,14 @@ async function main() {
     }
 
     const legalImport = await importLegalPackage(db, organizationId, ownerId);
-    if (legalImport.templates !== 37) throw new Error(`expected 37 legal document templates, imported ${legalImport.templates}`);
+    if (legalImport.templates !== 41) throw new Error(`expected 41 legal document templates, imported ${legalImport.templates}`);
 
     const managementSelections = [
       ['MD-0001', 'Early payoff penalty', 'Zero prepayment penalty selected by management, subject to applicable counsel approval.', 'resolved'],
       ['MD-0002', 'Lessor-controlled title documentation deadline', 'Ten business days after cleared final payment and satisfaction of specified purchase obligations, subject to counsel confirmation.', 'management_selected'],
       ['MD-0003', 'Production application repository', 'Separate private production application repository selected; temporary public development does not waive production privacy launch gates.', 'management_selected'],
       ['MD-0004', 'Newer-model trailer eligibility', 'Three model years old or newer using contract-effective-date reference year, documented equipment condition, and no retroactive downgrade merely because the calendar year changes.', 'management_selected'],
-      ['MD-0005', 'Equipment financing structure', 'Genuinely independent third-party equipment financing selected subject to legal verification.', 'management_selected'],
+      ['MD-0005', 'Equipment financing structure', 'Equipment Group LLC in-house lease-purchase financing is the proposed management direction, while genuine contractor choice and lawful independent financing alternatives must be preserved; actual related-party structure, characterization, licensing, disclosures and counsel approval remain unresolved.', 'management_selected'],
       ['MD-0006', 'Public website scope', 'Public website limited to approved recruiting materials, educational information, and approved blank documents.', 'management_selected'],
       ['MD-0007', 'Initial controlled pilot', 'Initial controlled pilot limited to five contractors.', 'management_selected'],
       ['MD-0008', 'Target carrier operating profit margin', 'Target carrier operating profit margin is 15%.', 'management_selected']
@@ -330,6 +330,12 @@ async function main() {
         [organizationId, identifier, [title], ['profitability'], ['contract_preparation','launch_gate'], `${title}: ${resolution}`, resolution, status, finalStatus ? resolution : null, finalStatus ? ownerId : null, finalStatus ? new Date() : null]
       );
     }
+
+    await db.query(
+      `update management_decisions set description=$2,resolution_text=null,resolved_by=null,resolved_at=null,status='management_selected',execution_blocking=true,updated_at=now()
+       where organization_id=$1 and decision_identifier='MD-0005' and description like 'Equipment financing structure: Genuinely independent third-party equipment financing selected%'`,
+      [organizationId, 'Equipment financing structure: Equipment Group LLC in-house lease-purchase financing is the proposed management direction, while genuine contractor choice and lawful independent financing alternatives must be preserved; actual related-party structure, characterization, licensing, disclosures and counsel approval remain unresolved.']
+    );
 
     const supplementalSelections = [
       {
@@ -349,6 +355,19 @@ async function main() {
         title: 'Illinois/Indiana relocation structure',
         resolution: 'Retain effective-dated Illinois history and evaluate a genuine Indiana relocation only after actual operations, addresses, filings, insurance eligibility, tax and counsel verification.',
         alternatives: ['Remain based in Illinois', 'Genuinely relocate qualifying operations to Indiana after verification', 'Operate in both states with accurate registrations and tax/jurisdiction treatment', 'Defer relocation indefinitely']
+      }
+,
+      {
+        identifier: 'MD-0015',
+        title: 'Equipment Group auction acquisition and resale economics',
+        resolution: 'Model editable synthetic baseline of $60,000 documented market value, 30% auction discount, $42,000 auction purchase, $3,000 acquisition/reconditioning costs, $45,000 landed cost, $60,000 contractor selling price and $15,000 gross equipment-sale contribution; no real acquisition is authorized.',
+        alternatives: ['No equipment acquisition business', 'Brokered third-party equipment sales', 'Auction acquisition with documented valuation and reconditioning controls', 'Retail equipment acquisition', 'Independent non-affiliated financing only']
+      },
+      {
+        identifier: 'MD-0016',
+        title: 'Equipment Group in-house financing structure',
+        resolution: 'Model configurable zero-interest and interest-bearing in-house financing over 12/18/24/30/36 months with down payments, deferrals, schedules, principal/income allocation, delinquency, credit loss, recovery, payoff, lien release and title transfer. No interest rate, finance charge, remedy or characterization is approved.',
+        alternatives: ['Independent third-party financing only', 'Equipment Group zero-interest in-house financing', 'Equipment Group interest-bearing in-house financing after counsel approval', 'Contractor-owned equipment only', 'Hybrid contractor choice among lawful alternatives']
       }
     ];
     for (const selection of supplementalSelections) {
@@ -750,8 +769,13 @@ async function main() {
     );
     await db.query(
       `insert into conflict_of_interest_register(organization_id,person_name,role_description,relationship_type,related_party,disclosure_summary,status,mitigation_controls,review_deadline,synthetic)
-       values($1,'Vlad Ursu','Management signer / ownership influence','affiliated_entity_ownership','Equipment Group LLC','Equipment Group LLC is independently owned according to management direction but may have related-party or control relationships requiring documentation, independent pricing, allocation review and conflict controls.','under_review','Document ownership/control, financing independence, equipment pricing, entity allocation, decision separation and counsel/accounting review.',date '2027-01-31',true)
-       on conflict(organization_id,person_name,relationship_type,related_party) do nothing`, [organizationId]
+       values($1,'Vlad Ursu','Management signer / ownership influence','affiliated_entity_ownership','Equipment Group LLC','Equipment Group LLC may be separately owned according to management direction, but actual ownership, management, control, guarantees, financing support, family/proxy/nominee relationships and decision independence are unverified; no independence representation is approved.','under_review','Document ownership/control, financing independence, equipment pricing, entity allocation, decision separation and counsel/accounting review.',date '2027-01-31',true)
+       on conflict(organization_id,person_name,relationship_type,related_party) do update set
+         disclosure_summary=excluded.disclosure_summary,status='under_review',mitigation_controls=excluded.mitigation_controls,updated_at=now()`, [organizationId]
+    );
+    await db.query(
+      `update conflict_of_interest_register set common_ownership=null,common_management=null,common_control=null,guarantee_or_credit_support=null,financial_support=null,family_proxy_nominee_relationship=null,decision_independence=null,ownership_percent=null,evidence_source=null,evidence_date=null,counsel_review_status='unreviewed',execution_blocking=true
+       where organization_id=$1 and person_name='Vlad Ursu' and relationship_type='affiliated_entity_ownership' and related_party='Equipment Group LLC'`, [organizationId]
     );
 
     const kpiDefinitions = [

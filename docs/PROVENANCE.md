@@ -25,4 +25,4 @@ Public artifact exports must use an explicit allowlist. Excluding files from a p
 
 ## Legal package migration
 
-The 37-template blank legal package (32 core + 5 supplemental), redlines, inventory, structured authoritative content, decision workbook, and prior assessments are preserved under `legal-package/` and imported into PostgreSQL by the seed process. These are synthetic blank templates only; no executed agreements or contractor-private information are included.
+The 41-template blank legal package, redlines, inventory, structured authoritative content, decision workbook, and prior assessments are preserved under `legal-package/` and imported into PostgreSQL by the seed process. These are synthetic blank templates only; no executed agreements or contractor-private information are included.

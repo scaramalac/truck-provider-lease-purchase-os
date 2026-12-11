@@ -14,8 +14,8 @@ function sourceText(sections: DocumentDataEntry['sections']) {
 }
 
 describe('comprehensive substantive legal parity validation', () => {
-  it('verifies every substantive paragraph, heading, amount, deadline, right, remedy, signature line and exhibit text across HTML, DOCX and PDF for all 37 documents', async () => {
-    expect(documents).toHaveLength(37);
+  it('verifies every substantive paragraph, heading, amount, deadline, right, remedy, signature line and exhibit text across HTML, DOCX and PDF for all 41 documents', async () => {
+    expect(documents).toHaveLength(41);
     const failures: string[] = [];
     for (const document of documents) {
       const html = fs.readFileSync(path.join('legal-package/documents', `${document.slug}.html`), 'utf8');

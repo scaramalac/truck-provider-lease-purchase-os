@@ -2,7 +2,7 @@
 
 ## Implemented scope
 
-The application imports the verified 37-template blank legal package (32 core + 5 supplemental) from `legal-package/` into organization-scoped PostgreSQL records.
+The application imports the verified 41-template blank legal package from `legal-package/` into organization-scoped PostgreSQL records.
 
 Implemented functionality includes:
 
@@ -17,15 +17,19 @@ Implemented functionality includes:
 - redline diff downloads;
 - management/business/attorney/technical approval-decision records;
 - automated required-input and counsel-blocker visibility;
-- a management decision register populated with 171 workbook decision rows plus explicit program-level management selections;
+- a management decision register populated with 185 workbook decision rows plus explicit program-level management selections;
 - append-only decision status events and audit logging; and
 - execution-blocking status that is not removed merely because management records a business preference.
+
+## In-house financing posture
+
+Equipment Group LLC in-house financing is modeled as a proposed, execution-blocked structure. Equipment Group is not described as independent unless verified ownership, management, control, guarantee, financing-support, family/proxy/nominee and decision-independence evidence supports that conclusion and counsel approves it. Contractor-facing transaction inputs distinguish independent third-party financing from Equipment Group financing, require a factual related-party summary, preserve lawful financing alternatives, and preserve direct equipment-payment continuation after carrier exit where legally feasible. Confidential acquisition economics remain internal management data; required selling-price, total-payment, financing-cost, balance and ownership disclosures remain contractor-facing.
 
 ## Validation boundary
 
 `npm run validate:legal` performs automated consistency, completeness, commercial-term, prohibited-language, HTML/DOCX source-parity, checksum, and decision-workbook validation. It writes `build/legal-validation.json`.
 
-This validation is not independent attorney approval. Blank transaction fields, unresolved legal decisions, lessor-independence evidence, worker-classification analysis, equipment-financing characterization, and launch gates continue blocking production execution.
+This validation is not independent attorney approval. Blank transaction fields, unresolved legal decisions, financing-provider independence or affiliated-relationship evidence, worker-classification analysis, true-lease/conditional-sale/secured-financing characterization, licensing/tax/title/UCC analysis, and launch gates continue blocking production execution.
 
 ## Drafting posture
 

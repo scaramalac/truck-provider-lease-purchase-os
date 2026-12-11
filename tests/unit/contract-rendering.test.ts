@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
 import { populateTemplateSections, scanUnresolvedContractFields, validateCrossDocumentConsistency } from '@/lib/contracts/rendering';
+import { createSimpleDocx } from '@/lib/contracts/docx-writer';
 
 function payload(overrides: Partial<ContractTransactionPayload> = {}): ContractTransactionPayload {
   return {
@@ -8,6 +9,7 @@ function payload(overrides: Partial<ContractTransactionPayload> = {}): ContractT
     contractorLegalName: 'Synthetic Contractor', contractorEmail: 'c@example.invalid', contractorPhone: '555', contractorStatus: 'active',
     carrierLegalName: 'Truck Provider LLC', carrierAddress: 'Address', carrierEmail: 'info@truckprovider.com', carrierUsdot: 'USDOT', carrierMc: 'MC',
     lessorLegalName: 'Independent Lessor LLC', lessorAddress: 'Lessor Address', lessorEmail: 'lessor@example.invalid', lessorIndependenceConfirmed: true,
+    financingProviderType: 'independent_financing_provider', relatedPartyRelationshipSummary: 'Independent third-party financing provider; no Equipment Group affiliation represented in this synthetic input.', financingChargeCents: 2260100, nominalAnnualFinancingRatePercent: 43.5789, paymentContinuationIndependentOfCarrier: true,
     tractorUnitId: 'tractor-id', tractorUnitNumber: 'T-1', tractorVin: 'TRACTORVIN1', tractorYearMakeModel: '2021 Tractor', tractorOdometerMiles: 100000,
     trailerUnitId: 'trailer-id', trailerUnitNumber: 'TR-1', trailerVin: 'TRAILERVIN1', trailerYearMakeModel: '2020 Trailer',
     purchasePriceCents: 4500000, downPaymentCents: 0, weeklyPaymentCents: 65000, paymentTermMonths: 24, paymentTermWeeks: 104, startupDeferralWeeks: 2,
@@ -23,6 +25,13 @@ function payload(overrides: Partial<ContractTransactionPayload> = {}): ContractT
 }
 
 describe('structured transaction-specific contract rendering', () => {
+
+  it('creates deterministic DOCX bytes for identical authoritative content', async () => {
+    const sections = [{ heading: 'Test', body: 'Amount $30.00 and 1.5% remain unchanged.' }];
+    const first = await createSimpleDocx('Deterministic test', sections);
+    const second = await createSimpleDocx('Deterministic test', sections);
+    expect(first.equals(second)).toBe(true);
+  });
   it('uses explicit field mappings without substituting effective dates for unrelated future or legal dates', () => {
     const sections = populateTemplateSections([{ heading: 'Test', body: [
       'Effective date: BUSINESS INPUT REQUIRED',

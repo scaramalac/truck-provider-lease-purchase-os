@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import type { ContractTransactionPayload } from './field-dictionary';
 import { renderSectionsPdf } from '@/lib/pdf-renderer';
 import { createSimpleDocx } from './docx-writer';
+import { financingRateEquivalentPercent } from '@/lib/finance/equipment-group';
 
 export type ContractSection = { heading: string; body: string };
 export type UnresolvedFieldClassification = 'intentional_future_event' | 'unresolved_legal_or_business_decision' | 'missing_transaction_input';
@@ -51,6 +52,7 @@ export function transactionControlSection(payload: ContractTransactionPayload): 
     ? payload.applicableFees.map((fee) => `${fee.name}: ${money(fee.amountCents)} — ${fee.responsibleLegalEntity}${fee.description ? ` — ${fee.description}` : ''}`).join('; ')
     : 'No additional fees attested by management input';
   const deadlines = payload.contractualDeadlines.map((deadline) => `${deadline.key}: ${deadline.date} — ${deadline.description}`).join('; ');
+  const implicitRate = financingRateEquivalentPercent({ financedBalanceCents: Math.max(0, payload.purchasePriceCents - payload.downPaymentCents), weeklyPaymentCents: payload.weeklyPaymentCents, termWeeks: payload.paymentTermWeeks, startupDeferralWeeks: payload.startupDeferralWeeks, finalPaymentCents: payload.residualAmountCents });
   return {
     heading: 'Transaction-specific controlled terms',
     body: [
@@ -58,10 +60,11 @@ export function transactionControlSection(payload: ContractTransactionPayload): 
       `Transaction type: ${payload.transactionType}. Effective date: ${payload.effectiveDate}. Lease commencement: ${payload.commencementDate}. Scheduled end date: ${payload.endDate}.`,
       `Contractor: ${payload.contractorLegalName}; email ${payload.contractorEmail}; telephone ${payload.contractorPhone}; source status ${payload.contractorStatus}.`,
       `Carrier: ${payload.carrierLegalName}, ${payload.carrierAddress}; email ${payload.carrierEmail}; USDOT ${payload.carrierUsdot}; MC ${payload.carrierMc}.`,
-      `Independent equipment lessor input: ${payload.lessorLegalName}, ${payload.lessorAddress}; email ${payload.lessorEmail}. Contractor-selected independence is affirmatively represented in the transaction input but remains subject to counsel verification; no Equipment Group LLC independence is assumed.`,
+      `Equipment financing provider input: ${payload.lessorLegalName}, ${payload.lessorAddress}; email ${payload.lessorEmail}. Provider type: ${payload.financingProviderType}. Related-party summary: ${payload.relatedPartyRelationshipSummary}. Independent-provider acknowledgment: ${payload.lessorIndependenceConfirmed ? 'yes' : 'no'}; Equipment Group LLC independence is never inferred.`,
       `Tractor: ${payload.tractorYearMakeModel}, unit ${payload.tractorUnitNumber}, VIN ${payload.tractorVin}, odometer ${payload.tractorOdometerMiles.toLocaleString('en-US')} miles.`,
       `Trailer: ${payload.trailerYearMakeModel}, unit ${payload.trailerUnitNumber}, VIN ${payload.trailerVin}.`,
       `Purchase price: ${money(payload.purchasePriceCents)}. Down payment: ${money(payload.downPaymentCents)}. Weekly truck payment: ${money(payload.weeklyPaymentCents)}. Payment term: ${payload.paymentTermMonths} months (${payload.paymentTermWeeks} weekly payments). Startup deferral: ${payload.startupDeferralWeeks} week(s). Purchase option type: ${payload.purchaseOptionType}. Residual/purchase-option amount: ${money(payload.residualAmountCents)}.`,
+      `Financing disclosure input: total financing charge ${money(payload.financingChargeCents)}; nominal annual financing-rate input ${payload.nominalAnnualFinancingRatePercent}%; implicit nominal annual rate equivalent ${implicitRate.implicitNominalAnnualRatePercent}%; effective annual rate equivalent ${implicitRate.effectiveAnnualRateEquivalentPercent}%; equipment payments may continue independently after carrier exit: ${payload.paymentContinuationIndependentOfCarrier ? 'yes' : 'no'}. These are unapproved modeling inputs, not an approved interest rate or APR disclosure.`,
       `Controlled arithmetic disclosure: total scheduled payments ${money(payload.weeklyPaymentCents * payload.paymentTermWeeks)}; itemized applicable fees ${money(payload.applicableFees.reduce((sum, fee) => sum + fee.amountCents, 0))}; total cost to own before tax/registration or later-event charges ${money(payload.downPaymentCents + payload.weeklyPaymentCents * payload.paymentTermWeeks + payload.residualAmountCents + payload.applicableFees.reduce((sum, fee) => sum + fee.amountCents, 0))}; arithmetic excess over stated cash price ${signedMoney(payload.downPaymentCents + payload.weeklyPaymentCents * payload.paymentTermWeeks + payload.residualAmountCents + payload.applicableFees.reduce((sum, fee) => sum + fee.amountCents, 0) - payload.purchasePriceCents)}. This arithmetic is not an interest-rate, APR, or legal financing-characterization approval.`,
       `Compensation program: ${payload.compensationProgramCode}; contractor share ${payload.contractorPercent}%; carrier share ${payload.carrierPercent}%. Weekly trailer rent: ${money(payload.weeklyTrailerRentCents)}; trailer rental election: ${formatBoolean(payload.trailerRentalElection)}. Exact business configuration snapshot: ${payload.businessConfigurationSnapshot.programLabel} (${payload.businessConfigurationSnapshot.programCode}), configuration version ${payload.businessConfigurationSnapshot.configVersion}, hash ${payload.businessConfigurationSnapshot.configHash}, ordinary trailer tires included: ${formatBoolean(payload.businessConfigurationSnapshot.ordinaryTrailerTiresIncluded)}, tractor tires included: ${formatBoolean(payload.businessConfigurationSnapshot.tractorTiresIncluded)}.`,
       `Insurance elections: tractor physical damage ${formatBoolean(payload.insuranceElections.tractorPhysicalDamage)}; trailer physical damage ${formatBoolean(payload.insuranceElections.trailerPhysicalDamage)}; occupational accident ${formatBoolean(payload.insuranceElections.occupationalAccident)}; non-trucking liability ${formatBoolean(payload.insuranceElections.nonTruckingLiability)}.`,
@@ -80,10 +83,14 @@ const COMMON_TRANSACTION_FIELD_KEYS = ['effectiveDate','contractorLegalName','tr
 export const DOCUMENT_FIELD_MAPPINGS: Record<string, string[]> = {
   'independent-contractor-operating-agreement': [...COMMON_TRANSACTION_FIELD_KEYS,'carrierUsdot','carrierMc','carrierLegalName','carrierAddress','carrierEmail'],
   'equipment-lease-part-376-addendum': [...COMMON_TRANSACTION_FIELD_KEYS,'lessorLegalName','lessorAddress','lessorEmail'],
-  'lease-purchase-agreement': [...COMMON_TRANSACTION_FIELD_KEYS,'lessorLegalName','lessorAddress','lessorEmail','tractorYearMakeModel','tractorOdometerMiles','purchasePriceCents','weeklyPaymentCents','paymentTermMonths','startupDeferralWeeks','residualAmountCents','governingLaw'],
+  'lease-purchase-agreement': [...COMMON_TRANSACTION_FIELD_KEYS,'financingProviderType','relatedPartyRelationshipSummary','financingChargeCents','nominalAnnualFinancingRatePercent','paymentContinuationIndependentOfCarrier','lessorLegalName','lessorAddress','lessorEmail','tractorYearMakeModel','tractorOdometerMiles','purchasePriceCents','weeklyPaymentCents','paymentTermMonths','startupDeferralWeeks','residualAmountCents','governingLaw'],
   'walk-away-lease-option-addendum': [...COMMON_TRANSACTION_FIELD_KEYS,'lessorLegalName','weeklyPaymentCents','weeklyTrailerRentCents','tractorYearMakeModel','tractorOdometerMiles'],
   'equipment-schedule': [...COMMON_TRANSACTION_FIELD_KEYS,'purchasePriceCents','downPaymentCents','weeklyPaymentCents','paymentTermMonths','paymentTermWeeks','startupDeferralWeeks','residualAmountCents'],
-  'equipment-purchase-financial-disclosure': [...COMMON_TRANSACTION_FIELD_KEYS,'purchasePriceCents','downPaymentCents','weeklyPaymentCents','paymentTermMonths','residualAmountCents','contractualDeadlines'],
+  'equipment-purchase-financial-disclosure': [...COMMON_TRANSACTION_FIELD_KEYS,'financingProviderType','financingChargeCents','nominalAnnualFinancingRatePercent','purchasePriceCents','downPaymentCents','weeklyPaymentCents','paymentTermMonths','residualAmountCents','contractualDeadlines'],
+  'equipment-purchase-agreement': [...COMMON_TRANSACTION_FIELD_KEYS,'lessorLegalName','financingProviderType','relatedPartyRelationshipSummary','purchasePriceCents','downPaymentCents','weeklyPaymentCents','paymentTermMonths','paymentTermWeeks','startupDeferralWeeks','residualAmountCents','financingChargeCents','paymentContinuationIndependentOfCarrier'],
+  'equipment-financing-cost-payment-disclosure': [...COMMON_TRANSACTION_FIELD_KEYS,'lessorLegalName','financingProviderType','purchasePriceCents','downPaymentCents','weeklyPaymentCents','paymentTermMonths','paymentTermWeeks','startupDeferralWeeks','residualAmountCents','financingChargeCents','nominalAnnualFinancingRatePercent'],
+  'contractor-equipment-financing-election-acknowledgment': [...COMMON_TRANSACTION_FIELD_KEYS,'lessorLegalName','financingProviderType','relatedPartyRelationshipSummary','paymentContinuationIndependentOfCarrier'],
+  'equipment-default-cure-repossession-disposition-procedure': [...COMMON_TRANSACTION_FIELD_KEYS,'lessorLegalName','financingProviderType','purchasePriceCents','financingChargeCents','contractualDeadlines'],
   'driver-facing-total-cost-disclosure': [...COMMON_TRANSACTION_FIELD_KEYS,'purchasePriceCents','downPaymentCents','weeklyPaymentCents','paymentTermMonths','residualAmountCents'],
   'trailer-interchange-lease-addendum': [...COMMON_TRANSACTION_FIELD_KEYS,'weeklyTrailerRentCents','trailerRentalElection'],
   'trailer-program-selection-cost-disclosure': [...COMMON_TRANSACTION_FIELD_KEYS,'compensationProgramCode','contractorPercent','weeklyTrailerRentCents','trailerRentalElection'],
@@ -122,6 +129,8 @@ const STRUCTURED_LINE_REPLACEMENTS: StructuredReplacement[] = [
   { id: 'lessor.legal_name', fieldKeys: ['lessorLegalName'], pattern: /^Equipment lessor legal name:\s*BUSINESS INPUT REQUIRED.*$/i, render: (payload) => `Equipment lessor legal name: ${payload.lessorLegalName}` },
   { id: 'lessor.address', fieldKeys: ['lessorAddress'], pattern: /^Equipment lessor address:\s*BUSINESS INPUT REQUIRED\s*$/i, render: (payload) => `Equipment lessor address: ${payload.lessorAddress}` },
   { id: 'lessor.email', fieldKeys: ['lessorEmail'], pattern: /^Equipment lessor email:\s*BUSINESS INPUT REQUIRED\s*$/i, render: (payload) => `Equipment lessor email: ${payload.lessorEmail}` },
+  { id: 'financing_provider.legal_name', fieldKeys: ['lessorLegalName'], pattern: /^Equipment financing provider legal name:\s*BUSINESS INPUT REQUIRED\s*$/i, render: (payload) => `Equipment financing provider legal name: ${payload.lessorLegalName}` },
+  { id: 'related_party.matrix_reference', fieldKeys: ['relatedPartyRelationshipSummary'], pattern: /^Related-party ownership\/control matrix reference:\s*BUSINESS INPUT REQUIRED\s*$/i, render: (payload) => `Related-party ownership/control matrix reference: ${payload.relatedPartyRelationshipSummary}` },
   { id: 'lessor.notice_address', fieldKeys: ['lessorAddress','lessorEmail'], pattern: /^Lessor notice address:\s*BUSINESS INPUT REQUIRED.*$/i, render: (payload) => `Lessor notice address: ${payload.lessorAddress}; email: ${payload.lessorEmail}` }
 ];
 
@@ -133,10 +142,11 @@ const STRUCTURED_BODY_REPLACEMENTS: StructuredReplacement[] = [
   { id: 'lessor.independent_address_email', fieldKeys: ['lessorAddress','lessorEmail'], pattern: /BUSINESS INPUT REQUIRED — contractor-selected independent lessor address; email: BUSINESS INPUT REQUIRED/g, render: (payload) => `${payload.lessorAddress}; email: ${payload.lessorEmail}` },
   { id: 'lessor.independent_name_notice', fieldKeys: ['lessorLegalName'], pattern: /BUSINESS INPUT REQUIRED — contractor-selected independent lessor;[^\n]*/g, render: (payload) => payload.lessorLegalName },
   { id: 'lessor.independence_unverified_name', fieldKeys: ['lessorLegalName'], pattern: /BUSINESS INPUT REQUIRED — do not assume Equipment Group LLC or any other lessor is independent;[^\n]*/g, render: (payload) => payload.lessorLegalName },
+  { id: 'lessor.financing_provider_full_input', fieldKeys: ['lessorLegalName','lessorAddress','lessorEmail'], pattern: /Equipment lessor\/financing provider legal name, address, and email: BUSINESS INPUT REQUIRED[^\n]*/g, render: (payload) => `Equipment lessor/financing provider legal name, address, and email: ${payload.lessorLegalName}, ${payload.lessorAddress}, ${payload.lessorEmail}` },
   { id: 'carrier.usdot_mc', fieldKeys: ['carrierUsdot','carrierMc'], pattern: /operating under USDOT \[____\] and MC \[____\]/g, render: (payload) => `operating under USDOT ${payload.carrierUsdot} and MC ${payload.carrierMc}` },
   { id: 'equipment.tractor_identity', fieldKeys: ['tractorYearMakeModel','tractorVin','tractorOdometerMiles'], pattern: /\[year\/make\/model\], VIN \[____\], odometer \[____\]/g, render: (payload) => `${payload.tractorYearMakeModel}, VIN ${payload.tractorVin}, odometer ${payload.tractorOdometerMiles.toLocaleString('en-US')}` },
   { id: 'financing.purchase_price_range', fieldKeys: ['purchasePriceCents'], pattern: /\$\[30,000–70,000\]|\[30,000–70,000\]/g, render: (payload) => money(payload.purchasePriceCents) },
-  { id: 'financing.payment_term_long', fieldKeys: ['paymentTermMonths'], pattern: /\[12 months \/ 18 months \/ 24 months \/ 30 months\]|\[12 \/ 18 \/ 24 \/ 30\]|\[12\/18\/24\/30\]/g, render: (payload) => `${payload.paymentTermMonths} months` },
+  { id: 'financing.payment_term_long', fieldKeys: ['paymentTermMonths'], pattern: /\[12 months \/ 18 months \/ 24 months \/ 30 months \/ 36 months\]|\[12 months \/ 18 months \/ 24 months \/ 30 months\]|\[12 \/ 18 \/ 24 \/ 30 \/ 36\]|\[12 \/ 18 \/ 24 \/ 30\]|\[12\/18\/24\/30\/36\]|\[12\/18\/24\/30\]/g, render: (payload) => `${payload.paymentTermMonths} months` },
   { id: 'financing.weekly_payment_range', fieldKeys: ['weeklyPaymentCents'], pattern: /\$\[500–750\]|\[500–750\]|\$\[750–850 modeled range\]|\[750–850 modeled range\]|\$\[750–850\]|\[750–850\]/g, render: (payload) => money(payload.weeklyPaymentCents) },
   { id: 'trailer.weekly_rent', fieldKeys: ['weeklyTrailerRentCents'], pattern: /\$\[350 standard \/ 400 newer\]|\$\[350 standard used flatbed \/ 400 newer-model trailer\]/g, render: (payload) => payload.trailerRentalElection ? money(payload.weeklyTrailerRentCents) : '$0.00 (no trailer rental elected)' },
   { id: 'compensation.selected_program_percent', fieldKeys: ['contractorPercent','compensationProgramCode'], pattern: /\[77% under Option A\/B\/C \/ 70% under Option D \/ other approved written rate ____\]/g, render: (payload) => `${payload.contractorPercent}% under selected program ${payload.compensationProgramCode}` },
@@ -178,8 +188,9 @@ function populateDocumentSpecificFinancialLine(line: string, payload: ContractTr
         .replace('Contractor legal name: [____]', `Contractor legal name: ${payload.contractorLegalName}`);
     }
     if (/^Stated cash price or agreed equipment value:/i.test(result)) result = result.replace('Stated cash price or agreed equipment value: $[____]', `Stated cash price or agreed equipment value: ${money(payload.purchasePriceCents)}`);
-    if (/^Initial required payment:/i.test(result)) {
+    if (/^(Initial required payment:|Down payment:)/i.test(result)) {
       result = result
+        .replace('Down payment: $[____ configurable; zero is the program baseline]', `Down payment: ${money(payload.downPaymentCents)}`)
         .replace('Weekly payment: $[____]', `Weekly payment: ${money(payload.weeklyPaymentCents)}`)
         .replace('Number of scheduled weekly payments: [____]', `Number of scheduled weekly payments: ${payload.paymentTermWeeks}`)
         .replace(/The first two weekly payments of \$\[____\] each/, `The first ${payload.startupDeferralWeeks} weekly payment(s) of ${money(payload.weeklyPaymentCents)} each`)
@@ -218,6 +229,9 @@ function populateDocumentSpecificFinancialLine(line: string, payload: ContractTr
     if (/^Total of scheduled payments:/i.test(result)) result = result.replace('$[____]', money(economics.totalScheduledPaymentsCents));
     if (/^Total cost to own/i.test(result)) result = result.replace('$[____]', money(economics.totalCostToOwnCents));
     if (/^Finance-charge equivalent/i.test(result)) result = result.replace('$[____]', `${signedMoney(economics.arithmeticExcessOverCashPriceCents)} arithmetic excess over stated cash price before legal/accounting characterization`);
+  }
+  if (documentSlug === 'walk-away-lease-option-addendum' && /^Equipment:/i.test(result)) {
+    result = result.replace('Required down payment: $[____ configurable; zero is the program baseline]', `Required down payment: ${money(payload.downPaymentCents)}`);
   }
   if (documentSlug === 'driver-facing-total-cost-disclosure') {
     if (/^Truck value:/i.test(result)) {

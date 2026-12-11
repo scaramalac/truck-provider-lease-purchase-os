@@ -26,7 +26,7 @@ async function main() {
   const warnings: string[] = [];
   const rows = [];
 
-  if (inventory.length !== 37) errors.push(`inventory count ${inventory.length}; expected 37`);
+  if (inventory.length !== 41) errors.push(`inventory count ${inventory.length}; expected 41`);
   const dataBySlug = new Map(data.map((entry) => [entry.slug, entry]));
   const bannedPatterns = [
     /\bAFC Transport\b/i,
@@ -66,6 +66,16 @@ async function main() {
     for (const pattern of bannedPatterns) {
       if (pattern.test(sourceText)) errors.push(`${entry.slug}: prohibited drafting/competitor/AI term matched ${pattern}`);
     }
+    const controlBody = sections[0]?.body ?? '';
+    for (const [label, expected] of [
+      ['Document ID', entry.document_id],
+      ['Version', entry.version],
+      ['Status', (entry as InventoryEntry & { status: string }).status],
+      ['Last reviewed date', (entry as InventoryEntry & { last_reviewed_date?: string }).last_reviewed_date ?? ''],
+      ['Counsel-review status', (entry as InventoryEntry & { counsel_review_status?: string }).counsel_review_status ?? 'COUNSEL REVIEW REQUIRED']
+    ] as const) {
+      if (!controlBody.includes(`${label}: ${expected}`)) errors.push(`${entry.slug}: document-control ${label} does not match inventory metadata`);
+    }
     const businessInputs = (sourceText.match(/BUSINESS INPUT REQUIRED/g) ?? []).length;
     const blankFields = (sourceText.match(/\[____\]|\b____\b/g) ?? []).length;
     const documentTypeMatch = sourceText.match(/Document type: ([^.]+)\./);
@@ -104,7 +114,11 @@ async function main() {
     'supplemental-insurance-participation-disclosure': 'contractor disclosure',
     'indiana-relocation-governance-checklist': 'internal policy or checklist',
     'optional-services-election-disclosure': 'contractor disclosure',
-    'ancillary-tax-permit-maintenance-rental-terms': 'operative legal agreement schedule'
+    'ancillary-tax-permit-maintenance-rental-terms': 'operative legal agreement schedule',
+    'equipment-purchase-agreement': 'operative legal agreement',
+    'equipment-financing-cost-payment-disclosure': 'contractor disclosure',
+    'contractor-equipment-financing-election-acknowledgment': 'contractor disclosure',
+    'equipment-default-cure-repossession-disposition-procedure': 'operative legal agreement schedule'
   };
   for (const [slug, expectedType] of Object.entries(supplementalTypes)) {
     const row = rows.find((item) => item.slug === slug) as { document_type?: string } | undefined;
@@ -113,7 +127,7 @@ async function main() {
   if (!/prepayment penalty[^.]*\$0|\$0[^.]*prepayment penalty/i.test(combined)) warnings.push('zero prepayment penalty is present but phrasing should receive counsel confirmation');
 
   const decisions = parseManagementDecisionWorkbook(fs.readFileSync(path.join(root, 'management-decision-workbook.html'), 'utf8'));
-  if (decisions.length !== 174) errors.push(`decision workbook row count ${decisions.length}; expected 174`);
+  if (decisions.length !== 185) errors.push(`decision workbook row count ${decisions.length}; expected 185`);
 
   const report = {
     generated_at: new Date().toISOString(),
