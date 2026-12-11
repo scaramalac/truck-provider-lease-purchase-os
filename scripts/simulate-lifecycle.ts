@@ -269,14 +269,31 @@ async function main() {
         await ensureLifecycleEvent(db, organizationId, contractorId, owner.id, eventType, addDaysIso(START, -daysBeforeStart), payload as Record<string, unknown>);
       }
 
+      const programOptionId = (await one<{ id: string }>(db, `select id from program_options where organization_id=$1 and config_version_id=$2 and code=$3`, [organizationId, config.id, spec.program])).id;
       const contractHash = `${SIM}-contract-${spec.index}`;
       let contractId = await existingId(db, `select id from contract_instances where organization_id=$1 and contractor_id=$2 and input_hash=$3 limit 1`, [organizationId, contractorId, contractHash]);
       if (!contractId) {
         contractId = (await db.query<{ id: string }>(
-          `insert into contract_instances(organization_id,contractor_id,config_version_id,contract_package_version,transaction_type,status,input_hash,rendered_hash,executable,synthetic,counsel_approval_reference,executed_at,program_option_code)
-           values($1,$2,$3,$4,'purchase_option_lease','executed',$5,$6,false,true,'synthetic simulation only — no counsel approval or real execution',$7::timestamptz,$8) returning id`,
-          [organizationId, contractorId, config.id, config.version, contractHash, crypto.createHash('sha256').update(contractHash).digest('hex'), isoTime(addDaysIso(START, -4)), spec.program]
+          `insert into contract_instances(organization_id,contractor_id,config_version_id,contract_package_version,transaction_type,status,input_hash,rendered_hash,executable,synthetic,counsel_approval_reference,executed_at,program_option_code,program_option_id)
+           values($1,$2,$3,$4,'purchase_option_lease','executed',$5,$6,false,true,'synthetic simulation only — no counsel approval or real execution',$7::timestamptz,$8,$9) returning id`,
+          [organizationId, contractorId, config.id, config.version, contractHash, crypto.createHash('sha256').update(contractHash).digest('hex'), isoTime(addDaysIso(START, -4)), spec.program, programOptionId]
         )).rows[0]!.id;
+      }
+
+      await db.query(`update contract_instances set program_option_id=$3 where organization_id=$1 and id=$2 and program_option_id is null`, [organizationId, contractId, programOptionId]);
+      const transactionExists = await existingId(db, `select id from contract_transaction_inputs where organization_id=$1 and contract_instance_id=$2`, [organizationId, contractId]);
+      if (!transactionExists) {
+        const commencementPayload = {
+          commencementDate: START,
+          commencementEvidence: `Synthetic lifecycle execution package ${spec.index}; original lease commencement explicitly recorded for ownership KPI measurement`,
+          programCode: spec.program,
+          syntheticOnly: true
+        };
+        await db.query(
+          `insert into contract_transaction_inputs(organization_id,contract_instance_id,contractor_id,program_option_id,tractor_equipment_unit_id,field_dictionary_version,payload,payload_hash,purchase_price_cents,down_payment_cents,weekly_payment_cents,payment_term_months,residual_amount_cents,created_by)
+           values($1,$2,$3,$4,$5,'synthetic-lifecycle-v1',$6::jsonb,$7,$8,0,$9,$10,0,$11)`,
+          [organizationId, contractId, contractorId, programOptionId, tractorId, JSON.stringify(commencementPayload), crypto.createHash('sha256').update(JSON.stringify(commencementPayload)).digest('hex'), agreedValue, spec.weeklyPaymentCents, spec.termWeeks === 52 ? 12 : spec.termWeeks === 78 ? 18 : spec.termWeeks === 104 ? 24 : 30, owner.id]
+        );
       }
 
       const contractDocumentId = await ensureDocument(db, {

@@ -5,7 +5,7 @@ import { revalidatePath } from 'next/cache';
 import { requireManagementContext, requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
-import { computeAndStoreKpis } from '@/lib/kpi';
+import { computeAndStoreKpis, validateKpiReportingPeriod, type KpiReportingMode } from '@/lib/kpi';
 
 function requiredString(formData: FormData, key: string) {
   const value = String(formData.get(key) ?? '').trim();
@@ -26,14 +26,21 @@ export async function recalculateKpiSnapshotsAction(formData: FormData) {
   const context = await requirePermission('operations.kpi.manage');
   const periodStart = requiredString(formData, 'periodStart');
   const periodEnd = requiredString(formData, 'periodEnd');
-  if (!validDate(periodStart) || !validDate(periodEnd) || periodEnd < periodStart) redirect('/operating-kpis?error=invalid-period');
+  const reportingMode = requiredString(formData, 'reportingMode') as KpiReportingMode;
+  const validModes: KpiReportingMode[] = ['selected_date_range','monthly','quarterly','year_to_date','lifetime_cumulative','original_participant_cohort','historical_point_in_time'];
+  if (!validDate(periodStart) || !validDate(periodEnd) || periodEnd < periodStart || !validModes.includes(reportingMode)) redirect('/operating-kpis?error=invalid-period');
+  try {
+    validateKpiReportingPeriod(periodStart, periodEnd, reportingMode);
+  } catch {
+    redirect(`/operating-kpis?error=${encodeURIComponent('period does not match reporting mode')}&periodStart=${periodStart}&periodEnd=${periodEnd}&reportingMode=${reportingMode}`);
+  }
   const stored = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const result = await computeAndStoreKpis(db, context.organizationId, context.session.userId, periodStart, periodEnd);
-    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'kpi.snapshots_recalculated', entityType: 'kpi_snapshot', entityId: null, afterHash: objectHash({ periodStart, periodEnd, count: result.length }), afterReference: { periodStart, periodEnd, count: result.length } }, db);
+    const result = await computeAndStoreKpis(db, context.organizationId, context.session.userId, periodStart, periodEnd, reportingMode);
+    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'kpi.snapshots_recalculated', entityType: 'kpi_snapshot', entityId: null, afterHash: objectHash({ periodStart, periodEnd, reportingMode, count: result.length }), afterReference: { periodStart, periodEnd, reportingMode, count: result.length } }, db);
     return result;
   });
   revalidatePath('/operating-kpis');
-  redirect(`/operating-kpis?recalculated=${stored.length}&periodStart=${periodStart}&periodEnd=${periodEnd}`);
+  redirect(`/operating-kpis?recalculated=${stored.length}&periodStart=${periodStart}&periodEnd=${periodEnd}&reportingMode=${reportingMode}`);
 }
 
 export async function acknowledgeKpiAlertAction(formData: FormData) {
