@@ -33,19 +33,19 @@ const permissions = [
   'litigation_hold.manage', 'users.manage', 'users.assign_privileged', 'integrations.manage', 'audit.read_scoped', 'reports.export_scoped',
   'documents.read', 'documents.write', 'documents.download', 'decisions.manage', 'decisions.legal_resolve', 'launch_gate.read', 'launch_gate.approve_business',
   'launch_gate.approve_financial', 'launch_gate.approve_legal', 'launch_gate.approve_technical',
-  'ledger.prepare', 'ledger.approve', 'ledger.post'
+  'ledger.prepare', 'ledger.approve', 'ledger.post', 'ancillary.read', 'ancillary.manage'
 ] as const;
 
 const rolePermissionMap: Record<string, string[]> = {
   company_owner: [...permissions],
-  executive_management: ['decisions.manage','dashboard.executive.read','finance.profitability.read','operations.kpi.read','operations.kpi.manage','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','title.read','dispute.read','governance.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
-  financial_controller: ['ledger.prepare','ledger.approve','ledger.post','dashboard.executive.read','finance.profitability.read','contractor.read','config.read','settlement.read','settlement.approve','settlement.correct','escrow.read','escrow.approve_disbursement','escrow.verify_interest','escrow.reconcile','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read','launch_gate.approve_financial'],
-  accounting: ['ledger.prepare','ledger.post','contractor.read','settlement.read','settlement.import','settlement.draft','settlement.post','escrow.read','escrow.post_draft','purchase.read','documents.read','documents.write','launch_gate.read'],
-  compliance: ['decisions.manage','operations.kpi.manage','contractor.read','contractor.write','contractor.onboarding.manage','config.read','equipment.read','dispute.read','dispute.manage','governance.read','governance.manage','risk.manage','audit.read_scoped','documents.read','launch_gate.read'],
+  executive_management: ['decisions.manage','ancillary.read','dashboard.executive.read','finance.profitability.read','operations.kpi.read','operations.kpi.manage','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','title.read','dispute.read','governance.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
+  financial_controller: ['ancillary.read','ledger.prepare','ledger.approve','ledger.post','dashboard.executive.read','finance.profitability.read','contractor.read','config.read','settlement.read','settlement.approve','settlement.correct','escrow.read','escrow.approve_disbursement','escrow.verify_interest','escrow.reconcile','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read','launch_gate.approve_financial'],
+  accounting: ['ancillary.read','ancillary.manage','ledger.prepare','ledger.post','contractor.read','settlement.read','settlement.import','settlement.draft','settlement.post','escrow.read','escrow.post_draft','purchase.read','documents.read','documents.write','launch_gate.read'],
+  compliance: ['ancillary.read','ancillary.manage','decisions.manage','operations.kpi.manage','contractor.read','contractor.write','contractor.onboarding.manage','config.read','equipment.read','dispute.read','dispute.manage','governance.read','governance.manage','risk.manage','audit.read_scoped','documents.read','launch_gate.read'],
   legal_counsel: ['decisions.manage','decisions.legal_resolve','contracts.read','contracts.draft','contracts.counsel_approve','governance.read','litigation_hold.manage','documents.read','documents.download','launch_gate.read','launch_gate.approve_legal'],
   dispatcher: ['contractor.read','equipment.read'],
   maintenance_personnel: ['equipment.read','equipment.maintenance.write'],
-  equipment_management: ['contractor.read','equipment.read','equipment.write','equipment.assign','purchase.read','title.read','title.manage','documents.read','launch_gate.read'],
+  equipment_management: ['ancillary.read','ancillary.manage','contractor.read','equipment.read','equipment.write','equipment.assign','purchase.read','title.read','title.manage','documents.read','launch_gate.read'],
   independent_auditor: ['dashboard.executive.read','operations.kpi.read','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
   contractor: ['contractor.read','settlement.read','escrow.read','purchase.read','dispute.create_self','documents.read','documents.download'],
   system_administrator: ['users.manage','integrations.manage','launch_gate.read','launch_gate.approve_technical']
@@ -89,6 +89,11 @@ async function main() {
     await db.query(
       `insert into legal_entities(organization_id,legal_name,entity_type,independence_evidence_status)
        values($1,'Equipment Group LLC','independent_equipment_lessor_unverified','unverified')
+       on conflict do nothing`, [organizationId]
+    );
+    await db.query(
+      `insert into legal_entities(organization_id,legal_name,entity_type,independence_evidence_status)
+       values($1,'GFS Truck & Trailer Repair LLC','maintenance_provider_independence_unverified','unverified')
        on conflict do nothing`, [organizationId]
     );
 
@@ -248,8 +253,55 @@ async function main() {
       );
     }
 
+    const ancillaryTruckProviderEntity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC'`, [organizationId]);
+    const equipmentGroupEntity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Equipment Group LLC'`, [organizationId]);
+    const gfsEntity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='GFS Truck & Trailer Repair LLC'`, [organizationId]);
+    const truckProviderEntityId = ancillaryTruckProviderEntity.rows[0]?.id;
+    const equipmentGroupEntityId = equipmentGroupEntity.rows[0]?.id ?? truckProviderEntityId;
+    const gfsEntityId = gfsEntity.rows[0]?.id ?? truckProviderEntityId;
+    const ancillaryServices = [
+      ['form_2290_filing','Form 2290 filing','tax_registration','form_2290','Annual federal heavy vehicle use tax filing administration; government tax is separate pass-through.',truckProviderEntityId,null,'form_2290',5000,1500,0,'annual',0,0],
+      ['ny_hut_registration','NY HUT registration','tax_registration','ny_hut','New York highway use tax registration administration plus transparent government fees.',truckProviderEntityId,null,'ny_hut',5000,1500,0,'annual',0,0],
+      ['ny_hut_reporting','NY HUT reporting','tax_registration','ny_hut','Quarterly New York HUT reporting service when applicable to operations.',truckProviderEntityId,null,'ny_hut_reporting',4000,1500,0,'quarterly',0,0],
+      ['kentucky_kyu_reporting','Kentucky KYU reporting','tax_registration','kentucky_kyu','Quarterly Kentucky weight-distance reporting service when applicable.',truckProviderEntityId,null,'kyu_reporting',4000,1500,0,'quarterly',0,0],
+      ['new_mexico_weight_distance','New Mexico weight-distance reporting','tax_registration','new_mexico_weight_distance','Quarterly New Mexico weight-distance reporting service when applicable.',truckProviderEntityId,null,'nm_wdt_reporting',4000,1500,0,'quarterly',0,0],
+      ['oregon_weight_mile','Oregon weight-mile reporting','tax_registration','oregon_weight_mile','Oregon weight-mile filing service when applicable.',truckProviderEntityId,null,'or_wmt_reporting',4000,1500,0,'per_transaction',0,0],
+      ['occupational_accident_insurance','Occupational accident insurance','insurance','occupational_accident','Optional occupational accident coverage; compensation scenario is illustrative pending insurer, licensing and counsel approval.',truckProviderEntityId,'insurance provider TBD','occupational_accident',0,0,0,'monthly',0,15],
+      ['non_trucking_liability_insurance','Non-trucking liability insurance','insurance','non_trucking_liability','Optional non-trucking liability coverage; compensation scenario is illustrative pending insurer, licensing and counsel approval.',truckProviderEntityId,'insurance provider TBD','non_trucking_liability',0,0,0,'monthly',0,15],
+      ['roadside_assistance','Roadside assistance','insurance','roadside_assistance','Optional roadside assistance service/coverage subject to provider terms and legal approval.',truckProviderEntityId,'roadside provider TBD','roadside_assistance',4000,2500,0,'monthly',0,0],
+      ['truck_maintenance_services','Truck maintenance services','maintenance','tractor_maintenance','Configurable tractor maintenance and repair services with transparent parts, labor, vendor expense and pricing.',gfsEntityId,'GFS Truck & Trailer Repair LLC','tractor_maintenance',0,0,0,'usage',25,0],
+      ['trailer_maintenance_services','Trailer maintenance services','maintenance','trailer_maintenance','Configurable trailer maintenance and repair services preserving agreement-specific included responsibilities.',gfsEntityId,'GFS Truck & Trailer Repair LLC','trailer_maintenance',0,0,0,'usage',25,0],
+      ['oversize_overweight_permits','Oversize and overweight permits','compliance_permit','oversize_overweight','Permit processing at $30 contractor charge and $10 stated processing cost; government permit fees are separately disclosed and never double-charged.',truckProviderEntityId,null,'oversize_overweight',3000,1000,0,'per_transaction',0,0],
+      ['additional_equipment_rental','Additional equipment rental','equipment_rental','load_securement','Configurable weekly rental for tarps, chains, binders, straps, dunnage, racks and securement equipment not already included.',equipmentGroupEntityId,'Equipment Group LLC','additional_equipment',0,0,0,'weekly',30,0]
+    ] as const;
+    for (const [key,name,category,subtype,description,entityId,provider,inclusionKey,price,cost,government,billing,targetMargin,commissionPercent] of ancillaryServices) {
+      const catalog = await db.query<{ id: string }>(
+        `insert into ancillary_service_catalog(organization_id,service_key,name,category,service_subtype,description,responsible_legal_entity_id,third_party_provider,inclusion_key,required_legal_approval,legal_approval_status,active,contractor_display_price_cents,contractor_display_billing_frequency,synthetic)
+         values($1,$2,$3,$4,$5,$6,$7,$8,$9,true,'pending',false,$10,$11,true)
+         on conflict(organization_id,service_key) do update set name=excluded.name,category=excluded.category,service_subtype=excluded.service_subtype,description=excluded.description,responsible_legal_entity_id=excluded.responsible_legal_entity_id,third_party_provider=excluded.third_party_provider,inclusion_key=excluded.inclusion_key,active=false,legal_approval_status='pending',contractor_display_price_cents=excluded.contractor_display_price_cents,contractor_display_billing_frequency=excluded.contractor_display_billing_frequency,updated_at=now() returning id`,
+        [organizationId,key,name,category,subtype,description,entityId,provider,inclusionKey,price,billing]
+      );
+      const versionPayload = { key, price, cost, government, billing, targetMargin, commissionPercent, modelingOnly: true };
+      await db.query(
+        `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,actual_cost_cents,government_fee_cents,contractor_price_cents,target_gross_margin_percent,authorized_compensation_percent,billing_frequency,participation_rate_percent,terms_summary,version_hash,approved_by,approved_at)
+         values($1,$2,1,date '2026-01-01','approved_for_modeling',$3,$4,$5,$6,$7,$8,0,$9,$10,$11,now())
+         on conflict(organization_id,service_catalog_id,version) do update set actual_cost_cents=excluded.actual_cost_cents,government_fee_cents=excluded.government_fee_cents,contractor_price_cents=excluded.contractor_price_cents,target_gross_margin_percent=excluded.target_gross_margin_percent,authorized_compensation_percent=excluded.authorized_compensation_percent,billing_frequency=excluded.billing_frequency,terms_summary=excluded.terms_summary,version_hash=excluded.version_hash`,
+        [organizationId,catalog.rows[0]!.id,cost,government,price,targetMargin,commissionPercent,billing,'Synthetic editable modeling assumption only; no legal approval or contractor charge activation is represented.',sha256(versionPayload),ownerId]
+      );
+    }
+    const rentalItems = [
+      ['tarps','RE-TARP-001','Steel tarp set',45000,60000],['chains_binders','RE-CHAIN-001','Chain and binder kit',30000,40000],['straps','RE-STRAP-001','Winch strap set',12000,18000],['dunnage','RE-DUNNAGE-001','Dunnage bundle',20000,25000],['edge_protectors','RE-EDGE-001','Edge protector set',8000,10000],['coil_racks','RE-COIL-001','Coil rack pair',35000,45000],['lumber_racks','RE-LUMBER-001','Lumber rack set',28000,36000],['load_securement','RE-SECURE-001','General load securement kit',50000,65000]
+    ] as const;
+    for (const [type,tag,description,acquisition,replacement] of rentalItems) {
+      await db.query(
+        `insert into rental_equipment_items(organization_id,item_type,inventory_tag,description,acquisition_cost_cents,replacement_value_cents,owning_legal_entity_id,synthetic)
+         values($1,$2,$3,$4,$5,$6,$7,true) on conflict(organization_id,inventory_tag) do nothing`,
+        [organizationId,type,tag,description,acquisition,replacement,equipmentGroupEntityId]
+      );
+    }
+
     const legalImport = await importLegalPackage(db, organizationId, ownerId);
-    if (legalImport.templates !== 35) throw new Error(`expected 35 legal document templates, imported ${legalImport.templates}`);
+    if (legalImport.templates !== 37) throw new Error(`expected 37 legal document templates, imported ${legalImport.templates}`);
 
     const managementSelections = [
       ['MD-0001', 'Early payoff penalty', 'Zero prepayment penalty selected by management, subject to applicable counsel approval.', 'resolved'],
@@ -297,6 +349,20 @@ async function main() {
          values($1,$2,$3,$4,$5,$6,'supplemental_management_direction','Vlad Ursu','written management selection plus counsel, insurer, licensing, tax and accounting evidence as applicable','material_program_structure','material_financial_assumption',$7::jsonb,$8,'management_selected',true)
          on conflict(organization_id,decision_identifier) do nothing`,
         [organizationId, selection.identifier, [selection.title], ['profitability','settlements'], ['contract_preparation','launch_gate','compliance'], `${selection.title}: ${selection.resolution}`, JSON.stringify(selection.alternatives), selection.resolution]
+      );
+    }
+
+    const ancillarySelections = [
+      ['MD-0012', 'Ancillary configurable service catalog', 'Database-backed ancillary catalog must support management-controlled pricing versions, legal approval evidence, activation gates, contractor affirmative elections, entity allocation, cancellation/refund terms, and immutable historical pricing. No charge is active merely because seeded modeling rows exist.', ['No ancillary service', 'Pass-through only', 'Transparent administration fee', 'Third-party provider contract', 'Licensed compensation where legally authorized']],
+      ['MD-0013', 'Permit processing economics and government fees', 'Model permit administration using $30 charge, $10 direct cost, $20 gross contribution, 200% markup on cost, and 66.67% gross margin as an editable assumption. Management/counsel must determine whether government permit fees are included in the $10 cost or separately payable; government amounts are pass-through and cannot be recognized as profit.', ['No permit service', 'Cost-only reimbursement', 'Transparent flat administration fee plus pass-through government fees', 'Third-party permit service', 'Bundled carrier compliance service']],
+      ['MD-0014', 'Insurance compensation and ancillary legal approval register', 'Occupational accident, non-trucking liability, roadside assistance, physical damage, tax filings, permits, maintenance, and equipment rentals remain blocked pending required insurer, producer licensing, state/federal, tax, accounting, contractual and management evidence. Authoritative workflow baselines include IRS Form 2290 monthly-after-first-use deadlines, NY HUT quarterly/monthly/annual frequency rules, KYU quarterly zero-mile filing, NM weight-distance quarterly/electronic filing, and Oregon ODOT weight-mile reporting rules.', ['Do not offer insurance or ancillary services', 'Contractor obtains all services independently', 'Use licensed independent providers', 'Use transparent fee schedules after counsel approval', 'Use insurer-approved compensation only after written authorization']]
+    ] as const;
+    for (const [identifier, title, resolution, alternatives] of ancillarySelections) {
+      await db.query(
+        `insert into management_decisions(organization_id,decision_identifier,affected_agreements,affected_calculations,affected_workflows,description,category,responsible_approver,required_evidence,legal_significance,financial_significance,available_alternatives,recommended_resolution,status,execution_blocking)
+         values($1,$2,$3,$4,$5,$6,'ancillary_management_direction','Vlad Ursu','written management selection plus counsel, insurer/licensing, tax, accounting and provider evidence as applicable','material_program_structure','material_financial_assumption',$7::jsonb,$8,'management_selected',true)
+         on conflict(organization_id,decision_identifier) do nothing`,
+        [organizationId, identifier, [title, 'TP-LP-036', 'TP-LP-037'], ['ancillary_revenue','profitability','settlements','ledger'], ['optional_service_enrollment','tax_permit_compliance','launch_gate'], `${title}: ${resolution}`, JSON.stringify(alternatives), resolution]
       );
     }
 

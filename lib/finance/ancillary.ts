@@ -1,0 +1,157 @@
+export type AncillaryBillingFrequency = 'per_transaction' | 'weekly' | 'monthly' | 'quarterly' | 'annual' | 'per_mile' | 'usage';
+
+export type AncillaryServiceModelInput = {
+  key: string;
+  name: string;
+  category: string;
+  fleetSize: number;
+  participationRatePercent: number;
+  eventsPerTruckPerYear: number;
+  contractorPriceCents: number;
+  actualCostCents: number;
+  governmentFeeCents?: number;
+  premiumReimbursementCents?: number;
+  fixedAdministrationFeeCents?: number;
+  percentageMarkupPercent?: number;
+  targetGrossMarginPercent?: number;
+  authorizedCompensationPercent?: number;
+  authorizedReferralCompensationCents?: number;
+  incrementalAdministrationCostCents?: number;
+  discountCreditCents?: number;
+  billingFrequency: AncillaryBillingFrequency;
+  alreadyIncludedInLegacyModel?: boolean;
+};
+
+export type AncillaryServiceEconomics = {
+  key: string;
+  name: string;
+  category: string;
+  participatingUnits: number;
+  monthlyEvents: number;
+  annualEvents: number;
+  monthlyBillableRevenueCents: number;
+  annualBillableRevenueCents: number;
+  monthlyPassThroughCents: number;
+  annualPassThroughCents: number;
+  monthlyDirectCostCents: number;
+  annualDirectCostCents: number;
+  monthlyCommercialRevenueCents: number;
+  annualCommercialRevenueCents: number;
+  monthlyGrossContributionCents: number;
+  annualGrossContributionCents: number;
+  monthlyNetContributionCents: number;
+  annualNetContributionCents: number;
+  grossMarginPercent: number;
+  markupOnCostPercent: number;
+  recurringMonthlyRevenueCents: number;
+  recurringAnnualRevenueCents: number;
+  includedInModel: boolean;
+};
+
+function assertNonnegative(input: AncillaryServiceModelInput) {
+  const values: Array<[string, number | undefined]> = [
+    ['fleetSize', input.fleetSize], ['participationRatePercent', input.participationRatePercent], ['eventsPerTruckPerYear', input.eventsPerTruckPerYear],
+    ['contractorPriceCents', input.contractorPriceCents], ['actualCostCents', input.actualCostCents], ['governmentFeeCents', input.governmentFeeCents],
+    ['premiumReimbursementCents', input.premiumReimbursementCents], ['fixedAdministrationFeeCents', input.fixedAdministrationFeeCents],
+    ['authorizedReferralCompensationCents', input.authorizedReferralCompensationCents], ['incrementalAdministrationCostCents', input.incrementalAdministrationCostCents],
+    ['discountCreditCents', input.discountCreditCents]
+  ];
+  for (const [key, value] of values) {
+    if (value !== undefined && (!Number.isFinite(value) || value < 0)) throw new Error(`${key} must be nonnegative`);
+  }
+  for (const value of [input.contractorPriceCents, input.actualCostCents, input.governmentFeeCents ?? 0, input.premiumReimbursementCents ?? 0, input.fixedAdministrationFeeCents ?? 0, input.authorizedReferralCompensationCents ?? 0, input.incrementalAdministrationCostCents ?? 0, input.discountCreditCents ?? 0]) {
+    if (!Number.isSafeInteger(value)) throw new Error('ancillary cent amounts must be integer cents');
+  }
+  if (input.participationRatePercent > 100) throw new Error('participation rate cannot exceed 100%');
+}
+
+export function calculateAncillaryServiceEconomics(input: AncillaryServiceModelInput): AncillaryServiceEconomics {
+  assertNonnegative(input);
+  const participatingUnits = input.fleetSize * input.participationRatePercent / 100;
+  const annualEvents = participatingUnits * input.eventsPerTruckPerYear;
+  const monthlyEvents = annualEvents / 12;
+  const government = input.governmentFeeCents ?? 0;
+  const premium = input.premiumReimbursementCents ?? 0;
+  const fixedAdmin = input.fixedAdministrationFeeCents ?? 0;
+  const referral = input.authorizedReferralCompensationCents ?? 0;
+  const incremental = input.incrementalAdministrationCostCents ?? 0;
+  const discount = input.discountCreditCents ?? 0;
+  const compensationPercent = input.authorizedCompensationPercent ?? 0;
+
+  const billablePerEvent = Math.max(0, input.contractorPriceCents + fixedAdmin - discount);
+  const passThroughPerEvent = government + premium;
+  if (billablePerEvent < passThroughPerEvent) throw new Error(`${input.key}: contractor charge cannot be below government and premium pass-through amounts`);
+  const commercialPerEvent = billablePerEvent - passThroughPerEvent + Math.round(premium * compensationPercent / 100) + referral;
+  const monthlyBillable = Math.round(billablePerEvent * monthlyEvents);
+  const monthlyPassThrough = Math.round(passThroughPerEvent * monthlyEvents);
+  const monthlyCommercial = Math.round(commercialPerEvent * monthlyEvents);
+  const monthlyDirect = Math.round(input.actualCostCents * monthlyEvents);
+  const monthlyIncremental = Math.round(incremental * monthlyEvents);
+  const monthlyGross = monthlyCommercial - monthlyDirect;
+  const monthlyNet = monthlyGross - monthlyIncremental;
+  const recurring = ['weekly','monthly','quarterly','annual'].includes(input.billingFrequency);
+  return {
+    key: input.key,
+    name: input.name,
+    category: input.category,
+    participatingUnits,
+    monthlyEvents,
+    annualEvents,
+    monthlyBillableRevenueCents: monthlyBillable,
+    annualBillableRevenueCents: monthlyBillable * 12,
+    monthlyPassThroughCents: monthlyPassThrough,
+    annualPassThroughCents: monthlyPassThrough * 12,
+    monthlyDirectCostCents: monthlyDirect,
+    annualDirectCostCents: monthlyDirect * 12,
+    monthlyCommercialRevenueCents: monthlyCommercial,
+    annualCommercialRevenueCents: monthlyCommercial * 12,
+    monthlyGrossContributionCents: monthlyGross,
+    annualGrossContributionCents: monthlyGross * 12,
+    monthlyNetContributionCents: monthlyNet,
+    annualNetContributionCents: monthlyNet * 12,
+    grossMarginPercent: monthlyCommercial > 0 ? monthlyGross * 100 / monthlyCommercial : 0,
+    markupOnCostPercent: monthlyDirect > 0 ? (monthlyCommercial - monthlyDirect) * 100 / monthlyDirect : 0,
+    recurringMonthlyRevenueCents: recurring ? monthlyBillable : 0,
+    recurringAnnualRevenueCents: recurring ? monthlyBillable * 12 : 0,
+    includedInModel: input.alreadyIncludedInLegacyModel !== true
+  };
+}
+
+export function calculateAncillaryPortfolio(inputs: AncillaryServiceModelInput[]) {
+  const services = inputs.map(calculateAncillaryServiceEconomics);
+  const included = services.filter((service) => service.includedInModel);
+  const sum = (selector: (service: AncillaryServiceEconomics) => number) => included.reduce((total, service) => total + selector(service), 0);
+  const monthlyCommercial = sum((service) => service.monthlyCommercialRevenueCents);
+  const monthlyGross = sum((service) => service.monthlyGrossContributionCents);
+  return {
+    services,
+    totalMonthlyBillableRevenueCents: sum((service) => service.monthlyBillableRevenueCents),
+    totalAnnualBillableRevenueCents: sum((service) => service.annualBillableRevenueCents),
+    totalMonthlyPassThroughCents: sum((service) => service.monthlyPassThroughCents),
+    totalAnnualPassThroughCents: sum((service) => service.annualPassThroughCents),
+    totalMonthlyDirectCostCents: sum((service) => service.monthlyDirectCostCents),
+    totalAnnualDirectCostCents: sum((service) => service.annualDirectCostCents),
+    totalMonthlyCommercialRevenueCents: monthlyCommercial,
+    totalAnnualCommercialRevenueCents: sum((service) => service.annualCommercialRevenueCents),
+    totalMonthlyGrossContributionCents: monthlyGross,
+    totalAnnualGrossContributionCents: sum((service) => service.annualGrossContributionCents),
+    totalMonthlyNetContributionCents: sum((service) => service.monthlyNetContributionCents),
+    totalAnnualNetContributionCents: sum((service) => service.annualNetContributionCents),
+    blendedGrossMarginPercent: monthlyCommercial > 0 ? monthlyGross * 100 / monthlyCommercial : 0,
+    recurringMonthlyRevenueCents: sum((service) => service.recurringMonthlyRevenueCents),
+    recurringAnnualRevenueCents: sum((service) => service.recurringAnnualRevenueCents)
+  };
+}
+
+export const permitRegressionInput = (permitsPerTruckPerMonth: number, fleetSize = 15): AncillaryServiceModelInput => ({
+  key: 'oversize_overweight_permits',
+  name: 'Oversize and overweight permits',
+  category: 'compliance_permit',
+  fleetSize,
+  participationRatePercent: 100,
+  eventsPerTruckPerYear: permitsPerTruckPerMonth * 12,
+  contractorPriceCents: 3000,
+  actualCostCents: 1000,
+  governmentFeeCents: 0,
+  billingFrequency: 'per_transaction'
+});

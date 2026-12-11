@@ -17,6 +17,7 @@ test('mobile contractor portal renders without horizontal overflow or serious ac
   await page.waitForURL(/\/portal/);
   await expect(page.getByRole('heading', { name: 'Contractor Portal' })).toBeVisible();
   await expect(page.getByText('Synthetic Contractor 1 LLC')).toBeVisible();
+  await page.waitForLoadState('networkidle');
 
   const horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   expect(horizontalOverflow).toBe(false);

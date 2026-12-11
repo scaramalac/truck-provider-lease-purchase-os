@@ -24,7 +24,7 @@ async function main() {
   const warnings: string[] = [];
   const rows = [];
 
-  if (inventory.length !== 35) errors.push(`inventory count ${inventory.length}; expected 35`);
+  if (inventory.length !== 37) errors.push(`inventory count ${inventory.length}; expected 37`);
   const dataBySlug = new Map(data.map((entry) => [entry.slug, entry]));
   const bannedPatterns = [
     /\bAFC Transport\b/i,

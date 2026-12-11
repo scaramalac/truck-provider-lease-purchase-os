@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getSessionUser, getUserContext } from '@/lib/auth/session';
-import { withDbContext } from '@/lib/db';
+import { systemDb, withDbContext } from '@/lib/db';
 import { logoutAction } from '@/lib/actions/auth';
 import { submitContractorDisputeAction } from '@/lib/actions/lifecycle';
+import { electOptionalServiceAction } from '@/lib/actions/ancillary';
 import { formatCents, purchaseScheduleSummary } from '@/lib/lifecycle';
 import { buttonClass, Card, DataTable, Field, inputClass, Pill } from '@/components/ui/primitives';
 
@@ -29,7 +30,18 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
     const ifta = await db.query(`select status,effective_date::text,monthly_administration_charge_cents,contractor_disclosure_text from ifta_service_enrollments where contractor_id=$1 and organization_id=$2 order by created_at desc limit 10`, [contractorId, context.organizationId]);
     const insurance = await db.query(`select coverage_type,status,actual_monthly_premium_cents,contractor_monthly_charge_cents,deductible_cents,participation_voluntary,contractor_choice_disclosure from supplemental_insurance_enrollments where contractor_id=$1 and organization_id=$2 order by created_at desc limit 20`, [contractorId, context.organizationId]);
     const iftaEvents = await db.query(`select event_type,event_subtype,period_year,period_quarter,due_date::text,status,government_pass_through_cents,administration_revenue_cents,refund_cents from ifta_compliance_events where contractor_id=$1 and organization_id=$2 order by due_date nulls last,created_at desc limit 50`, [contractorId, context.organizationId]);
-    return { contractor: contractor.rows[0], assignments: assignments.rows, contracts: contracts.rows, settlements: settlements.rows, escrowAccounts: escrowAccounts.rows, escrowTransactions: escrowTransactions.rows, purchaseSchedules: purchaseSchedules.rows, purchasePayments: purchasePayments.rows, compliance: compliance.rows, documents: documents.rows, disputes: disputes.rows, notices: notices.rows, ifta: ifta.rows, insurance: insurance.rows, iftaEvents: iftaEvents.rows };
+    const serviceCatalog = await db.query(`select id,service_key,name,category,description,third_party_provider,contractor_display_price_cents,contractor_display_billing_frequency,contractor_cancellation_summary,active,legal_approval_status from ancillary_service_catalog order by category,name`);
+    const serviceElections = await db.query(`select e.id,e.status,e.elected_at::text,e.effective_start::text,e.cancellation_refund_cents,c.name service_name,c.category,c.contractor_display_price_cents,c.contractor_display_billing_frequency,c.contractor_cancellation_summary from contractor_service_elections e join ancillary_service_catalog c on c.id=e.service_catalog_id and c.organization_id=e.organization_id order by e.created_at desc limit 100`);
+    return { contractor: contractor.rows[0], assignments: assignments.rows, contracts: contracts.rows, settlements: settlements.rows, escrowAccounts: escrowAccounts.rows, escrowTransactions: escrowTransactions.rows, purchaseSchedules: purchaseSchedules.rows, purchasePayments: purchasePayments.rows, compliance: compliance.rows, documents: documents.rows, disputes: disputes.rows, notices: notices.rows, ifta: ifta.rows, insurance: insurance.rows, iftaEvents: iftaEvents.rows, serviceCatalog: serviceCatalog.rows, serviceElections: serviceElections.rows };
+  }) : null;
+
+  const ancillaryPortalData = contractorId && context.organizationId ? await systemDb(async (db) => {
+    const owned = await db.query(`select id from contractors where id=$1 and organization_id=$2`, [contractorId, context.organizationId]);
+    if (!owned.rows[0]) throw new Error('contractor ownership validation failed');
+    const charges = await db.query(`select ce.invoice_number,ce.service_date::text,ce.status,ce.contractor_charge_cents,ce.government_fee_cents,ce.premium_reimbursement_cents,ce.tax_collected_cents,ce.discount_credit_cents,ce.refund_cents,s.name service_name from ancillary_service_charge_events ce join ancillary_service_catalog s on s.id=ce.service_catalog_id and s.organization_id=ce.organization_id where ce.contractor_id=$1 and ce.organization_id=$2 order by ce.created_at desc limit 100`, [contractorId, context.organizationId]);
+    const rentals = await db.query(`select a.status,a.rental_start::text,a.rental_end::text,a.weekly_charge_cents,a.deposit_cents,a.deposit_refunded_cents,a.damage_charge_cents,r.inventory_tag,r.description from rental_equipment_assignments a join rental_equipment_items r on r.id=a.rental_equipment_item_id and r.organization_id=a.organization_id where a.contractor_id=$1 and a.organization_id=$2 order by a.created_at desc limit 100`, [contractorId, context.organizationId]);
+    const maintenance = await db.query(`select invoice_number,service_category,description,status,selling_price_cents,covered_by_agreement,created_at::text from maintenance_service_orders where contractor_id=$1 and organization_id=$2 order by created_at desc limit 100`, [contractorId, context.organizationId]);
+    return { charges: charges.rows, rentals: rentals.rows, maintenance: maintenance.rows };
   }) : null;
 
   const escrowSummaries = contractorData?.escrowAccounts.map((account) => {
@@ -39,7 +51,7 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
 
   return <main className="min-h-screen p-4 md:p-8">
     <div className="mx-auto max-w-7xl space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4"><div className="min-w-0"><Pill tone="blue">Secure contractor portal</Pill><h1 className="mt-3 text-3xl font-bold">Contractor Portal</h1><p className="mt-2 max-w-3xl text-sm text-muted">Only records owned by the authenticated contractor are shown. Management profitability, other contractors, internal legal analysis, and privileged workflows are excluded.</p>{params.dispute === 'submitted' ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Dispute submitted for management review.</p> : null}</div><div className="flex flex-wrap items-center gap-3"><Link className="rounded-lg border border-border bg-white px-3 py-2 text-sm font-semibold" href="/select-organization">Organization</Link><form action={logoutAction}><button className="rounded-lg border border-border bg-white px-3 py-2 text-sm font-semibold" type="submit">Sign out</button></form></div></div>
+      <div className="flex flex-wrap items-start justify-between gap-4"><div className="min-w-0"><Pill tone="blue">Secure contractor portal</Pill><h1 className="mt-3 text-3xl font-bold">Contractor Portal</h1><p className="mt-2 max-w-3xl text-sm text-muted">Only records owned by the authenticated contractor are shown. Management profitability, other contractors, internal legal analysis, and privileged workflows are excluded.</p>{params.dispute === 'submitted' ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Dispute submitted for management review.</p> : null}{params.ancillary === 'elected' ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Optional service election recorded as pending legal/activation review.</p> : null}{params.ancillary_error ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-900">Optional service validation failed: {params.ancillary_error}</p> : null}</div><div className="flex flex-wrap items-center gap-3"><Link className="rounded-lg border border-border bg-white px-3 py-2 text-sm font-semibold" href="/select-organization">Organization</Link><form action={logoutAction}><button className="rounded-lg border border-border bg-white px-3 py-2 text-sm font-semibold" type="submit">Sign out</button></form></div></div>
       {!contractorId ? <Card title="Access boundary"><Pill tone="amber">Management session</Pill><p className="mt-3 text-sm text-muted">You are signed in with a management account. Contractor-scoped data is not shown through this portal.</p></Card> : null}
       {contractorData?.contractor ? <>
         <Card title="My contractor record">
@@ -63,6 +75,23 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
             <p className="mt-3 text-xs text-muted">These are synthetic modeling disclosures only. No IFTA administration fee, insurance charge, markup, commission, referral fee, or supplemental product is active. Government taxes/fees are pass-through items and are not company profit.</p>
           </Card>
         </div>
+
+        <Card title="Optional services and equipment rentals">
+          <DataTable headers={['Service', 'Price/frequency', 'Provider/terms', 'Availability', 'Synthetic election']} rows={contractorData.serviceCatalog.length ? contractorData.serviceCatalog.map((row) => [
+            `${row.name} — ${row.description}`,
+            `${formatCents(row.contractor_display_price_cents)} / ${row.contractor_display_billing_frequency}`,
+            `${row.third_party_provider ?? 'provider pending'}; cancellation: ${row.contractor_cancellation_summary}`,
+            row.active && row.legal_approval_status === 'approved' ? 'available' : `pending approval/activation (${row.legal_approval_status})`,
+            <form key={row.id} action={electOptionalServiceAction} className="flex min-w-64 items-center gap-2 text-xs"><input type="hidden" name="serviceCatalogId" value={row.id} /><input type="date" name="effectiveStart" aria-label={`Election effective start date for ${row.name}`} className="rounded border border-border px-1 py-1" /><label className="flex items-center gap-1"><input type="checkbox" name="affirmativeElection" required /> I affirmatively elect</label><button className="rounded bg-slate-800 px-2 py-1 text-white" type="submit">Elect</button></form>
+          ]) : [['No optional services', 'insufficient data', '—', '—', '—']]} />
+          <div className="mt-4 grid gap-4 xl:grid-cols-2">
+            <div className="min-w-0"><h3 className="mb-2 text-sm font-semibold">My service elections</h3><DataTable headers={['Service','Status','Elected','Cancellation/refund']} rows={contractorData.serviceElections.length ? contractorData.serviceElections.map((row) => [row.service_name,row.status,row.elected_at,`${row.contractor_cancellation_summary}; refund ${formatCents(row.cancellation_refund_cents)}`]) : [['No elections','—','—','—']]} /></div>
+            <div className="min-w-0"><h3 className="mb-2 text-sm font-semibold">My ancillary invoices</h3><DataTable headers={['Invoice/service','Date/status','Charge','Pass-through/refund']} rows={ancillaryPortalData?.charges.length ? ancillaryPortalData.charges.map((row) => [`${row.invoice_number} — ${row.service_name}`,`${row.service_date} / ${row.status}`,formatCents(row.contractor_charge_cents),`gov/premium/tax ${formatCents(Number(row.government_fee_cents)+Number(row.premium_reimbursement_cents)+Number(row.tax_collected_cents))}; credits/refunds ${formatCents(Number(row.discount_credit_cents)+Number(row.refund_cents))}`]) : [['No invoices','—','—','—']]} /></div>
+            <div className="min-w-0"><h3 className="mb-2 text-sm font-semibold">My rental equipment</h3><DataTable headers={['Item','Status','Weekly/deposit','Return/damage']} rows={ancillaryPortalData?.rentals.length ? ancillaryPortalData.rentals.map((row) => [`${row.inventory_tag} — ${row.description}`,row.status,`${formatCents(row.weekly_charge_cents)} / ${formatCents(row.deposit_cents)}`,`refunded ${formatCents(row.deposit_refunded_cents)}; damage ${formatCents(row.damage_charge_cents)}`]) : [['No rentals','—','—','—']]} /></div>
+            <div className="min-w-0"><h3 className="mb-2 text-sm font-semibold">My maintenance service invoices</h3><DataTable headers={['Invoice','Service','Price','Status']} rows={ancillaryPortalData?.maintenance.length ? ancillaryPortalData.maintenance.map((row) => [row.invoice_number,`${row.service_category} — ${row.description}`,row.covered_by_agreement ? 'included/no separate charge' : formatCents(row.selling_price_cents),row.status]) : [['No maintenance invoices','—','—','—']]} /></div>
+          </div>
+          <p className="mt-3 text-xs text-muted">Optional-service elections are immutable synthetic workflow records pending legal approval and activation. Prices shown are contractor-facing disclosures only; internal costs, margins and compensation details are excluded.</p>
+        </Card>
 
         <div className="grid gap-4 xl:grid-cols-2">
           <Card title="Settlement history and deductions">

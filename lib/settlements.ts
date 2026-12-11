@@ -1,6 +1,6 @@
 export const SETTLEMENT_DEDUCTION_TYPES = [
   'tractor_payment','trailer_rental','irp_charge','eld_charge','fuel_administration_charge','insurance_charge',
-  'ifta_administration_charge','supplemental_insurance_charge','authorized_deduction','maintenance_reserve_contribution','tire_reserve_contribution','escrow_contribution'
+  'ifta_administration_charge','supplemental_insurance_charge','ancillary_service_charge','authorized_deduction','maintenance_reserve_contribution','tire_reserve_contribution','escrow_contribution'
 ] as const;
 
 export type SettlementDeductionType = typeof SETTLEMENT_DEDUCTION_TYPES[number];
@@ -33,6 +33,7 @@ export type SettlementComponentInput = {
   escrowContributionCents: number;
   adjustmentCreditCents: number;
   adjustmentDebitCents: number;
+  ancillaryServiceCharges?: Array<{ chargeEventId: string; description: string; amountCents: number; contractualBasis: string; sourceReference: string }>;
 };
 
 export type SettlementLineInput = {
@@ -42,6 +43,7 @@ export type SettlementLineInput = {
   contractualBasis?: string | undefined;
   deductionCategory?: string | undefined;
   sourceReference?: string | undefined;
+  chargeEventId?: string | undefined;
 };
 
 function cents(value: number) {
@@ -100,6 +102,11 @@ export function calculateSettlement(input: SettlementComponentInput, sourceRefer
     ...deductionLine('tire_reserve_contribution', input.tireReserveContributionCents, 'Tire reserve contribution', input.tireReserveBasis ?? '', `${sourceReference}:tire-reserve`),
     ...deductionLine('escrow_contribution', input.escrowContributionCents, 'Security escrow contribution', input.escrowBasis ?? '', `${sourceReference}:security-escrow`)
   );
+  for (const charge of input.ancillaryServiceCharges ?? []) {
+    if (!Number.isSafeInteger(charge.amountCents) || charge.amountCents < 0) throw new Error('ancillary service charges must be nonnegative integer cents');
+    if (!charge.contractualBasis.trim()) throw new Error('ancillary service charges require documented contractual authorization');
+    lines.push(...deductionLine('ancillary_service_charge', charge.amountCents, charge.description, charge.contractualBasis, charge.sourceReference).map((line) => ({ ...line, chargeEventId: charge.chargeEventId })));
+  }
   if (input.adjustmentCreditCents) lines.push({ lineType: 'adjustment_credit', description: 'Documented settlement credit adjustment', amountCents: input.adjustmentCreditCents, contractualBasis: input.adjustmentCreditBasis ?? '', sourceReference: `${sourceReference}:adjustment-credit` });
   if (input.adjustmentDebitCents) lines.push({ lineType: 'adjustment_debit', description: 'Documented settlement debit adjustment', amountCents: -input.adjustmentDebitCents, contractualBasis: input.adjustmentDebitBasis ?? '', sourceReference: `${sourceReference}:adjustment-debit` });
   const totalDeductions = -lines.filter((line) => SETTLEMENT_DEDUCTION_TYPES.includes(line.lineType as SettlementDeductionType) || line.lineType === 'adjustment_debit').reduce((sum, line) => sum + line.amountCents, 0);

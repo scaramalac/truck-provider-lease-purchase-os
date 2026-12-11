@@ -98,6 +98,15 @@ export async function createSettlementDraftAction(formData: FormData) {
         `select weekly_payment_cents::text from purchase_schedules where organization_id=$1 and contract_instance_id=$2 and status in ('draft','active') order by created_at desc limit 1`,
         [context.organizationId, contractInstanceId]
       );
+      const ancillaryCharges = await db.query<{ id: string; invoice_number: string; contractor_charge_cents: string; contractual_basis: string | null; service_name: string }>(
+        `select ce.id,ce.invoice_number,ce.contractor_charge_cents::text,ce.contractual_basis,sc.name service_name
+           from ancillary_service_charge_events ce
+           join ancillary_service_catalog sc on sc.id=ce.service_catalog_id and sc.organization_id=ce.organization_id
+          where ce.organization_id=$1 and ce.contractor_id=$2 and ce.status='authorized' and ce.settlement_line_id is null
+            and ce.service_date>=$3 and ce.service_date<=$4
+          order by ce.service_date,ce.invoice_number`,
+        [context.organizationId, contractorId, periodStart, periodEnd]
+      );
       const calculated = calculateSettlement({
         grossLinehaulCents: grossLinehaul,
         accessorialPassThroughCents: accessorial,
@@ -125,7 +134,14 @@ export async function createSettlementDraftAction(formData: FormData) {
         adjustmentCreditCents: integerCents(formData, 'adjustmentCreditCents'),
         adjustmentCreditBasis: optionalString(formData, 'adjustmentCreditBasis') ?? undefined,
         adjustmentDebitCents: integerCents(formData, 'adjustmentDebitCents'),
-        adjustmentDebitBasis: optionalString(formData, 'adjustmentDebitBasis') ?? undefined
+        adjustmentDebitBasis: optionalString(formData, 'adjustmentDebitBasis') ?? undefined,
+        ancillaryServiceCharges: ancillaryCharges.rows.map((charge) => ({
+          chargeEventId: charge.id,
+          description: `${charge.service_name} — invoice ${charge.invoice_number}`,
+          amountCents: Number(charge.contractor_charge_cents),
+          contractualBasis: charge.contractual_basis ?? '',
+          sourceReference: `ancillary-charge-${charge.id}`
+        }))
       }, sourceReference);
       const statement = await db.query<{ id: string }>(
         `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,prepared_by,payment_due_date,negative_handling,final_settlement,delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,synthetic)
@@ -135,10 +151,13 @@ export async function createSettlementDraftAction(formData: FormData) {
       const statementId = statement.rows[0]!.id;
       for (const line of calculated.lines) {
         await db.query(
-          `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,deduction_category)
-           values($1,$2,$3,$4,$5,$6,$7,$8)`,
-          [context.organizationId, statementId, line.lineType, line.description, line.amountCents, line.sourceReference ?? null, line.contractualBasis ?? null, line.deductionCategory ?? null]
+          `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,deduction_category,ancillary_service_charge_event_id)
+           values($1,$2,$3,$4,$5,$6,$7,$8,$9) returning id`,
+          [context.organizationId, statementId, line.lineType, line.description, line.amountCents, line.sourceReference ?? null, line.contractualBasis ?? null, line.deductionCategory ?? null, line.chargeEventId ?? null]
         );
+        if (line.chargeEventId) {
+          await db.query(`update ancillary_service_charge_events set settlement_line_id=(select id from settlement_lines where settlement_statement_id=$1 and organization_id=$2 and ancillary_service_charge_event_id=$3),status='invoiced',updated_at=now() where id=$3 and organization_id=$2`, [statementId, context.organizationId, line.chargeEventId]);
+        }
       }
       await db.query(`update freight_transactions set settlement_statement_id=$1 where organization_id=$2 and id=any($3::uuid[])`, [statementId, context.organizationId, freight.rows.map((row) => row.id)]);
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [context.organizationId]);
@@ -226,6 +245,33 @@ export async function reverseSettlementAction(formData: FormData) {
       [context.organizationId, originalEntry.legal_entity_id, batch.rows[0]!.id, period.rows[0]!.id, statement.period_end, `Reversal of synthetic settlement ${settlementId}: ${reason}`, JSON.stringify(reversalLines), context.session.userId, statement.journal_entry_id]
     );
     await db.query(`update journal_entries set status='reversed' where id=$1 and organization_id=$2`, [statement.journal_entry_id, context.organizationId]);
+    const ancillaryRecognitionEntries = await db.query<{ journal_entry_id: string; legal_entity_id: string; posting_batch_id: string }>(
+      `select distinct ce.journal_entry_id,je.legal_entity_id,je.posting_batch_id
+         from ancillary_service_charge_events ce
+         join settlement_lines sl on sl.ancillary_service_charge_event_id=ce.id and sl.organization_id=ce.organization_id
+         join journal_entries je on je.id=ce.journal_entry_id and je.organization_id=ce.organization_id
+        where sl.settlement_statement_id=$1 and ce.organization_id=$2 and ce.journal_entry_id is not null and je.status='posted'`,
+      [settlementId, context.organizationId]
+    );
+    for (const recognition of ancillaryRecognitionEntries.rows) {
+      const recognitionBatch = await db.query<{ prepared_by: string; approved_by: string }>(`select prepared_by,approved_by from posting_batches where id=$1 and organization_id=$2`, [recognition.posting_batch_id, context.organizationId]);
+      if (!recognitionBatch.rows[0]?.prepared_by || !recognitionBatch.rows[0].approved_by) throw new Error('missing ancillary recognition posting actors');
+      const recognitionPeriod = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [context.organizationId, recognition.legal_entity_id, statement.period_end]);
+      if (!recognitionPeriod.rows[0]) throw new Error('missing open accounting period for ancillary recognition reversal');
+      const reversalBatch = await db.query<{ id: string }>(
+        `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
+         values($1,$2,'ancillary_revenue_recognition_reversal',$3,'approved',$4,$5,true) returning id`,
+        [context.organizationId, recognition.legal_entity_id, `ancillary-recognition-reversal-${settlementId}-${recognition.journal_entry_id}`, recognitionBatch.rows[0].prepared_by, recognitionBatch.rows[0].approved_by]
+      );
+      const recognitionLines = await db.query<{ ledger_account_id: string; contractor_id: string | null; debit_cents: string; credit_cents: string; memo: string | null }>(`select ledger_account_id,contractor_id,debit_cents::text,credit_cents::text,memo from journal_lines where journal_entry_id=$1 and organization_id=$2`, [recognition.journal_entry_id, context.organizationId]);
+      const reversedRecognitionLines = recognitionLines.rows.map((line) => ({ ledger_account_id: line.ledger_account_id, contractor_id: line.contractor_id, debit_cents: Number(line.credit_cents), credit_cents: Number(line.debit_cents), memo: `Ancillary recognition reversal: ${line.memo ?? 'recognition line'} — ${reason}` }));
+      const recognitionReversalPosted = await db.query<{ post_journal_entry: string }>(
+        `select post_journal_entry($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9) as post_journal_entry`,
+        [context.organizationId, recognition.legal_entity_id, reversalBatch.rows[0]!.id, recognitionPeriod.rows[0]!.id, statement.period_end, `Ancillary recognition reversal for settlement ${settlementId}: ${reason}`, JSON.stringify(reversedRecognitionLines), context.session.userId, recognition.journal_entry_id]
+      );
+      await db.query(`update journal_entries set status='reversed' where id=$1 and organization_id=$2`, [recognition.journal_entry_id, context.organizationId]);
+      await db.query(`update ancillary_service_charge_events set status='authorized',settlement_line_id=null,reversal_journal_entry_id=$3,updated_at=now() where organization_id=$1 and journal_entry_id=$2`, [context.organizationId, recognition.journal_entry_id, recognitionReversalPosted.rows[0]!.post_journal_entry]);
+    }
     const reserveContributions = await db.query<{ id: string; escrow_account_id: string; amount_cents: string; principal_effect_cents: string; interest_effect_cents: string; settlement_line_id: string | null; source_reference: string | null }>(
       `select et.id,et.escrow_account_id,et.amount_cents::text,et.principal_effect_cents::text,et.interest_effect_cents::text,et.settlement_line_id,et.source_reference
          from escrow_transactions et join settlement_lines sl on sl.id=et.settlement_line_id and sl.organization_id=et.organization_id
@@ -276,8 +322,9 @@ export async function postSettlementAction(formData: FormData) {
     const escrowReserveTotal = reserveAmount('escrow_contribution');
     const iftaAdministrationTotal = reserveAmount('ifta_administration_charge');
     const supplementalInsuranceTotal = reserveAmount('supplemental_insurance_charge');
+    const ancillaryServiceTotal = reserveAmount('ancillary_service_charge');
     const reserveTotal = maintenanceReserveTotal + tireReserveTotal + escrowReserveTotal;
-    const otherDeductions = Number(statement.total_deductions_cents) - reserveTotal - iftaAdministrationTotal - supplementalInsuranceTotal;
+    const otherDeductions = Number(statement.total_deductions_cents) - reserveTotal - iftaAdministrationTotal - supplementalInsuranceTotal - ancillaryServiceTotal;
     const compensationDebit = Number(statement.contractor_compensation_cents) + lines.rows.filter((row) => row.line_type === 'adjustment_credit').reduce((sum, row) => sum + Number(row.amount_cents), 0);
     const net = Number(statement.net_settlement_cents);
     const postings = [
@@ -289,6 +336,7 @@ export async function postSettlementAction(formData: FormData) {
       { code: '2130', debit: 0, credit: tireReserveTotal, memo: 'Contractor-owned tire reserve liability' },
       { code: '4100', debit: 0, credit: iftaAdministrationTotal, memo: 'IFTA commercial administration revenue; government pass-through excluded' },
       { code: '2210', debit: 0, credit: supplementalInsuranceTotal, memo: 'Supplemental insurance clearing pending insurer-approved premium allocation' },
+      { code: '2230', debit: 0, credit: ancillaryServiceTotal, memo: 'Ancillary optional-service collections clearing; government/premium pass-through excluded from profit' },
       { code: '2200', debit: 0, credit: otherDeductions, memo: 'Other authorized contractor deductions clearing' }
     ].filter((row) => row.debit || row.credit);
     const journalLineInputs = [];
@@ -308,6 +356,45 @@ export async function postSettlementAction(formData: FormData) {
     const journalEntryId = posted.rows[0]!.post_journal_entry;
     await db.query(`update settlement_statements set status='posted',posted_by=$1,posted_at=now(),journal_entry_id=$2 where id=$3 and organization_id=$4`, [context.session.userId, journalEntryId, settlementId, context.organizationId]);
     await db.query(`update freight_transactions set status='settled' where settlement_statement_id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
+    await db.query(`update ancillary_service_charge_events ce set status='settled',updated_at=now() from settlement_lines sl where sl.ancillary_service_charge_event_id=ce.id and sl.settlement_statement_id=$1 and ce.organization_id=$2`, [settlementId, context.organizationId]);
+    const ancillaryGroups = await db.query<{ responsible_legal_entity_id: string; commercial: string; external: string; charge_ids: string[] }>(
+      `select ce.responsible_legal_entity_id,
+              sum(ce.commercial_revenue_cents)::text commercial,
+              sum(ce.commission_revenue_cents + ce.referral_revenue_cents)::text external,
+              array_agg(ce.id) charge_ids
+         from ancillary_service_charge_events ce
+         join settlement_lines sl on sl.ancillary_service_charge_event_id=ce.id and sl.organization_id=ce.organization_id
+        where sl.settlement_statement_id=$1 and ce.organization_id=$2
+        group by ce.responsible_legal_entity_id`,
+      [settlementId, context.organizationId]
+    );
+    for (const group of ancillaryGroups.rows) {
+      const commercial = Number(group.commercial);
+      const externalCompensation = Number(group.external);
+      if (!commercial && !externalCompensation) continue;
+      const entityPeriod = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [context.organizationId, group.responsible_legal_entity_id, statement.period_end]);
+      if (!entityPeriod.rows[0]) throw new Error('missing open accounting period for ancillary responsible legal entity');
+      const recognitionBatch = await db.query<{ id: string }>(
+        `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
+         values($1,$2,'ancillary_revenue_recognition',$3,'approved',$4,$5,true) returning id`,
+        [context.organizationId, group.responsible_legal_entity_id, `ancillary-recognition-${settlementId}-${group.responsible_legal_entity_id}`, statement.prepared_by, statement.approved_by]
+      );
+      const clearingOrReceivableCode = group.responsible_legal_entity_id === legalEntityId ? '2230' : '1200';
+      const recognitionLines = [];
+      if (commercial) recognitionLines.push(
+        { ledger_account_id: await ledgerAccountId(db, context.organizationId!, group.responsible_legal_entity_id, clearingOrReceivableCode), contractor_id: statement.contractor_id, debit_cents: commercial, credit_cents: 0, memo: 'Ancillary service commercial revenue recognition clearing/receivable' },
+        { ledger_account_id: await ledgerAccountId(db, context.organizationId!, group.responsible_legal_entity_id, '4200'), contractor_id: statement.contractor_id, debit_cents: 0, credit_cents: commercial, memo: 'Ancillary optional-service commercial revenue in responsible legal entity' }
+      );
+      if (externalCompensation) recognitionLines.push(
+        { ledger_account_id: await ledgerAccountId(db, context.organizationId!, group.responsible_legal_entity_id, '1150'), contractor_id: statement.contractor_id, debit_cents: externalCompensation, credit_cents: 0, memo: 'Ancillary commission/referral compensation receivable pending legal authorization' },
+        { ledger_account_id: await ledgerAccountId(db, context.organizationId!, group.responsible_legal_entity_id, '4210'), contractor_id: statement.contractor_id, debit_cents: 0, credit_cents: externalCompensation, memo: 'Ancillary commission/referral revenue in responsible legal entity' }
+      );
+      const recognitionPosted = await db.query<{ post_journal_entry: string }>(
+        `select post_journal_entry($1,$2,$3,$4,$5,$6,$7::jsonb,$8,null) as post_journal_entry`,
+        [context.organizationId, group.responsible_legal_entity_id, recognitionBatch.rows[0]!.id, entityPeriod.rows[0]!.id, statement.period_end, `Ancillary revenue recognition for synthetic settlement ${settlementId}`, JSON.stringify(recognitionLines), context.session.userId]
+      );
+      await db.query(`update ancillary_service_charge_events set journal_entry_id=$3,updated_at=now() where organization_id=$1 and id=any($2::uuid[])`, [context.organizationId, group.charge_ids, recognitionPosted.rows[0]!.post_journal_entry]);
+    }
     for (const row of lines.rows.filter((line) => ['maintenance_reserve_contribution','tire_reserve_contribution','escrow_contribution'].includes(line.line_type))) {
       const accountType = row.line_type === 'escrow_contribution' ? 'security_escrow' : row.line_type === 'maintenance_reserve_contribution' ? 'maintenance_reserve' : 'tire_reserve';
       const account = await db.query<{ id: string }>(

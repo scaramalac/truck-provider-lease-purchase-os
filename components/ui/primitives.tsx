@@ -17,7 +17,7 @@ export function Pill({ tone = 'gray', children }: { tone?: 'gray' | 'green' | 'a
 }
 
 export function DataTable({ headers, rows }: { headers: string[]; rows: React.ReactNode[][] }) {
-  return <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable data table"><table className="w-full min-w-[720px] border-collapse text-sm"><thead><tr>{headers.map((header) => <th key={header} className="border-b border-border bg-slate-50 px-3 py-2 text-left text-xs uppercase tracking-wide text-muted">{header}</th>)}</tr></thead><tbody>{rows.map((row, index) => <tr key={index} className="border-b border-border/70">{row.map((cell, cellIndex) => <td key={cellIndex} className="px-3 py-2 align-top">{cell}</td>)}</tr>)}</tbody></table></div>;
+  return <div className="max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable data table"><table className="w-full min-w-[720px] border-collapse text-sm"><thead><tr>{headers.map((header) => <th key={header} className="border-b border-border bg-slate-50 px-3 py-2 text-left text-xs uppercase tracking-wide text-muted">{header}</th>)}</tr></thead><tbody>{rows.map((row, index) => <tr key={index} className="border-b border-border/70">{row.map((cell, cellIndex) => <td key={cellIndex} className="px-3 py-2 align-top">{cell}</td>)}</tr>)}</tbody></table></div>;
 }
 
 export function EmptyModule({ module, status = 'Not yet implemented', children }: { module: string; status?: string; children?: React.ReactNode }) {

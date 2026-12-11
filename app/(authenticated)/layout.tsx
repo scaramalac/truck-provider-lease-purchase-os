@@ -11,6 +11,7 @@ const navigation = [
   ['Lease Agreements', '/lease-agreements', 'contracts.read'],
   ['Ownership Progress', '/ownership-progress', 'purchase.read'],
   ['Profitability', '/profitability', 'finance.profitability.read'],
+  ['Ancillary Revenue', '/ancillary-revenue', 'ancillary.read'],
   ['Settlements', '/settlements', 'settlement.read'],
   ['Escrow and Reserves', '/escrow-reserves', 'escrow.read'],
   ['Operating KPIs', '/operating-kpis', 'operations.kpi.read'],
