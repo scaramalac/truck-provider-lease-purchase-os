@@ -3,6 +3,7 @@ import { cache } from 'react';
 import bcrypt from 'bcryptjs';
 import { query, systemDb } from '@/lib/db';
 import { hashToken, randomToken } from '@/lib/crypto';
+import { assertProductionAuthenticationIsolation } from '@/lib/auth/production-isolation';
 
 export const SESSION_COOKIE = 'lpos_session';
 const SESSION_HOURS = 12;
@@ -44,6 +45,7 @@ export async function createSession(userId: string, options: { mfaVerified: bool
 }
 
 export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
+  await assertProductionAuthenticationIsolation();
   const store = await cookies();
   const token = store.get(SESSION_COOKIE)?.value;
   if (!token) return null;

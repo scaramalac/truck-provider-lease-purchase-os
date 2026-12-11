@@ -18,7 +18,8 @@ export async function GET() {
               coalesce(sum(ce.commercial_revenue_cents+ce.commission_revenue_cents+ce.referral_revenue_cents) filter(where ce.status not in ('cancelled','reversed')),0)::text commercial,
               coalesce(sum(ce.direct_cost_cents) filter(where ce.status not in ('cancelled','reversed')),0)::text direct_cost,
               coalesce(sum(ce.gross_contribution_cents) filter(where ce.status not in ('cancelled','reversed')),0)::text gross_contribution,
-              coalesce(sum(ce.net_contribution_cents) filter(where ce.status not in ('cancelled','reversed')),0)::text net_contribution
+              coalesce(sum(ce.net_contribution_cents) filter(where ce.status not in ('cancelled','reversed')),0)::text net_contribution,
+              coalesce(sum(ce.refund_cents) filter(where ce.status not in ('cancelled','reversed')),0)::text refunds
          from ancillary_service_catalog s
          join legal_entities le on le.id=s.responsible_legal_entity_id and le.organization_id=s.organization_id
          left join ancillary_service_charge_events ce on ce.service_catalog_id=s.id and ce.organization_id=s.organization_id
@@ -35,13 +36,13 @@ export async function GET() {
     )
   }));
   const rows: unknown[][] = [
-    ['ancillary_service_key','service','category','responsible_entity','participants','billable_cents','pass_through_cents','commercial_revenue_cents','direct_cost_cents','gross_contribution_cents','net_contribution_cents'],
-    ...data.services.rows.map((row) => [row.service_key,row.name,row.category,row.responsible_entity,row.participants,row.billable,row.pass_through,row.commercial,row.direct_cost,row.gross_contribution,row.net_contribution]),
+    ['ancillary_service_key','service','category','responsible_entity','participants','billable_cents','pass_through_cents','commercial_revenue_cents','direct_cost_cents','gross_contribution_cents','net_contribution_cents','refund_cents'],
+    ...data.services.rows.map((row) => [row.service_key,row.name,row.category,row.responsible_entity,row.participants,row.billable,row.pass_through,row.commercial,row.direct_cost,row.gross_contribution,row.net_contribution,row.refunds]),
     [],
     ['legal_entity','commercial_revenue_cents','net_contribution_cents'],
     ...data.entity.rows.map((row) => [row.legal_name,row.commercial,row.net_contribution]),
     [],
-    ['boundary','Synthetic export reconciles to ancillary dashboard aggregate definitions. Government/premium pass-throughs and refundable deposits are not profit.']
+    ['boundary','Synthetic export reconciles to ancillary dashboard aggregate definitions. Government/premium pass-throughs and refunds are reported separately, and refundable deposits are not profit.']
   ];
   const body = rows.map((row) => row.map(csvEscape).join(',')).join('\n') + '\n';
   return new NextResponse(body, { headers: { 'content-type': 'text/csv', 'content-disposition': 'attachment; filename="ancillary-revenue-control-report.csv"', 'cache-control': 'private,no-store' } });

@@ -69,8 +69,9 @@ describe('ancillary database controls', () => {
     const tag = suffix();
     const setup = await seedService(tag);
     const contractorId = await firstContractor(setup.organizationId);
-    const year = 2100 + (parseInt(tag.slice(0, 2), 16) % 90);
-    const insert = `insert into tax_compliance_filings(organization_id,contractor_id,responsible_legal_entity_id,jurisdiction_code,program_type,period_year,period_quarter,filing_frequency,status,synthetic) values($1,$2,$3,'NM','new_mexico_weight_distance',${year},1,'quarterly','not_started',true)`;
+    const year = 2100;
+    const periodDate = new Date(Date.UTC(2100, 0, 1 + (parseInt(tag, 16) % 30000))).toISOString().slice(0, 10);
+    const insert = `insert into tax_compliance_filings(organization_id,contractor_id,responsible_legal_entity_id,jurisdiction_code,program_type,period_year,period_quarter,period_start,period_end,filing_frequency,status,synthetic) values($1,$2,$3,'NM','new_mexico_weight_distance',${year},1,date '${periodDate}',date '${periodDate}','quarterly','not_started',true)`;
     await systemDb(async (db) => db.query(insert, [setup.organizationId, contractorId, setup.entityId]));
     await expect(systemDb(async (db) => db.query(insert, [setup.organizationId, contractorId, setup.entityId]))).rejects.toThrow(/duplicate key/);
   });

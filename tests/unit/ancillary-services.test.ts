@@ -68,6 +68,7 @@ describe('ancillary service economics', () => {
   it('rejects incompatible simultaneous pricing modes, invalid percentages, negative inputs, and excessive discounts', () => {
     const base = permitRegressionInput(1, 1);
     expect(() => calculateAncillaryServiceEconomics({ ...base, pricingMode: 'fixed_selling_price', percentageMarkupPercent: 10 })).toThrow(/incompatible pricing/);
+    expect(() => calculateAncillaryServiceEconomics({ ...base, pricingMode: 'fixed_selling_price', fixedAdministrationFeeCents: 10 })).toThrow(/incompatible pricing/);
     expect(() => calculateAncillaryServiceEconomics({ ...base, pricingMode: 'cost_plus_percentage_markup', percentageMarkupPercent: 10 })).toThrow(/fixed contractor selling price/);
     expect(() => calculateAncillaryServiceEconomics({ ...base, pricingMode: 'target_gross_margin', contractorPriceCents: 0, targetGrossMarginPercent: 100 })).toThrow(/below 100%/);
     expect(() => calculateAncillaryServiceEconomics({ ...base, fleetSize: -1 })).toThrow(/nonnegative/);

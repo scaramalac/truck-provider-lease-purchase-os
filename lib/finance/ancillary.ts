@@ -123,7 +123,7 @@ function validatePricingPrecedence(input: AncillaryServiceModelInput, mode: Anci
   const incompatible: string[] = [];
   if (mode !== 'cost_plus_percentage_markup' && markup > 0) incompatible.push('percentage markup');
   if (mode !== 'target_gross_margin' && margin > 0) incompatible.push('target gross margin');
-  if (mode !== 'cost_plus_fixed_administration_fee' && mode !== 'fixed_selling_price' && fixedAdmin > 0) incompatible.push('fixed administration fee');
+  if (mode !== 'cost_plus_fixed_administration_fee' && fixedAdmin > 0) incompatible.push('fixed administration fee');
   if (mode !== 'authorized_percentage_commission' && commission > 0) incompatible.push('percentage commission');
   if (mode !== 'authorized_fixed_referral_compensation' && referral > 0) incompatible.push('fixed referral compensation');
   if (['cost_plus_fixed_administration_fee','cost_plus_percentage_markup','target_gross_margin','authorized_percentage_commission','authorized_fixed_referral_compensation','pass_through_only'].includes(mode) && input.contractorPriceCents > 0) incompatible.push('fixed contractor selling price');
@@ -145,7 +145,7 @@ export function deriveAncillaryUnitPriceCents(input: AncillaryServiceModelInput,
     case 'usage_based':
     case 'per_transaction':
     case 'weekly_rental':
-      return input.contractorPriceCents + (input.pricingMode ? fixedAdmin : fixedAdmin);
+      return input.contractorPriceCents;
     case 'cost_plus_fixed_administration_fee':
       return cost + fixedAdmin;
     case 'cost_plus_percentage_markup':

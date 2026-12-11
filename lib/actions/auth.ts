@@ -7,6 +7,7 @@ import { createSession, revokeCurrentSession, getSessionUser, markSessionMfaVeri
 import { decryptSecret, encryptSecret } from '@/lib/crypto';
 import { verifyTotpStep } from '@/lib/mfa';
 import { auditLog } from '@/lib/audit';
+import { assertProductionAuthenticationIsolation, previewDemoMfaBypassEnabled } from '@/lib/auth/production-isolation';
 
 const dummyPasswordHash = '$2a$12$vN8AG4aDbRwcAEWhnYzJ5OuH9z8qNzsGchEmxle1J7P5xTdB7uuNu';
 
@@ -58,6 +59,7 @@ async function consumeTotpCode(userId: string, otp: string, enrollmentId?: strin
 }
 
 export async function loginAction(formData: FormData) {
+  await assertProductionAuthenticationIsolation();
   const email = String(formData.get('email') ?? '').trim().toLowerCase();
   const password = String(formData.get('password') ?? '');
   const otp = String(formData.get('otp') ?? '').trim();
@@ -72,8 +74,9 @@ export async function loginAction(formData: FormData) {
     await recordLoginAttempt(email, false);
     redirect('/login?error=invalid');
   }
-  let mfaVerified = !user.mfa_required;
-  if (user.mfa_enabled) {
+  const previewMfaBypass = previewDemoMfaBypassEnabled(email);
+  let mfaVerified = !user.mfa_required || previewMfaBypass;
+  if (user.mfa_enabled && !previewMfaBypass) {
     const enrollment = await query<{ secret_ciphertext: string }>('select secret_ciphertext from mfa_enrollments where user_id=$1 and confirmed_at is not null and disabled_at is null', [user.id]);
     if (!enrollment.rows[0] || !(await consumeTotpCode(user.id, otp))) {
       await recordLoginAttempt(email, false);
@@ -85,7 +88,7 @@ export async function loginAction(formData: FormData) {
   await createSession(user.id, { mfaVerified });
   const contractorScope = await systemDb(async (db) => db.query<{ count: string }>('select count(*)::text count from contractor_users where user_id=$1 and portal_status=$2', [user.id, 'active']));
   await auditLog({ organizationId: await primaryOrganizationId(user.id), actorUserId: user.id, actorType: Number(contractorScope.rows[0]?.count ?? 0) > 0 ? 'contractor' : 'management', action: 'auth.login_success', entityType: 'user', entityId: user.id });
-  if (user.mfa_required && !user.mfa_enabled) redirect('/mfa-setup');
+  if (user.mfa_required && !user.mfa_enabled && !previewMfaBypass) redirect('/mfa-setup');
   const access = await getUserContext(user.id);
   redirect(landingPathForAccess(access.roles, access.permissions));
 }
