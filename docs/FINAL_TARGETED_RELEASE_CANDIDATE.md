@@ -16,6 +16,7 @@ Status date: 2026-12-11. This document summarizes the final targeted acceptance 
 
 The final candidate must pass, on the same exact commit:
 
+- `npm audit`
 - `npm run scan:secrets`
 - clean migration application twice
 - `npm run test:backup-restore`

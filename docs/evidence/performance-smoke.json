@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T09:03:22.009Z",
+  "generatedAt": "2026-12-11T18:17:08.155Z",
   "syntheticOnly": true,
   "databaseHost": "local PostgreSQL",
   "organization": "Truck Provider LLC",
@@ -10,73 +10,73 @@
       "name": "dashboard synthetic master counts",
       "iterations": 20,
       "rows": 1,
-      "minMs": 1.62,
-      "p50Ms": 1.76,
-      "p95Ms": 2.06,
-      "maxMs": 3.8
+      "minMs": 8.48,
+      "p50Ms": 8.79,
+      "p95Ms": 10.53,
+      "maxMs": 12.49
     },
     {
       "name": "settlement index list",
       "iterations": 20,
-      "rows": 49,
-      "minMs": 2.16,
-      "p50Ms": 2.33,
-      "p95Ms": 2.63,
-      "maxMs": 3.4
+      "rows": 50,
+      "minMs": 6.71,
+      "p50Ms": 6.99,
+      "p95Ms": 8.2,
+      "maxMs": 8.39
     },
     {
       "name": "journal balance aggregation",
       "iterations": 20,
-      "rows": 16,
-      "minMs": 8.37,
-      "p50Ms": 8.63,
-      "p95Ms": 8.87,
-      "maxMs": 9.33
+      "rows": 21,
+      "minMs": 28.47,
+      "p50Ms": 30.7,
+      "p95Ms": 43.82,
+      "maxMs": 47.24
     },
     {
       "name": "escrow reserve balances",
       "iterations": 20,
-      "rows": 18,
-      "minMs": 1.7,
-      "p50Ms": 1.75,
-      "p95Ms": 1.79,
-      "maxMs": 2.46
+      "rows": 49,
+      "minMs": 2.34,
+      "p50Ms": 2.45,
+      "p95Ms": 2.64,
+      "maxMs": 3.89
     },
     {
       "name": "ownership installment portfolio",
       "iterations": 20,
       "rows": 6,
-      "minMs": 4.9,
-      "p50Ms": 5.01,
-      "p95Ms": 5.19,
-      "maxMs": 6.07
+      "minMs": 4.98,
+      "p50Ms": 5.17,
+      "p95Ms": 8.69,
+      "maxMs": 12.39
     },
     {
       "name": "audit search recent events",
       "iterations": 20,
-      "rows": 88,
-      "minMs": 1.16,
-      "p50Ms": 1.25,
-      "p95Ms": 1.43,
-      "maxMs": 1.89
+      "rows": 100,
+      "minMs": 3.99,
+      "p50Ms": 4.38,
+      "p95Ms": 6.62,
+      "maxMs": 6.69
     },
     {
       "name": "kpi snapshot retrieval",
       "iterations": 20,
-      "rows": 30,
-      "minMs": 0.7,
-      "p50Ms": 0.75,
-      "p95Ms": 1.21,
-      "maxMs": 1.31
+      "rows": 75,
+      "minMs": 1.03,
+      "p50Ms": 1.06,
+      "p95Ms": 1.17,
+      "maxMs": 2.2
     },
     {
       "name": "ancillary service profitability",
       "iterations": 20,
-      "rows": 16,
-      "minMs": 5.2,
-      "p50Ms": 5.42,
-      "p95Ms": 5.54,
-      "maxMs": 6.26
+      "rows": 112,
+      "minMs": 2.74,
+      "p50Ms": 2.78,
+      "p95Ms": 2.97,
+      "maxMs": 4.09
     }
   ]
 }
