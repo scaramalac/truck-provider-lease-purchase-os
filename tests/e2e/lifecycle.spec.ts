@@ -153,8 +153,10 @@ test('owner can review Equipment Group acquisition financing portfolio and recor
   await expect(page.getByRole('heading', { name: 'Equipment Group acquisition and financing portfolio' })).toBeVisible();
   await expect(page.getByText('principal is capital recovery, not profit').first()).toBeVisible();
   await expect(page.getByText('never acquisition capital').first()).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Financing income collected' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Credit exposure' })).toBeVisible();
+  await expect(page.getByText('Financing income collected').first()).toBeVisible();
+  await expect(page.getByText('Credit exposure').first()).toBeVisible();
+  await expect(page.getByText('Interactive capital deployment simulator')).toBeVisible();
+  await expect(page.getByText('Five-year portfolio deployment projection')).toBeVisible();
   await page.locator('input[name="acquisitionDate"]').fill('2026-01-10');
   await page.locator('input[name="valuationDate"]').fill('2026-01-08');
   await page.locator('input[name="auctionSource"]').fill(`Synthetic browser auction ${Date.now()}`);
