@@ -22,7 +22,7 @@ const roles = [
 ] as const;
 
 const permissions = [
-  'dashboard.executive.read', 'finance.profitability.read', 'operations.kpi.read', 'operations.kpi.manage', 'contractor.read', 'contractor.write',
+  'dashboard.executive.read', 'finance.profitability.read', 'finance.scenario.create', 'finance.scenario.update', 'finance.scenario.approve', 'finance.scenario.archive', 'finance.scenario.delete', 'operations.kpi.read', 'operations.kpi.manage', 'contractor.read', 'contractor.write',
   'contractor.financial_sensitive.read', 'contractor.onboarding.manage', 'config.read', 'config.propose',
   'config.approve', 'contracts.read', 'contracts.draft', 'contracts.generate', 'contracts.counsel_approve',
   'contracts.business_approve', 'contracts.execute', 'equipment.read', 'equipment.write', 'equipment.assign',
@@ -38,15 +38,15 @@ const permissions = [
 
 const rolePermissionMap: Record<string, string[]> = {
   company_owner: [...permissions],
-  executive_management: ['decisions.manage','ancillary.read','dashboard.executive.read','finance.profitability.read','operations.kpi.read','operations.kpi.manage','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','title.read','dispute.read','governance.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
-  financial_controller: ['ancillary.read','ledger.prepare','ledger.approve','ledger.post','dashboard.executive.read','finance.profitability.read','contractor.read','config.read','settlement.read','settlement.approve','settlement.correct','escrow.read','escrow.approve_disbursement','escrow.verify_interest','escrow.reconcile','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read','launch_gate.approve_financial'],
+  executive_management: ['decisions.manage','ancillary.read','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','operations.kpi.read','operations.kpi.manage','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','title.read','dispute.read','governance.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
+  financial_controller: ['ancillary.read','ledger.prepare','ledger.approve','ledger.post','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','finance.scenario.approve','finance.scenario.archive','contractor.read','config.read','settlement.read','settlement.approve','settlement.correct','escrow.read','escrow.approve_disbursement','escrow.verify_interest','escrow.reconcile','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read','launch_gate.approve_financial'],
   accounting: ['ancillary.read','ancillary.manage','ledger.prepare','ledger.post','contractor.read','settlement.read','settlement.import','settlement.draft','settlement.post','escrow.read','escrow.post_draft','purchase.read','documents.read','documents.write','launch_gate.read'],
   compliance: ['ancillary.read','ancillary.manage','decisions.manage','operations.kpi.manage','contractor.read','contractor.write','contractor.onboarding.manage','config.read','equipment.read','dispute.read','dispute.manage','governance.read','governance.manage','risk.manage','audit.read_scoped','documents.read','launch_gate.read'],
   legal_counsel: ['decisions.manage','decisions.legal_resolve','contracts.read','contracts.draft','contracts.counsel_approve','governance.read','litigation_hold.manage','documents.read','documents.download','launch_gate.read','launch_gate.approve_legal'],
   dispatcher: ['contractor.read','equipment.read'],
   maintenance_personnel: ['equipment.read','equipment.maintenance.write'],
   equipment_management: ['ancillary.read','ancillary.manage','contractor.read','equipment.read','equipment.write','equipment.assign','purchase.read','title.read','title.manage','documents.read','launch_gate.read'],
-  independent_auditor: ['dashboard.executive.read','operations.kpi.read','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
+  independent_auditor: ['dashboard.executive.read','finance.profitability.read','operations.kpi.read','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
   contractor: ['contractor.read','settlement.read','escrow.read','purchase.read','dispute.create_self','documents.read','documents.download'],
   system_administrator: ['users.manage','integrations.manage','launch_gate.read','launch_gate.approve_technical']
 };
@@ -260,6 +260,12 @@ async function main() {
     const equipmentGroupEntityId = equipmentGroupEntity.rows[0]?.id ?? truckProviderEntityId;
     const gfsEntityId = gfsEntity.rows[0]?.id ?? truckProviderEntityId;
     const ancillaryServices = [
+      ['irp_registration_service','IRP registration service','tax_registration','irp','IRP registration administration represented in the legacy financial baseline; catalog row prevents omission and double-counting controls apply.',truckProviderEntityId,null,'legacy_irp',6500,4500,0,'weekly',0,0],
+      ['eld_service','ELD service','administrative','eld','ELD service represented in the legacy financial baseline; catalog row prevents omission and double-counting controls apply.',truckProviderEntityId,null,'legacy_eld',20000,8000,0,'monthly',0,0],
+      ['fuel_administration','Fuel administration','administrative','fuel_administration','Fuel administration represented in the legacy financial baseline; catalog row prevents omission and double-counting controls apply.',truckProviderEntityId,null,'legacy_fuel',20032,0,0,'monthly',0,0],
+      ['ifta_administration','IFTA administration','tax_registration','ifta','IFTA administration represented in the legacy financial baseline; catalog row prevents omission and double-counting controls apply.',truckProviderEntityId,null,'legacy_ifta',4000,1500,0,'monthly',0,0],
+      ['tractor_physical_damage_insurance','Tractor physical damage insurance','insurance','tractor_physical_damage','Tractor physical damage insurance represented in the legacy financial baseline; compensation remains legally unapproved pending insurer/licensing/counsel approval.',truckProviderEntityId,'insurance provider TBD','legacy_tractor_physical_damage',34500,30000,0,'monthly',0,0],
+      ['trailer_physical_damage_insurance','Trailer physical damage insurance','insurance','trailer_physical_damage','Trailer physical damage insurance represented in the legacy financial baseline; compensation remains legally unapproved pending insurer/licensing/counsel approval.',truckProviderEntityId,'insurance provider TBD','legacy_trailer_physical_damage',5750,5000,0,'monthly',0,0],
       ['form_2290_filing','Form 2290 filing','tax_registration','form_2290','Annual federal heavy vehicle use tax filing administration; government tax is separate pass-through.',truckProviderEntityId,null,'form_2290',5000,1500,0,'annual',0,0],
       ['ny_hut_registration','NY HUT registration','tax_registration','ny_hut','New York highway use tax registration administration plus transparent government fees.',truckProviderEntityId,null,'ny_hut',5000,1500,0,'annual',0,0],
       ['ny_hut_reporting','NY HUT reporting','tax_registration','ny_hut','Quarterly New York HUT reporting service when applicable to operations.',truckProviderEntityId,null,'ny_hut_reporting',4000,1500,0,'quarterly',0,0],
@@ -281,12 +287,14 @@ async function main() {
          on conflict(organization_id,service_key) do update set name=excluded.name,category=excluded.category,service_subtype=excluded.service_subtype,description=excluded.description,responsible_legal_entity_id=excluded.responsible_legal_entity_id,third_party_provider=excluded.third_party_provider,inclusion_key=excluded.inclusion_key,active=false,legal_approval_status='pending',contractor_display_price_cents=excluded.contractor_display_price_cents,contractor_display_billing_frequency=excluded.contractor_display_billing_frequency,updated_at=now() returning id`,
         [organizationId,key,name,category,subtype,description,entityId,provider,inclusionKey,price,billing]
       );
-      const versionPayload = { key, price, cost, government, billing, targetMargin, commissionPercent, modelingOnly: true };
+      const billingMode = billing as string;
+      const pricingMode = targetMargin > 0 ? 'target_gross_margin' : commissionPercent > 0 ? 'authorized_percentage_commission' : billingMode === 'weekly' ? (category === 'equipment_rental' ? 'weekly_rental' : 'fixed_selling_price') : billingMode === 'per_transaction' ? 'per_transaction' : billingMode === 'per_mile' ? 'per_mile' : billingMode === 'usage' ? 'usage_based' : ['monthly','quarterly','annual'].includes(billingMode) ? 'subscription' : 'fixed_selling_price';
+      const versionPayload = { key, price, cost, government, billing, targetMargin, commissionPercent, pricingMode, modelingOnly: true };
       await db.query(
-        `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,actual_cost_cents,government_fee_cents,contractor_price_cents,target_gross_margin_percent,authorized_compensation_percent,billing_frequency,participation_rate_percent,terms_summary,version_hash,approved_by,approved_at)
-         values($1,$2,1,date '2026-01-01','approved_for_modeling',$3,$4,$5,$6,$7,$8,0,$9,$10,$11,now())
-         on conflict(organization_id,service_catalog_id,version) do update set actual_cost_cents=excluded.actual_cost_cents,government_fee_cents=excluded.government_fee_cents,contractor_price_cents=excluded.contractor_price_cents,target_gross_margin_percent=excluded.target_gross_margin_percent,authorized_compensation_percent=excluded.authorized_compensation_percent,billing_frequency=excluded.billing_frequency,terms_summary=excluded.terms_summary,version_hash=excluded.version_hash`,
-        [organizationId,catalog.rows[0]!.id,cost,government,price,targetMargin,commissionPercent,billing,'Synthetic editable modeling assumption only; no legal approval or contractor charge activation is represented.',sha256(versionPayload),ownerId]
+        `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,actual_cost_cents,government_fee_cents,premium_reimbursement_cents,contractor_price_cents,target_gross_margin_percent,authorized_compensation_percent,pricing_mode,billing_frequency,participation_rate_percent,terms_summary,version_hash,approved_by,approved_at)
+         values($1,$2,1,date '2026-01-01','approved_for_modeling',$3,$4,0,$5,$6,$7,$8,$9,0,$10,$11,$12,now())
+         on conflict(organization_id,service_catalog_id,version) do update set actual_cost_cents=excluded.actual_cost_cents,government_fee_cents=excluded.government_fee_cents,premium_reimbursement_cents=excluded.premium_reimbursement_cents,contractor_price_cents=excluded.contractor_price_cents,target_gross_margin_percent=excluded.target_gross_margin_percent,authorized_compensation_percent=excluded.authorized_compensation_percent,pricing_mode=excluded.pricing_mode,billing_frequency=excluded.billing_frequency,terms_summary=excluded.terms_summary,version_hash=excluded.version_hash`,
+        [organizationId,catalog.rows[0]!.id,cost,government,price,targetMargin,commissionPercent,pricingMode,billing,'Synthetic editable modeling assumption only; no legal approval or contractor charge activation is represented.',sha256(versionPayload),ownerId]
       );
     }
     const rentalItems = [

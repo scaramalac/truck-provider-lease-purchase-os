@@ -8,9 +8,10 @@ import {
 import {
   DEFAULT_FINANCIAL_INPUTS, PROGRAMS, actualVsProjected, ancillaryContribution, breakEvenTrailerCost,
   calculateAllPrograms, fleetMix, inclusiveOptionContractorComparison, mergedInputs, operatingExpenses, roundPercent,
-  sensitivitySeries, type FinancialInputs, type FleetCounts, type ProgramKey
+  sensitivitySeries, ancillaryCatalogContribution, type FinancialInputs, type FleetCounts, type ProgramKey
 } from '@/lib/finance/engine';
 import { rowsToCsv, rowsToXlsx, downloadBlob } from '@/lib/finance/exporters';
+import type { AncillaryServiceModelInput } from '@/lib/finance/ancillary';
 import { saveFinancialScenarioAction } from '@/lib/actions/financial-scenarios';
 import { buttonClass, inputClass } from '@/components/ui/primitives';
 import { MeasuredChart } from '@/components/charts/measured-chart';
@@ -23,7 +24,9 @@ type ScenarioRow = {
 const programKeys = Object.keys(PROGRAMS) as ProgramKey[];
 const colors = ['#2563eb', '#059669', '#d97706', '#7c3aed', '#dc2626', '#0891b2'];
 
-const inputControls: { key: keyof FinancialInputs; label: string; min: number; max: number; step: number; group: string }[] = [
+type NumericFinancialInputKey = { [K in keyof FinancialInputs]-?: FinancialInputs[K] extends number ? K : never }[keyof FinancialInputs];
+
+const inputControls: { key: NumericFinancialInputKey; label: string; min: number; max: number; step: number; group: string }[] = [
   { key: 'annual_freight_revenue_per_truck', label: 'Annual freight / truck', min: 300000, max: 750000, step: 5000, group: 'Revenue' },
   { key: 'active_working_week_freight_revenue', label: 'Active week freight', min: 8000, max: 16000, step: 100, group: 'Revenue' },
   { key: 'billable_trailer_rental_weeks', label: 'Billable rental weeks', min: 0, max: 52, step: 1, group: 'Revenue' },
@@ -58,6 +61,11 @@ const inputControls: { key: keyof FinancialInputs; label: string; min: number; m
   { key: 'indiana_physical_damage_savings_percent', label: 'IN physical damage savings %', min: 0, max: 40, step: 1, group: 'Indiana relocation' },
   { key: 'indiana_other_operating_savings_monthly', label: 'IN other savings / month', min: 0, max: 1000, step: 25, group: 'Indiana relocation' },
   { key: 'indiana_relocation_one_time_cost', label: 'Relocation one-time cost', min: 0, max: 100000, step: 1000, group: 'Indiana relocation' },
+  { key: 'indiana_relocation_scenario_enabled', label: 'Enable Indiana scenario (0/1)', min: 0, max: 1, step: 1, group: 'Indiana relocation' },
+  { key: 'indiana_contractor_premium_savings_annual', label: 'Contractor premium savings / year', min: 0, max: 20000, step: 100, group: 'Indiana relocation' },
+  { key: 'indiana_registration_licensing_expense_annual', label: 'IN registration/licensing cost / year', min: 0, max: 20000, step: 100, group: 'Indiana relocation' },
+  { key: 'indiana_recurring_operating_cost_increase_annual', label: 'IN recurring cost increase / year', min: 0, max: 20000, step: 100, group: 'Indiana relocation' },
+  { key: 'indiana_authorized_insurance_compensation_change_annual', label: 'IN insurance compensation change / year', min: 0, max: 20000, step: 100, group: 'Indiana relocation' },
   { key: 'target_operating_profit_margin_percent', label: 'Target margin %', min: 5, max: 25, step: 0.5, group: 'Targets' },
   { key: 'dso_weeks', label: 'DSO weeks', min: 0, max: 12, step: 0.5, group: 'Working capital' },
   { key: 'settlement_float_weeks', label: 'Settlement float weeks', min: 0, max: 6, step: 0.5, group: 'Working capital' },
@@ -80,9 +88,9 @@ function WaterfallChart({ data }: { data: { name: string; base: number; value: n
   return <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={200}><BarChart data={data}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="name" tick={{ fontSize: 10 }} interval={0} angle={-25} textAnchor="end" height={70} /><YAxis tickFormatter={(value) => `$${Number(value) / 1000}k`} /><Tooltip formatter={(value) => money(Number(value))} /><Bar dataKey="base" stackId="waterfall" fill="transparent" /><Bar dataKey="value" stackId="waterfall">{data.map((entry) => <Cell key={entry.name} fill={entry.fill} />)}</Bar></BarChart></ResponsiveContainer>;
 }
 
-export function ProfitabilityDashboard({ scenarios: initialScenarios }: { scenarios: ScenarioRow[] }) {
+export function ProfitabilityDashboard({ scenarios: initialScenarios, catalogServices }: { scenarios: ScenarioRow[]; catalogServices: AncillaryServiceModelInput[] }) {
   const [scenarios, setScenarios] = useState(initialScenarios);
-  const [inputs, setInputs] = useState<FinancialInputs>(DEFAULT_FINANCIAL_INPUTS);
+  const [inputs, setInputs] = useState<FinancialInputs>({ ...DEFAULT_FINANCIAL_INPUTS, ancillary_service_catalog: catalogServices });
   const [fleetCounts, setFleetCounts] = useState<FleetCounts>({ contractor_owned: 0, standard_rental: 5, newer_rental: 5, all_inclusive: 5 });
   const [scenarioName, setScenarioName] = useState('Base synthetic scenario');
   const [scenarioType, setScenarioType] = useState<'base' | 'conservative' | 'optimistic' | 'stress' | 'custom'>('base');
@@ -94,6 +102,7 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios }: { scenar
   const programs = useMemo(() => calculateAllPrograms(inputs), [inputs]);
   const fleet = useMemo(() => fleetMix(fleetCounts, inputs), [fleetCounts, inputs]);
   const ancillary = useMemo(() => ancillaryContribution(inputs), [inputs]);
+  const catalogPortfolio = useMemo(() => ancillaryCatalogContribution(inputs, 1), [inputs]);
   const inclusiveComparison = useMemo(() => inclusiveOptionContractorComparison(inputs), [inputs]);
   const comparisonScenario = scenarios.find((scenario) => scenario.id === compareScenarioId);
   const comparisonFleet = useMemo(() => comparisonScenario ? fleetMix(comparisonScenario.fleet_counts, mergedInputs(comparisonScenario.inputs)) : null, [comparisonScenario]);
@@ -116,7 +125,8 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios }: { scenar
     { name: 'ELD', gross: ancillary.eldGross, cost: ancillary.eldCost, net: ancillary.eldNet },
     { name: 'Fuel admin', gross: ancillary.fuelGross, cost: ancillary.fuelCost, net: ancillary.fuelNet },
     { name: 'IFTA admin', gross: ancillary.iftaGross, cost: ancillary.iftaCost, net: ancillary.iftaNet },
-    { name: 'Physical damage', gross: ancillary.physicalDamageInsuranceGross, cost: ancillary.physicalDamageInsuranceCost, net: ancillary.physicalDamageInsuranceNet }
+    { name: 'Physical damage', gross: ancillary.physicalDamageInsuranceGross, cost: ancillary.physicalDamageInsuranceCost, net: ancillary.physicalDamageInsuranceNet },
+    { name: 'Catalog services', gross: programs.standard_rental.ancillaryCatalog.commercialRevenueAnnual, cost: programs.standard_rental.ancillaryCatalog.commercialRevenueAnnual - programs.standard_rental.ancillaryCatalog.totalNetAnnual, net: programs.standard_rental.ancillaryCatalog.totalNetAnnual }
   ];
   const relocation = programs.standard_rental.indianaRelocationComparison;
   const waterfall = useMemo(() => {
@@ -150,7 +160,7 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios }: { scenar
   const escrowProjection = [0, 1, 2, 3, 4, 5].map((year) => ({ year, annual: inputs.escrow_interest_expense_annual, cumulative: inputs.escrow_interest_expense_annual * year }));
   const growthData = [5, 10, 25, 50, 100].map((trucks) => {
     const scale = fleet.totalTrucks ? trucks / fleet.totalTrucks : trucks / 15;
-    const scaledCounts = Object.fromEntries(programKeys.map((key) => [key, Math.round(fleetCounts[key] * scale * 100) / 100])) as FleetCounts;
+    const scaledCounts = Object.fromEntries(programKeys.map((key) => [key, Math.round(fleetCounts[key] * scale)])) as FleetCounts;
     const result = fleetMix(scaledCounts, inputs);
     return { trucks, profit: result.annualProfitBeforeSeparatelyModeledCosts, workingCapital: result.workingCapitalRequirement, revenue: result.annualFreightRevenue };
   });
@@ -167,14 +177,21 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios }: { scenar
     values: heatmapTrailerCost.map((cost) => calculateAllPrograms({ ...inputs, annual_freight_revenue_per_truck: freight, standard_trailer_ownership_nontire_cost_weekly: cost }).standard_rental.freightMarginPercentBeforeSeparate)
   }));
 
-  function updateInput(key: keyof FinancialInputs, value: number) {
+  function updateInput(key: NumericFinancialInputKey, value: number) {
     setInputs((current) => ({ ...current, [key]: value }));
+  }
+
+  function updateCatalogService(key: string, patch: Partial<AncillaryServiceModelInput>) {
+    setInputs((current) => ({
+      ...current,
+      ancillary_service_catalog: (current.ancillary_service_catalog ?? []).map((service) => service.key === key ? { ...service, ...patch } : service)
+    }));
   }
 
   function loadScenario(id: string) {
     const scenario = scenarios.find((row) => row.id === id);
     if (!scenario) return;
-    setInputs(mergedInputs(scenario.inputs));
+    setInputs({ ...mergedInputs(scenario.inputs), ancillary_service_catalog: scenario.inputs.ancillary_service_catalog ?? catalogServices });
     setFleetCounts(scenario.fleet_counts);
     setScenarioName(scenario.name);
     setScenarioType(scenario.scenario_type as typeof scenarioType);
@@ -191,14 +208,25 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios }: { scenar
       ['Fleet trucks', fleet.totalTrucks],
       ['Annual freight revenue', fleet.annualFreightRevenue],
       ['Combined economic contribution', fleet.annualCombinedEconomicContributionBeforeEntityAllocation],
-      ['Carrier-only modeled profit', fleet.annualCarrierOnlyModeledProfitIndependentEquipmentScenario],
+      ['Carrier contribution before incremental expenses', fleet.annualCarrierContributionBeforeIncrementalExpenses],
+      ['Carrier operating profit after incremental expenses', fleet.annualCarrierOperatingProfitAfterIncrementalExpenses],
       ['Independent equipment lessor net', fleet.annualEquipmentLessorNetIndependentScenario],
       ['Working capital requirement', fleet.workingCapitalRequirement],
       ['IFTA commercial administration net fleet', fleet.supplementalIftaCommercialNetAnnual],
       ['Supplemental insurance net fleet', fleet.supplementalPhysicalDamageInsuranceNetAnnual],
       ['Government pass-through excluded from carrier revenue', ancillary.iftaGovernmentPassThroughExcludedFromCarrierRevenue],
       ['Indiana modeled fleet savings annual', fleet.indianaModeledFleetSavingsAnnual],
-      ['Indiana relocation break-even months', fleet.indianaRelocationComparison.relocationBreakEvenMonths ?? 'insufficient savings']
+      ['Indiana first-year fleet profit impact', fleet.indianaFirstYearFleetProfitImpact],
+      ['Indiana subsequent-year fleet profit impact', fleet.indianaSubsequentYearFleetProfitImpact],
+      ['Indiana contractor premium savings excluded from carrier profit', fleet.indianaRelocationComparison.contractorPremiumSavingsAnnual],
+      ['Indiana relocation break-even months', fleet.indianaRelocationComparison.relocationBreakEvenMonths ?? 'insufficient savings'],
+      ['Ancillary catalog commercial revenue fleet', fleet.ancillaryCatalogCommercialRevenueAnnual],
+      ['Ancillary catalog carrier net fleet', fleet.ancillaryCatalogCarrierNetAnnual],
+      ['Ancillary catalog equipment-owner net fleet', fleet.ancillaryCatalogEquipmentOwnerNetAnnual],
+      ['Ancillary catalog other-entity net fleet', fleet.ancillaryCatalogOtherEntityNetAnnual],
+      ['Ancillary catalog approved net fleet', fleet.ancillaryCatalogApprovedNetAnnual],
+      ['Ancillary catalog legally unapproved net opportunity fleet', fleet.ancillaryCatalogUnapprovedNetAnnual],
+      ['Ancillary catalog contractor cost fleet', fleet.ancillaryCatalogContractorCostAnnual]
     ];
   }
 
@@ -221,9 +249,11 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios }: { scenar
     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
       <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Fleet trucks</div><div className="text-3xl font-bold">{fleet.totalTrucks}</div></div>
       <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Combined annual contribution</div><div className="text-3xl font-bold">{money(fleet.annualCombinedEconomicContributionBeforeEntityAllocation)}</div></div>
-      <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Carrier-only modeled profit</div><div className="text-3xl font-bold">{money(fleet.annualCarrierOnlyModeledProfitIndependentEquipmentScenario)}</div><div className="text-xs text-muted">{fleet.carrierOnlyFreightMarginPercent}% freight margin</div></div>
+      <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Carrier operating profit after expenses</div><div className="text-3xl font-bold">{money(fleet.annualCarrierOnlyModeledProfitIndependentEquipmentScenario)}</div><div className="text-xs text-muted">{fleet.carrierOnlyFreightMarginPercent}% freight margin</div></div>
       <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Working capital requirement</div><div className="text-3xl font-bold">{money(fleet.workingCapitalRequirement)}</div></div>
       <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Supplemental IFTA/insurance net</div><div className="text-3xl font-bold">{money(fleet.supplementalCombinedNetAnnual)}</div><div className="mt-1 text-xs text-muted">Commercial administration only; government pass-throughs excluded</div></div>
+      <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Catalog net contribution</div><div className="text-3xl font-bold">{money(fleet.ancillaryCatalogNetAnnual)}</div><div className="mt-1 text-xs text-muted">Approved {money(fleet.ancillaryCatalogApprovedNetAnnual)}; legally unapproved opportunity {money(fleet.ancillaryCatalogUnapprovedNetAnnual)}</div></div>
+      <div className="rounded-xl border border-border bg-card p-4"><div className="text-xs text-muted">Indiana first-year impact</div><div className="text-3xl font-bold">{money(fleet.indianaFirstYearFleetProfitImpact)}</div><div className="mt-1 text-xs text-muted">Subsequent years {money(fleet.indianaSubsequentYearFleetProfitImpact)}; contractor savings are not carrier profit</div></div>
     </div>
 
     <section className="rounded-xl border border-border bg-card p-5 shadow-sm">
@@ -251,6 +281,16 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios }: { scenar
       <div className="mt-4 grid gap-4 xl:grid-cols-2">
         {inputControls.map((control) => <label key={control.key} className="grid gap-2 rounded-lg border border-border/70 p-3 text-sm md:grid-cols-[190px_1fr_110px] md:items-center"><span><span className="block font-medium">{control.label}</span><span className="text-xs text-muted">{control.group}</span></span><input aria-label={`${control.label} slider`} type="range" min={control.min} max={control.max} step={control.step} value={inputs[control.key]} onChange={(event) => updateInput(control.key, Number(event.target.value))} /><input aria-label={`${control.label} numeric input`} className={inputClass} type="number" min={control.min} max={control.max} step={control.step} value={inputs[control.key]} onChange={(event) => updateInput(control.key, Number(event.target.value))} /></label>)}
       </div>
+    </section>
+
+    <section className="rounded-xl border border-border bg-card p-5 shadow-sm">
+      <h2 className="text-base font-semibold">Integrated ancillary service scenario catalog</h2>
+      <p className="mt-1 text-xs text-muted">Every enabled service feeds the same authoritative profitability engine, entity allocation, contractor-cost view, working-capital/cash-flow projections, comparisons and exports. Pending or rejected regulated compensation is labeled as an unapproved opportunity, never actual earnings.</p>
+      <div className="mt-4 overflow-x-auto"><table className="min-w-full text-left text-xs"><thead><tr className="border-b border-border">{['Service','Enabled','Entity','Pricing/legal','Participation %','Events/truck/year','Annual net / truck'].map((head) => <th key={head} className="px-2 py-2">{head}</th>)}</tr></thead><tbody>{(inputs.ancillary_service_catalog ?? []).map((service) => {
+        const result = catalogPortfolio.services.find((row) => row.key === service.key);
+        const serviceAnnualNetDollars = (result?.annualNetContributionCents ?? 0) / 100;
+        return <tr key={service.key} className="border-b border-border/60"><td className="px-2 py-2 font-medium">{service.name}<div className="text-[10px] text-muted">{service.key}</div></td><td className="px-2 py-1"><input aria-label={`${service.name} scenario enabled`} type="checkbox" checked={service.enabled !== false} onChange={(event) => updateCatalogService(service.key, { enabled: event.target.checked })} /></td><td className="px-2 py-1">{service.responsibleEntityKey ?? 'truck_provider'}</td><td className="px-2 py-1">{service.pricingMode ?? 'inferred'}<br /><span className={service.legalApprovalStatus === 'approved' || service.legalApprovalStatus === 'not_required' ? 'text-emerald-700' : 'text-amber-700'}>{service.legalApprovalStatus ?? 'pending'}</span></td><td className="px-2 py-1"><input aria-label={`${service.name} participation percent`} className="w-20 rounded border border-border px-2 py-1" type="number" min="0" max="100" value={service.participationRatePercent} onChange={(event) => updateCatalogService(service.key, { participationRatePercent: Number(event.target.value) })} /></td><td className="px-2 py-1"><input aria-label={`${service.name} events per truck`} className="w-20 rounded border border-border px-2 py-1" type="number" min="0" value={service.eventsPerTruckPerYear} onChange={(event) => updateCatalogService(service.key, { eventsPerTruckPerYear: Number(event.target.value) })} /></td><td className="px-2 py-1">{money(serviceAnnualNetDollars)}</td></tr>;
+      })}</tbody></table></div>
     </section>
 
     <div className="grid gap-5 xl:grid-cols-2">

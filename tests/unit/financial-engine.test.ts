@@ -66,6 +66,80 @@ describe('shared financial calculation engine regression cases', () => {
     expect(relocation.status).toContain('MODELING ONLY');
   });
 
+
+  it('integrates enabled catalog services without double-counting legacy services and separates entity economics', () => {
+    const catalogService = {
+      key: 'oversize_overweight_permits', name: 'Oversize permits', category: 'compliance_permit', fleetSize: 1,
+      participationRatePercent: 100, eventsPerTruckPerYear: 12, contractorPriceCents: 3000, actualCostCents: 1000,
+      billingFrequency: 'per_transaction' as const, pricingMode: 'fixed_selling_price' as const, legalApprovalStatus: 'approved' as const, responsibleEntityKey: 'truck_provider'
+    };
+    const integrated = calculateProgram('standard_rental', { ...legacySupplementalOff, ancillary_service_catalog: [catalogService] });
+    expect(integrated.profitBeforeSeparatelyModeledCostsAnnual).toBe(74523.85);
+    expect(integrated.carrierOperatingProfitAfterIncrementalExpensesAnnual).toBe(66723.85);
+    expect(integrated.ancillaryCatalog.totalNetAnnual).toBe(240);
+    expect(integrated.contractorModeledAncillaryServiceCostAnnual).toBe(360);
+    expect(integrated.contractorModeledNetAfterModeledAncillaryBeforeTaxAnnual).toBe(integrated.contractorModeledNetBeforeOtherDeductionsAndTaxAnnual - 360);
+
+    const legacyDuplicate = calculateProgram('standard_rental', { ...legacySupplementalOff, ancillary_service_catalog: [{ ...catalogService, key: 'ifta_administration' }] });
+    expect(legacyDuplicate.profitBeforeSeparatelyModeledCostsAnnual).toBe(74283.85);
+
+    const equipmentOwnerService = calculateProgram('standard_rental', { ...legacySupplementalOff, ancillary_service_catalog: [{ ...catalogService, responsibleEntityKey: 'equipment_group' }] });
+    expect(equipmentOwnerService.carrierOperatingProfitAfterIncrementalExpensesAnnual).toBe(66483.85);
+    expect(equipmentOwnerService.equipmentLessorNetIndependentScenarioAnnual).toBe(8040);
+    expect(equipmentOwnerService.ancillaryCatalog.equipmentOwnerNetAnnual).toBe(240);
+  });
+
+  it('uses carrier operating profit after applicable incremental expenses for the target assessment and exposes a profit bridge', () => {
+    const result = calculateProgram('standard_rental', {
+      ...legacySupplementalOff,
+      escrow_interest_expense_annual: 1000,
+      onboarding_recruiting_cost_annual: 500,
+      legal_compliance_cost_annual: 700,
+      equipment_recovery_remarketing_cost_annual: 300,
+      defaults_uncollectible_cost_annual: 200,
+      additional_management_cost_annual: 400
+    });
+    expect(result.carrierContributionBeforeIncrementalExpensesAnnual).toBe(66483.85);
+    expect(result.carrierIncrementalExpenseTotalAnnual).toBe(2800);
+    expect(result.carrierOperatingProfitAfterIncrementalExpensesAnnual).toBe(63683.85);
+    expect(result.carrierOnlyModeledProfitIndependentEquipmentScenarioAnnual).toBe(63683.85);
+    expect(result.equipmentOwnerIncrementalExpenseTotalAnnual).toBe(300);
+    expect(result.equipmentLessorNetIndependentScenarioAnnual).toBe(7500);
+    expect(result.profitAfterSeparatelyModeledCostsAnnual).toBe(71183.85);
+    expect(result.profitBridge.some((entry) => entry.label === 'carrier incremental expenses' && entry.amount === -2800)).toBe(true);
+    expect(result.profitBridge.some((entry) => entry.label === 'equipment-owner incremental expenses' && entry.amount === -300)).toBe(true);
+  });
+
+  it('integrates Indiana relocation recurring economics without treating contractor savings as carrier profit', () => {
+    const inputs: Partial<FinancialInputs> = {
+      ...legacySupplementalOff,
+      indiana_relocation_scenario_enabled: 1,
+      indiana_liability_insurance_savings_percent: 20,
+      indiana_other_operating_savings_monthly: 100,
+      indiana_contractor_premium_savings_annual: 1000,
+      indiana_registration_licensing_expense_annual: 500,
+      indiana_recurring_operating_cost_increase_annual: 300,
+      indiana_authorized_insurance_compensation_change_annual: 100,
+      indiana_relocation_one_time_cost: 10000
+    };
+    const result = calculateProgram('standard_rental', inputs);
+    expect(result.indianaRelocationComparison.carrierRetainedInsuranceSavingsAnnual).toBe(4100);
+    expect(result.indianaRelocationComparison.carrierRecurringProfitImpactAnnual).toBe(3400);
+    expect(result.carrierOperatingProfitAfterIncrementalExpensesAnnual).toBe(69883.85);
+    expect(result.profitBridge.find((entry) => entry.label === 'Indiana recurring carrier impact')?.amount).toBe(3400);
+    const fleet = fleetMix({ contractor_owned: 0, standard_rental: 5, newer_rental: 5, all_inclusive: 5 }, inputs);
+    expect(fleet.indianaSubsequentYearFleetProfitImpact).toBe(51000);
+    expect(fleet.indianaFirstYearFleetProfitImpact).toBe(41000);
+    expect(fleet.indianaRelocationComparison.relocationBreakEvenMonths).toBeCloseTo(35.29, 2);
+    expect(fleet.indianaRelocationComparison.contractorPremiumSavingsAnnual).toBe(1000);
+    expect(fleet.indianaRelocationComparison.historicalAgreementTreatment).toContain('Illinois historical agreements');
+  });
+
+  it('rejects invalid fleet sizes rather than fabricating financial projections', () => {
+    expect(() => fleetMix({ contractor_owned: -1, standard_rental: 0, newer_rental: 0, all_inclusive: 0 }, legacySupplementalOff)).toThrow(/nonnegative integer/);
+    expect(() => fleetMix({ contractor_owned: 1.5, standard_rental: 0, newer_rental: 0, all_inclusive: 0 }, legacySupplementalOff)).toThrow(/nonnegative integer/);
+  });
+
   it('charts sensitivity from the shared engine rather than hard-coded outputs', () => {
     const rows = sensitivitySeries('standard_rental', 'annual_freight_revenue_per_truck', [400000, 500000], legacySupplementalOff);
     expect(rows[0]!.profit).not.toBe(rows[1]!.profit);

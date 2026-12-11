@@ -6,6 +6,7 @@ import { revalidatePath } from 'next/cache';
 import { requireContractorContext, requirePermission } from '@/lib/auth/guard';
 import { systemDb, withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
+import { calculateAncillaryServiceEconomics, type AncillaryPricingMode } from '@/lib/finance/ancillary';
 
 function requiredString(formData: FormData, key: string) {
   const value = String(formData.get(key) ?? '').trim();
@@ -82,10 +83,20 @@ export async function createAncillaryPriceVersionAction(formData: FormData) {
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const next = await db.query<{ next: string }>(`select coalesce(max(version),0)+1 next from ancillary_service_price_versions where organization_id=$1 and service_catalog_id=$2`, [context.organizationId, serviceId]);
     const payload = Object.fromEntries(formData.entries());
+    const pricingMode = requiredString(formData, 'pricingMode') as AncillaryPricingMode;
+    calculateAncillaryServiceEconomics({
+      key: serviceId, name: 'server validation', category: 'validation', fleetSize: 1, participationRatePercent: percent(formData, 'participationRatePercent') || 1,
+      eventsPerTruckPerYear: 1, contractorPriceCents: cents(formData, 'contractorPriceCents'), actualCostCents: cents(formData, 'actualCostCents'),
+      governmentFeeCents: cents(formData, 'governmentFeeCents'), premiumReimbursementCents: cents(formData, 'premiumReimbursementCents'), fixedAdministrationFeeCents: cents(formData, 'fixedAdministrationFeeCents'),
+      percentageMarkupPercent: percent(formData, 'percentageMarkup'), targetGrossMarginPercent: percent(formData, 'targetGrossMarginPercent'),
+      authorizedCompensationPercent: percent(formData, 'authorizedCompensationPercent'), authorizedReferralCompensationCents: cents(formData, 'authorizedReferralCompensationCents'),
+      incrementalAdministrationCostCents: cents(formData, 'incrementalAdministrationCostCents'), discountCreditCents: cents(formData, 'discountCreditCents'),
+      billingFrequency: requiredString(formData, 'billingFrequency') as never, pricingMode
+    });
     const result = await db.query<{ id: string }>(
-      `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,effective_to,status,actual_cost_cents,government_fee_cents,contractor_price_cents,fixed_administration_fee_cents,percentage_markup,target_gross_margin_percent,authorized_compensation_percent,authorized_referral_compensation_cents,incremental_administration_cost_cents,billing_frequency,participation_rate_percent,discount_credit_cents,cancellation_proration_method,terms_summary,version_hash,approved_by,approved_at)
-       values($1,$2,$3,$4::date,$5::date,'approved_for_modeling',$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,now()) returning id`,
-      [context.organizationId, serviceId, next.rows[0]!.next, requiredString(formData, 'effectiveFrom'), optionalString(formData, 'effectiveTo'), cents(formData, 'actualCostCents'), cents(formData, 'governmentFeeCents'), cents(formData, 'contractorPriceCents'), cents(formData, 'fixedAdministrationFeeCents'), percent(formData, 'percentageMarkup'), percent(formData, 'targetGrossMarginPercent'), percent(formData, 'authorizedCompensationPercent'), cents(formData, 'authorizedReferralCompensationCents'), cents(formData, 'incrementalAdministrationCostCents'), requiredString(formData, 'billingFrequency'), percent(formData, 'participationRatePercent'), cents(formData, 'discountCreditCents'), requiredString(formData, 'cancellationProrationMethod'), optionalString(formData, 'termsSummary'), crypto.createHash('sha256').update(JSON.stringify(payload)).digest('hex'), context.session.userId]
+      `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,effective_to,status,actual_cost_cents,government_fee_cents,premium_reimbursement_cents,contractor_price_cents,fixed_administration_fee_cents,percentage_markup,target_gross_margin_percent,authorized_compensation_percent,authorized_referral_compensation_cents,incremental_administration_cost_cents,pricing_mode,billing_frequency,participation_rate_percent,discount_credit_cents,cancellation_proration_method,terms_summary,version_hash,approved_by,approved_at)
+       values($1,$2,$3,$4::date,$5::date,'approved_for_modeling',$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,now()) returning id`,
+      [context.organizationId, serviceId, next.rows[0]!.next, requiredString(formData, 'effectiveFrom'), optionalString(formData, 'effectiveTo'), cents(formData, 'actualCostCents'), cents(formData, 'governmentFeeCents'), cents(formData, 'premiumReimbursementCents'), cents(formData, 'contractorPriceCents'), cents(formData, 'fixedAdministrationFeeCents'), percent(formData, 'percentageMarkup'), percent(formData, 'targetGrossMarginPercent'), percent(formData, 'authorizedCompensationPercent'), cents(formData, 'authorizedReferralCompensationCents'), cents(formData, 'incrementalAdministrationCostCents'), pricingMode, requiredString(formData, 'billingFrequency'), percent(formData, 'participationRatePercent'), cents(formData, 'discountCreditCents'), requiredString(formData, 'cancellationProrationMethod'), optionalString(formData, 'termsSummary'), crypto.createHash('sha256').update(JSON.stringify(payload)).digest('hex'), context.session.userId]
     );
     await db.query(`update ancillary_service_price_versions set status='superseded' where organization_id=$1 and service_catalog_id=$2 and id<>$3 and status='approved_for_modeling' and effective_to is null`, [context.organizationId, serviceId, result.rows[0]!.id]);
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.price_version_created', entityType: 'ancillary_service_price_version', entityId: result.rows[0]!.id, afterHash: objectHash(payload) }, db);

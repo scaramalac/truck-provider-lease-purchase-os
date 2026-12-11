@@ -1,3 +1,5 @@
+import { calculateAncillaryPortfolio, type AncillaryServiceModelInput } from '@/lib/finance/ancillary';
+
 export const WEEKS_PER_YEAR = 52;
 export const MONTHS_PER_YEAR = 12;
 
@@ -54,6 +56,13 @@ export type FinancialInputs = {
   dso_weeks: number;
   settlement_float_weeks: number;
   claims_reserve_weeks: number;
+  indiana_relocation_scenario_enabled: number;
+  indiana_contractor_premium_savings_annual: number;
+  indiana_registration_licensing_expense_annual: number;
+  indiana_recurring_operating_cost_increase_annual: number;
+  indiana_authorized_insurance_compensation_change_annual: number;
+  ancillary_service_catalog?: AncillaryServiceModelInput[];
+  separately_modeled_cost_entity_allocations?: Partial<Record<'escrow_interest_expense_annual' | 'onboarding_recruiting_cost_annual' | 'legal_compliance_cost_annual' | 'equipment_recovery_remarketing_cost_annual' | 'defaults_uncollectible_cost_annual' | 'additional_management_cost_annual', 'carrier' | 'equipment_owner' | 'other'>>;
 };
 
 export const DEFAULT_FINANCIAL_INPUTS: FinancialInputs = {
@@ -108,7 +117,14 @@ export const DEFAULT_FINANCIAL_INPUTS: FinancialInputs = {
   indiana_relocation_one_time_cost: 0,
   dso_weeks: 6,
   settlement_float_weeks: 2,
-  claims_reserve_weeks: 8
+  claims_reserve_weeks: 8,
+  indiana_relocation_scenario_enabled: 0,
+  indiana_contractor_premium_savings_annual: 0,
+  indiana_registration_licensing_expense_annual: 0,
+  indiana_recurring_operating_cost_increase_annual: 0,
+  indiana_authorized_insurance_compensation_change_annual: 0,
+  ancillary_service_catalog: [],
+  separately_modeled_cost_entity_allocations: {}
 };
 
 export type ProgramKey = 'contractor_owned' | 'standard_rental' | 'newer_rental' | 'all_inclusive';
@@ -131,6 +147,36 @@ export function roundPercent(value: number) {
 
 export function mergedInputs(overrides?: Partial<FinancialInputs>): FinancialInputs {
   return { ...DEFAULT_FINANCIAL_INPUTS, ...(overrides ?? {}) };
+}
+
+const LEGACY_CATALOG_KEYS = new Set(['irp_registration_service','eld_service','fuel_administration','ifta_administration','tractor_physical_damage_insurance','trailer_physical_damage_insurance']);
+
+export function ancillaryCatalogContribution(inputs: FinancialInputs, fleetSize = 1) {
+  const services = (inputs.ancillary_service_catalog ?? []).map((service) => ({
+    ...service,
+    fleetSize,
+    alreadyIncludedInLegacyModel: service.alreadyIncludedInLegacyModel === true || LEGACY_CATALOG_KEYS.has(service.key)
+  }));
+  return calculateAncillaryPortfolio(services);
+}
+
+export function entityCatalogAmounts(inputs: FinancialInputs, fleetSize = 1) {
+  const portfolio = ancillaryCatalogContribution(inputs, fleetSize);
+  const net = portfolio.annualNetContributionByEntityCents;
+  const equipmentOwner = ((net.equipment_group ?? 0) + (net.equipment_owner ?? 0)) / 100;
+  const carrier = (net.truck_provider ?? 0) / 100;
+  const other = Object.entries(net).reduce((sum, [entity, cents]) => ['truck_provider','equipment_group','equipment_owner'].includes(entity) ? sum : sum + cents / 100, 0);
+  return {
+    portfolio,
+    carrierNetAnnual: carrier,
+    equipmentOwnerNetAnnual: equipmentOwner,
+    otherEntityNetAnnual: other,
+    totalNetAnnual: portfolio.totalAnnualNetContributionCents / 100,
+    commercialRevenueAnnual: portfolio.totalAnnualCommercialRevenueCents / 100,
+    contractorBillableAnnual: portfolio.totalAnnualBillableRevenueCents / 100,
+    approvedNetAnnual: portfolio.approvedAnnualNetContributionCents / 100,
+    unapprovedNetAnnual: portfolio.unapprovedAnnualNetContributionCents / 100
+  };
 }
 
 export function operatingExpenses(inputs: FinancialInputs) {
@@ -196,19 +242,39 @@ export function indianaRelocationComparison(inputs: FinancialInputs) {
   const liabilitySavings = illinoisLiabilityAnnual * inputs.indiana_liability_insurance_savings_percent / 100;
   const physicalDamageSavings = illinoisPhysicalDamageAnnual * inputs.indiana_physical_damage_savings_percent / 100;
   const otherSavings = inputs.indiana_other_operating_savings_monthly * MONTHS_PER_YEAR;
-  const annualSavings = liabilitySavings + physicalDamageSavings + otherSavings;
-  const monthlySavings = annualSavings / MONTHS_PER_YEAR;
+  const grossInsuranceAndOperatingSavings = liabilitySavings + physicalDamageSavings + otherSavings;
+  const contractorPremiumSavings = Math.min(inputs.indiana_contractor_premium_savings_annual, grossInsuranceAndOperatingSavings);
+  const carrierRetainedSavings = Math.max(0, grossInsuranceAndOperatingSavings - contractorPremiumSavings);
+  const recurringOperatingCostIncrease = inputs.indiana_recurring_operating_cost_increase_annual;
+  const registrationLicensingExpense = inputs.indiana_registration_licensing_expense_annual;
+  const compensationChange = inputs.indiana_authorized_insurance_compensation_change_annual;
+  const carrierRecurringProfitImpact = carrierRetainedSavings + compensationChange - recurringOperatingCostIncrease - registrationLicensingExpense;
+  const enabled = inputs.indiana_relocation_scenario_enabled === 1;
+  const firstYearProfitImpact = enabled ? carrierRecurringProfitImpact - inputs.indiana_relocation_one_time_cost : 0;
+  const subsequentYearProfitImpact = enabled ? carrierRecurringProfitImpact : 0;
+  const monthlySavings = grossInsuranceAndOperatingSavings / MONTHS_PER_YEAR;
   return {
+    scenarioEnabled: enabled,
     illinoisLiabilityInsuranceAnnual: roundMoney(illinoisLiabilityAnnual),
     illinoisPhysicalDamageActualPremiumAnnual: roundMoney(illinoisPhysicalDamageAnnual),
     indianaModeledLiabilitySavingsAnnual: roundMoney(liabilitySavings),
     indianaModeledPhysicalDamageSavingsAnnual: roundMoney(physicalDamageSavings),
     indianaOtherOperatingSavingsAnnual: roundMoney(otherSavings),
-    indianaTotalModeledAnnualSavings: roundMoney(annualSavings),
+    indianaTotalModeledAnnualSavings: roundMoney(grossInsuranceAndOperatingSavings),
     indianaTotalModeledMonthlySavings: roundMoney(monthlySavings),
+    contractorPremiumSavingsAnnual: roundMoney(contractorPremiumSavings),
+    carrierRetainedInsuranceSavingsAnnual: roundMoney(carrierRetainedSavings),
+    authorizedInsuranceCompensationChangeAnnual: roundMoney(compensationChange),
+    registrationLicensingExpenseAnnual: roundMoney(registrationLicensingExpense),
+    recurringOperatingCostIncreaseAnnual: roundMoney(recurringOperatingCostIncrease),
+    carrierRecurringProfitImpactAnnual: roundMoney(enabled ? carrierRecurringProfitImpact : 0),
+    firstYearProfitImpact: roundMoney(firstYearProfitImpact),
+    subsequentYearProfitImpact: roundMoney(subsequentYearProfitImpact),
     relocationOneTimeCost: roundMoney(inputs.indiana_relocation_one_time_cost),
-    relocationBreakEvenMonths: monthlySavings > 0 ? roundMoney(inputs.indiana_relocation_one_time_cost / monthlySavings) : null,
+    relocationBreakEvenMonths: enabled && carrierRecurringProfitImpact > 0 ? roundMoney(inputs.indiana_relocation_one_time_cost / (carrierRecurringProfitImpact / MONTHS_PER_YEAR)) : null,
     supplementalNetContributionBeforeRelocationSavings: roundMoney(ancillary.iftaNet + ancillary.physicalDamageInsuranceNet),
+    historicalAgreementTreatment: 'Illinois historical agreements and addresses remain unchanged; Indiana is a separate effective-dated scenario only',
+    factualActivationRequirement: 'actual garaging, operational substance, registration, insurance, tax and jurisdiction evidence required before production changes',
     status: 'MODELING ONLY — genuine Indiana operations, filings, insurance eligibility, licensing, tax, employment/contractor-classification, and counsel review required before activation'
   };
 }
@@ -224,6 +290,25 @@ export function separatelyModeledCosts(inputs: FinancialInputs) {
   };
 }
 
+export type SeparatelyModeledCostKey = keyof ReturnType<typeof separatelyModeledCosts>;
+
+export function separatelyModeledCostAllocation(inputs: FinancialInputs) {
+  const costs = separatelyModeledCosts(inputs);
+  const entries = Object.entries(costs).map(([key, amount]) => {
+    const defaultEntity = key === 'equipment_recovery_remarketing_cost_annual' ? 'equipment_owner' : 'carrier';
+    const entity = inputs.separately_modeled_cost_entity_allocations?.[key as SeparatelyModeledCostKey] ?? defaultEntity;
+    return { key: key as SeparatelyModeledCostKey, label: key.replaceAll('_', ' '), amount, entity };
+  });
+  const sumFor = (entity: 'carrier' | 'equipment_owner' | 'other') => entries.filter((entry) => entry.entity === entity).reduce((sum, entry) => sum + entry.amount, 0);
+  return {
+    entries,
+    carrierTotalAnnual: sumFor('carrier'),
+    equipmentOwnerTotalAnnual: sumFor('equipment_owner'),
+    otherTotalAnnual: sumFor('other'),
+    totalAnnual: entries.reduce((sum, entry) => sum + entry.amount, 0)
+  };
+}
+
 export function calculateProgram(programKey: ProgramKey, overrides?: Partial<FinancialInputs>) {
   const inputs = mergedInputs(overrides);
   const program = PROGRAMS[programKey];
@@ -231,22 +316,42 @@ export function calculateProgram(programKey: ProgramKey, overrides?: Partial<Fin
   const economicShare = freightRevenue * program.economicSharePercent / 100;
   const opExp = operatingExpenses(inputs);
   const ancillary = ancillaryContribution(inputs);
+  const catalog = entityCatalogAmounts(inputs, 1);
+  const relocation = indianaRelocationComparison(inputs);
   const rentalRevenue = program.rentalWeekly * inputs.billable_trailer_rental_weeks;
   const ownershipCost = program.trailerCostKey ? Number(inputs[program.trailerCostKey]) * WEEKS_PER_YEAR : 0;
   const tireCost = programKey === 'all_inclusive' ? inputs.annual_trailer_tire_expense_all_inclusive : 0;
-  const profitBeforeSeparate = economicShare + rentalRevenue + ancillary.net - opExp - ownershipCost - tireCost;
+  const relocationCarrierRecurringImpact = relocation.carrierRecurringProfitImpactAnnual;
+  const profitBeforeSeparate = economicShare + rentalRevenue + ancillary.net + catalog.totalNetAnnual + relocationCarrierRecurringImpact - opExp - ownershipCost - tireCost;
   const separate = separatelyModeledCosts(inputs);
-  const separateTotal = Object.values(separate).reduce((sum, value) => sum + value, 0);
+  const separateAllocation = separatelyModeledCostAllocation(inputs);
+  const separateTotal = separateAllocation.totalAnnual;
   const profitAfterSeparate = profitBeforeSeparate - separateTotal;
-  const consolidatedRevenue = freightRevenue + rentalRevenue + ancillary.grossRevenue;
-  const carrierScenarioProfit = freightRevenue * 23 / 100 + ancillary.net - opExp;
+  const consolidatedRevenue = freightRevenue + rentalRevenue + ancillary.grossRevenue + catalog.commercialRevenueAnnual;
+  const carrierScenarioProfitBeforeIncremental = freightRevenue * 23 / 100 + ancillary.net + catalog.carrierNetAnnual + relocationCarrierRecurringImpact - opExp;
+  const carrierScenarioProfit = carrierScenarioProfitBeforeIncremental - separateAllocation.carrierTotalAnnual;
   const impliedAllInclusiveValue = programKey === 'all_inclusive' ? freightRevenue * 7 / 100 : 0;
-  const equipmentNetContribution = programKey === 'all_inclusive'
+  const equipmentNetContributionBeforeIncremental = programKey === 'all_inclusive'
     ? impliedAllInclusiveValue - ownershipCost - tireCost
     : ['standard_rental', 'newer_rental'].includes(programKey) ? rentalRevenue - ownershipCost - tireCost : 0;
+  const equipmentNetContribution = equipmentNetContributionBeforeIncremental + catalog.equipmentOwnerNetAnnual - separateAllocation.equipmentOwnerTotalAnnual;
   const contractorCompensation = freightRevenue * program.contractorPercent / 100;
   const contractorTrailerCost = programKey === 'contractor_owned' || programKey === 'all_inclusive' ? 0 : rentalRevenue + inputs.annual_trailer_tire_expense_all_inclusive;
   const targetProfit = freightRevenue * inputs.target_operating_profit_margin_percent / 100;
+  const contractorAncillaryServiceCost = catalog.contractorBillableAnnual;
+  const profitBridge = [
+    { label: 'carrier economic share before ancillary/relocation', amount: economicShare },
+    { label: 'legacy ancillary contribution', amount: ancillary.net },
+    { label: 'integrated ancillary catalog contribution', amount: catalog.totalNetAnnual },
+    { label: 'Indiana recurring carrier impact', amount: relocationCarrierRecurringImpact },
+    { label: 'trailer rental/equipment contribution', amount: rentalRevenue },
+    { label: 'carrier operating expenses', amount: -opExp },
+    { label: 'trailer ownership cost', amount: -ownershipCost },
+    { label: 'trailer tire cost', amount: -tireCost },
+    { label: 'carrier incremental expenses', amount: -separateAllocation.carrierTotalAnnual },
+    { label: 'equipment-owner incremental expenses', amount: -separateAllocation.equipmentOwnerTotalAnnual },
+    { label: 'other legal entity incremental expenses', amount: -separateAllocation.otherTotalAnnual }
+  ].map((entry) => ({ ...entry, amount: roundMoney(entry.amount) }));
   return {
     programKey,
     label: program.label,
@@ -256,6 +361,23 @@ export function calculateProgram(programKey: ProgramKey, overrides?: Partial<Fin
     economicShareRevenue: roundMoney(economicShare),
     carrierOperatingExpensesBeforeTrailerAndAncillary: roundMoney(opExp),
     ancillary: Object.fromEntries(Object.entries(ancillary).map(([key, value]) => [key, roundMoney(value)])) as Record<keyof typeof ancillary, number>,
+    ancillaryCatalog: {
+      serviceCount: catalog.portfolio.services.length,
+      includedServiceCount: catalog.portfolio.services.filter((service) => service.includedInModel).length,
+      commercialRevenueAnnual: roundMoney(catalog.commercialRevenueAnnual),
+      contractorBillableAnnual: roundMoney(catalog.contractorBillableAnnual),
+      carrierNetAnnual: roundMoney(catalog.carrierNetAnnual),
+      equipmentOwnerNetAnnual: roundMoney(catalog.equipmentOwnerNetAnnual),
+      otherEntityNetAnnual: roundMoney(catalog.otherEntityNetAnnual),
+      totalNetAnnual: roundMoney(catalog.totalNetAnnual),
+      approvedNetAnnual: roundMoney(catalog.approvedNetAnnual),
+      unapprovedNetAnnual: roundMoney(catalog.unapprovedNetAnnual),
+      entityNetCents: catalog.portfolio.annualNetContributionByEntityCents,
+      roundingPolicy: catalog.portfolio.roundingPolicy,
+      legalApprovalControl: 'pending or rejected regulated compensation remains a modeling opportunity and is not approved or actual earnings'
+    },
+    profitBridge,
+    separatelyModeledCostAllocation: separateAllocation.entries.map((entry) => ({ ...entry, amount: roundMoney(entry.amount) })),
     trailerRentalRevenue: roundMoney(rentalRevenue),
     trailerOwnershipNontireCost: roundMoney(ownershipCost),
     trailerTireCost: roundMoney(tireCost),
@@ -274,25 +396,33 @@ export function calculateProgram(programKey: ProgramKey, overrides?: Partial<Fin
     targetProfitAtFreightMargin: roundMoney(targetProfit),
     profitGapToTargetBeforeSeparate: roundMoney(profitBeforeSeparate - targetProfit),
     marginGapPercentToTargetBeforeSeparate: roundPercent(profitBeforeSeparate / freightRevenue * 100 - inputs.target_operating_profit_margin_percent),
+    carrierContributionBeforeIncrementalExpensesAnnual: roundMoney(carrierScenarioProfitBeforeIncremental),
+    carrierOperatingProfitAfterIncrementalExpensesAnnual: roundMoney(carrierScenarioProfit),
     carrierOnlyModeledProfitIndependentEquipmentScenarioAnnual: roundMoney(carrierScenarioProfit),
     carrierOnlyFreightMarginPercent: roundPercent(carrierScenarioProfit / freightRevenue * 100),
     carrierOnlyProfitVarianceTo15PercentTarget: roundMoney(carrierScenarioProfit - targetProfit),
     carrierOnlyProfitGapTo15PercentTarget: roundMoney(Math.max(0, targetProfit - carrierScenarioProfit)),
     carrierOnlyRequiredExpenseReductionToTarget: roundMoney(Math.max(0, targetProfit - carrierScenarioProfit)),
     carrierOnlyRequiredRetentionPercentToTarget: roundPercent(23 + (targetProfit - carrierScenarioProfit) / freightRevenue * 100),
+    carrierIncrementalExpenseTotalAnnual: roundMoney(separateAllocation.carrierTotalAnnual),
+    equipmentOwnerContributionBeforeIncrementalExpensesAnnual: roundMoney(equipmentNetContributionBeforeIncremental + catalog.equipmentOwnerNetAnnual),
     equipmentLessorNetIndependentScenarioAnnual: roundMoney(equipmentNetContribution),
+    equipmentOwnerIncrementalExpenseTotalAnnual: roundMoney(separateAllocation.equipmentOwnerTotalAnnual),
+    otherLegalEntityIncrementalExpenseTotalAnnual: roundMoney(separateAllocation.otherTotalAnnual),
     combinedEconomicProfitBeforeEntityAllocationAnnual: roundMoney(profitBeforeSeparate),
     impliedContractorCostOfAllInclusivePercentageReductionAnnual: roundMoney(impliedAllInclusiveValue),
     impliedAllInclusiveEquipmentValueNetScenarioAnnual: programKey === 'all_inclusive' ? roundMoney(impliedAllInclusiveValue - ownershipCost - tireCost) : 0,
     contractorModeledCompensationBeforeDeductionsAnnual: roundMoney(contractorCompensation),
     contractorModeledTrailerCostAnnual: roundMoney(contractorTrailerCost),
+    contractorModeledAncillaryServiceCostAnnual: roundMoney(contractorAncillaryServiceCost),
     contractorModeledNetBeforeOtherDeductionsAndTaxAnnual: roundMoney(contractorCompensation - contractorTrailerCost),
+    contractorModeledNetAfterModeledAncillaryBeforeTaxAnnual: roundMoney(contractorCompensation - contractorTrailerCost - contractorAncillaryServiceCost),
     contractorModeledNetWeeklyBeforeOtherDeductionsAndTax: roundMoney((contractorCompensation - contractorTrailerCost) / WEEKS_PER_YEAR),
     supplementalIftaCommercialNetAnnual: roundMoney(ancillary.iftaNet),
     supplementalPhysicalDamageInsuranceNetAnnual: roundMoney(ancillary.physicalDamageInsuranceNet),
     supplementalCombinedNetAnnual: roundMoney(ancillary.iftaNet + ancillary.physicalDamageInsuranceNet),
     iftaGovernmentPassThroughExcludedFromCarrierRevenueAnnual: roundMoney(ancillary.iftaGovernmentPassThroughExcludedFromCarrierRevenue),
-    indianaRelocationComparison: indianaRelocationComparison(inputs),
+    indianaRelocationComparison: relocation,
     entityAllocationStatus: 'COUNSEL/ACCOUNTING ALLOCATION UNRESOLVED — combined economics are not automatically Truck Provider profit or consolidated revenue'
   };
 }
@@ -307,15 +437,22 @@ export function fleetMix(counts: FleetCounts, overrides?: Partial<FinancialInput
   const perProgram = calculateAllPrograms(overrides);
   const keys = Object.keys(PROGRAMS) as ProgramKey[];
   const inputs = mergedInputs(overrides);
+  for (const key of keys) {
+    const count = counts[key] || 0;
+    if (!Number.isFinite(count) || count < 0 || !Number.isInteger(count) || count > 10000) throw new Error(`${key} fleet count must be a nonnegative integer within supported range`);
+  }
   const totalTrucks = keys.reduce((sum, key) => sum + (counts[key] || 0), 0);
   const annualFreight = keys.reduce((sum, key) => sum + perProgram[key].annualFreightRevenue * (counts[key] || 0), 0);
   const profitBefore = keys.reduce((sum, key) => sum + perProgram[key].profitBeforeSeparatelyModeledCostsAnnual * (counts[key] || 0), 0);
   const profitAfter = keys.reduce((sum, key) => sum + perProgram[key].profitAfterSeparatelyModeledCostsAnnual * (counts[key] || 0), 0);
   const rentalRevenue = keys.reduce((sum, key) => sum + perProgram[key].trailerRentalRevenue * (counts[key] || 0), 0);
   const ancillaryPerTruck = ancillaryContribution(inputs);
-  const ancillaryGrossPerTruck = ancillaryPerTruck.grossRevenue;
+  const catalogPerTruck = entityCatalogAmounts(inputs, 1);
+  const relocation = indianaRelocationComparison(inputs);
+  const ancillaryGrossPerTruck = ancillaryPerTruck.grossRevenue + catalogPerTruck.commercialRevenueAnnual;
   const consolidatedRevenue = annualFreight + rentalRevenue + ancillaryGrossPerTruck * totalTrucks;
   const carrierOnlyProfit = keys.reduce((sum, key) => sum + perProgram[key].carrierOnlyModeledProfitIndependentEquipmentScenarioAnnual * (counts[key] || 0), 0);
+  const carrierContributionBeforeIncremental = keys.reduce((sum, key) => sum + perProgram[key].carrierContributionBeforeIncrementalExpensesAnnual * (counts[key] || 0), 0);
   const equipmentNet = keys.reduce((sum, key) => sum + perProgram[key].equipmentLessorNetIndependentScenarioAnnual * (counts[key] || 0), 0);
   const targetProfit = annualFreight * inputs.target_operating_profit_margin_percent / 100;
   const weeklyFreight = inputs.active_working_week_freight_revenue * totalTrucks;
@@ -325,6 +462,8 @@ export function fleetMix(counts: FleetCounts, overrides?: Partial<FinancialInput
     totalTrucks,
     annualFreightRevenue: roundMoney(annualFreight),
     annualCombinedEconomicContributionBeforeEntityAllocation: roundMoney(profitBefore),
+    annualCarrierContributionBeforeIncrementalExpenses: roundMoney(carrierContributionBeforeIncremental),
+    annualCarrierOperatingProfitAfterIncrementalExpenses: roundMoney(carrierOnlyProfit),
     annualCarrierOnlyModeledProfitIndependentEquipmentScenario: roundMoney(carrierOnlyProfit),
     annualEquipmentLessorNetIndependentScenario: roundMoney(equipmentNet),
     consolidatedModeledRevenue: roundMoney(consolidatedRevenue),
@@ -343,8 +482,18 @@ export function fleetMix(counts: FleetCounts, overrides?: Partial<FinancialInput
     supplementalIftaCommercialNetAnnual: roundMoney(ancillaryPerTruck.iftaNet * totalTrucks),
     supplementalPhysicalDamageInsuranceNetAnnual: roundMoney(ancillaryPerTruck.physicalDamageInsuranceNet * totalTrucks),
     supplementalCombinedNetAnnual: roundMoney((ancillaryPerTruck.iftaNet + ancillaryPerTruck.physicalDamageInsuranceNet) * totalTrucks),
-    indianaRelocationComparison: indianaRelocationComparison(inputs),
-    indianaModeledFleetSavingsAnnual: roundMoney(indianaRelocationComparison(inputs).indianaTotalModeledAnnualSavings * totalTrucks),
+    ancillaryCatalogCommercialRevenueAnnual: roundMoney(catalogPerTruck.commercialRevenueAnnual * totalTrucks),
+    ancillaryCatalogNetAnnual: roundMoney(catalogPerTruck.totalNetAnnual * totalTrucks),
+    ancillaryCatalogCarrierNetAnnual: roundMoney(catalogPerTruck.carrierNetAnnual * totalTrucks),
+    ancillaryCatalogEquipmentOwnerNetAnnual: roundMoney(catalogPerTruck.equipmentOwnerNetAnnual * totalTrucks),
+    ancillaryCatalogOtherEntityNetAnnual: roundMoney(catalogPerTruck.otherEntityNetAnnual * totalTrucks),
+    ancillaryCatalogApprovedNetAnnual: roundMoney(catalogPerTruck.approvedNetAnnual * totalTrucks),
+    ancillaryCatalogUnapprovedNetAnnual: roundMoney(catalogPerTruck.unapprovedNetAnnual * totalTrucks),
+    ancillaryCatalogContractorCostAnnual: roundMoney(catalogPerTruck.contractorBillableAnnual * totalTrucks),
+    indianaRelocationComparison: relocation,
+    indianaModeledFleetSavingsAnnual: roundMoney(relocation.indianaTotalModeledAnnualSavings * totalTrucks),
+    indianaFirstYearFleetProfitImpact: roundMoney(relocation.carrierRecurringProfitImpactAnnual * totalTrucks - (relocation.scenarioEnabled ? inputs.indiana_relocation_one_time_cost : 0)),
+    indianaSubsequentYearFleetProfitImpact: roundMoney(relocation.carrierRecurringProfitImpactAnnual * totalTrucks),
     workingCapitalRequirement: roundMoney(workingCapital),
     monthlyOperatingCashFlowBeforeWorkingCapital: roundMoney(profitBefore / MONTHS_PER_YEAR),
     perProgram

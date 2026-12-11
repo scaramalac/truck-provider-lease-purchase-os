@@ -2,18 +2,23 @@ import PDFDocument from 'pdfkit';
 import { pdfBoldFont, pdfRegularFont } from '@/lib/pdf-fonts';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { calculateAllPrograms, fleetMix, mergedInputs, type FinancialInputs, type FleetCounts } from '@/lib/finance/engine';
+import { validateFinancialScenarioPayload } from '@/lib/finance/scenario-validation';
 
 export async function POST(request: Request) {
   await requireManagementContext('finance.profitability.read');
   const contentLength = Number(request.headers.get('content-length') ?? 0);
-  if (contentLength > 65536) return new Response('Payload too large', { status: 413 });
+  if (contentLength > 262144) return new Response('Payload too large', { status: 413 });
   const body = await request.json() as { inputs?: Partial<FinancialInputs>; fleetCounts?: FleetCounts; scenarioName?: string };
   const scenarioName = String(body.scenarioName ?? 'Unsaved scenario').replace(/[\x00-\x1f\x7f]/g, ' ').slice(0, 120);
-  for (const value of Object.values(body.inputs ?? {})) {
-    if (typeof value !== 'number' || !Number.isFinite(value) || Math.abs(value) > 1000000000) return new Response('Invalid scenario input', { status: 400 });
-  }
-  for (const value of Object.values(body.fleetCounts ?? {})) {
-    if (!Number.isInteger(value) || value < 0 || value > 500) return new Response('Invalid fleet count', { status: 400 });
+  try {
+    validateFinancialScenarioPayload({
+      name: scenarioName,
+      scenarioType: 'custom',
+      inputs: body.inputs ?? {},
+      fleetCounts: body.fleetCounts ?? { contractor_owned: 0, standard_rental: 5, newer_rental: 5, all_inclusive: 5 }
+    });
+  } catch {
+    return new Response('Invalid scenario input', { status: 400 });
   }
   const inputs = mergedInputs(body.inputs);
   const programs = calculateAllPrograms(inputs);
@@ -51,7 +56,8 @@ export async function POST(request: Request) {
     for (const program of Object.values(programs)) {
       doc.font(pdfBoldFont).text(program.label);
       doc.font(pdfRegularFont).text(`Annual profit before separately modeled costs: $${program.profitBeforeSeparatelyModeledCostsAnnual.toLocaleString()}; monthly: $${program.profitBeforeSeparatelyModeledCostsMonthly.toLocaleString()}; freight margin: ${program.freightMarginPercentBeforeSeparate}%`);
-      doc.text(`Carrier-only: $${program.carrierOnlyModeledProfitIndependentEquipmentScenarioAnnual.toLocaleString()}; equipment lessor net: $${program.equipmentLessorNetIndependentScenarioAnnual.toLocaleString()}; contractor modeled net weekly before other deductions/tax: $${program.contractorModeledNetWeeklyBeforeOtherDeductionsAndTax.toLocaleString()}`);
+      doc.text(`Carrier operating profit after incremental expenses: $${program.carrierOperatingProfitAfterIncrementalExpensesAnnual.toLocaleString()}; pre-expense carrier contribution: $${program.carrierContributionBeforeIncrementalExpensesAnnual.toLocaleString()}; ancillary catalog net: $${program.ancillaryCatalog.totalNetAnnual.toLocaleString()}`);
+      doc.text(`Equipment lessor net: $${program.equipmentLessorNetIndependentScenarioAnnual.toLocaleString()}; contractor modeled net weekly before other deductions/tax: $${program.contractorModeledNetWeeklyBeforeOtherDeductionsAndTax.toLocaleString()}`);
       doc.moveDown(0.5);
     }
     doc.end();

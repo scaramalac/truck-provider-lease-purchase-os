@@ -10,6 +10,7 @@ async function main() {
   try {
     await client.query('begin');
     await client.query('select pg_advisory_xact_lock(72741001)');
+    await client.query(`select set_config('app.actor_type','system',true)`);
     await client.query(`create table if not exists schema_migrations (
       filename text primary key,
       sha256 text not null,
