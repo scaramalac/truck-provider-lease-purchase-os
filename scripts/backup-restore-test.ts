@@ -10,6 +10,7 @@ import { migrationDatabaseUrl } from './migration-env';
 const execFileAsync = promisify(execFile);
 
 type TableFingerprint = { count: string; id_hash: string | null };
+type SchemaFingerprint = Record<string, string>;
 
 function requiredLocalDatabaseUrl() {
   const raw = migrationDatabaseUrl();
@@ -24,14 +25,14 @@ function requiredLocalDatabaseUrl() {
   return url;
 }
 
-function pgEnv(url: URL) {
+function pgEnv(url: URL, databaseName?: string) {
   return {
     ...process.env,
     PGHOST: url.hostname,
     PGPORT: url.port || '5432',
     PGUSER: decodeURIComponent(url.username),
     PGPASSWORD: decodeURIComponent(url.password),
-    PGDATABASE: url.pathname.replace(/^\//, ''),
+    PGDATABASE: databaseName ?? url.pathname.replace(/^\//, ''),
     PGOPTIONS: '-c app.actor_type=system'
   };
 }
@@ -61,7 +62,6 @@ async function walkFiles(root: string, base = root): Promise<Record<string, stri
   return result;
 }
 
-
 async function connectSystemClient(url: URL) {
   const client = new Client({ connectionString: url.toString() });
   await client.connect();
@@ -70,22 +70,44 @@ async function connectSystemClient(url: URL) {
 }
 
 async function fingerprints(client: Client) {
-  const tables = ['organizations', 'users', 'contractors', 'equipment_units', 'document_objects', 'settlement_statements', 'escrow_accounts', 'purchase_schedules', 'audit_events'];
+  const tables = await client.query<{ tablename: string; has_id: boolean }>(
+    `select t.tablename, exists(
+       select 1 from information_schema.columns c
+       where c.table_schema='public' and c.table_name=t.tablename and c.column_name='id'
+     ) has_id
+     from pg_tables t where t.schemaname='public' order by t.tablename`
+  );
   const output: Record<string, TableFingerprint> = {};
-  for (const table of tables) {
+  for (const table of tables.rows) {
+    const name = table.tablename.replace(/"/g, '""');
     const result = await client.query<TableFingerprint>(
-      `select count(*)::text count, md5(coalesce(string_agg(id::text, ',' order by id::text), '')) id_hash from ${table}`
+      table.has_id
+        ? `select count(*)::text count, md5(coalesce(string_agg(id::text, ',' order by id::text), '')) id_hash from "${name}"`
+        : `select count(*)::text count, null::text id_hash from "${name}"`
     );
-    output[table] = result.rows[0]!;
+    output[table.tablename] = result.rows[0]!;
   }
   return output;
 }
 
+async function schemaFingerprint(client: Client): Promise<SchemaFingerprint> {
+  const result = await client.query<SchemaFingerprint>(
+    `select
+       (select count(*)::text from pg_tables where schemaname='public') tables,
+       (select count(*)::text from pg_indexes where schemaname='public') indexes,
+       (select count(*)::text from pg_trigger where not tgisinternal) triggers,
+       (select count(*)::text from pg_policies where schemaname='public') policies,
+       (select count(*)::text from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public') functions,
+       (select count(*)::text from information_schema.table_constraints tc join information_schema.tables t on t.table_schema=tc.table_schema and t.table_name=tc.table_name where tc.table_schema='public' and t.table_type='BASE TABLE' and tc.constraint_type in ('CHECK','FOREIGN KEY','PRIMARY KEY','UNIQUE')) constraints,
+       (select count(*)::text from pg_sequences s join pg_class c on c.relname=s.sequencename join pg_namespace n on n.oid=c.relnamespace where n.nspname='public') sequences`
+  );
+  return result.rows[0]!;
+}
+
 async function main() {
   const url = requiredLocalDatabaseUrl();
-  const env = pgEnv(url);
-  const databaseName = env.PGDATABASE!;
-  if (!databaseName || /production|prod/i.test(databaseName)) throw new Error('refusing database name that appears production-like');
+  const sourceDatabaseName = url.pathname.replace(/^\//, '');
+  if (!sourceDatabaseName || /production|prod/i.test(sourceDatabaseName)) throw new Error('refusing database name that appears production-like');
 
   const storageRoot = path.resolve(process.cwd(), process.env.PRIVATE_STORAGE_ROOT ?? '.storage/documents');
   const backupRoot = path.resolve(process.cwd(), '.backup-evidence');
@@ -97,64 +119,75 @@ async function main() {
   const restoreSql = path.join(backupRoot, `${stamp}-restore.sql`);
   const filteredRestoreSql = path.join(backupRoot, `${stamp}-restore-filtered.sql`);
   const storageArchive = path.join(backupRoot, `${stamp}-documents.tar`);
-  const preservedStorage = path.join(backupRoot, `${stamp}-live-storage`);
+  const restoredStorage = path.join(backupRoot, `${stamp}-restored-storage`);
   const evidencePath = path.join(backupRoot, `${stamp}-evidence.json`);
+  const temporaryDatabase = `lpos_restore_${crypto.randomBytes(8).readUInt32LE(0).toString(16)}`;
 
-  const client = await connectSystemClient(url);
-  const beforeDb = await fingerprints(client);
+  const sourceClient = await connectSystemClient(url);
+  const beforeDb = await fingerprints(sourceClient);
+  const beforeSchema = await schemaFingerprint(sourceClient);
+  await sourceClient.end();
   for (const table of ['organizations', 'contractors', 'equipment_units']) {
     if (Number(beforeDb[table]?.count ?? 0) === 0) throw new Error(`backup verification requires seeded ${table} records`);
   }
   const beforeFiles = await walkFiles(storageRoot);
-  await client.end();
 
-  await run('pg_dump', ['--format=custom', '--compress=6', '--enable-row-security', '--file', dbDump], env);
+  const sourceEnv = pgEnv(url);
+  await run('pg_dump', ['--format=custom', '--compress=6', '--enable-row-security', '--file', dbDump], sourceEnv);
   await fs.chmod(dbDump, 0o600);
   await run('tar', ['-cf', storageArchive, '-C', storageRoot, '.'], process.env);
   await fs.chmod(storageArchive, 0o600);
 
-  const restoreClient = await connectSystemClient(url);
-  await restoreClient.query('begin');
-  await restoreClient.query('drop schema public cascade');
-  await restoreClient.query('create schema public');
-  await restoreClient.query('commit');
-  await restoreClient.end();
+  const adminEnv = pgEnv(url, 'postgres');
+  let restored = false;
+  try {
+    await run('psql', ['--dbname', 'postgres', '-v', 'ON_ERROR_STOP=1', '-c', `create database ${temporaryDatabase}`], adminEnv);
+    await run('pg_restore', ['--no-owner', '--no-privileges', '--file', restoreSql, dbDump], sourceEnv);
+    await fs.chmod(restoreSql, 0o600);
+    const unfilteredSql = await fs.readFile(restoreSql, 'utf8');
+    const filteredSql = unfilteredSql.split('\n').filter((line) => !/^SET transaction_timeout\b/.test(line)).join('\n');
+    await fs.writeFile(filteredRestoreSql, filteredSql, { mode: 0o600 });
+    await run('psql', ['-v', 'ON_ERROR_STOP=1', '--dbname', temporaryDatabase, '--file', filteredRestoreSql], adminEnv);
+    restored = true;
 
-  await run('pg_restore', ['--no-owner', '--no-privileges', '--file', restoreSql, dbDump], env);
-  await fs.chmod(restoreSql, 0o600);
-  const unfilteredSql = await fs.readFile(restoreSql, 'utf8');
-  const filteredSql = unfilteredSql.split('\n').filter((line) => !/^SET transaction_timeout\b/.test(line)).join('\n');
-  await fs.writeFile(filteredRestoreSql, filteredSql, { mode: 0o600 });
-  await run('psql', ['-v', 'ON_ERROR_STOP=1', '--dbname', databaseName, '--file', filteredRestoreSql], env);
+    const restoredUrl = new URL(url.toString());
+    restoredUrl.pathname = `/${temporaryDatabase}`;
+    const verifyClient = await connectSystemClient(restoredUrl);
+    const afterDb = await fingerprints(verifyClient);
+    const afterSchema = await schemaFingerprint(verifyClient);
+    await verifyClient.end();
 
-  if (beforeFiles && Object.keys(beforeFiles).length) {
-    await fs.rename(storageRoot, preservedStorage);
-  } else {
-    await fs.rm(storageRoot, { recursive: true, force: true });
+    if (JSON.stringify(beforeDb) !== JSON.stringify(afterDb)) throw new Error('database table fingerprints differ after temporary-database restoration');
+    if (JSON.stringify(beforeSchema) !== JSON.stringify(afterSchema)) throw new Error('database schema fingerprints differ after temporary-database restoration');
+
+    await fs.rm(restoredStorage, { recursive: true, force: true });
+    await fs.mkdir(restoredStorage, { recursive: true, mode: 0o700 });
+    await run('tar', ['-xf', storageArchive, '-C', restoredStorage], process.env);
+    const afterFiles = await walkFiles(restoredStorage);
+    if (JSON.stringify(beforeFiles) !== JSON.stringify(afterFiles)) throw new Error('document storage hashes differ after archive restoration');
+
+    const evidence = {
+      verified_at: new Date().toISOString(),
+      restoration_method: 'non-destructive temporary database plus temporary document extraction',
+      database_fingerprints: afterDb,
+      schema_fingerprints: afterSchema,
+      database_dump_sha256: await sha256File(dbDump),
+      restore_sql_sha256: await sha256File(filteredRestoreSql),
+      document_archive_sha256: await sha256File(storageArchive),
+      document_file_count: Object.keys(afterFiles).length,
+      document_hashes: afterFiles,
+      destructive_restore_guard: 'local non-production database only; live database was not dropped'
+    };
+    await fs.writeFile(evidencePath, `${JSON.stringify(evidence, null, 2)}\n`, { mode: 0o600 });
+    console.log(`backup and coordinated document restoration verified: ${evidencePath}`);
+  } finally {
+    if (restored) {
+      await run('psql', ['--dbname', 'postgres', '-v', 'ON_ERROR_STOP=1', '-c', `drop database ${temporaryDatabase} with (force)`], adminEnv).catch(() => undefined);
+    } else {
+      await run('psql', ['--dbname', 'postgres', '-q', '-c', `drop database if exists ${temporaryDatabase} with (force)`], adminEnv).catch(() => undefined);
+    }
+    await fs.rm(restoredStorage, { recursive: true, force: true });
   }
-  await fs.mkdir(storageRoot, { recursive: true, mode: 0o700 });
-  await run('tar', ['-xf', storageArchive, '-C', storageRoot], process.env);
-
-  const verifyClient = await connectSystemClient(url);
-  const afterDb = await fingerprints(verifyClient);
-  await verifyClient.end();
-  const afterFiles = await walkFiles(storageRoot);
-  if (JSON.stringify(beforeDb) !== JSON.stringify(afterDb)) throw new Error('database fingerprints differ after restoration');
-  if (JSON.stringify(beforeFiles) !== JSON.stringify(afterFiles)) throw new Error('document storage hashes differ after restoration');
-  if (preservedStorage) await fs.rm(preservedStorage, { recursive: true, force: true });
-
-  const evidence = {
-    verified_at: new Date().toISOString(),
-    database_fingerprints: afterDb,
-    database_dump_sha256: await sha256File(dbDump),
-    restore_sql_sha256: await sha256File(filteredRestoreSql),
-    document_archive_sha256: await sha256File(storageArchive),
-    document_file_count: Object.keys(afterFiles).length,
-    document_hashes: afterFiles,
-    destructive_restore_guard: 'local non-production database only'
-  };
-  await fs.writeFile(evidencePath, `${JSON.stringify(evidence, null, 2)}\n`, { mode: 0o600 });
-  console.log(`backup and coordinated document restoration verified: ${evidencePath}`);
 }
 
 main().catch((error) => {

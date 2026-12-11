@@ -27,6 +27,7 @@ Status date: 2026-12-11. This register separates confirmed defects from external
 | DEF-019 | high-volume operational tables lacked tenant-aware performance indexes | migrations `0069`–`0070`; smoke performance evidence improved | closed |
 | DEF-020 | responsive charts could emit width/height initialization warnings | measured chart containers; full browser regression had zero warnings | closed |
 | DEF-021 | lifecycle evidence confused evidence-backed approval rows with a fully unlocked production execution gate | canonical `launch_gate_approved()` reconciliation check | closed |
+| DEF-022 | backup validation destructively restored the live development database and sampled only selected tables | non-destructive temporary-database/document restoration with every-table and schema-object fingerprints | closed |
 
 ## Open technical limitations
 

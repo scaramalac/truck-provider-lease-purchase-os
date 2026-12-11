@@ -29,7 +29,7 @@ jobs:
       - run: npm run scan:secrets
       - name: Create non-superuser CI database role
         run: |
-          psql postgresql://postgres:postgres@localhost:5432/postgres -v ON_ERROR_STOP=1 -c "create user lpos_ci password 'ci-local-only'"
+          psql postgresql://postgres:postgres@localhost:5432/postgres -v ON_ERROR_STOP=1 -c "create user lpos_ci password 'ci-local-only' createdb"
           psql postgresql://postgres:postgres@localhost:5432/postgres -v ON_ERROR_STOP=1 -c "create database lease_purchase_os owner lpos_ci"
           psql postgresql://postgres:postgres@localhost:5432/postgres -v ON_ERROR_STOP=1 -c "create user lpos_runtime_ci password 'ci-local-only'"
           psql postgresql://postgres:postgres@localhost:5432/lease_purchase_os -v ON_ERROR_STOP=1 -c "create extension if not exists btree_gist"
