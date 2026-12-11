@@ -99,6 +99,6 @@ test('profitability dashboard recalculates, saves scenarios, compares, and expor
   await expect(page.getByText('unfavorable_below_forecast')).toBeVisible();
 
   await page.goto('/dashboard');
-  await expect(page.getByRole('heading', { name: 'Equipment Group in-house financing portfolio — synthetic internal economics' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Equipment Group portfolio controls' })).toBeVisible();
   await expect(page.getByText(/principal is capital recovery/i).first()).toBeVisible();
 });
