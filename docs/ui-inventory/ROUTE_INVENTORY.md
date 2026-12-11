@@ -50,3 +50,11 @@ Desktop captures and representative mobile captures are in `docs/ui-inventory/be
 - Tables were scroll-safe but visually basic; responsive behavior often depended on horizontal containers.
 - Existing automated mobile overflow was generally controlled, but visual quality and information hierarchy remained below commercial SaaS expectations.
 - Business functionality, legal controls, financial calculations and security controls must be preserved unchanged during visual redesign.
+
+## Phase 9 redesign log
+
+### 2026-12-11 — Executive dashboard redesign layer
+
+`/dashboard` was redesigned from a flat implementation-status page into a business-intelligence command center using the new shell and centralized chart palette. The redesign includes semantic KPI cards, explicit insufficient-data states for carrier operating profit and margin attainment, posted-settlement visualizations, financing portfolio composition, equipment acquisition economics, ancillary contribution charts, operational attention indicators, escrow liabilities, fleet/contractor measures, launch-gate controls, and compact release/configuration evidence. No historical trend, carrier profit, operating margin, or production outcome is fabricated.
+
+Validation status for this layer: desktop and mobile screenshots captured in `docs/ui-inventory/after-executive-dashboard/`; dashboard rendered end-to-end; mobile horizontal-overflow regression passed; axe serious/critical scan on the mobile dashboard passed after correcting the progress-indicator role. Full-route accessibility and performance audits remain pending in the final validation phase.

@@ -46,6 +46,9 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
   }
   await expect(page.getByText('Synthetic data', { exact: false }).first()).toBeVisible();
   await expect(page.getByText('Production enrollment/execution/posting', { exact: false }).first()).toBeVisible();
+  await expect(page.getByText('15% carrier operating-margin target')).toBeVisible();
+  await expect(page.getByText('Carrier operating profit')).toBeVisible();
+  await expect(page.locator('svg.recharts-surface').first()).toBeVisible();
 
   await page.getByRole('link', { name: 'Contractors' }).click();
   await expect(page.getByRole('heading', { name: 'Contractor lifecycle management' })).toBeVisible();
