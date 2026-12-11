@@ -80,7 +80,7 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
 
   await page.getByRole('link', { name: 'Integrations' }).click();
   await expect(page.getByRole('heading', { name: 'Integrations' })).toBeVisible();
-  await expect(page.getByText('versioned_csv_foundation').first()).toBeVisible();
+  await expect(page.getByText('csv_import').first()).toBeVisible();
 
   for (const href of ['/equipment','/lease-agreements','/ownership-progress','/profitability','/settlements','/escrow-reserves','/operating-kpis','/disputes','/legal-documents','/reports','/administration']) {
     const response = await page.goto(href);
@@ -124,12 +124,25 @@ test('owner can upload/download a private document and validate/approve a synthe
   const quarantinedDocument = await systemDb(async (db) => db.query<{ id: string; scan_status: string; quarantined: boolean }>(`select id,malware_scan_status scan_status,(quarantined_at is not null) quarantined from document_objects where original_filename='active-content.pdf' order by created_at desc limit 1`));
   expect(quarantinedDocument.rows[0]?.scan_status).toBe('suspicious');
   expect(quarantinedDocument.rows[0]?.quarantined).toBe(true);
+  await expect(page.getByText('quarantined').first()).toBeVisible();
+  await expect(page.getByText('download blocked').first()).toBeVisible();
   const quarantinedIssue = await page.request.get(`/api/documents/${quarantinedDocument.rows[0]!.id}/download`, { maxRedirects: 0 });
   expect(quarantinedIssue.status()).toBe(403);
 
   await page.goto('/integrations');
   await expect(page.getByText('bank_statement').first()).toBeVisible();
   await expect(page.getByText('monitoring').first()).toBeVisible();
+  await page.getByLabel('transactional_email credential reference').fill('AKIAIOSFODNN7EXAMPLE-raw-secret-key');
+  const invalidEmailForm = page.locator('form').filter({ has: page.getByLabel('transactional_email credential reference') });
+  await invalidEmailForm.getByRole('button', { name: 'Save development adapter configuration' }).click();
+  await page.waitForURL(/configError=/);
+  await expect(page.getByText(/Adapter configuration rejected: Credential reference must use env:UPPERCASE_NAME/)).toBeVisible();
+  await page.getByLabel('transactional_email credential reference').fill('secretref:TRANSACTIONAL_EMAIL_CREDENTIAL');
+  await page.getByLabel('transactional_email configuration').fill('{not-valid-json');
+  const malformedEmailForm = page.locator('form').filter({ has: page.getByLabel('transactional_email credential reference') });
+  await malformedEmailForm.getByRole('button', { name: 'Save development adapter configuration' }).click();
+  await page.waitForURL(/configError=/);
+  await expect(page.getByText(/Adapter configuration rejected: Configuration must be valid JSON/)).toBeVisible();
   await page.getByLabel('transactional_email credential reference').fill('secretref:TRANSACTIONAL_EMAIL_CREDENTIAL');
   await page.getByLabel('transactional_email configuration').fill(JSON.stringify({ mode: 'adapter_interface_only', deliveryOperational: false, productionClaim: false }));
   const emailForm = page.locator('form').filter({ has: page.getByLabel('transactional_email credential reference') });

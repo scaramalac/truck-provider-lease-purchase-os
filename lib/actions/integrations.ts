@@ -242,17 +242,19 @@ export async function configureIntegrationConnectionAction(formData: FormData) {
   const provider = String(formData.get('provider') ?? '').trim();
   const credentialReference = String(formData.get('credentialsReference') ?? '').trim() || null;
   const configurationText = String(formData.get('configuration') ?? '{}').trim() || '{}';
-  if (!/^[a-z][a-z0-9_]{1,63}$/.test(provider)) throw new Error('Invalid integration provider');
-  if (credentialReference && !/^(env|secretref):[A-Z][A-Z0-9_]{2,127}$/.test(credentialReference)) throw new Error('Credential reference must use env:UPPERCASE_NAME or secretref:UPPERCASE_NAME; raw credentials are prohibited');
+  if (!/^[a-z][a-z0-9_]{1,63}$/.test(provider)) redirect(`/integrations?configError=${encodeURIComponent('Invalid integration provider')}`);
+  if (credentialReference && !/^(env|secretref):[A-Z][A-Z0-9_]{2,127}$/.test(credentialReference)) redirect(`/integrations?configError=${encodeURIComponent('Credential reference must use env:UPPERCASE_NAME or secretref:UPPERCASE_NAME; raw credentials are prohibited')}`);
   let configuration: unknown;
   try {
     configuration = JSON.parse(configurationText);
   } catch {
-    throw new Error('Configuration must be valid JSON');
+    redirect(`/integrations?configError=${encodeURIComponent('Configuration must be valid JSON')}`);
   }
-  if (!configuration || typeof configuration !== 'object' || Array.isArray(configuration)) throw new Error('Configuration must be a JSON object');
+  if (!configuration || typeof configuration !== 'object' || Array.isArray(configuration)) redirect(`/integrations?configError=${encodeURIComponent('Configuration must be a JSON object')}`);
   const serialized = JSON.stringify(configuration);
-  if (/(password|secret|token|api[_-]?key)["'\s]*[:=]["'\s]*[^"'\s,}]/i.test(serialized)) throw new Error('Configuration must not contain embedded credential values');
+  if (/(password|secret|token|api[_-]?key)["'\s]*[:=]["'\s]*[^"'\s,}]/i.test(serialized)) redirect(`/integrations?configError=${encodeURIComponent('Configuration must not contain embedded credential values')}`);
+  const registered = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ id: string }>(`select id from integration_connections where organization_id=$1 and provider=$2 and environment='development'`, [context.organizationId, provider]));
+  if (!registered.rows[0]) redirect(`/integrations?configError=${encodeURIComponent('Development integration connection is not registered')}`);
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const updated = await db.query<{ id: string }>(
       `update integration_connections
