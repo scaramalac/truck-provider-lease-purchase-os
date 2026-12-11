@@ -111,6 +111,8 @@ All findings below were confirmed during Devin Review, CI, or independent advers
 | DR-033 | Legal template count and ledger status drift | corrected UI/docs to 37 templates and implemented synthetic ledger workflows | Closed | counsel approval |
 | DR-034 | Lifecycle journal evidence empty on idempotent reruns | persisted journal query/evidence invariant; regenerated artifact | Closed | none |
 | DR-035 | Contractor settlement page queried inaccessible internal reconciliation rows | dead query removed; portal summary regression assertion | Closed | none |
+| DR-036 | Final delivery package stale migration range | corrected to `0001`–`0071` | Closed | none |
+| DR-037 | Strict audit verifier single-genesis gap after backfill | pre-strict-aware verifier logic; regression assertion and clean-chain verification | Closed | independent immutable retention |
 
 ## External/blocking requirements not represented as complete
 

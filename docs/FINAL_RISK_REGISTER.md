@@ -36,6 +36,8 @@ Status date: 2026-12-11. This register separates confirmed defects from external
 | DEF-028 | legal template counts and ledger implementation status drifted across UI/docs | corrected to 37 templates (32 core + 5 supplemental) and implemented synthetic ledger workflows | closed |
 | DEF-029 | lifecycle evidence omitted existing journal IDs on idempotent reruns | persisted journal query, evidence invariant, regenerated lifecycle artifact with 69 journal IDs | closed |
 | DEF-030 | contractor settlement page ran an inaccessible internal reconciliation query | dead query removed; contractor statement uses settlement summary; regression assertion | closed |
+| DEF-031 | final delivery package listed stale migration range `0001`–`0070` | corrected to `0001`–`0071` | closed |
+| DEF-032 | strict audit-chain verifier could miss a single post-backfill genesis root in an upgraded database | pre-strict-row-aware genesis detection plus regression assertion; clean-chain verification passed | closed |
 
 ## Open technical limitations
 
