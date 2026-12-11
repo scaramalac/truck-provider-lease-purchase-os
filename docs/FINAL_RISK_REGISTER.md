@@ -25,7 +25,8 @@ Status date: 2026-12-11. This register separates confirmed defects from external
 | DEF-017 | escrow overlap control treated contiguous end dates as overlapping | end-exclusive `[)` periods in migration `0068` plus regression | closed |
 | DEF-018 | production purchase activation controls could be bypassed for unresolved synthetic/legal characterization | migration `0067` database gate plus regression | closed |
 | DEF-019 | high-volume operational tables lacked tenant-aware performance indexes | migrations `0069`–`0070`; smoke performance evidence improved | closed |
-| DEF-020 | responsive charts could emit width/height initialization warnings | min-width/min-height chart container hardening; targeted E2E had zero warnings | closed |
+| DEF-020 | responsive charts could emit width/height initialization warnings | measured chart containers; full browser regression had zero warnings | closed |
+| DEF-021 | lifecycle evidence confused evidence-backed approval rows with a fully unlocked production execution gate | canonical `launch_gate_approved()` reconciliation check | closed |
 
 ## Open technical limitations
 

@@ -939,7 +939,7 @@ async function main() {
       resolvedDisputeCount: await counts(`select count(*)::text count from contractor_disputes where organization_id=$1 and subject=$2 and status='resolved'`, [organizationId, `${SIM} negative settlement review`]),
       postTitleRetentionEvents: await counts(`select count(*)::text count from contractor_lifecycle_events where organization_id=$1 and event_type in ('post_title_retention_6m_verified','post_title_retention_12m_verified')`, [organizationId]),
       kpiSnapshotCount: await counts(`select count(*)::text count from kpi_snapshots where organization_id=$1 and period_start=date '2026-01-01' and period_end=date '2029-01-31'`, [organizationId]),
-      productionContractExecutionGateApproved: await counts(`select count(*)::text count from launch_gate_approvals lga join launch_gates lg on lg.id=lga.launch_gate_id and lg.organization_id=lga.organization_id where lg.organization_id=$1 and lg.code='contract_execution' and lga.status='approved'`, [organizationId]) > 0
+      productionContractExecutionGateApproved: (await db.query<{ approved: boolean }>(`select launch_gate_approved($1,'contract_execution') approved`, [organizationId])).rows[0]!.approved
     };
 
     const failures = [

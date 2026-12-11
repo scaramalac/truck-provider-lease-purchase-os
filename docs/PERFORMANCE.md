@@ -23,16 +23,16 @@ CI runs the same smoke test after two lifecycle simulation passes and uploads th
 
 | Query group | Rows | p50 | p95 | Max |
 |---|---:|---:|---:|---:|
-| dashboard synthetic master counts | 1 | 2.26ms | 2.67ms | 4.11ms |
-| settlement index list | 50 | 2.95ms | 3.49ms | 3.95ms |
-| journal balance aggregation | 16 | 8.78ms | 8.95ms | 9.76ms |
-| escrow reserve balances | 21 | 1.67ms | 1.87ms | 2.27ms |
-| ownership installment portfolio | 6 | 4.97ms | 5.55ms | 5.68ms |
-| audit search recent events | 85 | 1.27ms | 1.37ms | 2.07ms |
-| KPI snapshot retrieval | 30 | 0.78ms | 1.16ms | 1.69ms |
-| ancillary service profitability | 9 | 2.93ms | 3.09ms | 3.64ms |
+| dashboard synthetic master counts | 1 | 3.28ms | 3.67ms | 5.10ms |
+| settlement index list | 50 | 3.43ms | 4.06ms | 4.67ms |
+| journal balance aggregation | 16 | 10.67ms | 10.95ms | 12.11ms |
+| escrow reserve balances | 30 | 2.02ms | 2.11ms | 2.60ms |
+| ownership installment portfolio | 6 | 4.88ms | 5.02ms | 7.43ms |
+| audit search recent events | 100 | 2.44ms | 2.72ms | 3.24ms |
+| KPI snapshot retrieval | 30 | 0.79ms | 1.45ms | 1.77ms |
+| ancillary service profitability | 19 | 8.20ms | 9.08ms | 9.52ms |
 
-Before planner statistics/index hardening, the settlement index list measured about 42–44ms p95. After tenant-aware indexes and analysis, the same query group measured about 3.49ms p95 in the snapshot above.
+Before planner statistics/index hardening, the settlement index list measured about 42–44ms p95. After tenant-aware indexes and analysis, the same query group measured about 4.06ms p95 in the snapshot above.
 
 ## Index hardening
 
