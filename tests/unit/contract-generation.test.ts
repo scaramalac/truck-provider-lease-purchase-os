@@ -6,7 +6,7 @@ import { readDocumentBytes } from '@/lib/storage';
 import { validateContractTransactionPayload, type ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
 import { selectApplicableContractDocuments } from '@/lib/contracts/document-selection';
 import { captureTemplateSnapshots, generatePopulatedContractPackage, saveTransactionInput } from '@/lib/contracts/generation';
-import { verifyZipArtifacts } from '@/lib/legal-parity';
+import { compareAllRenditions, verifyZipArtifacts, validateApprovalExecutionStatusManifest } from '@/lib/legal-parity';
 
 function basePayload(overrides: Partial<ContractTransactionPayload> = {}): ContractTransactionPayload {
   return {
@@ -162,8 +162,8 @@ describe('transaction-specific contract generation', () => {
       expect(leaseDocument.template_version).toBe(firstTemplate.rows[0]!.version);
       expect(generated.documents.some((document) => document.slug === 'same-day-launch-readiness-checklist')).toBe(false);
 
-      const stored = await db.query<{ html_content: string; pdf_bytes: Buffer; populated_sections: { heading: string; body: string }[] }>(
-        `select html_content,pdf_bytes,populated_sections from contract_generated_documents where organization_id=$1 and contract_instance_id=$2 and slug='lease-purchase-agreement'`,
+      const stored = await db.query<{ html_content: string; docx_bytes: Buffer; pdf_bytes: Buffer; populated_sections: { heading: string; body: string }[] }>(
+        `select html_content,docx_bytes,pdf_bytes,populated_sections from contract_generated_documents where organization_id=$1 and contract_instance_id=$2 and slug='lease-purchase-agreement'`,
         [org.rows[0]!.id, contractId]
       );
       expect(stored.rows[0]!.html_content).toContain(contractor.rows[0]!.legal_name);
@@ -173,6 +173,14 @@ describe('transaction-specific contract generation', () => {
       expect(stored.rows[0]!.html_content).toContain('NOT FOR SIGNATURE');
       expect(stored.rows[0]!.pdf_bytes.subarray(0, 4).toString()).toBe('%PDF');
       expect(stored.rows[0]!.populated_sections.some((section) => section.heading === 'Transaction-specific controlled terms')).toBe(true);
+      expect(await compareAllRenditions({
+        slug: 'lease-purchase-agreement',
+        title: leaseDocument.title,
+        sections: stored.rows[0]!.populated_sections,
+        html: stored.rows[0]!.html_content,
+        docx: stored.rows[0]!.docx_bytes,
+        pdf: stored.rows[0]!.pdf_bytes
+      })).toEqual([]);
       await db.query(`update legal_document_templates set current_version_id=$1 where organization_id=$2 and id=$3`, [firstTemplate.rows[0]!.version_id, org.rows[0]!.id, firstTemplate.rows[0]!.template_id]);
 
       const object = await db.query<{ storage_key: string; sha256: string }>(
@@ -188,8 +196,11 @@ describe('transaction-specific contract generation', () => {
       expect(manifest.document_count).toBe(generated.documentCount);
       expect(manifest.executable).toBe(false);
       expect(manifest.not_for_signature).toBe(true);
+      expect(manifest.independent_attorney_approval_required).toBe(true);
+      expect(manifest.documents.every((document: { approval_status?: string }) => /pending independent attorney and business approval/.test(document.approval_status ?? '') && /non-executable/.test(document.approval_status ?? ''))).toBe(true);
       expect(Object.keys(zip.files).filter((name) => name.endsWith('.html')).length).toBe(generated.documentCount);
       expect(await verifyZipArtifacts(zipBytes, manifest.documents)).toEqual([]);
+      expect(validateApprovalExecutionStatusManifest(manifest)).toEqual([]);
       return { organizationId: org.rows[0]!.id, contractId, userId: user.rows[0]!.id, generated };
     });
     await expect(systemDb(async (db) => generatePopulatedContractPackage(db, { organizationId: generatedResult.organizationId, contractInstanceId: generatedResult.contractId, userId: generatedResult.userId }))).rejects.toThrow('locked');

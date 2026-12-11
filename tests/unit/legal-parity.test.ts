@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import JSZip from 'jszip';
-import { compareAllRenditions, compareLegalRendition, sha256, verifyZipArtifacts } from '@/lib/legal-parity';
+import { compareAllRenditions, compareLegalRendition, sha256, verifyZipArtifacts, validateApprovalExecutionStatusManifest } from '@/lib/legal-parity';
 import { renderSectionsPdf } from '@/lib/pdf-renderer';
 
 type DocumentDataEntry = { slug: string; title: string; sections: { heading: string; body: string }[] };
@@ -49,6 +49,30 @@ describe('comprehensive substantive legal parity validation', () => {
 
     const archived = documents.find((entry) => entry.slug === 'security-escrow-agreement')!;
     expect(compare(sourceText(archived.sections)).length).toBeGreaterThan(10);
+  });
+
+
+  it('detects semantic currency, decimal, percentage, sign, and numerical-range mutations', () => {
+    const semanticDocument = {
+      slug: 'semantic-mutation-test',
+      title: 'Semantic Mutation Test',
+      sections: [{ heading: '1. Payment terms', body: 'The contractor charge is $30.00. The rate is 1.5%. The signed adjustment is -$100. The cure period is 2–5 days.' }]
+    };
+    const base = sourceText(semanticDocument.sections);
+    const compare = (renditionText: string) => compareLegalRendition({ slug: semanticDocument.slug, title: semanticDocument.title, renditionKind: 'html', renditionText, sections: semanticDocument.sections });
+    expect(compare(base)).toEqual([]);
+    const mutations: Array<[string, string]> = [
+      ['$30.00', '$3,000'],
+      ['1.5%', '15%'],
+      ['-$100', '+$100'],
+      ['2–5 days', '25 days']
+    ];
+    for (const [original, mutated] of mutations) {
+      const changed = base.replace(original, mutated);
+      expect(changed).not.toBe(base);
+      const issues = compare(changed);
+      expect(issues.some((issue) => issue.kind === 'missing' || issue.kind === 'extra'), `${original} versus ${mutated}`).toBe(true);
+    }
   });
 
 
@@ -110,4 +134,19 @@ describe('comprehensive substantive legal parity validation', () => {
     const missingIssues = await verifyZipArtifacts(missingBytes, [manifestDocument]);
     expect(missingIssues.filter((issue) => issue.kind === 'structure')).toHaveLength(2);
   });
+
+  it('preserves and detects mutations to approval and execution status semantics', () => {
+    const manifest = {
+      executable: false,
+      not_for_signature: true,
+      independent_attorney_approval_required: true,
+      documents: [{ slug: 'status-test', approval_status: 'pending independent attorney and business approval; synthetic; not for signature; non-executable' }]
+    };
+    expect(validateApprovalExecutionStatusManifest(manifest)).toEqual([]);
+    expect(validateApprovalExecutionStatusManifest({ ...manifest, executable: true }).length).toBeGreaterThan(0);
+    expect(validateApprovalExecutionStatusManifest({ ...manifest, not_for_signature: false }).length).toBeGreaterThan(0);
+    expect(validateApprovalExecutionStatusManifest({ ...manifest, independent_attorney_approval_required: false }).length).toBeGreaterThan(0);
+    expect(validateApprovalExecutionStatusManifest({ ...manifest, documents: [{ slug: 'status-test', approval_status: 'approved for execution' }] }).length).toBeGreaterThan(0);
+  });
+
 });

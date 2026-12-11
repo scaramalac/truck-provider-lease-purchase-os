@@ -24,12 +24,12 @@ export function normalizeLegalText(value: string) {
     .normalize('NFKC')
     .replace(/[‘’]/g, "'")
     .replace(/[“”]/g, '"')
-    .replace(/[‐‑‒–—]/g, '-')
+    .replace(/[‐‑‒–—−]/g, '-')
     .replace(/\u00a0/g, ' ')
+    .replace(/[\u200b\u200c\u200d\ufeff]/g, '')
     .replace(/\s+/g, '')
     .trim()
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, '');
+    .toLowerCase();
 }
 
 function substantiveUnits(sections: LegalSection[]) {
@@ -101,7 +101,7 @@ export function compareLegalRendition(input: {
   for (const removal of removals.sort((a, b) => b.index - a.index)) {
     residual = `${residual.slice(0, removal.index)} ${residual.slice(removal.index + removal.length)}`;
   }
-  residual = residual.replace(/[\s\p{P}\p{S}]+/gu, '');
+  residual = residual.replace(/\s+/gu, '');
   if (residual.length > 0) {
     issues.push({ kind: 'extra', rendition: input.renditionKind, detail: `${input.slug}: extra substantive alphanumeric text in ${input.renditionKind}: ${residual.slice(0, 180)}` });
   }
@@ -144,6 +144,27 @@ function expectedHashes(document: ZipManifestArtifact) {
 
 function safeName(value: string) {
   return value.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase();
+}
+
+
+export function validateApprovalExecutionStatusManifest(manifest: {
+  executable?: boolean;
+  not_for_signature?: boolean;
+  independent_attorney_approval_required?: boolean;
+  documents?: Array<{ slug?: string; approval_status?: string }>;
+}): ParityIssue[] {
+  const issues: ParityIssue[] = [];
+  const add = (detail: string) => issues.push({ kind: 'structure', rendition: 'zip', detail });
+  if (manifest.executable !== false) add('manifest executable flag is not false');
+  if (manifest.not_for_signature !== true) add('manifest not_for_signature flag is not true');
+  if (manifest.independent_attorney_approval_required !== true) add('manifest independent_attorney_approval_required flag is not true');
+  for (const document of manifest.documents ?? []) {
+    const status = document.approval_status ?? '';
+    if (!/pending independent attorney and business approval/i.test(status) || !/synthetic/i.test(status) || !/not for signature/i.test(status) || !/non-executable/i.test(status)) {
+      add(`${document.slug ?? 'unknown document'}: approval/execution status is missing pending, synthetic, not-for-signature or non-executable semantics`);
+    }
+  }
+  return issues;
 }
 
 export async function verifyZipArtifacts(zipBytes: Buffer, documents: ZipManifestArtifact[]): Promise<ParityIssue[]> {
