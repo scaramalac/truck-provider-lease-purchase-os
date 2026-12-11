@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { auditLog } from '@/lib/audit';
-import { systemDb } from '@/lib/db';
-import { firstOrganization, firstUser, suffix } from './helpers';
+import { systemDb, withDbContext } from '@/lib/db';
+import { firstContractor, firstOrganization, firstUser, suffix } from './helpers';
 
 describe('tamper-evident audit chain', () => {
   it('links consecutive audit events through hashes', async () => {
@@ -23,6 +23,28 @@ describe('tamper-evident audit chain', () => {
     expect(first?.chain_hash).toMatch(/^[0-9a-f]{64}$/);
     expect(second?.chain_hash).toMatch(/^[0-9a-f]{64}$/);
     expect(second?.previous_chain_hash).toBe(first?.chain_hash);
+  });
+
+  it('continues the organization chain for contractor-scoped audit inserts', async () => {
+    const tag = suffix();
+    const organizationId = await firstOrganization();
+    const actorUserId = await firstUser();
+    const contractorId = await firstContractor(organizationId);
+    const managementAction = `test.audit_chain_management_before_contractor_${tag}`;
+    const contractorAction = `test.audit_chain_contractor_${tag}`;
+    await systemDb(async (db) => {
+      await auditLog({ organizationId, actorUserId, actorType: 'management', action: managementAction, entityType: 'test', requestId: `req-${tag}-management` }, db);
+    });
+    await withDbContext({ actorType: 'contractor', organizationId, contractorId }, async (db) => {
+      await auditLog({ organizationId, contractorId, actorType: 'contractor', action: contractorAction, entityType: 'test', requestId: `req-${tag}-contractor` }, db);
+    });
+    const rows = await systemDb(async (db) => db.query<{ action: string; previous_chain_hash: string | null; chain_hash: string }>(
+      `select action,previous_chain_hash,chain_hash from audit_events where organization_id=$1 and action in ($2,$3)`,
+      [organizationId, managementAction, contractorAction]
+    ));
+    const management = rows.rows.find((row) => row.action === managementAction);
+    const contractor = rows.rows.find((row) => row.action === contractorAction);
+    expect(contractor?.previous_chain_hash).toBe(management?.chain_hash);
   });
 
 
