@@ -28,6 +28,14 @@ Status date: 2026-12-11. This register separates confirmed defects from external
 | DEF-020 | responsive charts could emit width/height initialization warnings | measured chart containers; full browser regression had zero warnings | closed |
 | DEF-021 | lifecycle evidence confused evidence-backed approval rows with a fully unlocked production execution gate | canonical `launch_gate_approved()` reconciliation check | closed |
 | DEF-022 | backup validation destructively restored the live development database and sampled only selected tables | non-destructive temporary-database/document restoration with every-table and schema-object fingerprints | closed |
+| DEF-023 | contractor-scoped audit inserts could start new audit-chain genesis roots under RLS | security-definer chain lookup in migration `0071`, strict multi-root verification, contractor/management chain regression | closed |
+| DEF-024 | ancillary service updates bound the wrong parameter and failed | corrected update parameter binding; browser regression saves existing service | closed |
+| DEF-025 | contractor portal omitted MFA verification enforcement | portal/context MFA verification redirects; mid-session regression | closed |
+| DEF-026 | unchecked ancillary checkboxes always evaluated true | exact `on` parsing; catalog and tax-filing browser regression | closed |
+| DEF-027 | audit-chain sequence migration failed on non-empty databases | migration-only append-only trigger bracket around backfill; regression assertion | closed |
+| DEF-028 | legal template counts and ledger implementation status drifted across UI/docs | corrected to 37 templates (32 core + 5 supplemental) and implemented synthetic ledger workflows | closed |
+| DEF-029 | lifecycle evidence omitted existing journal IDs on idempotent reruns | persisted journal query, evidence invariant, regenerated lifecycle artifact with 69 journal IDs | closed |
+| DEF-030 | contractor settlement page ran an inaccessible internal reconciliation query | dead query removed; contractor statement uses settlement summary; regression assertion | closed |
 
 ## Open technical limitations
 
@@ -48,7 +56,7 @@ Status date: 2026-12-11. This register separates confirmed defects from external
 |---|---|---|---|
 | RISK-001 | Lease-purchase transaction characterization unresolved: true lease, purchase-option lease, or secured financing | contract enforceability, title/lien, accounting, disclosure, litigation exposure | transportation and equipment-finance counsel must approve exact structure/document versions |
 | RISK-002 | 1099 independent-contractor classification may be challenged | tax, wage, benefit, insurance, penalty exposure | counsel/accountant review actual control facts and operating model |
-| RISK-003 | Equipment Group independence/arm's-length separation may be challenged | alter-ego, financing, tax, disclosure, liability exposure | counsel/accounting review ownership, governance, pricing, insurance, financing, documentation |
+| RISK-003 | Equipment Group independence/arm's-length separation may be challenged | alter-ego, financing, tax, disclosure, liability exposure; a shared single-tenant portal may also become discovery evidence of common control | counsel/accounting review ownership, governance, pricing, insurance, financing, documentation, separate tenants/access controls, and independence evidence before production |
 | RISK-004 | Escrow/reserve deductions and refunds may violate Truth-in-Leasing or state rules if mismanaged | contractor claims, penalties, litigation | legal/accounting approval; strict reconciliation/refund deadlines |
 | RISK-005 | Ancillary insurance compensation/markup/referral model may require licensing or disclosure | regulatory and litigation exposure | insurance counsel/broker/licensing analysis before any charge or compensation |
 | RISK-006 | Permit/IFTA government fees inside service cost remain unresolved | incorrect profit/charge accounting and disclosure | management/counsel/accounting determination documented before activation |
