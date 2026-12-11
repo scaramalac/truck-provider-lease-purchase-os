@@ -7,7 +7,7 @@ Status date: 2026-12-11. This inventory maps the required 40 delivery items to a
 | # | Required item | Artifact / location | Status |
 |---:|---|---|---|
 | 1 | Complete integrated application source | temporarily public development repository `scaramalac/truck-provider-lease-purchase-os`, branch `devin/1796919640-phase2-application-foundation` | present |
-| 2 | Exact stable commit SHA | final delivery message / GitHub PR head | pending final commit |
+| 2 | Exact stable commit SHA | final delivery message / GitHub PR head; intentionally not embedded in this self-referential document | present externally |
 | 3 | Reviewable pull requests for all phases | [PR #1](https://github.com/scaramalac/truck-provider-lease-purchase-os/pull/1); cumulative unmerged phase commits | present, with diff-size review limitation disclosed |
 | 4 | Complete list of implemented functionality | `docs/REQUIREMENTS_TRACEABILITY.md`, module docs, PR description updates | present |
 | 5 | Database schema and migrations | `db/migrations/0001`–`0087`; `docs/TABLE_DISPOSITION.md`; `docs/MIGRATION_ROLLBACK.md` | present; clean-database migrations applied twice |
