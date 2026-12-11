@@ -71,7 +71,7 @@ const permissions: Record<string, string> = {
   '/reports': 'audit.read_scoped',
   '/integrations': 'integrations.manage',
   '/administration': 'users.manage',
-  '/administration/decisions': 'users.manage'
+  '/administration/decisions': 'decisions.manage'
 };
 
 export default async function AuthenticatedLayout({ children }: { children: React.ReactNode }) {
