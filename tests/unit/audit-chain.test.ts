@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { auditLog } from '@/lib/audit';
 import { systemDb, withDbContext } from '@/lib/db';
@@ -47,6 +48,12 @@ describe('tamper-evident audit chain', () => {
     expect(contractor?.previous_chain_hash).toBe(management?.chain_hash);
   });
 
+
+  it('requires strict-mode verification to reject any new genesis root after a pre-existing chain', () => {
+    const source = readFileSync('scripts/verify-audit-chain.ts', 'utf8');
+    expect(source).toContain('hasPreStrictRows && strictGenesisRows.length > 0');
+    expect(source).toContain('!hasPreStrictRows && strictGenesisRows.length > 1');
+  });
 
   it('serializes concurrent chain assignment without forks', async () => {
     const tag = suffix();

@@ -78,8 +78,10 @@ async function main() {
     }
     const starts = organizationRows.filter((row) => !row.previous_chain_hash || !byHash.has(row.previous_chain_hash));
     if (!starts.length) failures.push(`${organizationKey}: no chain start found`);
-    const strictGenesisRows = organizationRows.filter((row) => !row.previous_chain_hash && Number(row.chain_sequence) >= Number(row.strict_after_sequence ?? 1));
-    if (strictGenesisRows.length > 1) failures.push(`${organizationKey}: ${strictGenesisRows.length} strict genesis roots indicate a chain fork`);
+    const strictAfterSequence = Number(organizationRows[0]?.strict_after_sequence ?? 1);
+    const hasPreStrictRows = organizationRows.some((row) => Number(row.chain_sequence) < strictAfterSequence);
+    const strictGenesisRows = organizationRows.filter((row) => !row.previous_chain_hash && Number(row.chain_sequence) >= strictAfterSequence);
+    if ((hasPreStrictRows && strictGenesisRows.length > 0) || (!hasPreStrictRows && strictGenesisRows.length > 1)) failures.push(`${organizationKey}: ${strictGenesisRows.length} strict genesis roots indicate a chain fork`);
     const visited = new Set<string>();
     const visit = (start: AuditChainRow) => {
       const stack: AuditChainRow[] = [start];
