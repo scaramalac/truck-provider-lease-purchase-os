@@ -617,6 +617,87 @@ async function main() {
       await ensureLifecycleEvent(db, organizationId, contractorId, owner.id, 'title_transferred', addDaysIso(finalPaymentDate, 8), { scheduleId, deadlineBusinessDays: 10 });
     }
 
+    const ancillaryAssignments = [
+      [1, 'oversize_overweight_permits', 'active'],
+      [2, 'ifta_administration', 'active'],
+      [3, 'occupational_accident_insurance', 'cancelled'],
+      [4, 'additional_equipment_rental', 'active'],
+      [5, 'truck_maintenance_services', 'active']
+    ] as const;
+    const ancillaryElectionIds = new Map<number, string>();
+    for (const [index, serviceKey, status] of ancillaryAssignments) {
+      const summary = summaryByIndex.get(index)!;
+      const contractorId = String(summary.contractorId);
+      const service = await one<{ id: string; inclusion_key: string | null; responsible_legal_entity_id: string }>(db, `select id,inclusion_key,responsible_legal_entity_id from ancillary_service_catalog where organization_id=$1 and service_key=$2`, [organizationId, serviceKey]);
+      const price = await one<{ id: string }>(db, `select id from ancillary_service_price_versions where organization_id=$1 and service_catalog_id=$2 order by version desc limit 1`, [organizationId, service.id]);
+      await db.query(
+        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,effective_start,effective_end,cancelled_at,cancellation_refund_cents,synthetic)
+         select $1,$2,$3,$4,$5,$6,true,date '2026-01-05',case when $6='cancelled' then date '2026-06-30' else null end,case when $6='cancelled' then timestamptz '2026-06-30 12:00:00+00' else null end,case when $6='cancelled' then 1200 else 0 end,true
+         where not exists(select 1 from contractor_service_elections where organization_id=$1 and contractor_id=$2 and service_catalog_id=$3)`,
+        [organizationId, contractorId, service.id, price.id, service.inclusion_key, status]
+      );
+      const electionId = await existingId(db, `select id from contractor_service_elections where organization_id=$1 and contractor_id=$2 and service_catalog_id=$3 order by created_at limit 1`, [organizationId, contractorId, service.id]);
+      ancillaryElectionIds.set(index, electionId!);
+      if (index === 3) {
+        await db.query(`update contractor_service_elections set status='cancelled',cancelled_at=coalesce(cancelled_at,timestamptz '2026-06-30 12:00:00+00'),cancellation_refund_cents=greatest(cancellation_refund_cents,1200),effective_end=coalesce(effective_end,date '2026-06-30') where organization_id=$1 and id=$2`, [organizationId, electionId]);
+        await db.query(
+          `insert into ancillary_insurance_coverage_details(organization_id,contractor_service_election_id,contractor_id,coverage_type,policy_number,premium_cents,deductible_cents,compensation_scenario_percent,compensation_classification,insurer_approval_status,effective_from,renewal_date,cancelled_at,cancellation_refund_cents,synthetic)
+           values($1,$2,$3,'occupational_accident',$4,18000,10000,15,'unapproved_modeling','pending',date '2026-01-05',date '2027-01-05',timestamptz '2026-06-30 12:00:00+00',1200,true)
+           on conflict(organization_id,contractor_service_election_id) do update set cancelled_at=excluded.cancelled_at,cancellation_refund_cents=excluded.cancellation_refund_cents`,
+          [organizationId, electionId, contractorId, `${SIM}-OA-POLICY-3`]
+        );
+      }
+    }
+
+    const permitElection = ancillaryElectionIds.get(1)!;
+    const permitContext = await one<{ contractor_id: string; service_catalog_id: string; responsible_legal_entity_id: string }>(db, `select contractor_id,service_catalog_id,(select responsible_legal_entity_id from ancillary_service_catalog c where c.id=e.service_catalog_id and c.organization_id=e.organization_id) responsible_legal_entity_id from contractor_service_elections e where organization_id=$1 and id=$2`, [organizationId, permitElection]);
+    await db.query(
+      `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,quantity,unit_charge_cents,contractor_charge_cents,government_fee_cents,commercial_revenue_cents,direct_cost_cents,incremental_administration_cost_cents,status,contractual_basis,source_reference,synthetic)
+       values($1,$2,$3,$4,$5,$6,date '2026-02-10',1,3000,3000,0,2000,1000,0,'pending_authorization','Synthetic permit election pending legal activation',$7,true)
+       on conflict do nothing`,
+      [organizationId, permitElection, permitContext.contractor_id, permitContext.service_catalog_id, permitContext.responsible_legal_entity_id, `${SIM}-PERMIT-INV-1`, `${SIM}-permit-charge-1`]
+    );
+
+    const filingRows = [
+      [1, 'form_2290_filing', 'USDOT', 'form_2290', 2026, null, '2026-07-01', '2026-08-31', 'annual'],
+      [2, 'ifta_administration', 'IFTA', 'ifta', 2026, 1, '2026-01-01', '2026-04-30', 'quarterly'],
+      [3, null, 'NY', 'ny_hut', 2026, 1, '2026-01-01', '2026-04-30', 'quarterly'],
+      [4, 'oversize_overweight_permits', 'IL', 'oversize_permit', null, null, '2026-02-10', '2026-02-10', 'per_transaction'],
+      [5, null, 'OR', 'oregon_weight_mile', 2026, 1, '2026-01-01', '2026-04-30', 'quarterly']
+    ] as const;
+    for (const [index, serviceKey, jurisdiction, programType, year, quarter, periodStart, dueDate, frequency] of filingRows) {
+      const contractorId = String(summaryByIndex.get(index)!.contractorId);
+      const serviceId = serviceKey ? (await one<{ id: string; responsible_legal_entity_id: string }>(db, `select id,responsible_legal_entity_id from ancillary_service_catalog where organization_id=$1 and service_key=$2`, [organizationId, serviceKey])).id : null;
+      const responsibleEntity = serviceId ? (await one<{ responsible_legal_entity_id: string }>(db, `select responsible_legal_entity_id from ancillary_service_catalog where organization_id=$1 and id=$2`, [organizationId, serviceId])).responsible_legal_entity_id : truckProvider.id;
+      await db.query(
+        `insert into tax_compliance_filings(organization_id,contractor_id,contractor_service_election_id,service_catalog_id,responsible_legal_entity_id,jurisdiction_code,program_type,period_year,period_quarter,period_start,period_end,filing_frequency,due_date,miles,tax_liability_cents,government_payment_cents,administration_fee_cents,applies_to_operations,contractor_allocation_permitted,allocation_legal_review_status,status,reconciliation_notes,synthetic)
+         values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::date,$11::date,$12,$13::date,2500,0,0,case when $7='oversize_permit' then 1000 else 500 end,true,false,'pending','filed','Synthetic filing/permit transaction evidence only; no real filing or payment occurred',true)
+         on conflict do nothing`,
+        [organizationId, contractorId, ancillaryElectionIds.get(index) ?? null, serviceId, responsibleEntity, jurisdiction, programType, year, quarter, periodStart, periodStart, frequency, dueDate]
+      );
+    }
+
+    const indianaInputs = {
+      indiana_relocation_scenario_enabled: 1,
+      indiana_liability_insurance_savings_percent: 8,
+      indiana_physical_damage_savings_percent: 6,
+      indiana_other_operating_savings_monthly: 100,
+      indiana_relocation_one_time_cost: 120000,
+      indiana_contractor_premium_savings_annual: 1000,
+      indiana_registration_licensing_expense_annual: 500,
+      indiana_recurring_operating_cost_increase_annual: 300,
+      indiana_authorized_insurance_compensation_change_annual: 100
+    };
+    const indianaHash = crypto.createHash('sha256').update(JSON.stringify({ indianaInputs, simulation: SIM })).digest('hex');
+    const indianaScenario = await existingId(db, `select id from financial_scenarios where organization_id=$1 and name=$2 and version=1`, [organizationId, `${SIM} Indiana relocation sensitivity`]);
+    if (!indianaScenario) {
+      const inserted = await db.query<{ id: string }>(
+        `insert into financial_scenarios(organization_id,name,version,scenario_type,inputs,fleet_counts,scenario_hash,created_by) values($1,$2,1,'custom',$3,$4,$5,$6) returning id`,
+        [organizationId, `${SIM} Indiana relocation sensitivity`, JSON.stringify(indianaInputs), JSON.stringify({ contractor_owned: 1, standard_rental: 2, newer_rental: 1, all_inclusive: 1 }), indianaHash, owner.id]
+      );
+      await db.query(`insert into financial_scenario_events(organization_id,financial_scenario_id,actor_user_id,event_type,event_payload) values($1,$2,$3,'saved',$4)`, [organizationId, inserted.rows[0]!.id, owner.id, JSON.stringify({ simulation: SIM, syntheticOnly: true })]);
+    }
+
     await ensureTitleOutcome(1, addWeeks(START, specs[0]!.termWeeks));
     await ensureTitleOutcome(2, addWeeks(START, 21));
     await ensureTitleOutcome(5, addWeeks(START, specs[4]!.termWeeks));
@@ -1072,6 +1153,11 @@ async function main() {
       replacementCohortScheduleCount: await counts(`select count(*)::text count from purchase_schedules ps join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id where ps.organization_id=$1 and ci.input_hash like $2 and ps.original_purchase_schedule_id is not null`, [organizationId, `${SIM}-contract-%`]),
       partialEscrowRefundCount: await counts(`select count(*)::text count from escrow_transactions where organization_id=$1 and source_reference=$2`, [organizationId, `${SIM}-partial-refund-4`]),
       overdueOpenEscrowAccountCount: await counts(`select count(*)::text count from escrow_accounts where organization_id=$1 and termination_date is not null and refund_status='pending' and legal_refund_due_date < date '2029-01-31'`, [organizationId]),
+      ancillaryLifecycleElectionCount: await counts(`select count(distinct e.id)::text count from contractor_service_elections e join contract_instances ci on ci.contractor_id=e.contractor_id and ci.organization_id=e.organization_id where e.organization_id=$1 and ci.input_hash like $2 and e.effective_start=date '2026-01-05'`, [organizationId, `${SIM}-contract-%`]),
+      ancillaryCancelledInsuranceCount: await counts(`select count(*)::text count from ancillary_insurance_coverage_details where organization_id=$1 and policy_number=$2 and cancelled_at is not null and cancellation_refund_cents=1200`, [organizationId, `${SIM}-OA-POLICY-3`]),
+      ancillaryPermitPendingChargeCount: await counts(`select count(*)::text count from ancillary_service_charge_events where organization_id=$1 and source_reference=$2 and status='pending_authorization'`, [organizationId, `${SIM}-permit-charge-1`]),
+      ancillaryTaxFilingCount: await counts(`select count(*)::text count from tax_compliance_filings f join contractor_service_elections e on e.id=f.contractor_service_election_id and e.organization_id=f.organization_id join contract_instances ci on ci.contractor_id=f.contractor_id and ci.organization_id=f.organization_id where f.organization_id=$1 and ci.input_hash like $2`, [organizationId, `${SIM}-contract-%`]),
+      indianaScenarioCount: await counts(`select count(*)::text count from financial_scenarios where organization_id=$1 and name=$2 and inputs->>'indiana_relocation_scenario_enabled'='1'`, [organizationId, `${SIM} Indiana relocation sensitivity`]),
       kpiSnapshotCount: await counts(`select count(*)::text count from kpi_snapshots where organization_id=$1 and period_start=date '2026-01-01' and period_end=date '2029-01-31'`, [organizationId]),
       journalEntryEvidenceCount: evidencedJournalEntryIds.length,
       productionContractExecutionGateApproved: (await db.query<{ approved: boolean }>(`select launch_gate_approved($1,'contract_execution') approved`, [organizationId])).rows[0]!.approved
@@ -1106,6 +1192,7 @@ async function main() {
       ['projected maintenance obligations', invariants.maintenanceProjectionCount === 15],
       ['refinanced contractor original cohort and replacement schedule', invariants.refinancedOriginalScheduleCount === 1 && invariants.replacementCohortScheduleCount === 1],
       ['partial and overdue escrow refund control records', invariants.partialEscrowRefundCount === 1 && invariants.overdueOpenEscrowAccountCount >= 1],
+      ['ancillary elections insurance cancellation permit transaction tax filings and Indiana scenario', invariants.ancillaryLifecycleElectionCount === 5 && invariants.ancillaryCancelledInsuranceCount === 1 && invariants.ancillaryPermitPendingChargeCount === 1 && invariants.ancillaryTaxFilingCount === 5 && invariants.indianaScenarioCount === 1],
       ['KPI snapshots computed', invariants.kpiSnapshotCount > 0],
       ['journal evidence includes lifecycle postings', invariants.journalEntryEvidenceCount >= 40],
       ['production execution gate remains unapproved', !invariants.productionContractExecutionGateApproved]

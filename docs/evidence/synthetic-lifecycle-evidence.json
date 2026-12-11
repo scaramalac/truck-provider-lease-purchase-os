@@ -1,6 +1,6 @@
 {
   "simulation": "synthetic-lifecycle-v1",
-  "generatedAt": "2026-12-11T08:30:42.118Z",
+  "generatedAt": "2026-12-11T08:42:06.183Z",
   "syntheticOnly": true,
   "noRealAgreementsPaymentsTitlesOrEscrowMovements": true,
   "organization": {
@@ -79,7 +79,7 @@
     },
     {
       "metricKey": "early_exit_rate",
-      "valueText": "15.4%",
+      "valueText": "12.5%",
       "alert": false,
       "dataQualityStatus": "complete_synthetic"
     },
@@ -197,6 +197,11 @@
     "replacementCohortScheduleCount": 1,
     "partialEscrowRefundCount": 1,
     "overdueOpenEscrowAccountCount": 1,
+    "ancillaryLifecycleElectionCount": 5,
+    "ancillaryCancelledInsuranceCount": 1,
+    "ancillaryPermitPendingChargeCount": 1,
+    "ancillaryTaxFilingCount": 5,
+    "indianaScenarioCount": 1,
     "kpiSnapshotCount": 16,
     "journalEntryEvidenceCount": 70,
     "productionContractExecutionGateApproved": false
@@ -340,5 +345,5 @@
     "beed3d74-f17b-42d7-845f-136e6f8b2278",
     "df42b78a-e69f-4817-b2bd-314b46109927"
   ],
-  "evidenceHash": "3cc2f66609ff460c60059aa61799a533abb03a28aefffc8ee4234f75ba43d135"
+  "evidenceHash": "24be6bf19fc1e712d0c8bdfdacf74191a4964317c622dde490970bd3d9b58059"
 }
