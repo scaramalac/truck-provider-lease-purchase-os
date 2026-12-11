@@ -1,0 +1,145 @@
+import Link from 'next/link';
+import { requireManagementContext } from '@/lib/auth/guard';
+import { withDbContext } from '@/lib/db';
+import { recordEquipmentAcquisitionAction, recordEquipmentCreditLossAssessmentAction, recordEquipmentFinancingDelinquencyAction, recordEquipmentRecoveryAction } from '@/lib/actions/equipment-group';
+import { formatCents } from '@/lib/lifecycle';
+import { buttonClass, Card, DataTable, Field, inputClass, Pill } from '@/components/ui/primitives';
+
+function numeric(row: Record<string, unknown>, key: string) {
+  return Number(row[key] ?? 0);
+}
+
+export default async function EquipmentFinancingPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const params = await searchParams;
+  const context = await requireManagementContext('purchase.read');
+  const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const units = await db.query(`select id,unit_number,unit_type,model_year from equipment_units where unit_type='tractor' order by unit_number limit 100`);
+    const acquisitions = await db.query(`select a.*,eu.unit_number,v.valuation_date::text,v.comparable_equipment_description,v.mileage valuation_mileage,v.condition_summary,v.specifications_summary,v.valuation_source from equipment_acquisition_records a join equipment_market_valuations v on v.id=a.market_valuation_id and v.organization_id=a.organization_id left join equipment_units eu on eu.id=a.equipment_unit_id and eu.organization_id=a.organization_id order by a.created_at desc limit 100`);
+    const schedules = await db.query(`select ps.id,ps.status,ps.in_house_financing,ps.agreed_equipment_value_cents,ps.initial_payment_cents,ps.weekly_payment_cents,ps.term_weeks,ps.deferred_payment_weeks,ps.financing_charge_cents,ps.effective_annual_rate_equivalent_bps,ps.financing_disclosure_status,c.legal_name,eu.unit_number,a.total_landed_cost_cents from purchase_schedules ps join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.organization_id left join equipment_acquisition_records a on a.id=ps.equipment_acquisition_record_id and a.organization_id=ps.organization_id order by ps.created_at desc limit 100`);
+    const payments = await db.query(`select purchase_schedule_id,coalesce(sum(amount_cents),0)::text amount,coalesce(sum(principal_cents),0)::text principal,coalesce(sum(interest_cents+fee_cents),0)::text financing_income from purchase_payment_events group by purchase_schedule_id`);
+    const delinquencies = await db.query(`select d.*,c.legal_name,eu.unit_number from equipment_financing_delinquency_events d join purchase_schedules ps on ps.id=d.purchase_schedule_id and ps.organization_id=d.organization_id join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.organization_id order by d.event_date desc limit 100`);
+    const creditLosses = await db.query(`select e.*,c.legal_name,eu.unit_number from equipment_credit_loss_assessments e left join purchase_schedules ps on ps.id=e.purchase_schedule_id and ps.organization_id=e.organization_id left join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id left join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id left join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.organization_id order by e.assessment_date desc limit 100`);
+    const recoveries = await db.query(`select r.*,c.legal_name,eu.unit_number from equipment_repossession_recovery_events r join purchase_schedules ps on ps.id=r.purchase_schedule_id and ps.organization_id=r.organization_id join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.organization_id order by r.event_date desc limit 100`);
+    return { units: units.rows, acquisitions: acquisitions.rows, schedules: schedules.rows, payments: payments.rows, delinquencies: delinquencies.rows, creditLosses: creditLosses.rows, recoveries: recoveries.rows };
+  });
+
+  const paymentBySchedule = new Map(data.payments.map((row) => [row.purchase_schedule_id, row]));
+  const portfolio = data.schedules.filter((row) => row.in_house_financing).reduce((summary, row) => {
+    const payment = paymentBySchedule.get(row.id);
+    const principalPaid = numeric(payment ?? {}, 'principal');
+    const financingIncome = numeric(payment ?? {}, 'financing_income');
+    const amount = numeric(payment ?? {}, 'amount');
+    const financedPrincipal = Math.max(0, Number(row.agreed_equipment_value_cents) - Number(row.initial_payment_cents));
+    summary.capitalDeployed += Number(row.total_landed_cost_cents ?? 0);
+    summary.saleValue += Number(row.agreed_equipment_value_cents);
+    summary.outstandingPrincipal += Math.max(0, financedPrincipal - principalPaid);
+    summary.principalRecovered += principalPaid;
+    summary.financingIncomeCollected += financingIncome;
+    summary.collections += amount;
+    summary.schedules += 1;
+    return summary;
+  }, { capitalDeployed: 0, saleValue: 0, outstandingPrincipal: 0, principalRecovered: 0, financingIncomeCollected: 0, collections: 0, schedules: 0 });
+  const latestCreditLoss = data.creditLosses.reduce((sum, row) => sum + Number(row.expected_credit_loss_cents ?? 0), 0);
+  const recoveryCosts = data.recoveries.reduce((sum, row) => sum + Number(row.cost_cents ?? 0), 0);
+  const delinquentOpen = data.delinquencies.filter((row) => row.status === 'open' || row.status === 'defaulted').reduce((sum, row) => sum + Number(row.amount_due_cents ?? 0), 0);
+  const grossEquipmentSaleContribution = portfolio.saleValue - portfolio.capitalDeployed;
+
+  return <div className="space-y-6">
+    <div><Pill tone="amber">Synthetic in-house financing only — counsel/accounting approval required</Pill><h1 className="mt-3 text-3xl font-bold">Equipment Group acquisition and financing portfolio</h1><p className="mt-2 max-w-5xl text-sm text-muted">Auction acquisition, documented valuation evidence, landed cost, resale margin, in-house financing schedules, principal recovery, financing income, delinquency, expected credit losses, lawful-recovery workflow evidence and ledger postings. Contractor escrow and refundable maintenance reserves are never acquisition capital.</p>{Object.keys(params).length ? <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic Equipment Group workflow record saved.</p> : null}<div className="mt-3 flex flex-wrap gap-2"><Link className="rounded-lg border border-border bg-white px-3 py-1 text-xs font-semibold" href="/profitability">Interactive five-year financing projections and stress scenarios</Link></div></div>
+
+    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+      <Card title="Capital deployed"><div className="text-2xl font-bold">{formatCents(portfolio.capitalDeployed)}</div><p className="mt-1 text-xs text-muted">{portfolio.schedules} financed schedules; inventory acquisitions shown below</p></Card>
+      <Card title="Sale value / gross contribution"><div className="text-2xl font-bold">{formatCents(portfolio.saleValue)}</div><p className="mt-1 text-xs text-muted">Gross contribution before financing income/losses/overhead: {formatCents(grossEquipmentSaleContribution)}</p></Card>
+      <Card title="Principal outstanding / recovered"><div className="text-2xl font-bold">{formatCents(portfolio.outstandingPrincipal)}</div><p className="mt-1 text-xs text-muted">Recovered {formatCents(portfolio.principalRecovered)}; principal is capital recovery, not profit</p></Card>
+      <Card title="Financing income collected"><div className="text-2xl font-bold">{formatCents(portfolio.financingIncomeCollected)}</div><p className="mt-1 text-xs text-muted">Total collections {formatCents(portfolio.collections)}; unapproved financing terms remain blocked</p></Card>
+      <Card title="Credit exposure"><div className="text-2xl font-bold">{formatCents(latestCreditLoss)}</div><p className="mt-1 text-xs text-muted">Open/defaulted delinquency {formatCents(delinquentOpen)}; recovery costs {formatCents(recoveryCosts)}</p></Card>
+    </div>
+
+    <Card title="Record synthetic auction acquisition and documented market valuation">
+      <form action={recordEquipmentAcquisitionAction} className="grid gap-3 md:grid-cols-4 xl:grid-cols-6">
+        <Field label="Tractor"><select className={inputClass} name="equipmentUnitId">{data.units.map((row) => <option key={row.id} value={row.id}>{row.unit_number} — {row.model_year}</option>)}</select></Field>
+        <Field label="Acquisition date"><input className={inputClass} type="date" name="acquisitionDate" required /></Field>
+        <Field label="Valuation date"><input className={inputClass} type="date" name="valuationDate" required /></Field>
+        <Field label="Auction source"><input className={inputClass} name="auctionSource" required /></Field>
+        <Field label="Fair market value cents"><input className={inputClass} type="number" name="fairMarketValueCents" defaultValue="6000000" min="0" required /></Field>
+        <Field label="Auction discount %"><input className={inputClass} type="number" step="0.01" name="auctionDiscountPercent" defaultValue="30" min="0" max="100" required /></Field>
+        <Field label="Auction purchase cents"><input className={inputClass} type="number" name="auctionPurchasePriceCents" defaultValue="4200000" min="0" required /></Field>
+        <Field label="Mileage"><input className={inputClass} type="number" name="mileage" defaultValue="450000" min="0" required /></Field>
+        <Field label="Buyer fees cents"><input className={inputClass} type="number" name="auctionBuyerFeesCents" defaultValue="100000" min="0" /></Field>
+        <Field label="Transportation cents"><input className={inputClass} type="number" name="transportationCents" defaultValue="50000" min="0" /></Field>
+        <Field label="Inspection cents"><input className={inputClass} type="number" name="inspectionCertificationCents" defaultValue="50000" min="0" /></Field>
+        <Field label="Reconditioning cents"><input className={inputClass} type="number" name="reconditioningRepairsCents" defaultValue="100000" min="0" /></Field>
+        <Field label="Tax/title cents"><input className={inputClass} type="number" name="taxesTitleCents" defaultValue="0" min="0" /></Field>
+        <Field label="Holding cents"><input className={inputClass} type="number" name="inventoryHoldingCents" defaultValue="0" min="0" /></Field>
+        <Field label="Depreciation cents"><input className={inputClass} type="number" name="depreciationBeforePlacementCents" defaultValue="0" min="0" /></Field>
+        <Field label="Comparable equipment"><input className={inputClass} name="comparableEquipmentDescription" defaultValue="Synthetic comparable flatbed tractor" required /></Field>
+        <Field label="Condition"><input className={inputClass} name="conditionSummary" defaultValue="Used; inspection and reconditioning required" required /></Field>
+        <Field label="Specifications"><input className={inputClass} name="specificationsSummary" defaultValue="Synthetic tractor specifications; verify VIN-level details" required /></Field>
+        <Field label="Valuation source"><input className={inputClass} name="valuationSource" defaultValue="Synthetic comparable-market evidence" required /></Field>
+        <div className="flex items-end"><button className={buttonClass} type="submit">Record acquisition</button></div>
+      </form>
+    </Card>
+
+    <Card title="Acquisition and valuation records — internal economics separated from contractor-facing disclosures">
+      <DataTable headers={['Unit', 'Acquisition/status', 'FMV/discount', 'Auction price', 'Landed cost', 'FMV less landed cost', 'Valuation evidence']} rows={data.acquisitions.map((row) => [row.unit_number ?? 'unassigned', `${row.acquisition_date?.toISOString?.().slice(0, 10) ?? String(row.acquisition_date).slice(0, 10)} / ${row.status}`, `${formatCents(row.fair_market_value_cents)} / ${row.auction_discount_percent}%`, formatCents(row.auction_purchase_price_cents), formatCents(row.total_landed_cost_cents), formatCents(Number(row.fair_market_value_cents) - Number(row.total_landed_cost_cents)), `${row.valuation_date}; ${row.valuation_mileage} mi; ${row.condition_summary}; ${row.valuation_source}`])} />
+    </Card>
+
+    <Card title="In-house financing schedules, balances and accounting separation">
+      <DataTable headers={['Contractor/unit', 'Sale price/landed', 'Weekly/term', 'Financing charge/rate-equivalent', 'Principal outstanding', 'Financing income collected', 'Legal/accounting status']} rows={data.schedules.map((row) => {
+        const payment = paymentBySchedule.get(row.id);
+        const financedPrincipal = Math.max(0, Number(row.agreed_equipment_value_cents) - Number(row.initial_payment_cents));
+        const principalPaid = numeric(payment ?? {}, 'principal');
+        return [`${row.legal_name} / ${row.unit_number}`, `${formatCents(row.agreed_equipment_value_cents)} / ${formatCents(row.total_landed_cost_cents ?? 0)}`, `${formatCents(row.weekly_payment_cents)} × ${row.term_weeks} weeks${Number(row.deferred_payment_weeks) ? ` after ${row.deferred_payment_weeks} deferred` : ''}`, `${formatCents(row.financing_charge_cents)} / ${(Number(row.effective_annual_rate_equivalent_bps ?? 0) / 100).toFixed(2)}%`, formatCents(Math.max(0, financedPrincipal - principalPaid)), formatCents(numeric(payment ?? {}, 'financing_income')), `${row.in_house_financing ? 'EG in-house synthetic' : 'not EG in-house'} / ${row.financing_disclosure_status}`];
+      })} />
+      <p className="mt-3 text-xs text-muted">Origination and payment journal entries are posted to Equipment Group synthetic ledgers when schedules are linked to documented acquisitions. Recognition remains subject to final transaction-characterization and accounting approval; financed principal repayment is never profit.</p>
+    </Card>
+
+    <div className="grid gap-4 xl:grid-cols-3">
+      <Card title="Record delinquency/default/cure">
+        <form action={recordEquipmentFinancingDelinquencyAction} className="grid gap-3">
+          <select className={inputClass} name="purchaseScheduleId" aria-label="Financing schedule">{data.schedules.map((row) => <option key={row.id} value={row.id}>{row.legal_name} — {row.unit_number}</option>)}</select>
+          <select className={inputClass} name="eventType" aria-label="Delinquency event">{['delinquent','cured','default_notice','default','repossession_review','redemption_period','reinstated'].map((value) => <option key={value} value={value}>{value}</option>)}</select>
+          <input className={inputClass} type="date" name="eventDate" required aria-label="Delinquency event date" />
+          <input className={inputClass} type="number" name="amountDueCents" min="0" placeholder="Amount due cents" required />
+          <input className={inputClass} type="number" name="daysPastDue" min="0" placeholder="Days past due" required />
+          <input className={inputClass} type="date" name="cureDeadline" aria-label="Cure deadline" />
+          <input className={inputClass} name="notes" placeholder="Synthetic notes" />
+          <button className={buttonClass} type="submit">Record event</button>
+        </form>
+      </Card>
+      <Card title="Assess expected credit loss">
+        <form action={recordEquipmentCreditLossAssessmentAction} className="grid gap-3">
+          <select className={inputClass} name="purchaseScheduleId" aria-label="Credit loss schedule"><option value="">Portfolio-level assessment</option>{data.schedules.map((row) => <option key={row.id} value={row.id}>{row.legal_name} — {row.unit_number}</option>)}</select>
+          <input className={inputClass} type="date" name="assessmentDate" required aria-label="Assessment date" />
+          <input className={inputClass} type="number" name="outstandingPrincipalCents" min="0" placeholder="Outstanding principal cents" required />
+          <input className={inputClass} type="number" name="expectedCreditLossCents" min="0" placeholder="Expected credit loss cents" required />
+          <input className={inputClass} type="number" step="0.01" name="probabilityOfDefaultPercent" min="0" max="100" placeholder="Probability of default %" required />
+          <input className={inputClass} type="number" step="0.01" name="lossGivenDefaultPercent" min="0" max="100" placeholder="Loss given default %" required />
+          <textarea className={inputClass} name="methodology" placeholder="Documented synthetic ECL methodology" required />
+          <button className={buttonClass} type="submit">Record assessment</button>
+        </form>
+      </Card>
+      <Card title="Record lawful recovery workflow milestone">
+        <form action={recordEquipmentRecoveryAction} className="grid gap-3">
+          <select className={inputClass} name="purchaseScheduleId" aria-label="Recovery schedule">{data.schedules.map((row) => <option key={row.id} value={row.id}>{row.legal_name} — {row.unit_number}</option>)}</select>
+          <select className={inputClass} name="equipmentAcquisitionRecordId" aria-label="Recovery acquisition"><option value="">No linked acquisition</option>{data.acquisitions.map((row) => <option key={row.id} value={row.id}>{row.unit_number ?? 'unassigned'} — {formatCents(row.total_landed_cost_cents)}</option>)}</select>
+          <select className={inputClass} name="eventType" aria-label="Recovery event">{['legal_review','notice','repossession','redemption','inventory_recovery','reconditioning','disposition','deficiency','surplus','closed'].map((value) => <option key={value} value={value}>{value}</option>)}</select>
+          <input className={inputClass} type="date" name="eventDate" required aria-label="Recovery event date" />
+          <input className={inputClass} type="number" name="costCents" min="0" defaultValue="0" placeholder="Cost cents" />
+          <input className={inputClass} type="number" name="recoveryValueCents" min="0" defaultValue="0" placeholder="Recovery value cents" />
+          <input className={inputClass} type="number" name="outstandingBalanceCents" min="0" defaultValue="0" placeholder="Outstanding balance cents" />
+          <input className={inputClass} type="number" name="surplusCents" min="0" defaultValue="0" placeholder="Surplus cents" />
+          <input className={inputClass} type="number" name="deficiencyCents" min="0" defaultValue="0" placeholder="Deficiency cents" />
+          <input className={inputClass} name="notes" placeholder="Synthetic legal-review notes" />
+          <button className={buttonClass} type="submit">Record milestone</button>
+        </form>
+      </Card>
+    </div>
+
+    <div className="grid gap-4 xl:grid-cols-3">
+      <Card title="Delinquency events"><DataTable headers={['Contractor/unit', 'Event/status', 'Due/days', 'Cure deadline']} rows={data.delinquencies.map((row) => [`${row.legal_name} / ${row.unit_number}`, `${row.event_type} / ${row.status}`, `${formatCents(row.amount_due_cents)} / ${row.days_past_due} days`, row.cure_deadline?.toISOString?.().slice(0, 10) ?? '—'])} /></Card>
+      <Card title="Expected credit loss assessments"><DataTable headers={['Scope', 'Outstanding/ECL', 'PD/LGD', 'Approval']} rows={data.creditLosses.map((row) => [row.legal_name ? `${row.legal_name} / ${row.unit_number}` : 'Portfolio', `${formatCents(row.outstanding_principal_cents)} / ${formatCents(row.expected_credit_loss_cents)}`, `${row.probability_of_default_percent}% / ${row.loss_given_default_percent}%`, row.accounting_approval_status])} /></Card>
+      <Card title="Recovery/repossession workflow"><DataTable headers={['Contractor/unit', 'Event/status', 'Cost/recovery', 'Surplus/deficiency']} rows={data.recoveries.map((row) => [`${row.legal_name} / ${row.unit_number}`, `${row.event_type} / ${row.legal_review_status}`, `${formatCents(row.cost_cents)} / ${formatCents(row.recovery_value_cents)}`, `${formatCents(row.surplus_cents)} / ${formatCents(row.deficiency_cents)}`])} /></Card>
+    </div>
+  </div>;
+}

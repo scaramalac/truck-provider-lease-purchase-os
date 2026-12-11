@@ -1,0 +1,426 @@
+'use server';
+
+import { redirect } from 'next/navigation';
+import { requirePermission } from '@/lib/auth/guard';
+import { withDbContext } from '@/lib/db';
+import { auditLog, objectHash } from '@/lib/audit';
+import { addDaysIso, calculateSettlement } from '@/lib/settlements';
+
+function integerCents(formData: FormData, key: string, fallback = 0) {
+  const raw = String(formData.get(key) ?? '').trim();
+  if (!raw) return fallback;
+  const value = Number(raw);
+  if (!Number.isSafeInteger(value) || value < 0) throw new Error(`${key} must be nonnegative integer cents`);
+  return value;
+}
+
+function requiredString(formData: FormData, key: string) {
+  const value = String(formData.get(key) ?? '').trim();
+  if (!value) throw new Error(`${key} is required`);
+  return value;
+}
+
+function optionalString(formData: FormData, key: string) {
+  const value = String(formData.get(key) ?? '').trim();
+  return value || null;
+}
+
+function numericField(formData: FormData, key: string) {
+  const raw = String(formData.get(key) ?? '').trim();
+  if (!raw) return null;
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value < 0) throw new Error(`${key} must be a nonnegative number`);
+  return value;
+}
+
+function weekProratedCents(weeklyCents: number, start: string, end: string) {
+  const days = Math.round((new Date(`${end}T00:00:00Z`).getTime() - new Date(`${start}T00:00:00Z`).getTime()) / 86400000) + 1;
+  return Math.round(weeklyCents * days / 7);
+}
+
+export async function createFreightTransactionAction(formData: FormData) {
+  const context = await requirePermission('settlement.import');
+  const contractorId = requiredString(formData, 'contractorId');
+  const contractInstanceId = optionalString(formData, 'contractInstanceId');
+  const externalRecordId = requiredString(formData, 'externalRecordId');
+  const freightDate = requiredString(formData, 'freightDate');
+  const linehaulCents = integerCents(formData, 'linehaulCents');
+  const accessorialCents = integerCents(formData, 'accessorialCents');
+  const loadedMiles = numericField(formData, 'loadedMiles');
+  const emptyMiles = numericField(formData, 'emptyMiles');
+  const docsDate = optionalString(formData, 'deliveryDocumentsSubmittedAt') ?? freightDate;
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      const result = await db.query<{ id: string }>(
+        `insert into freight_transactions(organization_id,contractor_id,contract_instance_id,provider,external_record_id,freight_date,linehaul_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,status,synthetic)
+         values($1,$2,$3,'synthetic',$4,$5,$6,$7,$8,$9,$10,'approved_for_settlement',true) returning id`,
+        [context.organizationId, contractorId, contractInstanceId, externalRecordId, freightDate, linehaulCents, accessorialCents, loadedMiles, emptyMiles, docsDate]
+      );
+      await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.freight_transaction_created', entityType: 'freight_transaction', entityId: result.rows[0]!.id, afterHash: objectHash({ externalRecordId, linehaulCents, accessorialCents }) }, db);
+    });
+  } catch (error) {
+    if (String(error instanceof Error ? error.message : error).includes('duplicate key')) redirect('/settlements?error=duplicate-freight');
+    throw error;
+  }
+  redirect('/settlements?freight=created');
+}
+
+export async function createSettlementDraftAction(formData: FormData) {
+  const context = await requirePermission('settlement.draft');
+  const contractorId = requiredString(formData, 'contractorId');
+  const contractInstanceId = requiredString(formData, 'contractInstanceId');
+  const periodStart = requiredString(formData, 'periodStart');
+  const periodEnd = requiredString(formData, 'periodEnd');
+  const sourceReference = `synthetic-settlement-${contractorId}-${periodStart}-${periodEnd}`;
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      const contract = await db.query<{ contractor_percent: string; weekly_trailer_rent_cents: number; program_option_code: string | null }>(
+        `select po.contractor_percent::text,po.weekly_trailer_rent_cents,ci.program_option_code
+           from contract_instances ci join program_options po on po.config_version_id=ci.config_version_id and po.organization_id=ci.organization_id and po.code=ci.program_option_code
+          where ci.id=$1 and ci.organization_id=$2 and ci.contractor_id=$3`,
+        [contractInstanceId, context.organizationId, contractorId]
+      );
+      const program = contract.rows[0];
+      if (!program) throw new Error('contract must reference an exact approved program option');
+      const freight = await db.query<{ id: string; linehaul_cents: string; accessorial_cents: string; delivery_documents_submitted_at: string }>(
+        `select id,linehaul_cents::text,accessorial_cents::text,delivery_documents_submitted_at::text
+           from freight_transactions
+          where organization_id=$1 and contractor_id=$2 and contract_instance_id=$3 and status='approved_for_settlement'
+            and freight_date>=$4 and freight_date<=$5 and settlement_statement_id is null
+          order by freight_date,external_record_id`,
+        [context.organizationId, contractorId, contractInstanceId, periodStart, periodEnd]
+      );
+      if (!freight.rows.length) redirect('/settlements?error=no-approved-freight');
+      const grossLinehaul = freight.rows.reduce((sum, row) => sum + Number(row.linehaul_cents), 0);
+      const accessorial = freight.rows.reduce((sum, row) => sum + Number(row.accessorial_cents), 0);
+      const latestDocs = freight.rows.map((row) => String(row.delivery_documents_submitted_at).slice(0, 10)).sort().at(-1) ?? periodEnd;
+      const schedule = await db.query<{ weekly_payment_cents: string }>(
+        `select weekly_payment_cents::text from purchase_schedules where organization_id=$1 and contract_instance_id=$2 and status in ('draft','active') order by created_at desc limit 1`,
+        [context.organizationId, contractInstanceId]
+      );
+      const ancillaryCharges = await db.query<{ id: string; invoice_number: string; contractor_charge_cents: string; contractual_basis: string | null; service_name: string }>(
+        `select ce.id,ce.invoice_number,ce.contractor_charge_cents::text,ce.contractual_basis,sc.name service_name
+           from ancillary_service_charge_events ce
+           join ancillary_service_catalog sc on sc.id=ce.service_catalog_id and sc.organization_id=ce.organization_id
+          where ce.organization_id=$1 and ce.contractor_id=$2 and ce.status='authorized' and ce.settlement_line_id is null
+            and ce.service_date>=$3 and ce.service_date<=$4
+          order by ce.service_date,ce.invoice_number`,
+        [context.organizationId, contractorId, periodStart, periodEnd]
+      );
+      const calculated = calculateSettlement({
+        grossLinehaulCents: grossLinehaul,
+        accessorialPassThroughCents: accessorial,
+        contractorPercent: Number(program.contractor_percent),
+        tractorPaymentCents: schedule.rows[0] ? weekProratedCents(Number(schedule.rows[0].weekly_payment_cents), periodStart, periodEnd) : 0,
+        trailerRentalCents: weekProratedCents(program.weekly_trailer_rent_cents, periodStart, periodEnd),
+        irpChargeCents: weekProratedCents(6500, periodStart, periodEnd),
+        eldChargeCents: Math.round(20000 * (Math.round((new Date(`${periodEnd}T00:00:00Z`).getTime() - new Date(`${periodStart}T00:00:00Z`).getTime()) / 86400000) + 1) * 12 / 365),
+        fuelAdministrationChargeCents: integerCents(formData, 'fuelAdministrationChargeCents'),
+        fuelAdministrationBasis: optionalString(formData, 'fuelAdministrationBasis') ?? undefined,
+        insuranceChargeCents: integerCents(formData, 'insuranceChargeCents'),
+        insuranceBasis: optionalString(formData, 'insuranceBasis') ?? undefined,
+        iftaAdministrationChargeCents: integerCents(formData, 'iftaAdministrationChargeCents'),
+        iftaAdministrationBasis: optionalString(formData, 'iftaAdministrationBasis') ?? undefined,
+        supplementalInsuranceChargeCents: integerCents(formData, 'supplementalInsuranceChargeCents'),
+        supplementalInsuranceBasis: optionalString(formData, 'supplementalInsuranceBasis') ?? undefined,
+        authorizedDeductionCents: integerCents(formData, 'authorizedDeductionCents'),
+        authorizedDeductionBasis: optionalString(formData, 'authorizedDeductionBasis') ?? undefined,
+        maintenanceReserveContributionCents: integerCents(formData, 'maintenanceReserveContributionCents'),
+        maintenanceReserveBasis: optionalString(formData, 'maintenanceReserveBasis') ?? undefined,
+        tireReserveContributionCents: integerCents(formData, 'tireReserveContributionCents'),
+        tireReserveBasis: optionalString(formData, 'tireReserveBasis') ?? undefined,
+        escrowContributionCents: integerCents(formData, 'escrowContributionCents'),
+        escrowBasis: optionalString(formData, 'escrowBasis') ?? undefined,
+        adjustmentCreditCents: integerCents(formData, 'adjustmentCreditCents'),
+        adjustmentCreditBasis: optionalString(formData, 'adjustmentCreditBasis') ?? undefined,
+        adjustmentDebitCents: integerCents(formData, 'adjustmentDebitCents'),
+        adjustmentDebitBasis: optionalString(formData, 'adjustmentDebitBasis') ?? undefined,
+        ancillaryServiceCharges: ancillaryCharges.rows.map((charge) => ({
+          chargeEventId: charge.id,
+          description: `${charge.service_name} — invoice ${charge.invoice_number}`,
+          amountCents: Number(charge.contractor_charge_cents),
+          contractualBasis: charge.contractual_basis ?? '',
+          sourceReference: `ancillary-charge-${charge.id}`
+        }))
+      }, sourceReference);
+      const statement = await db.query<{ id: string }>(
+        `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,prepared_by,payment_due_date,negative_handling,final_settlement,delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,synthetic)
+         values($1,$2,$3,$4,$5,'draft',$6,$7,$8,$9,$10,'synthetic_freight',$11,$12,$13,$14,$15,$16,$17,$18,true) returning id`,
+        [context.organizationId, contractorId, contractInstanceId, periodStart, periodEnd, calculated.grossLinehaulCents, calculated.accessorialPassThroughCents, calculated.contractorCompensationCents, calculated.totalDeductionsCents, calculated.netSettlementCents, sourceReference, context.session.userId, addDaysIso(latestDocs, 15), calculated.negativeHandling, formData.get('finalSettlement') === 'on', latestDocs, grossLinehaul, accessorial]
+      );
+      const statementId = statement.rows[0]!.id;
+      for (const line of calculated.lines) {
+        await db.query(
+          `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,deduction_category,ancillary_service_charge_event_id)
+           values($1,$2,$3,$4,$5,$6,$7,$8,$9) returning id`,
+          [context.organizationId, statementId, line.lineType, line.description, line.amountCents, line.sourceReference ?? null, line.contractualBasis ?? null, line.deductionCategory ?? null, line.chargeEventId ?? null]
+        );
+        if (line.chargeEventId) {
+          await db.query(`update ancillary_service_charge_events set settlement_line_id=(select id from settlement_lines where settlement_statement_id=$1 and organization_id=$2 and ancillary_service_charge_event_id=$3),status='invoiced',updated_at=now() where id=$3 and organization_id=$2`, [statementId, context.organizationId, line.chargeEventId]);
+        }
+      }
+      await db.query(`update freight_transactions set settlement_statement_id=$1 where organization_id=$2 and id=any($3::uuid[])`, [statementId, context.organizationId, freight.rows.map((row) => row.id)]);
+      const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [context.organizationId]);
+      if (entity.rows[0]) {
+        await db.query(
+          `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,settlement_statement_id,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status)
+           values($1,$2,'settlement_source_to_statement',$3,$4,$5,$6,$7,$8)`,
+          [context.organizationId, entity.rows[0].id, statementId, periodStart, periodEnd, grossLinehaul + accessorial, calculated.grossLinehaulCents + calculated.accessorialPassThroughCents, grossLinehaul + accessorial === calculated.grossLinehaulCents + calculated.accessorialPassThroughCents ? 'matched' : 'exception']
+        );
+      }
+      await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.draft_created', entityType: 'settlement_statement', entityId: statementId, afterHash: objectHash({ sourceReference, calculated }) }, db);
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (message.includes('duplicate key')) redirect('/settlements?error=duplicate-settlement');
+    if (message.includes('requires documented contractual or legal basis')) redirect('/settlements?error=deduction-basis-required');
+    if (message.includes('requires documented contractual')) redirect('/settlements?error=deduction-basis-required');
+    throw error;
+  }
+  redirect('/settlements?draft=created');
+}
+
+export async function approveSettlementAction(formData: FormData) {
+  const context = await requirePermission('settlement.approve');
+  const settlementId = requiredString(formData, 'settlementId');
+  const negativeHandling = optionalString(formData, 'negativeHandling');
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const existing = await db.query<{ status: string; net_settlement_cents: string; prepared_by: string | null }>(`select status,net_settlement_cents::text,prepared_by from settlement_statements where id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
+    const row = existing.rows[0];
+    if (!row || !['draft', 'pending_review'].includes(row.status)) redirect('/settlements?error=not-approvable');
+    if (row.prepared_by === context.session.userId) redirect('/settlements?error=separation-of-duties');
+    if (Number(row.net_settlement_cents) < 0 && !['carrier_receivable', 'deduct_future_settlement'].includes(negativeHandling ?? '')) redirect('/settlements?error=negative-handling-required');
+    await db.query(
+      `update settlement_statements set status='approved',approved_by=$1,approved_at=now(),negative_handling=coalesce($4,negative_handling) where id=$2 and organization_id=$3`,
+      [context.session.userId, settlementId, context.organizationId, negativeHandling]
+    );
+    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.approved', entityType: 'settlement_statement', entityId: settlementId }, db);
+  });
+  redirect('/settlements?approved=1');
+}
+
+async function ledgerAccountId(db: { query: (text: string, params?: unknown[]) => Promise<{ rows: { id: string }[] }> }, organizationId: string, legalEntityId: string, code: string) {
+  const result = await db.query(
+    `select la.id from ledger_accounts la join chart_of_accounts ca on ca.id=la.chart_account_id and ca.organization_id=la.organization_id where la.organization_id=$1 and la.legal_entity_id=$2 and ca.code=$3 limit 1`,
+    [organizationId, legalEntityId, code]
+  );
+  if (!result.rows[0]) throw new Error(`missing ledger account ${code}`);
+  return result.rows[0].id;
+}
+
+export async function reverseSettlementAction(formData: FormData) {
+  const context = await requirePermission('settlement.correct');
+  const settlementId = requiredString(formData, 'settlementId');
+  const reason = requiredString(formData, 'reversalReason');
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const statementResult = await db.query<{ contractor_id: string; period_end: string; journal_entry_id: string | null; status: string }>(
+      `select contractor_id,period_end::text,journal_entry_id,status from settlement_statements where id=$1 and organization_id=$2`,
+      [settlementId, context.organizationId]
+    );
+    const statement = statementResult.rows[0];
+    if (!statement || statement.status !== 'posted' || !statement.journal_entry_id) redirect('/settlements?error=not-reversible');
+    const original = await db.query<{ legal_entity_id: string; posting_batch_id: string; memo: string }>(`select legal_entity_id,posting_batch_id,memo from journal_entries where id=$1 and organization_id=$2`, [statement.journal_entry_id, context.organizationId]);
+    const originalEntry = original.rows[0];
+    if (!originalEntry) redirect('/settlements?error=not-reversible');
+    const originalBatch = await db.query<{ prepared_by: string; approved_by: string }>(`select prepared_by,approved_by from posting_batches where id=$1 and organization_id=$2`, [originalEntry.posting_batch_id, context.organizationId]);
+    const actors = originalBatch.rows[0];
+    if (!actors?.prepared_by || !actors.approved_by) redirect('/settlements?error=not-reversible');
+    const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [context.organizationId, originalEntry.legal_entity_id, statement.period_end]);
+    if (!period.rows[0]) redirect('/settlements?error=closed-or-missing-period');
+    const batch = await db.query<{ id: string }>(
+      `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
+       values($1,$2,'settlement_reversal',$3,'approved',$4,$5,true) returning id`,
+      [context.organizationId, originalEntry.legal_entity_id, `settlement-reversal-${settlementId}`, actors.prepared_by, actors.approved_by]
+    );
+    const sourceLines = await db.query<{ ledger_account_id: string; contractor_id: string | null; debit_cents: string; credit_cents: string; memo: string | null }>(`select ledger_account_id,contractor_id,debit_cents::text,credit_cents::text,memo from journal_lines where journal_entry_id=$1 and organization_id=$2`, [statement.journal_entry_id, context.organizationId]);
+    const reversalLines = sourceLines.rows.map((line) => ({
+      ledger_account_id: line.ledger_account_id,
+      contractor_id: line.contractor_id,
+      debit_cents: Number(line.credit_cents),
+      credit_cents: Number(line.debit_cents),
+      memo: `Reversal: ${line.memo ?? 'settlement line'} — ${reason}`
+    }));
+    const posted = await db.query<{ post_journal_entry: string }>(
+      `select post_journal_entry($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9) as post_journal_entry`,
+      [context.organizationId, originalEntry.legal_entity_id, batch.rows[0]!.id, period.rows[0]!.id, statement.period_end, `Reversal of synthetic settlement ${settlementId}: ${reason}`, JSON.stringify(reversalLines), context.session.userId, statement.journal_entry_id]
+    );
+    await db.query(`update journal_entries set status='reversed' where id=$1 and organization_id=$2`, [statement.journal_entry_id, context.organizationId]);
+    const ancillaryRecognitionEntries = await db.query<{ journal_entry_id: string; legal_entity_id: string; posting_batch_id: string }>(
+      `select distinct ce.journal_entry_id,je.legal_entity_id,je.posting_batch_id
+         from ancillary_service_charge_events ce
+         join settlement_lines sl on sl.ancillary_service_charge_event_id=ce.id and sl.organization_id=ce.organization_id
+         join journal_entries je on je.id=ce.journal_entry_id and je.organization_id=ce.organization_id
+        where sl.settlement_statement_id=$1 and ce.organization_id=$2 and ce.journal_entry_id is not null and je.status='posted'`,
+      [settlementId, context.organizationId]
+    );
+    for (const recognition of ancillaryRecognitionEntries.rows) {
+      const recognitionBatch = await db.query<{ prepared_by: string; approved_by: string }>(`select prepared_by,approved_by from posting_batches where id=$1 and organization_id=$2`, [recognition.posting_batch_id, context.organizationId]);
+      if (!recognitionBatch.rows[0]?.prepared_by || !recognitionBatch.rows[0].approved_by) throw new Error('missing ancillary recognition posting actors');
+      const recognitionPeriod = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [context.organizationId, recognition.legal_entity_id, statement.period_end]);
+      if (!recognitionPeriod.rows[0]) throw new Error('missing open accounting period for ancillary recognition reversal');
+      const reversalBatch = await db.query<{ id: string }>(
+        `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
+         values($1,$2,'ancillary_revenue_recognition_reversal',$3,'approved',$4,$5,true) returning id`,
+        [context.organizationId, recognition.legal_entity_id, `ancillary-recognition-reversal-${settlementId}-${recognition.journal_entry_id}`, recognitionBatch.rows[0].prepared_by, recognitionBatch.rows[0].approved_by]
+      );
+      const recognitionLines = await db.query<{ ledger_account_id: string; contractor_id: string | null; debit_cents: string; credit_cents: string; memo: string | null }>(`select ledger_account_id,contractor_id,debit_cents::text,credit_cents::text,memo from journal_lines where journal_entry_id=$1 and organization_id=$2`, [recognition.journal_entry_id, context.organizationId]);
+      const reversedRecognitionLines = recognitionLines.rows.map((line) => ({ ledger_account_id: line.ledger_account_id, contractor_id: line.contractor_id, debit_cents: Number(line.credit_cents), credit_cents: Number(line.debit_cents), memo: `Ancillary recognition reversal: ${line.memo ?? 'recognition line'} — ${reason}` }));
+      const recognitionReversalPosted = await db.query<{ post_journal_entry: string }>(
+        `select post_journal_entry($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9) as post_journal_entry`,
+        [context.organizationId, recognition.legal_entity_id, reversalBatch.rows[0]!.id, recognitionPeriod.rows[0]!.id, statement.period_end, `Ancillary recognition reversal for settlement ${settlementId}: ${reason}`, JSON.stringify(reversedRecognitionLines), context.session.userId, recognition.journal_entry_id]
+      );
+      await db.query(`update journal_entries set status='reversed' where id=$1 and organization_id=$2`, [recognition.journal_entry_id, context.organizationId]);
+      await db.query(`update ancillary_service_charge_events set status='authorized',settlement_line_id=null,reversal_journal_entry_id=$3,updated_at=now() where organization_id=$1 and journal_entry_id=$2`, [context.organizationId, recognition.journal_entry_id, recognitionReversalPosted.rows[0]!.post_journal_entry]);
+    }
+    const reserveContributions = await db.query<{ id: string; escrow_account_id: string; amount_cents: string; principal_effect_cents: string; interest_effect_cents: string; settlement_line_id: string | null; source_reference: string | null }>(
+      `select et.id,et.escrow_account_id,et.amount_cents::text,et.principal_effect_cents::text,et.interest_effect_cents::text,et.settlement_line_id,et.source_reference
+         from escrow_transactions et join settlement_lines sl on sl.id=et.settlement_line_id and sl.organization_id=et.organization_id
+        where sl.settlement_statement_id=$1 and et.organization_id=$2 and et.transaction_type='contribution'`,
+      [settlementId, context.organizationId]
+    );
+    for (const contribution of reserveContributions.rows) {
+      const existingCorrection = await db.query<{ count: string }>(`select count(*)::text count from escrow_transactions where reversal_of_id=$1 and organization_id=$2`, [contribution.id, context.organizationId]);
+      if (Number(existingCorrection.rows[0]!.count) > 0) continue;
+      const seq = await db.query<{ next: string }>(`select coalesce(max(sequence_number),0)+1 next from escrow_transactions where escrow_account_id=$1 and organization_id=$2`, [contribution.escrow_account_id, context.organizationId]);
+      await db.query(
+        `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,authorized_by,reversal_of_id,settlement_line_id,source_reference,synthetic)
+         values($1,$2,current_date,$3,'correction',$4,$5,$6,$7,$8,$9,$10,$11,true)`,
+        [context.organizationId, contribution.escrow_account_id, seq.rows[0]!.next, contribution.amount_cents, -Number(contribution.principal_effect_cents), -Number(contribution.interest_effect_cents), `Escrow/reserve correction from settlement reversal ${settlementId}: ${reason}`, context.session.userId, contribution.id, contribution.settlement_line_id, contribution.source_reference ? `${contribution.source_reference}:reversal` : null]
+      );
+    }
+    await db.query(`update settlement_statements set status='corrected' where id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
+    await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.reversed_corrected', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ reversalJournalEntryId: posted.rows[0]!.post_journal_entry, reason }) }, db);
+  });
+  redirect('/settlements?reversed=1');
+}
+
+export async function postSettlementAction(formData: FormData) {
+  const context = await requirePermission('settlement.post');
+  const settlementId = requiredString(formData, 'settlementId');
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const statementResult = await db.query<{ id: string; contractor_id: string; period_end: string; status: string; contractor_compensation_cents: string; total_deductions_cents: string; net_settlement_cents: string; approved_by: string; prepared_by: string; journal_entry_id: string | null }>(
+      `select id,contractor_id,period_end::text,status,contractor_compensation_cents::text,total_deductions_cents::text,net_settlement_cents::text,approved_by,prepared_by,journal_entry_id from settlement_statements where id=$1 and organization_id=$2`,
+      [settlementId, context.organizationId]
+    );
+    const statement = statementResult.rows[0];
+    if (!statement || statement.status !== 'approved' || statement.journal_entry_id) redirect('/settlements?error=not-postable');
+    const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [context.organizationId]);
+    const legalEntityId = entity.rows[0]?.id;
+    if (!legalEntityId) throw new Error('Truck Provider legal entity missing');
+    const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [context.organizationId, legalEntityId, statement.period_end]);
+    const accountingPeriodId = period.rows[0]?.id;
+    if (!accountingPeriodId) redirect('/settlements?error=closed-or-missing-period');
+    const batch = await db.query<{ id: string }>(
+      `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
+       values($1,$2,'settlement',$3,'approved',$4,$5,true) returning id`,
+      [context.organizationId, legalEntityId, `settlement-${settlementId}`, statement.prepared_by, statement.approved_by]
+    );
+    const lines = await db.query<{ id: string; line_type: string; amount_cents: string; source_reference: string | null }>(`select id,line_type,amount_cents::text,source_reference from settlement_lines where settlement_statement_id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
+    const reserveAmount = (lineType: string) => lines.rows.filter((row) => row.line_type === lineType).reduce((sum, row) => sum + -Number(row.amount_cents), 0);
+    const maintenanceReserveTotal = reserveAmount('maintenance_reserve_contribution');
+    const tireReserveTotal = reserveAmount('tire_reserve_contribution');
+    const escrowReserveTotal = reserveAmount('escrow_contribution');
+    const iftaAdministrationTotal = reserveAmount('ifta_administration_charge');
+    const supplementalInsuranceTotal = reserveAmount('supplemental_insurance_charge');
+    const ancillaryServiceTotal = reserveAmount('ancillary_service_charge');
+    const reserveTotal = maintenanceReserveTotal + tireReserveTotal + escrowReserveTotal;
+    const otherDeductions = Number(statement.total_deductions_cents) - reserveTotal - iftaAdministrationTotal - supplementalInsuranceTotal - ancillaryServiceTotal;
+    const compensationDebit = Number(statement.contractor_compensation_cents) + lines.rows.filter((row) => row.line_type === 'adjustment_credit').reduce((sum, row) => sum + Number(row.amount_cents), 0);
+    const net = Number(statement.net_settlement_cents);
+    const ancillaryGroups = await db.query<{ responsible_legal_entity_id: string; charge_total: string; commercial: string; external: string; charge_ids: string[] }>(
+      `select ce.responsible_legal_entity_id,
+              sum(ce.contractor_charge_cents)::text charge_total,
+              sum(ce.commercial_revenue_cents)::text commercial,
+              sum(ce.commission_revenue_cents + ce.referral_revenue_cents)::text external,
+              array_agg(ce.id) charge_ids
+         from ancillary_service_charge_events ce
+         join settlement_lines sl on sl.ancillary_service_charge_event_id=ce.id and sl.organization_id=ce.organization_id
+        where sl.settlement_statement_id=$1 and ce.organization_id=$2
+        group by ce.responsible_legal_entity_id`,
+      [settlementId, context.organizationId]
+    );
+    const carrierAncillaryServiceTotal = ancillaryGroups.rows.filter((row) => row.responsible_legal_entity_id === legalEntityId).reduce((sum, row) => sum + Number(row.charge_total), 0);
+    const externalAncillaryServiceTotal = ancillaryGroups.rows.filter((row) => row.responsible_legal_entity_id !== legalEntityId).reduce((sum, row) => sum + Number(row.charge_total), 0);
+    const postings = [
+      { code: '5000', debit: compensationDebit, credit: 0, memo: 'Contractor compensation and credits' },
+      { code: '2000', debit: 0, credit: Math.max(0, net), memo: 'Net contractor settlement payable' },
+      { code: '1100', debit: Math.max(0, -net), credit: 0, memo: 'Negative settlement contractor receivable' },
+      { code: '2100', debit: 0, credit: escrowReserveTotal, memo: 'Contractor-owned security escrow principal liability' },
+      { code: '2120', debit: 0, credit: maintenanceReserveTotal, memo: 'Contractor-owned maintenance reserve liability' },
+      { code: '2130', debit: 0, credit: tireReserveTotal, memo: 'Contractor-owned tire reserve liability' },
+      { code: '4100', debit: 0, credit: iftaAdministrationTotal, memo: 'IFTA commercial administration revenue; government pass-through excluded' },
+      { code: '2210', debit: 0, credit: supplementalInsuranceTotal, memo: 'Supplemental insurance clearing pending insurer-approved premium allocation' },
+      { code: '2230', debit: 0, credit: carrierAncillaryServiceTotal, memo: 'Carrier-responsible ancillary collections clearing; government/premium pass-through excluded from profit' },
+      { code: '2300', debit: 0, credit: externalAncillaryServiceTotal, memo: 'Ancillary collections due to responsible service-provider legal entities' },
+      { code: '2200', debit: 0, credit: otherDeductions, memo: 'Other authorized contractor deductions clearing' }
+    ].filter((row) => row.debit || row.credit);
+    const journalLineInputs = [];
+    for (const posting of postings) {
+      journalLineInputs.push({
+        ledger_account_id: await ledgerAccountId(db, context.organizationId!, legalEntityId, posting.code),
+        contractor_id: statement.contractor_id,
+        debit_cents: posting.debit,
+        credit_cents: posting.credit,
+        memo: posting.memo
+      });
+    }
+    const posted = await db.query<{ post_journal_entry: string }>(
+      `select post_journal_entry($1,$2,$3,$4,$5,$6,$7::jsonb,$8,null) as post_journal_entry`,
+      [context.organizationId, legalEntityId, batch.rows[0]!.id, accountingPeriodId, statement.period_end, `Synthetic settlement ${settlementId}`, JSON.stringify(journalLineInputs), context.session.userId]
+    );
+    const journalEntryId = posted.rows[0]!.post_journal_entry;
+    await db.query(`update settlement_statements set status='posted',posted_by=$1,posted_at=now(),journal_entry_id=$2 where id=$3 and organization_id=$4`, [context.session.userId, journalEntryId, settlementId, context.organizationId]);
+    await db.query(`update freight_transactions set status='settled' where settlement_statement_id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
+    await db.query(`update ancillary_service_charge_events ce set status='settled',updated_at=now() from settlement_lines sl where sl.ancillary_service_charge_event_id=ce.id and sl.settlement_statement_id=$1 and ce.organization_id=$2`, [settlementId, context.organizationId]);
+    for (const group of ancillaryGroups.rows) {
+      const commercial = Number(group.commercial);
+      const externalCompensation = Number(group.external);
+      if (!commercial && !externalCompensation) continue;
+      const entityPeriod = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [context.organizationId, group.responsible_legal_entity_id, statement.period_end]);
+      if (!entityPeriod.rows[0]) throw new Error('missing open accounting period for ancillary responsible legal entity');
+      const recognitionBatch = await db.query<{ id: string }>(
+        `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
+         values($1,$2,'ancillary_revenue_recognition',$3,'approved',$4,$5,true) returning id`,
+        [context.organizationId, group.responsible_legal_entity_id, `ancillary-recognition-${settlementId}-${group.responsible_legal_entity_id}`, statement.prepared_by, statement.approved_by]
+      );
+      const clearingOrReceivableCode = group.responsible_legal_entity_id === legalEntityId ? '2230' : '1200';
+      const recognitionLines = [];
+      if (commercial) recognitionLines.push(
+        { ledger_account_id: await ledgerAccountId(db, context.organizationId!, group.responsible_legal_entity_id, clearingOrReceivableCode), contractor_id: statement.contractor_id, debit_cents: commercial, credit_cents: 0, memo: 'Ancillary service commercial revenue recognition clearing/receivable' },
+        { ledger_account_id: await ledgerAccountId(db, context.organizationId!, group.responsible_legal_entity_id, '4200'), contractor_id: statement.contractor_id, debit_cents: 0, credit_cents: commercial, memo: 'Ancillary optional-service commercial revenue in responsible legal entity' }
+      );
+      if (externalCompensation) recognitionLines.push(
+        { ledger_account_id: await ledgerAccountId(db, context.organizationId!, group.responsible_legal_entity_id, '1150'), contractor_id: statement.contractor_id, debit_cents: externalCompensation, credit_cents: 0, memo: 'Ancillary commission/referral compensation receivable pending legal authorization' },
+        { ledger_account_id: await ledgerAccountId(db, context.organizationId!, group.responsible_legal_entity_id, '4210'), contractor_id: statement.contractor_id, debit_cents: 0, credit_cents: externalCompensation, memo: 'Ancillary commission/referral revenue in responsible legal entity' }
+      );
+      const recognitionPosted = await db.query<{ post_journal_entry: string }>(
+        `select post_journal_entry($1,$2,$3,$4,$5,$6,$7::jsonb,$8,null) as post_journal_entry`,
+        [context.organizationId, group.responsible_legal_entity_id, recognitionBatch.rows[0]!.id, entityPeriod.rows[0]!.id, statement.period_end, `Ancillary revenue recognition for synthetic settlement ${settlementId}`, JSON.stringify(recognitionLines), context.session.userId]
+      );
+      await db.query(`update ancillary_service_charge_events set journal_entry_id=$3,updated_at=now() where organization_id=$1 and id=any($2::uuid[])`, [context.organizationId, group.charge_ids, recognitionPosted.rows[0]!.post_journal_entry]);
+    }
+    for (const row of lines.rows.filter((line) => ['maintenance_reserve_contribution','tire_reserve_contribution','escrow_contribution'].includes(line.line_type))) {
+      const accountType = row.line_type === 'escrow_contribution' ? 'security_escrow' : row.line_type === 'maintenance_reserve_contribution' ? 'maintenance_reserve' : 'tire_reserve';
+      const account = await db.query<{ id: string }>(
+        `insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,$3,true)
+         on conflict(organization_id,contractor_id,account_type) do update set contractor_id=excluded.contractor_id returning id`,
+        [context.organizationId, statement.contractor_id, accountType]
+      );
+      const seq = await db.query<{ next: string }>(`select coalesce(max(sequence_number),0)+1 next from escrow_transactions where escrow_account_id=$1 and organization_id=$2`, [account.rows[0]!.id, context.organizationId]);
+      await db.query(
+        `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,authorized_by,approved_by,settlement_line_id,source_reference,synthetic)
+         values($1,$2,current_date,$3,'contribution',$4,$4,0,$5,$6,$7,$8,$9,true)`,
+        [context.organizationId, account.rows[0]!.id, seq.rows[0]!.next, -Number(row.amount_cents), `Reserve contribution from settlement ${settlementId}`, context.session.userId, statement.approved_by, row.id, row.source_reference]
+      );
+    }
+    await db.query(
+      `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,settlement_statement_id,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status)
+       select $1,$2,'settlement_journal_control',ss.id,ss.period_start,ss.period_end,ss.contractor_compensation_cents,
+              (select coalesce(sum(debit_cents),0) from journal_lines where journal_entry_id=$4 and organization_id=$1),'matched'
+         from settlement_statements ss where ss.id=$3 and ss.organization_id=$1`,
+      [context.organizationId, legalEntityId, settlementId, journalEntryId]
+    );
+    await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.posted', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ journalEntryId }) }, db);
+  });
+  redirect('/settlements?posted=1');
+}

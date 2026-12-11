@@ -1,0 +1,45 @@
+--- a6427be1e56fabf2fc337a7f1b6ca5b8041956cb/documents/settlement-deduction-chargeback-authorization.docx extracted text
++++ working/documents/settlement-deduction-chargeback-authorization.docx extracted text
+@@ -1,14 +1,14 @@
+ Settlement Deduction and Charge-Back Authorization
+ Detailed authorization for every settlement deduction, computation method, frequency, documentation requirement, and dispute procedure.
+-TEMPLATE — NOT FOR SIGNATURE — COUNSEL REVIEW REQUIRED
++FINAL-FORM AGREEMENT PENDING LEGAL AND BUSINESS APPROVAL — NOT FOR SIGNATURE — COUNSEL REVIEW REQUIRED
+ Document control
+-STATUS BANNER: TEMPLATE — NOT FOR SIGNATURE
++STATUS BANNER: FINAL-FORM AGREEMENT PENDING LEGAL AND BUSINESS APPROVAL — NOT FOR SIGNATURE
+ EXECUTION BLOCKED — placeholders, business inputs, and counsel approvals incomplete.
+ COUNSEL/STRUCTURAL REVIEW REQUIRED — LESSOR INDEPENDENCE NOT VERIFIED.
+ EQUIPMENT_LESSOR_INDEPENDENCE_VERIFIED = false
+ Document ID: TP-LP-007
+-Version: 0.3.0-supplemental
+-Status: TEMPLATE — NOT FOR SIGNATURE
++Version: 1.0.0-final-form-pending-counsel-2026-12-09
++Status: FINAL-FORM AGREEMENT PENDING LEGAL AND BUSINESS APPROVAL — NOT FOR SIGNATURE
+ Effective date: BUSINESS INPUT REQUIRED
+ Last reviewed date: 2026-12-09
+ Owner: Truck Provider LLC
+@@ -29,6 +29,7 @@
+ Trailer rental payment: $[350 standard used flatbed / 400 newer-model trailer] weekly. Documentation: independent trailer rental agreement, rent ledger, maintenance allocation, qualified-vendor safety/PM inspection record, and return-condition schedule. Rent creates no ownership credit. Trailer rental must not be a required carrier product or service under 49 CFR 376.12(i); Contractor may use a contractor-owned or third-party trailer if lawful and operationally compatible.
+ Contractor-elected physical damage / bobtail / occupational accident package: $[250 modeling placeholder] weekly or actual policy cost. Documentation: policy and invoice. Cargo and auto liability are included in Carrier margin and must not be duplicated as a weekly deduction.
+ ELD/telematics: $200/month (approximately $46.15/week) or actual disclosed cost. Documentation: service agreement. If law requires Carrier-specified ELD integration, the charge must still be actual disclosed cost without hidden markup.
++IRP/apportioned registration administration: $65/week plus $150 annual processing charge. Computation method: weekly charge multiplied by settlement weeks plus annual processing charge; underlying estimated cost is separately tracked at $45/week before incremental administration and reconciled against actual registration invoices. Documentation: registration invoice, jurisdiction allocation, mileage/weight data where applicable, and processing ledger.
+ 3. Variable deductions
+ Fuel card purchases: pump/retail price less passed-through provider discount, plus separately itemized $0.15/gallon fuel-card administration fee retained by Truck Provider LLC and any actual third-party card/network fee at cost. Documentation: pump transaction detail showing pump price, provider discount, retained administration fee, third-party card/network fee, final net price per gallon, gallons, and total cost. Neither Carrier nor any recruiter or agent may advertise “$0.22/gal fuel discount” without also prominently disclosing the retained administration fee in the same sentence or immediately adjacent disclosure.
+ Tolls: actual transaction cost less passed-through discount. Documentation: transponder record.
+@@ -37,13 +38,13 @@
+ IFTA, fuel tax, highway-use tax, and weight-mile tax: actual calculated liability as allocated in the lease. Documentation: miles, gallons, rates, credits.
+ Plates, permits, and 2290: actual cost or disclosed amortization; no markup.
+ 4. Contractor-owned maintenance account deductions
+-Maintenance account: $0.12 per dispatched mile under the AFC-style modeled program. No separate tire reserve is required; tires may be paid from the maintenance account. Reserve funds are Contractor funds, appear in a separate ledger, and unused amounts are refundable.
++Maintenance account: $0.12 per dispatched mile under the program. No separate tire reserve is required; tires may be paid from the maintenance account. Reserve funds are Contractor funds, appear in a separate ledger, and unused amounts are refundable.
+ 5. Protected settlement floor, insufficient settlement, and carryforward
+ In any week in which Contractor accepts and completes revenue-producing work and documented linehaul gross revenue is greater than zero, Contractor shall receive a minimum cash settlement distribution equal to 10% of documented linehaul gross revenue, even if authorized deductions would otherwise reduce net settlement below that amount or make it negative. Carrier-controlled deductions not collected because of the floor become documented deduction-deferral/carryforward amounts. This is not a wage, salary, guaranteed profit, or minimum-mile promise and does not apply in a week with no accepted revenue-producing work.
+ The carryforward ledger must show origin, date, amount, supporting document, dispute status, and amount remaining. No interest, administrative penalty, or hidden fee may be added unless separately disclosed and legally enforceable. Disputed amounts may not be collected while a good-faith dispute is pending. Recoupment is capped at 25% of the positive amount above the protected floor in any future week, although Contractor may voluntarily repay faster. Contractor remains responsible for direct payment obligations owed to the applicable independent equipment lessor even if Carrier does not deduct them from settlement; deferral of those independent-lessor obligations requires written lessor approval.
+ If Contractor walks away in good standing after following the return procedure, unrecovered market-driven deferral balance is waived rather than converted into a personal debt collection claim. This waiver does not apply to fraud, intentional damage, or finally determined contractor-caused charge-backs.
+ 6. Charge-back deductions
+-Charge-backs are permitted only for items specifically allocated in the lease and supported by documentation. Examples include cargo damage, property damage, contractor-caused fines, toll violations, equipment abuse, and customer deductions caused by Contractor. Documentation must be delivered before deduction.
++Charge-backs are permitted only for items specifically allocated in the lease and supported by documentation. Examples include cargo damage, property damage, contractor-caused fines, toll violations, equipment abuse, and customer deductions caused by Contractor. Computation method: actual documented allocated loss or exact third-party charge, less insurance, salvage, customer reversal, mitigation, duplicate payments, and amounts not legally/contractually allocated to Contractor. Documentation, causation analysis, calculation worksheet, and written explanation must be delivered before deduction.
+ 7. Prohibited deductions
+ Unless specifically signed by Contractor and legally enforceable, the following are prohibited: undocumented administrative fees, markup on insurance or carrier services, penalties for declining loads, mileage targets not disclosed in the Equipment Schedule, deductions because a customer failed to pay credit risk, and forfeiture of unused reserves.
+ 8. Deduction dispute procedure

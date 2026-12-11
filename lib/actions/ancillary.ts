@@ -1,0 +1,447 @@
+'use server';
+
+import crypto from 'node:crypto';
+import { redirect } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
+import { requireContractorContext, requirePermission } from '@/lib/auth/guard';
+import { systemDb, withDbContext } from '@/lib/db';
+import { auditLog, objectHash } from '@/lib/audit';
+import { calculateAncillaryServiceEconomics, type AncillaryPricingMode } from '@/lib/finance/ancillary';
+
+function requiredString(formData: FormData, key: string) {
+  const value = String(formData.get(key) ?? '').trim();
+  if (!value) throw new Error(`${key} is required`);
+  return value;
+}
+function optionalString(formData: FormData, key: string) {
+  const value = String(formData.get(key) ?? '').trim();
+  return value || null;
+}
+function cents(formData: FormData, key: string, fallback = 0) {
+  const raw = String(formData.get(key) ?? '').trim();
+  if (!raw) return fallback;
+  const value = Number(raw);
+  if (!Number.isSafeInteger(value) || value < 0) redirect(`/ancillary-revenue?error=invalid-${key}`);
+  return value;
+}
+function percent(formData: FormData, key: string, fallback = 0) {
+  const raw = String(formData.get(key) ?? '').trim();
+  if (!raw) return fallback;
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value < 0 || value > 1000) redirect(`/ancillary-revenue?error=invalid-${key}`);
+  return value;
+}
+function quantity(formData: FormData, key: string, fallback = 1) {
+  const raw = String(formData.get(key) ?? '').trim();
+  if (!raw) return fallback;
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value <= 0) redirect(`/ancillary-revenue?error=invalid-${key}`);
+  return value;
+}
+function ancillaryError(message: string): never {
+  redirect(`/ancillary-revenue?error=${encodeURIComponent(message)}`);
+}
+
+export async function upsertAncillaryServiceAction(formData: FormData) {
+  const context = await requirePermission('ancillary.manage');
+  const serviceId = optionalString(formData, 'serviceId');
+  const active = formData.get('active') === 'on';
+  const legalStatus = requiredString(formData, 'legalApprovalStatus');
+  const legalEvidenceDocumentId = optionalString(formData, 'legalEvidenceDocumentId');
+  const requiredLegal = formData.get('requiredLegalApproval') === 'on';
+  if (active && requiredLegal && (legalStatus !== 'approved' || !legalEvidenceDocumentId)) ancillaryError('activation-legal-evidence-required');
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      const values = [
+        context.organizationId, requiredString(formData, 'serviceKey'), requiredString(formData, 'name'), requiredString(formData, 'category'), optionalString(formData, 'serviceSubtype'), requiredString(formData, 'description'), requiredString(formData, 'responsibleLegalEntityId'), optionalString(formData, 'thirdPartyProvider'), optionalString(formData, 'inclusionKey'), requiredLegal, legalStatus, active, legalEvidenceDocumentId, active ? context.session.userId : null, cents(formData, 'contractorDisplayPriceCents'), optionalString(formData, 'contractorDisplayBillingFrequency') ?? 'usage', optionalString(formData, 'contractorCancellationSummary')
+      ];
+      const result = serviceId
+        ? await db.query<{ id: string }>(
+          `update ancillary_service_catalog set service_key=$2,name=$3,category=$4,service_subtype=$5,description=$6,responsible_legal_entity_id=$7,third_party_provider=$8,inclusion_key=$9,required_legal_approval=$10,legal_approval_status=$11,active=$12,legal_evidence_document_id=$13,contractor_display_price_cents=$15,contractor_display_billing_frequency=$16,contractor_cancellation_summary=coalesce($17,contractor_cancellation_summary),management_approved_by=coalesce($14,management_approved_by),management_approved_at=case when $12 then coalesce(management_approved_at,now()) else null end,updated_at=now() where id=$18 and organization_id=$1 returning id`,
+          [...values, serviceId]
+        )
+        : await db.query<{ id: string }>(
+          `insert into ancillary_service_catalog(organization_id,service_key,name,category,service_subtype,description,responsible_legal_entity_id,third_party_provider,inclusion_key,required_legal_approval,legal_approval_status,active,legal_evidence_document_id,management_approved_by,management_approved_at,contractor_display_price_cents,contractor_display_billing_frequency,contractor_cancellation_summary,synthetic)
+           values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,case when $12 then now() else null end,$15,$16,$17,true) returning id`,
+          values
+        );
+      if (!result.rows[0]) ancillaryError('service-not-found');
+      await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: serviceId ? 'ancillary.service_updated' : 'ancillary.service_created', entityType: 'ancillary_service_catalog', entityId: result.rows[0]!.id, afterHash: objectHash({ active, legalStatus }) }, db);
+    });
+  } catch (error) {
+    if (String(error instanceof Error ? error.message : error).includes('activation_requires_approval')) ancillaryError('activation-approval-control');
+    if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-service-key');
+    throw error;
+  }
+  revalidatePath('/ancillary-revenue');
+  redirect('/ancillary-revenue?service=saved');
+}
+
+export async function createAncillaryPriceVersionAction(formData: FormData) {
+  const context = await requirePermission('ancillary.manage');
+  const serviceId = requiredString(formData, 'serviceCatalogId');
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const next = await db.query<{ next: string }>(`select coalesce(max(version),0)+1 next from ancillary_service_price_versions where organization_id=$1 and service_catalog_id=$2`, [context.organizationId, serviceId]);
+    const payload = Object.fromEntries(formData.entries());
+    const pricingMode = requiredString(formData, 'pricingMode') as AncillaryPricingMode;
+    calculateAncillaryServiceEconomics({
+      key: serviceId, name: 'server validation', category: 'validation', fleetSize: 1, participationRatePercent: percent(formData, 'participationRatePercent') || 1,
+      eventsPerTruckPerYear: 1, contractorPriceCents: cents(formData, 'contractorPriceCents'), actualCostCents: cents(formData, 'actualCostCents'),
+      governmentFeeCents: cents(formData, 'governmentFeeCents'), premiumReimbursementCents: cents(formData, 'premiumReimbursementCents'), fixedAdministrationFeeCents: cents(formData, 'fixedAdministrationFeeCents'),
+      percentageMarkupPercent: percent(formData, 'percentageMarkup'), targetGrossMarginPercent: percent(formData, 'targetGrossMarginPercent'),
+      authorizedCompensationPercent: percent(formData, 'authorizedCompensationPercent'), authorizedReferralCompensationCents: cents(formData, 'authorizedReferralCompensationCents'),
+      incrementalAdministrationCostCents: cents(formData, 'incrementalAdministrationCostCents'), discountCreditCents: cents(formData, 'discountCreditCents'),
+      billingFrequency: requiredString(formData, 'billingFrequency') as never, pricingMode
+    });
+    const result = await db.query<{ id: string }>(
+      `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,effective_to,status,actual_cost_cents,government_fee_cents,premium_reimbursement_cents,contractor_price_cents,fixed_administration_fee_cents,percentage_markup,target_gross_margin_percent,authorized_compensation_percent,authorized_referral_compensation_cents,incremental_administration_cost_cents,pricing_mode,billing_frequency,participation_rate_percent,discount_credit_cents,cancellation_proration_method,terms_summary,version_hash,approved_by,approved_at)
+       values($1,$2,$3,$4::date,$5::date,'approved_for_modeling',$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,now()) returning id`,
+      [context.organizationId, serviceId, next.rows[0]!.next, requiredString(formData, 'effectiveFrom'), optionalString(formData, 'effectiveTo'), cents(formData, 'actualCostCents'), cents(formData, 'governmentFeeCents'), cents(formData, 'premiumReimbursementCents'), cents(formData, 'contractorPriceCents'), cents(formData, 'fixedAdministrationFeeCents'), percent(formData, 'percentageMarkup'), percent(formData, 'targetGrossMarginPercent'), percent(formData, 'authorizedCompensationPercent'), cents(formData, 'authorizedReferralCompensationCents'), cents(formData, 'incrementalAdministrationCostCents'), pricingMode, requiredString(formData, 'billingFrequency'), percent(formData, 'participationRatePercent'), cents(formData, 'discountCreditCents'), requiredString(formData, 'cancellationProrationMethod'), optionalString(formData, 'termsSummary'), crypto.createHash('sha256').update(JSON.stringify(payload)).digest('hex'), context.session.userId]
+    );
+    await db.query(`update ancillary_service_price_versions set status='superseded' where organization_id=$1 and service_catalog_id=$2 and id<>$3 and status='approved_for_modeling' and effective_to is null`, [context.organizationId, serviceId, result.rows[0]!.id]);
+    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.price_version_created', entityType: 'ancillary_service_price_version', entityId: result.rows[0]!.id, afterHash: objectHash(payload) }, db);
+  });
+  revalidatePath('/ancillary-revenue');
+  redirect('/ancillary-revenue?price=versioned');
+}
+
+async function validateElectionInputs(db: { query: (text: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> }, organizationId: string, contractorId: string, serviceId: string, priceVersionId: string) {
+  const service = await db.query(`select id,inclusion_key,active,legal_approval_status,required_legal_approval from ancillary_service_catalog where id=$1 and organization_id=$2`, [serviceId, organizationId]);
+  if (!service.rows[0]) ancillaryError('service-not-found');
+  const version = await db.query(`select id from ancillary_service_price_versions where id=$1 and organization_id=$2 and service_catalog_id=$3`, [priceVersionId, organizationId, serviceId]);
+  if (!version.rows[0]) ancillaryError('price-version-mismatch');
+  const contractor = await db.query(`select id from contractors where id=$1 and organization_id=$2`, [contractorId, organizationId]);
+  if (!contractor.rows[0]) ancillaryError('contractor-not-found');
+  return service.rows[0] as { inclusion_key: string | null };
+}
+
+export async function recordContractorServiceElectionAction(formData: FormData) {
+  const context = await requirePermission('ancillary.manage');
+  const contractorId = requiredString(formData, 'contractorId');
+  const serviceId = requiredString(formData, 'serviceCatalogId');
+  const priceVersionId = requiredString(formData, 'priceVersionId');
+  const affirmative = formData.get('affirmativeElection') === 'on';
+  if (!affirmative) ancillaryError('affirmative-election-required');
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      const service = await validateElectionInputs(db, context.organizationId!, contractorId, serviceId, priceVersionId);
+      const eligibilityStatus = optionalString(formData, 'eligibilityStatus') ?? 'pending';
+      if (!['pending','verified','ineligible','not_applicable'].includes(eligibilityStatus)) ancillaryError('invalid-eligibility-status');
+      const authorizationDocumentId = optionalString(formData, 'authorizationDocumentId');
+      const eligibilityEvidenceDocumentId = optionalString(formData, 'eligibilityEvidenceDocumentId') ?? authorizationDocumentId;
+      if (eligibilityStatus === 'verified' && !eligibilityEvidenceDocumentId) ancillaryError('verified-eligibility-requires-evidence');
+      const electionStatus = eligibilityStatus === 'verified' || eligibilityStatus === 'not_applicable' ? 'active' : eligibilityStatus === 'ineligible' ? 'rejected' : 'elected_pending_activation';
+      const result = await db.query<{ id: string }>(
+        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,authorization_document_id,eligibility_status,eligibility_evidence_document_id,eligibility_verified_at,eligibility_notes,effective_start,synthetic)
+         values($1,$2,$3,$4,$5,$6,true,$7,$8,$9,case when $8='verified' then now() else null end,$10,$11::date,true) returning id`,
+        [context.organizationId, contractorId, serviceId, priceVersionId, service.inclusion_key, electionStatus, authorizationDocumentId, eligibilityStatus, eligibilityEvidenceDocumentId, optionalString(formData, 'eligibilityNotes'), optionalString(formData, 'effectiveStart')]
+      );
+      await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.service_election_recorded', entityType: 'contractor_service_election', entityId: result.rows[0]!.id }, db);
+    });
+  } catch (error) {
+    if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-service-or-included-service-election');
+    throw error;
+  }
+  revalidatePath('/ancillary-revenue');
+  redirect('/ancillary-revenue?election=recorded');
+}
+
+export async function electOptionalServiceAction(formData: FormData) {
+  const context = await requireContractorContext('contractor.read');
+  const serviceId = requiredString(formData, 'serviceCatalogId');
+  if (formData.get('affirmativeElection') !== 'on') redirect('/portal?ancillary_error=affirmative-election-required');
+  if (!context.organizationId || !context.contractorId) redirect('/portal?ancillary_error=contractor-context-required');
+  try {
+    await systemDb(async (db) => {
+      const service = await db.query<{ id: string; inclusion_key: string | null }>(`select id,inclusion_key from ancillary_service_catalog where id=$1 and organization_id=$2`, [serviceId, context.organizationId]);
+      if (!service.rows[0]) redirect('/portal?ancillary_error=service-not-found');
+      const version = await db.query<{ id: string }>(`select id from ancillary_service_price_versions where organization_id=$1 and service_catalog_id=$2 order by version desc limit 1`, [context.organizationId, serviceId]);
+      if (!version.rows[0]) redirect('/portal?ancillary_error=price-version-not-found');
+      const contractor = await db.query(`select id from contractors where id=$1 and organization_id=$2`, [context.contractorId, context.organizationId]);
+      if (!contractor.rows[0]) redirect('/portal?ancillary_error=contractor-not-found');
+      const result = await db.query<{ id: string }>(
+        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,effective_start,synthetic)
+         values($1,$2,$3,$4,$5,'elected_pending_activation',true,$6::date,true) returning id`,
+        [context.organizationId, context.contractorId, serviceId, version.rows[0]!.id, service.rows[0]!.inclusion_key, optionalString(formData, 'effectiveStart')]
+      );
+      await auditLog({ organizationId: context.organizationId, contractorId: context.contractorId, actorUserId: context.session.userId, actorType: 'contractor', action: 'ancillary.contractor_service_elected', entityType: 'contractor_service_election', entityId: result.rows[0]!.id }, db);
+    });
+  } catch (error) {
+    if (String(error instanceof Error ? error.message : error).includes('duplicate key')) redirect('/portal?ancillary_error=duplicate-service-or-included-service-election');
+    throw error;
+  }
+  revalidatePath('/portal');
+  redirect('/portal?ancillary=elected');
+}
+
+export async function cancelContractorServiceElectionAction(formData: FormData) {
+  const context = await requirePermission('ancillary.manage');
+  const electionId = requiredString(formData, 'electionId');
+  const refundCents = cents(formData, 'cancellationRefundCents');
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const updated = await db.query<{ contractor_id: string }>(
+      `update contractor_service_elections set status='cancelled',cancelled_at=now(),cancellation_refund_cents=$3,updated_at=now() where id=$1 and organization_id=$2 and status<>'cancelled' returning contractor_id`,
+      [electionId, context.organizationId, refundCents]
+    );
+    if (!updated.rows[0]) ancillaryError('election-not-found-or-already-cancelled');
+    await db.query(
+      `update ancillary_service_charge_events set status='cancelled',updated_at=now()
+        where organization_id=$1 and contractor_service_election_id=$2 and status in ('pending_authorization','authorized')`,
+      [context.organizationId, electionId]
+    );
+    if (refundCents > 0) {
+      const refundableCharge = await db.query<{ id: string; responsible_legal_entity_id: string }>(
+        `select id,responsible_legal_entity_id from ancillary_service_charge_events
+          where organization_id=$1 and contractor_service_election_id=$2 and status in ('invoiced','settled','paid','refunded')
+          order by service_date desc,created_at desc limit 1`,
+        [context.organizationId, electionId]
+      );
+      const charge = refundableCharge.rows[0];
+      if (charge) {
+        const existingRefund = await db.query<{ count: string }>(
+          `select count(*)::text count from ancillary_service_financial_events where organization_id=$1 and charge_event_id=$2 and event_type='refund' and amount_cents=$3 and status<>'cancelled'`,
+          [context.organizationId, charge.id, refundCents]
+        );
+        if (Number(existingRefund.rows[0]!.count) === 0) {
+          await db.query(
+            `insert into ancillary_service_financial_events(organization_id,charge_event_id,event_type,amount_cents,responsible_legal_entity_id,event_date,status,notes,synthetic)
+             values($1,$2,'refund',$3,$4,current_date,'recorded','Election cancellation refund; posting remains subject to controlled accounting review',true)`,
+            [context.organizationId, charge.id, refundCents, charge.responsible_legal_entity_id]
+          );
+          await db.query(
+            `update ancillary_service_charge_events set refund_cents=refund_cents+$3,status='refunded',updated_at=now() where organization_id=$1 and id=$2`,
+            [context.organizationId, charge.id, refundCents]
+          );
+        }
+      }
+    }
+    await auditLog({ organizationId: context.organizationId, contractorId: updated.rows[0].contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.service_election_cancelled', entityType: 'contractor_service_election', entityId: electionId, afterHash: objectHash({ refundCents }) }, db);
+  });
+  revalidatePath('/ancillary-revenue');
+  redirect('/ancillary-revenue?election=cancelled');
+}
+
+export async function createAncillaryChargeEventAction(formData: FormData) {
+  const context = await requirePermission('ancillary.manage');
+  const electionId = requiredString(formData, 'electionId');
+  const contractorCharge = cents(formData, 'contractorChargeCents');
+  const government = cents(formData, 'governmentFeeCents');
+  const premium = cents(formData, 'premiumReimbursementCents');
+  const commercial = cents(formData, 'commercialRevenueCents');
+  if (contractorCharge < government + premium + commercial) ancillaryError('charge-components-exceed-contractor-charge');
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      const election = await db.query<{ contractor_id: string; service_catalog_id: string; responsible_legal_entity_id: string }>(
+        `select e.contractor_id,e.service_catalog_id,c.responsible_legal_entity_id from contractor_service_elections e join ancillary_service_catalog c on c.id=e.service_catalog_id and c.organization_id=e.organization_id where e.id=$1 and e.organization_id=$2`,
+        [electionId, context.organizationId]
+      );
+      if (!election.rows[0]) ancillaryError('election-not-found');
+      const invoice = requiredString(formData, 'invoiceNumber');
+      const result = await db.query<{ id: string }>(
+        `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,period_start,period_end,quantity,unit_charge_cents,contractor_charge_cents,government_fee_cents,premium_reimbursement_cents,commercial_revenue_cents,commission_revenue_cents,referral_revenue_cents,direct_cost_cents,incremental_administration_cost_cents,tax_collected_cents,discount_credit_cents,refund_cents,status,contractual_basis,supporting_document_id,source_reference,synthetic)
+         values($1,$2,$3,$4,$5,$6,$7::date,$8::date,$9::date,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,'pending_authorization',$23,$24,$25,true) returning id`,
+        [context.organizationId, electionId, election.rows[0]!.contractor_id, election.rows[0]!.service_catalog_id, election.rows[0]!.responsible_legal_entity_id, invoice, requiredString(formData, 'serviceDate'), optionalString(formData, 'periodStart'), optionalString(formData, 'periodEnd'), quantity(formData, 'quantity'), cents(formData, 'unitChargeCents', contractorCharge), contractorCharge, government, premium, commercial, cents(formData, 'commissionRevenueCents'), cents(formData, 'referralRevenueCents'), cents(formData, 'directCostCents'), cents(formData, 'incrementalAdministrationCostCents'), cents(formData, 'taxCollectedCents'), cents(formData, 'discountCreditCents'), cents(formData, 'refundCents'), optionalString(formData, 'contractualBasis'), optionalString(formData, 'supportingDocumentId'), optionalString(formData, 'sourceReference')]
+      );
+      await auditLog({ organizationId: context.organizationId, contractorId: election.rows[0]!.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.charge_created_pending_authorization', entityType: 'ancillary_service_charge_event', entityId: result.rows[0]!.id }, db);
+    });
+  } catch (error) {
+    if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-charge-or-invoice');
+    throw error;
+  }
+  revalidatePath('/ancillary-revenue');
+  redirect('/ancillary-revenue?charge=created');
+}
+
+export async function authorizeAncillaryChargeAction(formData: FormData) {
+  const context = await requirePermission('ancillary.manage');
+  const chargeId = requiredString(formData, 'chargeEventId');
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const gate = await db.query<{ active: boolean; legal_approval_status: string; required_legal_approval: boolean; contractor_id: string }>(
+      `select c.active,c.legal_approval_status,c.required_legal_approval,c.legal_evidence_document_id,e.contractor_id,e.eligibility_status,ce.commission_revenue_cents,ce.referral_revenue_cents from ancillary_service_charge_events ce join contractor_service_elections e on e.id=ce.contractor_service_election_id and e.organization_id=ce.organization_id join ancillary_service_catalog c on c.id=ce.service_catalog_id and c.organization_id=ce.organization_id where ce.id=$1 and ce.organization_id=$2`,
+      [chargeId, context.organizationId]
+    );
+    const row = gate.rows[0];
+    if (!row) ancillaryError('charge-not-found');
+    if (!row.active || (row.required_legal_approval && row.legal_approval_status !== 'approved')) ancillaryError('charge-activation-blocked-legal-approval');
+    if (!['verified','not_applicable'].includes(String((row as { eligibility_status?: string }).eligibility_status))) ancillaryError('charge-authorization-requires-verified-eligibility');
+    const regulatedCompensation = Number((row as { commission_revenue_cents?: string | number }).commission_revenue_cents ?? 0) + Number((row as { referral_revenue_cents?: string | number }).referral_revenue_cents ?? 0);
+    if (regulatedCompensation > 0 && (row.legal_approval_status !== 'approved' || !(row as { legal_evidence_document_id?: string | null }).legal_evidence_document_id)) ancillaryError('regulated-compensation-requires-approved-legal-evidence');
+    const updated = await db.query(`update ancillary_service_charge_events set status='authorized',updated_at=now() where id=$1 and organization_id=$2 and status='pending_authorization' returning id`, [chargeId, context.organizationId]);
+    if (!updated.rows[0]) ancillaryError('charge-not-authorizable');
+    await auditLog({ organizationId: context.organizationId, contractorId: row.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.charge_authorized_synthetic', entityType: 'ancillary_service_charge_event', entityId: chargeId }, db);
+  });
+  revalidatePath('/ancillary-revenue');
+  redirect('/ancillary-revenue?charge=authorized');
+}
+
+export async function recordAncillaryFinancialEventAction(formData: FormData) {
+  const context = await requirePermission('ancillary.manage');
+  const chargeId = requiredString(formData, 'chargeEventId');
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const charge = await db.query<{ responsible_legal_entity_id: string; contractor_id: string }>(`select responsible_legal_entity_id,contractor_id from ancillary_service_charge_events where id=$1 and organization_id=$2`, [chargeId, context.organizationId]);
+    if (!charge.rows[0]) ancillaryError('charge-not-found');
+    const result = await db.query<{ id: string }>(
+      `insert into ancillary_service_financial_events(organization_id,charge_event_id,event_type,amount_cents,responsible_legal_entity_id,event_date,status,notes,synthetic)
+       values($1,$2,$3,$4,$5,$6::date,'recorded',$7,true) returning id`,
+      [context.organizationId, chargeId, requiredString(formData, 'eventType'), cents(formData, 'amountCents'), charge.rows[0]!.responsible_legal_entity_id, optionalString(formData, 'eventDate'), optionalString(formData, 'notes')]
+    );
+    const eventType = requiredString(formData, 'eventType');
+    if (eventType === 'reversal') {
+      await db.query(`update ancillary_service_charge_events set status='reversed',updated_at=now() where organization_id=$1 and id=$2 and status not in ('cancelled','reversed')`, [context.organizationId, chargeId]);
+    } else if (eventType === 'refund') {
+      await db.query(`update ancillary_service_charge_events set refund_cents=greatest(refund_cents,$3),status='refunded',updated_at=now() where organization_id=$1 and id=$2 and status not in ('cancelled','reversed')`, [context.organizationId, chargeId, cents(formData, 'amountCents')]);
+    }
+    await auditLog({ organizationId: context.organizationId, contractorId: charge.rows[0].contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.financial_event_recorded', entityType: 'ancillary_service_financial_event', entityId: result.rows[0]!.id }, db);
+  });
+  revalidatePath('/ancillary-revenue');
+  redirect('/ancillary-revenue?financial=recorded');
+}
+
+export async function upsertRentalEquipmentItemAction(formData: FormData) {
+  const context = await requirePermission('ancillary.manage');
+  const itemId = optionalString(formData, 'rentalItemId');
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const params = [context.organizationId, requiredString(formData, 'itemType'), requiredString(formData, 'inventoryTag'), requiredString(formData, 'description'), cents(formData, 'acquisitionCostCents'), cents(formData, 'replacementValueCents'), requiredString(formData, 'conditionRating'), requiredString(formData, 'owningLegalEntityId'), formData.get('includedWithRequiredEquipment') === 'on'];
+    const result = itemId
+      ? await db.query<{ id: string }>(`update rental_equipment_items set item_type=$2,inventory_tag=$3,description=$4,acquisition_cost_cents=$5,replacement_value_cents=$6,condition_rating=$7,owning_legal_entity_id=$8,included_with_required_equipment=$9,updated_at=now() where id=$10 and organization_id=$1 returning id`, [...params, itemId])
+      : await db.query<{ id: string }>(`insert into rental_equipment_items(organization_id,item_type,inventory_tag,description,acquisition_cost_cents,replacement_value_cents,condition_rating,owning_legal_entity_id,included_with_required_equipment,synthetic) values($1,$2,$3,$4,$5,$6,$7,$8,$9,true) returning id`, params);
+    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: itemId ? 'ancillary.rental_item_updated' : 'ancillary.rental_item_created', entityType: 'rental_equipment_item', entityId: result.rows[0]!.id }, db);
+  });
+  revalidatePath('/ancillary-revenue');
+  redirect('/ancillary-revenue?rental=item-saved');
+}
+
+export async function assignRentalEquipmentAction(formData: FormData) {
+  const context = await requirePermission('ancillary.manage');
+  const itemId = requiredString(formData, 'rentalItemId');
+  const contractorId = requiredString(formData, 'contractorId');
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      const item = await db.query<{ included_with_required_equipment: boolean; status: string }>(`select included_with_required_equipment,status from rental_equipment_items where id=$1 and organization_id=$2`, [itemId, context.organizationId]);
+      if (!item.rows[0] || item.rows[0].status !== 'available') ancillaryError('rental-item-unavailable');
+      if (item.rows[0].included_with_required_equipment && cents(formData, 'weeklyChargeCents') > 0) ancillaryError('included-equipment-cannot-be-separately-charged');
+      const result = await db.query<{ id: string }>(
+        `insert into rental_equipment_assignments(organization_id,rental_equipment_item_id,contractor_id,contractor_service_election_id,status,rental_start,rental_end,weekly_charge_cents,deposit_cents,synthetic)
+         values($1,$2,$3,$4,'active',$5::date,$6::date,$7,$8,true) returning id`,
+        [context.organizationId, itemId, contractorId, optionalString(formData, 'electionId'), requiredString(formData, 'rentalStart'), optionalString(formData, 'rentalEnd'), cents(formData, 'weeklyChargeCents'), cents(formData, 'depositCents')]
+      );
+      await db.query(`update rental_equipment_items set status='assigned',updated_at=now() where id=$1 and organization_id=$2`, [itemId, context.organizationId]);
+      await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.rental_equipment_assigned', entityType: 'rental_equipment_assignment', entityId: result.rows[0]!.id }, db);
+    });
+  } catch (error) {
+    if (String(error instanceof Error ? error.message : error).includes('no_overlapping')) ancillaryError('duplicate-overlapping-rental-assignment');
+    throw error;
+  }
+  revalidatePath('/ancillary-revenue');
+  redirect('/ancillary-revenue?rental=assigned');
+}
+
+export async function returnRentalEquipmentAction(formData: FormData) {
+  const context = await requirePermission('ancillary.manage');
+  const assignmentId = requiredString(formData, 'rentalAssignmentId');
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const updated = await db.query<{ rental_equipment_item_id: string; contractor_id: string }>(
+      `update rental_equipment_assignments set status=$3,ended_at=now(),return_condition=$4,damage_charge_cents=$5,deposit_refunded_cents=$6,updated_at=now() where id=$1 and organization_id=$2 and status='active' returning rental_equipment_item_id,contractor_id`,
+      [assignmentId, context.organizationId, requiredString(formData, 'returnStatus'), requiredString(formData, 'returnCondition'), cents(formData, 'damageChargeCents'), cents(formData, 'depositRefundedCents')]
+    );
+    if (!updated.rows[0]) ancillaryError('rental-assignment-not-found');
+    await db.query(`update rental_equipment_items set status=$3,updated_at=now() where id=$1 and organization_id=$2`, [updated.rows[0]!.rental_equipment_item_id, context.organizationId, requiredString(formData, 'returnStatus') === 'damaged' ? 'damaged' : 'available']);
+    await auditLog({ organizationId: context.organizationId, contractorId: updated.rows[0]!.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.rental_equipment_returned', entityType: 'rental_equipment_assignment', entityId: assignmentId }, db);
+  });
+  revalidatePath('/ancillary-revenue');
+  redirect('/ancillary-revenue?rental=returned');
+}
+
+async function createTaxDeadlineNotification(db: { query: (text: string, params?: unknown[]) => Promise<unknown> }, organizationId: string, filingId: string) {
+  await db.query(
+    `insert into notifications(organization_id,recipient_user_id,severity,title,body,action_url)
+     select $1,ur.user_id,case when f.due_date < current_date then 'critical' else 'warning' end,
+            'Ancillary tax/permit deadline ' || f.jurisdiction_code || ' ' || f.program_type || ' ' || f.id::text,
+            'Synthetic filing deadline ' || coalesce(f.due_date::text,'not set') || '; verify jurisdiction applicability, evidence, reconciliation, and pass-through allocation. This alert must never automate punitive contractor action.',
+            '/compliance'
+       from tax_compliance_filings f
+       join user_roles ur on ur.organization_id=f.organization_id and ur.role_code in ('compliance','financial_controller','company_owner')
+      where f.id=$2 and f.organization_id=$1 and f.due_date is not null and f.due_date <= current_date + interval '14 days'
+        and f.status not in ('filed','accepted','cancelled','not_applicable')
+        and not exists (select 1 from notifications n where n.organization_id=f.organization_id and n.recipient_user_id=ur.user_id and n.title='Ancillary tax/permit deadline ' || f.jurisdiction_code || ' ' || f.program_type || ' ' || f.id::text)`,
+    [organizationId, filingId]
+  );
+}
+
+export async function recordTaxComplianceFilingAction(formData: FormData) {
+  const context = await requirePermission('ancillary.manage');
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      const result = await db.query<{ id: string }>(
+        `insert into tax_compliance_filings(organization_id,contractor_id,contractor_service_election_id,service_catalog_id,responsible_legal_entity_id,jurisdiction_code,program_type,period_year,period_quarter,period_start,period_end,filing_frequency,due_date,renewal_date,miles,tax_liability_cents,government_payment_cents,administration_fee_cents,applies_to_operations,contractor_allocation_permitted,allocation_legal_review_status,status,reconciliation_notes,synthetic)
+         values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::date,$11::date,$12,$13::date,$14::date,$15,$16,$17,$18,$19,$20,$21,$22,$23,true) returning id`,
+        [context.organizationId, optionalString(formData, 'contractorId'), optionalString(formData, 'electionId'), optionalString(formData, 'serviceCatalogId'), requiredString(formData, 'responsibleLegalEntityId'), requiredString(formData, 'jurisdictionCode'), requiredString(formData, 'programType'), Number(optionalString(formData, 'periodYear') ?? 0) || null, Number(optionalString(formData, 'periodQuarter') ?? 0) || null, optionalString(formData, 'periodStart'), optionalString(formData, 'periodEnd'), optionalString(formData, 'filingFrequency'), optionalString(formData, 'dueDate'), optionalString(formData, 'renewalDate'), quantity(formData, 'miles', 0) || null, cents(formData, 'taxLiabilityCents'), cents(formData, 'governmentPaymentCents'), cents(formData, 'administrationFeeCents'), formData.get('appliesToOperations') === 'on', formData.get('contractorAllocationPermitted') === 'on', requiredString(formData, 'allocationLegalReviewStatus'), requiredString(formData, 'status'), optionalString(formData, 'reconciliationNotes')]
+      );
+      await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.tax_filing_recorded', entityType: 'tax_compliance_filing', entityId: result.rows[0]!.id }, db);
+      await createTaxDeadlineNotification(db, context.organizationId!, result.rows[0]!.id);
+    });
+  } catch (error) {
+    if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-tax-compliance-filing');
+    throw error;
+  }
+  revalidatePath('/ancillary-revenue');
+  redirect('/ancillary-revenue?tax=recorded');
+}
+
+export async function updateTaxComplianceFilingAction(formData: FormData) {
+  const context = await requirePermission('ancillary.manage');
+  const filingId = requiredString(formData, 'taxFilingId');
+  const status = requiredString(formData, 'status');
+  const evidence = optionalString(formData, 'filingEvidenceDocumentId');
+  if (['filed','accepted'].includes(status) && !evidence) ancillaryError('filing-evidence-required');
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const updated = await db.query(
+      `update tax_compliance_filings set status=$3,government_payment_cents=$4,administration_fee_cents=$5,filing_evidence_document_id=coalesce($6,filing_evidence_document_id),filed_at=case when $3 in ('filed','accepted') then now() else filed_at end,confirmation_number=$7,reconciliation_notes=$8,updated_at=now() where id=$1 and organization_id=$2 returning id`,
+      [filingId, context.organizationId, status, cents(formData, 'governmentPaymentCents'), cents(formData, 'administrationFeeCents'), evidence, optionalString(formData, 'confirmationNumber'), optionalString(formData, 'reconciliationNotes')]
+    );
+    if (!updated.rows[0]) ancillaryError('tax-filing-not-found');
+    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.tax_filing_updated', entityType: 'tax_compliance_filing', entityId: filingId, afterHash: objectHash({ status }) }, db);
+      await createTaxDeadlineNotification(db, context.organizationId!, filingId);
+  });
+  revalidatePath('/ancillary-revenue');
+  redirect('/ancillary-revenue?tax=updated');
+}
+
+export async function upsertMaintenanceServiceOrderAction(formData: FormData) {
+  const context = await requirePermission('ancillary.manage');
+  const orderId = optionalString(formData, 'maintenanceOrderId');
+  const covered = formData.get('coveredByAgreement') === 'on';
+  if (covered && cents(formData, 'sellingPriceCents') > 0) ancillaryError('included-maintenance-cannot-be-charged');
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const params = [context.organizationId, requiredString(formData, 'contractorId'), optionalString(formData, 'equipmentUnitId'), optionalString(formData, 'electionId'), requiredString(formData, 'serviceCategory'), requiredString(formData, 'serviceProviderEntityId'), requiredString(formData, 'description'), requiredString(formData, 'invoiceNumber'), requiredString(formData, 'status'), cents(formData, 'estimatedPartsCostCents'), cents(formData, 'estimatedLaborCostCents'), cents(formData, 'actualPartsCostCents'), cents(formData, 'actualLaborCostCents'), cents(formData, 'vendorExpenseCents'), cents(formData, 'sellingPriceCents'), covered, optionalString(formData, 'sourceReference')];
+    const result = orderId
+      ? await db.query<{ id: string }>(`update maintenance_service_orders set contractor_id=$2,equipment_unit_id=$3,contractor_service_election_id=$4,service_category=$5,service_provider_entity_id=$6,description=$7,invoice_number=$8,status=$9,estimated_parts_cost_cents=$10,estimated_labor_cost_cents=$11,actual_parts_cost_cents=$12,actual_labor_cost_cents=$13,vendor_expense_cents=$14,selling_price_cents=$15,covered_by_agreement=$16,source_reference=$17,updated_at=now() where id=$18 and organization_id=$1 returning id`, [...params, orderId])
+      : await db.query<{ id: string }>(`insert into maintenance_service_orders(organization_id,contractor_id,equipment_unit_id,contractor_service_election_id,service_category,service_provider_entity_id,description,invoice_number,status,estimated_parts_cost_cents,estimated_labor_cost_cents,actual_parts_cost_cents,actual_labor_cost_cents,vendor_expense_cents,selling_price_cents,covered_by_agreement,source_reference,synthetic) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,true) returning id`, params);
+    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: orderId ? 'ancillary.maintenance_order_updated' : 'ancillary.maintenance_order_created', entityType: 'maintenance_service_order', entityId: result.rows[0]!.id }, db);
+  });
+  revalidatePath('/ancillary-revenue');
+  redirect('/ancillary-revenue?maintenance=saved');
+}
+
+export async function upsertInsuranceCoverageDetailAction(formData: FormData) {
+  const context = await requirePermission('ancillary.manage');
+  const electionId = requiredString(formData, 'electionId');
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      const election = await db.query<{ contractor_id: string }>(`select contractor_id from contractor_service_elections where id=$1 and organization_id=$2`, [electionId, context.organizationId]);
+      if (!election.rows[0]) ancillaryError('election-not-found');
+      await db.query(
+        `insert into ancillary_insurance_coverage_details(organization_id,contractor_service_election_id,contractor_id,coverage_type,policy_number,insured_equipment_value_cents,premium_cents,deductible_cents,coverage_limit_cents,compensation_scenario_percent,compensation_classification,insurer_approval_status,licensing_evidence_document_id,effective_from,renewal_date,synthetic)
+         values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14::date,$15::date,true)
+         on conflict(organization_id,contractor_service_election_id) do update set coverage_type=excluded.coverage_type,policy_number=excluded.policy_number,insured_equipment_value_cents=excluded.insured_equipment_value_cents,premium_cents=excluded.premium_cents,deductible_cents=excluded.deductible_cents,coverage_limit_cents=excluded.coverage_limit_cents,compensation_scenario_percent=excluded.compensation_scenario_percent,compensation_classification=excluded.compensation_classification,insurer_approval_status=excluded.insurer_approval_status,licensing_evidence_document_id=excluded.licensing_evidence_document_id,effective_from=excluded.effective_from,renewal_date=excluded.renewal_date,updated_at=now()`,
+        [context.organizationId, electionId, election.rows[0]!.contractor_id, requiredString(formData, 'coverageType'), optionalString(formData, 'policyNumber'), cents(formData, 'insuredEquipmentValueCents'), cents(formData, 'premiumCents'), cents(formData, 'deductibleCents'), cents(formData, 'coverageLimitCents'), percent(formData, 'compensationScenarioPercent'), requiredString(formData, 'compensationClassification'), requiredString(formData, 'insurerApprovalStatus'), optionalString(formData, 'licensingEvidenceDocumentId'), optionalString(formData, 'effectiveFrom'), optionalString(formData, 'renewalDate')]
+      );
+      await auditLog({ organizationId: context.organizationId, contractorId: election.rows[0]!.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.insurance_coverage_saved', entityType: 'contractor_service_election', entityId: electionId }, db);
+    });
+  } catch (error) {
+    if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-overlapping-insurance-coverage');
+    throw error;
+  }
+  revalidatePath('/ancillary-revenue');
+  redirect('/ancillary-revenue?insurance=saved');
+}

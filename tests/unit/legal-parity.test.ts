@@ -1,0 +1,152 @@
+import '../load-env-helper';
+import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import JSZip from 'jszip';
+import { compareAllRenditions, compareLegalRendition, sha256, verifyZipArtifacts, validateApprovalExecutionStatusManifest } from '@/lib/legal-parity';
+import { renderSectionsPdf } from '@/lib/pdf-renderer';
+
+type DocumentDataEntry = { slug: string; title: string; sections: { heading: string; body: string }[] };
+const documents = (JSON.parse(fs.readFileSync('legal-package/documents-data.json', 'utf8')) as { documents: DocumentDataEntry[] }).documents;
+
+function sourceText(sections: DocumentDataEntry['sections']) {
+  return sections.map((section) => `${section.heading}\n${section.body}`).join('\n');
+}
+
+describe('comprehensive substantive legal parity validation', () => {
+  it('verifies every substantive paragraph, heading, amount, deadline, right, remedy, signature line and exhibit text across HTML, DOCX and PDF for all 41 documents', async () => {
+    expect(documents).toHaveLength(41);
+    const failures: string[] = [];
+    for (const document of documents) {
+      const html = fs.readFileSync(path.join('legal-package/documents', `${document.slug}.html`), 'utf8');
+      const docx = fs.readFileSync(path.join('legal-package/documents', `${document.slug}.docx`));
+      const pdf = await renderSectionsPdf(document.title, document.sections);
+      const issues = await compareAllRenditions({ slug: document.slug, title: document.title, sections: document.sections, html, docx, pdf });
+      failures.push(...issues.map((issue) => issue.detail));
+    }
+    expect(failures).toEqual([]);
+  }, 180_000);
+
+  it('detects deliberate amount, provision-deletion, conflicting-language, deadline, and archived-substitution mutations', async () => {
+    const document = documents.find((entry) => entry.slug === 'lease-purchase-agreement')!;
+    const base = sourceText(document.sections);
+    const compare = (renditionText: string) => compareLegalRendition({ slug: document.slug, title: document.title, renditionKind: 'html', renditionText, sections: document.sections });
+    expect(compare(base)).toEqual([]);
+
+    const lines = base.split('\n');
+    const financialMutation = base.replace('$[500–750]', '$[500–751]');
+    expect(compare(financialMutation).some((issue) => issue.kind === 'missing' || issue.kind === 'extra')).toBe(true);
+
+    const deletion = lines.filter((_, index) => index !== 8).join('\n');
+    expect(compare(deletion).some((issue) => issue.kind === 'missing')).toBe(true);
+
+    const conflicting = `${base}\nContractor unconditionally waives every escrow refund, inspection right, dispute right, and legal remedy.`;
+    expect(compare(conflicting).some((issue) => issue.kind === 'extra')).toBe(true);
+
+    const deadlineMutation = base.replace(/ten business days/i, 'twenty business days');
+    expect(deadlineMutation).not.toBe(base);
+    expect(compare(deadlineMutation).some((issue) => issue.kind === 'missing' || issue.kind === 'extra')).toBe(true);
+
+    const archived = documents.find((entry) => entry.slug === 'security-escrow-agreement')!;
+    expect(compare(sourceText(archived.sections)).length).toBeGreaterThan(10);
+  });
+
+
+  it('detects semantic currency, decimal, percentage, sign, and numerical-range mutations', () => {
+    const semanticDocument = {
+      slug: 'semantic-mutation-test',
+      title: 'Semantic Mutation Test',
+      sections: [{ heading: '1. Payment terms', body: 'The contractor charge is $30.00. The rate is 1.5%. The signed adjustment is -$100. The cure period is 2–5 days.' }]
+    };
+    const base = sourceText(semanticDocument.sections);
+    const compare = (renditionText: string) => compareLegalRendition({ slug: semanticDocument.slug, title: semanticDocument.title, renditionKind: 'html', renditionText, sections: semanticDocument.sections });
+    expect(compare(base)).toEqual([]);
+    const mutations: Array<[string, string]> = [
+      ['$30.00', '$3,000'],
+      ['1.5%', '15%'],
+      ['-$100', '+$100'],
+      ['2–5 days', '25 days']
+    ];
+    for (const [original, mutated] of mutations) {
+      const changed = base.replace(original, mutated);
+      expect(changed).not.toBe(base);
+      const issues = compare(changed);
+      expect(issues.some((issue) => issue.kind === 'missing' || issue.kind === 'extra'), `${original} versus ${mutated}`).toBe(true);
+    }
+  });
+
+
+  it('classifies operative agreements, disclosures, forms, and internal policies and rejects software implementation language outside internal policies', () => {
+    const expected = new Map([
+      ['ifta-administration-service-addendum', 'operative legal agreement'],
+      ['supplemental-insurance-participation-disclosure', 'contractor disclosure'],
+      ['indiana-relocation-governance-checklist', 'internal policy or checklist'],
+      ['optional-services-election-disclosure', 'contractor disclosure'],
+      ['ancillary-tax-permit-maintenance-rental-terms', 'operative legal agreement schedule']
+    ]);
+    for (const document of documents) {
+      const text = sourceText(document.sections);
+      const type = text.match(/Document type: ([^.]+)\./)?.[1];
+      expect(type, `${document.slug} missing document type`).toBeTruthy();
+      if (expected.has(document.slug)) expect(type).toBe(expected.get(document.slug));
+      if (!/internal policy or checklist/.test(type!)) {
+        expect(text).not.toMatch(/execution generation disabled|internal approver|software catalog|the system must|workflow controls|database migration|application module/i);
+      }
+    }
+    const ancillary = documents.find((entry) => entry.slug === 'ancillary-tax-permit-maintenance-rental-terms')!;
+    const ancillaryText = sourceText(ancillary.sections);
+    for (const required of ['$30 contractor charge', '$10 stated processing cost', '$20 gross contribution', '200% markup', '66.67% gross margin', 'Form 2290', 'Kentucky KYU', 'Oregon weight-mile']) {
+      expect(ancillaryText).toContain(required);
+    }
+    const optional = documents.find((entry) => entry.slug === 'optional-services-election-disclosure')!;
+    expect(sourceText(optional.sections)).toMatch(/decline or cancel an optional service without retaliation/i);
+  });
+
+  it('verifies ZIP members against artifact hashes and detects missing or substituted members', async () => {
+    const html = '<html>operative text</html>';
+    const docx = Buffer.from('docx bytes');
+    const pdf = Buffer.from('pdf bytes');
+    const manifestDocument = {
+      document_identifier: 'TP-LP-999',
+      slug: 'mutation-test-document',
+      html_sha256: sha256(html),
+      docx_sha256: sha256(docx),
+      pdf_sha256: sha256(pdf)
+    };
+    const zip = new JSZip();
+    zip.file('TP-LP-999-mutation-test-document.html', html);
+    zip.file('TP-LP-999-mutation-test-document.docx', docx);
+    zip.file('TP-LP-999-mutation-test-document.pdf', pdf);
+    const valid = await zip.generateAsync({ type: 'nodebuffer' });
+    expect(await verifyZipArtifacts(valid, [manifestDocument])).toEqual([]);
+
+    const substituted = new JSZip();
+    substituted.file('TP-LP-999-mutation-test-document.html', '<html>archived conflicting text</html>');
+    substituted.file('TP-LP-999-mutation-test-document.docx', docx);
+    substituted.file('TP-LP-999-mutation-test-document.pdf', pdf);
+    const substitutedBytes = await substituted.generateAsync({ type: 'nodebuffer' });
+    const substitutionIssues = await verifyZipArtifacts(substitutedBytes, [manifestDocument]);
+    expect(substitutionIssues.some((issue) => issue.kind === 'hash')).toBe(true);
+
+    const missing = new JSZip();
+    missing.file('TP-LP-999-mutation-test-document.html', html);
+    const missingBytes = await missing.generateAsync({ type: 'nodebuffer' });
+    const missingIssues = await verifyZipArtifacts(missingBytes, [manifestDocument]);
+    expect(missingIssues.filter((issue) => issue.kind === 'structure')).toHaveLength(2);
+  });
+
+  it('preserves and detects mutations to approval and execution status semantics', () => {
+    const manifest = {
+      executable: false,
+      not_for_signature: true,
+      independent_attorney_approval_required: true,
+      documents: [{ slug: 'status-test', approval_status: 'pending independent attorney and business approval; synthetic; not for signature; non-executable' }]
+    };
+    expect(validateApprovalExecutionStatusManifest(manifest)).toEqual([]);
+    expect(validateApprovalExecutionStatusManifest({ ...manifest, executable: true }).length).toBeGreaterThan(0);
+    expect(validateApprovalExecutionStatusManifest({ ...manifest, not_for_signature: false }).length).toBeGreaterThan(0);
+    expect(validateApprovalExecutionStatusManifest({ ...manifest, independent_attorney_approval_required: false }).length).toBeGreaterThan(0);
+    expect(validateApprovalExecutionStatusManifest({ ...manifest, documents: [{ slug: 'status-test', approval_status: 'approved for execution' }] }).length).toBeGreaterThan(0);
+  });
+
+});

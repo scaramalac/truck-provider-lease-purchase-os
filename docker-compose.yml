@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: truck-provider-lease-purchase-os-postgres
+    environment:
+      POSTGRES_USER: lpos
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in local shell or .env}
+      POSTGRES_DB: lease_purchase_os
+    ports:
+      - "54329:5432"
+    volumes:
+      - lpos-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lpos -d lease_purchase_os"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+volumes:
+  lpos-postgres-data:
