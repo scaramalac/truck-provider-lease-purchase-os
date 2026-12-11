@@ -81,12 +81,47 @@ async function createSyntheticContract(contractorName: string) {
   });
 }
 
+async function createAncillarySettlementCharges(contractorId: string, tag: string) {
+  return systemDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    const ownerId = (await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com' limit 1`)).rows[0]!.id;
+    const createCharge = async (key: string, entityName: string, category: string, chargeCents: number, governmentCents: number, commercialCents: number, directCostCents: number) => {
+      const entityId = (await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name=$2 limit 1`, [organizationId, entityName])).rows[0]!.id;
+      const service = await db.query<{ id: string }>(
+        `insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,required_legal_approval,legal_approval_status,active,management_approved_by,management_approved_at,contractor_display_price_cents,contractor_display_billing_frequency,synthetic)
+         values($1,$2,$3,$4,'Synthetic settlement accounting integration service',$5,false,'not_required',true,$6,now(),$7,'per_transaction',true) returning id`,
+        [organizationId, `${key}-${tag}`, `Synthetic ${key} ${tag}`, category, entityId, ownerId, chargeCents]
+      );
+      const version = await db.query<{ id: string }>(
+        `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,actual_cost_cents,government_fee_cents,contractor_price_cents,billing_frequency,terms_summary,version_hash,approved_by,approved_at)
+         values($1,$2,1,date '2026-01-01','approved_for_modeling',$3,$4,$5,'per_transaction','synthetic accounting fixture',$6,$7,now()) returning id`,
+        [organizationId, service.rows[0]!.id, directCostCents, governmentCents, chargeCents, `vh-${key}-${tag}`, ownerId]
+      );
+      const election = await db.query<{ id: string }>(
+        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,synthetic)
+         values($1,$2,$3,$4,'elected_pending_activation',true,true) returning id`,
+        [organizationId, contractorId, service.rows[0]!.id, version.rows[0]!.id]
+      );
+      const charge = await db.query<{ id: string }>(
+        `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,government_fee_cents,premium_reimbursement_cents,commercial_revenue_cents,direct_cost_cents,status,contractual_basis,synthetic)
+         values($1,$2,$3,$4,$5,$6,date '2026-12-11',$7,$8,0,$9,$10,'authorized','Synthetic written optional-service authorization for accounting integration test',true) returning id`,
+        [organizationId, election.rows[0]!.id, contractorId, service.rows[0]!.id, entityId, `ANC-${key}-${tag}`, chargeCents, governmentCents, commercialCents, directCostCents]
+      );
+      return charge.rows[0]!.id;
+    };
+    const carrierChargeId = await createCharge('carrier-permit', 'Truck Provider LLC', 'compliance_permit', 3000, 500, 2500, 1000);
+    const externalChargeId = await createCharge('external-maintenance', 'GFS Truck & Trailer Repair LLC', 'maintenance', 10000, 0, 8000, 6000);
+    return { carrierChargeId, externalChargeId };
+  });
+}
+
 test.setTimeout(150_000);
 
 test('synthetic settlement posts through three-person separation and escrow workflow calculates provisional interest', async ({ page, browser }) => {
   const tag = suffix();
   const contractorName = `Settlement Workflow ${tag} LLC`;
   const contract = await createSyntheticContract(contractorName);
+  const ancillaryCharges = await createAncillarySettlementCharges(contract.contractorId, tag);
   const approverEmail = `settlement-approver-${tag}@example.invalid`;
   const posterEmail = `settlement-poster-${tag}@example.invalid`;
   const correctorEmail = `settlement-corrector-${tag}@example.invalid`;
@@ -148,6 +183,21 @@ test('synthetic settlement posts through three-person separation and escrow work
   await expect(posterPage.getByText('Deductions and contractor-owned reserve contributions')).toBeVisible();
   await expect(posterPage.getByText('IFTA administration service charge')).toBeVisible();
   await expect(posterPage.getByText('Optional supplemental insurance charge')).toBeVisible();
+  await expect(posterPage.getByText('Synthetic carrier-permit')).toBeVisible();
+  await expect(posterPage.getByText('Synthetic external-maintenance')).toBeVisible();
+  const ancillaryLedger = await systemDb(async (db) => ({
+    charges: await db.query<{ id: string; status: string; journal_entry_id: string | null }>(`select id,status,journal_entry_id::text from ancillary_service_charge_events where id=any($1::uuid[]) order by invoice_number`, [[ancillaryCharges.carrierChargeId, ancillaryCharges.externalChargeId]]),
+    settlementLines: await db.query<{ code: string; credit: string }>(`select ca.code,sum(jl.credit_cents)::text credit from journal_lines jl join journal_entries je on je.id=jl.journal_entry_id and je.organization_id=jl.organization_id join settlement_statements ss on ss.journal_entry_id=je.id and ss.organization_id=je.organization_id join ledger_accounts la on la.id=jl.ledger_account_id and la.organization_id=jl.organization_id join chart_of_accounts ca on ca.id=la.chart_account_id and ca.organization_id=la.organization_id where ss.contractor_id=$1 and ca.code in ('2230','2300') group by ca.code`, [contract.contractorId]),
+    recognition: await db.query<{ entity_name: string; code: string; debit: string; credit: string }>(`select le.legal_name entity_name,ca.code,sum(jl.debit_cents)::text debit,sum(jl.credit_cents)::text credit from journal_lines jl join journal_entries je on je.id=jl.journal_entry_id and je.organization_id=jl.organization_id join legal_entities le on le.id=je.legal_entity_id and le.organization_id=je.organization_id join ledger_accounts la on la.id=jl.ledger_account_id and la.organization_id=jl.organization_id join chart_of_accounts ca on ca.id=la.chart_account_id and ca.organization_id=la.organization_id where je.memo like 'Ancillary revenue recognition for synthetic settlement%' and je.id in (select journal_entry_id from ancillary_service_charge_events where id=any($1::uuid[]) and journal_entry_id is not null) and ca.code in ('1200','2230','4200') group by le.legal_name,ca.code order by le.legal_name,ca.code`, [[ancillaryCharges.carrierChargeId, ancillaryCharges.externalChargeId]])
+  }));
+  expect(ancillaryLedger.charges.rows.map((row) => [row.status, Boolean(row.journal_entry_id)])).toEqual([['settled', true], ['settled', true]]);
+  expect(Object.fromEntries(ancillaryLedger.settlementLines.rows.map((row) => [row.code, row.credit]))).toEqual({ '2230': '3000', '2300': '10000' });
+  expect(ancillaryLedger.recognition.rows.map((row) => [row.entity_name, row.code, row.debit, row.credit])).toEqual([
+    ['GFS Truck & Trailer Repair LLC', '1200', '8000', '0'],
+    ['GFS Truck & Trailer Repair LLC', '4200', '0', '8000'],
+    ['Truck Provider LLC', '2230', '2500', '0'],
+    ['Truck Provider LLC', '4200', '0', '2500']
+  ]);
   await posterContext.close();
 
   const correctorContext = await browser.newContext();

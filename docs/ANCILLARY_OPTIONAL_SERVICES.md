@@ -7,10 +7,10 @@ This module is a synthetic-data management and disclosure system only. It does n
 - Database-backed configurable service catalog with effective-dated immutable price versions.
 - Management editing, activation blocking, legal approval status and required evidence controls.
 - Contractor affirmative election workflow in the contractor portal.
-- Contractor-facing service disclosures that exclude internal cost, margin and compensation information.
+- Contractor-facing service disclosures that exclude internal margins, compensation arrangements and entity-level economics while preserving required service-specific cost disclosure.
 - Invoice/charge decomposition separating contractor charge, government pass-through, premium reimbursement, commercial revenue, commission/referral compensation, direct cost, incremental administration cost, discounts, refunds and credits.
 - Settlement deduction integration through authorized charge events and linked settlement lines.
-- Responsible-legal-entity revenue recognition entries and linked reversal entries when a settlement is corrected.
+- Responsible-legal-entity revenue recognition entries, carrier/external clearing separation, and linked reversal entries when a settlement is corrected.
 - Rental inventory, condition, weekly charge, deposit, assignment, overlap prevention, return, damage and deposit-refund tracking.
 - Tax/permit filing records, duplicate prevention, jurisdiction applicability flag, allocation legal review, evidence requirement for filed/accepted statuses, and deadline notifications.
 - Insurance compensation scenario modeling at 0/5/10/15/20/25 percent with approval/licensing gates.
@@ -29,7 +29,7 @@ This module is a synthetic-data management and disclosure system only. It does n
 - Markup on cost: `(commercial revenue - direct cost) / direct cost`.
 - Gross margin: `(commercial revenue - direct cost) / commercial revenue`.
 
-The permit regression remains validated: $30 charge, $10 direct cost, $20 gross contribution, 200% markup on cost, and 66.67% gross margin before incremental administration expenses.
+The permit regression remains validated: $30 charge, $10 direct cost, $20 gross contribution, 200% markup on cost, and 66.67% gross margin before incremental administration expenses. Annual amounts are calculated before monthly display rounding so low-volume fractional-month scenarios reconcile exactly.
 
 ## Authoritative research used for workflow design
 
@@ -48,11 +48,11 @@ These public sources inform deadlines and applicability checks only; they are no
 
 | Requirement | Implementation evidence | Status |
 |---|---|---|
-| Configurable service catalog | migrations 0053-0058; ancillary management UI; server actions | Implemented in synthetic mode |
+| Configurable service catalog | migrations 0053-0059; ancillary management UI; server actions | Implemented in synthetic mode |
 | Contractor optional-service elections | contractor portal Optional Services card; affirmative election action | Implemented in synthetic mode |
 | Prevent duplicate services/inclusions | partial unique indexes and database tests | Implemented |
 | Prevent duplicate rental assignments | exclusion constraint and database test | Implemented |
-| Settlement/accounting integration | settlement line type, clearing account 2230, recognition accounts 4200/4210/1150/1200, reversal linkage | Implemented in synthetic mode |
+| Settlement/accounting integration | settlement line type, carrier clearing account 2230, external provider payable 2300, recognition accounts 4200/4210/1150/1200, activation trigger and reversal linkage | Implemented in synthetic mode |
 | Government/premium pass-through separation | charge decomposition constraint, accounting labels, portal disclosure | Implemented |
 | Deadline alerts/evidence/reconciliation | filing evidence gates, deadline notification, reconciliation notes/status | Implemented in synthetic mode |
 | Insurance compensation controls | scenarios 0/5/10/15/20/25 and approval/licensing fields | Modeling control implemented; no activation |

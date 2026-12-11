@@ -44,6 +44,18 @@ describe('ancillary database controls', () => {
     ))).rejects.toThrow(/ancillary_charge_decomposition_within_contractor_charge/);
   });
 
+  it('prevents direct authorization of charges for inactive or unapproved services', async () => {
+    const tag = suffix();
+    const setup = await seedService(tag);
+    const contractorId = await firstContractor(setup.organizationId);
+    const election = await systemDb(async (db) => (await db.query<{ id: string }>(`insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,synthetic) values($1,$2,$3,$4,$5,'cancelled',true,true) returning id`, [setup.organizationId, contractorId, setup.serviceId, setup.versionId, `inc-${tag}`])).rows[0]!.id);
+    await expect(systemDb(async (db) => db.query(
+      `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,government_fee_cents,premium_reimbursement_cents,commercial_revenue_cents,status,contractual_basis,synthetic)
+       values($1,$2,$3,$4,$5,$6,current_date,3000,500,0,2500,'authorized','test basis',true)`,
+      [setup.organizationId, election, contractorId, setup.serviceId, setup.entityId, `INV-AUTH-${tag}`]
+    ))).rejects.toThrow(/ancillary charge authorization requires an active approved service/);
+  });
+
   it('prevents overlapping active rental assignments for the same inventory item', async () => {
     const tag = suffix();
     const setup = await seedService(tag);

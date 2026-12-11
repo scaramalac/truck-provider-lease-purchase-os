@@ -794,14 +794,21 @@ async function main() {
 
     const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC'`, [organizationId]);
     const legalEntityId = entity.rows[0]?.id;
-    if (legalEntityId) {
+    const ledgerEntities = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1`, [organizationId]);
+    if (ledgerEntities.rows.length) {
       const accounts = [
         ['1000', 'Cash', 'asset', 'debit'],
         ['1100', 'Contractor receivable', 'asset', 'debit'],
+        ['1150', 'Ancillary compensation receivable', 'asset', 'debit'],
+        ['1200', 'Intercompany service-provider receivable', 'asset', 'debit'],
         ['2000', 'Contractor settlement payable', 'liability', 'credit'],
         ['2200', 'Contractor deductions clearing', 'liability', 'credit'],
         ['2210', 'Supplemental insurance clearing', 'liability', 'credit'],
+        ['2230', 'Ancillary service collections clearing', 'liability', 'credit'],
+        ['2300', 'Due to ancillary service providers', 'liability', 'credit'],
         ['4100', 'IFTA administration revenue', 'revenue', 'credit'],
+        ['4200', 'Ancillary optional-service revenue', 'revenue', 'credit'],
+        ['4210', 'Ancillary commission and referral revenue', 'revenue', 'credit'],
         ['2100', 'Escrow principal liability', 'liability', 'credit'],
         ['2110', 'Escrow interest payable', 'liability', 'credit'],
         ['2120', 'Maintenance reserve liability', 'liability', 'credit'],
@@ -810,22 +817,24 @@ async function main() {
         ['5000', 'Contractor compensation expense', 'expense', 'debit'],
         ['6000', 'Escrow interest expense', 'expense', 'debit']
       ];
-      for (const [code, name, type, normal] of accounts) {
-        const chart = await db.query<{ id: string }>(
-          `insert into chart_of_accounts(organization_id,legal_entity_id,code,name,account_type,normal_balance)
-           values($1,$2,$3,$4,$5,$6) on conflict do nothing returning id`,
-          [organizationId, legalEntityId, code, name, type, normal]
-        );
-        let chartId = chart.rows[0]?.id;
-        if (!chartId) chartId = (await db.query<{ id: string }>('select id from chart_of_accounts where organization_id=$1 and legal_entity_id=$2 and code=$3', [organizationId, legalEntityId, code])).rows[0]?.id;
-        await db.query('insert into ledger_accounts(organization_id,chart_account_id,legal_entity_id,name) values($1,$2,$3,$4) on conflict do nothing', [organizationId, chartId, legalEntityId, name]);
-      }
-      for (let month = 0; month < 12; month += 1) {
-        await db.query(
-          `insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status)
-           values($1,$2,(date '2026-01-01' + ($3::int * interval '1 month'))::date,(date '2026-01-01' + (($3::int + 1) * interval '1 month') - interval '1 day')::date,'open') on conflict do nothing`,
-          [organizationId, legalEntityId, month]
-        );
+      for (const ledgerEntity of ledgerEntities.rows) {
+        for (const [code, name, type, normal] of accounts) {
+          const chart = await db.query<{ id: string }>(
+            `insert into chart_of_accounts(organization_id,legal_entity_id,code,name,account_type,normal_balance)
+             values($1,$2,$3,$4,$5,$6) on conflict do nothing returning id`,
+            [organizationId, ledgerEntity.id, code, name, type, normal]
+          );
+          let chartId = chart.rows[0]?.id;
+          if (!chartId) chartId = (await db.query<{ id: string }>('select id from chart_of_accounts where organization_id=$1 and legal_entity_id=$2 and code=$3', [organizationId, ledgerEntity.id, code])).rows[0]?.id;
+          await db.query('insert into ledger_accounts(organization_id,chart_account_id,legal_entity_id,name) values($1,$2,$3,$4) on conflict do nothing', [organizationId, chartId, ledgerEntity.id, name]);
+        }
+        for (let month = 0; month < 12; month += 1) {
+          await db.query(
+            `insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status)
+             values($1,$2,(date '2026-01-01' + ($3::int * interval '1 month'))::date,(date '2026-01-01' + (($3::int + 1) * interval '1 month') - interval '1 day')::date,'open') on conflict do nothing`,
+            [organizationId, ledgerEntity.id, month]
+          );
+        }
       }
     }
 

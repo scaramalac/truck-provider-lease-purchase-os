@@ -327,6 +327,20 @@ export async function postSettlementAction(formData: FormData) {
     const otherDeductions = Number(statement.total_deductions_cents) - reserveTotal - iftaAdministrationTotal - supplementalInsuranceTotal - ancillaryServiceTotal;
     const compensationDebit = Number(statement.contractor_compensation_cents) + lines.rows.filter((row) => row.line_type === 'adjustment_credit').reduce((sum, row) => sum + Number(row.amount_cents), 0);
     const net = Number(statement.net_settlement_cents);
+    const ancillaryGroups = await db.query<{ responsible_legal_entity_id: string; charge_total: string; commercial: string; external: string; charge_ids: string[] }>(
+      `select ce.responsible_legal_entity_id,
+              sum(ce.contractor_charge_cents)::text charge_total,
+              sum(ce.commercial_revenue_cents)::text commercial,
+              sum(ce.commission_revenue_cents + ce.referral_revenue_cents)::text external,
+              array_agg(ce.id) charge_ids
+         from ancillary_service_charge_events ce
+         join settlement_lines sl on sl.ancillary_service_charge_event_id=ce.id and sl.organization_id=ce.organization_id
+        where sl.settlement_statement_id=$1 and ce.organization_id=$2
+        group by ce.responsible_legal_entity_id`,
+      [settlementId, context.organizationId]
+    );
+    const carrierAncillaryServiceTotal = ancillaryGroups.rows.filter((row) => row.responsible_legal_entity_id === legalEntityId).reduce((sum, row) => sum + Number(row.charge_total), 0);
+    const externalAncillaryServiceTotal = ancillaryGroups.rows.filter((row) => row.responsible_legal_entity_id !== legalEntityId).reduce((sum, row) => sum + Number(row.charge_total), 0);
     const postings = [
       { code: '5000', debit: compensationDebit, credit: 0, memo: 'Contractor compensation and credits' },
       { code: '2000', debit: 0, credit: Math.max(0, net), memo: 'Net contractor settlement payable' },
@@ -336,7 +350,8 @@ export async function postSettlementAction(formData: FormData) {
       { code: '2130', debit: 0, credit: tireReserveTotal, memo: 'Contractor-owned tire reserve liability' },
       { code: '4100', debit: 0, credit: iftaAdministrationTotal, memo: 'IFTA commercial administration revenue; government pass-through excluded' },
       { code: '2210', debit: 0, credit: supplementalInsuranceTotal, memo: 'Supplemental insurance clearing pending insurer-approved premium allocation' },
-      { code: '2230', debit: 0, credit: ancillaryServiceTotal, memo: 'Ancillary optional-service collections clearing; government/premium pass-through excluded from profit' },
+      { code: '2230', debit: 0, credit: carrierAncillaryServiceTotal, memo: 'Carrier-responsible ancillary collections clearing; government/premium pass-through excluded from profit' },
+      { code: '2300', debit: 0, credit: externalAncillaryServiceTotal, memo: 'Ancillary collections due to responsible service-provider legal entities' },
       { code: '2200', debit: 0, credit: otherDeductions, memo: 'Other authorized contractor deductions clearing' }
     ].filter((row) => row.debit || row.credit);
     const journalLineInputs = [];
@@ -357,17 +372,6 @@ export async function postSettlementAction(formData: FormData) {
     await db.query(`update settlement_statements set status='posted',posted_by=$1,posted_at=now(),journal_entry_id=$2 where id=$3 and organization_id=$4`, [context.session.userId, journalEntryId, settlementId, context.organizationId]);
     await db.query(`update freight_transactions set status='settled' where settlement_statement_id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
     await db.query(`update ancillary_service_charge_events ce set status='settled',updated_at=now() from settlement_lines sl where sl.ancillary_service_charge_event_id=ce.id and sl.settlement_statement_id=$1 and ce.organization_id=$2`, [settlementId, context.organizationId]);
-    const ancillaryGroups = await db.query<{ responsible_legal_entity_id: string; commercial: string; external: string; charge_ids: string[] }>(
-      `select ce.responsible_legal_entity_id,
-              sum(ce.commercial_revenue_cents)::text commercial,
-              sum(ce.commission_revenue_cents + ce.referral_revenue_cents)::text external,
-              array_agg(ce.id) charge_ids
-         from ancillary_service_charge_events ce
-         join settlement_lines sl on sl.ancillary_service_charge_event_id=ce.id and sl.organization_id=ce.organization_id
-        where sl.settlement_statement_id=$1 and ce.organization_id=$2
-        group by ce.responsible_legal_entity_id`,
-      [settlementId, context.organizationId]
-    );
     for (const group of ancillaryGroups.rows) {
       const commercial = Number(group.commercial);
       const externalCompensation = Number(group.external);
