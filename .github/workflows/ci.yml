@@ -60,6 +60,7 @@ jobs:
           grant usage on schema public to lpos_runtime_ci;
           grant select, insert, update, delete on all tables in schema public to lpos_runtime_ci;
           grant execute on all functions in schema public to lpos_runtime_ci;
+          grant usage on all sequences in schema public to lpos_runtime_ci;
           revoke update, delete on audit_events, escrow_transactions, escrow_interest_postings, purchase_payment_events from lpos_runtime_ci;
           SQL
       - name: Switch application validation to runtime database role
