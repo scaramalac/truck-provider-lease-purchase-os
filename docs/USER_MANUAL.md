@@ -31,7 +31,7 @@ Navigation is permission-filtered. A user sees only modules authorized by assign
 | Operating KPIs | KPI definitions/snapshots, data-quality status, cohort trends, alerts; insufficient data is shown honestly |
 | Compliance | launch gates, IFTA/insurance/relocation controls, governance controls, risks, corrective actions, workflows, notification center |
 | Disputes | synthetic dispute intake, status/evidence tracking, resolution records |
-| Legal Documents | 32-template blank legal package, immutable versions, HTML/DOCX/PDF parity, redlines, dependencies, approval status |
+| Legal Documents | 41-document blank legal package, immutable versions, HTML/DOCX/PDF parity, redlines, dependencies, approval status |
 | Reports | authorized audit search/export, supplemental control totals, ancillary control export |
 | Integrations | Datatruck CSV upload/preview/validation/approval/import history; no production write-back |
 | Administration | users, roles, invitations, organization selection, management decision register, security/session administration |
@@ -114,7 +114,13 @@ Contractors cannot access internal profitability, audit history, launch-gate evi
 
 Synthetic records are labeled synthetic. `insufficient_data` means the system does not have enough genuine records to calculate a reliable value; it is not a hidden zero or fabricated average. Blank legal documents are not approved contracts. Launch-gate evidence is not legal approval by itself.
 
-## 12. Common problems
+## 12. Management UAT walkthrough
+
+Open **Management UAT** in the navigation. The page provides a 16-step interactive walkthrough covering contractor creation, equipment registration, program selection, transaction configuration, populated agreement generation, optional services, profitability scenarios, synthetic freight import, settlement, escrow/reserve activity, maintenance, disputes, payoff/completion, title milestones, KPIs and exports.
+
+Use the included synthetic fixture at `/uat/synthetic-datatruck-freight-uat.csv` for the freight-import step. It creates only synthetic contractor, truck, assignment and freight records. The UAT page intentionally omits passwords and MFA secrets; use administrator-provisioned test credentials from the approved local secret store. The browser checklist is a convenience only and is not server-side approval evidence.
+
+## 13. Common problems
 
 | Problem | What to check |
 |---|---|

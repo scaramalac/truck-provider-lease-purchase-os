@@ -55,7 +55,7 @@ test('mobile contractor portal renders without horizontal overflow or serious ac
 
 test('mobile management shell keeps header actions within viewport', async ({ page }) => {
   await signInOwnerForMobile(page);
-  for (const path of ['/dashboard', '/profitability', '/lease-agreements']) {
+  for (const path of ['/dashboard', '/profitability', '/lease-agreements', '/uat']) {
     await page.goto(path);
     await page.waitForLoadState('networkidle');
     const measurement = await page.evaluate(() => ({

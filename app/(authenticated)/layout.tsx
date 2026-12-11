@@ -6,6 +6,7 @@ import { NavLink, Pill } from '@/components/ui/primitives';
 
 const navigation = [
   ['Executive Dashboard', '/dashboard', 'dashboard.executive.read'],
+  ['Management UAT', '/uat', 'dashboard.executive.read'],
   ['Contractors', '/contractors', 'contractor.read'],
   ['Equipment', '/equipment', 'equipment.read'],
   ['Lease Agreements', '/lease-agreements', 'contracts.read'],
