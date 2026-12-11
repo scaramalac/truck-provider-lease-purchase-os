@@ -1,0 +1,70 @@
+# Final defect and risk register
+
+Status date: 2026-12-11. This register separates confirmed defects from external/production risks. It must be updated before any pilot decision.
+
+## Confirmed defects corrected during development
+
+| ID | Confirmed defect | Correction / regression evidence | Status |
+|---|---|---|---|
+| DEF-001 | Equipment creation failed when optional model was omitted | form normalization plus regression test | closed |
+| DEF-002 | non-executive staff could enter an authorization redirect loop | permission-aware landing plus `/forbidden` regression | closed |
+| DEF-003 | valid freight batches failed approval / duplicate rows erased preview | import batch/row handling corrected and retested | closed |
+| DEF-004 | malformed/unclosed CSV input could swallow records or hide skipped rows | strict CSV parse errors, malformed-file regression, independent retest | closed |
+| DEF-005 | Unicode filenames broke downloads | Unicode-safe download token/header handling regression | closed |
+| DEF-006 | valid `.jpeg` uploads were rejected | extension/signature validation corrected | closed |
+| DEF-007 | duplicate previews blocked corrected imports and false duplicates appeared across batches | batch/revision/correction logic corrected | closed |
+| DEF-008 | MFA re-verification had a dead end | re-verification flow corrected | closed |
+| DEF-009 | contractor records could be saved to wrong organization and organization switching failed | explicit validated organization selection plus regression | closed |
+| DEF-010 | restore verification skipped tenant records or erased runtime access | coordinated restore fixed; migration/runtime roles separated in CI | closed |
+| DEF-011 | legal decision non-final updates failed and repeat seeding erased updates | upsert/update semantics corrected | closed |
+| DEF-012 | blank legal document previews | immutable generated HTML/PDF bytes corrected | closed |
+| DEF-013 | working capital/profit forecast/inclusive break-even calculations were wrong | exact financial-engine corrections plus regression tests | closed |
+| DEF-014 | permit annual economics were contaminated by monthly rounding | exact annual calculation; rounded months are display only | closed |
+| DEF-015 | ancillary calculator stale dropdown and election defect | corrected and independently retested | closed |
+| DEF-016 | CI MFA/setup, AWS-shaped fixture secret scan, YAML, audit sequence grant, audit ordering failures | CI/test-infrastructure corrections through integration hardening | closed |
+| DEF-017 | escrow overlap control treated contiguous end dates as overlapping | end-exclusive `[)` periods in migration `0068` plus regression | closed |
+| DEF-018 | production purchase activation controls could be bypassed for unresolved synthetic/legal characterization | migration `0067` database gate plus regression | closed |
+| DEF-019 | high-volume operational tables lacked tenant-aware performance indexes | migrations `0069`–`0070`; smoke performance evidence improved | closed |
+
+## Open technical limitations
+
+| ID | Limitation | Risk | Required treatment |
+|---|---|---|---|
+| TECH-001 | Recharts can emit width/height warnings while responsive containers initialize | noisy browser logs; possible transient chart rendering issue | investigate and correct chart container sizing before final pilot UI approval |
+| TECH-002 | Performance evidence is lifecycle-scale smoke data, not production load certification | larger fleets or multi-year data may expose additional bottlenecks | run production-like volume/load test before pilot; keep indexes/statistics under review |
+| TECH-003 | Browser compatibility evidence is Chromium-centered; mobile viewport has automated coverage but limited real-device evidence | Safari/Firefox/mobile browser differences possible | run final matrix on Chrome, Firefox, Safari/WebKit, mobile viewport before UAT |
+| TECH-004 | Custom authentication is implemented locally and not yet independently production-reviewed | authentication migration or hidden security defects possible | choose managed auth or obtain security review; preserve MFA/session/invitation/reset controls |
+| TECH-005 | Audit-chain immutability is database-internal tamper evidence only | privileged database attacker could alter chain/storage | implement independent immutable/off-platform retention before production |
+| TECH-006 | Local malware heuristics are not production malware scanning | malicious document upload risk in real operation | integrate approved scanning/quarantine service before real documents |
+| TECH-007 | Devin Review reports diff-size skip on the cumulative unmerged PR | automated review coverage is limited by platform diff size | use smaller future PRs after baseline merge; retain CI/manual/independent review evidence |
+| TECH-008 | Production monitoring, email delivery, managed object storage, scheduled jobs, bank/accounting/Datatruck production connections are not configured | operational failure or inability to use real workflows | complete external dependencies; do not describe them as integrated |
+| TECH-009 | Lifecycle simulation covers rich synthetic scenarios but cannot prove real-world behavioral/legal outcomes | false confidence risk | use controlled pilot UAT and counsel/accounting review |
+
+## Business/legal/accounting risks
+
+| ID | Risk | Impact | Required owner/action |
+|---|---|---|---|
+| RISK-001 | Lease-purchase transaction characterization unresolved: true lease, purchase-option lease, or secured financing | contract enforceability, title/lien, accounting, disclosure, litigation exposure | transportation and equipment-finance counsel must approve exact structure/document versions |
+| RISK-002 | 1099 independent-contractor classification may be challenged | tax, wage, benefit, insurance, penalty exposure | counsel/accountant review actual control facts and operating model |
+| RISK-003 | Equipment Group independence/arm's-length separation may be challenged | alter-ego, financing, tax, disclosure, liability exposure | counsel/accounting review ownership, governance, pricing, insurance, financing, documentation |
+| RISK-004 | Escrow/reserve deductions and refunds may violate Truth-in-Leasing or state rules if mismanaged | contractor claims, penalties, litigation | legal/accounting approval; strict reconciliation/refund deadlines |
+| RISK-005 | Ancillary insurance compensation/markup/referral model may require licensing or disclosure | regulatory and litigation exposure | insurance counsel/broker/licensing analysis before any charge or compensation |
+| RISK-006 | Permit/IFTA government fees inside service cost remain unresolved | incorrect profit/charge accounting and disclosure | management/counsel/accounting determination documented before activation |
+| RISK-007 | Indiana relocation and multi-jurisdiction registration/tax obligations uncertain | penalties or blocked operations | counsel/CPA licensing, tax, registration, employment/contractor analysis |
+| RISK-008 | Public historical exposure from prior public repositories/artifacts unknown | confidential information leakage, credential exposure, litigation evidence issues | preserve evidence, review history/traffic/forks/caches, rotate exposed credentials if any |
+| RISK-009 | Target margin or projections could be misunderstood as guaranteed driver/carrier outcomes | misleading disclosure/representation risk | label assumptions; use approved disclosure wording; never present projections as guarantees |
+| RISK-010 | Pilot contractors may not understand walk-away, completion, reserve, interest, or dispute terms | disputes/regulatory scrutiny | plain-language counsel-approved disclosures, onboarding acknowledgment, training |
+
+## Operational pilot controls
+
+- Initial pilot maximum: five contractors.
+- Weekly reconciliation of settlements, reserves, escrow, equipment ownership, and ancillary charges.
+- Named preparer/approver/poster for every financial posting.
+- Daily exception review during first month.
+- No optional-service charge unless signed affirmative election and legal approval are present.
+- No title promise or ownership representation beyond counsel-approved documents.
+- Stop-work criteria: reconciliation mismatch, missing contractor-owned funds, unauthorized charge, document/version mismatch, launch-gate bypass, security incident, legal hold, or counsel instruction.
+
+## Register maintenance
+
+The compliance module contains a database-backed risk and corrective-action register. This document is the point-in-time final development snapshot; operational users must keep the application register current.

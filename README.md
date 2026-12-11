@@ -54,4 +54,19 @@ The Vitest suite applies checks against a real PostgreSQL database, including te
 ## Repository boundaries
 
 Do not copy private implementation files, internal assumptions, legal research, credentials, security architecture, or confidential business records into the public recruiting/education repository. Public exports require an explicit allowlist and management approval. See `docs/PROVENANCE.md` and `docs/TABLE_DISPOSITION.md`.
+
+## Final review package
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Production readiness checklist](docs/PRODUCTION_READINESS.md)
+- [Requirements traceability matrix](docs/REQUIREMENTS_TRACEABILITY.md)
+- [Final delivery package inventory](docs/FINAL_DELIVERY_PACKAGE.md)
+- [User manual](docs/USER_MANUAL.md)
+- [Administrator manual](docs/ADMINISTRATOR_MANUAL.md)
+- [Deployment instructions](docs/DEPLOYMENT.md)
+- [Security assessment](docs/SECURITY_ASSESSMENT.md)
+- [Performance results](docs/PERFORMANCE.md)
+- [Controlled pilot plan](docs/CONTROLLED_PILOT_PLAN.md)
+- [Final defect and risk register](docs/FINAL_RISK_REGISTER.md)
+- [Synthetic lifecycle simulation](docs/SYNTHETIC_LIFECYCLE_SIMULATION.md)
 - [Ancillary optional services](docs/ANCILLARY_OPTIONAL_SERVICES.md)
