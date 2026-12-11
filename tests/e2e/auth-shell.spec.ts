@@ -341,3 +341,26 @@ test('owner can use contextual help and filtered operational reports', async ({ 
   expect(invalidResponse?.status()).toBeLessThan(500);
   await expect(page.getByRole('heading', { name: 'Reports' })).toBeVisible();
 });
+
+test('contractor portal requires MFA verification when MFA becomes required mid-session', async ({ page }) => {
+  const contractorEmail = 'synthetic.contractor1@example.invalid';
+  await page.goto('/login');
+  await page.locator('input[name="email"]').fill(contractorEmail);
+  await page.locator('input[name="password"]').fill(ownerPassword());
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.waitForURL(/portal/);
+  await systemDb(async (db) => {
+    await db.query('update users set mfa_required=true where email=$1', [contractorEmail]);
+    await db.query('update auth_sessions set mfa_verified=false where user_id=(select id from users where email=$1) and revoked_at is null', [contractorEmail]);
+  });
+  try {
+    await page.goto('/portal');
+    await page.waitForURL(/mfa-setup/);
+    await expect(page.getByText(/multifactor/i).first()).toBeVisible();
+  } finally {
+    await systemDb(async (db) => {
+      await db.query('update users set mfa_required=false where email=$1', [contractorEmail]);
+      await db.query('update auth_sessions set mfa_verified=true where user_id=(select id from users where email=$1) and revoked_at is null', [contractorEmail]);
+    });
+  }
+});

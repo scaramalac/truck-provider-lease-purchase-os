@@ -12,6 +12,7 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
   const params = await searchParams;
   const session = await getSessionUser();
   if (!session) redirect('/login');
+  if ((session.mfaRequired || session.mfaEnabled) && !session.mfaVerified) redirect('/mfa-setup');
   const context = await getUserContext(session.userId, session.selectedOrganizationId);
   const contractorId = context.roles.includes('contractor') ? context.contractorIds[0] : undefined;
   const contractorData = contractorId && context.organizationId ? await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId }, async (db) => {

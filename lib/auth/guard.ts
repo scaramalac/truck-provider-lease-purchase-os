@@ -27,6 +27,7 @@ export async function requireContractorContext(requiredPermission?: string) {
   const context = await getUserContext(session.userId, session.selectedOrganizationId);
   if (!context.organizationId) redirect('/login?error=no-organization');
   if (!context.roles.includes('contractor') || !context.contractorIds[0]) redirect('/dashboard');
+  if ((session.mfaRequired || session.mfaEnabled) && !session.mfaVerified) redirect('/mfa-setup');
   if (requiredPermission && !hasPermission(context.permissions, requiredPermission)) redirect('/forbidden');
   return { session, ...context, organizationId: context.organizationId as string, contractorId: context.contractorIds[0] as string };
 }
