@@ -64,8 +64,10 @@ test('desktop sidebar collapse and mobile navigation remain operable', async ({ 
   await expect(page.getByRole('link', { name: 'Legal Documents', exact: true })).toBeVisible();
   await page.locator('aside a').first().click();
   await page.waitForURL(/dashboard/);
-  const drawerBox = await page.locator('aside').boundingBox();
-  expect(drawerBox!.x + drawerBox!.width).toBeLessThanOrEqual(1);
+  await expect.poll(async () => {
+    const drawerBox = await page.locator('aside').boundingBox();
+    return drawerBox ? drawerBox.x + drawerBox.width : 0;
+  }).toBeLessThanOrEqual(1);
   await page.getByRole('button', { name: 'Open navigation' }).click();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
