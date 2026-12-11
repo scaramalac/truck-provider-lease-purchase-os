@@ -914,6 +914,26 @@ async function main() {
     );
     const refundCycleDays = refund.rows[0] ? Math.round((Date.parse(String(refund.rows[0].transaction_date).slice(0, 10)) - Date.parse(String(refund.rows[0].termination_date).slice(0, 10))) / 86400000) : null;
 
+    const persistedJournalEntries = await db.query<{ id: string }>(
+      `select distinct je.id
+         from journal_entries je
+         join posting_batches pb on pb.id=je.posting_batch_id and pb.organization_id=je.organization_id
+        where je.organization_id=$1
+          and je.status='posted'
+          and (
+            pb.source_reference like $2
+            or exists(
+              select 1 from settlement_statements ss
+               where ss.organization_id=je.organization_id
+                 and ss.journal_entry_id=je.id
+                 and ss.source_reference like $2
+            )
+          )
+        order by je.id`,
+      [organizationId, `${SIM}-%`]
+    );
+    const evidencedJournalEntryIds = Array.from(new Set([...journalEntryIds, ...persistedJournalEntries.rows.map((row) => row.id)]));
+
     const invariants = {
       fiveSyntheticContractors: (await counts(`select count(*)::text count from contractors c join contract_instances ci on ci.contractor_id=c.id and ci.organization_id=c.organization_id where c.organization_id=$1 and ci.input_hash like $2`, [organizationId, `${SIM}-contract-%`])) === 5,
       fourProgramStructuresCovered: (await counts(`select count(distinct program_option_code)::text count from contract_instances where organization_id=$1 and input_hash like $2`, [organizationId, `${SIM}-contract-%`])) === 4,
@@ -939,6 +959,7 @@ async function main() {
       resolvedDisputeCount: await counts(`select count(*)::text count from contractor_disputes where organization_id=$1 and subject=$2 and status='resolved'`, [organizationId, `${SIM} negative settlement review`]),
       postTitleRetentionEvents: await counts(`select count(*)::text count from contractor_lifecycle_events where organization_id=$1 and event_type in ('post_title_retention_6m_verified','post_title_retention_12m_verified')`, [organizationId]),
       kpiSnapshotCount: await counts(`select count(*)::text count from kpi_snapshots where organization_id=$1 and period_start=date '2026-01-01' and period_end=date '2029-01-31'`, [organizationId]),
+      journalEntryEvidenceCount: evidencedJournalEntryIds.length,
       productionContractExecutionGateApproved: (await db.query<{ approved: boolean }>(`select launch_gate_approved($1,'contract_execution') approved`, [organizationId])).rows[0]!.approved
     };
 
@@ -966,6 +987,7 @@ async function main() {
       ['dispute resolved', invariants.resolvedDisputeCount === 1],
       ['post-title retention observed', invariants.postTitleRetentionEvents === 2],
       ['KPI snapshots computed', invariants.kpiSnapshotCount > 0],
+      ['journal evidence includes lifecycle postings', invariants.journalEntryEvidenceCount >= 40],
       ['production execution gate remains unapproved', !invariants.productionContractExecutionGateApproved]
     ].filter(([, passed]) => !passed).map(([name]) => name);
 
@@ -993,7 +1015,7 @@ async function main() {
       failures,
       skippedInterestPeriods,
       settlementIds,
-      journalEntryIds,
+      journalEntryIds: evidencedJournalEntryIds,
       documentIds
     };
     evidence.configurationVersion = config.version;
