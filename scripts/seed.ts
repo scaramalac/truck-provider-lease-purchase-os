@@ -36,7 +36,7 @@ const permissions = [
   'documents.read', 'documents.write', 'documents.download', 'decisions.manage', 'decisions.legal_resolve', 'launch_gate.read', 'launch_gate.approve_business',
   'launch_gate.approve_financial', 'launch_gate.approve_legal', 'launch_gate.approve_technical',
   'ledger.prepare', 'ledger.approve', 'ledger.post', 'ancillary.read', 'ancillary.manage', 'performance.read', 'performance.analytics.read', 'performance.manage', 'performance.coach', 'performance.dispute.review', 'performance.read_self', 'performance.screening.review',
-  'legal.workflow.read', 'legal.workflow.manage', 'legal.signature.manage', 'legal.evidence.read', 'legal.contractor.read_self'
+  'legal.workflow.read', 'legal.workflow.manage', 'legal.signature.manage', 'legal.evidence.read', 'legal.workflow.read_self'
 ] as const;
 
 const rolePermissionMap: Record<string, string[]> = {
@@ -50,7 +50,7 @@ const rolePermissionMap: Record<string, string[]> = {
   maintenance_personnel: ['equipment.read','equipment.maintenance.write'],
   equipment_management: ['performance.read','ancillary.read','ancillary.manage','contractor.read','equipment.read','equipment.write','equipment.assign','purchase.read','title.read','title.manage','documents.read','launch_gate.read'],
   independent_auditor: ['performance.read','performance.analytics.read','legal.workflow.read','legal.evidence.read','dashboard.executive.read','finance.profitability.read','operations.kpi.read','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
-  contractor: ['performance.read_self','legal.contractor.read_self','contractor.read','settlement.read','escrow.read','purchase.read','dispute.create_self','documents.read','documents.download'],
+  contractor: ['performance.read_self','legal.workflow.read_self','contractor.read','settlement.read','escrow.read','purchase.read','dispute.create_self','documents.read','documents.download'],
   system_administrator: ['users.manage','integrations.manage','launch_gate.read','launch_gate.approve_technical']
 };
 

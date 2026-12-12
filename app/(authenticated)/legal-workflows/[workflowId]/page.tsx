@@ -1,0 +1,131 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { AlertTriangle, ArrowLeft, FileText, LockKeyhole, Scale, ShieldCheck } from 'lucide-react';
+import { requirePermission } from '@/lib/auth/guard';
+import { withDbContext } from '@/lib/db';
+import { recalculateLegalWorkflowAction } from '@/lib/actions/legal-workflow';
+import { buttonClass, Card, DataTable, MetricCard, PageHeader, Pill, secondaryButtonClass } from '@/components/ui/primitives';
+
+function listText(value: unknown): string {
+  if (!Array.isArray(value) || value.length === 0) return '—';
+  return value.map((entry) => String(entry).replaceAll('_', ' ')).join('; ');
+}
+
+function tone(status: string) {
+  if (['fully_executed', 'executed_copy_delivered', 'active', 'complete'].includes(status)) return 'green' as const;
+  if (['blocked', 'awaiting_information', 'awaiting_internal_approval', 'awaiting_countersignature'].includes(status)) return 'amber' as const;
+  if (['declined', 'voided', 'expired', 'disputed'].includes(status)) return 'red' as const;
+  return 'blue' as const;
+}
+
+export default async function LegalWorkflowDetailPage({ params }: { params: Promise<{ workflowId: string }> }) {
+  const { workflowId } = await params;
+  const context = await requirePermission('legal.workflow.read');
+  const canManage = context.permissions.has('legal.workflow.manage');
+  const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const workflow = await db.query<{
+      id: string; contractor_id: string; contract_instance_id: string | null; status: string; current_stage: string; transaction_facts: Record<string, unknown>; transaction_facts_hash: string; activation_blocked: boolean; blocking_reason: string; updated_at: string; legal_name: string; contractor_status: string;
+    }>(
+      `select wi.id,wi.contractor_id,wi.contract_instance_id,wi.status,wi.current_stage,wi.transaction_facts,wi.transaction_facts_hash,wi.activation_blocked,wi.blocking_reason,wi.updated_at::text,c.legal_name,c.status contractor_status
+       from legal_workflow_instances wi join contractors c on c.id=wi.contractor_id and c.organization_id=wi.organization_id
+       where wi.organization_id=$1 and wi.id=$2`,
+      [context.organizationId, workflowId]
+    );
+    if (!workflow.rows[0]) return null;
+    const counts = await db.query<{ required: string; conditional: string; optional: string; notApplicable: string; awaiting: string; blocked: string }>(
+      `select count(*) filter(where requirement_status='required')::text required,
+        count(*) filter(where requirement_status='conditionally_required')::text conditional,
+        count(*) filter(where requirement_status='optional')::text optional,
+        count(*) filter(where requirement_status='not_applicable')::text "notApplicable",
+        count(*) filter(where requirement_status='awaiting_information')::text awaiting,
+        count(*) filter(where execution_blocked=true)::text blocked
+       from legal_required_document_instances where organization_id=$1 and workflow_instance_id=$2`,
+      [context.organizationId, workflowId]
+    );
+    const stages = await db.query<{ stage_code: string; status: string; blocking_reasons: unknown; entered_at: string | null; completed_at: string | null }>(
+      `select stage_code,status,blocking_reasons,entered_at::text,completed_at::text from legal_workflow_stage_instances where organization_id=$1 and workflow_instance_id=$2 order by stage_code`,
+      [context.organizationId, workflowId]
+    );
+    const documents = await db.query<{
+      id: string; document_identifier: string; slug: string; title: string; category: string; lifecycle_stage: string; required_manifest_status: string; requirement_status: string; state: string; applicability_reason: string; not_applicable_reason: string | null; signature_requirement: string; electronic_signature_eligibility: string; blocking_exceptions: unknown; execution_blocking_effect: string; generated_document_id: string | null;
+    }>(
+      `select rdi.id,me.document_identifier,me.slug,me.title,me.category,me.lifecycle_stage,me.required_status required_manifest_status,rdi.requirement_status,rdi.state,rdi.applicability_reason,rdi.not_applicable_reason,me.signature_requirement,me.electronic_signature_eligibility,rdi.blocking_exceptions,me.execution_blocking_effect,rdi.generated_document_id
+       from legal_required_document_instances rdi join legal_document_manifest_entries me on me.id=rdi.manifest_entry_id and me.organization_id=rdi.organization_id
+       where rdi.organization_id=$1 and rdi.workflow_instance_id=$2
+       order by me.document_identifier`,
+      [context.organizationId, workflowId]
+    );
+    const dependencies = await db.query<{ document_identifier: string; depends_on: string | null; external_reference: string | null; dependency_type: string; required: boolean }>(
+      `select me.document_identifier,depme.document_identifier depends_on,dr.external_reference,dr.dependency_type,dr.required
+       from legal_document_dependency_rules dr
+       join legal_document_manifest_entries me on me.id=dr.manifest_entry_id and me.organization_id=dr.organization_id
+       left join legal_document_manifest_entries depme on depme.id=dr.depends_on_manifest_entry_id and depme.organization_id=dr.organization_id
+       where dr.organization_id=$1 order by me.document_identifier,depme.document_identifier limit 200`,
+      [context.organizationId]
+    );
+    const events = await db.query<{ event_type: string; actor_type: string; created_at: string; event_payload: unknown }>(
+      `select event_type,actor_type,created_at::text,event_payload from legal_workflow_events where organization_id=$1 and workflow_instance_id=$2 order by created_at desc limit 30`,
+      [context.organizationId, workflowId]
+    );
+    return { workflow: workflow.rows[0], counts: counts.rows[0]!, stages: stages.rows, documents: documents.rows, dependencies: dependencies.rows, events: events.rows };
+  });
+  if (!data) notFound();
+  const { workflow } = data;
+
+  return <main className="space-y-6">
+    <PageHeader
+      eyebrow={<><Pill tone="blue">Legal workflow</Pill><Pill tone="amber">synthetic nonbinding</Pill><Pill tone="red">execution blocked</Pill></>}
+      title={workflow.legal_name}
+      description="Document-level applicability, missing facts, legal blockers, dependencies and immutable workflow evidence. No document shown here is approved for production execution."
+      actions={<><Link href="/legal-workflows" className={secondaryButtonClass}><ArrowLeft className="h-4 w-4" />Command center</Link>{canManage ? <form action={recalculateLegalWorkflowAction}><input type="hidden" name="workflowInstanceId" value={workflow.id} /><input type="hidden" name="returnPath" value={`/legal-workflows/${workflow.id}`} /><button className={buttonClass} type="submit">Recalculate checklist</button></form> : null}</>}
+    />
+
+    <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-6">
+      <MetricCard label="Required" value={data.counts.required} detail="mandatory applicable documents" tone="blue" icon={<FileText className="h-5 w-5" />} />
+      <MetricCard label="Conditional" value={data.counts.conditional} detail="condition satisfied" tone="cyan" icon={<Scale className="h-5 w-5" />} />
+      <MetricCard label="Optional" value={data.counts.optional} detail="optional/service elections" tone="violet" icon={<ShieldCheck className="h-5 w-5" />} />
+      <MetricCard label="Not applicable" value={data.counts.notApplicable} detail="each has documented reason" tone="gray" icon={<FileText className="h-5 w-5" />} />
+      <MetricCard label="Awaiting facts" value={data.counts.awaiting} detail="no silent omission" tone="amber" icon={<AlertTriangle className="h-5 w-5" />} />
+      <MetricCard label="Blocked" value={data.counts.blocked} detail="counsel/business approval required" tone="red" icon={<LockKeyhole className="h-5 w-5" />} />
+    </section>
+
+    <Card title="Workflow gate position" subtitle="Operational activation remains blocked even if individual synthetic document states later progress.">
+      <div className="flex flex-wrap items-center gap-3"><Pill tone={tone(workflow.status)}>{workflow.status}</Pill><Pill tone="amber">{workflow.current_stage.replaceAll('_', ' ')}</Pill><Pill tone={workflow.activation_blocked ? 'red' : 'green'}>{workflow.activation_blocked ? 'activation blocked' : 'activation not blocked'}</Pill></div>
+      <p className="mt-3 text-sm text-muted">{workflow.blocking_reason}</p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {Object.entries(workflow.transaction_facts).map(([key, value]) => <div key={key} className="rounded-xl border border-border bg-panel/60 p-3"><div className="text-[11px] font-bold uppercase tracking-[0.08em] text-muted">{key.replace(/([A-Z])/g, ' $1')}</div><div className="mt-1 break-words text-sm font-semibold">{Array.isArray(value) ? value.join(', ') || 'none' : String(value)}</div></div>)}
+      </div>
+    </Card>
+
+    <div className="grid gap-4 xl:grid-cols-[1fr_1.2fr]">
+      <Card title="Lifecycle stages" subtitle="Stage state is evidence-driven; missing application/privacy/e-signature/screening artifacts keep initial stages blocked.">
+        <DataTable headers={['Stage', 'Status', 'Blocking reasons', 'Entered', 'Completed']} rows={data.stages.map((stage) => [stage.stage_code.replaceAll('_', ' '), <Pill key={stage.stage_code} tone={tone(stage.status)}>{stage.status}</Pill>, listText(stage.blocking_reasons), stage.entered_at?.slice(0, 10) ?? '—', stage.completed_at?.slice(0, 10) ?? '—'])} />
+      </Card>
+      <Card title="Workflow audit evidence" subtitle="Append-only resolution and management action events.">
+        <DataTable headers={['Event', 'Actor', 'Time', 'Evidence']} rows={data.events.length ? data.events.map((event) => [event.event_type.replaceAll('_', ' '), event.actor_type, event.created_at.slice(0, 19).replace('T', ' '), JSON.stringify(event.event_payload).slice(0, 180)]) : [['No events', '—', '—', '—']]} />
+      </Card>
+    </div>
+
+    <Card title="Required document checklist" subtitle="Every applicable, conditional, optional and not-applicable determination is deterministic and versioned.">
+      <DataTable
+        tableKey={`legal-workflow-${workflow.id}`}
+        caption="Contractor legal required document checklist"
+        headers={['Document', 'Category/stage', 'Requirement', 'State', 'Reason', 'Signature/e-sign', 'Blocking exceptions', 'Generated']}
+        rows={data.documents.map((document) => [
+          <span key={document.id}><strong>{document.document_identifier}</strong><br />{document.title}</span>,
+          `${document.category} / ${document.lifecycle_stage.replaceAll('_', ' ')}`,
+          <Pill key={`${document.id}-req`} tone={tone(document.requirement_status)}>{document.requirement_status.replaceAll('_', ' ')}</Pill>,
+          <Pill key={`${document.id}-state`} tone={tone(document.state)}>{document.state.replaceAll('_', ' ')}</Pill>,
+          document.not_applicable_reason ?? document.applicability_reason,
+          `${document.signature_requirement.replaceAll('_', ' ')} / ${document.electronic_signature_eligibility.replaceAll('_', ' ')}`,
+          listText(document.blocking_exceptions),
+          document.generated_document_id ? <Link href={`/legal-documents?generated=${document.generated_document_id}`} className="text-primary hover:underline">generated snapshot</Link> : 'not generated'
+        ])}
+      />
+    </Card>
+
+    <Card title="Dependency matrix evidence" subtitle="Cross-document dependencies resolved from the authoritative 41-document manifest.">
+      <DataTable headers={['Document', 'Depends on', 'Type', 'Required']} rows={data.dependencies.map((dependency) => [dependency.document_identifier, dependency.depends_on ?? dependency.external_reference ?? 'unresolved', dependency.dependency_type.replaceAll('_', ' '), dependency.required ? 'yes' : 'no'])} />
+    </Card>
+  </main>;
+}
