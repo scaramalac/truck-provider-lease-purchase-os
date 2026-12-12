@@ -315,6 +315,13 @@ describe('ancillary database controls', () => {
       return user.rows[0]!.id;
     });
     await expect(systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'prepared', actorUserId: unauthorizedHoldActor, idempotencyKey: `hold-unauthorized-${tag}-${randomUUID()}`.slice(0, 128) }))).rejects.toThrow(/lacks the required lifecycle permission/);
+    const contractorScopedApprover = await systemDb(async (db) => {
+      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`synthetic.contractor-scoped-approver.${tag}@example.invalid`, `Synthetic contractor scoped approver ${tag}`]);
+      await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'financial_controller','contractor',$3) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id, contractorId]);
+      return user.rows[0]!.id;
+    });
+    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'prepared', actorUserId: contractorScopedApprover, idempotencyKey: `hold-contractor-scoped-${tag}-${randomUUID()}`.slice(0, 128) }))).rejects.toThrow(/lacks the required lifecycle permission/);
 
     const stalePrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'prepared', actorUserId: ownerId, idempotencyKey: `stale-hold-prep-${tag}-${randomUUID()}`.slice(0, 128) }));
     const staleReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'reviewed', actorUserId: holdActors[0]!, priorEventId: stalePrepared.status !== 'conflict' ? stalePrepared.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `stale-hold-rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'stale service hold reviewed' }));
