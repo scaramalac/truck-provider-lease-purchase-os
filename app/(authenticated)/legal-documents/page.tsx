@@ -35,7 +35,7 @@ export default async function LegalDocumentsPage({ searchParams }: { searchParam
       eyebrow={<Pill tone="blue">41-document authoritative legal package</Pill>}
       title="Legal document workspace"
       description="Versioned substantive legal templates with full-content parity validation, dependency visibility, execution blockers and controlled downloads. Documents remain pending counsel/business approval and are not executable agreements."
-      actions={<div className="flex flex-wrap gap-3">{context.permissions.has('documents.download') ? <Link className={buttonClass} href="/api/legal-documents/package-zip">Download package ZIP</Link> : null}<Link className={secondaryButtonClass} href="/administration/decisions">Decision register</Link></div>}
+      actions={<div className="flex flex-wrap gap-3">{context.permissions.has('documents.download') ? <a className={buttonClass} href="/api/legal-documents/package-zip">Download package ZIP</a> : null}<Link className={secondaryButtonClass} href="/administration/decisions">Decision register</Link></div>}
     />
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <MetricCard label="Templates" value={data.libraryStats.rows[0]?.templates ?? data.templates.rows.length} detail="authoritative controlled library" tone="blue" icon={<LibraryBig className="h-5 w-5" />} />

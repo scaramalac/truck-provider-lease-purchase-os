@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import {
   Bell, BriefcaseBusiness, Calculator, ChevronDown, ChevronLeft, ChevronRight, ClipboardCheck, Command, FileText,
   Gauge, HandCoins, Home, Landmark, LayoutDashboard, Menu, PackageSearch, PieChart, Scale, Search, Settings,
@@ -61,6 +61,8 @@ function pageTitle(pathname: string, items: ReturnType<typeof flatten>) {
 
 export function AppShell({ organizationName, userName, roles, environment, unreadCount, navSections, homeHref, logoutControl, children }: Props) {
   const pathname = usePathname();
+  const notificationLabelId = useId();
+  const notificationCountId = useId();
   const allItems = useMemo(() => flatten(navSections), [navSections]);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -148,6 +150,7 @@ export function AppShell({ organizationName, userName, roles, environment, unrea
   </nav>;
 
   return <div className="min-h-screen lg:flex">
+    <a href="#main-content" className="sr-only z-[100] rounded-xl bg-primary px-4 py-2 text-sm font-bold text-white shadow-elevated focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to main content</a>
     <div className={clsx('fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-sm transition-opacity lg:hidden', mobileOpen ? 'opacity-100' : 'pointer-events-none opacity-0')} onClick={() => setMobileOpen(false)} aria-hidden="true" />
     <aside className={clsx('z-50 flex flex-col text-white shadow-elevated transition-all duration-200 ease-premium max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:w-80 max-lg:max-w-[85vw] lg:fixed lg:inset-y-0', sidebarWidth, mobileOpen ? 'max-lg:translate-x-0' : 'max-lg:-translate-x-full')} style={{ background: 'linear-gradient(180deg, rgb(var(--sidebar-start)), rgb(var(--sidebar-end)))' }}>
       <div className="border-b border-white/10 p-4">
@@ -171,24 +174,24 @@ export function AppShell({ organizationName, userName, roles, environment, unrea
       <header className="sticky top-0 z-30 border-b border-border bg-background/80 backdrop-blur-xl">
         <div className="flex min-h-16 flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-5 lg:px-7">
           <button type="button" className="rounded-xl border border-border bg-card p-2 shadow-sm lg:hidden" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu className="h-5 w-5" /></button>
-          <div className="min-w-0 flex-1">
-            <div className="flex min-w-0 items-center gap-1 text-xs text-muted" aria-label="Breadcrumbs"><Link href={homeHref} className="hover:text-primary">Home</Link>{crumbs.map((crumb, index) => <span key={`${crumb}-${index}`} className="flex min-w-0 items-center gap-1"><ChevronRight className="h-3 w-3 shrink-0" /><span className="truncate">{decodeURIComponent(crumb).replaceAll('-', ' ')}</span></span>)}</div>
+          <div className="order-last mt-1 w-full min-w-0 sm:order-none sm:mt-0 sm:w-auto sm:flex-1">
+            <div className="hidden min-w-0 items-center gap-1 text-xs text-muted sm:flex" aria-label="Breadcrumbs"><Link href={homeHref} className="hover:text-primary">Home</Link>{crumbs.map((crumb, index) => <span key={`${crumb}-${index}`} className="flex min-w-0 items-center gap-1"><ChevronRight className="h-3 w-3 shrink-0" /><span className="truncate">{decodeURIComponent(crumb).replaceAll('-', ' ')}</span></span>)}</div>
             <div className="mt-0.5 truncate text-sm font-bold tracking-tight text-foreground sm:text-base">{title}</div>
           </div>
           <button type="button" onClick={() => setPaletteOpen(true)} className="hidden min-w-52 items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-sm text-muted shadow-sm transition hover:border-primary/40 hover:text-primary sm:inline-flex"><Search className="h-4 w-4" /><span>Search workspace</span><kbd className="ml-auto rounded border border-border bg-panel px-1.5 text-[10px]">⌘K</kbd></button>
           <button type="button" onClick={() => setPaletteOpen(true)} className="rounded-xl border border-border bg-card p-2 shadow-sm sm:hidden" aria-label="Search workspace"><Search className="h-5 w-5" /></button>
           <ThemeSwitcher />
           <div className="relative">
-            <button type="button" onClick={() => { setNotificationsOpen((open) => !open); setProfileOpen(false); }} className="relative rounded-xl border border-border bg-card p-2 shadow-sm" aria-label={unreadCount ? `Notifications, ${unreadCount} unread` : 'Notifications'} aria-expanded={notificationsOpen}><Bell className="h-5 w-5" />{unreadCount ? <span aria-hidden="true" className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">{unreadCount}</span> : null}</button>
+            <button type="button" onClick={() => { setNotificationsOpen((open) => !open); setProfileOpen(false); }} className="relative rounded-xl border border-border bg-card p-2 shadow-sm" aria-labelledby={unreadCount ? `${notificationLabelId} ${notificationCountId}` : notificationLabelId} aria-expanded={notificationsOpen}><span id={notificationLabelId} className="sr-only">Notifications</span><Bell className="h-5 w-5" aria-hidden="true" />{unreadCount ? <span id={notificationCountId} className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">{unreadCount}<span className="sr-only"> unread</span></span> : null}</button>
             {notificationsOpen ? <div className="absolute right-0 top-12 z-40 w-80 rounded-2xl border border-border bg-card p-4 shadow-elevated"><div className="text-sm font-bold">Notification center</div><p className="mt-2 text-sm text-muted">{unreadCount ? `${unreadCount} unread synthetic notification${unreadCount === 1 ? '' : 's'}. External delivery is not configured.` : 'No unread synthetic notifications.'}</p><Link className="mt-3 inline-flex text-sm font-semibold text-primary" href="/compliance#workflows">Open workflow notifications</Link></div> : null}
           </div>
           <div className="relative">
-            <button type="button" onClick={() => { setProfileOpen((open) => !open); setNotificationsOpen(false); }} className="flex items-center gap-2 rounded-xl border border-border bg-card px-2.5 py-2 shadow-sm" aria-expanded={profileOpen} aria-label="User profile menu"><span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-violet-500 text-xs font-bold text-white">{userName.slice(0, 1).toUpperCase()}</span><span className="hidden max-w-28 truncate text-sm font-semibold md:inline">{userName}</span><ChevronDown className="h-4 w-4 text-muted" /></button>
+            <button type="button" onClick={() => { setProfileOpen((open) => !open); setNotificationsOpen(false); }} className="flex items-center gap-2 rounded-xl border border-border bg-card px-2.5 py-2 shadow-sm" aria-expanded={profileOpen} aria-label={`User profile menu for ${userName}`}><span aria-hidden="true" className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-violet-500 text-white"><UserRound className="h-4 w-4" /></span><span className="hidden max-w-28 truncate text-sm font-semibold md:inline">{userName}</span><ChevronDown className="h-4 w-4 text-muted" /></button>
             {profileOpen ? <div className="absolute right-0 top-12 z-40 w-72 rounded-2xl border border-border bg-card p-4 shadow-elevated"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-violet-500 text-sm font-bold text-white"><UserRound className="h-5 w-5" /></span><div className="min-w-0"><div className="truncate text-sm font-bold">{userName}</div><div className="truncate text-xs text-muted">{roles.join(', ') || 'management'}</div></div></div><div className="mt-4 grid gap-2 text-sm"><Link className="rounded-lg px-2 py-1.5 font-semibold text-primary hover:bg-primary/10" href="/select-organization">Organization selector</Link><Link className="rounded-lg px-2 py-1.5 font-semibold text-primary hover:bg-primary/10" href="/portal">Contractor portal</Link><Link className="rounded-lg px-2 py-1.5 font-semibold text-primary hover:bg-primary/10" href="/help">Help and documentation</Link></div><div className="mt-4 border-t border-border pt-3">{logoutControl}</div></div> : null}
           </div>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-[1680px] p-4 sm:p-5 lg:p-8">{children}</main>
+      <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-[1680px] p-4 sm:p-5 lg:p-8">{children}</main>
     </div>
     {paletteOpen ? <div className="fixed inset-0 z-[70] bg-slate-950/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Command palette" onClick={() => setPaletteOpen(false)}>
       <div className="mx-auto mt-20 max-w-2xl overflow-hidden rounded-2xl border border-border bg-card shadow-elevated" onClick={(event) => event.stopPropagation()} onKeyDown={(event) => {

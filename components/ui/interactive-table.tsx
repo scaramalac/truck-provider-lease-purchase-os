@@ -110,19 +110,19 @@ export function InteractiveTable({ tableKey, headers, rows, caption, emptyMessag
   };
 
   return <div className="space-y-3">
-    <div className="grid gap-2 rounded-2xl border border-border bg-panel/50 p-3 lg:grid-cols-[minmax(180px,1.2fr)_180px_minmax(160px,.9fr)_190px_auto]">
+    <div className="grid gap-2 rounded-2xl border border-border bg-panel/50 p-3 sm:grid-cols-2 xl:grid-cols-4">
       <label className="relative block"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" /><input aria-label={`Search ${caption}`} className={`${inputClassName} pl-9`} value={view.query} onChange={(event) => update({ query: event.target.value })} placeholder="Search visible records" /></label>
       <label><span className="sr-only">Choose column filter</span><select aria-label={`Choose ${caption} column filter`} className={inputClassName} value={view.filterColumn} onChange={(event) => update({ filterColumn: event.target.value })}><option value="all">All columns</option>{headers.map((header, index) => <option key={`${header}-${index}`} value={index}>{header}</option>)}</select></label>
       <label><span className="sr-only">Column filter text</span><input aria-label={`Filter ${caption} column`} className={inputClassName} value={view.filterText} onChange={(event) => update({ filterText: event.target.value })} placeholder="Column filter" disabled={view.filterColumn === 'all'} /></label>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <label className="min-w-0 flex-1"><span className="sr-only">Sort column</span><select aria-label={`Sort ${caption}`} className={inputClassName} value={view.sortColumn} onChange={(event) => update({ sortColumn: Number(event.target.value) })}><option value={-1}>Original order</option>{headers.map((header, index) => <option key={`${header}-${index}`} value={index}>Sort: {header}</option>)}</select></label>
         <button type="button" aria-label={view.sortDirection === 'asc' ? 'Sort descending' : 'Sort ascending'} className="rounded-xl border border-border bg-card px-3 text-muted shadow-sm" onClick={() => update({ sortDirection: view.sortDirection === 'asc' ? 'desc' : 'asc' })}>{view.sortDirection === 'asc' ? <ArrowUpNarrowWide className="h-4 w-4" /> : <ArrowDownWideNarrow className="h-4 w-4" />}</button>
       </div>
-      <div className="flex gap-2">
-        <details className="relative"><summary className="cursor-pointer list-none rounded-xl border border-border bg-card px-3 py-2.5 text-sm font-semibold shadow-sm">Columns</summary><div className="absolute right-0 z-20 mt-2 max-h-72 w-56 overflow-y-auto rounded-xl border border-border bg-card p-3 shadow-elevated"><div className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">Visible columns</div>{headers.map((header, index) => <label key={`${header}-${index}`} className="flex items-center gap-2 py-1 text-sm"><input type="checkbox" checked={!view.hiddenColumns.includes(index)} onChange={() => toggleColumn(index)} />{header}</label>)}</div></details>
+      <div className="flex flex-wrap gap-2">
+        <details className="relative"><summary className="cursor-pointer list-none rounded-xl border border-border bg-card px-3 py-2.5 text-sm font-semibold shadow-sm">Columns</summary><div role="group" aria-label="Visible column controls" className="fixed left-4 right-4 top-36 z-50 max-h-[60vh] overflow-y-auto rounded-xl border border-border bg-card p-3 shadow-elevated sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:max-h-72 sm:w-56"><div className="mb-2 text-xs font-bold uppercase tracking-wide text-muted">Visible columns</div>{headers.map((header, index) => <label key={`${header}-${index}`} className="flex items-center gap-2 py-1 text-sm"><input type="checkbox" checked={!view.hiddenColumns.includes(index)} onChange={() => toggleColumn(index)} />{header}</label>)}</div></details>
         <button type="button" className={`${secondaryButtonClassName} px-3`} onClick={() => { setPage(1); setView(defaultView); }}><RotateCcw className="h-4 w-4" /><span>Reset</span></button>
       </div>
-      {rowsHaveDates ? <div className="grid gap-2 sm:grid-cols-2 lg:col-span-full lg:max-w-md">
+      {rowsHaveDates ? <div className="grid gap-2 sm:col-span-2 sm:grid-cols-2 xl:col-span-4 xl:max-w-md">
         <label><span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-muted">Date from</span><input aria-label={`Filter ${caption} from date`} className={inputClassName} type="date" value={view.dateFrom} onChange={(event) => update({ dateFrom: event.target.value })} /></label>
         <label><span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-muted">Date through</span><input aria-label={`Filter ${caption} through date`} className={inputClassName} type="date" value={view.dateTo} onChange={(event) => update({ dateTo: event.target.value })} /></label>
       </div> : null}
