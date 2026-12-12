@@ -18,6 +18,7 @@
     "db:up": "docker compose up -d postgres",
     "db:down": "docker compose down",
     "validate": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "validate:integration-contracts": "tsx scripts/validate-integration-contracts.ts",
     "export:public": "tsx scripts/export-public-allowlist.ts",
     "test:backup-restore": "tsx scripts/backup-restore-test.ts",
     "validate:legal": "tsx scripts/validate-legal-package.ts",
