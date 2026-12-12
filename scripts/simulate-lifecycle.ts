@@ -13,7 +13,8 @@ import { storeDocumentBytes, readDocumentBytes } from '../lib/storage';
 import { auditLog, objectHash } from '../lib/audit';
 import { ancillaryTermsCanonicalJson, ancillaryTermsDisclosureHash, ancillaryTermsPayload, ancillaryTermsSourceFromDb } from '../lib/ancillary/terms';
 import { recordApprovalEvent, recordEvidenceReference } from '../lib/evidence/approval-primitives';
-import { controlTotals, parseCsv, payloadHash, sha256Text, validateDatatruckCsvRows } from '../lib/integrations/csv';
+import { sha256Text } from '../lib/integrations/csv';
+import { approveDatatruckImportBatch, processDatatruckImportBatch, reviewDatatruckImportBatch, uploadDatatruckCsvImport } from '../lib/integrations/datatruck-import';
 
 const SIM = 'synthetic-lifecycle-v1';
 const START = '2026-01-05';
@@ -286,172 +287,34 @@ async function ensureLifecycleEvent(db: PoolClient, organizationId: string, cont
 }
 
 async function ensureSyntheticDatatruckImportLifecycle(db: PoolClient, input: { organizationId: string; ownerId: string }) {
-  const sourceCsvText = await fs.readFile(path.resolve('public/uat/synthetic-datatruck-freight-uat.csv'), 'utf8');
-  const csvText = sourceCsvText
-    .replaceAll('uat-', 'sim-uat-')
-    .replaceAll('UAT Synthetic Carrier 101 LLC', 'Synthetic Lifecycle Datatruck Carrier 101 LLC')
-    .replaceAll('uat.contractor101@example.invalid', 'sim.lifecycle.contractor101@example.invalid')
-    .replaceAll('UAT-TR-101', 'SIM-UAT-TR-101')
-    .replaceAll('SYNTHETICUATTRACTOR1', 'SYNTHETICSIMTRACTOR1');
-  const rows = parseCsv(csvText);
-  const validated = validateDatatruckCsvRows(rows);
-  const invalid = validated.filter((entry) => entry.errors.length);
-  if (invalid.length) throw new Error(`synthetic Datatruck fixture is invalid: ${invalid.map((entry) => `line ${entry.index}: ${entry.errors.join('; ')}`).join(' | ')}`);
+  const fixtureDirectory = path.resolve('scripts/fixtures');
+  const manifest = JSON.parse(await fs.readFile(path.join(fixtureDirectory, 'synthetic-datatruck-lifecycle.manifest.json'), 'utf8')) as { sha256: string; syntheticOnly: boolean };
+  if (!manifest.syntheticOnly) throw new Error('Datatruck lifecycle fixture manifest must declare syntheticOnly');
+  const csvText = await fs.readFile(path.join(fixtureDirectory, 'synthetic-datatruck-lifecycle.csv'), 'utf8');
+  if (sha256Text(csvText) !== manifest.sha256) throw new Error('Datatruck lifecycle fixture hash does not match its governed non-public manifest');
 
-  const fileHash = sha256Text(csvText);
-  const batchReference = `csv-${fileHash.slice(0, 24)}`;
-  const connection = await db.query<{ id: string }>(
-    `select id from integration_connections where organization_id=$1 and provider='datatruck' and environment='development'`,
-    [input.organizationId]
-  );
-  const batch = await db.query<{ id: string; status: string }>(
-    `insert into integration_import_batches(organization_id,integration_connection_id,provider,environment,source_type,batch_reference,file_sha256,status,row_count,control_totals,validation_errors)
-     values($1,$2,'datatruck','development','csv',$3,$4,'validated',$5,$6::jsonb,'[]'::jsonb)
-     on conflict(organization_id,provider,environment,batch_reference) do update
-       set integration_connection_id=excluded.integration_connection_id,file_sha256=excluded.file_sha256,row_count=excluded.row_count,control_totals=excluded.control_totals,validation_errors='[]'::jsonb
-     returning id,status`,
-    [input.organizationId, connection.rows[0]?.id ?? null, batchReference, fileHash, rows.length, JSON.stringify(controlTotals(rows))]
-  );
-  const batchId = batch.rows[0]!.id;
-
-  for (const entry of validated) {
+  const ensureControlUser = async (email: string, fullName: string) => {
+    let userId = await existingId(db, `select id from users where email=$1 limit 1`, [email]);
+    if (!userId) {
+      userId = (await db.query<{ id: string }>(
+        `insert into users(email,full_name,status,mfa_required,mfa_enabled) values($1,$2,'active',false,false) returning id`,
+        [email, fullName]
+      )).rows[0]!.id;
+    }
     await db.query(
-      `insert into integration_import_rows(organization_id,batch_id,provider,environment,entity_type,external_record_id,revision_identifier,raw_payload,payload_hash,validation_status,validation_errors)
-       values($1,$2,'datatruck','development',$3,$4,$5,$6::jsonb,$7,'imported_needs_review','[]'::jsonb)
-       on conflict(organization_id,provider,environment,entity_type,external_record_id,revision_identifier) do update
-         set batch_id=excluded.batch_id,raw_payload=excluded.raw_payload,payload_hash=excluded.payload_hash,validation_errors='[]'::jsonb`,
-      [input.organizationId, batchId, entry.row.entity_type, entry.row.external_record_id, entry.row.revision_identifier || 'original', JSON.stringify(entry.row), payloadHash(entry.row)]
+      `insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active') on conflict(organization_id,user_id) do nothing`,
+      [input.organizationId, userId]
     );
-  }
-
-  const targetColumns = [
-    'internal_contractor_id',
-    'internal_equipment_unit_id',
-    'internal_freight_transaction_id',
-    'internal_contract_instance_id',
-    'internal_document_object_id',
-    'internal_equipment_assignment_id',
-    'internal_settlement_statement_id'
-  ] as const;
-  type TargetColumn = typeof targetColumns[number];
-  const saveMapping = async (inputRow: Record<string, string>, targetColumn: TargetColumn, targetId: string) => {
-    const valuesByColumn = targetColumns.map((column) => column === targetColumn ? targetId : null);
-    await db.query(
-      `insert into integration_entity_mappings(
-         organization_id,provider,environment,entity_type,external_record_id,revision_identifier,
-         internal_contractor_id,internal_equipment_unit_id,internal_freight_transaction_id,internal_contract_instance_id,internal_document_object_id,internal_equipment_assignment_id,internal_settlement_statement_id,
-         source_payload_hash,approved_by,approved_at
-       ) values($1,'datatruck','development',$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,now())
-       on conflict(organization_id,provider,environment,entity_type,external_record_id) do update set
-         revision_identifier=excluded.revision_identifier,
-         internal_contractor_id=excluded.internal_contractor_id,
-         internal_equipment_unit_id=excluded.internal_equipment_unit_id,
-         internal_freight_transaction_id=excluded.internal_freight_transaction_id,
-         internal_contract_instance_id=excluded.internal_contract_instance_id,
-         internal_document_object_id=excluded.internal_document_object_id,
-         internal_equipment_assignment_id=excluded.internal_equipment_assignment_id,
-         internal_settlement_statement_id=excluded.internal_settlement_statement_id,
-         source_payload_hash=excluded.source_payload_hash,
-         approved_by=excluded.approved_by,
-         approved_at=excluded.approved_at,
-         mapping_status='active',
-         updated_at=now()`,
-      [
-        input.organizationId,
-        inputRow.entity_type,
-        inputRow.external_record_id,
-        inputRow.revision_identifier || 'original',
-        ...valuesByColumn,
-        payloadHash(inputRow),
-        input.ownerId
-      ]
-    );
+    return userId;
   };
+  const reviewerId = await ensureControlUser('sim.lifecycle.integration.reviewer@example.invalid', 'Synthetic Lifecycle Independent Integration Reviewer');
+  const approverId = await ensureControlUser('sim.lifecycle.integration.approver@example.invalid', 'Synthetic Lifecycle Independent Integration Approver');
 
-  const contractorRow = rows.find((row) => row.entity_type === 'contractor');
-  const truckRow = rows.find((row) => row.entity_type === 'truck');
-  const assignmentRow = rows.find((row) => row.entity_type === 'equipment_assignment');
-  const freightRows = rows.filter((row) => row.entity_type === 'freight_transaction');
-  if (!contractorRow || !truckRow || !assignmentRow || !freightRows.length) throw new Error('synthetic Datatruck fixture is missing contractor, equipment, assignment or freight rows');
-
-  const contractor = await db.query<{ id: string }>(
-    `insert into contractors(organization_id,legal_name,email,status,activated_at,synthetic)
-     values($1,$2,$3,'active',$4::timestamptz,true)
-     on conflict(organization_id,legal_name) do update set email=excluded.email,status='active',activated_at=coalesce(contractors.activated_at,excluded.activated_at)
-     returning id`,
-    [input.organizationId, contractorRow.legal_name, contractorRow.email || null, assignmentRow.assigned_at]
-  );
-  const contractorId = contractor.rows[0]!.id;
-  await saveMapping(contractorRow, 'internal_contractor_id', contractorId);
-
-  const equipment = await db.query<{ id: string }>(
-    `insert into equipment_units(organization_id,unit_type,unit_number,vin,model_year,make,model,status,synthetic)
-     values($1,'tractor',$2,$3,$4,$5,$6,'assigned',true)
-     on conflict(organization_id,unit_number) do update set vin=excluded.vin,model_year=excluded.model_year,make=excluded.make,model=excluded.model,status='assigned'
-     returning id`,
-    [input.organizationId, truckRow.unit_number, truckRow.vin || null, Number(truckRow.model_year), truckRow.make || null, truckRow.model || null]
-  );
-  const equipmentId = equipment.rows[0]!.id;
-  await saveMapping(truckRow, 'internal_equipment_unit_id', equipmentId);
-
-  let assignmentId = await existingId(
-    db,
-    `select id from equipment_assignments where organization_id=$1 and equipment_unit_id=$2 and contractor_id=$3 order by assigned_at desc limit 1`,
-    [input.organizationId, equipmentId, contractorId]
-  );
-  if (!assignmentId) {
-    assignmentId = (await db.query<{ id: string }>(
-      `insert into equipment_assignments(organization_id,equipment_unit_id,contractor_id,status,assigned_at,assignment_reason)
-       values($1,$2,$3,'active',$4::timestamptz,'Synthetic validated Datatruck assignment import') returning id`,
-      [input.organizationId, equipmentId, contractorId, assignmentRow.assigned_at]
-    )).rows[0]!.id;
-  }
-  await saveMapping(assignmentRow, 'internal_equipment_assignment_id', assignmentId);
-
-  for (const freightRow of freightRows) {
-    const freight = await db.query<{ id: string }>(
-      `insert into freight_transactions(organization_id,contractor_id,provider,external_record_id,revision_identifier,freight_date,linehaul_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,status,synthetic)
-       values($1,$2,'datatruck',$3,$4,$5::date,$6,$7,$8,$9,$10::date,'approved_for_settlement',true)
-       on conflict(organization_id,provider,contractor_id,external_record_id,revision_identifier) do update set
-         freight_date=excluded.freight_date,linehaul_cents=excluded.linehaul_cents,accessorial_cents=excluded.accessorial_cents,loaded_miles=excluded.loaded_miles,empty_miles=excluded.empty_miles,delivery_documents_submitted_at=excluded.delivery_documents_submitted_at,
-         status=case when freight_transactions.status='settled' then freight_transactions.status else 'approved_for_settlement' end
-       returning id`,
-      [
-        input.organizationId,
-        contractorId,
-        freightRow.external_record_id,
-        freightRow.revision_identifier || 'original',
-        freightRow.transaction_date,
-        Number(freightRow.gross_amount_cents),
-        Number(freightRow.accessorial_cents || 0),
-        freightRow.loaded_miles ? Number(freightRow.loaded_miles) : null,
-        freightRow.empty_miles ? Number(freightRow.empty_miles) : null,
-        freightRow.delivery_documents_submitted_at || null
-      ]
-    );
-    await saveMapping(freightRow, 'internal_freight_transaction_id', freight.rows[0]!.id);
-  }
-
-  await db.query(`update integration_import_rows set validation_status='imported_linked' where organization_id=$1 and batch_id=$2`, [input.organizationId, batchId]);
-  await db.query(
-    `update integration_import_batches set status='approved',approved_by=coalesce(approved_by,$2),approved_at=coalesce(approved_at,now()) where organization_id=$1 and id=$3`,
-    [input.organizationId, input.ownerId, batchId]
-  );
-  const auditExists = await existingId(db, `select id from audit_events where organization_id=$1 and action='integration.csv_import_approved' and entity_type='integration_import_batch' and entity_id=$2 limit 1`, [input.organizationId, batchId]);
-  if (!auditExists) {
-    await auditLog({
-      organizationId: input.organizationId,
-      actorUserId: input.ownerId,
-      actorType: 'management',
-      action: 'integration.csv_import_approved',
-      entityType: 'integration_import_batch',
-      entityId: batchId,
-      afterReference: { batchReference, rowCount: rows.length, syntheticOnly: true, source: 'public UAT Datatruck CSV fixture' },
-      requestId: `${SIM}-datatruck-import-approval`
-    }, db);
-  }
-
-  return { batchId, batchReference, rowCount: rows.length, freightCount: freightRows.length };
+  const upload = await uploadDatatruckCsvImport(db, { organizationId: input.organizationId, actorUserId: input.ownerId, csvText });
+  await processDatatruckImportBatch(db, { organizationId: input.organizationId, actorUserId: input.ownerId, batchId: upload.batchId });
+  await reviewDatatruckImportBatch(db, { organizationId: input.organizationId, actorUserId: reviewerId, batchId: upload.batchId });
+  const approval = await approveDatatruckImportBatch(db, { organizationId: input.organizationId, actorUserId: approverId, batchId: upload.batchId });
+  return { batchId: upload.batchId, batchReference: upload.batchReference, rowCount: upload.rowCount, freightCount: approval.freightCount, fixtureSha256: manifest.sha256, fixturePath: 'scripts/fixtures/synthetic-datatruck-lifecycle.csv' };
 }
 
 async function main() {
@@ -1711,6 +1574,9 @@ async function main() {
       datatruckImportLinkedRowCount: await counts(`select count(*)::text count from integration_import_rows where organization_id=$1 and batch_id=$2 and validation_status='imported_linked'`, [organizationId, datatruckImport.batchId]),
       datatruckImportMappingCount: await counts(`select count(*)::text count from integration_import_rows r join integration_entity_mappings m on m.organization_id=r.organization_id and m.provider=r.provider and m.environment=r.environment and m.entity_type=r.entity_type and m.external_record_id=r.external_record_id and m.revision_identifier=r.revision_identifier where r.organization_id=$1 and r.batch_id=$2 and m.mapping_status='active' and m.approved_at is not null`, [organizationId, datatruckImport.batchId]),
       datatruckImportedFreightCount: await counts(`select count(*)::text count from integration_import_rows r join freight_transactions ft on ft.organization_id=r.organization_id and ft.provider=r.provider and ft.external_record_id=r.external_record_id and ft.revision_identifier=r.revision_identifier where r.organization_id=$1 and r.batch_id=$2 and r.entity_type='freight_transaction' and ft.status='approved_for_settlement'`, [organizationId, datatruckImport.batchId]),
+      datatruckDeliveryEvidenceCount: await counts(`select count(distinct er.id)::text count from integration_import_rows r join evidence_references er on er.organization_id=r.organization_id and er.source_system='datatruck_csv' and er.external_reference=r.external_record_id and er.revision_identifier=r.revision_identifier where r.organization_id=$1 and r.batch_id=$2 and r.entity_type='delivery_document' and er.evidence_type='delivery_document' and er.document_object_id is not null`, [organizationId, datatruckImport.batchId]),
+      datatruckActiveAssignmentCount: await counts(`select count(*)::text count from integration_import_rows r join integration_entity_mappings m on m.organization_id=r.organization_id and m.provider=r.provider and m.environment=r.environment and m.entity_type=r.entity_type and m.external_record_id=r.external_record_id and m.revision_identifier=r.revision_identifier join equipment_assignments ea on ea.id=m.internal_equipment_assignment_id and ea.organization_id=m.organization_id where r.organization_id=$1 and r.batch_id=$2 and r.entity_type='equipment_assignment' and ea.status='active'`, [organizationId, datatruckImport.batchId]),
+      datatruckIndependentApprovalChainCount: await counts(`select count(distinct ft.id)::text count from integration_import_rows r join freight_transactions ft on ft.organization_id=r.organization_id and ft.provider=r.provider and ft.external_record_id=r.external_record_id and ft.revision_identifier=r.revision_identifier where r.organization_id=$1 and r.batch_id=$2 and r.entity_type='freight_transaction' and exists(select 1 from approval_events s where s.organization_id=ft.organization_id and s.subject_type='freight_transaction' and s.subject_id=ft.id and s.approval_scope='evidence' and s.event_type='submitted') and exists(select 1 from approval_events s join approval_events rev on rev.prior_event_id=s.id and rev.organization_id=s.organization_id join approval_events app on app.prior_event_id=rev.id and app.organization_id=rev.organization_id where s.organization_id=ft.organization_id and s.subject_type='freight_transaction' and s.subject_id=ft.id and s.approval_scope='evidence' and s.event_type='submitted' and rev.subject_type='freight_transaction' and rev.subject_id=ft.id and rev.approval_scope='evidence' and rev.event_type='reviewed' and rev.actor_user_id<>s.actor_user_id and app.subject_type='freight_transaction' and app.subject_id=ft.id and app.approval_scope='evidence' and app.event_type='approved' and app.actor_user_id<>rev.actor_user_id and app.actor_user_id<>s.actor_user_id and app.evidence_reference_id is not null)`, [organizationId, datatruckImport.batchId]),
       kpiSnapshotCount: await counts(`select count(*)::text count from kpi_snapshots where organization_id=$1 and period_start=date '2026-01-01' and period_end=date '2029-01-31'`, [organizationId]),
       journalEntryEvidenceCount: evidencedJournalEntryIds.length,
       productionContractExecutionGateApproved: (await db.query<{ approved: boolean }>(`select launch_gate_approved($1,'contract_execution') approved`, [organizationId])).rows[0]!.approved
@@ -1747,7 +1613,7 @@ async function main() {
       ['Equipment Group acquisitions financing ledger and credit workflow', invariants.equipmentAcquisitionRecordCount >= 5 && invariants.inHouseFinancingScheduleCount >= 5 && invariants.equipmentFinancingJournalCount >= 228 && invariants.equipmentDelinquencyEventCount === 1 && invariants.equipmentCreditLossAssessmentCount === 1 && invariants.equipmentRecoveryWorkflowCount === 1],
       ['partial and overdue escrow refund control records', invariants.partialEscrowRefundCount === 1 && invariants.overdueOpenEscrowAccountCount >= 1],
       ['ancillary elections insurance cancellation permit transaction tax filings and Indiana scenario', invariants.ancillaryLifecycleElectionCount === 5 && invariants.ancillaryLegacyLinkedDependentCount === 0 && invariants.ancillaryCancelledInsuranceCount === 1 && invariants.ancillaryPermitPendingChargeCount === 1 && invariants.ancillaryTaxFilingCount === 5 && invariants.indianaScenarioCount === 1],
-      ['Datatruck CSV import lifecycle linked', invariants.datatruckImportBatchCount === 1 && invariants.datatruckImportLinkedRowCount === datatruckImport.rowCount && invariants.datatruckImportMappingCount === datatruckImport.rowCount && invariants.datatruckImportedFreightCount === datatruckImport.freightCount],
+      ['Datatruck application-path import lifecycle evidence linked', invariants.datatruckImportBatchCount === 1 && invariants.datatruckImportLinkedRowCount === datatruckImport.rowCount && invariants.datatruckImportMappingCount === datatruckImport.rowCount && invariants.datatruckImportedFreightCount === datatruckImport.freightCount && invariants.datatruckDeliveryEvidenceCount === datatruckImport.freightCount && invariants.datatruckActiveAssignmentCount === 1 && invariants.datatruckIndependentApprovalChainCount === datatruckImport.freightCount],
       ['KPI snapshots computed', invariants.kpiSnapshotCount > 0],
       ['journal evidence includes lifecycle postings', invariants.journalEntryEvidenceCount >= 40],
       ['production execution gate remains unapproved', !invariants.productionContractExecutionGateApproved]
@@ -1774,6 +1640,7 @@ async function main() {
       kpis,
       invariants,
       financialTotals,
+      datatruckImport,
       failures,
       skippedInterestPeriods,
       settlementIds,
