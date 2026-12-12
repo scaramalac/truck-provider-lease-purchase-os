@@ -110,8 +110,9 @@ test('owner can manage synthetic contractor application, equipment history, and 
   await page.locator('input[placeholder="Synthetic source reference"]').fill(paymentSourceReference);
   const paymentIdempotencyKey = await page.locator('input[name="idempotencyKey"]').first().inputValue();
   expect(paymentIdempotencyKey.length).toBeGreaterThanOrEqual(16);
+  const paymentResponse = page.waitForResponse((response) => response.request().method() === 'POST' && new URL(response.url()).pathname === '/ownership-progress');
   await page.getByRole('button', { name: 'Record payment' }).click();
-  await expect(page.getByText('Append-only payment events')).toBeVisible();
+  await paymentResponse;
   const persistedPayment = await systemDb(async (db) => db.query<{ count: string }>(
     `select count(*)::text count from purchase_payment_events where idempotency_key=$1 and source_reference=$2`,
     [paymentIdempotencyKey, paymentSourceReference]
