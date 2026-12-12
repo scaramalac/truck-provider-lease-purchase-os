@@ -214,6 +214,27 @@ describe('Phase 18 SaaS product foundations', () => {
         updateReason: 'attempted disable while active'
       });
     })).rejects.toThrow(/cannot be disabled while a tenant subscription is active/);
+
+    await systemDb(async (db) => {
+      await transitionOrganizationSubscriptionBySystem(db, {
+        organizationId,
+        subscriptionId,
+        targetStatus: 'suspended'
+      });
+    });
+    const replacementStartsOn = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
+    await withDbContext({ actorType: 'management', organizationId, userId }, async (db) => {
+      await createOrganizationSubscriptionDraft(db, {
+        organizationId,
+        planCode: 'synthetic_pilot',
+        startsOn: replacementStartsOn,
+        createdBy: userId
+      });
+    });
+    const currentAfterReplacementDraft = await withDbContext({ actorType: 'management', organizationId, userId }, async (db) =>
+      getCurrentOrganizationSubscription(db, organizationId)
+    );
+    expect(currentAfterReplacementDraft?.status).toBe('suspended');
   });
 
   it('serializes activation against provider approval revocation', async () => {

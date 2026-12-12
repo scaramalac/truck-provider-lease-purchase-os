@@ -99,7 +99,7 @@ export async function getCurrentOrganizationSubscription(db: PoolClient, organiz
     `select id,organization_id,plan_code,status,starts_on::text,trial_ends_on::text,ends_on::text,billing_enabled,commercial_activation_reference
        from organization_subscriptions
       where organization_id=$1
-      order by case status when 'active' then 0 when 'trialing' then 1 when 'approved_for_activation' then 2 when 'pending_commercial_review' then 3 when 'draft' then 4 else 5 end,created_at desc
+      order by case status when 'active' then 0 when 'trialing' then 1 when 'suspended' then 2 when 'approved_for_activation' then 3 when 'pending_commercial_review' then 4 when 'draft' then 5 else 6 end,created_at desc
       limit 1`,
     [organizationId]
   );
