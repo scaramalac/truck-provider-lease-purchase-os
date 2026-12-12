@@ -426,5 +426,15 @@ describe('Phase 18 SaaS product foundations', () => {
       idempotencyKey: usageKey(tag, 6),
       metadata: {}
     }))).rejects.toThrow(/reused with a different payload/);
+
+    await expect(systemDb(async (db) => recordSaasUsageEvent(db, {
+      organizationId,
+      metricCode: 'api.request.count',
+      quantity: 1.23445,
+      usageDate: priorUsageDate,
+      sourceType: 'application',
+      idempotencyKey: usageKey(tag, 7),
+      metadata: {}
+    }))).rejects.toThrow(/at most four decimal places/);
   });
 });

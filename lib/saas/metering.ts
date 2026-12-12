@@ -5,7 +5,7 @@ import type { PoolClient } from 'pg';
 const usageInputSchema = z.object({
   organizationId: z.string().uuid(),
   metricCode: z.string().regex(/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/),
-  quantity: z.number().positive().finite(),
+  quantity: z.number().positive().finite().refine((value) => Number(value.toFixed(4)) === value, 'SaaS usage quantity supports at most four decimal places'),
   usageDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   occurredAt: z.string().datetime().optional(),
   sourceType: z.enum(['application','background_job','integration','manual_reconciliation']).default('application'),
