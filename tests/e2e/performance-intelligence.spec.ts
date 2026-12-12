@@ -78,6 +78,20 @@ test('management performance command center, immutable scorecard, policy workspa
   await expect(page.getByText('Metric-level calculation evidence')).toBeVisible();
   await expect(page.getByText('Coaching and improvement workflow')).toBeVisible();
   await expect(page.getByText(/cannot be offset by revenue/i).first()).toBeVisible();
+
+  const snapshotId = new URL(page.url()).pathname.split('/').pop();
+  if (!snapshotId) throw new Error('Snapshot detail regression did not resolve a snapshot id');
+  const dataQualityLimitation = `Synthetic data-quality regression ${Date.now()}`;
+  await systemDb(async (db) => db.query(
+    `insert into performance_data_quality_assessments(organization_id,contractor_id,driver_id,snapshot_id,assessment_scope,scope_reference,status,coverage_percent,limitations)
+     select organization_id,contractor_id,driver_id,id,'scorecard',$2,'provisional',87.5,$3
+     from performance_score_snapshots where id=$1`,
+    [snapshotId, `snapshot-${snapshotId}`, dataQualityLimitation]
+  ));
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Data quality assessments' })).toBeVisible();
+  await expect(page.getByText(dataQualityLimitation)).toBeVisible();
+
   await expectNoHorizontalOverflow(page);
   await expectNoSeriousAxe(page);
 

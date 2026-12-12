@@ -54,9 +54,9 @@ export default async function PerformanceSnapshotDetailPage({ params }: { params
       [context.organizationId, row.contractor_id]
     );
     const dataQuality = await db.query<{ scope: string; status: string; coverage_percent: string | null; limitations: string | null; assessed_at: string }>(
-      `select scope,status,coverage_percent::text,limitations,assessed_at::text from performance_data_quality_assessments where organization_id=$1 and contractor_id=$2 order by assessed_at desc limit 8`,
+      `select assessment_scope as scope,status,coverage_percent::text,limitations,created_at::text as assessed_at from performance_data_quality_assessments where organization_id=$1 and contractor_id=$2 order by created_at desc limit 8`,
       [context.organizationId, row.contractor_id]
-    ).catch(() => ({ rows: [] as { scope: string; status: string; coverage_percent: string | null; limitations: string | null; assessed_at: string }[] }));
+    );
     return { snapshot: row, metrics: metrics.rows, history: history.rows, events: events.rows, gates: gates.rows, coaching: coaching.rows, disputes: disputes.rows, dataQuality: dataQuality.rows };
   });
   if (!data) notFound();
