@@ -132,6 +132,18 @@ export async function uploadDatatruckCsvImport(db: PoolClient, input: { organiza
 }
 
 export async function processDatatruckImportBatch(db: PoolClient, input: { organizationId: string; actorUserId: string; batchId: string }): Promise<DatatruckApprovalResult> {
+  const pendingDocumentObjects: { storageKey: string; sha256: string }[] = [];
+  try {
+    return await processDatatruckImportBatchInternal(db, input, pendingDocumentObjects);
+  } catch (error) {
+    for (const object of pendingDocumentObjects) {
+      await deleteUncommittedDocumentObject(object.storageKey, object.sha256).catch(() => undefined);
+    }
+    throw error;
+  }
+}
+
+async function processDatatruckImportBatchInternal(db: PoolClient, input: { organizationId: string; actorUserId: string; batchId: string }, pendingDocumentObjects: { storageKey: string; sha256: string }[]): Promise<DatatruckApprovalResult> {
   const batch = await db.query<{ batch_reference: string; status: string; validation_errors: unknown; uploader_user_id: string | null }>(
     `select b.batch_reference,b.status,b.validation_errors,
             (select ae.actor_user_id::text from audit_events ae where ae.organization_id=b.organization_id and ae.action='integration.csv_import_previewed' and ae.entity_type='integration_import_batch' and ae.entity_id=b.id order by ae.created_at limit 1) uploader_user_id
@@ -334,6 +346,7 @@ export async function processDatatruckImportBatch(db: PoolClient, input: { organ
     } else {
       if (existingDocument.status === 'conflict') throw new Error(`Delivery document upload idempotency conflict for ${row.external_record_id}`);
       const stored = await storeDocumentBytes(input.organizationId, bytes);
+      pendingDocumentObjects.push(stored);
       try {
         const recorded = await processDocumentUpload(db, { ...baseDocumentInput, storageKey: stored.storageKey, scanDetail: scan.detail });
         if (recorded.status === 'conflict') throw new Error(`Delivery document upload conflict for ${row.external_record_id}`);
