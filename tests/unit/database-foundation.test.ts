@@ -376,6 +376,23 @@ describe('PostgreSQL foundation controls', () => {
 
 
 
+  it('fails closed when ledger permissions are assigned only through scoped roles', async () => {
+    const organizationId = await firstOrganization();
+    const contractorId = await firstContractor(organizationId);
+    const tag = suffix();
+    await systemDb(async (db) => {
+      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`scoped-ledger-${tag}@example.invalid`, `Scoped Ledger ${tag}`]);
+      await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing', [organizationId, user.rows[0]!.id]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'accounting','contractor',$3)`, [organizationId, user.rows[0]!.id, contractorId]);
+      const scoped = await db.query<{ allowed: boolean }>(`select user_has_permission($1,$2,'ledger.prepare') allowed`, [organizationId, user.rows[0]!.id]);
+      expect(scoped.rows[0]!.allowed).toBe(false);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'accounting','organization',$1)`, [organizationId, user.rows[0]!.id]);
+      const organizationScoped = await db.query<{ allowed: boolean }>(`select user_has_permission($1,$2,'ledger.prepare') allowed`, [organizationId, user.rows[0]!.id]);
+      expect(organizationScoped.rows[0]!.allowed).toBe(true);
+      await expect(db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','contractor',null)`, [organizationId, user.rows[0]!.id])).rejects.toThrow(/scope_consistency/);
+    });
+  });
+
   it('prevents the same user from preparing and approving a posting batch', async () => {
     const organizationId = await firstOrganization();
     const userId = await firstUser();

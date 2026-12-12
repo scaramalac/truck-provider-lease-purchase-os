@@ -104,11 +104,11 @@ export async function getUserContext(userId: string, selectedOrganizationId?: st
       : organizationIds[0] ?? null;
     const selectedMembership = memberships.rows.find((row) => row.organization_id === organizationId);
     const roles = organizationId ? await db.query<{ role_code: string }>(
-      `select role_code from user_roles where organization_id=$1 and user_id=$2 and revoked_at is null`, [organizationId, userId]
+      `select role_code from user_roles where organization_id=$1 and user_id=$2 and revoked_at is null and scope_type='organization' and (scope_id is null or scope_id=$1)`, [organizationId, userId]
     ) : { rows: [] as { role_code: string }[] };
     const permissions = organizationId ? await db.query<{ permission_code: string }>(
       `select distinct rp.permission_code from user_roles ur join role_permissions rp on rp.role_code=ur.role_code
-       where ur.organization_id=$1 and ur.user_id=$2 and ur.revoked_at is null`, [organizationId, userId]
+       where ur.organization_id=$1 and ur.user_id=$2 and ur.revoked_at is null and ur.scope_type='organization' and (ur.scope_id is null or ur.scope_id=$1)`, [organizationId, userId]
     ) : { rows: [] as { permission_code: string }[] };
     const contractorRows = organizationId ? await db.query<{ contractor_id: string }>(
       `select contractor_id from contractor_users where organization_id=$1 and user_id=$2 and portal_status='active'`, [organizationId, userId]
