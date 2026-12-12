@@ -392,7 +392,6 @@ describe('ancillary database controls', () => {
     await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set contractor_charge_cents=999999 where organization_id=$1 and id=$2`, [setup.organizationId, refundCharge]))).rejects.toThrow(/amount, and source facts are immutable/);
     await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set invoice_number='MUTATED' where organization_id=$1 and id=$2`, [setup.organizationId, refundCharge]))).rejects.toThrow(/identity, linkage, service/);
     await systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='settled' where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge]));
-    await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge]))).rejects.toThrow(/linked posted reversal journal/);
     await systemDb(async (db) => {
       const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=current_date and period_end>=current_date and status='open' limit 1`, [setup.organizationId, setup.entityId]);
       let accountingPeriodId = period.rows[0]?.id;
@@ -411,7 +410,17 @@ describe('ancillary database controls', () => {
       const originalId = await insertPostedEntry('closed-election original recognition', null);
       const reversalId = await insertPostedEntry('closed-election posted reversal', originalId, true);
       await db.query(`insert into ancillary_service_financial_events(organization_id,charge_event_id,event_type,amount_cents,responsible_legal_entity_id,event_date,status,notes,synthetic) values($1,$2,'reversal',1000,$3,current_date,'recorded','closed-election settlement reversal evidence',true)`, [setup.organizationId, reversalCharge, setup.entityId]);
-      await db.query(`update ancillary_service_charge_events set journal_entry_id=$3,reversal_journal_entry_id=$4 where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge, originalId, reversalId]);
+      await db.query(`update ancillary_service_charge_events set journal_entry_id=$3 where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge, originalId]);
+      await db.query(`savepoint before_missing_reversal_negative`);
+      let missingReversalRejected = false;
+      try {
+        await db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge]);
+      } catch (error) {
+        missingReversalRejected = error instanceof Error && /linked posted reversal journal/.test(error.message);
+        await db.query(`rollback to savepoint before_missing_reversal_negative`);
+      }
+      expect(missingReversalRejected).toBe(true);
+      await db.query(`update ancillary_service_charge_events set reversal_journal_entry_id=$3 where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge, reversalId]);
       await db.query(`update ancillary_service_charge_events set journal_entry_id=$3 where organization_id=$1 and id=$2`, [setup.organizationId, settlementCharge, originalId]);
       await db.query(`savepoint before_shared_journal_negative`);
       let sharedJournalRejected = false;

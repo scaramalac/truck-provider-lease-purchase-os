@@ -1,0 +1,426 @@
+-- Ancillary charge ledger linkage is cyclic financial history. The legacy
+-- first-link columns on ancillary_service_charge_events remain immutable
+-- first-cycle conveniences; complete settlement/reversal history lives here.
+
+select set_config('app.actor_type','system',true);
+
+create table if not exists ancillary_charge_ledger_links (
+  id uuid primary key default gen_random_uuid(),
+  organization_id uuid not null references organizations(id),
+  charge_event_id uuid not null,
+  link_type text not null check (link_type in ('settlement_line','journal_entry','reversal_journal_entry','supporting_document')),
+  cycle_number integer not null check (cycle_number > 0),
+  settlement_line_id uuid,
+  journal_entry_id uuid,
+  reversal_journal_entry_id uuid,
+  document_object_id uuid,
+  link_source text not null default 'application',
+  synthetic boolean not null default true,
+  created_at timestamptz not null default now(),
+  unique (organization_id, charge_event_id, link_type, cycle_number),
+  unique (id, organization_id),
+  foreign key (charge_event_id, organization_id) references ancillary_service_charge_events(id, organization_id),
+  foreign key (settlement_line_id, organization_id) references settlement_lines(id, organization_id),
+  foreign key (journal_entry_id, organization_id) references journal_entries(id, organization_id),
+  foreign key (reversal_journal_entry_id, organization_id) references journal_entries(id, organization_id),
+  foreign key (document_object_id, organization_id) references document_objects(id, organization_id),
+  check (
+    (link_type = 'settlement_line' and settlement_line_id is not null and journal_entry_id is null and reversal_journal_entry_id is null and document_object_id is null)
+    or (link_type = 'journal_entry' and settlement_line_id is null and journal_entry_id is not null and reversal_journal_entry_id is null and document_object_id is null)
+    or (link_type = 'reversal_journal_entry' and settlement_line_id is null and journal_entry_id is null and reversal_journal_entry_id is not null and document_object_id is null)
+    or (link_type = 'supporting_document' and settlement_line_id is null and journal_entry_id is null and reversal_journal_entry_id is null and document_object_id is not null)
+  )
+);
+
+create index if not exists ancillary_charge_ledger_links_charge_cycle_idx
+  on ancillary_charge_ledger_links(organization_id, charge_event_id, cycle_number, link_type);
+create index if not exists ancillary_charge_ledger_links_settlement_line_idx
+  on ancillary_charge_ledger_links(organization_id, settlement_line_id)
+  where settlement_line_id is not null;
+create index if not exists ancillary_charge_ledger_links_journal_entry_idx
+  on ancillary_charge_ledger_links(organization_id, journal_entry_id)
+  where journal_entry_id is not null;
+
+create or replace function validate_ancillary_charge_ledger_link()
+returns trigger
+language plpgsql
+security invoker
+set search_path = pg_catalog, public
+as $$
+begin
+  if NEW.link_type = 'settlement_line' and not exists (
+    select 1
+      from public.settlement_lines line
+     where line.organization_id = NEW.organization_id
+       and line.id = NEW.settlement_line_id
+       and line.ancillary_service_charge_event_id = NEW.charge_event_id
+  ) then
+    raise exception 'ancillary charge settlement ledger link must reference a settlement line for the same charge';
+  end if;
+
+  if NEW.link_type = 'reversal_journal_entry' and exists (
+    select 1
+      from public.ancillary_charge_ledger_links settlement_link
+     where settlement_link.organization_id = NEW.organization_id
+       and settlement_link.charge_event_id = NEW.charge_event_id
+       and settlement_link.link_type = 'settlement_line'
+       and settlement_link.cycle_number = NEW.cycle_number
+  ) and not exists (
+    select 1
+      from public.ancillary_charge_ledger_links journal_link
+     where journal_link.organization_id = NEW.organization_id
+       and journal_link.charge_event_id = NEW.charge_event_id
+       and journal_link.link_type = 'journal_entry'
+       and journal_link.cycle_number = NEW.cycle_number
+  ) then
+    raise exception 'ancillary charge reversal ledger link requires an original journal link for the same cycle';
+  end if;
+
+  return NEW;
+end;
+$$;
+
+drop trigger if exists validate_ancillary_charge_ledger_link_trigger on ancillary_charge_ledger_links;
+create trigger validate_ancillary_charge_ledger_link_trigger
+before insert on ancillary_charge_ledger_links
+for each row execute function validate_ancillary_charge_ledger_link();
+
+drop trigger if exists ancillary_charge_ledger_links_append_only on ancillary_charge_ledger_links;
+create trigger ancillary_charge_ledger_links_append_only
+before update or delete on ancillary_charge_ledger_links
+for each row execute function prevent_update_delete();
+
+alter table ancillary_charge_ledger_links enable row level security;
+alter table ancillary_charge_ledger_links force row level security;
+drop policy if exists management_only_tenant_isolation on ancillary_charge_ledger_links;
+create policy management_only_tenant_isolation on ancillary_charge_ledger_links
+  using (app_actor_type() = 'system' or (organization_id = app_current_organization_id() and app_actor_type() <> 'contractor'))
+  with check (app_actor_type() = 'system' or (organization_id = app_current_organization_id() and app_actor_type() <> 'contractor'));
+
+insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,settlement_line_id,link_source,synthetic)
+select charge.organization_id,charge.id,'settlement_line',1,charge.settlement_line_id,'backfill_0215',charge.synthetic
+  from ancillary_service_charge_events charge
+ where charge.settlement_line_id is not null
+on conflict do nothing;
+
+insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,journal_entry_id,link_source,synthetic)
+select charge.organization_id,charge.id,'journal_entry',1,charge.journal_entry_id,'backfill_0215',charge.synthetic
+  from ancillary_service_charge_events charge
+ where charge.journal_entry_id is not null
+on conflict do nothing;
+
+insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,reversal_journal_entry_id,link_source,synthetic)
+select charge.organization_id,charge.id,'reversal_journal_entry',1,charge.reversal_journal_entry_id,'backfill_0215',charge.synthetic
+  from ancillary_service_charge_events charge
+ where charge.reversal_journal_entry_id is not null
+on conflict do nothing;
+
+insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,document_object_id,link_source,synthetic)
+select charge.organization_id,charge.id,'supporting_document',1,charge.supporting_document_id,'backfill_0215',charge.synthetic
+  from ancillary_service_charge_events charge
+ where charge.supporting_document_id is not null
+on conflict do nothing;
+
+drop function if exists ancillary_charge_cycle_journal_lineage(uuid,uuid);
+create or replace function ancillary_charge_cycle_journal_lineage(
+  p_organization_id uuid,
+  p_charge_event_id uuid,
+  out settlement_cycle_number integer,
+  out original_journal_entry_id uuid,
+  out reversal_journal_entry_id uuid
+)
+language plpgsql
+security invoker
+set search_path = pg_catalog, public
+as $$
+begin
+  select max(link.cycle_number) into settlement_cycle_number
+    from public.ancillary_charge_ledger_links link
+   where link.organization_id = p_organization_id
+     and link.charge_event_id = p_charge_event_id
+     and link.link_type = 'settlement_line';
+
+  if settlement_cycle_number is null then
+    original_journal_entry_id := null;
+    reversal_journal_entry_id := null;
+    return;
+  end if;
+
+  select link.journal_entry_id into original_journal_entry_id
+    from public.ancillary_charge_ledger_links link
+   where link.organization_id = p_organization_id
+     and link.charge_event_id = p_charge_event_id
+     and link.link_type = 'journal_entry'
+     and link.cycle_number = settlement_cycle_number;
+
+  select link.reversal_journal_entry_id into reversal_journal_entry_id
+    from public.ancillary_charge_ledger_links link
+   where link.organization_id = p_organization_id
+     and link.charge_event_id = p_charge_event_id
+     and link.link_type = 'reversal_journal_entry'
+     and link.cycle_number = settlement_cycle_number;
+end;
+$$;
+
+-- Repeat-cycle exact reversal validation uses ledger links when they exist.
+
+create or replace function ancillary_reversal_journal_exact(
+  p_organization_id uuid,
+  p_original_journal_entry_id uuid,
+  p_reversal_journal_entry_id uuid,
+  p_charge_event_id uuid
+)
+returns boolean
+language plpgsql
+security invoker
+set search_path = pg_catalog, public
+as $$
+declare
+  original_journal record;
+  reversal_journal record;
+  original_batch record;
+  reversal_batch record;
+  original_period_status text;
+  compared_line_count integer;
+  exact_inverse_line_count integer;
+begin
+  if p_original_journal_entry_id is null or p_reversal_journal_entry_id is null then
+    return false;
+  end if;
+  select * into original_journal
+    from public.journal_entries
+   where organization_id=p_organization_id
+     and id=p_original_journal_entry_id;
+  select * into reversal_journal
+    from public.journal_entries
+   where organization_id=p_organization_id
+     and id=p_reversal_journal_entry_id;
+  if original_journal.id is null or reversal_journal.id is null
+    or reversal_journal.status is distinct from 'posted'
+    or reversal_journal.reversal_of_id is distinct from original_journal.id
+    or reversal_journal.legal_entity_id is distinct from original_journal.legal_entity_id then
+    return false;
+  end if;
+
+  select * into original_batch
+    from public.posting_batches
+   where organization_id=p_organization_id
+     and id=original_journal.posting_batch_id;
+  select * into reversal_batch
+    from public.posting_batches
+   where organization_id=p_organization_id
+     and id=reversal_journal.posting_batch_id;
+  if original_batch.id is null or reversal_batch.id is null
+    or reversal_batch.legal_entity_id is distinct from original_batch.legal_entity_id
+    or reversal_batch.source_type is distinct from original_batch.source_type then
+    return false;
+  end if;
+
+  if reversal_journal.accounting_period_id is distinct from original_journal.accounting_period_id then
+    select status into original_period_status
+      from public.accounting_periods
+     where organization_id=p_organization_id
+       and id=original_journal.accounting_period_id;
+    if original_period_status is distinct from 'closed' then
+      return false;
+    end if;
+  end if;
+
+  if exists (
+    select 1
+      from public.ancillary_service_charge_events other_charge
+     where other_charge.organization_id=p_organization_id
+       and other_charge.id<>p_charge_event_id
+       and other_charge.status not in ('reversed','cancelled')
+       and (
+         other_charge.journal_entry_id=p_original_journal_entry_id
+         or exists (
+           select 1
+             from public.ancillary_charge_ledger_links other_link
+            where other_link.organization_id=p_organization_id
+              and other_link.charge_event_id=other_charge.id
+              and other_link.link_type='journal_entry'
+              and other_link.journal_entry_id=p_original_journal_entry_id
+         )
+       )
+       and not exists (
+         select 1
+           from public.ancillary_charge_ledger_links other_original_link
+           join public.ancillary_charge_ledger_links other_reversal_link
+             on other_reversal_link.organization_id=other_original_link.organization_id
+            and other_reversal_link.charge_event_id=other_original_link.charge_event_id
+            and other_reversal_link.cycle_number=other_original_link.cycle_number
+            and other_reversal_link.link_type='reversal_journal_entry'
+          where other_original_link.organization_id=p_organization_id
+            and other_original_link.charge_event_id=other_charge.id
+            and other_original_link.link_type='journal_entry'
+            and other_original_link.journal_entry_id=p_original_journal_entry_id
+            and other_reversal_link.reversal_journal_entry_id=p_reversal_journal_entry_id
+       )
+  ) then
+    return false;
+  end if;
+
+  with original_lines as (
+    select ledger_account_id,contractor_id,sum(debit_cents) debits,sum(credit_cents) credits
+      from public.journal_lines
+     where organization_id=p_organization_id and journal_entry_id=p_original_journal_entry_id
+     group by ledger_account_id,contractor_id
+  ), reversal_lines as (
+    select ledger_account_id,contractor_id,sum(debit_cents) debits,sum(credit_cents) credits
+      from public.journal_lines
+     where organization_id=p_organization_id and journal_entry_id=p_reversal_journal_entry_id
+     group by ledger_account_id,contractor_id
+  ), compared as (
+    select coalesce(original_lines.debits,0) original_debits,
+           coalesce(original_lines.credits,0) original_credits,
+           coalesce(reversal_lines.debits,0) reversal_debits,
+           coalesce(reversal_lines.credits,0) reversal_credits
+      from original_lines
+      full join reversal_lines
+        on reversal_lines.ledger_account_id=original_lines.ledger_account_id
+       and reversal_lines.contractor_id is not distinct from original_lines.contractor_id
+  )
+  select count(*),count(*) filter (where original_debits=reversal_credits and original_credits=reversal_debits)
+    into compared_line_count,exact_inverse_line_count
+    from compared;
+  return compared_line_count>0 and exact_inverse_line_count=compared_line_count;
+end;
+$$;
+
+create or replace function validate_ancillary_charge_consent_lineage()
+returns trigger
+language plpgsql
+security invoker
+set search_path = pg_catalog, public
+as $$
+declare
+  election_status text;
+  refund_evidence_total bigint;
+  reversal_journal record;
+  resolution_count integer;
+  compared_line_count integer;
+  exact_inverse_line_count integer;
+  cycle_lineage record;
+  effective_original_journal_entry_id uuid;
+  effective_reversal_journal_entry_id uuid;
+begin
+  if TG_OP='INSERT' and NEW.status in ('refunded','reversed','held') then
+    raise exception 'financial correction statuses cannot be inserted directly; record the original charge then immutable correction evidence';
+  end if;
+  if TG_OP='UPDATE' then
+    select * into cycle_lineage
+      from public.ancillary_charge_cycle_journal_lineage(NEW.organization_id,NEW.id);
+    if cycle_lineage.settlement_cycle_number is null then
+      effective_original_journal_entry_id := OLD.journal_entry_id;
+      effective_reversal_journal_entry_id := NEW.reversal_journal_entry_id;
+    else
+      effective_original_journal_entry_id := cycle_lineage.original_journal_entry_id;
+      effective_reversal_journal_entry_id := cycle_lineage.reversal_journal_entry_id;
+    end if;
+
+    if NEW.status='refunded' then
+      if OLD.status not in ('invoiced','settled','paid','refunded') then
+        raise exception 'refund status requires an invoiced, settled, paid, or previously refunded charge';
+      end if;
+      select coalesce(sum(financial.amount_cents),0) into refund_evidence_total
+        from public.ancillary_service_financial_events financial
+       where financial.organization_id=NEW.organization_id
+         and financial.charge_event_id=NEW.id
+         and financial.event_type='refund'
+         and financial.status not in ('cancelled','reversed');
+      if NEW.refund_cents<=0 or refund_evidence_total<NEW.refund_cents then
+        raise exception 'refund status requires immutable refund correction evidence covering the refunded amount';
+      end if;
+    end if;
+
+    if NEW.status='reversed' then
+      if OLD.status in ('pending_authorization','cancelled','reversed') then
+        raise exception 'reversal status requires a financial charge that was authorized or later';
+      end if;
+      if not exists (
+        select 1
+          from public.ancillary_service_financial_events financial
+         where financial.organization_id=NEW.organization_id
+           and financial.charge_event_id=NEW.id
+           and financial.event_type='reversal'
+           and financial.amount_cents=NEW.contractor_charge_cents
+           and financial.status not in ('cancelled','reversed')
+      ) then
+        raise exception 'reversal status requires exact immutable reversal correction evidence';
+      end if;
+      if effective_original_journal_entry_id is not null
+        and not public.ancillary_reversal_journal_exact(NEW.organization_id,effective_original_journal_entry_id,effective_reversal_journal_entry_id,NEW.id) then
+        raise exception 'reversal status requires an exact posted reversal journal with matching entity, period, batch, and charge lineage';
+      end if;
+    end if;
+
+    if NEW.status='authorized' and OLD.status in ('settled','paid') then
+      -- Pass-through-only charges can settle without a recognition journal. Those
+      -- cycles have no journal to reverse; journal-bearing cycles remain exact.
+      if effective_original_journal_entry_id is not null then
+        if effective_reversal_journal_entry_id is null then
+          raise exception 'settlement reopening requires a linked posted reversal journal';
+        end if;
+        if not public.ancillary_reversal_journal_exact(NEW.organization_id,effective_original_journal_entry_id,effective_reversal_journal_entry_id,NEW.id) then
+          raise exception 'settlement reopening requires an exact posted reversal journal with matching entity, period, batch, and charge lineage';
+        end if;
+      end if;
+    end if;
+  end if;
+
+  if TG_OP='UPDATE' and OLD.status='held' and NEW.status is distinct from OLD.status then
+    select count(*) into resolution_count
+      from public.ancillary_service_financial_events financial
+      join public.approval_events approval
+        on approval.organization_id=financial.organization_id
+       and approval.id=financial.approval_event_id
+     where financial.organization_id=NEW.organization_id
+       and financial.charge_event_id=NEW.id
+       and financial.event_type='hold_resolution'
+       and financial.amount_cents=NEW.contractor_charge_cents
+       and financial.status='approved'
+       and public.ancillary_financial_approval_current(NEW.organization_id,NEW.id,approval.id);
+    if resolution_count=0 then
+      raise exception 'held ancillary charges require exact independently approved hold-resolution evidence before status advancement';
+    end if;
+  end if;
+
+  select status into election_status
+    from public.contractor_service_elections
+   where organization_id=NEW.organization_id
+     and id=NEW.contractor_service_election_id
+   for update;
+  if election_status is null then
+    raise exception 'ancillary charge election must belong to the same organization';
+  end if;
+  if election_status = 'legacy_evidence_required' then
+    if TG_OP = 'UPDATE' and NEW.status in ('cancelled','disputed','reversed','refunded','held') then
+      return NEW;
+    end if;
+    raise exception 'ancillary charges cannot be created or advanced for quarantined consent lineage';
+  end if;
+  if election_status <> 'active' then
+    if TG_OP='INSERT' then
+      raise exception 'ancillary charges require an active service election before charge creation or advancement';
+    end if;
+    if TG_OP='UPDATE' then
+      if NEW.status in ('cancelled','disputed','reversed','refunded','held') then
+        return NEW;
+      end if;
+      if NEW.status in ('authorized','invoiced','settled','paid') then
+        -- Already-invoiced financial facts must remain correctable and payable through their
+        -- original settlement/reversal lifecycle; only new authorization or draft inclusion is blocked.
+        if OLD.status = NEW.status
+          or (OLD.status='invoiced' and NEW.status in ('settled','paid'))
+          or (OLD.status='settled' and NEW.status in ('paid','authorized'))
+          or (OLD.status='paid' and NEW.status='authorized') then
+          return NEW;
+        end if;
+        raise exception 'ancillary charges require an active service election before authorization or settlement advancement';
+      end if;
+    end if;
+  end if;
+  return NEW;
+end;
+$$;

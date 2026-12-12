@@ -904,9 +904,9 @@ async function main() {
         )).rows[0]!.id;
       }
       if (legacyElectionId) {
-        // Synthetic replay repair only: move dependent simulation records from every quarantined
-        // generation of the same contractor/service to the replacement consent lineage. Production
-        // corrections require separate reversal/correction evidence and must not use this script.
+        // Synthetic replay repair only: dependent non-financial simulation rows move to the
+        // replacement lineage, while quarantined charges are cancelled and reissued. Charge
+        // election lineage itself is immutable financial history and is never re-pointed.
         await db.query(
           `update tax_compliance_filings filing
               set contractor_service_election_id=$4,updated_at=now()
@@ -925,14 +925,52 @@ async function main() {
               and coverage.organization_id=$1`,
           [organizationId, contractorId, service.id, electionId]
         );
+        const reissueSuffix = electionKey!.replace(`${SIM}-election-${index}-${serviceKey}`, '');
         await db.query(
           `update ancillary_service_charge_events charge
-              set contractor_service_election_id=$4,updated_at=now()
+              set status='cancelled',
+                  dispute_reason=coalesce(charge.dispute_reason,'Synthetic consent evidence quarantined; charge cancelled for controlled reissue'),
+                  updated_at=now()
              from contractor_service_elections legacy
             where legacy.organization_id=$1 and legacy.id=charge.contractor_service_election_id
               and legacy.contractor_id=$2 and legacy.service_catalog_id=$3 and legacy.status='legacy_evidence_required'
-              and charge.organization_id=$1 and charge.source_reference like $5`,
-          [organizationId, contractorId, service.id, electionId, `${SIM}-%`]
+              and charge.organization_id=$1 and charge.source_reference like $4
+              and charge.status in ('pending_authorization','authorized')
+              and charge.settlement_line_id is null and charge.journal_entry_id is null and charge.reversal_journal_entry_id is null`,
+          [organizationId, contractorId, service.id, `${SIM}-%`]
+        );
+        await db.query(
+          `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,period_start,period_end,quantity,unit_charge_cents,contractor_charge_cents,government_fee_cents,premium_reimbursement_cents,commercial_revenue_cents,commission_revenue_cents,referral_revenue_cents,direct_cost_cents,incremental_administration_cost_cents,tax_collected_cents,discount_credit_cents,status,contractual_basis,supporting_document_id,source_reference,synthetic)
+           select charge.organization_id,$4,charge.contractor_id,charge.service_catalog_id,charge.responsible_legal_entity_id,
+                  charge.invoice_number || coalesce(nullif($5,''),'-reissued'),charge.service_date,charge.period_start,charge.period_end,charge.quantity,charge.unit_charge_cents,charge.contractor_charge_cents,
+                  charge.government_fee_cents,charge.premium_reimbursement_cents,charge.commercial_revenue_cents,charge.commission_revenue_cents,charge.referral_revenue_cents,
+                  charge.direct_cost_cents,charge.incremental_administration_cost_cents,charge.tax_collected_cents,charge.discount_credit_cents,
+                  'pending_authorization',concat_ws(' ',charge.contractual_basis,'Reissued after synthetic consent quarantine cancellation.'),charge.supporting_document_id,
+                  charge.source_reference || coalesce(nullif($5,''),'-reissued'),true
+             from ancillary_service_charge_events charge
+             join contractor_service_elections legacy
+               on legacy.organization_id=charge.organization_id
+              and legacy.id=charge.contractor_service_election_id
+            where legacy.organization_id=$1 and legacy.contractor_id=$2 and legacy.service_catalog_id=$3 and legacy.status='legacy_evidence_required'
+              and charge.organization_id=$1 and charge.source_reference like $6
+              and charge.status='cancelled'
+              and charge.dispute_reason in ('Synthetic consent evidence quarantined; charge cancelled for controlled reissue','Consent reconciliation artifact lacked independent approved lineage; charge cancelled before invoicing')
+              and charge.settlement_line_id is null and charge.journal_entry_id is null and charge.reversal_journal_entry_id is null
+              and exists (
+                select 1
+                  from contractor_service_elections replacement_election
+                 where replacement_election.organization_id=charge.organization_id
+                   and replacement_election.id=$4
+                   and replacement_election.status='active'
+              )
+              and not exists (
+                select 1
+                  from ancillary_service_charge_events replacement
+                 where replacement.organization_id=charge.organization_id
+                   and replacement.contractor_service_election_id=$4
+                   and replacement.source_reference=charge.source_reference || coalesce(nullif($5,''),'-reissued')
+              )`,
+          [organizationId, contractorId, service.id, electionId, reissueSuffix, `${SIM}-%`]
         );
       }
       await db.query(`update contractor_service_elections set eligibility_status='verified',eligibility_verified_at=coalesce(eligibility_verified_at,timestamptz '2026-01-05 12:00:00+00') where organization_id=$1 and id=$2`, [organizationId, electionId]);
@@ -951,15 +989,18 @@ async function main() {
 
     const permitElection = ancillaryElectionIds.get(1)!;
     const permitElectionKey = ancillaryElectionKeys.get(1)!;
-    const permitLineageSuffix = permitElectionKey.replace(`${SIM}-election-1-form_2290_filing`, '');
+    const permitLineageSuffix = permitElectionKey.replace(`${SIM}-election-1-oversize_overweight_permits`, '');
     const permitChargeSource = `${SIM}-permit-charge-1${permitLineageSuffix}`;
     const permitContext = await one<{ contractor_id: string; service_catalog_id: string; responsible_legal_entity_id: string }>(db, `select contractor_id,service_catalog_id,(select responsible_legal_entity_id from ancillary_service_catalog c where c.id=e.service_catalog_id and c.organization_id=e.organization_id) responsible_legal_entity_id from contractor_service_elections e where organization_id=$1 and id=$2`, [organizationId, permitElection]);
-    await db.query(
-      `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,quantity,unit_charge_cents,contractor_charge_cents,government_fee_cents,commercial_revenue_cents,direct_cost_cents,incremental_administration_cost_cents,status,contractual_basis,source_reference,synthetic)
-       values($1,$2,$3,$4,$5,$6,date '2026-02-10',1,3000,3000,0,2000,1000,0,'pending_authorization','Synthetic permit election pending legal activation',$7,true)
-       on conflict do nothing`,
-      [organizationId, permitElection, permitContext.contractor_id, permitContext.service_catalog_id, permitContext.responsible_legal_entity_id, `${SIM}-PERMIT-INV-1${permitLineageSuffix}`, permitChargeSource]
-    );
+    const existingPermitCharge = await existingId(db, `select id from ancillary_service_charge_events where organization_id=$1 and contractor_service_election_id=$2 and source_reference like $3`, [organizationId, permitElection, `${SIM}-permit-charge-1%`]);
+    if (!existingPermitCharge) {
+      await db.query(
+        `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,quantity,unit_charge_cents,contractor_charge_cents,government_fee_cents,commercial_revenue_cents,direct_cost_cents,incremental_administration_cost_cents,status,contractual_basis,source_reference,synthetic)
+         values($1,$2,$3,$4,$5,$6,date '2026-02-10',1,3000,3000,0,2000,1000,0,'pending_authorization','Synthetic permit election pending legal activation',$7,true)
+         on conflict do nothing`,
+        [organizationId, permitElection, permitContext.contractor_id, permitContext.service_catalog_id, permitContext.responsible_legal_entity_id, `${SIM}-PERMIT-INV-1${permitLineageSuffix}`, permitChargeSource]
+      );
+    }
 
     const filingRows = [
       [1, 'form_2290_filing', 'USDOT', 'form_2290', 2026, null, '2026-07-01', '2026-08-31', 'annual'],
@@ -1491,7 +1532,7 @@ async function main() {
       ancillaryLifecycleElectionCount: await counts(`select count(distinct e.id)::text count from contractor_service_elections e join contract_instances ci on ci.contractor_id=e.contractor_id and ci.organization_id=e.organization_id where e.organization_id=$1 and ci.input_hash like $2 and e.effective_start=date '2026-01-05' and e.eligibility_status='verified' and e.status <> 'legacy_evidence_required'`, [organizationId, `${SIM}-contract-%`]),
       ancillaryCancelledInsuranceCount: await counts(`select count(*)::text count from ancillary_insurance_coverage_details where organization_id=$1 and policy_number=$2 and cancelled_at is not null and cancellation_refund_cents=1200`, [organizationId, `${SIM}-OA-POLICY-3`]),
       ancillaryPermitPendingChargeCount: await counts(`select count(*)::text count from ancillary_service_charge_events where organization_id=$1 and source_reference=$2 and status='pending_authorization'`, [organizationId, permitChargeSource]),
-      ancillaryLegacyLinkedDependentCount: await counts(`select ((select count(*) from ancillary_service_charge_events ce join contractor_service_elections e on e.id=ce.contractor_service_election_id and e.organization_id=ce.organization_id where ce.organization_id=$1 and ce.source_reference like $2 and e.status='legacy_evidence_required') + (select count(*) from tax_compliance_filings f join contractor_service_elections e on e.id=f.contractor_service_election_id and e.organization_id=f.organization_id where f.organization_id=$1 and e.status='legacy_evidence_required'))::text count`, [organizationId, `${SIM}-permit-charge-1%`]),
+      ancillaryLegacyLinkedDependentCount: await counts(`select ((select count(*) from ancillary_service_charge_events ce join contractor_service_elections e on e.id=ce.contractor_service_election_id and e.organization_id=ce.organization_id where ce.organization_id=$1 and ce.source_reference like $2 and ce.status <> 'cancelled' and e.status='legacy_evidence_required') + (select count(*) from tax_compliance_filings f join contractor_service_elections e on e.id=f.contractor_service_election_id and e.organization_id=f.organization_id where f.organization_id=$1 and e.status='legacy_evidence_required'))::text count`, [organizationId, `${SIM}-permit-charge-1%`]),
       ancillaryTaxFilingCount: await counts(`select count(*)::text count from tax_compliance_filings f join contractor_service_elections e on e.id=f.contractor_service_election_id and e.organization_id=f.organization_id join contract_instances ci on ci.contractor_id=f.contractor_id and ci.organization_id=f.organization_id where f.organization_id=$1 and ci.input_hash like $2`, [organizationId, `${SIM}-contract-%`]),
       indianaScenarioCount: await counts(`select count(*)::text count from financial_scenarios where organization_id=$1 and name=$2 and inputs->>'indiana_relocation_scenario_enabled'='1'`, [organizationId, `${SIM} Indiana relocation sensitivity`]),
       kpiSnapshotCount: await counts(`select count(*)::text count from kpi_snapshots where organization_id=$1 and period_start=date '2026-01-01' and period_end=date '2029-01-31'`, [organizationId]),

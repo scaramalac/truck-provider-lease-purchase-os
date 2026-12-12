@@ -71,9 +71,19 @@ export async function createSettlementDraftAction(formData: FormData) {
   const contractInstanceId = requiredString(formData, 'contractInstanceId');
   const periodStart = requiredString(formData, 'periodStart');
   const periodEnd = requiredString(formData, 'periodEnd');
-  const sourceReference = `synthetic-settlement-${contractorId}-${periodStart}-${periodEnd}`;
+  const baseSourceReference = `synthetic-settlement-${contractorId}-${periodStart}-${periodEnd}`;
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      const priorStatements = await db.query<{ total: string; open: string }>(
+        `select count(*)::text total,count(*) filter (where status not in ('corrected','void'))::text open
+           from settlement_statements
+          where organization_id=$1 and contractor_id=$2 and period_start=$3 and period_end=$4
+            and (source_reference=$5 or source_reference like $5 || '-reissue-%')`,
+        [context.organizationId, contractorId, periodStart, periodEnd, baseSourceReference]
+      );
+      if (Number(priorStatements.rows[0]?.open ?? 0) > 0) redirect('/settlements?error=duplicate-settlement');
+      const priorCount = Number(priorStatements.rows[0]?.total ?? 0);
+      const sourceReference = priorCount === 0 ? baseSourceReference : `${baseSourceReference}-reissue-${priorCount + 1}`;
       const contract = await db.query<{ contractor_percent: string; weekly_trailer_rent_cents: number; program_option_code: string | null }>(
         `select po.contractor_percent::text,po.weekly_trailer_rent_cents,ci.program_option_code
            from contract_instances ci join program_options po on po.config_version_id=ci.config_version_id and po.organization_id=ci.organization_id and po.code=ci.program_option_code
@@ -98,15 +108,21 @@ export async function createSettlementDraftAction(formData: FormData) {
         `select weekly_payment_cents::text from purchase_schedules where organization_id=$1 and contract_instance_id=$2 and status in ('draft','active') order by created_at desc limit 1`,
         [context.organizationId, contractInstanceId]
       );
-      const ancillaryCharges = await db.query<{ id: string; invoice_number: string; contractor_charge_cents: string; contractual_basis: string | null; service_name: string }>(
-        `select ce.id,ce.invoice_number,ce.contractor_charge_cents::text,ce.contractual_basis,sc.name service_name
+      const ancillaryCharges = await db.query<{ id: string; invoice_number: string; contractor_charge_cents: string; contractual_basis: string | null; service_name: string; next_cycle_number: string }>(
+        `select ce.id,ce.invoice_number,ce.contractor_charge_cents::text,ce.contractual_basis,sc.name service_name,
+                (select coalesce(max(existing.cycle_number),0)+1
+                   from ancillary_charge_ledger_links existing
+                  where existing.organization_id=ce.organization_id
+                    and existing.charge_event_id=ce.id
+                    and existing.link_type='settlement_line')::text next_cycle_number
            from ancillary_service_charge_events ce
            join ancillary_service_catalog sc on sc.id=ce.service_catalog_id and sc.organization_id=ce.organization_id
            join contractor_service_elections election on election.id=ce.contractor_service_election_id and election.organization_id=ce.organization_id
-          where ce.organization_id=$1 and ce.contractor_id=$2 and ce.status='authorized' and ce.settlement_line_id is null
+          where ce.organization_id=$1 and ce.contractor_id=$2 and ce.status='authorized'
             and election.status='active'
             and ce.service_date>=$3 and ce.service_date<=$4
-          order by ce.service_date,ce.invoice_number`,
+          order by ce.service_date,ce.invoice_number
+          for update of ce`,
         [context.organizationId, contractorId, periodStart, periodEnd]
       );
       const calculated = calculateSettlement({
@@ -142,7 +158,7 @@ export async function createSettlementDraftAction(formData: FormData) {
           description: `${charge.service_name} — invoice ${charge.invoice_number}`,
           amountCents: Number(charge.contractor_charge_cents),
           contractualBasis: charge.contractual_basis ?? '',
-          sourceReference: `ancillary-charge-${charge.id}`
+          sourceReference: `ancillary-charge-${charge.id}${Number(charge.next_cycle_number) > 1 ? `-cycle-${charge.next_cycle_number}` : ''}`
         }))
       }, sourceReference);
       const statement = await db.query<{ id: string }>(
@@ -152,13 +168,29 @@ export async function createSettlementDraftAction(formData: FormData) {
       );
       const statementId = statement.rows[0]!.id;
       for (const line of calculated.lines) {
-        await db.query(
+        const insertedLine = await db.query<{ id: string }>(
           `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,deduction_category,ancillary_service_charge_event_id)
            values($1,$2,$3,$4,$5,$6,$7,$8,$9) returning id`,
           [context.organizationId, statementId, line.lineType, line.description, line.amountCents, line.sourceReference ?? null, line.contractualBasis ?? null, line.deductionCategory ?? null, line.chargeEventId ?? null]
         );
         if (line.chargeEventId) {
-          await db.query(`update ancillary_service_charge_events set settlement_line_id=(select id from settlement_lines where settlement_statement_id=$1 and organization_id=$2 and ancillary_service_charge_event_id=$3),status='invoiced',updated_at=now() where id=$3 and organization_id=$2`, [statementId, context.organizationId, line.chargeEventId]);
+          const settlementLineId = insertedLine.rows[0]!.id;
+          await db.query(
+            `insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,settlement_line_id,link_source,synthetic)
+             select charge.organization_id,charge.id,'settlement_line',
+                    coalesce((
+                      select max(existing.cycle_number)
+                        from ancillary_charge_ledger_links existing
+                       where existing.organization_id=charge.organization_id
+                         and existing.charge_event_id=charge.id
+                         and existing.link_type='settlement_line'
+                    ),0)+1,
+                    $3,'settlement_draft',charge.synthetic
+               from ancillary_service_charge_events charge
+              where charge.organization_id=$1 and charge.id=$2`,
+            [context.organizationId, line.chargeEventId, settlementLineId]
+          );
+          await db.query(`update ancillary_service_charge_events set settlement_line_id=coalesce(settlement_line_id,$3),status='invoiced',updated_at=now() where id=$2 and organization_id=$1`, [context.organizationId, line.chargeEventId, settlementLineId]);
         }
       }
       await db.query(`update freight_transactions set settlement_statement_id=$1 where organization_id=$2 and id=any($3::uuid[])`, [statementId, context.organizationId, freight.rows.map((row) => row.id)]);
@@ -247,22 +279,39 @@ export async function reverseSettlementAction(formData: FormData) {
       [context.organizationId, originalEntry.legal_entity_id, batch.rows[0]!.id, period.rows[0]!.id, statement.period_end, `Reversal of synthetic settlement ${settlementId}: ${reason}`, JSON.stringify(reversalLines), context.session.userId, statement.journal_entry_id]
     );
     await db.query(`update journal_entries set status='reversed' where id=$1 and organization_id=$2`, [statement.journal_entry_id, context.organizationId]);
-    const ancillaryRecognitionEntries = await db.query<{ journal_entry_id: string; legal_entity_id: string; posting_batch_id: string }>(
-      `select distinct ce.journal_entry_id,je.legal_entity_id,je.posting_batch_id
-         from ancillary_service_charge_events ce
-         join settlement_lines sl on sl.ancillary_service_charge_event_id=ce.id and sl.organization_id=ce.organization_id
-         join journal_entries je on je.id=ce.journal_entry_id and je.organization_id=ce.organization_id
-        where sl.settlement_statement_id=$1 and ce.organization_id=$2 and ce.journal_entry_id is not null and je.status='posted'`,
+    const ancillaryRecognitionEntries = await db.query<{ journal_entry_id: string; cycle_number: string; legal_entity_id: string; posting_batch_id: string; charge_id: string }>(
+      `select journal_link.journal_entry_id,journal_link.cycle_number,je.legal_entity_id,je.posting_batch_id,ce.id charge_id
+         from settlement_lines sl
+         join ancillary_charge_ledger_links settlement_link
+           on settlement_link.organization_id=sl.organization_id
+          and settlement_link.settlement_line_id=sl.id
+          and settlement_link.link_type='settlement_line'
+         join ancillary_service_charge_events ce
+           on ce.organization_id=settlement_link.organization_id
+          and ce.id=settlement_link.charge_event_id
+         join ancillary_charge_ledger_links journal_link
+           on journal_link.organization_id=ce.organization_id
+          and journal_link.charge_event_id=ce.id
+          and journal_link.link_type='journal_entry'
+          and journal_link.cycle_number=settlement_link.cycle_number
+         join journal_entries je on je.id=journal_link.journal_entry_id and je.organization_id=ce.organization_id
+        where sl.settlement_statement_id=$1 and ce.organization_id=$2 and je.status='posted'`,
       [settlementId, context.organizationId]
     );
-    for (const recognition of ancillaryRecognitionEntries.rows) {
+    const recognitionGroups = new Map<string, { journal_entry_id: string; legal_entity_id: string; posting_batch_id: string; chargeCycles: Array<{ chargeId: string; cycleNumber: number }> }>();
+    for (const row of ancillaryRecognitionEntries.rows) {
+      const group = recognitionGroups.get(row.journal_entry_id) ?? { journal_entry_id: row.journal_entry_id, legal_entity_id: row.legal_entity_id, posting_batch_id: row.posting_batch_id, chargeCycles: [] };
+      if (!group.chargeCycles.some((charge) => charge.chargeId === row.charge_id)) group.chargeCycles.push({ chargeId: row.charge_id, cycleNumber: Number(row.cycle_number) });
+      recognitionGroups.set(row.journal_entry_id, group);
+    }
+    for (const recognition of recognitionGroups.values()) {
       const recognitionBatch = await db.query<{ prepared_by: string; approved_by: string }>(`select prepared_by,approved_by from posting_batches where id=$1 and organization_id=$2`, [recognition.posting_batch_id, context.organizationId]);
       if (!recognitionBatch.rows[0]?.prepared_by || !recognitionBatch.rows[0].approved_by) throw new Error('missing ancillary recognition posting actors');
       const recognitionPeriod = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [context.organizationId, recognition.legal_entity_id, statement.period_end]);
       if (!recognitionPeriod.rows[0]) throw new Error('missing open accounting period for ancillary recognition reversal');
       const reversalBatch = await db.query<{ id: string }>(
         `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
-         values($1,$2,'ancillary_revenue_recognition_reversal',$3,'approved',$4,$5,true) returning id`,
+         values($1,$2,'ancillary_revenue_recognition',$3,'approved',$4,$5,true) returning id`,
         [context.organizationId, recognition.legal_entity_id, `ancillary-recognition-reversal-${settlementId}-${recognition.journal_entry_id}`, recognitionBatch.rows[0].prepared_by, recognitionBatch.rows[0].approved_by]
       );
       const recognitionLines = await db.query<{ ledger_account_id: string; contractor_id: string | null; debit_cents: string; credit_cents: string; memo: string | null }>(`select ledger_account_id,contractor_id,debit_cents::text,credit_cents::text,memo from journal_lines where journal_entry_id=$1 and organization_id=$2`, [recognition.journal_entry_id, context.organizationId]);
@@ -272,20 +321,63 @@ export async function reverseSettlementAction(formData: FormData) {
         [context.organizationId, recognition.legal_entity_id, reversalBatch.rows[0]!.id, recognitionPeriod.rows[0]!.id, statement.period_end, `Ancillary recognition reversal for settlement ${settlementId}: ${reason}`, JSON.stringify(reversedRecognitionLines), context.session.userId, recognition.journal_entry_id]
       );
       await db.query(`update journal_entries set status='reversed' where id=$1 and organization_id=$2`, [recognition.journal_entry_id, context.organizationId]);
+      for (const chargeCycle of recognition.chargeCycles) {
+        await db.query(
+          `insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,reversal_journal_entry_id,link_source,synthetic)
+           select charge.organization_id,charge.id,'reversal_journal_entry',$4,$3,'settlement_reversal',charge.synthetic
+             from ancillary_service_charge_events charge
+            where charge.organization_id=$1 and charge.id=$2`,
+          [context.organizationId, chargeCycle.chargeId, recognitionReversalPosted.rows[0]!.post_journal_entry, chargeCycle.cycleNumber]
+        );
+      }
       await db.query(
         `update ancillary_service_charge_events ce
             set status=case when election.status='legacy_evidence_required' then 'cancelled' else 'authorized' end,
-                settlement_line_id=null,
-                reversal_journal_entry_id=$3,
+                reversal_journal_entry_id=coalesce(ce.reversal_journal_entry_id,$2),
                 dispute_reason=case when election.status='legacy_evidence_required' then coalesce(ce.dispute_reason,'Consent evidence quarantined after settlement reversal') else ce.dispute_reason end,
                 updated_at=now()
            from contractor_service_elections election
-          where ce.organization_id=$1 and ce.journal_entry_id=$2
+          where ce.organization_id=$1 and ce.id=any($3::uuid[])
             and election.organization_id=ce.organization_id
             and election.id=ce.contractor_service_election_id`,
-        [context.organizationId, recognition.journal_entry_id, recognitionReversalPosted.rows[0]!.post_journal_entry]
+        [context.organizationId, recognitionReversalPosted.rows[0]!.post_journal_entry, recognition.chargeCycles.map((charge) => charge.chargeId)]
       );
     }
+    await db.query(
+      `update ancillary_service_charge_events ce
+          set status=case when election.status='legacy_evidence_required' then 'cancelled' else 'authorized' end,
+              dispute_reason=case when election.status='legacy_evidence_required' then coalesce(ce.dispute_reason,'Consent evidence quarantined after settlement reversal') else ce.dispute_reason end,
+              updated_at=now()
+         from contractor_service_elections election
+        where ce.organization_id=$1
+          and election.organization_id=ce.organization_id
+          and election.id=ce.contractor_service_election_id
+          and ce.status in ('settled','paid')
+          and exists (
+            select 1
+              from settlement_lines sl
+              join ancillary_charge_ledger_links settlement_link
+                on settlement_link.organization_id=sl.organization_id
+               and settlement_link.settlement_line_id=sl.id
+               and settlement_link.link_type='settlement_line'
+             where sl.settlement_statement_id=$2
+               and settlement_link.charge_event_id=ce.id
+          )
+          and not exists (
+            select 1
+              from ancillary_charge_ledger_links settlement_link
+              join ancillary_charge_ledger_links journal_link
+                on journal_link.organization_id=settlement_link.organization_id
+               and journal_link.charge_event_id=settlement_link.charge_event_id
+               and journal_link.link_type='journal_entry'
+               and journal_link.cycle_number=settlement_link.cycle_number
+              join settlement_lines sl on sl.organization_id=settlement_link.organization_id and sl.id=settlement_link.settlement_line_id
+             where sl.settlement_statement_id=$2
+               and settlement_link.charge_event_id=ce.id
+               and settlement_link.link_type='settlement_line'
+          )`,
+      [context.organizationId, settlementId]
+    );
     const reserveContributions = await db.query<{ id: string; escrow_account_id: string; amount_cents: string; principal_effect_cents: string; interest_effect_cents: string; settlement_line_id: string | null; source_reference: string | null }>(
       `select et.id,et.escrow_account_id,et.amount_cents::text,et.principal_effect_cents::text,et.interest_effect_cents::text,et.settlement_line_id,et.source_reference
          from escrow_transactions et join settlement_lines sl on sl.id=et.settlement_line_id and sl.organization_id=et.organization_id
@@ -346,7 +438,7 @@ export async function postSettlementAction(formData: FormData) {
               sum(ce.contractor_charge_cents)::text charge_total,
               sum(ce.commercial_revenue_cents)::text commercial,
               sum(ce.commission_revenue_cents + ce.referral_revenue_cents)::text external,
-              array_agg(ce.id) charge_ids
+              array_agg(ce.id) filter (where ce.commercial_revenue_cents <> 0 or ce.commission_revenue_cents <> 0 or ce.referral_revenue_cents <> 0) charge_ids
          from ancillary_service_charge_events ce
          join settlement_lines sl on sl.ancillary_service_charge_event_id=ce.id and sl.organization_id=ce.organization_id
         where sl.settlement_statement_id=$1 and ce.organization_id=$2
@@ -411,7 +503,23 @@ export async function postSettlementAction(formData: FormData) {
         `select post_journal_entry($1,$2,$3,$4,$5,$6,$7::jsonb,$8,null) as post_journal_entry`,
         [context.organizationId, group.responsible_legal_entity_id, recognitionBatch.rows[0]!.id, entityPeriod.rows[0]!.id, statement.period_end, `Ancillary revenue recognition for synthetic settlement ${settlementId}`, JSON.stringify(recognitionLines), context.session.userId]
       );
-      await db.query(`update ancillary_service_charge_events set journal_entry_id=$3,updated_at=now() where organization_id=$1 and id=any($2::uuid[])`, [context.organizationId, group.charge_ids, recognitionPosted.rows[0]!.post_journal_entry]);
+      await db.query(
+        `insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,journal_entry_id,link_source,synthetic)
+         select charge.organization_id,charge.id,'journal_entry',settlement_link.cycle_number,$2,'settlement_posting',charge.synthetic
+           from ancillary_service_charge_events charge
+           join settlement_lines sl
+             on sl.organization_id=charge.organization_id
+            and sl.ancillary_service_charge_event_id=charge.id
+            and sl.settlement_statement_id=$4
+           join ancillary_charge_ledger_links settlement_link
+             on settlement_link.organization_id=charge.organization_id
+            and settlement_link.charge_event_id=charge.id
+            and settlement_link.link_type='settlement_line'
+            and settlement_link.settlement_line_id=sl.id
+          where charge.organization_id=$1 and charge.id=any($3::uuid[])`,
+        [context.organizationId, recognitionPosted.rows[0]!.post_journal_entry, group.charge_ids, settlementId]
+      );
+      await db.query(`update ancillary_service_charge_events set journal_entry_id=coalesce(journal_entry_id,$3),updated_at=now() where organization_id=$1 and id=any($2::uuid[])`, [context.organizationId, group.charge_ids, recognitionPosted.rows[0]!.post_journal_entry]);
     }
     for (const row of lines.rows.filter((line) => ['maintenance_reserve_contribution','tire_reserve_contribution','escrow_contribution'].includes(line.line_type))) {
       const accountType = row.line_type === 'escrow_contribution' ? 'security_escrow' : row.line_type === 'maintenance_reserve_contribution' ? 'maintenance_reserve' : 'tire_reserve';
