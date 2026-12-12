@@ -49,7 +49,7 @@ const rolePermissionMap: Record<string, string[]> = {
   dispatcher: ['contractor.read','equipment.read','performance.read'],
   maintenance_personnel: ['equipment.read','equipment.maintenance.write'],
   equipment_management: ['performance.read','ancillary.read','ancillary.manage','contractor.read','equipment.read','equipment.write','equipment.assign','purchase.read','title.read','title.manage','documents.read','launch_gate.read'],
-  independent_auditor: ['performance.read','ancillary.consent.verify','performance.analytics.read','legal.workflow.read','legal.evidence.read','dashboard.executive.read','finance.profitability.read','operations.kpi.read','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
+  independent_auditor: ['performance.read','ancillary.read','ancillary.consent.verify','performance.analytics.read','legal.workflow.read','legal.evidence.read','dashboard.executive.read','finance.profitability.read','operations.kpi.read','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
   contractor: ['performance.read_self','legal.workflow.read_self','ancillary.elect_self','contractor.read','settlement.read','escrow.read','purchase.read','dispute.create_self','documents.read','documents.download'],
   system_administrator: ['users.manage','integrations.manage','launch_gate.read','launch_gate.approve_technical']
 };
