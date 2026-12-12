@@ -171,7 +171,12 @@ export async function syncLegalWorkflowChecklist(db: Db, input: {
        ) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$11)
        on conflict(organization_id,workflow_instance_id,manifest_entry_id) do update set
          requirement_status=excluded.requirement_status,applicability_reason=excluded.applicability_reason,not_applicable_reason=excluded.not_applicable_reason,
-         state=excluded.state,execution_blocked=excluded.execution_blocked,blocking_exceptions=excluded.blocking_exceptions,resolution_hash=excluded.resolution_hash,updated_at=now()`,
+         state=case
+           when excluded.state <> 'required' then excluded.state
+           when legal_required_document_instances.state <> 'required' then legal_required_document_instances.state
+           else excluded.state
+         end,
+         execution_blocked=excluded.execution_blocked,blocking_exceptions=excluded.blocking_exceptions,resolution_hash=excluded.resolution_hash,updated_at=now()`,
       [
         input.organizationId,
         workflowInstanceId,

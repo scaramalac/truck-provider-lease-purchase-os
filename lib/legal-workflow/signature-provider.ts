@@ -101,6 +101,8 @@ function assertEnvelopeInput(input: SignatureEnvelopeInput) {
   }
 }
 
+const syntheticEnvelopeStore = new Map<string, ProviderEnvelope>();
+
 export class SyntheticSignatureProviderAdapter implements SignatureProviderAdapter {
   provider = 'synthetic' as const;
   capabilities = {
@@ -133,12 +135,12 @@ export class SyntheticSignatureProviderAdapter implements SignatureProviderAdapt
         metadata: input.metadata
       }
     };
-    this.envelopes.set(providerEnvelopeId, envelope);
+    syntheticEnvelopeStore.set(providerEnvelopeId, envelope);
     return envelope;
   }
 
   async getEnvelope(providerEnvelopeId: string): Promise<ProviderEnvelope> {
-    const envelope = this.envelopes.get(providerEnvelopeId);
+    const envelope = syntheticEnvelopeStore.get(providerEnvelopeId);
     if (!envelope) throw new Error('synthetic envelope not found');
     return envelope;
   }
@@ -151,14 +153,26 @@ export class SyntheticSignatureProviderAdapter implements SignatureProviderAdapt
   async cancelEnvelope(providerEnvelopeId: string, reason: string) {
     const envelope = await this.getEnvelope(providerEnvelopeId);
     const cancelled = { ...envelope, status: 'cancelled' as const, raw: { ...envelope.raw, cancellationReason: reason } };
-    this.envelopes.set(providerEnvelopeId, cancelled);
+    syntheticEnvelopeStore.set(providerEnvelopeId, cancelled);
     return cancelled;
+  }
+
+  markSyntheticEnvelopeCompleted(providerEnvelopeId: string) {
+    const envelope = syntheticEnvelopeStore.get(providerEnvelopeId);
+    if (!envelope) throw new Error('synthetic envelope not found');
+    const completed = { ...envelope, status: 'completed' as const, raw: { ...envelope.raw, syntheticCompletion: true } };
+    syntheticEnvelopeStore.set(providerEnvelopeId, completed);
+    return completed;
   }
 
   async retrieveSignedDocuments(providerEnvelopeId: string) {
     const envelope = await this.getEnvelope(providerEnvelopeId);
     if (envelope.status !== 'completed') throw new Error('synthetic signed documents are unavailable until completion');
-    return [];
+    const documentHashes = Array.isArray(envelope.raw.documentHashes) ? envelope.raw.documentHashes as { key: string; sha256: string }[] : [];
+    return documentHashes.map((document) => ({
+      documentKey: document.key,
+      sha256: sha256Hex(JSON.stringify({ syntheticSignedDocument: true, providerEnvelopeId, documentKey: document.key, sourceSha256: document.sha256 }))
+    }));
   }
 
   validateWebhook(input: ProviderWebhookInput): ProviderWebhookEvent {
