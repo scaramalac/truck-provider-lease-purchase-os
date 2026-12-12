@@ -41,7 +41,7 @@ Prepared by Agent 8 — Independent Assurance Engineer. The author did not imple
 | IA-050 | PR #50 / `24740121ad4bae912ab6739bda48e8ad18be383a` | Synthetic contract runner | Conditionally integration-ready as a synthetic runner slice | Medium | May integrate after exact-head CI; keep evidence limited to deterministic fixture-backed contract exercise |
 | IA-051 | PR #51 / `5689263f4fc684f24642cc5abf1eba13806d99de` | Operations readiness/scaling model | Conditionally integration-ready as non-persistent synthetic planning/readiness slice | Low | May integrate after exact-head CI; must not close persistent acceptance, launch-gate, pilot-execution, or production-readiness requirements |
 | IA-052 | PR #52 / `145505bc53c334fef02c8c5cb755f991f2f0637c` | Identity/document authorization | Conditionally integration-ready as a narrow security-boundary correction | Medium | May integrate after normal CI; do not represent as complete identity-token tenancy or database least-privilege completion |
-| IA-054 | PR #54 / `aed650ee41d886e971c5f31481edd6dbfa14b787` | Migration execution governance | Not integration-ready as bounded | High | Correct actual `0181z` upgrade path, narrow immutability claims, and align operational environment documentation before integration |
+| IA-054 | PR #54 / `d3bcdde27a7d5ce10c8f2d9438b404126394cfce` | Migration execution governance | Conditionally integration-ready after documentation-only doctrine clarification | Medium | State z-suffix bootstrap/forward-repair doctrine and narrow migration immutability to governance plus runner drift detection; exact-head CI still required |
 | IA-056 | PR #56 / `70c28cac55ea58b0f130d7d69b7b0d55bdbdf057` | Synthetic pilot operations drill | Conditionally integration-ready after PR #51 as a pure model slice | Low | May integrate after PR #51 and exact-head CI; preserve synthetic/non-authorization boundary |
 | IA-058 | PR #58 / `30c591166edba230aafa6ba61de6560a424edab5` | Ancillary `0215` ledger-cycle lineage | Not acceptable as-is despite authoritative CI PASS | High | Correct anonymous actor RLS before first integration; tighten or explicitly narrow pass-through reopening invariant before relying on `0215` |
 | IA-059 | PR #59 / `6a7607e414673510e09b224f9349023375b9fa12` | SaaS control-plane foundation | Not integration-ready | High | Must follow corrected `0215`; rebase, make activation references immutable/evidence-bound, fix duplicate retry at monthly usage limit, and rerun exact-head validation |
@@ -92,13 +92,13 @@ Validation independently reproduced at `145505b`: full Vitest 348/348 passed, ty
 
 ### PR #54 — migration execution governance
 
-Validation independently reproduced at predecessor `b60ed19`: focused migration-runner tests 11/11 passed. Current `aed650e` is documentation-only delta and correctly documents `0210` as permanently unused/backfill-prohibited.
+Validation independently reproduced at predecessor `b60ed19`: focused migration-runner tests 11/11 passed. Current `d3bcdde` contains documentation/environment-template corrections only; runner logic is unchanged, so that evidence remains applicable but exact-head CI is still required. The head correctly documents `0210` as permanently unused/backfill-prohibited and now requires explicit `MIGRATION_DATABASE_URL` in local/staging/production templates and README setup.
 
-- **IA-054-F1 — High — documented `0181z` exception does not preserve its actual legacy upgrade path.** A database that applied `0181` and `0182` before `0181z` existed is rejected as non-monotonic, so fresh databases and legacy upgrade databases behave differently.
-- **IA-054-F2 — High — migration immutability is runner detection, not database-enforced immutability.** Hash mismatch, missing file, duplicate identifier, and backfill validations are real, but they do not prove runtime roles cannot alter migration history.
-- **IA-054-F3 — High operational inconsistency — environment examples omit mandatory `MIGRATION_DATABASE_URL`.** Documented copy-example setup does not satisfy the runner's hard requirement.
-- **IA-054-F4 — Medium — tests do not prove concurrent locking, SQL rollback behavior, distinct-role enforcement, runtime tamper resistance, or the actual `0181z` upgrade path.**
-- **Resolved — `0210` governance ambiguity.** Current `aed650e` explicitly makes `0210` a permanent documented gap.
+- **IA-054-F1 — Medium doctrine decision — z-suffix migrations must be defined as bootstrap-only historical anomalies.** The actual `0181z` file postdates `0182`; silently applying it after the high-water mark would violate monotonic governance and would not undo data already swept under the old transition function. The runner should continue to fail closed. Databases already past the identifier need a canonical forward corrective migration or governed restore/rebuild, and the documentation should state that explicitly.
+- **IA-054-F2 — Medium scope boundary — migration immutability is governance plus runner drift detection, not database-enforced immutability.** Hash mismatch, missing file, duplicate identifier, and backfill validations are real, but they do not prove runtime roles cannot alter migration history. Database enforcement belongs in a separate migration-controlled hardening lane; strong evidence also requires externally anchored CI/manifest lineage because the migration owner can bypass ordinary database controls.
+- **IA-054-F3 — Medium — tests do not prove concurrent locking, SQL rollback behavior, distinct-role enforcement, runtime tamper resistance, or actual legacy upgrade repair.** These are acceptable follow-up hardening gaps if the documentation does not overclaim them.
+- **Resolved — operational environment conflict.** Current `d3bcdde` explicitly requires `MIGRATION_DATABASE_URL` and states runtime `DATABASE_URL` is never a migration fallback.
+- **Resolved — `0210` governance ambiguity.** The migration identifier is explicitly a permanent documented gap.
 
 ### PR #56 — synthetic pilot operations drill
 
@@ -140,7 +140,7 @@ This order assumes coordinator-controlled migration numbering, exact-head CI com
 2. **PR #49 `5932ef1` → PR #50 `2474012`** — integrate as mock-only contract foundations/runner, preserving synthetic boundaries.
 3. **PR #51 `5689263` → PR #56 `70c28ca`** — integrate as non-persistent synthetic planning/drill models.
 4. **PR #52 `145505b`** — integrate when convenient as a narrow security correction after CI.
-5. **PR #54 `aed650e`** — only after migration-runner corrections; do not treat current runner validation as database-enforced immutability.
+5. **PR #54 `d3bcdde`** — integrate after the documentation-only doctrine clarification; do not treat runner validation as database-enforced immutability.
 6. **PR #58 `30c5911` or successor** — correct RLS and resolve the pass-through invariant before integrating `0215`; this remains the financial critical path.
 7. **PR #59 `6a7607e` successor** — rebase after `0215`, correct activation/metering defects, then validate `0216`–`0220`.
 8. **PR #42 after rebase** — integrate release-audit tooling as measurement only once the financial topology is stable enough for useful output.
@@ -152,6 +152,6 @@ This order assumes coordinator-controlled migration numbering, exact-head CI com
 2. Correct `0215` ledger-link RLS before first integration because append-only lineage cannot be safely rewritten afterward.
 3. Resolve the pass-through reopening invariant explicitly before treating ancillary ledger lineage as authoritative.
 4. Rebase PR #59 after `0215` and correct activation-reference immutability/evidence binding plus metering idempotency-at-limit behavior.
-5. Correct migration-runner z-exception and operational credential documentation before relying on migration governance.
+5. Document z-suffix bootstrap/forward-repair doctrine and keep database-level migration-history hardening in a separate migration-controlled lane before relying on migration governance.
 6. Complete contractor database least-privilege writes and immutable legal signing capture evidence before closing the legal/security boundary.
 7. Keep provider, lifecycle, performance, portfolio, operations, infrastructure, and SaaS control-plane evidence classified as synthetic until externally provisioned production-like validation and explicit management acceptance exist.
