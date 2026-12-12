@@ -256,14 +256,25 @@ describe('ancillary database controls', () => {
        values($1,$2,$3,$4,'active',true,$5,$6,$7::jsonb,$8,$9,true) returning id`,
       [setup.organizationId, contractorId, setup.serviceId, setup.versionId, activeConsent.evidenceReferenceId, activeConsent.termsHash, JSON.stringify(activeConsent.termsPayload), activeConsent.termsCanonical, activeConsent.requestKey]
     )).rows[0]!.id);
-    await systemDb(async (db) => db.query(`update ancillary_service_catalog set active=false where organization_id=$1 and id=$2`, [setup.organizationId, setup.serviceId]));
-    const suspended = await systemDb(async (db) => db.query<{ status: string }>(`select status from contractor_service_elections where organization_id=$1 and id=$2`, [setup.organizationId, activeElectionId]));
-    expect(suspended.rows[0]?.status).toBe('suspended');
     const chargeId = await systemDb(async (db) => (await db.query<{ id: string }>(
       `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,status,contractual_basis,synthetic)
        values($1,$2,$3,$4,$5,$6,current_date,1000,'pending_authorization','test basis',true) returning id`,
       [setup.organizationId, activeElectionId, contractorId, setup.serviceId, setup.entityId, `SUSPENDED-${tag}`]
     )).rows[0]!.id);
+    await systemDb(async (db) => db.query(`update ancillary_service_catalog set active=false where organization_id=$1 and id=$2`, [setup.organizationId, setup.serviceId]));
+    const suspended = await systemDb(async (db) => db.query<{ status: string }>(`select status from contractor_service_elections where organization_id=$1 and id=$2`, [setup.organizationId, activeElectionId]));
+    expect(suspended.rows[0]?.status).toBe('suspended');
+    const heldCharge = await systemDb(async (db) => db.query<{ status: string; disputes: string }>(
+      `select charge.status,(select count(*)::text from ancillary_service_financial_events financial where financial.organization_id=charge.organization_id and financial.charge_event_id=charge.id and financial.event_type='dispute') disputes
+         from ancillary_service_charge_events charge where charge.organization_id=$1 and charge.id=$2`,
+      [setup.organizationId, chargeId]
+    ));
+    expect(heldCharge.rows[0]).toMatchObject({ status: 'disputed', disputes: '1' });
+    await expect(systemDb(async (db) => db.query(
+      `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,status,contractual_basis,synthetic)
+       values($1,$2,$3,$4,$5,$6,current_date,1000,'pending_authorization','suspended election charge creation must fail',true)`,
+      [setup.organizationId, activeElectionId, contractorId, setup.serviceId, setup.entityId, `SUSPENDED-NEW-${tag}`]
+    ))).rejects.toThrow(/active service election before charge creation/);
     await systemDb(async (db) => db.query(`update ancillary_service_catalog set active=true where organization_id=$1 and id=$2`, [setup.organizationId, setup.serviceId]));
     await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, chargeId]))).rejects.toThrow(/active service election|verified contractor eligibility/);
   });
@@ -365,7 +376,10 @@ describe('ancillary database controls', () => {
     const tag = suffix();
     const setup = await seedService(tag);
     const contractorId = await firstContractor(setup.organizationId);
-    const election = await systemDb(async (db) => (await db.query<{ id: string }>(`insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,synthetic) values($1,$2,$3,$4,$5,'cancelled',true,true) returning id`, [setup.organizationId, contractorId, setup.serviceId, setup.versionId, `inc-${tag}`])).rows[0]!.id);
+    const ownerId = await firstUser();
+    await systemDb(async (db) => db.query(`update ancillary_service_catalog set required_legal_approval=false,legal_approval_status='not_required',active=true,management_approved_by=$3,management_approved_at=now() where id=$1 and organization_id=$2`, [setup.serviceId, setup.organizationId, ownerId]));
+    const consent = await systemDb(async (db) => createAncillaryConsentFixture(db, { organizationId: setup.organizationId, contractorId, serviceId: setup.serviceId, priceVersionId: setup.versionId, submittedBy: ownerId, tag: `decomposition-${tag}` }));
+    const election = await systemDb(async (db) => (await db.query<{ id: string }>(`insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic) values($1,$2,$3,$4,$5,'active',true,$6,$7,$8::jsonb,$9,$10,true) returning id`, [setup.organizationId, contractorId, setup.serviceId, setup.versionId, `inc-${tag}`, consent.evidenceReferenceId, consent.termsHash, JSON.stringify(consent.termsPayload), consent.termsCanonical, consent.requestKey])).rows[0]!.id);
     await expect(systemDb(async (db) => db.query(
       `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,government_fee_cents,premium_reimbursement_cents,commercial_revenue_cents,status,contractual_basis,synthetic)
        values($1,$2,$3,$4,$5,$6,current_date,1000,600,300,200,'pending_authorization','test basis',true)`,
