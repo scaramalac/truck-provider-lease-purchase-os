@@ -6,12 +6,13 @@ if [[ -z "${MIGRATION_DATABASE_URL:-}" || -z "${DATABASE_URL:-}" ]]; then
   exit 1
 fi
 
-runtime_user="$(python3 - <<'PY' "$DATABASE_URL"
+runtime_user="$(LPOS_DATABASE_URL="$DATABASE_URL" python3 - <<'PY'
+import os
 import sys
 sys.path.insert(0, "deploy/scripts")
 from pg_exec import environment_from_url
 
-print(environment_from_url(sys.argv[1]).get("PGUSER", ""))
+print(environment_from_url(os.environ["LPOS_DATABASE_URL"]).get("PGUSER", ""))
 PY
 )"
 
