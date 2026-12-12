@@ -5,6 +5,7 @@ import { decryptSecret } from '../../lib/crypto';
 import { generateTotpCode } from '../../lib/mfa';
 import bcrypt from 'bcryptjs';
 import { createGeneratedSignatureFixture } from '../unit/legal-signature-fixture';
+import { sha256Hex } from '../../lib/legal-workflow/signature-provider';
 
 function password() {
   const value = process.env.E2E_OWNER_PASSWORD;
@@ -55,7 +56,13 @@ test('synthetic signing wizard completes contractor signature and carrier counte
   const ownerEmail = 'info@truckprovider.com';
   const fixture = await systemDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-    return createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail });
+    const created = await createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail });
+    await db.query(
+      `insert into electronic_consent_records(organization_id,contractor_id,consent_type,consent_document_version,action,consent_method,intent_confirmed,evidence)
+       values($1,$2,'electronic_signatures','synthetic-electronic-consent-v1','withdrawn','test_setup_withdrawal',false,'{}'::jsonb)`,
+      [organization.rows[0]!.id, created.contractor_id]
+    );
+    return created;
   });
 
   const contractorContext = await browser.newContext();
@@ -120,6 +127,32 @@ test('synthetic signing wizard completes contractor signature and carrier counte
     [fixture.required_document_instance_id]
   ));
   expect(evidence.rows[0]).toMatchObject({ document_state: 'executed_copy_delivered', envelope_status: 'completed', executed: '1', delivered: '2' });
+
+  const requestCaptureEvidence = await systemDb(async (db) => {
+    const workflow = await db.query<{ organization_id: string }>(`select organization_id from legal_workflow_instances where id=$1`, [fixture.workflow_instance_id]);
+    return db.query<{ consent_agent_hash: string | null; intent_hashed: string; intent_total: string; session_hashed: string; session_total: string }>(
+      `with envelope as (
+        select se.id,se.signature_request_id
+          from signature_envelopes se
+         where se.organization_id=$1 and se.workflow_instance_id=$3
+         order by se.created_at desc limit 1
+      )
+      select
+        (select evidence->'capture'->>'userAgentHash' from electronic_consent_records where organization_id=$1 and contractor_id=$2 order by occurred_at desc,created_at desc limit 1) consent_agent_hash,
+        count(distinct pir.id) filter(where pir.evidence->'capture'->>'userAgentHash' is not null)::text intent_hashed,
+        count(distinct pir.id)::text intent_total,
+        count(distinct ess.id) filter(where ess.evidence->'capture'->>'userAgentHash' is not null)::text session_hashed,
+        count(distinct ess.id)::text session_total
+        from envelope e
+        join signature_package_intent_records pir on pir.organization_id=$1 and pir.signature_request_id=e.signature_request_id
+        left join embedded_signing_sessions ess on ess.organization_id=$1 and ess.signature_envelope_id=e.id and ess.status='completed'
+       group by e.id`,
+      [workflow.rows[0]!.organization_id, fixture.contractor_id, fixture.workflow_instance_id]
+    );
+  });
+  expect(requestCaptureEvidence.rows[0]).toMatchObject({ intent_hashed: '2', intent_total: '2', session_hashed: '2', session_total: '2' });
+  expect(requestCaptureEvidence.rows[0]!.consent_agent_hash).toMatch(/^[0-9a-f]{64}$/);
+  expect(requestCaptureEvidence.rows[0]!.consent_agent_hash).not.toBe(sha256Hex('server-action'));
 
   await contractorPage.goto('/portal/agreements');
   await expect(contractorPage.getByText('completed').first()).toBeVisible();
