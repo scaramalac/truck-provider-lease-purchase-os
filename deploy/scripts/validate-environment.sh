@@ -55,6 +55,9 @@ if [[ "$expected_env" == "staging" || "$expected_env" == "production" ]]; then
   if [[ -n "${MIGRATION_DATABASE_URL:-}" && "${MIGRATION_DATABASE_URL}" == "${DATABASE_URL:-}" ]]; then
     fail "MIGRATION_DATABASE_URL and DATABASE_URL must use distinct least-privileged roles"
   fi
+  if [[ -n "${BACKUP_DATABASE_URL:-}" && "${BACKUP_DATABASE_URL}" == "${DATABASE_URL:-}" ]]; then
+    fail "BACKUP_DATABASE_URL must not reuse the runtime DATABASE_URL credential"
+  fi
 fi
 
 if [[ -n "${APP_URL:-}" && ! "$APP_URL" =~ ^https://[^/]+$ ]]; then

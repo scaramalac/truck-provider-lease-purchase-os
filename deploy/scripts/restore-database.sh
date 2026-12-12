@@ -42,6 +42,6 @@ echo "restore target environment: $environment"
 echo "backup sha256: $backup_hash"
 echo "restoring into the database identified by RESTORE_DATABASE_URL; credentials are not printed"
 
-LPOS_DATABASE_URL="$restore_url" python3 deploy/scripts/pg_exec.py pg_restore --clean --if-exists --no-owner --no-privileges "$backup_file"
+LPOS_DATABASE_URL="$restore_url" python3 deploy/scripts/pg_exec.py pg_restore --clean --if-exists --no-owner --no-privileges --dbname='{PGDATABASE}' "$backup_file"
 
 echo "restore command completed; run migration repeatability, audit-chain verification, and application smoke checks before using the restored environment"

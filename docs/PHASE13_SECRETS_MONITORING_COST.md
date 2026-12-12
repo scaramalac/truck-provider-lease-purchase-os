@@ -9,11 +9,12 @@ Status: design and validation skeleton. No credentials are provisioned and no pa
 3. Every environment has a separate secret namespace, for example:
    - `lpos/staging/database/runtime-url`
    - `lpos/staging/database/migration-url`
+   - `lpos/staging/database/backup-url`
    - `lpos/staging/auth-secret`
    - `lpos/production/database/runtime-url`
    - `lpos/production/auth-secret`
 4. Rotation ownership must be explicit before production use. Record owner, rotation interval, dependent services, rollback procedure, and last rotation evidence.
-5. Runtime and migration database credentials must be different least-privileged roles. Browser code must never receive database, storage-write, provider, or migration credentials.
+5. Runtime, migration, and backup database credentials must be different least-privileged roles scoped to their jobs. Browser code must never receive database, storage-write, provider, migration, or backup credentials. Because tables use forced RLS, a logical backup role must be read-only plus explicitly backup-capable (for example provider-native snapshot access or a tightly controlled `BYPASSRLS`/read-all-data role); ordinary table ownership is not sufficient evidence of backup capability.
 6. Credentials required only for deployment jobs must not be present in the long-running application environment.
 7. Secret scanning remains mandatory before commit and in CI; finding a real credential requires rotation, not just removal from the latest commit.
 

@@ -60,7 +60,8 @@ def main() -> int:
     except ValueError as error:
         print(f"invalid database URL shape: {error}", file=sys.stderr)
         return 64
-    os.execvpe(sys.argv[1], sys.argv[1:], env)
+    argv = [argument.replace("{PGDATABASE}", env["PGDATABASE"]) for argument in sys.argv[1:]]
+    os.execvpe(argv[0], argv, env)
     return 127
 
 

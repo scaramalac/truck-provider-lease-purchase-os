@@ -64,8 +64,11 @@ Create a backup:
 
 ```bash
 export CONFIRM_ENVIRONMENT=staging
+export BACKUP_DATABASE_URL='<staging-backup-database-url>'
 bash deploy/scripts/backup-database.sh staging
 ```
+
+`BACKUP_DATABASE_URL` is a controlled job credential, not the runtime `DATABASE_URL`. The least-privileged runtime role is intentionally not assumed to have full database backup visibility. Because enforced RLS also limits ordinary owners, prefer provider-native snapshots or a read-only backup role explicitly designed and approved to bypass RLS for backup-only use.
 
 The script writes a timestamped custom-format dump, SHA-256 digest, and manifest under `backups/staging/` unless `BACKUP_ROOT` overrides the destination.
 

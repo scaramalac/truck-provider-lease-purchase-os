@@ -18,7 +18,7 @@ Status: provider-independent implementation skeleton for review. It does not pur
 | Object storage | private staging bucket/path for synthetic documents | private production object storage with versioning/legal hold | no public access or shared credentials |
 | Secrets | provider secret manager or approved password manager | separate production secret scope | secret references only; never commit raw secrets |
 | Monitoring | low-cost logs/uptime/error smoke coverage | production monitoring with scrubbing and alert ownership | no raw payloads, document contents, tokens, or bank details |
-| Backup/recovery | scripted database backup/restore drills | managed backups plus coordinated object restore drill | restore requires explicit operator confirmation |
+| Backup/recovery | scripted database backup/restore drills | managed backups plus coordinated object restore drill | restore requires explicit operator confirmation; backup role must account for forced RLS |
 | CI validation | existing repo CI and staging smoke script | deployment evidence before any activation decision | this skeleton does not alter shared CI |
 
 ## Environment isolation configuration model
@@ -30,6 +30,7 @@ Every deployable environment has these independent attributes:
 - `APP_VERSION`: commit/release SHA;
 - `DATABASE_URL`: least-privileged runtime role;
 - `MIGRATION_DATABASE_URL`: migration owner role used only by migration jobs;
+- `BACKUP_DATABASE_URL`: backup-capable role used only by controlled backup jobs, never by the runtime application;
 - `AUTH_SECRET`: environment-unique random secret;
 - `PRIVATE_STORAGE_ROOT`: environment-specific private storage location;
 - secret references for email/storage/monitoring/provider adapters.

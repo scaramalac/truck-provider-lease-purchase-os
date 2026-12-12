@@ -3,7 +3,7 @@
 Provider-neutral operational scripts for Phase 13. They do not deploy services or activate production workflows.
 
 - `scripts/validate-environment.sh <environment>`: validates required environment shape and explicit operator confirmation;
-- `scripts/backup-database.sh <environment>`: writes a PostgreSQL custom-format backup, SHA-256 digest, and manifest;
+- `scripts/backup-database.sh <environment>`: writes a PostgreSQL custom-format backup, SHA-256 digest, and manifest using `BACKUP_DATABASE_URL` for staging/production;
 - `scripts/restore-database.sh <environment> <backup-file>`: restores only after explicit destructive-restore confirmation into `RESTORE_DATABASE_URL`;
 - `scripts/staging-smoke.sh`: runs synthetic staging migrations, seed, and validation checks.
 

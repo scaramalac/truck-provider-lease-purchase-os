@@ -15,9 +15,16 @@ if [[ "$environment" == "staging" || "$environment" == "production" ]]; then
   fi
 fi
 
-database_url="${BACKUP_DATABASE_URL:-${DATABASE_URL:-}}"
+database_url="${BACKUP_DATABASE_URL:-}"
+if [[ -z "$database_url" && "$environment" =~ ^(development|test)$ ]]; then
+  database_url="${DATABASE_URL:-}"
+fi
 if [[ -z "$database_url" ]]; then
-  echo "refusing backup: BACKUP_DATABASE_URL or DATABASE_URL is required" >&2
+  if [[ "$environment" =~ ^(staging|production)$ ]]; then
+    echo "refusing backup: BACKUP_DATABASE_URL is required in $environment; do not use the least-privileged runtime role for full backups" >&2
+  else
+    echo "refusing backup: BACKUP_DATABASE_URL or DATABASE_URL is required" >&2
+  fi
   exit 1
 fi
 
