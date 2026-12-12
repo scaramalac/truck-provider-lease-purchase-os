@@ -110,6 +110,8 @@ Generated documents must reuse the existing authoritative transaction input/temp
 
 Unresolved placeholders, inconsistent amounts, conflicting provisions, missing required fields or unapproved template versions invalidate signing readiness. Material changes require regeneration and renewed review.
 
+Generation claims the transaction input atomically before rendering; once locked, the complete input row is immutable. Concurrent or repeated generation returns the original package assembly bound to that input rather than creating a second assembly or document set. Immutable legal versions cannot regress their immutable flag or mutate HTML/DOCX/PDF content or hashes, and legal approval decisions are append-only evidence rather than editable history.
+
 ## User experience
 
 Management receives a Legal Command Center with portfolio KPIs, deadline/exception queues, contractor-by-document matrix, drill-down workflow timelines and exportable readiness reports.
