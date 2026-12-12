@@ -8,9 +8,11 @@ const terminalDocumentStates = ['fully_executed','executed_copy_delivered','acti
 
 async function envelopeContext(db: Db, organizationId: string, signatureEnvelopeId: string) {
   const result = await db.query<{ id: string; status: string; signature_request_id: string; workflow_instance_id: string; provider: string; provider_envelope_id: string; contractor_id: string }>(
-    `select se.id,se.status,se.signature_request_id,se.workflow_instance_id,se.provider,se.provider_envelope_id,wi.contractor_id
-       from signature_envelopes se join legal_workflow_instances wi on wi.id=se.workflow_instance_id and wi.organization_id=se.organization_id
-      where se.organization_id=$1 and se.id=$2`,
+    `select se.id,se.status,se.signature_request_id,se.workflow_instance_id,se.provider,se.provider_envelope_id,
+        (select wi.contractor_id from legal_workflow_instances wi where wi.id=se.workflow_instance_id and wi.organization_id=se.organization_id) contractor_id
+       from signature_envelopes se
+      where se.organization_id=$1 and se.id=$2
+      for update of se`,
     [organizationId,signatureEnvelopeId]
   );
   if (!result.rows[0]) throw new Error('signature envelope not found');
@@ -40,7 +42,12 @@ async function closeEnvelopeDocuments(db: Db, input: { organizationId: string; s
 
 async function markEnvelopeTerminal(db: Db, input: { organizationId: string; signatureEnvelopeId: string; status: 'declined' | 'cancelled' | 'expired'; documentState: 'declined' | 'voided' | 'expired'; actorType: string; reason: string }) {
   const envelope = await envelopeContext(db, input.organizationId, input.signatureEnvelopeId);
-  await db.query(`update signature_envelopes set status=$1,updated_at=now() where organization_id=$2 and id=$3`, [input.status,input.organizationId,input.signatureEnvelopeId]);
+  if (terminalEnvelopeStatuses.includes(envelope.status)) return false;
+  const transitioned = await db.query<{ id: string }>(
+    `update signature_envelopes set status=$1,updated_at=now() where organization_id=$2 and id=$3 and status <> all($4::text[]) returning id`,
+    [input.status,input.organizationId,input.signatureEnvelopeId,terminalEnvelopeStatuses]
+  );
+  if (!transitioned.rows[0]) return false;
   await db.query(`update signature_requests set status=$1,updated_at=now() where organization_id=$2 and id=$3`, [input.status === 'cancelled' ? 'cancelled' : input.status,input.organizationId,envelope.signature_request_id]);
   await db.query(`update embedded_signing_sessions set status='cancelled',cancelled_at=now() where organization_id=$1 and signature_envelope_id=$2 and status in ('created','opened')`, [input.organizationId,input.signatureEnvelopeId]);
   await closeEnvelopeDocuments(db, { organizationId: input.organizationId, signatureEnvelopeId: input.signatureEnvelopeId, state: input.documentState });
@@ -49,6 +56,7 @@ async function markEnvelopeTerminal(db: Db, input: { organizationId: string; sig
      values($1,$2,$3,$4,$5::jsonb)`,
     [input.organizationId,envelope.workflow_instance_id,`signature_envelope_${input.status}`,input.actorType,JSON.stringify({ signatureEnvelopeId: input.signatureEnvelopeId, reason: input.reason, nonbindingSynthetic: true })]
   );
+  return true;
 }
 
 export async function declineSyntheticEnvelopeRecipient(db: Db, input: {
@@ -75,7 +83,11 @@ export async function declineSyntheticEnvelopeRecipient(db: Db, input: {
   } else if (row.recipient_role !== 'carrier') {
     throw new Error('management can decline only the carrier countersigning role');
   }
-  await db.query(`update signature_envelope_recipients set status='declined',updated_at=now() where organization_id=$1 and id=$2`, [input.organizationId,row.id]);
+  const declined = await db.query<{ id: string }>(
+    `update signature_envelope_recipients set status='declined',updated_at=now() where organization_id=$1 and id=$2 and status in ('created','invited','viewed') returning id`,
+    [input.organizationId,row.id]
+  );
+  if (!declined.rows[0]) throw new Error('recipient is already terminal or signed');
   await db.query(`update embedded_signing_sessions set status='cancelled',cancelled_at=now() where organization_id=$1 and signature_envelope_recipient_id=$2 and status in ('created','opened')`, [input.organizationId,row.id]);
   await insertEnvelopeEvent(db, { organizationId: input.organizationId, signatureEnvelopeId: input.signatureEnvelopeId, recipientId: row.id, eventType: 'declined', actorType: input.actorType, actorIdentifier: input.authenticatedUserId ?? input.contractorId ?? row.email, payload: { reason: input.reason, nonbindingSynthetic: true } });
   await markEnvelopeTerminal(db, { organizationId: input.organizationId, signatureEnvelopeId: input.signatureEnvelopeId, status: 'declined', documentState: 'declined', actorType: input.actorType, reason: input.reason });
@@ -94,39 +106,56 @@ export async function cancelSyntheticSignatureEnvelope(db: Db, input: {
   if (terminalEnvelopeStatuses.includes(envelope.status)) throw new Error('signature envelope is already terminal');
   if (envelope.provider !== 'synthetic') throw new Error('only nonproduction synthetic envelopes can be cancelled until a real sandbox is authorized');
   await createSignatureProviderAdapter('synthetic').cancelEnvelope(envelope.provider_envelope_id, input.reason);
-  await db.query(`update signature_envelope_recipients set status='failed',updated_at=now() where organization_id=$1 and signature_envelope_id=$2 and status <> 'signed'`, [input.organizationId,input.signatureEnvelopeId]);
+  await db.query(`update signature_envelope_recipients set status='failed',updated_at=now() where organization_id=$1 and signature_envelope_id=$2 and status in ('created','invited','viewed')`, [input.organizationId,input.signatureEnvelopeId]);
   await insertEnvelopeEvent(db, { organizationId: input.organizationId, signatureEnvelopeId: input.signatureEnvelopeId, eventType: 'cancelled', actorType: 'management', actorIdentifier: input.actorUserId ?? null, payload: { reason: input.reason, nonbindingSynthetic: true } });
   await markEnvelopeTerminal(db, { organizationId: input.organizationId, signatureEnvelopeId: input.signatureEnvelopeId, status: 'cancelled', documentState: 'voided', actorType: 'management', reason: input.reason });
   return { cancelled: true as const };
 }
 
 export async function expireEmbeddedSigningSessions(db: Db, input: { organizationId: string; signatureEnvelopeId?: string }) {
-  const expiredSessions = await db.query<{ id: string; signature_envelope_id: string; signature_envelope_recipient_id: string }>(
-    `update embedded_signing_sessions set status='expired',cancelled_at=now()
+  const candidates = await db.query<{ id: string; signature_envelope_id: string; signature_envelope_recipient_id: string }>(
+    `select id,signature_envelope_id,signature_envelope_recipient_id
+       from embedded_signing_sessions
       where organization_id=$1 and status in ('created','opened') and expires_at<=now()
         and ($2::uuid is null or signature_envelope_id=$2)
-      returning id,signature_envelope_id,signature_envelope_recipient_id`,
+      order by signature_envelope_id,id`,
     [input.organizationId,input.signatureEnvelopeId ?? null]
   );
   const envelopes = new Map<string,string[]>();
-  for (const session of expiredSessions.rows) {
+  for (const session of candidates.rows) {
     const list = envelopes.get(session.signature_envelope_id) ?? [];
-    list.push(session.signature_envelope_recipient_id);
+    list.push(session.id);
     envelopes.set(session.signature_envelope_id,list);
   }
   const expiredEnvelopeIds: string[] = [];
-  for (const [envelopeId, recipientIds] of envelopes) {
-    await db.query(`update signature_envelope_recipients set status='expired',updated_at=now() where organization_id=$1 and id=any($2::uuid[]) and status <> 'signed'`, [input.organizationId,recipientIds]);
+  let expiredSessionCount = 0;
+  for (const [envelopeId, sessionIds] of envelopes) {
+    const envelope = await envelopeContext(db, input.organizationId, envelopeId);
+    if (terminalEnvelopeStatuses.includes(envelope.status)) continue;
+    const expiredSessions = await db.query<{ id: string; signature_envelope_recipient_id: string }>(
+      `update embedded_signing_sessions set status='expired',cancelled_at=now()
+        where organization_id=$1 and signature_envelope_id=$2 and id=any($3::uuid[]) and status in ('created','opened') and expires_at<=now()
+        returning id,signature_envelope_recipient_id`,
+      [input.organizationId,envelopeId,sessionIds]
+    );
+    expiredSessionCount += expiredSessions.rows.length;
+    const recipientIds = expiredSessions.rows.map((session) => session.signature_envelope_recipient_id);
+    if (recipientIds.length) {
+      await db.query(
+        `update signature_envelope_recipients set status='expired',updated_at=now() where organization_id=$1 and id=any($2::uuid[]) and status in ('created','invited','viewed')`,
+        [input.organizationId,recipientIds]
+      );
+    }
     const active = await db.query<{ count: string }>(
       `select count(*)::text count from signature_envelope_recipients where organization_id=$1 and signature_envelope_id=$2 and status in ('created','invited','viewed')`,
       [input.organizationId,envelopeId]
     );
     if (Number(active.rows[0]!.count) === 0) {
-      await markEnvelopeTerminal(db, { organizationId: input.organizationId, signatureEnvelopeId: envelopeId, status: 'expired', documentState: 'expired', actorType: 'system', reason: 'all active embedded signing sessions expired' });
-      expiredEnvelopeIds.push(envelopeId);
+      const transitioned = await markEnvelopeTerminal(db, { organizationId: input.organizationId, signatureEnvelopeId: envelopeId, status: 'expired', documentState: 'expired', actorType: 'system', reason: 'all active embedded signing sessions expired' });
+      if (transitioned) expiredEnvelopeIds.push(envelopeId);
     }
   }
-  return { expiredSessionCount: expiredSessions.rows.length, expiredEnvelopeIds };
+  return { expiredSessionCount, expiredEnvelopeIds };
 }
 
 export async function recordManualExecution(db: Db, input: {

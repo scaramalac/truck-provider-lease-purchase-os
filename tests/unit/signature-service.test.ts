@@ -75,6 +75,28 @@ describe('Phase 11 nonproduction signature service', () => {
     ));
     expect(persisted.rows[0]).toMatchObject({ request_status: 'draft', envelope_status: 'created', workflow_instance_id: fixture.workflow_instance_id, document_count: '1', recipient_count: '1', field_count: '1' });
     expect(persisted.rows[0]!.nonbinding).toBe('true');
+
+    const repeated = await systemDb(async (db) => createNonproductionSignatureEnvelope(db, {
+      organizationId,
+      workflowInstanceId: fixture.workflow_instance_id,
+      requestType: 'synthetic_preview',
+      provider: 'synthetic',
+      signingMode: 'embedded',
+      documentInstanceIds: [fixture.required_document_instance_id],
+      recipients,
+      fields
+    }));
+    expect(repeated.signatureEnvelopeId).toBe(created.signatureEnvelopeId);
+    await expect(systemDb(async (db) => createNonproductionSignatureEnvelope(db, {
+      organizationId,
+      workflowInstanceId: fixture.workflow_instance_id,
+      requestType: 'synthetic_preview',
+      provider: 'synthetic',
+      signingMode: 'embedded',
+      documentInstanceIds: [fixture.required_document_instance_id],
+      recipients: [{ ...recipients[0]!, email: 'changed-signer@example.invalid' }],
+      fields
+    }))).rejects.toThrow(/active authoritative signature envelope/);
   });
 
   it('accepts verified webhooks without treating completion as execution, quarantines tampering, and deduplicates events', async () => {
@@ -110,5 +132,18 @@ describe('Phase 11 nonproduction signature service', () => {
     expect(evidence.rows[0]!.executed_count).toBe('0');
     expect(Number(evidence.rows[0]!.reconciliation_count)).toBeGreaterThan(0);
     expect(Number(evidence.rows[0]!.quarantined_count)).toBeGreaterThan(0);
+
+    const regressionBody = JSON.stringify({ eventId: `evt-${row.id}-regression`, envelopeId: row.provider_envelope_id, eventType: 'sent', occurredAt: new Date().toISOString() });
+    const regressionSignature = createHmac('sha256', secret).update(regressionBody).digest('hex');
+    const regression = await systemDb(async (db) => ingestSignatureWebhook(db, { organizationId, provider: 'synthetic', headers: { 'x-synthetic-signature': regressionSignature }, rawBody: regressionBody, secret }));
+    expect(regression.accepted).toBe(true);
+    const regressionEvidence = await systemDb(async (db) => db.query<{ envelope_status: string; run_status: string; status_application: string; completed: boolean }>(
+      `select se.status envelope_status,rr.status run_status,rr.provider_payload->>'statusApplication' status_application,(rr.completed_at is not null) completed
+         from signature_envelopes se join signature_reconciliation_runs rr on rr.signature_envelope_id=se.id and rr.organization_id=se.organization_id
+        where se.organization_id=$1 and se.id=$2 and rr.provider_payload->>'providerEventIdentifier'=$3
+        order by rr.started_at desc limit 1`,
+      [organizationId,row.id,`evt-${row.id}-regression`]
+    ));
+    expect(regressionEvidence.rows[0]).toMatchObject({ envelope_status: 'completed', run_status: 'completed', status_application: 'ignored_existing_terminal', completed: true });
   });
 });
