@@ -148,12 +148,18 @@ describe('contractor portal mutation and exposure boundary', () => {
       [organizationId, fixture.contractorA, fixture.serviceId]
     ));
     await systemDb(async (db) => {
-      for (const [suffixName, status] of [['pending', 'pending_authorization'], ['reversed', 'reversed']] as const) {
-        await db.query(
-          `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,status,synthetic)
-           values($1,$2,$3,$4,$5,$6,current_date,10000,$7,true)`,
-          [organizationId, election.rows[0]!.id, fixture.contractorA, fixture.serviceId, fixture.entityId, `INV-${tag}-${suffixName}`, status]
+      await db.query(`update contractor_service_elections set status='active',eligibility_status='verified',eligibility_verified_at=now() where organization_id=$1 and id=$2`, [organizationId, election.rows[0]!.id]);
+      for (const suffixName of ['pending', 'reversed'] as const) {
+        const charge = await db.query<{ id: string }>(
+          `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,status,contractual_basis,synthetic)
+           values($1,$2,$3,$4,$5,$6,current_date,10000,'pending_authorization','synthetic contractor portal boundary basis',true) returning id`,
+          [organizationId, election.rows[0]!.id, fixture.contractorA, fixture.serviceId, fixture.entityId, `INV-${tag}-${suffixName}`]
         );
+        if (suffixName === 'reversed') {
+          await db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [organizationId, charge.rows[0]!.id]);
+          await db.query(`insert into ancillary_service_financial_events(organization_id,charge_event_id,event_type,amount_cents,responsible_legal_entity_id,event_date,status,notes,synthetic) values($1,$2,'reversal',10000,$3,current_date,'recorded','synthetic publication reversal evidence',true)`, [organizationId, charge.rows[0]!.id, fixture.entityId]);
+          await db.query(`update ancillary_service_charge_events set status='reversed' where organization_id=$1 and id=$2`, [organizationId, charge.rows[0]!.id]);
+        }
       }
     });
     const publicationVisibility = await withDbContext({ actorType: 'contractor', organizationId, contractorId: fixture.contractorA }, async (db) =>
@@ -165,8 +171,8 @@ describe('contractor portal mutation and exposure boundary', () => {
     expect(publicationVisibility.rows).toEqual([{ status: 'reversed', contractor_publication_state: 'published' }]);
 
     const writeCharge = await systemDb(async (db) => db.query<{ id: string }>(
-      `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,status,synthetic)
-       values($1,$2,$3,$4,$5,$6,current_date,10000,'reversed',true) returning id`,
+      `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,status,contractual_basis,synthetic)
+       values($1,$2,$3,$4,$5,$6,current_date,10000,'pending_authorization','synthetic contractor write boundary basis',true) returning id`,
       [organizationId, election.rows[0]!.id, fixture.contractorA, fixture.serviceId, fixture.entityId, `INV-${tag}-write`]
     ));
     const contractorWrite = <T>(fn: (db: Parameters<Parameters<typeof withDbContext>[1]>[0]) => Promise<T>) => withDbContext({ actorType: 'contractor', organizationId, contractorId: fixture.contractorA }, fn);
