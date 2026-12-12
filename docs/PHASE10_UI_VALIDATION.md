@@ -90,6 +90,16 @@ Testing evidence capture directory: `docs/ui-inventory/after-performance-analyti
 - Rendered production-build validation confirmed the corrected rolling gross freight total of $16,053,024.00 after legacy duplicated manual correction rows were superseded/voided rather than double counted.
 - Targeted analytics/pipeline regression passed 12/12 on the validation database; typecheck and production build passed.
 
+
+## Rolling-window, recency and policy-configuration validation
+
+- Clean validation-database seed now produces immutable synthetic snapshots for calendar month, rolling 30/90/180/365 days, calendar quarter, year-to-date and lifetime windows. Rolling 90 remains the primary management, portal, analytics and reporting window.
+- Rolling aggregation regression confirms exact recency weighting of numerators and eligible exposure denominators, provider-outage numerator/denominator exclusion, quarter aggregation without recency decay, and lifetime earliest-period provenance.
+- Policy workspace validation confirms editable lookback/recency/minimum-elapsed-exposure/coverage-threshold/population controls, static comparison rows for those settings, deterministic candidate backtesting and server-side rejection of unsafe inverted recency, inverted coverage, inverted severity-ceiling and empty-population configurations.
+- Locked data-quality controls are enforced by calculation/backtest execution: missing data cannot become clean performance, outage numerator and denominator evidence cannot be fabricated, duplicate source events must merge canonically, and protected events must remain excluded.
+- Fresh validation-database regression passed 239/239 unit/database tests. Exact production-build browser regression passed 7/7 performance analytics, management/contractor performance, operations/screening and UAT workflows.
+- Rendered command-center validation confirmed rolling 90-day primary labeling, auxiliary calendar-month selection, rolling/calendar window controls and explicit disabled states for current-week, previous-week and non-month-aligned custom windows rather than fabricating them from monthly-grain evidence.
+
 ## Boundaries not validated as production functionality
 
 - Real ELD/GPS/FMCSA/PSP/MVR/telematics integrations.

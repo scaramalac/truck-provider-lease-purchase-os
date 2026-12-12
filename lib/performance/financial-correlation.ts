@@ -28,11 +28,11 @@ export type PerformanceProfitabilityRow = {
 export async function getPerformanceProfitabilityRows(db: PoolClient, organizationId: string): Promise<PerformanceProfitabilityRow[]> {
   const result = await db.query<Record<string, unknown>>(
     `with latest as (
-       select max(period_end) period_end from performance_score_snapshots where organization_id=$1 and subject_type='contractor'
+       select max(period_end) period_end from performance_score_snapshots where organization_id=$1 and subject_type='contractor' and period_type='rolling_90'
      ), ranked_snapshots as (
        select ss.*,row_number() over (partition by ss.contractor_id order by ss.period_end desc) snapshot_rank
        from performance_score_snapshots ss cross join latest
-       where ss.organization_id=$1 and ss.subject_type='contractor' and ss.period_end > (latest.period_end - interval '12 months')::date
+       where ss.organization_id=$1 and ss.subject_type='contractor' and ss.period_type='rolling_90' and ss.period_end > (latest.period_end - interval '12 months')::date
      ), latest_snapshots as (
        select * from ranked_snapshots where snapshot_rank=1
      ), score_rollup as (
