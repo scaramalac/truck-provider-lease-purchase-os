@@ -52,7 +52,11 @@ export default async function PerformanceAnalyticsPage({ searchParams }: { searc
     { label: 'Safety score vs attributable repair cost', value: pearsonCorrelation(data.rows, 'safetyScore', 'repairCostCents') },
     { label: 'Reliability score vs verified gross freight revenue', value: pearsonCorrelation(data.rows, 'reliabilityScore', 'grossLinehaulCents') },
     { label: 'Productivity score vs net settlement evidence', value: pearsonCorrelation(data.rows, 'productivityScore', 'netSettlementCents') },
-    { label: 'Equipment stewardship vs attributable repair cost', value: pearsonCorrelation(data.rows, 'equipmentScore', 'repairCostCents') }
+    { label: 'Equipment stewardship vs attributable repair cost', value: pearsonCorrelation(data.rows, 'equipmentScore', 'repairCostCents') },
+    { label: 'Safety score vs violation frequency', value: pearsonCorrelation(data.rows, 'safetyScore', 'violationCount') },
+    { label: 'Compliance score vs violation frequency', value: pearsonCorrelation(data.rows, 'complianceScore', 'violationCount') },
+    { label: 'Financial timeliness vs overdue obligations', value: pearsonCorrelation(data.rows, 'financialScore', 'overdueCents') },
+    { label: 'Revenue/productivity vs verified gross revenue', value: pearsonCorrelation(data.rows, 'productivityScore', 'grossLinehaulCents') }
   ];
   const averageScoreValues = data.rows.map((row) => row.finalScore).filter((score): score is number => score !== null);
   const averageScore = averageScoreValues.length ? averageScoreValues.reduce((sum, value) => sum + value, 0) / averageScoreValues.length : null;
@@ -80,18 +84,36 @@ export default async function PerformanceAnalyticsPage({ searchParams }: { searc
       <Card title="Safety score versus repair cost" subtitle="Each point compares rolling 12-month contractor-business performance with rolling 12-month verified evidence. Lower cost does not excuse unresolved safety evidence.">
         <PerformanceCorrelationScatter title="Safety score versus attributable repair cost" xLabel="Safety score" yLabel="Attributable repair cost" xKey="safetyScore" yKey="repairCostCents" rows={data.rows} moneyY />
       </Card>
+      <Card title="Safety score versus verified freight revenue" subtitle="Gross freight revenue is shown beside safety without allowing revenue to offset safety ceilings, missing evidence or investigation status.">
+        <PerformanceCorrelationScatter title="Safety score versus verified freight revenue" xLabel="Safety score" yLabel="Gross freight revenue" xKey="safetyScore" yKey="grossLinehaulCents" rows={data.rows} moneyY />
+      </Card>
       <Card title="Reliability score versus verified freight revenue" subtitle="Exposure-adjusted reliability is compared with rolling 12-month verified synthetic settlement revenue; revenue can never offset safety ceilings.">
         <PerformanceCorrelationScatter title="Reliability score versus verified freight revenue" xLabel="Reliability score" yLabel="Gross freight revenue" xKey="reliabilityScore" yKey="grossLinehaulCents" rows={data.rows} moneyY />
+      </Card>
+      <Card title="Safety score versus loaded RPM" subtitle="Rolling accepted/completed synthetic load-offer rate per loaded mile is operational evidence, not a rate guarantee or minimum production quota.">
+        <PerformanceCorrelationScatter title="Safety score versus loaded RPM" xLabel="Safety score" yLabel="Loaded RPM dollars" xKey="safetyScore" yKey="loadedRpm" rows={data.rows} />
       </Card>
     </section>
 
     <Card title="Correlation evidence" subtitle="Pearson coefficients across the rolling 12-month synthetic contractor cohort; coefficients below five comparable rows or zero variance are suppressed.">
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {correlations.map((row) => <div key={row.label} className="rounded-2xl border border-border bg-panel/50 p-4">
           <p className="text-sm font-semibold text-foreground">{row.label}</p>
           <p className="mt-3 text-3xl font-black tracking-tight text-foreground">{row.value === null ? '—' : row.value.toFixed(2)}</p>
           <p className="mt-2 text-xs leading-5 text-muted">{correlationLabel(row.value)}. Association is not causation and must not be used for automated credit, underwriting or adverse action.</p>
         </div>)}
+      </div>
+    </Card>
+
+    <Card title="Unavailable actual financial datasets" subtitle="Required relationships that cannot be honestly calculated from the current synthetic evidence are disclosed rather than fabricated.">
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5 text-sm">
+        {[
+          ['Claim expenses','No authoritative synthetic claim/insurance loss register exists; claim sensitivity uses explicit editable exposure assumptions only.'],
+          ['Carrier contribution margin','Settlement fixture rows do not yet include complete dispatch cost, overhead allocation or carrier margin detail.'],
+          ['Equipment Group cash flow','Performance obligations are visible, but financing cash-flow timing is not yet joined to the equipment-finance ledger.'],
+          ['Administrative cost','No measured per-contractor administrative time/cost register exists; admin sensitivity uses editable assumptions only.'],
+          ['Retention/completion','Title transfers and coaching status are shown where present; the synthetic performance fixture does not yet contain a complete retention cohort history.']
+        ].map(([label,body]) => <div key={label} className="rounded-xl border border-border bg-panel/45 p-3"><p className="font-semibold text-foreground">{label}</p><p className="mt-1 text-xs leading-5 text-muted">{body}</p></div>)}
       </div>
     </Card>
 
@@ -148,12 +170,15 @@ export default async function PerformanceAnalyticsPage({ searchParams }: { searc
     <Card title="Contractor profitability correlation register" subtitle="Rolling contractor-business score evidence joined to rolling 12-month authoritative synthetic settlement, obligation and equipment evidence; the scorecard link opens the latest immutable snapshot. Use row-level evidence before any manual business decision.">
       <DataTable
         caption="Performance profitability correlation rows"
-        headers={['Contractor','Score / rating','Safety','Productivity','Gross freight','Net settlement','Repair cost','Overdue','Title transfers','Scorecard']}
+        headers={['Contractor','Score / rating','Safety','Productivity','Compliance','Violations','Loaded RPM','Gross freight','Net settlement','Repair cost','Overdue','Title transfers','Scorecard']}
         rows={data.rows.map((row) => [
           <span key={`${row.snapshotId}-name`} className="font-semibold text-foreground">{row.legalName}</span>,
           <div key={`${row.snapshotId}-score`}><p className="font-semibold">{row.finalScore === null ? 'Insufficient' : row.finalScore.toFixed(1)} · {row.grade ?? '—'}</p><p className="text-xs text-muted">{row.ratingStatus.replaceAll('_',' ')} · {row.coveragePercent.toFixed(0)}% coverage · {row.periodsIncluded} periods</p></div>,
           row.safetyScore === null ? '—' : row.safetyScore.toFixed(1),
           row.productivityScore === null ? '—' : row.productivityScore.toFixed(1),
+          row.complianceScore === null ? '—' : row.complianceScore.toFixed(1),
+          row.violationCount,
+          row.loadedRpm === null ? '—' : `$${row.loadedRpm.toFixed(2)}`,
           formatCents(row.grossLinehaulCents),
           formatCents(row.netSettlementCents),
           formatCents(row.repairCostCents),

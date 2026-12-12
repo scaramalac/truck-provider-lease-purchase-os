@@ -55,6 +55,9 @@ type SnapshotRow = {
   coverage_percent: string;
   safety_ceiling: string;
   driver_count: string;
+  driver_types: string | null;
+  equipment_types: string | null;
+  tenure_days: string;
 };
 
 export default async function PerformanceCommandCenterPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
@@ -66,7 +69,10 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
     const periodEnd = requestedPeriod ?? latestPeriod.rows[0]?.period_end ?? null;
     const snapshots = periodEnd ? await db.query<SnapshotRow>(
       `select ss.id snapshot_id,ss.contractor_id,c.legal_name,ss.period_end::text,ss.final_score::text,ss.raw_score::text,ss.grade,ss.classification,ss.rating_status,ss.coverage_percent::text,ss.safety_ceiling::text,
-        (select count(*)::text from performance_drivers d where d.organization_id=ss.organization_id and d.contractor_id=ss.contractor_id and d.status='active') driver_count
+        (select count(*)::text from performance_drivers d where d.organization_id=ss.organization_id and d.contractor_id=ss.contractor_id and d.status='active') driver_count,
+        (select string_agg(distinct d.driver_type, ',' order by d.driver_type) from performance_drivers d where d.organization_id=ss.organization_id and d.contractor_id=ss.contractor_id and d.status='active') driver_types,
+        (select string_agg(distinct eu.unit_type, ',' order by eu.unit_type) from equipment_assignments ea join equipment_units eu on eu.id=ea.equipment_unit_id and eu.organization_id=ea.organization_id where ea.organization_id=ss.organization_id and ea.contractor_id=ss.contractor_id and ea.status='active') equipment_types,
+        greatest(0, current_date - coalesce(c.activated_at::date, c.created_at::date))::text tenure_days
        from performance_score_snapshots ss join contractors c on c.id=ss.contractor_id and c.organization_id=ss.organization_id
        where ss.organization_id=$1 and ss.subject_type='contractor' and ss.period_end=$2::date
        order by ss.final_score asc nulls last,c.legal_name`,
@@ -138,8 +144,32 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
   });
 
   const ratingFilter = ['standard','provisional','insufficient_data','safety_review_required','disputed'].includes(params.rating ?? '') ? params.rating! : 'all';
+  const driverTypeFilter = ['company_driver','owner_operator','lease_purchase_contractor','contractor_owned_tractor','additional_contractor_driver','team_driver'].includes(params.driverType ?? '') ? params.driverType! : 'all';
+  const equipmentTypeFilter = ['tractor','trailer','both','unassigned'].includes(params.equipmentType ?? '') ? params.equipmentType! : 'all';
+  const tenureFilter = ['under_1','1_to_2','over_2'].includes(params.tenure ?? '') ? params.tenure! : 'all';
+  const scoreCategoryFilter = ['a','b','c','d','f','unscored'].includes(params.scoreCategory ?? '') ? params.scoreCategory! : 'all';
   const queryText = (params.q ?? '').trim().toLowerCase();
-  const visibleSnapshots = data.snapshots.filter((row) => (ratingFilter === 'all' || row.rating_status === ratingFilter) && (!queryText || row.legal_name.toLowerCase().includes(queryText)));
+  const visibleSnapshots = data.snapshots.filter((row) => {
+    if (ratingFilter !== 'all' && row.rating_status !== ratingFilter) return false;
+    if (queryText && !row.legal_name.toLowerCase().includes(queryText)) return false;
+    if (driverTypeFilter !== 'all' && !(row.driver_types ?? '').split(',').includes(driverTypeFilter)) return false;
+    const equipmentTypes = (row.equipment_types ?? '').split(',').filter(Boolean);
+    if (equipmentTypeFilter === 'tractor' && !equipmentTypes.includes('tractor')) return false;
+    if (equipmentTypeFilter === 'trailer' && !equipmentTypes.includes('trailer')) return false;
+    if (equipmentTypeFilter === 'both' && !(equipmentTypes.includes('tractor') && equipmentTypes.includes('trailer'))) return false;
+    if (equipmentTypeFilter === 'unassigned' && equipmentTypes.length > 0) return false;
+    const tenureDays = numeric(row.tenure_days);
+    if (tenureFilter === 'under_1' && tenureDays >= 365) return false;
+    if (tenureFilter === '1_to_2' && (tenureDays < 365 || tenureDays >= 730)) return false;
+    if (tenureFilter === 'over_2' && tenureDays < 730) return false;
+    if (scoreCategoryFilter === 'a' && !['A+','A'].includes(row.grade ?? '')) return false;
+    if (scoreCategoryFilter === 'b' && row.grade !== 'B') return false;
+    if (scoreCategoryFilter === 'c' && row.grade !== 'C') return false;
+    if (scoreCategoryFilter === 'd' && row.grade !== 'D') return false;
+    if (scoreCategoryFilter === 'f' && row.grade !== 'F') return false;
+    if (scoreCategoryFilter === 'unscored' && row.grade !== null) return false;
+    return true;
+  });
   const visibleIds = new Set(visibleSnapshots.map((row) => row.snapshot_id));
   const visibleCategoryRows = data.categoryRows.filter((row) => visibleIds.has(row.snapshot_id));
   const scores = visibleSnapshots.map((row) => Number(row.final_score)).filter((score) => Number.isFinite(score)).sort((a, b) => a - b);
@@ -155,7 +185,7 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
   const contractorMonths = Math.max(1, numeric(data.operational?.contractor_months));
   const equipmentFrequency = numeric(data.operational?.equipment_incidents) / contractorMonths * 100;
   const averageScore = scores.length ? scores.reduce((sum, score) => sum + score, 0) / scores.length : null;
-  const averageCoverage = data.snapshots.length ? data.snapshots.reduce((sum, row) => sum + Number(row.coverage_percent), 0) / data.snapshots.length : 0;
+  const averageCoverage = visibleSnapshots.length ? visibleSnapshots.reduce((sum, row) => sum + Number(row.coverage_percent), 0) / visibleSnapshots.length : 0;
   const provisionalCount = visibleSnapshots.filter((row) => ['provisional','insufficient_data'].includes(row.rating_status)).length;
   const excellentCount = visibleSnapshots.filter((row) => ['A+','A'].includes(row.grade ?? '')).length;
   const concernCount = visibleSnapshots.filter((row) => ['D','F'].includes(row.grade ?? '') || row.rating_status === 'safety_review_required').length;
@@ -247,10 +277,14 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
           <form className="flex flex-wrap items-end gap-2" method="get">
             <label className="text-sm font-semibold">Period<select name="periodEnd" defaultValue={data.periodEnd ?? ''} className="input-compact mt-1 block min-w-40">{data.periods.map((period) => <option key={period.period_end} value={period.period_end}>{period.period_end}</option>)}</select></label>
             <label className="text-sm font-semibold">Data quality/status<select name="rating" defaultValue={ratingFilter} className="input-compact mt-1 block min-w-40"><option value="all">All statuses</option><option value="standard">Standard</option><option value="provisional">Provisional</option><option value="insufficient_data">Insufficient data</option><option value="safety_review_required">Safety review</option><option value="disputed">Disputed</option></select></label>
+            <label className="text-sm font-semibold">Driver type<select name="driverType" defaultValue={driverTypeFilter} className="input-compact mt-1 block min-w-40"><option value="all">All driver types</option><option value="company_driver">Company driver</option><option value="owner_operator">Owner-operator</option><option value="lease_purchase_contractor">Lease-purchase contractor</option><option value="contractor_owned_tractor">Contractor-owned tractor</option><option value="additional_contractor_driver">Additional contractor driver</option><option value="team_driver">Team driver</option></select></label>
+            <label className="text-sm font-semibold">Equipment<select name="equipmentType" defaultValue={equipmentTypeFilter} className="input-compact mt-1 block min-w-36"><option value="all">All equipment</option><option value="tractor">Tractor assigned</option><option value="trailer">Trailer assigned</option><option value="both">Tractor + trailer</option><option value="unassigned">No active assignment</option></select></label>
+            <label className="text-sm font-semibold">Tenure<select name="tenure" defaultValue={tenureFilter} className="input-compact mt-1 block min-w-32"><option value="all">All tenure</option><option value="under_1">Under 1 year</option><option value="1_to_2">1–2 years</option><option value="over_2">Over 2 years</option></select></label>
+            <label className="text-sm font-semibold">Score category<select name="scoreCategory" defaultValue={scoreCategoryFilter} className="input-compact mt-1 block min-w-36"><option value="all">All score categories</option><option value="a">A / A+</option><option value="b">B</option><option value="c">C</option><option value="d">D</option><option value="f">F</option><option value="unscored">Unscored</option></select></label>
             <label className="text-sm font-semibold">Contractor filter<input name="q" defaultValue={params.q ?? ''} className="input-compact mt-1 block min-w-40" placeholder="Name contains" /></label>
             <button className={secondaryButtonClass} type="submit">Apply</button>
           </form>
-          <p className="text-xs text-muted">Filters affect visible contractor-business rows, category averages, distribution, heatmap and cohort comparisons. Dispatcher, equipment, program and tenure filters require authoritative production source mappings and are not fabricated in the synthetic fixture.</p>
+          <p className="text-xs text-muted">Filters affect visible contractor-business rows, category averages, distribution, heatmap and cohort comparisons. Dispatcher and program filters require authoritative production source mappings that are not present in the synthetic performance fixture and are therefore not fabricated.</p>
         </div>
       </Card>
     </section>
@@ -283,10 +317,10 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
     </section>
 
     <Card title="Contractor-business scorecards" subtitle="Each row opens an explainable immutable snapshot. Driver behavior is separately attributed and never automatically copied to every driver in a business.">
-      <DataTable caption="Contractor performance scorecards" tableKey="performance-scorecards" headers={['Contractor','Score','Grade/status','Coverage','Safety ceiling','Drivers','Weakest category','Scorecard']} rows={data.snapshots.map((row) => {
+      <DataTable caption="Contractor performance scorecards" tableKey="performance-scorecards" headers={['Contractor','Score','Grade/status','Coverage','Safety ceiling','Drivers','Weakest category','Scorecard']} rows={visibleSnapshots.map((row) => {
         const lowest = improvementRows.find((item) => item.snapshot.snapshot_id === row.snapshot_id)?.lowest;
         return [
-          <span key={`${row.snapshot_id}-name`} className="font-semibold">{row.legal_name}</span>,
+          <span key={`${row.snapshot_id}-name`} className="block font-semibold">{row.legal_name}<span className="mt-1 block text-xs font-normal text-muted">{(row.driver_types ?? 'no driver type').replaceAll('_',' ')} · {(row.equipment_types ?? 'no active equipment').replaceAll('_',' ')} · {Math.floor(numeric(row.tenure_days) / 365)}y tenure</span></span>,
           row.final_score === null ? 'insufficient data' : scoreText(row.final_score),
           <span key={`${row.snapshot_id}-status`} className="inline-flex flex-wrap gap-1"><Pill tone="gray">{row.grade ?? '—'}</Pill><RatingPill status={row.rating_status} /></span>,
           `${Number(row.coverage_percent).toFixed(0)}%`,

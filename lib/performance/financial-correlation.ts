@@ -14,6 +14,9 @@ export type PerformanceProfitabilityRow = {
   productivityScore: number | null;
   equipmentScore: number | null;
   financialScore: number | null;
+  complianceScore: number | null;
+  violationCount: number;
+  loadedRpm: number | null;
   grossLinehaulCents: number;
   netSettlementCents: number;
   repairCostCents: number;
@@ -48,13 +51,26 @@ export async function getPerformanceProfitabilityRows(db: PoolClient, organizati
      ), finances as (
        select st.contractor_id,coalesce(sum(st.gross_linehaul_cents),0)::numeric gross,coalesce(sum(st.net_settlement_cents),0)::numeric net
        from settlement_statements st cross join latest
-       where st.organization_id=$1 and st.synthetic=true and st.source_type='synthetic_performance_fixture' and st.period_end > (latest.period_end - interval '12 months')::date and st.period_end <= latest.period_end
+       where st.organization_id=$1 and st.synthetic=true and st.status='posted' and st.source_type='synthetic_performance_fixture' and st.period_end > (latest.period_end - interval '12 months')::date and st.period_end <= latest.period_end
        group by st.contractor_id
      ), repairs as (
        select pei.contractor_id,coalesce(sum(coalesce(pei.final_repair_cost_cents,pei.repair_estimate_cents,0) - coalesce(pei.insurance_recovery_cents,0)),0)::numeric cost
        from performance_equipment_incidents pei cross join latest
        where pei.organization_id=$1 and pei.scoring_excluded=false and pei.investigation_status in ('verified_attributable','verified_partially_attributable') and pei.incident_date > (latest.period_end - interval '12 months')::date and pei.incident_date <= latest.period_end
        group by pei.contractor_id
+     ), load_rates as (
+       select plo.contractor_id,(sum(plo.freight_rate_cents) / nullif(sum(plo.loaded_miles),0) / 100)::numeric loaded_rpm
+       from performance_load_offers plo cross join latest
+       where plo.organization_id=$1 and plo.response_status='accepted' and plo.outcome_status='completed' and plo.loaded_miles > 0
+         and plo.offered_at > (latest.period_end - interval '12 months')::date and plo.offered_at <= latest.period_end::date + interval '1 day'
+       group by plo.contractor_id
+     ), violations as (
+       select i.contractor_id,count(*)::numeric count
+       from performance_violations v
+       join performance_roadside_inspections i on i.id=v.inspection_id and i.organization_id=v.organization_id
+       cross join latest
+       where v.organization_id=$1 and i.inspection_date > (latest.period_end - interval '12 months')::date and i.inspection_date <= latest.period_end
+       group by i.contractor_id
      ), overdue as (
        select pfo.contractor_id,coalesce(sum(greatest(pfo.amount_due_cents-pfo.amount_paid_cents,0)),0)::numeric amount
        from performance_financial_obligations pfo cross join latest
@@ -69,8 +85,8 @@ export async function getPerformanceProfitabilityRows(db: PoolClient, organizati
        group by ci.contractor_id
      )
      select ss.id snapshot_id,ss.contractor_id,c.legal_name,ss.period_end::text,rollup.rolling_final_score::text final_score,ss.grade,ss.rating_status,rollup.rolling_coverage::text coverage_percent,rollup.periods_included::text,
-       cat.safety_score::text,cat.reliability_score::text,cat.productivity_score::text,cat.equipment_score::text,cat.financial_score::text,
-       coalesce(fin.gross,0)::text gross_linehaul_cents,coalesce(fin.net,0)::text net_settlement_cents,coalesce(rep.cost,0)::text repair_cost_cents,coalesce(ov.amount,0)::text overdue_cents,coalesce(t.count,0)::text title_transfers
+       cat.safety_score::text,cat.reliability_score::text,cat.productivity_score::text,cat.equipment_score::text,cat.financial_score::text,cat.compliance_score::text,
+       coalesce(vc.count,0)::text violation_count,lr.loaded_rpm::text,coalesce(fin.gross,0)::text gross_linehaul_cents,coalesce(fin.net,0)::text net_settlement_cents,coalesce(rep.cost,0)::text repair_cost_cents,coalesce(ov.amount,0)::text overdue_cents,coalesce(t.count,0)::text title_transfers
      from latest_snapshots ss
      join score_rollup rollup on rollup.contractor_id=ss.contractor_id
      join contractors c on c.id=ss.contractor_id and c.organization_id=ss.organization_id
@@ -80,9 +96,12 @@ export async function getPerformanceProfitabilityRows(db: PoolClient, organizati
          max(case when category_code='reliability' then score end) reliability_score,
          max(case when category_code='productivity' then score end) productivity_score,
          max(case when category_code='equipment' then score end) equipment_score,
-         max(case when category_code='financial' then score end) financial_score
+         max(case when category_code='financial' then score end) financial_score,
+         max(case when category_code='compliance' then score end) compliance_score
        from category_scores cs where cs.contractor_id=ss.contractor_id
      ) cat on true
+     left join violations vc on vc.contractor_id=ss.contractor_id
+     left join load_rates lr on lr.contractor_id=ss.contractor_id
      left join finances fin on fin.contractor_id=ss.contractor_id
      left join repairs rep on rep.contractor_id=ss.contractor_id
      left join overdue ov on ov.contractor_id=ss.contractor_id
@@ -104,6 +123,9 @@ export async function getPerformanceProfitabilityRows(db: PoolClient, organizati
     productivityScore: row.productivity_score === null ? null : Number(row.productivity_score),
     equipmentScore: row.equipment_score === null ? null : Number(row.equipment_score),
     financialScore: row.financial_score === null ? null : Number(row.financial_score),
+    complianceScore: row.compliance_score === null ? null : Number(row.compliance_score),
+    violationCount: Number(row.violation_count),
+    loadedRpm: row.loaded_rpm === null ? null : Number(row.loaded_rpm),
     grossLinehaulCents: Number(row.gross_linehaul_cents),
     netSettlementCents: Number(row.net_settlement_cents),
     repairCostCents: Number(row.repair_cost_cents),

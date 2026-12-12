@@ -11,9 +11,9 @@ function csvEscape(value: unknown) {
 }
 
 export function performanceRowsToCsv(rows: PerformanceProfitabilityRow[]) {
-  const header = ['contractor','period_end','rolling_average_score','periods_included','grade','rating_status','coverage_percent','safety_score','productivity_score','gross_linehaul_cents','net_settlement_cents','repair_cost_cents','overdue_cents','title_transfers','boundary'].map(csvEscape).join(',');
+  const header = ['contractor','period_end','rolling_average_score','periods_included','grade','rating_status','coverage_percent','safety_score','productivity_score','compliance_score','violation_count','loaded_rpm','gross_linehaul_cents','net_settlement_cents','repair_cost_cents','overdue_cents','title_transfers','boundary'].map(csvEscape).join(',');
   const body = rows.map((row) => [
-    row.legalName,row.periodEnd,row.finalScore ?? '',row.periodsIncluded,row.grade ?? '',row.ratingStatus,row.coveragePercent,row.safetyScore ?? '',row.productivityScore ?? '',row.grossLinehaulCents,row.netSettlementCents,row.repairCostCents,row.overdueCents,row.titleTransfers,'synthetic association only; no automated adverse action'
+    row.legalName,row.periodEnd,row.finalScore ?? '',row.periodsIncluded,row.grade ?? '',row.ratingStatus,row.coveragePercent,row.safetyScore ?? '',row.productivityScore ?? '',row.complianceScore ?? '',row.violationCount,row.loadedRpm ?? '',row.grossLinehaulCents,row.netSettlementCents,row.repairCostCents,row.overdueCents,row.titleTransfers,'synthetic association only; no automated adverse action'
   ].map(csvEscape).join(',')).join('\n');
   return `${header}\n${body}${body ? '\n' : ''}`;
 }
@@ -34,8 +34,8 @@ function columnName(index: number) {
 }
 
 export async function performanceRowsToXlsx(rows: PerformanceProfitabilityRow[]) {
-  const headers = ['Contractor','Period end','Rolling average score','Periods included','Grade','Rating status','Coverage %','Safety score','Productivity score','Gross freight cents','Net settlement cents','Repair cost cents','Overdue cents','Title transfers','Boundary'];
-  const matrix = [headers, ...rows.map((row) => [row.legalName,row.periodEnd,row.finalScore ?? '',row.periodsIncluded,row.grade ?? '',row.ratingStatus,row.coveragePercent,row.safetyScore ?? '',row.productivityScore ?? '',row.grossLinehaulCents,row.netSettlementCents,row.repairCostCents,row.overdueCents,row.titleTransfers,'synthetic association only; no automated adverse action'])];
+  const headers = ['Contractor','Period end','Rolling average score','Periods included','Grade','Rating status','Coverage %','Safety score','Productivity score','Compliance score','Violation count','Loaded RPM','Gross freight cents','Net settlement cents','Repair cost cents','Overdue cents','Title transfers','Boundary'];
+  const matrix = [headers, ...rows.map((row) => [row.legalName,row.periodEnd,row.finalScore ?? '',row.periodsIncluded,row.grade ?? '',row.ratingStatus,row.coveragePercent,row.safetyScore ?? '',row.productivityScore ?? '',row.complianceScore ?? '',row.violationCount,row.loadedRpm ?? '',row.grossLinehaulCents,row.netSettlementCents,row.repairCostCents,row.overdueCents,row.titleTransfers,'synthetic association only; no automated adverse action'])];
   const sheetRows = matrix.map((row, rowIndex) => `<row r="${rowIndex + 1}">${row.map((value, cellIndex) => {
     const reference = `${columnName(cellIndex)}${rowIndex + 1}`;
     return typeof value === 'number' ? `<c r="${reference}"><v>${value}</v></c>` : `<c r="${reference}" t="inlineStr"><is><t>${xml(value)}</t></is></c>`;
@@ -73,7 +73,7 @@ export async function performanceRowsToPdf(rows: PerformanceProfitabilityRow[]) 
     doc.font(pdfBoldFont).fontSize(10).text('Rolling 12-month contractor rows (first 24)');
     doc.moveDown(0.4);
     for (const row of rows.slice(0,24)) {
-      doc.font(pdfRegularFont).fontSize(8).text(`${row.legalName} — rolling-average score ${row.finalScore?.toFixed(1) ?? 'insufficient'} (${row.grade ?? '—'}, ${row.ratingStatus}); coverage ${row.coveragePercent.toFixed(0)}%; gross ${formatCents(row.grossLinehaulCents)}; net ${formatCents(row.netSettlementCents)}; repairs ${formatCents(row.repairCostCents)}; overdue ${formatCents(row.overdueCents)}.`, { width: 700 });
+      doc.font(pdfRegularFont).fontSize(8).text(`${row.legalName} — rolling-average score ${row.finalScore?.toFixed(1) ?? 'insufficient'} (${row.grade ?? '—'}, ${row.ratingStatus}); coverage ${row.coveragePercent.toFixed(0)}%; gross ${formatCents(row.grossLinehaulCents)}; net ${formatCents(row.netSettlementCents)}; repairs ${formatCents(row.repairCostCents)}; violations ${row.violationCount}; loaded RPM ${row.loadedRpm?.toFixed(2) ?? 'insufficient'}; overdue ${formatCents(row.overdueCents)}.`, { width: 700 });
       doc.moveDown(0.25);
     }
     if (rows.length > 24) doc.text(`Additional rows omitted from PDF summary; use CSV/XLSX for the complete synthetic export.`);
