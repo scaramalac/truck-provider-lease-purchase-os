@@ -1,6 +1,7 @@
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
+import { syncLegalWorkflowChecklist } from '@/lib/legal-workflow/persistence';
 import { firstOrganization } from './helpers';
 
 describe('Phase 11 legal workflow contractor RLS isolation', () => {
@@ -10,6 +11,25 @@ describe('Phase 11 legal workflow contractor RLS isolation', () => {
     expect(contractors.rows.length).toBeGreaterThanOrEqual(2);
     const contractorId = contractors.rows[0]!.id;
     const otherContractorId = contractors.rows[1]!.id;
+
+    await systemDb(async (db) => syncLegalWorkflowChecklist(db, {
+      organizationId,
+      contractorId,
+      facts: {
+        contractorType: 'independent_contractor',
+        contractorEntityType: 'business_entity',
+        driverStructure: 'single_driver',
+        programCode: 'B_STANDARD',
+        jurisdiction: 'Illinois',
+        equipmentTransactionPresent: true,
+        equipmentOwnershipStructure: 'equipment_group_financed_tractor',
+        equipmentTransactionType: 'financed_purchase',
+        ownershipPath: 'accelerated_lease_purchase',
+        walkawaySelected: false,
+        optionalServiceSlugs: [],
+        triggerEvents: []
+      }
+    }));
 
     const visible = await withDbContext({ actorType: 'contractor', organizationId, contractorId }, async (db) => {
       const internalManifest = await db.query<{ count: string }>(
