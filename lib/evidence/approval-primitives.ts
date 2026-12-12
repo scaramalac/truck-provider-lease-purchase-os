@@ -145,8 +145,8 @@ export async function recordApprovalEvent(db: PoolClient, input: ApprovalEventIn
   }
 
   const existing = (await db.query<{ id: string; event_payload_hash: string }>(
-    `select id,event_payload_hash from approval_events where organization_id=$1 and subject_type=$2 and subject_id=$3 and approval_scope=$4 and event_type=$5 and idempotency_key=$6`,
-    [input.organizationId,input.subjectType,input.subjectId,input.approvalScope,input.eventType,input.idempotencyKey]
+    `select id,event_payload_hash from approval_events where organization_id=$1 and subject_type=$2 and subject_id=$3 and approval_scope=$4 and idempotency_key=$5`,
+    [input.organizationId,input.subjectType,input.subjectId,input.approvalScope,input.idempotencyKey]
   )).rows[0];
   if (!existing) return { status: 'conflict' };
   const exact = existing.event_payload_hash === payloadHash;

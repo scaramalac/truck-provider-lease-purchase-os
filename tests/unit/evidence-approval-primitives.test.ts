@@ -192,6 +192,37 @@ describe('typed evidence and approval primitives', () => {
     expect(legalApproved.status).toBe('created');
   });
 
+  it('treats approval keys as operation-scoped across lifecycle stages and permits non-circular evidence verification', async () => {
+    const ids = await fixture();
+    const [preparer, reviewer, approver] = ids.userIds;
+    const subjectId = randomUUID();
+    const sharedKey = randomUUID();
+    const base = { organizationId: ids.organizationId, subjectType: 'service_price_version', subjectId, approvalScope: 'operational', actorType: 'management' as const };
+    const prepared = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: sharedKey }));
+    expect(prepared.status).toBe('created');
+    const conflictingReview = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'reviewed', actorUserId: reviewer!, priorEventId: prepared.status !== 'conflict' ? prepared.id : '', idempotencyKey: sharedKey, decisionReason: 'same key reused across a lifecycle stage' }));
+    expect(conflictingReview.status).toBe('conflict');
+
+    const document = await createEvidenceDocument(ids, `verification-${randomUUID()}`);
+    const evidence = await systemDb(async (db) => recordEvidenceReference(db, evidenceInput(ids, document, 'verification-subject')));
+    expect(evidence.status).toBe('created');
+    const evidenceSubjectId = evidence.status !== 'conflict' ? evidence.id : '';
+    const verificationBase = { organizationId: ids.organizationId, subjectType: 'evidence_reference', subjectId: evidenceSubjectId, approvalScope: 'evidence', actorType: 'management' as const };
+    const verificationPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: randomUUID() }));
+    const verificationReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'reviewed', actorUserId: reviewer!, priorEventId: verificationPrepared.status !== 'conflict' ? verificationPrepared.id : '', idempotencyKey: randomUUID(), decisionReason: 'custodial artifact reviewed' }));
+    const verificationApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'approved', actorUserId: approver!, priorEventId: verificationReviewed.status !== 'conflict' ? verificationReviewed.id : '', idempotencyKey: randomUUID(), decisionReason: 'custodial artifact approved without circular proof' }));
+    const verificationVerified = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'verified', actorUserId: approver!, priorEventId: verificationApproved.status !== 'conflict' ? verificationApproved.id : '', idempotencyKey: randomUUID(), decisionReason: 'external custodial reference reconciled' }));
+    expect(verificationPrepared.status).toBe('created');
+    expect(verificationReviewed.status).toBe('created');
+    expect(verificationApproved.status).toBe('created');
+    expect(verificationVerified.status).toBe('created');
+    await expect(systemDb(async (db) => db.query(
+      `insert into approval_events(organization_id,subject_type,subject_id,approval_scope,event_type,actor_user_id,evidence_reference_id,idempotency_key,event_payload_hash)
+       values($1,'evidence_reference',$2,'evidence','prepared',$3,$2,$4,$4)`,
+      [ids.organizationId,evidenceSubjectId,preparer,randomUUID()]
+    ))).rejects.toThrow(/circular proof/);
+  });
+
   it('accepts contractor-authored evidence only from the bound active contractor user context', async () => {
     const ids = await fixture();
     if (!ids.contractorUserId) throw new Error('seeded active contractor portal user is required');
