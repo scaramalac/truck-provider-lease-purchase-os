@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "environment": "staging",
+  "costCeilingUsd": 250,
+  "runtimeEnvironmentKeys": [
+    "APP_ENV",
+    "APP_URL",
+    "APP_VERSION",
+    "DATABASE_URL",
+    "AUTH_SECRET",
+    "PRIVATE_STORAGE_ROOT",
+    "ALLOW_PREVIEW_DEMO_MFA_BYPASS"
+  ],
+  "operationsEnvironmentKeys": [
+    "MIGRATION_DATABASE_URL",
+    "BACKUP_DATABASE_URL",
+    "RESTORE_DATABASE_URL",
+    "CONFIRM_ENVIRONMENT",
+    "SEED_OWNER_PASSWORD",
+    "BACKUP_ROOT",
+    "RUN_FULL_VALIDATE"
+  ],
+  "requiredAlerts": [
+    "LposApplicationUnavailable",
+    "LposDatabaseMigrationFailed",
+    "LposAuditChainVerificationFailed",
+    "LposBackupMissing",
+    "LposStorageIntegrityOrQuarantineAnomaly",
+    "LposMonthlyCostApproachingCeiling"
+  ],
+  "requiredSecretEvidenceFields": [
+    "secret reference",
+    "owner",
+    "rotation interval",
+    "last rotated at",
+    "next rotation due",
+    "evidence location",
+    "rollback procedure",
+    "approved by",
+    "runtime restart or redeploy required",
+    "old secret retirement"
+  ],
+  "requiredRunbookSnippets": [
+    "BACKUP_DATABASE_URL",
+    "ALTER DATABASE",
+    "grant-runtime-access.sh",
+    "synthetic"
+  ],
+  "requiredScriptSnippets": {
+    "deploy/scripts/backup-database.sh": [
+      "BACKUP_DATABASE_URL",
+      "--format=custom",
+      "sha256"
+    ],
+    "deploy/scripts/restore-database.sh": [
+      "CONFIRM_RESTORE",
+      "app.environment",
+      "--single-transaction"
+    ],
+    "deploy/scripts/grant-runtime-access.sh": [
+      "revoke all on schema_migrations",
+      "grant select on schema_migrations"
+    ],
+    "deploy/scripts/staging-smoke.sh": [
+      "grant-runtime-access.sh",
+      "RUN_FULL_VALIDATE"
+    ]
+  }
+}
