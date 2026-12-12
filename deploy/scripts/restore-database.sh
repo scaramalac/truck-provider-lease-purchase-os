@@ -30,12 +30,27 @@ if [[ -z "$restore_url" ]]; then
   exit 1
 fi
 
-for command in pg_restore sha256sum python3; do
+for command in pg_restore psql sha256sum python3; do
   if ! command -v "$command" >/dev/null 2>&1; then
     echo "refusing restore: required command not found: $command" >&2
     exit 1
   fi
 done
+
+if ! target_environment="$(LPOS_DATABASE_URL="$restore_url" python3 deploy/scripts/pg_exec.py psql --no-psqlrc --tuples-only --no-align --quiet --command "select current_setting('app.environment', true)" 2>/dev/null)"; then
+  echo "refusing restore: could not verify target database environment identity" >&2
+  exit 1
+fi
+
+if [[ -z "$target_environment" ]]; then
+  echo "refusing restore: target database does not declare app.environment; set it with ALTER DATABASE before restoring" >&2
+  exit 1
+fi
+
+if [[ "$target_environment" != "$environment" ]]; then
+  echo "refusing restore: requested environment $environment does not match target database app.environment=$target_environment" >&2
+  exit 1
+fi
 
 backup_hash="$(sha256sum "$backup_file" | awk '{print $1}')"
 echo "restore target environment: $environment"

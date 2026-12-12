@@ -29,6 +29,7 @@ Every deployable environment has these independent attributes:
 - `APP_URL`: canonical external URL;
 - `APP_VERSION`: commit/release SHA;
 - `DATABASE_URL`: least-privileged runtime role;
+- database-level `app.environment` setting matching `APP_ENV`, used as a destructive-restore safety identity check;
 - `MIGRATION_DATABASE_URL`: migration owner role used only by migration jobs;
 - `BACKUP_DATABASE_URL`: backup-capable role used only by controlled backup jobs, never by the runtime application;
 - `AUTH_SECRET`: environment-unique random secret;

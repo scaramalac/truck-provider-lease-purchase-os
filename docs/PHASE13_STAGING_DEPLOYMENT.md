@@ -72,7 +72,7 @@ bash deploy/scripts/backup-database.sh staging
 
 The script writes a timestamped custom-format dump, SHA-256 digest, and manifest under `backups/staging/` unless `BACKUP_ROOT` overrides the destination.
 
-Restore into an isolated restore database, never the source staging database:
+Restore into an isolated restore database, never the source staging database. Before the first restore, database infrastructure must pin the target identity with a database-level setting, for example `ALTER DATABASE <restore-db> SET app.environment = 'staging'`. The restore script refuses targets with missing or mismatched identity.
 
 ```bash
 export RESTORE_DATABASE_URL='<isolated-restore-database-url>'

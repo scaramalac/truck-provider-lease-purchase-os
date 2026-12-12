@@ -4,7 +4,7 @@ Provider-neutral operational scripts for Phase 13. They do not deploy services o
 
 - `scripts/validate-environment.sh <environment>`: validates required environment shape and explicit operator confirmation;
 - `scripts/backup-database.sh <environment>`: writes a PostgreSQL custom-format backup, SHA-256 digest, and manifest using `BACKUP_DATABASE_URL` for staging/production;
-- `scripts/restore-database.sh <environment> <backup-file>`: restores only after explicit destructive-restore confirmation into `RESTORE_DATABASE_URL`;
+- `scripts/restore-database.sh <environment> <backup-file>`: restores only after explicit destructive-restore confirmation into `RESTORE_DATABASE_URL` and after verifying the target database's `app.environment` identity;
 - `scripts/staging-smoke.sh`: runs synthetic staging migrations, seed, and validation checks.
 
 Database URLs are read from the process environment. `scripts/pg_exec.py` converts them to libpq `PG*` variables inside the child process so passwords are not passed as command-line arguments. Do not write database URLs to files or pass them through shared logs.
