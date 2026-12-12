@@ -59,4 +59,14 @@ describe('Datatruck CSV adapter foundation', () => {
     expect(rows.filter((row) => row.row.entity_type === 'delivery_document')).toHaveLength(3);
   });
 
+
+  it('requires in-file delivery evidence lineage for freight rows', () => {
+    const rows = validateDatatruckCsvRows([
+      { entity_type: 'freight_transaction', external_record_id: 'f-1', transaction_date: '2026-12-11', gross_amount_cents: '100', contractor_external_record_id: 'c-1' },
+      { entity_type: 'delivery_document', external_record_id: 'd-1', freight_external_record_id: 'missing-freight', document_type: 'proof_of_delivery' }
+    ]);
+    expect(rows[0]?.errors.join(' ')).toMatch(/delivery_document: required/);
+    expect(rows[1]?.errors.join(' ')).toMatch(/must reference a freight_transaction/);
+  });
+
 });

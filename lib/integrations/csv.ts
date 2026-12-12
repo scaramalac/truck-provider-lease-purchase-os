@@ -67,7 +67,7 @@ const requirements: Record<string, string[]> = {
 };
 
 export function validateDatatruckCsvRows(rows: Record<string, string>[]) {
-  return rows.map((row, index) => {
+  const validated = rows.map((row, index) => {
     const errors: string[] = [];
     const parsed = baseSchema.safeParse(row);
     if (!parsed.success) errors.push(...parsed.error.issues.map((issue) => `${issue.path.join('.')}: ${issue.message}`));
@@ -87,6 +87,14 @@ export function validateDatatruckCsvRows(rows: Record<string, string>[]) {
     }
     if (row.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(row.email)) errors.push('email: invalid format');
     return { row, index: index + 2, errors };
+  });
+  const freightIds = new Set(rows.filter((row) => row.entity_type === 'freight_transaction').map((row) => row.external_record_id));
+  const documentedFreightIds = new Set(rows.filter((row) => row.entity_type === 'delivery_document').map((row) => row.freight_external_record_id));
+  return validated.map((entry) => {
+    const errors = [...entry.errors];
+    if (entry.row.entity_type === 'freight_transaction' && !documentedFreightIds.has(entry.row.external_record_id)) errors.push('delivery_document: required for freight_transaction settlement approval evidence');
+    if (entry.row.entity_type === 'delivery_document' && !freightIds.has(entry.row.freight_external_record_id ?? '')) errors.push('freight_external_record_id: must reference a freight_transaction in the same CSV');
+    return { ...entry, errors };
   });
 }
 
