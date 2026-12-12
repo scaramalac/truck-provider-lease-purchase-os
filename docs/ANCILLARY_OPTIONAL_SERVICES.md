@@ -6,7 +6,7 @@ This module is a synthetic-data management and disclosure system only. It does n
 
 - Database-backed configurable service catalog with effective-dated immutable price versions.
 - Management editing, activation blocking, legal approval status and required evidence controls.
-- Contractor affirmative election workflow in the contractor portal.
+- Contractor affirmative election workflow in the contractor portal, with typed consent evidence, durable retry keys, serialized evidence reuse, immutable exact disclosed terms content, database-validated disclosure hashes, and active/legal-service enforcement.
 - Contractor-facing service disclosures that exclude internal margins, compensation arrangements and entity-level economics while preserving required service-specific cost disclosure.
 - Invoice/charge decomposition separating contractor charge, government pass-through, premium reimbursement, commercial revenue, commission/referral compensation, direct cost, incremental administration cost, discounts, refunds and credits.
 - Settlement deduction integration through authorized charge events and linked settlement lines.
