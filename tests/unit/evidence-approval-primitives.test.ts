@@ -221,7 +221,23 @@ describe('typed evidence and approval primitives', () => {
     const verificationPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'prepared', actorUserId: independentPreparer!, idempotencyKey: randomUUID() }));
     const verificationReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'reviewed', actorUserId: independentReviewer!, priorEventId: verificationPrepared.status !== 'conflict' ? verificationPrepared.id : '', idempotencyKey: randomUUID(), decisionReason: 'custodial artifact reviewed' }));
     const verificationApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'approved', actorUserId: independentApprover!, priorEventId: verificationReviewed.status !== 'conflict' ? verificationReviewed.id : '', idempotencyKey: randomUUID(), decisionReason: 'custodial artifact approved without circular proof' }));
-    const verificationVerified = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'verified', actorUserId: independentVerifier!, priorEventId: verificationApproved.status !== 'conflict' ? verificationApproved.id : '', idempotencyKey: randomUUID(), decisionReason: 'external custodial reference reconciled' }));
+    const reconciliationDocument = await createEvidenceDocument(ids, `reconciliation-${randomUUID()}`);
+    const reconciliationEvidence = await systemDb(async (db) => recordEvidenceReference(db, {
+      organizationId: ids.organizationId,
+      evidenceType: 'external_reconciliation',
+      documentObjectId: reconciliationDocument.documentObjectId,
+      evidenceHash: reconciliationDocument.sha256,
+      purpose: 'External reconciliation artifact for evidence verification',
+      contractorId: ids.contractorId,
+      sourceSystem: 'synthetic_external_reconciliation',
+      externalReference: `primitive-reconciliation-${randomUUID()}`,
+      idempotencyKey: randomUUID(),
+      submittedBy: independentApprover!,
+      relatedEvidenceReferenceId: evidenceSubjectId,
+      actorType: 'management'
+    }));
+    expect(reconciliationEvidence.status).toBe('created');
+    const verificationVerified = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'verified', actorUserId: independentVerifier!, priorEventId: verificationApproved.status !== 'conflict' ? verificationApproved.id : '', evidenceReferenceId: reconciliationEvidence.status !== 'conflict' ? reconciliationEvidence.id : '', idempotencyKey: randomUUID(), decisionReason: 'external custodial reference reconciled' }));
     expect(verificationPrepared.status).toBe('created');
     expect(verificationReviewed.status).toBe('created');
     expect(verificationApproved.status).toBe('created');

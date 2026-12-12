@@ -188,11 +188,60 @@ export async function recordAncillaryConsentEvidenceAction(formData: FormData) {
   redirect('/ancillary-revenue?consent_evidence=recorded');
 }
 
+export async function recordAncillaryConsentReconciliationAction(formData: FormData) {
+  const context = await requirePermission('ancillary.manage');
+  const consentEvidenceReferenceId = requiredString(formData, 'consentEvidenceReferenceId');
+  const reconciliationRequestKey = requiredString(formData, 'reconciliationRequestKey');
+  const reconciliationDocumentObjectId = requiredString(formData, 'reconciliationDocumentObjectId');
+  const reconciliationExternalReference = requiredString(formData, 'reconciliationExternalReference');
+  if (!/^[A-Za-z0-9_-]{16,128}$/.test(reconciliationRequestKey)) ancillaryError('reconciliation-request-key-invalid');
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+      const consent = await db.query<{ id: string; contractor_id: string | null; document_object_id: string | null; subject_content_hash: string | null }>(
+        `select id,contractor_id,document_object_id,subject_content_hash from evidence_references where organization_id=$1 and id=$2 and evidence_type in ('contractor_consent','disclosure_acknowledgment')`,
+        [context.organizationId, consentEvidenceReferenceId]
+      );
+      if (!consent.rows[0]?.contractor_id) ancillaryError('consent-evidence-not-found');
+      if (consent.rows[0].document_object_id === reconciliationDocumentObjectId) ancillaryError('reconciliation-cannot-reuse-consent-artifact');
+      const document = await db.query<{ sha256: string; contractor_id: string | null; malware_scan_status: string }>(
+        `select sha256,contractor_id,malware_scan_status from document_objects where organization_id=$1 and id=$2`,
+        [context.organizationId, reconciliationDocumentObjectId]
+      );
+      if (!document.rows[0]) ancillaryError('reconciliation-document-not-found');
+      if (!['clean','not_required'].includes(document.rows[0].malware_scan_status)) ancillaryError('reconciliation-document-scan-not-accepted');
+      if (document.rows[0].contractor_id && document.rows[0].contractor_id !== consent.rows[0].contractor_id) ancillaryError('reconciliation-contractor-lineage-mismatch');
+      const reconciliation = await recordEvidenceReference(db, {
+        organizationId: context.organizationId,
+        evidenceType: 'external_reconciliation',
+        documentObjectId: reconciliationDocumentObjectId,
+        evidenceHash: document.rows[0].sha256,
+        subjectContentHash: consent.rows[0].subject_content_hash,
+        purpose: optionalString(formData, 'reconciliationPurpose') ?? 'External reconciliation of custodial contractor consent artifact',
+        contractorId: consent.rows[0].contractor_id,
+        sourceSystem: 'external_reconciliation_intake',
+        externalReference: reconciliationExternalReference,
+        idempotencyKey: reconciliationRequestKey,
+        submittedBy: context.session.userId,
+        relatedEvidenceReferenceId: consentEvidenceReferenceId,
+        actorType: 'management'
+      });
+      if (reconciliation.status === 'conflict') ancillaryError('duplicate-reconciliation-key-conflict');
+    });
+  } catch (error) {
+    const message = String(error instanceof Error ? error.message : error);
+    if (message.includes('external reconciliation')) ancillaryError('reconciliation-evidence-invalid');
+    throw error;
+  }
+  revalidatePath('/ancillary-revenue');
+  redirect('/ancillary-revenue?consent_reconciliation=recorded');
+}
+
 export async function advanceAncillaryConsentVerificationAction(formData: FormData) {
   const context = await requirePermission('ancillary.manage');
   const evidenceReferenceId = requiredString(formData, 'evidenceReferenceId');
   const eventType = requiredString(formData, 'verificationEventType');
   const approvalRequestKey = requiredString(formData, 'approvalRequestKey');
+  const reconciliationEvidenceReferenceId = eventType === 'verified' ? requiredString(formData, 'reconciliationEvidenceReferenceId') : null;
   if (!/^[A-Za-z0-9_-]{16,128}$/.test(approvalRequestKey)) ancillaryError('approval-request-key-invalid');
   if (!['prepared','reviewed','approved','verified'].includes(eventType)) ancillaryError('invalid-verification-event');
   if (['reviewed','approved','verified'].includes(eventType) && !optionalString(formData, 'verificationDecisionReason')) ancillaryError('verification-decision-reason-required');
@@ -224,6 +273,7 @@ export async function advanceAncillaryConsentVerificationAction(formData: FormDa
         actorUserId: context.session.userId,
         actorType: 'management',
         priorEventId,
+        evidenceReferenceId: reconciliationEvidenceReferenceId,
         idempotencyKey: approvalRequestKey,
         decisionReason: optionalString(formData, 'verificationDecisionReason')
       });
@@ -234,6 +284,7 @@ export async function advanceAncillaryConsentVerificationAction(formData: FormDa
     if (message.includes('distinct from')) ancillaryError('verification-requires-independent-actors');
     if (message.includes('exact') || message.includes('lineage')) ancillaryError('verification-lineage-invalid');
     if (message.includes('circular proof')) ancillaryError('verification-circular-evidence-prohibited');
+    if (message.includes('reconciliation evidence') || message.includes('external reconciliation')) ancillaryError('verification-reconciliation-evidence-invalid');
     throw error;
   }
   revalidatePath('/ancillary-revenue');

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
-import { recordApprovalEvent } from '@/lib/evidence/approval-primitives';
+import { recordApprovalEvent, recordEvidenceReference } from '@/lib/evidence/approval-primitives';
 
 async function seedService(tag: string) {
   const organizationId = await firstOrganization();
@@ -13,6 +13,31 @@ async function seedService(tag: string) {
     const version = await db.query<{ id: string }>(`insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,actual_cost_cents,contractor_price_cents,billing_frequency,terms_summary,version_hash,approved_by,approved_at) values($1,$2,1,current_date,'approved_for_modeling',1000,3000,'per_transaction','synthetic test',$3,$4,now()) returning id`, [organizationId, service.rows[0]!.id, hash64(tag), await firstUser()]);
     return { organizationId, entityId: entity.rows[0]!.id, serviceId: service.rows[0]!.id, versionId: version.rows[0]!.id };
   });
+}
+
+async function createExternalReconciliationFixture(db: Parameters<Parameters<typeof systemDb>[0]>[0], input: { organizationId: string; contractorId: string; subjectEvidenceReferenceId: string; submittedBy: string; tag: string }) {
+  const sha256 = hash64(`reconciliation-document-${input.tag}`);
+  const document = await db.query<{ id: string }>(
+    `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,uploaded_by,malware_scan_status,malware_scan_completed_at,scan_evidence_reference,contractor_visible,contractor_shared_purpose)
+     values($1,$2,'contractor',$2,$3,$4,'text/plain',100,$5,'internal',$6,'clean',now(),$7,true,'synthetic reconciliation validation') returning id`,
+    [input.organizationId,input.contractorId,`test/reconciliation/${input.tag}-${randomUUID()}.txt`,`reconciliation-${input.tag}.txt`,sha256,input.submittedBy,`synthetic-recon-scan-${input.tag}`]
+  );
+  const result = await recordEvidenceReference(db, {
+    organizationId: input.organizationId,
+    evidenceType: 'external_reconciliation',
+    documentObjectId: document.rows[0]!.id,
+    evidenceHash: sha256,
+    purpose: 'Synthetic external reconciliation artifact',
+    contractorId: input.contractorId,
+    sourceSystem: 'synthetic_external_reconciliation',
+    externalReference: `external-reconciliation-${input.tag}`,
+    idempotencyKey: randomUUID(),
+    submittedBy: input.submittedBy,
+    relatedEvidenceReferenceId: input.subjectEvidenceReferenceId,
+    actorType: 'management'
+  });
+  if (result.status === 'conflict') throw new Error('synthetic reconciliation evidence conflict');
+  return result.id;
 }
 
 describe('ancillary database controls', () => {
@@ -131,7 +156,9 @@ describe('ancillary database controls', () => {
     const prepared = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: `prep-${tag}-${randomUUID()}`.slice(0, 128) }));
     const reviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'reviewed', actorUserId: reviewer!, priorEventId: prepared.status !== 'conflict' ? prepared.id : '', idempotencyKey: `rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'custodial artifact reviewed' }));
     const approved = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'approved', actorUserId: approver!, priorEventId: reviewed.status !== 'conflict' ? reviewed.id : '', idempotencyKey: `app-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'custodial artifact approved' }));
-    const verified = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', idempotencyKey: `ver-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'external custodial artifact reconciled' }));
+    const reconciliationEvidenceId = await systemDb(async (db) => createExternalReconciliationFixture(db, { organizationId: setup.organizationId, contractorId, subjectEvidenceReferenceId: consent.evidenceReferenceId, submittedBy: approver!, tag }));
+    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', idempotencyKey: `ver-missing-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'external custodial artifact reconciled' }))).rejects.toThrow(/independent reconciliation evidence/);
+    const verified = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', evidenceReferenceId: reconciliationEvidenceId, idempotencyKey: `ver-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'external custodial artifact reconciled' }));
     expect([prepared.status, reviewed.status, approved.status, verified.status]).toEqual(['created','created','created','created']);
     const election = await systemDb(async (db) => db.query<{ id: string }>(
       `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)

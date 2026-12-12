@@ -30,6 +30,7 @@ export type EvidenceReferenceInput = {
   revisionIdentifier?: string;
   idempotencyKey?: string | null;
   submittedBy: string;
+  relatedEvidenceReferenceId?: string | null;
   actorType: 'system' | 'management' | 'contractor';
 };
 
@@ -53,7 +54,8 @@ function evidencePayload(input: EvidenceReferenceInput) {
     externalReference: input.externalReference ?? null,
     revisionIdentifier: input.revisionIdentifier ?? 'original',
     idempotencyKey: input.idempotencyKey ?? null,
-    submittedBy: input.submittedBy
+    submittedBy: input.submittedBy,
+    ...(input.relatedEvidenceReferenceId ? { relatedEvidenceReferenceId: input.relatedEvidenceReferenceId } : {})
   };
 }
 
@@ -70,11 +72,11 @@ export async function recordEvidenceReference(db: PoolClient, input: EvidenceRef
   const inserted = await db.query<{ id: string }>(
     `insert into evidence_references(
        organization_id,evidence_type,document_object_id,evidence_hash,subject_content_hash,evidence_payload_hash,purpose,jurisdiction,period_start,period_end,
-       effective_start,effective_end,contractor_id,contract_instance_id,equipment_unit_id,source_system,external_reference,revision_identifier,idempotency_key,submitted_by
-     ) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20)
+       effective_start,effective_end,contractor_id,contract_instance_id,equipment_unit_id,source_system,external_reference,revision_identifier,idempotency_key,submitted_by,related_evidence_reference_id
+     ) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21)
      on conflict do nothing
      returning id`,
-    [input.organizationId,input.evidenceType,input.documentObjectId ?? null,input.evidenceHash,input.subjectContentHash ?? null,payloadHash,input.purpose,input.jurisdiction ?? null,input.periodStart ?? null,input.periodEnd ?? null,input.effectiveStart ?? null,input.effectiveEnd ?? null,input.contractorId ?? null,input.contractInstanceId ?? null,input.equipmentUnitId ?? null,input.sourceSystem ?? 'internal',input.externalReference ?? null,input.revisionIdentifier ?? 'original',input.idempotencyKey ?? null,input.submittedBy]
+    [input.organizationId,input.evidenceType,input.documentObjectId ?? null,input.evidenceHash,input.subjectContentHash ?? null,payloadHash,input.purpose,input.jurisdiction ?? null,input.periodStart ?? null,input.periodEnd ?? null,input.effectiveStart ?? null,input.effectiveEnd ?? null,input.contractorId ?? null,input.contractInstanceId ?? null,input.equipmentUnitId ?? null,input.sourceSystem ?? 'internal',input.externalReference ?? null,input.revisionIdentifier ?? 'original',input.idempotencyKey ?? null,input.submittedBy,input.relatedEvidenceReferenceId ?? null]
   );
   if (inserted.rows[0]) {
     await auditLog({ organizationId: input.organizationId, contractorId: input.contractorId ?? null, actorUserId: input.submittedBy, actorType: input.actorType, action: 'evidence.reference_created', entityType: 'evidence_reference', entityId: inserted.rows[0].id, afterHash: payloadHash }, db);

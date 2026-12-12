@@ -12,7 +12,7 @@ import { financingRateEquivalentPercent } from '../lib/finance/equipment-group';
 import { storeDocumentBytes, readDocumentBytes } from '../lib/storage';
 import { auditLog, objectHash } from '../lib/audit';
 import { ancillaryTermsCanonicalJson, ancillaryTermsDisclosureHash, ancillaryTermsPayload, ancillaryTermsSourceFromDb } from '../lib/ancillary/terms';
-import { recordApprovalEvent } from '../lib/evidence/approval-primitives';
+import { recordApprovalEvent, recordEvidenceReference } from '../lib/evidence/approval-primitives';
 
 const SIM = 'synthetic-lifecycle-v1';
 const START = '2026-01-05';
@@ -166,7 +166,34 @@ async function ensureAncillaryConsentEvidence(db: PoolClient, input: { organizat
   if (reviewed.status === 'conflict') throw new Error('synthetic consent verification review conflict');
   const approved = await recordApprovalEvent(db, { ...base, eventType: 'approved', actorUserId: actors.rows[2]!.id, priorEventId: reviewed.id, idempotencyKey: key('approved'), decisionReason: 'synthetic custodial artifact approved' });
   if (approved.status === 'conflict') throw new Error('synthetic consent verification approval conflict');
-  await recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: actors.rows[3]!.id, priorEventId: approved.id, idempotencyKey: key('verified'), decisionReason: 'synthetic custodial artifact reconciled for lifecycle replay' });
+  const consentKeyHash = crypto.createHash('sha256').update(input.consentKey).digest('hex').slice(0, 12);
+  const reconciliationDocumentId = await ensureDocument(db, {
+    organizationId: input.organizationId,
+    contractorId: input.contractorId,
+    ownerType: 'contractor',
+    ownerId: input.contractorId,
+    filename: `ancillary-consent-reconciliation-${consentKeyHash}.txt`,
+    text: `Synthetic external reconciliation artifact for ${input.consentKey}. This immutable artifact represents the custodial source record checked against the exact consent evidence.`,
+    uploadedBy: actors.rows[2]!.id
+  });
+  const reconciliationDocument = await one<{ sha256: string }>(db, `select sha256 from document_objects where organization_id=$1 and id=$2`, [input.organizationId, reconciliationDocumentId]);
+  const reconciliationKey = `${input.consentKey.slice(0, 80)}-recon-${consentKeyHash}`.slice(0, 128);
+  const reconciliation = await recordEvidenceReference(db, {
+    organizationId: input.organizationId,
+    evidenceType: 'external_reconciliation',
+    documentObjectId: reconciliationDocumentId,
+    evidenceHash: reconciliationDocument.sha256,
+    purpose: 'Synthetic external reconciliation of custodial ancillary consent',
+    contractorId: input.contractorId,
+    sourceSystem: 'synthetic_external_reconciliation',
+    externalReference: `synthetic-external-reconciliation-${consentKeyHash}`,
+    idempotencyKey: reconciliationKey,
+    submittedBy: actors.rows[2]!.id,
+    relatedEvidenceReferenceId: id,
+    actorType: 'management'
+  });
+  if (reconciliation.status === 'conflict') throw new Error('synthetic reconciliation evidence conflict');
+  await recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: actors.rows[3]!.id, priorEventId: approved.id, evidenceReferenceId: reconciliation.id, idempotencyKey: key('verified'), decisionReason: 'synthetic custodial artifact reconciled for lifecycle replay' });
   return { evidenceReferenceId: id, termsHash, termsPayload, termsCanonical };
 }
 
