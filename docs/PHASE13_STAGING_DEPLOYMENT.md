@@ -12,18 +12,19 @@ Status: documentation skeleton. This runbook does not purchase services, deploy 
 
 ## Environment contract
 
-Copy `.env.staging.example` into the staging secret manager or host environment and replace every placeholder. Do not commit the resulting values.
+Copy `.env.staging.example` into the staging secret manager or host environment and replace every placeholder. Do not commit the resulting values. This is the long-running application runtime environment only; migration, backup, restore, and seed credentials remain in the controlled job environment represented by `deploy/env/staging-operations.env.example`.
 
-Required values:
+Required runtime values:
 
 - `APP_ENV=staging`
 - `APP_URL=https://<staging-host>`
 - `APP_VERSION=<commit-sha>`
 - `DATABASE_URL=<staging-runtime-database-url>`
-- `MIGRATION_DATABASE_URL=<staging-migration-database-url>`
 - `AUTH_SECRET=<environment-unique-random-secret>`
 - `PRIVATE_STORAGE_ROOT=<staging-private-storage-location>`
 - `ALLOW_PREVIEW_DEMO_MFA_BYPASS=false`
+
+Controlled job-only values include `MIGRATION_DATABASE_URL`, `BACKUP_DATABASE_URL`, `RESTORE_DATABASE_URL`, `CONFIRM_ENVIRONMENT`, `SEED_OWNER_PASSWORD`, `BACKUP_ROOT`, and `RUN_FULL_VALIDATE`. They must not be added to the runtime application environment.
 
 ## Validation commands
 

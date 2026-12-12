@@ -58,12 +58,24 @@
       "--single-transaction"
     ],
     "deploy/scripts/grant-runtime-access.sh": [
-      "revoke all on schema_migrations",
-      "grant select on schema_migrations"
+      "select public.align_runtime_privileges"
     ],
     "deploy/scripts/staging-smoke.sh": [
       "bash deploy/scripts/grant-runtime-access.sh",
       "RUN_FULL_VALIDATE"
+    ]
+  },
+  "forbiddenScriptPatterns": {
+    "deploy/scripts/grant-runtime-access.sh": [
+      "grant\\s+execute\\s+on\\s+all\\s+functions",
+      "revoke\\s+update\\s*,\\s*delete\\s+on"
+    ]
+  },
+  "requiredMigrationSnippets": {
+    "db/migrations/0221_runtime_privilege_governance.sql": [
+      "create or replace function align_runtime_privileges",
+      "revoke all on table public.schema_migrations",
+      "grant select on table public.schema_migrations"
     ]
   }
 }
