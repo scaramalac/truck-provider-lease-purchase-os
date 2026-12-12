@@ -408,7 +408,7 @@ async function ensureEquipmentFinancingPortfolioSnapshot(db: PoolClient, input: 
     [input.organizationId, `${SIM}-contract-%`]
   ));
   const equipmentSaleMargin = Number(equipmentSaleMarginRow.margin);
-  const operatingCashFlowCents = installmentCollectionsCents - acquisitionCapitalCents - repossessionRecoveryCostCents;
+  const operatingCashFlowCents = installmentCollectionsCents - costOfCapitalCents - repossessionRecoveryCostCents;
   const netOperatingProfitCents = equipmentSaleMargin + financingIncomeCollectedCents - expectedCreditLossCents - repossessionRecoveryCostCents - costOfCapitalCents;
   const initialAcquisitionCapitalCents = acquisitionCapitalCents;
   const capitalDeployedCents = acquisitionCapitalCents;
