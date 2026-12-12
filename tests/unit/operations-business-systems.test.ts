@@ -109,6 +109,25 @@ describe('commercial scaling capacity simulation', () => {
     expect(result.months[1]?.bottleneck).toBe('staffing capacity');
   });
 
+  it('reports raw staffing capacity separately from a lower fleet target', () => {
+    const result = simulateCommercialCapacity(capacityInput({
+      months: 1,
+      targetContractors: 25,
+      initialEquipmentInventory: 25,
+      equipmentPlacementsPerMonth: 0,
+      onboardingCapacityPerMonth: 25,
+      settlementMinutesPerContractorPerMonth: 180,
+      settlementCapacityMinutesPerMonth: 9600,
+      complianceMinutesPerContractorPerMonth: 120,
+      complianceCapacityMinutesPerMonth: 4800,
+      supportTicketsPerContractorPerMonth: 1.2,
+      supportMinutesPerTicket: 45,
+      supportCapacityMinutesPerMonth: 7200
+    }));
+    expect(result.sustainableContractorLimit).toBe(40);
+    expect(result.endingContractors).toBe(25);
+  });
+
   it('reports when target scale is reached and tracks unused equipment inventory', () => {
     const result = simulateCommercialCapacity(capacityInput({
       targetContractors: 3,
