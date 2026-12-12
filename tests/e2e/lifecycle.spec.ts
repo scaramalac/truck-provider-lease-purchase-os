@@ -113,6 +113,7 @@ test('owner can manage synthetic contractor application, equipment history, and 
   const paymentResponse = page.waitForResponse((response) => response.request().method() === 'POST' && new URL(response.url()).pathname === '/ownership-progress');
   await page.getByRole('button', { name: 'Record payment' }).click();
   await paymentResponse;
+  await expect(page.getByText(paymentSourceReference)).toBeVisible();
   const persistedPayment = await systemDb(async (db) => db.query<{ count: string }>(
     `select count(*)::text count from purchase_payment_events where idempotency_key=$1 and source_reference=$2`,
     [paymentIdempotencyKey, paymentSourceReference]
