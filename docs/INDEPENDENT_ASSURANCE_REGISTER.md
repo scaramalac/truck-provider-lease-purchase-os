@@ -8,7 +8,7 @@ Prepared by Agent 8 — Independent Assurance Engineer. The author did not imple
 
 - Required integration baseline: `8ba5ac8d9dbdb305c01981897802660890da84b0`
 - Baseline meaning: merge of PR #46 exact head `b4449b5c4d0757e4e0c5e50d781c13ea019414cc` onto prior baseline `0e00a13de73adb67287a66451a094a1b6e9596de`
-- External CI limitation: GitHub Actions fails before executing steps because of the external billing/spending-limit condition. Local exact-head validation is useful but remains provisional; it is not authoritative CI release evidence.
+- Point-in-time CI evidence status: when these reviews were performed, exact-head GitHub Actions evidence was unavailable because jobs failed before executing steps under the prior external billing/spending-limit condition. After the later GitHub Pro upgrade, exact-head jobs were queued or pending rather than completed. Local exact-head validation remains useful but provisional until a completed immutable CI artifact exists.
 - Topology consequence: none of the reviewed candidate heads `2254cb2`, `b6966f9`, `7a24ab7`, `b4297ba`, `d42c61b`, `f56f77f`, `92c823c`, `7fe73c0`, or `7b89bd6` contains merge commit `8ba5ac8`. They must be rebased or otherwise topology-validated before final integration readiness is declared. PR #46 itself is already represented in `8ba5ac8` by merge topology.
 
 ## Evidence classification
@@ -30,10 +30,10 @@ Prepared by Agent 8 — Independent Assurance Engineer. The author did not imple
 | ID | PR / exact head | Owner lane | Verdict at review time | Highest severity | Topological status against `8ba5ac8` | Required disposition |
 |---|---|---|---|---|---|---|
 | IA-041 | PR #41 / `0e00a13de73adb67287a66451a094a1b6e9596de` | Ancillary consent / evidence primitives | Accepted into prior controlled baseline; not independently revalidated end-to-end by this register | Medium | Contained in `8ba5ac8` | Preserve as baseline; do not treat synthetic ancillary behavior as legal or production approval |
-| IA-042 | PR #42 / `2254cb255e2f9e71c6c5f95019a8fe0644ce4187` | Phase 12 release audit / coordinator evidence tooling | Conditionally integration-ready as measurement tooling only | Medium | Does not contain `8ba5ac8`; requires rebase/final validation | Integrate early only after rebase; regenerate evidence after every material merge and especially after ancillary `0210` |
-| IA-043 | PR #43 / `b6966f98c7061888a038bc8a5c5c01d9e5fd0501` | Integration lifecycle / Datatruck import | Not integration-ready | High | Does not contain `8ba5ac8`; stale relative to current Phase 12 branch | Rework after `0210`; align approval scope; implement approved revision-lineage migrations; rerun integrated lifecycle evidence |
-| IA-044 | PR #44 / `7a24ab7262b382eb8a4e603c4d54f0af77ebdbd9` | Lifecycle simulation / portfolio analytics | Not independently integration-ready now; potentially acceptable after corrected dependencies | Medium | Does not contain `8ba5ac8`; also diverged before final PR #43 correction commits | Rebase after corrected PR #43 and `0210`; treat snapshots as synthetic/provisional only |
-| IA-045 | PR #45 / `b4297ba3c7d56fb146a24d7a553ea5bebb4bc8ea` | Performance finance / settlement journals | Not integration-ready | High | Does not contain `8ba5ac8`; stale | Fix reversal/reseed contradiction and revalidate journal semantics after `0210` |
+| IA-042 | PR #42 / `2254cb255e2f9e71c6c5f95019a8fe0644ce4187` | Phase 12 release audit / coordinator evidence tooling | Conditionally integration-ready as measurement tooling only | Medium | Does not contain `8ba5ac8`; requires rebase/final validation | Integrate early only after rebase; regenerate evidence after every material merge and especially after ancillary `0215` |
+| IA-043 | PR #43 / stale reviewed artifact `b6966f98c7061888a038bc8a5c5c01d9e5fd0501`; coordinator-observed current head later reported as `c5d7f81` | Integration lifecycle / Datatruck import | Not integration-ready | High | Reviewed artifact does not contain `8ba5ac8` and is stale relative to both the current Phase 12 branch and current PR head | Rework after `0215`; align approval scope; implement approved revision-lineage migrations; rerun integrated lifecycle evidence at the actual current head |
+| IA-044 | PR #44 / `7a24ab7262b382eb8a4e603c4d54f0af77ebdbd9` | Lifecycle simulation / portfolio analytics | Not independently integration-ready now; potentially acceptable after corrected dependencies | Medium | Does not contain `8ba5ac8`; also diverged before final PR #43 correction commits | Rebase after corrected PR #43 and `0215`; treat snapshots as synthetic/provisional only |
+| IA-045 | PR #45 / `b4297ba3c7d56fb146a24d7a553ea5bebb4bc8ea` | Performance finance / settlement journals | Not integration-ready | High | Does not contain `8ba5ac8`; stale | Fix reversal/reseed contradiction and revalidate journal semantics after `0215` |
 | IA-046 | PR #46 / `b4449b5c4d0757e4e0c5e50d781c13ea019414cc` | Legal document/security boundary | Integrated as bounded hardening; not completion evidence for contractor least-privilege or immutable legal signing evidence | High release residual | Represented in `8ba5ac8` by merge | Carry residual security findings as release blockers; do not duplicate merged changes |
 | IA-047 | PR #47 / `d42c61b6b6bdd37b88a984509afe7b0a3ebbfe9d` | Financial assurance / golden vectors | Not integration-ready at exact head | High | Does not contain `8ba5ac8`; predates required baseline and follows an alternate migration topology | Rebase/reconcile migrations; strengthen independent oracle quality before treating vectors as financial correctness evidence |
 | IA-048 | PR #48 / `f56f77f126805b440515d68fb6a584f940f3c285` | Infrastructure / security operations | Not integration-ready until role-identity validation is corrected | High | Does not contain `8ba5ac8` | Fix distinct-role enforcement, revalidate scripts, then integrate before relying on migration-history/infrastructure evidence |
@@ -55,6 +55,8 @@ Prepared by Agent 8 — Independent Assurance Engineer. The author did not imple
 
 ### PR #43 — Datatruck lifecycle import evidence
 
+This assessment reviews exact artifact `b6966f98c7061888a038bc8a5c5c01d9e5fd0501`, which is now a stale reviewed artifact rather than the current branch head. The coordinator later observed current head `c5d7f81`; that newer head requires separate exact-head review before integration.
+
 **Positive evidence:** the implementation uses application-path import behavior, typed delivery-document evidence, object-storage references, review/approval separation, immutable evidence references, and no destructive freight overwrite. It is a valuable synthetic lifecycle slice.
 
 - **IA-043-F1 — High — approval events are semantically mis-scoped under the current permission registry.** Freight submit/review/approve lifecycle actions use `approvalScope: 'evidence'` in `lib/integrations/datatruck-import.ts`. Baseline migration `0211_approval_scope_permission_registry.sql` maps evidence-scope lifecycle events to ancillary-consent permissions. After integration with the fail-closed registry, freight approval authority is therefore either denied or represented through the wrong permission domain. This must be redesigned rather than bypassed.
@@ -75,7 +77,7 @@ Prepared by Agent 8 — Independent Assurance Engineer. The author did not imple
 ### PR #45 — performance settlement journals
 
 - **IA-045-F1 — High — reseeding can resurrect reversed fixture settlements.** The open reviewer finding is confirmed. `scripts/performance-seed.ts` voids correction-reference rows, then updates matching fixture settlements back to `posted`; journal posting only selects rows whose `journal_entry_id is null`. A corrected/reversed fixture can therefore remain linked to a reversed journal while again appearing posted/payable. This creates a direct statement/ledger contradiction.
-- **IA-045-F2 — High — financial semantics must be revalidated after the ancillary `0210` financial-lineage redesign.** Settlement journal lines are fixture-derived and algebraically balanced, but they are not independent evidence that the redesigned financial lineage is correct.
+- **IA-045-F2 — High — financial semantics must be revalidated after the ancillary `0215` financial-lineage redesign.** Settlement journal lines are fixture-derived and algebraically balanced, but they are not independent evidence that the redesigned financial lineage is correct.
 - **IA-045-F3 — Medium — topology is stale.** The exact head does not contain `8ba5ac8` and predates substantial Phase 11/12 propagation.
 - **IA-045-F4 — Medium — evidence is synthetic performance coverage only.** Even when corrected, it closes the audit's empty journal-linkage coverage gap; it does not prove accounting accuracy.
 
@@ -143,17 +145,17 @@ This ordering assumes all branches are first rebased onto or topology-validated 
 3. **PR #49 after rebase** — acceptable as mock-only provider contract definitions if synthetic boundaries remain explicit.
 4. **PR #50 only after exact-head refresh** — review the actual current head, likely `6319d637` or later, rather than integrating stale evidence for `7fe73c0`.
 5. **PR #51 after rebase** — acceptable as a non-persistent synthetic planning/readiness slice.
-6. **Ancillary `0210` financial-lineage redesign** — land before financial, settlement, portfolio, or lifecycle evidence is treated as current.
+6. **Ancillary `0215` financial-lineage redesign** — land before financial, settlement, portfolio, or lifecycle evidence is treated as current.
 7. **PR #43 after redesign/rework** — align approval scope with the permission registry and implement governed revision lineage before integration.
 8. **PR #44 after corrected PR #43** — rebase and rerun lifecycle twice; use only as synthetic reconciliation evidence.
-9. **PR #45 after `0210` and reversal fix** — correct fixture resurrection/reversal behavior, then revalidate journal semantics.
-10. **PR #47 after migration reconciliation and preferably after `0210`** — rebase onto the final financial topology and strengthen oracle independence before relying on vectors as financial assurance.
+9. **PR #45 after `0215` and reversal fix** — correct fixture resurrection/reversal behavior, then revalidate journal semantics.
+10. **PR #47 after migration reconciliation and preferably after `0215`** — rebase onto the final financial topology and strengthen oracle independence before relying on vectors as financial assurance.
 
 ## Cross-cutting release blockers
 
-1. Restore GitHub Actions or an equivalent immutable CI system before authoritative release evidence can exist.
+1. Complete exact-head GitHub Actions or equivalent immutable CI evidence before authoritative release evidence can exist; queued/pending jobs are not completed evidence.
 2. Rebase all active candidates onto `8ba5ac8` and rerun exact integrated-head validation.
-3. Complete the ancillary `0210` financial-lineage redesign before relying on financial, settlement, portfolio, or lifecycle evidence.
+3. Complete the ancillary `0215` financial-lineage redesign before relying on financial, settlement, portfolio, or lifecycle evidence.
 4. Resolve migration numbering/governance hazards without opportunistically renumbering applied migrations.
 5. Correct PR #48 database role separation before treating infrastructure/migration evidence as strong.
 6. Complete contractor database least-privilege writes and immutable legal signing evidence before closing the legal/security boundary.
