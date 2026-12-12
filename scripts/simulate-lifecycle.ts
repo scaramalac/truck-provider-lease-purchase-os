@@ -145,11 +145,19 @@ async function ensureAncillaryConsentEvidence(db: PoolClient, input: { organizat
     [input.organizationId, termsHash, input.contractorId, input.consentKey, input.ownerId, input.effectiveStart ?? null]
   );
   const id = inserted.rows[0]?.id ?? (await one<{ id: string }>(db, `select id from evidence_references where organization_id=$1 and idempotency_key=$2`, [input.organizationId, input.consentKey])).id;
-  const actors = await db.query<{ id: string }>(
-    `select u.id from users u join organization_memberships om on om.user_id=u.id and om.organization_id=$1 where om.membership_status='active' order by u.created_at limit 3`,
-    [input.organizationId]
-  );
-  if (actors.rows.length < 3) throw new Error('synthetic custodial consent verification requires three active organization members');
+  const actorIds: string[] = [];
+  for (const role of ['preparer', 'reviewer', 'approver', 'verifier']) {
+    const actor = await db.query<{ id: string }>(
+      `insert into users(email,full_name,status,mfa_required)
+       values($1,$2,'active',true)
+       on conflict(email) do update set full_name=excluded.full_name,status='active'
+       returning id`,
+      [`synthetic.consent.${role}@example.invalid`, `Synthetic Consent ${role}`]
+    );
+    await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [input.organizationId, actor.rows[0]!.id]);
+    actorIds.push(actor.rows[0]!.id);
+  }
+  const actors = { rows: actorIds.map((id) => ({ id })) };
   const base = { organizationId: input.organizationId, subjectType: 'evidence_reference', subjectId: id, approvalScope: 'evidence', actorType: 'management' as const };
   const key = (stage: string) => `${input.consentKey.slice(0, 100)}-${stage}-${crypto.createHash('sha256').update(input.consentKey).digest('hex').slice(0, 8)}`;
   const prepared = await recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: actors.rows[0]!.id, idempotencyKey: key('prepared'), decisionReason: 'synthetic custodial artifact prepared' });
@@ -158,7 +166,7 @@ async function ensureAncillaryConsentEvidence(db: PoolClient, input: { organizat
   if (reviewed.status === 'conflict') throw new Error('synthetic consent verification review conflict');
   const approved = await recordApprovalEvent(db, { ...base, eventType: 'approved', actorUserId: actors.rows[2]!.id, priorEventId: reviewed.id, idempotencyKey: key('approved'), decisionReason: 'synthetic custodial artifact approved' });
   if (approved.status === 'conflict') throw new Error('synthetic consent verification approval conflict');
-  await recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: actors.rows[2]!.id, priorEventId: approved.id, idempotencyKey: key('verified'), decisionReason: 'synthetic custodial artifact reconciled for lifecycle replay' });
+  await recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: actors.rows[3]!.id, priorEventId: approved.id, idempotencyKey: key('verified'), decisionReason: 'synthetic custodial artifact reconciled for lifecycle replay' });
   return { evidenceReferenceId: id, termsHash, termsPayload, termsCanonical };
 }
 

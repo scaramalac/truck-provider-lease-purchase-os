@@ -207,11 +207,21 @@ describe('typed evidence and approval primitives', () => {
     const evidence = await systemDb(async (db) => recordEvidenceReference(db, evidenceInput(ids, document, 'verification-subject')));
     expect(evidence.status).toBe('created');
     const evidenceSubjectId = evidence.status !== 'conflict' ? evidence.id : '';
+    const verificationActors = await systemDb(async (db) => {
+      const createdIds: string[] = [];
+      for (const role of ['preparer', 'reviewer', 'approver', 'verifier']) {
+        const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`synthetic.primitive.${role}.${randomUUID()}@example.invalid`, `Synthetic Primitive ${role}`]);
+        await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [ids.organizationId, user.rows[0]!.id]);
+        createdIds.push(user.rows[0]!.id);
+      }
+      return createdIds;
+    });
+    const [independentPreparer, independentReviewer, independentApprover, independentVerifier] = verificationActors;
     const verificationBase = { organizationId: ids.organizationId, subjectType: 'evidence_reference', subjectId: evidenceSubjectId, approvalScope: 'evidence', actorType: 'management' as const };
-    const verificationPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: randomUUID() }));
-    const verificationReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'reviewed', actorUserId: reviewer!, priorEventId: verificationPrepared.status !== 'conflict' ? verificationPrepared.id : '', idempotencyKey: randomUUID(), decisionReason: 'custodial artifact reviewed' }));
-    const verificationApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'approved', actorUserId: approver!, priorEventId: verificationReviewed.status !== 'conflict' ? verificationReviewed.id : '', idempotencyKey: randomUUID(), decisionReason: 'custodial artifact approved without circular proof' }));
-    const verificationVerified = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'verified', actorUserId: approver!, priorEventId: verificationApproved.status !== 'conflict' ? verificationApproved.id : '', idempotencyKey: randomUUID(), decisionReason: 'external custodial reference reconciled' }));
+    const verificationPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'prepared', actorUserId: independentPreparer!, idempotencyKey: randomUUID() }));
+    const verificationReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'reviewed', actorUserId: independentReviewer!, priorEventId: verificationPrepared.status !== 'conflict' ? verificationPrepared.id : '', idempotencyKey: randomUUID(), decisionReason: 'custodial artifact reviewed' }));
+    const verificationApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'approved', actorUserId: independentApprover!, priorEventId: verificationReviewed.status !== 'conflict' ? verificationReviewed.id : '', idempotencyKey: randomUUID(), decisionReason: 'custodial artifact approved without circular proof' }));
+    const verificationVerified = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'verified', actorUserId: independentVerifier!, priorEventId: verificationApproved.status !== 'conflict' ? verificationApproved.id : '', idempotencyKey: randomUUID(), decisionReason: 'external custodial reference reconciled' }));
     expect(verificationPrepared.status).toBe('created');
     expect(verificationReviewed.status).toBe('created');
     expect(verificationApproved.status).toBe('created');
@@ -219,7 +229,7 @@ describe('typed evidence and approval primitives', () => {
     await expect(systemDb(async (db) => db.query(
       `insert into approval_events(organization_id,subject_type,subject_id,approval_scope,event_type,actor_user_id,evidence_reference_id,idempotency_key,event_payload_hash)
        values($1,'evidence_reference',$2,'evidence','prepared',$3,$2,$4,$4)`,
-      [ids.organizationId,evidenceSubjectId,preparer,randomUUID()]
+      [ids.organizationId,evidenceSubjectId,independentPreparer,randomUUID()]
     ))).rejects.toThrow(/circular proof/);
   });
 
