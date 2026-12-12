@@ -30,7 +30,7 @@ export default async function OperationsReadinessPage() {
 
     <Card title="Phase 16 — controlled synthetic pilot workflow" subtitle="Illustrative schedule beginning 2027-01-04 for planning only. Real pilot activation remains blocked until every launch gate and external approval is complete.">
       <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">
-        <div>
+        <div className="min-w-0">
           <DataTable
             headers={['Wave', 'Population ceiling', 'Duration', 'Dates', 'Purpose', 'Exit requirement']}
             rows={illustrativePilotSchedule.waves.map((wave) => [
@@ -47,7 +47,7 @@ export default async function OperationsReadinessPage() {
             <div className="mt-3 flex flex-wrap gap-2">{pilotStopWorkCriteria.map((criterion) => <Pill key={criterion} tone="red">{criterion}</Pill>)}</div>
           </div>
         </div>
-        <div className="rounded-xl border border-border bg-panel/40 p-4">
+        <div className="min-w-0 rounded-xl border border-border bg-panel/40 p-4">
           <h3 className="text-sm font-bold">Weekly operating rhythm</h3>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-muted">
             {weeklyPilotOperatingRhythm.map((control) => <li key={control}>{control}</li>)}

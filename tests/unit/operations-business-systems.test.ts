@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { sustainableContractorLimitLabel } from '@/components/operations/commercial-capacity-simulator';
 import {
   acceptanceFrameworkItems,
   buildSyntheticPilotSchedule,
@@ -164,6 +165,13 @@ describe('commercial scaling capacity simulation', () => {
     expect(result.sustainableContractorLimit).toBe(0);
     expect(result.months[0]?.settlementUtilizationPercent).toBeNull();
     expect(result.months[0]?.bottleneck).toBe('staffing capacity');
+  });
+
+  it('labels mathematically uncapped staffing capacity without rendering raw Infinity', () => {
+    const result = simulateCommercialCapacity(capacityInput({ months: 1 }));
+    expect(result.sustainableContractorLimit).toBe(Number.POSITIVE_INFINITY);
+    expect(sustainableContractorLimitLabel(result.sustainableContractorLimit)).toBe('uncapped');
+    expect(sustainableContractorLimitLabel(40)).toBe('40');
   });
 
   it('validates unsupported scaling assumptions instead of silently modeling them', () => {
