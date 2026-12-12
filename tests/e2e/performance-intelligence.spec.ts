@@ -85,7 +85,7 @@ test('management performance command center, immutable scorecard, policy workspa
   await page.goto('/performance/policy');
   await expect(page.getByRole('heading', { name: 'Performance policy workspace' })).toBeVisible();
   await expect(page.getByText('Production operational activation remains blocked')).toBeVisible();
-  await expect(page.getByText('Weighted roadside violations')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Editable performance metric' }).getByText('Weighted roadside violations')).toBeVisible();
   await page.getByLabel('Draft effective date').fill('2027-01-01');
   await page.getByRole('button', { name: 'Create immutable-review draft' }).click();
   await expect(page.getByText('draft', { exact: true }).first()).toBeVisible();

@@ -161,6 +161,30 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     expect(rows.every((row) => row.finalScore === null || (row.finalScore >= 0 && row.finalScore <= 100))).toBe(true);
   });
 
+  it('backtests the active policy against stored observations without writing snapshots', async () => {
+    const organizationId = await firstOrganization();
+    const result = await systemDb(async (db) => {
+      const version = await db.query<{ id: string }>(`select id from performance_scorecard_policy_versions where organization_id=$1 and status in ('approved_for_synthetic_modeling','approved_for_shadow','active') and exists(select 1 from performance_metric_definitions md where md.organization_id=performance_scorecard_policy_versions.organization_id and md.policy_version_id=performance_scorecard_policy_versions.id and md.enabled=true) order by effective_from desc, version_number desc limit 1`, [organizationId]);
+      const { backtestPerformancePolicyVersion } = await import('@/lib/performance/policy-backtest');
+      const backtest = await backtestPerformancePolicyVersion(db, organizationId, version.rows[0]!.id);
+      const snapshots = await db.query<{ contractor_id: string; final_score: string | null; coverage_percent: string }>(
+        `select contractor_id,final_score::text,coverage_percent::text from performance_score_snapshots
+          where organization_id=$1 and subject_type='contractor' and period_end=$2::date`,
+        [organizationId, backtest.periodEnd]
+      );
+      return { backtest, snapshots: snapshots.rows };
+    });
+    expect(result.backtest.rows.length).toBe(result.snapshots.length);
+    const snapshotById = new Map(result.snapshots.map((row) => [row.contractor_id, row]));
+    for (const row of result.backtest.rows) {
+      const snapshot = snapshotById.get(row.contractorId);
+      if (!snapshot) throw new Error(`missing snapshot for ${row.contractorId}`);
+      if (snapshot.final_score === null || row.finalScore === null) expect(snapshot?.final_score ?? null).toBe(row.finalScore);
+      else expect(row.finalScore).toBeCloseTo(Number(snapshot.final_score), 4);
+      expect(row.coveragePercent).toBeCloseTo(Number(snapshot?.coverage_percent), 4);
+    }
+  });
+
   it('keeps score snapshots and metric results immutable on repeat calculation', async () => {
     const organizationId = await firstOrganization();
     const firstHash = await systemDb(async (db) => db.query<{ calculation_hash: string }>(`select calculation_hash from performance_score_snapshots where organization_id=$1 order by period_end desc limit 1`, [organizationId]));
