@@ -51,6 +51,18 @@ describe('Phase 13 operational readiness validator', () => {
     expect(result.stdout).toContain('operational readiness validation passed');
   });
 
+  it('fails when a required alert name is renamed with an unseparated hash suffix', () => {
+    const root = copyFixtureTree();
+    const alertsPath = path.join(root, 'infra/monitoring/alerts.yml');
+    writeFileSync(
+      alertsPath,
+      readFileSync(alertsPath, 'utf8').replace('- alert: LposApplicationUnavailable', '- alert: LposApplicationUnavailable#note')
+    );
+    const result = runValidator(root);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('missing required monitoring alerts');
+  });
+
   it('fails when a monitoring alert sensitive-data boundary is commented out', () => {
     const root = copyFixtureTree();
     const alertsPath = path.join(root, 'infra/monitoring/alerts.yml');

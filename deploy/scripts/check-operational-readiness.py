@@ -25,7 +25,7 @@ def read_text(relative_path: Path, failures: list[str]) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def strip_line_comment(line: str, slash_comments: bool = False) -> str:
+def strip_line_comment(line: str, slash_comments: bool = False, hash_requires_whitespace: bool = False) -> str:
     in_single = False
     in_double = False
     escaped = False
@@ -44,17 +44,19 @@ def strip_line_comment(line: str, slash_comments: bool = False) -> str:
             continue
         if in_single or in_double:
             continue
-        if character == "#":
+        if character == "#" and (not hash_requires_whitespace or index == 0 or line[index - 1].isspace()):
             return line[:index]
         if slash_comments and character == "/" and index + 1 < len(line) and line[index + 1] == "/":
             return line[:index]
     return line
 
 
-def active_text(text: str, slash_comments: bool = False) -> str:
+def active_text(text: str, slash_comments: bool = False, hash_requires_whitespace: bool = False) -> str:
     if slash_comments:
         text = re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL)
-    return "\n".join(strip_line_comment(line, slash_comments) for line in text.splitlines())
+    return "\n".join(
+        strip_line_comment(line, slash_comments, hash_requires_whitespace) for line in text.splitlines()
+    )
 
 
 def env_keys(relative_path: Path, failures: list[str]) -> set[str]:
@@ -91,7 +93,7 @@ def yaml_scalar(value: str) -> str:
 def alert_blocks(text: str) -> dict[str, str]:
     blocks: dict[str, list[str]] = {}
     current_name: str | None = None
-    for line in active_text(text).splitlines():
+    for line in active_text(text, hash_requires_whitespace=True).splitlines():
         match = re.match(r"\s*-\s+alert:\s*(.+?)\s*$", line)
         if match:
             current_name = yaml_scalar(match.group(1))
@@ -221,7 +223,7 @@ def main() -> int:
 
     for script_path, snippets in policy["requiredScriptSnippets"].items():
         relative_script = Path(script_path)
-        script_text = active_text(read_text(relative_script, failures))
+        script_text = active_text(read_text(relative_script, failures), hash_requires_whitespace=True)
         absolute_script = REPO_ROOT / relative_script
         check(
             absolute_script.is_file() and os.access(absolute_script, os.X_OK),
