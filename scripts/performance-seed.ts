@@ -174,6 +174,279 @@ async function batchInsert(db: PoolClient, table: string, columns: string[], row
   }
 }
 
+const performanceSettlementSyntheticActorAssignmentReason = 'Synthetic performance fixture selected surrogate actors solely to test separation-of-duties accounting arithmetic; this is not human preparation, approval, posting authorization, accounting approval or production authorization';
+
+export type PerformanceSettlementFixtureRefresh = {
+  contractorId: string;
+  periodStart: string;
+  periodEnd: string;
+  grossLinehaulCents: number;
+  accessorialPassThroughCents: number;
+  contractorCompensationCents: number;
+  totalDeductionsCents: number;
+  netSettlementCents: number;
+  sourceReference: string;
+};
+
+export async function assertNoPostedPerformanceFixtureStatementsWithReversedJournals(db: PoolClient, organizationId: string) {
+  const corrupted = await db.query<{ id: string; source_reference: string }>(
+    `select ss.id,ss.source_reference
+       from settlement_statements ss
+       join journal_entries je on je.organization_id=ss.organization_id and je.id=ss.journal_entry_id
+      where ss.organization_id=$1
+        and ss.synthetic=true
+        and ss.source_type='synthetic_performance_fixture'
+        and ss.status='posted'
+        and je.status='reversed'
+      order by ss.source_reference
+      limit 1`,
+    [organizationId]
+  );
+  if (corrupted.rows[0]) {
+    throw new Error(`refusing to reseed posted performance fixture settlement linked to reversed journal: ${corrupted.rows[0].source_reference}`);
+  }
+}
+
+export async function assertPerformanceFixtureJournalLinkageIntegrity(db: PoolClient, organizationId: string) {
+  const statements = await db.query<{
+    id: string; source_reference: string; status: string; journal_entry_id: string; journal_status: string | null; reversal_of_id: string | null; batch_source_type: string | null; batch_source_reference: string | null; batch_journal_count: string | null;
+  }>(
+    `select ss.id,ss.source_reference,ss.status,ss.journal_entry_id,je.status journal_status,je.reversal_of_id,pb.source_type batch_source_type,pb.source_reference batch_source_reference,
+            (select count(*)::text from journal_entries batch_entries where batch_entries.organization_id=ss.organization_id and batch_entries.posting_batch_id=je.posting_batch_id) batch_journal_count
+       from settlement_statements ss
+       left join journal_entries je on je.organization_id=ss.organization_id and je.id=ss.journal_entry_id
+       left join posting_batches pb on pb.organization_id=ss.organization_id and pb.id=je.posting_batch_id
+      where ss.organization_id=$1
+        and ss.synthetic=true
+        and ss.source_type='synthetic_performance_fixture'
+        and ss.status in ('posted','corrected')
+        and ss.journal_entry_id is not null`,
+    [organizationId]
+  );
+  for (const row of statements.rows) {
+    const expectedBatchReference = `performance-settlement-${row.id}`;
+    const batchLineageValid = row.batch_source_type === 'settlement' && row.batch_source_reference === expectedBatchReference && row.batch_journal_count === '1' && !row.reversal_of_id;
+    const validPosted = row.status === 'posted' && row.journal_status === 'posted' && batchLineageValid;
+    const validCorrected = row.status === 'corrected' && row.journal_status === 'reversed' && batchLineageValid;
+    if (!validPosted && !validCorrected) {
+      throw new Error(`refusing to reseed performance fixture settlement with inconsistent journal linkage: ${row.source_reference}`);
+    }
+  }
+}
+
+export async function assertCorrectedPerformanceFixtureReversalsExact(db: PoolClient, organizationId: string) {
+  const corrected = await db.query<{ source_reference: string; journal_entry_id: string | null; journal_status: string | null; legal_entity_id: string | null; accounting_period_id: string | null }>(
+    `select ss.source_reference,ss.journal_entry_id,je.status journal_status,je.legal_entity_id,je.accounting_period_id
+       from settlement_statements ss
+       left join journal_entries je on je.organization_id=ss.organization_id and je.id=ss.journal_entry_id
+      where ss.organization_id=$1
+        and ss.synthetic=true
+        and ss.source_type='synthetic_performance_fixture'
+        and ss.status='corrected'`,
+    [organizationId]
+  );
+  for (const row of corrected.rows) {
+    if (!row.journal_entry_id || row.journal_status !== 'reversed' || !row.legal_entity_id || !row.accounting_period_id) {
+      throw new Error(`refusing to reseed corrected performance fixture settlement without exact posted reversal lineage: ${row.source_reference}`);
+    }
+    const validation = await db.query<{
+      reversal_count: string; compared_lines: string; exact_inverse_lines: string; valid_batch: boolean; same_entity: boolean; same_period: boolean;
+    }>(
+      `with reversals as (
+         select je.id,je.legal_entity_id,je.accounting_period_id,pb.status batch_status,pb.prepared_by,pb.approved_by
+           from journal_entries je join posting_batches pb on pb.organization_id=je.organization_id and pb.id=je.posting_batch_id
+          where je.organization_id=$1 and je.reversal_of_id=$2 and je.status='posted'
+       ), original_lines as (
+         select ledger_account_id,contractor_id,sum(debit_cents) debits,sum(credit_cents) credits
+           from journal_lines where organization_id=$1 and journal_entry_id=$2 group by ledger_account_id,contractor_id
+       ), reversal_lines as (
+         select jl.ledger_account_id,jl.contractor_id,sum(jl.debit_cents) debits,sum(jl.credit_cents) credits
+           from journal_lines jl join reversals r on r.id=jl.journal_entry_id
+          where jl.organization_id=$1 group by jl.ledger_account_id,jl.contractor_id
+       ), compared as (
+         select original_lines.debits original_debits,original_lines.credits original_credits,reversal_lines.debits reversal_debits,reversal_lines.credits reversal_credits
+           from original_lines
+           full join reversal_lines
+             on reversal_lines.ledger_account_id=original_lines.ledger_account_id
+            and reversal_lines.contractor_id is not distinct from original_lines.contractor_id
+       )
+       select (select count(*)::text from reversals) reversal_count,
+              (select count(*)::text from compared) compared_lines,
+              (select count(*) filter (where original_debits=reversal_credits and original_credits=reversal_debits)::text from compared) exact_inverse_lines,
+              (select count(*)=1 and bool_and(batch_status='posted' and prepared_by is not null and approved_by is not null and prepared_by<>approved_by) from reversals) valid_batch,
+              (select count(*)=1 and bool_and(legal_entity_id=$3::uuid) from reversals) same_entity,
+              (select count(*)=1 and bool_and(accounting_period_id=$4::uuid) from reversals) same_period`,
+      [organizationId, row.journal_entry_id, row.legal_entity_id, row.accounting_period_id]
+    );
+    const check = validation.rows[0];
+    if (!check || check.reversal_count !== '1' || check.compared_lines === '0' || check.compared_lines !== check.exact_inverse_lines || !check.valid_batch || !check.same_entity || !check.same_period) {
+      throw new Error(`refusing to reseed corrected performance fixture settlement without exact posted reversal lineage: ${row.source_reference}`);
+    }
+  }
+}
+
+export async function refreshPerformanceSettlementFixtureStatement(db: PoolClient, organizationId: string, row: PerformanceSettlementFixtureRefresh) {
+  await db.query(
+    `update settlement_statements ss
+       set status='posted',gross_linehaul_cents=$4,accessorial_pass_through_cents=$5,contractor_compensation_cents=$6,total_deductions_cents=$7,net_settlement_cents=$8
+       where ss.organization_id=$1 and ss.contractor_id=$2 and ss.period_start=$3::date and ss.source_type='synthetic_performance_fixture' and ss.source_reference=$9 and ss.synthetic=true
+         and ss.status <> 'corrected'
+         and not exists (
+           select 1 from journal_entries je
+            where je.organization_id=ss.organization_id
+              and je.id=ss.journal_entry_id
+              and je.status='reversed'
+         )`,
+    [organizationId, row.contractorId, row.periodStart, row.grossLinehaulCents, row.accessorialPassThroughCents, row.contractorCompensationCents, row.totalDeductionsCents, row.netSettlementCents, row.sourceReference]
+  );
+}
+
+export async function reseedPerformanceSettlementFixtures(db: PoolClient, organizationId: string, ownerId: string, rows: PerformanceSettlementFixtureRefresh[]) {
+  await assertNoPostedPerformanceFixtureStatementsWithReversedJournals(db, organizationId);
+  await assertPerformanceFixtureJournalLinkageIntegrity(db, organizationId);
+  await assertCorrectedPerformanceFixtureReversalsExact(db, organizationId);
+  await db.query(
+    `update settlement_statements set status='void'
+     where organization_id=$1 and synthetic=true and source_type='synthetic_performance_fixture' and source_reference like 'SYN-P10-SETTLEMENT-CORRECTED-%' and status='posted'`
+  , [organizationId]);
+  await batchInsert(db, 'settlement_statements', ['organization_id','contractor_id','contract_instance_id','period_start','period_end','status','gross_linehaul_cents','accessorial_pass_through_cents','contractor_compensation_cents','total_deductions_cents','net_settlement_cents','source_type','source_reference','synthetic'],
+    rows.map((row) => [organizationId,row.contractorId,null,row.periodStart,row.periodEnd, 'posted',row.grossLinehaulCents,row.accessorialPassThroughCents,row.contractorCompensationCents,row.totalDeductionsCents,row.netSettlementCents,'synthetic_performance_fixture',row.sourceReference,true]), 200);
+  for (const row of rows) {
+    await refreshPerformanceSettlementFixtureStatement(db, organizationId, row);
+  }
+  return postPerformanceSettlementJournals(db, organizationId, ownerId);
+}
+
+async function postPerformanceSettlementJournals(db: PoolClient, organizationId: string, ownerId: string) {
+  const legalEntity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
+  if (!legalEntity.rows[0]) return 0;
+  const legalEntityId = legalEntity.rows[0].id;
+  await db.query(
+    `update posting_batches
+        set synthetic_actor_assignment=true,
+            synthetic_actor_assignment_reason=coalesce(synthetic_actor_assignment_reason,$3)
+      where organization_id=$1
+        and legal_entity_id=$2
+        and source_type='settlement'
+        and source_reference like 'performance-settlement-%'
+        and synthetic=true`,
+    [organizationId, legalEntityId, performanceSettlementSyntheticActorAssignmentReason]
+  );
+  await db.query(
+    `insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status)
+     values($1,$2,date '2025-12-01',date '2025-12-31','open') on conflict do nothing`,
+    [organizationId, legalEntityId]
+  );
+  const actors = await db.query<{ email: string; id: string }>(
+    `select email,id from users where email in ('synthetic.controller@example.invalid','synthetic.accounting@example.invalid')`,
+    []
+  );
+  const controllerId = actors.rows.find((row) => row.email === 'synthetic.controller@example.invalid')?.id;
+  const posterId = actors.rows.find((row) => row.email === 'synthetic.accounting@example.invalid')?.id;
+  if (!controllerId || !posterId) throw new Error('synthetic performance settlement journal actors missing');
+  if (new Set([controllerId, posterId, ownerId]).size !== 3) throw new Error('synthetic performance settlement journal actors must be distinct');
+
+  const accountIds = new Map<string, string>();
+  for (const code of ['1100', '2000', '2200', '5000']) {
+    const account = await db.query<{ id: string }>(
+      `select la.id from ledger_accounts la join chart_of_accounts ca on ca.id=la.chart_account_id and ca.organization_id=la.organization_id
+        where la.organization_id=$1 and la.legal_entity_id=$2 and ca.code=$3 limit 1`,
+      [organizationId, legalEntityId, code]
+    );
+    if (!account.rows[0]) throw new Error(`synthetic performance settlement ledger account ${code} missing`);
+    accountIds.set(code, account.rows[0].id);
+  }
+
+  const statements = await db.query<{
+    id: string;
+    contractor_id: string;
+    period_end: string;
+    contractor_compensation_cents: string;
+    total_deductions_cents: string;
+    net_settlement_cents: string;
+    source_reference: string;
+  }>(
+    `select id,contractor_id,period_end::text,contractor_compensation_cents::text,total_deductions_cents::text,net_settlement_cents::text,source_reference
+       from settlement_statements
+      where organization_id=$1 and source_type='synthetic_performance_fixture' and status='posted' and journal_entry_id is null
+      order by period_end,source_reference`,
+    [organizationId]
+  );
+
+  let linked = 0;
+  for (const statement of statements.rows) {
+    const batchSourceReference = `performance-settlement-${statement.id}`;
+    const existingBatch = await db.query<{ batch_id: string; batch_status: string; journal_entry_id: string | null; journal_status: string | null; reversal_of_id: string | null }>(
+      `select pb.id batch_id,pb.status batch_status,je.id journal_entry_id,je.status journal_status,je.reversal_of_id
+         from posting_batches pb
+         left join journal_entries je on je.organization_id=pb.organization_id and je.posting_batch_id=pb.id
+        where pb.organization_id=$1 and pb.legal_entity_id=$2 and pb.source_type='settlement' and pb.source_reference=$3
+        order by je.created_at,je.id`,
+      [organizationId, legalEntityId, batchSourceReference]
+    );
+    const batchRows = existingBatch.rows;
+    const existingJournals = batchRows.filter((row) => row.journal_entry_id);
+    let journalEntryId: string | null = null;
+    if (existingJournals.length > 0) {
+      const originalPostedJournals = existingJournals.filter((row) => row.journal_status === 'posted' && !row.reversal_of_id);
+      const hasReversalLineage = existingJournals.some((row) => row.journal_status === 'reversed' || row.reversal_of_id);
+      if (hasReversalLineage || existingJournals.length !== 1 || originalPostedJournals.length !== 1 || batchRows[0]?.batch_status !== 'posted') {
+        throw new Error(`refusing to repost or reuse reversal-linked performance settlement batch ${batchSourceReference}`);
+      }
+      journalEntryId = originalPostedJournals[0]!.journal_entry_id;
+    }
+    if (!journalEntryId) {
+      if (batchRows[0] && !['prepared', 'approved'].includes(batchRows[0].batch_status)) {
+        throw new Error(`refusing to reuse inconsistent performance settlement batch ${batchSourceReference} with status ${batchRows[0].batch_status}`);
+      }
+      const batchId = batchRows[0]?.batch_id ?? (await db.query<{ id: string }>(
+        `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic,synthetic_actor_assignment,synthetic_actor_assignment_reason)
+         values($1,$2,'settlement',$3,'approved',$4,$5,true,true,$6) returning id`,
+        [organizationId, legalEntityId, batchSourceReference, controllerId, ownerId, performanceSettlementSyntheticActorAssignmentReason]
+      )).rows[0]!.id;
+      const period = await db.query<{ id: string }>(
+        `select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3::date and period_end>=$3::date and status='open' limit 1`,
+        [organizationId, legalEntityId, statement.period_end]
+      );
+      if (!period.rows[0]) throw new Error(`missing open accounting period for synthetic performance settlement ${statement.source_reference}`);
+      const compensationCents = Number(statement.contractor_compensation_cents);
+      const deductionsCents = Number(statement.total_deductions_cents);
+      const netSettlementCents = Number(statement.net_settlement_cents);
+      const lineSpecs = [
+        { accountCode: '5000', debitCents: compensationCents, creditCents: 0, memo: 'Synthetic performance fixture contractor compensation expense' },
+        { accountCode: '2000', debitCents: 0, creditCents: Math.max(0, netSettlementCents), memo: 'Synthetic performance fixture net settlement payable' },
+        { accountCode: '1100', debitCents: Math.max(0, -netSettlementCents), creditCents: 0, memo: 'Synthetic performance fixture negative settlement receivable' },
+        { accountCode: '2200', debitCents: 0, creditCents: deductionsCents, memo: 'Synthetic performance fixture deductions clearing' }
+      ].filter((line) => line.debitCents > 0 || line.creditCents > 0);
+      const journalLines = lineSpecs.map((line) => ({
+        ledger_account_id: accountIds.get(line.accountCode),
+        contractor_id: statement.contractor_id,
+        debit_cents: line.debitCents,
+        credit_cents: line.creditCents,
+        memo: line.memo
+      }));
+      journalEntryId = (await db.query<{ post_journal_entry: string }>(
+        `select post_journal_entry($1,$2,$3,$4,$5::date,$6,$7::jsonb,$8,null) as post_journal_entry`,
+        [organizationId, legalEntityId, batchId, period.rows[0].id, statement.period_end, `Synthetic performance fixture settlement ${statement.source_reference}`, JSON.stringify(journalLines), posterId]
+      )).rows[0]!.post_journal_entry;
+    }
+    const linkedStatement = await db.query<{ id: string }>(
+      `update settlement_statements
+          set journal_entry_id=$3,posted_by=coalesce(posted_by,$4),posted_at=coalesce(posted_at,now())
+        where organization_id=$1
+          and id=$2
+          and status='posted'
+          and source_type='synthetic_performance_fixture'
+          and journal_entry_id is null
+        returning id`,
+      [organizationId, statement.id, journalEntryId, posterId]
+    );
+    if (!linkedStatement.rows[0]) throw new Error(`refusing to overwrite journal linkage for performance settlement ${statement.source_reference}`);
+    linked += 1;
+  }
+  return linked;
+}
+
 export async function seedPerformanceFleet(db: PoolClient, organizationId: string, ownerId: string) {
   const policy = await db.query<{ id: string }>(
     `insert into performance_scorecard_policies(organization_id,code,name,population_type,status)
@@ -466,19 +739,17 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
   await batchInsert(db, 'performance_metric_observations', ['organization_id','contractor_id','driver_id','subject_type','metric_code','period_type','period_start','period_end','numerator','denominator','confidence_status','applicable','exclusion_reason','source_references','derivation_method','derivation_hash','synthetic'], observationRows, 200);
   await batchInsert(db, 'performance_exposure_records', ['organization_id','contractor_id','driver_id','period_start','period_end','exposure_type','exposure_value','eligible_exposure_value','source_type','confidence_status','outage_or_exclusion_reason','synthetic'], exposureRows, 250);
   await batchInsert(db, 'performance_availability_records', ['organization_id','contractor_id','driver_id','availability_date','status','accepted_commitment_reference','scoring_treatment','notes','synthetic'], availabilityRows, 200);
-  await db.query(
-    `update settlement_statements set status='void'
-     where organization_id=$1 and synthetic=true and source_type='synthetic_performance_fixture' and source_reference like 'SYN-P10-SETTLEMENT-CORRECTED-%' and status='posted'`
-  , [organizationId]);
-  await batchInsert(db, 'settlement_statements', ['organization_id','contractor_id','contract_instance_id','period_start','period_end','status','gross_linehaul_cents','accessorial_pass_through_cents','contractor_compensation_cents','total_deductions_cents','net_settlement_cents','source_type','source_reference','synthetic'], settlementRows, 200);
-  for (const row of settlementRows) {
-    await db.query(
-      `update settlement_statements
-       set status='posted',gross_linehaul_cents=$4,accessorial_pass_through_cents=$5,contractor_compensation_cents=$6,total_deductions_cents=$7,net_settlement_cents=$8
-       where organization_id=$1 and contractor_id=$2 and period_start=$3::date and source_type='synthetic_performance_fixture' and source_reference=$9 and synthetic=true`,
-      [row[0], row[1], row[3], row[6], row[7], row[8], row[9], row[10], row[12]]
-    );
-  }
+  const settlementJournalsLinked = await reseedPerformanceSettlementFixtures(db, organizationId, ownerId, settlementRows.map((row) => ({
+    contractorId: String(row[1]),
+    periodStart: String(row[3]),
+    periodEnd: String(row[4]),
+    grossLinehaulCents: Number(row[6]),
+    accessorialPassThroughCents: Number(row[7]),
+    contractorCompensationCents: Number(row[8]),
+    totalDeductionsCents: Number(row[9]),
+    netSettlementCents: Number(row[10]),
+    sourceReference: String(row[12])
+  })));
   await batchInsert(db, 'performance_financial_obligations', ['organization_id','contractor_id','purchase_schedule_installment_id','settlement_statement_id','obligation_type','due_date','amount_due_cents','amount_paid_cents','paid_at','grace_period_days','status','exclusion_reason','attributable_to_contractor','scoring_included','synthetic'], obligationRows, 250);
   await batchInsert(db, 'performance_load_offers', ['organization_id','contractor_id','driver_id','canonical_event_id','external_load_reference','offered_at','response_at','offer_expires_at','freight_rate_cents','loaded_miles','estimated_deadhead_miles','commodity','pickup_window_start','pickup_window_end','delivery_window_start','delivery_window_end','equipment_requirements','tarping_required','permits_required','response_status','outcome_status','responsibility_type','noncompletion_reason','protected_reason','synthetic'], loadRows, 200);
   await batchInsert(db, 'performance_canonical_events', ['organization_id','contractor_id','driver_id','equipment_unit_id','canonical_key','event_type','event_category','occurred_at','generalized_location','shipment_reference','severity','severity_weight','attribution_status','attribution_percent','responsible_party_type','preventability_status','safety_gate_level','scoring_included','primary_reason_code','description','metadata','synthetic'], canonicalRows, 100);
@@ -613,5 +884,5 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
       [organizationId, observationRows.length + exposureRows.length + loadRows.length, observationRows.length, ingestionHash]
     );
   }
-  return { contractors: contractorIds.length, drivers: driverRows.length, observations: observationRows.length, calculation };
+  return { contractors: contractorIds.length, drivers: driverRows.length, observations: observationRows.length, settlementJournalsLinked, calculation };
 }
