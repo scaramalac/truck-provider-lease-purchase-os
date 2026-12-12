@@ -131,15 +131,42 @@ create policy management_only_tenant_isolation on ancillary_charge_ledger_links
   using (app_actor_type() = 'system' or (organization_id = app_current_organization_id() and app_actor_type() <> 'contractor'))
   with check (app_actor_type() = 'system' or (organization_id = app_current_organization_id() and app_actor_type() <> 'contractor'));
 
+-- Charges reopened before this migration may have had their first settlement
+-- column nulled even though the immutable settlement line still names the charge.
+-- Recover exactly one such line; multiple candidates are ambiguous legacy data
+-- and must stop the migration rather than fabricate cycle history.
+do $$
+begin
+  if exists (
+    select 1
+      from ancillary_service_charge_events charge
+      join settlement_lines line
+        on line.organization_id=charge.organization_id
+       and line.ancillary_service_charge_event_id=charge.id
+     where charge.settlement_line_id is null
+     group by charge.organization_id,charge.id
+    having count(distinct line.id)>1
+  ) then
+    raise exception 'cannot backfill ancillary first-cycle settlement history for charges with multiple candidate settlement lines';
+  end if;
+end $$;
+
 insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,settlement_line_id,link_source,synthetic)
-select charge.organization_id,charge.id,'settlement_line',1,charge.settlement_line_id,'backfill_0215',charge.synthetic
+select distinct on (charge.organization_id,charge.id)
+       charge.organization_id,charge.id,'settlement_line',1,coalesce(charge.settlement_line_id,line.id),
+       case when charge.settlement_line_id is not null then 'backfill_0215' else 'backfill_0215_recovered_line' end,charge.synthetic
   from ancillary_service_charge_events charge
- where charge.settlement_line_id is not null
+  left join settlement_lines line
+    on line.organization_id=charge.organization_id
+   and line.ancillary_service_charge_event_id=charge.id
+   and charge.settlement_line_id is null
+ where coalesce(charge.settlement_line_id,line.id) is not null
    and not exists (
      select 1 from ancillary_charge_ledger_links existing
       where existing.organization_id=charge.organization_id and existing.charge_event_id=charge.id
         and existing.link_type='settlement_line' and existing.cycle_number=1
    )
+ order by charge.organization_id,charge.id,line.created_at
 on conflict do nothing;
 
 insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,journal_entry_id,link_source,synthetic)
