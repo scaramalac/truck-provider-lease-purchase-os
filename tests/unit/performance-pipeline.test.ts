@@ -1,7 +1,8 @@
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
-import { systemDb } from '@/lib/db';
-import { firstOrganization } from './helpers';
+import { getPool, systemDb } from '@/lib/db';
+import { reseedPerformanceSettlementFixtures } from '@/scripts/performance-seed';
+import { firstOrganization, firstUser } from './helpers';
 
 describe('synthetic performance fleet and calculation pipeline', () => {
   it('contains at least 30 synthetic contractor profiles, 30 driver profiles and 12 months of history', async () => {
@@ -32,6 +33,95 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     expect(Number(row.settlement_rows)).toBe(338);
     expect(Number(row.unjournaled_settlement_rows)).toBe(0);
   });
+
+
+  it('preserves reversal lineage through repeated fixture settlement reseeding', async () => {
+    const organizationId = await firstOrganization();
+    const ownerId = await firstUser();
+    const client = await getPool().connect();
+    try {
+      await client.query('begin');
+      await client.query('select set_config($1,$2,true)', ['app.organization_id', organizationId]);
+      await client.query('select set_config($1,$2,true)', ['app.contractor_id', '']);
+      await client.query('select set_config($1,$2,true)', ['app.actor_type', 'system']);
+      await client.query('select set_config($1,$2,true)', ['app.user_id', ownerId]);
+
+      const targetResult = await client.query<{
+        id: string; contractor_id: string; period_start: string; period_end: string; gross_linehaul_cents: string; accessorial_pass_through_cents: string; contractor_compensation_cents: string; total_deductions_cents: string; net_settlement_cents: string; source_reference: string; journal_entry_id: string; legal_entity_id: string; accounting_period_id: string;
+      }>(
+        `select ss.id,ss.contractor_id,ss.period_start::text,ss.period_end::text,ss.gross_linehaul_cents::text,ss.accessorial_pass_through_cents::text,ss.contractor_compensation_cents::text,ss.total_deductions_cents::text,ss.net_settlement_cents::text,ss.source_reference,ss.journal_entry_id,je.legal_entity_id,je.accounting_period_id
+           from settlement_statements ss join journal_entries je on je.id=ss.journal_entry_id and je.organization_id=ss.organization_id
+          where ss.organization_id=$1 and ss.source_type='synthetic_performance_fixture' and ss.status='posted' and ss.journal_entry_id is not null and je.status='posted'
+          order by ss.period_end,ss.source_reference limit 1`,
+        [organizationId]
+      );
+      const target = targetResult.rows[0];
+      if (!target) throw new Error('posted journaled performance fixture settlement missing');
+      const actors = await client.query<{ email: string; id: string }>(`select email,id from users where email in ('synthetic.controller@example.invalid','synthetic.accounting@example.invalid')`, []);
+      const controllerId = actors.rows.find((row) => row.email === 'synthetic.controller@example.invalid')?.id;
+      const posterId = actors.rows.find((row) => row.email === 'synthetic.accounting@example.invalid')?.id;
+      if (!controllerId || !posterId) throw new Error('synthetic reversal actors missing');
+      const batch = await client.query<{ id: string }>(
+        `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
+         values($1,$2,'settlement_reversal',$3,'approved',$4,$5,true) returning id`,
+        [organizationId, target.legal_entity_id, `test-reversal-${target.id}`, controllerId, ownerId]
+      );
+      const sourceLines = await client.query<{ ledger_account_id: string; contractor_id: string | null; debit_cents: string; credit_cents: string; memo: string | null }>(
+        `select ledger_account_id,contractor_id,debit_cents::text,credit_cents::text,memo from journal_lines where journal_entry_id=$1 and organization_id=$2`,
+        [target.journal_entry_id, organizationId]
+      );
+      const reversalLines = sourceLines.rows.map((line) => ({
+        ledger_account_id: line.ledger_account_id,
+        contractor_id: line.contractor_id,
+        debit_cents: Number(line.credit_cents),
+        credit_cents: Number(line.debit_cents),
+        memo: `Test reversal: ${line.memo ?? 'settlement line'}`
+      }));
+      await client.query(
+        `select post_journal_entry($1,$2,$3,$4,$5::date,$6,$7::jsonb,$8,$9)`,
+        [organizationId, target.legal_entity_id, batch.rows[0]!.id, target.accounting_period_id, target.period_end, `Test reversal of ${target.source_reference}`, JSON.stringify(reversalLines), posterId, target.journal_entry_id]
+      );
+      await client.query(`update journal_entries set status='reversed' where organization_id=$1 and id=$2`, [organizationId, target.journal_entry_id]);
+      await client.query(`update settlement_statements set status='corrected' where organization_id=$1 and id=$2`, [organizationId, target.id]);
+
+      const refreshRow = {
+        contractorId: target.contractor_id,
+        periodStart: target.period_start,
+        periodEnd: target.period_end,
+        grossLinehaulCents: Number(target.gross_linehaul_cents),
+        accessorialPassThroughCents: Number(target.accessorial_pass_through_cents),
+        contractorCompensationCents: Number(target.contractor_compensation_cents),
+        totalDeductionsCents: Number(target.total_deductions_cents),
+        netSettlementCents: Number(target.net_settlement_cents),
+        sourceReference: target.source_reference
+      };
+      const journalCountAfterReversal = await client.query<{ count: string }>(`select count(*)::text count from journal_entries where organization_id=$1`, [organizationId]);
+      for (let repeat = 0; repeat < 2; repeat += 1) {
+        await reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [refreshRow]);
+      }
+      const finalState = await client.query<{ status: string; journal_entry_id: string | null; journal_status: string | null; journal_count: string; corrupted_posted: string }>(
+        `select ss.status,ss.journal_entry_id,je.status journal_status,
+                (select count(*)::text from journal_entries where organization_id=$1) journal_count,
+                (select count(*)::text from settlement_statements corrupted join journal_entries reversed on reversed.id=corrupted.journal_entry_id and reversed.organization_id=corrupted.organization_id where corrupted.organization_id=$1 and corrupted.source_type='synthetic_performance_fixture' and corrupted.status='posted' and reversed.status='reversed') corrupted_posted
+           from settlement_statements ss join journal_entries je on je.id=ss.journal_entry_id and je.organization_id=ss.organization_id
+          where ss.organization_id=$1 and ss.id=$2`,
+        [organizationId, target.id]
+      );
+      expect(finalState.rows[0]).toMatchObject({
+        status: 'corrected',
+        journal_entry_id: target.journal_entry_id,
+        journal_status: 'reversed',
+        journal_count: journalCountAfterReversal.rows[0]!.count,
+        corrupted_posted: '0'
+      });
+      await client.query('rollback');
+    } catch (error) {
+      await client.query('rollback').catch(() => undefined);
+      throw error;
+    } finally {
+      client.release();
+    }
+  }, 30_000);
 
   it('represents the required diverse scenarios and protected/deduplicated evidence', async () => {
     const organizationId = await firstOrganization();

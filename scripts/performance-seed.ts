@@ -174,6 +174,64 @@ async function batchInsert(db: PoolClient, table: string, columns: string[], row
   }
 }
 
+export type PerformanceSettlementFixtureRefresh = {
+  contractorId: string;
+  periodStart: string;
+  periodEnd: string;
+  grossLinehaulCents: number;
+  accessorialPassThroughCents: number;
+  contractorCompensationCents: number;
+  totalDeductionsCents: number;
+  netSettlementCents: number;
+  sourceReference: string;
+};
+
+export async function correctPerformanceFixtureStatementsWithReversedJournals(db: PoolClient, organizationId: string) {
+  await db.query(
+    `update settlement_statements ss
+        set status='corrected'
+       from journal_entries je
+      where ss.organization_id=$1
+        and je.organization_id=ss.organization_id
+        and je.id=ss.journal_entry_id
+        and ss.synthetic=true
+        and ss.source_type='synthetic_performance_fixture'
+        and ss.status='posted'
+        and je.status='reversed'`,
+    [organizationId]
+  );
+}
+
+export async function refreshPerformanceSettlementFixtureStatement(db: PoolClient, organizationId: string, row: PerformanceSettlementFixtureRefresh) {
+  await db.query(
+    `update settlement_statements ss
+       set status='posted',gross_linehaul_cents=$4,accessorial_pass_through_cents=$5,contractor_compensation_cents=$6,total_deductions_cents=$7,net_settlement_cents=$8
+       where ss.organization_id=$1 and ss.contractor_id=$2 and ss.period_start=$3::date and ss.source_type='synthetic_performance_fixture' and ss.source_reference=$9 and ss.synthetic=true
+         and ss.status <> 'corrected'
+         and not exists (
+           select 1 from journal_entries je
+            where je.organization_id=ss.organization_id
+              and je.id=ss.journal_entry_id
+              and je.status='reversed'
+         )`,
+    [organizationId, row.contractorId, row.periodStart, row.grossLinehaulCents, row.accessorialPassThroughCents, row.contractorCompensationCents, row.totalDeductionsCents, row.netSettlementCents, row.sourceReference]
+  );
+}
+
+export async function reseedPerformanceSettlementFixtures(db: PoolClient, organizationId: string, ownerId: string, rows: PerformanceSettlementFixtureRefresh[]) {
+  await correctPerformanceFixtureStatementsWithReversedJournals(db, organizationId);
+  await db.query(
+    `update settlement_statements set status='void'
+     where organization_id=$1 and synthetic=true and source_type='synthetic_performance_fixture' and source_reference like 'SYN-P10-SETTLEMENT-CORRECTED-%' and status='posted'`
+  , [organizationId]);
+  await batchInsert(db, 'settlement_statements', ['organization_id','contractor_id','contract_instance_id','period_start','period_end','status','gross_linehaul_cents','accessorial_pass_through_cents','contractor_compensation_cents','total_deductions_cents','net_settlement_cents','source_type','source_reference','synthetic'],
+    rows.map((row) => [organizationId,row.contractorId,null,row.periodStart,row.periodEnd, 'posted',row.grossLinehaulCents,row.accessorialPassThroughCents,row.contractorCompensationCents,row.totalDeductionsCents,row.netSettlementCents,'synthetic_performance_fixture',row.sourceReference,true]), 200);
+  for (const row of rows) {
+    await refreshPerformanceSettlementFixtureStatement(db, organizationId, row);
+  }
+  return postPerformanceSettlementJournals(db, organizationId, ownerId);
+}
+
 async function postPerformanceSettlementJournals(db: PoolClient, organizationId: string, ownerId: string) {
   const legalEntity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
   if (!legalEntity.rows[0]) return 0;
@@ -563,20 +621,17 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
   await batchInsert(db, 'performance_metric_observations', ['organization_id','contractor_id','driver_id','subject_type','metric_code','period_type','period_start','period_end','numerator','denominator','confidence_status','applicable','exclusion_reason','source_references','derivation_method','derivation_hash','synthetic'], observationRows, 200);
   await batchInsert(db, 'performance_exposure_records', ['organization_id','contractor_id','driver_id','period_start','period_end','exposure_type','exposure_value','eligible_exposure_value','source_type','confidence_status','outage_or_exclusion_reason','synthetic'], exposureRows, 250);
   await batchInsert(db, 'performance_availability_records', ['organization_id','contractor_id','driver_id','availability_date','status','accepted_commitment_reference','scoring_treatment','notes','synthetic'], availabilityRows, 200);
-  await db.query(
-    `update settlement_statements set status='void'
-     where organization_id=$1 and synthetic=true and source_type='synthetic_performance_fixture' and source_reference like 'SYN-P10-SETTLEMENT-CORRECTED-%' and status='posted'`
-  , [organizationId]);
-  await batchInsert(db, 'settlement_statements', ['organization_id','contractor_id','contract_instance_id','period_start','period_end','status','gross_linehaul_cents','accessorial_pass_through_cents','contractor_compensation_cents','total_deductions_cents','net_settlement_cents','source_type','source_reference','synthetic'], settlementRows, 200);
-  for (const row of settlementRows) {
-    await db.query(
-      `update settlement_statements
-       set status='posted',gross_linehaul_cents=$4,accessorial_pass_through_cents=$5,contractor_compensation_cents=$6,total_deductions_cents=$7,net_settlement_cents=$8
-       where organization_id=$1 and contractor_id=$2 and period_start=$3::date and source_type='synthetic_performance_fixture' and source_reference=$9 and synthetic=true`,
-      [row[0], row[1], row[3], row[6], row[7], row[8], row[9], row[10], row[12]]
-    );
-  }
-  const settlementJournalsLinked = await postPerformanceSettlementJournals(db, organizationId, ownerId);
+  const settlementJournalsLinked = await reseedPerformanceSettlementFixtures(db, organizationId, ownerId, settlementRows.map((row) => ({
+    contractorId: String(row[1]),
+    periodStart: String(row[3]),
+    periodEnd: String(row[4]),
+    grossLinehaulCents: Number(row[6]),
+    accessorialPassThroughCents: Number(row[7]),
+    contractorCompensationCents: Number(row[8]),
+    totalDeductionsCents: Number(row[9]),
+    netSettlementCents: Number(row[10]),
+    sourceReference: String(row[12])
+  })));
   await batchInsert(db, 'performance_financial_obligations', ['organization_id','contractor_id','purchase_schedule_installment_id','settlement_statement_id','obligation_type','due_date','amount_due_cents','amount_paid_cents','paid_at','grace_period_days','status','exclusion_reason','attributable_to_contractor','scoring_included','synthetic'], obligationRows, 250);
   await batchInsert(db, 'performance_load_offers', ['organization_id','contractor_id','driver_id','canonical_event_id','external_load_reference','offered_at','response_at','offer_expires_at','freight_rate_cents','loaded_miles','estimated_deadhead_miles','commodity','pickup_window_start','pickup_window_end','delivery_window_start','delivery_window_end','equipment_requirements','tarping_required','permits_required','response_status','outcome_status','responsibility_type','noncompletion_reason','protected_reason','synthetic'], loadRows, 200);
   await batchInsert(db, 'performance_canonical_events', ['organization_id','contractor_id','driver_id','equipment_unit_id','canonical_key','event_type','event_category','occurred_at','generalized_location','shipment_reference','severity','severity_weight','attribution_status','attribution_percent','responsible_party_type','preventability_status','safety_gate_level','scoring_included','primary_reason_code','description','metadata','synthetic'], canonicalRows, 100);
