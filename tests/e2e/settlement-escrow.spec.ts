@@ -97,8 +97,8 @@ async function createAncillarySettlementCharges(contractorId: string, tag: strin
     const createCharge = async (key: string, entityName: string, category: string, chargeCents: number, governmentCents: number, commercialCents: number, directCostCents: number) => {
       const entityId = (await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name=$2 limit 1`, [organizationId, entityName])).rows[0]!.id;
       const service = await db.query<{ id: string }>(
-        `insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,required_legal_approval,legal_approval_status,active,management_approved_by,management_approved_at,contractor_display_price_cents,contractor_display_billing_frequency,synthetic)
-         values($1,$2,$3,$4,'Synthetic settlement accounting integration service',$5,false,'not_required',true,$6,now(),$7,'per_transaction',true) returning id`,
+        `insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,required_legal_approval,legal_approval_status,active,management_approved_by,management_approved_at,contractor_display_price_cents,contractor_display_billing_frequency,revenue_classification,synthetic)
+         values($1,$2,$3,$4,'Synthetic settlement accounting integration service',$5,false,'not_required',true,$6,now(),$7,'per_transaction','commercial_revenue',true) returning id`,
         [organizationId, `${key}-${tag}`, `Synthetic ${key} ${tag}`, category, entityId, ownerId, chargeCents]
       );
       const version = await db.query<{ id: string }>(

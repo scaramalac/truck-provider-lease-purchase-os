@@ -285,8 +285,8 @@ async function main() {
     ] as const;
     for (const [key,name,category,subtype,description,entityId,provider,inclusionKey,price,cost,government,billing,targetMargin,commissionPercent] of ancillaryServices) {
       const catalog = await db.query<{ id: string }>(
-        `insert into ancillary_service_catalog(organization_id,service_key,name,category,service_subtype,description,responsible_legal_entity_id,third_party_provider,inclusion_key,required_legal_approval,legal_approval_status,active,contractor_display_price_cents,contractor_display_billing_frequency,synthetic)
-         values($1,$2,$3,$4,$5,$6,$7,$8,$9,true,'pending',false,$10,$11,true)
+        `insert into ancillary_service_catalog(organization_id,service_key,name,category,service_subtype,description,responsible_legal_entity_id,third_party_provider,inclusion_key,required_legal_approval,legal_approval_status,active,contractor_display_price_cents,contractor_display_billing_frequency,revenue_classification,synthetic)
+         values($1,$2,$3,$4,$5,$6,$7,$8,$9,true,'pending',false,$10,$11,'commercial_revenue',true)
          on conflict(organization_id,service_key) do update set name=excluded.name,category=excluded.category,service_subtype=excluded.service_subtype,description=excluded.description,responsible_legal_entity_id=excluded.responsible_legal_entity_id,third_party_provider=excluded.third_party_provider,inclusion_key=excluded.inclusion_key,active=false,legal_approval_status='pending',contractor_display_price_cents=excluded.contractor_display_price_cents,contractor_display_billing_frequency=excluded.contractor_display_billing_frequency,updated_at=now() returning id`,
         [organizationId,key,name,category,subtype,description,entityId,provider,inclusionKey,price,billing]
       );

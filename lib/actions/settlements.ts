@@ -260,6 +260,55 @@ export async function reverseSettlementAction(formData: FormData) {
     const originalBatch = await db.query<{ prepared_by: string; approved_by: string }>(`select prepared_by,approved_by from posting_batches where id=$1 and organization_id=$2`, [originalEntry.posting_batch_id, context.organizationId]);
     const actors = originalBatch.rows[0];
     if (!actors?.prepared_by || !actors.approved_by) redirect('/settlements?error=not-reversible');
+    const passThroughReopenings = await db.query<{ charge_event_id: string; cycle_number: string; settlement_line_id: string; revenue_classification: string }>(
+      `select ce.id charge_event_id,settlement_link.cycle_number,settlement_link.settlement_line_id,ce.revenue_classification
+         from settlement_lines sl
+         join ancillary_charge_ledger_links settlement_link
+           on settlement_link.organization_id=sl.organization_id
+          and settlement_link.settlement_line_id=sl.id
+          and settlement_link.link_type='settlement_line'
+         join ancillary_service_charge_events ce
+           on ce.organization_id=settlement_link.organization_id
+          and ce.id=settlement_link.charge_event_id
+        where sl.settlement_statement_id=$1
+          and ce.organization_id=$2
+          and ce.status in ('settled','paid')
+          and not exists (
+            select 1
+              from ancillary_charge_ledger_links journal_link
+             where journal_link.organization_id=settlement_link.organization_id
+               and journal_link.charge_event_id=settlement_link.charge_event_id
+               and journal_link.link_type='journal_entry'
+               and journal_link.cycle_number=settlement_link.cycle_number
+          )`,
+      [settlementId, context.organizationId]
+    );
+    for (const reopening of passThroughReopenings.rows) {
+      const existingArtifact = await db.query<{ id: string }>(
+        `select id from ancillary_charge_correction_artifacts where organization_id=$1 and charge_event_id=$2 and artifact_type='pass_through_reopening' and cycle_number=$3`,
+        [context.organizationId, reopening.charge_event_id, Number(reopening.cycle_number)]
+      );
+      if (existingArtifact.rows[0]) continue;
+      const approvalReference = `pass-through-correction:${reopening.charge_event_id}:${reopening.cycle_number}:${settlementId}`;
+      const approval = await db.query<{ id: string }>(
+        `select id from approval_events where organization_id=$1 and subject_type='other' and subject_id=$2 and approval_scope='financial' and event_type='approved' and source_reference=$3`,
+        [context.organizationId, reopening.settlement_line_id, approvalReference]
+      );
+      if (!approval.rows[0]) throw new Error('pass-through settlement reopening requires approved correction artifact lineage');
+      const attestation = {
+        chargeEventId: reopening.charge_event_id,
+        cycleNumber: Number(reopening.cycle_number),
+        settlementLineId: reopening.settlement_line_id,
+        settlementStatementId: settlementId,
+        revenueClassification: reopening.revenue_classification,
+        zeroRecognition: true
+      };
+      await db.query(
+        `insert into ancillary_charge_correction_artifacts(organization_id,charge_event_id,cycle_number,artifact_type,classification_snapshot,cycle_attestation,reason,approval_event_id,created_by,synthetic)
+         values($1,$2,$3,'pass_through_reopening',$4,$5::jsonb,$6,$7,$8,true)`,
+        [context.organizationId, reopening.charge_event_id, Number(reopening.cycle_number), reopening.revenue_classification, JSON.stringify(attestation), `Pass-through settlement reopening correction: ${reason}`, approval.rows[0]!.id, context.session.userId]
+      );
+    }
     const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [context.organizationId, originalEntry.legal_entity_id, statement.period_end]);
     if (!period.rows[0]) redirect('/settlements?error=closed-or-missing-period');
     const batch = await db.query<{ id: string }>(
@@ -280,8 +329,8 @@ export async function reverseSettlementAction(formData: FormData) {
       [context.organizationId, originalEntry.legal_entity_id, batch.rows[0]!.id, period.rows[0]!.id, statement.period_end, `Reversal of synthetic settlement ${settlementId}: ${reason}`, JSON.stringify(reversalLines), context.session.userId, statement.journal_entry_id]
     );
     await db.query(`update journal_entries set status='reversed' where id=$1 and organization_id=$2`, [statement.journal_entry_id, context.organizationId]);
-    const ancillaryRecognitionEntries = await db.query<{ journal_entry_id: string; cycle_number: string; legal_entity_id: string; posting_batch_id: string; charge_id: string }>(
-      `select journal_link.journal_entry_id,journal_link.cycle_number,je.legal_entity_id,je.posting_batch_id,ce.id charge_id
+    const ancillaryRecognitionEntries = await db.query<{ journal_entry_id: string; cycle_number: string; legal_entity_id: string; posting_batch_id: string; charge_id: string; journal_status: string }>(
+      `select journal_link.journal_entry_id,journal_link.cycle_number,je.legal_entity_id,je.posting_batch_id,ce.id charge_id,je.status journal_status
          from settlement_lines sl
          join ancillary_charge_ledger_links settlement_link
            on settlement_link.organization_id=sl.organization_id
@@ -296,39 +345,51 @@ export async function reverseSettlementAction(formData: FormData) {
           and journal_link.link_type='journal_entry'
           and journal_link.cycle_number=settlement_link.cycle_number
          join journal_entries je on je.id=journal_link.journal_entry_id and je.organization_id=ce.organization_id
-        where sl.settlement_statement_id=$1 and ce.organization_id=$2 and je.status='posted'`,
+        where sl.settlement_statement_id=$1 and ce.organization_id=$2 and je.status in ('posted','reversed')`,
       [settlementId, context.organizationId]
     );
-    const recognitionGroups = new Map<string, { journal_entry_id: string; legal_entity_id: string; posting_batch_id: string; chargeCycles: Array<{ chargeId: string; cycleNumber: number }> }>();
+    const recognitionGroups = new Map<string, { journal_entry_id: string; journal_status: string; legal_entity_id: string; posting_batch_id: string; chargeCycles: Array<{ chargeId: string; cycleNumber: number }> }>();
     for (const row of ancillaryRecognitionEntries.rows) {
-      const group = recognitionGroups.get(row.journal_entry_id) ?? { journal_entry_id: row.journal_entry_id, legal_entity_id: row.legal_entity_id, posting_batch_id: row.posting_batch_id, chargeCycles: [] };
+      const group = recognitionGroups.get(row.journal_entry_id) ?? { journal_entry_id: row.journal_entry_id, journal_status: row.journal_status, legal_entity_id: row.legal_entity_id, posting_batch_id: row.posting_batch_id, chargeCycles: [] };
       if (!group.chargeCycles.some((charge) => charge.chargeId === row.charge_id)) group.chargeCycles.push({ chargeId: row.charge_id, cycleNumber: Number(row.cycle_number) });
       recognitionGroups.set(row.journal_entry_id, group);
     }
     for (const recognition of recognitionGroups.values()) {
-      const recognitionBatch = await db.query<{ prepared_by: string; approved_by: string }>(`select prepared_by,approved_by from posting_batches where id=$1 and organization_id=$2`, [recognition.posting_batch_id, context.organizationId]);
-      if (!recognitionBatch.rows[0]?.prepared_by || !recognitionBatch.rows[0].approved_by) throw new Error('missing ancillary recognition posting actors');
-      const recognitionPeriod = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [context.organizationId, recognition.legal_entity_id, statement.period_end]);
-      if (!recognitionPeriod.rows[0]) throw new Error('missing open accounting period for ancillary recognition reversal');
-      const reversalBatch = await db.query<{ id: string }>(
-        `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
-         values($1,$2,'ancillary_revenue_recognition',$3,'approved',$4,$5,true) returning id`,
-        [context.organizationId, recognition.legal_entity_id, `ancillary-recognition-reversal-${settlementId}-${recognition.journal_entry_id}`, recognitionBatch.rows[0].prepared_by, recognitionBatch.rows[0].approved_by]
-      );
-      const recognitionLines = await db.query<{ ledger_account_id: string; contractor_id: string | null; debit_cents: string; credit_cents: string; memo: string | null }>(`select ledger_account_id,contractor_id,debit_cents::text,credit_cents::text,memo from journal_lines where journal_entry_id=$1 and organization_id=$2`, [recognition.journal_entry_id, context.organizationId]);
-      const reversedRecognitionLines = recognitionLines.rows.map((line) => ({ ledger_account_id: line.ledger_account_id, contractor_id: line.contractor_id, debit_cents: Number(line.credit_cents), credit_cents: Number(line.debit_cents), memo: `Ancillary recognition reversal: ${line.memo ?? 'recognition line'} — ${reason}` }));
-      const recognitionReversalPosted = await db.query<{ post_journal_entry: string }>(
-        `select post_journal_entry($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9) as post_journal_entry`,
-        [context.organizationId, recognition.legal_entity_id, reversalBatch.rows[0]!.id, recognitionPeriod.rows[0]!.id, statement.period_end, `Ancillary recognition reversal for settlement ${settlementId}: ${reason}`, JSON.stringify(reversedRecognitionLines), context.session.userId, recognition.journal_entry_id]
-      );
-      await db.query(`update journal_entries set status='reversed' where id=$1 and organization_id=$2`, [recognition.journal_entry_id, context.organizationId]);
+      let recognitionReversalEntryId: string;
+      if (recognition.journal_status === 'reversed') {
+        const existingReversal = await db.query<{ id: string }>(
+          `select id from journal_entries where organization_id=$1 and reversal_of_id=$2 and status='posted' order by created_at desc limit 1`,
+          [context.organizationId, recognition.journal_entry_id]
+        );
+        if (!existingReversal.rows[0]) throw new Error('independently reversed ancillary recognition lacks a posted reversal journal');
+        recognitionReversalEntryId = existingReversal.rows[0]!.id;
+      } else {
+        const recognitionBatch = await db.query<{ prepared_by: string; approved_by: string }>(`select prepared_by,approved_by from posting_batches where id=$1 and organization_id=$2`, [recognition.posting_batch_id, context.organizationId]);
+        if (!recognitionBatch.rows[0]?.prepared_by || !recognitionBatch.rows[0].approved_by) throw new Error('missing ancillary recognition posting actors');
+        const recognitionPeriod = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [context.organizationId, recognition.legal_entity_id, statement.period_end]);
+        if (!recognitionPeriod.rows[0]) throw new Error('missing open accounting period for ancillary recognition reversal');
+        const reversalBatch = await db.query<{ id: string }>(
+          `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
+           values($1,$2,'ancillary_revenue_recognition',$3,'approved',$4,$5,true) returning id`,
+          [context.organizationId, recognition.legal_entity_id, `ancillary-recognition-reversal-${settlementId}-${recognition.journal_entry_id}`, recognitionBatch.rows[0].prepared_by, recognitionBatch.rows[0].approved_by]
+        );
+        const recognitionLines = await db.query<{ ledger_account_id: string; contractor_id: string | null; debit_cents: string; credit_cents: string; memo: string | null }>(`select ledger_account_id,contractor_id,debit_cents::text,credit_cents::text,memo from journal_lines where journal_entry_id=$1 and organization_id=$2`, [recognition.journal_entry_id, context.organizationId]);
+        const reversedRecognitionLines = recognitionLines.rows.map((line) => ({ ledger_account_id: line.ledger_account_id, contractor_id: line.contractor_id, debit_cents: Number(line.credit_cents), credit_cents: Number(line.debit_cents), memo: `Ancillary recognition reversal: ${line.memo ?? 'recognition line'} — ${reason}` }));
+        const recognitionReversalPosted = await db.query<{ post_journal_entry: string }>(
+          `select post_journal_entry($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9) as post_journal_entry`,
+          [context.organizationId, recognition.legal_entity_id, reversalBatch.rows[0]!.id, recognitionPeriod.rows[0]!.id, statement.period_end, `Ancillary recognition reversal for settlement ${settlementId}: ${reason}`, JSON.stringify(reversedRecognitionLines), context.session.userId, recognition.journal_entry_id]
+        );
+        recognitionReversalEntryId = recognitionReversalPosted.rows[0]!.post_journal_entry;
+        await db.query(`update journal_entries set status='reversed' where id=$1 and organization_id=$2`, [recognition.journal_entry_id, context.organizationId]);
+      }
       for (const chargeCycle of recognition.chargeCycles) {
         await db.query(
           `insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,reversal_journal_entry_id,link_source,synthetic)
            select charge.organization_id,charge.id,'reversal_journal_entry',$4,$3,'settlement_reversal',charge.synthetic
              from ancillary_service_charge_events charge
-            where charge.organization_id=$1 and charge.id=$2`,
-          [context.organizationId, chargeCycle.chargeId, recognitionReversalPosted.rows[0]!.post_journal_entry, chargeCycle.cycleNumber]
+            where charge.organization_id=$1 and charge.id=$2
+           on conflict do nothing`,
+          [context.organizationId, chargeCycle.chargeId, recognitionReversalEntryId, chargeCycle.cycleNumber]
         );
       }
       await db.query(
@@ -342,7 +403,7 @@ export async function reverseSettlementAction(formData: FormData) {
             and ce.status in ('settled','paid')
             and election.organization_id=ce.organization_id
             and election.id=ce.contractor_service_election_id`,
-        [context.organizationId, recognitionReversalPosted.rows[0]!.post_journal_entry, recognition.chargeCycles.map((charge) => charge.chargeId)]
+        [context.organizationId, recognitionReversalEntryId, recognition.chargeCycles.map((charge) => charge.chargeId)]
       );
     }
     await db.query(

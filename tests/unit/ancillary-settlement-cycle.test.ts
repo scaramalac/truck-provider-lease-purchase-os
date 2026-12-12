@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
+import { createClassificationConfirmationApprovalFixture, createPassThroughCorrectionApprovalFixture } from './pass-through-correction-test-helper';
 import { approveSettlementAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction } from '@/lib/actions/settlements';
 
 const mocks = vi.hoisted(() => ({
@@ -76,8 +77,8 @@ describe('ancillary charge settlement ledger cycles', () => {
       const contractorId = contract.rows[0]!.contractor_id;
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const service = await db.query<{ id: string }>(
-        `insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,required_legal_approval,legal_approval_status,active,management_approved_by,management_approved_at,contractor_display_price_cents,contractor_display_billing_frequency,synthetic)
-         values($1,$2,$3,'compliance_permit','Synthetic settlement cycle service',$4,false,'not_required',true,$5,now(),3000,'per_transaction',true) returning id`,
+        `insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,required_legal_approval,legal_approval_status,active,management_approved_by,management_approved_at,contractor_display_price_cents,contractor_display_billing_frequency,revenue_classification,synthetic)
+         values($1,$2,$3,'compliance_permit','Synthetic settlement cycle service',$4,false,'not_required',true,$5,now(),3000,'per_transaction','commercial_revenue',true) returning id`,
         [organizationId, `cycle-${tag}`, `Cycle service ${tag}`, entity.rows[0]!.id, ownerId]
       );
       const version = await db.query<{ id: string }>(
@@ -90,6 +91,22 @@ describe('ancillary charge settlement ledger cycles', () => {
         `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,eligibility_status,eligibility_verified_at,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
          values($1,$2,$3,$4,'active',true,'verified',now(),$5,$6,$7::jsonb,$8,$9,true) returning id`,
         [organizationId, contractorId, service.rows[0]!.id, version.rows[0]!.id, consent.evidenceReferenceId, consent.termsHash, JSON.stringify(consent.termsPayload), consent.termsCanonical, consent.requestKey]
+      );
+      const passService = await db.query<{ id: string }>(
+        `insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,required_legal_approval,legal_approval_status,active,management_approved_by,management_approved_at,contractor_display_price_cents,contractor_display_billing_frequency,revenue_classification,synthetic)
+         values($1,$2,$3,'compliance_permit','Synthetic pass-through settlement cycle service',$4,false,'not_required',true,$5,now(),700,'per_transaction','government_pass_through',true) returning id`,
+        [organizationId, `pass-cycle-${tag}`, `Pass-through cycle service ${tag}`, entity.rows[0]!.id, ownerId]
+      );
+      const passVersion = await db.query<{ id: string }>(
+        `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,contractor_price_cents,government_fee_cents,billing_frequency,pricing_mode,terms_summary,version_hash,approved_by,approved_at)
+         values($1,$2,1,current_date,'approved_for_modeling',0,700,'per_transaction','pass_through_only','synthetic pass-through cycle terms',$3,$4,now()) returning id`,
+        [organizationId, passService.rows[0]!.id, hash64(`pass-cycle-${tag}`), ownerId]
+      );
+      const passConsent = await createAncillaryConsentFixture(db, { organizationId, contractorId, serviceId: passService.rows[0]!.id, priceVersionId: passVersion.rows[0]!.id, submittedBy: ownerId, tag: `pass-cycle-${tag}` });
+      const passElection = await db.query<{ id: string }>(
+        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,eligibility_status,eligibility_verified_at,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+         values($1,$2,$3,$4,'active',true,'verified',now(),$5,$6,$7::jsonb,$8,$9,true) returning id`,
+        [organizationId, contractorId, passService.rows[0]!.id, passVersion.rows[0]!.id, passConsent.evidenceReferenceId, passConsent.termsHash, JSON.stringify(passConsent.termsPayload), passConsent.termsCanonical, passConsent.requestKey]
       );
       const charge = await db.query<{ id: string }>(
         `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,commercial_revenue_cents,status,contractual_basis,source_reference,synthetic)
@@ -104,7 +121,7 @@ describe('ancillary charge settlement ledger cycles', () => {
       const passThroughCharge = await db.query<{ id: string }>(
         `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,government_fee_cents,commercial_revenue_cents,status,contractual_basis,source_reference,synthetic)
          values($1,$2,$3,$4,$5,$6,$8::date,700,700,0,'pending_authorization','Synthetic pass-through cycle authorization',$7,true) returning id`,
-        [organizationId, election.rows[0]!.id, contractorId, service.rows[0]!.id, entity.rows[0]!.id, `CYCLE-PASS-INV-${tag}`, `cycle-pass-charge-${tag}`, serviceDate]
+        [organizationId, passElection.rows[0]!.id, contractorId, passService.rows[0]!.id, entity.rows[0]!.id, `CYCLE-PASS-INV-${tag}`, `cycle-pass-charge-${tag}`, serviceDate]
       );
       await db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=any($2::uuid[])`, [organizationId, [charge.rows[0]!.id, sharedJournalCharge.rows[0]!.id, passThroughCharge.rows[0]!.id]]);
       for (const [index, amount] of [650000, 600000].entries()) {
@@ -152,6 +169,37 @@ describe('ancillary charge settlement ledger cycles', () => {
     const firstSettlementLineId = firstLinkage.rows[0]!.settlement_line_id;
     const firstJournalEntryId = firstLinkage.rows[0]!.journal_entry_id;
 
+    const independentReversalId = await systemDb(async (db) => {
+      const original = await db.query<{ legal_entity_id: string; posting_batch_id: string }>(
+        `select legal_entity_id,posting_batch_id from journal_entries where organization_id=$1 and id=$2`,
+        [organizationId, firstJournalEntryId]
+      );
+      const actors = await db.query<{ prepared_by: string; approved_by: string }>(
+        `select prepared_by,approved_by from posting_batches where organization_id=$1 and id=$2`,
+        [organizationId, original.rows[0]!.posting_batch_id]
+      );
+      const period = await db.query<{ id: string }>(
+        `select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3::date and period_end>=$3::date and status='open' limit 1`,
+        [organizationId, original.rows[0]!.legal_entity_id, periodEnd]
+      );
+      const batch = await db.query<{ id: string }>(
+        `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
+         values($1,$2,'ancillary_revenue_recognition',$3,'approved',$4,$5,true) returning id`,
+        [organizationId, original.rows[0]!.legal_entity_id, `independent-recognition-reversal-${tag}`, actors.rows[0]!.prepared_by, actors.rows[0]!.approved_by]
+      );
+      const lines = await db.query<{ ledger_account_id: string; contractor_id: string | null; debit_cents: string; credit_cents: string; memo: string | null }>(
+        `select ledger_account_id,contractor_id,debit_cents::text,credit_cents::text,memo from journal_lines where organization_id=$1 and journal_entry_id=$2`,
+        [organizationId, firstJournalEntryId]
+      );
+      const reversedLines = lines.rows.map((line) => ({ ledger_account_id: line.ledger_account_id, contractor_id: line.contractor_id, debit_cents: Number(line.credit_cents), credit_cents: Number(line.debit_cents), memo: `Independent recognition reversal: ${line.memo ?? 'recognition line'}` }));
+      const posted = await db.query<{ post_journal_entry: string }>(
+        `select post_journal_entry($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9) as post_journal_entry`,
+        [organizationId, original.rows[0]!.legal_entity_id, batch.rows[0]!.id, period.rows[0]!.id, periodEnd, `Independent ancillary recognition reversal ${tag}`, JSON.stringify(reversedLines), poster!, firstJournalEntryId]
+      );
+      await db.query(`update journal_entries set status='reversed' where organization_id=$1 and id=$2`, [organizationId, firstJournalEntryId]);
+      return posted.rows[0]!.post_journal_entry;
+    });
+
     await systemDb(async (db) => db.query(
       `insert into freight_transactions(organization_id,contractor_id,contract_instance_id,provider,external_record_id,revision_identifier,freight_date,linehaul_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,status,synthetic)
        values($1,$2,$3,'synthetic',$4,'revised',$5::date,625000,0,2100,100,$5::date,'approved_for_settlement',true)`,
@@ -168,6 +216,17 @@ describe('ancillary charge settlement ledger cycles', () => {
       [organizationId, `CYCLE-INITIAL-FREIGHT-${tag}-0`]
     ));
 
+    await expect(reverseSettlementAction(settlementForm({ settlementId: firstSettlementId, reversalReason: 'synthetic unapproved pass-through reversal validation' }))).rejects.toThrow(/requires approved correction artifact/);
+    await systemDb(async (db) => createPassThroughCorrectionApprovalFixture(db, {
+      organizationId,
+      chargeEventId: setup.passThroughChargeId,
+      cycleNumber: 1,
+      settlementStatementId: firstSettlementId,
+      preparedBy: preparer!,
+      reviewedBy: approver!,
+      approvedBy: poster!,
+      tag: `first-${tag}`
+    }));
     await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: firstSettlementId, reversalReason: 'synthetic exact reversal cycle validation' }), poster!, '/settlements?reversed=1');
 
     const reopened = await systemDb(async (db) => db.query<{ status: string; settlement_line_id: string; journal_entry_id: string; reversal_journal_entry_id: string; reversal_links: string }>(
@@ -177,7 +236,7 @@ describe('ancillary charge settlement ledger cycles', () => {
       [organizationId, setup.chargeId]
     ));
     expect(reopened.rows[0]).toMatchObject({ status: 'authorized', settlement_line_id: firstSettlementLineId, journal_entry_id: firstJournalEntryId, reversal_links: '1' });
-    expect(reopened.rows[0]!.reversal_journal_entry_id).toBeTruthy();
+    expect(reopened.rows[0]!.reversal_journal_entry_id).toBe(independentReversalId);
     const passThroughReopened = await systemDb(async (db) => db.query<{ status: string; journal_entry_id: string | null; settlement_links: string; journal_links: string }>(
       `select charge.status,charge.journal_entry_id::text,
               (select count(*)::text from ancillary_charge_ledger_links link where link.organization_id=charge.organization_id and link.charge_event_id=charge.id and link.link_type='settlement_line') settlement_links,
@@ -186,6 +245,11 @@ describe('ancillary charge settlement ledger cycles', () => {
       [organizationId, setup.passThroughChargeId]
     ));
     expect(passThroughReopened.rows[0]).toMatchObject({ status: 'authorized', journal_entry_id: null, settlement_links: '1', journal_links: '0' });
+    const correctionArtifacts = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from ancillary_charge_correction_artifacts where organization_id=$1 and charge_event_id=$2 and artifact_type='pass_through_reopening' and cycle_number=1`,
+      [organizationId, setup.passThroughChargeId]
+    ));
+    expect(correctionArtifacts.rows[0]?.count).toBe('1');
 
     await systemDb(async (db) => db.query(
       `insert into freight_transactions(organization_id,contractor_id,contract_instance_id,provider,external_record_id,freight_date,linehaul_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,status,synthetic)
@@ -249,6 +313,16 @@ describe('ancillary charge settlement ledger cycles', () => {
     ));
     expect(passThroughFinal.rows[0]).toMatchObject({ status: 'settled', settlement_links: '2', journal_links: '0' });
 
+    await systemDb(async (db) => createPassThroughCorrectionApprovalFixture(db, {
+      organizationId,
+      chargeEventId: setup.passThroughChargeId,
+      cycleNumber: 2,
+      settlementStatementId: secondSettlementId,
+      preparedBy: preparer!,
+      reviewedBy: approver!,
+      approvedBy: poster!,
+      tag: `second-${tag}`
+    }));
     await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: secondSettlementId, reversalReason: 'synthetic reissue reversal validation' }), poster!, '/settlements?reversed=1');
     const revisionState = await systemDb(async (db) => db.query<{ revision_identifier: string; status: string; settlement_statement_id: string | null }>(
       `select revision_identifier,status,settlement_statement_id::text from freight_transactions
@@ -261,6 +335,137 @@ describe('ancillary charge settlement ledger cycles', () => {
     ]);
   });
 
+  it('requires management-confirmed classification before legacy pass-through correction artifacts', async () => {
+    const tag = suffix();
+    const organizationId = await firstOrganization();
+    currentOrganizationId = organizationId;
+    const ownerId = await firstUser();
+    const fixture = await systemDb(async (db) => {
+      const contract = await db.query<{ contractor_id: string }>(`select contractor_id from contract_instances where organization_id=$1 limit 1`, [organizationId]);
+      const contractorId = contract.rows[0]!.contractor_id;
+      const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
+      const service = await db.query<{ id: string }>(
+        `insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,required_legal_approval,legal_approval_status,active,management_approved_by,management_approved_at,contractor_display_price_cents,contractor_display_billing_frequency,revenue_classification,classification_provenance,synthetic)
+         values($1,$2,$3,'compliance_permit','Synthetic inferred legacy pass-through service',$4,false,'not_required',true,$5,now(),700,'per_transaction','government_pass_through','inferred_legacy',true) returning id`,
+        [organizationId, `legacy-pass-${tag}`, `Legacy pass ${tag}`, entity.rows[0]!.id, ownerId]
+      );
+      const version = await db.query<{ id: string }>(
+        `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,contractor_price_cents,government_fee_cents,billing_frequency,pricing_mode,terms_summary,version_hash,approved_by,approved_at)
+         values($1,$2,1,current_date,'approved_for_modeling',0,700,'per_transaction','pass_through_only','synthetic inferred legacy terms',$3,$4,now()) returning id`,
+        [organizationId, service.rows[0]!.id, hash64(`legacy-pass-${tag}`), ownerId]
+      );
+      const consent = await createAncillaryConsentFixture(db, { organizationId, contractorId, serviceId: service.rows[0]!.id, priceVersionId: version.rows[0]!.id, submittedBy: ownerId, tag: `legacy-pass-${tag}` });
+      const election = await db.query<{ id: string }>(
+        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,eligibility_status,eligibility_verified_at,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+         values($1,$2,$3,$4,'active',true,'verified',now(),$5,$6,$7::jsonb,$8,$9,true) returning id`,
+        [organizationId, contractorId, service.rows[0]!.id, version.rows[0]!.id, consent.evidenceReferenceId, consent.termsHash, JSON.stringify(consent.termsPayload), consent.termsCanonical, consent.requestKey]
+      );
+      const charge = await db.query<{ id: string }>(
+        `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,government_fee_cents,commercial_revenue_cents,status,contractual_basis,synthetic)
+         values($1,$2,$3,$4,$5,$6,current_date,700,700,0,'authorized','synthetic inferred legacy pass-through authorization',true) returning id`,
+        [organizationId, election.rows[0]!.id, contractorId, service.rows[0]!.id, entity.rows[0]!.id, `LEGACY-PASS-${tag}`]
+      );
+      const statement = await db.query<{ id: string }>(`insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,synthetic) values($1,$2,current_date,current_date,'posted',true) returning id`, [organizationId, contractorId]);
+      const line = await db.query<{ id: string }>(`insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,ancillary_service_charge_event_id) values($1,$2,'ancillary_service_charge','synthetic inferred legacy pass-through line',-700,'synthetic inferred legacy authorization',$3) returning id`, [organizationId, statement.rows[0]!.id, charge.rows[0]!.id]);
+      await db.query(`insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,settlement_line_id,synthetic) values($1,$2,'settlement_line',1,$3,true)`, [organizationId, charge.rows[0]!.id, line.rows[0]!.id]);
+      const actorIds: string[] = [];
+      for (const role of ['prepare', 'approve', 'post']) {
+        const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`synthetic.legacy.${role}.${tag}@example.invalid`, `Synthetic legacy ${role} ${tag}`]);
+        await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
+        await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'company_owner','organization',$1)`, [organizationId, user.rows[0]!.id]);
+        actorIds.push(user.rows[0]!.id);
+      }
+      return { chargeId: charge.rows[0]!.id, contractorId, serviceId: service.rows[0]!.id, versionId: version.rows[0]!.id, settlementId: statement.rows[0]!.id, settlementLineId: line.rows[0]!.id, actorIds };
+    });
+    await expect(systemDb(async (db) => db.query(
+      `update ancillary_service_catalog set revenue_classification='commercial_revenue' where organization_id=$1 and id=(select service_catalog_id from ancillary_service_charge_events where organization_id=$1 and id=$2)`,
+      [organizationId, fixture.chargeId]
+    ), process.env.MIGRATION_DATABASE_URL)).rejects.toThrow(/revenue classification is immutable/);
+    await expect(systemDb(async (db) => db.query(
+      `update ancillary_service_charge_events set revenue_classification='commercial_revenue' where organization_id=$1 and id=$2`,
+      [organizationId, fixture.chargeId]
+    ), process.env.MIGRATION_DATABASE_URL)).rejects.toThrow(/revenue classification snapshot is immutable/);
+
+    const mismatchedConsent = await systemDb(async (db) => createAncillaryConsentFixture(db, { organizationId, contractorId: fixture.contractorId, serviceId: fixture.serviceId, priceVersionId: fixture.versionId, submittedBy: ownerId, tag: `legacy-pass-mismatch-${tag}` }));
+    const mismatchedPayload = structuredClone(mismatchedConsent.termsPayload) as { service: { revenueClassification: string } };
+    mismatchedPayload.service.revenueClassification = 'commercial_revenue';
+    await expect(systemDb(async (db) => db.query(
+      `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,eligibility_status,eligibility_verified_at,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+       values($1,$2,$3,$4,'active',true,'verified',now(),$5,$6,$7::jsonb,$8,$9,true)`,
+      [organizationId, fixture.contractorId, fixture.serviceId, fixture.versionId, mismatchedConsent.evidenceReferenceId, mismatchedConsent.termsHash, JSON.stringify(mismatchedPayload), mismatchedConsent.termsCanonical, mismatchedConsent.requestKey]
+    ))).rejects.toThrow(/not bound to the current revenue classification/);
+
+    const [preparer, approver, poster] = fixture.actorIds;
+    const correctionApproval = await systemDb(async (db) => createPassThroughCorrectionApprovalFixture(db, {
+      organizationId,
+      chargeEventId: fixture.chargeId,
+      cycleNumber: 1,
+      settlementStatementId: fixture.settlementId,
+      preparedBy: preparer!,
+      reviewedBy: approver!,
+      approvedBy: poster!,
+      tag: `legacy-reopen-${tag}`
+    }));
+    const attestation = {
+      chargeEventId: fixture.chargeId,
+      cycleNumber: 1,
+      settlementLineId: fixture.settlementLineId,
+      settlementStatementId: fixture.settlementId,
+      revenueClassification: 'government_pass_through',
+      zeroRecognition: true
+    };
+    await expect(systemDb(async (db) => db.query(
+      `insert into ancillary_charge_correction_artifacts(organization_id,charge_event_id,cycle_number,artifact_type,classification_snapshot,cycle_attestation,reason,approval_event_id,created_by,synthetic)
+       values($1,$2,1,'pass_through_reopening','government_pass_through',$3::jsonb,'synthetic unconfirmed legacy correction',$4,$5,true)`,
+      [organizationId, fixture.chargeId, JSON.stringify(attestation), correctionApproval.approvalEventId, ownerId]
+    ))).rejects.toThrow(/management-approved classification confirmation/);
+
+    const confirmationApproval = await systemDb(async (db) => createClassificationConfirmationApprovalFixture(db, {
+      organizationId,
+      chargeEventId: fixture.chargeId,
+      preparedBy: preparer!,
+      reviewedBy: approver!,
+      approvedBy: poster!,
+      tag: `legacy-confirm-${tag}`
+    }));
+    await systemDb(async (db) => db.query(
+      `insert into ancillary_charge_correction_artifacts(organization_id,charge_event_id,artifact_type,classification_snapshot,cycle_attestation,reason,approval_event_id,created_by,synthetic)
+       values($1,$2,'classification_confirmation','government_pass_through',$3::jsonb,'synthetic legacy classification confirmation',$4,$5,true)`,
+      [organizationId, fixture.chargeId, JSON.stringify({ chargeEventId: fixture.chargeId, revenueClassification: 'government_pass_through' }), confirmationApproval.approvalEventId, ownerId]
+    ));
+    await systemDb(async (db) => db.query(
+      `insert into ancillary_charge_correction_artifacts(organization_id,charge_event_id,cycle_number,artifact_type,classification_snapshot,cycle_attestation,reason,approval_event_id,created_by,synthetic)
+       values($1,$2,1,'pass_through_reopening','government_pass_through',$3::jsonb,'synthetic confirmed legacy correction',$4,$5,true)`,
+      [organizationId, fixture.chargeId, JSON.stringify(attestation), correctionApproval.approvalEventId, ownerId]
+    ));
+    const fabricatedAttestation = { ...attestation, settlementLineId: '00000000-0000-0000-0000-000000000000' };
+    await expect(systemDb(async (db) => db.query(
+      `insert into ancillary_charge_correction_artifacts(organization_id,charge_event_id,cycle_number,artifact_type,classification_snapshot,cycle_attestation,reason,approval_event_id,created_by,synthetic)
+       values($1,$2,1,'pass_through_reopening','government_pass_through',$3::jsonb,'synthetic fabricated correction attestation',$4,$5,true)`,
+      [organizationId, fixture.chargeId, JSON.stringify(fabricatedAttestation), correctionApproval.approvalEventId, ownerId]
+    ))).rejects.toThrow(/recomputed ledger lineage/);
+
+    await expect(systemDb(async (db) => db.query(
+      `update ancillary_charge_correction_artifacts set reason='mutated' where organization_id=$1 and charge_event_id=$2`,
+      [organizationId, fixture.chargeId]
+    ), process.env.MIGRATION_DATABASE_URL)).rejects.toThrow(/append-only|cannot be updated|cannot be deleted/i);
+    await expect(systemDb(async (db) => db.query(
+      `delete from ancillary_charge_correction_artifacts where organization_id=$1 and charge_event_id=$2`,
+      [organizationId, fixture.chargeId]
+    ), process.env.MIGRATION_DATABASE_URL)).rejects.toThrow(/append-only|cannot be updated|cannot be deleted/i);
+
+    const anonymousVisibility = await withDbContext({ actorType: 'anonymous', organizationId }, async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from ancillary_charge_correction_artifacts where organization_id=$1 and charge_event_id=$2`,
+      [organizationId, fixture.chargeId]
+    ));
+    expect(anonymousVisibility.rows[0]?.count).toBe('0');
+    const artifacts = await systemDb(async (db) => db.query<{ artifact_type: string }>(
+      `select artifact_type from ancillary_charge_correction_artifacts where organization_id=$1 and charge_event_id=$2 order by created_at`,
+      [organizationId, fixture.chargeId]
+    ));
+    expect(artifacts.rows.map((row) => row.artifact_type)).toEqual(['classification_confirmation', 'pass_through_reopening']);
+  });
+
   it('enforces append-only linkage rows, target validation, and management-only visibility', async () => {
     const tag = suffix();
     const organizationId = await firstOrganization();
@@ -268,7 +473,7 @@ describe('ancillary charge settlement ledger cycles', () => {
     const ownerId = await firstUser();
     const fixture = await systemDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
-      const service = await db.query<{ id: string }>(`insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,required_legal_approval,legal_approval_status,active,management_approved_by,management_approved_at,synthetic) values($1,$2,$3,'other','synthetic link negative service',$4,false,'not_required',true,$5,now(),true) returning id`, [organizationId, `links-${tag}`, `Links ${tag}`, entity.rows[0]!.id, ownerId]);
+      const service = await db.query<{ id: string }>(`insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,required_legal_approval,legal_approval_status,active,management_approved_by,management_approved_at,revenue_classification,synthetic) values($1,$2,$3,'other','synthetic link negative service',$4,false,'not_required',true,$5,now(),'commercial_revenue',true) returning id`, [organizationId, `links-${tag}`, `Links ${tag}`, entity.rows[0]!.id, ownerId]);
       const version = await db.query<{ id: string }>(`insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,billing_frequency,pricing_mode,version_hash,approved_by,approved_at) values($1,$2,1,current_date,'approved_for_modeling','per_transaction','fixed_selling_price',$3,$4,now()) returning id`, [organizationId, service.rows[0]!.id, hash64(`links-${tag}`), ownerId]);
       const consent = await createAncillaryConsentFixture(db, { organizationId, contractorId, serviceId: service.rows[0]!.id, priceVersionId: version.rows[0]!.id, submittedBy: ownerId, tag: `links-${tag}` });
       const election = await db.query<{ id: string }>(`insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,eligibility_status,eligibility_verified_at,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic) values($1,$2,$3,$4,'active',true,'verified',now(),$5,$6,$7::jsonb,$8,$9,true) returning id`, [organizationId, contractorId, service.rows[0]!.id, version.rows[0]!.id, consent.evidenceReferenceId, consent.termsHash, JSON.stringify(consent.termsPayload), consent.termsCanonical, consent.requestKey]);

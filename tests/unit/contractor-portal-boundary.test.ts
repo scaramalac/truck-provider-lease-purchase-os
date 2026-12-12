@@ -81,8 +81,8 @@ describe('contractor portal mutation and exposure boundary', () => {
       const contractorB = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Election Contractor B ${tag}`]);
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 order by created_at limit 1`, [organizationId]);
       const service = await db.query<{ id: string }>(
-        `insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,required_legal_approval,legal_approval_status,active,management_approved_by,management_approved_at,synthetic)
-         values($1,$2,$3,'equipment_rental','synthetic contractor boundary test',$4,false,'not_required',true,$5,now(),true) returning id`,
+        `insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,required_legal_approval,legal_approval_status,active,management_approved_by,management_approved_at,revenue_classification,synthetic)
+         values($1,$2,$3,'equipment_rental','synthetic contractor boundary test',$4,false,'not_required',true,$5,now(),'commercial_revenue',true) returning id`,
         [organizationId, `boundary-${tag}`, `Boundary Service ${tag}`, entity.rows[0]!.id, userId]
       );
       const version = await db.query<{ id: string }>(
