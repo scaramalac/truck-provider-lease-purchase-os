@@ -1,0 +1,107 @@
+import '../load-env-helper';
+import { describe, expect, it } from 'vitest';
+import { systemDb } from '@/lib/db';
+import { firstOrganization } from './helpers';
+
+describe('synthetic performance fleet and calculation pipeline', () => {
+  it('contains at least 30 synthetic contractor profiles, 30 driver profiles and 12 months of history', async () => {
+    const organizationId = await firstOrganization();
+    const counts = await systemDb(async (db) => db.query<{
+      contractors: string; drivers: string; months: string; observations: string; snapshots: string; metric_results: string;
+    }>(
+      `select
+        (select count(*)::text from contractors where organization_id=$1 and legal_name like 'Synthetic Performance Contractor %') contractors,
+        (select count(*)::text from performance_drivers where organization_id=$1 and display_name like 'Synthetic Performance Driver %') drivers,
+        (select count(distinct period_end)::text from performance_score_snapshots where organization_id=$1) months,
+        (select count(*)::text from performance_metric_observations where organization_id=$1) observations,
+        (select count(*)::text from performance_score_snapshots where organization_id=$1) snapshots,
+        (select count(*)::text from performance_metric_results where organization_id=$1) metric_results`,
+      [organizationId]
+    ));
+    const row = counts.rows[0]!;
+    expect(Number(row.contractors)).toBeGreaterThanOrEqual(30);
+    expect(Number(row.drivers)).toBeGreaterThanOrEqual(30);
+    expect(Number(row.months)).toBeGreaterThanOrEqual(12);
+    expect(Number(row.observations)).toBeGreaterThan(10000);
+    expect(Number(row.snapshots)).toBeGreaterThanOrEqual(700);
+    expect(Number(row.metric_results)).toBeGreaterThan(10000);
+  });
+
+  it('represents the required diverse scenarios and protected/deduplicated evidence', async () => {
+    const organizationId = await firstOrganization();
+    const result = await systemDb(async (db) => db.query<{
+      protected_events: string; duplicate_sources: string; planned_home_days: string; safety_refusals: string; deferred_obligations: string; overdue_obligations: string; coaching_plans: string; equipment_incidents: string;
+    }>(
+      `select
+        (select count(*)::text from performance_canonical_events where organization_id=$1 and event_category='protected') protected_events,
+        (select count(*)::text from performance_event_source_records where organization_id=$1 and canonical_event_id in (select id from performance_canonical_events where organization_id=$1 and canonical_key='SYN-P10-DUP-SPEED-01')) duplicate_sources,
+        (select count(*)::text from performance_availability_records where organization_id=$1 and status='planned_home_time') planned_home_days,
+        (select count(*)::text from performance_load_offers where organization_id=$1 and response_status='safety_refusal') safety_refusals,
+        (select count(*)::text from performance_financial_obligations where organization_id=$1 and status='deferred_approved') deferred_obligations,
+        (select count(*)::text from performance_financial_obligations where organization_id=$1 and status='overdue') overdue_obligations,
+        (select count(*)::text from performance_coaching_plans where organization_id=$1) coaching_plans,
+        (select count(*)::text from performance_equipment_incidents where organization_id=$1) equipment_incidents`,
+      [organizationId]
+    ));
+    expect(Number(result.rows[0]!.protected_events)).toBeGreaterThanOrEqual(1);
+    expect(Number(result.rows[0]!.duplicate_sources)).toBe(3);
+    expect(Number(result.rows[0]!.planned_home_days)).toBeGreaterThanOrEqual(14);
+    expect(Number(result.rows[0]!.safety_refusals)).toBeGreaterThanOrEqual(1);
+    expect(Number(result.rows[0]!.deferred_obligations)).toBeGreaterThanOrEqual(1);
+    expect(Number(result.rows[0]!.overdue_obligations)).toBeGreaterThanOrEqual(1);
+    expect(Number(result.rows[0]!.coaching_plans)).toBeGreaterThanOrEqual(1);
+    expect(Number(result.rows[0]!.equipment_incidents)).toBeGreaterThanOrEqual(2);
+  });
+
+  it('calculates scenario outcomes without revenue overriding safety or outage fabrication', async () => {
+    const organizationId = await firstOrganization();
+    const rows = await systemDb(async (db) => db.query<{ legal_name: string; final_score: string | null; grade: string | null; rating_status: string; safety_ceiling: string; coverage_percent: string }>(
+      `select c.legal_name,ss.final_score::text,ss.grade,ss.rating_status,ss.safety_ceiling::text,ss.coverage_percent::text
+         from performance_score_snapshots ss join contractors c on c.id=ss.contractor_id and c.organization_id=ss.organization_id
+        where ss.organization_id=$1 and ss.subject_type='contractor'
+          and ss.period_end=(select max(period_end) from performance_score_snapshots where organization_id=$1 and subject_type='contractor')
+          and c.legal_name in ('Synthetic Performance Contractor 01 LLC','Synthetic Performance Contractor 02 LLC','Synthetic Performance Contractor 04 LLC')
+        order by c.legal_name`,
+      [organizationId]
+    ));
+    const byName = new Map(rows.rows.map((row) => [row.legal_name, row]));
+    expect(Number(byName.get('Synthetic Performance Contractor 01 LLC')?.final_score)).toBeGreaterThanOrEqual(95);
+    expect(byName.get('Synthetic Performance Contractor 01 LLC')?.grade).toBe('A+');
+    expect(Number(byName.get('Synthetic Performance Contractor 02 LLC')?.safety_ceiling)).toBe(59);
+    expect(Number(byName.get('Synthetic Performance Contractor 02 LLC')?.final_score)).toBeLessThanOrEqual(59);
+    expect(byName.get('Synthetic Performance Contractor 04 LLC')?.rating_status).toBe('insufficient_data');
+    const outage = await systemDb(async (db) => db.query<{ rating_status: string; coverage_percent: string }>(
+      `select ss.rating_status,ss.coverage_percent::text
+         from performance_score_snapshots ss join contractors c on c.id=ss.contractor_id and c.organization_id=ss.organization_id
+        where ss.organization_id=$1 and ss.subject_type='contractor' and c.legal_name='Synthetic Performance Contractor 17 LLC' and ss.period_end=date '2026-09-30'`,
+      [organizationId]
+    ));
+    expect(['provisional', 'insufficient_data']).toContain(outage.rows[0]?.rating_status);
+  });
+
+
+  it('separates multi-driver individual behavior and company-driver business metrics', async () => {
+    const organizationId = await firstOrganization();
+    const result = await systemDb(async (db) => db.query<{ driver_scores: string[]; company_productivity_results: string }>(
+      `with contractor18 as (select id from contractors where organization_id=$1 and legal_name='Synthetic Performance Contractor 18 LLC'),
+       latest as (select max(period_end) period_end from performance_score_snapshots where organization_id=$1)
+       select
+        (select array_agg(distinct ss.final_score::text) from performance_score_snapshots ss join performance_drivers d on d.id=ss.driver_id and d.organization_id=ss.organization_id cross join latest where ss.organization_id=$1 and ss.subject_type='driver' and ss.period_end=latest.period_end and d.contractor_id=(select id from contractor18)) driver_scores,
+        (select count(*)::text from performance_metric_results mr join performance_score_snapshots ss on ss.id=mr.snapshot_id and ss.organization_id=mr.organization_id join performance_drivers d on d.id=ss.driver_id and d.organization_id=ss.organization_id join contractors c on c.id=d.contractor_id and c.organization_id=d.organization_id cross join latest where mr.organization_id=$1 and ss.period_end=latest.period_end and c.legal_name='Synthetic Performance Contractor 19 LLC' and mr.category_code in ('productivity','financial') and mr.confidence_status='not_applicable') company_productivity_results`,
+      [organizationId]
+    ));
+    expect((result.rows[0]?.driver_scores ?? []).filter(Boolean).length).toBeGreaterThan(1);
+    expect(Number(result.rows[0]?.company_productivity_results)).toBeGreaterThan(0);
+  });
+
+  it('keeps score snapshots and metric results immutable on repeat calculation', async () => {
+    const organizationId = await firstOrganization();
+    const firstHash = await systemDb(async (db) => db.query<{ calculation_hash: string }>(`select calculation_hash from performance_score_snapshots where organization_id=$1 order by period_end desc limit 1`, [organizationId]));
+    const { calculatePerformanceSnapshots } = await import('@/lib/performance/calculation-service');
+    const result = await systemDb(async (db) => calculatePerformanceSnapshots(db, organizationId, { periodType: 'calendar_month' }));
+    expect(result.snapshotsInserted).toBe(0);
+    expect(result.snapshotsAlreadyExisting).toBeGreaterThan(0);
+    const secondHash = await systemDb(async (db) => db.query<{ calculation_hash: string }>(`select calculation_hash from performance_score_snapshots where organization_id=$1 order by period_end desc limit 1`, [organizationId]));
+    expect(secondHash.rows[0]?.calculation_hash).toBe(firstHash.rows[0]?.calculation_hash);
+  });
+});
