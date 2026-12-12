@@ -37,6 +37,22 @@ describe('contractor portal mutation and exposure boundary', () => {
     expect(migration).toContain('effective_from <= current_date');
   });
 
+  it('locks contractor projection policies to read-only contractor access with internal-only writes', () => {
+    const migration = readFileSync('db/migrations/0134_contractor_projection_write_lockdown.sql', 'utf8');
+    for (const table of ['contractor_ancillary_price_options','contractor_ancillary_charge_disclosures','contractor_rental_equipment_disclosures','contractor_maintenance_service_disclosures']) {
+      expect(migration).toContain(`create policy contractor_projection_read on ${table}
+  for select`);
+      expect(migration).toContain(`create policy contractor_projection_internal_insert on ${table}
+  for insert`);
+      expect(migration).toContain(`create policy contractor_projection_internal_update on ${table}
+  for update`);
+      expect(migration).toContain(`create policy contractor_projection_internal_delete on ${table}
+  for delete`);
+    }
+    expect(migration).toContain('revoke insert, update, delete');
+    expect(migration).not.toContain("create policy tenant_contractor_isolation");
+  });
+
   it('proves contractor service election inserts are scoped to the authenticated contractor identity', async () => {
     const organizationId = await firstOrganization();
     const userId = await firstUser();
@@ -55,9 +71,9 @@ describe('contractor portal mutation and exposure boundary', () => {
          values($1,$2,1,current_date,'approved_for_modeling',10000,'weekly',$3,$4,now()) returning id`,
         [organizationId, service.rows[0]!.id, `${tag}`.padEnd(64, '0').slice(0, 64), userId]
       );
-      await db.query(
+      const draftVersion = await db.query<{ id: string }>(
         `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,contractor_price_cents,billing_frequency,version_hash,approved_by,approved_at)
-         values($1,$2,2,current_date,'draft',12000,'weekly',$3,$4,now())`,
+         values($1,$2,2,current_date,'draft',12000,'weekly',$3,$4,now()) returning id`,
         [organizationId, service.rows[0]!.id, `${tag}draft`.padEnd(64, '0').slice(0, 64), userId]
       );
       await db.query(`update ancillary_service_price_versions set effective_to=current_date+30 where organization_id=$1 and id=$2`, [organizationId, version.rows[0]!.id]);
@@ -66,7 +82,22 @@ describe('contractor portal mutation and exposure boundary', () => {
          values($1,$2,3,current_date+30,'approved_for_modeling',13000,'weekly',$3,$4,now()) returning id`,
         [organizationId, service.rows[0]!.id, `${tag}future`.padEnd(64, '0').slice(0, 64), userId]
       );
-      return { contractorA: contractorA.rows[0]!.id, contractorB: contractorB.rows[0]!.id, entityId: entity.rows[0]!.id, serviceId: service.rows[0]!.id, versionId: version.rows[0]!.id, futureVersionId: futureVersion.rows[0]!.id };
+      const rentalItem = await db.query<{ id: string }>(
+        `insert into rental_equipment_items(organization_id,item_type,inventory_tag,description,owning_legal_entity_id,synthetic)
+         values($1,'tarps',$2,'Boundary rental item',$3,true) returning id`,
+        [organizationId, `RENT-${tag}`, entity.rows[0]!.id]
+      );
+      const rentalAssignment = await db.query<{ id: string }>(
+        `insert into rental_equipment_assignments(organization_id,rental_equipment_item_id,contractor_id,status,rental_start,weekly_charge_cents,synthetic)
+         values($1,$2,$3,'active',current_date,1000,true) returning id`,
+        [organizationId, rentalItem.rows[0]!.id, contractorA.rows[0]!.id]
+      );
+      const maintenanceOrder = await db.query<{ id: string }>(
+        `insert into maintenance_service_orders(organization_id,contractor_id,service_category,service_provider_entity_id,description,invoice_number,status,selling_price_cents,synthetic)
+         values($1,$2,'preventive_maintenance',$3,'Boundary maintenance',$4,'completed',5000,true) returning id`,
+        [organizationId, contractorA.rows[0]!.id, entity.rows[0]!.id, `MO-${tag}`]
+      );
+      return { contractorA: contractorA.rows[0]!.id, contractorB: contractorB.rows[0]!.id, entityId: entity.rows[0]!.id, serviceId: service.rows[0]!.id, versionId: version.rows[0]!.id, draftVersionId: draftVersion.rows[0]!.id, futureVersionId: futureVersion.rows[0]!.id, rentalAssignmentId: rentalAssignment.rows[0]!.id, maintenanceOrderId: maintenanceOrder.rows[0]!.id };
     });
     await withDbContext({ actorType: 'contractor', organizationId, contractorId: fixture.contractorA }, async (db) => {
       const visibleVersions = await db.query<{ id: string }>(`select price_version_id id from contractor_ancillary_price_options where organization_id=$1 and service_catalog_id=$2 order by version`, [organizationId, fixture.serviceId]);
@@ -111,6 +142,84 @@ describe('contractor portal mutation and exposure boundary', () => {
       )
     );
     expect(publicationVisibility.rows).toEqual([{ status: 'reversed', contractor_publication_state: 'published' }]);
+
+    const writeCharge = await systemDb(async (db) => db.query<{ id: string }>(
+      `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,status,synthetic)
+       values($1,$2,$3,$4,$5,$6,current_date,10000,'reversed',true) returning id`,
+      [organizationId, election.rows[0]!.id, fixture.contractorA, fixture.serviceId, fixture.entityId, `INV-${tag}-write`]
+    ));
+    const contractorWrite = <T>(fn: (db: Parameters<Parameters<typeof withDbContext>[1]>[0]) => Promise<T>) => withDbContext({ actorType: 'contractor', organizationId, contractorId: fixture.contractorA }, fn);
+    const expectRlsDenied = async (promise: Promise<unknown>) => {
+      try {
+        const result = await promise as { rowCount?: number };
+        expect(result.rowCount ?? 0).toBe(0);
+      } catch (error) {
+        expect(String(error instanceof Error ? error.message : error)).toMatch(/row-level security|permission denied/);
+      }
+    };
+
+    await expectRlsDenied(contractorWrite(async (db) => db.query(
+      `insert into contractor_ancillary_price_options(organization_id,service_catalog_id,price_version_id,version,contractor_price_cents,billing_frequency,effective_from)
+       values($1,$2,$3,99,1,'weekly',current_date)`,
+      [organizationId, fixture.serviceId, fixture.draftVersionId]
+    )));
+    await expectRlsDenied(contractorWrite(async (db) => db.query(
+      `update contractor_ancillary_price_options set contractor_price_cents=1 where organization_id=$1 and price_version_id=$2`,
+      [organizationId, fixture.versionId]
+    )));
+    await expectRlsDenied(contractorWrite(async (db) => db.query(
+      `delete from contractor_ancillary_price_options where organization_id=$1 and price_version_id=$2`,
+      [organizationId, fixture.versionId]
+    )));
+
+    await systemDb(async (db) => db.query(`delete from contractor_ancillary_charge_disclosures where organization_id=$1 and charge_event_id=$2`, [organizationId, writeCharge.rows[0]!.id]));
+    await expectRlsDenied(contractorWrite(async (db) => db.query(
+      `insert into contractor_ancillary_charge_disclosures(organization_id,charge_event_id,contractor_id,service_catalog_id,invoice_number,service_date,status,contractor_charge_cents,contractor_publication_state)
+       values($1,$2,$3,$4,$5,current_date,'reversed',10000,'published')`,
+      [organizationId, writeCharge.rows[0]!.id, fixture.contractorA, fixture.serviceId, `INV-${tag}-write`]
+    )));
+    await expectRlsDenied(contractorWrite(async (db) => db.query(
+      `update contractor_ancillary_charge_disclosures set contractor_charge_cents=1 where organization_id=$1 and invoice_number=$2`,
+      [organizationId, `INV-${tag}-reversed`]
+    )));
+    await expectRlsDenied(contractorWrite(async (db) => db.query(
+      `delete from contractor_ancillary_charge_disclosures where organization_id=$1 and invoice_number=$2`,
+      [organizationId, `INV-${tag}-reversed`]
+    )));
+    await systemDb(async (db) => db.query(`update ancillary_service_charge_events set updated_at=now() where organization_id=$1 and id=$2`, [organizationId, writeCharge.rows[0]!.id]));
+
+    await systemDb(async (db) => db.query(`delete from contractor_rental_equipment_disclosures where organization_id=$1 and rental_assignment_id=$2`, [organizationId, fixture.rentalAssignmentId]));
+    await expectRlsDenied(contractorWrite(async (db) => db.query(
+      `insert into contractor_rental_equipment_disclosures(organization_id,rental_assignment_id,contractor_id,inventory_tag,description,status,rental_start)
+       values($1,$2,$3,'x','x','active',current_date)`,
+      [organizationId, fixture.rentalAssignmentId, fixture.contractorA]
+    )));
+    await expectRlsDenied(contractorWrite(async (db) => db.query(
+      `update contractor_rental_equipment_disclosures set weekly_charge_cents=1 where organization_id=$1 and rental_assignment_id=$2`,
+      [organizationId, fixture.rentalAssignmentId]
+    )));
+    await expectRlsDenied(contractorWrite(async (db) => db.query(
+      `delete from contractor_rental_equipment_disclosures where organization_id=$1 and rental_assignment_id=$2`,
+      [organizationId, fixture.rentalAssignmentId]
+    )));
+    await systemDb(async (db) => db.query(`update rental_equipment_assignments set updated_at=now() where organization_id=$1 and id=$2`, [organizationId, fixture.rentalAssignmentId]));
+
+    await systemDb(async (db) => db.query(`delete from contractor_maintenance_service_disclosures where organization_id=$1 and maintenance_order_id=$2`, [organizationId, fixture.maintenanceOrderId]));
+    await expectRlsDenied(contractorWrite(async (db) => db.query(
+      `insert into contractor_maintenance_service_disclosures(organization_id,maintenance_order_id,contractor_id,invoice_number,service_category,description,status,created_at)
+       values($1,$2,$3,'x','other','x','completed',now())`,
+      [organizationId, fixture.maintenanceOrderId, fixture.contractorA]
+    )));
+    await expectRlsDenied(contractorWrite(async (db) => db.query(
+      `update contractor_maintenance_service_disclosures set selling_price_cents=1 where organization_id=$1 and maintenance_order_id=$2`,
+      [organizationId, fixture.maintenanceOrderId]
+    )));
+    await expectRlsDenied(contractorWrite(async (db) => db.query(
+      `delete from contractor_maintenance_service_disclosures where organization_id=$1 and maintenance_order_id=$2`,
+      [organizationId, fixture.maintenanceOrderId]
+    )));
+    await systemDb(async (db) => db.query(`update maintenance_service_orders set updated_at=now() where organization_id=$1 and id=$2`, [organizationId, fixture.maintenanceOrderId]));
+
     const reconciliation = await systemDb(async (db) => db.query<{ projection_name: string; mismatch_count: string }>(`select * from contractor_ancillary_projection_reconciliation()`));
     expect(Object.fromEntries(reconciliation.rows.map((row) => [row.projection_name, Number(row.mismatch_count)]))).toEqual({
       contractor_ancillary_price_options: 0,
