@@ -195,6 +195,7 @@ export async function advanceAncillaryConsentVerificationAction(formData: FormDa
   const approvalRequestKey = requiredString(formData, 'approvalRequestKey');
   if (!/^[A-Za-z0-9_-]{16,128}$/.test(approvalRequestKey)) ancillaryError('approval-request-key-invalid');
   if (!['prepared','reviewed','approved','verified'].includes(eventType)) ancillaryError('invalid-verification-event');
+  if (['reviewed','approved'].includes(eventType) && !optionalString(formData, 'verificationDecisionReason')) ancillaryError('verification-decision-reason-required');
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
       const evidence = await db.query<{ id: string }>(
