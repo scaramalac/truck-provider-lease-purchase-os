@@ -16,16 +16,16 @@ export default async function ContractorPerformancePortalPage({ searchParams }: 
   const data = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
     const snapshot = await db.query<{
       id: string; period_start: string; period_end: string; raw_score: string | null; final_score: string | null; grade: string | null; classification: string; safety_ceiling: string; coverage_percent: string; rating_status: string; lower_bound_score: string | null; upper_bound_score: string | null;
-    }>(`select id,period_start::text,period_end::text,raw_score::text,final_score::text,grade,classification,safety_ceiling::text,coverage_percent::text,rating_status,lower_bound_score::text,upper_bound_score::text from performance_score_snapshots where organization_id=$1 and contractor_id=$2 and subject_type='contractor' order by period_end desc limit 1`, [context.organizationId, context.contractorId]);
+    }>(`select id,period_start::text,period_end::text,raw_score::text,final_score::text,grade,classification,safety_ceiling::text,coverage_percent::text,rating_status,lower_bound_score::text,upper_bound_score::text from performance_score_snapshots where organization_id=$1 and contractor_id=$2 and subject_type='contractor' and period_type='rolling_90' order by period_end desc limit 1`, [context.organizationId, context.contractorId]);
     const current = snapshot.rows[0];
     const metrics = current ? await db.query<{
       id: string; category_code: PerformanceCategory; metric_code: string; max_points: string; earned_points: string | null; confidence_status: string; improvement_explanation: string | null; observed_value: string | null; numerator: string | null; denominator: string | null;
     }>(`select id,category_code,metric_code,max_points::text,earned_points::text,confidence_status,improvement_explanation,observed_value::text,numerator::text,denominator::text from performance_metric_results where organization_id=$1 and snapshot_id=$2 order by category_code,metric_code`, [context.organizationId, current.id]) : { rows: [] as { id: string; category_code: PerformanceCategory; metric_code: string; max_points: string; earned_points: string | null; confidence_status: string; improvement_explanation: string | null; observed_value: string | null; numerator: string | null; denominator: string | null }[] };
-    const history = await db.query<{ period_end: string; final_score: string | null; coverage_percent: string }>(`select period_end::text,final_score::text,coverage_percent::text from performance_score_snapshots where organization_id=$1 and contractor_id=$2 and subject_type='contractor' order by period_end`, [context.organizationId, context.contractorId]);
+    const history = await db.query<{ period_end: string; final_score: string | null; coverage_percent: string }>(`select period_end::text,final_score::text,coverage_percent::text from performance_score_snapshots where organization_id=$1 and contractor_id=$2 and subject_type='contractor' and period_type='rolling_90' order by period_end`, [context.organizationId, context.contractorId]);
     const drivers = await db.query<{ id: string; display_name: string; final_score: string | null; grade: string | null; rating_status: string; coverage_percent: string }>(
       `select ss.id,d.display_name,ss.final_score::text,ss.grade,ss.rating_status,ss.coverage_percent::text
        from performance_score_snapshots ss join performance_drivers d on d.id=ss.driver_id and d.organization_id=ss.organization_id
-       where ss.organization_id=$1 and ss.contractor_id=$2 and ss.subject_type='driver' and ss.period_end=(select max(period_end) from performance_score_snapshots where organization_id=$1 and contractor_id=$2 and subject_type='driver')
+       where ss.organization_id=$1 and ss.contractor_id=$2 and ss.subject_type='driver' and ss.period_type='rolling_90' and ss.period_end=(select max(period_end) from performance_score_snapshots where organization_id=$1 and contractor_id=$2 and subject_type='driver' and period_type='rolling_90')
        order by d.display_name`,
       [context.organizationId, context.contractorId]
     );
@@ -71,7 +71,7 @@ export default async function ContractorPerformancePortalPage({ searchParams }: 
         <Card title="Category breakdown" subtitle="Each bar shows actual category performance; the percentage shown beside it is the configured category weight.">
           <div className="space-y-4">{categorySummaries.map((row) => <PerformanceCategoryBar key={row.category} label={performanceCategoryLabels[row.category]} score={row.score} weight={performanceCategoryWeights[row.category]} color={performanceCategoryColors[row.category]} {...(row.missing ? { detail: `${row.missing} item${row.missing === 1 ? '' : 's'} missing or provisional` } : {})} />)}</div>
         </Card>
-        <Card title="Monthly trend" subtitle="Synthetic immutable monthly snapshots; missing months are not fabricated.">
+        <Card title="Rolling 90-day trend" subtitle="Synthetic immutable rolling 90-day snapshots; missing months are not fabricated.">
           <PerformanceTrendChart points={trendPoints} />
         </Card>
       </section>

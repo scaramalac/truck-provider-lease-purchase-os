@@ -70,11 +70,11 @@ describe('performance scoring deterministic policy', () => {
   });
 
   it('calculates adverse metric rates by exposure rather than raw counts', () => {
-    const roadside = calculateMetric(definition('roadside_violations_weighted'), { numerator: 1, denominator: 1000 });
+    const roadside = calculateMetric(definition('roadside_violations_weighted'), { numerator: 5, denominator: 5000 });
     expect(roadside.observedValue).toBe(1);
     expect(roadside.metricScore).toBe(90);
     expect(roadside.earnedPoints).toBe(10.8);
-    const twiceExposureSameRate = calculateMetric(definition('roadside_violations_weighted'), { numerator: 2, denominator: 2000 });
+    const twiceExposureSameRate = calculateMetric(definition('roadside_violations_weighted'), { numerator: 10, denominator: 10000 });
     expect(twiceExposureSameRate.metricScore).toBe(90);
   });
 

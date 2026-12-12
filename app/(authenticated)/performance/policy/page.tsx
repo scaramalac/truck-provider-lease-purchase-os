@@ -15,7 +15,7 @@ function scoreText(value: number | null) {
 }
 
 type VersionRow = {
-  id: string; version_number: number; status: string; effective_from: string; immutable: boolean; config_hash: string; created_by: string | null; management_approved_at: string | null; category_weights: Record<string, number>; safety_ceilings: Record<string, number>; prohibited_use_rules: Record<string, unknown>;
+  id: string; version_number: number; status: string; effective_from: string; immutable: boolean; config_hash: string; created_by: string | null; management_approved_at: string | null; category_weights: Record<string, number>; safety_ceilings: Record<string, number>; exposure_requirements: Record<string, unknown>; recency_weights: Record<string, unknown>; data_quality_rules: Record<string, unknown>; prohibited_use_rules: Record<string, unknown>;
 };
 type MetricRow = {
   id: string; policy_version_id: string; category_code: PerformanceCategory; metric_code: string; display_name: string; max_points: string; direction: string; exposure_type: string; standard_exposure_unit: string; target_rate: string; zero_threshold: string; minimum_exposure: string; enabled: boolean; display_order: number;
@@ -31,7 +31,7 @@ export default async function PerformancePolicyWorkspacePage({ searchParams }: {
   const context = await requireManagementContext('performance.manage');
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const policy = await db.query<{ id: string; code: string; name: string; population_type: string; status: string; operational_activation_status: string }>(`select id,code,name,population_type,status,operational_activation_status from performance_scorecard_policies where organization_id=$1 order by created_at limit 1`, [context.organizationId]);
-    const versions = policy.rows[0] ? await db.query<VersionRow>(`select id,version_number,status,effective_from::text,immutable,config_hash,created_by,management_approved_at::text,category_weights,safety_ceilings,prohibited_use_rules from performance_scorecard_policy_versions where organization_id=$1 and policy_id=$2 order by version_number desc`, [context.organizationId, policy.rows[0]!.id]) : { rows: [] as VersionRow[] };
+    const versions = policy.rows[0] ? await db.query<VersionRow>(`select id,version_number,status,effective_from::text,immutable,config_hash,created_by,management_approved_at::text,category_weights,safety_ceilings,exposure_requirements,recency_weights,data_quality_rules,prohibited_use_rules from performance_scorecard_policy_versions where organization_id=$1 and policy_id=$2 order by version_number desc`, [context.organizationId, policy.rows[0]!.id]) : { rows: [] as VersionRow[] };
     const activeVersion = versions.rows.find((row) => ['approved_for_synthetic_modeling','approved_for_shadow','active'].includes(row.status)) ?? versions.rows[0];
     const metrics = activeVersion ? await db.query<MetricRow>(`select id,policy_version_id,category_code,metric_code,display_name,max_points::text,direction,exposure_type,standard_exposure_unit::text,target_rate::text,zero_threshold::text,minimum_exposure::text,enabled,display_order from performance_metric_definitions where organization_id=$1 and policy_version_id=$2 order by display_order,metric_code`, [context.organizationId, activeVersion.id]) : { rows: [] as MetricRow[] };
     const allMetrics = policy.rows[0] ? await db.query<MetricRow>(`select md.id,md.policy_version_id,md.category_code,md.metric_code,md.display_name,md.max_points::text,md.direction,md.exposure_type,md.standard_exposure_unit::text,md.target_rate::text,md.zero_threshold::text,md.minimum_exposure::text,md.enabled,md.display_order from performance_metric_definitions md join performance_scorecard_policy_versions pv on pv.id=md.policy_version_id and pv.organization_id=md.organization_id where md.organization_id=$1 and pv.policy_id=$2 order by md.display_order,md.metric_code`, [context.organizationId, policy.rows[0]!.id]) : { rows: [] as MetricRow[] };
@@ -43,6 +43,16 @@ export default async function PerformancePolicyWorkspacePage({ searchParams }: {
     return <div><PageHeader title="Performance policy workspace" description="No synthetic performance policy exists. Run the synthetic seed before configuring policy versions." /></div>;
   }
   const active = data.activeVersion;
+  const driverTypeOptions = [
+    ['company_driver', 'Company driver'],
+    ['owner_operator', 'Owner-operator'],
+    ['lease_purchase_contractor', 'Lease-purchase contractor'],
+    ['contractor_owned_tractor', 'Contractor-owned tractor'],
+    ['additional_contractor_driver', 'Additional contractor driver'],
+    ['team_driver', 'Team driver']
+  ] as const;
+  const configuredSubjectTypes = Array.isArray(active.exposure_requirements.applicableSubjectTypes) ? active.exposure_requirements.applicableSubjectTypes : ['driver', 'contractor'];
+  const configuredDriverTypes = Array.isArray(active.exposure_requirements.applicableDriverTypes) ? active.exposure_requirements.applicableDriverTypes : driverTypeOptions.map(([value]) => value);
   const totalMetricPoints = data.metrics.filter((metric) => metric.enabled).reduce((sum, metric) => sum + Number(metric.max_points), 0);
   const versionIds = new Set(data.versions.map((version) => version.id));
   const baselineVersion = data.versions.find((version) => version.id === params.compareA && versionIds.has(version.id)) ?? active;
@@ -72,7 +82,19 @@ export default async function PerformancePolicyWorkspacePage({ searchParams }: {
   });
   const configurationDiffs = [
     ...categories.map((category) => ({ label: `${performanceCategoryLabels[category]} weight`, baseline: Number(baselineVersion.category_weights[category] ?? performanceCategoryWeights[category]), candidate: Number(candidateVersion.category_weights[category] ?? performanceCategoryWeights[category]), suffix: 'points' })),
-    ...(['serious','major','critical'] as const).map((level) => ({ label: `${level} safety ceiling`, baseline: Number(baselineVersion.safety_ceilings[level] ?? { serious: 79, major: 59, critical: 39 }[level]), candidate: Number(candidateVersion.safety_ceilings[level] ?? { serious: 79, major: 59, critical: 39 }[level]), suffix: 'score cap' }))
+    ...(['serious','major','critical'] as const).map((level) => ({ label: `${level} safety ceiling`, baseline: Number(baselineVersion.safety_ceilings[level] ?? { serious: 79, major: 59, critical: 39 }[level]), candidate: Number(candidateVersion.safety_ceilings[level] ?? { serious: 79, major: 59, critical: 39 }[level]), suffix: 'score cap' })),
+    ...([
+      ['lookback window', 'recency_weights', 'lookbackDays', 90, 'days'],
+      ['current-month recency weight', 'recency_weights', 'days0To30', 1, 'weight'],
+      ['31–60 day recency weight', 'recency_weights', 'days31To60', 0.75, 'weight'],
+      ['61–90 day recency weight', 'recency_weights', 'days61To90', 0.5, 'weight'],
+      ['91+ day recency weight', 'recency_weights', 'days91Plus', 0.25, 'weight'],
+      ['minimum elapsed time', 'exposure_requirements', 'minimumElapsedDays', 21, 'days'],
+      ['standard coverage threshold', 'exposure_requirements', 'standardCoveragePercent', 85, '%'],
+      ['provisional coverage threshold', 'exposure_requirements', 'provisionalCoveragePercent', 70, '%']
+    ] as const).map(([label, group, key, fallback, suffix]) => ({ label, baseline: Number((baselineVersion[group] as Record<string, unknown>)[key] ?? fallback), candidate: Number((candidateVersion[group] as Record<string, unknown>)[key] ?? fallback), suffix })),
+    { label: 'applicable subject population count', baseline: Array.isArray(baselineVersion.exposure_requirements.applicableSubjectTypes) ? baselineVersion.exposure_requirements.applicableSubjectTypes.length : 2, candidate: Array.isArray(candidateVersion.exposure_requirements.applicableSubjectTypes) ? candidateVersion.exposure_requirements.applicableSubjectTypes.length : 2, suffix: 'subject types' },
+    { label: 'applicable driver population count', baseline: Array.isArray(baselineVersion.exposure_requirements.applicableDriverTypes) ? baselineVersion.exposure_requirements.applicableDriverTypes.length : 6, candidate: Array.isArray(candidateVersion.exposure_requirements.applicableDriverTypes) ? candidateVersion.exposure_requirements.applicableDriverTypes.length : 6, suffix: 'driver types' }
   ];
   const changedConfigurationCount = configurationDiffs.filter((row) => row.baseline !== row.candidate).length + metricDiffs.filter((row) => row.changed).length;
 
@@ -149,7 +171,7 @@ export default async function PerformancePolicyWorkspacePage({ searchParams }: {
           ])} />
         </div>
       </div>
-      <p className="mt-4 text-xs leading-5 text-muted">Backtest scope: existing deduplicated synthetic metric observations and existing safety-gate activation facts are recalculated with the selected version&apos;s weights, thresholds, exposure minimums and configured ceiling values. It is a sensitivity preview, not evidence that a different policy is fair, calibrated, legally permissible or production-ready.</p>
+      <p className="mt-4 text-xs leading-5 text-muted">Backtest scope: existing deduplicated synthetic metric observations and existing safety-gate activation facts are recalculated with the selected version&apos;s weights, thresholds, exposure minimums, lookback/recency/data-quality configuration and configured ceiling values. It is a sensitivity preview, not evidence that a different policy is fair, calibrated, legally permissible or production-ready.</p>
     </Card>
 
     <form action={createPerformancePolicyDraftAction} className="space-y-5">
@@ -160,6 +182,23 @@ export default async function PerformancePolicyWorkspacePage({ searchParams }: {
             <Field label="Draft effective date"><input className={inputClass} type="date" name="effectiveFrom" required /></Field>
             <div className="rounded-2xl border border-border bg-panel/45 p-4"><h3 className="font-semibold">Safety ceilings</h3><div className="mt-3 grid gap-3">{(['serious','major','critical'] as const).map((level) => <Field key={level} label={`${level} ceiling`}><input className={inputClass} type="number" step="1" min="0" max="100" name={`ceiling:${level}`} defaultValue={Number(active.safety_ceilings[level] ?? { serious: 79, major: 59, critical: 39 }[level])} /></Field>)}</div></div>
             <div className="rounded-2xl border border-border bg-panel/45 p-4"><h3 className="font-semibold">Category weights</h3><div className="mt-3 grid gap-3">{categories.map((category) => <label key={category} className="flex items-center gap-3 text-sm font-semibold"><span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: performanceCategoryColors[category] }} /><span className="min-w-0 flex-1">{performanceCategoryLabels[category]}</span><input className="input-compact w-20" type="number" step="0.01" min="0" max="100" name={`weight:${category}`} defaultValue={Number(active.category_weights[category] ?? performanceCategoryWeights[category])} aria-label={`${performanceCategoryLabels[category]} weight`} /></label>)}</div><p className="mt-3 text-xs text-muted">Weights must total exactly 100. Enabled metric max points must sum to each category weight.</p></div>
+            <div className="rounded-2xl border border-border bg-panel/45 p-4"><h3 className="font-semibold">Rolling window and recency</h3><div className="mt-3 grid gap-3">
+              <Field label="Lookback days"><input className={inputClass} type="number" min="30" max="365" step="1" name="recency:lookbackDays" defaultValue={Number(active.recency_weights.lookbackDays ?? 90)} /></Field>
+              <Field label="0–30 day weight"><input className={inputClass} type="number" min="0" max="1" step="0.01" name="recency:days0To30" defaultValue={Number(active.recency_weights.days0To30 ?? 1)} /></Field>
+              <Field label="31–60 day weight"><input className={inputClass} type="number" min="0" max="1" step="0.01" name="recency:days31To60" defaultValue={Number(active.recency_weights.days31To60 ?? 0.75)} /></Field>
+              <Field label="61–90 day weight"><input className={inputClass} type="number" min="0" max="1" step="0.01" name="recency:days61To90" defaultValue={Number(active.recency_weights.days61To90 ?? 0.5)} /></Field>
+              <Field label="91+ day weight"><input className={inputClass} type="number" min="0" max="1" step="0.01" name="recency:days91Plus" defaultValue={Number(active.recency_weights.days91Plus ?? 0.25)} /></Field>
+            </div><p className="mt-3 text-xs text-muted">Weights must not increase for older periods and apply equally to event numerators and eligible exposure denominators.</p></div>
+            <div className="rounded-2xl border border-border bg-panel/45 p-4"><h3 className="font-semibold">Exposure and data quality</h3><div className="mt-3 grid gap-3">
+              <Field label="Minimum elapsed days"><input className={inputClass} type="number" min="1" max="365" step="1" name="exposure:minimumElapsedDays" defaultValue={Number(active.exposure_requirements.minimumElapsedDays ?? 21)} /></Field>
+              <Field label="Standard coverage percent"><input className={inputClass} type="number" min="50" max="100" step="1" name="quality:standardCoveragePercent" defaultValue={Number(active.exposure_requirements.standardCoveragePercent ?? 85)} /></Field>
+              <Field label="Provisional coverage percent"><input className={inputClass} type="number" min="0" max="100" step="1" name="quality:provisionalCoveragePercent" defaultValue={Number(active.exposure_requirements.provisionalCoveragePercent ?? 70)} /></Field>
+            </div><p className="mt-3 text-xs text-muted">Missing or outage-affected numerator and denominator evidence is excluded; protected events and canonical duplicate handling are mandatory locked controls.</p></div>
+            <div className="rounded-2xl border border-border bg-panel/45 p-4"><h3 className="font-semibold">Applicable populations</h3><div className="mt-3 grid gap-3 text-sm font-semibold">
+              <label className="flex items-center gap-2"><input type="checkbox" name="population:subject:driver" defaultChecked={configuredSubjectTypes.includes('driver')} /> Individual drivers</label>
+              <label className="flex items-center gap-2"><input type="checkbox" name="population:subject:contractor" defaultChecked={configuredSubjectTypes.includes('contractor')} /> Contracting businesses</label>
+              <div className="mt-2 border-t border-border pt-3">{driverTypeOptions.map(([value, label]) => <label key={value} className="mb-2 flex items-center gap-2"><input type="checkbox" name={`population:driver:${value}`} defaultChecked={configuredDriverTypes.includes(value)} /> {label}</label>)}</div>
+            </div><p className="mt-3 text-xs text-muted">Population restrictions determine which subjects receive calculated snapshots; they never transfer one driver&apos;s event to another driver.</p></div>
           </div>
           <div className="min-w-0">
             <DataTable caption="Editable performance metric policy configuration" tableKey="performance-policy-metrics" headers={['Category','Metric','Enabled','Max points','Target','Zero threshold','Minimum exposure','Exposure']} rows={data.metrics.map((metric) => [

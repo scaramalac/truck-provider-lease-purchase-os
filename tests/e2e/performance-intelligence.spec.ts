@@ -62,6 +62,14 @@ test('management performance command center, immutable scorecard, policy workspa
   await expect(page.getByText('no automated adverse action', { exact: true })).toBeVisible();
   await expect(page.getByText('Synthetic Performance Contractor 01 LLC').first()).toBeVisible();
   await expect(page.getByText('Driver-level latest snapshots')).toBeVisible();
+  await expect(page.getByText(/rolling 90-day primary/i)).toBeVisible();
+  await page.getByLabel('Score window').selectOption('calendar_month');
+  await page.getByRole('button', { name: 'Apply' }).click();
+  await expect(page).toHaveURL(/periodType=calendar_month/);
+  await expect(page.getByText('Calendar month fleet score trend')).toBeVisible();
+  await page.getByLabel('Score window').selectOption('rolling_90');
+  await page.getByRole('button', { name: 'Apply' }).click();
+  await expect(page).toHaveURL(/periodType=rolling_90/);
   await expectNoHorizontalOverflow(page);
   await expectNoSeriousAxe(page);
 
@@ -86,9 +94,27 @@ test('management performance command center, immutable scorecard, policy workspa
   await expect(page.getByRole('heading', { name: 'Performance policy workspace' })).toBeVisible();
   await expect(page.getByText('Production operational activation remains blocked')).toBeVisible();
   await expect(page.getByRole('region', { name: 'Editable performance metric' }).getByText('Weighted roadside violations')).toBeVisible();
+  await expect(page.getByText('Rolling window and recency')).toBeVisible();
+  await expect(page.getByText('Exposure and data quality')).toBeVisible();
+  await expect(page.getByText('Applicable populations')).toBeVisible();
   await page.getByLabel('Draft effective date').fill('2027-01-01');
+  await page.getByLabel('Lookback days').fill('120');
+  await page.getByLabel('91+ day weight').fill('0.2');
+  await page.getByLabel('Minimum elapsed days').fill('30');
+  await page.getByLabel('Standard coverage percent').fill('80');
+  await page.getByLabel('Provisional coverage percent').fill('65');
+  await page.getByLabel('Company driver').uncheck();
   await page.getByRole('button', { name: 'Create immutable-review draft' }).click();
   await expect(page.getByText('draft', { exact: true }).first()).toBeVisible();
+  const draftConfig = await systemDb(async (db) => db.query<{ exposure_requirements: Record<string, unknown>; recency_weights: Record<string, unknown> }>(
+    `select exposure_requirements,recency_weights from performance_scorecard_policy_versions order by version_number desc limit 1`
+  ));
+  expect(Number(draftConfig.rows[0]?.recency_weights.lookbackDays)).toBe(120);
+  expect(Number(draftConfig.rows[0]?.recency_weights.days91Plus)).toBe(0.2);
+  expect(Number(draftConfig.rows[0]?.exposure_requirements.minimumElapsedDays)).toBe(30);
+  expect(Number(draftConfig.rows[0]?.exposure_requirements.standardCoveragePercent)).toBe(80);
+  expect(Number(draftConfig.rows[0]?.exposure_requirements.provisionalCoveragePercent)).toBe(65);
+  expect(draftConfig.rows[0]?.exposure_requirements.applicableDriverTypes).not.toContain('company_driver');
   await page.getByRole('button', { name: 'Submit' }).first().click();
   await expect(page.getByText('pending management approval', { exact: true }).first()).toBeVisible();
   await expectNoHorizontalOverflow(page);

@@ -76,8 +76,8 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     const rows = await systemDb(async (db) => db.query<{ legal_name: string; final_score: string | null; grade: string | null; rating_status: string; safety_ceiling: string; coverage_percent: string }>(
       `select c.legal_name,ss.final_score::text,ss.grade,ss.rating_status,ss.safety_ceiling::text,ss.coverage_percent::text
          from performance_score_snapshots ss join contractors c on c.id=ss.contractor_id and c.organization_id=ss.organization_id
-        where ss.organization_id=$1 and ss.subject_type='contractor'
-          and ss.period_end=(select max(period_end) from performance_score_snapshots where organization_id=$1 and subject_type='contractor')
+        where ss.organization_id=$1 and ss.subject_type='contractor' and ss.period_type='rolling_90'
+          and ss.period_end=(select max(period_end) from performance_score_snapshots where organization_id=$1 and subject_type='contractor' and period_type='rolling_90')
           and c.legal_name in ('Synthetic Performance Contractor 01 LLC','Synthetic Performance Contractor 02 LLC','Synthetic Performance Contractor 04 LLC')
         order by c.legal_name`,
       [organizationId]
@@ -91,7 +91,7 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     const outage = await systemDb(async (db) => db.query<{ rating_status: string; coverage_percent: string }>(
       `select ss.rating_status,ss.coverage_percent::text
          from performance_score_snapshots ss join contractors c on c.id=ss.contractor_id and c.organization_id=ss.organization_id
-        where ss.organization_id=$1 and ss.subject_type='contractor' and c.legal_name='Synthetic Performance Contractor 17 LLC' and ss.period_end=date '2026-09-30'`,
+        where ss.organization_id=$1 and ss.subject_type='contractor' and ss.period_type='rolling_90' and c.legal_name='Synthetic Performance Contractor 17 LLC' and ss.period_end=date '2026-09-30'`,
       [organizationId]
     ));
     expect(['provisional', 'insufficient_data']).toContain(outage.rows[0]?.rating_status);
@@ -102,9 +102,9 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     const organizationId = await firstOrganization();
     const result = await systemDb(async (db) => db.query<{ driver_scores: string[]; company_productivity_results: string }>(
       `with contractor18 as (select id from contractors where organization_id=$1 and legal_name='Synthetic Performance Contractor 18 LLC'),
-       latest as (select max(period_end) period_end from performance_score_snapshots where organization_id=$1)
+       latest as (select max(period_end) period_end from performance_score_snapshots where organization_id=$1 and period_type='rolling_90')
        select
-        (select array_agg(distinct ss.final_score::text) from performance_score_snapshots ss join performance_drivers d on d.id=ss.driver_id and d.organization_id=ss.organization_id cross join latest where ss.organization_id=$1 and ss.subject_type='driver' and ss.period_end=latest.period_end and d.contractor_id=(select id from contractor18)) driver_scores,
+        (select array_agg(distinct ss.final_score::text) from performance_score_snapshots ss join performance_drivers d on d.id=ss.driver_id and d.organization_id=ss.organization_id cross join latest where ss.organization_id=$1 and ss.subject_type='driver' and ss.period_type='rolling_90' and ss.period_end=latest.period_end and d.contractor_id=(select id from contractor18)) driver_scores,
         (select count(*)::text from performance_metric_results mr join performance_score_snapshots ss on ss.id=mr.snapshot_id and ss.organization_id=mr.organization_id join performance_drivers d on d.id=ss.driver_id and d.organization_id=ss.organization_id join contractors c on c.id=d.contractor_id and c.organization_id=d.organization_id cross join latest where mr.organization_id=$1 and ss.period_end=latest.period_end and c.legal_name='Synthetic Performance Contractor 19 LLC' and mr.category_code in ('productivity','financial') and mr.confidence_status='not_applicable') company_productivity_results`,
       [organizationId]
     ));
@@ -175,7 +175,7 @@ describe('synthetic performance fleet and calculation pipeline', () => {
       const backtest = await backtestPerformancePolicyVersion(db, organizationId, version.rows[0]!.id);
       const snapshots = await db.query<{ contractor_id: string; final_score: string | null; coverage_percent: string }>(
         `select contractor_id,final_score::text,coverage_percent::text from performance_score_snapshots
-          where organization_id=$1 and subject_type='contractor' and period_end=$2::date`,
+          where organization_id=$1 and subject_type='contractor' and period_type='rolling_90' and period_end=$2::date`,
         [organizationId, backtest.periodEnd]
       );
       return { backtest, snapshots: snapshots.rows };
@@ -193,12 +193,15 @@ describe('synthetic performance fleet and calculation pipeline', () => {
 
   it('keeps score snapshots and metric results immutable on repeat calculation', async () => {
     const organizationId = await firstOrganization();
-    const firstHash = await systemDb(async (db) => db.query<{ calculation_hash: string }>(`select calculation_hash from performance_score_snapshots where organization_id=$1 order by period_end desc limit 1`, [organizationId]));
+    const firstHash = await systemDb(async (db) => db.query<{ calculation_hash: string }>(`select calculation_hash from performance_score_snapshots where organization_id=$1 and period_type='rolling_90' order by period_end desc limit 1`, [organizationId]));
     const { calculatePerformanceSnapshots } = await import('@/lib/performance/calculation-service');
     const result = await systemDb(async (db) => calculatePerformanceSnapshots(db, organizationId, { periodType: 'calendar_month' }));
+    const rollingResult = await systemDb(async (db) => calculatePerformanceSnapshots(db, organizationId, { periodType: 'rolling_90' }));
     expect(result.snapshotsInserted).toBe(0);
     expect(result.snapshotsAlreadyExisting).toBeGreaterThan(0);
-    const secondHash = await systemDb(async (db) => db.query<{ calculation_hash: string }>(`select calculation_hash from performance_score_snapshots where organization_id=$1 order by period_end desc limit 1`, [organizationId]));
+    expect(rollingResult.snapshotsInserted).toBe(0);
+    expect(rollingResult.snapshotsAlreadyExisting).toBeGreaterThan(0);
+    const secondHash = await systemDb(async (db) => db.query<{ calculation_hash: string }>(`select calculation_hash from performance_score_snapshots where organization_id=$1 and period_type='rolling_90' order by period_end desc limit 1`, [organizationId]));
     expect(secondHash.rows[0]?.calculation_hash).toBe(firstHash.rows[0]?.calculation_hash);
   });
 });

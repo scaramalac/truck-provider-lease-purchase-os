@@ -197,9 +197,9 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
         policyId,
         JSON.stringify(config.categoryWeights),
         JSON.stringify({ none: 100, serious: 79, major: 59, critical: 39 }),
-        JSON.stringify({ standardCoveragePercent: 85, provisionalCoveragePercent: 70 }),
-        JSON.stringify({ days0To30: 1, days31To60: 0.75, days61To90: 0.5 }),
-        JSON.stringify({ missingData: 'provisional_or_insufficient', noPerfectScoreForOutages: true }),
+        JSON.stringify({ minimumElapsedDays: 21, standardCoveragePercent: 85, provisionalCoveragePercent: 70, applicableSubjectTypes: ['driver','contractor'], applicableDriverTypes: ['company_driver','owner_operator','lease_purchase_contractor','contractor_owned_tractor','additional_contractor_driver','team_driver'] }),
+        JSON.stringify({ lookbackDays: 90, days0To30: 1, days31To60: 0.75, days61To90: 0.5, days91Plus: 0.25 }),
+        JSON.stringify({ missingData: 'provisional_or_insufficient', noPerfectScoreForOutages: true, outageExposureHandling: 'exclude_unverified_numerator_and_denominator', duplicateEventHandling: 'merge_canonical_before_scoring', protectedEventHandling: 'exclude_from_score' }),
         JSON.stringify({ pspOngoingScoring: 'prohibited', automaticAdverseAction: 'prohibited', revenueCannotOffsetSafety: true }),
         sha256(config),
         ownerId
@@ -557,24 +557,35 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
     );
   }
 
-  const calculation = await calculatePerformanceSnapshots(db, organizationId, { periodType: 'calendar_month' });
+  const calculatedPeriodTypes = ['calendar_month', 'rolling_30', 'rolling_90', 'rolling_180', 'rolling_365', 'calendar_quarter', 'year_to_date', 'lifetime'];
+  const periodCalculations = [];
+  for (const periodType of calculatedPeriodTypes) {
+    periodCalculations.push(await calculatePerformanceSnapshots(db, organizationId, { periodType }));
+  }
+  const calculation = {
+    policyVersionId: periodCalculations[0]!.policyVersionId,
+    periodType: calculatedPeriodTypes.join('+'),
+    snapshotsInserted: periodCalculations.reduce((sum, result) => sum + result.snapshotsInserted, 0),
+    metricResultsInserted: periodCalculations.reduce((sum, result) => sum + result.metricResultsInserted, 0),
+    snapshotsAlreadyExisting: periodCalculations.reduce((sum, result) => sum + result.snapshotsAlreadyExisting, 0)
+  };
   const safetyRule = await db.query<{ id: string }>(`select id from performance_alert_rules where organization_id=$1 and code='P10-SAFETY-GATE'`, [organizationId]);
   const coverageRule = await db.query<{ id: string }>(`select id from performance_alert_rules where organization_id=$1 and code='P10-LOW-COVERAGE'`, [organizationId]);
   const overdueRule = await db.query<{ id: string }>(`select id from performance_alert_rules where organization_id=$1 and code='P10-OVERDUE-OBLIGATION'`, [organizationId]);
   const equipmentRule = await db.query<{ id: string }>(`select id from performance_alert_rules where organization_id=$1 and code='P10-REPEAT-EQUIPMENT'`, [organizationId]);
-  const latestPeriod = await db.query<{ period_end: string }>(`select max(period_end)::text period_end from performance_score_snapshots where organization_id=$1 and subject_type='contractor'`, [organizationId]);
+  const latestPeriod = await db.query<{ period_end: string }>(`select max(period_end)::text period_end from performance_score_snapshots where organization_id=$1 and subject_type='contractor' and period_type='rolling_90'`, [organizationId]);
   if (safetyRule.rows[0] && coverageRule.rows[0] && overdueRule.rows[0] && equipmentRule.rows[0] && latestPeriod.rows[0]?.period_end) {
     await db.query(
       `insert into performance_alert_events(organization_id,alert_rule_id,contractor_id,driver_id,dedupe_key,severity,title,detail,status,synthetic)
        select ss.organization_id,$2,ss.contractor_id,null,'safety-' || ss.id::text,'critical','Verified safety gate review required','Synthetic immutable snapshot is capped by verified safety evidence. Human investigation and protected-process review are mandatory; no automatic adverse action is authorized.','open',true
-       from performance_score_snapshots ss where ss.organization_id=$1 and ss.subject_type='contractor' and ss.period_end=$3::date and ss.rating_status='safety_review_required'
+       from performance_score_snapshots ss where ss.organization_id=$1 and ss.subject_type='contractor' and ss.period_type='rolling_90' and ss.period_end=$3::date and ss.rating_status='safety_review_required'
        on conflict do nothing`,
       [organizationId, safetyRule.rows[0].id, latestPeriod.rows[0].period_end]
     );
     await db.query(
       `insert into performance_alert_events(organization_id,alert_rule_id,contractor_id,driver_id,dedupe_key,severity,title,detail,status,synthetic)
        select ss.organization_id,$2,ss.contractor_id,null,'coverage-' || ss.id::text,'warning','Reduced performance-data confidence','Synthetic metric-level coverage is below the configured 85 percent warning threshold; missing evidence must not be treated as clean performance or violation-free performance.','open',true
-       from performance_score_snapshots ss where ss.organization_id=$1 and ss.subject_type='contractor' and ss.period_end=$3::date and ss.coverage_percent < 85
+       from performance_score_snapshots ss where ss.organization_id=$1 and ss.subject_type='contractor' and ss.period_type='rolling_90' and ss.period_end=$3::date and ss.coverage_percent < 85
        on conflict do nothing`,
       [organizationId, coverageRule.rows[0].id, latestPeriod.rows[0].period_end]
     );

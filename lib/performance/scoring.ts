@@ -48,6 +48,8 @@ export interface PerformanceMetricDefinition {
 export interface MetricObservation {
   numerator: number | null;
   denominator: number | null;
+  periodStart?: string | null;
+  periodEnd?: string | null;
   applicable?: boolean;
   confidenceStatus?: ConfidenceStatus;
   exclusionReason?: string;
@@ -81,6 +83,8 @@ export interface CompositeInput {
   categories: CategoryAssessment[];
   activeSafetyCeiling?: number | null;
   disputed?: boolean;
+  standardCoveragePercent?: number;
+  provisionalCoveragePercent?: number;
 }
 
 export interface CompositeResult {
@@ -114,11 +118,11 @@ export interface CompositeResult {
 }
 
 export const defaultPerformanceMetricDefinitions: PerformanceMetricDefinition[] = [
-  metric('safety', 'roadside_violations_weighted', 'Weighted roadside violations', 12, 'lower_is_better', 'monitored_miles', 1000, 0, 10, 500),
-  metric('safety', 'preventable_accidents_weighted', 'Weighted preventable accidents', 8, 'lower_is_better', 'monitored_miles', 1000, 0, 0.5, 500),
-  metric('safety', 'speeding_events_weighted', 'Weighted speeding events', 6, 'lower_is_better', 'monitored_miles', 1000, 0, 5, 500),
+  metric('safety', 'roadside_violations_weighted', 'Weighted roadside violations', 12, 'lower_is_better', 'monitored_miles', 1000, 0, 10, 5000),
+  metric('safety', 'preventable_accidents_weighted', 'Weighted preventable accidents', 8, 'lower_is_better', 'monitored_miles', 1000, 0, 0.5, 5000),
+  metric('safety', 'speeding_events_weighted', 'Weighted speeding events', 6, 'lower_is_better', 'monitored_miles', 1000, 0, 5, 5000),
   metric('safety', 'hos_unsafe_operation_weighted', 'HOS and unsafe-operation events', 5, 'lower_is_better', 'driving_hours', 100, 0, 2, 20),
-  metric('safety', 'telematics_behavior_weighted', 'Harsh, distraction and seatbelt events', 4, 'lower_is_better', 'monitored_miles', 1000, 0, 8, 500),
+  metric('safety', 'telematics_behavior_weighted', 'Harsh, distraction and seatbelt events', 4, 'lower_is_better', 'monitored_miles', 1000, 0, 8, 5000),
   metric('compliance', 'inspection_compliance_rate', 'Required inspection completion', 5, 'higher_is_better', 'inspection_opportunities', 100, 100, 75, 5),
   metric('compliance', 'cargo_securement_compliance_rate', 'Cargo securement completion', 4, 'higher_is_better', 'applicable_opportunities', 100, 100, 75, 5),
   metric('compliance', 'logs_document_completion_rate', 'Log and document completion', 3, 'higher_is_better', 'required_documents', 100, 100, 80, 10),
@@ -132,8 +136,8 @@ export const defaultPerformanceMetricDefinitions: PerformanceMetricDefinition[] 
   metric('productivity', 'weekly_gross_revenue_attainment', 'Gross revenue target attainment', 7, 'higher_is_better', 'eligible_active_weeks', 100, 100, 50, 4),
   metric('productivity', 'loaded_rpm_attainment', 'Loaded RPM target attainment', 5, 'higher_is_better', 'eligible_active_weeks', 100, 100, 50, 4),
   metric('productivity', 'controllable_deadhead_rate', 'Controllable deadhead rate', 3, 'lower_is_better', 'driving_miles', 100, 8, 25, 100),
-  metric('financial', 'payment_timeliness_rate', 'Payment timeliness', 4, 'higher_is_better', 'payment_obligations', 100, 100, 80, 2),
-  metric('financial', 'material_overdue_balance_rate', 'Material overdue balance rate', 1, 'lower_is_better', 'payment_obligations', 100, 0, 20, 2),
+  metric('financial', 'payment_timeliness_rate', 'Payment timeliness', 4, 'higher_is_better', 'payment_obligations', 100, 100, 80, 4),
+  metric('financial', 'material_overdue_balance_rate', 'Material overdue balance rate', 1, 'lower_is_better', 'payment_obligations', 100, 0, 20, 4),
   metric('conduct', 'material_contract_breach_weighted', 'Material contract breaches', 3, 'lower_is_better', 'applicable_opportunities', 100, 0, 10, 4),
   metric('conduct', 'dishonesty_unauthorized_conduct_weighted', 'Verified dishonesty or unauthorized conduct', 2, 'lower_is_better', 'applicable_opportunities', 100, 0, 5, 4)
 ];
@@ -161,7 +165,7 @@ export function clamp(value: number, minimum: number, maximum: number): number {
   return Math.min(maximum, Math.max(minimum, value));
 }
 
-export function calculateMetric(definition: PerformanceMetricDefinition, observation: MetricObservation): MetricCalculation {
+export function calculateMetric(definition: PerformanceMetricDefinition, observation: MetricObservation, minimumElapsedDays = 0): MetricCalculation {
   const explicitStatus = observation.confidenceStatus ?? 'complete';
   const base = {
     definition,
@@ -183,8 +187,11 @@ export function calculateMetric(definition: PerformanceMetricDefinition, observa
   if (observation.numerator === null || observation.denominator === null) {
     return { ...base, confidenceStatus: 'missing_source_data', formula: 'metric withheld because numerator or denominator is missing' };
   }
-  if (observation.denominator <= 0 || observation.denominator < definition.minimumExposure) {
-    return { ...base, confidenceStatus: 'insufficient_exposure', formula: 'metric withheld because eligible exposure is below the configured minimum' };
+  const elapsedDays = observation.periodStart && observation.periodEnd
+    ? Math.floor((Date.parse(observation.periodEnd) - Date.parse(observation.periodStart)) / 86_400_000) + 1
+    : 0;
+  if (!Number.isFinite(elapsedDays) || elapsedDays < minimumElapsedDays || observation.denominator <= 0 || observation.denominator < definition.minimumExposure) {
+    return { ...base, confidenceStatus: 'insufficient_exposure', formula: 'metric withheld because elapsed time or eligible exposure is below the configured minimum' };
   }
 
   const observedValue = round6((observation.numerator / observation.denominator) * definition.standardExposureUnit);
@@ -270,11 +277,13 @@ export function calculateComposite(input: CompositeInput): CompositeResult {
   const lowerBoundScore = totalWeight === 0 ? null : round6(weightedKnown / totalWeight);
   const upperBoundScore = totalWeight === 0 ? null : round6((weightedKnown + (totalWeight - knownWeight) * 100) / totalWeight);
 
+  const standardCoveragePercent = input.standardCoveragePercent ?? 85;
+  const provisionalCoveragePercent = input.provisionalCoveragePercent ?? 70;
   let ratingStatus: CompositeResult['ratingStatus'] = 'standard';
   if (input.disputed) ratingStatus = 'disputed';
   else if (totalWeight === 0) ratingStatus = 'not_applicable';
-  else if (coveragePercent < 70) ratingStatus = 'insufficient_data';
-  else if (coveragePercent < 85) ratingStatus = 'provisional';
+  else if (coveragePercent < provisionalCoveragePercent) ratingStatus = 'insufficient_data';
+  else if (coveragePercent < standardCoveragePercent) ratingStatus = 'provisional';
   else if ((input.activeSafetyCeiling ?? 100) < 100) ratingStatus = 'safety_review_required';
   else if (input.categories.some((category) => ['provisional', 'insufficient_exposure', 'missing_source_data', 'under_investigation', 'disputed'].includes(category.confidenceStatus))) ratingStatus = 'provisional';
 

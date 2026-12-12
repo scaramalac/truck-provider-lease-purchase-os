@@ -11,6 +11,7 @@ import {
   type PerformanceCategory,
   type PerformanceMetricDefinition
 } from './scoring';
+import { assertSafePerformanceDataQualityRules } from './policy-config';
 
 type DbMetricDefinition = PerformanceMetricDefinition & { id: string };
 
@@ -28,7 +29,7 @@ type DbMetricDefinitionRow = {
   minimum_exposure: number;
 };
 
-type ObservationRow = {
+export type PerformanceSourceObservationRow = {
   contractor_id: string | null;
   driver_id: string | null;
   subject_type: 'driver' | 'contractor';
@@ -40,6 +41,7 @@ type ObservationRow = {
   confidence_status: ConfidenceStatus;
   applicable: boolean;
   exclusion_reason: string | null;
+  driver_type?: string | null;
   source_references: unknown;
 };
 
@@ -56,14 +58,155 @@ function numeric(value: string | number | null): number | null {
   return Number(value);
 }
 
+function configuredNumber(configuration: Record<string, unknown> | undefined, key: string, fallback: number): number {
+  const value = Number(configuration?.[key]);
+  return Number.isFinite(value) && value > 0 ? value : fallback;
+}
+
+function configuredNonNegativeNumber(configuration: Record<string, unknown> | undefined, key: string, fallback: number): number {
+  const value = Number(configuration?.[key]);
+  return Number.isFinite(value) && value >= 0 ? value : fallback;
+}
+
+function monthIndex(periodEnd: string): number {
+  const [year = 0, month = 0] = periodEnd.slice(0, 7).split('-').map(Number);
+  return year * 12 + month;
+}
+
+function rollingPeriodStart(periodEnd: string, lookbackMonths: number): string {
+  const [year = 0, month = 1] = periodEnd.slice(0, 7).split('-').map(Number);
+  return new Date(Date.UTC(year, month - lookbackMonths, 1)).toISOString().slice(0, 10);
+}
+
+function recencyWeight(monthsAgo: number, recencyWeights: Record<string, unknown>): number {
+  if (monthsAgo <= 0) return configuredNonNegativeNumber(recencyWeights, 'days0To30', 1);
+  if (monthsAgo === 1) return configuredNonNegativeNumber(recencyWeights, 'days31To60', 0.75);
+  if (monthsAgo === 2) return configuredNonNegativeNumber(recencyWeights, 'days61To90', 0.5);
+  return configuredNonNegativeNumber(recencyWeights, 'days91Plus', 0.25);
+}
+
+function configuredStringArray(configuration: Record<string, unknown> | undefined, key: string): string[] {
+  const value = configuration?.[key];
+  return Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === 'string') : [];
+}
+
+function populationAllowsSubject(row: PerformanceSourceObservationRow, exposureRequirements: Record<string, unknown>): boolean {
+  const subjectTypes = configuredStringArray(exposureRequirements, 'applicableSubjectTypes');
+  if (subjectTypes.length > 0 && !subjectTypes.includes(row.subject_type)) return false;
+  if (row.subject_type === 'contractor') return true;
+  const driverTypes = configuredStringArray(exposureRequirements, 'applicableDriverTypes');
+  return driverTypes.length === 0 || driverTypes.includes(row.driver_type ?? '');
+}
+
+export function combineRollingObservations(rows: PerformanceSourceObservationRow[], periodEnd: string, lookbackMonths: number, recencyWeights: Record<string, unknown>): PerformanceSourceObservationRow[] {
+  const endMonth = monthIndex(periodEnd);
+  const grouped = new Map<string, PerformanceSourceObservationRow[]>();
+  for (const row of rows) {
+    const age = endMonth - monthIndex(row.period_end);
+    if (age < 0 || age >= lookbackMonths) continue;
+    const key = [row.subject_type, row.contractor_id ?? '', row.driver_id ?? '', row.metric_code].join('|');
+    grouped.set(key, [...(grouped.get(key) ?? []), row]);
+  }
+  const periodStart = rollingPeriodStart(periodEnd, lookbackMonths);
+  return [...grouped.values()].map((group) => {
+    const first = group[0]!;
+    let numerator = 0;
+    let denominator = 0;
+    let hasNumerator = false;
+    let hasDenominator = false;
+    const sourceReferences: unknown[] = [];
+    for (const row of group) {
+      const weight = recencyWeight(endMonth - monthIndex(row.period_end), recencyWeights);
+      const evidenceUsable = !['missing_source_data', 'under_investigation', 'disputed', 'excluded', 'not_applicable'].includes(row.confidence_status);
+      if (evidenceUsable && row.numerator !== null) {
+        numerator += Number(row.numerator) * weight;
+        hasNumerator = true;
+      }
+      if (evidenceUsable && row.denominator !== null) {
+        denominator += Number(row.denominator) * weight;
+        hasDenominator = true;
+      }
+      if (Array.isArray(row.source_references)) sourceReferences.push(...row.source_references);
+    }
+    const applicable = group.some((row) => row.applicable);
+    const completeRows = group.filter((row) => row.confidence_status === 'complete').length;
+    const confidenceStatus: ConfidenceStatus = !applicable
+      ? 'not_applicable'
+      : group.some((row) => row.confidence_status === 'under_investigation')
+        ? 'under_investigation'
+        : group.some((row) => row.confidence_status === 'disputed')
+          ? 'disputed'
+          : completeRows === group.length && group.length >= lookbackMonths
+            ? 'complete'
+            : group.some((row) => row.confidence_status === 'missing_source_data') && completeRows === 0
+              ? 'missing_source_data'
+              : 'provisional';
+    return {
+      contractor_id: first.contractor_id,
+      driver_id: first.driver_id,
+      subject_type: first.subject_type,
+      metric_code: first.metric_code,
+      period_start: periodStart,
+      period_end: periodEnd,
+      numerator: hasNumerator ? String(Math.round(numerator * 1_000_000) / 1_000_000) : null,
+      denominator: hasDenominator ? String(Math.round(denominator * 1_000_000) / 1_000_000) : null,
+      confidence_status: confidenceStatus,
+      applicable,
+      exclusion_reason: group.find((row) => row.exclusion_reason)?.exclusion_reason ?? null,
+      source_references: [...sourceReferences, { recencyWeighting: recencyWeights, windowMonths: lookbackMonths, sourcePeriods: group.map((row) => row.period_end) }]
+    } satisfies PerformanceSourceObservationRow;
+  });
+}
+
+const equalCalendarWeights = { days0To30: 1, days31To60: 1, days61To90: 1, days91Plus: 1 };
+
+function monthNumber(periodEnd: string): number {
+  return Number(periodEnd.slice(5, 7));
+}
+
+function yearNumber(periodEnd: string): number {
+  return Number(periodEnd.slice(0, 4));
+}
+
+export function combineCalendarObservations(rows: PerformanceSourceObservationRow[], periodType: string, endPeriod: string): PerformanceSourceObservationRow[] {
+  if (periodType === 'calendar_quarter') {
+    if (![3, 6, 9, 12].includes(monthNumber(endPeriod))) return [];
+    return combineRollingObservations(rows, endPeriod, 3, equalCalendarWeights);
+  }
+  if (periodType === 'year_to_date') {
+    const elapsedMonths = monthNumber(endPeriod);
+    const yearRows = rows.filter((row) => yearNumber(row.period_end) === yearNumber(endPeriod));
+    return combineRollingObservations(yearRows, endPeriod, elapsedMonths, equalCalendarWeights);
+  }
+  if (periodType === 'lifetime') {
+    const earliestPeriodEnd = rows.map((row) => row.period_end).sort()[0] ?? endPeriod;
+    const lookbackMonths = Math.max(1, monthIndex(endPeriod) - monthIndex(earliestPeriodEnd) + 1);
+    return combineRollingObservations(rows, endPeriod, lookbackMonths, equalCalendarWeights).map((row) => {
+      const earliest = rows
+        .filter((source) => source.subject_type === row.subject_type && source.contractor_id === row.contractor_id && source.driver_id === row.driver_id && source.metric_code === row.metric_code)
+        .map((source) => source.period_start)
+        .sort()[0];
+      return earliest ? { ...row, period_start: earliest } : row;
+    });
+  }
+  return [];
+}
+
+const rollingPeriodDays: Record<string, number> = {
+  rolling_30: 30,
+  rolling_90: 90,
+  rolling_180: 180,
+  rolling_365: 365
+};
+
 export async function calculatePerformanceSnapshots(
   db: PoolClient,
   organizationId: string,
   options: { periodType?: string; periodEnd?: string; subjectType?: 'driver' | 'contractor' } = {}
 ): Promise<PerformanceCalculationSummary> {
   const periodType = options.periodType ?? 'calendar_month';
-  const policy = await db.query<{ id: string; policy_id: string; category_weights: Record<string, number>; safety_ceilings: Record<string, number> }>(
-    `select id,policy_id,category_weights,safety_ceilings from performance_scorecard_policy_versions
+  const policy = await db.query<{ id: string; policy_id: string; category_weights: Record<string, number>; safety_ceilings: Record<string, number>; exposure_requirements: Record<string, unknown>; recency_weights: Record<string, unknown>; data_quality_rules: Record<string, unknown> }>(
+    `select id,policy_id,category_weights,safety_ceilings,exposure_requirements,recency_weights,data_quality_rules from performance_scorecard_policy_versions
       where organization_id=$1 and status in ('approved_for_synthetic_modeling','approved_for_shadow','active')
         and exists(select 1 from performance_metric_definitions md where md.organization_id=performance_scorecard_policy_versions.organization_id and md.policy_version_id=performance_scorecard_policy_versions.id and md.enabled=true)
       order by effective_from desc, version_number desc limit 1`,
@@ -93,27 +236,44 @@ export async function calculatePerformanceSnapshots(
     minimumExposure: Number(row.minimum_exposure)
   }));
   if (definitions.length === 0) throw new Error('performance policy has no enabled metric definitions');
+  assertSafePerformanceDataQualityRules(policyVersion.data_quality_rules);
 
-  const params: unknown[] = [organizationId, periodType];
+  const isRollingPeriod = periodType in rollingPeriodDays;
+  const isMonthlyAggregatePeriod = isRollingPeriod || ['calendar_quarter', 'year_to_date', 'lifetime'].includes(periodType);
+  const sourcePeriodType = isMonthlyAggregatePeriod ? 'calendar_month' : periodType;
+  const params: unknown[] = [organizationId, sourcePeriodType];
   let filters = '';
-  if (options.periodEnd) {
+  if (options.periodEnd && !isMonthlyAggregatePeriod) {
     params.push(options.periodEnd);
-    filters += ` and period_end = $${params.length}::date`;
+    filters += ` and o.period_end = $${params.length}::date`;
   }
   if (options.subjectType) {
     params.push(options.subjectType);
-    filters += ` and subject_type = $${params.length}`;
+    filters += ` and o.subject_type = $${params.length}`;
   }
-  const observations = await db.query<ObservationRow>(
-    `select contractor_id,driver_id,subject_type,metric_code,period_start::text,period_end::text,numerator::text,denominator::text,confidence_status,applicable,exclusion_reason,source_references
-       from performance_metric_observations
-      where organization_id=$1 and period_type=$2 ${filters}
-      order by subject_type,contractor_id,driver_id,period_end,metric_code`,
+  const observations = await db.query<PerformanceSourceObservationRow>(
+    `select o.contractor_id,o.driver_id,o.subject_type,o.metric_code,o.period_start::text,o.period_end::text,o.numerator::text,o.denominator::text,o.confidence_status,o.applicable,o.exclusion_reason,pd.driver_type,o.source_references
+       from performance_metric_observations o left join performance_drivers pd on pd.id=o.driver_id and pd.organization_id=o.organization_id
+      where o.organization_id=$1 and o.period_type=$2 ${filters}
+      order by o.subject_type,o.contractor_id,o.driver_id,o.period_end,o.metric_code`,
     params
   );
+  const populationFilteredObservations = observations.rows.filter((row) => populationAllowsSubject(row, policyVersion.exposure_requirements));
+  const observationRows = isMonthlyAggregatePeriod
+    ? [...new Set(populationFilteredObservations.map((row) => row.period_end))].sort().flatMap((endPeriod) => {
+        if (isRollingPeriod) {
+          const lookbackDays = periodType === 'rolling_90'
+            ? configuredNumber(policyVersion.recency_weights, 'lookbackDays', 90)
+            : rollingPeriodDays[periodType] ?? 90;
+          const lookbackMonths = Math.max(1, Math.min(12, Math.ceil(lookbackDays / 30)));
+          return combineRollingObservations(populationFilteredObservations, endPeriod, lookbackMonths, policyVersion.recency_weights);
+        }
+        return combineCalendarObservations(populationFilteredObservations, periodType, endPeriod);
+      }).filter((row) => !options.periodEnd || row.period_end === options.periodEnd)
+    : populationFilteredObservations;
 
-  const groups = new Map<string, ObservationRow[]>();
-  for (const row of observations.rows) {
+  const groups = new Map<string, PerformanceSourceObservationRow[]>();
+  for (const row of observationRows) {
     const key = [row.subject_type, row.contractor_id ?? '', row.driver_id ?? '', row.period_start, row.period_end].join('|');
     groups.set(key, [...(groups.get(key) ?? []), row]);
   }
@@ -131,13 +291,15 @@ export async function calculatePerformanceSnapshots(
         ? {
             numerator: numeric(row.numerator),
             denominator: numeric(row.denominator),
+            periodStart: row.period_start,
+            periodEnd: row.period_end,
             applicable: row.applicable,
             confidenceStatus: row.confidence_status,
             ...(row.exclusion_reason ? { exclusionReason: row.exclusion_reason } : {}),
             sourceReferences: Array.isArray(row.source_references) ? row.source_references : []
           }
         : { numerator: null, denominator: null, confidenceStatus: 'missing_source_data' };
-      return calculateMetric(definition, input);
+      return calculateMetric(definition, input, configuredNumber(policyVersion.exposure_requirements, 'minimumElapsedDays', 21));
     });
 
     const categories = (Object.keys(performanceCategoryWeights) as PerformanceCategory[]).map((category) => {
@@ -169,7 +331,12 @@ export async function calculatePerformanceSnapshots(
         return Number.isFinite(configured) ? Math.max(0, Math.min(100, configured)) : fallback;
       });
     const ceiling = configuredCeilings.length ? Math.min(...configuredCeilings) : 100;
-    const composite = calculateComposite({ categories, activeSafetyCeiling: ceiling });
+    const composite = calculateComposite({
+      categories,
+      activeSafetyCeiling: ceiling,
+      standardCoveragePercent: configuredNonNegativeNumber(policyVersion.exposure_requirements, 'standardCoveragePercent', 85),
+      provisionalCoveragePercent: configuredNonNegativeNumber(policyVersion.exposure_requirements, 'provisionalCoveragePercent', 70)
+    });
     const calculationHash = stableCalculationHash({
       policyVersionId: policyVersion.id,
       subjectType: first.subject_type,
@@ -180,6 +347,9 @@ export async function calculatePerformanceSnapshots(
       periodEnd: first.period_end,
       categoryWeights: policyVersion.category_weights,
       safetyCeilings: policyVersion.safety_ceilings,
+      exposureRequirements: policyVersion.exposure_requirements,
+      recencyWeights: policyVersion.recency_weights,
+      dataQualityRules: policyVersion.data_quality_rules,
       definitions: definitions.map((definition) => ({ code: definition.code, maxPoints: definition.maxPoints, targetRate: definition.targetRate, zeroThreshold: definition.zeroThreshold })),
       observations: rows.map((row) => ({ metric: row.metric_code, numerator: row.numerator, denominator: row.denominator, confidence: row.confidence_status, applicable: row.applicable })),
       composite
