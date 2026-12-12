@@ -18,6 +18,10 @@ Migration `0221_runtime_privilege_governance.sql` introduces two migration-maint
 
 Future migrations that add an append-only/immutable table or a `SECURITY DEFINER` function must update the relevant registry in the same migration. Function identities use the canonical `oidvectortypes(proargtypes)` form, for example `public.example_function(text)`. A new privileged function must also revoke default `PUBLIC` execution immediately in its migration unless runtime execution is explicitly allowlisted; alignment then becomes the recurring enforcement point. This replaces the prior manual four-table denylist with declarative migration-reviewed alignment.
 
+## Migration ordering
+
+`0221` intentionally follows ancillary linkage migration `0215`. Suspended SaaS migrations `0216` through `0220` are not integration candidates and must not be backfilled if this or another higher migration integrates first; they become documented permanent numbering gaps. Any resumed SaaS implementation requires a new centrally assigned migration range after contractor signing/write-isolation migration `0222`.
+
 ## Runtime effect
 
 `deploy/scripts/grant-runtime-access.sh` now delegates to `public.align_runtime_privileges(...)` instead of granting blanket function execution and then revoking writes on four hard-coded tables.
