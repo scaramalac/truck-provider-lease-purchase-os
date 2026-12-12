@@ -272,7 +272,19 @@ export async function reverseSettlementAction(formData: FormData) {
         [context.organizationId, recognition.legal_entity_id, reversalBatch.rows[0]!.id, recognitionPeriod.rows[0]!.id, statement.period_end, `Ancillary recognition reversal for settlement ${settlementId}: ${reason}`, JSON.stringify(reversedRecognitionLines), context.session.userId, recognition.journal_entry_id]
       );
       await db.query(`update journal_entries set status='reversed' where id=$1 and organization_id=$2`, [recognition.journal_entry_id, context.organizationId]);
-      await db.query(`update ancillary_service_charge_events set status='authorized',settlement_line_id=null,reversal_journal_entry_id=$3,updated_at=now() where organization_id=$1 and journal_entry_id=$2`, [context.organizationId, recognition.journal_entry_id, recognitionReversalPosted.rows[0]!.post_journal_entry]);
+      await db.query(
+        `update ancillary_service_charge_events ce
+            set status=case when election.status='legacy_evidence_required' then 'cancelled' else 'authorized' end,
+                settlement_line_id=null,
+                reversal_journal_entry_id=$3,
+                dispute_reason=case when election.status='legacy_evidence_required' then coalesce(ce.dispute_reason,'Consent evidence quarantined after settlement reversal') else ce.dispute_reason end,
+                updated_at=now()
+           from contractor_service_elections election
+          where ce.organization_id=$1 and ce.journal_entry_id=$2
+            and election.organization_id=ce.organization_id
+            and election.id=ce.contractor_service_election_id`,
+        [context.organizationId, recognition.journal_entry_id, recognitionReversalPosted.rows[0]!.post_journal_entry]
+      );
     }
     const reserveContributions = await db.query<{ id: string; escrow_account_id: string; amount_cents: string; principal_effect_cents: string; interest_effect_cents: string; settlement_line_id: string | null; source_reference: string | null }>(
       `select et.id,et.escrow_account_id,et.amount_cents::text,et.principal_effect_cents::text,et.interest_effect_cents::text,et.settlement_line_id,et.source_reference
