@@ -83,6 +83,7 @@ bash deploy/scripts/restore-database.sh staging backups/staging/<timestamp>/data
 After restore, reapply runtime grants if required by the managed database provider, then run:
 
 ```bash
+bash deploy/scripts/grant-runtime-access.sh
 npm run verify:audit-chain
 npm run test:backup-restore
 ```

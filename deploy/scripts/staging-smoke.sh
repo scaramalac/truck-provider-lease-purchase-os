@@ -18,6 +18,9 @@ echo "running migrations twice for repeatability"
 npm run db:migrate
 npm run db:migrate
 
+echo "applying least-privilege runtime database grants"
+bash deploy/scripts/grant-runtime-access.sh
+
 echo "seeding synthetic fixtures only"
 npm run db:seed
 

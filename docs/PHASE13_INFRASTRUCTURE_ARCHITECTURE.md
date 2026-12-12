@@ -55,7 +55,8 @@ New scripts are intentionally provider-independent:
 - `deploy/scripts/validate-environment.sh` — validates deployment environment shape and safety confirmations;
 - `deploy/scripts/backup-database.sh` — creates a compressed PostgreSQL custom-format backup plus SHA-256 manifest;
 - `deploy/scripts/restore-database.sh` — restores a backup into an explicitly named target only after destructive-restore confirmation;
-- `deploy/scripts/staging-smoke.sh` — validates the environment, runs migrations twice, seeds synthetic data, and optionally runs repository validation commands.
+- `deploy/scripts/grant-runtime-access.sh` — reapplies least-privilege runtime database grants after migrations or restore drills;
+- `deploy/scripts/staging-smoke.sh` — validates the environment, runs migrations twice, applies runtime grants, seeds synthetic data, and optionally runs repository validation commands.
 
 These scripts do not deploy. They are operational primitives a future CI/CD or manual staging runbook can call.
 
