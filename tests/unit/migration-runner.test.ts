@@ -191,10 +191,11 @@ describe('migration execution governance', () => {
     expect(rows.map((row) => row.filename)).toEqual(['0001_first.sql', '0003_third.sql']);
   });
 
-  it('permits the documented 0204z legacy bootstrap only after the same-numbered base migration', async () => {
+  it('permits the documented 0204z legacy bootstrap repair after later migrations were already applied', async () => {
     const database = await createFreshDatabase();
     const dir = fixtureDirectory({
-      '0204_exact_reversal_journal_lineage.sql': 'create table legacy_z_evidence(id integer);'
+      '0204_exact_reversal_journal_lineage.sql': 'create table legacy_z_evidence(id integer);',
+      '0205_later.sql': 'create table later_migration_evidence(id integer);'
     });
     await runMigrations({ migrationDir: dir, connectionString: database.connectionString });
 

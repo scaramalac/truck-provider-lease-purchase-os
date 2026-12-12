@@ -133,11 +133,10 @@ async function validateAppliedMigrations(client: PoolClient, migrationDir: strin
     if (appliedFilenames.has(migration.filename)) continue;
     if (migration.identifier > maxAppliedIdentifier) continue;
 
-    const legacyRetryOfCurrentIdentifier = isDocumentedLegacyZ(migration)
-      && migration.identifier === maxAppliedIdentifier
+    const documentedLegacyBootstrapRepair = isDocumentedLegacyZ(migration)
       && planned.some((candidate) => candidate.identifier === migration.identifier && !candidate.legacyZSuffix && appliedFilenames.has(candidate.filename));
 
-    if (!legacyRetryOfCurrentIdentifier) {
+    if (!documentedLegacyBootstrapRepair) {
       errors.push(`${migration.filename} would execute non-monotonically after applied migration identifier ${maxAppliedIdentifier}`);
     }
   }
