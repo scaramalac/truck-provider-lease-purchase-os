@@ -13,7 +13,7 @@ export function PerformanceCorrelationScatter({
   xLabel: string;
   yLabel: string;
   xKey: 'safetyScore' | 'reliabilityScore' | 'productivityScore' | 'equipmentScore' | 'financialScore';
-  yKey: 'grossLinehaulCents' | 'netSettlementCents' | 'repairCostCents' | 'overdueCents';
+  yKey: 'grossLinehaulCents' | 'netSettlementCents' | 'repairCostCents' | 'overdueCents' | 'loadedRpm';
   rows: Array<Record<string, unknown> & { legalName: string }>;
   moneyY?: boolean;
 }) {

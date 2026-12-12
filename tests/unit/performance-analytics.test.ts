@@ -16,7 +16,7 @@ describe('performance profitability analytics', () => {
 
 
   it('generates escaped CSV and structurally valid XLSX report bytes', async () => {
-    const rows = [{ snapshotId: 's', contractorId: 'c', legalName: '=Synthetic Contractor, LLC', periodEnd: '2026-11-30', finalScore: 91.2, grade: 'A', ratingStatus: 'standard', coveragePercent: 96, safetyScore: 95, reliabilityScore: 92, productivityScore: 90, equipmentScore: 88, financialScore: 100, grossLinehaulCents: 100000, netSettlementCents: 70000, repairCostCents: 0, overdueCents: 0, titleTransfers: 0, periodsIncluded: 12 }];
+    const rows = [{ snapshotId: 's', contractorId: 'c', legalName: '=Synthetic Contractor, LLC', periodEnd: '2026-11-30', finalScore: 91.2, grade: 'A', ratingStatus: 'standard', coveragePercent: 96, safetyScore: 95, reliabilityScore: 92, productivityScore: 90, equipmentScore: 88, financialScore: 100, complianceScore: 98, violationCount: 0, loadedRpm: 4.1, grossLinehaulCents: 100000, netSettlementCents: 70000, repairCostCents: 0, overdueCents: 0, titleTransfers: 0, periodsIncluded: 12 }];
     const csv = performanceRowsToCsv(rows);
     expect(csv).toContain("'=Synthetic Contractor, LLC");
     expect(csv).toContain('synthetic association only; no automated adverse action');

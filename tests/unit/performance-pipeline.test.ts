@@ -7,7 +7,7 @@ describe('synthetic performance fleet and calculation pipeline', () => {
   it('contains at least 30 synthetic contractor profiles, 30 driver profiles and 12 months of history', async () => {
     const organizationId = await firstOrganization();
     const counts = await systemDb(async (db) => db.query<{
-      contractors: string; drivers: string; months: string; observations: string; snapshots: string; metric_results: string;
+      contractors: string; drivers: string; months: string; observations: string; snapshots: string; metric_results: string; equipment_assignments: string; settlement_rows: string;
     }>(
       `select
         (select count(*)::text from contractors where organization_id=$1 and legal_name like 'Synthetic Performance Contractor %') contractors,
@@ -15,7 +15,9 @@ describe('synthetic performance fleet and calculation pipeline', () => {
         (select count(distinct period_end)::text from performance_score_snapshots where organization_id=$1) months,
         (select count(*)::text from performance_metric_observations where organization_id=$1) observations,
         (select count(*)::text from performance_score_snapshots where organization_id=$1) snapshots,
-        (select count(*)::text from performance_metric_results where organization_id=$1) metric_results`,
+        (select count(*)::text from performance_metric_results where organization_id=$1) metric_results,
+        (select count(*)::text from equipment_assignments ea join contractors c on c.id=ea.contractor_id and c.organization_id=ea.organization_id where ea.organization_id=$1 and c.legal_name like 'Synthetic Performance Contractor %' and ea.status='active') equipment_assignments,
+        (select count(*)::text from settlement_statements where organization_id=$1 and source_type='synthetic_performance_fixture' and status='posted') settlement_rows`,
       [organizationId]
     ));
     const row = counts.rows[0]!;
@@ -25,6 +27,8 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     expect(Number(row.observations)).toBeGreaterThan(10000);
     expect(Number(row.snapshots)).toBeGreaterThanOrEqual(700);
     expect(Number(row.metric_results)).toBeGreaterThan(10000);
+    expect(Number(row.equipment_assignments)).toBe(60);
+    expect(Number(row.settlement_rows)).toBe(338);
   });
 
   it('represents the required diverse scenarios and protected/deduplicated evidence', async () => {
@@ -156,7 +160,9 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     });
     expect(rows.length).toBeGreaterThanOrEqual(30);
     expect(Math.min(...rows.map((row) => row.periodsIncluded))).toBeGreaterThanOrEqual(12);
-    expect(rows.reduce((sum, row) => sum + row.grossLinehaulCents, 0)).toBeGreaterThan(100000000);
+    expect(rows.reduce((sum, row) => sum + row.grossLinehaulCents, 0)).toBe(1605302400);
+    expect(rows.some((row) => row.loadedRpm !== null && row.loadedRpm > 0)).toBe(true);
+    expect(rows.every((row) => row.violationCount >= 0)).toBe(true);
     expect(rows.reduce((sum, row) => sum + row.repairCostCents, 0)).toBeGreaterThan(0);
     expect(rows.every((row) => row.finalScore === null || (row.finalScore >= 0 && row.finalScore <= 100))).toBe(true);
   });

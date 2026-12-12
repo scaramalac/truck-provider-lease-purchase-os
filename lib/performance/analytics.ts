@@ -3,6 +3,9 @@ export type PerformanceCorrelationInput = {
   reliabilityScore: number | null;
   productivityScore: number | null;
   equipmentScore: number | null;
+  financialScore?: number | null;
+  complianceScore?: number | null;
+  violationCount?: number;
   grossLinehaulCents: number;
   netSettlementCents: number;
   repairCostCents: number;

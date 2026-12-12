@@ -82,6 +82,14 @@ Testing evidence capture directory: `docs/ui-inventory/after-performance-analyti
 - The contractor category heatmap scroll region is keyboard-focusable; the focused management browser regression reports zero serious/critical axe violations and no horizontal overflow.
 - Scenario benefit assumptions now expose editable claim-exposure and administrative-cost baselines rather than deriving claim sensitivity from verified repair cost.
 
+## Fleet-filter and loaded-RPM enhancement validation
+
+- Command-center rendered filtering now includes driver type, equipment assignment type, tenure band and score-category controls using seeded equipment-assignment evidence; no dispatcher or program filter is fabricated where authoritative source mappings do not exist.
+- The synthetic performance seed now creates 60 idempotent active tractor/trailer equipment assignments, and the pipeline regression asserts that exact count.
+- Profitability analytics now include posted-settlement-only rolling financial evidence, violation frequency, compliance-score associations, safety-versus-verified-gross and safety-versus-loaded-RPM scatterplots, loaded-RPM reporting fields and explicit unavailable-actual-data disclosures for claim expense, carrier contribution, Equipment Group cash-flow linkage, administrative cost and incomplete retention cohort history.
+- Rendered production-build validation confirmed the corrected rolling gross freight total of $16,053,024.00 after legacy duplicated manual correction rows were superseded/voided rather than double counted.
+- Targeted analytics/pipeline regression passed 12/12 on the validation database; typecheck and production build passed.
+
 ## Boundaries not validated as production functionality
 
 - Real ELD/GPS/FMCSA/PSP/MVR/telematics integrations.

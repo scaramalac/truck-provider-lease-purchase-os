@@ -219,20 +219,27 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
 
   const contractorIds: string[] = [];
   for (let index = 1; index <= 30; index += 1) {
+    const tenureStart = index % 3 === 0 ? '2023-06-01T12:00:00Z' : index % 3 === 1 ? '2025-06-01T12:00:00Z' : '2026-06-01T12:00:00Z';
     const contractor = await db.query<{ id: string }>(
-      `insert into contractors(organization_id,legal_name,email,status,synthetic)
-       values($1,$2,$3,'active',true)
-       on conflict(organization_id,legal_name) do update set email=excluded.email,status='active' returning id`,
-      [organizationId, `Synthetic Performance Contractor ${String(index).padStart(2, '0')} LLC`, `synthetic.performance.contractor${index}@example.invalid`]
+      `insert into contractors(organization_id,legal_name,email,status,activated_at,synthetic)
+       values($1,$2,$3,'active',$4,true)
+       on conflict(organization_id,legal_name) do update set email=excluded.email,status='active',activated_at=excluded.activated_at returning id`,
+      [organizationId, `Synthetic Performance Contractor ${String(index).padStart(2, '0')} LLC`, `synthetic.performance.contractor${index}@example.invalid`, tenureStart]
     );
     contractorIds.push(contractor.rows[0]!.id);
     for (const unitType of ['tractor', 'trailer'] as const) {
       const prefix = unitType === 'tractor' ? 'TR-P10' : 'TL-P10';
-      await db.query(
+      const unit = await db.query<{ id: string }>(
         `insert into equipment_units(organization_id,unit_type,unit_number,vin,model_year,make,model,status,synthetic)
          values($1,$2,$3,$4,2022,'Synthetic Performance','Flatbed Fleet','assigned',true)
          on conflict(organization_id,unit_number) do update set status='assigned' returning id`,
         [organizationId, unitType, `${prefix}-${String(index).padStart(2, '0')}`, `SYNP10${unitType === 'tractor' ? 'TR' : 'TL'}${String(index).padStart(8, '0')}`]
+      );
+      await db.query(
+        `insert into equipment_assignments(organization_id,equipment_unit_id,contractor_id,status,assigned_at,assignment_reason)
+         select $1,$2,$3,'active',timestamptz '2025-12-01 00:00:00+00','synthetic performance fleet assignment'
+         where not exists(select 1 from equipment_assignments where organization_id=$1 and equipment_unit_id=$2 and contractor_id=$3 and status='active')`,
+        [organizationId, unit.rows[0]!.id, contractor.rows[0]!.id]
       );
     }
   }
@@ -459,7 +466,19 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
   await batchInsert(db, 'performance_metric_observations', ['organization_id','contractor_id','driver_id','subject_type','metric_code','period_type','period_start','period_end','numerator','denominator','confidence_status','applicable','exclusion_reason','source_references','derivation_method','derivation_hash','synthetic'], observationRows, 200);
   await batchInsert(db, 'performance_exposure_records', ['organization_id','contractor_id','driver_id','period_start','period_end','exposure_type','exposure_value','eligible_exposure_value','source_type','confidence_status','outage_or_exclusion_reason','synthetic'], exposureRows, 250);
   await batchInsert(db, 'performance_availability_records', ['organization_id','contractor_id','driver_id','availability_date','status','accepted_commitment_reference','scoring_treatment','notes','synthetic'], availabilityRows, 200);
+  await db.query(
+    `update settlement_statements set status='void'
+     where organization_id=$1 and synthetic=true and source_type='synthetic_performance_fixture' and source_reference like 'SYN-P10-SETTLEMENT-CORRECTED-%' and status='posted'`
+  , [organizationId]);
   await batchInsert(db, 'settlement_statements', ['organization_id','contractor_id','contract_instance_id','period_start','period_end','status','gross_linehaul_cents','accessorial_pass_through_cents','contractor_compensation_cents','total_deductions_cents','net_settlement_cents','source_type','source_reference','synthetic'], settlementRows, 200);
+  for (const row of settlementRows) {
+    await db.query(
+      `update settlement_statements
+       set status='posted',gross_linehaul_cents=$4,accessorial_pass_through_cents=$5,contractor_compensation_cents=$6,total_deductions_cents=$7,net_settlement_cents=$8
+       where organization_id=$1 and contractor_id=$2 and period_start=$3::date and source_type='synthetic_performance_fixture' and source_reference=$9 and synthetic=true`,
+      [row[0], row[1], row[3], row[6], row[7], row[8], row[9], row[10], row[12]]
+    );
+  }
   await batchInsert(db, 'performance_financial_obligations', ['organization_id','contractor_id','purchase_schedule_installment_id','settlement_statement_id','obligation_type','due_date','amount_due_cents','amount_paid_cents','paid_at','grace_period_days','status','exclusion_reason','attributable_to_contractor','scoring_included','synthetic'], obligationRows, 250);
   await batchInsert(db, 'performance_load_offers', ['organization_id','contractor_id','driver_id','canonical_event_id','external_load_reference','offered_at','response_at','offer_expires_at','freight_rate_cents','loaded_miles','estimated_deadhead_miles','commodity','pickup_window_start','pickup_window_end','delivery_window_start','delivery_window_end','equipment_requirements','tarping_required','permits_required','response_status','outcome_status','responsibility_type','noncompletion_reason','protected_reason','synthetic'], loadRows, 200);
   await batchInsert(db, 'performance_canonical_events', ['organization_id','contractor_id','driver_id','equipment_unit_id','canonical_key','event_type','event_category','occurred_at','generalized_location','shipment_reference','severity','severity_weight','attribution_status','attribution_percent','responsible_party_type','preventability_status','safety_gate_level','scoring_included','primary_reason_code','description','metadata','synthetic'], canonicalRows, 100);
