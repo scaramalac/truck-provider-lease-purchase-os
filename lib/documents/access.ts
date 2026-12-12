@@ -49,7 +49,7 @@ export async function authorizeDocumentAccess(documentId: string): Promise<Autho
     const context = organizationId === access.organizationId
       ? access
       : await getUserContext(session.userId, organizationId);
-    if (context.permissions.has('documents.download')) {
+    if (context.managementPermissions.has('documents.download')) {
       const document = await readScopedDocument(documentId, 'management', organizationId, session.userId);
       if (document) return document;
     }

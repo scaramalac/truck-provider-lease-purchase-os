@@ -110,6 +110,10 @@ export async function getUserContext(userId: string, selectedOrganizationId?: st
       `select distinct rp.permission_code from user_roles ur join role_permissions rp on rp.role_code=ur.role_code
        where ur.organization_id=$1 and ur.user_id=$2 and ur.revoked_at is null and ur.scope_type='organization' and (ur.scope_id is null or ur.scope_id=$1)`, [organizationId, userId]
     ) : { rows: [] as { permission_code: string }[] };
+    const managementPermissions = organizationId ? await db.query<{ permission_code: string }>(
+      `select distinct rp.permission_code from user_roles ur join role_permissions rp on rp.role_code=ur.role_code
+       where ur.organization_id=$1 and ur.user_id=$2 and ur.revoked_at is null and ur.scope_type='organization' and (ur.scope_id is null or ur.scope_id=$1) and ur.role_code<>'contractor'`, [organizationId, userId]
+    ) : { rows: [] as { permission_code: string }[] };
     const contractorRows = organizationId ? await db.query<{ contractor_id: string }>(
       `select contractor_id from contractor_users where organization_id=$1 and user_id=$2 and portal_status='active'`, [organizationId, userId]
     ) : { rows: [] as { contractor_id: string }[] };
@@ -119,7 +123,8 @@ export async function getUserContext(userId: string, selectedOrganizationId?: st
       organizationName: selectedMembership?.legal_name ?? null,
       contractorIds: contractorRows.rows.map((row) => row.contractor_id),
       roles: roles.rows.map((row) => row.role_code),
-      permissions: new Set(permissions.rows.map((row) => row.permission_code))
+      permissions: new Set(permissions.rows.map((row) => row.permission_code)),
+      managementPermissions: new Set(managementPermissions.rows.map((row) => row.permission_code))
     };
   });
 }

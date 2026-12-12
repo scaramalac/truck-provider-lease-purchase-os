@@ -86,14 +86,15 @@ function mockSession(userId: string) {
   });
 }
 
-function mockAccess(organizationIds: string[], context: { roles: string[]; permissions: Set<string>; contractorIds?: string[] }) {
+function mockAccess(organizationIds: string[], context: { roles: string[]; permissions: Set<string>; managementPermissions?: Set<string>; contractorIds?: string[] }) {
   getUserContext.mockImplementation(async (_userId: string, selectedOrganizationId?: string | null) => ({
     organizationId: selectedOrganizationId && organizationIds.includes(selectedOrganizationId) ? selectedOrganizationId : organizationIds[0] ?? null,
     organizationIds,
     organizationName: null,
     contractorIds: context.contractorIds ?? [],
     roles: context.roles,
-    permissions: context.permissions
+    permissions: context.permissions,
+    managementPermissions: context.managementPermissions ?? (context.roles.includes('contractor') ? new Set<string>() : context.permissions)
   }));
 }
 
@@ -158,12 +159,29 @@ describe('document download authorization database boundary', () => {
     mockAccess([fixture.organizationId], {
       roles: ['contractor', 'company_owner'],
       permissions: new Set(['documents.download']),
+      managementPermissions: new Set(['documents.download']),
       contractorIds: [fixture.contractorId]
     });
 
     const document = await authorizeDocumentAccess(fixture.hiddenDocumentId);
     expect(document?.id).toBe(fixture.hiddenDocumentId);
     expect(document?.actor_type).toBe('management');
+  });
+
+
+  it('does not treat a contractor-origin documents.download grant as management authority', async () => {
+    const fixture = await createAccessFixture();
+    mockAccess([fixture.organizationId], {
+      roles: ['contractor', 'dispatcher'],
+      permissions: new Set(['documents.download']),
+      managementPermissions: new Set(),
+      contractorIds: [fixture.contractorId]
+    });
+
+    const shared = await authorizeDocumentAccess(fixture.sharedDocumentId);
+    expect(shared?.actor_type).toBe('contractor');
+    await expect(authorizeDocumentAccess(fixture.hiddenDocumentId)).resolves.toBeNull();
+    await expect(authorizeDocumentAccess(fixture.otherContractorDocumentId)).resolves.toBeNull();
   });
 
   it('keeps contractor restrictions for a dual-role user without documents.download', async () => {
