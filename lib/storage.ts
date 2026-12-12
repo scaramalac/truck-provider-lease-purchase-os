@@ -67,6 +67,7 @@ export interface PrivateObjectStorageBackend {
   putObject(organizationId: string, bytes: Buffer): Promise<StoredObject>;
   getObject(storageKey: string): Promise<Buffer>;
   createObjectReadStream(storageKey: string): Readable;
+  deleteObject(storageKey: string): Promise<void>;
 }
 
 class LocalPrivateObjectStorageBackend implements PrivateObjectStorageBackend {
@@ -97,6 +98,10 @@ class LocalPrivateObjectStorageBackend implements PrivateObjectStorageBackend {
   createObjectReadStream(storageKey: string): Readable {
     return createReadStream(this.objectPath(storageKey));
   }
+
+  async deleteObject(storageKey: string): Promise<void> {
+    await fs.rm(this.objectPath(storageKey), { force: true });
+  }
 }
 
 export function getPrivateObjectStorageBackend(): PrivateObjectStorageBackend {
@@ -117,6 +122,10 @@ export async function readDocumentBytes(storageKey: string) {
 
 export function createDocumentObjectReadStream(storageKey: string) {
   return getPrivateObjectStorageBackend().createObjectReadStream(storageKey);
+}
+
+export async function deleteDocumentObject(storageKey: string) {
+  return getPrivateObjectStorageBackend().deleteObject(storageKey);
 }
 
 export async function hashDocumentObject(storageKey: string) {
