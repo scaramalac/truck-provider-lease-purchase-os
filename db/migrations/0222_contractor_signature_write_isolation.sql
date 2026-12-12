@@ -77,7 +77,7 @@ begin
     raise exception 'active embedded signing session evidence cannot be mutated before completion';
   end if;
 
-  if TG_OP = 'UPDATE' and OLD.status in ('created','opened') and NEW.status = 'completed' then
+  if TG_OP = 'UPDATE' and OLD.status is distinct from 'completed' and NEW.status = 'completed' then
     capture := NEW.evidence->'capture';
     if NEW.evidence->>'completedAt' is null
       or NEW.evidence->>'completionActorType' is null
