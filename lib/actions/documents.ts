@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import { redirect } from 'next/navigation';
 import { requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
-import { deleteDocumentObject, scanDocumentBytesLocally, storeDocumentBytes, validateDocumentFile } from '@/lib/storage';
+import { deleteUncommittedDocumentObject, scanDocumentBytesLocally, storeDocumentBytes, validateDocumentFile } from '@/lib/storage';
 import { checkDocumentUploadRetry, processDocumentUpload, type DocumentUploadRecordInput } from '@/lib/documents/upload';
 
 const documentClassifications = new Set(['public','internal','confidential','restricted','legal_hold']);
@@ -50,7 +50,7 @@ export async function uploadDocumentAction(formData: FormData) {
 
   const stored = await storeDocumentBytes(context.organizationId, bytes);
   if (stored.sha256 !== inputWithoutStorage.sha256) {
-    await deleteDocumentObject(stored.storageKey).catch(() => undefined);
+    await deleteUncommittedDocumentObject(stored.storageKey, stored.sha256).catch(() => undefined);
     throw new Error('Stored document integrity evidence mismatch');
   }
   let upload;
@@ -61,10 +61,10 @@ export async function uploadDocumentAction(formData: FormData) {
       scanDetail: scan.detail
     }));
   } catch (error) {
-    await deleteDocumentObject(stored.storageKey).catch(() => undefined);
+    await deleteUncommittedDocumentObject(stored.storageKey, stored.sha256).catch(() => undefined);
     throw error;
   }
-  if (upload.status !== 'created') await deleteDocumentObject(stored.storageKey).catch(() => undefined);
+  if (upload.status !== 'created') await deleteUncommittedDocumentObject(stored.storageKey, stored.sha256).catch(() => undefined);
   if (upload.status === 'conflict') redirect('/legal-documents?error=upload-idempotency-conflict');
   if (upload.status === 'duplicate') redirect('/legal-documents?duplicate=upload');
   redirect('/legal-documents?uploaded=1');

@@ -67,7 +67,7 @@ export interface PrivateObjectStorageBackend {
   putObject(organizationId: string, bytes: Buffer): Promise<StoredObject>;
   getObject(storageKey: string): Promise<Buffer>;
   createObjectReadStream(storageKey: string): Readable;
-  deleteObject(storageKey: string): Promise<void>;
+  deleteUncommittedObject(storageKey: string, expectedSha256: string): Promise<void>;
 }
 
 class LocalPrivateObjectStorageBackend implements PrivateObjectStorageBackend {
@@ -99,8 +99,12 @@ class LocalPrivateObjectStorageBackend implements PrivateObjectStorageBackend {
     return createReadStream(this.objectPath(storageKey));
   }
 
-  async deleteObject(storageKey: string): Promise<void> {
-    await fs.rm(this.objectPath(storageKey), { force: true });
+  async deleteUncommittedObject(storageKey: string, expectedSha256: string): Promise<void> {
+    const objectPath = this.objectPath(storageKey);
+    const bytes = await fs.readFile(objectPath);
+    const actualSha256 = crypto.createHash('sha256').update(bytes).digest('hex');
+    if (actualSha256 !== expectedSha256) throw new Error('Uncommitted object cleanup integrity mismatch');
+    await fs.rm(objectPath);
   }
 }
 
@@ -124,8 +128,8 @@ export function createDocumentObjectReadStream(storageKey: string) {
   return getPrivateObjectStorageBackend().createObjectReadStream(storageKey);
 }
 
-export async function deleteDocumentObject(storageKey: string) {
-  return getPrivateObjectStorageBackend().deleteObject(storageKey);
+export async function deleteUncommittedDocumentObject(storageKey: string, expectedSha256: string) {
+  return getPrivateObjectStorageBackend().deleteUncommittedObject(storageKey, expectedSha256);
 }
 
 export async function hashDocumentObject(storageKey: string) {

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { systemDb } from '../../lib/db';
 import { processDocumentUpload, recordDocumentUpload, type DocumentUploadRecordInput } from '../../lib/documents/upload';
+import { deleteUncommittedDocumentObject, readDocumentBytes, storeDocumentBytes } from '../../lib/storage';
 
 function hash64(value: string) {
   return value.padEnd(64, '0').slice(0, 64).replace(/[^0-9a-f]/g, 'a');
@@ -87,6 +88,38 @@ describe('document upload idempotency', () => {
       [fixture.organizationId,created.status === 'created' ? created.documentObjectId : '']
     ));
     expect(Number(conflictAudit.rows[0]!.count)).toBe(1);
+  });
+
+  it('preserves committed upload identity metadata and keyed rows', async () => {
+    const fixture = await uploadFixture();
+    const key = randomUUID();
+    const input = inputFor(fixture, key, 'immutable-upload-key');
+    const created = await systemDb(async (db) => recordDocumentUpload(db, input));
+    expect(created.status).toBe('created');
+    const documentObjectId = created.status === 'created' ? created.documentObjectId : '';
+    const mutableAttempts = [
+      `update document_objects set idempotency_key='changed-key-evidence' where organization_id='${fixture.organizationId}' and id='${documentObjectId}'`,
+      `update document_objects set original_filename='changed.txt' where organization_id='${fixture.organizationId}' and id='${documentObjectId}'`,
+      `update document_objects set malware_scan_status='suspicious' where organization_id='${fixture.organizationId}' and id='${documentObjectId}'`,
+      `delete from document_objects where organization_id='${fixture.organizationId}' and id='${documentObjectId}'`
+    ];
+    for (const sql of mutableAttempts) {
+      await expect(systemDb(async (db) => db.query(sql))).rejects.toThrow(/idempotent document upload/);
+    }
+    const lifecycleUpdate = await systemDb(async (db) => db.query(
+      `update document_objects set immutable_executed=true where organization_id=$1 and id=$2`,
+      [fixture.organizationId,documentObjectId]
+    ));
+    expect(lifecycleUpdate.rowCount).toBe(1);
+  });
+
+  it('verifies object integrity before deleting uncommitted bytes', async () => {
+    const bytes = Buffer.from(`uncommitted object cleanup ${randomUUID()}`, 'utf8');
+    const stored = await storeDocumentBytes(randomUUID(), bytes);
+    await expect(deleteUncommittedDocumentObject(stored.storageKey, hash64('wrong-content'))).rejects.toThrow('Uncommitted object cleanup integrity mismatch');
+    expect((await readDocumentBytes(stored.storageKey)).equals(bytes)).toBe(true);
+    await deleteUncommittedDocumentObject(stored.storageKey, stored.sha256);
+    await expect(readDocumentBytes(stored.storageKey)).rejects.toThrow();
   });
 
   it('rejects malformed keys and enforces the database uniqueness constraint', async () => {
