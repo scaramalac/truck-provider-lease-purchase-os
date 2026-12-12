@@ -7,7 +7,7 @@ export async function GET() {
   const context = await requireContractorContext('performance.read_self');
   const data = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
     await db.query(`insert into performance_access_logs(organization_id,actor_user_id,actor_type,purpose,resource_type,contractor_id,access_type) values($1,$2,'contractor',$3,'contractor_performance_report',$4,'download')`, [context.organizationId, context.session.userId, 'contractor personal synthetic performance PDF download', context.contractorId]);
-    const snapshot = await db.query(`select period_start::text,period_end::text,final_score::text,grade,rating_status,coverage_percent::text,safety_ceiling::text from performance_score_snapshots where organization_id=$1 and contractor_id=$2 and subject_type='contractor' order by period_end desc limit 1`, [context.organizationId, context.contractorId]);
+    const snapshot = await db.query(`select id,period_start::text,period_end::text,final_score::text,grade,rating_status,coverage_percent::text,safety_ceiling::text from performance_score_snapshots where organization_id=$1 and contractor_id=$2 and subject_type='contractor' order by period_end desc limit 1`, [context.organizationId, context.contractorId]);
     const current = snapshot.rows[0];
     const metrics = current ? await db.query(`select category_code,metric_code,max_points::text,earned_points::text,confidence_status,improvement_explanation from performance_metric_results where organization_id=$1 and snapshot_id=$2 order by category_code,metric_code limit 40`, [context.organizationId, current.id]) : { rows: [] as Record<string,string>[] };
     return { current, metrics: metrics.rows };

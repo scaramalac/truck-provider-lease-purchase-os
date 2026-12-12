@@ -18,7 +18,7 @@ Status: synthetic-development validation only. Production operational activation
 
 ## Automated validation
 
-- `npm test`: 225/225 passed.
+- `npm test`: 228/228 passed against a clean migrated/seeded temporary database.
 - `npm run lint`: passed.
 - `npm run typecheck`: passed.
 - `npm run build`: passed.
@@ -34,8 +34,10 @@ Status: synthetic-development validation only. Production operational activation
 - Combined exact-production-build browser validation: 7/7 passed across performance intelligence, operations/screening, analytics/reporting and the expanded UAT walkthrough.
 - Dedicated analytics assertions include configurable scenario recalculation, alert-rule update, alert acknowledgement/resolution, management CSV/XLSX/PDF endpoint bytes, desktop/mobile rendering and axe scans.
 - Interactive UAT browser spec: 1/1 passed against the exact production build for the expanded 20-step walkthrough and controlled freight-import lifecycle evidence.
-- Contractor personal PDF regression passed; contractor management-export denial regression passed.
-- Clean temporary-database migration validation through `0104_performance_alerting.sql` passed.
+- Contractor personal PDF regression passed; contractor management-export denial regression passed. The personal PDF route now selects the immutable snapshot id before querying metric explanations.
+- Migration `0105` contractor write-hardening regression passed: contractor database contexts cannot insert or manipulate score snapshots, metric results, metric observations or source evidence, while protected dispute submission remains available.
+- Objective professional-conduct evidence regression passed: synthetic material-breach/dishonesty metric observations are derived from verified canonical incident counts with manual-review source records rather than vague profile-rate assumptions.
+- Clean temporary-database migration validation through `0105_performance_rls_write_hardening.sql` passed.
 - Fresh clean-database synthetic seed passed: 30 contractors, 34 drivers, 768 score snapshots, 338 synthetic performance settlement rows, 4 alert rules and 3 current alert events. A second consecutive seed remained idempotent with 0 new snapshots and still exactly 338 settlement fixture rows.
 
 ## Independent rendered verification
