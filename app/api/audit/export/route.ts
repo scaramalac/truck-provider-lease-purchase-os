@@ -2,12 +2,7 @@ import { NextResponse } from 'next/server';
 import { getSessionUser, getUserContext } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
 import { exportPurpose, recordExportEvidence } from '@/lib/export-evidence';
-
-function csvEscape(value: unknown) {
-  const raw = String(value ?? '');
-  const text = /^[=+\-@]/.test(raw) ? `'${raw}` : raw;
-  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-}
+import { csvEscape } from '@/lib/finance/exporters';
 
 function validDateInput(value: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';

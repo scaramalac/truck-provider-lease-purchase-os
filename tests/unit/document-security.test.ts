@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { scanDocumentBytesLocally } from '@/lib/storage';
 
@@ -26,6 +26,17 @@ describe('legal artifact response boundaries', () => {
     ]) {
       expect(readFileSync(file, 'utf8')).toContain("'cache-control': 'private,no-store'");
     }
+  });
+
+
+  it('serves authorized document downloads directly without bearer-token redirects', () => {
+    const issueRoute = readFileSync('app/api/documents/[documentId]/download/route.ts', 'utf8');
+    expect(issueRoute).not.toContain('/api/documents/download-session');
+    expect(issueRoute).not.toContain('/api/documents/token/');
+    expect(issueRoute).toContain('readDocumentBytes(document.storage_key)');
+    expect(issueRoute).toContain("'cache-control': 'private,no-store'");
+    expect(existsSync('app/api/documents/download-session/route.ts')).toBe(false);
+    expect(existsSync('app/api/documents/token/[token]/route.ts')).toBe(false);
   });
 
   it('constrains redline slugs and resolved paths before reading comparison files', () => {

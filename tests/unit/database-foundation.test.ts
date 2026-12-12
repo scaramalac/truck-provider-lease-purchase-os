@@ -3,8 +3,6 @@ import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import type { PoolClient } from 'pg';
 import { firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
-import { consumeDocumentDownloadToken } from '@/lib/documents/access';
-import { hashToken } from '@/lib/crypto';
 
 
 async function financialActors(db: PoolClient, organizationId: string, tag: string) {
@@ -105,7 +103,7 @@ describe('PostgreSQL foundation controls', () => {
     expect(visible.rows.some((row) => row.storage_key.includes('a-internal.txt'))).toBe(false);
   });
 
-  it('enforces explicit sharing and scan state before contractor download-token issuance', async () => {
+  it('enforces explicit sharing and scan state before contractor document sharing', async () => {
     const organizationId = await firstOrganization();
     const tag = suffix();
     const ids = await systemDb(async (db) => {
@@ -137,11 +135,6 @@ describe('PostgreSQL foundation controls', () => {
     await systemDb(async (db) => {
       await expect(db.query(`insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,malware_scan_status) values($1,$2,'contractor',$2,$3,$4,'text/plain',10,$5,'infected')`, [organizationId, ids.contractorId, `test/${tag}/bad.txt`, 'bad.txt', hash64(`${tag}-bad-doc`)])).rejects.toThrow(/bad_scan_requires_quarantine/);
     });
-    const revokedToken = `revoked-token-${tag}`;
-    await systemDb(async (db) => {
-      await db.query(`insert into document_download_tokens(organization_id,document_object_id,token_hash,expires_at,revoked_at) values($1,$2,$3,now()+interval '5 minutes',now())`, [organizationId, ids.sharedId, hashToken(revokedToken)]);
-    });
-    await expect(consumeDocumentDownloadToken(revokedToken)).resolves.toBeNull();
   });
 
   it('enforces contractor-scoped weekly operating records through RLS', async () => {

@@ -128,13 +128,11 @@ test('owner can upload/download a private document and validate/approve a synthe
   expect(download.suggestedFilename()).toBe('evidence.pdf');
   const documentId = await systemDb(async (db) => db.query<{ id: string }>(`select id from document_objects where original_filename='evidence.pdf' order by created_at desc limit 1`));
   const issueResponse = await page.request.get(`/api/documents/${documentId.rows[0]!.id}/download`, { maxRedirects: 0 });
-  expect(issueResponse.status()).toBe(303);
-  const signedPath = issueResponse.headers().location;
-  expect(signedPath).toContain('/api/documents/token/');
-  const firstUse = await page.request.get(signedPath!);
-  expect(firstUse.status()).toBe(200);
-  const replayUse = await page.request.get(signedPath!);
-  expect(replayUse.status()).toBe(403);
+  expect(issueResponse.status()).toBe(200);
+  expect(issueResponse.headers().location).toBeUndefined();
+  expect(issueResponse.headers()['cache-control']).toBe('private,no-store');
+  expect(issueResponse.headers()['x-content-type-options']).toBe('nosniff');
+  expect((await issueResponse.body()).toString()).toContain('synthetic test pdf');
 
   await page.goto('/legal-documents');
   await page.locator('input[name="file"]').setInputFiles({ name: 'active-content.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n/JavaScript /OpenAction\n%%EOF') });

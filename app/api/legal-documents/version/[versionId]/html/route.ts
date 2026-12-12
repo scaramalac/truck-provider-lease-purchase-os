@@ -7,7 +7,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ver
   return new Response(document.html_content, {
     headers: {
       'content-type': 'text/html; charset=utf-8',
-      'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:",
+      'content-security-policy': "default-src 'none'; frame-ancestors 'self'; base-uri 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:",
       'cache-control': 'private,no-store',
       'x-content-type-options': 'nosniff'
     }

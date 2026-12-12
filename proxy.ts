@@ -10,7 +10,7 @@ export function proxy(request: NextRequest) {
   response.headers.set('referrer-policy', 'strict-origin-when-cross-origin');
   response.headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()');
   response.headers.set('cross-origin-opener-policy', 'same-origin');
-  response.headers.set('content-security-policy', `frame-ancestors '${legalHtmlPreview ? 'self' : 'none'}'; base-uri 'none'`);
+  if (!legalHtmlPreview) response.headers.set('content-security-policy', "frame-ancestors 'none'; base-uri 'none'");
   return response;
 }
 

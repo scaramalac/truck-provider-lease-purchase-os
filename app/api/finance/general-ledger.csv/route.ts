@@ -2,12 +2,7 @@ import { NextResponse } from 'next/server';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { exportPurpose, recordExportEvidence } from '@/lib/export-evidence';
-
-function csvEscape(value: unknown) {
-  const raw = String(value ?? '');
-  const text = /^[=+\-@]/.test(raw) ? `'${raw}` : raw;
-  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-}
+import { csvEscape } from '@/lib/finance/exporters';
 
 export async function GET(request: Request) {
   const context = await requireManagementContext('reports.export_scoped');
