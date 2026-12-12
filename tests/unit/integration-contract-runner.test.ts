@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { runSyntheticIntegrationContractChecks } from '@/lib/integrations/contract-runner';
 import type { MockProviderFixture } from '@/lib/integrations/mock-providers';
+import { executeIntegrationOperationWithRetry } from '@/lib/integrations/retry-executor';
 
 const fixture = JSON.parse(readFileSync('scripts/fixtures/phase14-integration-providers.json', 'utf8')) as MockProviderFixture;
 
@@ -16,5 +17,35 @@ describe('synthetic integration contract runner', () => {
     expect(report.checks.some((check) => check.provider === 'gps_provider' && check.operation === 'reconcile' && check.status === 'passed')).toBe(true);
     expect(report.checks.some((check) => check.provider === 'accounting_system' && check.operation === 'push' && check.status === 'passed')).toBe(true);
     expect(report.checks.some((check) => check.provider === 'electronic_signature' && check.operation === 'push' && check.status === 'passed')).toBe(true);
+  });
+
+  it('retries retryable operation results with capped application-owned delays', async () => {
+    const delays: number[] = [];
+    let attempts = 0;
+    const result = await executeIntegrationOperationWithRetry({
+      operation: async () => {
+        attempts += 1;
+        if (attempts === 1) return { outcome: 'retryable_failure' as const, synthetic: true as const, production: false as const, failure: { category: 'retryable' as const, code: 'temporary', message: 'temporary', retryAfterMs: 900 } };
+        return { outcome: 'success' as const, synthetic: true as const, production: false as const, value: { accepted: true } };
+      },
+      policy: { maxAttempts: 3, baseDelayMs: 100, maxDelayMs: 250, backoffMultiplier: 2 },
+      sleep: async (ms) => { delays.push(ms); }
+    });
+    expect(result.outcome).toBe('success');
+    expect(attempts).toBe(2);
+    expect(delays).toEqual([250]);
+  });
+
+  it('does not retry permanent operation failures', async () => {
+    let attempts = 0;
+    const result = await executeIntegrationOperationWithRetry({
+      operation: async () => {
+        attempts += 1;
+        return { outcome: 'permanent_failure' as const, synthetic: true as const, production: false as const, failure: { category: 'permanent' as const, code: 'invalid', message: 'invalid' } };
+      },
+      sleep: async () => undefined
+    });
+    expect(result.outcome).toBe('permanent_failure');
+    expect(attempts).toBe(1);
   });
 });

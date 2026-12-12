@@ -1,6 +1,7 @@
 import { executeIdempotentIntegrationOperation, InMemoryIntegrationIdempotencyStore } from '@/lib/integrations/idempotency';
 import { createMockIntegrationProviderAdapter, type MockProviderFixture } from '@/lib/integrations/mock-providers';
 import type { IntegrationControlTotals, IntegrationProviderKey, IntegrationRequest } from '@/lib/integrations/contracts';
+import { executeIntegrationOperationWithRetry } from '@/lib/integrations/retry-executor';
 
 export type IntegrationContractCheck = {
   provider: IntegrationProviderKey;
@@ -55,7 +56,7 @@ export async function runSyntheticIntegrationContractChecks(fixture: MockProvide
         scope: 'phase14-contract-runner',
         idempotencyKey: pullRequest.idempotencyKey,
         request: pullRequest,
-        operation: () => adapter.pull(pullRequest)
+        operation: () => executeIntegrationOperationWithRetry({ operation: () => adapter.pull(pullRequest) })
       });
       if (pullExecution.result.outcome === 'success') {
         checks.push({
@@ -95,7 +96,7 @@ export async function runSyntheticIntegrationContractChecks(fixture: MockProvide
         scope: 'phase14-contract-runner',
         idempotencyKey: pushRequest.idempotencyKey,
         request: pushRequest,
-        operation: () => adapter.push(pushRequest)
+        operation: () => executeIntegrationOperationWithRetry({ operation: () => adapter.push(pushRequest) })
       });
       checks.push({
         provider,
