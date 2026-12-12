@@ -32,11 +32,12 @@ export default async function LegalWorkflowDetailPage({ params }: { params: Prom
       [context.organizationId, workflowId]
     );
     if (!workflow.rows[0]) return null;
-    const counts = await db.query<{ required: string; conditional: string; optional: string; notApplicable: string; awaiting: string; blocked: string }>(
+    const counts = await db.query<{ required: string; conditional: string; optional: string; notApplicable: string; notYetApplicable: string; awaiting: string; blocked: string }>(
       `select count(*) filter(where requirement_status='required')::text required,
         count(*) filter(where requirement_status='conditionally_required')::text conditional,
         count(*) filter(where requirement_status='optional')::text optional,
         count(*) filter(where requirement_status='not_applicable')::text "notApplicable",
+        count(*) filter(where requirement_status='not_yet_applicable')::text "notYetApplicable",
         count(*) filter(where requirement_status='awaiting_information')::text awaiting,
         count(*) filter(where execution_blocked=true)::text blocked
        from legal_required_document_instances where organization_id=$1 and workflow_instance_id=$2`,
@@ -80,11 +81,12 @@ export default async function LegalWorkflowDetailPage({ params }: { params: Prom
       actions={<><Link href="/legal-workflows" className={secondaryButtonClass}><ArrowLeft className="h-4 w-4" />Command center</Link>{canManage ? <form action={recalculateLegalWorkflowAction}><input type="hidden" name="workflowInstanceId" value={workflow.id} /><input type="hidden" name="returnPath" value={`/legal-workflows/${workflow.id}`} /><button className={buttonClass} type="submit">Recalculate checklist</button></form> : null}</>}
     />
 
-    <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-6">
+    <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-7">
       <MetricCard label="Required" value={data.counts.required} detail="mandatory applicable documents" tone="blue" icon={<FileText className="h-5 w-5" />} />
       <MetricCard label="Conditional" value={data.counts.conditional} detail="condition satisfied" tone="cyan" icon={<Scale className="h-5 w-5" />} />
       <MetricCard label="Optional" value={data.counts.optional} detail="optional/service elections" tone="violet" icon={<ShieldCheck className="h-5 w-5" />} />
-      <MetricCard label="Not applicable" value={data.counts.notApplicable} detail="each has documented reason" tone="gray" icon={<FileText className="h-5 w-5" />} />
+      <MetricCard label="Not applicable" value={data.counts.notApplicable} detail="permanent exclusion with reason" tone="gray" icon={<FileText className="h-5 w-5" />} />
+      <MetricCard label="Not yet applicable" value={data.counts.notYetApplicable} detail="future lifecycle event reserved" tone="blue" icon={<FileText className="h-5 w-5" />} />
       <MetricCard label="Awaiting facts" value={data.counts.awaiting} detail="no silent omission" tone="amber" icon={<AlertTriangle className="h-5 w-5" />} />
       <MetricCard label="Blocked" value={data.counts.blocked} detail="counsel/business approval required" tone="red" icon={<LockKeyhole className="h-5 w-5" />} />
     </section>
@@ -106,7 +108,7 @@ export default async function LegalWorkflowDetailPage({ params }: { params: Prom
       </Card>
     </div>
 
-    <Card title="Required document checklist" subtitle="Every applicable, conditional, optional and not-applicable determination is deterministic and versioned.">
+    <Card title="Required document checklist" subtitle="Every applicable, conditional, optional, future-event and not-applicable determination is deterministic and versioned.">
       <DataTable
         tableKey={`legal-workflow-${workflow.id}`}
         caption="Contractor legal required document checklist"

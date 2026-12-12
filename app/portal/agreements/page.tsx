@@ -36,11 +36,12 @@ export default async function ContractorAgreementsPage() {
        order by me.document_identifier`,
       [context.organizationId, workflowId]
     );
-    const counts = await db.query<{ required: string; completed: string; optional: string; notApplicable: string; awaiting: string }>(
+    const counts = await db.query<{ required: string; completed: string; optional: string; notApplicable: string; notYetApplicable: string; awaiting: string }>(
       `select count(*) filter(where rdi.requirement_status='required' and me.required_status <> 'internal_only')::text required,
         count(*) filter(where rdi.state in ('fully_executed','executed_copy_delivered') and me.required_status <> 'internal_only')::text completed,
         count(*) filter(where rdi.requirement_status='optional' and me.required_status <> 'internal_only')::text optional,
         count(*) filter(where rdi.requirement_status='not_applicable' and me.required_status <> 'internal_only')::text "notApplicable",
+        count(*) filter(where rdi.requirement_status='not_yet_applicable' and me.required_status <> 'internal_only')::text "notYetApplicable",
         count(*) filter(where rdi.requirement_status='awaiting_information' and me.required_status <> 'internal_only')::text awaiting
        from legal_required_document_instances rdi join legal_document_manifest_entries me on me.id=rdi.manifest_entry_id and me.organization_id=rdi.organization_id
        where rdi.organization_id=$1 and rdi.workflow_instance_id=$2`,
@@ -62,11 +63,12 @@ export default async function ContractorAgreementsPage() {
       </div>
 
       {!data.workflow ? <Card title="No legal workflow"><Pill tone="amber">insufficient data</Pill><p className="mt-3 text-sm text-muted">No deterministic legal workflow exists for this contractor yet. Missing workflow data is not treated as approval or completion.</p></Card> : <>
-        <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
           <MetricCard label="Completion progress" value={`${completionPercent}%`} detail={`${completed} of ${required} required documents completed`} tone="blue" icon={<ShieldCheck className="h-5 w-5" />} />
           <MetricCard label="Workflow status" value={data.workflow.status} detail={data.workflow.current_stage.replaceAll('_', ' ')} tone="amber" icon={<FileText className="h-5 w-5" />} />
           <MetricCard label="Awaiting information" value={data.counts?.awaiting ?? '0'} detail="missing information is shown explicitly" tone="cyan" icon={<FileText className="h-5 w-5" />} />
-          <MetricCard label="Not applicable" value={data.counts?.notApplicable ?? '0'} detail="each exclusion has a documented reason" tone="gray" icon={<FileText className="h-5 w-5" />} />
+          <MetricCard label="Not applicable" value={data.counts?.notApplicable ?? '0'} detail="permanent exclusions have reasons" tone="gray" icon={<FileText className="h-5 w-5" />} />
+          <MetricCard label="Not yet applicable" value={data.counts?.notYetApplicable ?? '0'} detail="reserved for future lifecycle events" tone="blue" icon={<FileText className="h-5 w-5" />} />
         </section>
 
         <section className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5">
@@ -82,7 +84,7 @@ export default async function ContractorAgreementsPage() {
           </div>
         </Card>
 
-        <Card title="Your document checklist" subtitle="Not-applicable documents remain visible with reasons so nothing is silently omitted.">
+        <Card title="Your document checklist" subtitle="Not-applicable and future-event documents remain visible with reasons so nothing is silently omitted.">
           <DataTable
             tableKey="contractor-legal-agreements"
             caption="Contractor document checklist"
@@ -92,7 +94,7 @@ export default async function ContractorAgreementsPage() {
               `${document.category} / ${document.lifecycle_stage.replaceAll('_', ' ')}`,
               <span key={`${document.id}-state`} className="flex flex-wrap gap-1"><Pill tone={tone(document.requirement_status)}>{document.requirement_status.replaceAll('_', ' ')}</Pill><Pill tone={tone(document.state)}>{document.state.replaceAll('_', ' ')}</Pill></span>,
               document.not_applicable_reason ?? document.applicability_reason,
-              document.requirement_status === 'not_applicable' ? 'not required' : <span key={`${document.id}-sign`} className="block max-w-md text-xs leading-5"><span className="font-semibold text-warning">blocked</span> — {document.execution_blocking_effect.replaceAll('_', ' ')}. Signature requirement: {document.signature_requirement.replaceAll('_', ' ')}.</span>
+              document.requirement_status === 'not_applicable' ? 'not required for this transaction' : document.requirement_status === 'not_yet_applicable' ? 'not required yet — becomes applicable only after the documented lifecycle event occurs' : <span key={`${document.id}-sign`} className="block max-w-md text-xs leading-5"><span className="font-semibold text-warning">blocked</span> — {document.execution_blocking_effect.replaceAll('_', ' ')}. Signature requirement: {document.signature_requirement.replaceAll('_', ' ')}.</span>
             ])}
           />
         </Card>

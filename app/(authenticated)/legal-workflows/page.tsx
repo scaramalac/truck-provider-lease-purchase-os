@@ -17,6 +17,7 @@ function matrixCell(status: string) {
   if (status === 'conditionally_required') return ['COND', 'bg-cyan-600 text-white'] as const;
   if (status === 'optional') return ['OPT', 'bg-violet-600 text-white'] as const;
   if (status === 'awaiting_information') return ['INFO', 'bg-amber-500 text-slate-950'] as const;
+  if (status === 'not_yet_applicable') return ['FUT', 'bg-indigo-600 text-white'] as const;
   if (status === 'internal_only') return ['INT', 'bg-slate-500 text-white'] as const;
   if (status === 'informational') return ['INFO', 'bg-slate-300 text-slate-900'] as const;
   return ['N/A', 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'] as const;
@@ -41,13 +42,14 @@ export default async function LegalWorkflowCommandCenterPage() {
       [context.organizationId]
     );
     const workflows = await db.query<{
-      id: string; contractor_id: string; legal_name: string; status: string; current_stage: string; program_code: string | null; jurisdiction: string | null; updated_at: string; required_count: string; conditional_count: string; optional_count: string; not_applicable_count: string; awaiting_count: string; blocked_count: string;
+      id: string; contractor_id: string; legal_name: string; status: string; current_stage: string; program_code: string | null; jurisdiction: string | null; updated_at: string; required_count: string; conditional_count: string; optional_count: string; not_applicable_count: string; not_yet_applicable_count: string; awaiting_count: string; blocked_count: string;
     }>(
       `select wi.id,wi.contractor_id,c.legal_name,wi.status,wi.current_stage,wi.transaction_facts->>'programCode' program_code,wi.transaction_facts->>'jurisdiction' jurisdiction,wi.updated_at::text,
         count(rdi.id) filter(where rdi.requirement_status='required')::text required_count,
         count(rdi.id) filter(where rdi.requirement_status='conditionally_required')::text conditional_count,
         count(rdi.id) filter(where rdi.requirement_status='optional')::text optional_count,
         count(rdi.id) filter(where rdi.requirement_status='not_applicable')::text not_applicable_count,
+        count(rdi.id) filter(where rdi.requirement_status='not_yet_applicable')::text not_yet_applicable_count,
         count(rdi.id) filter(where rdi.requirement_status='awaiting_information')::text awaiting_count,
         count(rdi.id) filter(where rdi.execution_blocked=true)::text blocked_count
        from legal_workflow_instances wi
@@ -108,7 +110,7 @@ export default async function LegalWorkflowCommandCenterPage() {
       <DataTable
         tableKey="legal-workflows"
         caption="Contractor legal workflow checklist summary"
-        headers={['Contractor', 'Program/jurisdiction', 'Stage/status', 'Required', 'Conditional', 'Optional', 'N/A', 'Awaiting', 'Blocked', 'Updated']}
+        headers={['Contractor', 'Program/jurisdiction', 'Stage/status', 'Required', 'Conditional', 'Optional', 'N/A', 'Future', 'Awaiting', 'Blocked', 'Updated']}
         rows={data.workflows.map((workflow) => [
           <Link key={workflow.id} href={`/legal-workflows/${workflow.id}`} className="font-semibold text-primary hover:underline">{workflow.legal_name}</Link>,
           `${workflow.program_code ?? 'missing'} / ${workflow.jurisdiction ?? 'missing'}`,
@@ -117,6 +119,7 @@ export default async function LegalWorkflowCommandCenterPage() {
           workflow.conditional_count,
           workflow.optional_count,
           workflow.not_applicable_count,
+          workflow.not_yet_applicable_count,
           workflow.awaiting_count,
           workflow.blocked_count,
           workflow.updated_at.slice(0, 10)
@@ -124,7 +127,7 @@ export default async function LegalWorkflowCommandCenterPage() {
       />
     </Card>
 
-    <Card title="Contractor-by-document completion matrix" subtitle="REQ required · COND conditional · OPT optional · INFO awaiting/informational · INT internal-only · N/A not applicable. Horizontal scrolling preserves all 41 documents.">
+    <Card title="Contractor-by-document completion matrix" subtitle="REQ required · COND conditional · OPT optional · FUT not yet applicable · INFO awaiting/informational · INT internal-only · N/A permanently not applicable. Horizontal scrolling preserves all 41 documents.">
       <div className="max-w-full overflow-x-auto rounded-xl border border-border" role="region" aria-label="Contractor by legal document matrix" tabIndex={0}>
         <table className="min-w-[2400px] border-collapse text-xs">
           <thead><tr className="bg-panel"><th className="sticky left-0 z-[1] min-w-56 border-b border-border bg-panel px-3 py-2 text-left font-bold">Contractor</th>{data.documents.map((document) => <th key={document.id} className="border-b border-border px-2 py-2 text-left font-bold" title={`${document.document_identifier} — ${document.title}`}>{document.document_identifier.replace('TP-LP-', '')}</th>)}</tr></thead>

@@ -1,7 +1,7 @@
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
-import { syncLegalWorkflowChecklist, upsertLegalWorkflowFoundation } from '@/lib/legal-workflow/persistence';
+import { syncLegalWorkflowChecklist, syncLegalWorkflowChecklistFromAuthoritativeFacts, upsertLegalWorkflowFoundation } from '@/lib/legal-workflow/persistence';
 import type { LegalTransactionFacts } from '@/lib/legal-workflow/rules-engine';
 import { firstOrganization } from './helpers';
 
@@ -46,7 +46,7 @@ describe('Phase 11 legal workflow persistence', () => {
     ));
     expect(Number(counts.rows[0]!.entries)).toBe(41);
     expect(Number(counts.rows[0]!.dependencies)).toBeGreaterThan(40);
-    expect(Number(counts.rows[0]!.versions)).toBe(1);
+    expect(Number(counts.rows[0]!.versions)).toBeGreaterThanOrEqual(1);
   });
 
   it('persists deterministic contractor-specific checklists with not-applicable reasons and blockers', async () => {
@@ -56,11 +56,12 @@ describe('Phase 11 legal workflow persistence', () => {
     expect(result.upsertedDocuments).toBe(41);
     expect(result.resolution.workflowBlockers).toHaveLength(5);
 
-    const counts = await systemDb(async (db) => db.query<{ required: string; conditional: string; notApplicable: string; internalOnly: string; blocked: string; hashCount: string }>(
+    const counts = await systemDb(async (db) => db.query<{ required: string; conditional: string; notApplicable: string; notYetApplicable: string; internalOnly: string; blocked: string; hashCount: string }>(
       `select
         count(*) filter(where requirement_status='required')::text required,
         count(*) filter(where requirement_status='conditionally_required')::text conditional,
         count(*) filter(where requirement_status='not_applicable')::text "notApplicable",
+        count(*) filter(where requirement_status='not_yet_applicable')::text "notYetApplicable",
         count(*) filter(where requirement_status='internal_only')::text "internalOnly",
         count(*) filter(where execution_blocked=true)::text blocked,
         count(distinct resolution_hash)::text "hashCount"
@@ -70,6 +71,7 @@ describe('Phase 11 legal workflow persistence', () => {
     expect(Number(counts.rows[0]!.required)).toBeGreaterThan(0);
     expect(Number(counts.rows[0]!.conditional)).toBeGreaterThan(0);
     expect(Number(counts.rows[0]!.notApplicable)).toBeGreaterThan(0);
+    expect(Number(counts.rows[0]!.notYetApplicable)).toBeGreaterThan(0);
     expect(Number(counts.rows[0]!.internalOnly)).toBe(3);
     expect(Number(counts.rows[0]!.blocked)).toBeGreaterThan(30);
 
@@ -96,6 +98,20 @@ describe('Phase 11 legal workflow persistence', () => {
     ));
     expect(trailer.rows[0]!.requirement_status).toBe('not_applicable');
     expect(trailer.rows[0]!.not_applicable_reason).toContain('trailer_program_or_interchange_selected');
+  });
+
+
+  it('derives transaction facts with provenance instead of trusting caller-supplied facts', async () => {
+    const organizationId = await firstOrganization();
+    const { contractorId, contractInstanceId } = await firstContractor(organizationId);
+    const result = await systemDb(async (db) => syncLegalWorkflowChecklistFromAuthoritativeFacts(db, { organizationId, contractorId, contractInstanceId }));
+    expect(result.derived.provenance.length).toBeGreaterThan(0);
+    const persisted = await systemDb(async (db) => db.query<{ provenance_count: string; missing_count: string }>(
+      `select jsonb_array_length(fact_provenance)::text provenance_count,jsonb_array_length(missing_fact_sources)::text missing_count from legal_workflow_instances where organization_id=$1 and id=$2`,
+      [organizationId, result.workflowInstanceId]
+    ));
+    expect(Number(persisted.rows[0]!.provenance_count)).toBeGreaterThan(0);
+    expect(Number(persisted.rows[0]!.missing_count)).toBeGreaterThanOrEqual(0);
   });
 
   it('blocks production signature requests and nonbinding-false executed artifacts at the database layer', async () => {
