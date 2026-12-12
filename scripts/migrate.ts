@@ -8,7 +8,11 @@ import { Pool, type PoolClient } from 'pg';
 const defaultMigrationDir = path.resolve(process.cwd(), 'db/migrations');
 const canonicalMigrationPattern = /^(\d{4,})_[a-z0-9_]+\.sql$/;
 const legacyZMigrationPattern = /^(\d{4,})z_[a-z0-9_]+\.sql$/;
-const documentedLegacyZMigrations = new Set(['0204z_financial_approval_role_bootstrap.sql']);
+const documentedLegacyZMigrations = new Set([
+  '0158z_approval_keying_lineage_bounds.sql',
+  '0181z_legacy_quarantine_transition.sql',
+  '0204z_financial_approval_role_bootstrap.sql'
+]);
 
 export type PlannedMigration = {
   filename: string;
@@ -45,7 +49,7 @@ export function planMigrationFilenames(filenames: string[]): PlannedMigration[] 
   for (const filename of filenames.filter((file) => file.endsWith('.sql'))) {
     const canonical = canonicalMigrationPattern.exec(filename);
     if (canonical) {
-      planned.push({ filename, identifier: Number.parseInt(canonical[1], 10), legacyZSuffix: false });
+      planned.push({ filename, identifier: Number.parseInt(canonical[1]!, 10), legacyZSuffix: false });
       continue;
     }
 
@@ -55,7 +59,7 @@ export function planMigrationFilenames(filenames: string[]): PlannedMigration[] 
       if (!documentedLegacy) {
         errors.push(`${filename} uses an undocumented z-suffix/lexical migration identifier anomaly`);
       }
-      planned.push({ filename, identifier: Number.parseInt(legacyZ[1], 10), legacyZSuffix: true });
+      planned.push({ filename, identifier: Number.parseInt(legacyZ[1]!, 10), legacyZSuffix: true });
       continue;
     }
 

@@ -3,7 +3,7 @@ import { randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { Pool } from 'pg';
+import { Pool, type QueryResultRow } from 'pg';
 import { afterEach, describe, expect, it } from 'vitest';
 import { planMigrationFilenames, requireMigrationDatabaseUrl, runMigrations } from '@/scripts/migrate';
 
@@ -53,7 +53,7 @@ async function dropDatabase(database: string) {
   });
 }
 
-async function databaseRows<T>(connectionString: string, sql: string, params: unknown[] = []) {
+async function databaseRows<T extends QueryResultRow>(connectionString: string, sql: string, params: unknown[] = []) {
   const pool = new Pool({ connectionString, max: 1 });
   try {
     const result = await pool.query<T>(sql, params);
@@ -88,18 +88,29 @@ describe('migration filename planning', () => {
   });
 
   it('rejects undocumented z-suffix migration anomalies', () => {
-    expect(() => planMigrationFilenames(['0158z_approval_keying_lineage_bounds.sql'])).toThrow(/undocumented z-suffix/);
     expect(() => planMigrationFilenames(['0001z_correction.sql'])).toThrow(/undocumented z-suffix/);
   });
 
-  it('keeps only the documented 0204z legacy migration immediately after its base migration', () => {
+  it('keeps documented legacy z-suffix migrations immediately after their base migrations', () => {
     const plan = planMigrationFilenames([
       '0205_current_financial_hold_approval.sql',
       '0204z_financial_approval_role_bootstrap.sql',
-      '0204_exact_reversal_journal_lineage.sql'
+      '0204_exact_reversal_journal_lineage.sql',
+      '0182_later.sql',
+      '0181z_legacy_quarantine_transition.sql',
+      '0181_legacy_nonindependent_verification_sweep.sql',
+      '0159_later.sql',
+      '0158z_approval_keying_lineage_bounds.sql',
+      '0158_approval_evidence_type_relevance.sql'
     ]);
 
     expect(plan.map((migration) => migration.filename)).toEqual([
+      '0158_approval_evidence_type_relevance.sql',
+      '0158z_approval_keying_lineage_bounds.sql',
+      '0159_later.sql',
+      '0181_legacy_nonindependent_verification_sweep.sql',
+      '0181z_legacy_quarantine_transition.sql',
+      '0182_later.sql',
       '0204_exact_reversal_journal_lineage.sql',
       '0204z_financial_approval_role_bootstrap.sql',
       '0205_current_financial_hold_approval.sql'
@@ -109,8 +120,8 @@ describe('migration filename planning', () => {
 
 describe('migration database credential governance', () => {
   it('requires an explicit migration database URL instead of falling back to runtime credentials', () => {
-    expect(() => requireMigrationDatabaseUrl({ DATABASE_URL: 'postgresql://runtime-only/db' })).toThrow(/not a fallback/);
-    expect(requireMigrationDatabaseUrl({ MIGRATION_DATABASE_URL: 'postgresql://migration-owner/db' })).toBe('postgresql://migration-owner/db');
+    expect(() => requireMigrationDatabaseUrl({ NODE_ENV: 'test', DATABASE_URL: 'postgresql://runtime-only/db' })).toThrow(/not a fallback/);
+    expect(requireMigrationDatabaseUrl({ NODE_ENV: 'test', MIGRATION_DATABASE_URL: 'postgresql://migration-owner/db' })).toBe('postgresql://migration-owner/db');
   });
 });
 

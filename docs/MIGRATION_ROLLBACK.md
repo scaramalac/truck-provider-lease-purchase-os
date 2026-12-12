@@ -8,7 +8,7 @@ Migrations are forward-only, versioned SQL files recorded in `schema_migrations`
 - Migration execution requires an explicit `MIGRATION_DATABASE_URL`; runtime `DATABASE_URL` credentials are not a fallback.
 - Duplicate numeric identifiers, filenames missing valid numeric identifiers, recorded applied migrations missing from disk, applied-file hash mismatches, and pending migrations that would execute behind the applied high-water mark all fail closed.
 - Applied migrations are immutable. Correct an applied migration only through a new forward migration or the documented restore-plus-forward-correction path.
-- `0204z_financial_approval_role_bootstrap.sql` is the sole documented legacy z-suffix exception retained for historical bootstrap ordering. New z-suffix or other lexical migration anomalies must not be introduced.
+- `0158z_approval_keying_lineage_bounds.sql`, `0181z_legacy_quarantine_transition.sql`, and `0204z_financial_approval_role_bootstrap.sql` are documented legacy z-suffix exceptions retained only because they already exist in the applied migration lineage. New z-suffix or other lexical migration anomalies must not be introduced; corrections use the next unused canonical numeric migration identifier.
 
 ## Current rollback strategy
 
