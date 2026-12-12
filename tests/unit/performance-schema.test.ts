@@ -141,11 +141,11 @@ describe('performance intelligence schema controls', () => {
   it('grants performance UI permissions without broad contractor management access', async () => {
     await systemDb(async (db) => {
       const permissions = await db.query<{ code: string }>(`select code from permissions where code like 'performance.%'`);
-      expect(permissions.rows.map((row) => row.code).sort()).toEqual(['performance.coach','performance.dispute.review','performance.manage','performance.read','performance.read_self'].sort());
+      expect(permissions.rows.map((row) => row.code).sort()).toEqual(['performance.coach','performance.dispute.review','performance.manage','performance.read','performance.read_self','performance.screening.review'].sort());
       const contractorPermissions = await db.query<{ code: string }>(`select permission_code code from role_permissions where role_code='contractor' and permission_code like 'performance.%'`);
       expect(contractorPermissions.rows.map((row) => row.code)).toEqual(['performance.read_self']);
-      const ownerPermissions = await db.query<{ count: string }>(`select count(*)::text count from role_permissions where role_code='company_owner' and permission_code in ('performance.read','performance.manage','performance.coach','performance.dispute.review')`);
-      expect(Number(ownerPermissions.rows[0]?.count)).toBe(4);
+      const ownerPermissions = await db.query<{ count: string }>(`select count(*)::text count from role_permissions where role_code='company_owner' and permission_code in ('performance.read','performance.manage','performance.coach','performance.dispute.review','performance.screening.review')`);
+      expect(Number(ownerPermissions.rows[0]?.count)).toBe(5);
     });
   });
 

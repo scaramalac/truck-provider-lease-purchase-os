@@ -30,7 +30,7 @@ describe('synthetic performance fleet and calculation pipeline', () => {
   it('represents the required diverse scenarios and protected/deduplicated evidence', async () => {
     const organizationId = await firstOrganization();
     const result = await systemDb(async (db) => db.query<{
-      protected_events: string; duplicate_sources: string; planned_home_days: string; safety_refusals: string; deferred_obligations: string; overdue_obligations: string; coaching_plans: string; equipment_incidents: string;
+      protected_events: string; duplicate_sources: string; planned_home_days: string; safety_refusals: string; deferred_obligations: string; overdue_obligations: string; coaching_plans: string; equipment_incidents: string; compliance_records: string; complaints: string; qualification_statuses: string; telematics_events: string;
     }>(
       `select
         (select count(*)::text from performance_canonical_events where organization_id=$1 and event_category='protected') protected_events,
@@ -40,7 +40,11 @@ describe('synthetic performance fleet and calculation pipeline', () => {
         (select count(*)::text from performance_financial_obligations where organization_id=$1 and status='deferred_approved') deferred_obligations,
         (select count(*)::text from performance_financial_obligations where organization_id=$1 and status='overdue') overdue_obligations,
         (select count(*)::text from performance_coaching_plans where organization_id=$1) coaching_plans,
-        (select count(*)::text from performance_equipment_incidents where organization_id=$1) equipment_incidents`,
+        (select count(*)::text from performance_equipment_incidents where organization_id=$1) equipment_incidents,
+        (select count(*)::text from performance_compliance_records where organization_id=$1) compliance_records,
+        (select count(*)::text from performance_complaints where organization_id=$1) complaints,
+        (select count(*)::text from performance_qualification_statuses where organization_id=$1) qualification_statuses,
+        (select count(*)::text from performance_telematics_events where organization_id=$1) telematics_events`,
       [organizationId]
     ));
     expect(Number(result.rows[0]!.protected_events)).toBeGreaterThanOrEqual(1);
@@ -51,6 +55,10 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     expect(Number(result.rows[0]!.overdue_obligations)).toBeGreaterThanOrEqual(1);
     expect(Number(result.rows[0]!.coaching_plans)).toBeGreaterThanOrEqual(1);
     expect(Number(result.rows[0]!.equipment_incidents)).toBeGreaterThanOrEqual(2);
+    expect(Number(result.rows[0]!.compliance_records)).toBeGreaterThan(1000);
+    expect(Number(result.rows[0]!.complaints)).toBeGreaterThanOrEqual(8);
+    expect(Number(result.rows[0]!.qualification_statuses)).toBeGreaterThanOrEqual(4);
+    expect(Number(result.rows[0]!.telematics_events)).toBeGreaterThan(100);
   });
 
   it('calculates scenario outcomes without revenue overriding safety or outage fabrication', async () => {
