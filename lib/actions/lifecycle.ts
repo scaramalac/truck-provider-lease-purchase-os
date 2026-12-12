@@ -8,7 +8,7 @@ import { withDbContext } from '@/lib/db';
 import { allocateLevelPayment } from '@/lib/lifecycle';
 import { financingRateEquivalentPercent } from '@/lib/finance/equipment-group';
 import { postEquipmentFinancingOriginationJournal } from '@/lib/finance/equipment-group-accounting';
-import { recordPurchasePayment } from '@/lib/lifecycle/purchase-payments';
+import { isIsoDateString, MAX_PURCHASE_PAYMENT_CENTS, recordPurchasePayment } from '@/lib/lifecycle/purchase-payments';
 
 const uuid = z.string().uuid();
 const optionalUuid = z.preprocess((value) => value === '' || value === null ? undefined : value, z.string().uuid().optional());
@@ -242,16 +242,18 @@ export async function createPurchaseScheduleAction(formData: FormData) {
 
 export async function recordPurchasePaymentAction(formData: FormData) {
   const context = await requirePermission('purchase.manage');
-  const parsed = z.object({
+  const parsedResult = z.object({
     purchaseScheduleId: uuid,
-    paymentDate: z.string().min(8),
-    amountCents: z.coerce.number().int().min(0),
-    principalCents: z.coerce.number().int().min(0),
-    interestCents: z.coerce.number().int().min(0).default(0),
-    feeCents: z.coerce.number().int().min(0).default(0),
+    paymentDate: z.string().refine(isIsoDateString, 'payment date must be a valid ISO YYYY-MM-DD date'),
+    amountCents: z.coerce.number().int().min(0).max(MAX_PURCHASE_PAYMENT_CENTS),
+    principalCents: z.coerce.number().int().min(0).max(MAX_PURCHASE_PAYMENT_CENTS),
+    interestCents: z.coerce.number().int().min(0).max(MAX_PURCHASE_PAYMENT_CENTS).default(0),
+    feeCents: z.coerce.number().int().min(0).max(MAX_PURCHASE_PAYMENT_CENTS).default(0),
     sourceReference: z.string().max(120).optional(),
     idempotencyKey: z.string().min(16).max(128).regex(/^[A-Za-z0-9_-]+$/)
-  }).parse(Object.fromEntries(formData));
+  }).safeParse(Object.fromEntries(formData));
+  if (!parsedResult.success) redirect('/ownership-progress?error=payment-invalid');
+  const parsed = parsedResult.data;
   if (parsed.principalCents + parsed.interestCents + parsed.feeCents !== parsed.amountCents) redirect('/ownership-progress?error=payment-allocation');
   const sourceReference = parsed.sourceReference?.trim() || null;
   let outcome;

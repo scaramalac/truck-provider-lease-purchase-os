@@ -42,6 +42,7 @@ export default async function OwnershipProgressPage({ searchParams }: { searchPa
     {params.duplicate === 'payment' ? <p className="rounded-2xl border border-primary/30 bg-primary/10 p-3 text-sm text-foreground">Duplicate payment retry recognized. The original append-only payment was preserved and no second accounting effect was created.</p> : null}
     {params.error === 'payment-idempotency-conflict' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Payment rejected: this one-time request key was already used with different payment details.</p> : null}
     {params.error === 'payment-conflict' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Payment rejected: the payment conflicts with an existing source reference or one-time request. No duplicate accounting effect was created.</p> : null}
+    {params.error === 'payment-invalid' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Payment rejected: use a valid ISO date, safe integer cent amounts, an allowed source reference, and a valid one-time request key.</p> : null}
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <MetricCard label="Active schedules" value={ownershipMetrics.active} detail={`${data.schedules.length} total synthetic schedules`} tone="blue" icon={<Truck className="h-5 w-5" />} />
       <MetricCard label="Principal reduced" value={formatCents(ownershipMetrics.principalPaid)} detail="capital recovery allocation, not profit" tone="green" icon={<BadgeDollarSign className="h-5 w-5" />} />
@@ -89,6 +90,7 @@ export default async function OwnershipProgressPage({ searchParams }: { searchPa
           <input aria-label="Payment fee cents" className={inputClass} name="feeCents" type="number" min="0" defaultValue="0" placeholder="Fee cents" />
           <input aria-label="Synthetic source reference" className={inputClass} name="sourceReference" placeholder="Synthetic source reference" />
           <button className={buttonClass} type="submit">Record payment</button>
+          <p className="text-xs text-muted md:col-span-3">Refreshing or re-rendering this form creates a new one-time request key for a deliberate new payment. To retry an uncertain submission, use the browser retry/back action so the original key is reused; exact retries do not create a second payment or accounting effect.</p>
         </form>
       </Card>
       <Card title="Record title-transfer milestone — production transfer remains disabled">

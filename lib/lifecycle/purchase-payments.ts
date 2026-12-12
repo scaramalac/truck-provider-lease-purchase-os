@@ -20,6 +20,31 @@ export type PurchasePaymentResult =
   | { status: 'duplicate'; paymentId: string }
   | { status: 'conflict'; paymentId: string };
 
+export const MAX_PURCHASE_PAYMENT_CENTS = 100_000_000;
+
+export function isIsoDateString(value: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parts = value.split('-').map(Number);
+  const year = parts[0]!;
+  const month = parts[1]!;
+  const day = parts[2]!;
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const daysInMonth = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  return month >= 1 && month <= 12 && day >= 1 && day <= daysInMonth[month - 1]!;
+}
+
+function canonicalPaymentInput(input: PurchasePaymentInput): PurchasePaymentInput {
+  if (!isIsoDateString(input.paymentDate)) throw new Error('payment date must be a valid ISO YYYY-MM-DD date');
+  const sourceReference = input.sourceReference?.trim() || null;
+  if (sourceReference && (sourceReference.length > 120 || /[\u0000-\u001f\u007f]/.test(sourceReference))) throw new Error('payment source reference format is invalid');
+  if (!/^[A-Za-z0-9_-]{16,128}$/.test(input.idempotencyKey)) throw new Error('payment idempotency key format is invalid');
+  for (const value of [input.amountCents, input.principalCents, input.interestCents, input.feeCents]) {
+    if (!Number.isSafeInteger(value) || value < 0 || value > MAX_PURCHASE_PAYMENT_CENTS) throw new Error('payment amounts must be non-negative safe integer cents within the configured business maximum');
+  }
+  if (input.principalCents + input.interestCents + input.feeCents !== input.amountCents) throw new Error('payment allocation must equal payment amount');
+  return { ...input, sourceReference };
+}
+
 function samePayment(row: {
   payment_date: string;
   amount_cents: string;
@@ -36,7 +61,8 @@ function samePayment(row: {
     && row.source_reference === input.sourceReference;
 }
 
-export async function recordPurchasePayment(db: PoolClient, input: PurchasePaymentInput): Promise<PurchasePaymentResult> {
+export async function recordPurchasePayment(db: PoolClient, rawInput: PurchasePaymentInput): Promise<PurchasePaymentResult> {
+  const input = canonicalPaymentInput(rawInput);
   const schedule = await db.query<{ in_house_financing: boolean; agreed_equipment_value_cents: string; initial_payment_cents: string; contractor_id: string }>(
     `select ps.in_house_financing,ps.agreed_equipment_value_cents::text,ps.initial_payment_cents::text,ci.contractor_id
        from purchase_schedules ps

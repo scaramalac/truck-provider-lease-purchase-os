@@ -71,6 +71,8 @@ A document is never fully executed merely because an image or typed name appears
 
 Hard server/database gates are required for contract execution, financing activation, equipment delivery, dispatch eligibility, deduction authorization, optional-service activation, reassignment, title transfer and final closeout. Gates must never block nonwaivable payments, refunds or legal rights.
 
+Consequential financial mutations use canonical input validation and database-enforced retry correlation rather than trusting browser-hidden keys. Purchase payments require strict ISO dates, non-negative safe-integer cent allocations within the configured synthetic business maximum, canonical source references, schedule-row serialization, and either an external source reference or a one-time idempotency key. Migration normalization of append-only financial rows must fail closed on unresolved duplicate/control-character source references and preserve immutable before/after row-hash evidence; production use still requires separate dual-control migration approval.
+
 ## Electronic signature architecture
 
 The application will use a provider-neutral adapter boundary:

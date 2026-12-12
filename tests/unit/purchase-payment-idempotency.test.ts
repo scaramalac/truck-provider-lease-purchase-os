@@ -52,4 +52,48 @@ describe('purchase payment idempotency', () => {
     ));
     expect(Number(afterConflicts.rows[0]!.count)).toBe(1);
   });
+
+  it('rejects noncanonical dates and unsafe payment input before insert', async () => {
+    const fixture = await systemDb(async (db) => {
+      const schedule = await db.query<{ id: string; organization_id: string }>(`select id,organization_id from purchase_schedules order by created_at limit 1`);
+      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
+      return { purchaseScheduleId: schedule.rows[0]!.id, organizationId: schedule.rows[0]!.organization_id, actorUserId: user.rows[0]!.id };
+    });
+    const input = {
+      ...fixture,
+      paymentDate: '2026-12-12',
+      amountCents: 1,
+      principalCents: 1,
+      interestCents: 0,
+      feeCents: 0,
+      sourceReference: null,
+      idempotencyKey: `purchase-payment-validation-${Date.now()}`
+    };
+    await expect(systemDb(async (db) => recordPurchasePayment(db, { ...input, paymentDate: '12/12/2026' }))).rejects.toThrow(/valid ISO/);
+    await expect(systemDb(async (db) => recordPurchasePayment(db, { ...input, paymentDate: '2026-02-31' }))).rejects.toThrow(/valid ISO/);
+    await expect(systemDb(async (db) => recordPurchasePayment(db, { ...input, amountCents: 2 }))).rejects.toThrow(/allocation must equal/);
+    await expect(systemDb(async (db) => recordPurchasePayment(db, { ...input, amountCents: Number.MAX_SAFE_INTEGER + 1, principalCents: Number.MAX_SAFE_INTEGER + 1 }))).rejects.toThrow(/safe integer/);
+  });
+
+  it('enforces canonical source references and preserves migration evidence', async () => {
+    const fixture = await systemDb(async (db) => {
+      const schedule = await db.query<{ id: string; organization_id: string }>(`select id,organization_id from purchase_schedules order by created_at limit 1`);
+      return { purchaseScheduleId: schedule.rows[0]!.id, organizationId: schedule.rows[0]!.organization_id };
+    });
+    const key = `purchase-payment-direct-${Date.now()}`;
+    const insertWithReference = (sourceReference: string) => systemDb(async (db) => db.query(
+      `insert into purchase_payment_events(organization_id,purchase_schedule_id,payment_date,amount_cents,principal_cents,interest_cents,fee_cents,source_reference,idempotency_key)
+       values($1,$2,date '2026-12-12',1,1,0,0,$3,$4)`,
+      [fixture.organizationId, fixture.purchaseScheduleId, sourceReference, key]
+    ));
+    await expect(insertWithReference(` leading-${key}`)).rejects.toThrow(/source_reference_format|violates check constraint/);
+    await expect(insertWithReference(`trailing-${key} `)).rejects.toThrow(/source_reference_format|violates check constraint/);
+    await expect(insertWithReference(`control\n${key}`)).rejects.toThrow(/source_reference_format|violates check constraint/);
+
+    const evidence = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from financial_migration_evidence where migration_name='0139_purchase_payment_idempotency' and table_name='purchase_payment_events'`
+    ));
+    expect(Number(evidence.rows[0]!.count)).toBeGreaterThanOrEqual(2);
+    await expect(systemDb(async (db) => db.query(`delete from financial_migration_evidence where migration_name='0139_purchase_payment_idempotency'`))).rejects.toThrow(/append-only|update or delete|violates row-level security/);
+  });
 });
