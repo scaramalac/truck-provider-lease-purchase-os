@@ -144,8 +144,8 @@ describe('ancillary database controls', () => {
     const consent = await systemDb(async (db) => createAncillaryConsentFixture(db, { organizationId: setup.organizationId, contractorId, serviceId: setup.serviceId, priceVersionId: setup.versionId, submittedBy: ownerId, tag: `verified-management-${tag}`, sourceSystem: 'management_intake' }));
     const actors = await systemDb(async (db) => {
       const ids: string[] = [];
-      const permissionRoles = { preparer: 'compliance', reviewer: 'compliance', approver: 'financial_controller', verifier: 'independent_auditor', reconciler: 'compliance', reconPreparer: 'compliance', reconReviewer: 'compliance', reconApprover: 'financial_controller' } as const;
-      for (const role of ['preparer', 'reviewer', 'approver', 'verifier', 'reconciler', 'reconPreparer', 'reconReviewer', 'reconApprover'] as const) {
+      const permissionRoles = { preparer: 'compliance', reviewer: 'compliance', approver: 'financial_controller', verifier: 'independent_auditor', reconciler: 'compliance', reconPreparer: 'compliance', reconReviewer: 'compliance', reconApprover: 'financial_controller', reconVerifier: 'independent_auditor' } as const;
+      for (const role of ['preparer', 'reviewer', 'approver', 'verifier', 'reconciler', 'reconPreparer', 'reconReviewer', 'reconApprover', 'reconVerifier'] as const) {
         const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`synthetic.${role}.${tag}@example.invalid`, `Synthetic ${role} ${tag}`]);
         await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id]);
         await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id, permissionRoles[role]]);
@@ -153,7 +153,7 @@ describe('ancillary database controls', () => {
       }
       return ids;
     });
-    const [preparer, reviewer, approver, verifier, reconciler, reconPreparer, reconReviewer, reconApprover] = actors;
+    const [preparer, reviewer, approver, verifier, reconciler, reconPreparer, reconReviewer, reconApprover, reconVerifier] = actors;
     const base = { organizationId: setup.organizationId, subjectType: 'evidence_reference', subjectId: consent.evidenceReferenceId, approvalScope: 'evidence', actorType: 'management' as const };
     const prepared = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: `prep-${tag}-${randomUUID()}`.slice(0, 128) }));
     const reviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'reviewed', actorUserId: reviewer!, priorEventId: prepared.status !== 'conflict' ? prepared.id : '', idempotencyKey: `rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'custodial artifact reviewed' }));
@@ -193,12 +193,13 @@ describe('ancillary database controls', () => {
       return duplicateEvidence.id;
     });
     await expect(systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', evidenceReferenceId: duplicateArtifactId, idempotencyKey: `ver-copy-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'duplicate artifact incorrectly reused' }))).rejects.toThrow(/distinct artifact/);
-    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', evidenceReferenceId: reconciliationEvidenceId, idempotencyKey: `ver-unapproved-recon-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'unapproved reconciliation artifact incorrectly used' }))).rejects.toThrow(/approved independent reconciliation evidence chain/);
+    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', evidenceReferenceId: reconciliationEvidenceId, idempotencyKey: `ver-unapproved-recon-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'unapproved reconciliation artifact incorrectly used' }))).rejects.toThrow(/current independent approved reconciliation evidence chain/);
     const reconciliationBase = { organizationId: setup.organizationId, subjectType: 'evidence_reference', subjectId: reconciliationEvidenceId, approvalScope: 'evidence', actorType: 'management' as const };
     const reconPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'prepared', actorUserId: reconPreparer!, idempotencyKey: `recon-prep-${tag}-${randomUUID()}`.slice(0, 128) }));
     const reconReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'reviewed', actorUserId: reconReviewer!, priorEventId: reconPrepared.status !== 'conflict' ? reconPrepared.id : '', idempotencyKey: `recon-rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'external reconciliation artifact reviewed' }));
     const reconApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'approved', actorUserId: reconApprover!, priorEventId: reconReviewed.status !== 'conflict' ? reconReviewed.id : '', idempotencyKey: `recon-app-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'external reconciliation artifact approved' }));
-    expect([reconPrepared.status, reconReviewed.status, reconApproved.status]).toEqual(['created','created','created']);
+    const reconVerified = await systemDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'verified', actorUserId: reconVerifier!, priorEventId: reconApproved.status !== 'conflict' ? reconApproved.id : '', idempotencyKey: `recon-ver-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'external reconciliation artifact verified without recursive reconciliation' }));
+    expect([reconPrepared.status, reconReviewed.status, reconApproved.status, reconVerified.status]).toEqual(['created','created','created','created']);
     const verified = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', evidenceReferenceId: reconciliationEvidenceId, idempotencyKey: `ver-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'external custodial artifact reconciled' }));
     expect([prepared.status, reviewed.status, approved.status, verified.status]).toEqual(['created','created','created','created']);
     const election = await systemDb(async (db) => db.query<{ id: string }>(
@@ -265,18 +266,55 @@ describe('ancillary database controls', () => {
     const suspended = await systemDb(async (db) => db.query<{ status: string }>(`select status from contractor_service_elections where organization_id=$1 and id=$2`, [setup.organizationId, activeElectionId]));
     expect(suspended.rows[0]?.status).toBe('suspended');
     const heldCharge = await systemDb(async (db) => db.query<{ status: string; disputes: string }>(
-      `select charge.status,(select count(*)::text from ancillary_service_financial_events financial where financial.organization_id=charge.organization_id and financial.charge_event_id=charge.id and financial.event_type='dispute') disputes
+      `select charge.status,(select count(*)::text from ancillary_service_financial_events financial where financial.organization_id=charge.organization_id and financial.charge_event_id=charge.id and financial.event_type='hold') disputes
          from ancillary_service_charge_events charge where charge.organization_id=$1 and charge.id=$2`,
       [setup.organizationId, chargeId]
     ));
-    expect(heldCharge.rows[0]).toMatchObject({ status: 'disputed', disputes: '1' });
+    expect(heldCharge.rows[0]).toMatchObject({ status: 'held', disputes: '1' });
     await expect(systemDb(async (db) => db.query(
       `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,status,contractual_basis,synthetic)
        values($1,$2,$3,$4,$5,$6,current_date,1000,'pending_authorization','suspended election charge creation must fail',true)`,
       [setup.organizationId, activeElectionId, contractorId, setup.serviceId, setup.entityId, `SUSPENDED-NEW-${tag}`]
     ))).rejects.toThrow(/active service election before charge creation/);
     await systemDb(async (db) => db.query(`update ancillary_service_catalog set active=true where organization_id=$1 and id=$2`, [setup.organizationId, setup.serviceId]));
-    await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, chargeId]))).rejects.toThrow(/active service election|verified contractor eligibility/);
+    await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, chargeId]))).rejects.toThrow(/active service election|verified contractor eligibility|hold-resolution evidence/);
+
+    const holdActors = await systemDb(async (db) => {
+      const ids: string[] = [];
+      for (const role of ['hold-reviewer', 'hold-approver']) {
+        const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`synthetic.${role}.${tag}@example.invalid`, `Synthetic ${role} ${tag}`]);
+        await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id]);
+        ids.push(user.rows[0]!.id);
+      }
+      return ids;
+    });
+    const holdEvidence = await systemDb(async (db) => recordEvidenceReference(db, {
+      organizationId: setup.organizationId,
+      evidenceType: 'vendor_invoice',
+      evidenceHash: hash64(`hold-resolution-invoice-${tag}`),
+      purpose: 'Synthetic vendor invoice supporting service hold adjudication',
+      contractorId,
+      sourceSystem: 'synthetic_financial_review',
+      externalReference: `hold-resolution-invoice-${tag}`,
+      idempotencyKey: randomUUID(),
+      submittedBy: ownerId,
+      actorType: 'management'
+    }));
+    if (holdEvidence.status === 'conflict') throw new Error('hold-resolution financial evidence fixture conflict');
+    const chargeBase = { organizationId: setup.organizationId, subjectType: 'charge_event', subjectId: chargeId, approvalScope: 'financial', actorType: 'management' as const };
+    const holdPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'prepared', actorUserId: ownerId, idempotencyKey: `hold-prep-${tag}-${randomUUID()}`.slice(0, 128) }));
+    const holdReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'reviewed', actorUserId: holdActors[0]!, priorEventId: holdPrepared.status !== 'conflict' ? holdPrepared.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `hold-rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'service hold reviewed' }));
+    const holdApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'approved', actorUserId: holdActors[1]!, priorEventId: holdReviewed.status !== 'conflict' ? holdReviewed.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `hold-app-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'service hold adjudicated for restoration' }));
+    expect([holdPrepared.status, holdReviewed.status, holdApproved.status]).toEqual(['created','created','created']);
+    await systemDb(async (db) => db.query(
+      `insert into ancillary_service_financial_events(organization_id,charge_event_id,event_type,amount_cents,responsible_legal_entity_id,event_date,status,notes,synthetic,approval_event_id)
+       values($1,$2,'hold_resolution',1000,$3,current_date,'approved','synthetic adjudicated service hold resolution',true,$4)`,
+      [setup.organizationId, chargeId, setup.entityId, holdApproved.status !== 'conflict' ? holdApproved.id : '']
+    ));
+    await systemDb(async (db) => db.query(`update contractor_service_elections set status='active',eligibility_status='verified',eligibility_verified_at=now() where organization_id=$1 and id=$2`, [setup.organizationId, activeElectionId]));
+    await systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, chargeId]));
+    const restored = await systemDb(async (db) => db.query<{ status: string }>(`select status from ancillary_service_charge_events where organization_id=$1 and id=$2`, [setup.organizationId, chargeId]));
+    expect(restored.rows[0]?.status).toBe('authorized');
   });
 
   it('allows post-invoice correction workflows while blocking new authorization for closed elections', async () => {
