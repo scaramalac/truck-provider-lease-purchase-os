@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 
 async function seedService(tag: string) {
   const organizationId = await firstOrganization();
@@ -17,13 +18,80 @@ describe('ancillary database controls', () => {
     const tag = suffix();
     const setup = await seedService(tag);
     const contractorId = await firstContractor(setup.organizationId);
+    const ownerId = await firstUser();
     await systemDb(async (db) => {
-      await db.query(`insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,synthetic) values($1,$2,$3,$4,$5,'elected_pending_activation',true,true)`, [setup.organizationId, contractorId, setup.serviceId, setup.versionId, `inc-${tag}`]);
+      await db.query(`update ancillary_service_catalog set required_legal_approval=false,legal_approval_status='not_required',active=true,management_approved_by=$3,management_approved_at=now() where id=$1 and organization_id=$2`, [setup.serviceId, setup.organizationId, ownerId]);
+      const consent = await createAncillaryConsentFixture(db, { organizationId: setup.organizationId, contractorId, serviceId: setup.serviceId, priceVersionId: setup.versionId, submittedBy: ownerId, tag });
+      await db.query(`insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic) values($1,$2,$3,$4,$5,'elected_pending_activation',true,$6,$7,$8::jsonb,$9,$10,true)`, [setup.organizationId, contractorId, setup.serviceId, setup.versionId, `inc-${tag}`, consent.evidenceReferenceId, consent.termsHash, JSON.stringify(consent.termsPayload), consent.termsCanonical, `election-${tag}`]);
     });
-    await expect(systemDb(async (db) => db.query(`insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,synthetic) values($1,$2,$3,$4,$5,'elected_pending_activation',true,true)`, [setup.organizationId, contractorId, setup.serviceId, setup.versionId, `inc-${tag}`]))).rejects.toThrow(/duplicate key/);
+    const duplicateConsent = await systemDb(async (db) => createAncillaryConsentFixture(db, { organizationId: setup.organizationId, contractorId, serviceId: setup.serviceId, priceVersionId: setup.versionId, submittedBy: ownerId, tag: `${tag}-duplicate` }));
+    await expect(systemDb(async (db) => db.query(`insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+      select $1,$2,$3,$4,$5,'elected_pending_activation',true,consent.id,consent.evidence_hash,$7::jsonb,$8,$9,true
+      from evidence_references consent
+      where consent.organization_id=$1 and consent.external_reference=$6`, [setup.organizationId, contractorId, setup.serviceId, setup.versionId, `inc-${tag}`, `test-consent-${tag}-duplicate`, JSON.stringify(duplicateConsent.termsPayload), duplicateConsent.termsCanonical, `election-duplicate-${tag}`]))).rejects.toThrow(/duplicate key/);
     const other = await seedService(`${tag}x`);
-    await systemDb(async (db) => db.query(`update ancillary_service_catalog set inclusion_key=$3 where id=$1 and organization_id=$2`, [other.serviceId, setup.organizationId, `inc-${tag}`]));
-    await expect(systemDb(async (db) => db.query(`insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,synthetic) values($1,$2,$3,$4,$5,'elected_pending_activation',true,true)`, [setup.organizationId, contractorId, other.serviceId, other.versionId, `inc-${tag}`]))).rejects.toThrow(/duplicate key/);
+    const otherConsent = await systemDb(async (db) => {
+      await db.query(`update ancillary_service_catalog set inclusion_key=$3,required_legal_approval=false,legal_approval_status='not_required',active=true,management_approved_by=$4,management_approved_at=now() where id=$1 and organization_id=$2`, [other.serviceId, setup.organizationId, `inc-${tag}`, ownerId]);
+      return createAncillaryConsentFixture(db, { organizationId: setup.organizationId, contractorId, serviceId: other.serviceId, priceVersionId: other.versionId, submittedBy: ownerId, tag: `${tag}x` });
+    });
+    await expect(systemDb(async (db) => db.query(`insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+      select $1,$2,$3,$4,$5,'elected_pending_activation',true,consent.id,consent.evidence_hash,$7::jsonb,$8,$9,true
+      from evidence_references consent
+      where consent.organization_id=$1 and consent.external_reference=$6`, [setup.organizationId, contractorId, other.serviceId, other.versionId, `inc-${tag}`, `test-consent-${tag}x`, JSON.stringify(otherConsent.termsPayload), otherConsent.termsCanonical, `election-other-${tag}`]))).rejects.toThrow(/duplicate key/);
+  });
+
+  it('requires exact typed consent evidence and freezes election consent lineage', async () => {
+    const tag = suffix();
+    const setup = await seedService(tag);
+    const contractorId = await firstContractor(setup.organizationId);
+    const ownerId = await firstUser();
+    await systemDb(async (db) => db.query(`update ancillary_service_catalog set required_legal_approval=false,legal_approval_status='not_required',active=true,management_approved_by=$3,management_approved_at=now() where id=$1 and organization_id=$2`, [setup.serviceId, setup.organizationId, ownerId]));
+    await expect(systemDb(async (db) => db.query(`insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,synthetic) values($1,$2,$3,$4,'elected_pending_activation',true,true)`, [setup.organizationId, contractorId, setup.serviceId, setup.versionId]))).rejects.toThrow(/typed consent evidence/);
+
+    const created = await systemDb(async (db) => {
+      const consent = await createAncillaryConsentFixture(db, { organizationId: setup.organizationId, contractorId, serviceId: setup.serviceId, priceVersionId: setup.versionId, submittedBy: ownerId, tag: `lineage-${tag}` });
+      const election = await db.query<{ id: string }>(`insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic) values($1,$2,$3,$4,'elected_pending_activation',true,$5,$6,$7::jsonb,$8,$9,true) returning id`, [setup.organizationId, contractorId, setup.serviceId, setup.versionId, consent.evidenceReferenceId, consent.termsHash, JSON.stringify(consent.termsPayload), consent.termsCanonical, `election-lineage-${tag}`]);
+      return { electionId: election.rows[0]!.id, termsHash: consent.termsHash };
+    });
+    const retry = await systemDb(async (db) => db.query<{ id: string }>(
+      `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+       select organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,true
+         from contractor_service_elections where organization_id=$1 and id=$2
+       on conflict(organization_id,election_request_key) where election_request_key is not null do nothing returning id`,
+      [setup.organizationId, created.electionId]
+    ));
+    expect(retry.rows).toHaveLength(0);
+    const electionCount = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from contractor_service_elections where organization_id=$1 and id=$2`, [setup.organizationId, created.electionId]));
+    expect(electionCount.rows[0]!.count).toBe('1');
+    await expect(systemDb(async (db) => db.query(
+      `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+       select organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,$3,true
+         from contractor_service_elections where organization_id=$1 and id=$2`,
+      [setup.organizationId, created.electionId, `election-distinct-${tag}`]
+    ))).rejects.toThrow(/cannot be reused across distinct election requests/);
+    const wrongPayload = await systemDb(async (db) => {
+      const row = await db.query<{ payload: Record<string, { contractorPriceCents?: number }> }>(`select terms_disclosure_payload payload from contractor_service_elections where organization_id=$1 and id=$2`, [setup.organizationId, created.electionId]);
+      const payload = structuredClone(row.rows[0]!.payload) as { priceVersion: { contractorPriceCents: number } };
+      payload.priceVersion.contractorPriceCents += 1;
+      return JSON.stringify(payload);
+    });
+    const wrongEvidence = await systemDb(async (db) => createAncillaryConsentFixture(db, { organizationId: setup.organizationId, contractorId, serviceId: setup.serviceId, priceVersionId: setup.versionId, submittedBy: ownerId, tag: `wrong-payload-${tag}` }));
+    await expect(systemDb(async (db) => db.query(
+      `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+       select organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,$5,terms_disclosure_hash,$3::jsonb,terms_disclosure_canonical,$4,true
+         from contractor_service_elections where organization_id=$1 and id=$2`,
+      [setup.organizationId, created.electionId, wrongPayload, `election-wrong-payload-${tag}`, wrongEvidence.evidenceReferenceId]
+    ))).rejects.toThrow(/disclosure payload does not match the approved price version/);
+    const wrongCanonicalEvidence = await systemDb(async (db) => createAncillaryConsentFixture(db, { organizationId: setup.organizationId, contractorId, serviceId: setup.serviceId, priceVersionId: setup.versionId, submittedBy: ownerId, tag: `wrong-canonical-${tag}` }));
+    await expect(systemDb(async (db) => db.query(
+      `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+       select organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,$3,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical || ' ',$4,true
+         from contractor_service_elections where organization_id=$1 and id=$2`,
+      [setup.organizationId, created.electionId, wrongCanonicalEvidence.evidenceReferenceId, `election-wrong-canonical-${tag}`]
+    ))).rejects.toThrow(/terms hash does not match exact disclosure content/);
+    await expect(systemDb(async (db) => db.query(`update contractor_service_elections set terms_disclosure_hash=$3 where organization_id=$1 and id=$2`, [setup.organizationId, created.electionId, hash64(`mutated-${tag}`)]))).rejects.toThrow(/consent evidence are immutable/);
+    const status = await systemDb(async (db) => db.query<{ status: string; terms_disclosure_hash: string }>(`select status,terms_disclosure_hash from contractor_service_elections where organization_id=$1 and id=$2`, [setup.organizationId, created.electionId]));
+    expect(status.rows[0]).toMatchObject({ status: 'elected_pending_activation', terms_disclosure_hash: created.termsHash });
   });
 
   it('requires legal evidence and management approval before service activation', async () => {
