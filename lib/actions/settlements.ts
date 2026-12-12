@@ -104,7 +104,7 @@ export async function createSettlementDraftAction(formData: FormData) {
            join ancillary_service_catalog sc on sc.id=ce.service_catalog_id and sc.organization_id=ce.organization_id
            join contractor_service_elections election on election.id=ce.contractor_service_election_id and election.organization_id=ce.organization_id
           where ce.organization_id=$1 and ce.contractor_id=$2 and ce.status='authorized' and ce.settlement_line_id is null
-            and election.status <> 'legacy_evidence_required'
+            and election.status='active'
             and ce.service_date>=$3 and ce.service_date<=$4
           order by ce.service_date,ce.invoice_number`,
         [context.organizationId, contractorId, periodStart, periodEnd]

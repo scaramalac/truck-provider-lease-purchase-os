@@ -160,6 +160,30 @@ describe('ancillary database controls', () => {
     const approved = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'approved', actorUserId: approver!, priorEventId: reviewed.status !== 'conflict' ? reviewed.id : '', idempotencyKey: `app-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'custodial artifact approved' }));
     const reconciliationEvidenceId = await systemDb(async (db) => createExternalReconciliationFixture(db, { organizationId: setup.organizationId, contractorId, subjectEvidenceReferenceId: consent.evidenceReferenceId, submittedBy: preparer!, tag }));
     await expect(systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', idempotencyKey: `ver-missing-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'external custodial artifact reconciled' }))).rejects.toThrow(/independent reconciliation evidence/);
+    const duplicateArtifactId = await systemDb(async (db) => {
+      const duplicateDocument = await db.query<{ id: string }>(
+        `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,uploaded_by,malware_scan_status,malware_scan_completed_at,scan_evidence_reference,contractor_visible,contractor_shared_purpose)
+         values($1,$2,'contractor',$2,$3,$4,'text/plain',100,$5,'internal',$6,'clean',now(),$7,true,'synthetic duplicate reconciliation validation') returning id`,
+        [setup.organizationId,contractorId,`test/reconciliation/duplicate-${tag}-${randomUUID()}.txt`,`duplicate-${tag}.txt`,consent.termsHash,preparer!,`synthetic-duplicate-scan-${tag}`]
+      );
+      const duplicateEvidence = await recordEvidenceReference(db, {
+        organizationId: setup.organizationId,
+        evidenceType: 'external_reconciliation',
+        documentObjectId: duplicateDocument.rows[0]!.id,
+        evidenceHash: consent.termsHash,
+        purpose: 'Invalid duplicate of the consent artifact',
+        contractorId,
+        sourceSystem: 'synthetic_external_reconciliation',
+        externalReference: `duplicate-consent-copy-${tag}`,
+        idempotencyKey: randomUUID(),
+        submittedBy: preparer!,
+        relatedEvidenceReferenceId: consent.evidenceReferenceId,
+        actorType: 'management'
+      });
+      if (duplicateEvidence.status === 'conflict') throw new Error('duplicate reconciliation fixture conflict');
+      return duplicateEvidence.id;
+    });
+    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', evidenceReferenceId: duplicateArtifactId, idempotencyKey: `ver-copy-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'duplicate artifact incorrectly reused' }))).rejects.toThrow(/distinct artifact/);
     const verified = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', evidenceReferenceId: reconciliationEvidenceId, idempotencyKey: `ver-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'external custodial artifact reconciled' }));
     expect([prepared.status, reviewed.status, approved.status, verified.status]).toEqual(['created','created','created','created']);
     const election = await systemDb(async (db) => db.query<{ id: string }>(
@@ -220,6 +244,13 @@ describe('ancillary database controls', () => {
     await systemDb(async (db) => db.query(`update ancillary_service_catalog set active=false where organization_id=$1 and id=$2`, [setup.organizationId, setup.serviceId]));
     const suspended = await systemDb(async (db) => db.query<{ status: string }>(`select status from contractor_service_elections where organization_id=$1 and id=$2`, [setup.organizationId, activeElectionId]));
     expect(suspended.rows[0]?.status).toBe('suspended');
+    const chargeId = await systemDb(async (db) => (await db.query<{ id: string }>(
+      `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,status,contractual_basis,synthetic)
+       values($1,$2,$3,$4,$5,$6,current_date,1000,'pending_authorization','test basis',true) returning id`,
+      [setup.organizationId, activeElectionId, contractorId, setup.serviceId, setup.entityId, `SUSPENDED-${tag}`]
+    )).rows[0]!.id);
+    await systemDb(async (db) => db.query(`update ancillary_service_catalog set active=true where organization_id=$1 and id=$2`, [setup.organizationId, setup.serviceId]));
+    await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, chargeId]))).rejects.toThrow(/active service election|verified contractor eligibility/);
   });
 
   it('blocks charge creation and advancement for quarantined consent lineage', async () => {

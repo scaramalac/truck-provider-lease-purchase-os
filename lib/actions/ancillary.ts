@@ -516,6 +516,7 @@ export async function authorizeAncillaryChargeAction(formData: FormData) {
     const row = gate.rows[0];
     if (!row) ancillaryError('charge-not-found');
     if (String((row as { status?: string }).status) === 'legacy_evidence_required') ancillaryError('charge-blocked-consent-quarantine');
+    if (String((row as { status?: string }).status) !== 'active') ancillaryError('charge-authorization-requires-active-election');
     if (!row.active || (row.required_legal_approval && row.legal_approval_status !== 'approved')) ancillaryError('charge-activation-blocked-legal-approval');
     if (!['verified','not_applicable'].includes(String((row as { eligibility_status?: string }).eligibility_status))) ancillaryError('charge-authorization-requires-verified-eligibility');
     const regulatedCompensation = Number((row as { commission_revenue_cents?: string | number }).commission_revenue_cents ?? 0) + Number((row as { referral_revenue_cents?: string | number }).referral_revenue_cents ?? 0);
