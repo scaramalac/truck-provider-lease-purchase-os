@@ -3,14 +3,44 @@ import { AlertTriangle, ArrowUpRight, BadgeCheck, ClipboardCheck, DatabaseZap, G
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { Card, DataTable, MetricCard, PageHeader, Pill, secondaryButtonClass } from '@/components/ui/primitives';
-import { PerformanceCategoryBar, PerformanceScoreHero, PerformanceTrendChart, RatingPill, performanceCategoryLabels } from '@/components/performance/score-visuals';
+import { PerformanceCategoryBar, PerformanceRadarChart, PerformanceScoreHero, PerformanceTrendChart, RatingPill, performanceCategoryLabels } from '@/components/performance/score-visuals';
 import { performanceCategoryColors, performanceCategoryWeights, type PerformanceCategory } from '@/lib/performance/scoring';
+import { formatCents } from '@/lib/lifecycle';
 
 const categories = Object.keys(performanceCategoryWeights) as PerformanceCategory[];
 const validDate = /^\d{4}-\d{2}-\d{2}$/;
 
 function numeric(value: unknown) { return Number(value ?? 0); }
 function scoreText(value: unknown) { const number = Number(value); return Number.isFinite(number) ? number.toFixed(1) : '—'; }
+
+function heatStyle(score: number | null, color: string) {
+  if (score === null) return { backgroundColor: 'rgb(var(--color-panel) / .45)' };
+  const alpha = Math.round((0.18 + Math.max(0, Math.min(100, score)) / 100 * 0.42) * 255).toString(16).padStart(2, '0');
+  return { backgroundColor: `${color}${alpha}` };
+}
+
+function metricRate(rows: MetricRateRow[], code: string) {
+  const row = rows.find((item) => item.metric_code === code);
+  const numerator = Number(row?.numerator ?? 0);
+  const denominator = Number(row?.denominator ?? 0);
+  return denominator > 0 ? numerator / denominator * 100 : null;
+}
+
+
+type MovementRow = { contractor_id: string; period_end: string; final_score: string | null; previous_score: string | null };
+type MetricRateRow = { metric_code: string; numerator: string | null; denominator: string | null };
+type CountRow = { count: string };
+type OperationalSummaryRow = {
+  unverified_incidents: string;
+  clean_inspections: string;
+  violation_count: string;
+  preventable_incidents: string;
+  equipment_incidents: string;
+  equipment_repair_cents: string;
+  contractor_months: string;
+};
+type BreakdownRow = { label: string; count: string; total_cents?: string };
+type FrequencyRow = { period: string; count: string; serious_count: string };
 
 type SnapshotRow = {
   snapshot_id: string;
@@ -60,37 +90,112 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
     const ingestion = await db.query<{ provider: string; status: string; completed_at: string | null; rows_read: string; rows_inserted: string; rows_duplicate: string }>(`select provider,status,completed_at::text,rows_read::text,rows_inserted::text,rows_duplicate::text from performance_ingestion_runs where organization_id=$1 order by created_at desc limit 1`, [context.organizationId]);
     const safetyAlerts = periodEnd ? await db.query<{ count: string }>(`select count(*)::text count from performance_score_snapshots where organization_id=$1 and subject_type='contractor' and period_end=$2::date and rating_status='safety_review_required'`, [context.organizationId, periodEnd]) : { rows: [{ count: '0' }] };
     const periods = await db.query<{ period_end: string }>(`select distinct period_end::text from performance_score_snapshots where organization_id=$1 and subject_type='contractor' order by period_end desc limit 12`, [context.organizationId]);
-    return { periodEnd, snapshots: snapshots.rows, categoryRows: categoryRows.rows, trend: trend.rows, coaching: coaching.rows[0]!, disputes: disputes.rows[0]!, ingestion: ingestion.rows[0], safetyAlertCount: numeric(safetyAlerts.rows[0]?.count), periods: periods.rows };
+    const movement = periodEnd ? await db.query<MovementRow>(
+      `with ordered as (
+         select contractor_id,period_end,final_score,lag(final_score) over(partition by contractor_id order by period_end) previous_score
+         from performance_score_snapshots where organization_id=$1 and subject_type='contractor' and period_end<=$2::date
+       ) select contractor_id,period_end::text,final_score::text,previous_score::text from ordered where period_end=$2::date`,
+      [context.organizationId, periodEnd]
+    ) : { rows: [] as MovementRow[] };
+    const ratedDrivers = periodEnd ? await db.query<CountRow>(`select count(*)::text count from performance_score_snapshots where organization_id=$1 and subject_type='driver' and period_end=$2::date`, [context.organizationId, periodEnd]) : { rows: [{ count: '0' }] };
+    const metricRates = periodEnd ? await db.query<MetricRateRow>(
+      `select metric_code,sum(numerator)::text numerator,sum(denominator)::text denominator
+       from performance_metric_observations
+       where organization_id=$1 and subject_type='contractor' and applicable=true and period_end<=$2::date and period_end>($2::date - interval '12 months')::date
+         and metric_code in ('on_time_pickup_delivery_rate','payment_timeliness_rate','logs_document_completion_rate','cargo_securement_compliance_rate','qualification_training_completion_rate','weekly_gross_revenue_attainment')
+       group by metric_code`,
+      [context.organizationId, periodEnd]
+    ) : { rows: [] as MetricRateRow[] };
+    const operational = periodEnd ? await db.query<OperationalSummaryRow>(
+      `select
+        (select count(*)::text from performance_canonical_events where organization_id=$1 and occurred_at>=($2::date - interval '12 months') and attribution_status in ('pending_investigation','disputed','unresolved')) unverified_incidents,
+        (select count(*)::text from performance_roadside_inspections where organization_id=$1 and inspection_date>=($2::date - interval '12 months')::date and clean_inspection=true) clean_inspections,
+        (select count(*)::text from performance_violations v join performance_roadside_inspections i on i.id=v.inspection_id and i.organization_id=v.organization_id where v.organization_id=$1 and i.inspection_date>=($2::date - interval '12 months')::date) violation_count,
+        (select count(*)::text from performance_canonical_events where organization_id=$1 and occurred_at>=($2::date - interval '12 months') and preventability_status='preventable' and scoring_included=true) preventable_incidents,
+        (select count(*)::text from performance_equipment_incidents where organization_id=$1 and incident_date>=($2::date - interval '12 months')::date) equipment_incidents,
+        (select coalesce(sum(repair_estimate_cents),0)::text from performance_equipment_incidents where organization_id=$1 and incident_date>=($2::date - interval '12 months')::date) equipment_repair_cents,
+        (select count(distinct (contractor_id,period_end))::text from performance_metric_observations where organization_id=$1 and subject_type='contractor' and period_end<=$2::date and period_end>($2::date - interval '12 months')::date) contractor_months`,
+      [context.organizationId, periodEnd]
+    ) : { rows: [] as OperationalSummaryRow[] };
+    const violationBreakdown = periodEnd ? await db.query<BreakdownRow>(
+      `select coalesce(v.violation_category,'uncategorized') label,count(*)::text count
+       from performance_violations v join performance_roadside_inspections i on i.id=v.inspection_id and i.organization_id=v.organization_id
+       where v.organization_id=$1 and i.inspection_date>=($2::date - interval '12 months')::date group by 1 order by count(*) desc,1 limit 8`,
+      [context.organizationId, periodEnd]
+    ) : { rows: [] as BreakdownRow[] };
+    const safetyFrequency = periodEnd ? await db.query<FrequencyRow>(
+      `select to_char(date_trunc('month',occurred_at),'YYYY-MM') period,count(*)::text count,count(*) filter(where severity in ('serious','critical'))::text serious_count
+       from performance_canonical_events where organization_id=$1 and event_category='safety' and occurred_at>=($2::date - interval '12 months') group by 1 order by 1`,
+      [context.organizationId, periodEnd]
+    ) : { rows: [] as FrequencyRow[] };
+    const equipmentAnalysis = periodEnd ? await db.query<BreakdownRow>(
+      `select damage_category label,count(*)::text count,coalesce(sum(repair_estimate_cents),0)::text total_cents
+       from performance_equipment_incidents where organization_id=$1 and incident_date>=($2::date - interval '12 months')::date group by 1 order by count(*) desc,1 limit 8`,
+      [context.organizationId, periodEnd]
+    ) : { rows: [] as BreakdownRow[] };
+    const coachingStatuses = await db.query<{ status: string; count: string }>(`select status,count(*)::text from performance_coaching_plans where organization_id=$1 group by status order by status`, [context.organizationId]);
+    return { periodEnd, snapshots: snapshots.rows, categoryRows: categoryRows.rows, trend: trend.rows, coaching: coaching.rows[0]!, disputes: disputes.rows[0]!, ingestion: ingestion.rows[0], safetyAlertCount: numeric(safetyAlerts.rows[0]?.count), periods: periods.rows, movement: movement.rows, ratedDriverCount: numeric(ratedDrivers.rows[0]?.count), metricRates: metricRates.rows, operational: operational.rows[0], violationBreakdown: violationBreakdown.rows, safetyFrequency: safetyFrequency.rows, equipmentAnalysis: equipmentAnalysis.rows, coachingStatuses: coachingStatuses.rows };
   });
 
-  const scores = data.snapshots.map((row) => Number(row.final_score)).filter((score) => Number.isFinite(score));
+  const ratingFilter = ['standard','provisional','insufficient_data','safety_review_required','disputed'].includes(params.rating ?? '') ? params.rating! : 'all';
+  const queryText = (params.q ?? '').trim().toLowerCase();
+  const visibleSnapshots = data.snapshots.filter((row) => (ratingFilter === 'all' || row.rating_status === ratingFilter) && (!queryText || row.legal_name.toLowerCase().includes(queryText)));
+  const visibleIds = new Set(visibleSnapshots.map((row) => row.snapshot_id));
+  const visibleCategoryRows = data.categoryRows.filter((row) => visibleIds.has(row.snapshot_id));
+  const scores = visibleSnapshots.map((row) => Number(row.final_score)).filter((score) => Number.isFinite(score)).sort((a, b) => a - b);
+  const medianScore = scores.length ? scores.length % 2 ? scores[(scores.length - 1) / 2]! : (scores[scores.length / 2 - 1]! + scores[scores.length / 2]!) / 2 : null;
+  const movementRows = data.movement.filter((row) => visibleIds.size === data.snapshots.length || visibleSnapshots.some((snapshot) => snapshot.contractor_id === row.contractor_id));
+  const improvedCount = movementRows.filter((row) => row.final_score !== null && row.previous_score !== null && Number(row.final_score) - Number(row.previous_score) >= 0.5).length;
+  const deterioratedCount = movementRows.filter((row) => row.final_score !== null && row.previous_score !== null && Number(row.previous_score) - Number(row.final_score) >= 0.5).length;
+  const onTimeRate = metricRate(data.metricRates, 'on_time_pickup_delivery_rate');
+  const paymentRate = metricRate(data.metricRates, 'payment_timeliness_rate');
+  const complianceValues = ['logs_document_completion_rate','cargo_securement_compliance_rate','qualification_training_completion_rate'].map((code) => metricRate(data.metricRates, code)).filter((value): value is number => value !== null);
+  const complianceRate = complianceValues.length ? complianceValues.reduce((sum, value) => sum + value, 0) / complianceValues.length : null;
+  const revenueAttainment = metricRate(data.metricRates, 'weekly_gross_revenue_attainment');
+  const contractorMonths = Math.max(1, numeric(data.operational?.contractor_months));
+  const equipmentFrequency = numeric(data.operational?.equipment_incidents) / contractorMonths * 100;
   const averageScore = scores.length ? scores.reduce((sum, score) => sum + score, 0) / scores.length : null;
   const averageCoverage = data.snapshots.length ? data.snapshots.reduce((sum, row) => sum + Number(row.coverage_percent), 0) / data.snapshots.length : 0;
-  const provisionalCount = data.snapshots.filter((row) => ['provisional','insufficient_data'].includes(row.rating_status)).length;
-  const excellentCount = data.snapshots.filter((row) => ['A+','A'].includes(row.grade ?? '')).length;
-  const concernCount = data.snapshots.filter((row) => ['D','F'].includes(row.grade ?? '') || row.rating_status === 'safety_review_required').length;
+  const provisionalCount = visibleSnapshots.filter((row) => ['provisional','insufficient_data'].includes(row.rating_status)).length;
+  const excellentCount = visibleSnapshots.filter((row) => ['A+','A'].includes(row.grade ?? '')).length;
+  const concernCount = visibleSnapshots.filter((row) => ['D','F'].includes(row.grade ?? '') || row.rating_status === 'safety_review_required').length;
   const bySnapshot = new Map<string, Map<PerformanceCategory, { score: number | null; completeness: string }>>();
-  for (const row of data.categoryRows) {
+  for (const row of visibleCategoryRows) {
     const existing = bySnapshot.get(row.snapshot_id) ?? new Map<PerformanceCategory, { score: number | null; completeness: string }>();
     existing.set(row.category_code, { score: row.score === null ? null : Number(row.score), completeness: `${row.complete_metrics}/${row.total_metrics}` });
     bySnapshot.set(row.snapshot_id, existing);
   }
   const fleetCategoryAverages = categories.map((category) => {
-    const values = data.categoryRows.filter((row) => row.category_code === category && row.score !== null).map((row) => Number(row.score));
+    const values = visibleCategoryRows.filter((row) => row.category_code === category && row.score !== null).map((row) => Number(row.score));
     return { category, score: values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null, weight: performanceCategoryWeights[category] };
   });
-  const exemplar = [...data.snapshots].sort((a, b) => Number(b.final_score ?? -1) - Number(a.final_score ?? -1))[0];
+  const exemplar = [...visibleSnapshots].sort((a, b) => Number(b.final_score ?? -1) - Number(a.final_score ?? -1))[0];
   const exemplarCategories = categories.map((category) => ({ category, score: bySnapshot.get(exemplar?.snapshot_id ?? '')?.get(category)?.score ?? null, confidenceStatus: 'complete' }));
-  const improvementRows = data.snapshots.map((snapshot) => {
+  const improvementRows = visibleSnapshots.map((snapshot) => {
     const categoryMap = bySnapshot.get(snapshot.snapshot_id);
     const lowest = categories.map((category) => ({ category, score: categoryMap?.get(category)?.score ?? null })).filter((row) => row.score !== null).sort((a, b) => Number(a.score) - Number(b.score))[0];
     return { snapshot, lowest };
   }).filter((row) => row.lowest).slice(0, 8);
+  const cohortRows = [
+    ['Single-driver businesses', visibleSnapshots.filter((row) => numeric(row.driver_count) <= 1)],
+    ['Multi-driver businesses', visibleSnapshots.filter((row) => numeric(row.driver_count) > 1)],
+    ['Provisional / insufficient cohort', visibleSnapshots.filter((row) => ['provisional','insufficient_data'].includes(row.rating_status))],
+    ['Safety-review cohort', visibleSnapshots.filter((row) => row.rating_status === 'safety_review_required')]
+  ].map(([label, rows]) => {
+    const typedRows = rows as typeof visibleSnapshots;
+    const values = typedRows.map((row) => Number(row.final_score)).filter((score) => Number.isFinite(score));
+    return { label: String(label), count: typedRows.length, average: values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null };
+  });
+  const heatmapRows = visibleSnapshots.slice(0, 12);
+  const maxSafetyCount = Math.max(1, ...data.safetyFrequency.map((row) => numeric(row.count)));
+  const maxViolationCount = Math.max(1, ...data.violationBreakdown.map((row) => numeric(row.count)));
+  const coachingCompleted = data.coachingStatuses.filter((row) => ['completed','verified_improvement'].includes(row.status)).reduce((sum, row) => sum + numeric(row.count), 0);
+  const coachingTotal = Math.max(1, data.coachingStatuses.reduce((sum, row) => sum + numeric(row.count), 0));
   const trendPoints = data.trend.map((row) => ({ label: row.period_end.slice(5, 7) + '/' + row.period_end.slice(2, 4), score: row.average_score === null ? null : Number(row.average_score), coverage: Number(row.average_coverage) }));
-  const distributionTotal = Math.max(1, data.snapshots.length);
+  const distributionTotal = Math.max(1, visibleSnapshots.length);
   const alertItems = [
-    ...data.snapshots.filter((row) => row.rating_status === 'safety_review_required').map((row) => ({ severity: 'critical' as const, title: `${row.legal_name}: safety review required`, detail: `Score capped at ${row.safety_ceiling}; revenue cannot offset the verified gate.`, href: `/performance/snapshots/${row.snapshot_id}` })),
-    ...data.snapshots.filter((row) => Number(row.coverage_percent) < 85).map((row) => ({ severity: 'warning' as const, title: `${row.legal_name}: reduced data confidence`, detail: `${Number(row.coverage_percent).toFixed(0)}% metric-level coverage; missing data is not treated as clean performance.`, href: `/performance/snapshots/${row.snapshot_id}` })),
+    ...visibleSnapshots.filter((row) => row.rating_status === 'safety_review_required').map((row) => ({ severity: 'critical' as const, title: `${row.legal_name}: safety review required`, detail: `Score capped at ${row.safety_ceiling}; revenue cannot offset the verified gate.`, href: `/performance/snapshots/${row.snapshot_id}` })),
+    ...visibleSnapshots.filter((row) => Number(row.coverage_percent) < 85).map((row) => ({ severity: 'warning' as const, title: `${row.legal_name}: reduced data confidence`, detail: `${Number(row.coverage_percent).toFixed(0)}% metric-level coverage; missing data is not treated as clean performance.`, href: `/performance/snapshots/${row.snapshot_id}` })),
     ...improvementRows.filter((row) => Number(row.lowest?.score ?? 100) < 70).slice(0, 5).map((row) => ({ severity: 'coaching' as const, title: `${row.snapshot.legal_name}: ${performanceCategoryLabels[row.lowest!.category]} coaching opportunity`, detail: `Observed category score ${Number(row.lowest!.score).toFixed(1)}; create evidence-based coaching rather than automatic penalty.`, href: `/performance/snapshots/${row.snapshot.snapshot_id}` }))
   ].slice(0, 10);
 
@@ -103,10 +208,14 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
     />
 
     <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Fleet performance indicators">
-      <MetricCard label="Fleet average score" value={averageScore === null ? 'Insufficient data' : averageScore.toFixed(1)} detail={`${data.snapshots.length} contractor-business subjects · simple unweighted synthetic average`} tone="blue" icon={<GaugeCircle className="h-5 w-5" />} />
+      <MetricCard label="Fleet average score" value={averageScore === null ? 'Insufficient data' : averageScore.toFixed(1)} detail={`${visibleSnapshots.length} visible contractor-business subjects · simple unweighted synthetic average`} tone="blue" icon={<GaugeCircle className="h-5 w-5" />} />
       <MetricCard label="Safety review required" value={data.safetyAlertCount} detail="Revenue and productivity can never offset verified safety ceilings." tone={data.safetyAlertCount ? 'red' : 'green'} icon={<ShieldAlert className="h-5 w-5" />} />
       <MetricCard label="Provisional / insufficient" value={provisionalCount} detail={`${averageCoverage.toFixed(0)}% average metric-level data coverage`} tone={provisionalCount ? 'amber' : 'green'} icon={<AlertTriangle className="h-5 w-5" />} />
       <MetricCard label="Coaching / disputes" value={`${data.coaching.open}/${data.disputes.open}`} detail={`${data.coaching.overdue} coaching plans overdue · disputes require independent review`} tone="violet" icon={<ClipboardCheck className="h-5 w-5" />} />
+      <MetricCard label="Rated contractors / drivers" value={`${visibleSnapshots.length}/${data.ratedDriverCount}`} detail="Contracting-business and individual driver subjects remain separated." tone="cyan" icon={<UsersRound className="h-5 w-5" />} />
+      <MetricCard label="Median contractor score" value={medianScore === null ? '—' : medianScore.toFixed(1)} detail="Median of visible contractor-business final scores." tone="blue" icon={<GaugeCircle className="h-5 w-5" />} />
+      <MetricCard label="Improving / deteriorating" value={`${improvedCount}/${deterioratedCount}`} detail="Month-over-month movement of at least 0.5 points in comparable immutable snapshots." tone={deterioratedCount ? 'amber' : 'green'} icon={<AlertTriangle className="h-5 w-5" />} />
+      <MetricCard label="On-time / payment timeliness" value={`${onTimeRate === null ? '—' : onTimeRate.toFixed(0)}%/${paymentRate === null ? '—' : paymentRate.toFixed(0)}%`} detail={`${revenueAttainment === null ? '—' : revenueAttainment.toFixed(0)}% revenue attainment · ${complianceRate === null ? '—' : complianceRate.toFixed(0)}% compliance completion`} tone="green" icon={<ClipboardCheck className="h-5 w-5" />} />
     </section>
 
     <section className="grid gap-5 xl:grid-cols-[1.15fr_.85fr]">
@@ -137,8 +246,38 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
           </div>
           <form className="flex flex-wrap items-end gap-2" method="get">
             <label className="text-sm font-semibold">Period<select name="periodEnd" defaultValue={data.periodEnd ?? ''} className="input-compact mt-1 block min-w-40">{data.periods.map((period) => <option key={period.period_end} value={period.period_end}>{period.period_end}</option>)}</select></label>
+            <label className="text-sm font-semibold">Data quality/status<select name="rating" defaultValue={ratingFilter} className="input-compact mt-1 block min-w-40"><option value="all">All statuses</option><option value="standard">Standard</option><option value="provisional">Provisional</option><option value="insufficient_data">Insufficient data</option><option value="safety_review_required">Safety review</option><option value="disputed">Disputed</option></select></label>
+            <label className="text-sm font-semibold">Contractor filter<input name="q" defaultValue={params.q ?? ''} className="input-compact mt-1 block min-w-40" placeholder="Name contains" /></label>
             <button className={secondaryButtonClass} type="submit">Apply</button>
           </form>
+          <p className="text-xs text-muted">Filters affect visible contractor-business rows, category averages, distribution, heatmap and cohort comparisons. Dispatcher, equipment, program and tenure filters require authoritative production source mappings and are not fabricated in the synthetic fixture.</p>
+        </div>
+      </Card>
+    </section>
+
+    <section className="grid gap-5 xl:grid-cols-[.85fr_1.15fr]">
+      <Card title="Seven-category fleet radar" subtitle="Average visible contractor-business category performance; values are numeric in the category-health bars and screen-reader text, not encoded by color alone.">
+        <PerformanceRadarChart values={fleetCategoryAverages} />
+        <div className="mt-4 space-y-2 border-t border-border pt-4">
+          <h3 className="text-sm font-semibold text-foreground">Cohort comparison</h3>
+          {cohortRows.map((row) => <div key={row.label} className="grid grid-cols-[1fr_4rem_4rem] items-center gap-2 rounded-xl border border-border bg-panel/40 px-3 py-2 text-xs"><span className="font-semibold text-foreground">{row.label}</span><span className="text-right text-muted">{row.count} subjects</span><span className="text-right font-black text-foreground">{row.average === null ? '—' : row.average.toFixed(1)}</span></div>)}
+        </div>
+      </Card>
+      <Card title="Contractor category heatmap" subtitle="Visible contractor rows by seven weighted categories. Numeric values remain visible; blank/hatched states mean insufficient data rather than zero or perfect performance.">
+        <div className="overflow-x-auto" role="region" aria-label="Scrollable contractor category performance heatmap" tabIndex={0}>
+          <table className="min-w-full border-separate border-spacing-1 text-xs">
+            <caption className="sr-only">Contractor category performance heatmap</caption>
+            <thead><tr><th className="sticky left-0 z-10 rounded-lg bg-card px-2 py-1 text-left font-semibold text-muted">Contractor</th>{categories.map((category) => <th key={category} className="min-w-20 rounded-lg bg-panel px-2 py-1 text-left font-semibold text-muted">{performanceCategoryLabels[category].replace('Professional conduct','Conduct').replace('Revenue/Productivity','Revenue')}</th>)}</tr></thead>
+            <tbody>
+              {heatmapRows.map((row) => <tr key={`${row.snapshot_id}-heat`}>
+                <th className="sticky left-0 z-10 max-w-44 truncate rounded-lg bg-card px-2 py-1 text-left font-semibold text-foreground">{row.legal_name.replace('Synthetic Performance Contractor ','C')}</th>
+                {categories.map((category) => {
+                  const value = bySnapshot.get(row.snapshot_id)?.get(category)?.score ?? null;
+                  return <td key={`${row.snapshot_id}-${category}`} className="rounded-lg px-2 py-1 text-center font-semibold text-foreground" style={heatStyle(value, performanceCategoryColors[category])}>{value === null ? '—' : value.toFixed(0)}</td>;
+                })}
+              </tr>)}
+            </tbody>
+          </table>
         </div>
       </Card>
     </section>
@@ -158,6 +297,32 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
         ];
       })} />
     </Card>
+
+    <section className="grid gap-5 xl:grid-cols-3">
+      <Card title="Operational evidence summary" subtitle="Rolling 12-month synthetic operational evidence; unresolved items remain visible and are not treated as proven contractor fault.">
+        <div className="grid gap-3 text-sm">
+          {[
+            ['Unverified/unresolved incidents', numeric(data.operational?.unverified_incidents), 'pending investigation, disputed or unresolved'],
+            ['Clean inspections', numeric(data.operational?.clean_inspections), 'positive evidence, never erasing critical concerns'],
+            ['Violation records', numeric(data.operational?.violation_count), 'synthetic internal register, not an official FMCSA rating'],
+            ['Preventable scored incidents', numeric(data.operational?.preventable_incidents), 'verified/preventable scoring-included evidence']
+          ].map(([label, value, detail]) => <div key={String(label)} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-panel/45 p-3"><div><div className="font-semibold text-foreground">{label}</div><div className="mt-1 text-xs text-muted">{detail}</div></div><div className="text-2xl font-black text-foreground">{value}</div></div>)}
+        </div>
+      </Card>
+      <Card title="Safety frequency and violation mix" subtitle="Monthly canonical safety-event frequency after deduplication; source-level duplicates do not multiply penalties.">
+        <div className="space-y-3">
+          {data.safetyFrequency.map((row) => <div key={row.period} className="grid grid-cols-[3.5rem_1fr_2rem] items-center gap-2 text-xs"><span className="font-semibold text-muted">{row.period.slice(2)}</span><div className="h-2.5 rounded-full bg-panel"><div className="h-full rounded-full bg-[#2563EB]" style={{ width: `${numeric(row.count) / maxSafetyCount * 100}%` }} /></div><span className="text-right font-bold text-foreground">{row.count}</span></div>)}
+        </div>
+        <div className="mt-5 space-y-2 border-t border-border pt-4">
+          {data.violationBreakdown.map((row) => <div key={row.label} className="grid grid-cols-[1fr_2rem] gap-2 text-xs"><div><div className="flex justify-between gap-2"><span className="font-semibold text-foreground">{row.label.replaceAll('_',' ')}</span></div><div className="mt-1 h-2 rounded-full bg-panel"><div className="h-full rounded-full bg-[#7C3AED]" style={{ width: `${numeric(row.count) / maxViolationCount * 100}%` }} /></div></div><span className="text-right font-bold text-foreground">{row.count}</span></div>)}
+        </div>
+      </Card>
+      <Card title="Equipment damage and corrective action" subtitle="Attributable damage remains adjudicated; normal wear, preexisting defects and carrier failures are excluded.">
+        <div className="rounded-2xl border border-border bg-panel/45 p-4"><div className="text-sm font-semibold text-muted">Equipment incident frequency</div><div className="mt-1 text-3xl font-black text-foreground">{equipmentFrequency.toFixed(1)}</div><div className="mt-1 text-xs text-muted">incidents per 100 contractor-months · {formatCents(numeric(data.operational?.equipment_repair_cents))} repair estimate evidence</div></div>
+        <div className="mt-4 space-y-2">{data.equipmentAnalysis.slice(0, 5).map((row) => <div key={row.label} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-panel/40 p-2.5 text-xs"><span className="min-w-0 flex-1 truncate font-semibold text-foreground">{row.label}</span><span className="text-muted">{row.count} incidents</span><span className="font-bold text-foreground">{formatCents(numeric(row.total_cents))}</span></div>)}</div>
+        <div className="mt-4 rounded-2xl border border-border bg-panel/45 p-4"><div className="flex items-center justify-between text-sm"><span className="font-semibold text-foreground">Corrective-action completion</span><span className="font-black text-foreground">{Math.round(coachingCompleted / coachingTotal * 100)}%</span></div><div className="mt-2 h-2.5 rounded-full bg-panel"><div className="h-full rounded-full bg-[#10B981]" style={{ width: `${coachingCompleted / coachingTotal * 100}%` }} /></div><p className="mt-2 text-xs text-muted">{coachingCompleted} completed or verified-improvement plans out of {coachingTotal} synthetic coaching records.</p></div>
+      </Card>
+    </section>
 
     <section className="grid gap-5 xl:grid-cols-2">
       <Card title="Priority coaching opportunities" subtitle="Lowest calculable category per contractor. These are coaching signals, not automatic penalties.">
