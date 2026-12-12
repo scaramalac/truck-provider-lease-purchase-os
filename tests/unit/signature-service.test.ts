@@ -165,14 +165,26 @@ describe('Phase 11 nonproduction signature service', () => {
       provider: 'synthetic' as const,
       signingMode: 'embedded' as const,
       documentInstanceIds: [fixture.required_document_instance_id],
-      recipients: [{ key: 'contractor', role: 'contractor', fullName: 'Synthetic Contractor Signer', email: 'concurrent-signer@example.invalid', signingOrder: 1, authenticationLevel: 'standard' as const }],
-      fields: [{ documentKey: fixture.required_document_instance_id, recipientKey: 'contractor', fieldType: 'signature' as const, pageNumber: 1, xPosition: 72, yPosition: 72, width: 144, height: 36, required: true }]
+      recipients: [
+        { key: 'contractor', role: 'contractor', fullName: 'Synthetic Contractor Signer', email: 'concurrent-signer@example.invalid', signingOrder: 1, authenticationLevel: 'standard' as const },
+        { key: 'carrier', role: 'carrier', fullName: 'Synthetic Carrier Signer', email: 'concurrent-carrier@example.invalid', signingOrder: 2, authenticationLevel: 'enhanced' as const }
+      ],
+      fields: [
+        { documentKey: fixture.required_document_instance_id, recipientKey: 'contractor', fieldType: 'signature' as const, pageNumber: 1, xPosition: 72, yPosition: 72, width: 144, height: 36, required: true },
+        { documentKey: fixture.required_document_instance_id, recipientKey: 'carrier', fieldType: 'date' as const, pageNumber: 1, xPosition: 220, yPosition: 72, width: 100, height: 24, required: false }
+      ]
     };
     const results = await Promise.all([
       systemDb(async (db) => createNonproductionSignatureEnvelope(db, input)),
       systemDb(async (db) => createNonproductionSignatureEnvelope(db, input))
     ]);
     expect(results[0].signatureEnvelopeId).toBe(results[1].signatureEnvelopeId);
+    const reordered = await systemDb(async (db) => createNonproductionSignatureEnvelope(db, {
+      ...input,
+      recipients: [...input.recipients].reverse(),
+      fields: [...input.fields].reverse()
+    }));
+    expect(reordered.signatureEnvelopeId).toBe(results[0].signatureEnvelopeId);
     const counts = await systemDb(async (db) => db.query<{ envelopes: string; requests: string }>(
       `select count(distinct se.id)::text envelopes,count(distinct sr.id)::text requests
          from signature_envelopes se join signature_requests sr on sr.id=se.signature_request_id and sr.organization_id=se.organization_id

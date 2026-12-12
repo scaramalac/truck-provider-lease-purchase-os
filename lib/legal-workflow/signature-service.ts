@@ -1,14 +1,24 @@
 import type { PoolClient } from 'pg';
 import { createHash, createHmac } from 'node:crypto';
 import { createSignatureProviderAdapter, sha256Hex, SyntheticSignatureProviderAdapter, type ProviderWebhookInput, type SignatureEnvelopeInput, type SignatureProviderName } from './signature-provider';
+import { activeEnvelopeStatuses, terminalEnvelopeStatuses } from './envelope-status';
 
 type Db = Pick<PoolClient, 'query'>;
 
-const terminalEnvelopeStatuses = ['completed','declined','voided','expired','failed','cancelled'];
-const activeEnvelopeStatuses = ['draft','created','sent','delivered','partially_signed'];
+function canonicalJson(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`;
+  if (value && typeof value === 'object') {
+    return `{${Object.entries(value as Record<string, unknown>).sort(([left], [right]) => left.localeCompare(right)).map(([key, entry]) => `${JSON.stringify(key)}:${canonicalJson(entry)}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
+}
+
+function sortCanonically<T>(values: T[]) {
+  return [...values].sort((left, right) => canonicalJson(left).localeCompare(canonicalJson(right)));
+}
 
 function hashJson(value: unknown) {
-  return createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  return createHash('sha256').update(canonicalJson(value)).digest('hex');
 }
 
 export async function recordAffirmativeElectronicConsent(db: Db, input: {
@@ -117,8 +127,8 @@ export async function createNonproductionSignatureEnvelope(db: Db, input: {
     requestType: input.requestType,
     signingMode: input.signingMode,
     documentInstanceIds: [...input.documentInstanceIds].sort(),
-    recipients: input.recipients.map((recipient) => ({ email: recipient.email, role: recipient.role, signingOrder: recipient.signingOrder, authenticationLevel: recipient.authenticationLevel })).sort((left, right) => left.email.localeCompare(right.email) || left.role.localeCompare(right.role) || left.signingOrder - right.signingOrder),
-    fields: input.fields.map((field) => ({ documentKey: field.documentKey, recipientKey: field.recipientKey, fieldType: field.fieldType, pageNumber: field.pageNumber, xPosition: field.xPosition, yPosition: field.yPosition, width: field.width, height: field.height, required: field.required })).sort((left, right) => left.documentKey.localeCompare(right.documentKey) || left.recipientKey.localeCompare(right.recipientKey) || left.fieldType.localeCompare(right.fieldType) || left.pageNumber - right.pageNumber || left.xPosition - right.xPosition || left.yPosition - right.yPosition),
+    recipients: sortCanonically(input.recipients.map((recipient) => ({ email: recipient.email, role: recipient.role, signingOrder: recipient.signingOrder, authenticationLevel: recipient.authenticationLevel }))),
+    fields: sortCanonically(input.fields.map((field) => ({ documentKey: field.documentKey, recipientKey: field.recipientKey, fieldType: field.fieldType, pageNumber: field.pageNumber, xPosition: field.xPosition, yPosition: field.yPosition, width: field.width, height: field.height, required: field.required }))),
     provider: input.provider
   });
   await db.query(
@@ -664,7 +674,7 @@ export async function ingestSignatureWebhook(db: Db, input: {
     let statusApplication = 'not_applicable';
     if (normalizedStatus) {
       const latestEvent = await db.query<{ latest: string | null }>(
-        `select max(occurred_at)::text latest from signature_events where organization_id=$1 and signature_envelope_id=$2 and provider=$3`,
+        `select max(occurred_at)::text latest from signature_events where organization_id=$1 and signature_envelope_id=$2 and provider=$3 and event_type in ('sent','delivered','signed','completed','declined','voided','expired','cancelled')`,
         [input.organizationId,envelopeRow.id,input.provider]
       );
       const staleEvent = latestEvent.rows[0]?.latest && new Date(event.occurredAt).getTime() < new Date(latestEvent.rows[0].latest).getTime();
@@ -710,7 +720,7 @@ export async function ingestSignatureWebhook(db: Db, input: {
 
 export async function reconcileSignatureEnvelope(db: Db, input: { organizationId: string; signatureEnvelopeId: string }) {
   const result = await db.query<{ provider: SignatureProviderName; provider_envelope_id: string; status: string }>(
-    `select provider,provider_envelope_id,status from signature_envelopes where organization_id=$1 and id=$2 for update`,
+    `select provider,provider_envelope_id,status from signature_envelopes where organization_id=$1 and id=$2`,
     [input.organizationId,input.signatureEnvelopeId]
   );
   const row = result.rows[0];
@@ -722,9 +732,15 @@ export async function reconcileSignatureEnvelope(db: Db, input: { organizationId
   );
   try {
     const providerEnvelope = await createSignatureProviderAdapter(row.provider).reconcile(row.provider_envelope_id);
-    const currentIsTerminal = terminalEnvelopeStatuses.includes(row.status);
+    const locked = await db.query<{ status: string }>(
+      `select status from signature_envelopes where organization_id=$1 and id=$2 for update`,
+      [input.organizationId,input.signatureEnvelopeId]
+    );
+    const current = locked.rows[0];
+    if (!current) throw new Error('signature envelope disappeared during reconciliation');
+    const currentIsTerminal = terminalEnvelopeStatuses.includes(current.status);
     const providerIsTerminal = terminalEnvelopeStatuses.includes(providerEnvelope.status);
-    const currentRank = envelopeStatusRank[row.status] ?? 0;
+    const currentRank = envelopeStatusRank[current.status] ?? 0;
     const providerRank = envelopeStatusRank[providerEnvelope.status] ?? 0;
     const applyProviderStatus = !currentIsTerminal && (providerIsTerminal || providerRank > currentRank || (providerRank === currentRank && providerEnvelope.status === 'partially_signed'));
     let runStatus = 'matched';
@@ -735,13 +751,13 @@ export async function reconcileSignatureEnvelope(db: Db, input: { organizationId
         [providerEnvelope.status,JSON.stringify(providerEnvelope.raw),input.organizationId,input.signatureEnvelopeId,terminalEnvelopeStatuses]
       );
       runStatus = 'completed';
-    } else if (providerEnvelope.status !== row.status) {
+    } else if (providerEnvelope.status !== current.status) {
       runStatus = 'mismatch';
       mismatchType = currentIsTerminal ? 'provider_conflicts_with_terminal_state' : 'provider_status_not_progressing';
     }
     await db.query(
       `update signature_reconciliation_runs set status=$1,mismatch_type=$2,provider_payload=$3::jsonb,completed_at=now() where organization_id=$4 and id=$5`,
-      [runStatus,mismatchType,JSON.stringify({ providerStatus: providerEnvelope.status, localStatusAtStart: row.status, applied: applyProviderStatus, raw: providerEnvelope.raw }),input.organizationId,run.rows[0]!.id]
+      [runStatus,mismatchType,JSON.stringify({ providerStatus: providerEnvelope.status, localStatusBeforeProviderCall: row.status, localStatusAtApplication: current.status, applied: applyProviderStatus, raw: providerEnvelope.raw }),input.organizationId,run.rows[0]!.id]
     );
     return { providerEnvelope, reconciliationStatus: runStatus, applied: applyProviderStatus };
   } catch (error) {

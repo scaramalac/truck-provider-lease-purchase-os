@@ -1,9 +1,9 @@
 import type { PoolClient } from 'pg';
 import { createSignatureProviderAdapter, sha256Hex } from './signature-provider';
+import { terminalEnvelopeStatuses } from './envelope-status';
 
 type Db = Pick<PoolClient, 'query'>;
 
-const terminalEnvelopeStatuses = ['completed','declined','voided','expired','failed','cancelled'];
 const terminalDocumentStates = ['fully_executed','executed_copy_delivered','active','superseded','archived'];
 
 async function envelopeContext(db: Db, organizationId: string, signatureEnvelopeId: string) {
