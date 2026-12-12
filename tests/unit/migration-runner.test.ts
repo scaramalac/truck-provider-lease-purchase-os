@@ -1,0 +1,197 @@
+import '../load-env-helper';
+import { randomBytes } from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { Pool } from 'pg';
+import { afterEach, describe, expect, it } from 'vitest';
+import { planMigrationFilenames, requireMigrationDatabaseUrl, runMigrations } from '@/scripts/migrate';
+
+const tempDirs: string[] = [];
+const tempDatabases: string[] = [];
+
+function fixtureDirectory(files: Record<string, string>) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'migration-runner-fixtures-'));
+  tempDirs.push(dir);
+  for (const [filename, sql] of Object.entries(files)) {
+    fs.writeFileSync(path.join(dir, filename), sql);
+  }
+  return dir;
+}
+
+function migrationAdminConnectionString() {
+  const url = new URL(requireMigrationDatabaseUrl());
+  url.pathname = '/postgres';
+  return url.toString();
+}
+
+async function withMigrationAdmin<T>(fn: (pool: Pool) => Promise<T>) {
+  const pool = new Pool({ connectionString: migrationAdminConnectionString(), max: 1 });
+  try {
+    return await fn(pool);
+  } finally {
+    await pool.end();
+  }
+}
+
+async function createFreshDatabase() {
+  const database = `migration_runner_${randomBytes(5).toString('hex')}`;
+  await withMigrationAdmin(async (pool) => {
+    await pool.query(`create database "${database}"`);
+  });
+  tempDatabases.push(database);
+
+  const url = new URL(requireMigrationDatabaseUrl());
+  url.pathname = `/${database}`;
+  return { database, connectionString: url.toString() };
+}
+
+async function dropDatabase(database: string) {
+  await withMigrationAdmin(async (pool) => {
+    await pool.query('select pg_terminate_backend(pid) from pg_stat_activity where datname=$1 and pid <> pg_backend_pid()', [database]);
+    await pool.query(`drop database if exists "${database}"`);
+  });
+}
+
+async function databaseRows<T>(connectionString: string, sql: string, params: unknown[] = []) {
+  const pool = new Pool({ connectionString, max: 1 });
+  try {
+    const result = await pool.query<T>(sql, params);
+    return result.rows;
+  } finally {
+    await pool.end();
+  }
+}
+
+afterEach(async () => {
+  for (const dir of tempDirs.splice(0)) {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+  for (const database of tempDatabases.splice(0)) {
+    await dropDatabase(database);
+  }
+});
+
+describe('migration filename planning', () => {
+  it('orders migrations by numeric prefix rather than lexical filename sorting', () => {
+    const plan = planMigrationFilenames(['10000_second.sql', '9999_first.sql']);
+    expect(plan.map((migration) => migration.filename)).toEqual(['9999_first.sql', '10000_second.sql']);
+  });
+
+  it('rejects filenames missing valid numeric migration identifiers', () => {
+    expect(() => planMigrationFilenames(['0001_valid.sql', 'missing_identifier.sql'])).toThrow(/missing a valid numeric migration identifier/);
+    expect(() => planMigrationFilenames(['123_too_short.sql'])).toThrow(/missing a valid numeric migration identifier/);
+  });
+
+  it('rejects duplicate canonical numeric migration identifiers', () => {
+    expect(() => planMigrationFilenames(['0001_first.sql', '0001_second.sql'])).toThrow(/numeric migration identifier 1 is duplicated/);
+  });
+
+  it('rejects undocumented z-suffix migration anomalies', () => {
+    expect(() => planMigrationFilenames(['0158z_approval_keying_lineage_bounds.sql'])).toThrow(/undocumented z-suffix/);
+    expect(() => planMigrationFilenames(['0001z_correction.sql'])).toThrow(/undocumented z-suffix/);
+  });
+
+  it('keeps only the documented 0204z legacy migration immediately after its base migration', () => {
+    const plan = planMigrationFilenames([
+      '0205_current_financial_hold_approval.sql',
+      '0204z_financial_approval_role_bootstrap.sql',
+      '0204_exact_reversal_journal_lineage.sql'
+    ]);
+
+    expect(plan.map((migration) => migration.filename)).toEqual([
+      '0204_exact_reversal_journal_lineage.sql',
+      '0204z_financial_approval_role_bootstrap.sql',
+      '0205_current_financial_hold_approval.sql'
+    ]);
+  });
+});
+
+describe('migration database credential governance', () => {
+  it('requires an explicit migration database URL instead of falling back to runtime credentials', () => {
+    expect(() => requireMigrationDatabaseUrl({ DATABASE_URL: 'postgresql://runtime-only/db' })).toThrow(/not a fallback/);
+    expect(requireMigrationDatabaseUrl({ MIGRATION_DATABASE_URL: 'postgresql://migration-owner/db' })).toBe('postgresql://migration-owner/db');
+  });
+});
+
+describe('migration execution governance', () => {
+  it('applies temporary migrations in numeric order and remains idempotent', async () => {
+    const database = await createFreshDatabase();
+    const dir = fixtureDirectory({
+      '10000_second.sql': `insert into migration_ordering_evidence(label) values ('second');`,
+      '9999_first.sql': `create table migration_ordering_evidence(label text not null); insert into migration_ordering_evidence(label) values ('first');`
+    });
+
+    const firstRun = await runMigrations({ migrationDir: dir, connectionString: database.connectionString });
+    expect(firstRun.applied).toEqual(['9999_first.sql', '10000_second.sql']);
+
+    const rows = await databaseRows<{ label: string }>(database.connectionString, 'select label from migration_ordering_evidence order by label');
+    expect(rows.map((row) => row.label)).toEqual(['first', 'second']);
+
+    const migrations = await databaseRows<{ filename: string; sha256: string }>(database.connectionString, 'select filename, sha256 from schema_migrations order by filename');
+    expect(migrations).toHaveLength(2);
+    expect(migrations.every((migration) => /^[0-9a-f]{64}$/.test(migration.sha256))).toBe(true);
+
+    const secondRun = await runMigrations({ migrationDir: dir, connectionString: database.connectionString });
+    expect(secondRun.applied).toEqual([]);
+    expect(secondRun.alreadyApplied).toEqual(['9999_first.sql', '10000_second.sql']);
+  });
+
+  it('fails closed when an applied migration hash changes and does not apply later migrations', async () => {
+    const database = await createFreshDatabase();
+    const dir = fixtureDirectory({
+      '0001_immutable.sql': 'create table immutable_migration_evidence(id integer);'
+    });
+    await runMigrations({ migrationDir: dir, connectionString: database.connectionString });
+
+    fs.writeFileSync(path.join(dir, '0001_immutable.sql'), 'create table immutable_migration_evidence(id integer, edited boolean);');
+    fs.writeFileSync(path.join(dir, '0002_must_not_apply.sql'), 'create table must_not_apply(id integer);');
+
+    await expect(runMigrations({ migrationDir: dir, connectionString: database.connectionString })).rejects.toThrow(/different SHA-256 hash/);
+
+    const rows = await databaseRows<{ filename: string }>(database.connectionString, 'select filename from schema_migrations');
+    expect(rows.map((row) => row.filename)).toEqual(['0001_immutable.sql']);
+  });
+
+  it('fails closed when a recorded applied migration file is missing', async () => {
+    const database = await createFreshDatabase();
+    const dir = fixtureDirectory({
+      '0001_first.sql': 'create table missing_file_evidence(id integer);',
+      '0002_second.sql': 'alter table missing_file_evidence add column second integer;'
+    });
+    await runMigrations({ migrationDir: dir, connectionString: database.connectionString });
+
+    fs.rmSync(path.join(dir, '0002_second.sql'));
+    await expect(runMigrations({ migrationDir: dir, connectionString: database.connectionString })).rejects.toThrow(/missing from the migration directory/);
+  });
+
+  it('fails closed when a lower-numbered migration appears after a higher-numbered migration applied', async () => {
+    const database = await createFreshDatabase();
+    const dir = fixtureDirectory({
+      '0001_first.sql': 'create table monotonic_evidence(id integer);',
+      '0003_third.sql': 'alter table monotonic_evidence add column third integer;'
+    });
+    await runMigrations({ migrationDir: dir, connectionString: database.connectionString });
+
+    fs.writeFileSync(path.join(dir, '0002_late_backfill.sql'), 'alter table monotonic_evidence add column late_backfill integer;');
+    await expect(runMigrations({ migrationDir: dir, connectionString: database.connectionString })).rejects.toThrow(/non-monotonically/);
+
+    const rows = await databaseRows<{ filename: string }>(database.connectionString, 'select filename from schema_migrations order by filename');
+    expect(rows.map((row) => row.filename)).toEqual(['0001_first.sql', '0003_third.sql']);
+  });
+
+  it('permits the documented 0204z legacy bootstrap only after the same-numbered base migration', async () => {
+    const database = await createFreshDatabase();
+    const dir = fixtureDirectory({
+      '0204_exact_reversal_journal_lineage.sql': 'create table legacy_z_evidence(id integer);'
+    });
+    await runMigrations({ migrationDir: dir, connectionString: database.connectionString });
+
+    fs.writeFileSync(path.join(dir, '0204z_financial_approval_role_bootstrap.sql'), 'insert into legacy_z_evidence(id) values (1);');
+    const result = await runMigrations({ migrationDir: dir, connectionString: database.connectionString });
+    expect(result.applied).toEqual(['0204z_financial_approval_role_bootstrap.sql']);
+
+    const rows = await databaseRows<{ id: number }>(database.connectionString, 'select id from legacy_z_evidence');
+    expect(rows).toEqual([{ id: 1 }]);
+  });
+});

@@ -72,8 +72,8 @@ Phase 9 frontend validation additions:
 
 ## 3. Database administration
 
-- Apply migrations only in filename order through `npm run db:migrate`.
-- The migration runner uses `MIGRATION_DATABASE_URL` when present; otherwise it uses `DATABASE_URL`.
+- Apply migrations only in numeric migration-identifier order through `npm run db:migrate`.
+- The migration runner requires an explicit `MIGRATION_DATABASE_URL`; it must not fall back to `DATABASE_URL` runtime credentials.
 - Production runtime should use a lower-privilege role that cannot migrate schema.
 - Migration rollback is restore-plus-forward-correction, not arbitrary deletion. Follow `docs/MIGRATION_ROLLBACK.md`.
 - Do not manually edit posted journals, escrow history, audit history, immutable documents, integration history, or launch-gate evidence.

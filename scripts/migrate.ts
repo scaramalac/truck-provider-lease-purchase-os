@@ -1,12 +1,175 @@
 import './load-env';
-import { migrationDatabaseUrl } from './migration-env';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { getPool } from '@/lib/db';
+import { pathToFileURL } from 'node:url';
+import { Pool, type PoolClient } from 'pg';
 
-async function main() {
-  const pool = getPool(migrationDatabaseUrl());
+const defaultMigrationDir = path.resolve(process.cwd(), 'db/migrations');
+const canonicalMigrationPattern = /^(\d{4,})_[a-z0-9_]+\.sql$/;
+const legacyZMigrationPattern = /^(\d{4,})z_[a-z0-9_]+\.sql$/;
+const documentedLegacyZMigrations = new Set(['0204z_financial_approval_role_bootstrap.sql']);
+
+export type PlannedMigration = {
+  filename: string;
+  identifier: number;
+  legacyZSuffix: boolean;
+};
+
+type AppliedMigration = {
+  filename: string;
+  sha256: string;
+};
+
+export type MigrationRunResult = {
+  applied: string[];
+  alreadyApplied: string[];
+};
+
+export function requireMigrationDatabaseUrl(env: NodeJS.ProcessEnv = process.env) {
+  const url = env.MIGRATION_DATABASE_URL?.trim();
+  if (!url) {
+    throw new Error('MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback');
+  }
+  return url;
+}
+
+function validationError(errors: string[]) {
+  return new Error(`Migration governance validation failed:\n- ${errors.join('\n- ')}`);
+}
+
+export function planMigrationFilenames(filenames: string[]): PlannedMigration[] {
+  const errors: string[] = [];
+  const planned: PlannedMigration[] = [];
+
+  for (const filename of filenames.filter((file) => file.endsWith('.sql'))) {
+    const canonical = canonicalMigrationPattern.exec(filename);
+    if (canonical) {
+      planned.push({ filename, identifier: Number.parseInt(canonical[1], 10), legacyZSuffix: false });
+      continue;
+    }
+
+    const legacyZ = legacyZMigrationPattern.exec(filename);
+    if (legacyZ) {
+      const documentedLegacy = documentedLegacyZMigrations.has(filename);
+      if (!documentedLegacy) {
+        errors.push(`${filename} uses an undocumented z-suffix/lexical migration identifier anomaly`);
+      }
+      planned.push({ filename, identifier: Number.parseInt(legacyZ[1], 10), legacyZSuffix: true });
+      continue;
+    }
+
+    errors.push(`${filename} is missing a valid numeric migration identifier`);
+  }
+
+  const byIdentifier = new Map<number, PlannedMigration[]>();
+  for (const migration of planned) {
+    const migrations = byIdentifier.get(migration.identifier) ?? [];
+    migrations.push(migration);
+    byIdentifier.set(migration.identifier, migrations);
+  }
+
+  for (const [identifier, migrations] of byIdentifier) {
+    if (migrations.length < 2) continue;
+    const canonicalCount = migrations.filter((migration) => !migration.legacyZSuffix).length;
+    const documentedLegacyCount = migrations.filter((migration) => migration.legacyZSuffix && documentedLegacyZMigrations.has(migration.filename)).length;
+    const allowedLegacyPair = migrations.length === 2 && canonicalCount === 1 && documentedLegacyCount === 1;
+    if (!allowedLegacyPair) {
+      errors.push(`numeric migration identifier ${identifier} is duplicated by ${migrations.map((migration) => migration.filename).join(', ')}`);
+    }
+  }
+
+  if (errors.length) throw validationError(errors);
+
+  return planned.sort((left, right) => {
+    if (left.identifier !== right.identifier) return left.identifier - right.identifier;
+    if (left.legacyZSuffix !== right.legacyZSuffix) return left.legacyZSuffix ? 1 : -1;
+    return left.filename.localeCompare(right.filename);
+  });
+}
+
+export function planMigrationDirectory(migrationDir = defaultMigrationDir): PlannedMigration[] {
+  return planMigrationFilenames(fs.readdirSync(migrationDir));
+}
+
+function sha256(sql: string) {
+  return crypto.createHash('sha256').update(sql).digest('hex');
+}
+
+function isDocumentedLegacyZ(migration: PlannedMigration) {
+  return migration.legacyZSuffix && documentedLegacyZMigrations.has(migration.filename);
+}
+
+async function validateAppliedMigrations(client: PoolClient, migrationDir: string, planned: PlannedMigration[]) {
+  const appliedResult = await client.query<AppliedMigration>('select filename, sha256 from schema_migrations');
+  const applied = appliedResult.rows;
+  const plannedByFilename = new Map(planned.map((migration) => [migration.filename, migration]));
+  const appliedFilenames = new Set(applied.map((migration) => migration.filename));
+  const errors: string[] = [];
+
+  for (const migration of applied) {
+    const plannedMigration = plannedByFilename.get(migration.filename);
+    if (!plannedMigration) {
+      errors.push(`${migration.filename} is recorded as applied but is missing from the migration directory`);
+      continue;
+    }
+
+    const sql = fs.readFileSync(path.join(migrationDir, migration.filename), 'utf8');
+    if (sha256(sql) !== migration.sha256) {
+      errors.push(`${migration.filename} is recorded as applied with a different SHA-256 hash; applied migrations are immutable`);
+    }
+  }
+
+  const appliedIdentifiers = applied
+    .map((migration) => plannedByFilename.get(migration.filename)?.identifier)
+    .filter((identifier): identifier is number => typeof identifier === 'number');
+  const maxAppliedIdentifier = appliedIdentifiers.length ? Math.max(...appliedIdentifiers) : -1;
+
+  for (const migration of planned) {
+    if (appliedFilenames.has(migration.filename)) continue;
+    if (migration.identifier > maxAppliedIdentifier) continue;
+
+    const legacyRetryOfCurrentIdentifier = isDocumentedLegacyZ(migration)
+      && migration.identifier === maxAppliedIdentifier
+      && planned.some((candidate) => candidate.identifier === migration.identifier && !candidate.legacyZSuffix && appliedFilenames.has(candidate.filename));
+
+    if (!legacyRetryOfCurrentIdentifier) {
+      errors.push(`${migration.filename} would execute non-monotonically after applied migration identifier ${maxAppliedIdentifier}`);
+    }
+  }
+
+  if (errors.length) throw validationError(errors);
+
+  return {
+    appliedFilenames,
+    pending: planned.filter((migration) => !appliedFilenames.has(migration.filename))
+  };
+}
+
+async function executeMigrationPlan(client: PoolClient, migrationDir: string, planned: PlannedMigration[]): Promise<MigrationRunResult> {
+  const { appliedFilenames, pending } = await validateAppliedMigrations(client, migrationDir, planned);
+  const applied: string[] = [];
+
+  for (const migration of pending) {
+    const sql = fs.readFileSync(path.join(migrationDir, migration.filename), 'utf8');
+    console.log(`applying ${migration.filename}`);
+    await client.query(sql);
+    await client.query('insert into schema_migrations(filename,sha256) values($1,$2)', [migration.filename, sha256(sql)]);
+    applied.push(migration.filename);
+  }
+
+  return {
+    applied,
+    alreadyApplied: planned.filter((migration) => appliedFilenames.has(migration.filename)).map((migration) => migration.filename)
+  };
+}
+
+export async function runMigrations(options: { migrationDir?: string; connectionString?: string } = {}): Promise<MigrationRunResult> {
+  const migrationDir = path.resolve(options.migrationDir ?? defaultMigrationDir);
+  const connectionString = options.connectionString ?? requireMigrationDatabaseUrl();
+  const pool = new Pool({ connectionString, max: 1 });
   const client = await pool.connect();
+
   try {
     await client.query('begin');
     await client.query('select pg_advisory_xact_lock(72741001)');
@@ -16,23 +179,16 @@ async function main() {
       sha256 text not null,
       applied_at timestamptz not null default now()
     )`);
-    const dir = path.resolve(process.cwd(), 'db/migrations');
-    const files = fs.readdirSync(dir).filter((file) => file.endsWith('.sql')).sort();
-    for (const file of files) {
-      const sql = fs.readFileSync(path.join(dir, file), 'utf8');
-      const crypto = await import('node:crypto');
-      const hash = crypto.createHash('sha256').update(sql).digest('hex');
-      const existing = await client.query('select sha256 from schema_migrations where filename=$1', [file]);
-      if (existing.rowCount) {
-        if (existing.rows[0].sha256 !== hash) throw new Error(`Migration ${file} already applied with a different hash`);
-        continue;
-      }
-      console.log(`applying ${file}`);
-      await client.query(sql);
-      await client.query('insert into schema_migrations(filename,sha256) values($1,$2)', [file, hash]);
+
+    const planned = planMigrationFilenames(fs.readdirSync(migrationDir));
+    for (const migration of planned.filter(isDocumentedLegacyZ)) {
+      console.warn(`${migration.filename} is a documented legacy z-suffix migration retained only for historical bootstrap ordering`);
     }
+
+    const result = await executeMigrationPlan(client, migrationDir, planned);
     await client.query('commit');
     console.log('migrations complete');
+    return result;
   } catch (error) {
     await client.query('rollback');
     throw error;
@@ -42,7 +198,14 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+export async function main() {
+  await runMigrations();
+}
+
+const entrypoint = process.argv[1] ? pathToFileURL(path.resolve(process.argv[1])).href : undefined;
+if (entrypoint === import.meta.url) {
+  main().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}
