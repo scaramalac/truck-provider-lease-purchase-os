@@ -4,9 +4,9 @@ Status: living traceability baseline. “Planned” items are not represented as
 
 | Requirement | Planned/implemented artifact | Validation | Status |
 |---|---|---|---|
-| Native integrated module, not standalone | `app/(authenticated)/performance*`, existing DB/auth/audit/RLS/design system | browser/permission regression | planned |
+| Native integrated module, not standalone | `app/(authenticated)/performance*`, `app/portal/performance`, existing DB/auth/audit/RLS/design system | browser/permission regression passing | implemented in synthetic UI |
 | Industry benchmarking adopted/modified/rejected | `docs/PHASE10_ARCHITECTURE.md` | documentation review | implemented in architecture |
-| No official FMCSA/CSA/SMS/insurance/government rating claim | methodology labels, UI disclaimers, docs | text regression/manual review | planned |
+| No official FMCSA/CSA/SMS/insurance/government rating claim | methodology labels, UI disclaimers, docs | browser/text regression passing | implemented in synthetic UI |
 | Driver vs contracting-business separation | `performance_drivers`, assignments, subject-specific snapshots/events | database/unit tests passing, including multi-driver distinction | implemented in synthetic pipeline |
 | Support company drivers, owner-operators, lease purchase, multi-driver businesses | driver type and assignment model | synthetic fleet tests passing | implemented in synthetic pipeline |
 | Configurable deterministic 0–100 scoring | `lib/performance/scoring.ts`, policy versions, metric definitions | exact unit tests A/B/boundaries passing | foundation implemented |
@@ -16,15 +16,15 @@ Status: living traceability baseline. “Planned” items are not represented as
 | Official/internal methodology separation | methodology source/version fields and labels | unit/text tests | planned |
 | Safety ceilings/qualification gates | safety-gate table, exact DB ceiling mapping and score cap logic | unit/database tests passing | foundation implemented |
 | ELD/GPS/telematics normalization architecture | telematics source/event tables, ingestion logs, CSV validation helpers | duplicate/outage/privacy tests passing | foundation implemented |
-| No off-duty unnecessary location collection | schema avoids precise off-duty coordinates; policy documentation | schema/security review | planned |
-| Flatbed cargo securement and protected defect reporting | compliance requirements/events and protected exclusions | regression example G | planned |
+| No off-duty unnecessary location collection | schema avoids precise off-duty coordinates; ingestion rejects prohibited location detail | ingestion unit test passing | foundation implemented |
+| Flatbed cargo securement and protected defect reporting | compliance requirements/events and protected exclusions | regression example G unit/schema tests passing | foundation implemented |
 | Availability/time-off separation | availability records, excluded statuses | regression example C unit/pipeline tests passing | implemented in synthetic pipeline |
 | Load offers/commitments/refusals | load-offer table and outcome attribution | regression example D unit/pipeline tests passing | implemented in synthetic pipeline |
-| Complaint investigation | complaint table with substantiation/attribution | unverified-allegation test | planned |
+| Complaint investigation | complaint table with substantiation/attribution constraints | unverified-allegation database test passing | foundation implemented; management workflow pending |
 | Equipment stewardship/preventability | equipment incident workflow/exclusions | regression example G unit/schema/pipeline tests passing | foundation implemented |
 | Revenue/productivity integration | existing freight/settlement data plus opportunity-adjusted targets | financial reconciliation tests | planned |
-| Financial obligation analytics | obligation records linked to authoritative financing/settlement sources | deferral/dispute/exclusion tests | planned |
-| No automated credit underwriting/financial punishment | hard product rule, checks/tests, UI warnings | adversarial tests | planned |
+| Financial obligation analytics | obligation records and scoring exclusions; authoritative settlement linkage pending | deferral/dispute/exclusion schema tests passing | foundation implemented |
+| No automated credit underwriting/financial punishment | hard product rule, schema exclusions, UI warnings | schema/unit/browser text regression passing | implemented as restriction; adversarial expansion pending |
 | Mobile application compliance | compliance requirement/record tables and portal obligations | mobile browser tests | planned |
 | Restricted PSP/MVR/qualification workspace | management-only restricted tables/permissions/access logs | security/RLS tests | planned |
 | Professional conduct objective evidence | canonical event/adjudication provisions | vague-label/authorization tests | planned |
@@ -32,22 +32,22 @@ Status: living traceability baseline. “Planned” items are not represented as
 | Data confidence, coverage and bounds | data-quality fields, metric-level coverage and metric results | outage/missing-data tests passing | implemented in synthetic pipeline |
 | Event adjudication/deduplication | canonical incidents/source links/adjudications and merge helper | regression example E unit/database tests passing | foundation implemented |
 | Explainable scoring/reason codes | immutable metric result formulas/explanations and standardized reason fields | exact unit/database tests passing | implemented in synthetic pipeline |
-| Grades/intervention classifications | grade function/statuses | boundary tests | planned |
-| Premium individual scorecard UI | score hero/category bars/cards/charts | screenshots/browser/a11y | planned |
-| Fleet-wide command center | `/performance` dashboard/charts/filters | browser tests | planned |
-| Contractor-facing mobile scorecard | portal section | mobile tests | planned |
-| Coaching/improvement plans | coaching table/workflow | browser/database tests | planned |
-| Configurable alerts | notification integration/dedupes | unit/browser tests | planned |
+| Grades/intervention classifications | grade function/statuses | exact boundary unit tests passing | foundation implemented |
+| Premium individual scorecard UI | reusable score hero/category bars/trend/cards at `/performance/snapshots/[snapshotId]` | browser/a11y/overflow regression passing | implemented in synthetic UI |
+| Fleet-wide command center | `/performance` dashboard, score distribution, trend, category health, alert center, period selector | browser/a11y/overflow regression passing | implemented in synthetic UI |
+| Contractor-facing mobile scorecard | `/portal/performance` linked from portal quick actions | mobile browser/a11y/overflow regression passing | implemented in synthetic UI |
+| Coaching/improvement plans | coaching table plus create/update evidence workflow | browser workflow regression passing | implemented in synthetic UI |
+| Configurable alerts | derived alert center implemented; notification-policy configuration/deduplication pending | browser rendering regression passing | partially implemented |
 | Profitability correlation analytics | analytics links to existing financial engine | reconciliation tests | planned |
-| Versioned policy configuration workspace | configuration UI and prohibited-configuration validation | browser/unit tests | planned |
-| Formal dispute/appeal process | performance dispute table/portal workflow | database/browser tests | planned |
-| Granular privacy/RBAC/RLS | permissions and RLS policies | cross-tenant/unauthorized tests | planned |
+| Versioned policy configuration workspace | `/performance/policy` editable draft cloning, validation, submit/approve/reject workflow, immutable approved versions | browser workflow regression passing | implemented in synthetic UI |
+| Formal dispute/appeal process | contractor submission, independent management review states, evidence/decision controls | browser workflow regression passing | implemented in synthetic UI |
+| Granular privacy/RBAC/RLS | performance permissions, contractor self-access permission and tenant/contractor RLS | schema/browser authorization regression passing | implemented in synthetic UI |
 | Synthetic fleet of 30+ profiles and 12 months history | deterministic seed: 30 performance contractors, 34 drivers, 12 months | seed/count/pipeline tests passing | implemented in synthetic pipeline |
 | Regression examples A–G | exact unit tests plus synthetic pipeline scenario tests | Vitest/database tests passing | foundation implemented |
 | Adversarial tests | dedicated test suite | CI | planned |
 | Calibration/validation limitations | methodology/calibration documentation | documentation | planned |
 | Data dictionary and schema controls | `docs/PHASE10_DATA_DICTIONARY.md`, migration `0098` | migration/schema tests passing | foundation implemented |
-| Feature flags/activation gates | launch/performance activation settings | gate tests | planned |
+| Feature flags/activation gates | production authorization is schema-blocked; calculator uses approved synthetic/shadow versions only | migration/schema review passing | foundation implemented |
 | Smaller reviewable PRs | stacked Phase 10 PR sequence | PR review/CI | in progress |
 
 This matrix must be updated as implementation lands; no “planned” row may be represented as operational functionality.
