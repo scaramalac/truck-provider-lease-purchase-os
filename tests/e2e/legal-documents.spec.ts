@@ -24,18 +24,20 @@ async function signInOwner(page: Page) {
 test('owner can search, preview, download, assemble, and inspect legal decision register', async ({ page }) => {
   await signInOwner(page);
   await page.goto('/legal-documents');
-  await expect(page.getByRole('heading', { name: 'Legal Documents' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Legal document workspace' })).toBeVisible();
   await expect(page.getByText(/document authoritative legal package/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'Independent Contractor Operating Agreement' })).toBeVisible();
 
-  await page.locator('input[name="q"]').fill('security escrow');
-  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await page.getByLabel('Search legal documents').fill('security escrow');
   await expect(page.getByRole('link', { name: 'Security Escrow Agreement' })).toBeVisible();
   await page.getByRole('link', { name: 'Security Escrow Agreement' }).click();
   await expect(page.getByRole('heading', { name: 'Security Escrow Agreement' })).toBeVisible();
   await expect(page.locator('iframe[title="Security Escrow Agreement preview"]')).toBeVisible();
   await expect(page.frameLocator('iframe[title="Security Escrow Agreement preview"]').getByText('Optional security escrow terms')).toBeVisible();
-  await expect(page.getByText('Required input validation')).toBeVisible();
+  await expect(page.getByText('Required inputs', { exact: true })).toBeVisible();
+  await expect(page.getByText('Execution readiness status')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Full-screen preview' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'HTML redline diff' })).toBeVisible();
 
   const docxStatus = await page.evaluate(async (href) => (await fetch(href!)).status, await page.locator('a', { hasText: 'DOCX' }).first().getAttribute('href'));
   expect(docxStatus).toBe(200);
@@ -56,13 +58,15 @@ test('owner can search, preview, download, assemble, and inspect legal decision 
 test('owner can prepare transaction inputs and generate a populated applicable package archive', async ({ page }) => {
   await signInOwner(page);
   await page.goto('/lease-agreements');
-  await expect(page.getByRole('heading', { name: 'Lease Agreements' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Contract generation workspace' })).toBeVisible();
+  await expect(page.getByText('Guided generation workflow')).toBeVisible();
   await page.locator('select[name="contractorId"]').selectOption({ index: 1 });
   await page.locator('select[name="programCode"]').selectOption('B_STANDARD');
   await page.getByRole('button', { name: 'Create draft' }).click();
   await page.waitForURL(/\/lease-agreements\/[0-9a-f-]+\/prepare/);
   await expect(page.getByRole('heading', { name: 'Guided transaction-specific contract preparation' })).toBeVisible();
   await expect(page.getByText('Structured field dictionary')).toBeVisible();
+  await expect(page.getByLabel('Contract generation progress')).toBeVisible();
   await expect(page.getByText('Financing provider type').first()).toBeVisible();
   await expect(page.getByText('Related-party ownership/control summary')).toBeVisible();
   await expect(page.getByText('Total financing charge dollars')).toBeVisible();

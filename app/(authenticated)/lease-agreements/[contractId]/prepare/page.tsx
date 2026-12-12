@@ -6,7 +6,8 @@ import { assembleContractPackageAction, saveContractTransactionInputAction } fro
 import { CONTRACT_FIELD_DICTIONARY } from '@/lib/contracts/field-dictionary';
 import type { ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
 import type { UnresolvedFieldReportEntry } from '@/lib/contracts/rendering';
-import { Card, DataTable, Pill, inputClass, buttonClass } from '@/components/ui/primitives';
+import { Card, DataTable, Pill, inputClass, buttonClass, MetricCard, PageHeader, secondaryButtonClass } from '@/components/ui/primitives';
+import { FileArchive, FileInput, FileText, UserRound } from 'lucide-react';
 
 function dollars(cents: number | undefined) {
   return typeof cents === 'number' && Number.isFinite(cents) ? (cents / 100).toFixed(2) : '';
@@ -70,19 +71,30 @@ export default async function PrepareContractPage({ params, searchParams }: { pa
   const trailers = data.equipment.filter((unit) => unit.unit_type === 'trailer');
   const equipmentLabel = (unit: { id: string; unit_number: string; vin: string | null; model_year: number | null; make: string | null; model: string | null; status: string }) => `${unit.unit_number} — ${unit.model_year ?? '?'} ${unit.make ?? ''} ${unit.model ?? ''} — VIN ${unit.vin ?? 'missing'} (${unit.status})`;
   const canGenerate = context.permissions.has('contracts.generate');
+  const workflowSteps = [
+    ['Draft created', true],
+    ['Transaction input saved', Boolean(data.input)],
+    ['Package generated', locked],
+    ['Evidence review pending', false]
+  ] as const;
   return <div className="space-y-6">
-    <div className="flex flex-wrap items-start justify-between gap-3">
-      <div><Pill tone="red">Synthetic preparation only — execution blocked</Pill><h1 className="mt-3 text-3xl font-bold">Guided transaction-specific contract preparation</h1><p className="mt-2 max-w-4xl text-sm text-muted">Complete validated transaction inputs, preserve immutable template/version snapshots, then generate only the agreements applicable to this transaction. Generated artifacts remain not for signature and non-executable pending independent attorney approval.</p></div>
-      <Link className="text-sm font-semibold text-primary" href="/lease-agreements">Back to lease agreements</Link>
-    </div>
+    <PageHeader
+      eyebrow={<Pill tone="red">Synthetic preparation only — execution blocked</Pill>}
+      title="Guided transaction-specific contract preparation"
+      description="Complete validated transaction inputs, preserve immutable template/version snapshots, then generate only the agreements applicable to this transaction. Generated artifacts remain not for signature and non-executable pending independent attorney approval."
+      actions={<Link className={secondaryButtonClass} href="/lease-agreements">Back to generation workspace</Link>}
+    />
     {query.saved ? <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Transaction input validated and saved. Payload hash: <code>{data.input?.payload_hash}</code></div> : null}
     {query.error ? <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{query.error}</div> : null}
     {locked ? <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">This transaction input is locked because a package has been generated. Historical generated agreements are immutable.</div> : null}
-    <div className="grid gap-4 md:grid-cols-4">
-      <Card title="Contractor"><div className="font-semibold">{data.contract.legal_name}</div><p className="text-xs text-muted">{data.contract.program_label ?? 'program missing'}</p></Card>
-      <Card title="Template snapshots"><div className="text-3xl font-bold">{data.snapshotCount}</div><p className="text-xs text-muted">captured at draft creation</p></Card>
-      <Card title="Generated documents"><div className="text-3xl font-bold">{data.generatedCount}</div><p className="text-xs text-muted">immutable populated artifacts</p></Card>
-      <Card title="Field dictionary"><div className="text-3xl font-bold">{CONTRACT_FIELD_DICTIONARY.length}</div><p className="text-xs text-muted">validated structured material fields</p></Card>
+    <nav aria-label="Contract generation progress" className="premium-panel rounded-2xl p-4">
+      <ol className="grid gap-3 md:grid-cols-4">{workflowSteps.map(([label, complete], index) => <li key={label} className="flex items-center gap-3 rounded-xl border border-border bg-card px-3 py-2"><span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${complete ? 'bg-success text-white' : 'bg-panel text-muted'}`}>{complete ? '✓' : index + 1}</span><span className="min-w-0"><span className="block truncate text-sm font-bold">{label}</span><span className="block text-[11px] text-muted">{complete ? 'complete' : index === workflowSteps.findIndex(([, done]) => !done) ? 'current step' : 'pending'}</span></span></li>)}</ol>
+    </nav>
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <MetricCard label="Contractor" value={<span className="line-clamp-1 text-lg">{data.contract.legal_name}</span>} detail={data.contract.program_label ?? 'program missing'} tone="blue" icon={<UserRound className="h-5 w-5" />} />
+      <MetricCard label="Template snapshots" value={data.snapshotCount} detail="captured at draft creation" tone="violet" icon={<FileText className="h-5 w-5" />} />
+      <MetricCard label="Generated documents" value={data.generatedCount} detail="immutable populated artifacts" tone="cyan" icon={<FileArchive className="h-5 w-5" />} />
+      <MetricCard label="Field dictionary" value={CONTRACT_FIELD_DICTIONARY.length} detail="validated structured material fields" tone="amber" icon={<FileInput className="h-5 w-5" />} />
     </div>
     <Card title="Structured field dictionary">
       <DataTable headers={['Field', 'Type', 'Required', 'Source', 'Validation']} rows={CONTRACT_FIELD_DICTIONARY.map((field) => [field.label, field.type, field.required ? 'yes' : 'no', field.source, field.validation])} />
@@ -95,7 +107,7 @@ export default async function PrepareContractPage({ params, searchParams }: { pa
       <form action={saveContractTransactionInputAction} className="space-y-6">
         <input type="hidden" name="contractInstanceId" value={contractId} />
         <fieldset disabled={locked} className="space-y-6">
-          <section><h2 className="text-lg font-semibold">Transaction and parties</h2><div className="mt-3 grid gap-4 md:grid-cols-3">
+          <section className="rounded-2xl border border-border bg-panel/50 p-4"><h2 className="text-base font-bold tracking-tight">Transaction and parties</h2><div className="mt-3 grid gap-4 md:grid-cols-3">
             <label className="block text-sm font-medium">Transaction type<select className={`${inputClass} mt-1`} name="transactionType" defaultValue={payload?.transactionType ?? 'accelerated_lease_purchase'}><option value="accelerated_lease_purchase">Accelerated lease-purchase</option><option value="walkaway_lease">Walk-away lease</option></select></label>
             <Field label="Effective date" name="effectiveDate" type="date" defaultValue={payload?.effectiveDate ?? '2026-04-01'} />
             <Field label="Commencement date" name="commencementDate" type="date" defaultValue={payload?.commencementDate ?? '2026-04-01'} />
@@ -114,12 +126,12 @@ export default async function PrepareContractPage({ params, searchParams }: { pa
             <label className="block text-sm font-medium">Financing provider type<select className={`${inputClass} mt-1`} name="financingProviderType" defaultValue={payload?.financingProviderType ?? 'independent_financing_provider'}><option value="independent_financing_provider">Independent financing provider</option><option value="equipment_group_in_house">Equipment Group LLC in-house financing — affiliation unverified/counsel review required</option></select></label>
             <label className="block text-sm font-medium">Related-party ownership/control summary<textarea className={`${inputClass} mt-1`} name="relatedPartyRelationshipSummary" defaultValue={payload?.relatedPartyRelationshipSummary ?? 'Independent third-party financing provider; no Equipment Group affiliation represented in this synthetic input.'} /></label>
           </div><div className="mt-3 grid gap-3 md:grid-cols-2"><Checkbox label="Management affirms the transaction input identifies a contractor-selected genuinely independent financing provider. Do not check this for Equipment Group LLC; this does not constitute legal verification." name="lessorIndependenceConfirmed" defaultChecked={payload?.lessorIndependenceConfirmed ?? false} /><Checkbox label="Contractor may continue equipment payments directly with the financing provider after carrier exit where legally feasible" name="paymentContinuationIndependentOfCarrier" defaultChecked={payload?.paymentContinuationIndependentOfCarrier ?? true} /></div></section>
-          <section><h2 className="text-lg font-semibold">Equipment selection</h2><div className="mt-3 grid gap-4 md:grid-cols-2">
+          <section className="rounded-2xl border border-border bg-panel/50 p-4"><h2 className="text-base font-bold tracking-tight">Equipment selection</h2><div className="mt-3 grid gap-4 md:grid-cols-2">
             <label className="block text-sm font-medium">Tractor<select className={`${inputClass} mt-1`} name="tractorEquipmentUnitId" required defaultValue={payload?.tractorUnitId ?? ''}><option value="">Select tractor</option>{tractors.map((unit) => <option key={unit.id} value={unit.id}>{equipmentLabel(unit)}</option>)}</select></label>
             <label className="block text-sm font-medium">Trailer<select className={`${inputClass} mt-1`} name="trailerEquipmentUnitId" required defaultValue={payload?.trailerUnitId ?? ''}><option value="">Select trailer</option>{trailers.map((unit) => <option key={unit.id} value={unit.id}>{equipmentLabel(unit)}</option>)}</select></label>
             <Field label="Tractor odometer miles" name="tractorOdometerMiles" type="number" step="1" defaultValue={payload?.tractorOdometerMiles ?? 325000} />
           </div><p className="mt-2 text-xs text-muted">VIN, unit number, year, make, and model are copied from immutable source equipment records into the transaction snapshot; missing VINs fail validation.</p></section>
-          <section><h2 className="text-lg font-semibold">Purchase and compensation economics</h2><div className="mt-3 grid gap-4 md:grid-cols-4">
+          <section className="rounded-2xl border border-border bg-panel/50 p-4"><h2 className="text-base font-bold tracking-tight">Purchase and compensation economics</h2><div className="mt-3 grid gap-4 md:grid-cols-4">
             <Field label="Purchase price dollars" name="purchasePriceDollars" type="number" step="0.01" defaultValue={dollars(payload?.purchasePriceCents) || '45000.00'} />
             <Field label="Down payment dollars" name="downPaymentDollars" type="number" step="0.01" defaultValue={dollars(payload?.downPaymentCents) || '0.00'} />
             <Field label="Weekly payment dollars" name="weeklyPaymentDollars" type="number" step="0.01" defaultValue={dollars(payload?.weeklyPaymentCents) || '650.00'} />
@@ -130,7 +142,7 @@ export default async function PrepareContractPage({ params, searchParams }: { pa
             <Field label="Total financing charge dollars" name="financingChargeDollars" type="number" step="0.01" defaultValue={dollars(payload?.financingChargeCents) || '22601.00'} />
             <Field label="Nominal annual financing-rate input %" name="nominalAnnualFinancingRatePercent" type="number" step="0.0001" defaultValue={payload?.nominalAnnualFinancingRatePercent ?? 43.5789} />
           </div><p className="mt-2 text-sm text-muted">Program compensation snapshot: {data.contract.program_code ?? 'missing'} · contractor {data.contract.contractor_percent ?? '—'}% · weekly trailer rent ${((data.contract.weekly_trailer_rent_cents ?? 0) / 100).toFixed(2)}</p></section>
-          <section><h2 className="text-lg font-semibold">Elections</h2><div className="mt-3 grid gap-3 md:grid-cols-3">
+          <section className="rounded-2xl border border-border bg-panel/50 p-4"><h2 className="text-base font-bold tracking-tight">Elections</h2><div className="mt-3 grid gap-3 md:grid-cols-3">
             <Checkbox label="Trailer rental applies" name="trailerRentalElection" defaultChecked={payload?.trailerRentalElection ?? (data.contract.weekly_trailer_rent_cents ?? 0) > 0} />
             <Checkbox label="Tractor physical damage insurance elected" name="insuranceTractorPhysicalDamage" defaultChecked={payload?.insuranceElections.tractorPhysicalDamage ?? true} />
             <Checkbox label="Trailer physical damage insurance elected" name="insuranceTrailerPhysicalDamage" defaultChecked={payload?.insuranceElections.trailerPhysicalDamage ?? true} />
@@ -141,8 +153,8 @@ export default async function PrepareContractPage({ params, searchParams }: { pa
             <Checkbox label="Security escrow applies" name="securityEscrow" defaultChecked={payload?.escrowReserveElections.securityEscrow ?? true} />
             <Checkbox label="Fuel card / toll advances elected" name="fuelCardTollAdvances" defaultChecked={payload?.operationalElections.fuelCardTollAdvances ?? false} />
           </div></section>
-          <section><h2 className="text-lg font-semibold">Ancillary service source elections</h2>{data.ancillary.length ? <DataTable headers={['Service', 'Status', 'Price', 'Frequency']} rows={data.ancillary.map((row) => [row.name, row.status, `$${(Number(row.contractor_price_cents) / 100).toFixed(2)}`, row.billing_frequency])} /> : <p className="text-sm text-muted">No active affirmative ancillary elections exist for this contractor. Optional-services documents will be omitted unless elections are created through the ancillary module.</p>}</section>
-          <section><h2 className="text-lg font-semibold">Fees, jurisdiction, and deadlines</h2><div className="mt-3 grid gap-4 md:grid-cols-2">
+          <section className="rounded-2xl border border-border bg-panel/50 p-4"><h2 className="text-base font-bold tracking-tight">Ancillary service source elections</h2>{data.ancillary.length ? <DataTable headers={['Service', 'Status', 'Price', 'Frequency']} rows={data.ancillary.map((row) => [row.name, row.status, `$${(Number(row.contractor_price_cents) / 100).toFixed(2)}`, row.billing_frequency])} /> : <p className="text-sm text-muted">No active affirmative ancillary elections exist for this contractor. Optional-services documents will be omitted unless elections are created through the ancillary module.</p>}</section>
+          <section className="rounded-2xl border border-border bg-panel/50 p-4"><h2 className="text-base font-bold tracking-tight">Fees, jurisdiction, and deadlines</h2><div className="mt-3 grid gap-4 md:grid-cols-2">
             <label className="block text-sm font-medium">Applicable fees — one per line: name|amount dollars|responsible legal entity|description<textarea className={`${inputClass} mt-1 min-h-28`} name="applicableFees" defaultValue={feeLines(payload)} /></label>
             <label className="block text-sm font-medium">Contractual deadlines — one per line: key|YYYY-MM-DD|description<textarea className={`${inputClass} mt-1 min-h-28`} name="contractualDeadlines" required defaultValue={deadlineLines(payload)} /></label>
             <Field label="Governing law" name="governingLaw" defaultValue={payload?.governingLaw ?? 'Illinois law, subject to mandatory federal law and non-waivable protections'} />
