@@ -150,6 +150,22 @@ describe('commercial scaling capacity simulation', () => {
     expect(result.months[2]?.endingEquipmentInventory).toBeGreaterThan(0);
   });
 
+  it('exposes unstaffed existing workload instead of reporting exact-fit utilization', () => {
+    const result = simulateCommercialCapacity(capacityInput({
+      months: 1,
+      startingContractors: 2,
+      targetContractors: 2,
+      initialEquipmentInventory: 0,
+      equipmentPlacementsPerMonth: 0,
+      onboardingCapacityPerMonth: 0,
+      settlementMinutesPerContractorPerMonth: 250,
+      settlementCapacityMinutesPerMonth: 0
+    }));
+    expect(result.sustainableContractorLimit).toBe(0);
+    expect(result.months[0]?.settlementUtilizationPercent).toBeNull();
+    expect(result.months[0]?.bottleneck).toBe('staffing capacity');
+  });
+
   it('validates unsupported scaling assumptions instead of silently modeling them', () => {
     expect(() => simulateCommercialCapacity(capacityInput({ months: 0 }))).toThrow(/months/);
     expect(() => simulateCommercialCapacity(capacityInput({ targetContractors: -1 }))).toThrow(/non-negative integer/);
