@@ -2,8 +2,9 @@ import { NextResponse } from 'next/server';
 import { getSessionUser, getUserContext } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
 import { csvEscape } from '@/lib/finance/exporters';
+import { exportPurpose, recordExportEvidence } from '@/lib/export-evidence';
 
-export async function GET() {
+export async function GET(request: Request) {
   const session = await getSessionUser();
   if (!session) return new NextResponse('Unauthorized', { status: 401 });
   if ((session.mfaRequired || session.mfaEnabled) && !session.mfaVerified) return new NextResponse('Forbidden', { status: 403 });
@@ -45,5 +46,8 @@ export async function GET() {
     ['boundary','Synthetic export reconciles to ancillary dashboard aggregate definitions. Government/premium pass-throughs and refunds are reported separately, and refundable deposits are not profit.']
   ];
   const body = rows.map((row) => row.map(csvEscape).join(',')).join('\n') + '\n';
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    await recordExportEvidence(db, { organizationId: context.organizationId!, actorUserId: session.userId, artifact: 'ancillary_revenue_control_report', format: 'csv', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose')), rowCount: rows.length });
+  });
   return new NextResponse(body, { headers: { 'content-type': 'text/csv', 'content-disposition': 'attachment; filename="ancillary-revenue-control-report.csv"', 'cache-control': 'private,no-store' } });
 }
