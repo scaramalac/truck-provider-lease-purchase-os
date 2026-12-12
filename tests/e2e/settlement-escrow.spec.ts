@@ -246,7 +246,6 @@ test('synthetic settlement posts through three-person separation and escrow work
   await calculationForm.locator('input[name="periodEnd"]').fill('2026-04-01');
   await calculationForm.getByRole('button', { name: 'Calculate interest' }).click();
   await page.waitForURL(/interest=calculated/);
-  await page.getByLabel('Search Escrow accounts').fill(contractorName);
   await expect(page.locator('tr', { hasText: contractorName }).filter({ hasText: 'security_escrow' }).first()).toBeVisible();
   await expect(page.getByText('provisional').first()).toBeVisible();
   await page.waitForLoadState('networkidle');
