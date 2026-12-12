@@ -432,7 +432,7 @@ export function ProfitabilityDashboard({ scenarios: initialScenarios, catalogSer
 
     <section className="premium-panel rounded-2xl p-5">
       <h2 className="text-base font-semibold">Scenario management</h2>
-      <div className="mt-4 grid gap-3 lg:grid-cols-[1fr_180px_180px_auto_auto_auto_auto]">
+      <div className="mt-4 grid gap-3 md:grid-cols-2 2xl:grid-cols-[1fr_180px_180px_auto_auto_auto_auto]">
         <input className={inputClass} value={scenarioName} onChange={(event) => setScenarioName(event.target.value)} aria-label="Scenario name" />
         <select className={inputClass} value={scenarioType} onChange={(event) => setScenarioType(event.target.value as typeof scenarioType)} aria-label="Scenario type">{['base','conservative','optimistic','stress','custom'].map((type) => <option key={type} value={type}>{type}</option>)}</select>
         <select className={inputClass} value="" onChange={(event) => loadScenario(event.target.value)} aria-label="Load scenario"><option value="">Load saved scenario</option>{scenarios.map((scenario) => <option key={scenario.id} value={scenario.id}>{scenario.name} v{scenario.version} ({scenario.scenario_type})</option>)}</select>

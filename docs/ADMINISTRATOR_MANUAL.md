@@ -58,9 +58,17 @@ npm run simulate:lifecycle
 npm run simulate:lifecycle
 npm run verify:audit-chain
 npm run test:performance
+E2E_OWNER_PASSWORD='<local-only-password>' npm run test:frontend-performance
 ```
 
 The lifecycle simulation is intentionally run twice to validate idempotent replay. Runtime evidence is written to ignored directories; reviewed snapshots are under `docs/evidence/`.
+
+Phase 9 frontend validation additions:
+
+- `tests/e2e/responsive-matrix.spec.ts` verifies document-level horizontal containment and shell controls across 360, 390, 430, 768, 1024, 1280, 1440 and 1920 pixel widths for login, representative management workflows and the contractor portal.
+- `tests/e2e/mobile-accessibility.spec.ts` includes expanded mobile overflow and axe serious/critical coverage for redesigned management modules and the contractor portal.
+- `npm run test:frontend-performance` writes ignored navigation/resource timing evidence to `.frontend-performance/frontend-performance.json`; it is a synthetic Chromium audit, not Lighthouse or real-user monitoring.
+- The centralized UI tokens live in `app/globals.css`, Tailwind theme configuration, `components/ui/primitives.tsx`, `components/ui/form-classes.ts`, `components/ui/interactive-table.tsx` and related shell/chart components. Do not reintroduce page-specific hard-coded gray administrative styling.
 
 ## 3. Database administration
 
