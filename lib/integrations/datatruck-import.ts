@@ -469,7 +469,6 @@ async function auditBatchOnce(db: PoolClient, input: { organizationId: string; b
 
 export async function reviewDatatruckImportBatch(db: PoolClient, input: { organizationId: string; actorUserId: string; batchId: string }): Promise<DatatruckApprovalResult> {
   const context = await batchContext(db, input.organizationId, input.batchId);
-  if (!context.rows.length) throw new Error('Import batch has not been processed into freight staging');
   if (context.uploaderUserId === input.actorUserId) throw new Error('Import review requires a reviewer independent of the uploader');
   for (const row of context.rows) {
     const submitted = await db.query<{ id: string; evidence_reference_id: string | null }>(
@@ -499,7 +498,6 @@ export async function reviewDatatruckImportBatch(db: PoolClient, input: { organi
 
 export async function approveDatatruckImportBatch(db: PoolClient, input: { organizationId: string; actorUserId: string; batchId: string }): Promise<DatatruckApprovalResult> {
   const context = await batchContext(db, input.organizationId, input.batchId);
-  if (!context.rows.length) throw new Error('Import batch has not been processed into freight staging');
   if (context.uploaderUserId === input.actorUserId) throw new Error('Import approval requires an approver independent of the uploader');
   for (const row of context.rows) {
     const reviewed = await db.query<{ id: string; actor_user_id: string; evidence_reference_id: string | null }>(
