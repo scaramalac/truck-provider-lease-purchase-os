@@ -72,6 +72,16 @@ An independent testing agent rebuilt and validated the final analytics/reporting
 
 Testing evidence capture directory: `docs/ui-inventory/after-performance-analytics/`; independent recording: `/home/ubuntu/screencasts/rec-lpos-p10a/rec-lpos-p10a-v2.mp4`. This was automated/independent agent review, not external human professional review.
 
+
+## Command-center and policy backtest enhancement validation
+
+- Full unit/database regression passed on the clean seeded validation database: 229/229 tests.
+- Active-policy in-memory backtest parity regression passed: recomputing the latest stored contractor observations reproduces immutable snapshot final scores and coverage without writing snapshots.
+- Exact production-build browser regression passed for the management performance command center, immutable scorecard, coaching workflow, policy workspace and design-system reference after adding the radar/heatmap/operational-evidence command-center sections.
+- Rendered policy validation confirmed static version comparison plus deterministic backtest impact preview. A synthetic draft with adjusted category weights/metric allocations displayed changed configuration count, nonzero score deltas and contractor-level baseline/candidate results while remaining an unapproved draft.
+- The contractor category heatmap scroll region is keyboard-focusable; the focused management browser regression reports zero serious/critical axe violations and no horizontal overflow.
+- Scenario benefit assumptions now expose editable claim-exposure and administrative-cost baselines rather than deriving claim sensitivity from verified repair cost.
+
 ## Boundaries not validated as production functionality
 
 - Real ELD/GPS/FMCSA/PSP/MVR/telematics integrations.
