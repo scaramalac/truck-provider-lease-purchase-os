@@ -1,6 +1,7 @@
 'use server';
 
 import { z } from 'zod';
+import type { PoolClient } from 'pg';
 import bcrypt from 'bcryptjs';
 import { requirePermission } from '@/lib/auth/guard';
 import { systemDb, withDbContext } from '@/lib/db';
@@ -11,6 +12,12 @@ import { issuePasswordResetToken } from '@/lib/auth/token-issuance';
 
 export type InviteState = { status: 'idle' | 'error' | 'success'; message: string; inviteUrl?: string };
 
+
+async function bindAnonymousOrganizationContext(db: Pick<PoolClient, 'query'>, organizationId: string, userId?: string | null) {
+  await db.query('select set_config($1,$2,true)', ['app.organization_id', organizationId]);
+  await db.query('select set_config($1,$2,true)', ['app.actor_type', 'anonymous']);
+  await db.query('select set_config($1,$2,true)', ['app.user_id', userId ?? '']);
+}
 
 const privilegedRoles = new Set(['company_owner', 'executive_management', 'financial_controller', 'accounting', 'compliance', 'legal_counsel', 'independent_auditor', 'system_administrator']);
 
@@ -111,7 +118,9 @@ export async function acceptInvitationAction(formData: FormData) {
   const password = String(formData.get('password') ?? '');
   if (!token || password.length < 12) throw new Error('A valid token and password of at least 12 characters are required');
   const tokenHash = hashToken(token);
-  await systemDb(async (db) => {
+  // The bearer-token claim is the only pre-tenant step; immediately rebind the
+  // transaction to the resolved organization before dependent control-plane writes.
+  await withDbContext({ actorType: 'system' }, async (db) => {
     const invite = await db.query<{ id: string; organization_id: string; email: string; role_code: string; contractor_id: string | null }>(
       `update auth_invitations
           set accepted_at=now()
@@ -121,12 +130,14 @@ export async function acceptInvitationAction(formData: FormData) {
     );
     const row = invite.rows[0];
     if (!row) throw new Error('Invitation is invalid or expired');
+    await bindAnonymousOrganizationContext(db, row.organization_id);
     const existingUser = await db.query<{ id: string; status: string }>(`select id,status from users where email=$1 limit 1`, [row.email]);
     if (existingUser.rows[0]?.status === 'active') throw new Error('Active accounts cannot accept another password-setting invitation; use controlled organization linking and role assignment');
     const passwordHash = await bcrypt.hash(password, 12);
     const activated = await db.query<{ id: string }>(`update users set password_hash=$1,status='active',updated_at=now() where email=$2 and status='invited' returning id`, [passwordHash, row.email]);
     if (!activated.rows[0]) throw new Error('Only invited accounts can accept a password-setting invitation; active, suspended or disabled accounts require controlled organization linking or account recovery');
-    await db.query(`update auth_invitations set revoked_at=now() where email=$1 and id<>$2 and accepted_at is null and revoked_at is null`, [row.email, row.id]);
+    await bindAnonymousOrganizationContext(db, row.organization_id, activated.rows[0].id);
+    await db.query(`update auth_invitations set revoked_at=now() where email=$1 and id<>$2 and organization_id=$3 and accepted_at is null and revoked_at is null`, [row.email, row.id, row.organization_id]);
     await db.query(`update organization_memberships set membership_status='active' where organization_id=$1 and user_id=(select id from users where email=$2)`, [row.organization_id, row.email]);
     await db.query(
       `insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id)
@@ -137,7 +148,7 @@ export async function acceptInvitationAction(formData: FormData) {
     if (row.role_code === 'contractor' && row.contractor_id) {
       await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,(select id from users where email=$3),'active') on conflict do nothing`, [row.organization_id, row.contractor_id, row.email]);
     }
-    await auditLog({ organizationId: row.organization_id, actorType: 'system', action: 'user.invitation_accepted', entityType: 'auth_invitation', entityId: row.id }, db);
+    await auditLog({ organizationId: row.organization_id, actorType: 'anonymous', action: 'user.invitation_accepted', entityType: 'auth_invitation', entityId: row.id }, db);
   });
 }
 

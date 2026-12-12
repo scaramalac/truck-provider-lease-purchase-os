@@ -152,4 +152,31 @@ describe('document download authorization database boundary', () => {
     expect(document?.organization_id).toBe(fixture.otherOrganizationId);
     expect(document?.actor_type).toBe('management');
   });
+
+  it('evaluates authorized management access before contractor restrictions for a dual-role user', async () => {
+    const fixture = await createAccessFixture();
+    mockAccess([fixture.organizationId], {
+      roles: ['contractor', 'company_owner'],
+      permissions: new Set(['documents.download']),
+      contractorIds: [fixture.contractorId]
+    });
+
+    const document = await authorizeDocumentAccess(fixture.hiddenDocumentId);
+    expect(document?.id).toBe(fixture.hiddenDocumentId);
+    expect(document?.actor_type).toBe('management');
+  });
+
+  it('keeps contractor restrictions for a dual-role user without documents.download', async () => {
+    const fixture = await createAccessFixture();
+    mockAccess([fixture.organizationId], {
+      roles: ['contractor', 'company_owner'],
+      permissions: new Set(),
+      contractorIds: [fixture.contractorId]
+    });
+
+    const shared = await authorizeDocumentAccess(fixture.sharedDocumentId);
+    expect(shared?.actor_type).toBe('contractor');
+    await expect(authorizeDocumentAccess(fixture.hiddenDocumentId)).resolves.toBeNull();
+    await expect(authorizeDocumentAccess(fixture.otherContractorDocumentId)).resolves.toBeNull();
+  });
 });
