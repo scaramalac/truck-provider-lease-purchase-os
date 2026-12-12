@@ -189,6 +189,21 @@ describe('typed evidence and approval primitives', () => {
     };
     const correct = await withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: ids.contractorId, userId: ids.contractorUserId }, async (db) => recordEvidenceReference(db, input));
     expect(correct.status).toBe('created');
+    const documentlessAct = await withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: ids.contractorId, userId: ids.contractorUserId }, async (db) => recordEvidenceReference(db, {
+      ...input,
+      documentObjectId: null,
+      evidenceHash: hash64(`affirmative-act-${randomUUID()}`),
+      idempotencyKey: randomUUID(),
+      purpose: 'Documentless contractor affirmative consent act evidence'
+    }));
+    expect(documentlessAct.status).toBe('created');
+    await expect(withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: ids.contractorId, userId: ids.contractorUserId }, async (db) => recordEvidenceReference(db, {
+      ...input,
+      evidenceType: 'delivery_document',
+      documentObjectId: null,
+      evidenceHash: hash64(`documentless-delivery-${randomUUID()}`),
+      idempotencyKey: randomUUID()
+    }))).rejects.toThrow('external source reference');
     await expect(withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: ids.contractorId, userId: ids.userIds[0]! }, async (db) => recordEvidenceReference(db, { ...input, idempotencyKey: randomUUID() }))).rejects.toThrow('authenticated user context');
   });
 
@@ -225,7 +240,25 @@ describe('typed evidence and approval primitives', () => {
       [ids.organizationId,evidenceId]
     ));
     expect(visible.rowCount).toBe(0);
-    await expect(withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: other.contractorId, userId: other.userId }, async (db) => recordEvidenceReference(db, { ...input, idempotencyKey: randomUUID(), submittedBy: other.userId }))).rejects.toThrow();
+    let rlsWriteError: unknown;
+    try {
+      await systemDb(async (db) => {
+        await db.query(`alter table evidence_references disable trigger validate_evidence_reference_trigger`);
+        await db.query(`select set_config('app.actor_type','contractor',true)`);
+        await db.query(`select set_config('app.organization_id',$1,true)`, [ids.organizationId]);
+        await db.query(`select set_config('app.contractor_id',$1,true)`, [other.contractorId]);
+        await db.query(`select set_config('app.user_id',$1,true)`, [ids.contractorUserId]);
+        await db.query(
+          `insert into evidence_references(organization_id,evidence_type,evidence_hash,evidence_payload_hash,purpose,contractor_id,idempotency_key,submitted_by)
+           values($1,'contractor_consent',$2,$2,'cross-contractor RLS write proof',$3,$4,$5)`,
+          [ids.organizationId,hash64(`cross-contractor-write-${randomUUID()}`),ids.contractorId,randomUUID(),ids.contractorUserId]
+        );
+        throw new Error('cross-contractor evidence insert unexpectedly succeeded');
+      });
+    } catch (error) {
+      rlsWriteError = error;
+    }
+    expect(String(rlsWriteError instanceof Error ? rlsWriteError.message : rlsWriteError)).toMatch(/row-level security/);
   });
 
   it('binds management evidence and approval attribution to the authenticated database actor context', async () => {
