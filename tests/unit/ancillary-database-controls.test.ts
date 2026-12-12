@@ -137,6 +137,30 @@ describe('ancillary database controls', () => {
     expect(election.rows[0]?.id).toBeTruthy();
   });
 
+  it('revalidates service legality on activation and blocks contractor-directed initial active elections', async () => {
+    const tag = suffix();
+    const setup = await seedService(tag);
+    const contractorId = await firstContractor(setup.organizationId);
+    const ownerId = await firstUser();
+    await systemDb(async (db) => db.query(`update ancillary_service_catalog set required_legal_approval=false,legal_approval_status='not_required',active=true,management_approved_by=$3,management_approved_at=now() where id=$1 and organization_id=$2`, [setup.serviceId, setup.organizationId, ownerId]));
+    const consent = await systemDb(async (db) => createAncillaryConsentFixture(db, { organizationId: setup.organizationId, contractorId, serviceId: setup.serviceId, priceVersionId: setup.versionId, submittedBy: ownerId, tag: `activation-${tag}` }));
+    const electionId = await systemDb(async (db) => (await db.query<{ id: string }>(
+      `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+       values($1,$2,$3,$4,'elected_pending_activation',true,$5,$6,$7::jsonb,$8,$9,true) returning id`,
+      [setup.organizationId, contractorId, setup.serviceId, setup.versionId, consent.evidenceReferenceId, consent.termsHash, JSON.stringify(consent.termsPayload), consent.termsCanonical, consent.requestKey]
+    )).rows[0]!.id);
+    await systemDb(async (db) => db.query(`update ancillary_service_catalog set active=false where organization_id=$1 and id=$2`, [setup.organizationId, setup.serviceId]));
+    await expect(systemDb(async (db) => db.query(`update contractor_service_elections set status='active' where organization_id=$1 and id=$2`, [setup.organizationId, electionId]))).rejects.toThrow(/active legally approved service/);
+
+    const contractorUser = await systemDb(async (db) => db.query<{ user_id: string }>(`select user_id from contractor_users where organization_id=$1 and contractor_id=$2 and portal_status='active' order by created_at limit 1`, [setup.organizationId, contractorId]));
+    const secondConsent = await systemDb(async (db) => createAncillaryConsentFixture(db, { organizationId: setup.organizationId, contractorId, serviceId: setup.serviceId, priceVersionId: setup.versionId, submittedBy: ownerId, tag: `contractor-active-${tag}` }));
+    await expect(withDbContext({ actorType: 'contractor', organizationId: setup.organizationId, contractorId, userId: contractorUser.rows[0]?.user_id ?? null }, async (db) => db.query(
+      `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+       values($1,$2,$3,$4,'active',true,$5,$6,$7::jsonb,$8,$9,true)`,
+      [setup.organizationId, contractorId, setup.serviceId, setup.versionId, secondConsent.evidenceReferenceId, secondConsent.termsHash, JSON.stringify(secondConsent.termsPayload), secondConsent.termsCanonical, secondConsent.requestKey]
+    ))).rejects.toThrow(/cannot initially use active status|row-level security/);
+  });
+
   it('blocks charge creation and advancement for quarantined consent lineage', async () => {
     const tag = suffix();
     const setup = await seedService(tag);
