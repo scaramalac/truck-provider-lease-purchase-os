@@ -11,6 +11,7 @@ import { computeAndStoreKpis } from '../lib/kpi';
 import { financingRateEquivalentPercent } from '../lib/finance/equipment-group';
 import { storeDocumentBytes, readDocumentBytes } from '../lib/storage';
 import { auditLog, objectHash } from '../lib/audit';
+import { ancillaryTermsCanonicalJson, ancillaryTermsDisclosureHash, ancillaryTermsPayload, ancillaryTermsSourceFromDb } from '../lib/ancillary/terms';
 
 const SIM = 'synthetic-lifecycle-v1';
 const START = '2026-01-05';
@@ -98,6 +99,46 @@ async function ensureDocument(db: PoolClient, input: {
     [input.organizationId, input.contractorId ?? null, input.contractInstanceId ?? null, input.ownerType, input.ownerId, stored.storageKey, input.filename, bytes.length, stored.sha256, Boolean(input.immutableGenerated), input.uploadedBy ?? null]
   );
   return result.rows[0]!.id;
+}
+
+async function ensureAncillaryServiceActivationEvidence(db: PoolClient, input: { organizationId: string; serviceId: string; serviceKey: string; ownerId: string }) {
+  const storageKey = `${SIM}-ancillary-legal-${input.serviceKey}`;
+  let documentId = await existingId(db, `select id from document_objects where organization_id=$1 and storage_key=$2`, [input.organizationId, storageKey]);
+  if (!documentId) {
+    documentId = (await db.query<{ id: string }>(
+      `insert into document_objects(organization_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,retention_class,uploaded_by,malware_scan_status,malware_scan_completed_at,scan_evidence_reference)
+       values($1,'organization',$1,$2,$3,'text/plain',42,$4,'restricted','legal_evidence',$5,'clean',now(),'synthetic-lifecycle-scan') returning id`,
+      [input.organizationId, storageKey, `${input.serviceKey}-synthetic-legal-evidence.txt`, '0'.repeat(64), input.ownerId]
+    )).rows[0]!.id;
+  }
+  await db.query(
+    `update ancillary_service_catalog set active=true,legal_approval_status='approved',legal_evidence_document_id=$3,management_approved_by=$4,management_approved_at=coalesce(management_approved_at,now()) where organization_id=$1 and id=$2`,
+    [input.organizationId, input.serviceId, documentId, input.ownerId]
+  );
+}
+
+async function ensureAncillaryConsentEvidence(db: PoolClient, input: { organizationId: string; contractorId: string; serviceId: string; priceVersionId: string; ownerId: string; consentKey: string }) {
+  const terms = await db.query(
+    `select s.id service_id,s.service_key,s.name,s.category,s.description,s.third_party_provider,s.inclusion_key,s.contractor_display_price_cents,s.contractor_display_billing_frequency,s.contractor_cancellation_summary,
+            v.id price_version_id,v.version,v.contractor_price_cents,v.billing_frequency,v.cancellation_proration_method,v.terms_summary,v.effective_from::text,v.effective_to::text,v.version_hash
+       from ancillary_service_catalog s
+       join ancillary_service_price_versions v on v.organization_id=s.organization_id and v.service_catalog_id=s.id
+      where s.id=$1 and s.organization_id=$2 and v.id=$3`,
+    [input.serviceId, input.organizationId, input.priceVersionId]
+  );
+  if (!terms.rows[0]) throw new Error('ancillary service terms missing for synthetic consent evidence');
+  const termsSource = ancillaryTermsSourceFromDb(terms.rows[0]);
+  const termsHash = ancillaryTermsDisclosureHash(termsSource);
+  const termsPayload = ancillaryTermsPayload(termsSource);
+  const termsCanonical = ancillaryTermsCanonicalJson(termsSource);
+  const inserted = await db.query<{ id: string }>(
+    `insert into evidence_references(organization_id,evidence_type,evidence_hash,evidence_payload_hash,purpose,contractor_id,source_system,external_reference,idempotency_key,submitted_by)
+     values($1,'contractor_consent',$2,$2,'Synthetic lifecycle custodial artifact for exact ancillary terms',$3,'synthetic_lifecycle',$4,$4,$5)
+     on conflict(organization_id,evidence_type,idempotency_key) where idempotency_key is not null do nothing returning id`,
+    [input.organizationId, termsHash, input.contractorId, input.consentKey, input.ownerId]
+  );
+  const id = inserted.rows[0]?.id ?? (await one<{ id: string }>(db, `select id from evidence_references where organization_id=$1 and idempotency_key=$2`, [input.organizationId, input.consentKey])).id;
+  return { evidenceReferenceId: id, termsHash, termsPayload, termsCanonical };
 }
 
 async function ledgerAccountId(db: PoolClient, organizationId: string, legalEntityId: string, code: string) {
@@ -773,14 +814,17 @@ async function main() {
       const summary = summaryByIndex.get(index)!;
       const contractorId = String(summary.contractorId);
       const service = await one<{ id: string; inclusion_key: string | null; responsible_legal_entity_id: string }>(db, `select id,inclusion_key,responsible_legal_entity_id from ancillary_service_catalog where organization_id=$1 and service_key=$2`, [organizationId, serviceKey]);
+      await ensureAncillaryServiceActivationEvidence(db, { organizationId, serviceId: service.id, serviceKey, ownerId: owner.id });
       const price = await one<{ id: string }>(db, `select id from ancillary_service_price_versions where organization_id=$1 and service_catalog_id=$2 order by version desc limit 1`, [organizationId, service.id]);
-      await db.query(
-        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,eligibility_status,eligibility_verified_at,effective_start,effective_end,cancelled_at,cancellation_refund_cents,synthetic)
-         select $1,$2,$3,$4,$5,$6,true,'verified',timestamptz '2026-01-05 12:00:00+00',date '2026-01-05',case when $6='cancelled' then date '2026-06-30' else null end,case when $6='cancelled' then timestamptz '2026-06-30 12:00:00+00' else null end,case when $6='cancelled' then 1200 else 0 end,true
-         where not exists(select 1 from contractor_service_elections where organization_id=$1 and contractor_id=$2 and service_catalog_id=$3)`,
-        [organizationId, contractorId, service.id, price.id, service.inclusion_key, status]
-      );
-      const electionId = await existingId(db, `select id from contractor_service_elections where organization_id=$1 and contractor_id=$2 and service_catalog_id=$3 order by created_at limit 1`, [organizationId, contractorId, service.id]);
+      let electionId = await existingId(db, `select id from contractor_service_elections where organization_id=$1 and contractor_id=$2 and service_catalog_id=$3 order by created_at limit 1`, [organizationId, contractorId, service.id]);
+      if (!electionId) {
+        const consent = await ensureAncillaryConsentEvidence(db, { organizationId, contractorId, serviceId: service.id, priceVersionId: price.id, ownerId: owner.id, consentKey: `${SIM}-consent-${index}-${serviceKey}` });
+        electionId = (await db.query<{ id: string }>(
+          `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,eligibility_status,eligibility_verified_at,effective_start,effective_end,cancelled_at,cancellation_refund_cents,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+           values($1,$2,$3,$4,$5,$6,true,'verified',timestamptz '2026-01-05 12:00:00+00',date '2026-01-05',case when $6='cancelled' then date '2026-06-30' else null end,case when $6='cancelled' then timestamptz '2026-06-30 12:00:00+00' else null end,case when $6='cancelled' then 1200 else 0 end,$7,$8,$9::jsonb,$10,$11,true) returning id`,
+          [organizationId, contractorId, service.id, price.id, service.inclusion_key, status, consent.evidenceReferenceId, consent.termsHash, JSON.stringify(consent.termsPayload), consent.termsCanonical, `${SIM}-election-${index}-${serviceKey}`]
+        )).rows[0]!.id;
+      }
       await db.query(`update contractor_service_elections set eligibility_status='verified',eligibility_verified_at=coalesce(eligibility_verified_at,timestamptz '2026-01-05 12:00:00+00') where organization_id=$1 and id=$2`, [organizationId, electionId]);
       ancillaryElectionIds.set(index, electionId!);
       if (index === 3) {

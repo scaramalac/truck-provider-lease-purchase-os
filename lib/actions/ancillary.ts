@@ -7,6 +7,8 @@ import { requireContractorContext, requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
 import { calculateAncillaryServiceEconomics, type AncillaryPricingMode } from '@/lib/finance/ancillary';
+import { ancillaryTermsCanonicalJson, ancillaryTermsDisclosureHash, ancillaryTermsPayload, ancillaryTermsSourceFromDb } from '@/lib/ancillary/terms';
+import { recordEvidenceReference } from '@/lib/evidence/approval-primitives';
 
 function requiredString(formData: FormData, key: string) {
   const value = String(formData.get(key) ?? '').trim();
@@ -40,6 +42,12 @@ function quantity(formData: FormData, key: string, fallback = 1) {
 }
 function ancillaryError(message: string): never {
   redirect(`/ancillary-revenue?error=${encodeURIComponent(message)}`);
+}
+
+function validElectionRequestKey(formData: FormData) {
+  const value = requiredString(formData, 'electionRequestKey');
+  if (!/^[A-Za-z0-9_-]{16,128}$/.test(value)) throw new Error('electionRequestKey is invalid');
+  return value;
 }
 
 export async function upsertAncillaryServiceAction(formData: FormData) {
@@ -106,13 +114,22 @@ export async function createAncillaryPriceVersionAction(formData: FormData) {
 }
 
 async function validateElectionInputs(db: { query: (text: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> }, organizationId: string, contractorId: string, serviceId: string, priceVersionId: string) {
-  const service = await db.query(`select id,inclusion_key,active,legal_approval_status,required_legal_approval from ancillary_service_catalog where id=$1 and organization_id=$2`, [serviceId, organizationId]);
-  if (!service.rows[0]) ancillaryError('service-not-found');
-  const version = await db.query(`select id from ancillary_service_price_versions where id=$1 and organization_id=$2 and service_catalog_id=$3`, [priceVersionId, organizationId, serviceId]);
-  if (!version.rows[0]) ancillaryError('price-version-mismatch');
+  const terms = await db.query(
+    `select s.id service_id,s.service_key,s.name,s.category,s.description,s.third_party_provider,s.inclusion_key,s.contractor_display_price_cents,s.contractor_display_billing_frequency,s.contractor_cancellation_summary,
+            v.id price_version_id,v.version,v.contractor_price_cents,v.billing_frequency,v.cancellation_proration_method,v.terms_summary,v.effective_from::text,v.effective_to::text,v.version_hash,v.status price_status,s.active,s.legal_approval_status,s.required_legal_approval
+       from ancillary_service_catalog s
+       join ancillary_service_price_versions v on v.organization_id=s.organization_id and v.service_catalog_id=s.id and v.id=$3
+      where s.id=$1 and s.organization_id=$2`,
+    [serviceId, organizationId, priceVersionId]
+  );
+  const row = terms.rows[0];
+  if (!row) ancillaryError('price-version-mismatch');
+  if (row.active !== true || (row.required_legal_approval === true && row.legal_approval_status !== 'approved')) ancillaryError('service-not-active-legally-approved');
+  if (row.price_status !== 'approved_for_modeling') ancillaryError('price-version-not-approved');
   const contractor = await db.query(`select id from contractors where id=$1 and organization_id=$2`, [contractorId, organizationId]);
   if (!contractor.rows[0]) ancillaryError('contractor-not-found');
-  return service.rows[0] as { inclusion_key: string | null };
+  const termsSource = ancillaryTermsSourceFromDb(row);
+  return { inclusion_key: row.inclusion_key as string | null, termsHash: ancillaryTermsDisclosureHash(termsSource), termsPayload: ancillaryTermsPayload(termsSource), termsCanonical: ancillaryTermsCanonicalJson(termsSource) };
 }
 
 export async function recordContractorServiceElectionAction(formData: FormData) {
@@ -120,11 +137,21 @@ export async function recordContractorServiceElectionAction(formData: FormData) 
   const contractorId = requiredString(formData, 'contractorId');
   const serviceId = requiredString(formData, 'serviceCatalogId');
   const priceVersionId = requiredString(formData, 'priceVersionId');
-  const affirmative = formData.get('affirmativeElection') === 'on';
-  if (!affirmative) ancillaryError('affirmative-election-required');
+  const consentEvidenceReferenceId = optionalString(formData, 'consentEvidenceReferenceId');
+  const electionRequestKey = validElectionRequestKey(formData);
+  if (formData.get('affirmativeElection') !== 'on') ancillaryError('affirmative-election-required');
+  if (!consentEvidenceReferenceId) ancillaryError('contractor-consent-evidence-required');
   try {
-    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-      const service = await validateElectionInputs(db, context.organizationId!, contractorId, serviceId, priceVersionId);
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+      const service = await validateElectionInputs(db, context.organizationId, contractorId, serviceId, priceVersionId);
+      const existing = await db.query<{ id: string; contractor_id: string; service_catalog_id: string; price_version_id: string; effective_start: string | null; consent_evidence_reference_id: string; terms_disclosure_hash: string }>(
+        `select id,contractor_id,service_catalog_id,price_version_id,effective_start::text,consent_evidence_reference_id::text,terms_disclosure_hash from contractor_service_elections where organization_id=$1 and election_request_key=$2`,
+        [context.organizationId, electionRequestKey]
+      );
+      if (existing.rows[0]) {
+        if (existing.rows[0].contractor_id !== contractorId || existing.rows[0].service_catalog_id !== serviceId || existing.rows[0].price_version_id !== priceVersionId || existing.rows[0].consent_evidence_reference_id !== consentEvidenceReferenceId || existing.rows[0].terms_disclosure_hash !== service.termsHash || (existing.rows[0].effective_start ?? null) !== (optionalString(formData, 'effectiveStart') ?? null)) ancillaryError('duplicate-election-key-conflict');
+        return;
+      }
       const eligibilityStatus = optionalString(formData, 'eligibilityStatus') ?? 'pending';
       if (!['pending','verified','ineligible','not_applicable'].includes(eligibilityStatus)) ancillaryError('invalid-eligibility-status');
       const authorizationDocumentId = optionalString(formData, 'authorizationDocumentId');
@@ -132,11 +159,22 @@ export async function recordContractorServiceElectionAction(formData: FormData) 
       if (eligibilityStatus === 'verified' && !eligibilityEvidenceDocumentId) ancillaryError('verified-eligibility-requires-evidence');
       const electionStatus = eligibilityStatus === 'verified' || eligibilityStatus === 'not_applicable' ? 'active' : eligibilityStatus === 'ineligible' ? 'rejected' : 'elected_pending_activation';
       const result = await db.query<{ id: string }>(
-        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,authorization_document_id,eligibility_status,eligibility_evidence_document_id,eligibility_verified_at,eligibility_notes,effective_start,synthetic)
-         values($1,$2,$3,$4,$5,$6,true,$7,$8,$9,case when $8='verified' then now() else null end,$10,$11::date,true) returning id`,
-        [context.organizationId, contractorId, serviceId, priceVersionId, service.inclusion_key, electionStatus, authorizationDocumentId, eligibilityStatus, eligibilityEvidenceDocumentId, optionalString(formData, 'eligibilityNotes'), optionalString(formData, 'effectiveStart')]
+        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,authorization_document_id,eligibility_status,eligibility_evidence_document_id,eligibility_verified_at,eligibility_notes,effective_start,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+         values($1,$2,$3,$4,$5,$6,true,$7,$8,$9,case when $8='verified' then now() else null end,$10,$11::date,$12,$13,$14::jsonb,$15,$16,true)
+         on conflict(organization_id,election_request_key) where election_request_key is not null do nothing returning id`,
+        [context.organizationId, contractorId, serviceId, priceVersionId, service.inclusion_key, electionStatus, authorizationDocumentId, eligibilityStatus, eligibilityEvidenceDocumentId, optionalString(formData, 'eligibilityNotes'), optionalString(formData, 'effectiveStart'), consentEvidenceReferenceId, service.termsHash, JSON.stringify(service.termsPayload), service.termsCanonical, electionRequestKey]
       );
-      await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.service_election_recorded', entityType: 'contractor_service_election', entityId: result.rows[0]!.id }, db);
+      const electionId = result.rows[0]?.id;
+      if (!electionId) {
+        const raced = await db.query<{ id: string; contractor_id: string; service_catalog_id: string; price_version_id: string; effective_start: string | null; consent_evidence_reference_id: string; terms_disclosure_hash: string }>(
+          `select id,contractor_id,service_catalog_id,price_version_id,effective_start::text,consent_evidence_reference_id::text,terms_disclosure_hash from contractor_service_elections where organization_id=$1 and election_request_key=$2`,
+          [context.organizationId, electionRequestKey]
+        );
+        if (!raced.rows[0]) ancillaryError('election-retry-outcome-not-found');
+        if (raced.rows[0].contractor_id !== contractorId || raced.rows[0].service_catalog_id !== serviceId || raced.rows[0].price_version_id !== priceVersionId || raced.rows[0].consent_evidence_reference_id !== consentEvidenceReferenceId || raced.rows[0].terms_disclosure_hash !== service.termsHash || (raced.rows[0].effective_start ?? null) !== (optionalString(formData, 'effectiveStart') ?? null)) ancillaryError('duplicate-election-key-conflict');
+        return;
+      }
+      await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.service_election_recorded', entityType: 'contractor_service_election', entityId: electionId, afterHash: service.termsHash }, db);
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-service-or-included-service-election');
@@ -149,22 +187,67 @@ export async function recordContractorServiceElectionAction(formData: FormData) 
 export async function electOptionalServiceAction(formData: FormData) {
   const context = await requireContractorContext('ancillary.elect_self');
   const serviceId = requiredString(formData, 'serviceCatalogId');
+  const electionRequestKey = validElectionRequestKey(formData);
   if (formData.get('affirmativeElection') !== 'on') redirect('/portal?ancillary_error=affirmative-election-required');
   if (!context.organizationId || !context.contractorId) redirect('/portal?ancillary_error=contractor-context-required');
   try {
-    await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
-      const service = await db.query<{ id: string; inclusion_key: string | null }>(`select id,inclusion_key from ancillary_service_catalog where id=$1 and organization_id=$2 and active=true and (required_legal_approval=false or legal_approval_status='approved')`, [serviceId, context.organizationId]);
-      if (!service.rows[0]) redirect('/portal?ancillary_error=service-not-found');
-      const version = await db.query<{ id: string }>(`select price_version_id id from contractor_ancillary_price_options where organization_id=$1 and service_catalog_id=$2 and effective_from<=current_date and (effective_to is null or effective_to>current_date) order by version desc limit 1`, [context.organizationId, serviceId]);
-      if (!version.rows[0]) redirect('/portal?ancillary_error=price-version-not-found');
+    await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => {
+      const terms = await db.query(
+        `select s.id service_id,s.service_key,s.name,s.category,s.description,s.third_party_provider,s.inclusion_key,s.contractor_display_price_cents,s.contractor_display_billing_frequency,s.contractor_cancellation_summary,
+                p.price_version_id,p.version,p.contractor_price_cents,p.billing_frequency,p.cancellation_proration_method,p.terms_summary,p.effective_from::text,p.effective_to::text,p.version_hash
+           from ancillary_service_catalog s
+           join contractor_ancillary_price_options p on p.organization_id=s.organization_id and p.service_catalog_id=s.id
+          where s.id=$1 and s.organization_id=$2 and s.active=true and (s.required_legal_approval=false or s.legal_approval_status='approved')
+            and p.effective_from<=current_date and (p.effective_to is null or p.effective_to>current_date)
+          order by p.version desc limit 1`,
+        [serviceId, context.organizationId]
+      );
+      const row = terms.rows[0];
+      if (!row) redirect('/portal?ancillary_error=approved-service-price-version-not-found');
+      const termsSource = ancillaryTermsSourceFromDb(row);
+      const termsHash = ancillaryTermsDisclosureHash(termsSource);
+      const termsCanonical = ancillaryTermsCanonicalJson(termsSource);
+      const existing = await db.query<{ id: string; contractor_id: string; service_catalog_id: string; effective_start: string | null; terms_disclosure_hash: string }>(
+        `select id,contractor_id,service_catalog_id,effective_start::text,terms_disclosure_hash from contractor_service_elections where organization_id=$1 and election_request_key=$2`,
+        [context.organizationId, electionRequestKey]
+      );
+      if (existing.rows[0]) {
+        if (existing.rows[0].contractor_id !== context.contractorId || existing.rows[0].service_catalog_id !== serviceId || existing.rows[0].terms_disclosure_hash !== termsHash || (existing.rows[0].effective_start ?? null) !== (optionalString(formData, 'effectiveStart') ?? null)) redirect('/portal?ancillary_error=duplicate-election-key-conflict');
+        return;
+      }
       const contractor = await db.query(`select id from contractors where id=$1 and organization_id=$2`, [context.contractorId, context.organizationId]);
       if (!contractor.rows[0]) redirect('/portal?ancillary_error=contractor-not-found');
+      const evidence = await recordEvidenceReference(db, {
+        organizationId: context.organizationId,
+        evidenceType: 'contractor_consent',
+        documentObjectId: null,
+        evidenceHash: termsHash,
+        purpose: `Affirmative optional-service election for exact disclosed terms hash ${termsHash}`,
+        effectiveStart: optionalString(formData, 'effectiveStart'),
+        contractorId: context.contractorId,
+        sourceSystem: 'contractor_portal',
+        idempotencyKey: electionRequestKey,
+        submittedBy: context.session.userId,
+        actorType: 'contractor'
+      });
+      if (evidence.status === 'conflict') redirect('/portal?ancillary_error=duplicate-election-key-conflict');
       const result = await db.query<{ id: string }>(
-        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,effective_start,synthetic)
-         values($1,$2,$3,$4,$5,'elected_pending_activation',true,$6::date,true) returning id`,
-        [context.organizationId, context.contractorId, serviceId, version.rows[0]!.id, service.rows[0]!.inclusion_key, optionalString(formData, 'effectiveStart')]
+        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,effective_start,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+         values($1,$2,$3,$4,$5,'elected_pending_activation',true,$6::date,$7,$8,$9::jsonb,$10,$11,true)
+         on conflict(organization_id,election_request_key) where election_request_key is not null do nothing returning id`,
+        [context.organizationId, context.contractorId, serviceId, row.price_version_id, row.inclusion_key, optionalString(formData, 'effectiveStart'), evidence.id, termsHash, JSON.stringify(ancillaryTermsPayload(termsSource)), termsCanonical, electionRequestKey]
       );
-      await auditLog({ organizationId: context.organizationId, contractorId: context.contractorId, actorUserId: context.session.userId, actorType: 'contractor', action: 'ancillary.contractor_service_elected', entityType: 'contractor_service_election', entityId: result.rows[0]!.id }, db);
+      const electionId = result.rows[0]?.id;
+      if (!electionId) {
+        const raced = await db.query<{ id: string; contractor_id: string; service_catalog_id: string; effective_start: string | null; terms_disclosure_hash: string }>(
+          `select id,contractor_id,service_catalog_id,effective_start::text,terms_disclosure_hash from contractor_service_elections where organization_id=$1 and election_request_key=$2`,
+          [context.organizationId, electionRequestKey]
+        );
+        if (!raced.rows[0]) redirect('/portal?ancillary_error=election-retry-outcome-not-found');
+        if (raced.rows[0].contractor_id !== context.contractorId || raced.rows[0].service_catalog_id !== serviceId || raced.rows[0].terms_disclosure_hash !== termsHash || (raced.rows[0].effective_start ?? null) !== (optionalString(formData, 'effectiveStart') ?? null)) redirect('/portal?ancillary_error=duplicate-election-key-conflict');
+        return;
+      }
+      await auditLog({ organizationId: context.organizationId, contractorId: context.contractorId, actorUserId: context.session.userId, actorType: 'contractor', action: 'ancillary.contractor_service_elected', entityType: 'contractor_service_election', entityId: electionId, afterHash: termsHash }, db);
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) redirect('/portal?ancillary_error=duplicate-service-or-included-service-election');

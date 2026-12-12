@@ -3,15 +3,22 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { firstOrganization, firstUser, suffix } from './helpers';
+import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 
 describe('contractor portal mutation and exposure boundary', () => {
   it('requires self-election mutation authority, RLS context, and active approved price/service selection', () => {
     const action = readFileSync('lib/actions/ancillary.ts', 'utf8');
     expect(action).toContain("requireContractorContext('ancillary.elect_self')");
     expect(action).toContain("actorType: 'contractor'");
-    expect(action).toContain("active=true and (required_legal_approval=false or legal_approval_status='approved')");
+    expect(action).toContain("s.active=true and (s.required_legal_approval=false or s.legal_approval_status='approved')");
     expect(action).toContain('contractor_ancillary_price_options');
     expect(action).toContain('effective_from<=current_date');
+    expect(action).toContain('consent_evidence_reference_id');
+    expect(action).toContain('terms_disclosure_hash');
+    expect(action).toContain('terms_disclosure_payload');
+    expect(action).toContain('terms_disclosure_canonical');
+    expect(action).toContain('election_request_key');
+    expect(action).toContain("evidenceType: 'contractor_consent'");
   });
 
   it('fails closed for multi-contractor identity selection and minimizes unused portal queries', () => {
@@ -25,6 +32,9 @@ describe('contractor portal mutation and exposure boundary', () => {
     expect(portal).toContain('contractor_ancillary_charge_disclosures');
     expect(portal).toContain('contractor_rental_equipment_disclosures');
     expect(portal).toContain('contractor_maintenance_service_disclosures');
+    expect(portal).toContain('ancillaryTermsDisclosureHash');
+    expect(portal).toContain('I affirmatively elect these exact disclosed terms');
+    expect(portal).toContain('electionRequestKey');
   });
 
 
@@ -97,7 +107,8 @@ describe('contractor portal mutation and exposure boundary', () => {
          values($1,$2,'preventive_maintenance',$3,'Boundary maintenance',$4,'completed',5000,true) returning id`,
         [organizationId, contractorA.rows[0]!.id, entity.rows[0]!.id, `MO-${tag}`]
       );
-      return { contractorA: contractorA.rows[0]!.id, contractorB: contractorB.rows[0]!.id, entityId: entity.rows[0]!.id, serviceId: service.rows[0]!.id, versionId: version.rows[0]!.id, draftVersionId: draftVersion.rows[0]!.id, futureVersionId: futureVersion.rows[0]!.id, rentalAssignmentId: rentalAssignment.rows[0]!.id, maintenanceOrderId: maintenanceOrder.rows[0]!.id };
+      const consent = await createAncillaryConsentFixture(db, { organizationId, contractorId: contractorA.rows[0]!.id, serviceId: service.rows[0]!.id, priceVersionId: version.rows[0]!.id, submittedBy: userId, tag: `boundary-${tag}` });
+      return { contractorA: contractorA.rows[0]!.id, contractorB: contractorB.rows[0]!.id, entityId: entity.rows[0]!.id, serviceId: service.rows[0]!.id, versionId: version.rows[0]!.id, draftVersionId: draftVersion.rows[0]!.id, futureVersionId: futureVersion.rows[0]!.id, rentalAssignmentId: rentalAssignment.rows[0]!.id, maintenanceOrderId: maintenanceOrder.rows[0]!.id, consentEvidenceReferenceId: consent.evidenceReferenceId, termsHash: consent.termsHash, termsPayload: consent.termsPayload, termsCanonical: consent.termsCanonical };
     });
     await withDbContext({ actorType: 'contractor', organizationId, contractorId: fixture.contractorA }, async (db) => {
       const visibleVersions = await db.query<{ id: string }>(`select price_version_id id from contractor_ancillary_price_options where organization_id=$1 and service_catalog_id=$2 order by version`, [organizationId, fixture.serviceId]);
@@ -106,16 +117,16 @@ describe('contractor portal mutation and exposure boundary', () => {
       const internalColumns = await db.query(`select actual_cost_cents from ancillary_service_price_versions where organization_id=$1 and service_catalog_id=$2 limit 1`, [organizationId, fixture.serviceId]);
       expect(internalColumns.rows).toHaveLength(0);
       await db.query(
-        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,synthetic)
-         values($1,$2,$3,$4,'elected_pending_activation',true,true)`,
-        [organizationId, fixture.contractorA, fixture.serviceId, fixture.versionId]
+        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+         values($1,$2,$3,$4,'elected_pending_activation',true,$5,$6,$7::jsonb,$8,$9,true)`,
+        [organizationId, fixture.contractorA, fixture.serviceId, fixture.versionId, fixture.consentEvidenceReferenceId, fixture.termsHash, JSON.stringify(fixture.termsPayload), fixture.termsCanonical, `election-boundary-${tag}`]
       );
     });
     await expect(withDbContext({ actorType: 'contractor', organizationId, contractorId: fixture.contractorA }, async (db) => db.query(
       `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,synthetic)
        values($1,$2,$3,$4,'elected_pending_activation',true,true)`,
       [organizationId, fixture.contractorB, fixture.serviceId, fixture.versionId]
-    ))).rejects.toThrow(/row-level security|violates row-level security/);
+    ))).rejects.toThrow(/row-level security|violates row-level security|consent evidence/);
     await expect(systemDb(async (db) => db.query(
       `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,contractor_price_cents,billing_frequency,version_hash,approved_by,approved_at)
        values($1,$2,4,current_date,'approved_for_modeling',14000,'weekly',$3,$4,now())`,

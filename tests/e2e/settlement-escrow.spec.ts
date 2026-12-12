@@ -5,6 +5,7 @@ import { systemDb } from '../../lib/db';
 import { decryptSecret, encryptSecret } from '../../lib/crypto';
 import { generateTotpCode, generateTotpSecret } from '../../lib/mfa';
 import { suffix } from '../unit/helpers';
+import { createAncillaryConsentFixture } from '../unit/ancillary-consent-test-helper';
 
 const ownerEmail = 'info@truckprovider.com';
 
@@ -97,10 +98,11 @@ async function createAncillarySettlementCharges(contractorId: string, tag: strin
          values($1,$2,1,date '2026-01-01','approved_for_modeling',$3,$4,$5,'per_transaction','synthetic accounting fixture',$6,$7,now()) returning id`,
         [organizationId, service.rows[0]!.id, directCostCents, governmentCents, chargeCents, `vh-${key}-${tag}`, ownerId]
       );
+      const consent = await createAncillaryConsentFixture(db, { organizationId, contractorId, serviceId: service.rows[0]!.id, priceVersionId: version.rows[0]!.id, submittedBy: ownerId, tag: `${key}-${tag}` });
       const election = await db.query<{ id: string }>(
-        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,eligibility_status,synthetic)
-         values($1,$2,$3,$4,'elected_pending_activation',true,'verified',true) returning id`,
-        [organizationId, contractorId, service.rows[0]!.id, version.rows[0]!.id]
+        `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,eligibility_status,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+         values($1,$2,$3,$4,'elected_pending_activation',true,'verified',$5,$6,$7::jsonb,$8,$9,true) returning id`,
+        [organizationId, contractorId, service.rows[0]!.id, version.rows[0]!.id, consent.evidenceReferenceId, consent.termsHash, JSON.stringify(consent.termsPayload), consent.termsCanonical, `election-${key}-${tag}`]
       );
       const charge = await db.query<{ id: string }>(
         `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,government_fee_cents,premium_reimbursement_cents,commercial_revenue_cents,direct_cost_cents,status,contractual_basis,synthetic)
