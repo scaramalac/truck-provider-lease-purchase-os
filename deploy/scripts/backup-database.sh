@@ -45,14 +45,14 @@ if [[ "$environment" =~ ^(staging|production)$ ]]; then
   fi
 
   runtime_identity=""
-  if [[ -n "${RUNTIME_DATABASE_USER:-}" ]]; then
-    if ! runtime_identity="$(database_user_identity "$RUNTIME_DATABASE_USER")"; then
-      echo "refusing backup: RUNTIME_DATABASE_USER must identify the runtime database role" >&2
-      exit 1
-    fi
-  elif [[ -n "${DATABASE_URL:-}" ]]; then
+  if [[ -n "${DATABASE_URL:-}" ]]; then
     if ! runtime_identity="$(database_role_identity "$DATABASE_URL")"; then
       echo "refusing backup: DATABASE_URL must be a valid PostgreSQL URL with an explicit username when supplied" >&2
+      exit 1
+    fi
+  elif [[ -n "${RUNTIME_DATABASE_USER:-}" ]]; then
+    if ! runtime_identity="$(database_user_identity "$RUNTIME_DATABASE_USER")"; then
+      echo "refusing backup: RUNTIME_DATABASE_USER must identify the runtime database role" >&2
       exit 1
     fi
   else

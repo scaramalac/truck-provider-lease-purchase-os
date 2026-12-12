@@ -108,6 +108,12 @@ describe('Phase 13 database role isolation validation', () => {
     expect(result.stdout).toContain('backup complete');
   });
 
+  it('uses DATABASE_URL over the RUNTIME_DATABASE_USER fallback when both are present', () => {
+    const result = runBackup(backupFixture(environment({ RUNTIME_DATABASE_USER: 'lpos_backup' })));
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('backup complete');
+  });
+
   it('rejects a direct backup with the same user but different passwords', () => {
     const result = runBackup(backupFixture(environment({
       DATABASE_URL: 'postgresql://lpos_runtime:runtime-password@db.example.com:5432/lpos_staging',
