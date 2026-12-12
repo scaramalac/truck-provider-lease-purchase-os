@@ -20,6 +20,7 @@ npm run db:migrate
 
 echo "applying least-privilege runtime database grants"
 bash deploy/scripts/grant-runtime-access.sh
+bash deploy/scripts/check-runtime-privileges.sh
 
 echo "seeding synthetic fixtures only"
 npm run db:seed
