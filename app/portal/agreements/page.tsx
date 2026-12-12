@@ -106,13 +106,13 @@ export default async function ContractorAgreementsPage() {
           <div className="grid gap-4">
             {data.packages.map((signaturePackage) => <div key={signaturePackage.envelope_id} className="rounded-xl border border-border bg-panel/60 p-4">
               <div className="flex flex-wrap items-center justify-between gap-3"><div><div className="font-bold">{signaturePackage.documents} document package</div><div className="mt-1 text-xs text-muted">created {signaturePackage.created_at.slice(0, 10)} · {signaturePackage.signers_completed}/{signaturePackage.signer_count} signers complete</div></div><div className="flex gap-2"><Pill tone={tone(signaturePackage.envelope_status)}>{signaturePackage.envelope_status}</Pill><Pill tone={tone(signaturePackage.recipient_status)}>you: {signaturePackage.recipient_status}</Pill></div></div>
-              {signaturePackage.recipient_status !== 'signed' ? <form action={beginSyntheticSigningAction} className="mt-4 grid gap-3">
+              {['created','invited','viewed'].includes(signaturePackage.recipient_status) && ['created','invited','viewed','partially_signed'].includes(signaturePackage.envelope_status) ? <form action={beginSyntheticSigningAction} className="mt-4 grid gap-3">
                 <input type="hidden" name="signatureEnvelopeRecipientId" value={signaturePackage.recipient_id} />
                 <label className="grid gap-2 text-sm font-semibold">Type your legal name for this exact package<input name="typedLegalName" required minLength={2} className={inputClass} autoComplete="name" /></label>
                 <label className="flex items-start gap-3 text-sm leading-6"><input name="packageIntent" type="checkbox" required className="mt-1 h-4 w-4" />I have reviewed the package list and affirmatively intend to sign this exact synthetic package.</label>
                 <label className="flex items-start gap-3 text-sm leading-6"><input name="identityAssertion" type="checkbox" required className="mt-1 h-4 w-4" />I affirm my identity and authority for this package-specific signing session.</label>
                 <div><button type="submit" className={buttonClass}>Review and sign synthetic package</button></div>
-              </form> : <p className="mt-3 text-sm text-success">Your synthetic signing act is complete. Carrier countersignature and delivery evidence remain separately visible in the audit trail.</p>}
+              </form> : <p className="mt-3 text-sm text-muted">{signaturePackage.recipient_status === 'signed' ? 'Your synthetic signing act is complete. Carrier countersignature and delivery evidence remain separately visible in the audit trail.' : 'This package is in a terminal lifecycle state and cannot be signed. A corrected package must be prepared separately.'}</p>}
             </div>)}
           </div>
         </Card> : null}

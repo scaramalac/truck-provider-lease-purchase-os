@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { AlertTriangle, ArrowLeft, FileText, LockKeyhole, Scale, ShieldCheck } from 'lucide-react';
 import { requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
-import { beginManagementCountersignAction, prepareSyntheticSigningPackageAction, recalculateLegalWorkflowAction } from '@/lib/actions/legal-workflow';
+import { beginManagementCountersignAction, cancelSyntheticPackageAction, prepareSyntheticSigningPackageAction, recalculateLegalWorkflowAction, submitManualExecutionAction, verifyManualExecutionAction } from '@/lib/actions/legal-workflow';
 import { buttonClass, Card, DataTable, MetricCard, PageHeader, Pill, secondaryButtonClass } from '@/components/ui/primitives';
 
 function listText(value: unknown): string {
@@ -84,7 +84,16 @@ export default async function LegalWorkflowDetailPage({ params }: { params: Prom
         where ser.organization_id=$1 and se.workflow_instance_id=$2 order by ser.signing_order,ser.recipient_role`,
       [context.organizationId, workflowId]
     );
-    return { workflow: workflow.rows[0], counts: counts.rows[0]!, stages: stages.rows, documents: documents.rows, dependencies: dependencies.rows, events: events.rows, signaturePackages: signaturePackages.rows, signatureRecipients: signatureRecipients.rows };
+    const manualExecutions = await db.query<{ id: string; required_document_instance_id: string; document_identifier: string; title: string; execution_method: string; verification_status: string; original_filename: string | null; created_at: string }>(
+      `select mer.id,mer.required_document_instance_id,me.document_identifier,me.title,mer.execution_method,mer.verification_status,d.original_filename,mer.created_at::text
+         from manual_execution_records mer
+         join legal_required_document_instances rdi on rdi.id=mer.required_document_instance_id and rdi.organization_id=mer.organization_id
+         join legal_document_manifest_entries me on me.id=rdi.manifest_entry_id and me.organization_id=rdi.organization_id
+         left join document_objects d on d.id=mer.received_document_object_id and d.organization_id=mer.organization_id
+        where mer.organization_id=$1 and mer.workflow_instance_id=$2 order by mer.created_at desc`,
+      [context.organizationId, workflowId]
+    );
+    return { workflow: workflow.rows[0], counts: counts.rows[0]!, stages: stages.rows, documents: documents.rows, dependencies: dependencies.rows, events: events.rows, signaturePackages: signaturePackages.rows, signatureRecipients: signatureRecipients.rows, manualExecutions: manualExecutions.rows };
   });
   if (!data) notFound();
   const { workflow } = data;
@@ -119,6 +128,12 @@ export default async function LegalWorkflowDetailPage({ params }: { params: Prom
         return <div key={signaturePackage.id} className="rounded-xl border border-border bg-panel/60 p-3">
           <div className="flex flex-wrap items-center justify-between gap-3"><span className="text-sm"><strong>{signaturePackage.documents} documents</strong> · {signaturePackage.signers_completed}/{signaturePackage.signer_count} signers · created {signaturePackage.created_at.slice(0, 10)}</span><Pill tone={tone(signaturePackage.status)}>{signaturePackage.status}</Pill></div>
           <div className="mt-3 flex flex-wrap gap-2">{recipients.map((recipient) => <Pill key={recipient.id} tone={recipient.status === 'signed' ? 'green' : 'amber'}>{recipient.recipient_role}: {recipient.status}</Pill>)}</div>
+          {canManageSignatures && !['completed','declined','voided','expired','failed','cancelled'].includes(signaturePackage.status) ? <form action={cancelSyntheticPackageAction} className="mt-3 flex flex-col gap-2 rounded-xl border border-red-500/20 bg-red-500/5 p-3 sm:flex-row sm:items-end">
+            <input type="hidden" name="signatureEnvelopeId" value={signaturePackage.id} />
+            <input type="hidden" name="workflowInstanceId" value={workflow.id} />
+            <label className="grid flex-1 gap-1 text-xs font-semibold">Cancellation/correction reason<input name="cancellationReason" required minLength={5} className="rounded-lg border border-border bg-background px-3 py-2" placeholder="Reason package must be voided or corrected" /></label>
+            <button type="submit" className={secondaryButtonClass}>Cancel synthetic package</button>
+          </form> : null}
           {carrierRecipient && carrierRecipient.status !== 'signed' ? <form action={beginManagementCountersignAction} className="mt-4 grid gap-3 rounded-xl border border-primary/20 bg-primary/5 p-3">
             <input type="hidden" name="signatureEnvelopeRecipientId" value={carrierRecipient.id} />
             <input type="hidden" name="workflowInstanceId" value={workflow.id} />
@@ -140,6 +155,25 @@ export default async function LegalWorkflowDetailPage({ params }: { params: Prom
     </Card>
 
     <div className="grid gap-4 xl:grid-cols-[1fr_1.2fr]">
+      {canManageSignatures ? <Card title="Manual, wet-signature and notarization fallback" subtitle="For restricted documents only. Manual evidence is never represented as electronic completion; review verifies scan/hash evidence for synthetic lifecycle validation only.">
+        <form action={submitManualExecutionAction} className="grid gap-3 lg:grid-cols-5">
+          <input type="hidden" name="workflowInstanceId" value={workflow.id} />
+          <label className="grid gap-1 text-sm font-semibold lg:col-span-2">Document<select name="requiredDocumentInstanceId" required className="rounded-xl border border-border bg-background px-3 py-2">{data.documents.filter((document) => !['not_applicable','not_yet_applicable','fully_executed','executed_copy_delivered','active','superseded','archived'].includes(document.state)).map((document) => <option key={document.id} value={document.id}>{document.document_identifier} — {document.title}</option>)}</select></label>
+          <label className="grid gap-1 text-sm font-semibold">Execution method<select name="executionMethod" required className="rounded-xl border border-border bg-background px-3 py-2"><option value="wet_signature">wet signature</option><option value="notarized">notarized</option><option value="government_form">government form</option></select></label>
+          <label className="grid gap-1 text-sm font-semibold">Signed/scanned file<input type="file" name="manualExecutionFile" required accept=".pdf,.png,.jpg,.jpeg,.txt,.zip" className="rounded-xl border border-border bg-background px-3 py-2 text-xs" /></label>
+          <div className="flex items-end"><button type="submit" className={buttonClass}>Submit manual evidence</button></div>
+        </form>
+        {data.manualExecutions.length > 0 ? <div className="mt-5 grid gap-3">{data.manualExecutions.map((manual) => <div key={manual.id} className="rounded-xl border border-border bg-panel/60 p-3">
+          <div className="flex flex-wrap items-center justify-between gap-3"><div><strong>{manual.document_identifier} — {manual.title}</strong><div className="mt-1 text-xs text-muted">{manual.execution_method.replaceAll('_', ' ')} · {manual.original_filename ?? 'evidence file'} · received {manual.created_at.slice(0, 10)}</div></div><Pill tone={manual.verification_status === 'verified' ? 'green' : 'amber'}>{manual.verification_status.replaceAll('_', ' ')}</Pill></div>
+          {manual.verification_status === 'pending_review' ? <form action={verifyManualExecutionAction} className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end">
+            <input type="hidden" name="manualExecutionRecordId" value={manual.id} />
+            <input type="hidden" name="workflowInstanceId" value={workflow.id} />
+            <label className="grid flex-1 gap-1 text-xs font-semibold">Verification notes<input name="verificationNotes" className="rounded-lg border border-border bg-background px-3 py-2" placeholder="Scan/hash/manual review evidence" /></label>
+            <button type="submit" className={secondaryButtonClass}>Verify manual execution</button>
+          </form> : null}
+        </div>)}</div> : <p className="mt-4 text-sm text-muted">No manual execution evidence has been submitted for this workflow.</p>}
+      </Card> : null}
+
       <Card title="Lifecycle stages" subtitle="Stage state is evidence-driven; missing application/privacy/e-signature/screening artifacts keep initial stages blocked.">
         <DataTable headers={['Stage', 'Status', 'Blocking reasons', 'Entered', 'Completed']} rows={data.stages.map((stage) => [stage.stage_code.replaceAll('_', ' '), <Pill key={stage.stage_code} tone={tone(stage.status)}>{stage.status}</Pill>, listText(stage.blocking_reasons), stage.entered_at?.slice(0, 10) ?? '—', stage.completed_at?.slice(0, 10) ?? '—'])} />
       </Card>
