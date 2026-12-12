@@ -90,6 +90,16 @@ describe('Phase 13 database role isolation validation', () => {
     expect(result.stderr).toContain('MIGRATION_DATABASE_URL and BACKUP_DATABASE_URL must use distinct database roles');
   });
 
+  it('accepts unrelated connection parameters while comparing role identities', () => {
+    const result = runValidate(environment({
+      DATABASE_URL: 'postgresql://lpos_runtime:runtime-password@db.example.com:5432/lpos_staging?ssl=true',
+      MIGRATION_DATABASE_URL: 'postgresql://lpos_migration:migration-password@db.example.com:5432/lpos_staging?ssl=true',
+      BACKUP_DATABASE_URL: 'postgresql://lpos_backup:backup-password@db.example.com:5432/lpos_staging?ssl=true'
+    }));
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('environment validation passed');
+  });
+
   it('allows a direct backup when runtime and backup roles are distinct', () => {
     const env = backupFixture(environment({ RUNTIME_DATABASE_USER: 'lpos_runtime' }));
     delete env.DATABASE_URL;
