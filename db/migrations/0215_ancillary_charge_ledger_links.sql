@@ -176,7 +176,12 @@ update ancillary_service_charge_events charge
    and link.charge_event_id=charge.id
    and link.link_type='settlement_line'
    and link.cycle_number=1
-   and charge.settlement_line_id is null;
+   and charge.settlement_line_id is null
+   -- Terminal correction states revalidate their correction evidence on every
+   -- update under the pre-existing charge lifecycle trigger. They cannot be
+   -- re-settled, so leave any pre-0208 null pointer untouched rather than make
+   -- the upgrade depend on legacy correction evidence shape.
+   and charge.status not in ('reversed','refunded');
 
 insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,journal_entry_id,link_source,synthetic)
 select charge.organization_id,charge.id,'journal_entry',1,charge.journal_entry_id,'backfill_0215',charge.synthetic
