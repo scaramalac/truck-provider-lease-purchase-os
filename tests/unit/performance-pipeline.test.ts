@@ -114,6 +114,20 @@ describe('synthetic performance fleet and calculation pipeline', () => {
         journal_count: journalCountAfterReversal.rows[0]!.count,
         corrupted_posted: '0'
       });
+      const batchGovernance = await client.query<{ synthetic_actor_assignment: boolean; has_reason: boolean }>(
+        `select pb.synthetic_actor_assignment,(pb.synthetic_actor_assignment_reason is not null) has_reason
+           from posting_batches pb join journal_entries je on je.posting_batch_id=pb.id and je.organization_id=pb.organization_id
+          where pb.organization_id=$1 and je.id=$2`,
+        [organizationId, target.journal_entry_id]
+      );
+      expect(batchGovernance.rows[0]).toMatchObject({ synthetic_actor_assignment: true, has_reason: true });
+
+      await client.query(`update settlement_statements set status='posted' where organization_id=$1 and id=$2`, [organizationId, target.id]);
+      await expect(reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [refreshRow])).rejects.toThrow('refusing to reseed posted performance fixture settlement linked to reversed journal');
+      await client.query(`update settlement_statements set journal_entry_id=null where organization_id=$1 and id=$2`, [organizationId, target.id]);
+      await expect(reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [refreshRow])).rejects.toThrow('refusing to repost or reuse reversal-linked performance settlement batch');
+      const journalCountAfterRejectedReseed = await client.query<{ count: string }>(`select count(*)::text count from journal_entries where organization_id=$1`, [organizationId]);
+      expect(journalCountAfterRejectedReseed.rows[0]!.count).toBe(journalCountAfterReversal.rows[0]!.count);
       await client.query('rollback');
     } catch (error) {
       await client.query('rollback').catch(() => undefined);
