@@ -361,7 +361,7 @@ async function ensureEquipmentFinancingPortfolioSnapshot(db: PoolClient, input: 
        select ppe.purchase_schedule_id,
               sum(ppe.amount_cents) amount_cents,
               sum(ppe.principal_cents) principal_cents,
-              sum(ppe.interest_cents) financing_income_cents
+              sum(ppe.interest_cents + ppe.fee_cents) financing_income_cents
          from purchase_payment_events ppe
          join lifecycle_schedules ls on ls.id=ppe.purchase_schedule_id
         where ppe.organization_id=$1 and ppe.payment_date <= $3::date
