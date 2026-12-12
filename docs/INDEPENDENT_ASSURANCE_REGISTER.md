@@ -2,20 +2,20 @@
 
 Status: independent review register; not implementation approval, release approval, production authorization, legal approval, accounting approval, or management acceptance.
 
-Prepared by Agent 8 — Independent Assurance Engineer. The author did not implement the reviewed application changes and must not approve this register's own pull request. All verdicts are point-in-time assessments of the exact commits listed below.
+Prepared by Agent 8 — Independent Assurance Engineer. The author did not implement the reviewed application changes and must not approve this register's own pull request. Verdicts are point-in-time assessments of exact commits, current as of 2026-12-12 unless a newer coordinator-approved head supersedes them.
 
-## Current controlled baseline
+## Controlled baseline and evidence status
 
-- Required integration baseline: `8ba5ac8d9dbdb305c01981897802660890da84b0`
-- Baseline meaning: merge of PR #46 exact head `b4449b5c4d0757e4e0c5e50d781c13ea019414cc` onto prior baseline `0e00a13de73adb67287a66451a094a1b6e9596de`
-- Point-in-time CI evidence status: when these reviews were performed, exact-head GitHub Actions evidence was unavailable because jobs failed before executing steps under the prior external billing/spending-limit condition. After the later GitHub Pro upgrade, exact-head jobs were queued or pending rather than completed. Local exact-head validation remains useful but provisional until a completed immutable CI artifact exists.
-- Topology consequence: none of the reviewed candidate heads `2254cb2`, `b6966f9`, `7a24ab7`, `b4297ba`, `d42c61b`, `f56f77f`, `92c823c`, `7fe73c0`, or `7b89bd6` contains merge commit `8ba5ac8`. They must be rebased or otherwise topology-validated before final integration readiness is declared. PR #46 itself is already represented in `8ba5ac8` by merge topology.
+- Required integration baseline: `8ba5ac8d9dbdb305c01981897802660890da84b0`, the merge preserving PR #46 exact head `b4449b5c4d0757e4e0c5e50d781c13ea019414cc` on prior baseline `0e00a13de73adb67287a66451a094a1b6e9596de`.
+- Migration assignments: ancillary ledger-cycle linkage is `0215`; SaaS control-plane migrations are `0216`–`0220`; `0210` is permanently unused and backfill-prohibited.
+- CI evidence is commit-specific. PR #58 exact head `30c591166edba230aafa6ba61de6560a424edab5` now has authoritative GitHub Actions validate PASS. Other exact heads still require completed exact-head CI before authoritative integrated evidence exists; queued/pending jobs are not completed evidence.
+- The baseline settlement-reversal E2E failure observed on pre-`0215` branches is the known ancillary reversal defect. It is not, by itself, evidence of a regression in unrelated documentation or migration-governance PRs.
 
 ## Evidence classification
 
-- **Authoritative evidence:** immutable CI artifacts bound to the final integrated checkout, workflow run/attempt, exact migration manifest, and successful required workflow outcomes. No such artifact is currently available.
+- **Authoritative evidence:** immutable CI artifacts bound to the final integrated checkout, workflow run/attempt, exact migration manifest, and successful required workflow outcomes.
 - **Provisional exact-head evidence:** locally reproduced typecheck, lint, unit, browser, lifecycle, performance, or build validation at a named commit. Useful for integration triage, not release approval.
-- **Synthetic behavioral evidence:** deterministic fixture, mock-provider, lifecycle-simulation, or performance-fixture evidence. It can prove synthetic workflow behavior but cannot prove live provider compatibility, real financial correctness, legal validity, or production readiness.
+- **Synthetic behavioral evidence:** deterministic fixture, mock-provider, lifecycle-simulation, or operations-model evidence. It can prove synthetic behavior but cannot prove live provider compatibility, real financial correctness, legal validity, production operations, or management acceptance.
 - **Implementation claims:** code existence, static inventory coverage, or test references. These require behavioral evidence before requirements can be treated as verified.
 
 ## Severity scale
@@ -25,138 +25,133 @@ Prepared by Agent 8 — Independent Assurance Engineer. The author did not imple
 - **Medium:** integration may proceed only as a bounded incremental slice; material assurance or correctness gap remains open.
 - **Low:** quality, clarity, or edge-case gap that should be corrected but does not control the integration decision.
 
-## Register
+## Current-head register
 
-| ID | PR / exact head | Owner lane | Verdict at review time | Highest severity | Topological status against `8ba5ac8` | Required disposition |
-|---|---|---|---|---|---|---|
-| IA-041 | PR #41 / `0e00a13de73adb67287a66451a094a1b6e9596de` | Ancillary consent / evidence primitives | Accepted into prior controlled baseline; not independently revalidated end-to-end by this register | Medium | Contained in `8ba5ac8` | Preserve as baseline; do not treat synthetic ancillary behavior as legal or production approval |
-| IA-042 | PR #42 / `2254cb255e2f9e71c6c5f95019a8fe0644ce4187` | Phase 12 release audit / coordinator evidence tooling | Conditionally integration-ready as measurement tooling only | Medium | Does not contain `8ba5ac8`; requires rebase/final validation | Integrate early only after rebase; regenerate evidence after every material merge and especially after ancillary `0215` |
-| IA-043 | PR #43 / stale reviewed artifact `b6966f98c7061888a038bc8a5c5c01d9e5fd0501`; coordinator-observed current head later reported as `c5d7f81` | Integration lifecycle / Datatruck import | Not integration-ready | High | Reviewed artifact does not contain `8ba5ac8` and is stale relative to both the current Phase 12 branch and current PR head | Rework after `0215`; align approval scope; implement approved revision-lineage migrations; rerun integrated lifecycle evidence at the actual current head |
-| IA-044 | PR #44 / `7a24ab7262b382eb8a4e603c4d54f0af77ebdbd9` | Lifecycle simulation / portfolio analytics | Not independently integration-ready now; potentially acceptable after corrected dependencies | Medium | Does not contain `8ba5ac8`; also diverged before final PR #43 correction commits | Rebase after corrected PR #43 and `0215`; treat snapshots as synthetic/provisional only |
-| IA-045 | PR #45 / `b4297ba3c7d56fb146a24d7a553ea5bebb4bc8ea` | Performance finance / settlement journals | Not integration-ready | High | Does not contain `8ba5ac8`; stale | Fix reversal/reseed contradiction and revalidate journal semantics after `0215` |
-| IA-046 | PR #46 / `b4449b5c4d0757e4e0c5e50d781c13ea019414cc` | Legal document/security boundary | Integrated as bounded hardening; not completion evidence for contractor least-privilege or immutable legal signing evidence | High release residual | Represented in `8ba5ac8` by merge | Carry residual security findings as release blockers; do not duplicate merged changes |
-| IA-047 | PR #47 / `d42c61b6b6bdd37b88a984509afe7b0a3ebbfe9d` | Financial assurance / golden vectors | Not integration-ready at exact head | High | Does not contain `8ba5ac8`; predates required baseline and follows an alternate migration topology | Rebase/reconcile migrations; strengthen independent oracle quality before treating vectors as financial correctness evidence |
-| IA-048 | PR #48 / `f56f77f126805b440515d68fb6a584f940f3c285` | Infrastructure / security operations | Not integration-ready until role-identity validation is corrected | High | Does not contain `8ba5ac8` | Fix distinct-role enforcement, revalidate scripts, then integrate before relying on migration-history/infrastructure evidence |
-| IA-049 | PR #49 / `92c823c8eb3d7cf15bd137bedc75a2b82178fb82` | Synthetic provider contracts / integrations | Conditionally integration-ready as mock-only contract definitions | Medium | Does not contain `8ba5ac8` | Rebase and final-validate; preserve mock-only production-disabled boundaries |
-| IA-050 | PR #50 / `7fe73c05e5396fc93efc26cf425b6ea8dbcb0aa3` | Synthetic integration contract runner | Not integration-ready as the reviewed exact-head artifact | High evidence mismatch | Does not contain `8ba5ac8`; current PR head advanced to `6319d637` | Review the actual current head or narrow evidence claims to `7fe73c0`; do not rely on stale exact-head validation |
-| IA-051 | PR #51 / `7b89bd6b1b3df8ab041dc789e67ab20052f87689` | Operations readiness/scaling planning | Integration-ready as bounded synthetic planning/readiness slice after rebase/final validation | Medium residual | Does not contain `8ba5ac8` | May integrate after rebase; must not close persistent acceptance evidence, launch-gate integration, pilot execution, or production-readiness requirements |
+| ID | PR / exact head | Owner lane | Independent verdict | Highest severity | Required disposition |
+|---|---|---|---|---|---|
+| IA-041 | PR #41 / `0e00a13de73adb67287a66451a094a1b6e9596de` | Ancillary consent / evidence primitives | Accepted into prior baseline; not independently revalidated end-to-end here | Medium | Preserve as baseline only; do not treat synthetic ancillary behavior as production or legal approval |
+| IA-042 | PR #42 / `2254cb255e2f9e71c6c5f95019a8fe0644ce4187` | Release-audit tooling | Conditionally useful as measurement tooling only; stale topology | Medium | Rebase before any integration; regenerate audit evidence after every material merge, especially `0215` |
+| IA-043 | PR #43 / stale reviewed artifact `b6966f98c7061888a038bc8a5c5c01d9e5fd0501`; coordinator-observed current head `c5d7f81` | Datatruck lifecycle import | Not integration-ready | High | Rework after `0215`; align approval scope; implement approved revision lineage; review the actual current head |
+| IA-044 | PR #44 / `7a24ab7262b382eb8a4e603c4d54f0af77ebdbd9` | Lifecycle portfolio snapshots | Not independently integration-ready now | Medium | Rebase after corrected PR #43 and `0215`; treat as synthetic reconciliation evidence only |
+| IA-045 | PR #45 / `b4297ba3c7d56fb146a24d7a553ea5bebb4bc8ea` | Performance settlement journals | Not integration-ready | High | Fix reversal/reseed resurrection and revalidate journal semantics after `0215` |
+| IA-046 | PR #46 / `b4449b5c4d0757e4e0c5e50d781c13ea019414cc` | Legal document/security boundary | Integrated in `8ba5ac8` as bounded hardening; not boundary completion | High release residual | Carry contractor least-privilege and immutable signing-evidence residuals as release blockers |
+| IA-047 | PR #47 / `d42c61b6b6bdd37b88a984509afe7b0a3ebbfe9d` | Golden financial vectors | Not integration-ready at reviewed head | High | Reconcile topology after final `0215` migration lane and strengthen independent oracle provenance |
+| IA-048 | PR #48 / `8f3fee0cf892344fa583753be2a18248bb5613dd` | Infrastructure/security operations | Conditionally integration-ready as a synthetic infrastructure skeleton | Medium | May integrate as non-deployed skeleton after exact-head CI; do not treat as production infrastructure readiness |
+| IA-049 | PR #49 / `5932ef1a67876962cb982f71557cf6d6cad4564d` | Synthetic provider contracts | Conditionally integration-ready as mock-only contracts | Medium | May integrate after exact-head CI; never use as provider compatibility or production write-back evidence |
+| IA-050 | PR #50 / `24740121ad4bae912ab6739bda48e8ad18be383a` | Synthetic contract runner | Conditionally integration-ready as a synthetic runner slice | Medium | May integrate after exact-head CI; keep evidence limited to deterministic fixture-backed contract exercise |
+| IA-051 | PR #51 / `5689263f4fc684f24642cc5abf1eba13806d99de` | Operations readiness/scaling model | Conditionally integration-ready as non-persistent synthetic planning/readiness slice | Low | May integrate after exact-head CI; must not close persistent acceptance, launch-gate, pilot-execution, or production-readiness requirements |
+| IA-052 | PR #52 / `145505bc53c334fef02c8c5cb755f991f2f0637c` | Identity/document authorization | Conditionally integration-ready as a narrow security-boundary correction | Medium | May integrate after normal CI; do not represent as complete identity-token tenancy or database least-privilege completion |
+| IA-054 | PR #54 / `aed650ee41d886e971c5f31481edd6dbfa14b787` | Migration execution governance | Not integration-ready as bounded | High | Correct actual `0181z` upgrade path, narrow immutability claims, and align operational environment documentation before integration |
+| IA-056 | PR #56 / `70c28cac55ea58b0f130d7d69b7b0d55bdbdf057` | Synthetic pilot operations drill | Conditionally integration-ready after PR #51 as a pure model slice | Low | May integrate after PR #51 and exact-head CI; preserve synthetic/non-authorization boundary |
+| IA-058 | PR #58 / `30c591166edba230aafa6ba61de6560a424edab5` | Ancillary `0215` ledger-cycle lineage | Not acceptable as-is despite authoritative CI PASS | High | Correct anonymous actor RLS before first integration; tighten or explicitly narrow pass-through reopening invariant before relying on `0215` |
+| IA-059 | PR #59 / `6a7607e414673510e09b224f9349023375b9fa12` | SaaS control-plane foundation | Not integration-ready | High | Must follow corrected `0215`; rebase, make activation references immutable/evidence-bound, fix duplicate retry at monthly usage limit, and rerun exact-head validation |
 
-## Findings
-
-### PR #42 — release audit foundation
-
-**Validation evidence:** exact-head local validation passed: 18/18 Phase 12 traceability tests, `npm run validate:phase12`, and `npm run audit:release-candidate`. The audit completed with 28 pass, 14 warnings, and 0 failures. This is provisional local evidence, not authoritative CI evidence.
-
-- **IA-042-F1 — Medium — warning-heavy audit success is not release readiness.** The audit exits nonzero only when hard failures exist (`scripts/release-candidate-audit.ts`, final status handling). The reproduced run still had 14 warnings, including 65 missing/partial/blocked requirements, migration governance hazards, absent lifecycle/performance evidence, empty integration/portfolio coverage, and unjournaled performance settlements. Any consumer must inspect warnings rather than treating exit zero as acceptance.
-- **IA-042-F2 — Medium — pull-request CI binding is checkout/merge-commit binding, not necessarily PR-head binding.** The workflow passes `github.sha` and names artifacts with it. For `pull_request` events, that is generally the ephemeral merge checkout rather than the head SHA. This can still be valid integrated-checkout evidence, but must not be represented as exact PR-head evidence. Final authoritative evidence should come from the final integrated push/commit or explicitly bind both head and merge SHAs.
-- **IA-042-F3 — Medium — route coverage is an inventory, not proof of behavior.** The design correctly discloses this limitation: static route references can miss dynamic navigation coverage and can overstate smoke-test coverage. Functional release evidence still requires behavior-level tests for high-risk financial, legal, contractor-portal, and API-contract surfaces.
-- **IA-042-F4 — Medium — migration governance remains incomplete by design.** Duplicate numeric prefixes, z-suffixed files, missing sequence numbers, approval binding, destructive/long-lock classification, and externally anchored append-only migration history are detected or disclosed but not solved. The audit is useful because it exposes these hazards; it does not make migration history authoritative.
-- **IA-042-F5 — Low — local audit artifacts are non-authoritative.** This is accurately documented, but reviewers must continue to distinguish committed/generated artifacts from immutable CI artifacts.
-
-### PR #43 — Datatruck lifecycle import evidence
-
-This assessment reviews exact artifact `b6966f98c7061888a038bc8a5c5c01d9e5fd0501`, which is now a stale reviewed artifact rather than the current branch head. The coordinator later observed current head `c5d7f81`; that newer head requires separate exact-head review before integration.
-
-**Positive evidence:** the implementation uses application-path import behavior, typed delivery-document evidence, object-storage references, review/approval separation, immutable evidence references, and no destructive freight overwrite. It is a valuable synthetic lifecycle slice.
-
-- **IA-043-F1 — High — approval events are semantically mis-scoped under the current permission registry.** Freight submit/review/approve lifecycle actions use `approvalScope: 'evidence'` in `lib/integrations/datatruck-import.ts`. Baseline migration `0211_approval_scope_permission_registry.sql` maps evidence-scope lifecycle events to ancillary-consent permissions. After integration with the fail-closed registry, freight approval authority is therefore either denied or represented through the wrong permission domain. This must be redesigned rather than bypassed.
-- **IA-043-F2 — High — correction lineage remains incomplete and lifecycle-unsafe.** The disclosed open finding is substantiated: immutable external-record mappings reject revision-scoped corrections because no approved revision-lineage schema exists. The finalization path voids only old rows still in `imported_needs_review`; already approved unsettled old revisions can remain settlement-eligible. Coordinator-approved migrations in the reserved `0320`–`0339` range or an equivalent governed design are required.
-- **IA-043-F3 — Medium — topology is stale.** The exact head lacks baseline migrations `0211`–`0214` and does not contain `8ba5ac8`; exact-head evidence was produced against an outdated permission/migration state.
-- **IA-043-F4 — Medium — evidence is synthetic/provisional, not live Datatruck verification.** CSV fixtures, synthetic object storage, and simulated approvals cannot prove real provider schema compatibility, production custody, or operational correctness.
-- **IA-043-F5 — Low — scan/quarantine behavior is conservative but operationally incomplete.** Fail-closed behavior is preferable to silent acceptance, yet operators need a governed correction path rather than permanent dead ends.
-
-### PR #44 — equipment financing portfolio snapshots
-
-**Positive evidence:** snapshot assumptions are explicit, simulation replay is idempotent, and prior review findings about operating cash flow and payment-fee inclusion appear addressed. The reconciliation invariant is narrow but internally coherent.
-
-- **IA-044-F1 — Medium — dependency topology is incomplete.** The branch diverged before final PR #43 correction commits and does not contain `8ba5ac8`; standalone exact-head validation is not evidence of integrated behavior.
-- **IA-044-F2 — Medium — snapshots are synthetic/provisional, not authoritative portfolio economics.** Assumptions explicitly include zero cost of capital because the lifecycle does not model financing capital cost. The snapshot therefore cannot validate actual portfolio profitability or financing economics.
-- **IA-044-F3 — Medium — snapshot storage is mutable.** `equipment_financing_portfolio_snapshots` is upserted on `(organization_id, snapshot_month, assumptions_hash)` and lacks append-only evidence controls. This is acceptable for reproducible synthetic fixtures but not immutable assurance.
-- **IA-044-F4 — Low — reconciliation validates accounting identities, not business correctness.** The checked identities prove internal consistency of the synthetic fixture, not correct payment allocation, recovery/disposition treatment, or real-world financing performance.
-
-### PR #45 — performance settlement journals
-
-- **IA-045-F1 — High — reseeding can resurrect reversed fixture settlements.** The open reviewer finding is confirmed. `scripts/performance-seed.ts` voids correction-reference rows, then updates matching fixture settlements back to `posted`; journal posting only selects rows whose `journal_entry_id is null`. A corrected/reversed fixture can therefore remain linked to a reversed journal while again appearing posted/payable. This creates a direct statement/ledger contradiction.
-- **IA-045-F2 — High — financial semantics must be revalidated after the ancillary `0215` financial-lineage redesign.** Settlement journal lines are fixture-derived and algebraically balanced, but they are not independent evidence that the redesigned financial lineage is correct.
-- **IA-045-F3 — Medium — topology is stale.** The exact head does not contain `8ba5ac8` and predates substantial Phase 11/12 propagation.
-- **IA-045-F4 — Medium — evidence is synthetic performance coverage only.** Even when corrected, it closes the audit's empty journal-linkage coverage gap; it does not prove accounting accuracy.
-
-### PR #46 — legal document/security boundary
-
-**Validation evidence:** exact-head local validation passed typecheck, lint, production build, focused Vitest 8/8, and Playwright legal-signing 3/3. The PR is now merged into controlled baseline `8ba5ac8`.
-
-- **IA-046-F1 — High release residual — contractor signing writes still execute as database `system` actor.** Consent, begin-sign, complete-sign, and decline paths bind organization/contractor/user context but use `actorType: 'system'`. Application checks exist; database least-privilege contractor writes remain incomplete.
-- **IA-046-F2 — High release residual — signing completion capture is mutable.** Completion capture metadata is merged into mutable `embedded_signing_sessions.evidence`; no append-only trigger protects that table, and the immutable `signature_events` payload hash does not include the capture metadata.
-- **IA-046-F3 — Medium — capture evidence has limited probative value.** The implementation records only IP presence and an unsalted user-agent SHA-256, not a validated IP/hash or keyed pseudonym. E2E coverage checks count/format but does not compare actual browser user agents or exercise trusted-proxy IP capture.
-- **IA-046-F4 — Medium — negative tests bypass integrated route/action authorization.** Focused service tests are useful but do not replace end-to-end negative tests through actual server actions and permission enforcement.
-- **IA-046-F5 — Medium/low — overlapping-role precedence can deny legitimate users.** A user whose roles include `contractor` is classified as contractor before management permissions are considered. This predates PR #46 but remains relevant to the touched boundary.
-
-### PR #47 — golden financial assurance vectors
-
-**Validation evidence:** focused golden tests passed 9/9 and typecheck/lint passed at the exact head. That evidence is not integration evidence because topology is wrong.
-
-- **IA-047-F1 — High — migration topology is incompatible with required baseline.** The exact head descends from alternate ancillary migrations `0205`–`0208`, lacks baseline migrations `0209` and `0211`–`0214`, and does not contain `8ba5ac8`.
-- **IA-047-F2 — High — disclosed full-suite failure prevents acceptance.** The PR itself discloses a failure in `ancillary-database-controls`; focused test success cannot override integrated suite failure.
-- **IA-047-F3 — Medium — reference independence is limited.** The equipment-financing reference closely mirrors production scheduling and allocation logic. It is strong regression coverage but not independent authoritative financial correctness proof.
-- **IA-047-F4 — Low — golden vectors need provenance and externally calculated expectations.** Values should identify derivation source, assumptions, and independent calculation provenance before being used as correctness evidence.
+## Principal findings by current head
 
 ### PR #48 — infrastructure foundation
 
-**Validation evidence:** shell syntax/Python compile passed; typecheck, lint, and secret scan passed at the exact head. No migrations or production activation were introduced.
+Validation independently reproduced at `8f3fee0`: focused environment-validation tests 9/9, typecheck, lint, shell syntax, and Python compilation passed. The prior blocking defect is corrected: database role identity is parsed from URL user identity rather than password-bearing URL strings, and direct backup execution fails closed without proof of runtime-role separation.
 
-- **IA-048-F1 — High — distinct database role validation is unsound.** `deploy/scripts/validate-environment.sh` compares complete URL strings rather than database role identity. A reproduced configuration using the same PostgreSQL user with different passwords passed validation even though runtime, migration, and backup credentials shared one role.
-- **IA-048-F2 — High — backup execution does not itself enforce role separation.** `backup-database.sh` requires `BACKUP_DATABASE_URL` but can be invoked without first passing the validator, so direct invocation lacks the claimed isolation invariant.
-- **IA-048-F3 — Medium — Terraform is a contract skeleton, not deployed infrastructure.** The module defines locals/environment contracts but no provider resources. It must not be represented as provisioned infrastructure.
-- **IA-048-F4 — Medium — monitoring is undeclared intent rather than operating telemetry.** Alert definitions are provider-neutral and not deployed or validated against live infrastructure.
-- **IA-048-F5 — Low — operational scripts need automated negative/positive test coverage.** Manual review and syntax checks are useful but insufficient for infrastructure acceptance.
+- **IA-048-F1 — Medium — validator does not require `BACKUP_DATABASE_URL` even though the architecture treats it as part of every deployable environment.** Backup execution itself fails closed, but environment validation can pass an incomplete backup-capable environment.
+- **IA-048-F2 — Medium — Terraform and monitoring remain non-deployed intent.** No provider resources or operating telemetry exist.
+- **IA-048-F3 — Medium release residual — runtime privilege design remains broad.** The documentation transparently identifies broad table-write grants, blanket function execution, and mutable database-level environment identity as unresolved production-release blockers.
+- **IA-048-F4 — Boundary — acceptable only as a synthetic/non-deploying skeleton.** It does not purchase, provision, deploy, activate production, or issue credentials.
 
-### PR #49 — synthetic integration contracts
+### PR #49 — synthetic provider contracts
 
-- **IA-049-F1 — Medium — contracts are mock-only synthetic interfaces.** They correctly fail closed outside development and expose `productionActivated: false` / `productionWritebackEnabled: false`, but they cannot prove provider compatibility or production behavior.
-- **IA-049-F2 — Medium — idempotency is non-durable and non-atomic.** The in-memory development store is appropriate for a synthetic slice but cannot support real retry safety or cross-process integration correctness.
-- **IA-049-F3 — Medium — contract validation is shallow in places.** Unsupported operations/entities fail closed, but cursor, limit, and record-envelope invariants need stronger validation before real provider adaptation.
-- **IA-049-F4 — Low — the contracts do not yet align with the existing Datatruck lifecycle/evidence-lineage seam.** This is an integration-design gap, not an immediate synthetic-boundary violation.
+Validation independently reproduced at `5932ef1`: focused tests 10/10, typecheck, and lint passed. Retryable failures are no longer memoized, while successful same-key operations replay and conflicting key reuse rejects.
+
+- **IA-049-F1 — Medium — contracts are mock-only synthetic interfaces.** They correctly fail closed outside development and cannot prove provider compatibility.
+- **IA-049-F2 — Medium — idempotency is non-durable and process-local.** The lock/store contract documents the required real-adapter mutual-exclusion behavior, but the current implementation is development-only.
+- **IA-049-F3 — Low — validation remains shallow for cursor, limit, and envelope invariants.** This is acceptable for synthetic mocks but insufficient for real adapters.
 
 ### PR #50 — synthetic integration contract runner
 
-**Validation evidence:** at exact head `7fe73c0`, combined integration tests passed 9/9, `validate:integration-contracts` passed, and typecheck/lint passed.
+Validation independently reproduced at `2474012`: `validate:integration-contracts` passed, combined focused tests 13/13 passed, and typecheck/lint passed. This head contains PR #49 `5932ef1`; the earlier exact-head artifact mismatch no longer applies.
 
-- **IA-050-F1 — High — exact-head artifact mismatch.** Reviewed exact head `7fe73c0` does not contain `lib/integrations/retry-executor.ts` or retry execution tests even though the current PR body describes them. Those belong to newer head `6319d637`. Exact-head evidence therefore does not support the PR's current claims.
-- **IA-050-F2 — Medium — runner validates mocks against themselves.** Fixture-backed mocks exercising fixture-backed contracts prove deterministic contract execution, not provider behavior or compatibility.
-- **IA-050-F3 — Medium — idempotency/retry evidence is development-only and non-durable.** It cannot support production write-back readiness.
-- **IA-050-F4 — Low — exact-head review must be repeated at the actual head selected for integration.** `6319d637` or a later coordinator-approved head needs independent review before merge.
+- **IA-050-F1 — Medium — runner validates fixture-backed mocks against themselves.** It proves deterministic synthetic contract exercise, not provider behavior, production connectivity, or authoritative reconciliation.
+- **IA-050-F2 — Low — reconciliation checks bypass the retry/idempotency wrapper used for pull/push.** Coverage is therefore narrower than the generic operation contract.
+- **IA-050-F3 — Low — retry behavior is bounded and tested, but mock-only.** It must not be represented as production integration resilience evidence.
 
 ### PR #51 — operations readiness/scaling planning
 
-**Validation evidence:** final exact head `7b89bd6` passed 13/13 focused tests, typecheck, lint, and production build; the build emitted `/operations`.
+Validation independently reproduced at `5689263`: focused operations tests 14/14, typecheck, and lint passed. `/operations` is now in the responsive/axe matrix, and uncapped staffing capacity no longer renders as raw `Infinity`.
 
-- **IA-051-F1 — Medium — no automated responsive/accessibility route coverage.** `/operations` is absent from the hardcoded responsive/axe management-route matrix.
-- **IA-051-F2 — Low — zero-workload staffing capacity can render as raw `Infinity`.** This is mathematically understandable but operationally unclear.
-- **IA-051-F3 — Low — target already satisfied at start is reported as month 1.** It should be represented as already-at-target/month 0.
-- **IA-051-F4 — Low — bottleneck output reports one tied constraint.** Simultaneously binding onboarding/equipment/staffing constraints are not all surfaced.
-- **IA-051-F5 — Boundary control — no persistence is acceptable only because the slice repeatedly disclaims evidentiary effect.** It must not close persistent acceptance-evidence, launch-gate, pilot-execution, or production-readiness requirements.
+- **IA-051-F1 — Low — target already satisfied at projection start is reported as month 1 rather than already-at-target/month 0.**
+- **IA-051-F2 — Low — tied bottlenecks still surface only one constraint.**
+- **IA-051-F3 — Boundary — no persistence is acceptable only because the slice repeatedly disclaims evidentiary effect.**
+
+### PR #52 — identity/document authorization correction
+
+Validation independently reproduced at `145505b`: full Vitest 348/348 passed, typecheck and lint passed; the baseline PR #46 tree independently passed 344/344. The claimant's two full-suite failures were not reproducible and are therefore not deterministic baseline or branch failures in this environment.
+
+- **IA-052-F1 — Medium — management provenance is negative role exclusion.** `role_code <> 'contractor'` treats any future non-contractor role as management provenance.
+- **IA-052-F2 — Medium — sibling-invitation revocation may be practically dead code.** Existing uniqueness/status triggers already prevent most states the new revocation targets; direct behavioral proof is weak.
+- **IA-052-F3 — Low — document tests mock session/context composition.** They exercise real database scoping after mocks but not the complete browser/server-action authorization path.
+- **IA-052-F4 — Boundary — anonymous remains broad within generic tenant RLS policies.** Rebinding from system to organization-scoped anonymous is an improvement, not fine-grained least privilege.
+
+### PR #54 — migration execution governance
+
+Validation independently reproduced at predecessor `b60ed19`: focused migration-runner tests 11/11 passed. Current `aed650e` is documentation-only delta and correctly documents `0210` as permanently unused/backfill-prohibited.
+
+- **IA-054-F1 — High — documented `0181z` exception does not preserve its actual legacy upgrade path.** A database that applied `0181` and `0182` before `0181z` existed is rejected as non-monotonic, so fresh databases and legacy upgrade databases behave differently.
+- **IA-054-F2 — High — migration immutability is runner detection, not database-enforced immutability.** Hash mismatch, missing file, duplicate identifier, and backfill validations are real, but they do not prove runtime roles cannot alter migration history.
+- **IA-054-F3 — High operational inconsistency — environment examples omit mandatory `MIGRATION_DATABASE_URL`.** Documented copy-example setup does not satisfy the runner's hard requirement.
+- **IA-054-F4 — Medium — tests do not prove concurrent locking, SQL rollback behavior, distinct-role enforcement, runtime tamper resistance, or the actual `0181z` upgrade path.**
+- **Resolved — `0210` governance ambiguity.** Current `aed650e` explicitly makes `0210` a permanent documented gap.
+
+### PR #56 — synthetic pilot operations drill
+
+Validation independently reproduced at `70c28ca`: operations focused suites 35/35 passed, typecheck and lint passed. The model is deterministic and explicitly synthetic/non-authorizing.
+
+- **IA-056-F1 — Low — event timestamps are format-validated but not monotonic.** Evidence or completion can carry timestamps earlier than start without rejection.
+- **IA-056-F2 — Low — wave-3 exit checks are unreachable.** The terminal no-next-wave return occurs before the wave-3 stability/feedback/counsel checks.
+- **IA-056-F3 — Boundary — no persistence or UI wiring exists.** This is acceptable only as a drill model and must not be treated as operational evidence.
+
+### PR #58 — ancillary `0215` ledger-cycle lineage
+
+Evidence at `30c5911` is now strong but incomplete: authoritative GitHub Actions validate PASS; independent local validation reproduced migration application, focused ancillary tests 15/15, full Vitest 346/346, typecheck/lint, and two lifecycle replays. The design substantively resolves the repeat-settlement blocker at the application layer: first convenience columns remain immutable, cyclic typed links distinguish repeated settlement/journal cycles, shared recognition journals reverse once, and pass-through cycles can repeat without fabricating recognition journals.
+
+- **IA-058-F1 — High pre-integration — anonymous actors can read and insert append-only ledger lineage.** The RLS policy allows every non-contractor actor. Because rows are immutable and influence future cycle/reversal behavior, this must be corrected in `0215` before first integration.
+- **IA-058-F2 — High decision required — pass-through reopening lacks database-verified reversal/correction lineage.** The schema correctly avoids requiring nonexistent recognition-journal reversals for pass-through charges, but direct SQL can reopen them without linking the main settlement reversal or another immutable correction artifact. Either tighten `0215` before integration or explicitly narrow the accepted invariant to recognition-journal-bearing cycles only, with pass-through integrity as a high-priority follow-up before production/evidence reliance.
+- **IA-058-F3 — Medium — populated-backfill integrity is plausible but not independently proven.** The backfill shape is coherent, but conflict suppression and absence of count reconciliation leave room for silent partial pre-existing content.
+- **IA-058-F4 — Medium — reversal-link validation is conditional.** A reversal link requires same-cycle original journal linkage only when a same-cycle settlement link exists.
+- **IA-058-F5 — Medium — contractor correction semantics are implicit.** Reissue statements use source-reference suffixes rather than explicit `corrects_statement_id` or contractor-visible cycle explanation.
+- **IA-058-F6 — Medium operational — runtime grants for new tables remain an external procedure.** Validation depends on grants being reapplied after migrations.
+
+### PR #59 — SaaS control-plane foundation
+
+Validation independently reproduced at `6a7607e`: migrations `0216`–`0220` applied after `0215`, focused SaaS tests 3/3 passed, typecheck and lint passed. A full local run was not valid integrated evidence because the PR tree intentionally lacks `0215` while the local database already contained it; that mismatch confirms the ordering constraint rather than proving a PR #59 code failure.
+
+- **IA-059-F1 — High — topology dependency is unsatisfied.** PR #59 cannot precede corrected/integrated `0215`; it must be rebased and revalidated afterward.
+- **IA-059-F2 — High — commercial activation references are mutable after activation.** Non-status subscription updates can overwrite activation references and other lifecycle fields without controlled system authority; the TypeScript helper also permits later non-null references to overwrite earlier ones. This undermines the explicit activation-reference evidence claim.
+- **IA-059-F3 — Medium — duplicate usage retry fails at the monthly limit.** The `BEFORE INSERT` volume trigger rejects before idempotency conflict resolution, so exact same-key retries fail once the month is at limit instead of returning the existing duplicate.
+- **IA-059-F4 — Medium — activation references are weak evidence objects.** They are free text, non-unique, and not tied to approval-event or evidence artifact lineage.
+- **IA-059-F5 — Medium — onboarding events are append-only but low-probative-value.** They store caller-supplied payload hashes without canonical payload or prior/next state digests.
+- **IA-059-F6 — Medium — mutable control-plane state lacks database-level revision history.** Application audit hooks do not constrain direct SQL.
+- **IA-059-F7 — Medium — `max` aggregation metering is untested.** Focused tests cover sum-style usage and concurrency but not contractor/storage max semantics.
+- **Positive boundary evidence:** tenant isolation uses positive system/same-tenant management policies; payment processing is schema-disabled; provider-controlled configuration, subscription/onboarding state machines, append-only usage events, and conflicting-key rejection are real controls.
 
 ## Recommended integration order
 
-This ordering assumes all branches are first rebased onto or topology-validated against `8ba5ac8`, with migration numbering controlled by the coordinator. Agent 3 ancillary linkage remains `0215`; Agent 7 SaaS remains `0216`–`0220`.
+This order assumes coordinator-controlled migration numbering, exact-head CI completion, and no representation of synthetic evidence as production evidence.
 
-1. **PR #48 after correction** — fix database role-identity enforcement first because migration/runtime/backup credential separation affects the reliability of subsequent infrastructure and audit evidence.
-2. **PR #42 after rebase** — integrate release-audit tooling early as measurement infrastructure, with no release-readiness claim.
-3. **PR #49 after rebase** — acceptable as mock-only provider contract definitions if synthetic boundaries remain explicit.
-4. **PR #50 only after exact-head refresh** — review the actual current head, likely `6319d637` or later, rather than integrating stale evidence for `7fe73c0`.
-5. **PR #51 after rebase** — acceptable as a non-persistent synthetic planning/readiness slice.
-6. **Ancillary `0215` financial-lineage redesign** — land before financial, settlement, portfolio, or lifecycle evidence is treated as current.
-7. **PR #43 after redesign/rework** — align approval scope with the permission registry and implement governed revision lineage before integration.
-8. **PR #44 after corrected PR #43** — rebase and rerun lifecycle twice; use only as synthetic reconciliation evidence.
-9. **PR #45 after `0215` and reversal fix** — correct fixture resurrection/reversal behavior, then revalidate journal semantics.
-10. **PR #47 after migration reconciliation and preferably after `0215`** — rebase onto the final financial topology and strengthen oracle independence before relying on vectors as financial assurance.
+1. **PR #48 `8f3fee0`** — acceptable first as a non-deploying infrastructure skeleton; operational hardening remains follow-up/release-blocker work.
+2. **PR #49 `5932ef1` → PR #50 `2474012`** — integrate as mock-only contract foundations/runner, preserving synthetic boundaries.
+3. **PR #51 `5689263` → PR #56 `70c28ca`** — integrate as non-persistent synthetic planning/drill models.
+4. **PR #52 `145505b`** — integrate when convenient as a narrow security correction after CI.
+5. **PR #54 `aed650e`** — only after migration-runner corrections; do not treat current runner validation as database-enforced immutability.
+6. **PR #58 `30c5911` or successor** — correct RLS and resolve the pass-through invariant before integrating `0215`; this remains the financial critical path.
+7. **PR #59 `6a7607e` successor** — rebase after `0215`, correct activation/metering defects, then validate `0216`–`0220`.
+8. **PR #42 after rebase** — integrate release-audit tooling as measurement only once the financial topology is stable enough for useful output.
+9. **PR #43 → PR #44 → PR #45 → PR #47** — rework/rebase after `0215`; none is currently suitable for integration as authoritative financial/lifecycle evidence.
 
 ## Cross-cutting release blockers
 
-1. Complete exact-head GitHub Actions or equivalent immutable CI evidence before authoritative release evidence can exist; queued/pending jobs are not completed evidence.
-2. Rebase all active candidates onto `8ba5ac8` and rerun exact integrated-head validation.
-3. Complete the ancillary `0215` financial-lineage redesign before relying on financial, settlement, portfolio, or lifecycle evidence.
-4. Resolve migration numbering/governance hazards without opportunistically renumbering applied migrations.
-5. Correct PR #48 database role separation before treating infrastructure/migration evidence as strong.
-6. Complete contractor database least-privilege writes and immutable legal signing evidence before closing the legal/security boundary.
-7. Keep all provider, lifecycle, performance, and operations evidence classified as synthetic until externally provisioned production-like validation and explicit management acceptance exist.
+1. Complete exact-head CI for every integration candidate; PR #58's pass is commit-specific and does not authorize other heads.
+2. Correct `0215` ledger-link RLS before first integration because append-only lineage cannot be safely rewritten afterward.
+3. Resolve the pass-through reopening invariant explicitly before treating ancillary ledger lineage as authoritative.
+4. Rebase PR #59 after `0215` and correct activation-reference immutability/evidence binding plus metering idempotency-at-limit behavior.
+5. Correct migration-runner z-exception and operational credential documentation before relying on migration governance.
+6. Complete contractor database least-privilege writes and immutable legal signing capture evidence before closing the legal/security boundary.
+7. Keep provider, lifecycle, performance, portfolio, operations, infrastructure, and SaaS control-plane evidence classified as synthetic until externally provisioned production-like validation and explicit management acceptance exist.
