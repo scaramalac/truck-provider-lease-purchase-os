@@ -97,7 +97,8 @@ export async function createSettlementDraftAction(formData: FormData) {
            from freight_transactions
           where organization_id=$1 and contractor_id=$2 and contract_instance_id=$3 and status='approved_for_settlement'
             and freight_date>=$4 and freight_date<=$5 and settlement_statement_id is null
-          order by freight_date,external_record_id`,
+          order by freight_date,external_record_id
+          for update`,
         [context.organizationId, contractorId, contractInstanceId, periodStart, periodEnd]
       );
       if (!freight.rows.length) redirect('/settlements?error=no-approved-freight');
