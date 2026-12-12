@@ -112,7 +112,13 @@ async function ensureAncillaryServiceActivationEvidence(db: PoolClient, input: {
     )).rows[0]!.id;
   }
   await db.query(
-    `update ancillary_service_catalog set active=true,legal_approval_status='approved',legal_evidence_document_id=$3,management_approved_by=$4,management_approved_at=coalesce(management_approved_at,now()) where organization_id=$1 and id=$2`,
+    `update ancillary_service_catalog
+        set active=true,
+            legal_approval_status='approved',
+            legal_evidence_document_id=coalesce(legal_evidence_document_id,$3),
+            management_approved_by=coalesce(management_approved_by,$4),
+            management_approved_at=coalesce(management_approved_at,now())
+      where organization_id=$1 and id=$2 and legal_approval_status='pending'`,
     [input.organizationId, input.serviceId, documentId, input.ownerId]
   );
 }
