@@ -193,6 +193,14 @@ test('manual wet-signature evidence requires review before lifecycle completion 
   await page.getByRole('button', { name: 'Submit manual evidence' }).click();
   await expect(page).toHaveURL(new RegExp(`/legal-workflows/${fixture.workflow_instance_id}`));
   await expect(page.getByText('pending review').first()).toBeVisible();
+  await systemDb(async (db) => {
+    const independentReviewerSimulatedSubmitter = await db.query<{ id: string }>(`select id from users where email='synthetic.controller@example.invalid' limit 1`);
+    await db.query(
+      `update manual_execution_records set submitted_by_user_id=$1
+        where workflow_instance_id=$2 and verification_status='pending_review'`,
+      [independentReviewerSimulatedSubmitter.rows[0]!.id, fixture.workflow_instance_id]
+    );
+  });
   await page.locator('input[name="verificationNotes"]').fill('Rendered synthetic hash and scan evidence verified.');
   await page.getByRole('button', { name: 'Verify manual execution' }).click();
   await expect(page.getByText('verified').first()).toBeVisible();

@@ -133,16 +133,19 @@ describe('Phase 11 lifecycle exception operations', () => {
          values($1,$2,'contractor',$2,$3,'wet-signed.pdf','application/pdf',128,$4,'restricted','clean',now()) returning id`,
         [organizationId,fixture.contractor_id,`manual-${hash}`,hash]
       );
+      const submitter = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Manual Submitter','active',true) returning id`, [`synthetic.manual.submitter.${hash.slice(0,12)}@example.invalid`]);
       const manualId = await recordManualExecution(db, {
         organizationId,
         workflowInstanceId: fixture.workflow_instance_id,
         requiredDocumentInstanceId: fixture.required_document_instance_id,
         executionMethod: 'wet_signature',
         receivedDocumentObjectId: object.rows[0]!.id,
+        actorUserId: submitter.rows[0]!.id,
         evidence: { testFixture: true }
       });
       const pending = await db.query<{ state: string }>(`select state from legal_required_document_instances where organization_id=$1 and id=$2`, [organizationId,fixture.required_document_instance_id]);
       expect(pending.rows[0]!.state).toBe('awaiting_wet_signature');
+      await expect(verifyManualExecution(db, { organizationId, manualExecutionRecordId: manualId, reviewerUserId: submitter.rows[0]!.id, verificationNotes: 'self review attempt' })).rejects.toThrow('independent review');
       const verified = await verifyManualExecution(db, { organizationId, manualExecutionRecordId: manualId, reviewerUserId: reviewerId, verificationNotes: 'synthetic scan and hash verified' });
       const evidence = await db.query<{ state: string; execution_method: string; validated: string; delivered: string; immutable: boolean }>(
         `select rdi.state,eld.execution_method,eld.independent_validation_status validated,
