@@ -209,9 +209,11 @@ describe('typed evidence and approval primitives', () => {
     const evidenceSubjectId = evidence.status !== 'conflict' ? evidence.id : '';
     const verificationActors = await systemDb(async (db) => {
       const createdIds: string[] = [];
-      for (const role of ['preparer', 'reviewer', 'approver', 'verifier']) {
+      const permissionRoles = { preparer: 'compliance', reviewer: 'compliance', approver: 'financial_controller', verifier: 'independent_auditor' } as const;
+      for (const role of ['preparer', 'reviewer', 'approver', 'verifier'] as const) {
         const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`synthetic.primitive.${role}.${randomUUID()}@example.invalid`, `Synthetic Primitive ${role}`]);
         await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [ids.organizationId, user.rows[0]!.id]);
+        await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1) on conflict do nothing`, [ids.organizationId, user.rows[0]!.id, permissionRoles[role]]);
         createdIds.push(user.rows[0]!.id);
       }
       return createdIds;
@@ -232,7 +234,7 @@ describe('typed evidence and approval primitives', () => {
       sourceSystem: 'synthetic_external_reconciliation',
       externalReference: `primitive-reconciliation-${randomUUID()}`,
       idempotencyKey: randomUUID(),
-      submittedBy: independentApprover!,
+      submittedBy: independentPreparer!,
       relatedEvidenceReferenceId: evidenceSubjectId,
       actorType: 'management'
     }));

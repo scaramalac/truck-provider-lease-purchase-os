@@ -189,7 +189,7 @@ export async function recordAncillaryConsentEvidenceAction(formData: FormData) {
 }
 
 export async function recordAncillaryConsentReconciliationAction(formData: FormData) {
-  const context = await requirePermission('ancillary.manage');
+  const context = await requirePermission('ancillary.consent.reconcile');
   const consentEvidenceReferenceId = requiredString(formData, 'consentEvidenceReferenceId');
   const reconciliationRequestKey = requiredString(formData, 'reconciliationRequestKey');
   const reconciliationDocumentObjectId = requiredString(formData, 'reconciliationDocumentObjectId');
@@ -237,13 +237,14 @@ export async function recordAncillaryConsentReconciliationAction(formData: FormD
 }
 
 export async function advanceAncillaryConsentVerificationAction(formData: FormData) {
-  const context = await requirePermission('ancillary.manage');
   const evidenceReferenceId = requiredString(formData, 'evidenceReferenceId');
   const eventType = requiredString(formData, 'verificationEventType');
   const approvalRequestKey = requiredString(formData, 'approvalRequestKey');
   const reconciliationEvidenceReferenceId = eventType === 'verified' ? requiredString(formData, 'reconciliationEvidenceReferenceId') : null;
   if (!/^[A-Za-z0-9_-]{16,128}$/.test(approvalRequestKey)) ancillaryError('approval-request-key-invalid');
   if (!['prepared','reviewed','approved','verified'].includes(eventType)) ancillaryError('invalid-verification-event');
+  const verificationPermission = { prepared: 'ancillary.consent.prepare', reviewed: 'ancillary.consent.review', approved: 'ancillary.consent.approve', verified: 'ancillary.consent.verify' }[eventType] as string;
+  const context = await requirePermission(verificationPermission);
   if (['reviewed','approved','verified'].includes(eventType) && !optionalString(formData, 'verificationDecisionReason')) ancillaryError('verification-decision-reason-required');
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
