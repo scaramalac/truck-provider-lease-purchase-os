@@ -156,8 +156,7 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
     const invalid = this.validate(request, 'reconcile');
     if (invalid) return invalid;
     if (!request.expectedControlTotals) return failure('control_totals_required', 'reconciliation requires expected control totals');
-    const { limit: _limit, ...reconciliationRequest } = request;
-    const records = this.selectedRecords(reconciliationRequest);
+    const records = this.selectedRecords(request);
     const actual = integrationControlTotals(records);
     const differences = [
       ...(actual.recordCount === request.expectedControlTotals.recordCount ? [] : [`recordCount expected ${request.expectedControlTotals.recordCount} but provider fixture has ${actual.recordCount}`]),

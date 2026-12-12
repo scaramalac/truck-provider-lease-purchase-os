@@ -35,12 +35,14 @@ export type IntegrationControlTotals = {
 export type IntegrationRequest = {
   provider: IntegrationProviderKey;
   operation: Exclude<IntegrationOperationKind, 'health'>;
+  /** Caller-declared only for synthetic mocks; real adapters must derive environment from server configuration. */
   environment: IntegrationEnvironment;
   idempotencyKey: string;
   entityType?: string;
   cursor?: string;
   limit?: number;
   payload?: Record<string, unknown>;
+  /** Must describe the exact cursor/entity/limit window being reconciled before financial reconciliation may rely on it. */
   expectedControlTotals?: IntegrationControlTotals;
 };
 

@@ -70,13 +70,58 @@ describe('Phase 14 synthetic integration provider contracts', () => {
   it('replays identical idempotent operations and rejects key reuse for changed requests', async () => {
     const store = new InMemoryIntegrationIdempotencyStore();
     let calls = 0;
-    const input = { store, scope: 'phase14-test', idempotencyKey: 'phase14-idempotent-001', request: { amount: 100 }, operation: async () => { calls += 1; return { accepted: true }; } };
+    const input = { store, scope: 'phase14-test', idempotencyKey: 'phase14-idempotent-001', request: { amount: 100 }, operation: async () => { calls += 1; return { outcome: 'success' as const, synthetic: true as const, production: false as const, value: { accepted: true } }; } };
     const first = await executeIdempotentIntegrationOperation(input);
     const second = await executeIdempotentIntegrationOperation(input);
     expect(first.replayed).toBe(false);
     expect(second.replayed).toBe(true);
     expect(calls).toBe(1);
     await expect(executeIdempotentIntegrationOperation({ ...input, request: { amount: 101 } })).rejects.toThrow(/conflict/);
+  });
+
+
+  it('does not memoize retryable failures, so the same key can retry and succeed', async () => {
+    const store = new InMemoryIntegrationIdempotencyStore();
+    let calls = 0;
+    const input = {
+      store,
+      scope: 'phase14-test',
+      idempotencyKey: 'phase14-transient-001',
+      request: { amount: 100 },
+      operation: async () => {
+        calls += 1;
+        if (calls === 1) return { outcome: 'retryable_failure' as const, synthetic: true as const, production: false as const, failure: { category: 'retryable' as const, code: 'temporary', message: 'temporary' } };
+        return { outcome: 'success' as const, synthetic: true as const, production: false as const, value: { accepted: true } };
+      }
+    };
+    const first = await executeIdempotentIntegrationOperation(input);
+    const second = await executeIdempotentIntegrationOperation(input);
+    expect(first.result.outcome).toBe('retryable_failure');
+    expect(second.result.outcome).toBe('success');
+    expect(second.replayed).toBe(false);
+    expect(calls).toBe(2);
+    const third = await executeIdempotentIntegrationOperation(input);
+    expect(third.replayed).toBe(true);
+    expect(calls).toBe(2);
+  });
+
+  it('serializes concurrent same-key execution in the development store', async () => {
+    const store = new InMemoryIntegrationIdempotencyStore();
+    let calls = 0;
+    const input = {
+      store,
+      scope: 'phase14-test',
+      idempotencyKey: 'phase14-concurrent-001',
+      request: { amount: 100 },
+      operation: async () => {
+        calls += 1;
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        return { outcome: 'success' as const, synthetic: true as const, production: false as const, value: { accepted: true } };
+      }
+    };
+    const [first, second] = await Promise.all([executeIdempotentIntegrationOperation(input), executeIdempotentIntegrationOperation(input)]);
+    expect([first.replayed, second.replayed].sort()).toEqual([false, true]);
+    expect(calls).toBe(1);
   });
 
   it('uses bounded application-owned retry decisions', () => {
