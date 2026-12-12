@@ -287,9 +287,36 @@ describe('ancillary database controls', () => {
     const [settlementCharge, refundCharge, reversalCharge, pendingCharge] = chargeIds;
     await systemDb(async (db) => db.query(`update contractor_service_elections set status='cancelled' where organization_id=$1 and id=$2`, [setup.organizationId, electionId]));
     await systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='settled' where organization_id=$1 and id=$2`, [setup.organizationId, settlementCharge]));
-    await systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='refunded' where organization_id=$1 and id=$2`, [setup.organizationId, refundCharge]));
+    await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='refunded',refund_cents=1000 where organization_id=$1 and id=$2`, [setup.organizationId, refundCharge]))).rejects.toThrow(/immutable refund correction evidence/);
+    await systemDb(async (db) => db.query(
+      `insert into ancillary_service_financial_events(organization_id,charge_event_id,event_type,amount_cents,responsible_legal_entity_id,event_date,status,notes,synthetic)
+       values($1,$2,'refund',1000,$3,current_date,'recorded','closed-election refund correction evidence',true)`,
+      [setup.organizationId, refundCharge, setup.entityId]
+    ));
+    await systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='refunded',refund_cents=1000 where organization_id=$1 and id=$2`, [setup.organizationId, refundCharge]));
     await systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='settled' where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge]));
-    await systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge]));
+    await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge]))).rejects.toThrow(/linked posted reversal journal/);
+    await systemDb(async (db) => {
+      const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=current_date and period_end>=current_date and status='open' limit 1`, [setup.organizationId, setup.entityId]);
+      let accountingPeriodId = period.rows[0]?.id;
+      if (!accountingPeriodId) {
+        accountingPeriodId = (await db.query<{ id: string }>(`insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status) values($1,$2,current_date,current_date,'open') returning id`, [setup.organizationId, setup.entityId])).rows[0]!.id;
+      }
+      const batch = await db.query<{ id: string }>(`insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic) values($1,$2,'test_reversal',$3,'approved',$4,(select id from users where id<>$4 order by created_at limit 1),true) returning id`, [setup.organizationId, setup.entityId, `closed-reversal-${tag}`, ownerId]);
+      const accounts = await db.query<{ id: string }>(`select id from ledger_accounts where organization_id=$1 and legal_entity_id=$2 order by created_at limit 2`, [setup.organizationId, setup.entityId]);
+      if (accounts.rows.length < 2) throw new Error('two synthetic ledger accounts required');
+      const insertPostedEntry = async (memo: string, reversalOfId: string | null) => {
+        const entry = await db.query<{ id: string }>(`insert into journal_entries(organization_id,legal_entity_id,posting_batch_id,accounting_period_id,entry_date,status,memo,reversal_of_id) values($1,$2,$3,$4,current_date,'draft',$5,$6) returning id`, [setup.organizationId, setup.entityId, batch.rows[0]!.id, accountingPeriodId, memo, reversalOfId]);
+        await db.query(`insert into journal_lines(organization_id,journal_entry_id,ledger_account_id,debit_cents,credit_cents) values($1,$2,$3,1000,0),($1,$2,$4,0,1000)`, [setup.organizationId, entry.rows[0]!.id, accounts.rows[0]!.id, accounts.rows[1]!.id]);
+        await db.query(`update journal_entries set status='posted',posted_at=now(),posted_by=$3 where organization_id=$1 and id=$2`, [setup.organizationId, entry.rows[0]!.id, ownerId]);
+        return entry.rows[0]!.id;
+      };
+      const originalId = await insertPostedEntry('closed-election original recognition', null);
+      const reversalId = await insertPostedEntry('closed-election posted reversal', originalId);
+      await db.query(`insert into ancillary_service_financial_events(organization_id,charge_event_id,event_type,amount_cents,responsible_legal_entity_id,event_date,status,notes,synthetic) values($1,$2,'reversal',1000,$3,current_date,'recorded','closed-election settlement reversal evidence',true)`, [setup.organizationId, reversalCharge, setup.entityId]);
+      await db.query(`update ancillary_service_charge_events set journal_entry_id=$3,reversal_journal_entry_id=$4 where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge, originalId, reversalId]);
+      await db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge]);
+    });
     await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, pendingCharge]))).rejects.toThrow(/active service election/);
   });
 
