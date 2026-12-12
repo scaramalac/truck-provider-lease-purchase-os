@@ -188,6 +188,8 @@ export async function electOptionalServiceAction(formData: FormData) {
   const context = await requireContractorContext('ancillary.elect_self');
   const serviceId = requiredString(formData, 'serviceCatalogId');
   const electionRequestKey = validElectionRequestKey(formData);
+  const disclosedTermsHash = requiredString(formData, 'termsDisclosureHash');
+  if (!/^[0-9a-f]{64}$/.test(disclosedTermsHash)) redirect('/portal?ancillary_error=terms-disclosure-invalid');
   if (formData.get('affirmativeElection') !== 'on') redirect('/portal?ancillary_error=affirmative-election-required');
   if (!context.organizationId || !context.contractorId) redirect('/portal?ancillary_error=contractor-context-required');
   try {
@@ -207,6 +209,7 @@ export async function electOptionalServiceAction(formData: FormData) {
       const termsSource = ancillaryTermsSourceFromDb(row);
       const termsHash = ancillaryTermsDisclosureHash(termsSource);
       const termsCanonical = ancillaryTermsCanonicalJson(termsSource);
+      if (disclosedTermsHash !== termsHash) redirect('/portal?ancillary_error=terms-changed-reconfirm');
       const existing = await db.query<{ id: string; contractor_id: string; service_catalog_id: string; effective_start: string | null; terms_disclosure_hash: string }>(
         `select id,contractor_id,service_catalog_id,effective_start::text,terms_disclosure_hash from contractor_service_elections where organization_id=$1 and election_request_key=$2`,
         [context.organizationId, electionRequestKey]

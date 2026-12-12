@@ -19,6 +19,7 @@ describe('contractor portal mutation and exposure boundary', () => {
     expect(action).toContain('terms_disclosure_canonical');
     expect(action).toContain('election_request_key');
     expect(action).toContain("evidenceType: 'contractor_consent'");
+    expect(action).toContain('terms-changed-reconfirm');
   });
 
   it('fails closed for multi-contractor identity selection and minimizes unused portal queries', () => {
@@ -35,6 +36,7 @@ describe('contractor portal mutation and exposure boundary', () => {
     expect(portal).toContain('ancillaryTermsDisclosureHash');
     expect(portal).toContain('I affirmatively elect these exact disclosed terms');
     expect(portal).toContain('electionRequestKey');
+    expect(portal).toContain('termsDisclosureHash');
   });
 
 
