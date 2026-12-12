@@ -8,7 +8,7 @@ import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
 import { calculateAncillaryServiceEconomics, type AncillaryPricingMode } from '@/lib/finance/ancillary';
 import { ancillaryTermsCanonicalJson, ancillaryTermsDisclosureHash, ancillaryTermsPayload, ancillaryTermsSourceFromDb } from '@/lib/ancillary/terms';
-import { recordEvidenceReference } from '@/lib/evidence/approval-primitives';
+import { recordApprovalEvent, recordEvidenceReference } from '@/lib/evidence/approval-primitives';
 
 function requiredString(formData: FormData, key: string) {
   const value = String(formData.get(key) ?? '').trim();
@@ -186,6 +186,57 @@ export async function recordAncillaryConsentEvidenceAction(formData: FormData) {
   }
   revalidatePath('/ancillary-revenue');
   redirect('/ancillary-revenue?consent_evidence=recorded');
+}
+
+export async function advanceAncillaryConsentVerificationAction(formData: FormData) {
+  const context = await requirePermission('ancillary.manage');
+  const evidenceReferenceId = requiredString(formData, 'evidenceReferenceId');
+  const eventType = requiredString(formData, 'verificationEventType');
+  const approvalRequestKey = requiredString(formData, 'approvalRequestKey');
+  if (!/^[A-Za-z0-9_-]{16,128}$/.test(approvalRequestKey)) ancillaryError('approval-request-key-invalid');
+  if (!['prepared','reviewed','approved','verified'].includes(eventType)) ancillaryError('invalid-verification-event');
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+      const evidence = await db.query<{ id: string }>(
+        `select id from evidence_references where organization_id=$1 and id=$2 and evidence_type in ('contractor_consent','disclosure_acknowledgment') and source_system='management_intake'`,
+        [context.organizationId, evidenceReferenceId]
+      );
+      if (!evidence.rows[0]) ancillaryError('custodial-consent-evidence-not-found');
+      let priorEventId: string | null = null;
+      if (eventType !== 'prepared') {
+        const requiredPriorType = eventType === 'reviewed' ? ['prepared','submitted'] : eventType === 'approved' ? ['reviewed'] : ['approved'];
+        const prior = await db.query<{ id: string }>(
+          `select id from approval_events
+            where organization_id=$1 and subject_type='evidence_reference' and subject_id=$2 and approval_scope='evidence' and event_type=any($3::text[])
+            order by created_at desc limit 1`,
+          [context.organizationId, evidenceReferenceId, requiredPriorType]
+        );
+        if (!prior.rows[0]) ancillaryError('verification-prior-event-required');
+        priorEventId = prior.rows[0].id;
+      }
+      const approval = await recordApprovalEvent(db, {
+        organizationId: context.organizationId,
+        subjectType: 'evidence_reference',
+        subjectId: evidenceReferenceId,
+        approvalScope: 'evidence',
+        eventType,
+        actorUserId: context.session.userId,
+        actorType: 'management',
+        priorEventId,
+        idempotencyKey: approvalRequestKey,
+        decisionReason: optionalString(formData, 'verificationDecisionReason')
+      });
+      if (approval.status === 'conflict') ancillaryError('duplicate-verification-key-conflict');
+    });
+  } catch (error) {
+    const message = String(error instanceof Error ? error.message : error);
+    if (message.includes('distinct from')) ancillaryError('verification-requires-independent-actors');
+    if (message.includes('exact') || message.includes('lineage')) ancillaryError('verification-lineage-invalid');
+    if (message.includes('circular proof')) ancillaryError('verification-circular-evidence-prohibited');
+    throw error;
+  }
+  revalidatePath('/ancillary-revenue');
+  redirect('/ancillary-revenue?consent_verification=recorded');
 }
 
 export async function recordContractorServiceElectionAction(formData: FormData) {
