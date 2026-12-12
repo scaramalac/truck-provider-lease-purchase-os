@@ -351,7 +351,7 @@ export function simulateCommercialCapacity(input: CommercialCapacityInput): Comm
     capacityLimit(input.complianceMinutesPerContractorPerMonth, input.complianceCapacityMinutesPerMonth),
     capacityLimit(supportMinutesPerContractor, input.supportCapacityMinutesPerMonth)
   ];
-  const sustainableContractorLimit = Math.max(0, Math.min(input.targetContractors, ...staffingCapacities));
+  const sustainableContractorLimit = Math.max(0, Math.min(...staffingCapacities));
 
   let contractors = input.startingContractors;
   let equipmentInventory = input.initialEquipmentInventory;
