@@ -102,6 +102,20 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     expect(Number(result.rows[0]?.company_productivity_results)).toBeGreaterThan(0);
   });
 
+
+  it('rolls profitability correlation scores and financial evidence across matching 12-month periods', async () => {
+    const organizationId = await firstOrganization();
+    const rows = await systemDb(async (db) => {
+      const { getPerformanceProfitabilityRows } = await import('@/lib/performance/financial-correlation');
+      return getPerformanceProfitabilityRows(db, organizationId);
+    });
+    expect(rows.length).toBeGreaterThanOrEqual(30);
+    expect(Math.min(...rows.map((row) => row.periodsIncluded))).toBeGreaterThanOrEqual(12);
+    expect(rows.reduce((sum, row) => sum + row.grossLinehaulCents, 0)).toBeGreaterThan(100000000);
+    expect(rows.reduce((sum, row) => sum + row.repairCostCents, 0)).toBeGreaterThan(0);
+    expect(rows.every((row) => row.finalScore === null || (row.finalScore >= 0 && row.finalScore <= 100))).toBe(true);
+  });
+
   it('keeps score snapshots and metric results immutable on repeat calculation', async () => {
     const organizationId = await firstOrganization();
     const firstHash = await systemDb(async (db) => db.query<{ calculation_hash: string }>(`select calculation_hash from performance_score_snapshots where organization_id=$1 order by period_end desc limit 1`, [organizationId]));

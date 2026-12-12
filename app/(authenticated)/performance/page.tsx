@@ -99,7 +99,7 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
       eyebrow={<><Pill tone="amber">Synthetic modeling only</Pill><Pill tone="red">no automated adverse action</Pill><Pill tone="cyan">{data.periodEnd ?? 'no calculated period'}</Pill></>}
       title="Performance Intelligence"
       description="Explainable driver and contracting-business scorecards. This proprietary synthetic model is not an FMCSA, CSA, SMS, insurance or government rating and cannot by itself trigger termination, repossession, compensation withholding or other adverse action."
-      actions={<><Link className={secondaryButtonClass} href="/performance/operations">Operations center<ArrowUpRight className="h-4 w-4" /></Link><Link className={secondaryButtonClass} href="/performance/screening">Screening</Link><Link className={secondaryButtonClass} href="/performance/policy">Policy workspace<ArrowUpRight className="h-4 w-4" /></Link><Link className={secondaryButtonClass} href="/performance/design-system">Design reference</Link></>}
+      actions={<><Link className={secondaryButtonClass} href="/performance/analytics">Profitability analytics<ArrowUpRight className="h-4 w-4" /></Link><Link className={secondaryButtonClass} href="/performance/operations">Operations center<ArrowUpRight className="h-4 w-4" /></Link><Link className={secondaryButtonClass} href="/performance/screening">Screening</Link><Link className={secondaryButtonClass} href="/performance/policy">Policy workspace<ArrowUpRight className="h-4 w-4" /></Link><Link className={secondaryButtonClass} href="/performance/design-system">Design reference</Link></>}
     />
 
     <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Fleet performance indicators">
