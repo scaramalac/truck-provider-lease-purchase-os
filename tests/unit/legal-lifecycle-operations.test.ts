@@ -294,7 +294,7 @@ describe('Phase 11 lifecycle exception operations', () => {
         contractorId: fixture.contractor_id
       });
       const providerState = await reconcileSignatureEnvelope(db, { organizationId, signatureEnvelopeId: envelope.signatureEnvelopeId });
-      expect(providerState.status).toBe('created');
+      expect(providerState.providerEnvelope?.status).toBe('created');
       const evidence = await db.query<{ envelope_status: string; run_status: string; mismatch_type: string; completed: boolean }>(
         `select se.status envelope_status,rr.status run_status,rr.mismatch_type,(rr.completed_at is not null) completed
            from signature_envelopes se join signature_reconciliation_runs rr on rr.signature_envelope_id=se.id and rr.organization_id=se.organization_id
@@ -302,6 +302,15 @@ describe('Phase 11 lifecycle exception operations', () => {
         [organizationId,envelope.signatureEnvelopeId]
       );
       expect(evidence.rows[0]).toMatchObject({ envelope_status: 'declined', run_status: 'mismatch', mismatch_type: 'provider_conflicts_with_terminal_state', completed: true });
+
+      await db.query(`update signature_envelopes set provider_envelope_id=$3 where organization_id=$1 and id=$2`, [organizationId,envelope.signatureEnvelopeId,`synthetic-missing-${envelope.signatureEnvelopeId}`]);
+      const providerError = await reconcileSignatureEnvelope(db, { organizationId, signatureEnvelopeId: envelope.signatureEnvelopeId });
+      expect(providerError.reconciliationStatus).toBe('provider_error');
+      const errorEvidence = await db.query<{ run_status: string; mismatch_type: string; completed: boolean }>(
+        `select status run_status,mismatch_type,(completed_at is not null) completed from signature_reconciliation_runs where organization_id=$1 and signature_envelope_id=$2 order by started_at desc limit 1`,
+        [organizationId,envelope.signatureEnvelopeId]
+      );
+      expect(errorEvidence.rows[0]).toMatchObject({ run_status: 'provider_error', mismatch_type: 'provider_reconciliation_error', completed: true });
     });
   });
 

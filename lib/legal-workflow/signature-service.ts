@@ -112,7 +112,19 @@ export async function createNonproductionSignatureEnvelope(db: Db, input: {
   );
   if (consent.rows[0]?.action !== 'granted' || consent.rows[0]?.intent_confirmed !== true) throw new Error('current affirmative electronic signature consent and intent are required before creating a signing envelope');
 
-  const idempotencyKey = hashJson({ workflowInstanceId: input.workflowInstanceId, documentInstanceIds: [...input.documentInstanceIds].sort(), recipients: input.recipients.map((recipient) => recipient.email).sort(), provider: input.provider });
+  const idempotencyKey = hashJson({
+    workflowInstanceId: input.workflowInstanceId,
+    requestType: input.requestType,
+    signingMode: input.signingMode,
+    documentInstanceIds: [...input.documentInstanceIds].sort(),
+    recipients: input.recipients.map((recipient) => ({ email: recipient.email, role: recipient.role, signingOrder: recipient.signingOrder, authenticationLevel: recipient.authenticationLevel })).sort((left, right) => left.email.localeCompare(right.email) || left.role.localeCompare(right.role) || left.signingOrder - right.signingOrder),
+    fields: input.fields.map((field) => ({ documentKey: field.documentKey, recipientKey: field.recipientKey, fieldType: field.fieldType, pageNumber: field.pageNumber, xPosition: field.xPosition, yPosition: field.yPosition, width: field.width, height: field.height, required: field.required })).sort((left, right) => left.documentKey.localeCompare(right.documentKey) || left.recipientKey.localeCompare(right.recipientKey) || left.fieldType.localeCompare(right.fieldType) || left.pageNumber - right.pageNumber || left.xPosition - right.xPosition || left.yPosition - right.yPosition),
+    provider: input.provider
+  });
+  await db.query(
+    `select id from legal_required_document_instances where organization_id=$1 and id=any($2::uuid[]) order by id for update`,
+    [input.organizationId,input.documentInstanceIds]
+  );
   const existingRequest = await db.query<{ id: string }>(
     `select id from signature_requests where organization_id=$1 and idempotency_key=$2`,
     [input.organizationId,idempotencyKey]
@@ -167,7 +179,7 @@ export async function createNonproductionSignatureEnvelope(db: Db, input: {
     [input.organizationId,request.rows[0]!.id,input.provider,providerEnvelope.providerEnvelopeId,providerEnvelope.status,providerInput.signingOrderMode,JSON.stringify(providerEnvelope.raw)]
   );
   const documentIds = new Map<string,string>();
-  for (const row of documents.rows) {
+  for (const row of [...documents.rows].sort((left, right) => left.id.localeCompare(right.id))) {
     const inserted = await db.query<{ id: string }>(
       `insert into signature_envelope_documents(organization_id,signature_envelope_id,required_document_instance_id,generated_document_id,provider_document_id,document_hash)
        values($1,$2,$3,$4,$5,$6) returning id`,
@@ -731,12 +743,12 @@ export async function reconcileSignatureEnvelope(db: Db, input: { organizationId
       `update signature_reconciliation_runs set status=$1,mismatch_type=$2,provider_payload=$3::jsonb,completed_at=now() where organization_id=$4 and id=$5`,
       [runStatus,mismatchType,JSON.stringify({ providerStatus: providerEnvelope.status, localStatusAtStart: row.status, applied: applyProviderStatus, raw: providerEnvelope.raw }),input.organizationId,run.rows[0]!.id]
     );
-    return providerEnvelope;
+    return { providerEnvelope, reconciliationStatus: runStatus, applied: applyProviderStatus };
   } catch (error) {
     await db.query(
       `update signature_reconciliation_runs set status='provider_error',mismatch_type='provider_reconciliation_error',provider_payload=$1::jsonb,completed_at=now() where organization_id=$2 and id=$3`,
       [JSON.stringify({ errorType: error instanceof Error ? error.name : 'unknown_error' }),input.organizationId,run.rows[0]!.id]
     );
-    throw error;
+    return { providerEnvelope: null, reconciliationStatus: 'provider_error' as const, errorType: error instanceof Error ? error.name : 'unknown_error' };
   }
 }

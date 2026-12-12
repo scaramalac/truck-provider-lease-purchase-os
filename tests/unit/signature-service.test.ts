@@ -146,4 +146,39 @@ describe('Phase 11 nonproduction signature service', () => {
     ));
     expect(regressionEvidence.rows[0]).toMatchObject({ envelope_status: 'completed', run_status: 'completed', status_application: 'ignored_existing_terminal', completed: true });
   });
+  it('serializes concurrent exact envelope creation into one authoritative idempotent envelope', async () => {
+    const organizationId = await firstOrganization();
+    const fixture = await signatureReadyDocument(organizationId);
+    await systemDb(async (db) => recordAffirmativeElectronicConsent(db, {
+      organizationId,
+      contractorId: fixture.contractor_id,
+      consentDocumentVersion: 'synthetic-consent-v1',
+      typedLegalName: 'Synthetic Contractor Signer',
+      affirmativeConsent: true,
+      affirmativeIntent: true,
+      identityAssertion: true
+    }));
+    const input = {
+      organizationId,
+      workflowInstanceId: fixture.workflow_instance_id,
+      requestType: 'synthetic_preview' as const,
+      provider: 'synthetic' as const,
+      signingMode: 'embedded' as const,
+      documentInstanceIds: [fixture.required_document_instance_id],
+      recipients: [{ key: 'contractor', role: 'contractor', fullName: 'Synthetic Contractor Signer', email: 'concurrent-signer@example.invalid', signingOrder: 1, authenticationLevel: 'standard' as const }],
+      fields: [{ documentKey: fixture.required_document_instance_id, recipientKey: 'contractor', fieldType: 'signature' as const, pageNumber: 1, xPosition: 72, yPosition: 72, width: 144, height: 36, required: true }]
+    };
+    const results = await Promise.all([
+      systemDb(async (db) => createNonproductionSignatureEnvelope(db, input)),
+      systemDb(async (db) => createNonproductionSignatureEnvelope(db, input))
+    ]);
+    expect(results[0].signatureEnvelopeId).toBe(results[1].signatureEnvelopeId);
+    const counts = await systemDb(async (db) => db.query<{ envelopes: string; requests: string }>(
+      `select count(distinct se.id)::text envelopes,count(distinct sr.id)::text requests
+         from signature_envelopes se join signature_requests sr on sr.id=se.signature_request_id and sr.organization_id=se.organization_id
+        where se.organization_id=$1 and se.workflow_instance_id=$2`,
+      [organizationId,fixture.workflow_instance_id]
+    ));
+    expect(counts.rows[0]).toMatchObject({ envelopes: '1', requests: '1' });
+  });
 });
