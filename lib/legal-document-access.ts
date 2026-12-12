@@ -1,3 +1,5 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 
@@ -23,6 +25,16 @@ export async function getAuthorizedLegalVersion(versionId: string, requiredPermi
     );
     return result.rows[0] ?? null;
   });
+}
+
+export async function legalRedlineSlugs(format: 'html' | 'docx-text' = 'html') {
+  const suffix = `.${format}-redline.diff`;
+  try {
+    const files = await fs.readdir(path.resolve(process.cwd(), 'legal-package', 'redlines'));
+    return new Set(files.filter((file) => file.endsWith(suffix)).map((file) => file.slice(0, -suffix.length)));
+  } catch {
+    return new Set<string>();
+  }
 }
 
 export function safeFilename(value: string) {

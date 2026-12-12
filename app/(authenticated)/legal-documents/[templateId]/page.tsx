@@ -5,6 +5,7 @@ import { withDbContext } from '@/lib/db';
 import { Card, DataTable, Pill, inputClass, buttonClass, MetricCard, PageHeader, secondaryButtonClass } from '@/components/ui/primitives';
 import { FileCheck2, FileWarning, FolderGit2, GitCompareArrows } from 'lucide-react';
 import { recordLegalDocumentApprovalAction } from '@/lib/actions/legal-documents';
+import { legalRedlineSlugs } from '@/lib/legal-document-access';
 
 type Section = { heading: string; body: string };
 
@@ -45,6 +46,8 @@ export default async function LegalDocumentDetailPage({ params, searchParams }: 
   });
   if (!data) notFound();
   const document = data.template;
+  const hasHtmlRedline = (await legalRedlineSlugs('html')).has(document.slug);
+  const hasDocxRedline = (await legalRedlineSlugs('docx-text')).has(document.slug);
   const sections = (document.source_sections ?? []) as Section[];
   const combinedText = sections.map((section) => `${section.heading}\n${section.body}`).join('\n');
   const placeholderCount = (combinedText.match(/BUSINESS INPUT REQUIRED|\[____\]|____/g) ?? []).length;
@@ -65,7 +68,7 @@ export default async function LegalDocumentDetailPage({ params, searchParams }: 
       <MetricCard label="Version integrity" value={document.version} detail={<span><Pill tone="amber">{document.counsel_review_status}</Pill><span className="mt-2 block text-[11px] text-muted">HTML SHA {document.html_sha256.slice(0, 12)}…</span></span>} tone="violet" icon={<FolderGit2 className="h-5 w-5" />} />
       <MetricCard label="Required inputs" value={placeholderCount} detail="transaction blanks/required inputs keep execution blocked" tone={placeholderCount ? 'amber' : 'green'} icon={<FileWarning className="h-5 w-5" />} />
       <MetricCard label="Execution blockers" value={executionBlockers + counselBlockers} detail={`${executionBlockers} decision-register · ${counselBlockers} authoritative-content markers`} tone="red" icon={<FileCheck2 className="h-5 w-5" />} />
-      <MetricCard label="Comparison" value="Redlines" detail={<span className="flex flex-col gap-1"><a className="text-primary" href={`/api/legal-documents/template/${document.id}/redline?format=html`}>HTML redline diff</a><a className="text-primary" href={`/api/legal-documents/template/${document.id}/redline?format=docx`}>DOCX-text redline diff</a></span>} tone="cyan" icon={<GitCompareArrows className="h-5 w-5" />} />
+      <MetricCard label="Comparison" value="Redlines" detail={<span className="flex flex-col gap-1">{hasHtmlRedline ? <a className="text-primary" href={`/api/legal-documents/template/${document.id}/redline?format=html`}>HTML redline diff</a> : null}{hasDocxRedline ? <a className="text-primary" href={`/api/legal-documents/template/${document.id}/redline?format=docx`}>DOCX-text redline diff</a> : null}{!hasHtmlRedline && !hasDocxRedline ? <span className="text-muted">No comparison exists for the initial authoritative version</span> : null}</span>} tone="cyan" icon={<GitCompareArrows className="h-5 w-5" />} />
     </div>
     <Card title="Execution readiness status" subtitle="Visible and enforceable blockers; the workspace never treats approval recording as execution authorization">
       <div className="grid gap-3 md:grid-cols-3">
@@ -80,7 +83,7 @@ export default async function LegalDocumentDetailPage({ params, searchParams }: 
       </Card>
       <div className="min-w-0 space-y-6">
         <Card title="Document control">
-          <dl className="space-y-2 text-sm"><div><dt className="font-semibold">Purpose</dt><dd className="text-muted">{document.purpose}</dd></div><div><dt className="font-semibold">Execution scope</dt><dd className="text-muted">{document.execution_scope}</dd></div><div><dt className="font-semibold">Parties</dt><dd className="text-muted">{document.parties}</dd></div><div><dt className="font-semibold">Source hash</dt><dd><code className="break-all text-xs">{document.source_hash}</code></dd></div></dl>
+          <dl className="space-y-2 text-sm"><div><dt className="font-semibold">Purpose</dt><dd className="text-muted">{document.purpose}</dd></div><div><dt className="font-semibold">Execution scope</dt><dd className="text-muted">{document.execution_scope}</dd></div><div><dt className="font-semibold">Parties</dt><dd className="text-muted">{document.parties}</dd></div><div><dt className="font-semibold">Source hash</dt><dd><code className="break-all text-xs">{document.source_hash}</code></dd></div><div><dt className="font-semibold">HTML SHA-256</dt><dd><code className="break-all text-xs">{document.html_sha256}</code></dd></div><div><dt className="font-semibold">DOCX SHA-256</dt><dd><code className="break-all text-xs">{document.docx_sha256}</code></dd></div><div><dt className="font-semibold">PDF SHA-256</dt><dd><code className="break-all text-xs">{document.pdf_sha256 ?? 'not available'}</code></dd></div></dl>
         </Card>
         <Card title="Required exhibits and dependencies">
           <DataTable headers={['Type', 'Document', 'Validation']} rows={data.dependencies.rows.length ? data.dependencies.rows.map((row) => [

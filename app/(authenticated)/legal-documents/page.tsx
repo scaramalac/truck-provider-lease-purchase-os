@@ -2,12 +2,15 @@ import Link from 'next/link';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { DocumentUploadForm } from '@/components/forms/document-upload-form';
+import { legalRedlineSlugs } from '@/lib/legal-document-access';
 import { Card, DataTable, Pill, buttonClass, MetricCard, PageHeader, secondaryButtonClass } from '@/components/ui/primitives';
 import { LegalDocumentLibrary } from '@/components/legal/legal-document-library';
 import { FileCheck2, FolderGit2, LibraryBig, Scale } from 'lucide-react';
 
-export default async function LegalDocumentsPage() {
+export default async function LegalDocumentsPage({ searchParams }: { searchParams: Promise<{ q?: string; category?: string; classification?: string; sort?: string }> }) {
   const context = await requireManagementContext('documents.read');
+  const params = await searchParams;
+  const redlineSlugs = await legalRedlineSlugs('html');
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const templates = await db.query(
       `select t.id,t.document_identifier,t.slug,t.title,t.category,t.document_classification,t.status,v.id version_id,v.version,v.html_sha256,v.docx_sha256,v.pdf_sha256,
@@ -26,6 +29,7 @@ export default async function LegalDocumentsPage() {
     const libraryStats = await db.query(`select (select count(*)::text from legal_document_templates where organization_id=$1) templates,(select count(*)::text from legal_document_versions where organization_id=$1) versions,(select count(*)::text from legal_document_dependencies where organization_id=$1) dependencies,(select count(*)::text from management_decisions where organization_id=$1 and execution_blocking=true and status not in ('resolved','not_applicable')) execution_blockers`, [context.organizationId]);
     return { templates, categories, uploaded, contractors, decisionStats, libraryStats };
   });
+  const libraryRows = data.templates.rows.map((row) => ({ ...row, has_redline: redlineSlugs.has(row.slug) }));
   return <div className="space-y-6">
     <PageHeader
       eyebrow={<Pill tone="blue">41-document authoritative legal package</Pill>}
@@ -39,7 +43,7 @@ export default async function LegalDocumentsPage() {
       <MetricCard label="Dependency links" value={data.libraryStats.rows[0]?.dependencies ?? '—'} detail="cross-references and exhibits" tone="cyan" icon={<FileCheck2 className="h-5 w-5" />} />
       <MetricCard label="Execution blockers" value={data.libraryStats.rows[0]?.execution_blockers ?? '0'} detail={`${data.decisionStats.rows.reduce((sum, row) => sum + Number(row.count), 0)} total decision-register items`} tone="red" icon={<Scale className="h-5 w-5" />} />
     </div>
-    <LegalDocumentLibrary rows={data.templates.rows} categories={data.categories.rows.map((row) => row.category)} canDownload={context.permissions.has('documents.download')} />
+    <LegalDocumentLibrary rows={libraryRows} categories={data.categories.rows.map((row) => row.category)} canDownload={context.permissions.has('documents.download')} initialSearch={params.q ?? ''} initialCategory={params.category ?? 'all'} initialClassification={params.classification ?? 'all'} initialSort={params.sort ?? 'identifier'} />
     <Card title="Upload transaction-specific document"><DocumentUploadForm contractors={data.contractors.rows} /></Card>
     <Card title="Uploaded private document inventory"><DataTable headers={['Filename', 'Classification', 'Type', 'Bytes', 'SHA-256', 'Protection', 'Scan/quarantine', 'Download']} rows={data.uploaded.rows.length ? data.uploaded.rows.map((row) => [
       row.original_filename,

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, FileText, GitCompareArrows, Search, SlidersHorizontal } from 'lucide-react';
 import { inputClass, Pill } from '@/components/ui/primitives';
 
@@ -21,6 +21,7 @@ export type LegalDocumentLibraryRow = {
   dependency_count: string | number;
   decision_count: string | number;
   execution_blocker_count: string | number;
+  has_redline: boolean;
 };
 
 function categoryTone(category: string) {
@@ -30,11 +31,21 @@ function categoryTone(category: string) {
   return 'amber' as const;
 }
 
-export function LegalDocumentLibrary({ rows, categories, canDownload }: { rows: LegalDocumentLibraryRow[]; categories: string[]; canDownload: boolean }) {
-  const [search, setSearch] = useState('');
-  const [category, setCategory] = useState('all');
-  const [classification, setClassification] = useState('all');
-  const [sort, setSort] = useState('identifier');
+export function LegalDocumentLibrary({ rows, categories, canDownload, initialSearch = '', initialCategory = 'all', initialClassification = 'all', initialSort = 'identifier' }: { rows: LegalDocumentLibraryRow[]; categories: string[]; canDownload: boolean; initialSearch?: string; initialCategory?: string; initialClassification?: string; initialSort?: string }) {
+  const [search, setSearch] = useState(initialSearch);
+  const [category, setCategory] = useState(categories.includes(initialCategory) ? initialCategory : 'all');
+  const [classification, setClassification] = useState(rows.some((row) => row.document_classification === initialClassification) ? initialClassification : 'all');
+  const [sort, setSort] = useState(['identifier', 'blockers', 'category', 'title'].includes(initialSort) ? initialSort : 'identifier');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (search.trim()) params.set('q', search.trim()); else params.delete('q');
+    if (category !== 'all') params.set('category', category); else params.delete('category');
+    if (classification !== 'all') params.set('classification', classification); else params.delete('classification');
+    if (sort !== 'identifier') params.set('sort', sort); else params.delete('sort');
+    const query = params.toString();
+    window.history.replaceState(null, '', `${window.location.pathname}${query ? `?${query}` : ''}`);
+  }, [search, category, classification, sort]);
   const classifications = useMemo(() => Array.from(new Set(rows.map((row) => row.document_classification))).sort(), [rows]);
   const filtered = useMemo(() => {
     const needle = search.trim().toLowerCase();
@@ -77,7 +88,7 @@ export function LegalDocumentLibrary({ rows, categories, canDownload }: { rows: 
         <div className={`mt-3 rounded-xl border px-3 py-2 text-xs font-semibold ${blockers ? 'border-danger/30 bg-danger/10 text-foreground' : 'border-success/30 bg-success/10 text-foreground'}`}>{blockers ? `${blockers} unresolved execution blocker${blockers === 1 ? '' : 's'}` : 'No mapped unresolved execution blockers'}</div>
         <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border pt-3 text-xs font-bold">
           <a className="text-primary" href={`/api/legal-documents/version/${row.version_id}/html`} target="_blank" rel="noreferrer">Full preview</a>
-          <a className="inline-flex items-center gap-1 text-primary" href={`/api/legal-documents/template/${row.id}/redline?format=html`} target="_blank" rel="noreferrer"><GitCompareArrows className="h-3.5 w-3.5" />Compare</a>
+          {row.has_redline ? <a className="inline-flex items-center gap-1 text-primary" href={`/api/legal-documents/template/${row.id}/redline?format=html`} target="_blank" rel="noreferrer"><GitCompareArrows className="h-3.5 w-3.5" />Compare</a> : <span className="inline-flex items-center gap-1 text-muted" title="No redline exists for the initial authoritative version"><GitCompareArrows className="h-3.5 w-3.5" />No comparison</span>}
           {canDownload ? <><a className="text-primary" href={`/api/legal-documents/version/${row.version_id}/docx`}>DOCX</a><a className="text-primary" href={`/api/legal-documents/version/${row.version_id}/pdf`}>PDF</a></> : <span className="text-muted">downloads restricted</span>}
           <code className="ml-auto text-[10px] font-normal text-muted">SHA {row.html_sha256.slice(0, 8)}…</code>
         </div>
