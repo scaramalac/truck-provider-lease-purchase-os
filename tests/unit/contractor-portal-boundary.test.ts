@@ -20,6 +20,10 @@ describe('contractor portal mutation and exposure boundary', () => {
     expect(action).toContain('election_request_key');
     expect(action).toContain("evidenceType: 'contractor_consent'");
     expect(action).toContain('terms-changed-reconfirm');
+    expect(action).toContain('recordAncillaryConsentEvidenceAction');
+    expect(action).toContain('subjectContentHash: service.termsHash');
+    expect(action).toContain('consent-document-contractor-lineage-required');
+    expect(action).toContain("sourceSystem: 'management_intake'");
   });
 
   it('fails closed for multi-contractor identity selection and minimizes unused portal queries', () => {
@@ -37,6 +41,9 @@ describe('contractor portal mutation and exposure boundary', () => {
     expect(portal).toContain('I affirmatively elect these exact disclosed terms');
     expect(portal).toContain('electionRequestKey');
     expect(portal).toContain('termsDisclosureHash');
+    const management = readFileSync('app/(authenticated)/ancillary-revenue/page.tsx', 'utf8');
+    expect(management).toContain('recordAncillaryConsentEvidenceAction');
+    expect(management).toContain('Register consent evidence');
   });
 
 

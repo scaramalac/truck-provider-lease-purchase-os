@@ -50,6 +50,12 @@ function validElectionRequestKey(formData: FormData) {
   return value;
 }
 
+function validConsentRequestKey(formData: FormData) {
+  const value = requiredString(formData, 'consentRequestKey');
+  if (!/^[A-Za-z0-9_-]{16,128}$/.test(value)) throw new Error('consentRequestKey is invalid');
+  return value;
+}
+
 export async function upsertAncillaryServiceAction(formData: FormData) {
   const context = await requirePermission('ancillary.manage');
   const serviceId = optionalString(formData, 'serviceId');
@@ -130,6 +136,55 @@ async function validateElectionInputs(db: { query: (text: string, params?: unkno
   if (!contractor.rows[0]) ancillaryError('contractor-not-found');
   const termsSource = ancillaryTermsSourceFromDb(row);
   return { inclusion_key: row.inclusion_key as string | null, termsHash: ancillaryTermsDisclosureHash(termsSource), termsPayload: ancillaryTermsPayload(termsSource), termsCanonical: ancillaryTermsCanonicalJson(termsSource) };
+}
+
+export async function recordAncillaryConsentEvidenceAction(formData: FormData) {
+  const context = await requirePermission('ancillary.manage');
+  const contractorId = requiredString(formData, 'contractorId');
+  const serviceId = requiredString(formData, 'serviceCatalogId');
+  const priceVersionId = requiredString(formData, 'priceVersionId');
+  const consentRequestKey = validConsentRequestKey(formData);
+  const documentObjectId = optionalString(formData, 'consentDocumentObjectId');
+  const externalReference = optionalString(formData, 'consentExternalReference');
+  const purpose = optionalString(formData, 'consentPurpose') ?? 'Management-registered contractor consent for exact ancillary service terms';
+  if (!documentObjectId && !externalReference) ancillaryError('consent-document-or-external-reference-required');
+  if (externalReference && externalReference.length > 200) ancillaryError('consent-external-reference-too-long');
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+      const service = await validateElectionInputs(db, context.organizationId, contractorId, serviceId, priceVersionId);
+      let documentHash: string | null = null;
+      if (documentObjectId) {
+        const document = await db.query<{ sha256: string; contractor_id: string | null; malware_scan_status: string }>(
+          `select sha256,contractor_id,malware_scan_status from document_objects where organization_id=$1 and id=$2`,
+          [context.organizationId, documentObjectId]
+        );
+        if (!document.rows[0]) ancillaryError('consent-document-not-found');
+        if (document.rows[0].contractor_id !== contractorId) ancillaryError('consent-document-contractor-lineage-required');
+        if (!['clean','not_required'].includes(document.rows[0].malware_scan_status)) ancillaryError('consent-document-scan-not-clean');
+        documentHash = document.rows[0].sha256;
+      }
+      const evidence = await recordEvidenceReference(db, {
+        organizationId: context.organizationId,
+        evidenceType: 'contractor_consent',
+        documentObjectId: documentObjectId ?? null,
+        evidenceHash: documentHash ?? service.termsHash,
+        subjectContentHash: service.termsHash,
+        purpose,
+        contractorId,
+        sourceSystem: 'management_intake',
+        externalReference: externalReference ?? null,
+        idempotencyKey: consentRequestKey,
+        submittedBy: context.session.userId,
+        actorType: 'management'
+      });
+      if (evidence.status === 'conflict') ancillaryError('duplicate-consent-key-conflict');
+    });
+  } catch (error) {
+    if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-consent-evidence');
+    throw error;
+  }
+  revalidatePath('/ancillary-revenue');
+  redirect('/ancillary-revenue?consent_evidence=recorded');
 }
 
 export async function recordContractorServiceElectionAction(formData: FormData) {
@@ -225,6 +280,7 @@ export async function electOptionalServiceAction(formData: FormData) {
         evidenceType: 'contractor_consent',
         documentObjectId: null,
         evidenceHash: termsHash,
+        subjectContentHash: termsHash,
         purpose: `Affirmative optional-service election for exact disclosed terms hash ${termsHash}`,
         effectiveStart: optionalString(formData, 'effectiveStart'),
         contractorId: context.contractorId,

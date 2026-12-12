@@ -16,8 +16,8 @@ export async function createAncillaryConsentFixture(db: PoolClient, input: { org
   const termsPayload = ancillaryTermsPayload(termsSource);
   const termsCanonical = ancillaryTermsCanonicalJson(termsSource);
   const evidence = await db.query<{ id: string }>(
-    `insert into evidence_references(organization_id,evidence_type,evidence_hash,evidence_payload_hash,purpose,contractor_id,source_system,external_reference,submitted_by)
-     values($1,'contractor_consent',$2,$2,'Synthetic custodial consent artifact for exact ancillary terms',$3,'unit-test',$4,$5) returning id`,
+    `insert into evidence_references(organization_id,evidence_type,evidence_hash,subject_content_hash,evidence_payload_hash,purpose,contractor_id,source_system,external_reference,submitted_by)
+     values($1,'contractor_consent',$2,$2,$2,'Synthetic custodial consent artifact for exact ancillary terms',$3,'unit-test',$4,$5) returning id`,
     [input.organizationId,termsHash,input.contractorId,`test-consent-${input.tag}`,input.submittedBy]
   );
   return { evidenceReferenceId: evidence.rows[0]!.id, termsHash, termsPayload, termsCanonical };

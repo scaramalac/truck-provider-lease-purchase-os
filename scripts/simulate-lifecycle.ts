@@ -132,8 +132,8 @@ async function ensureAncillaryConsentEvidence(db: PoolClient, input: { organizat
   const termsPayload = ancillaryTermsPayload(termsSource);
   const termsCanonical = ancillaryTermsCanonicalJson(termsSource);
   const inserted = await db.query<{ id: string }>(
-    `insert into evidence_references(organization_id,evidence_type,evidence_hash,evidence_payload_hash,purpose,contractor_id,source_system,external_reference,idempotency_key,submitted_by)
-     values($1,'contractor_consent',$2,$2,'Synthetic lifecycle custodial artifact for exact ancillary terms',$3,'synthetic_lifecycle',$4,$4,$5)
+    `insert into evidence_references(organization_id,evidence_type,evidence_hash,subject_content_hash,evidence_payload_hash,purpose,contractor_id,source_system,external_reference,idempotency_key,submitted_by)
+     values($1,'contractor_consent',$2,$2,$2,'Synthetic lifecycle custodial artifact for exact ancillary terms',$3,'synthetic_lifecycle',$4,$4,$5)
      on conflict(organization_id,evidence_type,idempotency_key) where idempotency_key is not null do nothing returning id`,
     [input.organizationId, termsHash, input.contractorId, input.consentKey, input.ownerId]
   );
