@@ -1,0 +1,107 @@
+# Phase 13 staging deployment runbook — synthetic fixtures only
+
+Status: documentation skeleton. This runbook does not purchase services, deploy infrastructure, use production credentials, or activate consequential workflows.
+
+## Preconditions
+
+1. Management has approved a staging infrastructure experiment or test deployment.
+2. The repository remains private or the public-exposure transition has been explicitly accepted for staging.
+3. Staging database, storage, application host, and secrets are separate from local development and any future production environment.
+4. All data is synthetic. Do not restore real contractor, financial, legal, or personal data into staging.
+5. The exact commit under review has passed repository CI.
+
+## Environment contract
+
+Copy `.env.staging.example` into the staging secret manager or host environment and replace every placeholder. Do not commit the resulting values.
+
+Required values:
+
+- `APP_ENV=staging`
+- `APP_URL=https://<staging-host>`
+- `APP_VERSION=<commit-sha>`
+- `DATABASE_URL=<staging-runtime-database-url>`
+- `MIGRATION_DATABASE_URL=<staging-migration-database-url>`
+- `AUTH_SECRET=<environment-unique-random-secret>`
+- `PRIVATE_STORAGE_ROOT=<staging-private-storage-location>`
+- `ALLOW_PREVIEW_DEMO_MFA_BYPASS=false`
+
+## Validation commands
+
+From the repository root on the deployment operator's machine or controlled job runner:
+
+```bash
+export CONFIRM_ENVIRONMENT=staging
+bash deploy/scripts/validate-environment.sh staging
+```
+
+Run database migrations twice to prove repeatability:
+
+```bash
+npm ci
+npm run db:migrate
+npm run db:migrate
+```
+
+Seed synthetic fixtures only:
+
+```bash
+SEED_OWNER_PASSWORD='<random synthetic staging password>' npm run db:seed
+```
+
+Run the staging smoke wrapper:
+
+```bash
+export CONFIRM_ENVIRONMENT=staging
+export SEED_OWNER_PASSWORD='<random synthetic staging password>'
+bash deploy/scripts/staging-smoke.sh staging
+```
+
+`staging-smoke.sh` defaults to lightweight validation. Set `RUN_FULL_VALIDATE=1` to run lint, typecheck, unit tests, and build when the staging job has enough time and dependencies.
+
+## Backup and restore drill
+
+Create a backup:
+
+```bash
+export CONFIRM_ENVIRONMENT=staging
+bash deploy/scripts/backup-database.sh staging
+```
+
+The script writes a timestamped custom-format dump, SHA-256 digest, and manifest under `backups/staging/` unless `BACKUP_ROOT` overrides the destination.
+
+Restore into an isolated restore database, never the source staging database:
+
+```bash
+export RESTORE_DATABASE_URL='<isolated-restore-database-url>'
+export CONFIRM_RESTORE='I_UNDERSTAND'
+bash deploy/scripts/restore-database.sh staging backups/staging/<timestamp>/database.dump
+```
+
+After restore, reapply runtime grants if required by the managed database provider, then run:
+
+```bash
+npm run verify:audit-chain
+npm run test:backup-restore
+```
+
+Record restore time, operator, commit SHA, backup hash, findings, and evidence location before considering the drill complete.
+
+## First staging smoke checks
+
+Using only synthetic users/fixtures, verify:
+
+1. `/login` renders;
+2. synthetic owner MFA enrollment/login works or is explicitly bypassed only in an approved preview exception;
+3. contractor portal renders synthetic data;
+4. no production activation banner or control is removed;
+5. document upload/download authorization and quarantine behavior still fail closed;
+6. launch-gated actions remain blocked;
+7. audit-chain verification passes after synthetic events.
+
+## Forbidden in this phase
+
+- production database URLs or credentials;
+- real contractor, settlement, escrow, bank, title, tax, insurance, permit, or personal data;
+- production write-back or provider activation;
+- destructive resets against shared staging data without explicit approval;
+- automatic production deployment or activation.
