@@ -115,7 +115,7 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
             {[['#settlements', 'Settlements', CircleDollarSign], ['#ownership', 'Ownership', Truck], ['#documents', 'Documents', FileText], ['#support', 'Support/disputes', LifeBuoy], ['#services', 'Services', Wrench], ['#reserves', 'Reserves', ShieldCheck], ['#earnings', 'Earnings', Banknote], ['/portal/agreements', 'Agreements', FileText], ['/portal/performance', 'Performance', GaugeCircle], ['/portal/statement.csv', 'Statement CSV', FileText]].map(([href, label, Icon]) => {
               const IconComponent = Icon as typeof CircleDollarSign;
               const className = 'flex min-h-12 items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-sm font-bold shadow-sm transition hover:border-primary/40 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary';
-              if (String(href).endsWith('.csv')) return <a key={String(href)} href={String(href)} className={className}><IconComponent className="h-5 w-5" />{String(label)}</a>;
+              if (String(href).startsWith('#') || String(href).endsWith('.csv')) return <a key={String(href)} href={String(href)} className={className}><IconComponent className="h-5 w-5" />{String(label)}</a>;
               return <Link key={String(href)} href={String(href)} className={className}><IconComponent className="h-5 w-5" />{String(label)}</Link>;
             })}
           </nav>
