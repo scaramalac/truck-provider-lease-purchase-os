@@ -44,7 +44,7 @@ describe('PostgreSQL foundation controls', () => {
   '0127_document_share_scan_token_enforcement.sql',
   '0128_contractor_self_service_and_weekly_rls.sql',
   '0129_contractor_current_price_version_read.sql',
-  '0130_contractor_ancillary_disclosure_projections.sql']);
+  '0130_contractor_ancillary_disclosure_projections.sql', '0131_contractor_projection_publication_reconciliation.sql']);
       const tables = await db.query<{ count: string }>(`select count(*)::text count from information_schema.tables where table_schema='public' and table_name in ('organizations','contractors','equipment_units','business_config_versions','journal_entries','journal_lines','escrow_transactions','document_objects','audit_events','launch_gates')`);
       expect(Number(tables.rows[0]!.count)).toBe(10);
     });
