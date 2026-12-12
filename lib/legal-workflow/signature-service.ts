@@ -245,6 +245,7 @@ export async function recordPackageIntent(db: Db, input: {
   intentTextVersion: string;
   authenticationMethod: string;
   actorType: 'contractor' | 'management';
+  ipAddress?: string | null;
   userAgent?: string | null;
 }) {
   if (!input.affirmativePackageIntent || !input.identityAssertion) throw new Error('package-specific intent and identity assertion must be separate affirmative acts');
@@ -270,7 +271,7 @@ export async function recordPackageIntent(db: Db, input: {
     syntheticSimulationBoundary: 'package intent evidence for nonbinding synthetic lifecycle validation only',
     typedLegalNameSha256: sha256Hex(input.typedLegalName.trim()),
     separateAffirmativeActs: { packageIntent: input.affirmativePackageIntent, identityAssertion: input.identityAssertion },
-    userAgentHash: input.userAgent ? sha256Hex(input.userAgent) : null,
+    capture: { ipAddressPresent: Boolean(input.ipAddress), userAgentHash: input.userAgent ? sha256Hex(input.userAgent) : null },
     exclusions: 'login, account creation, unrelated clicks, stored signature images, management actions and AI output are not signatures'
   };
   const inserted = await db.query<{ id: string }>(
@@ -438,6 +439,8 @@ export async function completeSyntheticEmbeddedSession(db: Db, input: {
   contractorId?: string | null;
   authenticatedUserId?: string | null;
   actorType: 'contractor' | 'management';
+  ipAddress?: string | null;
+  userAgent?: string | null;
 }) {
   if (!input.affirmativeSignatureIntent || !input.identityAssertion) throw new Error('signature intent and identity assertion must be separate affirmative acts at completion');
   const initialSession = await db.query<{ signature_envelope_id: string }>(
@@ -483,7 +486,7 @@ export async function completeSyntheticEmbeddedSession(db: Db, input: {
 
   const completedSession = await db.query<{ id: string }>(
     `update embedded_signing_sessions set status='completed',first_used_at=coalesce(first_used_at,now()),evidence=evidence||$3::jsonb where organization_id=$1 and id=$2 and status in ('created','opened') returning id`,
-    [input.organizationId,input.embeddedSigningSessionId,JSON.stringify({ completedAt: new Date().toISOString(), completionActorType: input.actorType })]
+    [input.organizationId,input.embeddedSigningSessionId,JSON.stringify({ completedAt: new Date().toISOString(), completionActorType: input.actorType, capture: { ipAddressPresent: Boolean(input.ipAddress), userAgentHash: input.userAgent ? sha256Hex(input.userAgent) : null } })]
   );
   if (!completedSession.rows[0]) throw new Error('embedded signing session is no longer active');
   const signedRecipient = await db.query<{ id: string }>(

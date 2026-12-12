@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { requireContractorContext, requirePermission } from '@/lib/auth/guard';
@@ -52,9 +53,16 @@ function affirmative(value: FormDataEntryValue | null) {
   return value === 'on' || value === 'true' || value === 'yes';
 }
 
+async function requestCaptureEvidence() {
+  const headerList = await headers();
+  const forwardedFor = process.env.TRUST_X_FORWARDED_FOR === 'true' ? headerList.get('x-forwarded-for')?.split(',')[0]?.trim() || null : null;
+  return { ipAddress: forwardedFor, userAgent: headerList.get('user-agent') };
+}
+
 export async function grantElectronicConsentAction(formData: FormData) {
   const context = await requireContractorContext('legal.workflow.read_self');
   const parsed = z.object({ typedLegalName: z.string().trim().min(2).max(180) }).parse(Object.fromEntries(formData));
+  const capture = await requestCaptureEvidence();
   const consentId = await withDbContext({ actorType: 'system', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => recordAffirmativeElectronicConsent(db, {
     organizationId: context.organizationId,
     contractorId: context.contractorId,
@@ -63,7 +71,8 @@ export async function grantElectronicConsentAction(formData: FormData) {
     affirmativeConsent: affirmative(formData.get('electronicConsent')),
     affirmativeIntent: affirmative(formData.get('signatureIntent')),
     identityAssertion: affirmative(formData.get('identityAssertion')),
-    userAgent: 'server-action'
+    ipAddress: capture.ipAddress,
+    userAgent: capture.userAgent
   }));
   await auditLog({ organizationId: context.organizationId, contractorId: context.contractorId, actorUserId: context.session.userId, actorType: 'contractor', action: 'legal.electronic_consent_granted', entityType: 'electronic_consent_record', entityId: consentId });
   revalidatePath('/portal/agreements');
@@ -136,6 +145,7 @@ export async function beginSyntheticSigningAction(formData: FormData) {
   const context = await requireContractorContext('legal.workflow.read_self');
   const parsed = z.object({ signatureEnvelopeRecipientId: z.string().uuid(), typedLegalName: z.string().trim().min(2).max(180) }).parse(Object.fromEntries(formData));
   if (!affirmative(formData.get('packageIntent')) || !affirmative(formData.get('identityAssertion'))) throw new Error('package intent and identity assertion are required');
+  const capture = await requestCaptureEvidence();
   const session = await withDbContext({ actorType: 'system', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => {
     const recipient = await db.query<{ id: string; signatory_id: string; signature_envelope_id: string; signature_request_id: string; contractor_id: string }>(
       `select ser.id,ser.signatory_id,ser.signature_envelope_id,se.signature_request_id,wi.contractor_id
@@ -159,7 +169,8 @@ export async function beginSyntheticSigningAction(formData: FormData) {
       intentTextVersion: 'synthetic-package-intent-v1',
       authenticationMethod: 'contractor_portal_authenticated_session',
       actorType: 'contractor',
-      userAgent: 'server-action'
+      ipAddress: capture.ipAddress,
+      userAgent: capture.userAgent
     });
     return createEmbeddedSigningSession(db, {
       organizationId: context.organizationId,
@@ -177,6 +188,7 @@ export async function completeSyntheticSigningAction(formData: FormData) {
   const context = await requireContractorContext('legal.workflow.read_self');
   const parsed = z.object({ embeddedSigningSessionId: z.string().uuid(), typedLegalName: z.string().trim().min(2).max(180) }).parse(Object.fromEntries(formData));
   if (!affirmative(formData.get('signatureIntent')) || !affirmative(formData.get('identityAssertion'))) throw new Error('signature intent and identity assertion are required');
+  const capture = await requestCaptureEvidence();
   await withDbContext({ actorType: 'system', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => completeSyntheticEmbeddedSession(db, {
     organizationId: context.organizationId,
     embeddedSigningSessionId: parsed.embeddedSigningSessionId,
@@ -185,7 +197,9 @@ export async function completeSyntheticSigningAction(formData: FormData) {
     identityAssertion: true,
     contractorId: context.contractorId,
     authenticatedUserId: context.session.userId,
-    actorType: 'contractor'
+    actorType: 'contractor',
+    ipAddress: capture.ipAddress,
+    userAgent: capture.userAgent
   }));
   revalidatePath('/portal/agreements');
   redirect('/portal/agreements');
@@ -196,6 +210,7 @@ export async function beginManagementCountersignAction(formData: FormData) {
   const context = await requirePermission('legal.signature.manage');
   const parsed = z.object({ signatureEnvelopeRecipientId: z.string().uuid(), typedLegalName: z.string().trim().min(2).max(180), workflowInstanceId: z.string().uuid() }).parse(Object.fromEntries(formData));
   if (!affirmative(formData.get('packageIntent')) || !affirmative(formData.get('identityAssertion'))) throw new Error('package intent and identity assertion are required');
+  const capture = await requestCaptureEvidence();
   const session = await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
     const recipient = await db.query<{ id: string; signatory_id: string; signature_envelope_id: string; signature_request_id: string; email: string }>(
       `select ser.id,ser.signatory_id,ser.signature_envelope_id,se.signature_request_id,ser.email
@@ -219,7 +234,8 @@ export async function beginManagementCountersignAction(formData: FormData) {
       intentTextVersion: 'synthetic-package-intent-v1',
       authenticationMethod: 'management_authenticated_session',
       actorType: 'management',
-      userAgent: 'server-action'
+      ipAddress: capture.ipAddress,
+      userAgent: capture.userAgent
     });
     return createEmbeddedSigningSession(db, {
       organizationId: context.organizationId,
@@ -235,6 +251,7 @@ export async function completeManagementSyntheticSigningAction(formData: FormDat
   const context = await requirePermission('legal.signature.manage');
   const parsed = z.object({ embeddedSigningSessionId: z.string().uuid(), workflowInstanceId: z.string().uuid(), typedLegalName: z.string().trim().min(2).max(180) }).parse(Object.fromEntries(formData));
   if (!affirmative(formData.get('signatureIntent')) || !affirmative(formData.get('identityAssertion'))) throw new Error('signature intent and identity assertion are required');
+  const capture = await requestCaptureEvidence();
   await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => completeSyntheticEmbeddedSession(db, {
     organizationId: context.organizationId,
     embeddedSigningSessionId: parsed.embeddedSigningSessionId,
@@ -242,7 +259,9 @@ export async function completeManagementSyntheticSigningAction(formData: FormDat
     affirmativeSignatureIntent: true,
     identityAssertion: true,
     authenticatedUserId: context.session.userId,
-    actorType: 'management'
+    actorType: 'management',
+    ipAddress: capture.ipAddress,
+    userAgent: capture.userAgent
   }));
   revalidatePath(`/legal-workflows/${parsed.workflowInstanceId}`);
   redirect(`/legal-workflows/${parsed.workflowInstanceId}`);
