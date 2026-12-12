@@ -69,4 +69,10 @@ describe('Datatruck CSV adapter foundation', () => {
     expect(rows[1]?.errors.join(' ')).toMatch(/must reference a freight_transaction/);
   });
 
+
+  it('fails settlement-line rows closed until settlement import processing exists', () => {
+    const rows = validateDatatruckCsvRows([{ entity_type: 'settlement_line', external_record_id: 's-1', settlement_external_record_id: 'stmt-1', line_type: 'linehaul', amount_cents: '100' }]);
+    expect(rows[0]?.errors.join(' ')).toMatch(/not implemented/);
+  });
+
 });

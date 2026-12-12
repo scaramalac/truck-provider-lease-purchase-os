@@ -75,6 +75,7 @@ export function validateDatatruckCsvRows(rows: Record<string, string>[]) {
     for (const required of requirements[entityType] ?? []) {
       if (!row[required]) errors.push(`${required}: required for ${entityType}`);
     }
+    if (entityType === 'settlement_line') errors.push('settlement_line: import processing is not implemented; failing closed rather than marking unimported rows linked');
     if (row.model_year && !/^\d{4}$/.test(row.model_year)) errors.push('model_year: must be four digits');
     if (row.gross_amount_cents && !/^-?\d+$/.test(row.gross_amount_cents)) errors.push('gross_amount_cents: must be integer cents');
     if (row.amount_cents && !/^-?\d+$/.test(row.amount_cents)) errors.push('amount_cents: must be integer cents');
