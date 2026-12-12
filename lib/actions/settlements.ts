@@ -339,6 +339,7 @@ export async function reverseSettlementAction(formData: FormData) {
                 updated_at=now()
            from contractor_service_elections election
           where ce.organization_id=$1 and ce.id=any($3::uuid[])
+            and ce.status in ('settled','paid')
             and election.organization_id=ce.organization_id
             and election.id=ce.contractor_service_election_id`,
         [context.organizationId, recognitionReversalPosted.rows[0]!.post_journal_entry, recognition.chargeCycles.map((charge) => charge.chargeId)]
