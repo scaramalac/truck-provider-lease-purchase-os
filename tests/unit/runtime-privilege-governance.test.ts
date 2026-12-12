@@ -62,9 +62,11 @@ describe('runtime privilege governance', () => {
     const migrationDatabaseUrl = process.env.MIGRATION_DATABASE_URL;
     expect(migrationDatabaseUrl).toBeTruthy();
     const functionName = `unregistered_secdef_probe_${suffix()}`;
+    const runtimeRole = decodeURIComponent(new URL(process.env.DATABASE_URL ?? '').username);
+    expect(runtimeRole).toBeTruthy();
     await expect(systemDb(async (db) => {
       await db.query(`create or replace function public.${functionName}() returns void language plpgsql security definer set search_path = pg_catalog, public as $$ begin end; $$`);
-      await expect(db.query(`select public.align_runtime_privileges($1)`, ['lpos_runtime'])).rejects.toThrow(/missing runtime execution policy/);
+      await expect(db.query(`select public.align_runtime_privileges($1)`, [runtimeRole])).rejects.toThrow(/missing runtime execution policy/);
       throw new Error('rollback unregistered security definer probe');
     }, migrationDatabaseUrl)).rejects.toThrow('rollback unregistered security definer probe');
   });
