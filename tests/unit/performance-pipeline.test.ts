@@ -30,7 +30,7 @@ describe('synthetic performance fleet and calculation pipeline', () => {
   it('represents the required diverse scenarios and protected/deduplicated evidence', async () => {
     const organizationId = await firstOrganization();
     const result = await systemDb(async (db) => db.query<{
-      protected_events: string; duplicate_sources: string; planned_home_days: string; safety_refusals: string; deferred_obligations: string; overdue_obligations: string; coaching_plans: string; equipment_incidents: string; compliance_records: string; complaints: string; qualification_statuses: string; telematics_events: string;
+      protected_events: string; duplicate_sources: string; planned_home_days: string; safety_refusals: string; deferred_obligations: string; overdue_obligations: string; coaching_plans: string; equipment_incidents: string; compliance_records: string; complaints: string; qualification_statuses: string; telematics_events: string; conduct_events: string; conduct_sources: string;
     }>(
       `select
         (select count(*)::text from performance_canonical_events where organization_id=$1 and event_category='protected') protected_events,
@@ -44,7 +44,9 @@ describe('synthetic performance fleet and calculation pipeline', () => {
         (select count(*)::text from performance_compliance_records where organization_id=$1) compliance_records,
         (select count(*)::text from performance_complaints where organization_id=$1) complaints,
         (select count(*)::text from performance_qualification_statuses where organization_id=$1) qualification_statuses,
-        (select count(*)::text from performance_telematics_events where organization_id=$1) telematics_events`,
+        (select count(*)::text from performance_telematics_events where organization_id=$1) telematics_events,
+        (select count(*)::text from performance_canonical_events where organization_id=$1 and canonical_key like 'SYN-P10-CONDUCT-%' and attribution_status='verified_attributable' and scoring_included=true) conduct_events,
+        (select count(*)::text from performance_event_source_records where organization_id=$1 and source_identifier like 'SYN-P10-CONDUCT-%-REVIEW' and source_type='manual_review') conduct_sources`,
       [organizationId]
     ));
     expect(Number(result.rows[0]!.protected_events)).toBeGreaterThanOrEqual(1);
@@ -59,6 +61,10 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     expect(Number(result.rows[0]!.complaints)).toBeGreaterThanOrEqual(8);
     expect(Number(result.rows[0]!.qualification_statuses)).toBeGreaterThanOrEqual(4);
     expect(Number(result.rows[0]!.telematics_events)).toBeGreaterThan(100);
+    expect(Number(result.rows[0]!.conduct_events)).toBeGreaterThanOrEqual(4);
+    expect(Number(result.rows[0]!.conduct_sources)).toBeGreaterThanOrEqual(4);
+    expect(Number(result.rows[0]!.conduct_events)).toBeGreaterThanOrEqual(4);
+    expect(Number(result.rows[0]!.conduct_sources)).toBe(Number(result.rows[0]!.conduct_events));
   });
 
   it('calculates scenario outcomes without revenue overriding safety or outage fabrication', async () => {
@@ -102,6 +108,45 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     expect(Number(result.rows[0]?.company_productivity_results)).toBeGreaterThan(0);
   });
 
+
+
+
+  it('derives professional conduct observations from verified objective incident counts', async () => {
+    const organizationId = await firstOrganization();
+    const result = await systemDb(async (db) => db.query<{ legal_name: string; metric_code: string; total: string }>(
+      `select c.legal_name,o.metric_code,sum(o.numerator)::text total
+       from performance_metric_observations o join contractors c on c.id=o.contractor_id and c.organization_id=o.organization_id
+       where o.organization_id=$1 and c.legal_name in ('Synthetic Performance Contractor 21 LLC','Synthetic Performance Contractor 22 LLC')
+         and o.subject_type='contractor' and o.metric_code in ('material_contract_breach_weighted','dishonesty_unauthorized_conduct_weighted')
+       group by c.legal_name,o.metric_code`,
+      [organizationId]
+    ));
+    const value = (name: string, metric: string) => Number(result.rows.find((row) => row.legal_name === name && row.metric_code === metric)?.total ?? 0);
+    expect(value('Synthetic Performance Contractor 21 LLC', 'material_contract_breach_weighted')).toBe(2);
+    expect(value('Synthetic Performance Contractor 22 LLC', 'dishonesty_unauthorized_conduct_weighted')).toBe(2);
+    const linked = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from performance_metric_observations
+       where organization_id=$1 and subject_type='contractor'
+         and metric_code in ('material_contract_breach_weighted','dishonesty_unauthorized_conduct_weighted')
+         and source_references::text like '%SYN-P10-CONDUCT-%'`,
+      [organizationId]
+    ));
+    expect(Number(linked.rows[0]!.count)).toBe(4);
+  });
+
+  it('keeps official methodology metadata separate from internal configurable severity', async () => {
+    const organizationId = await firstOrganization();
+    const result = await systemDb(async (db) => db.query<{ total: string; internal_weighted: string; independent_representation: string }>(
+      `select count(*)::text total,
+        count(*) filter (where internal_severity_weight in (1,3,6,10))::text internal_weighted,
+        count(*) filter (where official_severity_weight is null or official_severity_weight <> internal_severity_weight)::text independent_representation
+       from performance_violations where organization_id=$1`,
+      [organizationId]
+    ));
+    expect(Number(result.rows[0]!.total)).toBeGreaterThan(0);
+    expect(result.rows[0]!.total).toBe(result.rows[0]!.internal_weighted);
+    expect(result.rows[0]!.total).toBe(result.rows[0]!.independent_representation);
+  });
 
   it('rolls profitability correlation scores and financial evidence across matching 12-month periods', async () => {
     const organizationId = await firstOrganization();

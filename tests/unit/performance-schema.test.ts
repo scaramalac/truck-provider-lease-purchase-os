@@ -138,6 +138,32 @@ describe('performance intelligence schema controls', () => {
   });
 
 
+
+  it('blocks contractor manipulation of scores and source evidence while preserving protected dispute submission', async () => {
+    const fixture = await performanceFixture();
+    await expect(withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, contractorId: fixture.contractorId }, async (db) => db.query(
+      `insert into performance_score_snapshots(organization_id,contractor_id,driver_id,subject_type,policy_version_id,period_type,period_start,period_end,coverage_percent,rating_status,calculation_hash,explanation,synthetic)
+       values($1,$2,$3,'driver',$4,'calendar_month',date '2026-02-01',date '2026-02-28',100,'standard',$5,'{}'::jsonb,true)`,
+      [fixture.organizationId, fixture.contractorId, fixture.driverId, fixture.versionId, hash64(`blocked-${suffix()}`)]
+    ))).rejects.toThrow(/row-level security/i);
+    await expect(withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, contractorId: fixture.contractorId }, async (db) => db.query(
+      `insert into performance_canonical_events(organization_id,contractor_id,driver_id,canonical_key,event_type,event_category,occurred_at,severity,attribution_status,scoring_included,description,synthetic)
+       values($1,$2,$3,$4,'speeding','safety',now(),'minor','pending_investigation',false,'contractor manipulation attempt',true)`,
+      [fixture.organizationId, fixture.contractorId, fixture.driverId, `blocked-${suffix()}`]
+    ))).rejects.toThrow(/row-level security/i);
+    await expect(withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, contractorId: fixture.contractorId }, async (db) => db.query(
+      `insert into performance_metric_observations(organization_id,contractor_id,driver_id,subject_type,metric_code,period_type,period_start,period_end,numerator,denominator,confidence_status,source_references,derivation_method,derivation_hash,synthetic)
+       values($1,$2,$3,'driver','speeding_events_weighted','calendar_month',date '2026-02-01',date '2026-02-28',0,100,'complete','[]'::jsonb,'contractor_manipulation_attempt',$4,true)`,
+      [fixture.organizationId, fixture.contractorId, fixture.driverId, hash64(`blocked-observation-${suffix()}`)]
+    ))).rejects.toThrow(/row-level security/i);
+    const dispute = await withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, contractorId: fixture.contractorId }, async (db) => db.query(
+      `insert into performance_score_disputes(organization_id,contractor_id,driver_id,submitted_by_user_id,disagreement_text,supporting_evidence)
+       values($1,$2,$3,$4,'protected dispute submission','synthetic evidence') returning id`,
+      [fixture.organizationId, fixture.contractorId, fixture.driverId, fixture.userId]
+    ));
+    expect(dispute.rows).toHaveLength(1);
+  });
+
   it('grants performance UI permissions without broad contractor management access', async () => {
     await systemDb(async (db) => {
       const permissions = await db.query<{ code: string }>(`select code from permissions where code like 'performance.%'`);

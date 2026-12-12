@@ -53,6 +53,8 @@ Status: synthetic-development schema dictionary. The schema intentionally exclud
 | `performance_alert_rules` | Configurable synthetic alert thresholds and severity | rule type, threshold/comparison/severity/enabled state, population/configuration, synthetic flag, tenant RLS |
 | `performance_alert_events` | Deduplicated operational alert instances requiring human review | rule linkage, contractor/driver subject, dedupe key, severity/status, evidence detail, acknowledgement/resolution audit fields, tenant/contractor RLS |
 
+Migration `0105` hardens performance row-level security so contractor-scoped database contexts may read their own performance evidence and submit their own disputes/access logs, but cannot insert or manipulate score snapshots, metric results, policies, source evidence, alerts or adjudication records. Management write access remains server-enforced through `performance.*` permissions in addition to database RLS.
+
 ## Controlled vocabularies
 
 - Internal adverse-event severity weights: minor 1, moderate 3, serious 6, critical 10.
