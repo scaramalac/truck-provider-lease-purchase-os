@@ -6,6 +6,12 @@
 
 select set_config('app.actor_type','system',true);
 
+-- Freight replacements are ordered by actual insertion application order rather
+-- than created_at: PostgreSQL now() is transaction-start time, so a replacement
+-- import transaction can start before the original row yet still apply after it.
+alter table freight_transactions
+  add column if not exists revision_application_sequence bigint generated always as identity;
+
 create table if not exists ancillary_charge_ledger_links (
   id uuid primary key default gen_random_uuid(),
   organization_id uuid not null references organizations(id),

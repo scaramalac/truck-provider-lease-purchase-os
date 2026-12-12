@@ -158,6 +158,16 @@ describe('ancillary charge settlement ledger cycles', () => {
       [organizationId, setup.contractorId, setup.contractInstanceId, `CYCLE-INITIAL-FREIGHT-${tag}-0`, addDays(periodStart, 0)]
     ));
 
+    await systemDb(async (db) => db.query(
+      `update freight_transactions replacement
+          set created_at=original.created_at-interval '1 day'
+         from freight_transactions original
+        where replacement.organization_id=$1 and original.organization_id=$1
+          and replacement.external_record_id=$2 and original.external_record_id=$2
+          and replacement.revision_identifier='revised' and original.revision_identifier='original'`,
+      [organizationId, `CYCLE-INITIAL-FREIGHT-${tag}-0`]
+    ));
+
     await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: firstSettlementId, reversalReason: 'synthetic exact reversal cycle validation' }), poster!, '/settlements?reversed=1');
 
     const reopened = await systemDb(async (db) => db.query<{ status: string; settlement_line_id: string; journal_entry_id: string; reversal_journal_entry_id: string; reversal_links: string }>(
@@ -242,7 +252,7 @@ describe('ancillary charge settlement ledger cycles', () => {
     await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: secondSettlementId, reversalReason: 'synthetic reissue reversal validation' }), poster!, '/settlements?reversed=1');
     const revisionState = await systemDb(async (db) => db.query<{ revision_identifier: string; status: string; settlement_statement_id: string | null }>(
       `select revision_identifier,status,settlement_statement_id::text from freight_transactions
-        where organization_id=$1 and external_record_id=$2 order by created_at,revision_identifier`,
+        where organization_id=$1 and external_record_id=$2 order by revision_application_sequence`,
       [organizationId, `CYCLE-INITIAL-FREIGHT-${tag}-0`]
     ));
     expect(revisionState.rows).toEqual([
