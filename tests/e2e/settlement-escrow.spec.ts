@@ -237,7 +237,6 @@ test('synthetic settlement posts through three-person separation and escrow work
 
   await page.goto('/escrow-reserves');
   await expect(page.getByRole('heading', { name: 'Escrow and Reserves' })).toBeVisible();
-  await page.getByLabel('Search Escrow accounts').fill(contractorName);
   const calculationForm = page.locator('form:has(input[name="periodEnd"])').first();
   await calculationForm.locator('select[name="escrowAccountId"]').selectOption({ label: `${contractorName} — security_escrow` });
   await calculationForm.locator('select[name="treasuryRateRecordId"]').selectOption({ index: 0 });

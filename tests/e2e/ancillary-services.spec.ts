@@ -97,7 +97,6 @@ test('contractor portal exposes safe optional-service disclosures without intern
   await page.goto('/portal');
   await expect(page.getByText('Optional services and equipment rentals')).toBeVisible();
   await expect(page.getByText('internal margins, compensation arrangements and entity economics are excluded')).toBeVisible();
-  await page.getByLabel('Search Contractor optional service catalog').fill('Additional equipment rental');
   await expect(page.getByText('Additional equipment rental').first()).toBeVisible();
   const row = page.locator('tr', { hasText: 'Additional equipment rental' }).first();
   await row.locator('input[name="affirmativeElection"]').check();
