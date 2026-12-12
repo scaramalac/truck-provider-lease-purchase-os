@@ -1,0 +1,11 @@
+# Deployment automation skeleton
+
+Provider-neutral operational scripts for Phase 13. They do not deploy services or activate production workflows.
+
+- `scripts/validate-environment.sh <environment>`: validates required environment shape, explicit operator confirmation, and distinct database role identities for runtime/migration/backup credentials;
+- `scripts/backup-database.sh <environment>`: writes a PostgreSQL custom-format backup, SHA-256 digest, and manifest using `BACKUP_DATABASE_URL` for staging/production after proving backup/runtime role separation;
+- `scripts/restore-database.sh <environment> <backup-file>`: restores only after explicit destructive-restore confirmation into `RESTORE_DATABASE_URL` and after verifying the target database's `app.environment` identity;
+- `scripts/grant-runtime-access.sh`: reapplies least-privilege runtime database grants after migrations or restore drills;
+- `scripts/staging-smoke.sh`: runs synthetic staging migrations, runtime grants, seed, and validation checks.
+
+Database URLs are read from the process environment. `scripts/pg_exec.py` converts them to libpq `PG*` variables inside the child process so passwords are not passed as command-line arguments. Do not write database URLs to files or pass them through shared logs.
