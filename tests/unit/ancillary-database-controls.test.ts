@@ -135,6 +135,10 @@ describe('ancillary database controls', () => {
       [setup.organizationId, contractorId, setup.serviceId, setup.versionId, consent.evidenceReferenceId, consent.termsHash, JSON.stringify(consent.termsPayload), consent.termsCanonical, consent.requestKey]
     ));
     expect(election.rows[0]?.id).toBeTruthy();
+    const corrected = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'corrected', actorUserId: approver!, priorEventId: verified.status !== 'conflict' ? verified.id : '', idempotencyKey: `cor-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'custodial reconciliation reversed after error' }));
+    expect(corrected.status).toBe('created');
+    const quarantined = await systemDb(async (db) => db.query<{ status: string }>(`select status from contractor_service_elections where organization_id=$1 and id=$2`, [setup.organizationId, election.rows[0]!.id]));
+    expect(quarantined.rows[0]?.status).toBe('legacy_evidence_required');
   });
 
   it('revalidates service legality on activation and blocks contractor-directed initial active elections', async () => {
