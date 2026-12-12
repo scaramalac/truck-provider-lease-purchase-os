@@ -146,6 +146,18 @@ describe('typed evidence and approval primitives', () => {
     const approvalEventId = approved.status !== 'conflict' ? approved.id : '';
     const corrected = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'corrected', actorUserId: reviewer!, idempotencyKey: randomUUID(), priorEventId: approvalEventId, decisionReason: 'corrected with exact lineage' }));
     expect(corrected.status).toBe('created');
+    const secondRoot = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: randomUUID() }));
+    expect(secondRoot.status).toBe('conflict');
+    const siblingReview = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'reviewed', actorUserId: approver!, idempotencyKey: randomUUID(), priorEventId: preparedId, decisionReason: 'attempted sibling review' }));
+    expect(siblingReview.status).toBe('conflict');
+    const chainCounts = await systemDb(async (db) => db.query<{ roots: string; consumedPrepared: string }>(
+      `select count(*) filter (where event_type in ('prepared','submitted'))::text roots,
+              count(*) filter (where prior_event_id=$4)::text "consumedPrepared"
+         from approval_events where organization_id=$1 and subject_type=$2 and subject_id=$3`,
+      [ids.organizationId,base.subjectType,subjectId,preparedId]
+    ));
+    expect(Number(chainCounts.rows[0]!.roots)).toBe(1);
+    expect(Number(chainCounts.rows[0]!.consumedPrepared)).toBe(1);
     await expect(systemDb(async (db) => db.query(`update approval_events set decision_reason='mutated' where organization_id=$1 and id=$2`, [ids.organizationId,approvalEventId]))).rejects.toThrow();
 
     const selfSubject = randomUUID();
@@ -178,6 +190,42 @@ describe('typed evidence and approval primitives', () => {
     const correct = await withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: ids.contractorId, userId: ids.contractorUserId }, async (db) => recordEvidenceReference(db, input));
     expect(correct.status).toBe('created');
     await expect(withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: ids.contractorId, userId: ids.userIds[0]! }, async (db) => recordEvidenceReference(db, { ...input, idempotencyKey: randomUUID() }))).rejects.toThrow('authenticated user context');
+  });
+
+  it('isolates contractor evidence reads and writes across contractors', async () => {
+    const ids = await fixture();
+    if (!ids.contractorUserId) throw new Error('seeded active contractor portal user is required');
+    const document = await createEvidenceDocument(ids, `rls-${randomUUID()}`);
+    const input: EvidenceReferenceInput = {
+      ...evidenceInput(ids, document, 'contractor-rls'),
+      evidenceType: 'contractor_consent',
+      purpose: 'Contractor consent evidence isolation fixture',
+      submittedBy: ids.contractorUserId,
+      actorType: 'contractor'
+    };
+    const created = await withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: ids.contractorId, userId: ids.contractorUserId }, async (db) => recordEvidenceReference(db, input));
+    expect(created.status).toBe('created');
+    const evidenceId = created.status !== 'conflict' ? created.id : '';
+
+    const other = await systemDb(async (db) => {
+      const contractor = await db.query<{ id: string }>(
+        `insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`,
+        [ids.organizationId,`Synthetic Other Contractor ${randomUUID()}`]
+      );
+      const user = await db.query<{ id: string }>(
+        `insert into users(email,full_name,status) values($1,$2,'active') returning id`,
+        [`synthetic-other-${randomUUID()}@example.invalid`,`Synthetic Other Contractor ${randomUUID()}`]
+      );
+      await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`, [ids.organizationId,contractor.rows[0]!.id,user.rows[0]!.id]);
+      return { contractorId: contractor.rows[0]!.id, userId: user.rows[0]!.id };
+    });
+
+    const visible = await withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: other.contractorId, userId: other.userId }, async (db) => db.query<{ id: string }>(
+      `select id from evidence_references where organization_id=$1 and id=$2`,
+      [ids.organizationId,evidenceId]
+    ));
+    expect(visible.rowCount).toBe(0);
+    await expect(withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: other.contractorId, userId: other.userId }, async (db) => recordEvidenceReference(db, { ...input, idempotencyKey: randomUUID(), submittedBy: other.userId }))).rejects.toThrow();
   });
 
   it('binds management evidence and approval attribution to the authenticated database actor context', async () => {
