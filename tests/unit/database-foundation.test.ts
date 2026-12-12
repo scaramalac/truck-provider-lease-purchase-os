@@ -521,9 +521,8 @@ describe('PostgreSQL foundation controls', () => {
     const tag = suffix();
     const setup = await systemDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
-      const dayOffset = parseInt(tag.slice(0, 6), 16) % 1000;
-      const insertedPeriod = await db.query<{ id: string }>(`insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status,closed_at,closed_by) values($1,$2,date '2025-01-01' + $4::int,date '2025-01-31' + $4::int,'closed',now(),$3) on conflict do nothing returning id`, [organizationId, entity.rows[0]!.id, userId, dayOffset]);
-      const periodId = insertedPeriod.rows[0]?.id ?? (await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start=date '2025-01-01' + $3::int`, [organizationId, entity.rows[0]!.id, dayOffset])).rows[0]!.id;
+      const insertedPeriod = await db.query<{ id: string }>(`insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status,closed_at,closed_by) values($1,$2,date '2099-01-01',date '2099-01-31','closed',now(),$3) on conflict do nothing returning id`, [organizationId, entity.rows[0]!.id, userId]);
+      const periodId = insertedPeriod.rows[0]?.id ?? (await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start=date '2099-01-01' and period_end=date '2099-01-31'`, [organizationId, entity.rows[0]!.id])).rows[0]!.id;
       return { entityId: entity.rows[0]!.id, periodId };
     });
     await expect(systemDb(async (db) => {
@@ -533,7 +532,7 @@ describe('PostgreSQL foundation controls', () => {
       const actors = await financialActors(db, organizationId, tag);
       const batchId = await approvedPostingBatch(db, organizationId, setup.entityId, `closed-${tag}`, actors);
       const lines = JSON.stringify([{ ledger_account_id: expense, debit_cents: 1000 },{ ledger_account_id: cash, credit_cents: 1000 }]);
-      const entryDate = new Date(Date.UTC(2025, 0, 16 + (parseInt(tag.slice(0, 6), 16) % 1000))).toISOString().slice(0, 10);
+      const entryDate = '2099-01-16';
       await db.query(`select post_journal_entry($1,$2,$3,$4,$7::date,'closed period',$5::jsonb,$6)`, [organizationId, setup.entityId, batchId, setup.periodId, lines, actors.poster, entryDate]);
     })).rejects.toThrow(/closed accounting period/);
   });
