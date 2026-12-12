@@ -512,6 +512,12 @@ export async function reviewDatatruckImportBatch(db: PoolClient, input: { organi
 export async function approveDatatruckImportBatch(db: PoolClient, input: { organizationId: string; actorUserId: string; batchId: string }): Promise<DatatruckApprovalResult> {
   const context = await batchContext(db, input.organizationId, input.batchId);
   if (context.uploaderUserId === input.actorUserId) throw new Error('Import approval requires an approver independent of the uploader');
+  const batchReview = await db.query<{ actor_user_id: string }>(
+    `select actor_user_id::text from audit_events where organization_id=$1 and action='integration.csv_import_reviewed' and entity_type='integration_import_batch' and entity_id=$2 order by created_at limit 1`,
+    [input.organizationId, input.batchId]
+  );
+  if (!batchReview.rows[0]) throw new Error('Import approval requires recorded independent batch review');
+  if (batchReview.rows[0].actor_user_id === input.actorUserId) throw new Error('Import approval requires an approver independent of the batch reviewer');
   for (const row of context.rows) {
     const reviewed = await db.query<{ id: string; actor_user_id: string; evidence_reference_id: string | null }>(
       `select id,actor_user_id::text,evidence_reference_id from approval_events where organization_id=$1 and subject_type='freight_transaction' and subject_id=$2 and approval_scope='evidence' and event_type='reviewed' order by created_at desc limit 1`,
