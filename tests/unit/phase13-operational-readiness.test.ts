@@ -63,6 +63,15 @@ describe('Phase 13 operational readiness validator', () => {
     expect(result.stderr).toContain('missing required monitoring alerts');
   });
 
+  it('fails when severity is not a YAML mapping value', () => {
+    const root = copyFixtureTree();
+    const alertsPath = path.join(root, 'infra/monitoring/alerts.yml');
+    writeFileSync(alertsPath, readFileSync(alertsPath, 'utf8').replace('severity: critical', 'severity:# pending'));
+    const result = runValidator(root);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('lacks a severity label');
+  });
+
   it('fails when a monitoring alert sensitive-data boundary is commented out', () => {
     const root = copyFixtureTree();
     const alertsPath = path.join(root, 'infra/monitoring/alerts.yml');
@@ -110,6 +119,21 @@ describe('Phase 13 operational readiness validator', () => {
       readFileSync(smokePath, 'utf8').replace(
         'bash deploy/scripts/grant-runtime-access.sh',
         '# bash deploy/scripts/grant-runtime-access.sh'
+      )
+    );
+    const result = runValidator(root);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('deploy/scripts/staging-smoke.sh missing required control');
+  });
+
+  it('fails when a shell control operator comments out the smoke grant command', () => {
+    const root = copyFixtureTree();
+    const smokePath = path.join(root, 'deploy/scripts/staging-smoke.sh');
+    writeFileSync(
+      smokePath,
+      readFileSync(smokePath, 'utf8').replace(
+        'bash deploy/scripts/grant-runtime-access.sh',
+        'true;# bash deploy/scripts/grant-runtime-access.sh'
       )
     );
     const result = runValidator(root);

@@ -25,7 +25,15 @@ def read_text(relative_path: Path, failures: list[str]) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def strip_line_comment(line: str, slash_comments: bool = False, hash_requires_whitespace: bool = False) -> str:
+def hash_comment_start(line: str, index: int, comment_style: str) -> bool:
+    if comment_style == "yaml":
+        return index == 0 or line[index - 1].isspace()
+    if comment_style == "shell":
+        return index == 0 or line[index - 1].isspace() or line[index - 1] in ";|&()"
+    return True
+
+
+def strip_line_comment(line: str, slash_comments: bool = False, comment_style: str = "hash") -> str:
     in_single = False
     in_double = False
     escaped = False
@@ -44,18 +52,18 @@ def strip_line_comment(line: str, slash_comments: bool = False, hash_requires_wh
             continue
         if in_single or in_double:
             continue
-        if character == "#" and (not hash_requires_whitespace or index == 0 or line[index - 1].isspace()):
+        if character == "#" and hash_comment_start(line, index, comment_style):
             return line[:index]
         if slash_comments and character == "/" and index + 1 < len(line) and line[index + 1] == "/":
             return line[:index]
     return line
 
 
-def active_text(text: str, slash_comments: bool = False, hash_requires_whitespace: bool = False) -> str:
+def active_text(text: str, slash_comments: bool = False, comment_style: str = "hash") -> str:
     if slash_comments:
         text = re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL)
     return "\n".join(
-        strip_line_comment(line, slash_comments, hash_requires_whitespace) for line in text.splitlines()
+        strip_line_comment(line, slash_comments, comment_style) for line in text.splitlines()
     )
 
 
@@ -93,7 +101,7 @@ def yaml_scalar(value: str) -> str:
 def alert_blocks(text: str) -> dict[str, str]:
     blocks: dict[str, list[str]] = {}
     current_name: str | None = None
-    for line in active_text(text, hash_requires_whitespace=True).splitlines():
+    for line in active_text(text, comment_style="yaml").splitlines():
         match = re.match(r"\s*-\s+alert:\s*(.+?)\s*$", line)
         if match:
             current_name = yaml_scalar(match.group(1))
@@ -104,7 +112,7 @@ def alert_blocks(text: str) -> dict[str, str]:
 
 
 def has_yaml_key(block: str, key: str) -> bool:
-    return any(re.match(rf"^\s*{re.escape(key)}\s*:\s*\S", line) for line in block.splitlines())
+    return any(re.match(rf"^\s*{re.escape(key)}\s*:\s+\S", line) for line in block.splitlines())
 
 
 def hcl_number_value(text: str, key: str) -> Decimal | None:
@@ -223,7 +231,7 @@ def main() -> int:
 
     for script_path, snippets in policy["requiredScriptSnippets"].items():
         relative_script = Path(script_path)
-        script_text = active_text(read_text(relative_script, failures), hash_requires_whitespace=True)
+        script_text = active_text(read_text(relative_script, failures), comment_style="shell")
         absolute_script = REPO_ROOT / relative_script
         check(
             absolute_script.is_file() and os.access(absolute_script, os.X_OK),
