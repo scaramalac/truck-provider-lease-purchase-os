@@ -10,7 +10,7 @@ describe('contractor portal mutation and exposure boundary', () => {
     expect(action).toContain("requireContractorContext('ancillary.elect_self')");
     expect(action).toContain("actorType: 'contractor'");
     expect(action).toContain("active=true and (required_legal_approval=false or legal_approval_status='approved')");
-    expect(action).toContain("status='approved_for_modeling'");
+    expect(action).toContain('contractor_ancillary_price_options');
     expect(action).toContain('effective_from<=current_date');
   });
 
@@ -22,6 +22,9 @@ describe('contractor portal mutation and exposure boundary', () => {
     expect(portal).not.toContain('select ppe.* from purchase_payment_events');
     expect(portal).not.toContain('select t.*,a.account_type from escrow_transactions');
     expect(portal).not.toContain('actual_monthly_premium_cents');
+    expect(portal).toContain('contractor_ancillary_charge_disclosures');
+    expect(portal).toContain('contractor_rental_equipment_disclosures');
+    expect(portal).toContain('contractor_maintenance_service_disclosures');
   });
 
   it('proves contractor service election inserts are scoped to the authenticated contractor identity', async () => {
@@ -50,8 +53,10 @@ describe('contractor portal mutation and exposure boundary', () => {
       return { contractorA: contractorA.rows[0]!.id, contractorB: contractorB.rows[0]!.id, serviceId: service.rows[0]!.id, versionId: version.rows[0]!.id };
     });
     await withDbContext({ actorType: 'contractor', organizationId, contractorId: fixture.contractorA }, async (db) => {
-      const visibleVersions = await db.query<{ id: string }>(`select id from ancillary_service_price_versions where organization_id=$1 and service_catalog_id=$2 order by version`, [organizationId, fixture.serviceId]);
+      const visibleVersions = await db.query<{ id: string }>(`select price_version_id id from contractor_ancillary_price_options where organization_id=$1 and service_catalog_id=$2 order by version`, [organizationId, fixture.serviceId]);
       expect(visibleVersions.rows.map((row) => row.id)).toEqual([fixture.versionId]);
+      const internalColumns = await db.query(`select actual_cost_cents from ancillary_service_price_versions where organization_id=$1 and service_catalog_id=$2 limit 1`, [organizationId, fixture.serviceId]);
+      expect(internalColumns.rows).toHaveLength(0);
       await db.query(
         `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,synthetic)
          values($1,$2,$3,$4,'elected_pending_activation',true,true)`,
@@ -63,5 +68,10 @@ describe('contractor portal mutation and exposure boundary', () => {
         [organizationId, fixture.contractorB, fixture.serviceId, fixture.versionId]
       )).rejects.toThrow(/row-level security|violates row-level security/);
     });
+    await expect(systemDb(async (db) => db.query(
+      `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,status,contractor_price_cents,billing_frequency,version_hash,approved_by,approved_at)
+       values($1,$2,3,current_date,'approved_for_modeling',13000,'weekly',$3,$4,now())`,
+      [organizationId, fixture.serviceId, `${tag}overlap`.padEnd(64, '0').slice(0, 64), userId]
+    ))).rejects.toThrow(/must not overlap/);
   });
 });

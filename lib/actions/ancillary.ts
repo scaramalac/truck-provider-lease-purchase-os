@@ -155,7 +155,7 @@ export async function electOptionalServiceAction(formData: FormData) {
     await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
       const service = await db.query<{ id: string; inclusion_key: string | null }>(`select id,inclusion_key from ancillary_service_catalog where id=$1 and organization_id=$2 and active=true and (required_legal_approval=false or legal_approval_status='approved')`, [serviceId, context.organizationId]);
       if (!service.rows[0]) redirect('/portal?ancillary_error=service-not-found');
-      const version = await db.query<{ id: string }>(`select id from ancillary_service_price_versions where organization_id=$1 and service_catalog_id=$2 and status='approved_for_modeling' and effective_from<=current_date and (effective_to is null or effective_to>current_date) order by version desc limit 1`, [context.organizationId, serviceId]);
+      const version = await db.query<{ id: string }>(`select price_version_id id from contractor_ancillary_price_options where organization_id=$1 and service_catalog_id=$2 and effective_from<=current_date and (effective_to is null or effective_to>current_date) order by version desc limit 1`, [context.organizationId, serviceId]);
       if (!version.rows[0]) redirect('/portal?ancillary_error=price-version-not-found');
       const contractor = await db.query(`select id from contractors where id=$1 and organization_id=$2`, [context.contractorId, context.organizationId]);
       if (!contractor.rows[0]) redirect('/portal?ancillary_error=contractor-not-found');
