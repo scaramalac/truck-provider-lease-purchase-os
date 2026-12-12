@@ -98,6 +98,8 @@ describe('document upload idempotency', () => {
     expect(created.status).toBe('created');
     const documentObjectId = created.status === 'created' ? created.documentObjectId : '';
     const mutableAttempts = [
+      `update document_objects set id='00000000-0000-0000-0000-000000000001' where organization_id='${fixture.organizationId}' and id='${documentObjectId}'`,
+      `update document_objects set organization_id='00000000-0000-0000-0000-000000000001' where organization_id='${fixture.organizationId}' and id='${documentObjectId}'`,
       `update document_objects set idempotency_key='changed-key-evidence' where organization_id='${fixture.organizationId}' and id='${documentObjectId}'`,
       `update document_objects set original_filename='changed.txt' where organization_id='${fixture.organizationId}' and id='${documentObjectId}'`,
       `update document_objects set malware_scan_status='suspicious' where organization_id='${fixture.organizationId}' and id='${documentObjectId}'`,
