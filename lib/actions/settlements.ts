@@ -381,9 +381,19 @@ export async function reverseSettlementAction(formData: FormData) {
       [context.organizationId, settlementId]
     );
     await db.query(
-      `update freight_transactions
+      `update freight_transactions freight
           set status='approved_for_settlement',settlement_statement_id=null
-        where organization_id=$1 and settlement_statement_id=$2 and status='settled'`,
+        where freight.organization_id=$1 and freight.settlement_statement_id=$2 and freight.status='settled'
+          and not exists (
+            select 1
+              from freight_transactions replacement
+             where replacement.organization_id=freight.organization_id
+               and replacement.provider=freight.provider
+               and replacement.contractor_id=freight.contractor_id
+               and replacement.external_record_id=freight.external_record_id
+               and replacement.revision_identifier<>freight.revision_identifier
+               and replacement.status<>'void'
+          )`,
       [context.organizationId, settlementId]
     );
     const reserveContributions = await db.query<{ id: string; escrow_account_id: string; amount_cents: string; principal_effect_cents: string; interest_effect_cents: string; settlement_line_id: string | null; source_reference: string | null }>(

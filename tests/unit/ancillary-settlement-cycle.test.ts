@@ -152,6 +152,12 @@ describe('ancillary charge settlement ledger cycles', () => {
     const firstSettlementLineId = firstLinkage.rows[0]!.settlement_line_id;
     const firstJournalEntryId = firstLinkage.rows[0]!.journal_entry_id;
 
+    await systemDb(async (db) => db.query(
+      `insert into freight_transactions(organization_id,contractor_id,contract_instance_id,provider,external_record_id,revision_identifier,freight_date,linehaul_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,status,synthetic)
+       values($1,$2,$3,'synthetic',$4,'revised',$5::date,625000,0,2100,100,$5::date,'approved_for_settlement',true)`,
+      [organizationId, setup.contractorId, setup.contractInstanceId, `CYCLE-INITIAL-FREIGHT-${tag}-0`, addDays(periodStart, 0)]
+    ));
+
     await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: firstSettlementId, reversalReason: 'synthetic exact reversal cycle validation' }), poster!, '/settlements?reversed=1');
 
     const reopened = await systemDb(async (db) => db.query<{ status: string; settlement_line_id: string; journal_entry_id: string; reversal_journal_entry_id: string; reversal_links: string }>(
@@ -184,11 +190,15 @@ describe('ancillary charge settlement ledger cycles', () => {
     ));
     expect(secondStatement.rows[0]!.source_reference).toContain('-reissue-2');
     const secondSettlementId = secondStatement.rows[0]!.id;
-    const reissuedFreight = await systemDb(async (db) => db.query<{ count: string }>(
-      `select count(*)::text count from freight_transactions where organization_id=$1 and settlement_statement_id=$2 and external_record_id like $3`,
+    const reissuedFreight = await systemDb(async (db) => db.query<{ external_record_id: string; revision_identifier: string }>(
+      `select external_record_id,revision_identifier from freight_transactions where organization_id=$1 and settlement_statement_id=$2 and external_record_id like $3 order by external_record_id,revision_identifier`,
       [organizationId, secondSettlementId, `CYCLE-%${tag}%`]
     ));
-    expect(reissuedFreight.rows[0]!.count).toBe('3');
+    expect(reissuedFreight.rows).toEqual([
+      { external_record_id: `CYCLE-FREIGHT-${tag}`, revision_identifier: 'original' },
+      { external_record_id: `CYCLE-INITIAL-FREIGHT-${tag}-0`, revision_identifier: 'revised' },
+      { external_record_id: `CYCLE-INITIAL-FREIGHT-${tag}-1`, revision_identifier: 'original' }
+    ]);
     await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: secondSettlementId }), approver!, '/settlements?approved=1');
     await expectActionRedirect(postSettlementAction, settlementForm({ settlementId: secondSettlementId }), poster!, '/settlements?posted=1');
 
