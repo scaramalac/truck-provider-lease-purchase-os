@@ -58,6 +58,14 @@ describe('operational readiness workflow', () => {
     const evaluated = evaluateOperationalReadiness(evidence);
     expect(evaluated.map((stage) => stage.status)).toEqual(operationalReadinessWorkflow.map(() => 'ready'));
   });
+
+  it('keeps pilot authorization blocked when only UAT signoff is missing', () => {
+    const evidence = Object.fromEntries(acceptanceFrameworkItems.map((item) => [item.id, item.id !== 'ACC-UAT-001']));
+    const evaluated = evaluateOperationalReadiness(evidence);
+    expect(evaluated.find((stage) => stage.id === 'OPS-04')?.status).toBe('evidence_required');
+    expect(evaluated.find((stage) => stage.id === 'OPS-04')?.missingEvidence).toEqual(['ACC-UAT-001']);
+    expect(evaluated.find((stage) => stage.id === 'OPS-05')?.status).toBe('blocked');
+  });
 });
 
 describe('synthetic pilot workflow', () => {

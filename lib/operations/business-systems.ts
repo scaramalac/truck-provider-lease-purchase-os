@@ -91,6 +91,14 @@ export const acceptanceFrameworkItems: AcceptanceFrameworkItem[] = [
     source: 'docs/PRODUCTION_READINESS.md minimum pre-pilot evidence package'
   },
   {
+    id: 'ACC-UAT-001',
+    domain: 'operations',
+    approvalRequired: 'Management UAT execution and acceptance using externally provisioned credentials in a production-like synthetic environment',
+    evidenceChecklist: ['completed management UAT walkthrough', 'desktop/mobile regression evidence', 'externally provisioned credential confirmation', 'explicit management UAT acceptance decision'],
+    activationBoundary: 'No pilot wave or real contractor enrollment while UAT signoff is missing.',
+    source: 'docs/PRODUCTION_READINESS.md pilot enrollment readiness and docs/REQUIREMENTS_TRACEABILITY.md REQ-070'
+  },
+  {
     id: 'ACC-MGT-001',
     domain: 'management',
     approvalRequired: 'Final written management go/no-go decision with named approvers and timestamps',
@@ -140,7 +148,7 @@ export const operationalReadinessWorkflow: OperationalReadinessStage[] = [
     id: 'OPS-04',
     title: 'Pilot operating procedure validation',
     objective: 'Validate contractor communications, reconciliation ownership, integration test evidence, and insurance analysis.',
-    requiredEvidence: ['ACC-INT-001', 'ACC-COM-001', 'ACC-INS-001'],
+    requiredEvidence: ['ACC-INT-001', 'ACC-COM-001', 'ACC-INS-001', 'ACC-UAT-001'],
     dependsOn: ['OPS-02', 'OPS-03'],
     activationBoundary: 'No real contractor outreach, vendor write-back, insurance charge, or reliance on live integrations.'
   },
