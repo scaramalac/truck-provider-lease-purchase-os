@@ -33,7 +33,9 @@ describe('legal artifact response boundaries', () => {
     const issueRoute = readFileSync('app/api/documents/[documentId]/download/route.ts', 'utf8');
     expect(issueRoute).not.toContain('/api/documents/download-session');
     expect(issueRoute).not.toContain('/api/documents/token/');
-    expect(issueRoute).toContain('readDocumentBytes(document.storage_key)');
+    expect(issueRoute).toContain('hashDocumentObject(document.storage_key)');
+    expect(issueRoute).toContain('createDocumentObjectReadStream(document.storage_key)');
+    expect(issueRoute).toContain('actorType: document.actor_type');
     expect(issueRoute).toContain("'cache-control': 'private,no-store'");
     expect(existsSync('app/api/documents/download-session/route.ts')).toBe(false);
     expect(existsSync('app/api/documents/token/[token]/route.ts')).toBe(false);

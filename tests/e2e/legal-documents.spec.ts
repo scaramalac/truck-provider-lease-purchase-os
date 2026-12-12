@@ -48,6 +48,13 @@ test('owner can search, preview, download, assemble, and inspect legal decision 
   expect(htmlArtifactResponse.csp).toContain("default-src 'none'");
   expect(htmlArtifactResponse.frame).toBe('SAMEORIGIN');
   expect(htmlArtifactResponse.cacheControl).toBe('private,no-store');
+  const missingArtifactResponse = await page.evaluate(async () => {
+    const response = await fetch('/api/legal-documents/version/00000000-0000-0000-0000-000000000000/html');
+    return { status: response.status, csp: response.headers.get('content-security-policy'), cacheControl: response.headers.get('cache-control') };
+  });
+  expect(missingArtifactResponse.status).toBe(404);
+  expect(missingArtifactResponse.csp).toContain("default-src 'none'");
+  expect(missingArtifactResponse.cacheControl).toBe('private,no-store');
   await expect(page.frameLocator('iframe[title="Security Escrow Agreement preview"]').getByText('Optional security escrow terms')).toBeVisible();
   await expect(page.getByText('Required inputs', { exact: true })).toBeVisible();
   await expect(page.getByText('Execution readiness status')).toBeVisible();

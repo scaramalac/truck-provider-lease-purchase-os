@@ -1,4 +1,6 @@
 import crypto from 'crypto';
+import { createReadStream } from 'node:fs';
+import type { Readable } from 'node:stream';
 import fs from 'fs/promises';
 import path from 'path';
 
@@ -64,6 +66,7 @@ export type StoredObject = {
 export interface PrivateObjectStorageBackend {
   putObject(organizationId: string, bytes: Buffer): Promise<StoredObject>;
   getObject(storageKey: string): Promise<Buffer>;
+  createObjectReadStream(storageKey: string): Readable;
 }
 
 class LocalPrivateObjectStorageBackend implements PrivateObjectStorageBackend {
@@ -80,11 +83,19 @@ class LocalPrivateObjectStorageBackend implements PrivateObjectStorageBackend {
     };
   }
 
-  async getObject(storageKey: string): Promise<Buffer> {
+  private objectPath(storageKey: string) {
     const normalized = path.normalize(storageKey).replace(/^([.][.][/\\])+/, '');
     const fullPath = path.join(/* turbopackIgnore: true */ storageRoot, normalized);
     if (!fullPath.startsWith(storageRoot)) throw new Error('Invalid document storage key');
-    return fs.readFile(fullPath);
+    return fullPath;
+  }
+
+  async getObject(storageKey: string): Promise<Buffer> {
+    return fs.readFile(this.objectPath(storageKey));
+  }
+
+  createObjectReadStream(storageKey: string): Readable {
+    return createReadStream(this.objectPath(storageKey));
   }
 }
 
@@ -102,4 +113,16 @@ export async function storeDocumentBytes(organizationId: string, bytes: Buffer) 
 
 export async function readDocumentBytes(storageKey: string) {
   return getPrivateObjectStorageBackend().getObject(storageKey);
+}
+
+export function createDocumentObjectReadStream(storageKey: string) {
+  return getPrivateObjectStorageBackend().createObjectReadStream(storageKey);
+}
+
+export async function hashDocumentObject(storageKey: string) {
+  const hash = crypto.createHash('sha256');
+  for await (const chunk of createDocumentObjectReadStream(storageKey)) {
+    hash.update(chunk);
+  }
+  return hash.digest('hex');
 }

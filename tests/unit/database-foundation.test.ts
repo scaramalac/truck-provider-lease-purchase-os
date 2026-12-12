@@ -44,7 +44,7 @@ describe('PostgreSQL foundation controls', () => {
   '0127_document_share_scan_token_enforcement.sql',
   '0128_contractor_self_service_and_weekly_rls.sql',
   '0129_contractor_current_price_version_read.sql',
-  '0130_contractor_ancillary_disclosure_projections.sql', '0131_contractor_projection_publication_reconciliation.sql']);
+  '0130_contractor_ancillary_disclosure_projections.sql', '0131_contractor_projection_publication_reconciliation.sql', '0132_document_download_token_retirement.sql', '0133_document_download_token_function_retirement.sql']);
       const tables = await db.query<{ count: string }>(`select count(*)::text count from information_schema.tables where table_schema='public' and table_name in ('organizations','contractors','equipment_units','business_config_versions','journal_entries','journal_lines','escrow_transactions','document_objects','audit_events','launch_gates')`);
       expect(Number(tables.rows[0]!.count)).toBe(10);
     });
@@ -125,16 +125,13 @@ describe('PostgreSQL foundation controls', () => {
       );
       return { contractorId: contractor.rows[0]!.id, sharedId: shared.rows[0]!.id, internalId: internal.rows[0]!.id, pendingId: pending.rows[0]!.id };
     });
-    await withDbContext({ actorType: 'contractor', organizationId, contractorId: ids.contractorId }, async (db) => {
-      await db.query(`insert into document_download_tokens(organization_id,document_object_id,token_hash,expires_at) values($1,$2,$3,now()+interval '5 minutes')`, [organizationId, ids.sharedId, hash64(`${tag}-shared-token`)]);
-      await expect(db.query(`insert into document_download_tokens(organization_id,document_object_id,token_hash,expires_at) values($1,$2,$3,now()+interval '5 minutes')`, [organizationId, ids.internalId, hash64(`${tag}-internal-token`)])).rejects.toThrow(/row-level security|violates row-level security|download token document must belong/);
-    });
-    await systemDb(async (db) => {
-      await expect(db.query(`insert into document_download_tokens(organization_id,document_object_id,token_hash,expires_at) values($1,$2,$3,now()+interval '5 minutes')`, [organizationId, ids.pendingId, hash64(`${tag}-pending-token`)])).rejects.toThrow(/clean or not-required malware scan/);
-    });
     await systemDb(async (db) => {
       await expect(db.query(`insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,malware_scan_status) values($1,$2,'contractor',$2,$3,$4,'text/plain',10,$5,'infected')`, [organizationId, ids.contractorId, `test/${tag}/bad.txt`, 'bad.txt', hash64(`${tag}-bad-doc`)])).rejects.toThrow(/bad_scan_requires_quarantine/);
     });
+    const retiredTokenTable = await systemDb(async (db) => db.query<{ present: string | null }>(`select to_regclass('public.document_download_tokens')::text present`));
+    expect(retiredTokenTable.rows[0]!.present).toBeNull();
+    const retiredTokenFunction = await systemDb(async (db) => db.query<{ present: string | null }>(`select to_regprocedure('public.enforce_document_download_token_scan_state()')::text present`));
+    expect(retiredTokenFunction.rows[0]!.present).toBeNull();
   });
 
   it('enforces contractor-scoped weekly operating records through RLS', async () => {
