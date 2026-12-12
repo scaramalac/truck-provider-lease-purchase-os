@@ -94,6 +94,17 @@ describe('purchase payment idempotency', () => {
       `select count(*)::text count from financial_migration_evidence where migration_name='0139_purchase_payment_idempotency' and table_name='purchase_payment_events'`
     ));
     expect(Number(evidence.rows[0]!.count)).toBeGreaterThanOrEqual(2);
-    await expect(systemDb(async (db) => db.query(`delete from financial_migration_evidence where migration_name='0139_purchase_payment_idempotency'`))).rejects.toThrow(/append-only|update or delete|violates row-level security/);
+    let deletionDenied = false;
+    try {
+      const deleted = await systemDb(async (db) => db.query(`delete from financial_migration_evidence where migration_name='0139_purchase_payment_idempotency'`));
+      deletionDenied = deleted.rowCount === 0;
+    } catch (error) {
+      deletionDenied = /append-only|update or delete|violates row-level security/.test((error as Error).message);
+    }
+    expect(deletionDenied).toBe(true);
+    const preserved = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from financial_migration_evidence where migration_name='0139_purchase_payment_idempotency' and table_name='purchase_payment_events'`
+    ));
+    expect(preserved.rows[0]!.count).toBe(evidence.rows[0]!.count);
   });
 });
