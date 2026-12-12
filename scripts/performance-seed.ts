@@ -174,6 +174,103 @@ async function batchInsert(db: PoolClient, table: string, columns: string[], row
   }
 }
 
+async function postPerformanceSettlementJournals(db: PoolClient, organizationId: string, ownerId: string) {
+  const legalEntity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
+  if (!legalEntity.rows[0]) return 0;
+  const legalEntityId = legalEntity.rows[0].id;
+  await db.query(
+    `insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status)
+     values($1,$2,date '2025-12-01',date '2025-12-31','open') on conflict do nothing`,
+    [organizationId, legalEntityId]
+  );
+  const actors = await db.query<{ email: string; id: string }>(
+    `select email,id from users where email in ('synthetic.controller@example.invalid','synthetic.accounting@example.invalid')`,
+    []
+  );
+  const controllerId = actors.rows.find((row) => row.email === 'synthetic.controller@example.invalid')?.id;
+  const posterId = actors.rows.find((row) => row.email === 'synthetic.accounting@example.invalid')?.id;
+  if (!controllerId || !posterId) throw new Error('synthetic performance settlement journal actors missing');
+
+  const accountIds = new Map<string, string>();
+  for (const code of ['1100', '2000', '2200', '5000']) {
+    const account = await db.query<{ id: string }>(
+      `select la.id from ledger_accounts la join chart_of_accounts ca on ca.id=la.chart_account_id and ca.organization_id=la.organization_id
+        where la.organization_id=$1 and la.legal_entity_id=$2 and ca.code=$3 limit 1`,
+      [organizationId, legalEntityId, code]
+    );
+    if (!account.rows[0]) throw new Error(`synthetic performance settlement ledger account ${code} missing`);
+    accountIds.set(code, account.rows[0].id);
+  }
+
+  const statements = await db.query<{
+    id: string;
+    contractor_id: string;
+    period_end: string;
+    contractor_compensation_cents: string;
+    total_deductions_cents: string;
+    net_settlement_cents: string;
+    source_reference: string;
+  }>(
+    `select id,contractor_id,period_end::text,contractor_compensation_cents::text,total_deductions_cents::text,net_settlement_cents::text,source_reference
+       from settlement_statements
+      where organization_id=$1 and source_type='synthetic_performance_fixture' and status='posted' and journal_entry_id is null
+      order by period_end,source_reference`,
+    [organizationId]
+  );
+
+  let linked = 0;
+  for (const statement of statements.rows) {
+    const batchSourceReference = `performance-settlement-${statement.id}`;
+    const existingBatch = await db.query<{ id: string; journal_entry_id: string | null }>(
+      `select pb.id,(select je.id from journal_entries je where je.organization_id=pb.organization_id and je.posting_batch_id=pb.id and je.status='posted' limit 1) journal_entry_id
+         from posting_batches pb
+        where pb.organization_id=$1 and pb.legal_entity_id=$2 and pb.source_type='settlement' and pb.source_reference=$3`,
+      [organizationId, legalEntityId, batchSourceReference]
+    );
+    let journalEntryId = existingBatch.rows[0]?.journal_entry_id ?? null;
+    if (!journalEntryId) {
+      const batchId = existingBatch.rows[0]?.id ?? (await db.query<{ id: string }>(
+        `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
+         values($1,$2,'settlement',$3,'approved',$4,$5,true) returning id`,
+        [organizationId, legalEntityId, batchSourceReference, controllerId, ownerId]
+      )).rows[0]!.id;
+      const period = await db.query<{ id: string }>(
+        `select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3::date and period_end>=$3::date and status='open' limit 1`,
+        [organizationId, legalEntityId, statement.period_end]
+      );
+      if (!period.rows[0]) throw new Error(`missing open accounting period for synthetic performance settlement ${statement.source_reference}`);
+      const compensationCents = Number(statement.contractor_compensation_cents);
+      const deductionsCents = Number(statement.total_deductions_cents);
+      const netSettlementCents = Number(statement.net_settlement_cents);
+      const lineSpecs = [
+        { accountCode: '5000', debitCents: compensationCents, creditCents: 0, memo: 'Synthetic performance fixture contractor compensation expense' },
+        { accountCode: '2000', debitCents: 0, creditCents: Math.max(0, netSettlementCents), memo: 'Synthetic performance fixture net settlement payable' },
+        { accountCode: '1100', debitCents: Math.max(0, -netSettlementCents), creditCents: 0, memo: 'Synthetic performance fixture negative settlement receivable' },
+        { accountCode: '2200', debitCents: 0, creditCents: deductionsCents, memo: 'Synthetic performance fixture deductions clearing' }
+      ].filter((line) => line.debitCents > 0 || line.creditCents > 0);
+      const journalLines = lineSpecs.map((line) => ({
+        ledger_account_id: accountIds.get(line.accountCode),
+        contractor_id: statement.contractor_id,
+        debit_cents: line.debitCents,
+        credit_cents: line.creditCents,
+        memo: line.memo
+      }));
+      journalEntryId = (await db.query<{ post_journal_entry: string }>(
+        `select post_journal_entry($1,$2,$3,$4,$5::date,$6,$7::jsonb,$8,null) as post_journal_entry`,
+        [organizationId, legalEntityId, batchId, period.rows[0].id, statement.period_end, `Synthetic performance fixture settlement ${statement.source_reference}`, JSON.stringify(journalLines), posterId]
+      )).rows[0]!.post_journal_entry;
+    }
+    await db.query(
+      `update settlement_statements
+          set journal_entry_id=$3,posted_by=coalesce(posted_by,$4),posted_at=coalesce(posted_at,now())
+        where organization_id=$1 and id=$2`,
+      [organizationId, statement.id, journalEntryId, posterId]
+    );
+    linked += 1;
+  }
+  return linked;
+}
+
 export async function seedPerformanceFleet(db: PoolClient, organizationId: string, ownerId: string) {
   const policy = await db.query<{ id: string }>(
     `insert into performance_scorecard_policies(organization_id,code,name,population_type,status)
@@ -479,6 +576,7 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
       [row[0], row[1], row[3], row[6], row[7], row[8], row[9], row[10], row[12]]
     );
   }
+  const settlementJournalsLinked = await postPerformanceSettlementJournals(db, organizationId, ownerId);
   await batchInsert(db, 'performance_financial_obligations', ['organization_id','contractor_id','purchase_schedule_installment_id','settlement_statement_id','obligation_type','due_date','amount_due_cents','amount_paid_cents','paid_at','grace_period_days','status','exclusion_reason','attributable_to_contractor','scoring_included','synthetic'], obligationRows, 250);
   await batchInsert(db, 'performance_load_offers', ['organization_id','contractor_id','driver_id','canonical_event_id','external_load_reference','offered_at','response_at','offer_expires_at','freight_rate_cents','loaded_miles','estimated_deadhead_miles','commodity','pickup_window_start','pickup_window_end','delivery_window_start','delivery_window_end','equipment_requirements','tarping_required','permits_required','response_status','outcome_status','responsibility_type','noncompletion_reason','protected_reason','synthetic'], loadRows, 200);
   await batchInsert(db, 'performance_canonical_events', ['organization_id','contractor_id','driver_id','equipment_unit_id','canonical_key','event_type','event_category','occurred_at','generalized_location','shipment_reference','severity','severity_weight','attribution_status','attribution_percent','responsible_party_type','preventability_status','safety_gate_level','scoring_included','primary_reason_code','description','metadata','synthetic'], canonicalRows, 100);
@@ -613,5 +711,5 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
       [organizationId, observationRows.length + exposureRows.length + loadRows.length, observationRows.length, ingestionHash]
     );
   }
-  return { contractors: contractorIds.length, drivers: driverRows.length, observations: observationRows.length, calculation };
+  return { contractors: contractorIds.length, drivers: driverRows.length, observations: observationRows.length, settlementJournalsLinked, calculation };
 }
