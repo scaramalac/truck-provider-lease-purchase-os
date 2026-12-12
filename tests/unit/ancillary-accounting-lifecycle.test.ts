@@ -66,7 +66,8 @@ describe('ancillary accounting lifecycle validation', () => {
             [organizationId, charge.rows[0]!.id, eventType, amount, responsible.id]
           );
         }
-        await db.query(`update ancillary_service_charge_events set status='reversed',refund_cents=750 where organization_id=$1 and id=$2`, [organizationId, charge.rows[0]!.id]);
+        await db.query(`update ancillary_service_charge_events set status='refunded',refund_cents=750 where organization_id=$1 and id=$2`, [organizationId, charge.rows[0]!.id]);
+        await db.query(`update ancillary_service_charge_events set status='reversed' where organization_id=$1 and id=$2`, [organizationId, charge.rows[0]!.id]);
         await db.query(`update contractor_service_elections set status='cancelled',cancelled_at=now(),cancellation_refund_cents=750 where organization_id=$1 and id=$2`, [organizationId, election.rows[0]!.id]);
         output.push({ serviceKey, chargeId: charge.rows[0]!.id, entityId: responsible.id });
       }

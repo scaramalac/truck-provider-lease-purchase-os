@@ -389,6 +389,8 @@ describe('ancillary database controls', () => {
     ));
     await systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='refunded',refund_cents=1000 where organization_id=$1 and id=$2`, [setup.organizationId, refundCharge]));
     await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set refund_cents=2000 where organization_id=$1 and id=$2`, [setup.organizationId, refundCharge]))).rejects.toThrow(/immutable refund correction evidence/);
+    await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set contractor_charge_cents=999999 where organization_id=$1 and id=$2`, [setup.organizationId, refundCharge]))).rejects.toThrow(/amount, and source facts are immutable/);
+    await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set invoice_number='MUTATED' where organization_id=$1 and id=$2`, [setup.organizationId, refundCharge]))).rejects.toThrow(/identity, linkage, service/);
     await systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='settled' where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge]));
     await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge]))).rejects.toThrow(/linked posted reversal journal/);
     await systemDb(async (db) => {
@@ -420,7 +422,7 @@ describe('ancillary database controls', () => {
         await db.query(`rollback to savepoint before_shared_journal_negative`);
       }
       expect(sharedJournalRejected).toBe(true);
-      await db.query(`update ancillary_service_charge_events set journal_entry_id=null where organization_id=$1 and id=$2`, [setup.organizationId, settlementCharge]);
+      await db.query(`update ancillary_service_charge_events set status='cancelled' where organization_id=$1 and id=$2`, [setup.organizationId, settlementCharge]);
       await db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge]);
     });
     await expect(systemDb(async (db) => db.query(
