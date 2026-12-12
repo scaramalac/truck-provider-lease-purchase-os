@@ -31,6 +31,8 @@ This document records implemented controls and honest limitations. It is not a p
 
 These paths must remain server-only. Any new `systemDb` use requires code review because application-layer authorization becomes the primary control for that path.
 
+Contractor portal consent, embedded-signing begin/complete, and decline operations do not use a broad system-actor application transaction. They enter PostgreSQL as the contractor actor and call narrow security-definer lifecycle functions that validate the transaction-local organization, contractor, and authenticated-user context before performing exact signing-ceremony writes. Contractors still have no direct write policies on authoritative signature recipients, envelopes, sessions, events, or executed legal evidence. Completed embedded-signing-session capture evidence is database-immutable; corrections must be represented by separate evidence rather than rewriting the original capture.
+
 ## Audit immutability limits
 
 Database triggers prevent ordinary application-role update/delete of audit events, but they do not make audit storage independently tamper-evident. A database superuser, migration owner, hosting administrator, or attacker with privileged database credentials could disable triggers or alter historical rows. Before production activation, implement independent tamper-evident retention such as write-once object-lock export, externally signed hash chaining, or a separate immutable logging service. Retention, access, and verification procedures require compliance/legal approval.
@@ -45,6 +47,7 @@ The current immutable-executed-document controls are metadata/database triggers 
 - Production-grade malware scanning is not configured. A local development heuristic scanner now quarantine-classifies executable signatures, active PDF content and executable-looking archive filenames, with append-only scan evidence; it is not a substitute for an independent malware engine.
 - Local coordinated backup/restoration validation is implemented by `npm run test:backup-restore`; see `docs/BACKUP_RESTORE.md`. CI separates the migration/database-owner role from the application runtime role and validates tests using the runtime role.
 - Managed object storage, server-side scheduled jobs, structured monitoring, production point-in-time recovery evidence, and production least-privileged role provisioning are not yet implemented. Audit-chain export and independent hash-chain verification exist, but immutable/off-platform audit retention is not configured.
+- Runtime tenant/actor scoping currently uses transaction-local PostgreSQL GUCs on the shared application role. The controlled signing functions validate those values, but PostgreSQL does not make them cryptographic identity claims; arbitrary SQL execution in the runtime role could reset them. Production activation is blocked until database identity is isolated per security principal or signed/non-runtime-resettable claims are brokered by a controlled database control plane.
 - Custom authentication should be reviewed against Supabase Auth or an equivalent managed provider before production. Migration must preserve MFA, invitation, reset, revocation, contractor scoping, throttling, audit, and authorization behavior.
 
 ## Role-assignment boundary
