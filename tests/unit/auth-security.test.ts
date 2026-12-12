@@ -89,6 +89,26 @@ describe('authentication and authorization controls', () => {
 
 
 
+  it('separates contractor permission provenance from management document authority', async () => {
+    const email = `synthetic-dual-role-${Date.now()}@example.invalid`;
+    const setup = await systemDb(async (db) => {
+      const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
+      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Dual Role','active',false) returning id`, [email]);
+      await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`, [organization.rows[0]!.id, user.rows[0]!.id]);
+      for (const role of ['contractor', 'dispatcher']) {
+        await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1)`, [organization.rows[0]!.id, user.rows[0]!.id, role]);
+      }
+      return { organizationId: organization.rows[0]!.id, userId: user.rows[0]!.id };
+    });
+    const { getUserContext } = await import('@/lib/auth/session');
+    const context = await getUserContext(setup.userId, setup.organizationId);
+    expect(context.roles).toEqual(expect.arrayContaining(['contractor', 'dispatcher']));
+    expect(context.permissions.has('documents.download')).toBe(true);
+    expect(context.managementPermissions.has('documents.download')).toBe(false);
+  });
+
+
+
   it('first invitation acceptance activates one credential and active accounts cannot accept password-setting invitations', async () => {
     const { acceptInvitationAction } = await import('@/lib/actions/admin-users');
     const email = `synthetic-invite-${Date.now()}@example.invalid`;
@@ -97,8 +117,8 @@ describe('authentication and authorization controls', () => {
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Invite Race','invited',true) returning id`, [email]);
       const firstToken = randomToken(32);
       await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'invited') on conflict do nothing`, [org.rows[0]!.id, user.rows[0]!.id]);
-      await db.query(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour')`, [org.rows[0]!.id, email, hashToken(firstToken)]);
-      return { userId: user.rows[0]!.id, firstToken };
+      const invitation = await db.query<{ id: string }>(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour') returning id`, [org.rows[0]!.id, email, hashToken(firstToken)]);
+      return { userId: user.rows[0]!.id, firstToken, invitationId: invitation.rows[0]!.id };
     });
     const accepted = new FormData();
     accepted.set('token', setup.firstToken);
@@ -112,6 +132,11 @@ describe('authentication and authorization controls', () => {
       [email]
     ));
     expect(afterFirst.rows[0]).toMatchObject({ active: '1', open_invites: '0', revoked_invites: '0' });
+    const acceptanceAudit = await systemDb(async (db) => db.query<{ actor_type: string }>(
+      `select actor_type from audit_events where action='user.invitation_accepted' and entity_type='auth_invitation' and entity_id=$1`,
+      [setup.invitationId]
+    ));
+    expect(acceptanceAudit.rows[0]?.actor_type).toBe('anonymous');
     const staleToken = randomToken(32);
     await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);

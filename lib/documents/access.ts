@@ -49,19 +49,16 @@ export async function authorizeDocumentAccess(documentId: string): Promise<Autho
     const context = organizationId === access.organizationId
       ? access
       : await getUserContext(session.userId, organizationId);
-    const actorType = context.roles.includes('contractor') ? 'contractor' : 'management';
-
-    if (actorType === 'contractor') {
-      for (const contractorId of context.contractorIds) {
-        const document = await readScopedDocument(documentId, actorType, organizationId, session.userId, contractorId);
-        if (document) return document;
-      }
-      continue;
+    if (context.managementPermissions.has('documents.download')) {
+      const document = await readScopedDocument(documentId, 'management', organizationId, session.userId);
+      if (document) return document;
     }
 
-    if (!context.permissions.has('documents.download')) continue;
-    const document = await readScopedDocument(documentId, actorType, organizationId, session.userId);
-    if (document) return document;
+    if (!context.roles.includes('contractor')) continue;
+    for (const contractorId of context.contractorIds) {
+      const document = await readScopedDocument(documentId, 'contractor', organizationId, session.userId, contractorId);
+      if (document) return document;
+    }
   }
 
   return null;
