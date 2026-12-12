@@ -48,11 +48,12 @@ export async function recordSaasUsageEvent(db: PoolClient, input: z.input<typeof
       source_type: string;
       source_reference: string | null;
       metadata: unknown;
+      occurred_at_matches: boolean | null;
     }>(
-      `select quantity::text,usage_date::text,source_type,source_reference,metadata
+      `select quantity::text,usage_date::text,source_type,source_reference,metadata,(occurred_at=$4::timestamptz) as occurred_at_matches
          from saas_usage_events
         where organization_id=$1 and metric_code=$2 and idempotency_key=$3`,
-      [parsed.organizationId, parsed.metricCode, parsed.idempotencyKey]
+      [parsed.organizationId, parsed.metricCode, parsed.idempotencyKey, parsed.occurredAt ?? null]
     );
     const duplicateEvent = existing.rows[0];
     if (!duplicateEvent) throw new Error('SaaS usage idempotency conflict could not be verified');
@@ -61,6 +62,7 @@ export async function recordSaasUsageEvent(db: PoolClient, input: z.input<typeof
       || duplicateEvent.usage_date !== parsed.usageDate
       || duplicateEvent.source_type !== parsed.sourceType
       || duplicateEvent.source_reference !== (parsed.sourceReference ?? null)
+      || (parsed.occurredAt !== undefined && duplicateEvent.occurred_at_matches !== true)
       || !isDeepStrictEqual(duplicateEvent.metadata, parsed.metadata)
     ) {
       throw new Error('SaaS usage idempotency key was reused with a different payload');

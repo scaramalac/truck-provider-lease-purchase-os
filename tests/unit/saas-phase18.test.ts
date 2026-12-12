@@ -401,5 +401,30 @@ describe('Phase 18 SaaS product foundations', () => {
       metadata: { synthetic: true }
     }));
     expect(retryAtCap.duplicate).toBe(true);
+
+    const priorMonth = new Date();
+    priorMonth.setUTCMonth(priorMonth.getUTCMonth() - 1);
+    const priorUsageDate = priorMonth.toISOString().slice(0, 10);
+    const occurredAt = new Date(Date.now() - 60_000).toISOString();
+    await systemDb(async (db) => recordSaasUsageEvent(db, {
+      organizationId,
+      metricCode: 'api.request.count',
+      quantity: 1,
+      usageDate: priorUsageDate,
+      occurredAt,
+      sourceType: 'application',
+      idempotencyKey: usageKey(tag, 6),
+      metadata: {}
+    }));
+    await expect(systemDb(async (db) => recordSaasUsageEvent(db, {
+      organizationId,
+      metricCode: 'api.request.count',
+      quantity: 1,
+      usageDate: priorUsageDate,
+      occurredAt: new Date(Date.now() - 120_000).toISOString(),
+      sourceType: 'application',
+      idempotencyKey: usageKey(tag, 6),
+      metadata: {}
+    }))).rejects.toThrow(/reused with a different payload/);
   });
 });
