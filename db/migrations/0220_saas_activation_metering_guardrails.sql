@@ -14,6 +14,8 @@ begin
     return NEW;
   end if;
 
+  perform pg_advisory_xact_lock(hashtextextended('saas-activation:' || NEW.organization_id::text, 7919));
+
   select coalesce(cfg.value, definition.default_value) into activation_allowed
     from public.saas_configuration_definitions definition
     left join public.organization_saas_configurations cfg
@@ -88,13 +90,15 @@ as $$
 begin
   if NEW.configuration_code='tenant.commercial_activation_allowed'
     and NEW.value is distinct from 'true'::jsonb
-    and exists(
+  then
+    perform pg_advisory_xact_lock(hashtextextended('saas-activation:' || NEW.organization_id::text, 7919));
+    if exists(
       select 1 from public.organization_subscriptions subscription
        where subscription.organization_id=NEW.organization_id
          and subscription.status in ('trialing','active')
-    )
-  then
-    raise exception 'commercial activation cannot be disabled while a tenant subscription is active or trialing';
+    ) then
+      raise exception 'commercial activation cannot be disabled while a tenant subscription is active or trialing';
+    end if;
   end if;
   return NEW;
 end;

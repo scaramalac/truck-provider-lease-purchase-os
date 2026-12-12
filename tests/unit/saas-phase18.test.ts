@@ -1,7 +1,7 @@
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
-import { getEffectiveSaasConfiguration, upsertProviderSaasConfiguration, upsertTenantEditableSaasConfiguration } from '@/lib/saas/configuration';
+import { getEffectiveSaasConfiguration, getSaasConfigurationValue, upsertProviderSaasConfiguration, upsertTenantEditableSaasConfiguration } from '@/lib/saas/configuration';
 import { createOrganizationSubscriptionDraft, getCurrentOrganizationSubscription, submitOrganizationSubscriptionForReview, transitionOrganizationSubscriptionBySystem } from '@/lib/saas/subscriptions';
 import { getCurrentCommercialOnboarding, openCommercialOnboarding, transitionCommercialOnboarding } from '@/lib/saas/onboarding';
 import { getSaasUsageRollups, recordSaasUsageEvent } from '@/lib/saas/metering';
@@ -214,6 +214,84 @@ describe('Phase 18 SaaS product foundations', () => {
         updateReason: 'attempted disable while active'
       });
     })).rejects.toThrow(/cannot be disabled while a tenant subscription is active/);
+  });
+
+  it('serializes activation against provider approval revocation', async () => {
+    const tag = suffix();
+    const userId = await firstUser();
+    const organizationId = await createSaasTenant(`Activation race ${tag}`, userId);
+    const activationReference = `synthetic-activation-race-${tag}`;
+
+    const setup = await systemDb(async (db) => {
+      const subscriptionId = await createOrganizationSubscriptionDraft(db, {
+        organizationId,
+        planCode: 'synthetic_pilot'
+      });
+      await submitOrganizationSubscriptionForReview(db, { organizationId, subscriptionId });
+      await transitionOrganizationSubscriptionBySystem(db, {
+        organizationId,
+        subscriptionId,
+        targetStatus: 'approved_for_activation'
+      });
+      const onboardingId = await openCommercialOnboarding(db, { organizationId });
+      await transitionCommercialOnboarding(db, {
+        organizationId,
+        onboardingId,
+        targetState: 'configuration_in_progress'
+      });
+      await transitionCommercialOnboarding(db, {
+        organizationId,
+        onboardingId,
+        targetState: 'commercial_review'
+      });
+      await transitionCommercialOnboarding(db, {
+        organizationId,
+        onboardingId,
+        targetState: 'security_review',
+        stateReason: 'synthetic race review'
+      });
+      await transitionCommercialOnboarding(db, {
+        organizationId,
+        onboardingId,
+        targetState: 'ready_for_activation',
+        stateReason: 'synthetic race readiness'
+      });
+      await upsertProviderSaasConfiguration(db, {
+        organizationId,
+        configurationCode: 'tenant.commercial_activation_allowed',
+        value: true,
+        updateReason: 'synthetic race approval'
+      });
+      return subscriptionId;
+    });
+
+    const results = await Promise.allSettled([
+      systemDb(async (db) => transitionOrganizationSubscriptionBySystem(db, {
+        organizationId,
+        subscriptionId: setup,
+        targetStatus: 'active',
+        commercialActivationReference: activationReference
+      })),
+      systemDb(async (db) => upsertProviderSaasConfiguration(db, {
+        organizationId,
+        configurationCode: 'tenant.commercial_activation_allowed',
+        value: false,
+        updateReason: 'synthetic race revocation'
+      }))
+    ]);
+
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1);
+    expect(results.filter((result) => result.status === 'rejected')).toHaveLength(1);
+
+    const finalState = await systemDb(async (db) => {
+      const subscription = await getCurrentOrganizationSubscription(db, organizationId);
+      const activationAllowed = await getSaasConfigurationValue<boolean>(db, organizationId, 'tenant.commercial_activation_allowed');
+      return { status: subscription?.status, activationAllowed };
+    });
+    expect(finalState).toSatisfy((state: { status?: string; activationAllowed: boolean | null }) =>
+      (state.status === 'active' && state.activationAllowed === true)
+      || (state.status === 'approved_for_activation' && state.activationAllowed === false)
+    );
   });
 
   it('meters usage idempotently, maintains scalable rollups, and enforces tenant volume boundaries', async () => {
