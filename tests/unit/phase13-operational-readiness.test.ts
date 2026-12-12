@@ -39,21 +39,69 @@ describe('Phase 13 operational readiness validator', () => {
     expect(result.stdout).toContain('operational readiness validation passed');
   });
 
-  it('fails when a monitoring alert loses its sensitive-data boundary', () => {
+  it('accepts quoted monitoring alert names', () => {
     const root = copyFixtureTree();
     const alertsPath = path.join(root, 'infra/monitoring/alerts.yml');
-    writeFileSync(alertsPath, readFileSync(alertsPath, 'utf8').replace(/^\s*sensitive_data_boundary:.*$/m, ''));
+    writeFileSync(
+      alertsPath,
+      readFileSync(alertsPath, 'utf8').replace('- alert: LposApplicationUnavailable', '- alert: "LposApplicationUnavailable"')
+    );
+    const result = runValidator(root);
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('operational readiness validation passed');
+  });
+
+  it('fails when a monitoring alert sensitive-data boundary is commented out', () => {
+    const root = copyFixtureTree();
+    const alertsPath = path.join(root, 'infra/monitoring/alerts.yml');
+    writeFileSync(alertsPath, readFileSync(alertsPath, 'utf8').replace(/^(\s*)sensitive_data_boundary:/m, '$1# sensitive_data_boundary:'));
     const result = runValidator(root);
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('sensitive-data boundary');
   });
 
-  it('fails when staging cost-ceiling policy drifts', () => {
+  it('fails when staging cost ceiling uses a near-match numeric value', () => {
     const root = copyFixtureTree();
     const stagingPath = path.join(root, 'infra/terraform/environments/staging/main.tf');
-    writeFileSync(stagingPath, readFileSync(stagingPath, 'utf8').replace('monthly_cost_ceiling_usd = 250', 'monthly_cost_ceiling_usd = 249'));
+    writeFileSync(
+      stagingPath,
+      readFileSync(stagingPath, 'utf8').replace(
+        'monthly_cost_ceiling_usd = 250',
+        'monthly_cost_ceiling_usd = 250.50 # monthly_cost_ceiling_usd = 250'
+      )
+    );
     const result = runValidator(root);
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('cost ceiling drifted');
+  });
+
+  it('fails when synthetic_data_only is disabled behind a preserving comment', () => {
+    const root = copyFixtureTree();
+    const stagingPath = path.join(root, 'infra/terraform/environments/staging/main.tf');
+    writeFileSync(
+      stagingPath,
+      readFileSync(stagingPath, 'utf8').replace(
+        'synthetic_data_only      = true',
+        'synthetic_data_only      = false # synthetic_data_only      = true'
+      )
+    );
+    const result = runValidator(root);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('synthetic-data-only');
+  });
+
+  it('fails when the staging smoke runtime grant command is commented out', () => {
+    const root = copyFixtureTree();
+    const smokePath = path.join(root, 'deploy/scripts/staging-smoke.sh');
+    writeFileSync(
+      smokePath,
+      readFileSync(smokePath, 'utf8').replace(
+        'bash deploy/scripts/grant-runtime-access.sh',
+        '# bash deploy/scripts/grant-runtime-access.sh'
+      )
+    );
+    const result = runValidator(root);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('deploy/scripts/staging-smoke.sh missing required control');
   });
 });

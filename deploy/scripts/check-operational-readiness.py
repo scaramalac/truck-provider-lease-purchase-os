@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sys
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -22,6 +23,38 @@ def read_text(relative_path: Path, failures: list[str]) -> str:
         failures.append(f"missing required file: {relative_path}")
         return ""
     return path.read_text(encoding="utf-8")
+
+
+def strip_line_comment(line: str, slash_comments: bool = False) -> str:
+    in_single = False
+    in_double = False
+    escaped = False
+    for index, character in enumerate(line):
+        if escaped:
+            escaped = False
+            continue
+        if character == "\\" and in_double:
+            escaped = True
+            continue
+        if character == "'" and not in_double:
+            in_single = not in_single
+            continue
+        if character == '"' and not in_single:
+            in_double = not in_double
+            continue
+        if in_single or in_double:
+            continue
+        if character == "#":
+            return line[:index]
+        if slash_comments and character == "/" and index + 1 < len(line) and line[index + 1] == "/":
+            return line[:index]
+    return line
+
+
+def active_text(text: str, slash_comments: bool = False) -> str:
+    if slash_comments:
+        text = re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL)
+    return "\n".join(strip_line_comment(line, slash_comments) for line in text.splitlines())
 
 
 def env_keys(relative_path: Path, failures: list[str]) -> set[str]:
@@ -42,17 +75,51 @@ def terraform_variable_block(text: str, name: str) -> str:
     return match.group("body") if match else ""
 
 
+def yaml_scalar(value: str) -> str:
+    value = value.strip()
+    if len(value) >= 2 and value.startswith('"') and value.endswith('"'):
+        try:
+            parsed = json.loads(value)
+            return parsed if isinstance(parsed, str) else value[1:-1]
+        except json.JSONDecodeError:
+            return value[1:-1]
+    if len(value) >= 2 and value.startswith("'") and value.endswith("'"):
+        return value[1:-1].replace("''", "'")
+    return value
+
+
 def alert_blocks(text: str) -> dict[str, str]:
     blocks: dict[str, list[str]] = {}
     current_name: str | None = None
-    for line in text.splitlines():
-        match = re.match(r"\s*-\s+alert:\s*([A-Za-z0-9_]+)\s*$", line)
+    for line in active_text(text).splitlines():
+        match = re.match(r"\s*-\s+alert:\s*(.+?)\s*$", line)
         if match:
-            current_name = match.group(1)
+            current_name = yaml_scalar(match.group(1))
             blocks[current_name] = [line]
         elif current_name is not None:
             blocks[current_name].append(line)
     return {name: "\n".join(lines) for name, lines in blocks.items()}
+
+
+def has_yaml_key(block: str, key: str) -> bool:
+    return any(re.match(rf"^\s*{re.escape(key)}\s*:\s*\S", line) for line in block.splitlines())
+
+
+def hcl_number_value(text: str, key: str) -> Decimal | None:
+    match = re.search(rf"(?<![A-Za-z0-9_]){re.escape(key)}\s*=\s*(-?\d+(?:\.\d+)?)(?![\d.])", text)
+    if not match:
+        return None
+    try:
+        return Decimal(match.group(1))
+    except InvalidOperation:
+        return None
+
+
+def hcl_bool_value(text: str, key: str) -> bool | None:
+    match = re.search(rf"(?<![A-Za-z0-9_]){re.escape(key)}\s*=\s*(true|false)(?![A-Za-z0-9_])", text)
+    if not match:
+        return None
+    return match.group(1) == "true"
 
 
 def main() -> int:
@@ -110,21 +177,21 @@ def main() -> int:
     )
     for alert_name in sorted(required_alerts.intersection(blocks)):
         block = blocks[alert_name]
-        check("for:" in block, f"{alert_name} lacks an evaluation duration")
-        check("severity:" in block, f"{alert_name} lacks a severity label")
+        check(has_yaml_key(block, "for"), f"{alert_name} lacks an evaluation duration")
+        check(has_yaml_key(block, "severity"), f"{alert_name} lacks a severity label")
         check(
-            "sensitive_data_boundary:" in block,
+            has_yaml_key(block, "sensitive_data_boundary"),
             f"{alert_name} lacks a sensitive-data boundary annotation",
         )
 
-    module_variables = read_text(Path("infra/terraform/modules/environment/variables.tf"), failures)
-    staging_main = read_text(Path("infra/terraform/environments/staging/main.tf"), failures)
+    module_variables = active_text(read_text(Path("infra/terraform/modules/environment/variables.tf"), failures), slash_comments=True)
+    staging_main = active_text(read_text(Path("infra/terraform/environments/staging/main.tf"), failures), slash_comments=True)
 
     cost_block = terraform_variable_block(module_variables, "monthly_cost_ceiling_usd")
     activation_block = terraform_variable_block(module_variables, "activation_enabled")
-    ceiling = int(policy["costCeilingUsd"])
+    ceiling = Decimal(str(policy["costCeilingUsd"]))
     check(
-        re.search(rf"default\s*=\s*{ceiling}\b", cost_block) is not None,
+        hcl_number_value(cost_block, "default") == ceiling,
         "environment module cost ceiling default drifted from policy",
     )
     check(
@@ -136,15 +203,15 @@ def main() -> int:
         "environment module must fail closed when activation is enabled",
     )
     check(
-        re.search(rf"monthly_cost_ceiling_usd\s*=\s*{ceiling}\b", staging_main) is not None,
+        hcl_number_value(staging_main, "monthly_cost_ceiling_usd") == ceiling,
         "staging environment cost ceiling drifted from policy",
     )
     check(
-        re.search(r"activation_enabled\s*=\s*false\b", staging_main) is not None,
+        hcl_bool_value(staging_main, "activation_enabled") is False,
         "staging environment must remain activation-disabled",
     )
     check(
-        re.search(r"synthetic_data_only\s*=\s*true\b", staging_main) is not None,
+        hcl_bool_value(staging_main, "synthetic_data_only") is True,
         "staging environment must remain synthetic-data-only",
     )
 
@@ -154,7 +221,7 @@ def main() -> int:
 
     for script_path, snippets in policy["requiredScriptSnippets"].items():
         relative_script = Path(script_path)
-        script_text = read_text(relative_script, failures)
+        script_text = active_text(read_text(relative_script, failures))
         absolute_script = REPO_ROOT / relative_script
         check(
             absolute_script.is_file() and os.access(absolute_script, os.X_OK),

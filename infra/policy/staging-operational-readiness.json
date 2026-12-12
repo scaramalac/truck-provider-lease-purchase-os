@@ -62,7 +62,7 @@
       "grant select on schema_migrations"
     ],
     "deploy/scripts/staging-smoke.sh": [
-      "grant-runtime-access.sh",
+      "bash deploy/scripts/grant-runtime-access.sh",
       "RUN_FULL_VALIDATE"
     ]
   }
