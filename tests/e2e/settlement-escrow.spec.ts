@@ -56,6 +56,14 @@ async function createSyntheticContract(contractorName: string) {
     const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
     const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`, [organizationId, contractorName]);
     const source = await db.query<{ config_version_id: string; contract_package_version: string }>(`select config_version_id,contract_package_version from contract_instances where organization_id=$1 and program_option_code='B_STANDARD' order by created_at limit 1`, [organizationId]);
+    const portalUser = await db.query<{ id: string }>(
+      `insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`,
+      [`${contractorName.toLowerCase().replace(/[^a-z0-9]+/g, '.')}@example.invalid`, `${contractorName} Portal User`]
+    );
+    await db.query(
+      `insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`,
+      [organizationId, contractor.rows[0]!.id, portalUser.rows[0]!.id]
+    );
     const contract = await db.query<{ id: string }>(
       `insert into contract_instances(organization_id,contractor_id,config_version_id,contract_package_version,transaction_type,status,program_option_code,synthetic)
        values($1,$2,$3,$4,'synthetic_development_contract','draft','B_STANDARD',true) returning id`,
