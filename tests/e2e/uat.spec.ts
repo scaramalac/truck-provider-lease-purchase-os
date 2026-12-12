@@ -16,6 +16,13 @@ async function signInUser(page: import('@playwright/test').Page, ownerEmail: str
   await page.locator('input[name="password"]').fill(password);
   if (enrollment.rows[0]) await page.locator('input[name="otp"]').fill(generateTotpCode(decryptSecret(enrollment.rows[0].secret_ciphertext)));
   await page.getByRole('button', { name: 'Sign in' }).click();
+  if (!enrollment.rows[0]) {
+    await page.waitForURL(/mfa-setup/);
+    const uri = await page.locator('textarea').inputValue();
+    const secret = new URL(uri).searchParams.get('secret');
+    await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
+    await page.getByRole('button', { name: 'Confirm MFA' }).click();
+  }
   await page.waitForURL(/dashboard/);
 }
 
