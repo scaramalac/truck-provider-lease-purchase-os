@@ -18,10 +18,12 @@ function copyFixtureTree() {
   const root = mkdtempSync(path.join(tmpdir(), 'lpos-readiness-'));
   mkdirSync(path.join(root, 'deploy'), { recursive: true });
   mkdirSync(path.join(root, 'docs'), { recursive: true });
+  mkdirSync(path.join(root, 'db/migrations'), { recursive: true });
   cpSync(path.join(repoRoot, 'infra'), path.join(root, 'infra'), { recursive: true });
   cpSync(path.join(repoRoot, 'deploy/scripts'), path.join(root, 'deploy/scripts'), { recursive: true });
   cpSync(path.join(repoRoot, 'deploy/env'), path.join(root, 'deploy/env'), { recursive: true });
   cpSync(path.join(repoRoot, '.env.staging.example'), path.join(root, '.env.staging.example'));
+  cpSync(path.join(repoRoot, 'db/migrations/0221_runtime_privilege_governance.sql'), path.join(root, 'db/migrations/0221_runtime_privilege_governance.sql'));
   for (const document of [
     'PHASE13_STAGING_DEPLOYMENT.md',
     'PHASE13_SECRETS_ROTATION_EVIDENCE.md',
@@ -139,5 +141,32 @@ describe('Phase 13 operational readiness validator', () => {
     const result = runValidator(root);
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('deploy/scripts/staging-smoke.sh missing required control');
+  });
+
+  it('fails when schema migration privileges are only present in a SQL comment', () => {
+    const root = copyFixtureTree();
+    const migrationPath = path.join(root, 'db/migrations/0221_runtime_privilege_governance.sql');
+    writeFileSync(
+      migrationPath,
+      readFileSync(migrationPath, 'utf8').replace(
+        "execute format('revoke all on table public.schema_migrations from %I', p_runtime_role);",
+        "-- execute format('revoke all on table public.schema_migrations from %I', p_runtime_role);"
+      )
+    );
+    const result = runValidator(root);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('missing required migration control: revoke all on table public.schema_migrations');
+  });
+
+  it('fails when the grant script bypasses registry-backed alignment with direct broad execute grants', () => {
+    const root = copyFixtureTree();
+    const grantPath = path.join(root, 'deploy/scripts/grant-runtime-access.sh');
+    writeFileSync(
+      grantPath,
+      `${readFileSync(grantPath, 'utf8')}\ngrant execute on all functions in schema public to example\n`
+    );
+    const result = runValidator(root);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('obsolete direct privilege control');
   });
 });

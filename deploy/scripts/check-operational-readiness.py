@@ -240,6 +240,22 @@ def main() -> int:
         for snippet in snippets:
             check(snippet in script_text, f"{script_path} missing required control: {snippet}")
 
+    for script_path, patterns in policy.get("forbiddenScriptPatterns", {}).items():
+        script_text = active_text(read_text(Path(script_path), failures), comment_style="shell")
+        for pattern in patterns:
+            check(
+                re.search(pattern, script_text, flags=re.IGNORECASE) is None,
+                f"{script_path} contains obsolete direct privilege control matching: {pattern}",
+            )
+
+    for migration_path, snippets in policy.get("requiredMigrationSnippets", {}).items():
+        migration_text = read_text(Path(migration_path), failures)
+        active_migration = "\n".join(
+            line for line in migration_text.splitlines() if not line.lstrip().startswith("--")
+        )
+        for snippet in snippets:
+            check(snippet in active_migration, f"{migration_path} missing required migration control: {snippet}")
+
     secrets_checklist = read_text(Path("docs/PHASE13_SECRETS_ROTATION_EVIDENCE.md"), failures).lower()
     for field in policy["requiredSecretEvidenceFields"]:
         check(field in secrets_checklist, f"secrets rotation checklist missing required evidence field: {field}")

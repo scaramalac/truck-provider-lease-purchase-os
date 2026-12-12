@@ -18,6 +18,8 @@ The validator reads `infra/policy/staging-operational-readiness.json` and checks
 4. **Secrets-rotation evidence checklists** — required rotation evidence fields exist before any real rotation is approved.
 5. **Cost-ceiling policy validation** — staging remains synthetic-only, activation-disabled, and cost-ceiling-controlled at the approved planning ceiling.
 
+For runtime privilege governance, the validator requires `deploy/scripts/grant-runtime-access.sh` to delegate to `public.align_runtime_privileges(...)`, rejects direct broad privilege mutations in that wrapper, and verifies that migration `0221` retains the migration-maintained `schema_migrations` revocation/read-only grant controls. Privilege policy remains migration-owned rather than duplicated into shell scripts.
+
 A passing result means the static operational controls are internally consistent. It does not prove that a real staging service exists or that provider-native monitoring/backups are configured.
 
 ## Environment contract split
