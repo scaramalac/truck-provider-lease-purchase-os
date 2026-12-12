@@ -1,0 +1,110 @@
+import '../load-env-helper';
+import { describe, expect, it } from 'vitest';
+import { systemDb } from '@/lib/db';
+import { createNonproductionSignatureEnvelope, recordAffirmativeElectronicConsent, recordPackageIntent, createEmbeddedSigningSession, completeSyntheticEmbeddedSession } from '@/lib/legal-workflow/signature-service';
+import { firstOrganization } from './helpers';
+import { createGeneratedSignatureFixture } from './legal-signature-fixture';
+
+async function recipientSigner(db: Parameters<Parameters<typeof systemDb>[0]>[0], organizationId: string, envelopeId: string, role: string) {
+  const result = await db.query<{ id: string; signatory_id: string }>(
+    `select id,signatory_id from signature_envelope_recipients where organization_id=$1 and signature_envelope_id=$2 and recipient_role=$3`,
+    [organizationId,envelopeId,role]
+  );
+  return result.rows[0]!;
+}
+
+describe('Phase 11 synthetic signing lifecycle', () => {
+  it('requires package intent before embedded access and creates validated nonbinding execution/delivery evidence only after all recipients sign', async () => {
+    const organizationId = await firstOrganization();
+    await systemDb(async (db) => {
+      const fixture = await createGeneratedSignatureFixture(db, organizationId);
+      await recordAffirmativeElectronicConsent(db, {
+        organizationId,
+        contractorId: fixture.contractor_id,
+        consentDocumentVersion: 'synthetic-consent-v1',
+        typedLegalName: 'Synthetic Contractor Signer',
+        affirmativeConsent: true,
+        affirmativeIntent: true,
+        identityAssertion: true
+      });
+      const recipients = [
+        { key: 'contractor', role: 'contractor', fullName: 'Synthetic Contractor Signer', email: 'contractor-signer@example.invalid', signingOrder: 1, authenticationLevel: 'standard' as const },
+        { key: 'carrier', role: 'carrier', fullName: 'Synthetic Carrier Countersigner', email: 'carrier-signer@example.invalid', signingOrder: 1, authenticationLevel: 'standard' as const }
+      ];
+      const envelope = await createNonproductionSignatureEnvelope(db, {
+        organizationId,
+        workflowInstanceId: fixture.workflow_instance_id,
+        requestType: 'synthetic_preview',
+        provider: 'synthetic',
+        signingMode: 'embedded',
+        documentInstanceIds: [fixture.required_document_instance_id],
+        recipients,
+        fields: recipients.map((recipient) => ({ documentKey: fixture.required_document_instance_id, recipientKey: recipient.key, fieldType: 'signature' as const, pageNumber: 1, xPosition: 72, yPosition: 72, width: 180, height: 32, required: true }))
+      });
+
+      for (const [role, name, actorType] of [['contractor','Synthetic Contractor Signer','contractor'],['carrier','Synthetic Carrier Countersigner','management']] as const) {
+        const recipient = await recipientSigner(db, organizationId, envelope.signatureEnvelopeId, role);
+        await expect(createEmbeddedSigningSession(db, {
+          organizationId,
+          signatureEnvelopeId: envelope.signatureEnvelopeId,
+          signatureEnvelopeRecipientId: recipient.id,
+          contractorId: role === 'contractor' ? fixture.contractor_id : null
+        })).rejects.toThrow(/package-specific affirmative intent/);
+
+        await recordPackageIntent(db, {
+          organizationId,
+          signatureRequestId: envelope.signatureRequestId,
+          signatoryId: recipient.signatory_id,
+          documentInstanceIds: [fixture.required_document_instance_id],
+          typedLegalName: name,
+          affirmativePackageIntent: true,
+          identityAssertion: true,
+          intentTextVersion: 'synthetic-package-intent-v1',
+          authenticationMethod: actorType === 'contractor' ? 'contractor_portal_authenticated_session' : 'management_authenticated_session',
+          actorType
+        });
+        const session = await createEmbeddedSigningSession(db, {
+          organizationId,
+          signatureEnvelopeId: envelope.signatureEnvelopeId,
+          signatureEnvelopeRecipientId: recipient.id,
+          contractorId: role === 'contractor' ? fixture.contractor_id : null
+        });
+        await expect(completeSyntheticEmbeddedSession(db, {
+          organizationId,
+          embeddedSigningSessionId: session.embeddedSigningSessionId,
+          typedLegalName: `${name} Wrong`,
+          affirmativeSignatureIntent: true,
+          identityAssertion: true,
+          contractorId: role === 'contractor' ? fixture.contractor_id : null,
+          actorType
+        })).rejects.toThrow(/does not match/);
+
+        const completion = await completeSyntheticEmbeddedSession(db, {
+          organizationId,
+          embeddedSigningSessionId: session.embeddedSigningSessionId,
+          typedLegalName: name,
+          affirmativeSignatureIntent: true,
+          identityAssertion: true,
+          contractorId: role === 'contractor' ? fixture.contractor_id : null,
+          actorType
+        });
+        expect(completion.completed).toBe(role === 'carrier');
+      }
+
+      const evidence = await db.query<{ envelope_status: string; executed: string; validated: string; delivered: string; document_state: string; sessions: string }>(
+        `select
+          (select status from signature_envelopes where organization_id=$1 and id=$2) envelope_status,
+          count(eld.id)::text executed,
+          count(eld.id) filter(where eld.independent_validation_status='validated')::text validated,
+          (select count(*)::text from legal_document_delivery_records d join executed_legal_documents e2 on e2.id=d.executed_legal_document_id and e2.organization_id=d.organization_id where d.organization_id=$1 and e2.required_document_instance_id=$3 and d.status='delivered') delivered,
+          (select state from legal_required_document_instances where organization_id=$1 and id=$3) document_state,
+          (select count(*)::text from embedded_signing_sessions where organization_id=$1 and signature_envelope_id=$2 and status='completed') sessions
+         from executed_legal_documents eld
+         where eld.organization_id=$1 and eld.required_document_instance_id=$3
+         group by eld.organization_id`,
+        [organizationId,envelope.signatureEnvelopeId,fixture.required_document_instance_id]
+      );
+      expect(evidence.rows[0]).toMatchObject({ envelope_status: 'completed', executed: '1', validated: '1', delivered: '2', document_state: 'executed_copy_delivered', sessions: '2' });
+    });
+  });
+});
