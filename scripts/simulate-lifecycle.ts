@@ -293,7 +293,7 @@ async function ensureSyntheticDatatruckImportLifecycle(db: PoolClient, input: { 
   const csvText = await fs.readFile(path.join(fixtureDirectory, 'synthetic-datatruck-lifecycle.csv'), 'utf8');
   if (sha256Text(csvText) !== manifest.sha256) throw new Error('Datatruck lifecycle fixture hash does not match its governed non-public manifest');
 
-  const ensureControlUser = async (email: string, fullName: string) => {
+  const ensureControlUser = async (email: string, fullName: string, roleCode: string) => {
     let userId = await existingId(db, `select id from users where email=$1 limit 1`, [email]);
     if (!userId) {
       userId = (await db.query<{ id: string }>(
@@ -305,10 +305,14 @@ async function ensureSyntheticDatatruckImportLifecycle(db: PoolClient, input: { 
       `insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active') on conflict(organization_id,user_id) do nothing`,
       [input.organizationId, userId]
     );
+    await db.query(
+      `insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1) on conflict do nothing`,
+      [input.organizationId, userId, roleCode]
+    );
     return userId;
   };
-  const reviewerId = await ensureControlUser('sim.lifecycle.integration.reviewer@example.invalid', 'Synthetic Lifecycle Independent Integration Reviewer');
-  const approverId = await ensureControlUser('sim.lifecycle.integration.approver@example.invalid', 'Synthetic Lifecycle Independent Integration Approver');
+  const reviewerId = await ensureControlUser('sim.lifecycle.integration.reviewer@example.invalid', 'Synthetic Lifecycle Independent Integration Reviewer', 'compliance');
+  const approverId = await ensureControlUser('sim.lifecycle.integration.approver@example.invalid', 'Synthetic Lifecycle Independent Integration Approver', 'financial_controller');
 
   const upload = await uploadDatatruckCsvImport(db, { organizationId: input.organizationId, actorUserId: input.ownerId, csvText });
   await processDatatruckImportBatch(db, { organizationId: input.organizationId, actorUserId: input.ownerId, batchId: upload.batchId });
