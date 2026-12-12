@@ -57,6 +57,10 @@ function bottleneckTone(bottleneck: string) {
   return 'red' as const;
 }
 
+function utilizationLabel(value: number | null) {
+  return value === null ? 'no staffed capacity' : `${value}%`;
+}
+
 export function CommercialCapacitySimulator() {
   const [input, setInput] = useState<CommercialCapacityInput>(defaultInput);
   const simulation = useMemo(() => {
@@ -108,9 +112,9 @@ export function CommercialCapacitySimulator() {
             <td className="px-3 py-2.5">{month.endingContractors}</td>
             <td className="px-3 py-2.5">{month.endingEquipmentInventory}</td>
             <td className="px-3 py-2.5"><Pill tone={bottleneckTone(month.bottleneck)}>{month.bottleneck}</Pill></td>
-            <td className="px-3 py-2.5">{month.settlementUtilizationPercent}%</td>
-            <td className="px-3 py-2.5">{month.complianceUtilizationPercent}%</td>
-            <td className="px-3 py-2.5">{month.supportUtilizationPercent}%</td>
+            <td className="px-3 py-2.5">{utilizationLabel(month.settlementUtilizationPercent)}</td>
+            <td className="px-3 py-2.5">{utilizationLabel(month.complianceUtilizationPercent)}</td>
+            <td className="px-3 py-2.5">{utilizationLabel(month.supportUtilizationPercent)}</td>
           </tr>)}</tbody>
         </table>
       </div>
