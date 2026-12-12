@@ -48,7 +48,7 @@ test('management legal command center and workflow detail render deterministic b
   await expect(page.getByText('Workflow gate position')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Required document checklist' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Dependency matrix evidence' })).toBeVisible();
-  await expect(page.getByText('TP-LP-001').first()).toBeVisible();
+  await expect(page.locator('tbody').getByText('TP-LP-001').first()).toBeVisible();
   await expect(page.getByText('not yet applicable').first()).toBeVisible();
   await expect(page.getByText(/licensed counsel review required/i).first()).toBeVisible();
   const inventoryCsv = await page.context().request.get('/api/legal-workflows/inventory/csv');

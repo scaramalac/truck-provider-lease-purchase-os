@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, FileSignature, LockKeyhole, ShieldAlert } from 'lucide-react';
 import { requireContractorContext } from '@/lib/auth/guard';
-import { completeSyntheticSigningAction } from '@/lib/actions/legal-workflow';
+import { completeSyntheticSigningAction, declineSyntheticSigningAction } from '@/lib/actions/legal-workflow';
 import { withDbContext } from '@/lib/db';
 import { buttonClass, Card, inputClass, Pill, secondaryButtonClass } from '@/components/ui/primitives';
 
@@ -59,6 +59,14 @@ export default async function SyntheticSigningSessionPage({ params }: { params: 
         <div className="grid gap-2 sm:grid-cols-2">
           {data.recipients.map((recipient) => <div key={`${recipient.recipient_role}-${recipient.full_name}`} className="flex items-center justify-between rounded-xl border border-border bg-panel/60 p-3"><span><strong>{recipient.recipient_role.replaceAll('_', ' ')}</strong><br /><span className="text-xs text-muted">{recipient.full_name}</span></span><Pill tone={recipient.status === 'signed' ? 'green' : 'amber'}>{recipient.status}</Pill></div>)}
         </div>
+      </Card>
+
+      <Card title="Decline this package" subtitle="Declining is an explicit lifecycle outcome. It does not correct or waive any required document; management must review the reason and issue a corrected package if appropriate.">
+        <form action={declineSyntheticSigningAction} className="grid gap-3">
+          <input type="hidden" name="embeddedSigningSessionId" value={data.session.id} />
+          <label className="grid gap-2 text-sm font-semibold">Reason for declining<textarea name="declineReason" required minLength={5} rows={3} className={inputClass} placeholder="Explain what is wrong or why you decline this synthetic package" /></label>
+          <div><button type="submit" className={secondaryButtonClass}>Decline package</button></div>
+        </form>
       </Card>
 
       <Card title="Final package-specific signature act" subtitle={`Session expires ${data.session.expires_at.slice(0, 19).replace('T', ' ')}.`}>

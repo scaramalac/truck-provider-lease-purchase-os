@@ -1,0 +1,158 @@
+import '../load-env-helper';
+import { describe, expect, it } from 'vitest';
+import { systemDb } from '@/lib/db';
+import { cancelSyntheticSignatureEnvelope, declineSyntheticEnvelopeRecipient, expireEmbeddedSigningSessions, recordManualExecution, verifyManualExecution } from '@/lib/legal-workflow/lifecycle-operations';
+import { createEmbeddedSigningSession, createNonproductionSignatureEnvelope, recordAffirmativeElectronicConsent, recordPackageIntent } from '@/lib/legal-workflow/signature-service';
+import { sha256Hex } from '@/lib/legal-workflow/signature-provider';
+import { firstOrganization, firstUser } from './helpers';
+import { createGeneratedSignatureFixture } from './legal-signature-fixture';
+
+type Db = Parameters<Parameters<typeof systemDb>[0]>[0];
+
+async function envelopeForFixture(db: Db, organizationId: string, fixture: Awaited<ReturnType<typeof createGeneratedSignatureFixture>>) {
+  await recordAffirmativeElectronicConsent(db, {
+    organizationId,
+    contractorId: fixture.contractor_id,
+    consentDocumentVersion: 'synthetic-consent-v1',
+    typedLegalName: 'Synthetic Contractor Signer',
+    affirmativeConsent: true,
+    affirmativeIntent: true,
+    identityAssertion: true
+  });
+  const recipients = [
+    { key: 'contractor', role: 'contractor', fullName: 'Synthetic Contractor Signer', email: 'contractor-signer@example.invalid', signingOrder: 1, authenticationLevel: 'standard' as const },
+    { key: 'carrier', role: 'carrier', fullName: 'Synthetic Carrier Countersigner', email: 'carrier-signer@example.invalid', signingOrder: 1, authenticationLevel: 'standard' as const }
+  ];
+  return createNonproductionSignatureEnvelope(db, {
+    organizationId,
+    workflowInstanceId: fixture.workflow_instance_id,
+    requestType: 'synthetic_preview',
+    provider: 'synthetic',
+    signingMode: 'embedded',
+    documentInstanceIds: [fixture.required_document_instance_id],
+    recipients,
+    fields: recipients.map((recipient) => ({ documentKey: fixture.required_document_instance_id, recipientKey: recipient.key, fieldType: 'signature' as const, pageNumber: 1, xPosition: 72, yPosition: 72, width: 180, height: 32, required: true }))
+  });
+}
+
+async function recipient(db: Db, organizationId: string, envelopeId: string, role: string) {
+  const result = await db.query<{ id: string; signatory_id: string }>(`select id,signatory_id from signature_envelope_recipients where organization_id=$1 and signature_envelope_id=$2 and recipient_role=$3`, [organizationId,envelopeId,role]);
+  return result.rows[0]!;
+}
+
+describe('Phase 11 lifecycle exception operations', () => {
+  it('records contractor decline as an explicit terminal lifecycle outcome', async () => {
+    const organizationId = await firstOrganization();
+    await systemDb(async (db) => {
+      const fixture = await createGeneratedSignatureFixture(db, organizationId);
+      const envelope = await envelopeForFixture(db, organizationId, fixture);
+      const contractorRecipient = await recipient(db, organizationId, envelope.signatureEnvelopeId, 'contractor');
+      await declineSyntheticEnvelopeRecipient(db, {
+        organizationId,
+        signatureEnvelopeId: envelope.signatureEnvelopeId,
+        signatureEnvelopeRecipientId: contractorRecipient.id,
+        reason: 'contractor declined synthetic package after review',
+        actorType: 'contractor',
+        contractorId: fixture.contractor_id
+      });
+      const state = await db.query<{ envelope_status: string; request_status: string; recipient_status: string; document_state: string; events: string }>(
+        `select se.status envelope_status,sr.status request_status,ser.status recipient_status,rdi.state document_state,
+          (select count(*)::text from legal_workflow_events e where e.organization_id=se.organization_id and e.workflow_instance_id=se.workflow_instance_id and e.event_type='signature_envelope_declined') events
+           from signature_envelopes se join signature_requests sr on sr.id=se.signature_request_id and sr.organization_id=se.organization_id
+           join signature_envelope_recipients ser on ser.signature_envelope_id=se.id and ser.organization_id=se.organization_id and ser.id=$3
+           join signature_envelope_documents sed on sed.signature_envelope_id=se.id and sed.organization_id=se.organization_id
+           join legal_required_document_instances rdi on rdi.id=sed.required_document_instance_id and rdi.organization_id=sed.organization_id
+          where se.organization_id=$1 and se.id=$2 limit 1`,
+        [organizationId,envelope.signatureEnvelopeId,contractorRecipient.id]
+      );
+      expect(state.rows[0]).toMatchObject({ envelope_status: 'declined', request_status: 'declined', recipient_status: 'declined', document_state: 'declined', events: '1' });
+    });
+  });
+
+  it('cancels an incomplete synthetic package without touching completed evidence', async () => {
+    const organizationId = await firstOrganization();
+    await systemDb(async (db) => {
+      const fixture = await createGeneratedSignatureFixture(db, organizationId);
+      const envelope = await envelopeForFixture(db, organizationId, fixture);
+      await cancelSyntheticSignatureEnvelope(db, { organizationId, signatureEnvelopeId: envelope.signatureEnvelopeId, reason: 'synthetic correction required before completion' });
+      const state = await db.query<{ envelope_status: string; request_status: string; document_state: string }>(
+        `select se.status envelope_status,sr.status request_status,rdi.state document_state
+           from signature_envelopes se join signature_requests sr on sr.id=se.signature_request_id and sr.organization_id=se.organization_id
+           join signature_envelope_documents sed on sed.signature_envelope_id=se.id and sed.organization_id=se.organization_id
+           join legal_required_document_instances rdi on rdi.id=sed.required_document_instance_id and rdi.organization_id=sed.organization_id
+          where se.organization_id=$1 and se.id=$2 limit 1`,
+        [organizationId,envelope.signatureEnvelopeId]
+      );
+      expect(state.rows[0]).toMatchObject({ envelope_status: 'cancelled', request_status: 'cancelled', document_state: 'voided' });
+    });
+  });
+
+  it('expires active embedded sessions and expires the envelope only when no active recipients remain', async () => {
+    const organizationId = await firstOrganization();
+    await systemDb(async (db) => {
+      const fixture = await createGeneratedSignatureFixture(db, organizationId);
+      const envelope = await envelopeForFixture(db, organizationId, fixture);
+      const contractorRecipient = await recipient(db, organizationId, envelope.signatureEnvelopeId, 'contractor');
+      await recordPackageIntent(db, {
+        organizationId,
+        signatureRequestId: envelope.signatureRequestId,
+        signatoryId: contractorRecipient.signatory_id,
+        documentInstanceIds: [fixture.required_document_instance_id],
+        typedLegalName: 'Synthetic Contractor Signer',
+        affirmativePackageIntent: true,
+        identityAssertion: true,
+        intentTextVersion: 'synthetic-package-intent-v1',
+        authenticationMethod: 'contractor_portal_authenticated_session',
+        actorType: 'contractor'
+      });
+      const session = await createEmbeddedSigningSession(db, { organizationId, signatureEnvelopeId: envelope.signatureEnvelopeId, signatureEnvelopeRecipientId: contractorRecipient.id, contractorId: fixture.contractor_id, expiresMinutes: 1 });
+      await db.query(`update embedded_signing_sessions set generated_at=now() - interval '2 minutes',expires_at=now() - interval '1 minute' where organization_id=$1 and id=$2`, [organizationId,session.embeddedSigningSessionId]);
+      await db.query(`update signature_envelope_recipients set status='expired' where organization_id=$1 and signature_envelope_id=$2 and recipient_role='carrier'`, [organizationId,envelope.signatureEnvelopeId]);
+      const result = await expireEmbeddedSigningSessions(db, { organizationId, signatureEnvelopeId: envelope.signatureEnvelopeId });
+      expect(result.expiredSessionCount).toBe(1);
+      expect(result.expiredEnvelopeIds).toContain(envelope.signatureEnvelopeId);
+      const state = await db.query<{ envelope_status: string; document_state: string }>(
+        `select se.status envelope_status,rdi.state document_state
+           from signature_envelopes se join signature_envelope_documents sed on sed.signature_envelope_id=se.id and sed.organization_id=se.organization_id
+           join legal_required_document_instances rdi on rdi.id=sed.required_document_instance_id and rdi.organization_id=sed.organization_id
+          where se.organization_id=$1 and se.id=$2 limit 1`,
+        [organizationId,envelope.signatureEnvelopeId]
+      );
+      expect(state.rows[0]).toMatchObject({ envelope_status: 'expired', document_state: 'expired' });
+    });
+  });
+
+  it('verifies wet/manual execution separately from electronic completion and creates delivered nonbinding evidence', async () => {
+    const organizationId = await firstOrganization();
+    const reviewerId = await firstUser();
+    await systemDb(async (db) => {
+      const fixture = await createGeneratedSignatureFixture(db, organizationId);
+      const hash = sha256Hex(`manual-wet-${fixture.required_document_instance_id}`);
+      const object = await db.query<{ id: string }>(
+        `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,malware_scan_status,malware_scan_completed_at)
+         values($1,$2,'contractor',$2,$3,'wet-signed.pdf','application/pdf',128,$4,'restricted','clean',now()) returning id`,
+        [organizationId,fixture.contractor_id,`manual-${hash}`,hash]
+      );
+      const manualId = await recordManualExecution(db, {
+        organizationId,
+        workflowInstanceId: fixture.workflow_instance_id,
+        requiredDocumentInstanceId: fixture.required_document_instance_id,
+        executionMethod: 'wet_signature',
+        receivedDocumentObjectId: object.rows[0]!.id,
+        evidence: { testFixture: true }
+      });
+      const pending = await db.query<{ state: string }>(`select state from legal_required_document_instances where organization_id=$1 and id=$2`, [organizationId,fixture.required_document_instance_id]);
+      expect(pending.rows[0]!.state).toBe('awaiting_wet_signature');
+      const verified = await verifyManualExecution(db, { organizationId, manualExecutionRecordId: manualId, reviewerUserId: reviewerId, verificationNotes: 'synthetic scan and hash verified' });
+      const evidence = await db.query<{ state: string; execution_method: string; validated: string; delivered: string; immutable: boolean }>(
+        `select rdi.state,eld.execution_method,eld.independent_validation_status validated,
+          (select count(*)::text from legal_document_delivery_records d where d.organization_id=eld.organization_id and d.executed_legal_document_id=eld.id and d.status='delivered') delivered,
+          (select immutable_executed from document_objects where organization_id=eld.organization_id and id=$3) immutable
+           from legal_required_document_instances rdi join executed_legal_documents eld on eld.required_document_instance_id=rdi.id and eld.organization_id=rdi.organization_id
+          where rdi.organization_id=$1 and rdi.id=$2 and eld.id=$4`,
+        [organizationId,fixture.required_document_instance_id,object.rows[0]!.id,verified.executedLegalDocumentId]
+      );
+      expect(evidence.rows[0]).toMatchObject({ state: 'executed_copy_delivered', execution_method: 'wet_signature', validated: 'validated', delivered: '2', immutable: true });
+    });
+  });
+});

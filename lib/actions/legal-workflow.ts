@@ -9,6 +9,8 @@ import { withDbContext } from '@/lib/db';
 import { syncLegalWorkflowChecklistFromAuthoritativeFacts } from '@/lib/legal-workflow/persistence';
 import { completeSyntheticEmbeddedSession, createEmbeddedSigningSession, createNonproductionSignatureEnvelope, recordAffirmativeElectronicConsent, recordPackageIntent } from '@/lib/legal-workflow/signature-service';
 import { systemDb } from '@/lib/db';
+import { scanDocumentBytesLocally, storeDocumentBytes, validateDocumentFile } from '@/lib/storage';
+import { cancelSyntheticSignatureEnvelope, declineSyntheticEnvelopeRecipient, recordManualExecution, verifyManualExecution } from '@/lib/legal-workflow/lifecycle-operations';
 
 const returnPathSchema = z.string().max(300).refine((value) => value.startsWith('/legal-workflows'), 'invalid return path');
 
@@ -243,6 +245,101 @@ export async function completeManagementSyntheticSigningAction(formData: FormDat
     authenticatedUserId: context.session.userId,
     actorType: 'management'
   }));
+  revalidatePath(`/legal-workflows/${parsed.workflowInstanceId}`);
+  redirect(`/legal-workflows/${parsed.workflowInstanceId}`);
+}
+
+
+export async function declineSyntheticSigningAction(formData: FormData) {
+  const context = await requireContractorContext('legal.workflow.read_self');
+  const parsed = z.object({ embeddedSigningSessionId: z.string().uuid(), declineReason: z.string().trim().min(5).max(1000) }).parse(Object.fromEntries(formData));
+  const result = await systemDb(async (db) => {
+    const session = await db.query<{ signature_envelope_id: string; signature_envelope_recipient_id: string }>(
+      `select signature_envelope_id,signature_envelope_recipient_id from embedded_signing_sessions where organization_id=$1 and id=$2 and contractor_id=$3`,
+      [context.organizationId, parsed.embeddedSigningSessionId, context.contractorId]
+    );
+    const row = session.rows[0];
+    if (!row) throw new Error('signing session not found for contractor');
+    return declineSyntheticEnvelopeRecipient(db, {
+      organizationId: context.organizationId,
+      signatureEnvelopeId: row.signature_envelope_id,
+      signatureEnvelopeRecipientId: row.signature_envelope_recipient_id,
+      reason: parsed.declineReason,
+      actorType: 'contractor',
+      contractorId: context.contractorId,
+      authenticatedUserId: context.session.userId
+    });
+  });
+  await auditLog({ organizationId: context.organizationId, contractorId: context.contractorId, actorUserId: context.session.userId, actorType: 'contractor', action: 'legal.synthetic_signing_declined', entityType: 'embedded_signing_session', entityId: parsed.embeddedSigningSessionId, afterHash: objectHash(result) });
+  revalidatePath('/portal/agreements');
+  redirect('/portal/agreements');
+}
+
+export async function cancelSyntheticPackageAction(formData: FormData) {
+  const context = await requirePermission('legal.signature.manage');
+  const parsed = z.object({ signatureEnvelopeId: z.string().uuid(), workflowInstanceId: z.string().uuid(), cancellationReason: z.string().trim().min(5).max(1000) }).parse(Object.fromEntries(formData));
+  const result = await systemDb(async (db) => cancelSyntheticSignatureEnvelope(db, {
+    organizationId: context.organizationId,
+    signatureEnvelopeId: parsed.signatureEnvelopeId,
+    reason: parsed.cancellationReason,
+    actorUserId: context.session.userId
+  }));
+  await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'legal.synthetic_signature_package_cancelled', entityType: 'signature_envelope', entityId: parsed.signatureEnvelopeId, afterHash: objectHash(result) });
+  revalidatePath(`/legal-workflows/${parsed.workflowInstanceId}`);
+  redirect(`/legal-workflows/${parsed.workflowInstanceId}`);
+}
+
+const manualMethodSchema = z.enum(['wet_signature','notarized','government_form']);
+
+export async function submitManualExecutionAction(formData: FormData) {
+  const context = await requirePermission('legal.signature.manage');
+  const parsed = z.object({ workflowInstanceId: z.string().uuid(), requiredDocumentInstanceId: z.string().uuid(), executionMethod: manualMethodSchema }).parse(Object.fromEntries(formData));
+  const file = formData.get('manualExecutionFile');
+  if (!(file instanceof File)) throw new Error('signed manual execution file is required');
+  const bytes = Buffer.from(await file.arrayBuffer());
+  validateDocumentFile(file.type, bytes.byteLength, file.name, bytes);
+  const stored = await storeDocumentBytes(context.organizationId, bytes);
+  const scan = scanDocumentBytesLocally(file.type, bytes);
+  const result = await systemDb(async (db) => {
+    const workflow = await db.query<{ contractor_id: string }>(`select contractor_id from legal_workflow_instances where organization_id=$1 and id=$2`, [context.organizationId, parsed.workflowInstanceId]);
+    if (!workflow.rows[0]) throw new Error('legal workflow not found');
+    const contractorId = workflow.rows[0].contractor_id;
+    const documentObject = await db.query<{ id: string }>(
+      `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,uploaded_by,malware_scan_status,malware_scan_completed_at,quarantined_at,scan_evidence_reference)
+       values($1,$2,'contractor',$2,$3,$4,$5,$6,$7,'restricted',$8,$9,now(),case when $9 in ('suspicious','infected') then now() else null end,$10) returning id`,
+      [context.organizationId,contractorId,stored.storageKey,file.name,file.type,bytes.byteLength,stored.sha256,context.session.userId,scan.status,scan.evidenceReference]
+    );
+    await db.query(
+      `insert into document_scan_events(organization_id,document_object_id,scanner_adapter,scan_status,evidence_reference,detail,sha256)
+       values($1,$2,'local_heuristic_development_scanner',$3,$4,$5,$6)`,
+      [context.organizationId,documentObject.rows[0]!.id,scan.status,scan.evidenceReference,scan.detail,stored.sha256]
+    );
+    const manualExecutionRecordId = await recordManualExecution(db, {
+      organizationId: context.organizationId,
+      workflowInstanceId: parsed.workflowInstanceId,
+      requiredDocumentInstanceId: parsed.requiredDocumentInstanceId,
+      executionMethod: parsed.executionMethod,
+      receivedDocumentObjectId: documentObject.rows[0]!.id,
+      actorUserId: context.session.userId,
+      evidence: { uploadedFilename: file.name, scanStatus: scan.status, scanEvidenceReference: scan.evidenceReference }
+    });
+    return { manualExecutionRecordId, documentObjectId: documentObject.rows[0]!.id, scanStatus: scan.status };
+  });
+  await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'legal.manual_execution_submitted', entityType: 'manual_execution_record', entityId: result.manualExecutionRecordId, afterHash: objectHash(result) });
+  revalidatePath(`/legal-workflows/${parsed.workflowInstanceId}`);
+  redirect(`/legal-workflows/${parsed.workflowInstanceId}`);
+}
+
+export async function verifyManualExecutionAction(formData: FormData) {
+  const context = await requirePermission('legal.signature.manage');
+  const parsed = z.object({ manualExecutionRecordId: z.string().uuid(), workflowInstanceId: z.string().uuid(), verificationNotes: z.string().trim().max(1000).optional() }).parse(Object.fromEntries(formData));
+  const result = await systemDb(async (db) => verifyManualExecution(db, {
+    organizationId: context.organizationId,
+    manualExecutionRecordId: parsed.manualExecutionRecordId,
+    reviewerUserId: context.session.userId,
+    ...(parsed.verificationNotes ? { verificationNotes: parsed.verificationNotes } : {})
+  }));
+  await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'legal.manual_execution_verified', entityType: 'manual_execution_record', entityId: parsed.manualExecutionRecordId, afterHash: objectHash(result) });
   revalidatePath(`/legal-workflows/${parsed.workflowInstanceId}`);
   redirect(`/legal-workflows/${parsed.workflowInstanceId}`);
 }
