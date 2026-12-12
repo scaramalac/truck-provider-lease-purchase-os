@@ -123,7 +123,7 @@ async function ensureAncillaryServiceActivationEvidence(db: PoolClient, input: {
   );
 }
 
-async function ensureAncillaryConsentEvidence(db: PoolClient, input: { organizationId: string; contractorId: string; serviceId: string; priceVersionId: string; ownerId: string; consentKey: string }) {
+async function ensureAncillaryConsentEvidence(db: PoolClient, input: { organizationId: string; contractorId: string; serviceId: string; priceVersionId: string; ownerId: string; consentKey: string; effectiveStart?: string | null }) {
   const terms = await db.query(
     `select s.id service_id,s.service_key,s.name,s.category,s.description,s.third_party_provider,s.inclusion_key,s.contractor_display_price_cents,s.contractor_display_billing_frequency,s.contractor_cancellation_summary,
             v.id price_version_id,v.version,v.contractor_price_cents,v.billing_frequency,v.cancellation_proration_method,v.terms_summary,v.effective_from::text,v.effective_to::text,v.version_hash
@@ -138,10 +138,10 @@ async function ensureAncillaryConsentEvidence(db: PoolClient, input: { organizat
   const termsPayload = ancillaryTermsPayload(termsSource);
   const termsCanonical = ancillaryTermsCanonicalJson(termsSource);
   const inserted = await db.query<{ id: string }>(
-    `insert into evidence_references(organization_id,evidence_type,evidence_hash,subject_content_hash,evidence_payload_hash,purpose,contractor_id,source_system,external_reference,idempotency_key,submitted_by)
-     values($1,'contractor_consent',$2,$2,$2,'Synthetic lifecycle custodial artifact for exact ancillary terms',$3,'synthetic_lifecycle',$4,$4,$5)
+    `insert into evidence_references(organization_id,evidence_type,evidence_hash,subject_content_hash,evidence_payload_hash,purpose,effective_start,contractor_id,source_system,external_reference,idempotency_key,submitted_by)
+     values($1,'contractor_consent',$2,$2,$2,'Synthetic lifecycle custodial artifact for exact ancillary terms',$6::date,$3,'synthetic_lifecycle',$4,$4,$5)
      on conflict(organization_id,evidence_type,idempotency_key) where idempotency_key is not null do nothing returning id`,
-    [input.organizationId, termsHash, input.contractorId, input.consentKey, input.ownerId]
+    [input.organizationId, termsHash, input.contractorId, input.consentKey, input.ownerId, input.effectiveStart ?? null]
   );
   const id = inserted.rows[0]?.id ?? (await one<{ id: string }>(db, `select id from evidence_references where organization_id=$1 and idempotency_key=$2`, [input.organizationId, input.consentKey])).id;
   return { evidenceReferenceId: id, termsHash, termsPayload, termsCanonical };
@@ -816,25 +816,66 @@ async function main() {
       [5, 'truck_maintenance_services', 'active']
     ] as const;
     const ancillaryElectionIds = new Map<number, string>();
+    const ancillaryElectionKeys = new Map<number, string>();
     for (const [index, serviceKey, status] of ancillaryAssignments) {
       const summary = summaryByIndex.get(index)!;
       const contractorId = String(summary.contractorId);
       const service = await one<{ id: string; inclusion_key: string | null; responsible_legal_entity_id: string }>(db, `select id,inclusion_key,responsible_legal_entity_id from ancillary_service_catalog where organization_id=$1 and service_key=$2`, [organizationId, serviceKey]);
       await ensureAncillaryServiceActivationEvidence(db, { organizationId, serviceId: service.id, serviceKey, ownerId: owner.id });
       const price = await one<{ id: string }>(db, `select id from ancillary_service_price_versions where organization_id=$1 and service_catalog_id=$2 order by version desc limit 1`, [organizationId, service.id]);
-      let electionId = await existingId(db, `select id from contractor_service_elections where organization_id=$1 and contractor_id=$2 and service_catalog_id=$3 and status in ('elected_pending_activation','active','cancelled') order by created_at limit 1`, [organizationId, contractorId, service.id]);
+      const existingElection = await db.query<{ id: string; election_request_key: string }>(
+        `select id,election_request_key from contractor_service_elections where organization_id=$1 and contractor_id=$2 and service_catalog_id=$3 and status in ('elected_pending_activation','active','cancelled') order by created_at limit 1`,
+        [organizationId, contractorId, service.id]
+      );
+      let electionId = existingElection.rows[0]?.id;
+      let electionKey = existingElection.rows[0]?.election_request_key ?? undefined;
+      const legacyElectionId = (await existingId(db, `select id from contractor_service_elections where organization_id=$1 and contractor_id=$2 and service_catalog_id=$3 and status='legacy_evidence_required' order by created_at limit 1`, [organizationId, contractorId, service.id])) ?? undefined;
       if (!electionId) {
-        const legacyElectionId = await existingId(db, `select id from contractor_service_elections where organization_id=$1 and contractor_id=$2 and service_catalog_id=$3 and status='legacy_evidence_required' order by created_at limit 1`, [organizationId, contractorId, service.id]);
-        const lineageSuffix = legacyElectionId ? '-reconsented' : '';
-        const consent = await ensureAncillaryConsentEvidence(db, { organizationId, contractorId, serviceId: service.id, priceVersionId: price.id, ownerId: owner.id, consentKey: `${SIM}-consent-${index}-${serviceKey}${lineageSuffix}` });
+        const legacyCount = Number((await db.query<{ count: string }>(`select count(*)::text count from contractor_service_elections where organization_id=$1 and contractor_id=$2 and service_catalog_id=$3 and status='legacy_evidence_required'`, [organizationId, contractorId, service.id])).rows[0]!.count);
+        const lineageSuffix = legacyElectionId ? `-reconsented-${legacyCount}` : '';
+        electionKey = `${SIM}-election-${index}-${serviceKey}${lineageSuffix}`;
+        const consent = await ensureAncillaryConsentEvidence(db, { organizationId, contractorId, serviceId: service.id, priceVersionId: price.id, ownerId: owner.id, consentKey: electionKey, effectiveStart: '2026-01-05' });
         electionId = (await db.query<{ id: string }>(
           `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,eligibility_status,eligibility_verified_at,effective_start,effective_end,cancelled_at,cancellation_refund_cents,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
            values($1,$2,$3,$4,$5,$6,true,'verified',timestamptz '2026-01-05 12:00:00+00',date '2026-01-05',case when $6='cancelled' then date '2026-06-30' else null end,case when $6='cancelled' then timestamptz '2026-06-30 12:00:00+00' else null end,case when $6='cancelled' then 1200 else 0 end,$7,$8,$9::jsonb,$10,$11,true) returning id`,
-          [organizationId, contractorId, service.id, price.id, service.inclusion_key, status, consent.evidenceReferenceId, consent.termsHash, JSON.stringify(consent.termsPayload), consent.termsCanonical, `${SIM}-election-${index}-${serviceKey}${lineageSuffix}`]
+          [organizationId, contractorId, service.id, price.id, service.inclusion_key, status, consent.evidenceReferenceId, consent.termsHash, JSON.stringify(consent.termsPayload), consent.termsCanonical, electionKey]
         )).rows[0]!.id;
+      }
+      if (legacyElectionId) {
+        // Synthetic replay repair only: move dependent simulation records from every quarantined
+        // generation of the same contractor/service to the replacement consent lineage. Production
+        // corrections require separate reversal/correction evidence and must not use this script.
+        await db.query(
+          `update tax_compliance_filings filing
+              set contractor_service_election_id=$4,updated_at=now()
+             from contractor_service_elections legacy
+            where legacy.organization_id=$1 and legacy.id=filing.contractor_service_election_id
+              and legacy.contractor_id=$2 and legacy.service_catalog_id=$3 and legacy.status='legacy_evidence_required'
+              and filing.organization_id=$1`,
+          [organizationId, contractorId, service.id, electionId]
+        );
+        await db.query(
+          `update ancillary_insurance_coverage_details coverage
+              set contractor_service_election_id=$4,updated_at=now()
+             from contractor_service_elections legacy
+            where legacy.organization_id=$1 and legacy.id=coverage.contractor_service_election_id
+              and legacy.contractor_id=$2 and legacy.service_catalog_id=$3 and legacy.status='legacy_evidence_required'
+              and coverage.organization_id=$1`,
+          [organizationId, contractorId, service.id, electionId]
+        );
+        await db.query(
+          `update ancillary_service_charge_events charge
+              set contractor_service_election_id=$4,updated_at=now()
+             from contractor_service_elections legacy
+            where legacy.organization_id=$1 and legacy.id=charge.contractor_service_election_id
+              and legacy.contractor_id=$2 and legacy.service_catalog_id=$3 and legacy.status='legacy_evidence_required'
+              and charge.organization_id=$1 and charge.source_reference like $5`,
+          [organizationId, contractorId, service.id, electionId, `${SIM}-%`]
+        );
       }
       await db.query(`update contractor_service_elections set eligibility_status='verified',eligibility_verified_at=coalesce(eligibility_verified_at,timestamptz '2026-01-05 12:00:00+00') where organization_id=$1 and id=$2`, [organizationId, electionId]);
       ancillaryElectionIds.set(index, electionId!);
+      ancillaryElectionKeys.set(index, electionKey!);
       if (index === 3) {
         await db.query(`update contractor_service_elections set status='cancelled',cancelled_at=coalesce(cancelled_at,timestamptz '2026-06-30 12:00:00+00'),cancellation_refund_cents=greatest(cancellation_refund_cents,1200),effective_end=coalesce(effective_end,date '2026-06-30') where organization_id=$1 and id=$2`, [organizationId, electionId]);
         await db.query(
@@ -847,12 +888,15 @@ async function main() {
     }
 
     const permitElection = ancillaryElectionIds.get(1)!;
+    const permitElectionKey = ancillaryElectionKeys.get(1)!;
+    const permitLineageSuffix = permitElectionKey.replace(`${SIM}-election-1-form_2290_filing`, '');
+    const permitChargeSource = `${SIM}-permit-charge-1${permitLineageSuffix}`;
     const permitContext = await one<{ contractor_id: string; service_catalog_id: string; responsible_legal_entity_id: string }>(db, `select contractor_id,service_catalog_id,(select responsible_legal_entity_id from ancillary_service_catalog c where c.id=e.service_catalog_id and c.organization_id=e.organization_id) responsible_legal_entity_id from contractor_service_elections e where organization_id=$1 and id=$2`, [organizationId, permitElection]);
     await db.query(
       `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,quantity,unit_charge_cents,contractor_charge_cents,government_fee_cents,commercial_revenue_cents,direct_cost_cents,incremental_administration_cost_cents,status,contractual_basis,source_reference,synthetic)
        values($1,$2,$3,$4,$5,$6,date '2026-02-10',1,3000,3000,0,2000,1000,0,'pending_authorization','Synthetic permit election pending legal activation',$7,true)
        on conflict do nothing`,
-      [organizationId, permitElection, permitContext.contractor_id, permitContext.service_catalog_id, permitContext.responsible_legal_entity_id, `${SIM}-PERMIT-INV-1`, `${SIM}-permit-charge-1`]
+      [organizationId, permitElection, permitContext.contractor_id, permitContext.service_catalog_id, permitContext.responsible_legal_entity_id, `${SIM}-PERMIT-INV-1${permitLineageSuffix}`, permitChargeSource]
     );
 
     const filingRows = [
@@ -1384,7 +1428,8 @@ async function main() {
       overdueOpenEscrowAccountCount: await counts(`select count(*)::text count from escrow_accounts where organization_id=$1 and termination_date is not null and refund_status='pending' and legal_refund_due_date < date '2029-01-31'`, [organizationId]),
       ancillaryLifecycleElectionCount: await counts(`select count(distinct e.id)::text count from contractor_service_elections e join contract_instances ci on ci.contractor_id=e.contractor_id and ci.organization_id=e.organization_id where e.organization_id=$1 and ci.input_hash like $2 and e.effective_start=date '2026-01-05' and e.eligibility_status='verified' and e.status <> 'legacy_evidence_required'`, [organizationId, `${SIM}-contract-%`]),
       ancillaryCancelledInsuranceCount: await counts(`select count(*)::text count from ancillary_insurance_coverage_details where organization_id=$1 and policy_number=$2 and cancelled_at is not null and cancellation_refund_cents=1200`, [organizationId, `${SIM}-OA-POLICY-3`]),
-      ancillaryPermitPendingChargeCount: await counts(`select count(*)::text count from ancillary_service_charge_events where organization_id=$1 and source_reference=$2 and status='pending_authorization'`, [organizationId, `${SIM}-permit-charge-1`]),
+      ancillaryPermitPendingChargeCount: await counts(`select count(*)::text count from ancillary_service_charge_events where organization_id=$1 and source_reference=$2 and status='pending_authorization'`, [organizationId, permitChargeSource]),
+      ancillaryLegacyLinkedDependentCount: await counts(`select ((select count(*) from ancillary_service_charge_events ce join contractor_service_elections e on e.id=ce.contractor_service_election_id and e.organization_id=ce.organization_id where ce.organization_id=$1 and ce.source_reference like $2 and e.status='legacy_evidence_required') + (select count(*) from tax_compliance_filings f join contractor_service_elections e on e.id=f.contractor_service_election_id and e.organization_id=f.organization_id where f.organization_id=$1 and e.status='legacy_evidence_required'))::text count`, [organizationId, `${SIM}-permit-charge-1%`]),
       ancillaryTaxFilingCount: await counts(`select count(*)::text count from tax_compliance_filings f join contractor_service_elections e on e.id=f.contractor_service_election_id and e.organization_id=f.organization_id join contract_instances ci on ci.contractor_id=f.contractor_id and ci.organization_id=f.organization_id where f.organization_id=$1 and ci.input_hash like $2`, [organizationId, `${SIM}-contract-%`]),
       indianaScenarioCount: await counts(`select count(*)::text count from financial_scenarios where organization_id=$1 and name=$2 and inputs->>'indiana_relocation_scenario_enabled'='1'`, [organizationId, `${SIM} Indiana relocation sensitivity`]),
       kpiSnapshotCount: await counts(`select count(*)::text count from kpi_snapshots where organization_id=$1 and period_start=date '2026-01-01' and period_end=date '2029-01-31'`, [organizationId]),
@@ -1422,7 +1467,7 @@ async function main() {
       ['refinanced contractor original cohort and replacement schedule', invariants.refinancedOriginalScheduleCount === 1 && invariants.replacementCohortScheduleCount === 1],
       ['Equipment Group acquisitions financing ledger and credit workflow', invariants.equipmentAcquisitionRecordCount >= 5 && invariants.inHouseFinancingScheduleCount >= 5 && invariants.equipmentFinancingJournalCount >= 228 && invariants.equipmentDelinquencyEventCount === 1 && invariants.equipmentCreditLossAssessmentCount === 1 && invariants.equipmentRecoveryWorkflowCount === 1],
       ['partial and overdue escrow refund control records', invariants.partialEscrowRefundCount === 1 && invariants.overdueOpenEscrowAccountCount >= 1],
-      ['ancillary elections insurance cancellation permit transaction tax filings and Indiana scenario', invariants.ancillaryLifecycleElectionCount === 5 && invariants.ancillaryCancelledInsuranceCount === 1 && invariants.ancillaryPermitPendingChargeCount === 1 && invariants.ancillaryTaxFilingCount === 5 && invariants.indianaScenarioCount === 1],
+      ['ancillary elections insurance cancellation permit transaction tax filings and Indiana scenario', invariants.ancillaryLifecycleElectionCount === 5 && invariants.ancillaryLegacyLinkedDependentCount === 0 && invariants.ancillaryCancelledInsuranceCount === 1 && invariants.ancillaryPermitPendingChargeCount === 1 && invariants.ancillaryTaxFilingCount === 5 && invariants.indianaScenarioCount === 1],
       ['KPI snapshots computed', invariants.kpiSnapshotCount > 0],
       ['journal evidence includes lifecycle postings', invariants.journalEntryEvidenceCount >= 40],
       ['production execution gate remains unapproved', !invariants.productionContractExecutionGateApproved]

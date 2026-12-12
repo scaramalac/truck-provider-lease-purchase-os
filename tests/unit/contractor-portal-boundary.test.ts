@@ -117,7 +117,7 @@ describe('contractor portal mutation and exposure boundary', () => {
         [organizationId, contractorA.rows[0]!.id, entity.rows[0]!.id, `MO-${tag}`]
       );
       const consent = await createAncillaryConsentFixture(db, { organizationId, contractorId: contractorA.rows[0]!.id, serviceId: service.rows[0]!.id, priceVersionId: version.rows[0]!.id, submittedBy: userId, tag: `boundary-${tag}` });
-      return { contractorA: contractorA.rows[0]!.id, contractorB: contractorB.rows[0]!.id, entityId: entity.rows[0]!.id, serviceId: service.rows[0]!.id, versionId: version.rows[0]!.id, draftVersionId: draftVersion.rows[0]!.id, futureVersionId: futureVersion.rows[0]!.id, rentalAssignmentId: rentalAssignment.rows[0]!.id, maintenanceOrderId: maintenanceOrder.rows[0]!.id, consentEvidenceReferenceId: consent.evidenceReferenceId, termsHash: consent.termsHash, termsPayload: consent.termsPayload, termsCanonical: consent.termsCanonical };
+      return { contractorA: contractorA.rows[0]!.id, contractorB: contractorB.rows[0]!.id, entityId: entity.rows[0]!.id, serviceId: service.rows[0]!.id, versionId: version.rows[0]!.id, draftVersionId: draftVersion.rows[0]!.id, futureVersionId: futureVersion.rows[0]!.id, rentalAssignmentId: rentalAssignment.rows[0]!.id, maintenanceOrderId: maintenanceOrder.rows[0]!.id, consentEvidenceReferenceId: consent.evidenceReferenceId, consentRequestKey: consent.requestKey, termsHash: consent.termsHash, termsPayload: consent.termsPayload, termsCanonical: consent.termsCanonical };
     });
     await withDbContext({ actorType: 'contractor', organizationId, contractorId: fixture.contractorA }, async (db) => {
       const visibleVersions = await db.query<{ id: string }>(`select price_version_id id from contractor_ancillary_price_options where organization_id=$1 and service_catalog_id=$2 order by version`, [organizationId, fixture.serviceId]);
@@ -128,7 +128,7 @@ describe('contractor portal mutation and exposure boundary', () => {
       await db.query(
         `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
          values($1,$2,$3,$4,'elected_pending_activation',true,$5,$6,$7::jsonb,$8,$9,true)`,
-        [organizationId, fixture.contractorA, fixture.serviceId, fixture.versionId, fixture.consentEvidenceReferenceId, fixture.termsHash, JSON.stringify(fixture.termsPayload), fixture.termsCanonical, `election-boundary-${tag}`]
+        [organizationId, fixture.contractorA, fixture.serviceId, fixture.versionId, fixture.consentEvidenceReferenceId, fixture.termsHash, JSON.stringify(fixture.termsPayload), fixture.termsCanonical, fixture.consentRequestKey]
       );
     });
     await expect(withDbContext({ actorType: 'contractor', organizationId, contractorId: fixture.contractorA }, async (db) => db.query(

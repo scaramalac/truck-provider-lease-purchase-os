@@ -169,6 +169,7 @@ export async function recordAncillaryConsentEvidenceAction(formData: FormData) {
         documentObjectId: documentObjectId ?? null,
         evidenceHash: documentHash ?? service.termsHash,
         subjectContentHash: service.termsHash,
+        effectiveStart: optionalString(formData, 'consentEffectiveStart'),
         purpose,
         contractorId,
         sourceSystem: 'management_intake',
@@ -193,12 +194,17 @@ export async function recordContractorServiceElectionAction(formData: FormData) 
   const serviceId = requiredString(formData, 'serviceCatalogId');
   const priceVersionId = requiredString(formData, 'priceVersionId');
   const consentEvidenceReferenceId = optionalString(formData, 'consentEvidenceReferenceId');
-  const electionRequestKey = validElectionRequestKey(formData);
   if (formData.get('affirmativeElection') !== 'on') ancillaryError('affirmative-election-required');
   if (!consentEvidenceReferenceId) ancillaryError('contractor-consent-evidence-required');
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
       const service = await validateElectionInputs(db, context.organizationId, contractorId, serviceId, priceVersionId);
+      const consentEvidence = await db.query<{ idempotency_key: string | null; contractor_id: string | null }>(
+        `select idempotency_key,contractor_id from evidence_references where organization_id=$1 and id=$2`,
+        [context.organizationId, consentEvidenceReferenceId]
+      );
+      const electionRequestKey = consentEvidence.rows[0]?.idempotency_key;
+      if (!electionRequestKey || consentEvidence.rows[0]?.contractor_id !== contractorId) ancillaryError('contractor-consent-evidence-lineage-required');
       const existing = await db.query<{ id: string; contractor_id: string; service_catalog_id: string; price_version_id: string; effective_start: string | null; consent_evidence_reference_id: string; terms_disclosure_hash: string }>(
         `select id,contractor_id,service_catalog_id,price_version_id,effective_start::text,consent_evidence_reference_id::text,terms_disclosure_hash from contractor_service_elections where organization_id=$1 and election_request_key=$2`,
         [context.organizationId, electionRequestKey]
@@ -373,11 +379,12 @@ export async function createAncillaryChargeEventAction(formData: FormData) {
   if (contractorCharge < government + premium + commercial) ancillaryError('charge-components-exceed-contractor-charge');
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-      const election = await db.query<{ contractor_id: string; service_catalog_id: string; responsible_legal_entity_id: string }>(
-        `select e.contractor_id,e.service_catalog_id,c.responsible_legal_entity_id from contractor_service_elections e join ancillary_service_catalog c on c.id=e.service_catalog_id and c.organization_id=e.organization_id where e.id=$1 and e.organization_id=$2`,
+      const election = await db.query<{ contractor_id: string; service_catalog_id: string; responsible_legal_entity_id: string; status: string }>(
+        `select e.contractor_id,e.service_catalog_id,c.responsible_legal_entity_id,e.status from contractor_service_elections e join ancillary_service_catalog c on c.id=e.service_catalog_id and c.organization_id=e.organization_id where e.id=$1 and e.organization_id=$2`,
         [electionId, context.organizationId]
       );
       if (!election.rows[0]) ancillaryError('election-not-found');
+      if (election.rows[0].status === 'legacy_evidence_required') ancillaryError('charge-blocked-consent-quarantine');
       const invoice = requiredString(formData, 'invoiceNumber');
       const result = await db.query<{ id: string }>(
         `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,period_start,period_end,quantity,unit_charge_cents,contractor_charge_cents,government_fee_cents,premium_reimbursement_cents,commercial_revenue_cents,commission_revenue_cents,referral_revenue_cents,direct_cost_cents,incremental_administration_cost_cents,tax_collected_cents,discount_credit_cents,refund_cents,status,contractual_basis,supporting_document_id,source_reference,synthetic)
@@ -399,11 +406,12 @@ export async function authorizeAncillaryChargeAction(formData: FormData) {
   const chargeId = requiredString(formData, 'chargeEventId');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const gate = await db.query<{ active: boolean; legal_approval_status: string; required_legal_approval: boolean; contractor_id: string }>(
-      `select c.active,c.legal_approval_status,c.required_legal_approval,c.legal_evidence_document_id,e.contractor_id,e.eligibility_status,ce.commission_revenue_cents,ce.referral_revenue_cents from ancillary_service_charge_events ce join contractor_service_elections e on e.id=ce.contractor_service_election_id and e.organization_id=ce.organization_id join ancillary_service_catalog c on c.id=ce.service_catalog_id and c.organization_id=ce.organization_id where ce.id=$1 and ce.organization_id=$2`,
+      `select c.active,c.legal_approval_status,c.required_legal_approval,c.legal_evidence_document_id,e.contractor_id,e.status,e.eligibility_status,ce.commission_revenue_cents,ce.referral_revenue_cents from ancillary_service_charge_events ce join contractor_service_elections e on e.id=ce.contractor_service_election_id and e.organization_id=ce.organization_id join ancillary_service_catalog c on c.id=ce.service_catalog_id and c.organization_id=ce.organization_id where ce.id=$1 and ce.organization_id=$2`,
       [chargeId, context.organizationId]
     );
     const row = gate.rows[0];
     if (!row) ancillaryError('charge-not-found');
+    if (String((row as { status?: string }).status) === 'legacy_evidence_required') ancillaryError('charge-blocked-consent-quarantine');
     if (!row.active || (row.required_legal_approval && row.legal_approval_status !== 'approved')) ancillaryError('charge-activation-blocked-legal-approval');
     if (!['verified','not_applicable'].includes(String((row as { eligibility_status?: string }).eligibility_status))) ancillaryError('charge-authorization-requires-verified-eligibility');
     const regulatedCompensation = Number((row as { commission_revenue_cents?: string | number }).commission_revenue_cents ?? 0) + Number((row as { referral_revenue_cents?: string | number }).referral_revenue_cents ?? 0);
