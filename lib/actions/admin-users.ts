@@ -90,8 +90,8 @@ export async function acceptInvitationAction(formData: FormData) {
     const existingUser = await db.query<{ id: string; status: string }>(`select id,status from users where email=$1 limit 1`, [row.email]);
     if (existingUser.rows[0]?.status === 'active') throw new Error('Active accounts cannot accept another password-setting invitation; use controlled organization linking and role assignment');
     const passwordHash = await bcrypt.hash(password, 12);
-    const activated = await db.query<{ id: string }>(`update users set password_hash=$1,status='active',updated_at=now() where email=$2 and status <> 'active' returning id`, [passwordHash, row.email]);
-    if (!activated.rows[0]) throw new Error('Active accounts cannot accept another password-setting invitation; use controlled organization linking and role assignment');
+    const activated = await db.query<{ id: string }>(`update users set password_hash=$1,status='active',updated_at=now() where email=$2 and status='invited' returning id`, [passwordHash, row.email]);
+    if (!activated.rows[0]) throw new Error('Only invited accounts can accept a password-setting invitation; active, suspended or disabled accounts require controlled organization linking or account recovery');
     await db.query(`update auth_invitations set revoked_at=now() where email=$1 and id<>$2 and accepted_at is null and revoked_at is null`, [row.email, row.id]);
     await db.query(`update organization_memberships set membership_status='active' where organization_id=$1 and user_id=(select id from users where email=$2)`, [row.organization_id, row.email]);
     await db.query(

@@ -184,7 +184,9 @@ export class SyntheticSignatureProviderAdapter implements SignatureProviderAdapt
     const providerEnvelopeId = typeof parsed.envelopeId === 'string' ? parsed.envelopeId : '';
     const eventType = typeof parsed.eventType === 'string' ? parsed.eventType : '';
     const occurredAt = typeof parsed.occurredAt === 'string' ? parsed.occurredAt : '';
-    if (!providerEventIdentifier || !providerEnvelopeId || !eventType || Number.isNaN(Date.parse(occurredAt))) throw new Error('synthetic webhook missing required event fields');
+    const occurredAtMs = Date.parse(occurredAt);
+    if (!providerEventIdentifier || !providerEnvelopeId || !eventType || Number.isNaN(occurredAtMs)) throw new Error('synthetic webhook missing required event fields');
+    if (Math.abs(Date.now() - occurredAtMs) > 15 * 60 * 1000) throw new Error('synthetic webhook timestamp outside allowed freshness window');
     return {
       providerEventIdentifier,
       eventType,

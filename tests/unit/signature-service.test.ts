@@ -1,5 +1,6 @@
 import '../load-env-helper';
 import { createHmac } from 'node:crypto';
+import { sha256Hex } from '@/lib/legal-workflow/signature-provider';
 import { describe, expect, it } from 'vitest';
 import { systemDb } from '@/lib/db';
 import { createNonproductionSignatureEnvelope, ingestSignatureWebhook, recordAffirmativeElectronicConsent } from '@/lib/legal-workflow/signature-service';
@@ -85,7 +86,7 @@ describe('Phase 11 nonproduction signature service', () => {
     const row = envelope.rows[0];
     if (!row?.provider_envelope_id) throw new Error('synthetic envelope fixture missing');
     const secret = 'synthetic-webhook-secret';
-    const body = JSON.stringify({ eventId: `evt-${row.id}-completed`, envelopeId: row.provider_envelope_id, eventType: 'completed', occurredAt: '2026-12-12T09:12:00.000Z' });
+    const body = JSON.stringify({ eventId: `evt-${row.id}-completed`, envelopeId: row.provider_envelope_id, eventType: 'completed', occurredAt: new Date().toISOString() });
     const signature = createHmac('sha256', secret).update(body).digest('hex');
 
     const accepted = await systemDb(async (db) => ingestSignatureWebhook(db, { organizationId, provider: 'synthetic', headers: { 'x-synthetic-signature': signature }, rawBody: body, secret }));
@@ -101,9 +102,9 @@ describe('Phase 11 nonproduction signature service', () => {
       `select se.status envelope_status,
         (select count(*)::text from executed_legal_documents eld join signature_envelope_documents sed on sed.id=eld.signature_envelope_document_id where sed.signature_envelope_id=se.id) executed_count,
         (select count(*)::text from signature_reconciliation_runs where signature_envelope_id=se.id) reconciliation_count,
-        (select count(*)::text from signature_webhook_intake where claimed_provider_envelope_id=se.provider_envelope_id and processing_status='quarantined') quarantined_count
+        (select count(*)::text from signature_webhook_intake where claimed_provider_envelope_id=$3 and processing_status='quarantined') quarantined_count
        from signature_envelopes se where se.organization_id=$1 and se.id=$2`,
-      [organizationId,row.id]
+      [organizationId,row.id,`sha256:${sha256Hex(row.provider_envelope_id)}`]
     ));
     expect(evidence.rows[0]!.envelope_status).toBe('completed');
     expect(evidence.rows[0]!.executed_count).toBe('0');

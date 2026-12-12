@@ -135,7 +135,7 @@ export async function recordManualExecution(db: Db, input: {
   requiredDocumentInstanceId: string;
   executionMethod: 'wet_signature' | 'notarized' | 'government_form';
   receivedDocumentObjectId: string;
-  actorUserId?: string | null;
+  actorUserId: string;
   evidence?: Record<string, unknown>;
 }) {
   const document = await db.query<{ id: string; workflow_instance_id: string; state: string; contractor_id: string }>(
@@ -156,13 +156,13 @@ export async function recordManualExecution(db: Db, input: {
   const inserted = await db.query<{ id: string }>(
     `insert into manual_execution_records(organization_id,workflow_instance_id,required_document_instance_id,execution_method,received_document_object_id,submitted_by_user_id,evidence)
      values($1,$2,$3,$4,$5,$6,$7::jsonb) returning id`,
-    [input.organizationId,input.workflowInstanceId,input.requiredDocumentInstanceId,input.executionMethod,input.receivedDocumentObjectId,input.actorUserId ?? null,JSON.stringify({ ...(input.evidence ?? {}), nonbindingSynthetic: true, notElectronicCompletion: true })]
+    [input.organizationId,input.workflowInstanceId,input.requiredDocumentInstanceId,input.executionMethod,input.receivedDocumentObjectId,input.actorUserId,JSON.stringify({ ...(input.evidence ?? {}), nonbindingSynthetic: true, notElectronicCompletion: true })]
   );
   await db.query(`update legal_required_document_instances set state=$1,updated_at=now() where organization_id=$2 and id=$3`, [input.executionMethod === 'notarized' ? 'awaiting_notarization' : input.executionMethod === 'wet_signature' ? 'awaiting_wet_signature' : 'awaiting_provider_verification',input.organizationId,input.requiredDocumentInstanceId]);
   await db.query(
     `insert into legal_workflow_events(organization_id,workflow_instance_id,required_document_instance_id,event_type,actor_user_id,actor_type,event_payload)
      values($1,$2,$3,'manual_execution_received_pending_review',$4,'management',$5::jsonb)`,
-    [input.organizationId,input.workflowInstanceId,input.requiredDocumentInstanceId,input.actorUserId ?? null,JSON.stringify({ manualExecutionRecordId: inserted.rows[0]!.id, executionMethod: input.executionMethod, nonbindingSynthetic: true })]
+    [input.organizationId,input.workflowInstanceId,input.requiredDocumentInstanceId,input.actorUserId,JSON.stringify({ manualExecutionRecordId: inserted.rows[0]!.id, executionMethod: input.executionMethod, nonbindingSynthetic: true })]
   );
   return inserted.rows[0]!.id;
 }
