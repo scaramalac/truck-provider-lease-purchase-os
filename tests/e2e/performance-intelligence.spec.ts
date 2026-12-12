@@ -78,10 +78,23 @@ test('management performance command center, immutable scorecard, policy workspa
   await expect(page.getByText('Metric-level calculation evidence')).toBeVisible();
   await expect(page.getByText('Coaching and improvement workflow')).toBeVisible();
   await expect(page.getByText(/cannot be offset by revenue/i).first()).toBeVisible();
+
+  const suffix = Date.now().toString().slice(-8);
+  const snapshotId = page.url().split('/').pop()!;
+  const dataQualityLimitation = `Synthetic data-quality regression ${suffix}`;
+  const insertedAssessment = await systemDb(async (db) => db.query<{ id: string }>(
+    `insert into performance_data_quality_assessments(organization_id,contractor_id,driver_id,snapshot_id,assessment_scope,scope_reference,status,coverage_percent,limitations)
+     select organization_id,contractor_id,driver_id,id,'scorecard',$2,'provisional',72.5,$3
+     from performance_score_snapshots where id=$1 returning id`,
+    [snapshotId, `scorecard:${snapshotId}`, dataQualityLimitation]
+  ));
+  expect(insertedAssessment.rows).toHaveLength(1);
+  await page.reload();
+  await expect(page.getByText(dataQualityLimitation)).toBeVisible();
+  await expect(page.getByText('provisional', { exact: true }).first()).toBeVisible();
   await expectNoHorizontalOverflow(page);
   await expectNoSeriousAxe(page);
 
-  const suffix = Date.now().toString().slice(-8);
   await page.getByLabel('Identified issue').fill(`Synthetic coaching regression ${suffix}`);
   await page.getByLabel('Evidence summary').fill('Synthetic verified evidence summary for regression testing.');
   await page.getByLabel('Applicable standard').fill('Synthetic company coaching standard');
