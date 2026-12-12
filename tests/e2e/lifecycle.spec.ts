@@ -20,6 +20,13 @@ async function signInOwner(page: Page) {
   await page.locator('input[name="password"]').fill(password());
   if (enrollment.rows[0]) await page.locator('input[name="otp"]').fill(generateTotpCode(decryptSecret(enrollment.rows[0].secret_ciphertext)));
   await page.getByRole('button', { name: 'Sign in' }).click();
+  if (!enrollment.rows[0]) {
+    await page.waitForURL(/mfa-setup/);
+    const uri = await page.locator('textarea').inputValue();
+    const secret = new URL(uri).searchParams.get('secret');
+    await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
+    await page.getByRole('button', { name: 'Confirm MFA' }).click();
+  }
   await page.waitForURL(/dashboard/);
 }
 
@@ -99,9 +106,17 @@ test('owner can manage synthetic contractor application, equipment history, and 
   await page.locator('input[placeholder="Principal cents"]').fill('64103');
   await page.locator('input[placeholder="Financing/interest cents"]').fill('897');
   await page.locator('input[placeholder="Fee cents"]').fill('0');
-  await page.locator('input[placeholder="Synthetic source reference"]').fill(`e2e-payment-${Date.now()}`);
+  const paymentSourceReference = `e2e-payment-${Date.now()}`;
+  await page.locator('input[placeholder="Synthetic source reference"]').fill(paymentSourceReference);
+  const paymentIdempotencyKey = await page.locator('input[name="idempotencyKey"]').first().inputValue();
+  expect(paymentIdempotencyKey.length).toBeGreaterThanOrEqual(16);
   await page.getByRole('button', { name: 'Record payment' }).click();
   await expect(page.getByText('Append-only payment events')).toBeVisible();
+  const persistedPayment = await systemDb(async (db) => db.query<{ count: string }>(
+    `select count(*)::text count from purchase_payment_events where idempotency_key=$1 and source_reference=$2`,
+    [paymentIdempotencyKey, paymentSourceReference]
+  ));
+  expect(Number(persistedPayment.rows[0]!.count)).toBe(1);
   await expect(page.getByText('Payment progress is not characterized as vested ownership equity')).toBeVisible();
   await expect(page.locator('td', { hasText: 'counsel_review_required' }).first()).toBeVisible();
 });
