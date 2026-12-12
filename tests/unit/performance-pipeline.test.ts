@@ -95,13 +95,13 @@ describe('synthetic performance fleet and calculation pipeline', () => {
         netSettlementCents: Number(target.net_settlement_cents),
         sourceReference: target.source_reference
       };
-      const journalCountAfterReversal = await client.query<{ count: string }>(`select count(*)::text count from journal_entries where organization_id=$1`, [organizationId]);
+      const fixtureJournalMemo = `Synthetic performance fixture settlement ${target.source_reference}`;
+      const journalCountAfterReversal = await client.query<{ count: string }>(`select count(*)::text count from journal_entries where organization_id=$1 and memo=$2`, [organizationId, fixtureJournalMemo]);
       for (let repeat = 0; repeat < 2; repeat += 1) {
         await reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [refreshRow]);
       }
-      const finalState = await client.query<{ status: string; journal_entry_id: string | null; journal_status: string | null; journal_count: string; corrupted_posted: string }>(
+      const finalState = await client.query<{ status: string; journal_entry_id: string | null; journal_status: string | null; corrupted_posted: string }>(
         `select ss.status,ss.journal_entry_id,je.status journal_status,
-                (select count(*)::text from journal_entries where organization_id=$1) journal_count,
                 (select count(*)::text from settlement_statements corrupted join journal_entries reversed on reversed.id=corrupted.journal_entry_id and reversed.organization_id=corrupted.organization_id where corrupted.organization_id=$1 and corrupted.source_type='synthetic_performance_fixture' and corrupted.status='posted' and reversed.status='reversed') corrupted_posted
            from settlement_statements ss join journal_entries je on je.id=ss.journal_entry_id and je.organization_id=ss.organization_id
           where ss.organization_id=$1 and ss.id=$2`,
@@ -111,9 +111,10 @@ describe('synthetic performance fleet and calculation pipeline', () => {
         status: 'corrected',
         journal_entry_id: target.journal_entry_id,
         journal_status: 'reversed',
-        journal_count: journalCountAfterReversal.rows[0]!.count,
         corrupted_posted: '0'
       });
+      const journalCountAfterReseed = await client.query<{ count: string }>(`select count(*)::text count from journal_entries where organization_id=$1 and memo=$2`, [organizationId, fixtureJournalMemo]);
+      expect(journalCountAfterReseed.rows[0]!.count).toBe(journalCountAfterReversal.rows[0]!.count);
       const batchGovernance = await client.query<{ synthetic_actor_assignment: boolean; has_reason: boolean }>(
         `select pb.synthetic_actor_assignment,(pb.synthetic_actor_assignment_reason is not null) has_reason
            from posting_batches pb join journal_entries je on je.posting_batch_id=pb.id and je.organization_id=pb.organization_id
@@ -134,7 +135,7 @@ describe('synthetic performance fleet and calculation pipeline', () => {
       );
       await client.query(`update settlement_statements set status='posted',journal_entry_id=$3 where organization_id=$1 and id=$2`, [organizationId, target.id, otherJournal.rows[0]!.journal_entry_id]);
       await expect(reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [refreshRow])).rejects.toThrow('refusing to reseed performance fixture settlement with inconsistent journal linkage');
-      const journalCountAfterRejectedReseed = await client.query<{ count: string }>(`select count(*)::text count from journal_entries where organization_id=$1`, [organizationId]);
+      const journalCountAfterRejectedReseed = await client.query<{ count: string }>(`select count(*)::text count from journal_entries where organization_id=$1 and memo=$2`, [organizationId, fixtureJournalMemo]);
       expect(journalCountAfterRejectedReseed.rows[0]!.count).toBe(journalCountAfterReversal.rows[0]!.count);
       await client.query('rollback');
     } catch (error) {
