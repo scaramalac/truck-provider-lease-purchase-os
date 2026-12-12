@@ -16,7 +16,7 @@ Documented deviations from the preferred managed production stack are in `docs/E
 ## Local setup
 
 1. Install PostgreSQL 14+ and create a local development database/user. Alternatively use `npm run db:up`; the compose file maps container PostgreSQL to host port `54329`, so adjust `DATABASE_URL` accordingly.
-2. Copy `.env.example` to `.env` and fill local values. Never commit `.env`.
+2. Copy `.env.example` to `.env` and fill local values, including explicit `MIGRATION_DATABASE_URL` migration-role credentials. `DATABASE_URL` runtime credentials are never a migration fallback. Never commit `.env`.
 3. Install dependencies: `npm ci`.
 4. Apply migrations: `npm run db:migrate`.
 5. Seed synthetic data with a private local owner password:
