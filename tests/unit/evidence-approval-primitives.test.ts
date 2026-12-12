@@ -1,0 +1,198 @@
+import '../load-env-helper';
+import { describe, expect, it } from 'vitest';
+import { randomUUID } from 'node:crypto';
+import { systemDb, withDbContext } from '../../lib/db';
+import { recordApprovalEvent, recordEvidenceReference, type EvidenceReferenceInput } from '../../lib/evidence/approval-primitives';
+
+function hash64(value: string) {
+  return value.padEnd(64, '0').slice(0, 64).replace(/[^0-9a-f]/g, 'a');
+}
+
+async function fixture() {
+  return systemDb(async (db) => {
+    const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
+    const contractor = await db.query<{ id: string }>(`select id from contractors where organization_id=$1 order by created_at limit 1`, [organization.rows[0]!.id]);
+    const users = await db.query<{ id: string }>(
+      `select u.id from users u join organization_memberships om on om.user_id=u.id and om.organization_id=$1
+        where om.membership_status='active' order by u.created_at limit 4`,
+      [organization.rows[0]!.id]
+    );
+    const contractorUser = await db.query<{ contractor_id: string; user_id: string }>(
+      `select contractor_id,user_id from contractor_users where organization_id=$1 and portal_status='active' order by created_at limit 1`,
+      [organization.rows[0]!.id]
+    );
+    if (!contractor.rows[0] || users.rows.length < 3) throw new Error('seeded organization, contractor, and three active members are required');
+    return {
+      organizationId: organization.rows[0]!.id,
+      contractorId: contractorUser.rows[0]?.contractor_id ?? contractor.rows[0]!.id,
+      contractorUserId: contractorUser.rows[0]?.user_id ?? null,
+      userIds: users.rows.map((row) => row.id)
+    };
+  });
+}
+
+async function createEvidenceDocument(ids: { organizationId: string; contractorId: string; userIds: string[] }, tag: string) {
+  const sha256 = hash64(`evidence-${tag}`);
+  const document = await systemDb(async (db) => db.query<{ id: string }>(
+    `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,uploaded_by,malware_scan_status,malware_scan_completed_at,scan_evidence_reference,contractor_visible,contractor_shared_purpose)
+     values($1,$2,'contractor',$2,$3,$4,'text/plain',100,$5,'internal',$6,'clean',now(),$7,true,'synthetic typed-evidence validation') returning id`,
+    [ids.organizationId,ids.contractorId,`test/evidence/${tag}-${randomUUID()}.txt`,`${tag}.txt`,sha256,ids.userIds[0],`synthetic-scan-${tag}`]
+  ));
+  return { documentObjectId: document.rows[0]!.id, sha256 };
+}
+
+function evidenceInput(ids: { organizationId: string; contractorId: string; userIds: string[] }, document: { documentObjectId: string; sha256: string }, tag: string): EvidenceReferenceInput {
+  return {
+    organizationId: ids.organizationId,
+    evidenceType: 'delivery_document',
+    documentObjectId: document.documentObjectId,
+    evidenceHash: document.sha256,
+    purpose: `Delivery evidence for ${tag}`,
+    contractorId: ids.contractorId,
+    idempotencyKey: randomUUID(),
+    submittedBy: ids.userIds[0]!,
+    actorType: 'management'
+  };
+}
+
+describe('typed evidence and approval primitives', () => {
+  it('creates document-backed typed evidence and returns the original outcome for exact retry', async () => {
+    const ids = await fixture();
+    const document = await createEvidenceDocument(ids, `retry-${randomUUID()}`);
+    const input = evidenceInput(ids, document, 'retry');
+    const first = await systemDb(async (db) => recordEvidenceReference(db, input));
+    const second = await systemDb(async (db) => recordEvidenceReference(db, input));
+    expect(first.status).toBe('created');
+    expect(second.status).toBe('duplicate');
+    expect(second.status !== 'conflict' && first.status !== 'conflict' && second.id === first.id).toBe(true);
+    const counts = await systemDb(async (db) => db.query<{ rows: string; duplicateAudits: string }>(
+      `select count(*)::text rows,
+              (select count(*)::text from audit_events where organization_id=$1 and entity_type='evidence_reference' and entity_id=$2 and action='evidence.reference_duplicate_retry') "duplicateAudits"
+         from evidence_references where organization_id=$1 and evidence_type=$3 and idempotency_key=$4`,
+      [ids.organizationId,first.status !== 'conflict' ? first.id : '',input.evidenceType,input.idempotencyKey]
+    ));
+    expect(Number(counts.rows[0]!.rows)).toBe(1);
+    expect(Number(counts.rows[0]!.duplicateAudits)).toBe(1);
+  });
+
+  it('rejects changed input for a reused evidence key without a second row', async () => {
+    const ids = await fixture();
+    const document = await createEvidenceDocument(ids, `conflict-${randomUUID()}`);
+    const input = evidenceInput(ids, document, 'conflict');
+    const created = await systemDb(async (db) => recordEvidenceReference(db, input));
+    expect(created.status).toBe('created');
+    const conflict = await systemDb(async (db) => recordEvidenceReference(db, { ...input, purpose: 'changed purpose for the same key' }));
+    expect(conflict.status).toBe('conflict');
+    const count = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from evidence_references where organization_id=$1 and evidence_type=$2 and idempotency_key=$3`,
+      [ids.organizationId,input.evidenceType,input.idempotencyKey]
+    ));
+    expect(Number(count.rows[0]!.count)).toBe(1);
+  });
+
+  it('enforces document hash, scan state, typed metadata, and append-only evidence at the database layer', async () => {
+    const ids = await fixture();
+    const document = await createEvidenceDocument(ids, `negative-${randomUUID()}`);
+    const input = evidenceInput(ids, document, 'negative');
+    await expect(systemDb(async (db) => recordEvidenceReference(db, { ...input, evidenceHash: hash64('wrong-document-hash') }))).rejects.toThrow('typed evidence hash does not match');
+
+    const pendingHash = hash64(`pending-evidence-${randomUUID()}`);
+    const pendingScan = await systemDb(async (db) => db.query<{ id: string }>(
+      `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,uploaded_by)
+       values($1,$2,'contractor',$2,$3,'pending.txt','text/plain',100,$4,'internal',$5) returning id`,
+      [ids.organizationId,ids.contractorId,`test/evidence/pending-${randomUUID()}.txt`,pendingHash,ids.userIds[0]]
+    ));
+    await expect(systemDb(async (db) => recordEvidenceReference(db, { ...input, documentObjectId: pendingScan.rows[0]!.id, evidenceHash: pendingHash, idempotencyKey: randomUUID() }))).rejects.toThrow('cannot satisfy typed evidence');
+
+    const otherContractor = await systemDb(async (db) => db.query<{ id: string }>(`select id from contractors where organization_id=$1 and id<>$2 order by created_at limit 1`, [ids.organizationId,ids.contractorId]));
+    if (otherContractor.rows[0]) {
+      await expect(systemDb(async (db) => recordEvidenceReference(db, { ...input, contractorId: otherContractor.rows[0]!.id, idempotencyKey: randomUUID() }))).rejects.toThrow('contractor lineage mismatch');
+    }
+
+    const created = await systemDb(async (db) => recordEvidenceReference(db, input));
+    expect(created.status).toBe('created');
+    const evidenceId = created.status !== 'conflict' ? created.id : '';
+    await expect(systemDb(async (db) => db.query(`update evidence_references set purpose='mutated' where organization_id=$1 and id=$2`, [ids.organizationId,evidenceId]))).rejects.toThrow();
+    await expect(systemDb(async (db) => db.query(`delete from evidence_references where organization_id=$1 and id=$2`, [ids.organizationId,evidenceId]))).rejects.toThrow();
+
+    await expect(systemDb(async (db) => db.query(
+      `insert into evidence_references(organization_id,evidence_type,evidence_hash,evidence_payload_hash,purpose,external_reference,idempotency_key,submitted_by)
+       values($1,'contractor_consent',$2,$2,'missing contractor','external-consent-1',$3,$4)`,
+      [ids.organizationId,hash64(`missing-contractor-${randomUUID()}`),randomUUID(),ids.userIds[0]]
+    ))).rejects.toThrow(/contractor evidence type requires contractor lineage/);
+    await expect(systemDb(async (db) => db.query(
+      `insert into evidence_references(organization_id,evidence_type,evidence_hash,evidence_payload_hash,purpose,jurisdiction,external_reference,submitted_by)
+       values($1,'tax_filing_confirmation',$2,$2,'missing period','IL','tax-source-1',$3)`,
+      [ids.organizationId,hash64(`missing-period-${randomUUID()}`),ids.userIds[0]]
+    ))).rejects.toThrow('tax evidence type requires a filing period');
+  });
+
+  it('enforces approval lifecycle ordering, actor independence, high-impact evidence, correction lineage, and idempotent retry', async () => {
+    const ids = await fixture();
+    const [preparer, reviewer, approver] = ids.userIds;
+    const subjectId = randomUUID();
+    const base = { organizationId: ids.organizationId, subjectType: 'service_price_version', subjectId, approvalScope: 'operational', actorType: 'management' as const };
+    const prepared = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: randomUUID() }));
+    const preparedId = prepared.status !== 'conflict' ? prepared.id : '';
+    const reviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'reviewed', actorUserId: reviewer!, idempotencyKey: randomUUID(), priorEventId: preparedId, decisionReason: 'reviewed evidence package' }));
+    const reviewedId = reviewed.status !== 'conflict' ? reviewed.id : '';
+    const approvedInput = { ...base, eventType: 'approved', actorUserId: approver!, idempotencyKey: randomUUID(), priorEventId: reviewedId, decisionReason: 'approved after independent review' };
+    const approved = await systemDb(async (db) => recordApprovalEvent(db, approvedInput));
+    const approvedRetry = await systemDb(async (db) => recordApprovalEvent(db, approvedInput));
+    expect(prepared.status).toBe('created');
+    expect(reviewed.status).toBe('created');
+    expect(approved.status).toBe('created');
+    expect(approvedRetry.status).toBe('duplicate');
+    const approvalEventId = approved.status !== 'conflict' ? approved.id : '';
+    const corrected = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'corrected', actorUserId: reviewer!, idempotencyKey: randomUUID(), priorEventId: approvalEventId, decisionReason: 'corrected with exact lineage' }));
+    expect(corrected.status).toBe('created');
+    await expect(systemDb(async (db) => db.query(`update approval_events set decision_reason='mutated' where organization_id=$1 and id=$2`, [ids.organizationId,approvalEventId]))).rejects.toThrow();
+
+    const selfSubject = randomUUID();
+    const selfPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...base, subjectId: selfSubject, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: randomUUID() }));
+    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...base, subjectId: selfSubject, eventType: 'reviewed', actorUserId: preparer!, idempotencyKey: randomUUID(), priorEventId: selfPrepared.status !== 'conflict' ? selfPrepared.id : '', decisionReason: 'self review' }))).rejects.toThrow('distinct from the preparer');
+
+    const reviewerApproveSubject = randomUUID();
+    const reviewerPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...base, subjectId: reviewerApproveSubject, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: randomUUID() }));
+    const reviewerReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...base, subjectId: reviewerApproveSubject, eventType: 'reviewed', actorUserId: reviewer!, idempotencyKey: randomUUID(), priorEventId: reviewerPrepared.status !== 'conflict' ? reviewerPrepared.id : '', decisionReason: 'reviewed' }));
+    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...base, subjectId: reviewerApproveSubject, eventType: 'approved', actorUserId: reviewer!, idempotencyKey: randomUUID(), priorEventId: reviewerReviewed.status !== 'conflict' ? reviewerReviewed.id : '', decisionReason: 'self approve' }))).rejects.toThrow('distinct from the reviewer');
+
+    const legalSubject = randomUUID();
+    const legalBase = { ...base, subjectId: legalSubject, approvalScope: 'legal' };
+    const legalPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...legalBase, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: randomUUID() }));
+    const legalReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...legalBase, eventType: 'reviewed', actorUserId: reviewer!, idempotencyKey: randomUUID(), priorEventId: legalPrepared.status !== 'conflict' ? legalPrepared.id : '', decisionReason: 'reviewed' }));
+    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...legalBase, eventType: 'approved', actorUserId: approver!, idempotencyKey: randomUUID(), priorEventId: legalReviewed.status !== 'conflict' ? legalReviewed.id : '', decisionReason: 'legal approval without evidence' }))).rejects.toThrow('high-impact approval requires typed evidence');
+  });
+
+  it('accepts contractor-authored evidence only from the bound active contractor user context', async () => {
+    const ids = await fixture();
+    if (!ids.contractorUserId) throw new Error('seeded active contractor portal user is required');
+    const document = await createEvidenceDocument(ids, `contractor-${randomUUID()}`);
+    const input: EvidenceReferenceInput = {
+      ...evidenceInput(ids, document, 'contractor-authored'),
+      evidenceType: 'contractor_consent',
+      purpose: 'Contractor affirmative consent evidence',
+      submittedBy: ids.contractorUserId,
+      actorType: 'contractor'
+    };
+    const correct = await withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: ids.contractorId, userId: ids.contractorUserId }, async (db) => recordEvidenceReference(db, input));
+    expect(correct.status).toBe('created');
+    await expect(withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: ids.contractorId, userId: ids.userIds[0]! }, async (db) => recordEvidenceReference(db, { ...input, idempotencyKey: randomUUID() }))).rejects.toThrow('authenticated user context');
+  });
+
+  it('binds management evidence and approval attribution to the authenticated database actor context', async () => {
+    const ids = await fixture();
+    const [preparer, reviewer] = ids.userIds;
+    const document = await createEvidenceDocument(ids, `actor-${randomUUID()}`);
+    const input = evidenceInput(ids, document, 'actor-context');
+    const correctEvidence = await withDbContext({ actorType: 'management', organizationId: ids.organizationId, contractorId: ids.contractorId, userId: ids.userIds[0]! }, async (db) => recordEvidenceReference(db, input));
+    expect(correctEvidence.status).toBe('created');
+    await expect(withDbContext({ actorType: 'management', organizationId: ids.organizationId, contractorId: ids.contractorId, userId: reviewer! }, async (db) => recordEvidenceReference(db, { ...input, idempotencyKey: randomUUID() }))).rejects.toThrow('authenticated user context');
+
+    const subjectId = randomUUID();
+    const approvalInput = { organizationId: ids.organizationId, subjectType: 'service_price_version', subjectId, approvalScope: 'operational', eventType: 'prepared', actorUserId: preparer!, actorType: 'management' as const, idempotencyKey: randomUUID() };
+    const correctApproval = await withDbContext({ actorType: 'management', organizationId: ids.organizationId, userId: preparer! }, async (db) => recordApprovalEvent(db, approvalInput));
+    expect(correctApproval.status).toBe('created');
+    await expect(withDbContext({ actorType: 'management', organizationId: ids.organizationId, userId: reviewer! }, async (db) => recordApprovalEvent(db, { ...approvalInput, subjectId: randomUUID(), idempotencyKey: randomUUID() }))).rejects.toThrow('authenticated user context');
+  });
+});
