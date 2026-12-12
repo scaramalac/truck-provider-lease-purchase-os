@@ -114,6 +114,21 @@ describe('Phase 11 legal workflow persistence', () => {
     expect(Number(persisted.rows[0]!.missing_count)).toBeGreaterThanOrEqual(0);
   });
 
+  it('preserves lifecycle execution state when deterministic facts are re-resolved', async () => {
+    const organizationId = await firstOrganization();
+    const { contractorId, contractInstanceId } = await firstContractor(organizationId);
+    const workflow = await systemDb(async (db) => syncLegalWorkflowChecklist(db, { organizationId, contractorId, contractInstanceId, facts }));
+    const document = await systemDb(async (db) => db.query<{ id: string }>(
+      `select rdi.id from legal_required_document_instances rdi join legal_document_manifest_entries me on me.id=rdi.manifest_entry_id and me.organization_id=rdi.organization_id
+        where rdi.organization_id=$1 and rdi.workflow_instance_id=$2 and me.document_identifier='TP-LP-001'`,
+      [organizationId, workflow.workflowInstanceId]
+    ));
+    await systemDb(async (db) => db.query(`update legal_required_document_instances set state='ready_for_signature' where organization_id=$1 and id=$2`, [organizationId, document.rows[0]!.id]));
+    await systemDb(async (db) => syncLegalWorkflowChecklist(db, { organizationId, contractorId, contractInstanceId, facts }));
+    const after = await systemDb(async (db) => db.query<{ state: string }>(`select state from legal_required_document_instances where organization_id=$1 and id=$2`, [organizationId, document.rows[0]!.id]));
+    expect(after.rows[0]!.state).toBe('ready_for_signature');
+  });
+
   it('blocks production signature requests and nonbinding-false executed artifacts at the database layer', async () => {
     const organizationId = await firstOrganization();
     const { contractorId, contractInstanceId } = await firstContractor(organizationId);
