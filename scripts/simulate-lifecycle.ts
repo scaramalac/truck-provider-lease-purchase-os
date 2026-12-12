@@ -396,7 +396,7 @@ async function ensureSyntheticDatatruckImportLifecycle(db: PoolClient, input: { 
 
   let assignmentId = await existingId(
     db,
-    `select id from equipment_assignments where organization_id=$1 and equipment_unit_id=$2 and contractor_id=$3 and status='active' order by assigned_at limit 1`,
+    `select id from equipment_assignments where organization_id=$1 and equipment_unit_id=$2 and contractor_id=$3 order by assigned_at desc limit 1`,
     [input.organizationId, equipmentId, contractorId]
   );
   if (!assignmentId) {
