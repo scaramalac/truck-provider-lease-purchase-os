@@ -6,6 +6,7 @@ import { CONTRACT_FIELD_DICTIONARY, CONTRACT_FIELD_DICTIONARY_VERSION, validateC
 import { selectApplicableContractDocuments } from './document-selection';
 import { populateTemplateSections, renderGeneratedArtifacts, scanUnresolvedContractFields, sha256, transactionControlSection, validateCrossDocumentConsistency, DOCUMENT_FIELD_MAPPINGS } from './rendering';
 import { safeFilename } from '@/lib/legal-document-access';
+import { syncLegalWorkflowChecklistFromAuthoritativeFacts } from '@/lib/legal-workflow/persistence';
 import { storeDocumentBytes } from '@/lib/storage';
 
 export function canonicalJson(value: unknown): string {
@@ -253,6 +254,32 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
   }
   await db.query(`update contract_transaction_inputs set locked_at=now() where organization_id=$1 and id=$2 and locked_at is null`, [input.organizationId,transactionInput.id]);
   await db.query(`update contract_instances set rendered_hash=$1 where organization_id=$2 and id=$3`, [manifestHash,input.organizationId,input.contractInstanceId]);
+
+  const legalWorkflow = await syncLegalWorkflowChecklistFromAuthoritativeFacts(db, {
+    organizationId: input.organizationId,
+    contractorId: contract.contractor_id,
+    contractInstanceId: input.contractInstanceId,
+    createdBy: input.userId
+  });
+  for (const document of generated) {
+    const linked = await db.query<{ id: string }>(
+      `update legal_required_document_instances rdi
+          set generated_document_id=cgd.id,state='awaiting_internal_approval',updated_at=now()
+         from contract_generated_documents cgd,legal_document_manifest_entries me,legal_workflow_instances wi
+        where cgd.organization_id=$1 and cgd.contract_instance_id=$2 and cgd.slug=$3
+          and me.organization_id=$1 and me.slug=cgd.slug
+          and wi.organization_id=$1 and wi.id=$4 and rdi.organization_id=$1 and rdi.workflow_instance_id=wi.id and rdi.manifest_entry_id=me.id
+        returning rdi.id`,
+      [input.organizationId,input.contractInstanceId,document.row.slug,legalWorkflow.workflowInstanceId]
+    );
+    if (linked.rows[0]) {
+      await db.query(
+        `insert into legal_workflow_events(organization_id,workflow_instance_id,required_document_instance_id,event_type,actor_user_id,actor_type,event_payload)
+         values($1,$2,$3,'generated_document_linked_to_legal_checklist',$4,'system',$5::jsonb)`,
+        [input.organizationId,legalWorkflow.workflowInstanceId,linked.rows[0].id,input.userId,JSON.stringify({ slug: document.row.slug, state: 'awaiting_internal_approval', executionRemainsBlocked: true })]
+      );
+    }
+  }
   return {
     assemblyId: assembly.rows[0]!.id,
     documentObjectId: documentObject.rows[0]!.id,

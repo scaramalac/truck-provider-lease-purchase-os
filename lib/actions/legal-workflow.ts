@@ -6,8 +6,7 @@ import { z } from 'zod';
 import { requirePermission } from '@/lib/auth/guard';
 import { auditLog, objectHash } from '@/lib/audit';
 import { withDbContext } from '@/lib/db';
-import { syncLegalWorkflowChecklist } from '@/lib/legal-workflow/persistence';
-import type { LegalTransactionFacts } from '@/lib/legal-workflow/rules-engine';
+import { syncLegalWorkflowChecklistFromAuthoritativeFacts } from '@/lib/legal-workflow/persistence';
 
 const returnPathSchema = z.string().max(300).refine((value) => value.startsWith('/legal-workflows'), 'invalid return path');
 
@@ -20,17 +19,16 @@ export async function recalculateLegalWorkflowAction(formData: FormData) {
   const context = await requirePermission('legal.workflow.manage');
   const parsed = z.object({ workflowInstanceId: z.string().uuid(), returnPath: z.string().optional() }).parse(Object.fromEntries(formData));
   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const workflow = await db.query<{ contractor_id: string; contract_instance_id: string | null; transaction_facts: LegalTransactionFacts }>(
-      `select contractor_id,contract_instance_id,transaction_facts from legal_workflow_instances where organization_id=$1 and id=$2`,
+    const workflow = await db.query<{ contractor_id: string; contract_instance_id: string | null }>(
+      `select contractor_id,contract_instance_id from legal_workflow_instances where organization_id=$1 and id=$2`,
       [context.organizationId, parsed.workflowInstanceId]
     );
     const row = workflow.rows[0];
     if (!row) throw new Error('legal workflow not found');
-    const synced = await syncLegalWorkflowChecklist(db, {
+    const synced = await syncLegalWorkflowChecklistFromAuthoritativeFacts(db, {
       organizationId: context.organizationId,
       contractorId: row.contractor_id,
       contractInstanceId: row.contract_instance_id,
-      facts: row.transaction_facts,
       createdBy: context.session.userId
     });
     await db.query(

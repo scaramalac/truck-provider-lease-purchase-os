@@ -306,7 +306,8 @@ describe('transaction-specific contract generation', () => {
         if (testCase.transactionType === 'accelerated_lease_purchase') expect(slugs).toContain('lease-purchase-agreement');
         else expect(slugs).not.toContain('lease-purchase-agreement');
         expect(slugs).toContain('walk-away-lease-option-addendum');
-        if (['B_STANDARD','C_NEWER'].includes(program.code)) expect(slugs).toContain('equipment-purchase-agreement');
+        if (testCase.transactionType === 'accelerated_lease_purchase' && ['B_STANDARD','C_NEWER'].includes(program.code)) expect(slugs, `${program.code} ${testCase.transactionType}`).toContain('equipment-purchase-agreement');
+        if (testCase.transactionType === 'walkaway_lease') expect(slugs, `${program.code} ${testCase.transactionType}`).not.toContain('equipment-purchase-agreement');
     expect(slugs).toContain('equipment-financing-cost-payment-disclosure');
     expect(slugs).toContain('contractor-equipment-financing-election-acknowledgment');
     expect(slugs).toContain('equipment-default-cure-repossession-disposition-procedure');

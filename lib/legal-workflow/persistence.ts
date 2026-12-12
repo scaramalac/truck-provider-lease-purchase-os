@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import type { PoolClient } from 'pg';
 import { legalResolutionHash, resolveLegalChecklist, type LegalManifest, type LegalTransactionFacts } from './rules-engine';
+import { deriveLegalTransactionFacts, type LegalFactProvenance } from './fact-derivation';
 
 type Db = Pick<PoolClient, 'query'>;
 
@@ -26,20 +27,29 @@ export async function upsertLegalWorkflowFoundation(db: Db, organizationId: stri
     [organizationId]
   );
   const definitionId = definition.rows[0]!.id;
-  let version = await db.query<{ id: string }>(
-    `insert into legal_workflow_versions(organization_id,workflow_definition_id,version_number,status,lifecycle_stages,stage_gate_configuration,config_hash,immutable,created_by)
-     values($1,$2,1,'approved_for_synthetic_modeling',$3::jsonb,$4::jsonb,$5,true,$6)
-     on conflict(organization_id,workflow_definition_id,version_number) do nothing
-     returning id`,
-    [organizationId, definitionId, JSON.stringify(manifest.lifecycleStages), JSON.stringify({ executionActivation: 'blocked_not_approved', generatedFrom: 'phase11-legal-document-manifest' }), configHash, createdBy ?? null]
+  const existingVersion = await db.query<{ id: string; version_number: number; config_hash: string }>(
+    `select id,version_number,config_hash from legal_workflow_versions where organization_id=$1 and workflow_definition_id=$2 order by version_number desc limit 1`,
+    [organizationId, definitionId]
   );
-  if (!version.rows[0]) {
-    version = await db.query<{ id: string }>(
-      `select id from legal_workflow_versions where organization_id=$1 and workflow_definition_id=$2 and version_number=1`,
-      [organizationId, definitionId]
+  let workflowVersionId: string;
+  const versionConfiguration = {
+    executionActivation: 'blocked_not_approved',
+    generatedFrom: 'phase11-legal-document-manifest',
+    manifestHash,
+    manifestSnapshot: manifest
+  };
+  if (!existingVersion.rows[0] || existingVersion.rows[0]!.config_hash !== configHash) {
+    const versionNumber = (existingVersion.rows[0]?.version_number ?? 0) + 1;
+    const insertedVersion = await db.query<{ id: string }>(
+      `insert into legal_workflow_versions(organization_id,workflow_definition_id,version_number,status,lifecycle_stages,stage_gate_configuration,config_hash,immutable,created_by)
+       values($1,$2,$3,'approved_for_synthetic_modeling',$4::jsonb,$5::jsonb,$6,true,$7)
+       returning id`,
+      [organizationId, definitionId, versionNumber, JSON.stringify(manifest.lifecycleStages), JSON.stringify(versionConfiguration), configHash, createdBy ?? null]
     );
+    workflowVersionId = insertedVersion.rows[0]!.id;
+  } else {
+    workflowVersionId = existingVersion.rows[0]!.id;
   }
-  const workflowVersionId = version.rows[0]!.id;
   await db.query(`update legal_workflow_definitions set current_version_id=$3,updated_at=now() where organization_id=$1 and id=$2 and current_version_id is distinct from $3`, [organizationId, definitionId, workflowVersionId]);
 
   const entryIds = new Map<string, string>();
@@ -112,6 +122,7 @@ export async function upsertLegalWorkflowFoundation(db: Db, organizationId: stri
 
 function initialDocumentState(requiredStatus: string): string {
   if (requiredStatus === 'not_applicable' || requiredStatus === 'internal_only') return 'not_applicable';
+  if (requiredStatus === 'not_yet_applicable') return 'not_yet_applicable';
   if (requiredStatus === 'awaiting_information') return 'awaiting_information';
   return 'required';
 }
@@ -121,6 +132,8 @@ export async function syncLegalWorkflowChecklist(db: Db, input: {
   contractorId: string;
   contractInstanceId?: string | null;
   facts: LegalTransactionFacts;
+  factProvenance?: LegalFactProvenance[];
+  missingFactSources?: string[];
   createdBy?: string | null;
 }) {
   const foundation = await upsertLegalWorkflowFoundation(db, input.organizationId, input.createdBy ?? null);
@@ -129,12 +142,12 @@ export async function syncLegalWorkflowChecklist(db: Db, input: {
   const factsHash = legalResolutionHash(input.facts);
 
   const instance = await db.query<{ id: string }>(
-    `insert into legal_workflow_instances(organization_id,contractor_id,contract_instance_id,workflow_version_id,status,current_stage,transaction_facts,transaction_facts_hash,created_by)
-     values($1,$2,$3,$4,'blocked','application_initial_disclosures',$5::jsonb,$6,$7)
+    `insert into legal_workflow_instances(organization_id,contractor_id,contract_instance_id,workflow_version_id,status,current_stage,transaction_facts,transaction_facts_hash,fact_provenance,missing_fact_sources,created_by)
+     values($1,$2,$3,$4,'blocked','application_initial_disclosures',$5::jsonb,$6,$7::jsonb,$8::jsonb,$9)
      on conflict(organization_id,contractor_id,contract_instance_key,workflow_version_id) do update set
-       transaction_facts=excluded.transaction_facts,transaction_facts_hash=excluded.transaction_facts_hash,status='blocked',updated_at=now()
+       transaction_facts=excluded.transaction_facts,transaction_facts_hash=excluded.transaction_facts_hash,fact_provenance=excluded.fact_provenance,missing_fact_sources=excluded.missing_fact_sources,status='blocked',updated_at=now()
      returning id`,
-    [input.organizationId, input.contractorId, input.contractInstanceId ?? null, foundation.workflowVersionId, JSON.stringify(input.facts), factsHash, input.createdBy ?? null]
+    [input.organizationId, input.contractorId, input.contractInstanceId ?? null, foundation.workflowVersionId, JSON.stringify(input.facts), factsHash, JSON.stringify(input.factProvenance ?? []), JSON.stringify(input.missingFactSources ?? []), input.createdBy ?? null]
   );
   const workflowInstanceId = instance.rows[0]!.id;
 
@@ -166,7 +179,7 @@ export async function syncLegalWorkflowChecklist(db: Db, input: {
         manifestEntryId,
         item.requiredStatus,
         item.applicabilityReason,
-        item.requiredStatus === 'not_applicable' || item.requiredStatus === 'internal_only' ? item.applicabilityReason : null,
+        ['not_applicable','not_yet_applicable','internal_only'].includes(item.requiredStatus) ? item.applicabilityReason : null,
         initialDocumentState(item.requiredStatus),
         item.executionBlocked,
         JSON.stringify(item.blockingExceptions),
@@ -189,4 +202,27 @@ export async function syncLegalWorkflowChecklist(db: Db, input: {
   }
 
   return { workflowInstanceId, resolution, upsertedDocuments, workflowVersionId: foundation.workflowVersionId };
+}
+
+export async function syncLegalWorkflowChecklistFromAuthoritativeFacts(db: Db, input: {
+  organizationId: string;
+  contractorId: string;
+  contractInstanceId?: string | null;
+  createdBy?: string | null;
+}) {
+  const derived = await deriveLegalTransactionFacts(db, input.organizationId, input.contractorId);
+  const synced = await syncLegalWorkflowChecklist(db, {
+    ...input,
+    facts: derived.facts,
+    factProvenance: derived.provenance,
+    missingFactSources: derived.missingSources
+  });
+  if (derived.missingSources.length > 0) {
+    await db.query(
+      `insert into legal_workflow_events(organization_id,workflow_instance_id,event_type,actor_user_id,actor_type,event_payload)
+       values($1,$2,'authoritative_fact_sources_incomplete',$3,'system',$4::jsonb)`,
+      [input.organizationId, synced.workflowInstanceId, input.createdBy ?? null, JSON.stringify({ missingSources: derived.missingSources })]
+    );
+  }
+  return { ...synced, derived };
 }
