@@ -20,13 +20,18 @@ type DocumentRow = Omit<AuthorizedDocument, 'actor_type'>;
 const documentSelect = `
   select id,organization_id,contractor_id,storage_key,original_filename,content_type,sha256,quarantined_at,malware_scan_status,contractor_visible
     from document_objects
-   where id=$1
+   where id=$1 and organization_id=$2
 `;
 
 async function readScopedDocument(documentId: string, actorType: 'management' | 'contractor', organizationId: string, userId: string, contractorId?: string | null) {
-  const documents = await withDbContext({ actorType, organizationId, contractorId: contractorId ?? null, userId }, async (db) => db.query<DocumentRow>(documentSelect, [documentId]));
+  const documents = await withDbContext({ actorType, organizationId, contractorId: contractorId ?? null, userId }, async (db) => db.query<DocumentRow>(
+    actorType === 'contractor' ? `${documentSelect} and contractor_id=$3 and contractor_visible` : documentSelect,
+    actorType === 'contractor' ? [documentId, organizationId, contractorId ?? null] : [documentId, organizationId]
+  ));
   const document = documents.rows[0];
-  if (!document || document.quarantined_at || !['clean', 'not_required'].includes(document.malware_scan_status)) return null;
+  if (!document || document.organization_id !== organizationId) return null;
+  if (actorType === 'contractor' && (!contractorId || document.contractor_id !== contractorId || !document.contractor_visible)) return null;
+  if (document.quarantined_at || !['clean', 'not_required'].includes(document.malware_scan_status)) return null;
   return { ...document, actor_type: actorType };
 }
 
