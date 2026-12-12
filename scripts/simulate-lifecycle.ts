@@ -286,7 +286,13 @@ async function ensureLifecycleEvent(db: PoolClient, organizationId: string, cont
 }
 
 async function ensureSyntheticDatatruckImportLifecycle(db: PoolClient, input: { organizationId: string; ownerId: string }) {
-  const csvText = await fs.readFile(path.resolve('public/uat/synthetic-datatruck-freight-uat.csv'), 'utf8');
+  const sourceCsvText = await fs.readFile(path.resolve('public/uat/synthetic-datatruck-freight-uat.csv'), 'utf8');
+  const csvText = sourceCsvText
+    .replaceAll('uat-', 'sim-uat-')
+    .replaceAll('UAT Synthetic Carrier 101 LLC', 'Synthetic Lifecycle Datatruck Carrier 101 LLC')
+    .replaceAll('uat.contractor101@example.invalid', 'sim.lifecycle.contractor101@example.invalid')
+    .replaceAll('UAT-TR-101', 'SIM-UAT-TR-101')
+    .replaceAll('SYNTHETICUATTRACTOR1', 'SYNTHETICSIMTRACTOR1');
   const rows = parseCsv(csvText);
   const validated = validateDatatruckCsvRows(rows);
   const invalid = validated.filter((entry) => entry.errors.length);
