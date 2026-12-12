@@ -8,7 +8,6 @@ import { auditLog, objectHash } from '@/lib/audit';
 import { withDbContext } from '@/lib/db';
 import { syncLegalWorkflowChecklistFromAuthoritativeFacts } from '@/lib/legal-workflow/persistence';
 import { completeSyntheticEmbeddedSession, createEmbeddedSigningSession, createNonproductionSignatureEnvelope, recordAffirmativeElectronicConsent, recordPackageIntent } from '@/lib/legal-workflow/signature-service';
-import { systemDb } from '@/lib/db';
 import { scanDocumentBytesLocally, storeDocumentBytes, validateDocumentFile } from '@/lib/storage';
 import { cancelSyntheticSignatureEnvelope, declineSyntheticEnvelopeRecipient, recordManualExecution, verifyManualExecution } from '@/lib/legal-workflow/lifecycle-operations';
 
@@ -56,7 +55,7 @@ function affirmative(value: FormDataEntryValue | null) {
 export async function grantElectronicConsentAction(formData: FormData) {
   const context = await requireContractorContext('legal.workflow.read_self');
   const parsed = z.object({ typedLegalName: z.string().trim().min(2).max(180) }).parse(Object.fromEntries(formData));
-  const consentId = await systemDb(async (db) => recordAffirmativeElectronicConsent(db, {
+  const consentId = await withDbContext({ actorType: 'system', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => recordAffirmativeElectronicConsent(db, {
     organizationId: context.organizationId,
     contractorId: context.contractorId,
     consentDocumentVersion: 'synthetic-electronic-consent-v1',
@@ -137,7 +136,7 @@ export async function beginSyntheticSigningAction(formData: FormData) {
   const context = await requireContractorContext('legal.workflow.read_self');
   const parsed = z.object({ signatureEnvelopeRecipientId: z.string().uuid(), typedLegalName: z.string().trim().min(2).max(180) }).parse(Object.fromEntries(formData));
   if (!affirmative(formData.get('packageIntent')) || !affirmative(formData.get('identityAssertion'))) throw new Error('package intent and identity assertion are required');
-  const session = await systemDb(async (db) => {
+  const session = await withDbContext({ actorType: 'system', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => {
     const recipient = await db.query<{ id: string; signatory_id: string; signature_envelope_id: string; signature_request_id: string; contractor_id: string }>(
       `select ser.id,ser.signatory_id,ser.signature_envelope_id,se.signature_request_id,wi.contractor_id
          from signature_envelope_recipients ser
@@ -178,7 +177,7 @@ export async function completeSyntheticSigningAction(formData: FormData) {
   const context = await requireContractorContext('legal.workflow.read_self');
   const parsed = z.object({ embeddedSigningSessionId: z.string().uuid(), typedLegalName: z.string().trim().min(2).max(180) }).parse(Object.fromEntries(formData));
   if (!affirmative(formData.get('signatureIntent')) || !affirmative(formData.get('identityAssertion'))) throw new Error('signature intent and identity assertion are required');
-  await systemDb(async (db) => completeSyntheticEmbeddedSession(db, {
+  await withDbContext({ actorType: 'system', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => completeSyntheticEmbeddedSession(db, {
     organizationId: context.organizationId,
     embeddedSigningSessionId: parsed.embeddedSigningSessionId,
     typedLegalName: parsed.typedLegalName,
@@ -253,7 +252,7 @@ export async function completeManagementSyntheticSigningAction(formData: FormDat
 export async function declineSyntheticSigningAction(formData: FormData) {
   const context = await requireContractorContext('legal.workflow.read_self');
   const parsed = z.object({ embeddedSigningSessionId: z.string().uuid(), declineReason: z.string().trim().min(5).max(1000) }).parse(Object.fromEntries(formData));
-  const result = await systemDb(async (db) => {
+  const result = await withDbContext({ actorType: 'system', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => {
     const session = await db.query<{ signature_envelope_id: string; signature_envelope_recipient_id: string }>(
       `select signature_envelope_id,signature_envelope_recipient_id from embedded_signing_sessions where organization_id=$1 and id=$2 and contractor_id=$3`,
       [context.organizationId, parsed.embeddedSigningSessionId, context.contractorId]
