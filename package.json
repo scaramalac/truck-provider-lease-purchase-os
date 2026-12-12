@@ -25,7 +25,8 @@
     "verify:audit-chain": "tsx scripts/verify-audit-chain.ts",
     "simulate:lifecycle": "tsx scripts/simulate-lifecycle.ts",
     "test:performance": "tsx scripts/performance-smoke.ts",
-    "test:frontend-performance": "tsx scripts/frontend-performance-audit.ts"
+    "test:frontend-performance": "tsx scripts/frontend-performance-audit.ts",
+    "calculate:performance": "tsx scripts/calculate-performance-scores.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

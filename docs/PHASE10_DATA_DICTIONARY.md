@@ -21,6 +21,7 @@ Status: synthetic-development schema dictionary. The schema intentionally exclud
 | `performance_event_adjudications` | Append-style adjudication history | current decision, attribution percent, evidence, contractor response, reviewer |
 | `performance_exposure_records` | Normalization denominators | driver/contractor subject, period, exposure type, total/eligible values, confidence/outage reason |
 | `performance_data_quality_assessments` | Explicit data-confidence register | scope, status, coverage, limitations |
+| `performance_metric_observations` | Auditable derived numerator/denominator inputs for deterministic calculations | subject, metric, period, numerator/denominator, confidence/applicability/exclusions, source references, derivation hash |
 
 ## Operational source modules
 
