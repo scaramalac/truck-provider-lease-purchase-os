@@ -36,7 +36,7 @@ Every deployable environment has these independent attributes:
 - `PRIVATE_STORAGE_ROOT`: environment-specific private storage location;
 - secret references for email/storage/monitoring/provider adapters.
 
-The validation script in `deploy/scripts/validate-environment.sh` checks the contract without needing a cloud provider. It intentionally rejects localhost databases, placeholder values, inherited preview bypasses, and mismatched operator confirmation for staging/production.
+The validation script in `deploy/scripts/validate-environment.sh` checks the contract without needing a cloud provider. It intentionally rejects localhost databases, placeholder values, inherited preview bypasses, mismatched operator confirmation, and shared database role identities across runtime, migration, and backup credentials for staging/production.
 
 ## IaC skeleton
 
@@ -63,6 +63,16 @@ These scripts do not deploy. They are operational primitives a future CI/CD or m
 ## Monitoring and cost model
 
 `infra/monitoring/alerts.yml` defines provider-neutral alert intent. `docs/PHASE13_SECRETS_MONITORING_COST.md` maps those alerts to implementation requirements and a budget model consistent with the existing `$250/month` pilot ceiling.
+
+## Unresolved production-release blockers
+
+This skeleton is acceptable only for controlled synthetic integration review. It is not production-ready, and the following security corrections must be completed and evidenced before any production release, credential issuance, contractor activation, or real financial/legal operation:
+
+1. Replace the broad runtime table-write grant in `deploy/scripts/grant-runtime-access.sh` with migration-maintained immutable-table registry/privilege alignment. The current manual denylist protects only four named immutable tables at the privilege layer; other immutable financial facts rely on triggers and every future immutable table could be forgotten.
+2. Replace blanket function `EXECUTE` access with a reviewed privilege model for `SECURITY DEFINER` functions, or explicitly audit and allowlist every callable function.
+3. Replace or strengthen mutable database-level `app.environment` as the destructive-restore identity control with provider-controlled immutable environment metadata, separate restore credentials, or dual-control evidence that cannot be changed by the target database role.
+
+These blockers are intentionally documented rather than implemented here because database migrations and production security-model changes require coordinator approval.
 
 ## Non-goals for this phase slice
 

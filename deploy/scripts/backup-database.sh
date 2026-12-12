@@ -28,6 +28,44 @@ if [[ -z "$database_url" ]]; then
   exit 1
 fi
 
+database_role_identity() {
+  local url="$1"
+  LPOS_DATABASE_URL="$url" python3 deploy/scripts/database-url-user.py 2>/dev/null
+}
+
+database_user_identity() {
+  local user="$1"
+  LPOS_DATABASE_USER="$user" python3 deploy/scripts/database-url-user.py 2>/dev/null
+}
+
+if [[ "$environment" =~ ^(staging|production)$ ]]; then
+  if ! backup_identity="$(database_role_identity "$database_url")"; then
+    echo "refusing backup: BACKUP_DATABASE_URL must be a valid PostgreSQL URL with an explicit username" >&2
+    exit 1
+  fi
+
+  runtime_identity=""
+  if [[ -n "${RUNTIME_DATABASE_USER:-}" ]]; then
+    if ! runtime_identity="$(database_user_identity "$RUNTIME_DATABASE_USER")"; then
+      echo "refusing backup: RUNTIME_DATABASE_USER must identify the runtime database role" >&2
+      exit 1
+    fi
+  elif [[ -n "${DATABASE_URL:-}" ]]; then
+    if ! runtime_identity="$(database_role_identity "$DATABASE_URL")"; then
+      echo "refusing backup: DATABASE_URL must be a valid PostgreSQL URL with an explicit username when supplied" >&2
+      exit 1
+    fi
+  else
+    echo "refusing backup: DATABASE_URL or RUNTIME_DATABASE_USER is required in $environment to prove backup/runtime role separation" >&2
+    exit 1
+  fi
+
+  if [[ "$backup_identity" == "$runtime_identity" ]]; then
+    echo "refusing backup: BACKUP_DATABASE_URL must use a distinct database role from the runtime database role" >&2
+    exit 1
+  fi
+fi
+
 for command in pg_dump sha256sum python3; do
   if ! command -v "$command" >/dev/null 2>&1; then
     echo "refusing backup: required command not found: $command" >&2

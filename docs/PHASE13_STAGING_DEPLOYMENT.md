@@ -1,6 +1,6 @@
 # Phase 13 staging deployment runbook — synthetic fixtures only
 
-Status: documentation skeleton. This runbook does not purchase services, deploy infrastructure, use production credentials, or activate consequential workflows.
+Status: documentation skeleton. This runbook does not purchase services, deploy infrastructure, use production credentials, or activate consequential workflows. It is limited to controlled synthetic integration and is not production-ready; see the unresolved production-release blockers in `docs/PHASE13_INFRASTRUCTURE_ARCHITECTURE.md` before any production release decision.
 
 ## Preconditions
 
@@ -68,7 +68,7 @@ export BACKUP_DATABASE_URL='<staging-backup-database-url>'
 bash deploy/scripts/backup-database.sh staging
 ```
 
-`BACKUP_DATABASE_URL` is a controlled job credential, not the runtime `DATABASE_URL`. The least-privileged runtime role is intentionally not assumed to have full database backup visibility. Because enforced RLS also limits ordinary owners, prefer provider-native snapshots or a read-only backup role explicitly designed and approved to bypass RLS for backup-only use.
+`BACKUP_DATABASE_URL` is a controlled job credential, not the runtime `DATABASE_URL`. The least-privileged runtime role is intentionally not assumed to have full database backup visibility. The backup job must prove role separation by comparing database role identities, not password-bearing URL strings. Provide `DATABASE_URL` when it is already available to the controlled job; if the runtime credential is intentionally unavailable for credential isolation, provide non-secret `RUNTIME_DATABASE_USER` with the exact runtime PostgreSQL role name instead. The backup script fails closed when neither identity source is present or when both roles resolve to the same user, even if the passwords differ. Because enforced RLS also limits ordinary owners, prefer provider-native snapshots or a read-only backup role explicitly designed and approved to bypass RLS for backup-only use.
 
 The script writes a timestamped custom-format dump, SHA-256 digest, and manifest under `backups/staging/` unless `BACKUP_ROOT` overrides the destination.
 
