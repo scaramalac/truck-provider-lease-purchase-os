@@ -146,8 +146,8 @@ async function ensureAncillaryConsentEvidence(db: PoolClient, input: { organizat
   );
   const id = inserted.rows[0]?.id ?? (await one<{ id: string }>(db, `select id from evidence_references where organization_id=$1 and idempotency_key=$2`, [input.organizationId, input.consentKey])).id;
   const actorIds: string[] = [];
-  const permissionRoles = { preparer: 'compliance', reviewer: 'compliance', approver: 'financial_controller', verifier: 'independent_auditor', reconciler: 'compliance' } as const;
-  for (const role of ['preparer', 'reviewer', 'approver', 'verifier', 'reconciler'] as const) {
+  const permissionRoles = { preparer: 'compliance', reviewer: 'compliance', approver: 'financial_controller', verifier: 'independent_auditor', reconciler: 'compliance', reconPreparer: 'compliance', reconReviewer: 'compliance', reconApprover: 'financial_controller' } as const;
+  for (const role of ['preparer', 'reviewer', 'approver', 'verifier', 'reconciler', 'reconPreparer', 'reconReviewer', 'reconApprover'] as const) {
     const actor = await db.query<{ id: string }>(
       `insert into users(email,full_name,status,mfa_required)
        values($1,$2,'active',true)
@@ -196,6 +196,13 @@ async function ensureAncillaryConsentEvidence(db: PoolClient, input: { organizat
     actorType: 'management'
   });
   if (reconciliation.status === 'conflict') throw new Error('synthetic reconciliation evidence conflict');
+  const reconciliationBase = { organizationId: input.organizationId, subjectType: 'evidence_reference', subjectId: reconciliation.id, approvalScope: 'evidence', actorType: 'management' as const };
+  const reconPrepared = await recordApprovalEvent(db, { ...reconciliationBase, eventType: 'prepared', actorUserId: actors.rows[5]!.id, idempotencyKey: `${key('recon-prepared')}-artifact`, decisionReason: 'synthetic reconciliation artifact prepared' });
+  if (reconPrepared.status === 'conflict') throw new Error('synthetic reconciliation preparation conflict');
+  const reconReviewed = await recordApprovalEvent(db, { ...reconciliationBase, eventType: 'reviewed', actorUserId: actors.rows[6]!.id, priorEventId: reconPrepared.id, idempotencyKey: `${key('recon-reviewed')}-artifact`, decisionReason: 'synthetic reconciliation artifact independently reviewed' });
+  if (reconReviewed.status === 'conflict') throw new Error('synthetic reconciliation review conflict');
+  const reconApproved = await recordApprovalEvent(db, { ...reconciliationBase, eventType: 'approved', actorUserId: actors.rows[7]!.id, priorEventId: reconReviewed.id, idempotencyKey: `${key('recon-approved')}-artifact`, decisionReason: 'synthetic reconciliation artifact approved' });
+  if (reconApproved.status === 'conflict') throw new Error('synthetic reconciliation approval conflict');
   await recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: actors.rows[3]!.id, priorEventId: approved.id, evidenceReferenceId: reconciliation.id, idempotencyKey: key('verified'), decisionReason: 'synthetic custodial artifact reconciled for lifecycle replay' });
   return { evidenceReferenceId: id, termsHash, termsPayload, termsCanonical };
 }

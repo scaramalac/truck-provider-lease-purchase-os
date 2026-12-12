@@ -209,8 +209,8 @@ describe('typed evidence and approval primitives', () => {
     const evidenceSubjectId = evidence.status !== 'conflict' ? evidence.id : '';
     const verificationActors = await systemDb(async (db) => {
       const createdIds: string[] = [];
-      const permissionRoles = { preparer: 'compliance', reviewer: 'compliance', approver: 'financial_controller', verifier: 'independent_auditor', reconciler: 'compliance' } as const;
-      for (const role of ['preparer', 'reviewer', 'approver', 'verifier', 'reconciler'] as const) {
+      const permissionRoles = { preparer: 'compliance', reviewer: 'compliance', approver: 'financial_controller', verifier: 'independent_auditor', reconciler: 'compliance', reconPreparer: 'compliance', reconReviewer: 'compliance', reconApprover: 'financial_controller' } as const;
+      for (const role of ['preparer', 'reviewer', 'approver', 'verifier', 'reconciler', 'reconPreparer', 'reconReviewer', 'reconApprover'] as const) {
         const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`synthetic.primitive.${role}.${randomUUID()}@example.invalid`, `Synthetic Primitive ${role}`]);
         await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [ids.organizationId, user.rows[0]!.id]);
         await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1) on conflict do nothing`, [ids.organizationId, user.rows[0]!.id, permissionRoles[role]]);
@@ -218,7 +218,7 @@ describe('typed evidence and approval primitives', () => {
       }
       return createdIds;
     });
-    const [independentPreparer, independentReviewer, independentApprover, independentVerifier, independentReconciler] = verificationActors;
+    const [independentPreparer, independentReviewer, independentApprover, independentVerifier, independentReconciler, reconPreparer, reconReviewer, reconApprover] = verificationActors;
     const verificationBase = { organizationId: ids.organizationId, subjectType: 'evidence_reference', subjectId: evidenceSubjectId, approvalScope: 'evidence', actorType: 'management' as const };
     const verificationPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'prepared', actorUserId: independentPreparer!, idempotencyKey: randomUUID() }));
     const verificationReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'reviewed', actorUserId: independentReviewer!, priorEventId: verificationPrepared.status !== 'conflict' ? verificationPrepared.id : '', idempotencyKey: randomUUID(), decisionReason: 'custodial artifact reviewed' }));
@@ -239,6 +239,12 @@ describe('typed evidence and approval primitives', () => {
       actorType: 'management'
     }));
     expect(reconciliationEvidence.status).toBe('created');
+    const reconciliationEvidenceId = reconciliationEvidence.status !== 'conflict' ? reconciliationEvidence.id : '';
+    const reconciliationBase = { organizationId: ids.organizationId, subjectType: 'evidence_reference', subjectId: reconciliationEvidenceId, approvalScope: 'evidence', actorType: 'management' as const };
+    const reconPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'prepared', actorUserId: reconPreparer!, idempotencyKey: randomUUID() }));
+    const reconReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'reviewed', actorUserId: reconReviewer!, priorEventId: reconPrepared.status !== 'conflict' ? reconPrepared.id : '', idempotencyKey: randomUUID(), decisionReason: 'external reconciliation artifact reviewed' }));
+    const reconApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'approved', actorUserId: reconApprover!, priorEventId: reconReviewed.status !== 'conflict' ? reconReviewed.id : '', idempotencyKey: randomUUID(), decisionReason: 'external reconciliation artifact approved' }));
+    expect([reconPrepared.status, reconReviewed.status, reconApproved.status]).toEqual(['created','created','created']);
     const verificationVerified = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'verified', actorUserId: independentVerifier!, priorEventId: verificationApproved.status !== 'conflict' ? verificationApproved.id : '', evidenceReferenceId: reconciliationEvidence.status !== 'conflict' ? reconciliationEvidence.id : '', idempotencyKey: randomUUID(), decisionReason: 'external custodial reference reconciled' }));
     expect(verificationPrepared.status).toBe('created');
     expect(verificationReviewed.status).toBe('created');
