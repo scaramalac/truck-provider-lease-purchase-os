@@ -37,6 +37,7 @@ export function correlationLabel(value: number | null) {
 export function estimatePerformanceBenefit(input: {
   verifiedGrossCents: number;
   verifiedRepairCostCents: number;
+  estimatedClaimExposureCents: number;
   administrativeCostCents: number;
   preventableDamageReductionPercent: number;
   claimExpenseReductionPercent: number;
@@ -46,7 +47,7 @@ export function estimatePerformanceBenefit(input: {
   retentionImprovementPercent: number;
 }) {
   const damageBenefit = input.verifiedRepairCostCents * input.preventableDamageReductionPercent / 100;
-  const claimBenefit = input.verifiedRepairCostCents * input.claimExpenseReductionPercent / 100;
+  const claimBenefit = input.estimatedClaimExposureCents * input.claimExpenseReductionPercent / 100;
   const serviceBenefit = input.verifiedGrossCents * 0.02 * input.onTimeImprovementPercent / 100;
   const deadheadBenefit = input.verifiedGrossCents * 0.015 * input.deadheadReductionPercent / 100;
   const productivityBenefit = input.verifiedGrossCents * 0.03 * input.productivityImprovementPercent / 100;

@@ -14,6 +14,12 @@ function percentParam(value: string | undefined, fallback: number) {
   return Number.isFinite(number) && number >= 0 && number <= 100 ? number : fallback;
 }
 
+function currencyInputParam(value: string | undefined, fallbackCents: number) {
+  const dollars = Number(value);
+  if (!Number.isFinite(dollars) || dollars < 0 || dollars > 100000000) return fallbackCents;
+  return Math.round(dollars * 100);
+}
+
 export default async function PerformanceAnalyticsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
   const context = await requireManagementContext('performance.analytics.read');
@@ -27,19 +33,21 @@ export default async function PerformanceAnalyticsPage({ searchParams }: { searc
     return { rows, rules: rules.rows, events: events.rows, coaching: coaching.rows };
   });
 
+  const verifiedGross = data.rows.reduce((sum, row) => sum + row.grossLinehaulCents, 0);
+  const verifiedNet = data.rows.reduce((sum, row) => sum + row.netSettlementCents, 0);
+  const repairCosts = data.rows.reduce((sum, row) => sum + row.repairCostCents, 0);
+  const overdue = data.rows.reduce((sum, row) => sum + row.overdueCents, 0);
   const inputConfig = {
     preventableDamageReductionPercent: percentParam(params.damageReduction, 20),
     claimExpenseReductionPercent: percentParam(params.claimReduction, 10),
     onTimeImprovementPercent: percentParam(params.onTimeImprovement, 5),
     deadheadReductionPercent: percentParam(params.deadheadReduction, 10),
     productivityImprovementPercent: percentParam(params.productivityImprovement, 5),
-    retentionImprovementPercent: percentParam(params.retentionImprovement, 15)
+    retentionImprovementPercent: percentParam(params.retentionImprovement, 15),
+    estimatedClaimExposureCents: currencyInputParam(params.claimExposure, repairCosts),
+    administrativeCostCents: currencyInputParam(params.adminCost, 2500000)
   };
-  const verifiedGross = data.rows.reduce((sum, row) => sum + row.grossLinehaulCents, 0);
-  const verifiedNet = data.rows.reduce((sum, row) => sum + row.netSettlementCents, 0);
-  const repairCosts = data.rows.reduce((sum, row) => sum + row.repairCostCents, 0);
-  const overdue = data.rows.reduce((sum, row) => sum + row.overdueCents, 0);
-  const scenario = estimatePerformanceBenefit({ verifiedGrossCents: verifiedGross, verifiedRepairCostCents: repairCosts, administrativeCostCents: 2500000, ...inputConfig });
+  const scenario = estimatePerformanceBenefit({ verifiedGrossCents: verifiedGross, verifiedRepairCostCents: repairCosts, ...inputConfig });
   const correlations = [
     { label: 'Safety score vs attributable repair cost', value: pearsonCorrelation(data.rows, 'safetyScore', 'repairCostCents') },
     { label: 'Reliability score vs verified gross freight revenue', value: pearsonCorrelation(data.rows, 'reliabilityScore', 'grossLinehaulCents') },
@@ -98,6 +106,8 @@ export default async function PerformanceAnalyticsPage({ searchParams }: { searc
             ['productivityImprovement','Productivity improvement %',inputConfig.productivityImprovementPercent],
             ['retentionImprovement','Retention improvement %',inputConfig.retentionImprovementPercent]
           ].map(([name,label,value]) => <Field key={String(name)} label={String(label)}><input className={inputClass} type="number" min="0" max="100" step="1" name={String(name)} defaultValue={Number(value)} /></Field>)}
+          <Field label="Estimated claim exposure dollars"><input className={inputClass} type="number" min="0" max="100000000" step="100" name="claimExposure" defaultValue={(inputConfig.estimatedClaimExposureCents / 100).toFixed(0)} /></Field>
+          <Field label="Administrative cost baseline dollars"><input className={inputClass} type="number" min="0" max="100000000" step="100" name="adminCost" defaultValue={(inputConfig.administrativeCostCents / 100).toFixed(0)} /></Field>
           <div className="sm:col-span-2"><button className={buttonClass} type="submit">Update scenario</button></div>
         </form>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -105,7 +115,7 @@ export default async function PerformanceAnalyticsPage({ searchParams }: { searc
             ['Damage-cost sensitivity',scenario.damageBenefit],['Claim-expense sensitivity',scenario.claimBenefit],['Service-performance sensitivity',scenario.serviceBenefit],['Deadhead sensitivity',scenario.deadheadBenefit],['Productivity sensitivity',scenario.productivityBenefit],['Retention/admin sensitivity',scenario.retentionBenefit]
           ].map(([label,value]) => <div key={String(label)} className="rounded-xl border border-border bg-panel/40 p-3"><p className="text-xs font-semibold uppercase tracking-wide text-muted">{label}</p><p className="mt-1 text-lg font-bold text-foreground">{formatCents(Number(value))}</p></div>)}
         </div>
-        <div className="mt-4 rounded-2xl border border-success/25 bg-success/10 p-4"><p className="text-sm font-semibold text-foreground">Scenario sensitivity total: {formatCents(scenario.totalBenefit)}</p><p className="mt-1 text-xs leading-5 text-muted">Formula uses configurable percentages against verified synthetic gross revenue, repair cost and an editable administrative baseline. It is not incremental actual profit and excludes taxes, overhead variability, litigation, safety externality and unknown implementation costs.</p></div>
+        <div className="mt-4 rounded-2xl border border-success/25 bg-success/10 p-4"><p className="text-sm font-semibold text-foreground">Scenario sensitivity total: {formatCents(scenario.totalBenefit)}</p><p className="mt-1 text-xs leading-5 text-muted">Formula uses configurable percentages against verified synthetic gross revenue/repair cost plus explicitly editable claim-exposure and administrative-cost assumptions. It is not incremental actual profit and excludes taxes, overhead variability, litigation, safety externality and unknown implementation costs.</p></div>
       </Card>
 
       <Card title="Configurable alert rules" subtitle="Synthetic alert thresholds support investigation and coaching. Alerts never execute adverse action, deductions, repossession or qualification decisions." actions={<Pill tone="red">human review required</Pill>}>

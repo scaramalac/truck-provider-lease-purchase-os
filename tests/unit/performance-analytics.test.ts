@@ -28,13 +28,13 @@ describe('performance profitability analytics', () => {
   });
 
   it('keeps forecast benefit components separate from actual profit', () => {
-    const result = estimatePerformanceBenefit({ verifiedGrossCents: 100000000, verifiedRepairCostCents: 5000000, administrativeCostCents: 2000000, preventableDamageReductionPercent: 20, claimExpenseReductionPercent: 10, onTimeImprovementPercent: 5, deadheadReductionPercent: 10, productivityImprovementPercent: 5, retentionImprovementPercent: 15 });
+    const result = estimatePerformanceBenefit({ verifiedGrossCents: 100000000, verifiedRepairCostCents: 5000000, estimatedClaimExposureCents: 8000000, administrativeCostCents: 2000000, preventableDamageReductionPercent: 20, claimExpenseReductionPercent: 10, onTimeImprovementPercent: 5, deadheadReductionPercent: 10, productivityImprovementPercent: 5, retentionImprovementPercent: 15 });
     expect(result.damageBenefit).toBe(1000000);
-    expect(result.claimBenefit).toBe(500000);
+    expect(result.claimBenefit).toBe(800000);
     expect(result.serviceBenefit).toBe(100000);
     expect(result.deadheadBenefit).toBe(150000);
     expect(result.productivityBenefit).toBe(150000);
     expect(result.retentionBenefit).toBe(300000);
-    expect(result.totalBenefit).toBe(2200000);
+    expect(result.totalBenefit).toBe(2500000);
   });
 });
