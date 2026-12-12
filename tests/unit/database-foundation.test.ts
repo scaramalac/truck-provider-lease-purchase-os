@@ -43,7 +43,9 @@ describe('PostgreSQL foundation controls', () => {
   '0124_manual_actor_and_invitation_status_hardening.sql',
   '0125_embedded_signing_terminal_lockout.sql',
   '0126_embedded_terminal_lockout_update_correction.sql',
-  '0127_document_share_scan_token_enforcement.sql']);
+  '0127_document_share_scan_token_enforcement.sql',
+  '0128_contractor_self_service_and_weekly_rls.sql',
+  '0129_contractor_current_price_version_read.sql']);
       const tables = await db.query<{ count: string }>(`select count(*)::text count from information_schema.tables where table_schema='public' and table_name in ('organizations','contractors','equipment_units','business_config_versions','journal_entries','journal_lines','escrow_transactions','document_objects','audit_events','launch_gates')`);
       expect(Number(tables.rows[0]!.count)).toBe(10);
     });
@@ -139,6 +141,27 @@ describe('PostgreSQL foundation controls', () => {
       await db.query(`insert into document_download_tokens(organization_id,document_object_id,token_hash,expires_at,revoked_at) values($1,$2,$3,now()+interval '5 minutes',now())`, [organizationId, ids.sharedId, hashToken(revokedToken)]);
     });
     await expect(consumeDocumentDownloadToken(revokedToken)).resolves.toBeNull();
+  });
+
+  it('enforces contractor-scoped weekly operating records through RLS', async () => {
+    const organizationId = await firstOrganization();
+    const tag = suffix();
+    const ids = await systemDb(async (db) => {
+      const a = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Weekly Contractor A ${tag}`]);
+      const b = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Weekly Contractor B ${tag}`]);
+      for (const contractorId of [a.rows[0]!.id, b.rows[0]!.id]) {
+        await db.query(
+          `insert into contractor_weekly_operating_records(organization_id,contractor_id,week_start,week_end,active,settlement_cash_cents,outside_business_expense_cents,expense_record_complete,synthetic)
+           values($1,$2,$3::date,($3::date+6)::date,true,100000,20000,false,true)`,
+          [organizationId, contractorId, '2026-12-01']
+        );
+      }
+      return { a: a.rows[0]!.id, b: b.rows[0]!.id };
+    });
+    const visible = await withDbContext({ actorType: 'contractor', organizationId, contractorId: ids.a }, async (db) =>
+      db.query<{ contractor_id: string }>(`select contractor_id from contractor_weekly_operating_records where week_start=date '2026-12-01' and contractor_id = any($1::uuid[])`, [[ids.a, ids.b]])
+    );
+    expect(visible.rows.map((row) => row.contractor_id)).toEqual([ids.a]);
   });
 
   it('prevents contractor actors from reading other contractor master records through RLS', async () => {
