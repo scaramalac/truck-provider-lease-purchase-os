@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { systemDb, withDbContext } from '../../lib/db';
 import { recordApprovalEvent, recordEvidenceReference, type EvidenceReferenceInput } from '../../lib/evidence/approval-primitives';
+import { getEnv } from '../../lib/env';
 
 function hash64(value: string) {
   return value.padEnd(64, '0').slice(0, 64).replace(/[^0-9a-f]/g, 'a');
@@ -174,6 +175,21 @@ describe('typed evidence and approval primitives', () => {
     const legalPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...legalBase, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: randomUUID() }));
     const legalReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...legalBase, eventType: 'reviewed', actorUserId: reviewer!, idempotencyKey: randomUUID(), priorEventId: legalPrepared.status !== 'conflict' ? legalPrepared.id : '', decisionReason: 'reviewed' }));
     await expect(systemDb(async (db) => recordApprovalEvent(db, { ...legalBase, eventType: 'approved', actorUserId: approver!, idempotencyKey: randomUUID(), priorEventId: legalReviewed.status !== 'conflict' ? legalReviewed.id : '', decisionReason: 'legal approval without evidence' }))).rejects.toThrow('high-impact approval requires typed evidence');
+
+    const approvalDocument = await createEvidenceDocument(ids, `legal-relevance-${randomUUID()}`);
+    const unrelatedEvidenceInput = evidenceInput(ids, approvalDocument, 'legal-relevance-unrelated');
+    const unrelatedEvidence = await systemDb(async (db) => recordEvidenceReference(db, unrelatedEvidenceInput));
+    expect(unrelatedEvidence.status).toBe('created');
+    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...legalBase, eventType: 'approved', actorUserId: approver!, evidenceReferenceId: unrelatedEvidence.status !== 'conflict' ? unrelatedEvidence.id : '', idempotencyKey: randomUUID(), priorEventId: legalReviewed.status !== 'conflict' ? legalReviewed.id : '', decisionReason: 'legal approval with unrelated delivery evidence' }))).rejects.toThrow('legal approval requires legal approval or licensing evidence');
+    const legalEvidence = await systemDb(async (db) => recordEvidenceReference(db, {
+      ...unrelatedEvidenceInput,
+      evidenceType: 'legal_approval',
+      purpose: 'Controlled legal approval artifact',
+      idempotencyKey: randomUUID()
+    }));
+    expect(legalEvidence.status).toBe('created');
+    const legalApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...legalBase, eventType: 'approved', actorUserId: approver!, evidenceReferenceId: legalEvidence.status !== 'conflict' ? legalEvidence.id : '', idempotencyKey: randomUUID(), priorEventId: legalReviewed.status !== 'conflict' ? legalReviewed.id : '', decisionReason: 'legal approval with scope-relevant evidence' }));
+    expect(legalApproved.status).toBe('created');
   });
 
   it('accepts contractor-authored evidence only from the bound active contractor user context', async () => {
@@ -197,6 +213,15 @@ describe('typed evidence and approval primitives', () => {
       purpose: 'Documentless contractor affirmative consent act evidence'
     }));
     expect(documentlessAct.status).toBe('created');
+    await expect(withDbContext({ actorType: 'management', organizationId: ids.organizationId, contractorId: ids.contractorId, userId: ids.userIds[0]! }, async (db) => recordEvidenceReference(db, {
+      ...input,
+      documentObjectId: null,
+      evidenceHash: hash64(`management-documentless-act-${randomUUID()}`),
+      idempotencyKey: randomUUID(),
+      submittedBy: ids.userIds[0]!,
+      actorType: 'management',
+      purpose: 'Invalid management-created documentless affirmative act'
+    }))).rejects.toThrow('requires authenticated contractor context');
     await expect(withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: ids.contractorId, userId: ids.contractorUserId }, async (db) => recordEvidenceReference(db, {
       ...input,
       evidenceType: 'delivery_document',
@@ -254,7 +279,7 @@ describe('typed evidence and approval primitives', () => {
           [ids.organizationId,hash64(`cross-contractor-write-${randomUUID()}`),ids.contractorId,randomUUID(),ids.contractorUserId]
         );
         throw new Error('cross-contractor evidence insert unexpectedly succeeded');
-      });
+      }, getEnv().MIGRATION_DATABASE_URL);
     } catch (error) {
       rlsWriteError = error;
     }
