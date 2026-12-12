@@ -50,6 +50,8 @@ Status: synthetic-development schema dictionary. The schema intentionally exclud
 | `performance_coaching_plans` | Closed-loop coaching/improvement | type, legally required vs voluntary classification, issue/evidence/standard/action/reviewer/completion/follow-up |
 | `performance_ingestion_runs` | Auditable adapter/import execution | provider/mode/status/row counts/source hash/permissible use/dry run/errors |
 | `performance_access_logs` | Purpose-specific access evidence | actor/purpose/resource/access type, append-only trigger |
+| `performance_alert_rules` | Configurable synthetic alert thresholds and severity | rule type, threshold/comparison/severity/enabled state, population/configuration, synthetic flag, tenant RLS |
+| `performance_alert_events` | Deduplicated operational alert instances requiring human review | rule linkage, contractor/driver subject, dedupe key, severity/status, evidence detail, acknowledgement/resolution audit fields, tenant/contractor RLS |
 
 ## Controlled vocabularies
 

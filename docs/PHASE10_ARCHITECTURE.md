@@ -152,18 +152,18 @@ A restricted qualification workspace supports lawful status tracking without raw
 
 ## 7. Application modules
 
-Planned native routes/modules:
+Implemented native routes/modules:
 
-- `/performance` — fleet-wide management command center;
-- `/performance/drivers/[id]` — individual driver scorecard;
-- `/performance/contractors/[id]` — contractor-business scorecard;
-- `/performance/configuration` — policy configuration/version comparison/backtesting workspace;
-- `/performance/inspections` — roadside inspection/violation intelligence;
-- `/performance/coaching` — coaching and improvement plans;
-- `/performance/disputes` — performance dispute/appeal workspace;
-- `/performance/screening` — restricted qualification/screening status workspace;
-- contractor portal `/portal#performance` — mobile My Performance Scorecard;
-- design-system reference `/design-system` — internal reusable tokens/components reference.
+- `/performance` — fleet-wide management command center with contractor/driver snapshot registers, alerts, ingestion provenance and coaching priority;
+- `/performance/snapshots/[snapshotId]` — immutable subject-level scorecard, exact metric evidence, safety gates, event attribution, coaching workflow and independent dispute/appeal review;
+- `/performance/policy` — policy configuration/version workspace with immutable approved versions and production-activation block;
+- `/performance/operations` — roadside inspections/violations, telematics, availability, load commitments, equipment stewardship, complaints, mobile/flatbed compliance and financial-obligation evidence;
+- `/performance/screening` — restricted qualification/screening status workspace with access logging and no raw PSP/MVR storage;
+- `/performance/analytics` — profitability correlation analytics, configurable benefit sensitivity, alert rules/events and fleet reporting;
+- `/performance/design-system` — internal reusable performance tokens/components reference implementing the mandatory category palette;
+- contractor portal `/portal/performance` — mobile My Performance Scorecard, coaching visibility, protected dispute submission and contractor-scoped PDF download;
+- `/api/reports/performance.csv`, `/api/reports/performance.xlsx`, `/api/reports/performance.pdf` — permission-gated management exports with access logging;
+- `/api/portal/performance-report.pdf` — contractor-scoped personal PDF export with access logging.
 
 Navigation and dashboards are permission-filtered. Dispatchers do not automatically receive financial, screening or medical qualification information.
 
@@ -173,6 +173,7 @@ Controls include:
 
 - organization and contractor RLS;
 - separate management-only restricted screening records;
+- least-privilege `performance.analytics.read` financial-correlation access control, with export additionally requiring `reports.export_scoped`;
 - purpose-specific access logging;
 - immutable score snapshots and policy versions;
 - audit events for calculation, adjudication, configuration, exports and dispute decisions;

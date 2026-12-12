@@ -126,7 +126,7 @@ Synthetic records are labeled synthetic. `insufficient_data` means the system do
 
 ## 12. Management UAT walkthrough
 
-Open **Management UAT** in the navigation. The page provides a 17-step interactive walkthrough covering contractor creation, equipment registration, program selection, transaction configuration, populated agreement generation, optional services, profitability scenarios, synthetic freight import, settlement, escrow/reserve activity, maintenance, disputes, payoff/completion, title milestones, KPIs and exports.
+Open **Management UAT** in the navigation. The page provides a 20-step interactive walkthrough covering contractor creation, equipment registration, program selection, transaction configuration, populated agreement generation, optional services, profitability scenarios, synthetic freight import, settlement, escrow/reserve activity, maintenance, disputes, payoff/completion, title milestones, KPIs, exports, Equipment Group financing, performance intelligence, operational/restricted screening controls and performance profitability analytics/reports.
 
 Use the included synthetic fixture at `/uat/synthetic-datatruck-freight-uat.csv` for the freight-import step. It creates only synthetic contractor, truck, assignment and freight records. The UAT page intentionally omits passwords and MFA secrets; use administrator-provisioned test credentials from the approved local secret store. The browser checklist is a convenience only and is not server-side approval evidence.
 

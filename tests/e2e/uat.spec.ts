@@ -20,7 +20,7 @@ async function signInOwner(page: import('@playwright/test').Page) {
   await page.waitForURL(/dashboard/);
 }
 
-test('interactive management UAT walkthrough covers seventeen controlled lifecycle steps without exposing credentials', async ({ page }) => {
+test('interactive management UAT walkthrough covers twenty controlled lifecycle and performance-intelligence steps without exposing credentials', async ({ page }) => {
   await signInOwner(page);
   await page.goto('/uat');
   await expect(page.getByRole('heading', { name: 'Interactive final acceptance walkthrough' })).toBeVisible();
@@ -45,6 +45,15 @@ test('interactive management UAT walkthrough covers seventeen controlled lifecyc
   await page.getByRole('button', { name: /17\. Review Equipment Group acquisition/ }).click();
   await expect(page.getByRole('heading', { name: /17\. Review Equipment Group acquisition/ })).toBeVisible();
   await expect(page.getByText('unsold trucks remain inventory')).toBeVisible();
+  await page.getByRole('button', { name: /18\. Review contractor performance intelligence/ }).click();
+  await expect(page.getByRole('heading', { name: /18\. Review contractor performance intelligence/ })).toBeVisible();
+  await expect(page.getByText('revenue cannot offset safety ceilings')).toBeVisible();
+  await page.getByRole('button', { name: /19\. Exercise operational evidence/ }).click();
+  await expect(page.getByRole('heading', { name: /19\. Exercise operational evidence/ })).toBeVisible();
+  await expect(page.getByText('no raw PSP/MVR report is stored')).toBeVisible();
+  await page.getByRole('button', { name: /20\. Validate performance profitability analytics/ }).click();
+  await expect(page.getByRole('heading', { name: /20\. Validate performance profitability analytics/ })).toBeVisible();
+  await expect(page.getByText('never causal proof')).toBeVisible();
   const bodyText = await page.locator('body').innerText();
   expect(bodyText).not.toContain('/tmp/lpos-test-owner-password');
   expect(bodyText).not.toContain('SEED_OWNER_PASSWORD');

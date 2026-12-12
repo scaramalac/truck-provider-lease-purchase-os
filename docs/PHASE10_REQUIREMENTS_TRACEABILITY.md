@@ -22,8 +22,8 @@ Status: living traceability baseline. “Planned” items are not represented as
 | Load offers/commitments/refusals | load-offer table plus operations outcome/responsibility workflow; protected refusals cannot become attributable failures | pipeline/browser tests passing | implemented in synthetic UI |
 | Complaint investigation | complaint table plus `/performance/operations` investigation/resolution workflow | database/browser tests passing | implemented in synthetic UI |
 | Equipment stewardship/preventability | `/performance/operations` adjudication workflow with mandatory exclusion categories | schema/browser tests passing | implemented in synthetic UI |
-| Revenue/productivity integration | existing freight/settlement data plus opportunity-adjusted targets | financial reconciliation tests | planned |
-| Financial obligation analytics | obligation records and scoring exclusions; authoritative settlement linkage pending | deferral/dispute/exclusion schema tests passing | foundation implemented |
+| Revenue/productivity integration | source-typed synthetic settlement linkage plus `/performance/analytics` profitability correlation register | analytics unit/query/browser regression passing | implemented in synthetic UI |
+| Financial obligation analytics | obligation records, scoring exclusions, operations evidence and overdue correlation visibility | schema/browser/pipeline tests passing | implemented in synthetic UI |
 | No automated credit underwriting/financial punishment | hard product rule, schema exclusions, UI warnings | schema/unit/browser text regression passing | implemented as restriction; adversarial expansion pending |
 | Mobile application compliance | compliance requirement/record tables plus operations verification workflow | seed/browser tests passing | implemented in synthetic UI |
 | Restricted PSP/MVR/qualification workspace | `/performance/screening`, `performance.screening.review`, management-only RLS, purpose-limited access logs, no raw PSP/MVR storage | browser/schema tests passing | implemented in synthetic UI |
@@ -37,17 +37,20 @@ Status: living traceability baseline. “Planned” items are not represented as
 | Fleet-wide command center | `/performance` dashboard, score distribution, trend, category health, alert center, period selector | browser/a11y/overflow regression passing | implemented in synthetic UI |
 | Contractor-facing mobile scorecard | `/portal/performance` linked from portal quick actions | mobile browser/a11y/overflow regression passing | implemented in synthetic UI |
 | Coaching/improvement plans | coaching table plus create/update evidence workflow | browser workflow regression passing | implemented in synthetic UI |
-| Configurable alerts | derived alert center implemented; notification-policy configuration/deduplication pending | browser rendering regression passing | partially implemented |
-| Profitability correlation analytics | analytics links to existing financial engine | reconciliation tests | planned |
+| Configurable alerts | `performance_alert_rules`, deduplicated `performance_alert_events`, configurable thresholds/severity/enabled state, acknowledgement/resolution workflows and audit logging | migration/browser workflow regression passing | implemented in synthetic UI |
+| Profitability correlation analytics | `/performance/analytics` restricted by `performance.analytics.read` with Pearson associations, scatterplots, configurable benefit sensitivity, coaching/title/completion indicators and non-causation boundaries | unit/browser/a11y/mobile regression passing | implemented in synthetic UI |
+| CSV/XLSX/PDF reporting | management fleet exports at `/api/reports/performance.*` and contractor personal PDF at `/api/portal/performance-report.pdf` with export/download access logging | browser endpoint regression passing | implemented in synthetic UI |
+| Integration requirements | `docs/PHASE10_INTEGRATION_REQUIREMENTS.md` | documentation complete for sandbox-first implementation requirements | implemented as documentation; no real integration authorized |
+| UAT expansion | interactive walkthrough steps 18–20 covering scorecards, operations/screening and analytics/reports | exact-build UAT regression and independent rendered validation passing | implemented in synthetic UI |
 | Versioned policy configuration workspace | `/performance/policy` editable draft cloning, validation, submit/approve/reject workflow, immutable approved versions | browser workflow regression passing | implemented in synthetic UI |
 | Formal dispute/appeal process | contractor submission, independent management review states, evidence/decision controls | browser workflow regression passing | implemented in synthetic UI |
 | Granular privacy/RBAC/RLS | performance permissions, contractor self-access permission and tenant/contractor RLS | schema/browser authorization regression passing | implemented in synthetic UI |
 | Synthetic fleet of 30+ profiles and 12 months history | deterministic seed: 30 performance contractors, 34 drivers, 12 months | seed/count/pipeline tests passing | implemented in synthetic pipeline |
 | Regression examples A–G | exact unit tests plus synthetic pipeline scenario tests | Vitest/database tests passing | foundation implemented |
-| Adversarial tests | dedicated test suite | CI | planned |
-| Calibration/validation limitations | methodology/calibration documentation | documentation | planned |
+| Adversarial tests | schema/RLS restrictions, contractor cross-access denial, restricted-source prevention, dispute/deferral exclusion constraints, immutable snapshots, contractor management-access denial and permission regression tests | Vitest/browser regression passing | implemented for current boundaries; expansion continues |
+| Calibration/validation limitations | `docs/PHASE10_ALGORITHM_LIMITATIONS_CALIBRATION.md` | documentation complete for synthetic model | implemented as documentation; no production calibration claimed |
 | Data dictionary and schema controls | `docs/PHASE10_DATA_DICTIONARY.md`, migration `0098` | migration/schema tests passing | foundation implemented |
-| Feature flags/activation gates | production authorization is schema-blocked; calculator uses approved synthetic/shadow versions only | migration/schema review passing | foundation implemented |
+| Feature flags/activation gates | production authorization is schema-blocked; calculator uses approved synthetic/shadow versions only; management UI visibly blocks production activation | migration/schema/browser review passing | implemented as restriction |
 | Smaller reviewable PRs | stacked Phase 10 PR sequence | PR review/CI | in progress |
 
 This matrix must be updated as implementation lands; no “planned” row may be represented as operational functionality.

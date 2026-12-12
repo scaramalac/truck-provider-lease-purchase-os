@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft, BadgeCheck, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, BadgeCheck, FileText, ShieldCheck } from 'lucide-react';
 import { requireContractorContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { submitPerformanceDisputeAction } from '@/lib/actions/performance';
@@ -50,7 +50,7 @@ export default async function ContractorPerformancePortalPage({ searchParams }: 
     <div className="mx-auto max-w-6xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link className={secondaryButtonClass} href="/portal"><ArrowLeft className="h-4 w-4" />Contractor portal</Link>
-        <Pill tone="amber">synthetic modeling preview</Pill>
+        <div className="flex flex-wrap gap-2"><Link className={secondaryButtonClass} href="/api/portal/performance-report.pdf"><FileText className="h-4 w-4" />Download PDF</Link><Pill tone="amber">synthetic modeling preview</Pill></div>
       </div>
       {params.dispute === 'submitted' ? <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm font-semibold text-success">Your performance dispute was submitted for independent review.</div> : null}
       <section className="premium-panel rounded-3xl p-5 sm:p-7">
