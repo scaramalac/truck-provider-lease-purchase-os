@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
@@ -389,7 +390,24 @@ describe('PostgreSQL foundation controls', () => {
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'accounting','organization',$1)`, [organizationId, user.rows[0]!.id]);
       const organizationScoped = await db.query<{ allowed: boolean }>(`select user_has_permission($1,$2,'ledger.prepare') allowed`, [organizationId, user.rows[0]!.id]);
       expect(organizationScoped.rows[0]!.allowed).toBe(true);
-      await expect(db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','contractor',null)`, [organizationId, user.rows[0]!.id])).rejects.toThrow(/scope_consistency/);
+      const expectRoleInsertRejected = async (sql: string, params: unknown[], pattern: RegExp, label: string) => {
+        await db.query(`savepoint role_negative_${label}`);
+        try {
+          await expect(db.query(sql, params)).rejects.toThrow(pattern);
+        } finally {
+          await db.query(`rollback to savepoint role_negative_${label}`);
+        }
+      };
+      await expectRoleInsertRejected(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','contractor',null)`, [organizationId, user.rows[0]!.id], /scope_consistency/, 'null_scope');
+      await expectRoleInsertRejected(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','contractor',$3)`, [organizationId, user.rows[0]!.id, randomUUID()], /contractor in the same organization/, 'missing_contractor');
+      await expectRoleInsertRejected(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','equipment',$3)`, [organizationId, user.rows[0]!.id, randomUUID()], /equipment in the same organization/, 'missing_equipment');
+      const validTargets = await db.query<{ equipment_id: string; legal_entity_id: string }>(`select (select id from equipment_units where organization_id=$1 limit 1) equipment_id,(select id from legal_entities where organization_id=$1 limit 1) legal_entity_id`, [organizationId]);
+      if (validTargets.rows[0]?.equipment_id) {
+        await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','equipment',$3) on conflict do nothing`, [organizationId, user.rows[0]!.id, validTargets.rows[0]!.equipment_id]);
+      }
+      if (validTargets.rows[0]?.legal_entity_id) {
+        await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','legal_entity',$3) on conflict do nothing`, [organizationId, user.rows[0]!.id, validTargets.rows[0]!.legal_entity_id]);
+      }
     });
   });
 
