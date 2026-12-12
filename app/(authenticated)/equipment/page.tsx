@@ -5,6 +5,7 @@ import { addEquipmentHistoryEventAction, endEquipmentAssignmentAction, updateEqu
 import { formatCents } from '@/lib/lifecycle';
 import { buttonClass, Card, DataTable, Field, inputClass, MetricCard, PageHeader, Pill } from '@/components/ui/primitives';
 import { EquipmentDirectory } from '@/components/equipment/equipment-directory';
+import { ConfirmSubmitButton } from '@/components/ui/confirm-submit-button';
 import { ClipboardCheck, ShieldCheck, Truck, Wrench } from 'lucide-react';
 
 export default async function EquipmentPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
@@ -70,7 +71,7 @@ export default async function EquipmentPage({ searchParams }: { searchParams: Pr
       <Card title="Assignment history — preserved, overlap protected">
         <DataTable headers={['Unit', 'Contractor', 'Status', 'Assigned', 'Ended', 'End assignment']} rows={assignments.map((row) => [
           row.unit_number, row.legal_name ?? '—', row.status, row.assigned_at, row.ended_at ?? 'active',
-          row.status === 'active' ? <form key="end" action={endEquipmentAssignmentAction}><input type="hidden" name="assignmentId" value={row.id} /><button className="rounded bg-red-700 px-2 py-1 text-xs text-white" type="submit">End</button></form> : '—'
+          row.status === 'active' ? <form key="end" action={endEquipmentAssignmentAction}><input type="hidden" name="assignmentId" value={row.id} /><ConfirmSubmitButton className="rounded bg-red-700 px-2 py-1 text-xs text-white" confirmLabel="End assignment" message="End this active equipment assignment? The assignment history will remain immutable and the end timestamp will be recorded.">End</ConfirmSubmitButton></form> : '—'
         ])} />
       </Card>
       <Card title="Record inspection, maintenance, valuation, tire, downtime, title, return or disposition event">

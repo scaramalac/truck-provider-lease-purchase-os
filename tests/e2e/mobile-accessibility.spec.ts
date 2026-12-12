@@ -6,7 +6,7 @@ import { decryptSecret } from '../../lib/crypto';
 import { generateTotpCode } from '../../lib/mfa';
 
 test.use({ viewport: { width: 390, height: 844 } });
-test.setTimeout(120000);
+test.setTimeout(240000);
 
 async function signInOwnerForMobile(page: import('@playwright/test').Page) {
   const ownerEmail = 'info@truckprovider.com';
@@ -46,6 +46,13 @@ test('mobile contractor portal renders without horizontal overflow or serious ac
   await expect(page.getByRole('heading', { name: 'Contractor Portal' })).toBeVisible();
   await expect(page.getByText('Synthetic Contractor 1 LLC', { exact: true })).toBeVisible();
   await page.waitForLoadState('networkidle');
+  const disputeDescription = page.getByLabel('Description');
+  await disputeDescription.fill('short');
+  await expect(page.getByRole('alert').filter({ hasText: /lengthen|short|characters/i })).toBeVisible();
+  await disputeDescription.fill('Synthetic autosaved dispute description for validation');
+  await page.reload();
+  await expect(page.getByLabel('Description')).toHaveValue('Synthetic autosaved dispute description for validation');
+  await page.getByLabel('Description').fill('');
 
   const horizontalOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   expect(horizontalOverflow).toBe(false);
@@ -56,7 +63,7 @@ test('mobile contractor portal renders without horizontal overflow or serious ac
 
 test('mobile management shell keeps header actions within viewport', async ({ page }) => {
   await signInOwnerForMobile(page);
-  for (const path of ['/dashboard', '/profitability', '/equipment-financing', '/contractors', '/equipment', '/ownership-progress', '/ancillary-revenue', '/lease-agreements', '/legal-documents', '/uat']) {
+  for (const path of ['/dashboard', '/profitability', '/equipment-financing', '/contractors', '/equipment', '/ownership-progress', '/ancillary-revenue', '/lease-agreements', '/legal-documents', '/settlements', '/escrow-reserves', '/disputes', '/administration/decisions', '/uat']) {
     await page.goto(path);
     await page.waitForLoadState('networkidle');
     const measurement = await page.evaluate(() => ({
@@ -79,7 +86,7 @@ test('mobile management shell keeps header actions within viewport', async ({ pa
     if (measurement.overflow > 1) console.log('mobile overflow offenders', JSON.stringify(measurement.offenders, null, 2));
     expect(measurement.overflow, `${path} horizontal overflow`).toBeLessThanOrEqual(1);
     expect(measurement.signOutRight, `${path} sign-out action must remain visible`).toBeLessThanOrEqual(measurement.viewport + 1);
-    if (['/dashboard', '/profitability', '/equipment-financing', '/contractors', '/equipment', '/ownership-progress', '/ancillary-revenue', '/lease-agreements', '/legal-documents'].includes(path)) {
+    if (['/dashboard', '/profitability', '/equipment-financing', '/contractors', '/equipment', '/ownership-progress', '/ancillary-revenue', '/lease-agreements', '/legal-documents', '/settlements', '/escrow-reserves', '/disputes', '/administration/decisions'].includes(path)) {
       const dashboardAccessibility = await new AxeBuilder({ page }).analyze();
       expect(dashboardAccessibility.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? ''))).toEqual([]);
     }

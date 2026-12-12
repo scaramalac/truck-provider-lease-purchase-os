@@ -161,6 +161,12 @@ test('synthetic settlement posts through three-person separation and escrow work
   await draftForm.getByRole('button', { name: 'Create draft' }).click();
   await expect(page.getByText('Synthetic settlement draft created and reconciled to source freight.')).toBeVisible();
   await expect(page.locator('tr', { hasText: contractorName }).first()).toContainText('draft');
+  const settlementSearch = page.getByLabel('Search Settlement statements');
+  await settlementSearch.fill('no matching synthetic settlement');
+  await expect(page.getByText('No settlement records match the current view')).toBeVisible();
+  await settlementSearch.fill(contractorName);
+  await expect(page.locator('tr', { hasText: contractorName }).first()).toContainText('draft');
+  await page.getByLabel('Sort Settlement statements').selectOption({ label: 'Sort: Net' });
 
   const approverContext = await browser.newContext();
   const approverPage = await approverContext.newPage();
@@ -207,6 +213,8 @@ test('synthetic settlement posts through three-person separation and escrow work
   const postedRow = correctorPage.locator('tr', { hasText: contractorName }).first();
   await postedRow.locator('input[name="reversalReason"]').fill('Synthetic correction validation');
   await postedRow.getByRole('button', { name: 'Reverse' }).click();
+  await expect(correctorPage.getByRole('dialog', { name: 'Confirm consequential action' })).toBeVisible();
+  await correctorPage.getByRole('button', { name: 'Confirm reversal' }).click();
   await expect(correctorPage.getByText('Settlement correction reversal posted; original history preserved.')).toBeVisible();
   await expect(correctorPage.locator('tr', { hasText: contractorName }).first()).toContainText('corrected');
   await correctorContext.close();
@@ -215,6 +223,7 @@ test('synthetic settlement posts through three-person separation and escrow work
 
   await page.goto('/escrow-reserves');
   await expect(page.getByRole('heading', { name: 'Escrow and Reserves' })).toBeVisible();
+  await page.getByLabel('Search Escrow accounts').fill(contractorName);
   const calculationForm = page.locator('form:has(input[name="periodEnd"])').first();
   await calculationForm.locator('select[name="escrowAccountId"]').selectOption({ label: `${contractorName} — security_escrow` });
   await calculationForm.locator('select[name="treasuryRateRecordId"]').selectOption({ index: 0 });
@@ -224,6 +233,7 @@ test('synthetic settlement posts through three-person separation and escrow work
   await calculationForm.locator('input[name="periodEnd"]').fill('2026-04-01');
   await calculationForm.getByRole('button', { name: 'Calculate interest' }).click();
   await page.waitForURL(/interest=calculated/);
+  await page.getByLabel('Search Escrow accounts').fill(contractorName);
   await expect(page.locator('tr', { hasText: contractorName }).filter({ hasText: 'security_escrow' }).first()).toBeVisible();
   await expect(page.getByText('provisional').first()).toBeVisible();
   await page.waitForLoadState('networkidle');

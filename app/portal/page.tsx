@@ -8,6 +8,8 @@ import { electOptionalServiceAction } from '@/lib/actions/ancillary';
 import { formatCents, purchaseScheduleSummary } from '@/lib/lifecycle';
 import { calculateContractorWeeklyFinancialMeasures } from '@/lib/contractor-earnings';
 import { buttonClass, Card, DataTable, Field, inputClass, MetricCard, Pill, secondaryButtonClass } from '@/components/ui/primitives';
+import { AutosavedTextarea } from '@/components/ui/autosaved-textarea';
+import { ValidatedInput } from '@/components/ui/validated-input';
 import { Banknote, CalendarClock, CircleDollarSign, FileText, LifeBuoy, ShieldCheck, Truck, WalletCards, Wrench } from 'lucide-react';
 
 export default async function ContractorPortalPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
@@ -143,12 +145,12 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
         </div>
 
         <div id="services"><Card title="Optional services and equipment rentals">
-          <DataTable headers={['Service', 'Price/frequency', 'Provider/terms', 'Availability', 'Synthetic election']} rows={contractorData.serviceCatalog.length ? contractorData.serviceCatalog.map((row) => [
+          <DataTable caption="Contractor optional service catalog" tableKey="contractor-service-catalog" headers={['Service', 'Price/frequency', 'Provider/terms', 'Availability', 'Synthetic election']} rows={contractorData.serviceCatalog.length ? contractorData.serviceCatalog.map((row) => [
             `${row.name} — ${row.description}`,
             `${formatCents(row.contractor_display_price_cents)} / ${row.contractor_display_billing_frequency}`,
             `${row.third_party_provider ?? 'provider pending'}; cancellation: ${row.contractor_cancellation_summary}`,
             row.active && row.legal_approval_status === 'approved' ? 'available' : `pending approval/activation (${row.legal_approval_status})`,
-            activeAncillaryElectionByServiceId.has(row.id) ? `election recorded: ${activeAncillaryElectionByServiceId.get(row.id)?.status}` : <form key={row.id} action={electOptionalServiceAction} className="flex min-w-64 items-center gap-2 text-xs"><input type="hidden" name="serviceCatalogId" value={row.id} /><input type="date" name="effectiveStart" aria-label={`Election effective start date for ${row.name}`} className="rounded border border-border px-1 py-1" /><label className="flex items-center gap-1"><input type="checkbox" name="affirmativeElection" required /> I affirmatively elect</label><button className="rounded bg-slate-800 px-2 py-1 text-white" type="submit">Elect</button></form>
+            activeAncillaryElectionByServiceId.has(row.id) ? `election recorded: ${activeAncillaryElectionByServiceId.get(row.id)?.status}` : <form key={row.id} action={electOptionalServiceAction} className="flex min-w-64 items-center gap-2 text-xs"><input type="hidden" name="serviceCatalogId" value={row.id} /><input type="date" name="effectiveStart" aria-label={`Election effective start date for ${row.name}`} className="input-compact" /><label className="flex items-center gap-1"><input type="checkbox" name="affirmativeElection" required /> I affirmatively elect</label><button className="rounded bg-slate-800 px-2 py-1 text-white" type="submit">Elect</button></form>
           ]) : [['No optional services', 'insufficient data', '—', '—', '—']]} />
           <div className="mt-4 grid gap-4 xl:grid-cols-2">
             <div className="min-w-0"><h3 className="mb-2 text-sm font-semibold">My service elections</h3><DataTable headers={['Service','Status','Elected','Cancellation/refund']} rows={contractorData.serviceElections.length ? contractorData.serviceElections.map((row) => [row.service_name,row.status,row.elected_at,`${row.contractor_cancellation_summary}; refund ${formatCents(row.cancellation_refund_cents)}`]) : [['No elections','—','—','—']]} /></div>
@@ -202,8 +204,8 @@ export default async function ContractorPortalPage({ searchParams }: { searchPar
           <Card title="Submit complaint or dispute">
             <form action={submitContractorDisputeAction} className="grid gap-3">
               <div className="grid gap-3 md:grid-cols-2"><Field label="Category"><select className={inputClass} name="category"><option value="settlement">Settlement</option><option value="equipment">Equipment</option><option value="maintenance">Maintenance</option><option value="escrow">Escrow</option><option value="contract">Contract</option><option value="safety">Safety</option><option value="service">Service</option><option value="title">Title</option><option value="other">Other</option></select></Field><Field label="Priority"><select className={inputClass} name="priority"><option value="normal">Normal</option><option value="low">Low</option><option value="high">High</option><option value="urgent">Urgent</option></select></Field></div>
-              <Field label="Subject"><input className={inputClass} name="subject" required minLength={3} /></Field>
-              <Field label="Description"><textarea className={inputClass} name="description" required minLength={10} rows={4} /></Field>
+              <Field label="Subject"><ValidatedInput className={inputClass} name="subject" required minLength={3} /></Field>
+              <Field label="Description"><AutosavedTextarea storageKey={`contractor-dispute-description-${contractorId}`} className={inputClass} name="description" required minLength={10} rows={4} /></Field>
               <button className={buttonClass} type="submit">Submit confidential dispute</button>
             </form>
           </Card>
