@@ -102,6 +102,7 @@ Final validation corrections:
 - `/legal-documents`: replaced the client-navigation ZIP `Link` with a plain download anchor after the frontend performance audit showed that the multi-megabyte package endpoint was being prefetched as an RSC navigation.
 - Shared interactive tables: control groups now wrap responsively; the Columns visibility control uses a viewport-contained mobile sheet and remains anchored on desktop.
 - `/profitability`: scenario-management controls now use responsive grouping rather than forcing the export/action controls beyond small-laptop viewports.
+- `/dashboard`: long operating-KPI evidence values now wrap within their flex card instead of overflowing at the exact 1280px two-column breakpoint.
 - Application shell: mobile breadcrumbs no longer compress behind controls; page titles move to a readable full-width second row on small screens; skip-to-main-content is the first keyboard stop; notification/profile accessible names include their visible count/name; the avatar is a non-text icon.
 - `/uat`: the 17-step walkthrough now uses the premium MetricCard/Pill/button design system, visible completion progress, thematic evidence panels and consistent reviewed-state controls.
 

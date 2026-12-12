@@ -21,7 +21,7 @@ Covered management routes:
 
 Dynamic detail routes are covered by their workflow/browser tests and independent rendered review rather than the full Cartesian width matrix. The final local expanded matrix passed 4/4 tests.
 
-Final responsive corrections included wrapping interactive-table controls, containing the mobile Columns panel within the viewport, moving mobile page titles to a readable full-width row, correcting profitability scenario controls at small-laptop widths and correcting escrow account-action wrapping.
+Final responsive corrections included wrapping interactive-table controls, containing the mobile Columns panel within the viewport, moving mobile page titles to a readable full-width row, correcting profitability scenario controls at small-laptop widths, correcting escrow account-action wrapping and allowing long KPI evidence values to wrap within the dashboard card at the 1280px two-column breakpoint.
 
 ## Accessibility validation
 
