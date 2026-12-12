@@ -169,6 +169,15 @@ select distinct on (charge.organization_id,charge.id)
  order by charge.organization_id,charge.id,line.created_at
 on conflict do nothing;
 
+update ancillary_service_charge_events charge
+   set settlement_line_id=link.settlement_line_id
+  from ancillary_charge_ledger_links link
+ where link.organization_id=charge.organization_id
+   and link.charge_event_id=charge.id
+   and link.link_type='settlement_line'
+   and link.cycle_number=1
+   and charge.settlement_line_id is null;
+
 insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,journal_entry_id,link_source,synthetic)
 select charge.organization_id,charge.id,'journal_entry',1,charge.journal_entry_id,'backfill_0215',charge.synthetic
   from ancillary_service_charge_events charge
