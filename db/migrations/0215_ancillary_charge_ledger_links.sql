@@ -1,6 +1,8 @@
 -- Ancillary charge ledger linkage is cyclic financial history. The legacy
--- first-link columns on ancillary_service_charge_events remain immutable
--- first-cycle conveniences; complete settlement/reversal history lives here.
+-- first-link columns on ancillary_service_charge_events remain immutable,
+-- synchronized first-cycle facts; complete settlement/reversal history lives here.
+-- supporting_document_id is singular and immutable in the charge schema, so its
+-- one-cycle-one-document constraint is intentional until charge evidence becomes multi-document.
 
 select set_config('app.actor_type','system',true);
 
@@ -47,7 +49,35 @@ language plpgsql
 security invoker
 set search_path = pg_catalog, public
 as $$
+declare
+  expected_cycle_number integer;
+  original_journal_entry_id uuid;
 begin
+  if NEW.link_type = 'supporting_document' then
+    if NEW.cycle_number <> 1 then
+      raise exception 'ancillary charge supporting document ledger links are singular first-cycle facts';
+    end if;
+  else
+    select coalesce(max(existing.cycle_number),0)+1 into expected_cycle_number
+      from public.ancillary_charge_ledger_links existing
+     where existing.organization_id = NEW.organization_id
+       and existing.charge_event_id = NEW.charge_event_id
+       and existing.link_type = NEW.link_type;
+    if NEW.cycle_number <> expected_cycle_number then
+      raise exception 'ancillary charge ledger link cycles must increment sequentially without gaps';
+    end if;
+  end if;
+
+  if NEW.link_type = 'journal_entry' and not exists (
+    select 1
+      from public.journal_entries journal
+     where journal.organization_id = NEW.organization_id
+       and journal.id = NEW.journal_entry_id
+       and journal.status in ('posted','reversed')
+  ) then
+    raise exception 'ancillary charge original journal ledger links require a posted or reversed recognition journal';
+  end if;
+
   if NEW.link_type = 'settlement_line' and not exists (
     select 1
       from public.settlement_lines line
@@ -58,22 +88,26 @@ begin
     raise exception 'ancillary charge settlement ledger link must reference a settlement line for the same charge';
   end if;
 
-  if NEW.link_type = 'reversal_journal_entry' and exists (
-    select 1
-      from public.ancillary_charge_ledger_links settlement_link
-     where settlement_link.organization_id = NEW.organization_id
-       and settlement_link.charge_event_id = NEW.charge_event_id
-       and settlement_link.link_type = 'settlement_line'
-       and settlement_link.cycle_number = NEW.cycle_number
-  ) and not exists (
-    select 1
+  if NEW.link_type = 'reversal_journal_entry' then
+    select journal_link.journal_entry_id into original_journal_entry_id
       from public.ancillary_charge_ledger_links journal_link
      where journal_link.organization_id = NEW.organization_id
        and journal_link.charge_event_id = NEW.charge_event_id
        and journal_link.link_type = 'journal_entry'
-       and journal_link.cycle_number = NEW.cycle_number
-  ) then
-    raise exception 'ancillary charge reversal ledger link requires an original journal link for the same cycle';
+       and journal_link.cycle_number = NEW.cycle_number;
+    if original_journal_entry_id is null then
+      raise exception 'ancillary charge reversal ledger link requires an original journal link for the same cycle';
+    end if;
+    if not exists (
+      select 1
+        from public.journal_entries reversal_journal
+       where reversal_journal.organization_id = NEW.organization_id
+         and reversal_journal.id = NEW.reversal_journal_entry_id
+         and reversal_journal.status = 'posted'
+         and reversal_journal.reversal_of_id = original_journal_entry_id
+    ) then
+      raise exception 'ancillary charge reversal ledger link must reverse the original journal for the same cycle';
+    end if;
   end if;
 
   return NEW;
@@ -101,25 +135,101 @@ insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_t
 select charge.organization_id,charge.id,'settlement_line',1,charge.settlement_line_id,'backfill_0215',charge.synthetic
   from ancillary_service_charge_events charge
  where charge.settlement_line_id is not null
+   and not exists (
+     select 1 from ancillary_charge_ledger_links existing
+      where existing.organization_id=charge.organization_id and existing.charge_event_id=charge.id
+        and existing.link_type='settlement_line' and existing.cycle_number=1
+   )
 on conflict do nothing;
 
 insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,journal_entry_id,link_source,synthetic)
 select charge.organization_id,charge.id,'journal_entry',1,charge.journal_entry_id,'backfill_0215',charge.synthetic
   from ancillary_service_charge_events charge
  where charge.journal_entry_id is not null
+   and not exists (
+     select 1 from ancillary_charge_ledger_links existing
+      where existing.organization_id=charge.organization_id and existing.charge_event_id=charge.id
+        and existing.link_type='journal_entry' and existing.cycle_number=1
+   )
 on conflict do nothing;
 
 insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,reversal_journal_entry_id,link_source,synthetic)
 select charge.organization_id,charge.id,'reversal_journal_entry',1,charge.reversal_journal_entry_id,'backfill_0215',charge.synthetic
   from ancillary_service_charge_events charge
  where charge.reversal_journal_entry_id is not null
+   and not exists (
+     select 1 from ancillary_charge_ledger_links existing
+      where existing.organization_id=charge.organization_id and existing.charge_event_id=charge.id
+        and existing.link_type='reversal_journal_entry' and existing.cycle_number=1
+   )
 on conflict do nothing;
 
 insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,document_object_id,link_source,synthetic)
 select charge.organization_id,charge.id,'supporting_document',1,charge.supporting_document_id,'backfill_0215',charge.synthetic
   from ancillary_service_charge_events charge
  where charge.supporting_document_id is not null
+   and not exists (
+     select 1 from ancillary_charge_ledger_links existing
+      where existing.organization_id=charge.organization_id and existing.charge_event_id=charge.id
+        and existing.link_type='supporting_document' and existing.cycle_number=1
+   )
 on conflict do nothing;
+
+-- Keep the immutable first-link convenience columns synchronized with cycle-one
+-- history on every future write. Application settlement code inserts cycle links
+-- first; these existence checks make the trigger a consistency backstop rather
+-- than a competing writer.
+create or replace function sync_ancillary_charge_first_link_history()
+returns trigger
+language plpgsql
+security invoker
+set search_path = pg_catalog, public
+as $$
+begin
+  if NEW.settlement_line_id is not null and not exists (
+    select 1 from public.ancillary_charge_ledger_links link
+     where link.organization_id=NEW.organization_id and link.charge_event_id=NEW.id
+       and link.link_type='settlement_line' and link.cycle_number=1
+  ) then
+    insert into public.ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,settlement_line_id,link_source,synthetic)
+    values(NEW.organization_id,NEW.id,'settlement_line',1,NEW.settlement_line_id,'charge_first_link',NEW.synthetic)
+    on conflict do nothing;
+  end if;
+  if NEW.journal_entry_id is not null and not exists (
+    select 1 from public.ancillary_charge_ledger_links link
+     where link.organization_id=NEW.organization_id and link.charge_event_id=NEW.id
+       and link.link_type='journal_entry' and link.cycle_number=1
+  ) then
+    insert into public.ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,journal_entry_id,link_source,synthetic)
+    values(NEW.organization_id,NEW.id,'journal_entry',1,NEW.journal_entry_id,'charge_first_link',NEW.synthetic)
+    on conflict do nothing;
+  end if;
+  if NEW.reversal_journal_entry_id is not null and not exists (
+    select 1 from public.ancillary_charge_ledger_links link
+     where link.organization_id=NEW.organization_id and link.charge_event_id=NEW.id
+       and link.link_type='reversal_journal_entry' and link.cycle_number=1
+  ) then
+    insert into public.ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,reversal_journal_entry_id,link_source,synthetic)
+    values(NEW.organization_id,NEW.id,'reversal_journal_entry',1,NEW.reversal_journal_entry_id,'charge_first_link',NEW.synthetic)
+    on conflict do nothing;
+  end if;
+  if NEW.supporting_document_id is not null and not exists (
+    select 1 from public.ancillary_charge_ledger_links link
+     where link.organization_id=NEW.organization_id and link.charge_event_id=NEW.id
+       and link.link_type='supporting_document' and link.cycle_number=1
+  ) then
+    insert into public.ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,document_object_id,link_source,synthetic)
+    values(NEW.organization_id,NEW.id,'supporting_document',1,NEW.supporting_document_id,'charge_first_link',NEW.synthetic)
+    on conflict do nothing;
+  end if;
+  return NEW;
+end;
+$$;
+
+drop trigger if exists sync_ancillary_charge_first_link_history_trigger on ancillary_service_charge_events;
+create trigger sync_ancillary_charge_first_link_history_trigger
+after insert or update of settlement_line_id,journal_entry_id,reversal_journal_entry_id,supporting_document_id on ancillary_service_charge_events
+for each row execute function sync_ancillary_charge_first_link_history();
 
 drop function if exists ancillary_charge_cycle_journal_lineage(uuid,uuid);
 create or replace function ancillary_charge_cycle_journal_lineage(
@@ -358,6 +468,10 @@ begin
     if NEW.status='authorized' and OLD.status in ('settled','paid') then
       -- Pass-through-only charges can settle without a recognition journal. Those
       -- cycles have no journal to reverse; journal-bearing cycles remain exact.
+      -- RELEASE BLOCKER follow-up: this pass-through classification is inferred
+      -- from zero commercial/commission/referral amounts rather than explicit
+      -- catalog classification, so unclassified zero-revenue pricing input can
+      -- still bypass recognition reversal until that classification lands.
       if effective_original_journal_entry_id is not null then
         if effective_reversal_journal_entry_id is null then
           raise exception 'settlement reopening requires a linked posted reversal journal';

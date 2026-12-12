@@ -184,6 +184,11 @@ describe('ancillary charge settlement ledger cycles', () => {
     ));
     expect(secondStatement.rows[0]!.source_reference).toContain('-reissue-2');
     const secondSettlementId = secondStatement.rows[0]!.id;
+    const reissuedFreight = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from freight_transactions where organization_id=$1 and settlement_statement_id=$2`,
+      [organizationId, secondSettlementId]
+    ));
+    expect(reissuedFreight.rows[0]!.count).toBe('3');
     await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: secondSettlementId }), approver!, '/settlements?approved=1');
     await expectActionRedirect(postSettlementAction, settlementForm({ settlementId: secondSettlementId }), poster!, '/settlements?posted=1');
 
@@ -256,14 +261,37 @@ describe('ancillary charge settlement ledger cycles', () => {
       `insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,settlement_line_id,synthetic) values($1,$2,'settlement_line',2,$3,true)`,
       [organizationId, fixture.chargeId, unrelatedSettlementLineId]
     ))).rejects.toThrow(/must reference a settlement line for the same charge/);
+    const draftJournalId = await systemDb(async (db) => {
+      const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
+      const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and status='open' order by period_start limit 1`, [organizationId, entity.rows[0]!.id]);
+      const batch = await db.query<{ id: string }>(`insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,synthetic) values($1,$2,'synthetic_link_validation',$3,'draft',true) returning id`, [organizationId, entity.rows[0]!.id, `link-negative-${tag}`]);
+      return (await db.query<{ id: string }>(`insert into journal_entries(organization_id,legal_entity_id,posting_batch_id,accounting_period_id,entry_date,status,memo) values($1,$2,$3,$4,current_date,'draft','synthetic draft journal negative') returning id`, [organizationId, entity.rows[0]!.id, batch.rows[0]!.id, period.rows[0]!.id])).rows[0]!.id;
+    });
+    await expect(systemDb(async (db) => db.query(
+      `insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,journal_entry_id,synthetic) values($1,$2,'journal_entry',1,$3,true)`,
+      [organizationId, fixture.chargeId, draftJournalId]
+    ))).rejects.toThrow(/posted or reversed recognition journal/);
     await expect(systemDb(async (db) => db.query(
       `insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,journal_entry_id,synthetic) values($1,$2,'journal_entry',1,$3,true)`,
       [organizationId, fixture.chargeId, fixture.settlementLineId]
-    ))).rejects.toThrow(/foreign key|violates check|journal_entries/);
+    ))).rejects.toThrow(/foreign key|violates check|journal_entries|posted or reversed recognition journal/);
+    await systemDb(async (db) => {
+      const account = await db.query<{ id: string }>(`select id from ledger_accounts where organization_id=$1 order by created_at limit 1`, [organizationId]);
+      await db.query(`insert into journal_lines(organization_id,journal_entry_id,ledger_account_id,debit_cents,credit_cents) values($1,$2,$3,100,0),($1,$2,$3,0,100)`, [organizationId, draftJournalId, account.rows[0]!.id]);
+      await db.query(`update journal_entries set status='posted',posted_at=now(),posted_by=$2 where organization_id=$1 and id=$3`, [organizationId, ownerId, draftJournalId]);
+    });
+    await expect(systemDb(async (db) => db.query(
+      `insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,reversal_journal_entry_id,synthetic) values($1,$2,'reversal_journal_entry',1,$3,true)`,
+      [organizationId, fixture.chargeId, draftJournalId]
+    ))).rejects.toThrow(/requires an original journal link for the same cycle/);
+    await expect(systemDb(async (db) => db.query(
+      `insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,settlement_line_id,synthetic) values($1,$2,'settlement_line',3,$3,true)`,
+      [organizationId, fixture.chargeId, fixture.settlementLineId]
+    ))).rejects.toThrow(/cycles must increment sequentially/);
     await expect(systemDb(async (db) => db.query(
       `insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,settlement_line_id,synthetic) values($1,$2,'settlement_line',1,$3,true)`,
       [organizationId, fixture.chargeId, fixture.settlementLineId]
-    ))).rejects.toThrow(/duplicate key/);
+    ))).rejects.toThrow(/duplicate key|cycles must increment sequentially/);
     const contractorVisibility = await systemDb(async (db) => {
       await db.query(`select set_config('app.actor_type','contractor',true),set_config('app.organization_id',$1,true),set_config('app.contractor_id',$2,true)`, [organizationId, contractorId]);
       return db.query<{ count: string }>(`select count(*)::text count from ancillary_charge_ledger_links`);

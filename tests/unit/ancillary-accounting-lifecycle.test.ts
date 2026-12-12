@@ -80,12 +80,14 @@ describe('ancillary accounting lifecycle validation', () => {
         const validation = await db.query<{ status: string; refund: string; net: string; events: string; entity: string; settlement_link: string | null }>(
           `select ce.status,ce.refund_cents::text refund,ce.net_contribution_cents::text net,
                   (select count(*)::text from ancillary_service_financial_events fe where fe.charge_event_id=ce.id and fe.organization_id=ce.organization_id) events,
-                  ce.responsible_legal_entity_id::text entity,ce.settlement_line_id::text settlement_link
+                  ce.responsible_legal_entity_id::text entity,ce.settlement_line_id::text settlement_link,
+                  (select count(*)::text from ancillary_charge_ledger_links link where link.organization_id=ce.organization_id and link.charge_event_id=ce.id and link.link_type='supporting_document') document_links
              from ancillary_service_charge_events ce where ce.organization_id=$1 and ce.id=$2`,
           [organizationId, row.chargeId]
         );
         expect(validation.rows[0]).toMatchObject({ status: 'reversed', refund: '750', net: '3150', events: '4', entity: row.entityId });
         expect(validation.rows[0]!.settlement_link).toBeTruthy();
+        expect(validation.rows[0]!.document_links).toBe('1');
       }
       const contractor = await db.query<{ status: string }>(`select status from contractors where organization_id=$1 and id=$2`, [organizationId, contractorId]);
       expect(contractor.rows[0]!.status).not.toBe('terminated');
