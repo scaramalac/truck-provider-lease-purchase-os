@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { query, withDbContext } from '@/lib/db';
 import { InviteUserForm } from '@/components/forms/invite-user-form';
@@ -20,7 +21,7 @@ export default async function AdministrationPage() {
   const legalEntities = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ legal_name: string; entity_type: string; status: string; independence_evidence_status: string }>('select legal_name,entity_type,status,independence_evidence_status from legal_entities order by legal_name'));
   return <div className="space-y-6">
     <div><Pill tone="blue">Administrative controls</Pill><h1 className="mt-3 text-3xl font-bold">Administration</h1></div>
-    <Card title="Invite user"><InviteUserForm roles={assignableRoles} contractors={contractors.rows} /></Card>
+    <Card title="Invite user"><InviteUserForm roles={assignableRoles} contractors={contractors.rows} idempotencyKey={randomUUID()} /></Card>
     <Card title="Management decision register"><p className="text-sm text-muted">Review and resolve business, legal, financial, and technical decision blockers.</p><a className="mt-3 inline-block text-sm font-semibold text-primary" href="/administration/decisions">Open decision register</a></Card>
     <Card title="Organization and legal entities">
       <p className="mb-3 text-sm text-muted">Organization: <strong>{context.organizationName}</strong>. Equipment ownership/independence evidence remains unverified until approved evidence is recorded.</p>
@@ -47,7 +48,7 @@ export default async function AdministrationPage() {
         </div>
       ])} />
     </Card>
-    <Card title="Password reset"><ResetRequestForm administrative /></Card>
+    <Card title="Password reset"><ResetRequestForm administrative idempotencyKey={randomUUID()} /></Card>
     <Card title="Session status"><p className="text-sm">Active unexpired sessions across the application: <strong>{sessions.rows[0]?.count ?? '0'}</strong>. Session tokens are stored only as hashes.</p></Card>
   </div>;
 }
