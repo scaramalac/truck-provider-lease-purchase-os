@@ -26,7 +26,7 @@ if [[ ! "$runtime_user" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]]; then
   exit 1
 fi
 
-sql="set client_min_messages to error; grant usage on schema public to \"$runtime_user\"; grant select, insert, update, delete on all tables in schema public to \"$runtime_user\"; grant execute on all functions in schema public to \"$runtime_user\"; grant usage on all sequences in schema public to \"$runtime_user\"; revoke all on schema_migrations from \"$runtime_user\"; revoke update, delete on audit_events, escrow_transactions, escrow_interest_postings, purchase_payment_events from \"$runtime_user\";"
+sql="set client_min_messages to error; grant usage on schema public to \"$runtime_user\"; grant select, insert, update, delete on all tables in schema public to \"$runtime_user\"; grant execute on all functions in schema public to \"$runtime_user\"; grant usage on all sequences in schema public to \"$runtime_user\"; revoke all on schema_migrations from \"$runtime_user\"; grant select on schema_migrations to \"$runtime_user\"; revoke update, delete on audit_events, escrow_transactions, escrow_interest_postings, purchase_payment_events from \"$runtime_user\";"
 
 LPOS_DATABASE_URL="$MIGRATION_DATABASE_URL" python3 deploy/scripts/pg_exec.py psql --no-psqlrc --quiet --set=ON_ERROR_STOP=1 --command "$sql"
 
