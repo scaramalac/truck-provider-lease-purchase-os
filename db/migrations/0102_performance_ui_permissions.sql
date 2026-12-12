@@ -1,3 +1,13 @@
+insert into roles(code,name) values
+  ('company_owner','Company owner'),
+  ('executive_management','Executive management'),
+  ('compliance','Compliance'),
+  ('dispatcher','Dispatcher'),
+  ('equipment_management','Equipment management'),
+  ('independent_auditor','Independent auditor'),
+  ('contractor','Contractor')
+on conflict(code) do nothing;
+
 insert into permissions(code,description) values
   ('performance.read','read driver and contractor performance intelligence'),
   ('performance.manage','configure performance policies and source operations'),
