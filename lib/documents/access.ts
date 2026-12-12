@@ -13,19 +13,20 @@ export type AuthorizedDocument = {
   sha256: string;
   quarantined_at: string | null;
   malware_scan_status: string;
+  contractor_visible: boolean;
 };
 
 export async function authorizeDocumentAccess(documentId: string): Promise<AuthorizedDocument | null> {
   const session = await getSessionUser();
   if (!session) return null;
   if ((session.mfaRequired || session.mfaEnabled) && !session.mfaVerified) return null;
-  const documents = await systemDb(async (db) => db.query<AuthorizedDocument>('select id,organization_id,contractor_id,storage_key,original_filename,content_type,sha256,quarantined_at,malware_scan_status from document_objects where id=$1', [documentId]));
+  const documents = await systemDb(async (db) => db.query<AuthorizedDocument>('select id,organization_id,contractor_id,storage_key,original_filename,content_type,sha256,quarantined_at,malware_scan_status,contractor_visible from document_objects where id=$1', [documentId]));
   const document = documents.rows[0];
-  if (!document || document.quarantined_at) return null;
+  if (!document || document.quarantined_at || !['clean','not_required'].includes(document.malware_scan_status)) return null;
   const context = await getUserContext(session.userId, document.organization_id);
   if (!context.organizationIds.includes(document.organization_id)) return null;
   if (context.roles.includes('contractor')) {
-    if (!context.contractorIds.includes(document.contractor_id ?? '')) return null;
+    if (!context.contractorIds.includes(document.contractor_id ?? '') || !document.contractor_visible) return null;
   } else if (!context.permissions.has('documents.download')) {
     return null;
   }
@@ -54,10 +55,12 @@ export async function consumeDocumentDownloadToken(token: string) {
         where t.token_hash=$1
           and t.used_at is null
           and t.expires_at>now()
+          and t.revoked_at is null
           and d.id=t.document_object_id
           and d.organization_id=t.organization_id
           and d.quarantined_at is null
-        returning d.id,d.organization_id,d.contractor_id,d.storage_key,d.original_filename,d.content_type,d.sha256,d.quarantined_at,d.malware_scan_status,t.id token_id`,
+          and d.malware_scan_status in ('clean','not_required')
+        returning d.id,d.organization_id,d.contractor_id,d.storage_key,d.original_filename,d.content_type,d.sha256,d.quarantined_at,d.malware_scan_status,d.contractor_visible,t.id token_id`,
       [hashToken(token)]
     );
     const row = result.rows[0];

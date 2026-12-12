@@ -8,6 +8,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ver
     headers: {
       'content-type': 'text/html; charset=utf-8',
       'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:",
+      'cache-control': 'private,no-store',
       'x-content-type-options': 'nosniff'
     }
   });

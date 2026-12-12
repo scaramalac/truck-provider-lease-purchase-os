@@ -233,8 +233,8 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
   const stored = await storeDocumentBytes(input.organizationId, zipBytes);
 
   const documentObject = await db.query<{ id: string }>(
-    `insert into document_objects(organization_id,contractor_id,contract_instance_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,retention_class,immutable_generated,uploaded_by)
-     values($1,$2,$3,'contract_instance',$3,$4,$5,'application/zip',$6,$7,'confidential','contract_lifecycle',true,$8) returning id`,
+    `insert into document_objects(organization_id,contractor_id,contract_instance_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,retention_class,immutable_generated,uploaded_by,malware_scan_status,malware_scan_completed_at,scan_evidence_reference)
+     values($1,$2,$3,'contract_instance',$3,$4,$5,'application/zip',$6,$7,'confidential','contract_lifecycle',true,$8,'not_required',now(),'system-generated-artifact-scan-not-required-v1') returning id`,
     [input.organizationId,contract.contractor_id,input.contractInstanceId,stored.storageKey,`transaction-contract-package-${input.contractInstanceId}.zip`,zipBytes.length,stored.sha256,input.userId]
   );
   const assembly = await db.query<{ id: string }>(

@@ -23,7 +23,7 @@ export default async function LegalDocumentsPage({ searchParams }: { searchParam
       [context.organizationId]
     );
     const categories = await db.query(`select distinct category from legal_document_templates where organization_id=$1 order by category`, [context.organizationId]);
-    const uploaded = await db.query(`select id,original_filename,classification,content_type,size_bytes,sha256,immutable_executed,legal_hold,malware_scan_status,quarantined_at,scan_evidence_reference,created_at from document_objects order by created_at desc limit 25`);
+    const uploaded = await db.query(`select id,original_filename,classification,content_type,size_bytes,sha256,immutable_executed,legal_hold,malware_scan_status,quarantined_at,scan_evidence_reference,contractor_visible,contractor_shared_purpose,created_at from document_objects order by created_at desc limit 25`);
     const contractors = await db.query(`select id,legal_name from contractors order by legal_name limit 100`);
     const decisionStats = await db.query(`select status,count(*)::text count from management_decisions where organization_id=$1 group by status order by status`, [context.organizationId]);
     const libraryStats = await db.query(`select (select count(*)::text from legal_document_templates where organization_id=$1) templates,(select count(*)::text from legal_document_versions where organization_id=$1) versions,(select count(*)::text from legal_document_dependencies where organization_id=$1) dependencies,(select count(*)::text from management_decisions where organization_id=$1 and execution_blocking=true and status not in ('resolved','not_applicable')) execution_blockers`, [context.organizationId]);
@@ -51,7 +51,7 @@ export default async function LegalDocumentsPage({ searchParams }: { searchParam
       row.content_type,
       row.size_bytes,
       <code key={row.id} className="text-xs">{row.sha256.slice(0, 16)}…</code>,
-      `${row.immutable_executed ? 'executed-immutable' : 'standard'}${row.legal_hold ? ' + legal hold' : ''}`,
+      `${row.immutable_executed ? 'executed-immutable' : 'standard'}${row.legal_hold ? ' + legal hold' : ''}${row.contractor_visible ? ` + shared: ${row.contractor_shared_purpose}` : ' + not contractor-visible'}`,
       row.quarantined_at ? <span key={`${row.id}-scan`}><Pill tone="red">quarantined</Pill><br /><span className="text-xs text-muted">{row.malware_scan_status}; {row.scan_evidence_reference}</span></span> : <span key={`${row.id}-scan`}><Pill tone="green">{row.malware_scan_status}</Pill><br /><span className="text-xs text-muted">development heuristic scan</span></span>,
       row.quarantined_at ? <span key={row.id} className="text-xs font-semibold text-red-700">download blocked</span> : context.permissions.has('documents.download') ? <a key={row.id} className="text-primary" href={`/api/documents/${row.id}/download`}>authorized download</a> : <span key={row.id} className="text-xs text-muted">download permission required</span>
     ]) : [['—', 'No uploaded documents', '—', '—', '—', '—', '—', '—']]} /></Card>

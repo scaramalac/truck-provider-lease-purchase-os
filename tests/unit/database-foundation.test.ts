@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import type { PoolClient } from 'pg';
 import { firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { consumeDocumentDownloadToken } from '@/lib/documents/access';
+import { hashToken } from '@/lib/crypto';
 
 
 async function financialActors(db: PoolClient, organizationId: string, tag: string) {
@@ -40,7 +42,8 @@ describe('PostgreSQL foundation controls', () => {
   '0123_signature_webhook_retention_cascade_correction.sql',
   '0124_manual_actor_and_invitation_status_hardening.sql',
   '0125_embedded_signing_terminal_lockout.sql',
-  '0126_embedded_terminal_lockout_update_correction.sql']);
+  '0126_embedded_terminal_lockout_update_correction.sql',
+  '0127_document_share_scan_token_enforcement.sql']);
       const tables = await db.query<{ count: string }>(`select count(*)::text count from information_schema.tables where table_schema='public' and table_name in ('organizations','contractors','equipment_units','business_config_versions','journal_entries','journal_lines','escrow_transactions','document_objects','audit_events','launch_gates')`);
       expect(Number(tables.rows[0]!.count)).toBe(10);
     });
@@ -79,11 +82,16 @@ describe('PostgreSQL foundation controls', () => {
       const b = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Doc Contractor B ${tag}`]);
       for (const [contractor, key] of [[a.rows[0]!.id, 'a'], [b.rows[0]!.id, 'b']] as const) {
         await db.query(
-          `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256)
-           values($1,$2,'contractor',$2,$3,$4,'text/plain',10,$5)`,
+          `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,malware_scan_status,contractor_visible,contractor_shared_purpose)
+           values($1,$2,'contractor',$2,$3,$4,'text/plain',10,$5,'clean',true,'explicit contractor document sharing test')`,
           [organizationId, contractor, `test/${tag}/${key}.txt`, `${key}.txt`, hash64(`${tag}${key}`)]
         );
       }
+      await db.query(
+        `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,malware_scan_status)
+         values($1,$2,'contractor',$2,$3,$4,'text/plain',10,$5,'clean')`,
+        [organizationId, a.rows[0]!.id, `test/${tag}/a-internal.txt`, 'a-internal.txt', hash64(`${tag}-internal`)]
+      );
       return { a: a.rows[0]!.id, b: b.rows[0]!.id };
     });
     const visible = await withDbContext({ actorType: 'contractor', organizationId, contractorId: ids.a }, async (db) =>
@@ -91,6 +99,46 @@ describe('PostgreSQL foundation controls', () => {
     );
     expect(visible.rows).toHaveLength(1);
     expect(visible.rows[0]!.storage_key).toContain('/a.txt');
+    expect(visible.rows.some((row) => row.storage_key.includes('a-internal.txt'))).toBe(false);
+  });
+
+  it('enforces explicit sharing and scan state before contractor download-token issuance', async () => {
+    const organizationId = await firstOrganization();
+    const tag = suffix();
+    const ids = await systemDb(async (db) => {
+      const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Token Contractor ${tag}`]);
+      const shared = await db.query<{ id: string }>(
+        `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,malware_scan_status,contractor_visible,contractor_shared_purpose)
+         values($1,$2,'contractor',$2,$3,$4,'text/plain',10,$5,'clean',true,'contractor receipt copy') returning id`,
+        [organizationId, contractor.rows[0]!.id, `test/${tag}/shared.txt`, 'shared.txt', hash64(`${tag}-shared`)]
+      );
+      const internal = await db.query<{ id: string }>(
+        `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,malware_scan_status)
+         values($1,$2,'contractor',$2,$3,$4,'text/plain',10,$5,'clean') returning id`,
+        [organizationId, contractor.rows[0]!.id, `test/${tag}/internal.txt`, 'internal.txt', hash64(`${tag}-internal-doc`)]
+      );
+      const pending = await db.query<{ id: string }>(
+        `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,malware_scan_status,contractor_visible,contractor_shared_purpose)
+         values($1,$2,'contractor',$2,$3,$4,'text/plain',10,$5,'pending',true,'pending scan test') returning id`,
+        [organizationId, contractor.rows[0]!.id, `test/${tag}/pending.txt`, 'pending.txt', hash64(`${tag}-pending-doc`)]
+      );
+      return { contractorId: contractor.rows[0]!.id, sharedId: shared.rows[0]!.id, internalId: internal.rows[0]!.id, pendingId: pending.rows[0]!.id };
+    });
+    await withDbContext({ actorType: 'contractor', organizationId, contractorId: ids.contractorId }, async (db) => {
+      await db.query(`insert into document_download_tokens(organization_id,document_object_id,token_hash,expires_at) values($1,$2,$3,now()+interval '5 minutes')`, [organizationId, ids.sharedId, hash64(`${tag}-shared-token`)]);
+      await expect(db.query(`insert into document_download_tokens(organization_id,document_object_id,token_hash,expires_at) values($1,$2,$3,now()+interval '5 minutes')`, [organizationId, ids.internalId, hash64(`${tag}-internal-token`)])).rejects.toThrow(/row-level security|violates row-level security|download token document must belong/);
+    });
+    await systemDb(async (db) => {
+      await expect(db.query(`insert into document_download_tokens(organization_id,document_object_id,token_hash,expires_at) values($1,$2,$3,now()+interval '5 minutes')`, [organizationId, ids.pendingId, hash64(`${tag}-pending-token`)])).rejects.toThrow(/clean or not-required malware scan/);
+    });
+    await systemDb(async (db) => {
+      await expect(db.query(`insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,malware_scan_status) values($1,$2,'contractor',$2,$3,$4,'text/plain',10,$5,'infected')`, [organizationId, ids.contractorId, `test/${tag}/bad.txt`, 'bad.txt', hash64(`${tag}-bad-doc`)])).rejects.toThrow(/bad_scan_requires_quarantine/);
+    });
+    const revokedToken = `revoked-token-${tag}`;
+    await systemDb(async (db) => {
+      await db.query(`insert into document_download_tokens(organization_id,document_object_id,token_hash,expires_at,revoked_at) values($1,$2,$3,now()+interval '5 minutes',now())`, [organizationId, ids.sharedId, hashToken(revokedToken)]);
+    });
+    await expect(consumeDocumentDownloadToken(revokedToken)).resolves.toBeNull();
   });
 
   it('prevents contractor actors from reading other contractor master records through RLS', async () => {

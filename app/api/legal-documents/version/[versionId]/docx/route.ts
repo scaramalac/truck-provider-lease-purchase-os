@@ -9,6 +9,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ ver
     headers: {
       'content-type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
       'content-disposition': `attachment; filename="${filename}"`,
+      'cache-control': 'private,no-store',
       'x-content-type-options': 'nosniff'
     }
   });
