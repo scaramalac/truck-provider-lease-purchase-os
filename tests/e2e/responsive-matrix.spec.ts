@@ -24,6 +24,7 @@ const managementRoutes = [
   '/administration/decisions',
   '/administration',
   '/operating-kpis',
+  '/operations',
   '/reports',
   '/compliance',
   '/integrations',

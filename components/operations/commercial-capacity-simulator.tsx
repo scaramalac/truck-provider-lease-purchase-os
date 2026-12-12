@@ -61,6 +61,10 @@ function utilizationLabel(value: number | null) {
   return value === null ? 'no staffed capacity' : `${value}%`;
 }
 
+export function sustainableContractorLimitLabel(value: number) {
+  return Number.isFinite(value) ? value.toLocaleString() : 'uncapped';
+}
+
 export function CommercialCapacitySimulator() {
   const [input, setInput] = useState<CommercialCapacityInput>(defaultInput);
   const simulation = useMemo(() => {
@@ -96,7 +100,7 @@ export function CommercialCapacitySimulator() {
     {simulation.error ? <div role="alert" className="rounded-2xl border border-danger/40 bg-danger/10 p-4 text-sm text-foreground"><strong>Invalid capacity assumptions.</strong> {simulation.error}</div> : null}
     {result ? <>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
-        <div className="rounded-xl border border-border bg-panel/60 p-3"><div className="text-xs font-semibold uppercase text-muted">Sustainable contractor limit</div><div className="mt-1 text-2xl font-bold">{result.sustainableContractorLimit}</div><div className="mt-1 text-xs text-muted">staffing-constrained maximum</div></div>
+        <div className="rounded-xl border border-border bg-panel/60 p-3"><div className="text-xs font-semibold uppercase text-muted">Sustainable contractor limit</div><div className="mt-1 text-2xl font-bold">{sustainableContractorLimitLabel(result.sustainableContractorLimit)}</div><div className="mt-1 text-xs text-muted">staffing-constrained maximum</div></div>
         <div className="rounded-xl border border-border bg-panel/60 p-3"><div className="text-xs font-semibold uppercase text-muted">Ending contractors</div><div className="mt-1 text-2xl font-bold">{result.endingContractors}</div><div className="mt-1 text-xs text-muted">after {input.months} months</div></div>
         <div className="rounded-xl border border-border bg-panel/60 p-3"><div className="text-xs font-semibold uppercase text-muted">Target gap</div><div className="mt-1 text-2xl font-bold">{result.targetGap}</div><div className="mt-1 text-xs text-muted">contractors below target</div></div>
         <div className="rounded-xl border border-border bg-panel/60 p-3"><div className="text-xs font-semibold uppercase text-muted">Target reached</div><div className="mt-1 text-2xl font-bold">{result.firstMonthTargetReached ? `month ${result.firstMonthTargetReached}` : 'not reached'}</div><div className="mt-1 text-xs text-muted">within projection horizon</div></div>
