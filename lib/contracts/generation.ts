@@ -134,7 +134,7 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
       [input.organizationId,input.contractInstanceId]
     );
     if (!lockedInput.rows[0]) throw new Error('complete guided transaction input before generating the package');
-    const existingAssembly = await db.query<{ id: string; package_document_id: string | null; package_sha256: string | null; manifest_sha256: string; manifest: { zip_sha256?: string; transaction_input_hash?: string; document_count?: number; documents?: Array<Record<string, unknown> & { slug: string; title: string }> } }>(
+    const existingAssembly = await db.query<{ id: string; package_document_id: string | null; package_sha256: string | null; manifest_sha256: string; manifest: { zip_sha256?: string; transaction_input_hash?: string; document_count?: number; documents?: Array<Record<string, unknown> & { slug: string; title: string; generated_html_sha256?: string; generated_docx_sha256?: string; generated_pdf_sha256?: string }> } }>(
       `select cpa.id,cpa.package_document_id,dob.sha256 package_sha256,cpa.manifest_sha256,cpa.manifest
          from contract_package_assemblies cpa
          left join document_objects dob on dob.organization_id=cpa.organization_id and dob.id=cpa.package_document_id
@@ -144,14 +144,25 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
     );
     const existing = existingAssembly.rows[0];
     if (!existing) throw new Error('transaction input is locked before generated package evidence completed');
-    const generatedCount = await db.query<{ count: string }>(
-      `select count(*)::text count from contract_generated_documents where organization_id=$1 and contract_instance_id=$2 and package_assembly_id=$3`,
+    const generatedEvidence = await db.query<{ count: string; slug: string; html_sha256: string; docx_sha256: string; pdf_sha256: string }>(
+      `select count(*) over()::text count,slug,html_sha256,docx_sha256,pdf_sha256 from contract_generated_documents where organization_id=$1 and contract_instance_id=$2 and package_assembly_id=$3`,
       [input.organizationId,input.contractInstanceId,existing.id]
     );
+    const generatedCount = Number(generatedEvidence.rows[0]?.count ?? 0);
+    const generatedBySlug = new Map(generatedEvidence.rows.map((row) => [row.slug, row]));
+    const manifestDocuments = existing.manifest.documents ?? [];
+    const documentEvidenceMatches = manifestDocuments.length === generatedCount && manifestDocuments.every((document) => {
+      const row = generatedBySlug.get(document.slug);
+      if (!row) return false;
+      return row.html_sha256 === document.generated_html_sha256
+        && row.docx_sha256 === document.generated_docx_sha256
+        && row.pdf_sha256 === document.generated_pdf_sha256;
+    });
     if (
       existing.manifest.transaction_input_hash !== lockedInput.rows[0].payload_hash
-      || existing.manifest.document_count !== Number(generatedCount.rows[0]?.count ?? 0)
-      || Number(generatedCount.rows[0]?.count ?? 0) < 1
+      || existing.manifest.document_count !== generatedCount
+      || generatedCount < 1
+      || !documentEvidenceMatches
       || !existing.manifest.zip_sha256
       || existing.manifest.zip_sha256 !== existing.package_sha256
     ) throw new Error('generated package evidence integrity mismatch');
