@@ -116,6 +116,7 @@ describe('contractor portal mutation and exposure boundary', () => {
          values($1,$2,'preventive_maintenance',$3,'Boundary maintenance',$4,'completed',5000,true) returning id`,
         [organizationId, contractorA.rows[0]!.id, entity.rows[0]!.id, `MO-${tag}`]
       );
+      await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active') on conflict do nothing`, [organizationId, contractorA.rows[0]!.id, userId]);
       const consent = await createAncillaryConsentFixture(db, { organizationId, contractorId: contractorA.rows[0]!.id, serviceId: service.rows[0]!.id, priceVersionId: version.rows[0]!.id, submittedBy: userId, tag: `boundary-${tag}` });
       return { contractorA: contractorA.rows[0]!.id, contractorB: contractorB.rows[0]!.id, entityId: entity.rows[0]!.id, serviceId: service.rows[0]!.id, versionId: version.rows[0]!.id, draftVersionId: draftVersion.rows[0]!.id, futureVersionId: futureVersion.rows[0]!.id, rentalAssignmentId: rentalAssignment.rows[0]!.id, maintenanceOrderId: maintenanceOrder.rows[0]!.id, consentEvidenceReferenceId: consent.evidenceReferenceId, consentRequestKey: consent.requestKey, termsHash: consent.termsHash, termsPayload: consent.termsPayload, termsCanonical: consent.termsCanonical };
     });

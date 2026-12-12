@@ -30,7 +30,7 @@ describe('ancillary database controls', () => {
     await expect(systemDb(async (db) => db.query(`insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
       select $1,$2,$3,$4,$5,'elected_pending_activation',true,consent.id,consent.evidence_hash,$7::jsonb,$8,$9,true
       from evidence_references consent
-      where consent.organization_id=$1 and consent.external_reference=$6`, [setup.organizationId, contractorId, setup.serviceId, setup.versionId, `inc-${tag}`, `test-consent-${tag}-duplicate`, JSON.stringify(duplicateConsent.termsPayload), duplicateConsent.termsCanonical, duplicateConsent.requestKey]))).rejects.toThrow(/duplicate key/);
+      where consent.organization_id=$1 and consent.idempotency_key=$6`, [setup.organizationId, contractorId, setup.serviceId, setup.versionId, `inc-${tag}`, `test-consent-${tag}-duplicate`, JSON.stringify(duplicateConsent.termsPayload), duplicateConsent.termsCanonical, duplicateConsent.requestKey]))).rejects.toThrow(/duplicate key/);
     const other = await seedService(`${tag}x`);
     const otherConsent = await systemDb(async (db) => {
       await db.query(`update ancillary_service_catalog set inclusion_key=$3,required_legal_approval=false,legal_approval_status='not_required',active=true,management_approved_by=$4,management_approved_at=now() where id=$1 and organization_id=$2`, [other.serviceId, setup.organizationId, `inc-${tag}`, ownerId]);
@@ -39,7 +39,7 @@ describe('ancillary database controls', () => {
     await expect(systemDb(async (db) => db.query(`insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
       select $1,$2,$3,$4,$5,'elected_pending_activation',true,consent.id,consent.evidence_hash,$7::jsonb,$8,$9,true
       from evidence_references consent
-      where consent.organization_id=$1 and consent.external_reference=$6`, [setup.organizationId, contractorId, other.serviceId, other.versionId, `inc-${tag}`, `test-consent-${tag}x`, JSON.stringify(otherConsent.termsPayload), otherConsent.termsCanonical, otherConsent.requestKey]))).rejects.toThrow(/duplicate key/);
+      where consent.organization_id=$1 and consent.idempotency_key=$6`, [setup.organizationId, contractorId, other.serviceId, other.versionId, `inc-${tag}`, `test-consent-${tag}x`, JSON.stringify(otherConsent.termsPayload), otherConsent.termsCanonical, otherConsent.requestKey]))).rejects.toThrow(/duplicate key/);
   });
 
   it('requires exact typed consent evidence and freezes election consent lineage', async () => {

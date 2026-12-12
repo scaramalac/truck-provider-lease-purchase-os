@@ -12,6 +12,7 @@ import { financingRateEquivalentPercent } from '../lib/finance/equipment-group';
 import { storeDocumentBytes, readDocumentBytes } from '../lib/storage';
 import { auditLog, objectHash } from '../lib/audit';
 import { ancillaryTermsCanonicalJson, ancillaryTermsDisclosureHash, ancillaryTermsPayload, ancillaryTermsSourceFromDb } from '../lib/ancillary/terms';
+import { recordApprovalEvent } from '../lib/evidence/approval-primitives';
 
 const SIM = 'synthetic-lifecycle-v1';
 const START = '2026-01-05';
@@ -144,6 +145,20 @@ async function ensureAncillaryConsentEvidence(db: PoolClient, input: { organizat
     [input.organizationId, termsHash, input.contractorId, input.consentKey, input.ownerId, input.effectiveStart ?? null]
   );
   const id = inserted.rows[0]?.id ?? (await one<{ id: string }>(db, `select id from evidence_references where organization_id=$1 and idempotency_key=$2`, [input.organizationId, input.consentKey])).id;
+  const actors = await db.query<{ id: string }>(
+    `select u.id from users u join organization_memberships om on om.user_id=u.id and om.organization_id=$1 where om.membership_status='active' order by u.created_at limit 3`,
+    [input.organizationId]
+  );
+  if (actors.rows.length < 3) throw new Error('synthetic custodial consent verification requires three active organization members');
+  const base = { organizationId: input.organizationId, subjectType: 'evidence_reference', subjectId: id, approvalScope: 'evidence', actorType: 'management' as const };
+  const key = (stage: string) => `${input.consentKey.slice(0, 100)}-${stage}-${crypto.createHash('sha256').update(input.consentKey).digest('hex').slice(0, 8)}`;
+  const prepared = await recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: actors.rows[0]!.id, idempotencyKey: key('prepared'), decisionReason: 'synthetic custodial artifact prepared' });
+  if (prepared.status === 'conflict') throw new Error('synthetic consent verification preparation conflict');
+  const reviewed = await recordApprovalEvent(db, { ...base, eventType: 'reviewed', actorUserId: actors.rows[1]!.id, priorEventId: prepared.id, idempotencyKey: key('reviewed'), decisionReason: 'synthetic custodial artifact independently reviewed' });
+  if (reviewed.status === 'conflict') throw new Error('synthetic consent verification review conflict');
+  const approved = await recordApprovalEvent(db, { ...base, eventType: 'approved', actorUserId: actors.rows[2]!.id, priorEventId: reviewed.id, idempotencyKey: key('approved'), decisionReason: 'synthetic custodial artifact approved' });
+  if (approved.status === 'conflict') throw new Error('synthetic consent verification approval conflict');
+  await recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: actors.rows[2]!.id, priorEventId: approved.id, idempotencyKey: key('verified'), decisionReason: 'synthetic custodial artifact reconciled for lifecycle replay' });
   return { evidenceReferenceId: id, termsHash, termsPayload, termsCanonical };
 }
 
@@ -830,11 +845,13 @@ async function main() {
       let electionId = existingElection.rows[0]?.id;
       let electionKey = existingElection.rows[0]?.election_request_key ?? undefined;
       const legacyElectionId = (await existingId(db, `select id from contractor_service_elections where organization_id=$1 and contractor_id=$2 and service_catalog_id=$3 and status='legacy_evidence_required' order by created_at limit 1`, [organizationId, contractorId, service.id])) ?? undefined;
-      if (!electionId) {
+      if (!electionKey) {
         const legacyCount = Number((await db.query<{ count: string }>(`select count(*)::text count from contractor_service_elections where organization_id=$1 and contractor_id=$2 and service_catalog_id=$3 and status='legacy_evidence_required'`, [organizationId, contractorId, service.id])).rows[0]!.count);
         const lineageSuffix = legacyElectionId ? `-reconsented-${legacyCount}` : '';
         electionKey = `${SIM}-election-${index}-${serviceKey}${lineageSuffix}`;
-        const consent = await ensureAncillaryConsentEvidence(db, { organizationId, contractorId, serviceId: service.id, priceVersionId: price.id, ownerId: owner.id, consentKey: electionKey, effectiveStart: '2026-01-05' });
+      }
+      const consent = await ensureAncillaryConsentEvidence(db, { organizationId, contractorId, serviceId: service.id, priceVersionId: price.id, ownerId: owner.id, consentKey: electionKey, effectiveStart: '2026-01-05' });
+      if (!electionId) {
         electionId = (await db.query<{ id: string }>(
           `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,eligibility_status,eligibility_verified_at,effective_start,effective_end,cancelled_at,cancellation_refund_cents,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
            values($1,$2,$3,$4,$5,$6,true,'verified',timestamptz '2026-01-05 12:00:00+00',date '2026-01-05',case when $6='cancelled' then date '2026-06-30' else null end,case when $6='cancelled' then timestamptz '2026-06-30 12:00:00+00' else null end,case when $6='cancelled' then 1200 else 0 end,$7,$8,$9::jsonb,$10,$11,true) returning id`,
