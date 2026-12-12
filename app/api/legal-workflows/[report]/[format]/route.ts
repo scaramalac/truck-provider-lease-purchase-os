@@ -1,16 +1,16 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { requireManagementContext } from '@/lib/auth/guard';
-import { auditLog, objectHash } from '@/lib/audit';
 import { withDbContext } from '@/lib/db';
 import { getLegalReportRows, legalReportTitle, legalRowsToCsv, legalRowsToPdf, legalRowsToXlsx } from '@/lib/legal-workflow/reports';
+import { exportPurpose, recordExportEvidence } from '@/lib/export-evidence';
 
 const paramsSchema = z.object({
   report: z.enum(['inventory','dependency_matrix','readiness','audit']),
   format: z.enum(['csv','xlsx','pdf'])
 });
 
-export async function GET(_request: Request, { params }: { params: Promise<{ report: string; format: string }> }) {
+export async function GET(request: Request, { params }: { params: Promise<{ report: string; format: string }> }) {
   const parsed = paramsSchema.safeParse(await params);
   if (!parsed.success) return NextResponse.json({ error: 'unknown legal export' }, { status: 404 });
   await requireManagementContext('legal.evidence.read');
@@ -18,7 +18,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ rep
   const { report, format } = parsed.data;
   const rows = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const data = await getLegalReportRows(db, context.organizationId, report);
-    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: `legal.${report}.${format}_exported`, entityType: 'legal_workflow_export', afterHash: objectHash({ report, format, rowCount: data.length }) }, db);
+    await recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: `legal_${report}`, format, purpose: exportPurpose(new URL(request.url).searchParams.get('purpose')), rowCount: data.length });
     return data;
   });
   const filename = `synthetic-legal-${report}.${format}`;

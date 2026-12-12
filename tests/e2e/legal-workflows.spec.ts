@@ -51,9 +51,15 @@ test('management legal command center and workflow detail render deterministic b
   await expect(page.locator('tbody').getByText('TP-LP-001').first()).toBeVisible();
   await expect(page.getByText('not yet applicable').first()).toBeVisible();
   await expect(page.getByText(/licensed counsel review required/i).first()).toBeVisible();
-  const inventoryCsv = await page.context().request.get('/api/legal-workflows/inventory/csv');
+  const inventoryCsv = await page.context().request.get('/api/legal-workflows/inventory/csv?purpose=browser%20validation');
   expect(inventoryCsv.status()).toBe(200);
+  expect(inventoryCsv.headers()['x-frame-options']).toBe('DENY');
+  expect(inventoryCsv.headers()['referrer-policy']).toBe('strict-origin-when-cross-origin');
   expect(await inventoryCsv.text()).toContain('TP-LP-001');
+  const exportEvidence = await systemDb(async (db) => db.query<{ after_reference: { artifact?: string; purpose?: string; format?: string } }>(
+    `select after_reference from audit_events where action='legal_inventory.csv_exported' order by created_at desc limit 1`
+  ));
+  expect(exportEvidence.rows[0]?.after_reference).toMatchObject({ artifact: 'legal_inventory', format: 'csv', purpose: 'browser validation' });
   const readinessXlsx = await page.context().request.get('/api/legal-workflows/readiness/xlsx');
   expect(readinessXlsx.status()).toBe(200);
   expect(readinessXlsx.headers()['content-type']).toContain('spreadsheetml');
