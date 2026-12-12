@@ -207,19 +207,48 @@ export async function assertNoPostedPerformanceFixtureStatementsWithReversedJour
   }
 }
 
-export async function assertCorrectedPerformanceFixtureReversalsExact(db: PoolClient, organizationId: string) {
-  const corrected = await db.query<{ source_reference: string; journal_entry_id: string; legal_entity_id: string; accounting_period_id: string }>(
-    `select ss.source_reference,je.id journal_entry_id,je.legal_entity_id,je.accounting_period_id
+export async function assertPerformanceFixtureJournalLinkageIntegrity(db: PoolClient, organizationId: string) {
+  const statements = await db.query<{
+    id: string; source_reference: string; status: string; journal_entry_id: string; journal_status: string | null; reversal_of_id: string | null; batch_source_type: string | null; batch_source_reference: string | null; batch_journal_count: string | null;
+  }>(
+    `select ss.id,ss.source_reference,ss.status,ss.journal_entry_id,je.status journal_status,je.reversal_of_id,pb.source_type batch_source_type,pb.source_reference batch_source_reference,
+            (select count(*)::text from journal_entries batch_entries where batch_entries.organization_id=ss.organization_id and batch_entries.posting_batch_id=je.posting_batch_id) batch_journal_count
        from settlement_statements ss
-       join journal_entries je on je.organization_id=ss.organization_id and je.id=ss.journal_entry_id
+       left join journal_entries je on je.organization_id=ss.organization_id and je.id=ss.journal_entry_id
+       left join posting_batches pb on pb.organization_id=ss.organization_id and pb.id=je.posting_batch_id
       where ss.organization_id=$1
         and ss.synthetic=true
         and ss.source_type='synthetic_performance_fixture'
-        and ss.status='corrected'
-        and je.status='reversed'`,
+        and ss.status in ('posted','corrected')
+        and ss.journal_entry_id is not null`,
+    [organizationId]
+  );
+  for (const row of statements.rows) {
+    const expectedBatchReference = `performance-settlement-${row.id}`;
+    const batchLineageValid = row.batch_source_type === 'settlement' && row.batch_source_reference === expectedBatchReference && row.batch_journal_count === '1' && !row.reversal_of_id;
+    const validPosted = row.status === 'posted' && row.journal_status === 'posted' && batchLineageValid;
+    const validCorrected = row.status === 'corrected' && row.journal_status === 'reversed' && batchLineageValid;
+    if (!validPosted && !validCorrected) {
+      throw new Error(`refusing to reseed performance fixture settlement with inconsistent journal linkage: ${row.source_reference}`);
+    }
+  }
+}
+
+export async function assertCorrectedPerformanceFixtureReversalsExact(db: PoolClient, organizationId: string) {
+  const corrected = await db.query<{ source_reference: string; journal_entry_id: string | null; journal_status: string | null; legal_entity_id: string | null; accounting_period_id: string | null }>(
+    `select ss.source_reference,ss.journal_entry_id,je.status journal_status,je.legal_entity_id,je.accounting_period_id
+       from settlement_statements ss
+       left join journal_entries je on je.organization_id=ss.organization_id and je.id=ss.journal_entry_id
+      where ss.organization_id=$1
+        and ss.synthetic=true
+        and ss.source_type='synthetic_performance_fixture'
+        and ss.status='corrected'`,
     [organizationId]
   );
   for (const row of corrected.rows) {
+    if (!row.journal_entry_id || row.journal_status !== 'reversed' || !row.legal_entity_id || !row.accounting_period_id) {
+      throw new Error(`refusing to reseed corrected performance fixture settlement without exact posted reversal lineage: ${row.source_reference}`);
+    }
     const validation = await db.query<{
       reversal_count: string; compared_lines: string; exact_inverse_lines: string; valid_batch: boolean; same_entity: boolean; same_period: boolean;
     }>(
@@ -274,6 +303,7 @@ export async function refreshPerformanceSettlementFixtureStatement(db: PoolClien
 
 export async function reseedPerformanceSettlementFixtures(db: PoolClient, organizationId: string, ownerId: string, rows: PerformanceSettlementFixtureRefresh[]) {
   await assertNoPostedPerformanceFixtureStatementsWithReversedJournals(db, organizationId);
+  await assertPerformanceFixtureJournalLinkageIntegrity(db, organizationId);
   await assertCorrectedPerformanceFixtureReversalsExact(db, organizationId);
   await db.query(
     `update settlement_statements set status='void'

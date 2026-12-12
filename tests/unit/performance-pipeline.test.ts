@@ -126,6 +126,14 @@ describe('synthetic performance fleet and calculation pipeline', () => {
       await expect(reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [refreshRow])).rejects.toThrow('refusing to reseed posted performance fixture settlement linked to reversed journal');
       await client.query(`update settlement_statements set journal_entry_id=null where organization_id=$1 and id=$2`, [organizationId, target.id]);
       await expect(reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [refreshRow])).rejects.toThrow('refusing to repost or reuse reversal-linked performance settlement batch');
+      await client.query(`update settlement_statements set status='corrected' where organization_id=$1 and id=$2`, [organizationId, target.id]);
+      await expect(reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [refreshRow])).rejects.toThrow('refusing to reseed corrected performance fixture settlement without exact posted reversal lineage');
+      const otherJournal = await client.query<{ journal_entry_id: string }>(
+        `select journal_entry_id from settlement_statements where organization_id=$1 and id<>$2 and source_type='synthetic_performance_fixture' and status='posted' and journal_entry_id is not null limit 1`,
+        [organizationId, target.id]
+      );
+      await client.query(`update settlement_statements set status='posted',journal_entry_id=$3 where organization_id=$1 and id=$2`, [organizationId, target.id, otherJournal.rows[0]!.journal_entry_id]);
+      await expect(reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [refreshRow])).rejects.toThrow('refusing to reseed performance fixture settlement with inconsistent journal linkage');
       const journalCountAfterRejectedReseed = await client.query<{ count: string }>(`select count(*)::text count from journal_entries where organization_id=$1`, [organizationId]);
       expect(journalCountAfterRejectedReseed.rows[0]!.count).toBe(journalCountAfterReversal.rows[0]!.count);
       await client.query('rollback');
