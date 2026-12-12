@@ -28,6 +28,8 @@ def environment_from_url(database_url: str) -> dict[str, str]:
         raise ValueError("database URL must include a database name")
 
     env = {key: value for key, value in os.environ.items() if not key.startswith("PG")}
+    if os.environ.get("PGPASSFILE"):
+        env["PGPASSFILE"] = os.environ["PGPASSFILE"]
     env["PGDATABASE"] = unquote(parsed.path.lstrip("/"))
     if parsed.hostname:
         env["PGHOST"] = unquote(parsed.hostname)
