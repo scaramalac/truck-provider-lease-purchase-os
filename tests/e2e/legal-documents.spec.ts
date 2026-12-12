@@ -30,6 +30,9 @@ test('owner can search, preview, download, assemble, and inspect legal decision 
 
   await page.getByLabel('Search legal documents').fill('security escrow');
   await expect(page.getByRole('link', { name: 'Security Escrow Agreement' })).toBeVisible();
+  expect(page.url()).toContain('q=security');
+  await page.reload();
+  await expect(page.getByLabel('Search legal documents')).toHaveValue('security escrow');
   await page.getByRole('link', { name: 'Security Escrow Agreement' }).click();
   await expect(page.getByRole('heading', { name: 'Security Escrow Agreement' })).toBeVisible();
   await expect(page.locator('iframe[title="Security Escrow Agreement preview"]')).toBeVisible();
@@ -38,6 +41,8 @@ test('owner can search, preview, download, assemble, and inspect legal decision 
   await expect(page.getByText('Execution readiness status')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Full-screen preview' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'HTML redline diff' })).toBeVisible();
+  await expect(page.getByText('HTML SHA-256')).toBeVisible();
+  await expect(page.locator('dd code').filter({ hasText: /^[0-9a-f]{64}$/ }).first()).toBeVisible();
 
   const docxStatus = await page.evaluate(async (href) => (await fetch(href!)).status, await page.locator('a', { hasText: 'DOCX' }).first().getAttribute('href'));
   expect(docxStatus).toBe(200);
@@ -49,6 +54,11 @@ test('owner can search, preview, download, assemble, and inspect legal decision 
   expect(zipResponse.type).toContain('application/zip');
   expect(zipResponse.hash).toMatch(/^[0-9a-f]{64}$/);
   expect(zipResponse.size).toBeGreaterThan(100_000);
+
+  await page.goto('/legal-documents');
+  await page.getByLabel('Search legal documents').fill('Equipment Purchase Agreement');
+  await expect(page.getByRole('link', { name: 'Equipment Purchase Agreement' })).toBeVisible();
+  await expect(page.getByText('No comparison')).toBeVisible();
 
   await page.goto('/administration/decisions?q=dispute');
   await expect(page.getByRole('heading', { name: 'Management Decisions' })).toBeVisible();
