@@ -63,6 +63,71 @@ describe('authentication and authorization controls', () => {
     expect(fallback.organizationName).toBe('Truck Provider LLC');
   });
 
+
+
+  it('scopes contractor portal identity to the selected organization', async () => {
+    const result = await systemDb(async (db) => {
+      const user = await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com'`);
+      const secondOrgId = (await db.query<{ id: string }>(`select id from organizations where legal_name='Synthetic Second Organization'`)).rows[0]!.id;
+      const primaryOrgId = (await db.query<{ organization_id: string }>(
+        `select organization_id from organization_memberships where user_id=$1 and membership_status='active' order by created_at asc, organization_id asc limit 1`, [user.rows[0]!.id]
+      )).rows[0]!.organization_id;
+      const primaryContractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,email,status) values($1,'Synthetic Primary Contractor Context','synthetic.primary.context@example.invalid','active') on conflict(organization_id,legal_name) do update set email=excluded.email returning id`, [primaryOrgId]);
+      const secondContractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,email,status) values($1,'Synthetic Second Contractor Context','synthetic.second.context@example.invalid','active') on conflict(organization_id,legal_name) do update set email=excluded.email returning id`, [secondOrgId]);
+      await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active') on conflict(organization_id,contractor_id,user_id) do nothing`, [primaryOrgId, primaryContractor.rows[0]!.id, user.rows[0]!.id]);
+      await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active') on conflict(organization_id,contractor_id,user_id) do nothing`, [secondOrgId, secondContractor.rows[0]!.id, user.rows[0]!.id]);
+      return { userId: user.rows[0]!.id, primaryOrgId, secondOrgId, primaryContractorId: primaryContractor.rows[0]!.id, secondContractorId: secondContractor.rows[0]!.id };
+    });
+    const { getUserContext } = await import('@/lib/auth/session');
+    const primary = await getUserContext(result.userId, result.primaryOrgId);
+    expect(primary.contractorIds).toContain(result.primaryContractorId);
+    expect(primary.contractorIds).not.toContain(result.secondContractorId);
+    const secondary = await getUserContext(result.userId, result.secondOrgId);
+    expect(secondary.contractorIds).toContain(result.secondContractorId);
+    expect(secondary.contractorIds).not.toContain(result.primaryContractorId);
+  });
+
+
+
+  it('first invitation acceptance revokes sibling invitations and active accounts cannot accept password-setting invitations', async () => {
+    const { acceptInvitationAction } = await import('@/lib/actions/admin-users');
+    const email = `synthetic-invite-${Date.now()}@example.invalid`;
+    const setup = await systemDb(async (db) => {
+      const orgs = await db.query<{ id: string }>(`select id from organizations order by created_at limit 2`);
+      expect(orgs.rows.length).toBeGreaterThanOrEqual(2);
+      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Invite Race','invited',true) returning id`, [email]);
+      const tokens = [randomToken(32), randomToken(32)];
+      for (const [index, org] of orgs.rows.slice(0, 2).entries()) {
+        await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'invited') on conflict do nothing`, [org.id, user.rows[0]!.id]);
+        await db.query(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour')`, [org.id, email, hashToken(tokens[index]!)]);
+      }
+      return { userId: user.rows[0]!.id, firstToken: tokens[0]!, secondToken: tokens[1]! };
+    });
+    const accepted = new FormData();
+    accepted.set('token', setup.firstToken);
+    accepted.set('password', 'SyntheticPassphrase123!');
+    await acceptInvitationAction(accepted);
+    const afterFirst = await systemDb(async (db) => db.query<{ active: string; open_invites: string; revoked_invites: string }>(
+      `select count(distinct u.id) filter(where u.status='active')::text active,
+        count(*) filter(where ai.accepted_at is null and ai.revoked_at is null)::text open_invites,
+        count(*) filter(where ai.revoked_at is not null)::text revoked_invites
+       from users u left join auth_invitations ai on ai.email=u.email where u.email=$1 group by u.id`,
+      [email]
+    ));
+    expect(afterFirst.rows[0]).toMatchObject({ active: '1', open_invites: '0', revoked_invites: '1' });
+    const staleToken = randomToken(32);
+    await systemDb(async (db) => {
+      const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
+      await db.query(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour')`, [org.rows[0]!.id, email, hashToken(staleToken)]);
+    });
+    const stale = new FormData();
+    stale.set('token', staleToken);
+    stale.set('password', 'ReplacementPassphrase123!');
+    await expect(acceptInvitationAction(stale)).rejects.toThrow('Active accounts cannot accept');
+    const stillOpen = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from auth_invitations where email=$1 and token_hash=$2 and accepted_at is null and revoked_at is null`, [email, hashToken(staleToken)]));
+    expect(Number(stillOpen.rows[0]!.count)).toBe(1);
+  });
+
   it('dispatcher role lacks sensitive financial, complaint, escrow, litigation, and profitability permissions', async () => {
     await systemDb(async (db) => {
       const result = await db.query<{ permission_code: string }>(

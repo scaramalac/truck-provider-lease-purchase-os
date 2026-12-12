@@ -111,7 +111,7 @@ export async function getUserContext(userId: string, selectedOrganizationId?: st
        where ur.organization_id=$1 and ur.user_id=$2 and ur.revoked_at is null`, [organizationId, userId]
     ) : { rows: [] as { permission_code: string }[] };
     const contractorRows = organizationId ? await db.query<{ contractor_id: string }>(
-      `select contractor_id from contractor_users where user_id=$1 and portal_status='active'`, [userId]
+      `select contractor_id from contractor_users where organization_id=$1 and user_id=$2 and portal_status='active'`, [organizationId, userId]
     ) : { rows: [] as { contractor_id: string }[] };
     return {
       organizationId,
