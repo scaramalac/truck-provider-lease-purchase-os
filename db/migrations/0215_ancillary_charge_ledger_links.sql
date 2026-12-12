@@ -128,8 +128,8 @@ alter table ancillary_charge_ledger_links enable row level security;
 alter table ancillary_charge_ledger_links force row level security;
 drop policy if exists management_only_tenant_isolation on ancillary_charge_ledger_links;
 create policy management_only_tenant_isolation on ancillary_charge_ledger_links
-  using (app_actor_type() = 'system' or (organization_id = app_current_organization_id() and app_actor_type() <> 'contractor'))
-  with check (app_actor_type() = 'system' or (organization_id = app_current_organization_id() and app_actor_type() <> 'contractor'));
+  using (app_actor_type() = 'system' or (organization_id = app_current_organization_id() and app_actor_type() = 'management'))
+  with check (app_actor_type() = 'system' or (organization_id = app_current_organization_id() and app_actor_type() = 'management'));
 
 -- Charges reopened before this migration may have had their first settlement
 -- column nulled even though the immutable settlement line still names the charge.
@@ -495,10 +495,11 @@ begin
     if NEW.status='authorized' and OLD.status in ('settled','paid') then
       -- Pass-through-only charges can settle without a recognition journal. Those
       -- cycles have no journal to reverse; journal-bearing cycles remain exact.
-      -- RELEASE BLOCKER follow-up: this pass-through classification is inferred
-      -- from zero commercial/commission/referral amounts rather than explicit
-      -- catalog classification, so unclassified zero-revenue pricing input can
-      -- still bypass recognition reversal until that classification lands.
+      -- Boundary: exact reversal linkage is database-enforced only for cycles
+      -- with a recognition journal. Pass-through-only reopening is currently
+      -- application-controlled because those cycles have no journal to reverse.
+      -- HIGH-PRIORITY PRODUCTION FOLLOW-UP: classify pass-through positively
+      -- and require an immutable reopening/correction artifact before production use.
       if effective_original_journal_entry_id is not null then
         if effective_reversal_journal_entry_id is null then
           raise exception 'settlement reopening requires a linked posted reversal journal';

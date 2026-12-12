@@ -77,7 +77,7 @@ describe('ancillary accounting lifecycle validation', () => {
     expect(results).toHaveLength(5);
     await systemDb(async (db) => {
       for (const row of results) {
-        const validation = await db.query<{ status: string; refund: string; net: string; events: string; entity: string; settlement_link: string | null }>(
+        const validation = await db.query<{ status: string; refund: string; net: string; events: string; entity: string; settlement_link: string | null; document_links: string }>(
           `select ce.status,ce.refund_cents::text refund,ce.net_contribution_cents::text net,
                   (select count(*)::text from ancillary_service_financial_events fe where fe.charge_event_id=ce.id and fe.organization_id=ce.organization_id) events,
                   ce.responsible_legal_entity_id::text entity,ce.settlement_line_id::text settlement_link,

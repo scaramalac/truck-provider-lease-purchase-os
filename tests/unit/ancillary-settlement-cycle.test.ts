@@ -185,8 +185,8 @@ describe('ancillary charge settlement ledger cycles', () => {
     expect(secondStatement.rows[0]!.source_reference).toContain('-reissue-2');
     const secondSettlementId = secondStatement.rows[0]!.id;
     const reissuedFreight = await systemDb(async (db) => db.query<{ count: string }>(
-      `select count(*)::text count from freight_transactions where organization_id=$1 and settlement_statement_id=$2`,
-      [organizationId, secondSettlementId]
+      `select count(*)::text count from freight_transactions where organization_id=$1 and settlement_statement_id=$2 and external_record_id like $3`,
+      [organizationId, secondSettlementId, `CYCLE-%${tag}%`]
     ));
     expect(reissuedFreight.rows[0]!.count).toBe('3');
     await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: secondSettlementId }), approver!, '/settlements?approved=1');
@@ -244,7 +244,7 @@ describe('ancillary charge settlement ledger cycles', () => {
       const charge = await db.query<{ id: string }>(`insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,commercial_revenue_cents,status,contractual_basis,synthetic) values($1,$2,$3,$4,$5,$6,current_date,1000,1000,'pending_authorization','synthetic linkage negative basis',true) returning id`, [organizationId, election.rows[0]!.id, contractorId, service.rows[0]!.id, entity.rows[0]!.id, `LINK-NEG-${tag}`]);
       const statement = await db.query<{ id: string }>(`insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,synthetic) values($1,$2,current_date,current_date,'draft',true) returning id`, [organizationId, contractorId]);
       const line = await db.query<{ id: string }>(`insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,ancillary_service_charge_event_id) values($1,$2,'ancillary_service_charge','synthetic link validation',-1000,'synthetic linkage negative authorization',$3) returning id`, [organizationId, statement.rows[0]!.id, charge.rows[0]!.id]);
-      return { chargeId: charge.rows[0]!.id, settlementLineId: line.rows[0]!.id };
+      return { chargeId: charge.rows[0]!.id, settlementLineId: line.rows[0]!.id, electionId: election.rows[0]!.id, serviceId: service.rows[0]!.id, entityId: entity.rows[0]!.id };
     });
 
     await systemDb(async (db) => db.query(
@@ -297,5 +297,23 @@ describe('ancillary charge settlement ledger cycles', () => {
       return db.query<{ count: string }>(`select count(*)::text count from ancillary_charge_ledger_links`);
     });
     expect(contractorVisibility.rows[0]!.count).toBe('0');
+    const anonymousVisibility = await systemDb(async (db) => {
+      await db.query(`select set_config('app.actor_type','anonymous',true),set_config('app.organization_id',$1,true)`, [organizationId]);
+      return db.query<{ count: string }>(`select count(*)::text count from ancillary_charge_ledger_links`);
+    });
+    expect(anonymousVisibility.rows[0]!.count).toBe('0');
+    const unlinkedFixture = await systemDb(async (db) => {
+      const charge = await db.query<{ id: string }>(`insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,commercial_revenue_cents,status,contractual_basis,synthetic) values($1,$2,$3,$4,$5,$6,current_date,1000,1000,'pending_authorization','synthetic anonymous linkage negative basis',true) returning id`, [organizationId, fixture.electionId, contractorId, fixture.serviceId, fixture.entityId, `LINK-ANON-${tag}`]);
+      const statement = await db.query<{ id: string }>(`insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,synthetic) values($1,$2,current_date,current_date,'draft',true) returning id`, [organizationId, contractorId]);
+      const line = await db.query<{ id: string }>(`insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,ancillary_service_charge_event_id) values($1,$2,'ancillary_service_charge','synthetic anonymous link validation',-1000,'synthetic anonymous linkage authorization',$3) returning id`, [organizationId, statement.rows[0]!.id, charge.rows[0]!.id]);
+      return { chargeId: charge.rows[0]!.id, settlementLineId: line.rows[0]!.id };
+    });
+    await expect(systemDb(async (db) => {
+      await db.query(`select set_config('app.actor_type','anonymous',true),set_config('app.organization_id',$1,true)`, [organizationId]);
+      return db.query(
+        `insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,settlement_line_id,synthetic) values($1,$2,'settlement_line',1,$3,true)`,
+        [organizationId, unlinkedFixture.chargeId, unlinkedFixture.settlementLineId]
+      );
+    })).rejects.toThrow(/row-level security/);
   });
 });
