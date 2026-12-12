@@ -55,7 +55,7 @@ New scripts are intentionally provider-independent:
 - `deploy/scripts/validate-environment.sh` — validates deployment environment shape and safety confirmations;
 - `deploy/scripts/backup-database.sh` — creates a compressed PostgreSQL custom-format backup plus SHA-256 manifest;
 - `deploy/scripts/restore-database.sh` — restores a backup into an explicitly named target only after destructive-restore confirmation;
-- `deploy/scripts/grant-runtime-access.sh` — reapplies least-privilege runtime database grants after migrations or restore drills;
+- `deploy/scripts/grant-runtime-access.sh` — reapplies migration-governed least-privilege runtime database grants after migrations or restore drills;
 - `deploy/scripts/staging-smoke.sh` — validates the environment, runs migrations twice, applies runtime grants, seeds synthetic data, and optionally runs repository validation commands.
 
 These scripts do not deploy. They are operational primitives a future CI/CD or manual staging runbook can call.
@@ -68,11 +68,9 @@ These scripts do not deploy. They are operational primitives a future CI/CD or m
 
 This skeleton is acceptable only for controlled synthetic integration review. It is not production-ready, and the following security corrections must be completed and evidenced before any production release, credential issuance, contractor activation, or real financial/legal operation:
 
-1. Replace the broad runtime table-write grant in `deploy/scripts/grant-runtime-access.sh` with migration-maintained immutable-table registry/privilege alignment. The current manual denylist protects only four named immutable tables at the privilege layer; other immutable financial facts rely on triggers and every future immutable table could be forgotten.
-2. Replace blanket function `EXECUTE` access with a reviewed privilege model for `SECURITY DEFINER` functions, or explicitly audit and allowlist every callable function.
-3. Replace or strengthen mutable database-level `app.environment` as the destructive-restore identity control with provider-controlled immutable environment metadata, separate restore credentials, or dual-control evidence that cannot be changed by the target database role.
+1. Replace or strengthen mutable database-level `app.environment` as the destructive-restore identity control with provider-controlled immutable environment metadata, separate restore credentials, or dual-control evidence that cannot be changed by the target database role.
 
-These blockers are intentionally documented rather than implemented here because database migrations and production security-model changes require coordinator approval.
+Runtime table/function privilege governance is implemented separately in migration `0221_runtime_privilege_governance.sql` and documented in `docs/PHASE13_RUNTIME_PRIVILEGE_GOVERNANCE.md`; controlled integration must carry that migration and grant-script correction together with this infrastructure skeleton. The remaining restore-identity blocker is intentionally documented rather than implemented here because production security-model changes require coordinator approval.
 
 ## Non-goals for this phase slice
 

@@ -84,6 +84,7 @@ After restore, reapply runtime grants if required by the managed database provid
 
 ```bash
 bash deploy/scripts/grant-runtime-access.sh
+bash deploy/scripts/check-runtime-privileges.sh
 npm run verify:audit-chain
 npm run test:backup-restore
 ```
