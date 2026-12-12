@@ -77,6 +77,13 @@ export default async function PrepareContractPage({ params, searchParams }: { pa
     ['Package generated', locked],
     ['Evidence review pending', false]
   ] as const;
+  const errorMessage = query.error === 'invalid-transaction-input'
+    ? 'Transaction input validation failed. Review the required fields and try again.'
+    : query.error === 'generation-failed'
+      ? 'Package generation failed validation or evidence preservation. No partial generation was committed.'
+      : query.error
+        ? 'The requested contract generation action could not be completed.'
+        : '';
   return <div className="space-y-6">
     <PageHeader
       eyebrow={<Pill tone="red">Synthetic preparation only — execution blocked</Pill>}
@@ -85,7 +92,7 @@ export default async function PrepareContractPage({ params, searchParams }: { pa
       actions={<Link className={secondaryButtonClass} href="/lease-agreements">Back to generation workspace</Link>}
     />
     {query.saved ? <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Transaction input validated and saved. Payload hash: <code>{data.input?.payload_hash}</code></div> : null}
-    {query.error ? <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{query.error}</div> : null}
+    {errorMessage ? <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{errorMessage}</div> : null}
     {locked ? <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">This transaction input is locked because a package has been generated. Historical generated agreements are immutable.</div> : null}
     <nav aria-label="Contract generation progress" className="premium-panel rounded-2xl p-4">
       <ol className="grid gap-3 md:grid-cols-4">{workflowSteps.map(([label, complete], index) => <li key={label} className="flex items-center gap-3 rounded-xl border border-border bg-card px-3 py-2"><span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${complete ? 'bg-success text-white' : 'bg-panel text-muted'}`}>{complete ? '✓' : index + 1}</span><span className="min-w-0"><span className="block truncate text-sm font-bold">{label}</span><span className="block text-[11px] text-muted">{complete ? 'complete' : index === workflowSteps.findIndex(([, done]) => !done) ? 'current step' : 'pending'}</span></span></li>)}</ol>

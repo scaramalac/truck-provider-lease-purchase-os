@@ -129,20 +129,32 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
   );
   const transactionInput = transaction.rows[0];
   if (!transactionInput) {
-    const lockedInput = await db.query<{ id: string }>(
-      `select id from contract_transaction_inputs where organization_id=$1 and contract_instance_id=$2`,
+    const lockedInput = await db.query<{ id: string; payload_hash: string }>(
+      `select id,payload_hash from contract_transaction_inputs where organization_id=$1 and contract_instance_id=$2`,
       [input.organizationId,input.contractInstanceId]
     );
     if (!lockedInput.rows[0]) throw new Error('complete guided transaction input before generating the package');
-    const existingAssembly = await db.query<{ id: string; package_document_id: string | null; manifest_sha256: string; manifest: { zip_sha256?: string; transaction_input_hash?: string; document_count?: number; documents?: Array<Record<string, unknown> & { slug: string; title: string }> } }>(
-      `select id,package_document_id,manifest_sha256,manifest
-         from contract_package_assemblies
-        where organization_id=$1 and contract_instance_id=$2 and transaction_input_id=$3
-        order by created_at desc limit 1`,
+    const existingAssembly = await db.query<{ id: string; package_document_id: string | null; package_sha256: string | null; manifest_sha256: string; manifest: { zip_sha256?: string; transaction_input_hash?: string; document_count?: number; documents?: Array<Record<string, unknown> & { slug: string; title: string }> } }>(
+      `select cpa.id,cpa.package_document_id,dob.sha256 package_sha256,cpa.manifest_sha256,cpa.manifest
+         from contract_package_assemblies cpa
+         left join document_objects dob on dob.organization_id=cpa.organization_id and dob.id=cpa.package_document_id
+        where cpa.organization_id=$1 and cpa.contract_instance_id=$2 and cpa.transaction_input_id=$3
+        order by cpa.created_at desc limit 1`,
       [input.organizationId,input.contractInstanceId,lockedInput.rows[0].id]
     );
     const existing = existingAssembly.rows[0];
     if (!existing) throw new Error('transaction input is locked before generated package evidence completed');
+    const generatedCount = await db.query<{ count: string }>(
+      `select count(*)::text count from contract_generated_documents where organization_id=$1 and contract_instance_id=$2 and package_assembly_id=$3`,
+      [input.organizationId,input.contractInstanceId,existing.id]
+    );
+    if (
+      existing.manifest.transaction_input_hash !== lockedInput.rows[0].payload_hash
+      || existing.manifest.document_count !== Number(generatedCount.rows[0]?.count ?? 0)
+      || Number(generatedCount.rows[0]?.count ?? 0) < 1
+      || !existing.manifest.zip_sha256
+      || existing.manifest.zip_sha256 !== existing.package_sha256
+    ) throw new Error('generated package evidence integrity mismatch');
     return {
       assemblyId: existing.id,
       documentObjectId: existing.package_document_id,
