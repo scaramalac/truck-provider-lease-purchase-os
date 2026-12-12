@@ -262,6 +262,11 @@ describe('ancillary database controls', () => {
        values($1,$2,$3,$4,$5,$6,current_date,1000,'pending_authorization','test basis',true) returning id`,
       [setup.organizationId, activeElectionId, contractorId, setup.serviceId, setup.entityId, `SUSPENDED-${tag}`]
     )).rows[0]!.id);
+    const staleChargeId = await systemDb(async (db) => (await db.query<{ id: string }>(
+      `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,status,contractual_basis,synthetic)
+       values($1,$2,$3,$4,$5,$6,current_date,1000,'pending_authorization','test basis',true) returning id`,
+      [setup.organizationId, activeElectionId, contractorId, setup.serviceId, setup.entityId, `STALE-SUSPENDED-${tag}`]
+    )).rows[0]!.id);
     await systemDb(async (db) => db.query(`update ancillary_service_catalog set active=false where organization_id=$1 and id=$2`, [setup.organizationId, setup.serviceId]));
     const suspended = await systemDb(async (db) => db.query<{ status: string }>(`select status from contractor_service_elections where organization_id=$1 and id=$2`, [setup.organizationId, activeElectionId]));
     expect(suspended.rows[0]?.status).toBe('suspended');
@@ -284,6 +289,7 @@ describe('ancillary database controls', () => {
       for (const role of ['hold-reviewer', 'hold-approver']) {
         const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`synthetic.${role}.${tag}@example.invalid`, `Synthetic ${role} ${tag}`]);
         await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id]);
+        await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id, role === 'hold-reviewer' ? 'accounting' : 'financial_controller']);
         ids.push(user.rows[0]!.id);
       }
       return ids;
@@ -302,6 +308,25 @@ describe('ancillary database controls', () => {
     }));
     if (holdEvidence.status === 'conflict') throw new Error('hold-resolution financial evidence fixture conflict');
     const chargeBase = { organizationId: setup.organizationId, subjectType: 'charge_event', subjectId: chargeId, approvalScope: 'financial', actorType: 'management' as const };
+    const staleChargeBase = { ...chargeBase, subjectId: staleChargeId };
+    const unauthorizedHoldActor = await systemDb(async (db) => {
+      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`synthetic.hold-unauthorized.${tag}@example.invalid`, `Synthetic hold unauthorized ${tag}`]);
+      await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id]);
+      return user.rows[0]!.id;
+    });
+    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'prepared', actorUserId: unauthorizedHoldActor, idempotencyKey: `hold-unauthorized-${tag}-${randomUUID()}`.slice(0, 128) }))).rejects.toThrow(/lacks the required lifecycle permission/);
+
+    const stalePrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'prepared', actorUserId: ownerId, idempotencyKey: `stale-hold-prep-${tag}-${randomUUID()}`.slice(0, 128) }));
+    const staleReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'reviewed', actorUserId: holdActors[0]!, priorEventId: stalePrepared.status !== 'conflict' ? stalePrepared.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `stale-hold-rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'stale service hold reviewed' }));
+    const staleApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'approved', actorUserId: holdActors[1]!, priorEventId: staleReviewed.status !== 'conflict' ? staleReviewed.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `stale-hold-app-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'stale service hold approved' }));
+    const staleCorrected = await systemDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'corrected', actorUserId: holdActors[1]!, priorEventId: staleApproved.status !== 'conflict' ? staleApproved.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `stale-hold-cor-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'stale service hold approval corrected' }));
+    expect(staleCorrected.status).toBe('created');
+    await expect(systemDb(async (db) => db.query(
+      `insert into ancillary_service_financial_events(organization_id,charge_event_id,event_type,amount_cents,responsible_legal_entity_id,event_date,status,notes,synthetic,approval_event_id)
+       values($1,$2,'hold_resolution',1000,$3,current_date,'approved','stale corrected hold resolution must fail',true,$4)`,
+      [setup.organizationId, staleChargeId, setup.entityId, staleApproved.status !== 'conflict' ? staleApproved.id : '']
+    ))).rejects.toThrow(/current approved charge financial decision/);
+
     const holdPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'prepared', actorUserId: ownerId, idempotencyKey: `hold-prep-${tag}-${randomUUID()}`.slice(0, 128) }));
     const holdReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'reviewed', actorUserId: holdActors[0]!, priorEventId: holdPrepared.status !== 'conflict' ? holdPrepared.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `hold-rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'service hold reviewed' }));
     const holdApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'approved', actorUserId: holdActors[1]!, priorEventId: holdReviewed.status !== 'conflict' ? holdReviewed.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `hold-app-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'service hold adjudicated for restoration' }));
@@ -378,6 +403,17 @@ describe('ancillary database controls', () => {
       const reversalId = await insertPostedEntry('closed-election posted reversal', originalId, true);
       await db.query(`insert into ancillary_service_financial_events(organization_id,charge_event_id,event_type,amount_cents,responsible_legal_entity_id,event_date,status,notes,synthetic) values($1,$2,'reversal',1000,$3,current_date,'recorded','closed-election settlement reversal evidence',true)`, [setup.organizationId, reversalCharge, setup.entityId]);
       await db.query(`update ancillary_service_charge_events set journal_entry_id=$3,reversal_journal_entry_id=$4 where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge, originalId, reversalId]);
+      await db.query(`update ancillary_service_charge_events set journal_entry_id=$3 where organization_id=$1 and id=$2`, [setup.organizationId, settlementCharge, originalId]);
+      await db.query(`savepoint before_shared_journal_negative`);
+      let sharedJournalRejected = false;
+      try {
+        await db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge]);
+      } catch (error) {
+        sharedJournalRejected = error instanceof Error && /matching entity, period, batch, and charge lineage/.test(error.message);
+        await db.query(`rollback to savepoint before_shared_journal_negative`);
+      }
+      expect(sharedJournalRejected).toBe(true);
+      await db.query(`update ancillary_service_charge_events set journal_entry_id=null where organization_id=$1 and id=$2`, [setup.organizationId, settlementCharge]);
       await db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge]);
     });
     await expect(systemDb(async (db) => db.query(
