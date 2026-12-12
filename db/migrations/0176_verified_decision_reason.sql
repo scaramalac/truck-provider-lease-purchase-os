@@ -6,4 +6,5 @@ alter table approval_events
 alter table approval_events
   add constraint approval_events_verified_decision_reason
   check (event_type <> 'verified' or nullif(btrim(coalesce(decision_reason, '')), '') is not null) not valid;
-alter table approval_events validate constraint approval_events_verified_decision_reason;
+-- Intentionally left NOT VALID: append-only historical rows cannot be retroactively repaired;
+-- PostgreSQL enforces the constraint for new and updated rows.
