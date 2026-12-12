@@ -389,5 +389,17 @@ describe('Phase 18 SaaS product foundations', () => {
     const finalRollups = await systemDb(async (db) => getSaasUsageRollups(db, { organizationId, startDate: today, endDate: today }));
     expect(Number(finalRollups[0]!.quantity)).toBe(6);
     expect(finalRollups[0]!.event_count).toBe(2);
+
+    const retryAtCap = await systemDb(async (db) => recordSaasUsageEvent(db, {
+      organizationId,
+      metricCode: 'api.request.count',
+      quantity: 5,
+      usageDate: today,
+      sourceType: 'application',
+      sourceReference: `synthetic-${tag}`,
+      idempotencyKey: firstKey,
+      metadata: { synthetic: true }
+    }));
+    expect(retryAtCap.duplicate).toBe(true);
   });
 });

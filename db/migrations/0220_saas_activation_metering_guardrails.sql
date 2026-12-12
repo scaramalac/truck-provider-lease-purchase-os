@@ -133,6 +133,15 @@ begin
 
   perform pg_advisory_xact_lock(hashtextextended(NEW.organization_id::text || ':' || month_start::text, 7919));
 
+  if exists(
+    select 1 from public.saas_usage_events events
+     where events.organization_id=NEW.organization_id
+       and events.metric_code=NEW.metric_code
+       and events.idempotency_key=NEW.idempotency_key
+  ) then
+    return NEW;
+  end if;
+
   select count(*) into existing_events
     from public.saas_usage_events events
    where events.organization_id=NEW.organization_id
