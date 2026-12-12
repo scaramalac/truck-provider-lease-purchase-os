@@ -70,7 +70,7 @@ export default async function PerformanceAnalyticsPage({ searchParams }: { searc
       eyebrow={<><Pill tone="violet">Profitability correlation analytics</Pill><Pill tone="amber">synthetic associations only</Pill><Pill tone="red">not causal proof</Pill></>}
       title="Performance profitability intelligence"
       description="Compares explainable performance scores with authoritative synthetic settlement, repair, overdue-obligation, coaching and completion evidence. Correlations are small-sample associations, not proof that performance caused profit or loss."
-      actions={<><Link className={secondaryButtonClass} href="/performance">Command center</Link>{canExport ? <><Link className={secondaryButtonClass} href="/api/reports/performance.csv"><Download className="h-4 w-4" />CSV</Link><Link className={secondaryButtonClass} href="/api/reports/performance.xlsx"><FileSpreadsheet className="h-4 w-4" />XLSX</Link><Link className={secondaryButtonClass} href="/api/reports/performance.pdf"><FileText className="h-4 w-4" />PDF</Link></> : null}</>}
+      actions={<><Link className={secondaryButtonClass} href="/performance">Command center</Link>{canExport ? <><a className={secondaryButtonClass} href="/api/reports/performance.csv"><Download className="h-4 w-4" />CSV</a><a className={secondaryButtonClass} href="/api/reports/performance.xlsx"><FileSpreadsheet className="h-4 w-4" />XLSX</a><a className={secondaryButtonClass} href="/api/reports/performance.pdf"><FileText className="h-4 w-4" />PDF</a></> : null}</>}
     />
 
     <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Performance financial indicators">

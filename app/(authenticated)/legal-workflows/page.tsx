@@ -111,7 +111,7 @@ export default async function LegalWorkflowCommandCenterPage() {
         {(['inventory','dependency_matrix','readiness','audit'] as const).map((report) => <div key={report} className="rounded-xl border border-border bg-panel/60 p-4">
           <h3 className="font-bold capitalize">{report.replaceAll('_', ' ')}</h3>
           <p className="mt-1 text-xs leading-5 text-muted">Synthetic evidence export with mandatory nonapproval boundary.</p>
-          <div className="mt-3 flex flex-wrap gap-2">{(['csv','xlsx','pdf'] as const).map((format) => <Link key={format} href={`/api/legal-workflows/${report}/${format}`} className="rounded-lg border border-border px-2.5 py-1.5 text-xs font-bold uppercase text-primary hover:bg-primary/10">{format}</Link>)}</div>
+          <div className="mt-3 flex flex-wrap gap-2">{(['csv','xlsx','pdf'] as const).map((format) => <a key={format} href={`/api/legal-workflows/${report}/${format}`} className="rounded-lg border border-border px-2.5 py-1.5 text-xs font-bold uppercase text-primary hover:bg-primary/10">{format}</a>)}</div>
         </div>)}
       </div>
     </Card>
