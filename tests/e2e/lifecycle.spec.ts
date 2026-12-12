@@ -110,10 +110,23 @@ test('owner can manage synthetic contractor application, equipment history, and 
   await page.locator('input[placeholder="Synthetic source reference"]').fill(paymentSourceReference);
   const paymentIdempotencyKey = await page.locator('input[name="idempotencyKey"]').first().inputValue();
   expect(paymentIdempotencyKey.length).toBeGreaterThanOrEqual(16);
+  const paymentSubmissionBeforeUrl = page.url();
   const paymentResponse = page.waitForResponse((response) => response.request().method() === 'POST' && new URL(response.url()).pathname === '/ownership-progress');
   await page.getByRole('button', { name: 'Record payment' }).click();
   await paymentResponse;
   await expect(page.getByText(paymentSourceReference)).toBeVisible();
+  await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => undefined);
+  const paymentSubmissionUrl = new URL(page.url());
+  const paymentSubmissionDiagnostics = {
+    beforeUrl: paymentSubmissionBeforeUrl,
+    afterUrl: page.url(),
+    urlChanged: page.url() !== paymentSubmissionBeforeUrl,
+    error: paymentSubmissionUrl.searchParams.get('error'),
+    duplicate: paymentSubmissionUrl.searchParams.get('duplicate')
+  };
+  console.log('payment submission redirect diagnostics', JSON.stringify(paymentSubmissionDiagnostics));
+  await test.info().attach('payment-submission-redirect.json', { body: JSON.stringify(paymentSubmissionDiagnostics, null, 2), contentType: 'application/json' });
+  await expect(page.getByText('Append-only payment events')).toBeVisible();
   const persistedPayment = await systemDb(async (db) => db.query<{ count: string }>(
     `select count(*)::text count from purchase_payment_events where idempotency_key=$1 and source_reference=$2`,
     [paymentIdempotencyKey, paymentSourceReference]

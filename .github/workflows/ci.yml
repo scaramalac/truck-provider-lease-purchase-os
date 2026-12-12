@@ -81,6 +81,14 @@ jobs:
       - run: npm run test:e2e
         env:
           E2E_OWNER_PASSWORD: ${{ env.E2E_OWNER_PASSWORD }}
+      - name: Upload Playwright failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 30
       - name: Verify comprehensive synthetic lifecycle simulation and idempotent replay
         run: npm run simulate:lifecycle && npm run simulate:lifecycle
       - name: Upload synthetic lifecycle evidence
