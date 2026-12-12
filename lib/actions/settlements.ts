@@ -392,6 +392,7 @@ export async function reverseSettlementAction(formData: FormData) {
                and replacement.contractor_id=freight.contractor_id
                and replacement.external_record_id=freight.external_record_id
                and replacement.revision_identifier<>freight.revision_identifier
+               and replacement.created_at>freight.created_at
                and replacement.status<>'void'
           )`,
       [context.organizationId, settlementId]

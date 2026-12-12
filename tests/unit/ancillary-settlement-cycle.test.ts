@@ -238,6 +238,17 @@ describe('ancillary charge settlement ledger cycles', () => {
       [organizationId, setup.passThroughChargeId]
     ));
     expect(passThroughFinal.rows[0]).toMatchObject({ status: 'settled', settlement_links: '2', journal_links: '0' });
+
+    await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: secondSettlementId, reversalReason: 'synthetic reissue reversal validation' }), poster!, '/settlements?reversed=1');
+    const revisionState = await systemDb(async (db) => db.query<{ revision_identifier: string; status: string; settlement_statement_id: string | null }>(
+      `select revision_identifier,status,settlement_statement_id::text from freight_transactions
+        where organization_id=$1 and external_record_id=$2 order by created_at,revision_identifier`,
+      [organizationId, `CYCLE-INITIAL-FREIGHT-${tag}-0`]
+    ));
+    expect(revisionState.rows).toEqual([
+      { revision_identifier: 'original', status: 'settled', settlement_statement_id: firstSettlementId },
+      { revision_identifier: 'revised', status: 'approved_for_settlement', settlement_statement_id: null }
+    ]);
   });
 
   it('enforces append-only linkage rows, target validation, and management-only visibility', async () => {
