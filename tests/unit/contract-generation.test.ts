@@ -83,6 +83,9 @@ function basePayload(overrides: Partial<ContractTransactionPayload> = {}): Contr
 describe('transaction-specific contract generation', () => {
   it('validates required structured fields, approved economics, dependencies, and integer-cent inputs', () => {
     expect(validateContractTransactionPayload(basePayload())).toEqual([]);
+    const controlCharacterErrors = validateContractTransactionPayload(basePayload({ contractorLegalName: 'Synthetic\nInjected Contractor', lessorAddress: `Lessor ${'x'.repeat(501)}` }));
+    expect(controlCharacterErrors.join('\n')).toContain('contractorLegalName must be single-line printable text');
+    expect(controlCharacterErrors.join('\n')).toContain('lessorAddress must not exceed 500 characters');
     const invalid = basePayload({ purchasePriceCents: 2_999_999, downPaymentCents: -1, weeklyPaymentCents: 49_999, paymentTermMonths: 48, startupDeferralWeeks: 9, tractorVin: 'bad', lessorIndependenceConfirmed: false, noAdditionalFeesAttested: false, contractualDeadlines: [] });
     const errors = validateContractTransactionPayload(invalid);
     expect(errors.join('\n')).toContain('purchasePriceCents must be between $30,000 and $70,000');

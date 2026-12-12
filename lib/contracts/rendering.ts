@@ -37,7 +37,7 @@ function transactionEconomics(payload: ContractTransactionPayload) {
 }
 
 function escapeHtml(value: string) {
-  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return value.replace(/&/g, () => '&amp;').replace(/</g, () => '&lt;').replace(/>/g, () => '&gt;').replace(/"/g, () => '&quot;');
 }
 
 function formatBoolean(value: boolean) {
@@ -165,13 +165,13 @@ function applyStructuredReplacements(line: string, payload: ContractTransactionP
 function populateKnownFinancialDisclosureLine(line: string, payload: ContractTransactionPayload) {
   if (!/^Truck value:/i.test(line)) return line;
   return line
-    .replace('Purchase option: $[____]', `Purchase option: ${money(payload.residualAmountCents)}`)
-    .replace('Required down payment: $0', `Required down payment: ${money(payload.downPaymentCents)}`);
+    .replace('Purchase option: $[____]', () => `Purchase option: ${money(payload.residualAmountCents)}`)
+    .replace('Required down payment: $0', () => `Required down payment: ${money(payload.downPaymentCents)}`);
 }
 
 function populateOpeningBalanceLine(line: string, payload: ContractTransactionPayload) {
   if (!/^Opening remaining purchase balance:/i.test(line)) return line;
-  return line.replace('Opening remaining purchase balance: $[____]', `Opening remaining purchase balance: ${money(payload.purchasePriceCents - payload.downPaymentCents)}`);
+  return line.replace('Opening remaining purchase balance: $[____]', () => `Opening remaining purchase balance: ${money(payload.purchasePriceCents - payload.downPaymentCents)}`);
 }
 
 function populateDocumentSpecificFinancialLine(line: string, payload: ContractTransactionPayload, documentSlug: string) {
@@ -180,70 +180,70 @@ function populateDocumentSpecificFinancialLine(line: string, payload: ContractTr
   if (documentSlug === 'equipment-purchase-financial-disclosure') {
     if (/^Equipment year\/make\/model:/i.test(result)) {
       result = result
-        .replace('Equipment year/make/model: [____]', `Equipment year/make/model: ${payload.tractorYearMakeModel}`)
-        .replace('VIN: [____]', `VIN: ${payload.tractorVin}`)
-        .replace('Unit number: [____]', `Unit number: ${payload.tractorUnitNumber}`)
-        .replace('Odometer: [____]', `Odometer: ${payload.tractorOdometerMiles.toLocaleString('en-US')}`)
-        .replace('[CONTRACTOR-SELECTED INDEPENDENT EQUIPMENT LESSOR/SECURED PARTY]', `${payload.lessorLegalName}, ${payload.lessorAddress}`)
-        .replace('Contractor legal name: [____]', `Contractor legal name: ${payload.contractorLegalName}`);
+        .replace('Equipment year/make/model: [____]', () => `Equipment year/make/model: ${payload.tractorYearMakeModel}`)
+        .replace('VIN: [____]', () => `VIN: ${payload.tractorVin}`)
+        .replace('Unit number: [____]', () => `Unit number: ${payload.tractorUnitNumber}`)
+        .replace('Odometer: [____]', () => `Odometer: ${payload.tractorOdometerMiles.toLocaleString('en-US')}`)
+        .replace('[CONTRACTOR-SELECTED INDEPENDENT EQUIPMENT LESSOR/SECURED PARTY]', () => `${payload.lessorLegalName}, ${payload.lessorAddress}`)
+        .replace('Contractor legal name: [____]', () => `Contractor legal name: ${payload.contractorLegalName}`);
     }
-    if (/^Stated cash price or agreed equipment value:/i.test(result)) result = result.replace('Stated cash price or agreed equipment value: $[____]', `Stated cash price or agreed equipment value: ${money(payload.purchasePriceCents)}`);
+    if (/^Stated cash price or agreed equipment value:/i.test(result)) result = result.replace('Stated cash price or agreed equipment value: $[____]', () => `Stated cash price or agreed equipment value: ${money(payload.purchasePriceCents)}`);
     if (/^(Initial required payment:|Down payment:)/i.test(result)) {
       result = result
-        .replace('Down payment: $[____ configurable; zero is the program baseline]', `Down payment: ${money(payload.downPaymentCents)}`)
-        .replace('Weekly payment: $[____]', `Weekly payment: ${money(payload.weeklyPaymentCents)}`)
-        .replace('Number of scheduled weekly payments: [____]', `Number of scheduled weekly payments: ${payload.paymentTermWeeks}`)
-        .replace(/The first two weekly payments of \$\[____\] each/, `The first ${payload.startupDeferralWeeks} weekly payment(s) of ${money(payload.weeklyPaymentCents)} each`)
-        .replace('Total of all scheduled payments, including deferred payments: $[____]', `Total of all scheduled payments, including deferred payments: ${money(economics.totalScheduledPaymentsCents)}`);
+        .replace('Down payment: $[____ configurable; zero is the program baseline]', () => `Down payment: ${money(payload.downPaymentCents)}`)
+        .replace('Weekly payment: $[____]', () => `Weekly payment: ${money(payload.weeklyPaymentCents)}`)
+        .replace('Number of scheduled weekly payments: [____]', () => `Number of scheduled weekly payments: ${payload.paymentTermWeeks}`)
+        .replace(/The first two weekly payments of \$\[____\] each/, () => `The first ${payload.startupDeferralWeeks} weekly payment(s) of ${money(payload.weeklyPaymentCents)} each`)
+        .replace('Total of all scheduled payments, including deferred payments: $[____]', () => `Total of all scheduled payments, including deferred payments: ${money(economics.totalScheduledPaymentsCents)}`);
     }
     if (/^Stated interest or finance charge/i.test(result)) {
       result = result
-        .replace('Total finance-charge equivalent: $[____]', `Total finance-charge equivalent: ${signedMoney(economics.arithmeticExcessOverCashPriceCents)} arithmetic excess over stated cash price before legal/accounting characterization`)
-        .replace('Residual or balloon payment, if any: $[____]', `Residual or balloon payment, if any: ${money(payload.residualAmountCents)}`)
-        .replace('Purchase-option price: $[____]', `Purchase-option price: ${money(payload.residualAmountCents)}`)
-        .replace('Total cost to acquire ownership, including all required payments, purchase option, and disclosed unavoidable fees: $[____]', `Total cost to acquire ownership, including all required payments, purchase option, and disclosed unavoidable fees: ${money(economics.totalCostToOwnCents)}`);
+        .replace('Total finance-charge equivalent: $[____]', () => `Total finance-charge equivalent: ${signedMoney(economics.arithmeticExcessOverCashPriceCents)} arithmetic excess over stated cash price before legal/accounting characterization`)
+        .replace('Residual or balloon payment, if any: $[____]', () => `Residual or balloon payment, if any: ${money(payload.residualAmountCents)}`)
+        .replace('Purchase-option price: $[____]', () => `Purchase-option price: ${money(payload.residualAmountCents)}`)
+        .replace('Total cost to acquire ownership, including all required payments, purchase option, and disclosed unavoidable fees: $[____]', () => `Total cost to acquire ownership, including all required payments, purchase option, and disclosed unavoidable fees: ${money(economics.totalCostToOwnCents)}`);
     }
-    if (/^Opening remaining purchase balance:/i.test(result)) result = result.replace('Balance as of disclosure date: $[____]', `Balance as of disclosure date: ${money(payload.purchasePriceCents - payload.downPaymentCents)} at synthetic preparation before payment events`);
+    if (/^Opening remaining purchase balance:/i.test(result)) result = result.replace('Balance as of disclosure date: $[____]', () => `Balance as of disclosure date: ${money(payload.purchasePriceCents - payload.downPaymentCents)} at synthetic preparation before payment events`);
   }
   if (documentSlug === 'equipment-schedule') {
     if (/^Tractor year\/make\/model:/i.test(result)) return `Tractor year/make/model: ${payload.tractorYearMakeModel}`;
     if (/^VIN:/i.test(result)) return `VIN: ${payload.tractorVin}`;
     if (/^Unit number:/i.test(result)) return `Unit number: ${payload.tractorUnitNumber}`;
     if (/^Odometer at delivery:/i.test(result)) return `Odometer at delivery: ${payload.tractorOdometerMiles.toLocaleString('en-US')}`;
-    if (/^Program option selected:/i.test(result)) result = result.replace('[accelerated ownership track / walk-away lease option]', payload.transactionType === 'accelerated_lease_purchase' ? 'accelerated ownership track' : 'walk-away lease option');
-    if (/^Voluntary initial or additional principal credit/i.test(result)) result = result.replace('$[____]', money(payload.downPaymentCents));
-    if (/^Amount remaining after voluntary principal credit/i.test(result)) result = result.replace('$[____]', money(payload.purchasePriceCents - payload.downPaymentCents));
+    if (/^Program option selected:/i.test(result)) result = result.replace('[accelerated ownership track / walk-away lease option]', () => payload.transactionType === 'accelerated_lease_purchase' ? 'accelerated ownership track' : 'walk-away lease option');
+    if (/^Voluntary initial or additional principal credit/i.test(result)) result = result.replace('$[____]', () => money(payload.downPaymentCents));
+    if (/^Amount remaining after voluntary principal credit/i.test(result)) result = result.replace('$[____]', () => money(payload.purchasePriceCents - payload.downPaymentCents));
     if (/^Startup deferral:/i.test(result)) {
       result = result
-        .replace(/the first two weekly truck payments of \$\[____\] each, totaling \$\[____\]/, `the first ${payload.startupDeferralWeeks} weekly truck payment(s) of ${money(payload.weeklyPaymentCents)} each, totaling ${money(payload.weeklyPaymentCents * payload.startupDeferralWeeks)}`);
+        .replace(/the first two weekly truck payments of \$\[____\] each, totaling \$\[____\]/, () => `the first ${payload.startupDeferralWeeks} weekly truck payment(s) of ${money(payload.weeklyPaymentCents)} each, totaling ${money(payload.weeklyPaymentCents * payload.startupDeferralWeeks)}`);
     }
-    if (/^Purchase-option amount at completion:/i.test(result)) result = result.replace('$[____]', money(payload.residualAmountCents));
-    if (/^Projected date or week when at least \$10,000/i.test(result)) result = result.replace('[____]', `week ${economics.weeksToTenThousandPrincipal} under the scheduled-payment arithmetic`);
+    if (/^Purchase-option amount at completion:/i.test(result)) result = result.replace('$[____]', () => money(payload.residualAmountCents));
+    if (/^Projected date or week when at least \$10,000/i.test(result)) result = result.replace('[____]', () => `week ${economics.weeksToTenThousandPrincipal} under the scheduled-payment arithmetic`);
     if (/^Calculation: weekly payments/i.test(result)) {
       result = result
-        .replace('weekly payments of $[____]', `weekly payments of ${money(payload.weeklyPaymentCents)}`)
-        .replace('for [____] weeks', `for ${economics.weeksToTenThousandPrincipal} weeks`)
-        .replace('voluntary additional principal of $[____]', `voluntary additional principal of ${money(payload.downPaymentCents)}`)
-        .replace('equals $[____] paid', `equals ${money(payload.downPaymentCents + economics.weeksToTenThousandPrincipal * payload.weeklyPaymentCents)} paid`);
+        .replace('weekly payments of $[____]', () => `weekly payments of ${money(payload.weeklyPaymentCents)}`)
+        .replace('for [____] weeks', () => `for ${economics.weeksToTenThousandPrincipal} weeks`)
+        .replace('voluntary additional principal of $[____]', () => `voluntary additional principal of ${money(payload.downPaymentCents)}`)
+        .replace('equals $[____] paid', () => `equals ${money(payload.downPaymentCents + economics.weeksToTenThousandPrincipal * payload.weeklyPaymentCents)} paid`);
     }
-    if (/^Total of scheduled payments:/i.test(result)) result = result.replace('$[____]', money(economics.totalScheduledPaymentsCents));
-    if (/^Total cost to own/i.test(result)) result = result.replace('$[____]', money(economics.totalCostToOwnCents));
-    if (/^Finance-charge equivalent/i.test(result)) result = result.replace('$[____]', `${signedMoney(economics.arithmeticExcessOverCashPriceCents)} arithmetic excess over stated cash price before legal/accounting characterization`);
+    if (/^Total of scheduled payments:/i.test(result)) result = result.replace('$[____]', () => money(economics.totalScheduledPaymentsCents));
+    if (/^Total cost to own/i.test(result)) result = result.replace('$[____]', () => money(economics.totalCostToOwnCents));
+    if (/^Finance-charge equivalent/i.test(result)) result = result.replace('$[____]', () => `${signedMoney(economics.arithmeticExcessOverCashPriceCents)} arithmetic excess over stated cash price before legal/accounting characterization`);
   }
   if (documentSlug === 'walk-away-lease-option-addendum' && /^Equipment:/i.test(result)) {
-    result = result.replace('Required down payment: $[____ configurable; zero is the program baseline]', `Required down payment: ${money(payload.downPaymentCents)}`);
+    result = result.replace('Required down payment: $[____ configurable; zero is the program baseline]', () => `Required down payment: ${money(payload.downPaymentCents)}`);
   }
   if (documentSlug === 'driver-facing-total-cost-disclosure') {
     if (/^Truck value:/i.test(result)) {
       result = result
-        .replace('Purchase option: $[____]', `Purchase option: ${money(payload.residualAmountCents)}`)
-        .replace('Total cost to own: $[____]', `Total cost to own: ${money(economics.totalCostToOwnCents)}`)
-        .replace('Finance-charge equivalent: $[____]', `Finance-charge equivalent: ${signedMoney(economics.arithmeticExcessOverCashPriceCents)} arithmetic excess before characterization`);
+        .replace('Purchase option: $[____]', () => `Purchase option: ${money(payload.residualAmountCents)}`)
+        .replace('Total cost to own: $[____]', () => `Total cost to own: ${money(economics.totalCostToOwnCents)}`)
+        .replace('Finance-charge equivalent: $[____]', () => `Finance-charge equivalent: ${signedMoney(economics.arithmeticExcessOverCashPriceCents)} arithmetic excess before characterization`);
     }
     if (/^Truck payment:/i.test(result)) {
       result = result
-        .replace('Truck payment: $[____]', `Truck payment: ${money(payload.weeklyPaymentCents)}`)
-        .replace('Trailer program selection: [A contractor-owned, no rent / B standard rental $350/week / C newer-model rental $400/week / D all-inclusive trailer program at 70% contractor share]', `Trailer program selection: ${payload.compensationProgramCode} — ${payload.businessConfigurationSnapshot.programLabel}, weekly trailer rent ${money(payload.weeklyTrailerRentCents)}, rental ${formatBoolean(payload.trailerRentalElection)}`);
+        .replace('Truck payment: $[____]', () => `Truck payment: ${money(payload.weeklyPaymentCents)}`)
+        .replace('Trailer program selection: [A contractor-owned, no rent / B standard rental $350/week / C newer-model rental $400/week / D all-inclusive trailer program at 70% contractor share]', () => `Trailer program selection: ${payload.compensationProgramCode} — ${payload.businessConfigurationSnapshot.programLabel}, weekly trailer rent ${money(payload.weeklyTrailerRentCents)}, rental ${formatBoolean(payload.trailerRentalElection)}`);
     }
   }
   return result;
@@ -252,12 +252,12 @@ function populateDocumentSpecificFinancialLine(line: string, payload: ContractTr
 function populateStartupDeferral(body: string, payload: ContractTransactionPayload) {
   if (payload.startupDeferralWeeks === 2) return body;
   return body
-    .replaceAll('the first two weekly truck payments after lease commencement are deferred, not waived', payload.startupDeferralWeeks === 0 ? 'no startup weekly truck payments are deferred under this transaction input' : `the first ${payload.startupDeferralWeeks} weekly truck payment(s) after lease commencement are deferred, not waived`)
-    .replaceAll('the first two weekly payments deferred', `the first ${payload.startupDeferralWeeks} weekly payment(s) deferred`);
+    .replaceAll('the first two weekly truck payments after lease commencement are deferred, not waived', () => payload.startupDeferralWeeks === 0 ? 'no startup weekly truck payments are deferred under this transaction input' : `the first ${payload.startupDeferralWeeks} weekly truck payment(s) after lease commencement are deferred, not waived`)
+    .replaceAll('the first two weekly payments deferred', () => `the first ${payload.startupDeferralWeeks} weekly payment(s) deferred`);
 }
 
 function populateGoverningLaw(body: string, payload: ContractTransactionPayload) {
-  return body.replace(/Governing law: Illinois law\./g, `Governing law input: ${payload.governingLaw}. Mandatory federal leasing rules, safety law, worker-classification law, tax law, equipment-finance law, and non-waivable state protections control over conflicting language; final choice-of-law validity remains counsel-reviewed.`);
+  return body.replace(/Governing law: Illinois law\./g, () => `Governing law input: ${payload.governingLaw}. Mandatory federal leasing rules, safety law, worker-classification law, tax law, equipment-finance law, and non-waivable state protections control over conflicting language; final choice-of-law validity remains counsel-reviewed.`);
 }
 
 export function scanUnresolvedContractFields(documentSlug: string, sections: ContractSection[]): UnresolvedFieldReportEntry[] {
