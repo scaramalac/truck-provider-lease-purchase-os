@@ -146,8 +146,8 @@ async function ensureAncillaryConsentEvidence(db: PoolClient, input: { organizat
   );
   const id = inserted.rows[0]?.id ?? (await one<{ id: string }>(db, `select id from evidence_references where organization_id=$1 and idempotency_key=$2`, [input.organizationId, input.consentKey])).id;
   const actorIds: string[] = [];
-  const permissionRoles = { preparer: 'compliance', reviewer: 'compliance', approver: 'financial_controller', verifier: 'independent_auditor' } as const;
-  for (const role of ['preparer', 'reviewer', 'approver', 'verifier'] as const) {
+  const permissionRoles = { preparer: 'compliance', reviewer: 'compliance', approver: 'financial_controller', verifier: 'independent_auditor', reconciler: 'compliance' } as const;
+  for (const role of ['preparer', 'reviewer', 'approver', 'verifier', 'reconciler'] as const) {
     const actor = await db.query<{ id: string }>(
       `insert into users(email,full_name,status,mfa_required)
        values($1,$2,'active',true)
@@ -179,7 +179,7 @@ async function ensureAncillaryConsentEvidence(db: PoolClient, input: { organizat
     uploadedBy: actors.rows[2]!.id
   });
   const reconciliationDocument = await one<{ sha256: string }>(db, `select sha256 from document_objects where organization_id=$1 and id=$2`, [input.organizationId, reconciliationDocumentId]);
-  const reconciliationKey = `${input.consentKey.slice(0, 72)}-recon-scoped-${consentKeyHash}`.slice(0, 128);
+  const reconciliationKey = `${input.consentKey.slice(0, 72)}-recon-independent-${consentKeyHash}`.slice(0, 128);
   const reconciliation = await recordEvidenceReference(db, {
     organizationId: input.organizationId,
     evidenceType: 'external_reconciliation',
@@ -188,10 +188,10 @@ async function ensureAncillaryConsentEvidence(db: PoolClient, input: { organizat
     purpose: 'Synthetic external reconciliation of custodial ancillary consent',
     contractorId: input.contractorId,
     sourceSystem: 'synthetic_external_reconciliation',
-    externalReference: `synthetic-external-reconciliation-scoped-${consentKeyHash}`,
-    revisionIdentifier: 'scoped-reconciliation-v1',
+    externalReference: `synthetic-external-reconciliation-independent-${consentKeyHash}`,
+    revisionIdentifier: 'independent-reconciliation-v1',
     idempotencyKey: reconciliationKey,
-    submittedBy: actors.rows[0]!.id,
+    submittedBy: actors.rows[4]!.id,
     relatedEvidenceReferenceId: id,
     actorType: 'management'
   });
