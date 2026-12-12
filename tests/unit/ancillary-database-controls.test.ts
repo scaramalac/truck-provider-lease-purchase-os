@@ -253,6 +253,44 @@ describe('ancillary database controls', () => {
     await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, chargeId]))).rejects.toThrow(/active service election|verified contractor eligibility/);
   });
 
+  it('allows post-invoice correction workflows while blocking new authorization for closed elections', async () => {
+    const tag = suffix();
+    const setup = await seedService(tag);
+    const contractorId = await firstContractor(setup.organizationId);
+    const ownerId = await firstUser();
+    await systemDb(async (db) => db.query(`update ancillary_service_catalog set required_legal_approval=false,legal_approval_status='not_required',active=true,management_approved_by=$3,management_approved_at=now() where id=$1 and organization_id=$2`, [setup.serviceId, setup.organizationId, ownerId]));
+    const consent = await systemDb(async (db) => createAncillaryConsentFixture(db, { organizationId: setup.organizationId, contractorId, serviceId: setup.serviceId, priceVersionId: setup.versionId, submittedBy: ownerId, tag: `closed-${tag}` }));
+    const electionId = await systemDb(async (db) => (await db.query<{ id: string }>(
+      `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+       values($1,$2,$3,$4,'active',true,$5,$6,$7::jsonb,$8,$9,true) returning id`,
+      [setup.organizationId, contractorId, setup.serviceId, setup.versionId, consent.evidenceReferenceId, consent.termsHash, JSON.stringify(consent.termsPayload), consent.termsCanonical, consent.requestKey]
+    )).rows[0]!.id);
+    await systemDb(async (db) => db.query(`update contractor_service_elections set eligibility_status='verified',eligibility_verified_at=now() where organization_id=$1 and id=$2`, [setup.organizationId, electionId]));
+    const chargeIds = await systemDb(async (db) => {
+      const ids: string[] = [];
+      for (const kind of ['settlement', 'refund', 'reversal', 'pending']) {
+        const charge = await db.query<{ id: string }>(
+          `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,status,contractual_basis,synthetic)
+           values($1,$2,$3,$4,$5,$6,current_date,1000,'pending_authorization','test basis',true) returning id`,
+          [setup.organizationId, electionId, contractorId, setup.serviceId, setup.entityId, `CLOSED-${kind}-${tag}`]
+        );
+        ids.push(charge.rows[0]!.id);
+      }
+      for (const id of ids.slice(0, 3)) {
+        await db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, id]);
+        await db.query(`update ancillary_service_charge_events set status='invoiced' where organization_id=$1 and id=$2`, [setup.organizationId, id]);
+      }
+      return ids;
+    });
+    const [settlementCharge, refundCharge, reversalCharge, pendingCharge] = chargeIds;
+    await systemDb(async (db) => db.query(`update contractor_service_elections set status='cancelled' where organization_id=$1 and id=$2`, [setup.organizationId, electionId]));
+    await systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='settled' where organization_id=$1 and id=$2`, [setup.organizationId, settlementCharge]));
+    await systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='refunded' where organization_id=$1 and id=$2`, [setup.organizationId, refundCharge]));
+    await systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='settled' where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge]));
+    await systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge]));
+    await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, pendingCharge]))).rejects.toThrow(/active service election/);
+  });
+
   it('blocks charge creation and advancement for quarantined consent lineage', async () => {
     const tag = suffix();
     const setup = await seedService(tag);
