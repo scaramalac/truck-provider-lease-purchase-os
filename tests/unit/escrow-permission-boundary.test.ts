@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import type { PoolClient } from 'pg';
 import { systemDb } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
 import { firstOrganization, suffix } from './helpers';
 import { processEscrowRefundAction, reverseEscrowTransactionAction } from '@/lib/actions/escrow';
@@ -123,7 +124,7 @@ describe('escrow disbursement and reversal permission boundaries', () => {
   it('rejects missing disbursement/draft permissions before escrow mutation while authorized real-role paths succeed', async () => {
     const tag = suffix();
     const fixture = await createEscrowFixture(tag);
-    const actors = await systemDb(async (db) => {
+    const actors = await migrationFixtureDb(async (db) => {
       const accountingActor = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'accounting', roleCode: 'accounting' });
       const disbursementApprover = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'approver', roleCode: 'financial_controller' });
       const ledgerPreparer = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'ledgerprepare', roleCode: 'accounting' });
@@ -182,7 +183,7 @@ describe('escrow disbursement and reversal permission boundaries', () => {
   it('renders posting-user options through the governed authority projection', async () => {
     const tag = suffix();
     const organizationId = await firstOrganization();
-    const actor = await systemDb(async (db) => createSessionUser(db, { organizationId, tag, label: 'pageactor', roleCode: 'financial_controller' }));
+    const actor = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId, tag, label: 'pageactor', roleCode: 'financial_controller' }));
 
     useSession(actor.token);
     const { default: EscrowPage } = await import('@/app/(authenticated)/escrow-reserves/page');

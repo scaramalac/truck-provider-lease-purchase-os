@@ -1,8 +1,7 @@
 import './load-env';
-import { migrationDatabaseUrl } from './migration-env';
 import bcrypt from 'bcryptjs';
 import crypto from 'node:crypto';
-import { systemDb } from '@/lib/db';
+import { migrationFixtureDb } from './fixture-db';
 import { getEnv } from '@/lib/env';
 import { importLegalPackage } from '@/lib/legal-package';
 import { seedPerformanceFleet } from './performance-seed';
@@ -61,7 +60,7 @@ function sha256(value: unknown) {
 
 async function main() {
   if (getEnv().APP_ENV === 'production') throw new Error('Synthetic seed cannot run in production');
-  await systemDb(async (db) => {
+  await migrationFixtureDb(async (db) => {
     for (const [code, name] of roles) {
       await db.query('insert into roles(code,name) values($1,$2) on conflict(code) do update set name=excluded.name', [code, name]);
     }
@@ -1038,7 +1037,7 @@ async function main() {
     if (!process.env.SEED_OWNER_PASSWORD) {
       console.log('Generated owner password was not requested through env; set SEED_OWNER_PASSWORD and rerun seed for a known local password.');
     }
-  }, migrationDatabaseUrl());
+  });
 }
 
 main().catch((error) => {
