@@ -303,13 +303,16 @@ export type CommercialCapacityInput = {
   supportCapacityMinutesPerMonth: number;
 };
 
+export type CommercialCapacityBottleneck = 'demand satisfied' | 'onboarding capacity' | 'equipment availability' | 'staffing capacity';
+
 export type CommercialCapacityMonth = {
   month: number;
   startingContractors: number;
   addedContractors: number;
   endingContractors: number;
   endingEquipmentInventory: number;
-  bottleneck: 'demand satisfied' | 'onboarding capacity' | 'equipment availability' | 'staffing capacity';
+  bottleneck: CommercialCapacityBottleneck;
+  bottlenecks: CommercialCapacityBottleneck[];
   settlementUtilizationPercent: number | null;
   complianceUtilizationPercent: number | null;
   supportUtilizationPercent: number | null;
@@ -363,7 +366,7 @@ export function simulateCommercialCapacity(input: CommercialCapacityInput): Comm
 
   let contractors = input.startingContractors;
   let equipmentInventory = input.initialEquipmentInventory;
-  let firstMonthTargetReached: number | null = null;
+  let firstMonthTargetReached: number | null = contractors >= input.targetContractors ? 0 : null;
   let peakEquipmentInventory = equipmentInventory;
   const months: CommercialCapacityMonth[] = [];
 
@@ -377,15 +380,17 @@ export function simulateCommercialCapacity(input: CommercialCapacityInput): Comm
     equipmentInventory -= capacityBeforeAdditions;
     peakEquipmentInventory = Math.max(peakEquipmentInventory, equipmentInventory);
 
-    let bottleneck: CommercialCapacityMonth['bottleneck'] = contractors > sustainableContractorLimit ? 'staffing capacity' : 'demand satisfied';
+    let bottlenecks: CommercialCapacityBottleneck[] = contractors > sustainableContractorLimit ? ['staffing capacity'] : ['demand satisfied'];
     if (demandHeadroom > capacityBeforeAdditions) {
-      const limitingValues: [CommercialCapacityMonth['bottleneck'], number][] = [
+      const limitingValues: [CommercialCapacityBottleneck, number][] = [
         ['onboarding capacity', input.onboardingCapacityPerMonth],
         ['equipment availability', equipmentInventory + capacityBeforeAdditions],
         ['staffing capacity', staffingHeadroom]
       ];
-      bottleneck = limitingValues.sort((left, right) => left[1] - right[1])[0]?.[0] ?? 'staffing capacity';
+      const limitingValue = Math.min(...limitingValues.map(([, value]) => value));
+      bottlenecks = limitingValues.filter(([, value]) => value === limitingValue).map(([bottleneck]) => bottleneck);
     }
+    const bottleneck = bottlenecks[0] ?? 'staffing capacity';
 
     months.push({
       month,
@@ -394,6 +399,7 @@ export function simulateCommercialCapacity(input: CommercialCapacityInput): Comm
       endingContractors: contractors,
       endingEquipmentInventory: equipmentInventory,
       bottleneck,
+      bottlenecks,
       settlementUtilizationPercent: percent(contractors * input.settlementMinutesPerContractorPerMonth, input.settlementCapacityMinutesPerMonth),
       complianceUtilizationPercent: percent(contractors * input.complianceMinutesPerContractorPerMonth, input.complianceCapacityMinutesPerMonth),
       supportUtilizationPercent: percent(contractors * supportMinutesPerContractor, input.supportCapacityMinutesPerMonth)
