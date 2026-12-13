@@ -277,6 +277,39 @@ create trigger enforce_ancillary_correction_artifact_privilege_mode_trigger
 before insert or update on runtime_table_privilege_policy
 for each row execute function enforce_ancillary_correction_artifact_privilege_mode();
 
+-- Approval-chain validation in the integrated baseline orders the current lifecycle by
+-- created_at. PostgreSQL now() is transaction-stable, so a controlled four-step approval
+-- chain recorded in one transaction otherwise ties and replay ordering becomes undefined.
+-- Keep insertion-time values truthful except for the minimum microsecond adjustment needed
+-- to make child lineage strictly later than its exact parent. This does not rewrite any
+-- existing row; it only orders newly appended lineage deterministically.
+create or replace function order_approval_chain_timestamps()
+returns trigger
+language plpgsql
+security invoker
+set search_path = pg_catalog, public
+as $$
+declare
+  prior_created_at timestamptz;
+begin
+  if NEW.prior_event_id is not null then
+    select parent.created_at into prior_created_at
+      from public.approval_events parent
+     where parent.organization_id=NEW.organization_id
+       and parent.id=NEW.prior_event_id;
+    if found and NEW.created_at <= prior_created_at then
+      NEW.created_at := prior_created_at + interval '1 microsecond';
+    end if;
+  end if;
+  return NEW;
+end;
+$$;
+
+drop trigger if exists order_approval_chain_timestamps_trigger on approval_events;
+create trigger order_approval_chain_timestamps_trigger
+before insert on approval_events
+for each row execute function order_approval_chain_timestamps();
+
 
 create or replace function ancillary_correction_approval_current(
   p_organization_id uuid,
