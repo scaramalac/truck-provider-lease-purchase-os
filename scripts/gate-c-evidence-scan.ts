@@ -17,7 +17,19 @@ export const gateCTargetTables = [
 ] as const;
 
 export type GateCWrapper = 'migrationDb' | 'migrationFixtureDb' | 'migrationOwnerDbClient' | 'systemDb' | 'withDbContext';
-export type GateCLane = GateCWrapper | 'unwrapped' | 'mixed';
+export type GateCLane = GateCWrapper | 'unwrapped' | 'mixed' | 'migrationArrangementMixed' | 'ambiguousMigration';
+
+export function gateCFinalClosureReady(input: {
+  violationCount: number;
+  externallyPendingCount: number;
+  positiveControlsPassed: boolean;
+  inputCommitTreePinned: boolean;
+}) {
+  return input.violationCount === 0
+    && input.externallyPendingCount === 0
+    && input.positiveControlsPassed
+    && input.inputCommitTreePinned;
+}
 
 export type ScanResolution =
   | { kind: 'static'; text: string; interpolated: boolean }
@@ -40,7 +52,7 @@ export type QueryScanRow = {
   partialText: string;
   sql: string | null;
   sqlSha256: string;
-  statementType: 'select' | 'insert' | 'update' | 'delete' | 'other' | 'unresolved';
+  statementType: 'select' | 'insert' | 'update' | 'delete' | 'truncate' | 'copy' | 'merge' | 'alter' | 'drop' | 'lock' | 'other' | 'unresolved';
   targetTables: string[];
   normalizedSql: string | null;
 };
@@ -113,12 +125,50 @@ function scanInputFiles(root: string) {
     .sort();
 }
 
+function bindingNameContains(node: ts.BindingName | undefined, name: string): boolean {
+  if (!node) return false;
+  if (ts.isIdentifier(node)) return node.text === name;
+  return node.elements.some((element) => {
+    if (ts.isOmittedExpression(element)) return false;
+    return bindingNameContains(element.name, name);
+  });
+}
+
+function scopeHasLocalWrapperBinding(container: ts.Block | ts.SourceFile | ts.ModuleBlock, name: string) {
+  for (const statement of container.statements) {
+    if (ts.isVariableStatement(statement) && statement.declarationList.declarations.some((declaration) => bindingNameContains(declaration.name, name))) return true;
+    if (ts.isFunctionDeclaration(statement) && statement.name?.text === name) return true;
+    if (ts.isClassDeclaration(statement) && statement.name?.text === name) return true;
+  }
+  return false;
+}
+
+function wrapperIdentifierIsShadowed(identifier: ts.Identifier, name: string) {
+  for (let current = identifier.parent; current; current = current.parent) {
+    if (ts.isFunctionLike(current)) {
+      if ((current as ts.FunctionLikeDeclaration).name?.getText() === name) return true;
+      for (const parameter of current.parameters) {
+        if (bindingNameContains(parameter.name, name)) return true;
+      }
+    }
+    if (ts.isBlock(current) || ts.isSourceFile(current) || ts.isModuleBlock(current)) {
+      if (scopeHasLocalWrapperBinding(current, name)) return true;
+    }
+    if (ts.isCatchClause(current) && current.variableDeclaration && bindingNameContains(current.variableDeclaration.name, name)) return true;
+    if ((ts.isForStatement(current) || ts.isForInStatement(current) || ts.isForOfStatement(current)) && current.initializer && ts.isVariableDeclarationList(current.initializer)) {
+      if (current.initializer.declarations.some((declaration) => bindingNameContains(declaration.name, name))) return true;
+    }
+  }
+  return false;
+}
+
 function wrapperFor(node: ts.Node, source: ts.SourceFile): { wrapper: GateCWrapper | 'unwrapped'; detail: string | null } {
   for (let current = node.parent; current; current = current.parent) {
     if (!ts.isCallExpression(current)) continue;
     if (ts.isIdentifier(current.expression)) {
       const name = current.expression.text;
       if (name === 'migrationDb' || name === 'migrationFixtureDb' || name === 'migrationOwnerDbClient' || name === 'systemDb' || name === 'withDbContext') {
+        if (wrapperIdentifierIsShadowed(current.expression, name)) return { wrapper: 'unwrapped', detail: null };
         return { wrapper: name, detail: name === 'withDbContext' ? current.arguments[0]?.getText(source) ?? null : null };
       }
     }
@@ -161,12 +211,132 @@ function moduleLooksLikeDb(importerFile: string, specifier: string) {
   return resolvedModulePath(importerFile, specifier) === 'lib/db';
 }
 
+export function stripSqlComments(sql: string) {
+  let out = '';
+  let index = 0;
+  let singleQuoted = false;
+  let doubleQuoted = false;
+  let dollarQuote: string | null = null;
+  while (index < sql.length) {
+    if (dollarQuote) {
+      if (sql.startsWith(dollarQuote, index)) {
+        out += dollarQuote;
+        index += dollarQuote.length;
+        dollarQuote = null;
+      } else {
+        out += sql[index]!;
+        index += 1;
+      }
+      continue;
+    }
+    if (singleQuoted) {
+      out += sql[index]!;
+      if (sql[index] === "'") {
+        if (sql[index + 1] === "'") {
+          out += sql[index + 1]!;
+          index += 2;
+          continue;
+        }
+        singleQuoted = false;
+      }
+      index += 1;
+      continue;
+    }
+    if (doubleQuoted) {
+      out += sql[index]!;
+      if (sql[index] === '"') {
+        if (sql[index + 1] === '"') {
+          out += sql[index + 1]!;
+          index += 2;
+          continue;
+        }
+        doubleQuoted = false;
+      }
+      index += 1;
+      continue;
+    }
+    if (sql.startsWith('--', index)) {
+      out += ' ';
+      index += 2;
+      while (index < sql.length && sql[index] !== '\n' && sql[index] !== '\r') index += 1;
+      continue;
+    }
+    if (sql.startsWith('/*', index)) {
+      out += ' ';
+      index += 2;
+      let depth = 1;
+      while (index < sql.length && depth > 0) {
+        if (sql.startsWith('/*', index)) {
+          depth += 1;
+          index += 2;
+        } else if (sql.startsWith('*/', index)) {
+          depth -= 1;
+          index += 2;
+        } else {
+          index += 1;
+        }
+      }
+      continue;
+    }
+    if (sql[index] === "'") {
+      singleQuoted = true;
+      out += sql[index]!;
+      index += 1;
+      continue;
+    }
+    if (sql[index] === '"') {
+      doubleQuoted = true;
+      out += sql[index]!;
+      index += 1;
+      continue;
+    }
+    if (sql[index] === '$') {
+      const tag = /^\$[A-Za-z_][A-Za-z0-9_]*\$|^\$\$/.exec(sql.slice(index))?.[0];
+      if (tag) {
+        dollarQuote = tag;
+        out += tag;
+        index += tag.length;
+        continue;
+      }
+    }
+    out += sql[index]!;
+    index += 1;
+  }
+  return out;
+}
+
+export function classifySqlStatement(sql: string): QueryScanRow['statementType'] {
+  const lowered = stripSqlComments(sql).toLowerCase();
+  if (/^\s*select\b|^\s*with\b/.test(lowered)) return 'select';
+  if (/^\s*insert\b/.test(lowered)) return 'insert';
+  if (/^\s*update\b/.test(lowered)) return 'update';
+  if (/^\s*delete\b/.test(lowered)) return 'delete';
+  if (/^\s*truncate\b/.test(lowered)) return 'truncate';
+  if (/^\s*copy\b/.test(lowered)) return 'copy';
+  if (/^\s*merge\b/.test(lowered)) return 'merge';
+  if (/^\s*alter\b/.test(lowered)) return 'alter';
+  if (/^\s*drop\b/.test(lowered)) return 'drop';
+  if (/^\s*lock\b/.test(lowered)) return 'lock';
+  return 'other';
+}
+
 function targetTablesInSql(scanText: string) {
+  const sql = stripSqlComments(scanText);
   return gateCTargetTables.filter((table) => {
-    const access = new RegExp(`\\b(?:from|join|into|update|using)\\s+(?:public\\.)?${table}\\b`, 'i').test(scanText);
-    const deleteFrom = new RegExp(`\\bdelete\\s+from\\s+(?:public\\.)?${table}\\b`, 'i').test(scanText);
-    return access || deleteFrom;
+    const qualified = `(?:public\\.)?${table}\\b`;
+    const access = new RegExp(`\\b(?:from|join|into|update|using)\\s+${qualified}`, 'i').test(sql);
+    const deleteFrom = new RegExp(`\\bdelete\\s+from\\s+${qualified}`, 'i').test(sql);
+    const truncate = new RegExp(`\\btruncate\\s+(?:table\\s+)?(?:if\\s+exists\\s+)?(?:only\\s+)?(?:[^\\s,]+\\s*,\\s*)*${qualified}`, 'i').test(sql);
+    const copy = new RegExp(`\\bcopy\\s+${qualified}`, 'i').test(sql);
+    const alter = new RegExp(`\\balter\\s+table\\s+(?:if\\s+exists\\s+)?(?:only\\s+)?${qualified}`, 'i').test(sql);
+    const drop = new RegExp(`\\bdrop\\s+table\\s+(?:if\\s+exists\\s+)?(?:[^\\s,]+\\s*,\\s*)*${qualified}`, 'i').test(sql);
+    const lock = new RegExp(`\\block\\s+(?:table\\s+)?(?:only\\s+)?(?:[^\\s,]+\\s*,\\s*)*${qualified}`, 'i').test(sql);
+    return access || deleteFrom || truncate || copy || alter || drop || lock;
   });
+}
+
+function targetTablesMentionedInRawSql(scanText: string) {
+  return gateCTargetTables.filter((table) => new RegExp(`\\b${table}\\b`, 'i').test(scanText));
 }
 
 export function analyzeQueryText(file: string, text: string): FileAnalysis {
@@ -346,18 +516,12 @@ export function analyzeQueryText(file: string, text: string): FileAnalysis {
       } else {
         const resolved = resolve(argument);
         const scanText = resolved.kind === 'static' ? resolved.text : resolved.partialText;
-        const lowered = scanText.toLowerCase();
+        const analysisText = stripSqlComments(scanText);
         const statementType: QueryScanRow['statementType'] = resolved.kind === 'unresolved'
           ? 'unresolved'
-          : /^\s*select\b|^\s*with\b/.test(lowered)
-            ? 'select'
-            : /^\s*insert\b/.test(lowered)
-              ? 'insert'
-              : /^\s*update\b/.test(lowered)
-                ? 'update'
-                : /^\s*delete\b/.test(lowered)
-                  ? 'delete'
-                  : 'other';
+          : classifySqlStatement(analysisText);
+        const extractedTargetTables = targetTablesInSql(analysisText);
+        const rawMentionedTargetTables = targetTablesMentionedInRawSql(scanText);
         const normalized = normalizeSql(scanText);
         rawRows.push({
           ...base,
@@ -368,7 +532,7 @@ export function analyzeQueryText(file: string, text: string): FileAnalysis {
           sql: resolved.kind === 'static' ? resolved.text : null,
           sqlSha256: sha256Text(normalized),
           statementType,
-          targetTables: targetTablesInSql(scanText),
+          targetTables: [...new Set([...extractedTargetTables, ...(statementType === 'other' ? rawMentionedTargetTables : [])])],
           normalizedSql: resolved.kind === 'static' ? normalized : null
         });
       }
@@ -495,12 +659,22 @@ export function scanProjectAnalyses(analyses: FileAnalysis[]): QueryScanRow[] {
       }
     }
     const laneArray = [...lanes];
-    const migrationOnly = laneArray.length > 0 && laneArray.every((lane) => lane === 'migrationDb' || lane === 'migrationFixtureDb' || lane === 'migrationOwnerDbClient');
-    const lane: GateCLane = migrationOnly
-      ? laneArray.includes('migrationDb') ? 'migrationDb' : laneArray.includes('migrationOwnerDbClient') ? 'migrationOwnerDbClient' : 'migrationFixtureDb'
-      : laneArray.length === 1
-        ? laneArray[0]!
-        : 'mixed';
+    const isMigrationLane = (lane: GateCLane) => lane === 'migrationDb' || lane === 'migrationFixtureDb' || lane === 'migrationOwnerDbClient' || lane === 'migrationArrangementMixed' || lane === 'ambiguousMigration';
+    const isMigrationArrangementLane = (lane: GateCLane) => lane === 'migrationFixtureDb' || lane === 'migrationOwnerDbClient' || lane === 'migrationArrangementMixed';
+    const migrationOnly = laneArray.length > 0 && laneArray.every(isMigrationLane);
+    const migrationArrangementOnly = laneArray.length > 0 && laneArray.every(isMigrationArrangementLane);
+    const lane: GateCLane = laneArray.includes('ambiguousMigration')
+      ? 'ambiguousMigration'
+      : migrationArrangementOnly && (laneArray.length > 1 || laneArray.includes('migrationArrangementMixed'))
+        ? 'migrationArrangementMixed'
+        : migrationOnly && laneArray.length > 1
+          ? 'ambiguousMigration'
+          : migrationOnly
+            ? laneArray[0]!
+            : laneArray.length === 1
+              ? laneArray[0]!
+              : 'mixed';
+    if (lane === 'ambiguousMigration') physical = false;
     const result = { lane, physical, attribution };
     laneCache.set(key, result);
     return result;
@@ -550,16 +724,9 @@ function resolveImportedConstantSql(rows: QueryScanRow[], analyses: FileAnalysis
     row.normalizedSql = normalized;
     row.partialText = normalized;
     row.sqlSha256 = sha256Text(normalized);
-    row.targetTables = targetTablesInSql(text);
-    row.statementType = /^\s*select\b|^\s*with\b/i.test(text)
-      ? 'select'
-      : /^\s*insert\b/i.test(text)
-        ? 'insert'
-        : /^\s*update\b/i.test(text)
-          ? 'update'
-          : /^\s*delete\b/i.test(text)
-            ? 'delete'
-            : 'other';
+    const statementType = classifySqlStatement(text);
+    row.targetTables = [...new Set([...targetTablesInSql(text), ...(statementType === 'other' ? targetTablesMentionedInRawSql(text) : [])])];
+    row.statementType = statementType;
   }
 }
 
@@ -619,6 +786,15 @@ function registryEntryMatchesRow(entry: GateCRegistryEntry, row: QueryScanRow) {
     && entry.wrapper === row.effectiveWrapper
     && entry.operation === row.statementType
     && sameStringSet(entry.targetTables, row.targetTables);
+}
+
+
+function normalizeSensitiveOutputItem(item: string) {
+  let normalized = item.trim().replace(/\s+/g, ' ');
+  normalized = normalized.replace(/\bcast\s*\(\s*((?:[a-z_][a-z0-9_]*\.)?[a-z_][a-z0-9_]*)\s+as\s+[^)]+\)/gi, '$1');
+  normalized = normalized.replace(/::\s*[a-z_][a-z0-9_]*(?:\s*\([^)]*\))?(?:\s*\[\s*\])?/gi, '');
+  normalized = normalized.replace(/^\(\s*((?:[a-z_][a-z0-9_]*\.)?[a-z_][a-z0-9_]*)\s*\)(?=\s+(?:as\s+)?[a-z_][a-z0-9_]*)/i, '$1');
+  return normalized.trim();
 }
 
 function violationFor(row: QueryScanRow, kind: GateCScanViolation['kind'], reason: string, registryId?: string): GateCScanViolation {
@@ -747,6 +923,11 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
 
     if (!row.targetTables.length) continue;
 
+    const unrecognizedStaticTargetShape = row.resolution === 'static' && row.statementType === 'other';
+    if (unrecognizedStaticTargetShape) {
+      violations.push(violationFor(row, 'unclassified_exact_target_access', 'static SQL shape remains unrecognized after comment normalization but mentions a target-table token'));
+    }
+
     if (row.statementType === 'select' && /\bmfa_enrollments\b/i.test(row.partialText) && /\bsecret_ciphertext\b/i.test(row.partialText)) {
       violations.push(violationFor(row, 'sign_in_arrangement_secret_ciphertext_readback', 'executable select reads mfa_enrollments.secret_ciphertext outside the absolute ciphertext ban', match?.id));
     }
@@ -768,7 +949,7 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
         }
       }
       if (current.trim()) outputItems.push(current.trim());
-      const directSensitiveOutput = outputItems.some((item) => /^(?:[a-z_][a-z0-9_]*\.)?(?:password_hash|token_hash|secret_ciphertext|session_token_hash)(?:\s+(?:as\s+)?[a-z_][a-z0-9_]*)?$/i.test(item));
+      const directSensitiveOutput = outputItems.some((item) => /^(?:[a-z_][a-z0-9_]*\.)?(?:password_hash|token_hash|secret_ciphertext|session_token_hash)(?:\s+(?:as\s+)?[a-z_][a-z0-9_]*)?$/i.test(normalizeSensitiveOutputItem(item)));
       if (directSensitiveOutput) {
         violations.push(violationFor(row, 'sensitive_conformance_oracle_output', 'conformance oracle selects sensitive material directly instead of boolean/count-only output', match?.id));
       }
@@ -779,8 +960,12 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
       violations.push(violationFor(row, 'physical_wrapper_unproven', `lane ${row.effectiveWrapper} is not physically wrapper-proven`, match?.id));
     }
 
-    if (!match) {
-      if (row.effectiveWrapper === 'migrationFixtureDb' || row.effectiveWrapper === 'migrationOwnerDbClient') {
+    if (!match || row.effectiveWrapper === 'ambiguousMigration') {
+      if (unrecognizedStaticTargetShape) {
+        // The shape failure above is the controlling violation for this row.
+      } else if (row.effectiveWrapper === 'ambiguousMigration') {
+        violations.push(violationFor(row, 'unregistered_runtime_exact_target_access', 'exact-target access is reachable through multiple distinct migration lane semantics including an oracle lane; per-lane meaning is ambiguous and cannot be collapsed'));
+      } else if (row.effectiveWrapper === 'migrationFixtureDb' || row.effectiveWrapper === 'migrationOwnerDbClient' || row.effectiveWrapper === 'migrationArrangementMixed') {
         if (row.statementType === 'select') violations.push(violationFor(row, 'unregistered_migration_fixture_read', 'exact-target migration-owner fixture read is not individually registered as arrangement/test-control'));
       } else if (row.effectiveWrapper === 'migrationDb') {
         if (!isConformanceSuiteFile(row.file)) violations.push(violationFor(row, 'oracle_outside_conformance_suite', 'migration-owner oracle lane used outside the conformance-suite pattern'));
@@ -814,7 +999,7 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
   }
 
   const count = (kind: GateCScanViolation['kind']) => violations.filter((violation) => violation.kind === kind).length;
-  const runtimeRows = rows.filter((row) => row.targetTables.length && !['migrationDb', 'migrationFixtureDb', 'migrationOwnerDbClient'].includes(row.effectiveWrapper));
+  const runtimeRows = rows.filter((row) => row.targetTables.length && !['migrationDb', 'migrationFixtureDb', 'migrationOwnerDbClient', 'migrationArrangementMixed'].includes(row.effectiveWrapper));
   const approvedRuntimeRows = runtimeRows.filter((row) => Boolean(matchFor(row)));
   return {
     violations,
@@ -824,7 +1009,7 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
       unresolved_sql_count: count('unresolved_sql'),
       unresolved_interpolated_sql_count: count('unresolved_interpolated_sql'),
       runtime_exact_target_dml_count: violations.filter((violation) => violation.kind === 'unregistered_runtime_exact_target_access' && ['insert', 'update', 'delete'].includes(violation.operation)).length,
-      unclassified_exact_target_access_count: count('unregistered_runtime_exact_target_access') + count('unregistered_migration_fixture_read') + count('unregistered_conformance_oracle_read'),
+      unclassified_exact_target_access_count: count('unclassified_exact_target_access') + count('unregistered_runtime_exact_target_access') + count('unregistered_migration_fixture_read') + count('unregistered_conformance_oracle_read'),
       runtime_lane_exact_target_access_count: runtimeRows.length,
       approved_runtime_lane_exact_target_access_count: approvedRuntimeRows.length,
       post_behavior_evidence_in_migration_fixture_count: count('unregistered_migration_fixture_read'),
