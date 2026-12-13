@@ -371,4 +371,172 @@ describe('signature webhook control-plane functions', () => {
     });
     expect(blockedIngest).toMatchObject({ accepted: false, reason: 'webhook endpoint is not configured', evidence_dropped: false });
   });
+
+  it('registers exact migration-owned governed interfaces with anonymous-only execution policy', async () => {
+    const functions = await systemDb(async (db) => db.query<{
+      function_identity: string;
+      security_definer: boolean;
+      volatility: string;
+      config: string | null;
+      owner: string;
+    }>(
+      `select format('%I.%I(%s)',n.nspname,p.proname,oidvectortypes(p.proargtypes)) function_identity,
+              p.prosecdef security_definer,
+              p.provolatile volatility,
+              array_to_string(p.proconfig,'|') config,
+              pg_get_userbyid(p.proowner) owner
+         from pg_proc p
+         join pg_namespace n on n.oid=p.pronamespace
+        where n.nspname='public'
+          and p.proname in ('signature_webhook_consume_rate_limit','signature_webhook_resolve_configuration','signature_webhook_ingest')
+        order by function_identity`
+    ));
+    const migrationOwner = new URL(process.env.MIGRATION_DATABASE_URL!).username;
+    expect(functions.rows).toEqual([
+      { function_identity: 'public.signature_webhook_consume_rate_limit(text, integer)', security_definer: true, volatility: 'v', config: 'search_path=pg_catalog, public', owner: migrationOwner },
+      { function_identity: 'public.signature_webhook_ingest(uuid, text, text, jsonb, text, text[])', security_definer: true, volatility: 'v', config: 'search_path=pg_catalog, public', owner: migrationOwner },
+      { function_identity: 'public.signature_webhook_resolve_configuration(uuid, text, text)', security_definer: true, volatility: 's', config: 'search_path=pg_catalog, public', owner: migrationOwner }
+    ]);
+
+    const policy = await systemDb(async (db) => db.query<{
+      function_identity: string;
+      allow_runtime_execute: boolean;
+      allow_management_execute: boolean;
+      allow_contractor_execute: boolean;
+      allow_system_execute: boolean;
+      allow_anonymous_execute: boolean;
+    }>(
+      `select function_identity,allow_runtime_execute,allow_management_execute,allow_contractor_execute,allow_system_execute,allow_anonymous_execute
+         from runtime_security_definer_function_policy
+        where function_identity like 'public.signature_webhook_%'
+        order by function_identity`
+    ));
+    expect(policy.rows).toEqual([
+      { function_identity: 'public.signature_webhook_consume_rate_limit(text, integer)', allow_runtime_execute: false, allow_management_execute: false, allow_contractor_execute: false, allow_system_execute: false, allow_anonymous_execute: true },
+      { function_identity: 'public.signature_webhook_ingest(uuid, text, text, jsonb, text, text[])', allow_runtime_execute: false, allow_management_execute: false, allow_contractor_execute: false, allow_system_execute: false, allow_anonymous_execute: true },
+      { function_identity: 'public.signature_webhook_resolve_configuration(uuid, text, text)', allow_runtime_execute: false, allow_management_execute: false, allow_contractor_execute: false, allow_system_execute: false, allow_anonymous_execute: true }
+    ]);
+  });
+
+  it('resets expired rate windows, isolates independent keys, cleans only expired rows, and preserves atomic concurrent counting', async () => {
+    const tag = suffix();
+    const resetKey = sha256Hex(`rate-reset-${tag}`);
+    const independentKey = sha256Hex(`rate-independent-${tag}`);
+    const cleanupKey = sha256Hex(`rate-cleanup-${tag}`);
+    const expiredKey = sha256Hex(`rate-expired-${tag}`);
+    const retainedKey = sha256Hex(`rate-retained-${tag}`);
+    const consume = (key: string) => anonymousDb(async (db) => (await db.query<{ allowed: boolean }>(
+      `select public.signature_webhook_consume_rate_limit($1,60) allowed`,
+      [key]
+    )).rows[0]!.allowed);
+
+    expect(await consume(resetKey)).toBe(true);
+    expect(await consume(independentKey)).toBe(true);
+    await systemDb(async (db) => db.query(
+      `update signature_webhook_rate_limits set window_started_at=now()-interval '61 seconds',request_count=60 where rate_key=$1`,
+      [resetKey]
+    ));
+    expect(await consume(resetKey)).toBe(true);
+    expect(await consume(independentKey)).toBe(true);
+    const counts = await systemDb(async (db) => db.query<{ rate_key: string; request_count: number }>(
+      `select rate_key,request_count from signature_webhook_rate_limits where rate_key=any($1::text[])`,
+      [[resetKey, independentKey]]
+    ));
+    expect(Object.fromEntries(counts.rows.map((row) => [row.rate_key, row.request_count]))).toMatchObject({ [resetKey]: 1, [independentKey]: 2 });
+
+    await systemDb(async (db) => db.query(
+      `insert into signature_webhook_rate_limits(rate_key,window_started_at,request_count,updated_at)
+       values($1,now()-interval '20 minutes',1,now()-interval '11 minutes'),($2,now(),7,now())`,
+      [expiredKey, retainedKey]
+    ));
+    expect(await consume(cleanupKey)).toBe(true);
+    const cleanupRows = await systemDb(async (db) => db.query<{ rate_key: string }>(
+      `select rate_key from signature_webhook_rate_limits where rate_key=any($1::text[]) order by rate_key`,
+      [[expiredKey, retainedKey]]
+    ));
+    expect(cleanupRows.rows.map((row) => row.rate_key)).toEqual([retainedKey]);
+
+    const concurrentKey = sha256Hex(`rate-concurrent-${tag}`);
+    const concurrentResults = await Promise.all(Array.from({ length: 20 }, () => consume(concurrentKey)));
+    expect(concurrentResults).toEqual(Array.from({ length: 20 }, () => true));
+    const concurrentCount = await systemDb(async (db) => db.query<{ request_count: number }>(
+      `select request_count from signature_webhook_rate_limits where rate_key=$1`,
+      [concurrentKey]
+    ));
+    expect(concurrentCount.rows[0]!.request_count).toBe(20);
+  });
+
+  it('quarantines oversized webhook bodies without retaining payload bytes', async () => {
+    const organizationId = await firstOrganization();
+    const configuration = await approvedConfiguration(organizationId);
+    const secret = derivedSecret(organizationId, configuration.webhook_endpoint_identifier);
+    const body = `{"eventId":"evt-db-oversized-${suffix()}","padding":"${'x'.repeat(65536)}"}`;
+    const result = await ingest({ organizationId, endpointIdentifier: configuration.webhook_endpoint_identifier, body, secret });
+    expect(result).toMatchObject({ accepted: false, duplicate: false, reason: 'webhook body exceeds maximum size', evidence_dropped: false });
+    const stored = (await intakeRowById(result.intake_id))!;
+    expect(stored.verification_status).toBe('malformed');
+    expect(stored.raw_body).toMatchObject({ redacted: true, rawBodySha256: sha256Hex(body), rawBodyBytes: Buffer.byteLength(body) });
+  });
+
+  it('prevents cross-tenant envelope use and preserves terminal/watermark status progression', async () => {
+    const sourceOrganizationId = await firstOrganization();
+    const sourceConfiguration = await approvedConfiguration(sourceOrganizationId);
+    const foreignEnvelope = await createMatchingEnvelope(sourceOrganizationId);
+    const targetOrganizationId = await createIsolatedOrganization('Webhook SQL Cross Tenant');
+    const targetConfiguration = await approvedConfiguration(targetOrganizationId);
+    const targetSecret = derivedSecret(targetOrganizationId, targetConfiguration.webhook_endpoint_identifier);
+    const crossTenantBody = webhookBody({ eventId: `evt-db-cross-tenant-${suffix()}`, envelopeId: foreignEnvelope.provider_envelope_id });
+    const crossTenant = await ingest({ organizationId: targetOrganizationId, endpointIdentifier: targetConfiguration.webhook_endpoint_identifier, body: crossTenantBody, secret: targetSecret });
+    expect(crossTenant).toMatchObject({ accepted: false, reason: 'unknown provider envelope' });
+
+    const organizationId = await firstOrganization();
+    const configuration = await approvedConfiguration(organizationId);
+    const secret = derivedSecret(organizationId, configuration.webhook_endpoint_identifier);
+    const envelope = await createMatchingEnvelope(organizationId);
+    const sentAt = new Date();
+    const sent = await ingest({
+      organizationId,
+      endpointIdentifier: configuration.webhook_endpoint_identifier,
+      body: webhookBody({ eventId: `evt-db-watermark-sent-${suffix()}`, envelopeId: envelope.provider_envelope_id, eventType: 'sent', occurredAt: sentAt.toISOString() }),
+      secret
+    });
+    expect(sent.accepted).toBe(true);
+
+    const staleCompleted = await ingest({
+      organizationId,
+      endpointIdentifier: configuration.webhook_endpoint_identifier,
+      body: webhookBody({ eventId: `evt-db-watermark-stale-${suffix()}`, envelopeId: envelope.provider_envelope_id, eventType: 'completed', occurredAt: new Date(sentAt.getTime() - 60_000).toISOString() }),
+      secret
+    });
+    expect(staleCompleted.accepted).toBe(true);
+    let evidence = await systemDb(async (db) => db.query<{ status: string; status_application: string }>(
+      `select envelope.status,(select provider_payload->>'statusApplication' from signature_reconciliation_runs where signature_envelope_id=$1 order by created_at desc limit 1) status_application
+         from signature_envelopes envelope where id=$1`,
+      [envelope.id]
+    ));
+    expect(evidence.rows[0]).toEqual({ status: 'sent', status_application: 'ignored_stale_event' });
+
+    const freshCompleted = await ingest({
+      organizationId,
+      endpointIdentifier: configuration.webhook_endpoint_identifier,
+      body: webhookBody({ eventId: `evt-db-watermark-complete-${suffix()}`, envelopeId: envelope.provider_envelope_id, eventType: 'completed' }),
+      secret
+    });
+    expect(freshCompleted.accepted).toBe(true);
+
+    const afterTerminal = await ingest({
+      organizationId,
+      endpointIdentifier: configuration.webhook_endpoint_identifier,
+      body: webhookBody({ eventId: `evt-db-terminal-regression-${suffix()}`, envelopeId: envelope.provider_envelope_id, eventType: 'delivered' }),
+      secret
+    });
+    expect(afterTerminal.accepted).toBe(true);
+    evidence = await systemDb(async (db) => db.query<{ status: string; status_application: string }>(
+      `select envelope.status,(select provider_payload->>'statusApplication' from signature_reconciliation_runs where signature_envelope_id=$1 order by created_at desc limit 1) status_application
+         from signature_envelopes envelope where id=$1`,
+      [envelope.id]
+    ));
+    expect(evidence.rows[0]).toEqual({ status: 'completed', status_application: 'ignored_existing_terminal' });
+  });
+
 });

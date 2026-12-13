@@ -587,13 +587,17 @@ const completedGovernedImplementations: Record<string, string> = {
   'select-organization-membership-listing': 'CUT complete: the organization selection page uses auth_list_session_organizations for the presented session token hash.',
   'mfa-setup-page-enrollment-bootstrap': 'CUT complete: GET /mfa-setup no longer creates enrollment material; it reads only the exact session user\'s opaque package through auth_mfa_enrollment_read for unconfirmed setup rendering, never redisplays confirmed secrets, and setup/rotation POSTs through rotateMfaSecretAction to password-verified auth_mfa_enrollment_replace.',
   'production-authentication-isolation-probe': 'AUTH-A complete: production isolation uses no-parameter governed auth_assert_production_isolation with opaque failure evidence.',
+  'administration-identity-console-reads': 'CUT complete: the administration console reads user, membership, MFA status, aggregated unrevoked role codes, and role-row revocation state through admin_identity_console_projection using the real session token hash; active-session inventory remains separately governed by admin_session_inventory.',
   'admin-user-invitation-issuance': 'CUT complete: inviteUserAction invokes admin_invite_user; token hashes, idempotency and audit lineage are enforced inside the governed function.',
   'admin-session-revocation': 'CUT complete: revokeUserSessionsAction invokes admin_revoke_user_sessions with tenant authorization and audit evidence inside the governed function.',
   'invitation-acceptance-system-lane': 'CUT complete: acceptInvitationAction invokes auth_claim_invitation in the anonymous lane; bearer-token claim and activation are atomic inside the governed function.',
   'admin-role-assignment-revocation': 'CUT complete: role administration invokes admin_assign_user_role and admin_revoke_user_role with privilege checks and audit lineage inside governed functions.',
   'password-reset-request-and-issuance': 'CUT complete: requestPasswordResetAction invokes admin_issue_password_reset with target/actor posture, quota, idempotency, revocation and audit lineage inside the governed function.',
   'password-reset-confirmation-systemdb': 'CUT complete: confirmPasswordResetAction invokes auth_claim_password_reset in the anonymous lane; bearer-token claim, password rotation and session revocation are atomic inside the governed function.',
-  'password-reset-token-issuance-helper': 'CUT complete: issuePasswordResetToken wraps admin_issue_password_reset and preserves exact-idempotency retry behavior without direct identity-table SQL.'
+  'password-reset-token-issuance-helper': 'CUT complete: issuePasswordResetToken wraps admin_issue_password_reset and preserves exact-idempotency retry behavior without direct identity-table SQL.',
+  'signature-webhook-rate-limit-system-lane': 'CUT complete: the webhook route invokes signature_webhook_consume_rate_limit through the anonymous governed lane with a prehashed rate key before payload bytes are read.',
+  'signature-webhook-configuration-system-lane': 'CUT complete: the webhook route invokes signature_webhook_resolve_configuration through the anonymous governed lane with exact organization, provider and endpoint identity.',
+  'signature-webhook-ingest-system-lane': 'CUT complete: the webhook route invokes signature_webhook_ingest through the anonymous governed lane; database-reproduced HMAC/freshness proof and atomic ingest/quarantine replace request-path system SQL.'
 };
 
 export const cutCallPathInventory: CutCallPathEntry[] = baseCutCallPathInventory.map((item) => {
@@ -812,6 +816,7 @@ export const approvedGovernedFunctionNames = [
   'admin_revoke_user_role',
   'admin_revoke_user_sessions',
   'admin_session_inventory',
+  'admin_identity_console_projection',
   'audit_insert_scoped'
 ] as const;
 

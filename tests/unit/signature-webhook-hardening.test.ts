@@ -12,7 +12,7 @@ import {
   SIGNATURE_WEBHOOK_MAX_BODY_BYTES,
   SIGNATURE_WEBHOOK_QUARANTINE_HOURLY_LIMIT
 } from '@/lib/legal-workflow/signature-service';
-import { firstOrganization, firstUser } from './helpers';
+import { firstOrganization, firstUser, suffix } from './helpers';
 
 describe('signature webhook intake hardening', () => {
   it('redacts quarantined payload bytes while preserving hash/size evidence', async () => {
@@ -99,6 +99,124 @@ describe('signature webhook intake hardening', () => {
     });
     expect((await POST(oversizedRequest, { params })).status).toBe(413);
     if (prior === undefined) delete process.env.SYNTHETIC_SIGNATURE_WEBHOOK_MASTER_SECRET; else process.env.SYNTHETIC_SIGNATURE_WEBHOOK_MASTER_SECRET = prior;
+  });
+
+  it('accepts and deduplicates a verified synthetic webhook through the governed route lane', async () => {
+    const organizationId = await firstOrganization();
+    const masterSecret = `synthetic-route-positive-master-${suffix()}`;
+    const prior = process.env.SYNTHETIC_SIGNATURE_WEBHOOK_MASTER_SECRET;
+    process.env.SYNTHETIC_SIGNATURE_WEBHOOK_MASTER_SECRET = masterSecret;
+    try {
+      const approverId = await firstUser();
+      await systemDb(async (db) => db.query(
+        `update signature_provider_configurations set status='approved_for_sandbox',sandbox_approved_by=$1,sandbox_approved_at=now() where organization_id=$2 and provider='synthetic' and environment='synthetic'`,
+        [approverId, organizationId]
+      ));
+      const configuration = await systemDb(async (db) => db.query<{ webhook_endpoint_identifier: string }>(
+        `select webhook_endpoint_identifier from signature_provider_configurations where organization_id=$1 and provider='synthetic' and environment='synthetic'`,
+        [organizationId]
+      ).then((result) => result.rows[0]));
+      if (!configuration?.webhook_endpoint_identifier) throw new Error('approved synthetic webhook configuration missing');
+      const envelope = await systemDb(async (db) => db.query<{ id: string; provider_envelope_id: string }>(
+        `select id,provider_envelope_id from signature_envelopes where organization_id=$1 and provider='synthetic' and provider_envelope_id is not null order by created_at desc limit 1`,
+        [organizationId]
+      ).then((result) => result.rows[0]));
+      if (!envelope) throw new Error('synthetic provider envelope fixture missing');
+
+      const endpointIdentifier = configuration.webhook_endpoint_identifier;
+      const derivedSecret = createHmac('sha256', masterSecret).update(`${organizationId}:synthetic:${endpointIdentifier}`).digest('hex');
+      const eventId = `evt-route-positive-${suffix()}`;
+      const body = JSON.stringify({ eventId, envelopeId: envelope.provider_envelope_id, eventType: 'completed', occurredAt: new Date().toISOString() });
+      const signature = createHmac('sha256', derivedSecret).update(body).digest('hex');
+      const { POST } = await import('@/app/api/webhooks/signature/[provider]/[organizationId]/route');
+      const makeRequest = () => new Request('https://synthetic.local/api/webhooks/signature/test', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-synthetic-signature': signature,
+          'x-lpos-webhook-endpoint': endpointIdentifier,
+          authorization: 'Bearer must-not-persist'
+        },
+        body
+      });
+      const params = Promise.resolve({ provider: 'synthetic', organizationId });
+
+      const acceptedResponse = await POST(makeRequest(), { params });
+      expect(acceptedResponse.status).toBe(202);
+      await expect(acceptedResponse.json()).resolves.toMatchObject({ accepted: true, duplicate: false, requiresDirectProviderReconciliation: true });
+      const duplicateResponse = await POST(makeRequest(), { params });
+      expect(duplicateResponse.status).toBe(200);
+      await expect(duplicateResponse.json()).resolves.toMatchObject({ accepted: false, duplicate: true });
+
+      const evidence = await systemDb(async (db) => db.query<{
+        intake_count: string;
+        signature_event_count: string;
+        processing_event_count: string;
+        raw_body: Record<string, unknown> | null;
+        headers_redacted: Record<string, unknown> | null;
+      }>(
+        `select (select count(*)::text from signature_webhook_intake where organization_id=$1 and provider_event_identifier=$3) intake_count,
+                (select count(*)::text from signature_events where organization_id=$1 and provider_event_identifier=$2) signature_event_count,
+                (select count(*)::text from signature_webhook_processing_events processing_event join signature_webhook_intake intake on intake.id=processing_event.signature_webhook_intake_id where intake.organization_id=$1 and intake.provider_event_identifier=$3 and processing_event.event_type='verified_webhook_accepted') processing_event_count,
+                (select raw_body from signature_webhook_intake where organization_id=$1 and provider_event_identifier=$3) raw_body,
+                (select headers_redacted from signature_webhook_intake where organization_id=$1 and provider_event_identifier=$3) headers_redacted`,
+        [organizationId, eventId, eventId]
+      ));
+      expect(evidence.rows[0]).toMatchObject({ intake_count: '1', signature_event_count: '1', processing_event_count: '1' });
+      expect(evidence.rows[0]!.raw_body).toMatchObject({ eventId, envelopeId: envelope.provider_envelope_id, eventType: 'completed' });
+      expect(evidence.rows[0]!.headers_redacted!.authorization).toBeUndefined();
+      expect(evidence.rows[0]!.headers_redacted!['x-synthetic-signature']).toBeUndefined();
+      expect(evidence.rows[0]!.headers_redacted!['x-lpos-webhook-endpoint']).toBeUndefined();
+    } finally {
+      if (prior === undefined) delete process.env.SYNTHETIC_SIGNATURE_WEBHOOK_MASTER_SECRET; else process.env.SYNTHETIC_SIGNATURE_WEBHOOK_MASTER_SECRET = prior;
+    }
+  });
+
+  it('keeps non-synthetic providers and malformed webhook routes closed before database work', async () => {
+    const organizationId = await firstOrganization();
+    const countIntake = async () => systemDb(async (db) => Number((await db.query<{ count: string }>(`select count(*)::text count from signature_webhook_intake where organization_id=$1`, [organizationId])).rows[0]!.count));
+    const before = await countIntake();
+    const { POST } = await import('@/app/api/webhooks/signature/[provider]/[organizationId]/route');
+    const request = () => new Request('https://synthetic.local/api/webhooks/signature/test', { method: 'POST', body: '{}' });
+
+    const inactive = await POST(request(), { params: Promise.resolve({ provider: 'boldsign', organizationId }) });
+    expect(inactive.status).toBe(403);
+    await expect(inactive.json()).resolves.toMatchObject({ accepted: false });
+    const malformed = await POST(request(), { params: Promise.resolve({ provider: 'not-a-provider', organizationId }) });
+    expect(malformed.status).toBe(404);
+    expect(await countIntake()).toBe(before);
+  });
+
+  it('fails closed with 503 and writes no intake evidence when approved webhook secrets cannot resolve server-side', async () => {
+    const organizationId = await systemDb(async (db) => (await db.query<{ id: string }>(`insert into organizations(legal_name,organization_type) values($1,'equipment_lessor') returning id`, [`Synthetic Missing Webhook Secret ${suffix()}`])).rows[0]!.id);
+    const approverId = await firstUser();
+    await systemDb(async (db) => db.query(
+      `update signature_provider_configurations set status='approved_for_sandbox',sandbox_approved_by=$1,sandbox_approved_at=now() where organization_id=$2 and provider='synthetic' and environment='synthetic'`,
+      [approverId, organizationId]
+    ));
+    const endpointIdentifier = await systemDb(async (db) => db.query<{ webhook_endpoint_identifier: string }>(
+      `select webhook_endpoint_identifier from signature_provider_configurations where organization_id=$1 and provider='synthetic' and environment='synthetic'`,
+      [organizationId]
+    ).then((result) => result.rows[0]?.webhook_endpoint_identifier));
+    expect(endpointIdentifier).toBeTruthy();
+    const priorActive = process.env.SYNTHETIC_SIGNATURE_WEBHOOK_MASTER_SECRET;
+    const priorPrevious = process.env.SYNTHETIC_SIGNATURE_WEBHOOK_MASTER_SECRET_PREVIOUS;
+    delete process.env.SYNTHETIC_SIGNATURE_WEBHOOK_MASTER_SECRET;
+    delete process.env.SYNTHETIC_SIGNATURE_WEBHOOK_MASTER_SECRET_PREVIOUS;
+    try {
+      const { POST } = await import('@/app/api/webhooks/signature/[provider]/[organizationId]/route');
+      const response = await POST(new Request('https://synthetic.local/api/webhooks/signature/test', {
+        method: 'POST',
+        headers: { 'x-lpos-webhook-endpoint': endpointIdentifier!, 'x-synthetic-signature': '0'.repeat(64) },
+        body: JSON.stringify({ eventId: `evt-no-secret-${suffix()}`, envelopeId: 'unknown', eventType: 'sent', occurredAt: new Date().toISOString() })
+      }), { params: Promise.resolve({ provider: 'synthetic', organizationId }) });
+      expect(response.status).toBe(503);
+      const count = await systemDb(async (db) => Number((await db.query<{ count: string }>(`select count(*)::text count from signature_webhook_intake where organization_id=$1`, [organizationId])).rows[0]!.count));
+      expect(count).toBe(0);
+    } finally {
+      if (priorActive === undefined) delete process.env.SYNTHETIC_SIGNATURE_WEBHOOK_MASTER_SECRET; else process.env.SYNTHETIC_SIGNATURE_WEBHOOK_MASTER_SECRET = priorActive;
+      if (priorPrevious === undefined) delete process.env.SYNTHETIC_SIGNATURE_WEBHOOK_MASTER_SECRET_PREVIOUS; else process.env.SYNTHETIC_SIGNATURE_WEBHOOK_MASTER_SECRET_PREVIOUS = priorPrevious;
+    }
   });
 
   it('binds synthetic webhook configuration, endpoint identity, and server-side environment secret references per organization', async () => {
