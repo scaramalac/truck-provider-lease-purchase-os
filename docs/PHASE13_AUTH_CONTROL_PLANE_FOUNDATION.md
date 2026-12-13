@@ -4,7 +4,7 @@ Status: synthetic AUTH-A schema foundation implemented by migration `0225_auth_c
 
 ## Scope boundary
 
-`0225` is additive registry evolution, one new function-internal login-challenge table, governed authentication/identity functions, and machine-enforced privilege-registry completeness. It intentionally does **not** implement the CUT application cutover and does **not** implement AUTH-B request-environment enforcement. Those are separate controlled integration slices.
+`0225` is additive registry evolution, one new function-internal login-challenge table, governed authentication/identity functions, and machine-enforced privilege-registry completeness. It intentionally does **not** implement the broad CUT application cutover and does **not** implement AUTH-B request-environment enforcement; those remain separate controlled integration slices. The single security-adjudicated exception is the production-isolation guard, whose synthetic-identity detection is cut over to the new narrow attestation function.
 
 MFA verification assurance remains application-tier-bound and is a named production blocker. Database functions enforce account/session state and monotonic OTP-step consumption only; they do not independently prove TOTP possession. MFA secret values are opaque versionable packages so a later reviewed encryption/key-custody design can replace internals without route redesign.
 
@@ -16,13 +16,12 @@ Security's authoritative correction is that anonymous `no_access` on existing au
 |---|---|
 | `lib/actions/auth.ts` login/MFA actions | `users`, `auth_login_attempts`, `mfa_enrollments`; session rows through `createSession` |
 | `lib/auth/session.ts` | `users`, `auth_sessions`, `organization_memberships` |
-| `lib/auth/production-isolation.ts` | `users` |
 | `app/mfa-setup/page.tsx` | `mfa_enrollments` |
 | `app/(authenticated)/administration/page.tsx` | `roles` |
 
 Related bearer-token claim surfaces currently use controlled system-lane fallbacks rather than anonymous direct table access: `password_reset_tokens` through `confirmPasswordResetAction`, and `auth_invitations` through `acceptInvitationAction`. `getUserContext` and organization selection also use controlled system-lane lookups for `organizations`, `contractor_users`, `user_roles`, `permissions`, and `role_permissions`. Those dependencies are CUT inputs, not a reason to make anonymous direct access the target state.
 
-`lib/auth/production-isolation.ts` is explicitly part of that CUT inventory: in AUTH-A the current application path continues to direct-query `users` through the anonymous request-runtime lane so login/session resolution does not break. Security has adjudicated the successor shape, so `0225` adds anonymous-executable migration-owned `auth_assert_production_isolation()` with no parameters or caller-controlled environment input; it raises only the opaque error `production authentication isolation check failed` when active synthetic-identity patterns exist. CUT will call it only when `APP_ENV=production` and the preview bypass flag is off. Until that application cutover, the transitional `users` row preserves the existing direct dependency.
+`lib/auth/production-isolation.ts` is the one adjudicated application exception in this slice: it no longer direct-queries `users`. The application retains its existing environment gate and calls anonymous-executable migration-owned `auth_assert_production_isolation()` only when `APP_ENV=production` and the preview bypass flag is off; enabled preview bypass in production remains a separate fail-closed configuration error. The function has no parameters or caller-controlled environment input, moves active `%@example.invalid` / `synthetic %` synthetic-identity detection inside the database boundary, and raises only the opaque error `production authentication isolation check failed`. The transitional `users` row remains necessary for the other direct anonymous dependencies listed above until broad CUT/AUTH-B.
 
 Contractor auth/identity narrowing is deferred in AUTH-A because the inventory is short of exact transitive proof for every contractor-lane database callback and helper. The integrated `0224` contractor business/evidence write isolation is unchanged; this deferral applies only to auth/session/identity/RBAC tables. AUTH-B remains the enforcement slice after CUT.
 

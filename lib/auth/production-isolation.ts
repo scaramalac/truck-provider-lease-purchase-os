@@ -14,14 +14,5 @@ export async function assertProductionAuthenticationIsolation() {
   if (env.ALLOW_PREVIEW_DEMO_MFA_BYPASS === 'true') {
     throw new Error('production authentication fail-closed: preview demo MFA bypass is enabled');
   }
-  const syntheticUsers = await query<{ exists: boolean }>(
-    `select exists(
-       select 1 from users
-       where status='active'
-         and (email ilike '%@example.invalid' or lower(full_name) like 'synthetic %')
-     ) exists`
-  );
-  if (syntheticUsers.rows[0]?.exists) {
-    throw new Error('production authentication fail-closed: synthetic seed credentials or users are present');
-  }
+  await query('select auth_assert_production_isolation()');
 }
