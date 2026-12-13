@@ -5,15 +5,15 @@ import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { completeSyntheticEmbeddedSession, createEmbeddedSigningSession, createNonproductionSignatureEnvelope, recordAffirmativeElectronicConsent, recordPackageIntent } from '@/lib/legal-workflow/signature-service';
 import { cancelSyntheticSignatureEnvelope, recordManualExecution, verifyManualExecution } from '@/lib/legal-workflow/lifecycle-operations';
 import { firstOrganization, firstUser, hash64, suffix } from './helpers';
-import { createGeneratedSignatureFixture } from './legal-signature-fixture';
+import { createGeneratedSignatureFixtureInMigrationLane } from './legal-signature-fixture';
 
 function managementContext(organizationId: string, userId: string) {
   return { actorType: 'management' as const, organizationId, userId };
 }
 
 async function createFixtureWithConsent(organizationId: string) {
+  const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId);
   return systemDb(async (db) => {
-    const fixture = await createGeneratedSignatureFixture(db, organizationId);
     await recordAffirmativeElectronicConsent(db, {
       organizationId,
       contractorId: fixture.contractor_id,
