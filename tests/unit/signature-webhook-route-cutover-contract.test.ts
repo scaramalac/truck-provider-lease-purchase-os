@@ -22,6 +22,7 @@ describe('signature webhook route cutover contract', () => {
     expect(contract).toContain('AUTH-A → CUT → webhook extraction → AUTH-B');
     expect(contract).toContain('`0226`');
     expect(contract).toContain('`0227`');
+    expect(contract).toContain('`0228` or the next free migration number');
     expect(contract).toContain('signature_webhook_system_credential_extraction');
     expect(contract).toContain('signature_provider_activation');
     expect(contract).toContain('never trust caller-supplied verification state');

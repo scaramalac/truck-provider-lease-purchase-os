@@ -6,7 +6,7 @@ Preparation only. This contract does not implement webhook extraction and must n
 
 Required order: AUTH-A → CUT → webhook extraction → AUTH-B enforcement. Webhook extraction may proceed in parallel with CUT only because AUTH-A is integrated.
 
-The extraction migration is expected to use migration number `0226`; AUTH-B enforcement shifts after it, expected `0227`. Production authorization remains blocked by named blocker `signature_webhook_system_credential_extraction`, and real signature-provider activation must be gated by `signature_provider_activation` requiring evidence that webhook extraction is complete.
+The extraction migration is expected to use migration number `0226`; scoped audit native fields use `0227`; AUTH-B enforcement follows both, expected `0228` or the next free migration number. Production authorization remains blocked by named blocker `signature_webhook_system_credential_extraction`, and real signature-provider activation must be gated by `signature_provider_activation` requiring evidence that webhook extraction is complete.
 
 ## Current pre-extraction route boundary
 
