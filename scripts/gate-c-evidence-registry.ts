@@ -1938,7 +1938,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-079",
     file: "tests/unit/nonproduction-fixture-db.test.ts",
-    line: 210,
+    line: 211,
     sqlSha256: "a76e49cd760b60968787a19ef6678496ca8bf1307ae9b4630cfd129a401d3861",
     wrapper: "migrationFixtureDb",
     targetTables: [],

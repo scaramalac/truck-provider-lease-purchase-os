@@ -172,6 +172,7 @@ describe('non-production migration-owner fixture access', () => {
       'sensitive-oracle-output-postgres-cast',
       'valid-import-nested-shadowing-rejected',
       'multi-lane-ambiguity-fails-closed',
+      'multi-lane-arrangement-attributed',
       'sql-shape-comment-inline-select',
       'sql-shape-comment-prefixed-select',
       'sql-shape-truncate-target',

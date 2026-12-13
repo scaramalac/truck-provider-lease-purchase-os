@@ -146,6 +146,15 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
       export async function fixtureLaneCaller() { await migrationFixtureDb(async (db) => multiLaneHelper(db)); }
       export async function oracleLaneCaller() { await migrationDb(async (db) => multiLaneHelper(db)); }
     `,
+    'tests/generated/arrangement-mixed-helper.ts': `
+      export async function arrangementMixedHelper(db: { query: (sql: string) => Promise<unknown> }) { await db.query('select id from users'); }
+    `,
+    'tests/generated/arrangement-mixed-callers.ts': `
+      import { migrationFixtureDb, migrationOwnerDbClient } from '@/scripts/fixture-db';
+      import { arrangementMixedHelper } from './arrangement-mixed-helper';
+      export async function fixtureArrangementCaller() { await migrationFixtureDb(async (db) => arrangementMixedHelper(db)); }
+      export async function ownerArrangementCaller() { await migrationOwnerDbClient(async (db) => arrangementMixedHelper(db)); }
+    `,
     'tests/generated/sql-comment-inline.ts': `
       import { systemDb } from '@/lib/db';
       export async function inlineComment() { await systemDb(async (db) => db.query('select id from /*x*/ users')); }
@@ -295,6 +304,12 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
       description: 'helper reachable through distinct migration oracle/fixture lanes is ambiguous rather than priority-collapsed',
       detected: evaluation.rows.some((row) => row.file === 'tests/generated/multi-lane-helper.ts' && row.effectiveWrapper === 'ambiguousMigration' && evaluation.violations.some((violation) => violation.file === row.file && violation.line === row.line)),
       detail: 'mixed oracle/fixture helper lane must fail closed as ambiguousMigration'
+    },
+    {
+      id: 'multi-lane-arrangement-attributed',
+      description: 'helper reachable through fixture and raw owner arrangement lanes is explicitly arrangement-mixed, not owner-priority-collapsed',
+      detected: evaluation.rows.some((row) => row.file === 'tests/generated/arrangement-mixed-helper.ts' && row.effectiveWrapper === 'migrationArrangementMixed' && row.callerAttribution.some((caller) => caller.includes('migrationFixtureDb')) && row.callerAttribution.some((caller) => caller.includes('migrationOwnerDbClient'))),
+      detail: 'arrangement-only mixed lanes must retain per-caller migrationFixtureDb and migrationOwnerDbClient attribution'
     },
     {
       id: 'sql-shape-comment-inline-select',

@@ -789,9 +789,46 @@ function registryEntryMatchesRow(entry: GateCRegistryEntry, row: QueryScanRow) {
 }
 
 
+function stripCastExpressions(value: string): string {
+  let out = '';
+  let index = 0;
+  while (index < value.length) {
+    const castStart = /^cast\s*\(/i.exec(value.slice(index));
+    if (!castStart) {
+      out += value[index]!;
+      index += 1;
+      continue;
+    }
+    const openParen = index + castStart[0].length - 1;
+    let depth = 0;
+    let end = -1;
+    let asIndex = -1;
+    for (let cursor = openParen; cursor < value.length; cursor += 1) {
+      const character = value[cursor]!;
+      if (character === '(') depth += 1;
+      if (character === ')') {
+        depth -= 1;
+        if (depth === 0) {
+          end = cursor;
+          break;
+        }
+      }
+      if (depth === 1 && asIndex < 0 && /^\s+as\s+/i.test(value.slice(cursor))) asIndex = cursor;
+    }
+    if (end < 0 || asIndex < 0) {
+      out += value[index]!;
+      index += 1;
+      continue;
+    }
+    out += stripCastExpressions(value.slice(openParen + 1, asIndex).trim());
+    index = end + 1;
+  }
+  return out;
+}
+
 function normalizeSensitiveOutputItem(item: string) {
   let normalized = item.trim().replace(/\s+/g, ' ');
-  normalized = normalized.replace(/\bcast\s*\(\s*((?:[a-z_][a-z0-9_]*\.)?[a-z_][a-z0-9_]*)\s+as\s+[^)]+\)/gi, '$1');
+  normalized = stripCastExpressions(normalized);
   normalized = normalized.replace(/::\s*[a-z_][a-z0-9_]*(?:\s*\([^)]*\))?(?:\s*\[\s*\])?/gi, '');
   normalized = normalized.replace(/^\(\s*((?:[a-z_][a-z0-9_]*\.)?[a-z_][a-z0-9_]*)\s*\)(?=\s+(?:as\s+)?[a-z_][a-z0-9_]*)/i, '$1');
   return normalized.trim();
