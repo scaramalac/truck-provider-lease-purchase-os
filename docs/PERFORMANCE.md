@@ -19,6 +19,17 @@ Covered query groups:
 
 CI runs the same smoke test after two lifecycle simulation passes and uploads the JSON artifact. The artifact now separates serial and concurrent timings and includes the row-count scale under test so reviewers can distinguish a small-fixture measurement from a meaningful concurrency regression.
 
+The default synthetic performance fixture remains 30 contractors over 12 months so regression tests and CI stay deterministic. In a disposable synthetic database, a controlled scale-up drill can seed a larger fixture before running the smoke test:
+
+```bash
+ALLOW_DESTRUCTIVE_RESET=1 npm run db:reset
+npm run db:migrate
+PERFORMANCE_FIXTURE_CONTRACTORS=100 PERFORMANCE_FIXTURE_MONTHS=24 npm run db:seed
+npm run test:performance
+```
+
+`PERFORMANCE_FIXTURE_CONTRACTORS` accepts 30 through 250 and `PERFORMANCE_FIXTURE_MONTHS` accepts 12 through 48. Larger monthly horizons create the needed open synthetic accounting periods before posting fixture settlements. These bounds are fixture-safety rails, not capacity targets; runtimes remain environment-dependent and the drill remains non-production synthetic evidence.
+
 ## Latest local synthetic evidence
 
 | Query group | Rows | Serial p50 | Serial p95 | Serial max | Concurrent p95 |

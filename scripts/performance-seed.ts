@@ -5,6 +5,26 @@ import { calculatePerformanceSnapshots } from '@/lib/performance/calculation-ser
 
 const metricCodes = defaultPerformanceMetricDefinitions.map((definition) => definition.code);
 
+export type PerformanceFixtureScale = {
+  contractorCount: number;
+  monthCount: number;
+};
+
+function integerInRange(value: string | undefined, fallback: number, label: string, minimum: number, maximum: number) {
+  if (value === undefined || value === '') return fallback;
+  if (!/^\d+$/.test(value)) throw new Error(`${label} must be an integer`);
+  const parsed = Number(value);
+  if (parsed < minimum || parsed > maximum) throw new Error(`${label} must be from ${minimum} through ${maximum}`);
+  return parsed;
+}
+
+export function performanceFixtureScale(env: Record<string, string | undefined> = process.env): PerformanceFixtureScale {
+  return {
+    contractorCount: integerInRange(env.PERFORMANCE_FIXTURE_CONTRACTORS, 30, 'PERFORMANCE_FIXTURE_CONTRACTORS', 30, 250),
+    monthCount: integerInRange(env.PERFORMANCE_FIXTURE_MONTHS, 12, 'PERFORMANCE_FIXTURE_MONTHS', 12, 48)
+  };
+}
+
 type ScenarioProfile = {
   roadsideRate: number;
   accidentRate: number;
@@ -64,10 +84,11 @@ function monthPeriod(monthIndex: number) {
   return { start: start.toISOString().slice(0, 10), end: end.toISOString().slice(0, 10), label: start.toISOString().slice(0, 7) };
 }
 
-function scenarioProfile(index: number, monthIndex: number): ScenarioProfile {
+function scenarioProfile(index: number, monthIndex: number, totalMonths: number): ScenarioProfile {
   const profile = { ...baseline };
-  const improvement = monthIndex / 11;
-  const deterioration = monthIndex / 11;
+  const progressionDenominator = Math.max(1, totalMonths - 1);
+  const improvement = monthIndex / progressionDenominator;
+  const deterioration = monthIndex / progressionDenominator;
   switch (index) {
     case 1:
       Object.assign(profile, { roadsideRate: 0.2, speedingRate: 0.1, hosRate: 0, telematicsRate: 0.2, inspectionRate: 100, cargoRate: 100, onTimeRate: 99, revenueAttainment: 108, rpmAttainment: 105, deadheadRate: 8, paymentTimeliness: 100 });
@@ -373,6 +394,18 @@ async function postPerformanceSettlementJournals(db: PoolClient, organizationId:
     [organizationId]
   );
 
+  for (const periodEnd of [...new Set(statements.rows.map((statement) => statement.period_end.slice(0, 10)))]) {
+    const [year, month] = periodEnd.split('-').map(Number);
+    if (!year || !month) throw new Error(`invalid synthetic performance fixture settlement period end ${periodEnd}`);
+    const monthStart = `${year}-${String(month).padStart(2, '0')}-01`;
+    const monthEnd = new Date(Date.UTC(year, month, 0)).toISOString().slice(0, 10);
+    await db.query(
+      `insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status)
+       values($1,$2,$3::date,$4::date,'open') on conflict do nothing`,
+      [organizationId, legalEntityId, monthStart, monthEnd]
+    );
+  }
+
   let linked = 0;
   for (const statement of statements.rows) {
     const batchSourceReference = `performance-settlement-${statement.id}`;
@@ -448,6 +481,7 @@ async function postPerformanceSettlementJournals(db: PoolClient, organizationId:
 }
 
 export async function seedPerformanceFleet(db: PoolClient, organizationId: string, ownerId: string) {
+  const scale = performanceFixtureScale();
   const policy = await db.query<{ id: string }>(
     `insert into performance_scorecard_policies(organization_id,code,name,population_type,status)
      values($1,'SYNTHETIC_CONTRACTOR_PERFORMANCE','Synthetic contractor performance scorecard','independent_contractor','approved_for_synthetic_modeling')
@@ -491,7 +525,7 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
   );
 
   const contractorIds: string[] = [];
-  for (let index = 1; index <= 30; index += 1) {
+  for (let index = 1; index <= scale.contractorCount; index += 1) {
     const tenureStart = index % 3 === 0 ? '2023-06-01T12:00:00Z' : index % 3 === 1 ? '2025-06-01T12:00:00Z' : '2026-06-01T12:00:00Z';
     const contractor = await db.query<{ id: string }>(
       `insert into contractors(organization_id,legal_name,email,status,activated_at,synthetic)
@@ -518,7 +552,7 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
   }
 
   const driverRows: Array<{ contractorIndex: number; driverId: string; sequence: number; driverType: string }> = [];
-  for (let index = 1; index <= 30; index += 1) {
+  for (let index = 1; index <= scale.contractorCount; index += 1) {
     const driverCount = index === 18 || index === 30 ? 3 : 1;
     for (let sequence = 1; sequence <= driverCount; sequence += 1) {
       const driverType = index === 19 ? 'company_driver' : driverCount > 1 ? (sequence === 1 ? 'owner_operator' : 'additional_contractor_driver') : index === 20 ? 'lease_purchase_contractor' : index % 2 === 0 ? 'owner_operator' : 'lease_purchase_contractor';
@@ -573,12 +607,12 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
     ]);
   };
 
-  for (const contractorIndexNumber of Array.from({ length: 30 }, (_, idx) => idx + 1)) {
+  for (const contractorIndexNumber of Array.from({ length: scale.contractorCount }, (_, idx) => idx + 1)) {
     const contractorId = contractorIds[contractorIndexNumber - 1]!;
     const drivers = driverRows.filter((row) => row.contractorIndex === contractorIndexNumber);
-    for (let monthIndex = 0; monthIndex < 12; monthIndex += 1) {
+    for (let monthIndex = 0; monthIndex < scale.monthCount; monthIndex += 1) {
       const period = monthPeriod(monthIndex);
-      const profile = scenarioProfile(contractorIndexNumber, monthIndex);
+      const profile = scenarioProfile(contractorIndexNumber, monthIndex, scale.monthCount);
       const inactiveNew = profile.insufficient && monthIndex < 10;
       const monitoredMiles = inactiveNew ? 0 : profile.insufficient ? 300 : 8200 + (contractorIndexNumber % 5) * 350 + (monthIndex % 3) * 120;
       const drivingHours = inactiveNew ? 0 : Math.round(monitoredMiles / 38);
@@ -884,5 +918,5 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
       [organizationId, observationRows.length + exposureRows.length + loadRows.length, observationRows.length, ingestionHash]
     );
   }
-  return { contractors: contractorIds.length, drivers: driverRows.length, observations: observationRows.length, settlementJournalsLinked, calculation };
+  return { contractors: contractorIds.length, drivers: driverRows.length, months: scale.monthCount, observations: observationRows.length, settlementJournalsLinked, calculation };
 }
