@@ -125,6 +125,20 @@ jobs:
       - id: request_server_environment_probe
         name: Verify request server refuses controlled operations credentials
         run: npm run test:request-server-env
+      - id: request_server_environment_attestation
+        name: Attest staging-like request server environment isolation
+        run: npm run attest:request-server-env
+        env:
+          DATABASE_URL_SYSTEM: controlled-system-attestation-canary
+          MIGRATION_DATABASE_URL: controlled-migration-attestation-canary
+      - id: request_server_environment_attestation_upload
+        name: Upload request server environment attestation
+        uses: actions/upload-artifact@v4
+        with:
+          name: request-server-environment-attestation
+          path: .deployment-attestation/request-server-environment.json
+          retention-days: 30
+          if-no-files-found: error
       - id: playwright_install
         run: npx playwright install chromium
       - id: e2e_tests

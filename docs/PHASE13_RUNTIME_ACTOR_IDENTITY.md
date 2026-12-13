@@ -68,7 +68,7 @@ The database actor-class enforcement is active, but synthetic request-lane syste
 - `.env.staging.example` and `.env.production.example` intentionally exclude `DATABASE_URL_SYSTEM` from the long-running runtime contract;
 - `deploy/scripts/validate-environment.sh` now defaults to request-serving validation and hard-fails if `DATABASE_URL_SYSTEM` or `MIGRATION_DATABASE_URL` is present, even when empty, while its explicit `controlled-operations` lane may retain those job-only credentials;
 - `deploy/env/staging-operations.env.example` carries `DATABASE_URL_SYSTEM` only as a controlled job value;
-- request-server startup now fails closed if `DATABASE_URL_SYSTEM` or `MIGRATION_DATABASE_URL` is present in its own process environment, including empty values; deployed-environment attestation remains an open AUTH-B preparation artifact.
+- request-server startup now fails closed if `DATABASE_URL_SYSTEM` or `MIGRATION_DATABASE_URL` is present in its own process environment, including empty values; staging-like production-server attestation writes machine readiness/environment-absence evidence without credential values, while any future real deployed-environment attestation remains tied to approved nonproduction deployment evidence.
 
 This is a deliberate incremental boundary: `0223` removes mutable actor spoofing and separates credentials/pools, but it does not yet claim complete request-env system-credential extraction.
 

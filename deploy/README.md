@@ -9,6 +9,6 @@ Provider-neutral operational scripts for Phase 13. They do not deploy services o
 - `scripts/grant-runtime-access.sh`: reapplies migration-governed least-privilege grants for every registered actor role after migrations or restore drills;
 - `scripts/check-runtime-role-topology.sh`: resolves serving/controlled roles from `runtime_actor_role_policy` and fails closed on inheritance, elevated PostgreSQL role attributes, or authority-transfer membership involving runtime roles/the migration owner;
 - `scripts/check-runtime-privileges.sh`: verifies representative actor-role insert/update/function-execute privilege boundaries for the supplied runtime URL without printing secrets;
-- `scripts/staging-smoke.sh`: runs synthetic staging migrations, runtime grants, seed, and validation checks.
+- `scripts/staging-smoke.sh`: runs synthetic staging migrations, runtime grants, seed, validation checks, and staging-like request-server environment attestation evidence.
 
 Database URLs are read from the process environment. `scripts/pg_exec.py` converts them to libpq `PG*` variables inside the child process so passwords are not passed as command-line arguments. Do not write database URLs to files or pass them through shared logs.
