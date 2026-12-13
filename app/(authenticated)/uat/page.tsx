@@ -32,9 +32,9 @@ export default async function UatPage() {
       (select count(*) from purchase_schedules where status in ('completed','terminated'))::text schedule_outcomes,
       (select count(*) from title_transfer_events)::text title_events,
       (select count(*) from kpi_snapshots)::text kpi_snapshots,
-      (select count(*) from audit_events)::text audit_events,
+      (select count(*) from audit_events where organization_id=$1)::text audit_events,
       (select count(*) from performance_score_snapshots)::text performance_snapshots,
-      (select count(*) from performance_alert_events)::text performance_alert_events`);
+      (select count(*) from performance_alert_events)::text performance_alert_events`, [context.organizationId]);
     const contractors = await db.query(`select legal_name,status,email from contractors where synthetic=true order by legal_name limit 5`);
     const equipment = await db.query(`select unit_type,unit_number,model_year,make,model,status from equipment_units where synthetic=true order by unit_type,unit_number limit 8`);
     const programs = await db.query(`select code,label from program_options order by code limit 8`);
