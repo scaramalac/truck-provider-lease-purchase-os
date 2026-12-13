@@ -434,14 +434,14 @@ const baseCutCallPathInventory: CutCallPathEntry[] = [
   entry({
     id: 'audit-log-system-fallback',
     file: 'lib/audit.ts',
-    requestPath: 'Any request path that calls auditLog without an existing transaction client',
+    requestPath: 'Controlled non-request audit fallback; request-runtime caller-class fallback is governed',
     functions: ['auditLog'],
     accessClasses: ['systemdb'],
     lanes: ['system'],
     identityTables: [],
     coveredDirectCalls: { systemdb: 1 },
-    currentUse: 'Falls back to broad system-lane SQL for audit event insertion outside the caller transaction.',
-    cutoverRequirement: 'Move audit fallback insertion into a narrow governed append-only audit function or require caller transaction context explicitly.',
+    currentUse: 'Management/contractor no-client fallback uses governed audit_insert_scoped. The residual direct systemDb branch remains only for input outside the management/contractor scoped branch when no caller client is supplied; there is no current machine-enumerated request-runtime system/anonymous no-client call, while controlled non-request system-job compatibility is the sole justified exception.',
+    cutoverRequirement: 'Keep the residual branch machine-registered in lib/audit-fallback-exception.ts as the narrow audit-log-system-fallback controlled-system exception; ratchet zero request-runtime system/anonymous no-client call sites and no additional systemDb use, or remove/require transaction context in a separately approved cutover.',
     conformanceClass: 'external-system-lane',
     priority: 'high'
   }),

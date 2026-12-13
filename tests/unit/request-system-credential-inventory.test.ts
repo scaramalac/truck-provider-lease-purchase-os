@@ -3,9 +3,10 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { systemDb } from '@/lib/db';
+import { controlledSystemAuditFallbackException } from '@/lib/audit-fallback-exception';
 
 const approvedSystemDbFiles = [
-  'lib/audit.ts',
+  controlledSystemAuditFallbackException.file,
 ];
 
 const approvedAuditFallbacks = [
@@ -130,8 +131,10 @@ describe('request system-credential extraction inventory', () => {
     expect(actual).toEqual(approvedSystemDbFiles);
   });
 
-  it('ratchets the exact post-CUT-core audit fallback call inventory before caller-class cutover', () => {
-    expect(auditFallbackInventory()).toEqual([...approvedAuditFallbacks]);
+  it('ratchets the exact no-client audit fallback inventory and zero request-runtime system/anonymous call sites', () => {
+    const actual = auditFallbackInventory();
+    expect(actual).toEqual([...approvedAuditFallbacks]);
+    expect(actual.filter(([, , actorType]) => actorType === 'system' || actorType === 'anonymous')).toEqual([]);
   });
 
   it('keeps the signature webhook route on governed anonymous functions without request-path systemDb', () => {
