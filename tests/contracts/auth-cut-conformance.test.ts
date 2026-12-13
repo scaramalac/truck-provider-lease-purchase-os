@@ -7,6 +7,7 @@ import bcrypt from 'bcryptjs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { PoolClient, QueryResult } from 'pg';
 import { systemDb, withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { suffix } from '../unit/helpers';
 import { contractFor, forbiddenAuthOutputKeys } from './auth-cut-contract';
 
@@ -88,7 +89,7 @@ async function expectRejectedBoolean(work: Promise<QueryResult<Row>>, sensitiveV
 async function createFixture(options: { mfaSecretPackage?: string; multiOrganization?: boolean } = {}): Promise<Fixture> {
   const unique = suffix();
   const email = `synthetic.cut.${unique}@example.invalid`;
-  return migrationDb(async (db) => {
+  return migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(
       `insert into organizations(legal_name,organization_type) values($1,'carrier') returning id`,
       [`Synthetic CUT Org ${unique}`]
@@ -180,7 +181,7 @@ describe('AUTH-A contract-first CUT consumer conformance', () => {
     const nullHashEmail = `synthetic.cut.nullhash.${suffix()}@example.invalid`;
     const throttledEmail = `synthetic.cut.throttled.${suffix()}@example.invalid`;
     const inactiveEmail = `synthetic.cut.inactive.${suffix()}@example.invalid`;
-    await migrationDb(async (db) => {
+    await migrationFixtureDb(async (db) => {
       await db.query(
         `insert into users(email,full_name,status,password_hash) values($1,'Synthetic CUT Malformed Hash','active','not-a-bcrypt-hash'),($2,'Synthetic CUT Null Hash','active',null),($3,'Synthetic CUT Throttled','active',$4),($5,'Synthetic CUT Inactive','suspended',$4)`,
         [malformedHashEmail, nullHashEmail, throttledEmail, passwordHash, inactiveEmail]
@@ -291,7 +292,7 @@ describe('AUTH-A contract-first CUT consumer conformance', () => {
 
     await expectNoSuccessfulRows(anonymous<Row>(`select * from public.auth_resolve_session('not-a-valid-token',false)`));
     const { sessionTokenHash: expiredSessionHash } = await completeLogin(fixture);
-    await migrationDb(async (db) => db.query(
+    await migrationFixtureDb(async (db) => db.query(
       `update auth_sessions set expires_at=now()-interval '1 minute' where session_token_hash=$1`,
       [expiredSessionHash]
     ));
@@ -306,7 +307,7 @@ describe('AUTH-A contract-first CUT consumer conformance', () => {
 
     const { sessionTokenHash: siblingSessionHash } = await completeLogin(fixture);
     expect((await anonymous<Row>(`select * from public.auth_resolve_session($1,false)`, [siblingSessionHash])).rows).toHaveLength(1);
-    await migrationDb(async (db) => db.query(`update users set status='suspended' where id=$1`, [fixture.userId]));
+    await migrationFixtureDb(async (db) => db.query(`update users set status='suspended' where id=$1`, [fixture.userId]));
     await expectNoSuccessfulRows(anonymous<Row>(`select * from public.auth_resolve_session($1,false)`, [siblingSessionHash]), [siblingSessionHash]);
   });
 
@@ -425,7 +426,7 @@ describe('AUTH-A contract-first CUT consumer conformance', () => {
     const unique = suffix();
     const invitedEmail = `synthetic.cut.invitee.${unique}@example.invalid`;
     const invitationToken = randomHash();
-    const setup = await migrationDb(async (db) => {
+    const setup = await migrationFixtureDb(async (db) => {
       const organization = await db.query<{ id: string }>(
         `insert into organizations(legal_name,organization_type) values($1,'carrier') returning id`,
         [`Synthetic CUT Invite Org ${unique}`]
@@ -515,7 +516,7 @@ describe('AUTH-A contract-first CUT consumer conformance', () => {
     const fixture = await createFixture();
     const { sessionTokenHash } = await completeLogin(fixture);
     const resetToken = randomHash();
-    await migrationDb(async (db) => db.query(
+    await migrationFixtureDb(async (db) => db.query(
       `insert into password_reset_tokens(user_id,token_hash,expires_at) values($1,$2,now()+interval '1 hour')`,
       [fixture.userId, sha256(resetToken)]
     ));
@@ -530,11 +531,11 @@ describe('AUTH-A contract-first CUT consumer conformance', () => {
 
     const expiredResetToken = randomHash();
     const revokedResetToken = randomHash();
-    await migrationDb(async (db) => db.query(
+    await migrationFixtureDb(async (db) => db.query(
       `insert into password_reset_tokens(user_id,token_hash,expires_at) values($1,$2,now()-interval '1 minute')`,
       [fixture.userId, sha256(expiredResetToken)]
     ));
-    await migrationDb(async (db) => db.query(
+    await migrationFixtureDb(async (db) => db.query(
       `insert into password_reset_tokens(user_id,token_hash,expires_at,revoked_at) values($1,$2,now()+interval '1 hour',now())`,
       [fixture.userId, sha256(revokedResetToken)]
     ));

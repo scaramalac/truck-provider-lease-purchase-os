@@ -2,7 +2,8 @@ import '../load-env-helper';
 import fs from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { systemDb, withDbContext } from '@/lib/db';
+import { withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { listIdentityUserProjection } from '@/lib/auth/identity-projection';
 import { scanRuntimeCutSurface } from '@/lib/cut-call-path-inventory';
 import { suffix } from './helpers';
@@ -13,7 +14,7 @@ function randomHash() {
 
 async function createProjectionFixture() {
   const unique = suffix();
-  return systemDb(async (db) => {
+  return migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(
       `insert into organizations(legal_name,organization_type) values($1,'carrier') returning id`,
       [`Synthetic Identity Projection Org ${unique}`]
@@ -76,7 +77,7 @@ async function createProjectionFixture() {
     );
 
     return { organizationId, otherOrganizationId, sessionTokenHash, expiredSessionTokenHash, revokedSessionTokenHash, activeTargetId, inactiveUserTargetId, inactiveMemberTargetId, crossTenantTargetId };
-  }, process.env.MIGRATION_DATABASE_URL);
+  });
 }
 
 describe('auth identity display projection cutover', () => {

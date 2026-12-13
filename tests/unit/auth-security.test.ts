@@ -2,13 +2,14 @@ import { readFileSync } from 'node:fs';
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { generateTotpCode, generateTotpSecret, verifyTotp, verifyTotpStep, base32Decode } from '@/lib/mfa';
 import { encryptSecret, decryptSecret, hashToken, randomToken } from '@/lib/crypto';
 
 
 async function insertContextSession(userId: string, organizationId?: string | null) {
   const sessionHash = hashToken(randomToken());
-  await systemDb(async (db) => {
+  await migrationFixtureDb(async (db) => {
     await db.query(
       `insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at,selected_organization_id) values($1,$2,true,now()+interval '1 hour',$3)`,
       [userId, sessionHash, organizationId ?? null]
@@ -50,7 +51,7 @@ describe('authentication and authorization controls', () => {
 
 
   it('uses only an explicitly selected active organization membership for session context', async () => {
-    const userId = await systemDb(async (db) => {
+    const userId = await migrationFixtureDb(async (db) => {
       const user = await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com'`);
       const secondOrg = await db.query<{ id: string }>(`insert into organizations(legal_name,organization_type) values('Synthetic Second Organization','equipment_lessor') on conflict do nothing returning id`);
       let secondOrgId = secondOrg.rows[0]?.id;
@@ -79,7 +80,7 @@ describe('authentication and authorization controls', () => {
 
 
   it('scopes contractor portal identity to the selected organization', async () => {
-    const result = await systemDb(async (db) => {
+    const result = await migrationFixtureDb(async (db) => {
       const user = await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com'`);
       const secondOrgId = (await db.query<{ id: string }>(`select id from organizations where legal_name='Synthetic Second Organization'`)).rows[0]!.id;
       const primaryOrgId = (await db.query<{ organization_id: string }>(
@@ -105,7 +106,7 @@ describe('authentication and authorization controls', () => {
 
   it('separates contractor permission provenance from management document authority', async () => {
     const email = `synthetic-dual-role-${Date.now()}@example.invalid`;
-    const setup = await systemDb(async (db) => {
+    const setup = await migrationFixtureDb(async (db) => {
       const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Dual Role','active',false) returning id`, [email]);
       await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`, [organization.rows[0]!.id, user.rows[0]!.id]);
@@ -127,7 +128,7 @@ describe('authentication and authorization controls', () => {
   it('first invitation acceptance activates one credential and active accounts cannot accept password-setting invitations', async () => {
     const { acceptInvitationAction } = await import('@/lib/actions/admin-users');
     const email = `synthetic-invite-${Date.now()}@example.invalid`;
-    const setup = await systemDb(async (db) => {
+    const setup = await migrationFixtureDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Invite Race','invited',true) returning id`, [email]);
       const firstToken = randomToken(32);
@@ -172,7 +173,7 @@ describe('authentication and authorization controls', () => {
     const email = `synthetic-invite-race-${Date.now()}@example.invalid`;
     const firstToken = randomToken(32);
     const secondToken = randomToken(32);
-    const organizationIds = await systemDb(async (db) => {
+    const organizationIds = await migrationFixtureDb(async (db) => {
       const orgs = await db.query<{ id: string }>(`select id from organizations order by created_at limit 2`);
       expect(orgs.rows.length).toBeGreaterThanOrEqual(2);
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Invite Concurrent Race','invited',true) returning id`, [email]);
@@ -199,7 +200,7 @@ describe('authentication and authorization controls', () => {
     const { acceptInvitationAction } = await import('@/lib/actions/admin-users');
     const email = `synthetic-invite-suspended-${Date.now()}@example.invalid`;
     const token = randomToken(32);
-    await systemDb(async (db) => {
+    await migrationFixtureDb(async (db) => {
       const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Suspended Invite','invited',true) returning id`, [email]);
       await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'invited')`, [organization.rows[0]!.id, user.rows[0]!.id]);
@@ -225,7 +226,7 @@ describe('authentication and authorization controls', () => {
   it('reuses exact password-reset retries and permits only one unresolved reset token per user', async () => {
     const { issuePasswordResetToken } = await import('@/lib/auth/token-issuance');
     const email = `synthetic-reset-${Date.now()}@example.invalid`;
-    const setup = await systemDb(async (db) => {
+    const setup = await migrationFixtureDb(async (db) => {
       const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
       const organizationId = organization.rows[0]!.id;
       const target = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required,password_hash) values($1,'Synthetic Reset Race','active',true,'not-a-real-hash') returning id`, [email]);

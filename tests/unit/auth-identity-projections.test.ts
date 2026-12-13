@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import type { PoolClient, QueryResultRow } from 'pg';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { suffix } from './helpers';
 
 type Fixture = {
@@ -61,7 +62,7 @@ async function insertRole(db: PoolClient, organizationId: string, userId: string
 
 async function createFixture(): Promise<Fixture> {
   const unique = suffix();
-  return systemDb(async (db) => {
+  return migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(
       `insert into organizations(legal_name,organization_type) values($1,'carrier') returning id`,
       [`Synthetic Projection Org ${unique}`]
