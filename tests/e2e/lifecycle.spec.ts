@@ -1,9 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import '../load-env-helper';
 import { systemDb } from '../../lib/db';
-import { decryptSecret } from '../../lib/crypto';
+import { migrationFixtureDb } from '../../scripts/fixture-db';
+import { encryptSecret } from '../../lib/crypto';
 import { generateTotpCode } from '../../lib/mfa';
-import { completePasswordVerifiedMfaSetup } from './mfa-setup-helper';
 
 const ownerEmail = 'info@truckprovider.com';
 
@@ -13,18 +13,23 @@ function password() {
   return value;
 }
 
+const knownTestTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+
 async function signInOwner(page: Page) {
-  const enrollment = await systemDb(async (db) => db.query<{ secret_ciphertext: string }>(`select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 and me.confirmed_at is not null and me.disabled_at is null limit 1`, [ownerEmail]));
-  await systemDb(async (db) => db.query(`update mfa_enrollments set last_otp_step=null where user_id=(select id from users where email=$1)`, [ownerEmail]));
+  await migrationFixtureDb(async (db) => {
+    await db.query(
+      `insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at,disabled_at,last_otp_step)
+       select id,$2,now(),null,null from users where email=$1
+       on conflict(user_id) do update set secret_ciphertext=excluded.secret_ciphertext,confirmed_at=excluded.confirmed_at,disabled_at=null,last_otp_step=null`,
+      [ownerEmail, encryptSecret(knownTestTotpSecret)]
+    );
+    await db.query(`update users set mfa_enabled=true where email=$1`, [ownerEmail]);
+  });
   await page.goto('/login');
   await page.locator('input[name="email"]').fill(ownerEmail);
   await page.locator('input[name="password"]').fill(password());
-  if (enrollment.rows[0]) await page.locator('input[name="otp"]').fill(generateTotpCode(decryptSecret(enrollment.rows[0].secret_ciphertext)));
+  await page.locator('input[name="otp"]').fill(generateTotpCode(knownTestTotpSecret));
   await page.getByRole('button', { name: 'Sign in' }).click();
-  if (!enrollment.rows[0]) {
-    await page.waitForURL(/mfa-setup/);
-    await completePasswordVerifiedMfaSetup(page, password());
-  }
   await page.waitForURL(/dashboard/);
 }
 

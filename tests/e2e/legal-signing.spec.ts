@@ -1,9 +1,9 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import '../load-env-helper';
 import { systemDb } from '../../lib/db';
-import { decryptSecret } from '../../lib/crypto';
+import { migrationFixtureDb } from '../../scripts/fixture-db';
+import { encryptSecret } from '../../lib/crypto';
 import { generateTotpCode } from '../../lib/mfa';
-import { completePasswordVerifiedMfaSetup } from './mfa-setup-helper';
 import bcrypt from 'bcryptjs';
 import { createGeneratedSignatureFixture } from '../unit/legal-signature-fixture';
 import { sha256Hex } from '../../lib/legal-workflow/signature-provider';
@@ -14,22 +14,23 @@ function password() {
   return value;
 }
 
+const knownTestTotpSecret = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+
 async function signIn(page: Page, email: string, destination: RegExp) {
-  const enrollment = await systemDb(async (db) => db.query<{ secret_ciphertext: string }>(
-    `select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 and me.confirmed_at is not null and me.disabled_at is null limit 1`, [email]
-  ));
-  await systemDb(async (db) => db.query(`update mfa_enrollments set last_otp_step=null where user_id=(select id from users where email=$1)`, [email]));
+  await migrationFixtureDb(async (db) => {
+    await db.query(
+      `insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at,disabled_at,last_otp_step)
+       select id,$2,now(),null,null from users where email=$1
+       on conflict(user_id) do update set secret_ciphertext=excluded.secret_ciphertext,confirmed_at=excluded.confirmed_at,disabled_at=null,last_otp_step=null`,
+      [email, encryptSecret(knownTestTotpSecret)]
+    );
+    await db.query(`update users set mfa_enabled=true where email=$1`, [email]);
+  });
   await page.goto('/login');
   await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(password());
-  if (enrollment.rows[0]) await page.locator('input[name="otp"]').fill(generateTotpCode(decryptSecret(enrollment.rows[0].secret_ciphertext)));
+  await page.locator('input[name="otp"]').fill(generateTotpCode(knownTestTotpSecret));
   await page.getByRole('button', { name: 'Sign in' }).click();
-  if (!enrollment.rows[0]) {
-    await Promise.race([page.waitForURL(/mfa-setup/), page.waitForURL(destination)]);
-    if (new URL(page.url()).pathname.includes('mfa-setup')) {
-      await completePasswordVerifiedMfaSetup(page, password());
-    }
-  }
   await page.waitForURL(destination);
 }
 
@@ -52,7 +53,7 @@ test('controlled signing prerequisite failures render operator errors without cr
   test.setTimeout(180000);
   const contractorEmail = 'synthetic.performance.contractor1@example.invalid';
   const ownerEmail = 'info@truckprovider.com';
-  const fixture = await systemDb(async (db) => {
+  const fixture = await migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
     const created = await createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail });
     await db.query(
@@ -138,7 +139,7 @@ test('synthetic signing wizard completes contractor signature and carrier counte
   test.setTimeout(180000);
   const contractorEmail = 'synthetic.performance.contractor1@example.invalid';
   const ownerEmail = 'info@truckprovider.com';
-  const fixture = await systemDb(async (db) => {
+  const fixture = await migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
     const created = await createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail });
     await db.query(
@@ -249,7 +250,7 @@ test('contractor decline creates an explicit terminal synthetic lifecycle outcom
   test.setTimeout(180000);
   const contractorEmail = 'synthetic.performance.contractor1@example.invalid';
   const ownerEmail = 'info@truckprovider.com';
-  const fixture = await systemDb(async (db) => {
+  const fixture = await migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
     return createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail });
   });
@@ -298,7 +299,7 @@ test('contractor decline creates an explicit terminal synthetic lifecycle outcom
 test('manual wet-signature evidence requires review before lifecycle completion evidence', async ({ browser }: { browser: Browser }) => {
   test.setTimeout(120000);
   const ownerEmail = 'info@truckprovider.com';
-  const fixture = await systemDb(async (db) => {
+  const fixture = await migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
     return createGeneratedSignatureFixture(db, organization.rows[0]!.id, { contractorEmail: 'synthetic.performance.contractor1@example.invalid' });
   });
@@ -314,7 +315,7 @@ test('manual wet-signature evidence requires review before lifecycle completion 
   await expect(page).toHaveURL(new RegExp(`/legal-workflows/${fixture.workflow_instance_id}`));
   await expect(page.getByText('pending review').first()).toBeVisible();
   const reviewerEmail = `synthetic.independent.reviewer.${fixture.workflow_instance_id.slice(0, 8)}@example.invalid`;
-  await systemDb(async (db) => {
+  await migrationFixtureDb(async (db) => {
     const organization = await db.query<{ organization_id: string }>(`select organization_id from legal_workflow_instances where id=$1`, [fixture.workflow_instance_id]);
     const organizationId = organization.rows[0]!.organization_id;
     const reviewer = await db.query<{ id: string }>(
