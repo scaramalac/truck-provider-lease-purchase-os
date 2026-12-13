@@ -779,7 +779,9 @@ describe("CUT-admin governed-function behavior conformance", () => {
       "utf8",
     );
     expect(source).toContain("admin_session_inventory");
-    expect(source).not.toMatch(/from auth_sessions\b/);
+    expect(source).toContain("admin_identity_console_projection");
+    expect(source).toContain("getSessionTokenHash");
+    expect(source).not.toMatch(/\b(?:from|join|into|update)\s+(?:users|organization_memberships|user_roles|auth_sessions)\b/);
   });
 
 });
