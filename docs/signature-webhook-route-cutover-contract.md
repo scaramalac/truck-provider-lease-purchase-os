@@ -6,7 +6,7 @@ Preparation only. This contract does not implement webhook extraction and must n
 
 Required order: AUTH-A → CUT → webhook extraction → AUTH-B enforcement. Webhook extraction may proceed in parallel with CUT only because AUTH-A is integrated.
 
-The extraction migration is expected to use migration number `0226`; scoped audit native fields use `0227`; AUTH-B enforcement follows both, expected `0228` or the next free migration number. Production authorization remains blocked by named blocker `signature_webhook_system_credential_extraction`, and real signature-provider activation must be gated by `signature_provider_activation` requiring evidence that webhook extraction is complete.
+Scoped audit native fields use migration number `0226`; the webhook extraction migration follows as the next migration, expected `0227`; AUTH-B enforcement follows both, expected `0228` or the next free migration number. Production authorization remains blocked by named blocker `signature_webhook_system_credential_extraction`, and real signature-provider activation must be gated by `signature_provider_activation` requiring evidence that webhook extraction is complete.
 
 ## Current pre-extraction route boundary
 
@@ -20,7 +20,7 @@ Until the governed extraction interface exists, this boundary must remain exact:
 
 ## Required post-extraction application behavior
 
-When Agent4 publishes the `0226` interface, route cutover must:
+When Agent4 publishes the expected `0227` extraction interface, route cutover must:
 
 - call `signature_webhook_consume_rate_limit` through the approved request actor lane before reading webhook payload bytes;
 - pass only a SHA-256 rate-key hex digest, never raw IP addresses, forwarded headers, or other client metadata;

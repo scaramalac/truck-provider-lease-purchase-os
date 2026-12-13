@@ -30,11 +30,11 @@ describe('signature webhook route cutover contract', () => {
     expect(contract).toContain('60 accepted attempts and rejection of attempt 61');
   });
 
-  it.todo('post-0226 cutover: route consumes rate limit through the approved request actor lane before payload bytes are read');
-  it.todo('post-0226 cutover: route never sends raw IP/header material as a rate key and preserves exact 60/61 fixed-window behavior');
-  it.todo('post-0226 cutover: route performs bounded body reading before governed ingest and preserves oversized-payload rejection');
-  it.todo('post-0226 cutover: route never trusts caller-supplied verification state, caller-selected secrets, endpoint identity, organization id, provider id, or envelope id');
-  it.todo('post-0226 cutover: governed ingest preserves atomic intake/event/reconciliation/processing behavior, duplicate replay, quarantine redaction, and terminal watermark progression');
-  it.todo('post-0226 cutover: webhook route contains no request-path systemDb while direct anonymous/contractor webhook evidence-table access remains denied');
-  it.todo('post-0226 cutover: real signature-provider activation remains closed until signature_webhook_system_credential_extraction closure evidence satisfies signature_provider_activation');
+  it.todo('post-extraction cutover: route consumes rate limit through the approved request actor lane before payload bytes are read');
+  it.todo('post-extraction cutover: route never sends raw IP/header material as a rate key and preserves exact 60/61 fixed-window behavior');
+  it.todo('post-extraction cutover: route performs bounded body reading before governed ingest and preserves oversized-payload rejection');
+  it.todo('post-extraction cutover: route never trusts caller-supplied verification state, caller-selected secrets, endpoint identity, organization id, provider id, or envelope id');
+  it.todo('post-extraction cutover: governed ingest preserves atomic intake/event/reconciliation/processing behavior, duplicate replay, quarantine redaction, and terminal watermark progression');
+  it.todo('post-extraction cutover: webhook route contains no request-path systemDb while direct anonymous/contractor webhook evidence-table access remains denied');
+  it.todo('post-extraction cutover: real signature-provider activation remains closed until signature_webhook_system_credential_extraction closure evidence satisfies signature_provider_activation');
 });
