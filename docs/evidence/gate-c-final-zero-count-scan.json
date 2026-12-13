@@ -1,5 +1,5 @@
 {
-  "artifact_payload_sha256": "c5c1136184f0811a9e3d44610e572bc4ba92174d99caa3be889785cc14447648",
+  "artifact_payload_sha256": "f56baab557ce26a28e67316eb782a4e27d46a24c3b02800c101a2f782a5a0aa3",
   "caller_aware_helper_attribution": {
     "enforced": true,
     "rule": "exact-target SQL inside a shared helper is attributed to every reachable caller; any runtime or unresolved reachable caller is a violation"
@@ -23,7 +23,7 @@
     "rule": "every query whose first argument is not completely statically resolved is a hard violation unless exactly registered"
   },
   "input": {
-    "implementation_commit_sha": "dd598d8e610e90bebdd41f4da8e3ca4fcfb6aeb4",
+    "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
     "integration_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
     "scan_root_clean": true,
     "scan_root_mode": "clean-detached-immutable-implementation-worktree",
@@ -31,7 +31,7 @@
     "scanner_file_hashes": [
       {
         "file": "scripts/gate-c-evidence-scan.ts",
-        "sha256": "819bdc1a46c69911d2717bbf2ae7207df23887992005a3160b59c83b3bb8f3cf"
+        "sha256": "dddfa967a151091708e3ed4303103ff63f00cfa8cff746e168f340fba57a479e"
       },
       {
         "file": "scripts/gate-c-evidence-registry.ts",
@@ -47,7 +47,7 @@
       }
     ],
     "scanner_files_outside_scanned_worktree": true,
-    "scanner_revision_sha256": "cee469aa5f35a712c9fb25bcd65e5c606a8324fbb74f32c52e5a6646013821e6"
+    "scanner_revision_sha256": "8593e44771e11d1cef8455dda4957a2c2ca2743ba0843bc3568ec58530d3413f"
   },
   "interpolation_conservatism": {
     "enforced": true,
@@ -217,11 +217,11 @@
   "reproducibility": {
     "byte_identical_canonical_json": true,
     "independent_scan_runs": 2,
-    "rerun_command": "npx tsx scripts/generate-gate-c-scan-artifact.ts --root <repository> --baseline cb086b1be5fbfb3a80e47a72f98a4e28da84a967 --implementation-commit dd598d8e610e90bebdd41f4da8e3ca4fcfb6aeb4 --out docs/evidence/gate-c-final-zero-count-scan.json",
-    "scanner_execution_copy_sha256": "e6133817e1105b233b36b6fd44e857465a4fdd0dff0faa98dc900cbb46a858a3",
+    "rerun_command": "npx tsx scripts/generate-gate-c-scan-artifact.ts --root <repository> --baseline cb086b1be5fbfb3a80e47a72f98a4e28da84a967 --implementation-commit 7f81121c551375c6d885883a80905f92e04d9cd3 --out docs/evidence/gate-c-final-zero-count-scan.json",
+    "scanner_execution_copy_sha256": "99496b730dac6b309c2f8986e53c7354a210f8d0ab37b26c6bc57b6fa6fa49fd",
     "scanner_files_copied_outside_scanned_worktree": true
   },
-  "reproducibility_command": "npx tsx scripts/generate-gate-c-scan-artifact.ts --root <repository> --baseline cb086b1be5fbfb3a80e47a72f98a4e28da84a967 --implementation-commit dd598d8e610e90bebdd41f4da8e3ca4fcfb6aeb4 --out docs/evidence/gate-c-final-zero-count-scan.json",
+  "reproducibility_command": "npx tsx scripts/generate-gate-c-scan-artifact.ts --root <repository> --baseline cb086b1be5fbfb3a80e47a72f98a4e28da84a967 --implementation-commit 7f81121c551375c6d885883a80905f92e04d9cd3 --out docs/evidence/gate-c-final-zero-count-scan.json",
   "rows": [
     {
       "callerAttribution": [
@@ -32629,8 +32629,8 @@
     "final_closure_ready": true,
     "stage": "closure-candidate"
   },
-  "scanner_implementation_sha256": "cee469aa5f35a712c9fb25bcd65e5c606a8324fbb74f32c52e5a6646013821e6",
-  "scanner_revision": "cee469aa5f35a712c9fb25bcd65e5c606a8324fbb74f32c52e5a6646013821e6",
+  "scanner_implementation_sha256": "8593e44771e11d1cef8455dda4957a2c2ca2743ba0843bc3568ec58530d3413f",
+  "scanner_revision": "8593e44771e11d1cef8455dda4957a2c2ca2743ba0843bc3568ec58530d3413f",
   "schema_version": "gate-c-zero-count-scan/v1",
   "scope": {
     "scanned_file_count": 322,
