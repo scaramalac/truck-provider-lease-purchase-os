@@ -162,6 +162,6 @@ describe('Phase 11 legal workflow persistence', () => {
     const organizationId = await firstOrganization();
     const event = await systemDb(async (db) => db.query<{ id: string }>(`select id from legal_workflow_events where organization_id=$1 limit 1`, [organizationId]));
     expect(event.rows[0]).toBeDefined();
-    await expect(systemDb(async (db) => db.query(`update legal_workflow_events set event_type='tampered' where organization_id=$1 and id=$2`, [organizationId, event.rows[0]!.id]))).rejects.toThrow(/cannot be updated|append-only|prevent/i);
+    await expect(systemDb(async (db) => db.query(`update legal_workflow_events set event_type='tampered' where organization_id=$1 and id=$2`, [organizationId, event.rows[0]!.id]))).rejects.toThrow(/cannot be updated|append-only|prevent|permission denied for table legal_workflow_events/i);
   });
 });

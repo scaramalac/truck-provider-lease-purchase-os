@@ -345,8 +345,8 @@ describe('transaction-specific contract generation', () => {
     ]) {
       await expect(systemDb(async (db) => db.query(statement))).rejects.toThrow(/immutable|cannot be deleted/);
     }
-    await expect(systemDb(async (db) => db.query(`update legal_document_approvals set decision_text='mutated' where organization_id=$1 and id=$2`, [fixture.organizationId,fixture.approvalId]))).rejects.toThrow(/append-only|cannot be UPDATE/);
-    await expect(systemDb(async (db) => db.query(`delete from legal_document_approvals where organization_id=$1 and id=$2`, [fixture.organizationId,fixture.approvalId]))).rejects.toThrow(/append-only|cannot be DELETE/);
+    await expect(systemDb(async (db) => db.query(`update legal_document_approvals set decision_text='mutated' where organization_id=$1 and id=$2`, [fixture.organizationId,fixture.approvalId]))).rejects.toThrow(/append-only|cannot be UPDATE|permission denied for table legal_document_approvals/);
+    await expect(systemDb(async (db) => db.query(`delete from legal_document_approvals where organization_id=$1 and id=$2`, [fixture.organizationId,fixture.approvalId]))).rejects.toThrow(/append-only|cannot be DELETE|permission denied for table legal_document_approvals/);
   });
 
   it('generates representative rendered packages for all four programs and the walk-away financing structure', async () => {

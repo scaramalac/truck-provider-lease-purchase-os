@@ -99,7 +99,7 @@ describe('purchase payment idempotency', () => {
       const deleted = await systemDb(async (db) => db.query(`delete from financial_migration_evidence where migration_name='0139_purchase_payment_idempotency'`));
       deletionDenied = deleted.rowCount === 0;
     } catch (error) {
-      deletionDenied = /append-only|update or delete|violates row-level security/.test((error as Error).message);
+      deletionDenied = /append-only|update or delete|violates row-level security|permission denied for table financial_migration_evidence/.test((error as Error).message);
     }
     expect(deletionDenied).toBe(true);
     const preserved = await systemDb(async (db) => db.query<{ count: string }>(
