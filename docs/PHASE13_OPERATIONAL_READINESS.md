@@ -17,8 +17,9 @@ The validator reads `infra/policy/staging-operational-readiness.json` and checks
 3. **Environment drift detection** — runtime and job-only operations examples contain exactly the expected non-overlapping key sets, preventing undocumented environment contract drift.
 4. **Secrets-rotation evidence checklists** — required rotation evidence fields exist before any real rotation is approved.
 5. **Cost-ceiling policy validation** — staging remains synthetic-only, activation-disabled, and cost-ceiling-controlled at the approved planning ceiling.
+6. **Runtime role topology validation** — staging smoke resolves serving/controlled runtime roles from `runtime_actor_role_policy` and fails closed on role inheritance, elevated PostgreSQL role attributes, or authority-transfer membership involving runtime roles/the migration owner.
 
-For runtime privilege governance, the validator requires `deploy/scripts/grant-runtime-access.sh` to delegate to `public.align_runtime_privileges(...)`, rejects direct broad privilege mutations in that wrapper, and verifies that migration `0221` retains the migration-maintained `schema_migrations` revocation/read-only grant controls. Privilege policy remains migration-owned rather than duplicated into shell scripts.
+For runtime privilege governance, the validator requires `deploy/scripts/grant-runtime-access.sh` to delegate to `public.align_runtime_privileges(...)`, rejects direct broad privilege mutations in that wrapper, and verifies that migration `0221` retains the migration-maintained `schema_migrations` revocation/read-only grant controls. Privilege policy remains migration-owned rather than duplicated into shell scripts. Role-topology validation is continuous deployment/readiness evidence and does not replace the migration-time fail-closed checks in `0223`.
 
 A passing result means the static operational controls are internally consistent. It does not prove that a real staging service exists or that provider-native monitoring/backups are configured.
 

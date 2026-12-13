@@ -7,6 +7,7 @@ Provider-neutral operational scripts for Phase 13. They do not deploy services o
 - `scripts/restore-database.sh <environment> <backup-file>`: restores only after explicit destructive-restore confirmation into `RESTORE_DATABASE_URL` and after verifying the target database's `app.environment` identity;
 - `scripts/provision-runtime-roles.py`: creates or updates separated synthetic actor database login roles before migrations without printing credential material;
 - `scripts/grant-runtime-access.sh`: reapplies migration-governed least-privilege grants for every registered actor role after migrations or restore drills;
+- `scripts/check-runtime-role-topology.sh`: resolves serving/controlled roles from `runtime_actor_role_policy` and fails closed on inheritance, elevated PostgreSQL role attributes, or authority-transfer membership involving runtime roles/the migration owner;
 - `scripts/check-runtime-privileges.sh`: verifies representative actor-role insert/update/function-execute privilege boundaries for the supplied runtime URL without printing secrets;
 - `scripts/staging-smoke.sh`: runs synthetic staging migrations, runtime grants, seed, and validation checks.
 

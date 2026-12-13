@@ -144,6 +144,21 @@ describe('Phase 13 operational readiness validator', () => {
     expect(result.stderr).toContain('deploy/scripts/staging-smoke.sh missing required control');
   });
 
+  it('fails when the runtime role topology check is commented out of staging smoke', () => {
+    const root = copyFixtureTree();
+    const smokePath = path.join(root, 'deploy/scripts/staging-smoke.sh');
+    writeFileSync(
+      smokePath,
+      readFileSync(smokePath, 'utf8').replace(
+        'bash deploy/scripts/check-runtime-role-topology.sh',
+        '# bash deploy/scripts/check-runtime-role-topology.sh'
+      )
+    );
+    const result = runValidator(root);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('deploy/scripts/staging-smoke.sh missing required control');
+  });
+
   it('fails when schema migration privileges are only present in a SQL comment', () => {
     const root = copyFixtureTree();
     const migrationPath = path.join(root, 'db/migrations/0221_runtime_privilege_governance.sql');
