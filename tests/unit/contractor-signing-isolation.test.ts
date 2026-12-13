@@ -40,13 +40,12 @@ const triggerProtectedRegistryTables = [
   'purchase_payment_events',
   'signature_events',
   'signature_package_intent_records',
-  'signature_webhook_processing_events',
   'workflow_events'
 ];
 
 const legitimateContractorInsertTables = new Set(['audit_events', 'evidence_references', 'performance_access_logs']);
 const transitionalLegacyTriggerProtectedTables = new Set(['ancillary_service_catalog', 'ancillary_service_charge_events']);
-const noAccessTriggerProtectedTables = new Set(['signature_webhook_intake']);
+const noAccessTriggerProtectedTables = new Set(['signature_webhook_intake', 'signature_webhook_processing_events']);
 const expectedTriggerProtectedTables = [
   ...triggerProtectedRegistryTables,
   ...transitionalLegacyTriggerProtectedTables,
