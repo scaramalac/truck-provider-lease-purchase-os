@@ -31,8 +31,6 @@ const approvedAuditFallbacks = [
   ['lib/actions/lifecycle.ts', 44, 'management', 'contractor.application_submitted'],
   ['lib/actions/lifecycle.ts', 95, 'management', 'contractor.compliance_record_created'],
   ['lib/actions/lifecycle.ts', 276, 'management', 'purchase.payment_conflict_rejected'],
-  ['lib/actions/performance-analytics.ts', 27, 'management', 'performance.alert_rule_updated'],
-  ['lib/actions/performance-analytics.ts', 47, 'management', 'performance.alert_event_updated'],
   ['lib/actions/performance-operations.ts', 34, 'management', 'performance.violation_updated'],
   ['lib/actions/performance-operations.ts', 61, 'management', 'performance.equipment_incident_adjudicated'],
   ['lib/actions/performance-operations.ts', 86, 'management', 'performance.complaint_investigated'],

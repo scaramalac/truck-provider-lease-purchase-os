@@ -1,9 +1,11 @@
 import '../load-env-helper';
 import { randomUUID } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import { auditLog } from '@/lib/audit';
-import { systemDb } from '@/lib/db';
+import { systemDb, withDbContext } from '@/lib/db';
 import { firstContractor, firstOrganization, firstUser, suffix } from './helpers';
 
 type AuditRow = {
@@ -18,6 +20,49 @@ type AuditRow = {
   business_config_version_id: string | null;
   contract_instance_id: string | null;
 };
+
+function sourceFiles(directory: string): string[] {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const filePath = join(directory, entry.name);
+    if (entry.isDirectory()) return sourceFiles(filePath);
+    return /\.tsx?$/.test(entry.name) ? [filePath] : [];
+  }).sort();
+}
+
+function scanNestedBareAuditLogs(file: string, text: string) {
+  const sourceFile = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+  const violations: string[] = [];
+  const expressionText = (node: ts.CallExpression) => node.expression.getText(sourceFile);
+  const scanCallback = (callback: ts.Node, contextName: string) => {
+    const visitNested = (node: ts.Node): void => {
+      if (ts.isCallExpression(node) && expressionText(node) === 'auditLog' && node.arguments.length < 2) {
+        const position = sourceFile.getLineAndCharacterOfPosition(node.getStart(sourceFile));
+        violations.push(`${file}:${position.line + 1} bare auditLog inside ${contextName}`);
+      }
+      ts.forEachChild(node, visitNested);
+    };
+    visitNested(callback);
+  };
+  const visit = (node: ts.Node): void => {
+    if (ts.isCallExpression(node)) {
+      const contextName = expressionText(node);
+      if (contextName === 'withDbContext' || contextName === 'systemDb') {
+        for (const argument of node.arguments) {
+          if (ts.isArrowFunction(argument) || ts.isFunctionExpression(argument)) scanCallback(argument, contextName);
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sourceFile);
+  return violations;
+}
+
+function nestedBareAuditLogViolations() {
+  return ['app', 'lib']
+    .flatMap((root) => sourceFiles(root))
+    .flatMap((file) => scanNestedBareAuditLogs(file, readFileSync(file, 'utf8')));
+}
 
 async function auditRow(organizationId: string, action: string) {
   return systemDb(async (db) => db.query<AuditRow>(
@@ -39,6 +84,66 @@ describe('CUT audit_insert_scoped native pass-through', () => {
     expect(source).toContain("if (input.actorType === 'contractor' && !input.contractorId) throw new Error('contractor-scoped audit insertion requires contractor scope')");
     expect(source).not.toContain('auditCompatibility');
     expect(source).not.toContain('compatibilityReference');
+  });
+
+  it('ratchets the rule that bare audit fallback must not cross transaction connections', () => {
+    const badWithDbContext = scanNestedBareAuditLogs('fixture.ts', `
+      async function bad() {
+        await withDbContext({ actorType: 'management' }, async (db) => {
+          await db.query('select 1');
+          await auditLog({ action: 'bad' });
+        });
+      }
+    `);
+    const badSystemDb = scanNestedBareAuditLogs('fixture.ts', `
+      async function bad() {
+        await systemDb(async (db) => {
+          await db.query('select 1');
+          await auditLog({ action: 'bad' });
+        });
+      }
+    `);
+    const explicitClient = scanNestedBareAuditLogs('fixture.ts', `
+      async function good() {
+        await withDbContext({ actorType: 'management' }, async (db) => {
+          await auditLog({ action: 'good' }, db);
+        });
+      }
+    `);
+    expect(badWithDbContext).toHaveLength(1);
+    expect(badWithDbContext[0]).toContain('withDbContext');
+    expect(badSystemDb).toHaveLength(1);
+    expect(badSystemDb[0]).toContain('systemDb');
+    expect(explicitClient).toEqual([]);
+    expect(nestedBareAuditLogViolations()).toEqual([]);
+
+    const documentation = readFileSync('docs/PHASE13_RUNTIME_ACTOR_IDENTITY.md', 'utf8');
+    expect(documentation).toContain('Audit evidence must never cross connections within one logical transaction');
+    expect(documentation).toContain('indirect helper flows');
+    expect(documentation).toContain('bare separate-connection fallback is not a nested-transaction mechanism');
+
+    const performanceSource = readFileSync('lib/actions/performance-analytics.ts', 'utf8');
+    expect(performanceSource).toMatch(/performance\.alert_rule_updated[\s\S]*?\}, db\);/);
+    expect(performanceSource).toMatch(/performance\.alert_event_updated[\s\S]*?\}, db\);/);
+  });
+
+  it('regression-probes nested audit writes after an outer audit insert on the same transaction connection', async () => {
+    const tag = suffix();
+    const organizationId = await firstOrganization();
+    const actorUserId = await firstUser();
+    const firstAction = `test.cut_audit_nested_outer_${tag}`;
+    const secondAction = `test.cut_audit_nested_inner_${tag}`;
+    const rows = await withDbContext({ actorType: 'management', organizationId, userId: actorUserId }, async (db) => {
+      await auditLog({ organizationId, actorUserId, actorType: 'management', action: firstAction, entityType: 'test_cut_audit' }, db);
+      await auditLog({ organizationId, actorUserId, actorType: 'management', action: secondAction, entityType: 'test_cut_audit' }, db);
+      return db.query<{ action: string; chain_sequence: string; previous_chain_hash: string | null; chain_hash: string | null }>(
+        `select action,chain_sequence::text,previous_chain_hash,chain_hash from audit_events where organization_id=$1 and action=any($2::text[]) order by chain_sequence`,
+        [organizationId, [firstAction, secondAction]]
+      );
+    });
+    expect(rows.rows.map((row) => row.action)).toEqual([firstAction, secondAction]);
+    expect(BigInt(rows.rows[1]!.chain_sequence)).toBeGreaterThan(BigInt(rows.rows[0]!.chain_sequence));
+    expect(rows.rows[1]!.previous_chain_hash).toBe(rows.rows[0]!.chain_hash);
   });
 
   it('uses the governed function for management fallback audits while preserving native evidence fields exactly', async () => {
