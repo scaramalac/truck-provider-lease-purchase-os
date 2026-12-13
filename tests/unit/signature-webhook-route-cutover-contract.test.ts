@@ -4,6 +4,14 @@ import { describe, expect, it } from 'vitest';
 
 const routePath = 'app/api/webhooks/signature/[provider]/[organizationId]/route.ts';
 const contractPath = 'docs/signature-webhook-route-cutover-contract.md';
+const inventorySourcePath = 'lib/cut-call-path-inventory.ts';
+const inventoryDocPath = 'docs/CUT_CALL_PATH_INVENTORY.md';
+const extractionIntegrationCommit = 'c4f1733bd457a965cbe6f41660baf29e9904db69';
+const signatureWebhookCompletionIds = [
+  'signature-webhook-rate-limit-system-lane',
+  'signature-webhook-configuration-system-lane',
+  'signature-webhook-ingest-system-lane'
+];
 
 describe('signature webhook route cutover contract', () => {
   it('ratchets the exact implemented governed-function route boundary', () => {
@@ -38,6 +46,26 @@ describe('signature webhook route cutover contract', () => {
     expect(contract).toContain('p_validation_secrets text[]');
   });
 
-  it.todo('production activation evidence: register and close signature_webhook_system_credential_extraction only after a reviewed extraction closure lane');
+  it('registers webhook extraction closure through existing machine evidence without provider activation', () => {
+    const contract = readFileSync(contractPath, 'utf8');
+    const inventorySource = readFileSync(inventorySourcePath, 'utf8');
+    const inventoryDoc = readFileSync(inventoryDocPath, 'utf8');
+
+    expect(contract).toContain('signature_webhook_system_credential_extraction` is closed for the webhook-extraction scope');
+    expect(contract).toContain('registered by existing machine artifacts rather than by a new migration or registry mechanism');
+    expect(contract).toContain(`Integration commit \`${extractionIntegrationCommit}\``);
+    expect(contract).toContain('tests/unit/signature-webhook-route-cutover-contract.test.ts');
+    expect(contract).toContain('tests/unit/signature-webhook-control-plane.test.ts');
+    expect(contract).toContain('tests/unit/signature-webhook-hardening.test.ts');
+    expect(contract).toContain('does not activate a real signature provider');
+    expect(contract).toContain('`signature_provider_activation` remains an open production gate');
+
+    for (const id of signatureWebhookCompletionIds) {
+      expect(inventorySource).toContain(`id: '${id}'`);
+      expect(inventorySource).toContain(`'${id}': 'CUT complete:`);
+      expect(inventoryDoc).toContain(`| \`${id}\` | governed-cutover-complete |`);
+    }
+  });
+
   it.todo('production activation evidence: satisfy signature_provider_activation before any real signature-provider activation');
 });
