@@ -7,7 +7,7 @@ if [[ "$environment" != "staging" ]]; then
   exit 64
 fi
 
-bash deploy/scripts/validate-environment.sh "$environment"
+bash deploy/scripts/validate-environment.sh "$environment" controlled-operations
 
 if [[ -z "${SEED_OWNER_PASSWORD:-}" ]]; then
   echo "refusing staging smoke: SEED_OWNER_PASSWORD is required for synthetic seed creation" >&2

@@ -32,9 +32,16 @@ Controlled job-only values include `MIGRATION_DATABASE_URL`, `DATABASE_URL_SYSTE
 
 From the repository root on the deployment operator's machine or controlled job runner:
 
+Validate the long-running request-serving environment without controlled-job credentials:
+
 ```bash
-export CONFIRM_ENVIRONMENT=staging
-bash deploy/scripts/validate-environment.sh staging
+CONFIRM_ENVIRONMENT=staging bash deploy/scripts/validate-environment.sh staging request-serving
+```
+
+Validate the combined deployment-operator environment used by migration/seed/backup jobs only in the controlled-operations lane:
+
+```bash
+CONFIRM_ENVIRONMENT=staging bash deploy/scripts/validate-environment.sh staging controlled-operations
 ```
 
 Provision separated synthetic actor database roles before the first migration, then run database migrations twice to prove repeatability and atomic post-batch privilege alignment:

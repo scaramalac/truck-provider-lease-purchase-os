@@ -37,7 +37,7 @@ Every deployable environment has these independent attributes:
 - `PRIVATE_STORAGE_ROOT`: environment-specific private storage location;
 - secret references for email/storage/monitoring/provider adapters.
 
-The validation script in `deploy/scripts/validate-environment.sh` checks the contract without needing a cloud provider. It intentionally rejects localhost databases, placeholder values, inherited preview bypasses, mismatched operator confirmation, and shared database role identities across anonymous, management, contractor, controlled-system, migration, and backup credentials for staging/production.
+The validation script in `deploy/scripts/validate-environment.sh` checks the contract without needing a cloud provider. It intentionally rejects localhost databases, placeholder values, inherited preview bypasses, mismatched operator confirmation, and shared database role identities across anonymous, management, contractor, controlled-system, migration, and backup credentials for staging/production. Its default `request-serving` lane hard-fails if `DATABASE_URL_SYSTEM` is present, even when empty; the explicit `controlled-operations` lane is the only validation mode that may retain that controlled-job credential.
 
 ## IaC skeleton
 
@@ -53,7 +53,7 @@ Provider bindings are deliberately not hard-coded. Management has not selected/p
 
 New scripts are intentionally provider-independent:
 
-- `deploy/scripts/validate-environment.sh` — validates deployment environment shape and safety confirmations;
+- `deploy/scripts/validate-environment.sh` — validates deployment environment shape and safety confirmations, with separate request-serving and controlled-operations lanes;
 - `deploy/scripts/backup-database.sh` — creates a compressed PostgreSQL custom-format backup plus SHA-256 manifest;
 - `deploy/scripts/restore-database.sh` — restores a backup into an explicitly named target only after destructive-restore confirmation;
 - `deploy/scripts/provision-runtime-roles.py` — provisions separated synthetic actor login roles before migrations without printing credential material;

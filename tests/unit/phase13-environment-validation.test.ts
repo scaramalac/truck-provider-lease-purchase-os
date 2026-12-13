@@ -26,8 +26,10 @@ function environment(overrides: Record<string, string> = {}): NodeJS.ProcessEnv 
   };
 }
 
-function runValidate(env: NodeJS.ProcessEnv) {
-  return spawnSync('bash', ['deploy/scripts/validate-environment.sh', 'staging'], {
+function runValidate(env: NodeJS.ProcessEnv, lane?: 'request-serving' | 'controlled-operations') {
+  const args = ['deploy/scripts/validate-environment.sh', 'staging'];
+  if (lane) args.push(lane);
+  return spawnSync('bash', args, {
     cwd: repoRoot,
     env,
     encoding: 'utf8'
@@ -68,6 +70,48 @@ describe('Phase 13 database role isolation validation', () => {
     const result = runValidate(environment());
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('environment validation passed');
+  });
+
+  it('validates a request-serving environment without controlled migration credentials', () => {
+    const env = environment();
+    delete env.MIGRATION_DATABASE_URL;
+    delete env.BACKUP_DATABASE_URL;
+    const result = runValidate(env, 'request-serving');
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('environment validation passed for staging request-serving');
+  });
+
+  it('hard-fails when DATABASE_URL_SYSTEM is present in a default request-serving environment', () => {
+    const result = runValidate(environment({
+      DATABASE_URL_SYSTEM: 'postgresql://lpos_runtime_system:system-password@db.example.com:5432/lpos_staging'
+    }));
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('DATABASE_URL_SYSTEM must not be present in a request-serving environment');
+    expect(result.stderr).not.toContain('system-password');
+  });
+
+  it('hard-fails when DATABASE_URL_SYSTEM is present even with an empty value in an explicit request-serving environment', () => {
+    const result = runValidate(environment({
+      DATABASE_URL_SYSTEM: ''
+    }), 'request-serving');
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('DATABASE_URL_SYSTEM must not be present in a request-serving environment');
+  });
+
+  it('allows a distinct DATABASE_URL_SYSTEM only in controlled-operations validation', () => {
+    const result = runValidate(environment({
+      DATABASE_URL_SYSTEM: 'postgresql://lpos_runtime_system:system-password@db.example.com:5432/lpos_staging'
+    }), 'controlled-operations');
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain('environment validation passed for staging controlled-operations');
+  });
+
+  it('still rejects shared controlled-system and request runtime database roles in controlled-operations validation', () => {
+    const result = runValidate(environment({
+      DATABASE_URL_SYSTEM: 'postgresql://lpos_runtime_management:system-password@db.example.com:5432/lpos_staging'
+    }), 'controlled-operations');
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('DATABASE_URL_MANAGEMENT and DATABASE_URL_SYSTEM must use distinct database roles');
   });
 
   it('rejects runtime and migration URLs with the same user but different passwords', () => {

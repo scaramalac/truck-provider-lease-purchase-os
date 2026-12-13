@@ -206,7 +206,15 @@ describe('AUTH-A/CUT target conformance specifications', () => {
   });
 
   describe('request-runtime extraction attestation', () => {
-    it.todo('fails if DATABASE_URL_SYSTEM remains in request-runtime environment validation after CUT');
+    it('fails if DATABASE_URL_SYSTEM is present in request-serving environment validation', () => {
+      const script = readFileSync('deploy/scripts/validate-environment.sh', 'utf8');
+      const machineEvidence = readFileSync('tests/unit/phase13-environment-validation.test.ts', 'utf8');
+      expect(script).toContain('environment_lane="${2:-request-serving}"');
+      expect(script).toContain('if [[ "$environment_lane" == "request-serving" && -v DATABASE_URL_SYSTEM ]]; then');
+      expect(script).toContain('DATABASE_URL_SYSTEM must not be present in a request-serving environment');
+      expect(machineEvidence).toContain('hard-fails when DATABASE_URL_SYSTEM is present in a default request-serving environment');
+      expect(machineEvidence).toContain('allows a distinct DATABASE_URL_SYSTEM only in controlled-operations validation');
+    });
     it.todo('fails if any request path imports systemDb outside the approved controlled-job allowlist');
     it.todo('proves management and contractor request execution use separate runtime credentials after session resolution');
     it.todo('proves staging and production runtime environments do not contain DATABASE_URL_SYSTEM');

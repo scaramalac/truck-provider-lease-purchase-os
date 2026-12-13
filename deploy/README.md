@@ -2,7 +2,7 @@
 
 Provider-neutral operational scripts for Phase 13. They do not deploy services or activate production workflows.
 
-- `scripts/validate-environment.sh <environment>`: validates required environment shape, explicit operator confirmation, and distinct database role identities for runtime/migration/backup credentials;
+- `scripts/validate-environment.sh <environment> [request-serving|controlled-operations]`: validates required environment shape, explicit operator confirmation, and distinct database role identities for runtime/migration/backup credentials; request-serving validation is the default and hard-fails if `DATABASE_URL_SYSTEM` is present, even when empty, while controlled-operations validation permits that controlled-job credential and still checks role separation;
 - `scripts/backup-database.sh <environment>`: writes a PostgreSQL custom-format backup, SHA-256 digest, and manifest using `BACKUP_DATABASE_URL` for staging/production after proving backup role separation from the migration-maintained actor role registry;
 - `scripts/restore-database.sh <environment> <backup-file>`: restores only after explicit destructive-restore confirmation into `RESTORE_DATABASE_URL` and after verifying the target database's `app.environment` identity;
 - `scripts/provision-runtime-roles.py`: creates or updates separated synthetic actor database login roles before migrations without printing credential material;
