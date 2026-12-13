@@ -13,3 +13,14 @@ export function databaseUrlsUseDistinctRoles(migrationUrl: string | undefined, r
   const runtimeUsername = databaseUrlUsername(runtimeUrl);
   return Boolean(migrationUsername && runtimeUsername && migrationUsername !== runtimeUsername);
 }
+
+
+export function databaseUrlDatabaseName(rawUrl: string | undefined) {
+  if (!rawUrl) return null;
+  try {
+    const database = new URL(rawUrl).pathname.replace(/^\//, '');
+    return database ? decodeURIComponent(database) : null;
+  } catch {
+    return null;
+  }
+}

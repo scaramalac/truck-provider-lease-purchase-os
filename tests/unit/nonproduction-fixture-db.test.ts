@@ -2,7 +2,8 @@ import '../load-env-helper';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { migrationFixtureDb, requireMigrationOwnerFixtureDatabaseUrl } from '@/scripts/fixture-db';
+import type { PoolClient } from 'pg';
+import { migrationFixtureDb, requireMigrationOwnerFixtureDatabaseUrl, verifyMigrationOwnerExecutionAuthority } from '@/scripts/fixture-db';
 import { analyzeRepository, evaluateGateCRepositoryScan } from '@/scripts/gate-c-evidence-scan';
 import { runGateCPositiveControls } from '@/scripts/gate-c-positive-controls';
 
@@ -158,6 +159,30 @@ describe('non-production migration-owner fixture access', () => {
       'migration-arrangement-negative-control'
     ]));
   });
+
+  it('machine-verifies migration-owner execution authority fail-closed', async () => {
+    const authorityEnv = env({
+      APP_ENV: 'test',
+      MIGRATION_DATABASE_URL: migrationUrl,
+      DATABASE_URL_SYSTEM: 'postgresql://runtime_system:secret@localhost:5432/runtime'
+    });
+    const clientFor = (row: { database_name: string; current_role: string }) => ({
+      query: async () => ({ rows: [row] })
+    }) as unknown as PoolClient;
+    await expect(verifyMigrationOwnerExecutionAuthority(clientFor({ database_name: 'fixtures', current_role: 'migration_owner' }), authorityEnv)).resolves.toEqual({
+      databaseName: 'fixtures',
+      migrationRole: 'migration_owner'
+    });
+    await expect(verifyMigrationOwnerExecutionAuthority(clientFor({ database_name: 'other_fixture_db', current_role: 'migration_owner' }), authorityEnv)).rejects.toThrow(/database does not match/);
+    const productionLikeEnv = env({
+      APP_ENV: 'test',
+      MIGRATION_DATABASE_URL: 'postgresql://migration_owner:secret@localhost:5432/fixtures_prod',
+      DATABASE_URL_SYSTEM: 'postgresql://runtime_system:secret@localhost:5432/runtime'
+    });
+    await expect(verifyMigrationOwnerExecutionAuthority(clientFor({ database_name: 'fixtures_prod', current_role: 'migration_owner' }), productionLikeEnv)).rejects.toThrow(/production-like/);
+    await expect(verifyMigrationOwnerExecutionAuthority(clientFor({ database_name: 'fixtures', current_role: 'runtime_system' }), authorityEnv)).rejects.toThrow(/does not exactly match/);
+  });
+
 
   it('executes through the migration owner while preserving the database system actor context', async () => {
     const row = await migrationFixtureDb(async (db) => (await db.query<{ actor_type: string; current_role: string; lane: string }>(`select public.app_actor_type() actor_type,current_user current_role,(select lane from runtime_actor_role_policy where role_name=current_user) lane`)).rows[0]!);
