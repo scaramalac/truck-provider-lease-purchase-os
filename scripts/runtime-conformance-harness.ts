@@ -158,7 +158,7 @@ async function arrangeFixtures(owner: Client, proof: string): Promise<FixtureSta
   const managementEmail = `conformance-${proof}-owner@example.invalid`;
   const managementPassword = crypto.randomBytes(24).toString('base64url');
   const passwordHash = await bcrypt.hash(managementPassword, 10);
-  await owner.query('update public.users set email=$2,password_hash=$3,status=$4,mfa_required=true,updated_at=now() where id=$1', [managementUserId, managementEmail, passwordHash, 'active']);
+  await owner.query('update public.users set email=$2,full_name=$3,password_hash=$4,status=$5,mfa_required=true,updated_at=now() where id=$1', [managementUserId, managementEmail, `Runtime Conformance Owner ${proof}`, passwordHash, 'active']);
 
   const customRoleCode = `cfm_${proof}`;
   const customPermissionCode = `conformance.${proof}`;
@@ -710,6 +710,7 @@ export async function runRuntimeConformance(config: RuntimeConformanceConfig) {
     } else try {
       const result = await managementClient.query<Record<string, unknown>>('select code,name from public.roles order by code limit 5');
       const columns = exactKeys(result.rows[0]);
+      const everyReturnedRowExactlyCodeName = result.rows.every((row) => keysEqual(exactKeys(row), ['code', 'name']));
       const managementPolicy = catalog.policies.find((policy) => policy.tablename === 'roles' && policy.policyname === 'roles_management_reference_read');
       const managementRoleRows = await owner.query<{ role_name: string }>(
         `select role_name
@@ -727,6 +728,7 @@ export async function runRuntimeConformance(config: RuntimeConformanceConfig) {
         rowCount: result.rows.length,
         exactColumnList: columns,
         exactColumnsMatched: keysEqual(columns, ['code', 'name']),
+        everyReturnedRowExactlyCodeName,
         expectedManagementRole,
         policyName: managementPolicy?.policyname ?? null,
         policyRole: managementPolicy?.roles ?? null,
@@ -736,7 +738,7 @@ export async function runRuntimeConformance(config: RuntimeConformanceConfig) {
         sqlstate: null,
         failureText: null
       };
-      if (!(result.rows.length > 0 && keysEqual(columns, ['code', 'name']) && managementPolicy?.cmd === 'SELECT' && managementPolicy.qual === 'true' && policyRoleMatched)) {
+      if (!(result.rows.length > 0 && keysEqual(columns, ['code', 'name']) && everyReturnedRowExactlyCodeName && managementPolicy?.cmd === 'SELECT' && managementPolicy.qual === 'true' && policyRoleMatched)) {
         failures.push('managementRolesReferenceRead:evidence-mismatch');
       }
     } catch (error) {
