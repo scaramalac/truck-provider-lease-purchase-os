@@ -66,8 +66,8 @@ function backupFixture(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
 }
 
 describe('Phase 13 database role isolation validation', () => {
-  it('accepts distinct runtime, migration, and backup database roles', () => {
-    const result = runValidate(environment());
+  it('accepts distinct runtime, migration, and backup database roles in controlled-operations validation', () => {
+    const result = runValidate(environment(), 'controlled-operations');
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('environment validation passed');
   });
@@ -98,6 +98,21 @@ describe('Phase 13 database role isolation validation', () => {
     expect(result.stderr).toContain('DATABASE_URL_SYSTEM must not be present in a request-serving environment');
   });
 
+  it('hard-fails when MIGRATION_DATABASE_URL is present in a default request-serving environment', () => {
+    const result = runValidate(environment());
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('MIGRATION_DATABASE_URL must not be present in a request-serving environment');
+    expect(result.stderr).not.toContain('migration-password');
+  });
+
+  it('hard-fails when MIGRATION_DATABASE_URL is present even with an empty value in an explicit request-serving environment', () => {
+    const result = runValidate(environment({
+      MIGRATION_DATABASE_URL: ''
+    }), 'request-serving');
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('MIGRATION_DATABASE_URL must not be present in a request-serving environment');
+  });
+
   it('allows a distinct DATABASE_URL_SYSTEM only in controlled-operations validation', () => {
     const result = runValidate(environment({
       DATABASE_URL_SYSTEM: 'postgresql://lpos_runtime_system:system-password@db.example.com:5432/lpos_staging'
@@ -117,7 +132,7 @@ describe('Phase 13 database role isolation validation', () => {
   it('rejects runtime and migration URLs with the same user but different passwords', () => {
     const result = runValidate(environment({
       MIGRATION_DATABASE_URL: 'postgresql://lpos_runtime_anonymous:migration-password@db.example.com:5432/lpos_staging'
-    }));
+    }), 'controlled-operations');
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('DATABASE_URL and MIGRATION_DATABASE_URL must use distinct database roles');
   });
@@ -134,7 +149,7 @@ describe('Phase 13 database role isolation validation', () => {
     const result = runValidate(environment({
       MIGRATION_DATABASE_URL: 'postgresql://lpos_backup:migration-password@db.example.com:5432/lpos_staging',
       BACKUP_DATABASE_URL: 'postgresql://lpos_backup:backup-password@db.example.com:5432/lpos_staging'
-    }));
+    }), 'controlled-operations');
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('MIGRATION_DATABASE_URL and BACKUP_DATABASE_URL must use distinct database roles');
   });
@@ -144,7 +159,7 @@ describe('Phase 13 database role isolation validation', () => {
       DATABASE_URL: 'postgresql://lpos_runtime_anonymous:runtime-password@db.example.com:5432/lpos_staging?ssl=true',
       MIGRATION_DATABASE_URL: 'postgresql://lpos_migration:migration-password@db.example.com:5432/lpos_staging?ssl=true',
       BACKUP_DATABASE_URL: 'postgresql://lpos_backup:backup-password@db.example.com:5432/lpos_staging?ssl=true'
-    }));
+    }), 'controlled-operations');
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('environment validation passed');
   });

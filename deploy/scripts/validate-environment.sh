@@ -77,6 +77,10 @@ if [[ "$environment_lane" == "request-serving" && -v DATABASE_URL_SYSTEM ]]; the
   fail "DATABASE_URL_SYSTEM must not be present in a request-serving environment"
 fi
 
+if [[ "$environment_lane" == "request-serving" && -v MIGRATION_DATABASE_URL ]]; then
+  fail "MIGRATION_DATABASE_URL must not be present in a request-serving environment"
+fi
+
 if [[ "$expected_env" == "staging" || "$expected_env" == "production" ]]; then
   if [[ "${CONFIRM_ENVIRONMENT:-}" != "$expected_env" ]]; then
     fail "CONFIRM_ENVIRONMENT must exactly equal $expected_env"
