@@ -2,6 +2,7 @@ import '../load-env-helper';
 import { randomBytes } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { encryptSecret, hashToken, randomToken } from '@/lib/crypto';
 import { generateTotpCode, generateTotpSecret } from '@/lib/mfa';
 import { suffix } from './helpers';
@@ -52,7 +53,7 @@ async function expectRedirect(promise: Promise<unknown>) {
 async function createLoginFixture(options: { mfa?: boolean } = {}) {
   const unique = suffix();
   const email = `synthetic.cut.${unique}@example.invalid`;
-  return systemDb(async (db) => {
+  return migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(
       `insert into organizations(legal_name,organization_type) values($1,'carrier') returning id`,
       [`Synthetic CUT Org ${unique}`]
@@ -146,7 +147,7 @@ describe('CUT-core governed authentication conformance', () => {
     const fixture = await createLoginFixture();
     const expiredHash = randomBytes(32).toString('hex');
     const revokedHash = randomBytes(32).toString('hex');
-    await systemDb(async (db) => {
+    await migrationFixtureDb(async (db) => {
       await db.query(
         `insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at) values($1,$2,true,now()-interval '1 minute'),($1,$3,true,now()+interval '1 hour')`,
         [fixture.userId, expiredHash, revokedHash]
@@ -161,7 +162,7 @@ describe('CUT-core governed authentication conformance', () => {
   it('rejects cross-tenant organization selection without mutation and accepts an active membership', async () => {
     const fixture = await createLoginFixture();
     const sessionHash = randomBytes(32).toString('hex');
-    const second = await systemDb(async (db) => {
+    const second = await migrationFixtureDb(async (db) => {
       const other = await db.query<{ id: string }>(
         `insert into organizations(legal_name,organization_type) values($1,'carrier') returning id`,
         [`Synthetic CUT Other Org ${suffix()}`]
@@ -184,7 +185,7 @@ describe('CUT-core governed authentication conformance', () => {
     ));
     expect(unchanged.rows[0]!.selected_organization_id).toBe(fixture.organizationId);
 
-    await systemDb(async (db) => db.query(
+    await migrationFixtureDb(async (db) => db.query(
       `insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`,
       [second, fixture.userId]
     ));
@@ -198,7 +199,7 @@ describe('CUT-core governed authentication conformance', () => {
   it('requires password through governed replacement for initial MFA bootstrap material', async () => {
     const fixture = await createLoginFixture();
     const token = randomToken(32);
-    await systemDb(async (db) => db.query(
+    await migrationFixtureDb(async (db) => db.query(
       `insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at,selected_organization_id) values($1,$2,true,now()+interval '1 hour',$3)`,
       [fixture.userId, hashToken(token), fixture.organizationId]
     ));
@@ -228,7 +229,7 @@ describe('CUT-core governed authentication conformance', () => {
   it('proves permission provenance through the governed session access context', async () => {
     const fixture = await createLoginFixture();
     const sessionHash = randomBytes(32).toString('hex');
-    await systemDb(async (db) => {
+    await migrationFixtureDb(async (db) => {
       await db.query(`delete from user_roles where organization_id=$1 and user_id=$2`, [fixture.organizationId, fixture.userId]);
       for (const roleCode of ['contractor', 'dispatcher']) {
         await db.query(
@@ -240,7 +241,7 @@ describe('CUT-core governed authentication conformance', () => {
         `insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at,selected_organization_id) values($1,$2,true,now()+interval '1 hour',$3)`,
         [fixture.userId, sessionHash, fixture.organizationId]
       );
-    }, process.env.MIGRATION_DATABASE_URL);
+    });
     const context = await anonymous<{ roles: string[]; permissions: string[]; management_permissions: string[]; actor_hint: string }>(
       `select * from auth_session_access_context($1,$2)`,
       [sessionHash, fixture.organizationId]
