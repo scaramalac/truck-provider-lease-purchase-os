@@ -72,6 +72,8 @@ function coreArtifact(rootInput: string, integrationBaselineSha: string, impleme
   const scriptPath = process.argv[1] ? path.resolve(process.argv[1]) : '';
   const positive = runGateCPositiveControls();
   const scannerRevision = scannerRevisionHash(root);
+  const externallyPendingRegistryIds = gateCScanRegistry.filter((entry) => entry.disposition.startsWith('external-pending-')).map((entry) => entry.id);
+  const escalationResidualRegistryIds = gateCScanRegistry.filter((entry) => entry.disposition.startsWith('registered-escalation-pending-')).map((entry) => entry.id);
   return {
     schema_version: 'gate-c-zero-count-scan/v1',
     input: {
@@ -104,6 +106,13 @@ function coreArtifact(rootInput: string, integrationBaselineSha: string, impleme
       registry_sha256: sha256Text(fs.readFileSync(path.join(root, 'scripts/gate-c-evidence-registry.ts'), 'utf8')),
       required_entry_count: gateCScanRegistry.filter((entry) => entry.presence === 'required').length,
       converted_absent_entry_count: gateCScanRegistry.filter((entry) => entry.presence === 'converted-absent').length
+    },
+    scan_stage: {
+      stage: externallyPendingRegistryIds.length ? 'pre-integration-transitional' : 'closure-candidate',
+      final_closure_ready: externallyPendingRegistryIds.length === 0,
+      externally_pending_registry_ids: externallyPendingRegistryIds,
+      escalation_residual_registry_ids: escalationResidualRegistryIds,
+      closure_rule: 'external-pending rows are stage registrations only and must flip to integrated dispositions in the closure commit after owning lanes integrate'
     },
     scanner_revision: scannerRevision.scanner_revision_sha256,
     scanner_implementation_sha256: scannerRevision.scanner_revision_sha256,
