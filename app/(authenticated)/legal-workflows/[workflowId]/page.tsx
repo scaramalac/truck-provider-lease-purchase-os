@@ -4,7 +4,8 @@ import { AlertTriangle, ArrowLeft, FileText, LockKeyhole, Scale, ShieldCheck } f
 import { requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { beginManagementCountersignAction, cancelSyntheticPackageAction, prepareSyntheticSigningPackageAction, recalculateLegalWorkflowAction, submitManualExecutionAction, verifyManualExecutionAction } from '@/lib/actions/legal-workflow';
-import { buttonClass, Card, DataTable, MetricCard, PageHeader, Pill, secondaryButtonClass } from '@/components/ui/primitives';
+import { buttonClass, Card, DataTable, inputClass, MetricCard, PageHeader, Pill, secondaryButtonClass } from '@/components/ui/primitives';
+import { isUuid } from '@/lib/uuid';
 
 function listText(value: unknown): string {
   if (!Array.isArray(value) || value.length === 0) return '—';
@@ -21,6 +22,7 @@ function tone(status: string) {
 export default async function LegalWorkflowDetailPage({ params }: { params: Promise<{ workflowId: string }> }) {
   const { workflowId } = await params;
   const context = await requirePermission('legal.workflow.read');
+  if (!isUuid(workflowId)) notFound();
   const canManage = context.permissions.has('legal.workflow.manage');
   const canManageSignatures = context.permissions.has('legal.signature.manage');
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
@@ -98,7 +100,7 @@ export default async function LegalWorkflowDetailPage({ params }: { params: Prom
   if (!data) notFound();
   const { workflow } = data;
 
-  return <main className="space-y-6">
+  return <div className="space-y-6">
     <PageHeader
       eyebrow={<><Pill tone="blue">Legal workflow</Pill><Pill tone="amber">synthetic nonbinding</Pill><Pill tone="red">execution blocked</Pill></>}
       title={workflow.legal_name}
@@ -158,10 +160,10 @@ export default async function LegalWorkflowDetailPage({ params }: { params: Prom
       {canManageSignatures ? <Card title="Manual, wet-signature and notarization fallback" subtitle="For restricted documents only. Manual evidence is never represented as electronic completion; review verifies scan/hash evidence for synthetic lifecycle validation only.">
         <form action={submitManualExecutionAction} className="grid gap-3 lg:grid-cols-5">
           <input type="hidden" name="workflowInstanceId" value={workflow.id} />
-          <label className="grid gap-1 text-sm font-semibold lg:col-span-2">Document<select name="requiredDocumentInstanceId" required className="rounded-xl border border-border bg-background px-3 py-2">{data.documents.filter((document) => !['not_applicable','not_yet_applicable','fully_executed','executed_copy_delivered','active','superseded','archived'].includes(document.state)).map((document) => <option key={document.id} value={document.id}>{document.document_identifier} — {document.title}</option>)}</select></label>
-          <label className="grid gap-1 text-sm font-semibold">Execution method<select name="executionMethod" required className="rounded-xl border border-border bg-background px-3 py-2"><option value="wet_signature">wet signature</option><option value="notarized">notarized</option><option value="government_form">government form</option></select></label>
-          <label className="grid gap-1 text-sm font-semibold">Signed/scanned file<input type="file" name="manualExecutionFile" required accept=".pdf,.png,.jpg,.jpeg,.txt,.zip" className="rounded-xl border border-border bg-background px-3 py-2 text-xs" /></label>
-          <div className="flex items-end"><button type="submit" className={buttonClass}>Submit manual evidence</button></div>
+          <label className="grid min-w-0 gap-1 text-sm font-semibold lg:col-span-2">Document<select name="requiredDocumentInstanceId" required className={inputClass}>{data.documents.filter((document) => !['not_applicable','not_yet_applicable','fully_executed','executed_copy_delivered','active','superseded','archived'].includes(document.state)).map((document) => <option key={document.id} value={document.id}>{document.document_identifier} — {document.title}</option>)}</select></label>
+          <label className="grid min-w-0 gap-1 text-sm font-semibold">Execution method<select name="executionMethod" required className={inputClass}><option value="wet_signature">wet signature</option><option value="notarized">notarized</option><option value="government_form">government form</option></select></label>
+          <label className="grid min-w-0 gap-1 text-sm font-semibold">Signed/scanned file<input type="file" name="manualExecutionFile" required accept=".pdf,.png,.jpg,.jpeg,.txt,.zip" className={`${inputClass} text-xs`} /></label>
+          <div className="flex min-w-0 items-end"><button type="submit" className={buttonClass}>Submit manual evidence</button></div>
         </form>
         {data.manualExecutions.length > 0 ? <div className="mt-5 grid gap-3">{data.manualExecutions.map((manual) => <div key={manual.id} className="rounded-xl border border-border bg-panel/60 p-3">
           <div className="flex flex-wrap items-center justify-between gap-3"><div><strong>{manual.document_identifier} — {manual.title}</strong><div className="mt-1 text-xs text-muted">{manual.execution_method.replaceAll('_', ' ')} · {manual.original_filename ?? 'evidence file'} · received {manual.created_at.slice(0, 10)}</div></div><Pill tone={manual.verification_status === 'verified' ? 'green' : 'amber'}>{manual.verification_status.replaceAll('_', ' ')}</Pill></div>
@@ -203,5 +205,5 @@ export default async function LegalWorkflowDetailPage({ params }: { params: Prom
     <Card title="Dependency matrix evidence" subtitle="Cross-document dependencies resolved from the authoritative 41-document manifest.">
       <DataTable headers={['Document', 'Depends on', 'Type', 'Required']} rows={data.dependencies.map((dependency) => [dependency.document_identifier, dependency.depends_on ?? dependency.external_reference ?? 'unresolved', dependency.dependency_type.replaceAll('_', ' '), dependency.required ? 'yes' : 'no'])} />
     </Card>
-  </main>;
+  </div>;
 }
