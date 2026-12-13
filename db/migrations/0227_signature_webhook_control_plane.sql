@@ -11,7 +11,7 @@
 -- defense-in-depth rather than an internet-exposed credential.
 
 create or replace function signature_webhook_consume_rate_limit(
-  p_rate_key text,
+  p_rate_key_sha256 text,
   p_limit integer default 60
 )
 returns boolean
@@ -22,22 +22,19 @@ as $$
 #variable_conflict use_column
 declare
   v_request_count integer;
-  v_hashed_rate_key text;
 begin
-  if p_rate_key is null or btrim(p_rate_key) = '' or length(p_rate_key) > 512 then
+  if p_rate_key_sha256 is null or p_rate_key_sha256 !~ '^[0-9a-f]{64}$' then
     return false;
   end if;
   if p_limit is null or p_limit < 1 or p_limit > 10000 then
     return false;
   end if;
 
-  v_hashed_rate_key := encode(digest(p_rate_key, 'sha256'), 'hex');
-
   delete from signature_webhook_rate_limits
    where updated_at < now() - interval '10 minutes';
 
   insert into signature_webhook_rate_limits(rate_key, window_started_at, request_count, updated_at)
-  values(v_hashed_rate_key, now(), 1, now())
+  values(p_rate_key_sha256, now(), 1, now())
   on conflict(rate_key) do update set
     request_count = case
       when signature_webhook_rate_limits.window_started_at <= now() - interval '60 seconds' then 1
@@ -578,7 +575,7 @@ insert into runtime_security_definer_function_policy(
   rationale,
   migration_version
 ) values
-  ('public.signature_webhook_consume_rate_limit(text, integer)',false,false,false,false,true,'public webhook request runtime consumes a hashed fixed-window rate limit without direct table access','0227'),
+  ('public.signature_webhook_consume_rate_limit(text, integer)',false,false,false,false,true,'public webhook request runtime consumes a prehashed fixed-window rate limit without direct table access','0227'),
   ('public.signature_webhook_resolve_configuration(uuid, text, text)',false,false,false,false,true,'public webhook request runtime resolves only approved exact-endpoint synthetic configuration metadata','0227'),
   ('public.signature_webhook_ingest(uuid, text, text, jsonb, text, text[])',false,false,false,false,true,'public webhook request runtime ingests evidence only after database-reproduced signature and timestamp validation','0227')
 on conflict(function_identity) do nothing;

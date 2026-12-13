@@ -12,7 +12,7 @@ Only the synthetic provider is activated. Other providers fail closed at configu
 
 | Function | Anonymous execution | Interface evidence |
 |---|---:|---|
-| `public.signature_webhook_consume_rate_limit(text, integer)` | yes | Accepts the server-generated rate-key input, hashes it with SHA-256 inside the database before persistence, applies the existing 60-second fixed-window semantics, and returns only a boolean. Blank, overlong, or invalid limit inputs fail closed without writing raw IP/header material. |
+| `public.signature_webhook_consume_rate_limit(text, integer)` | yes | Accepts only a lowercase SHA-256 hexadecimal rate key prehashed by the server, applies the existing 60-second fixed-window semantics, and returns only a boolean. Non-SHA-256-shaped input or invalid limits fail closed, so raw IP/header material never enters the database function or table. |
 | `public.signature_webhook_resolve_configuration(uuid, text, text)` | yes | Returns configuration metadata only for an exact approved synthetic endpoint in the same organization. Wrong endpoint, pending/disabled/rejected configuration, and non-synthetic providers return no row. It returns the secret **reference**, not secret material. |
 | `public.signature_webhook_ingest(uuid, text, text, jsonb, text, text[])` | yes | Accepts organization/provider/endpoint, original headers, exact raw body, and server-derived validation secrets. There is deliberately no caller-supplied `verified` or approval boolean. |
 

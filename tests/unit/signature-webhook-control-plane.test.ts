@@ -102,8 +102,8 @@ async function createMatchingEnvelope(organizationId: string) {
     );
     const providerEnvelopeId = `synthetic-envelope-${suffix()}`;
     const envelope = await db.query<{ id: string; provider_envelope_id: string; status: string }>(
-      `insert into signature_envelopes(organization_id,signature_request_id,provider,provider_envelope_id,status)
-       values($1,$2,'synthetic',$3,'created') returning id,provider_envelope_id,status`,
+      `insert into signature_envelopes(organization_id,signature_request_id,provider,provider_envelope_id,status,created_at,updated_at)
+       values($1,$2,'synthetic',$3,'created','2000-01-01T00:00:00Z','2000-01-01T00:00:00Z') returning id,provider_envelope_id,status`,
       [organizationId, request.rows[0]!.id, providerEnvelopeId]
     );
     return envelope.rows[0]!;
@@ -297,12 +297,13 @@ describe('signature webhook control-plane functions', () => {
     expect(purgeEvidence.rows[0]).toMatchObject({ expired_count: '0', inserted_count: '1' });
   });
 
-  it('consumes fixed-window rate limits through a hashed key while anonymous runtime has no direct table access', async () => {
+  it('consumes fixed-window rate limits through a prehashed key while anonymous runtime has no direct table access', async () => {
     const rateKey = `sql-rate-${suffix()}`;
     await anonymousDb(async (db) => {
       for (let index = 0; index < 60; index += 1) {
-        expect((await db.query<{ signature_webhook_consume_rate_limit: boolean }>(`select signature_webhook_consume_rate_limit($1,60)`, [rateKey])).rows[0]!.signature_webhook_consume_rate_limit).toBe(true);
+        expect((await db.query<{ signature_webhook_consume_rate_limit: boolean }>(`select signature_webhook_consume_rate_limit($1,60)`, [sha256Hex(rateKey)])).rows[0]!.signature_webhook_consume_rate_limit).toBe(true);
       }
+      expect((await db.query<{ signature_webhook_consume_rate_limit: boolean }>(`select signature_webhook_consume_rate_limit($1,60)`, [sha256Hex(rateKey)])).rows[0]!.signature_webhook_consume_rate_limit).toBe(false);
       expect((await db.query<{ signature_webhook_consume_rate_limit: boolean }>(`select signature_webhook_consume_rate_limit($1,60)`, [rateKey])).rows[0]!.signature_webhook_consume_rate_limit).toBe(false);
     });
 
@@ -312,6 +313,8 @@ describe('signature webhook control-plane functions', () => {
     ));
     expect(stored.rows[0]).toMatchObject({ rate_key: sha256Hex(rateKey), request_count: 61 });
     expect(stored.rows[0]!.rate_key).not.toContain(rateKey);
+    const rawKeyRows = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from signature_webhook_rate_limits where rate_key=$1`, [rateKey]));
+    expect(Number(rawKeyRows.rows[0]!.count)).toBe(0);
 
     for (const table of ['signature_webhook_rate_limits', 'signature_provider_configurations', 'signature_webhook_intake', 'signature_webhook_processing_events', 'signature_reconciliation_runs']) {
       await expect(anonymousDb(async (db) => db.query(`select * from ${table} limit 1`))).rejects.toThrow(/permission denied/);
