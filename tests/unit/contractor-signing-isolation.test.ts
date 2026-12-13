@@ -8,7 +8,7 @@ import { createNonproductionSignatureEnvelope } from '@/lib/legal-workflow/signa
 import { beginContractorEmbeddedSigning, completeContractorEmbeddedSigning, declineContractorEmbeddedSigning, recordContractorElectronicConsent } from '@/lib/legal-workflow/contractor-signing';
 import { sha256Hex } from '@/lib/legal-workflow/signature-provider';
 import { firstOrganization } from './helpers';
-import { createGeneratedSignatureFixture } from './legal-signature-fixture';
+import { createGeneratedSignatureFixtureInMigrationLane } from './legal-signature-fixture';
 
 type ContractorContext = { organizationId: string; contractorId: string; userId: string };
 type Db = Pick<PoolClient, 'query'>;
@@ -92,7 +92,7 @@ async function createContractorPortalUser(organizationId: string, contractorId: 
 }
 
 async function createContractorEnvelopeFixture(organizationId: string, email = 'isolation-signer@example.invalid') {
-  const fixture = await systemDb(async (db) => createGeneratedSignatureFixture(db, organizationId));
+  const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId);
   const userId = await createContractorPortalUser(organizationId, fixture.contractor_id);
   const context = { organizationId, contractorId: fixture.contractor_id, userId };
   await contractorDb(context, async (db) => recordContractorElectronicConsent(db, {

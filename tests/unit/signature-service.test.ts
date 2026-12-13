@@ -5,10 +5,10 @@ import { describe, expect, it } from 'vitest';
 import { systemDb } from '@/lib/db';
 import { createNonproductionSignatureEnvelope, ingestSignatureWebhook, recordAffirmativeElectronicConsent } from '@/lib/legal-workflow/signature-service';
 import { firstOrganization } from './helpers';
-import { createGeneratedSignatureFixture } from './legal-signature-fixture';
+import { createGeneratedSignatureFixtureInMigrationLane } from './legal-signature-fixture';
 
 async function signatureReadyDocument(organizationId: string) {
-  return systemDb(async (db) => createGeneratedSignatureFixture(db, organizationId));
+  return createGeneratedSignatureFixtureInMigrationLane(organizationId);
 }
 
 describe('Phase 11 nonproduction signature service', () => {

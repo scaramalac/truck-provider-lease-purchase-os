@@ -1,4 +1,5 @@
 import type { PoolClient } from 'pg';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { captureTemplateSnapshots, generatePopulatedContractPackage, saveTransactionInput } from '@/lib/contracts/generation';
 import type { ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
 
@@ -89,7 +90,26 @@ export function signatureFixturePayload(input: {
   };
 }
 
+export const migrationOwnerFixtureLane: unique symbol = Symbol('migration-owner-fixture-lane');
+export type MigrationOwnerFixtureClient = PoolClient & { readonly [migrationOwnerFixtureLane]: true };
+
+export function asMigrationOwnerFixtureClient(db: PoolClient): MigrationOwnerFixtureClient {
+  return db as MigrationOwnerFixtureClient;
+}
+
+export async function createGeneratedSignatureFixtureInMigrationLane(organizationId: string, options: { contractorEmail?: string } = {}) {
+  return migrationFixtureDb(async (db) => createGeneratedSignatureFixtureWithMigrationOwner(asMigrationOwnerFixtureClient(db), organizationId, options));
+}
+
+export async function createGeneratedSignatureFixtureWithMigrationOwner(db: MigrationOwnerFixtureClient, organizationId: string, options: { contractorEmail?: string } = {}) {
+  return createGeneratedSignatureFixtureWithClient(db, organizationId, options);
+}
+
 export async function createGeneratedSignatureFixture(db: PoolClient, organizationId: string, options: { contractorEmail?: string } = {}) {
+  return createGeneratedSignatureFixtureWithClient(db, organizationId, options);
+}
+
+async function createGeneratedSignatureFixtureWithClient(db: PoolClient, organizationId: string, options: { contractorEmail?: string } = {}) {
   const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
   const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by case when email=$2 then 0 else 1 end,created_at limit 1`, [organizationId, options.contractorEmail ?? null]);
   const program = await db.query<{ id: string; code: 'B_STANDARD'; contractor_percent: string; gross_pool_percent: string; weekly_trailer_rent_cents: number; config_version_id: string; config_version: string; config_hash: string }>(

@@ -4,7 +4,7 @@ import { systemDb } from '@/lib/db';
 import { createNonproductionSignatureEnvelope, recordAffirmativeElectronicConsent, recordPackageIntent, createEmbeddedSigningSession, completeSyntheticEmbeddedSession, reconcileSignatureEnvelope } from '@/lib/legal-workflow/signature-service';
 import { createSignatureProviderAdapter, sha256Hex } from '@/lib/legal-workflow/signature-provider';
 import { firstOrganization } from './helpers';
-import { createGeneratedSignatureFixture } from './legal-signature-fixture';
+import { createGeneratedSignatureFixtureInMigrationLane } from './legal-signature-fixture';
 
 async function recipientSigner(db: Parameters<Parameters<typeof systemDb>[0]>[0], organizationId: string, envelopeId: string, role: string) {
   const result = await db.query<{ id: string; signatory_id: string }>(
@@ -17,8 +17,8 @@ async function recipientSigner(db: Parameters<Parameters<typeof systemDb>[0]>[0]
 describe('Phase 11 synthetic signing lifecycle', () => {
   it('requires package intent before embedded access and creates validated nonbinding execution/delivery evidence only after all recipients sign', async () => {
     const organizationId = await firstOrganization();
+    const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId);
     await systemDb(async (db) => {
-      const fixture = await createGeneratedSignatureFixture(db, organizationId);
       await recordAffirmativeElectronicConsent(db, {
         organizationId,
         contractorId: fixture.contractor_id,

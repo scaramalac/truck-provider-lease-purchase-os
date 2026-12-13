@@ -9,11 +9,11 @@ import {
   recordPackageIntent
 } from '@/lib/legal-workflow/signature-service';
 import { firstOrganization } from './helpers';
-import { createGeneratedSignatureFixture } from './legal-signature-fixture';
+import { createGeneratedSignatureFixtureInMigrationLane } from './legal-signature-fixture';
 
 async function createCompletedSignatureEvidence(organizationId: string) {
+  const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId);
   return systemDb(async (db) => {
-    const fixture = await createGeneratedSignatureFixture(db, organizationId);
     await recordAffirmativeElectronicConsent(db, {
       organizationId,
       contractorId: fixture.contractor_id,
