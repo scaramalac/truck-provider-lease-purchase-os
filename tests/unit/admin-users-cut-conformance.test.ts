@@ -3,7 +3,7 @@ import "../load-env-helper";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { PoolClient } from "pg";
 import { systemDb } from "@/lib/db";
-import { migrationFixtureDb } from "@/scripts/fixture-db";
+import { migrationDb, migrationFixtureDb } from "@/scripts/fixture-db";
 import { hashToken, randomToken } from "@/lib/crypto";
 import { firstOrganization, suffix } from "./helpers";
 import {
@@ -143,13 +143,6 @@ async function capture<T>(promise: Promise<T>): Promise<ActionOutcome<T>> {
   } catch (error) {
     return { kind: "thrown", error };
   }
-}
-
-// Post-behavior conformance oracle reads use the migration owner because the application action cannot be its own oracle.
-async function migrationDb<T>(work: (client: PoolClient) => Promise<T>): Promise<T> {
-  const connectionString = process.env.MIGRATION_DATABASE_URL;
-  if (!connectionString) throw new Error("MIGRATION_DATABASE_URL is required for migration-owner conformance oracle reads");
-  return systemDb(work, connectionString);
 }
 
 function expectNoSuccessfulAction<T>(outcome: ActionOutcome<T>) {

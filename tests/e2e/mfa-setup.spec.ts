@@ -103,7 +103,7 @@ test('password-verified MFA bootstrap renders accessibly on mobile and never red
 
   const evidence = await governedSessionEnrollmentEvidence(page);
   if (evidence.session.rows[0]?.email !== email) throw new Error('governed session evidence does not match the arranged user email');
-  const state = { rows: [{ mfa_enabled: evidence.session.rows[0]?.mfa_enabled, confirmed: evidence.enrollment.rows[0]?.confirmed_at !== null }] };
+  const state = { rows: [{ mfa_enabled: evidence.session.rows[0]?.mfa_enabled, confirmed: evidence.enrollment.rows.length > 0 && evidence.enrollment.rows[0]!.confirmed_at !== null }] };
   expect(state.rows[0]).toEqual({ mfa_enabled: true, confirmed: true });
 
   await page.goto('/mfa-setup');

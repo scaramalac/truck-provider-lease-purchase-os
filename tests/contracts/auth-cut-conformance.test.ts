@@ -5,9 +5,9 @@ import '../load-env-helper';
 import { createHash, randomBytes } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { beforeAll, describe, expect, it } from 'vitest';
-import type { PoolClient, QueryResult } from 'pg';
+import type { QueryResult } from 'pg';
 import { systemDb, withDbContext } from '@/lib/db';
-import { migrationFixtureDb } from '@/scripts/fixture-db';
+import { migrationDb, migrationFixtureDb } from '@/scripts/fixture-db';
 import { suffix } from '../unit/helpers';
 import { contractFor, forbiddenAuthOutputKeys } from './auth-cut-contract';
 
@@ -31,13 +31,6 @@ type Fixture = {
 
 async function anonymous<T extends Row = Row>(sql: string, params: unknown[] = []): Promise<QueryResult<T>> {
   return withDbContext({ actorType: 'anonymous' }, async (db) => db.query<T>(sql, params));
-}
-
-// Direct fixture arrangement/state inspection uses the migration owner rather than depending on runtime-system table writes or secret-column reads.
-async function migrationDb<T>(work: (client: PoolClient) => Promise<T>): Promise<T> {
-  const connectionString = process.env.MIGRATION_DATABASE_URL;
-  if (!connectionString) throw new Error('MIGRATION_DATABASE_URL is required for CUT fixture arrangement');
-  return systemDb(work, connectionString);
 }
 
 function expectNoSecretOutput(row: Row, sensitiveValues: readonly string[] = [], allowOpaqueSecretPackage = false, allowLoginChallengeToken = false) {
@@ -239,7 +232,7 @@ describe('AUTH-A contract-first CUT consumer conformance', () => {
     expect(complete.rows[0]!.actor_hint).toBe('management');
     expectNoSecretOutput(complete.rows[0]!, [password, passwordHash, sessionTokenHash, challengeToken]);
 
-    const countSessions = async () => (await systemDb(async (db) => db.query<{ count: string }>(
+    const countSessions = async () => (await migrationDb(async (db) => db.query<{ count: string }>(
       `select count(*)::text count from auth_sessions where user_id=$1`,
       [fixture.userId]
     ))).rows[0]!.count;

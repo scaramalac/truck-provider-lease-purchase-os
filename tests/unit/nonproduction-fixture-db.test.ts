@@ -2,8 +2,10 @@ import '../load-env-helper';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import ts from 'typescript';
-import { migrationFixtureDb, requireMigrationOwnerFixtureDatabaseUrl } from '@/scripts/fixture-db';
+import type { PoolClient } from 'pg';
+import { migrationFixtureDb, requireMigrationOwnerFixtureDatabaseUrl, verifyMigrationOwnerExecutionAuthority } from '@/scripts/fixture-db';
+import { analyzeRepository, evaluateGateCRepositoryScan } from '@/scripts/gate-c-evidence-scan';
+import { runGateCPositiveControls } from '@/scripts/gate-c-positive-controls';
 
 const migrationUrl = 'postgresql://migration_owner:secret@localhost:5432/fixtures';
 
@@ -25,78 +27,6 @@ function sourceFiles(dir: string): string[] {
 
 function repoSourceFiles() {
   return ['app', 'lib', 'scripts', 'tests'].flatMap((dir) => sourceFiles(path.join(process.cwd(), dir))).map((file) => path.relative(process.cwd(), file).replace(/\\/g, '/'));
-}
-
-type ExecutableSecretRead = {
-  file: string;
-  line: number;
-  sql: string;
-};
-
-function templateText(node: ts.Expression): string | null {
-  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
-  if (ts.isTemplateExpression(node)) {
-    let out = node.head.text;
-    for (const span of node.templateSpans) out += '${expression}' + span.literal.text;
-    return out;
-  }
-  return null;
-}
-
-function executableMfaSecretReads(): ExecutableSecretRead[] {
-  const rows: ExecutableSecretRead[] = [];
-  for (const file of repoSourceFiles()) {
-    if (file.startsWith('tests/contracts/')) continue;
-    const absolute = path.join(process.cwd(), file);
-    const text = fs.readFileSync(absolute, 'utf8');
-    const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
-    const lineOf = (pos: number) => source.getLineAndCharacterOfPosition(pos).line + 1;
-    const declaredSql = new Map<string, { sql: string; pos: number }>();
-    const collectDeclarations = (scope: ts.SourceFile | ts.Block) => {
-      for (const statement of scope.statements) {
-        if (!ts.isVariableStatement(statement)) continue;
-        for (const declaration of statement.declarationList.declarations) {
-          if (!ts.isIdentifier(declaration.name) || !declaration.initializer) continue;
-          const sql = templateText(declaration.initializer);
-          if (sql !== null) declaredSql.set(declaration.name.text, { sql, pos: declaration.initializer.getStart(source) });
-        }
-      }
-    };
-    collectDeclarations(source);
-    const visit = (node: ts.Node) => {
-      const functionBody = ts.isFunctionLike(node) ? (node as ts.FunctionLikeDeclaration).body : undefined;
-      if (functionBody && ts.isBlock(functionBody)) collectDeclarations(functionBody);
-      if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'query') {
-        const argument = node.arguments[0];
-        let sql: string | null = null;
-        let sqlPos = node.getStart(source);
-        if (argument) {
-          sql = templateText(argument);
-          sqlPos = argument.getStart(source);
-          if (sql === null && ts.isIdentifier(argument)) {
-            const declared = declaredSql.get(argument.text);
-            if (declared) {
-              sql = declared.sql;
-              sqlPos = declared.pos;
-            }
-          }
-        }
-        if (sql !== null && /\bselect\b/i.test(sql) && /\bsecret_ciphertext\b/i.test(sql)) {
-          const tableMatch = /\b(?:from|join)\s+(?:public\.)?mfa_enrollments\b/i.exec(sql);
-          if (tableMatch) {
-            rows.push({
-              file,
-              line: lineOf(sqlPos) + sql.slice(0, tableMatch.index).split('\n').length - 1,
-              sql: sql.replace(/\s+/g, ' ').trim()
-            });
-          }
-        }
-      }
-      ts.forEachChild(node, visit);
-    };
-    visit(source);
-  }
-  return rows.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
 }
 
 describe('non-production migration-owner fixture access', () => {
@@ -130,7 +60,7 @@ describe('non-production migration-owner fixture access', () => {
 
   it('machine-restricts migration-owner fixture helpers to non-production test seed and simulation paths', () => {
     const helperTokens = ['migrationFixtureDb', 'requireMigrationOwnerFixtureDatabaseUrl'];
-    const allowedDefinitions = new Set(['scripts/fixture-db.ts', 'tests/unit/nonproduction-fixture-db.test.ts']);
+    const allowedDefinitions = new Set(['scripts/fixture-db.ts', 'scripts/gate-c-evidence-scan.ts', 'scripts/gate-c-evidence-registry.ts', 'scripts/gate-c-positive-controls.ts', 'tests/unit/nonproduction-fixture-db.test.ts']);
     const allowedInvocation = (file: string) => file.startsWith('tests/') || [
       'scripts/seed.ts',
       'scripts/simulate-lifecycle.ts',
@@ -178,29 +108,81 @@ describe('non-production migration-owner fixture access', () => {
     expect(databaseFoundation).toContain('update audit_events set action=\'tampered\' where id=$1');
   });
 
-  it('machine-ratchets sign-in arrangement MFA secret read-backs with one pending Gate-C exception', () => {
-    const pendingGateCException = {
-      file: 'tests/unit/cut-core-auth-conformance.test.ts',
-      line: 220,
-      disposition: 'pending-Gate-C',
-      owner: 'Gate-C evidence-read classification lane',
-      removeWhen: 'the Gate-C evidence lane resolves this oracle read'
-    } as const;
-    const reads = executableMfaSecretReads();
-    const isRegisteredException = (read: ExecutableSecretRead) => read.file === pendingGateCException.file && read.line === pendingGateCException.line;
-    expect(reads.filter((read) => !isRegisteredException(read))).toEqual([]);
-    expect(reads.filter((read) => read.file === pendingGateCException.file).map((read) => ({
-      line: read.line,
-      disposition: pendingGateCException.disposition,
-      owner: pendingGateCException.owner,
-      removeWhen: pendingGateCException.removeWhen
-    }))).toEqual([{
-      line: pendingGateCException.line,
-      disposition: 'pending-Gate-C',
-      owner: 'Gate-C evidence-read classification lane',
-      removeWhen: 'the Gate-C evidence lane resolves this oracle read'
-    }]);
+  it('machine-ratchets AUTH-B target-table access and makes sign-in ciphertext read-backs absolute', () => {
+    const evaluation = evaluateGateCRepositoryScan(analyzeRepository({ root: process.cwd() }));
+    expect({
+      unresolved_sql_count: evaluation.counts.unresolved_sql_count,
+      unresolved_interpolated_sql_count: evaluation.counts.unresolved_interpolated_sql_count,
+      runtime_exact_target_dml_count: evaluation.counts.runtime_exact_target_dml_count,
+      unclassified_exact_target_access_count: evaluation.counts.unclassified_exact_target_access_count,
+      post_behavior_evidence_in_migration_fixture_count: evaluation.counts.post_behavior_evidence_in_migration_fixture_count,
+      sign_in_arrangement_secret_ciphertext_readback_count: evaluation.counts.sign_in_arrangement_secret_ciphertext_readback_count,
+      sensitive_conformance_oracle_output_count: evaluation.counts.sensitive_conformance_oracle_output_count,
+      stale_or_unmatched_exemption_count: evaluation.counts.stale_or_unmatched_exemption_count,
+      physical_wrapper_unproven_count: evaluation.counts.physical_wrapper_unproven_count,
+      unjustified_target_free_migration_fixture_callback_count: evaluation.counts.unjustified_target_free_migration_fixture_callback_count
+    }).toEqual({
+      unresolved_sql_count: 0,
+      unresolved_interpolated_sql_count: 0,
+      runtime_exact_target_dml_count: 0,
+      unclassified_exact_target_access_count: 0,
+      post_behavior_evidence_in_migration_fixture_count: 0,
+      sign_in_arrangement_secret_ciphertext_readback_count: 0,
+      sensitive_conformance_oracle_output_count: 0,
+      stale_or_unmatched_exemption_count: 0,
+      physical_wrapper_unproven_count: 0,
+      unjustified_target_free_migration_fixture_callback_count: 0
+    });
+    expect(evaluation.violations).toEqual([]);
   });
+
+  it('positive-controls detect scanner evasion forms instead of producing vacuous green', () => {
+    const positive = runGateCPositiveControls();
+    expect(positive.passed).toBe(true);
+    expect(positive.controls.every((control) => control.detected)).toBe(true);
+    expect(positive.controls.map((control) => control.id)).toEqual(expect.arrayContaining([
+      'direct-runtime-target-dml-all-eight',
+      'direct-runtime-target-select-all-eight',
+      'schema-qualified-multiline-shape',
+      'caller-aware-shared-helper',
+      'imported-identifier-resolution',
+      'interpolation-conservatism',
+      'unresolved-dynamic-sql',
+      'migration-fixture-post-behavior-evidence',
+      'sign-in-ciphertext-readback',
+      'target-free-migration-fixture-callback',
+      'stale-exact-exemption',
+      'oracle-wrapper-narrowing',
+      'sensitive-oracle-output',
+      'registered-oracle-negative-control',
+      'target-free-business-negative-control',
+      'migration-arrangement-negative-control'
+    ]));
+  });
+
+  it('machine-verifies migration-owner execution authority fail-closed', async () => {
+    const authorityEnv = env({
+      APP_ENV: 'test',
+      MIGRATION_DATABASE_URL: migrationUrl,
+      DATABASE_URL_SYSTEM: 'postgresql://runtime_system:secret@localhost:5432/runtime'
+    });
+    const clientFor = (row: { database_name: string; current_role: string }) => ({
+      query: async () => ({ rows: [row] })
+    }) as unknown as PoolClient;
+    await expect(verifyMigrationOwnerExecutionAuthority(clientFor({ database_name: 'fixtures', current_role: 'migration_owner' }), authorityEnv)).resolves.toEqual({
+      databaseName: 'fixtures',
+      migrationRole: 'migration_owner'
+    });
+    await expect(verifyMigrationOwnerExecutionAuthority(clientFor({ database_name: 'other_fixture_db', current_role: 'migration_owner' }), authorityEnv)).rejects.toThrow(/database does not match/);
+    const productionLikeEnv = env({
+      APP_ENV: 'test',
+      MIGRATION_DATABASE_URL: 'postgresql://migration_owner:secret@localhost:5432/fixtures_prod',
+      DATABASE_URL_SYSTEM: 'postgresql://runtime_system:secret@localhost:5432/runtime'
+    });
+    await expect(verifyMigrationOwnerExecutionAuthority(clientFor({ database_name: 'fixtures_prod', current_role: 'migration_owner' }), productionLikeEnv)).rejects.toThrow(/production-like/);
+    await expect(verifyMigrationOwnerExecutionAuthority(clientFor({ database_name: 'fixtures', current_role: 'runtime_system' }), authorityEnv)).rejects.toThrow(/does not exactly match/);
+  });
+
 
   it('executes through the migration owner while preserving the database system actor context', async () => {
     const row = await migrationFixtureDb(async (db) => (await db.query<{ actor_type: string; current_role: string; lane: string }>(`select public.app_actor_type() actor_type,current_user current_role,(select lane from runtime_actor_role_policy where role_name=current_user) lane`)).rows[0]!);

@@ -3,8 +3,8 @@ import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { QueryResultRow } from "pg";
-import { getPool, systemDb, withDbContext } from "@/lib/db";
-import { migrationFixtureDb } from "@/scripts/fixture-db";
+import { systemDb, withDbContext } from "@/lib/db";
+import { migrationFixtureDb, migrationOwnerDbClient } from "@/scripts/fixture-db";
 import { suffix } from "./helpers";
 
 const password = "CorrectHorseBattery123!";
@@ -479,26 +479,25 @@ describe("migration 0225 auth control-plane foundation", () => {
     const unique = suffix();
     await expect(
       (async () => {
-        const migrationUrl = process.env.MIGRATION_DATABASE_URL;
-        if (!migrationUrl) throw new Error('MIGRATION_DATABASE_URL is required');
-        const client = await getPool(migrationUrl).connect();
-        try {
-          // A repeatable-read snapshot isolates the probe from concurrent synthetic fixtures
-          // without taking an exclusive table lock against the parallel unit-test suite.
-          // The neutralization predicate intentionally mirrors the exact source patterns asserted above.
-          await client.query('begin isolation level repeatable read');
-          const probeIsolation = async () => {
-            await client.query(`savepoint production_isolation_probe`);
-            try {
-              await client.query(`select auth_assert_production_isolation()`);
-              await client.query(`release savepoint production_isolation_probe`);
-              return null;
-            } catch (error) {
-              await client.query(`rollback to savepoint production_isolation_probe`);
-              await client.query(`release savepoint production_isolation_probe`);
-              return (error as Error).message;
-            }
-          };
+        await migrationOwnerDbClient(async (client) => {
+          try {
+            // A repeatable-read snapshot plus a short users write lock isolates the probe
+            // against parallel synthetic fixtures while preserving the same table evidence shape.
+            // The neutralization predicate intentionally mirrors the exact source patterns asserted above.
+            await client.query('begin isolation level repeatable read');
+            await client.query('lock table users in access exclusive mode');
+            const probeIsolation = async () => {
+              await client.query(`savepoint production_isolation_probe`);
+              try {
+                await client.query(`select auth_assert_production_isolation()`);
+                await client.query(`release savepoint production_isolation_probe`);
+                return null;
+              } catch (error) {
+                await client.query(`rollback to savepoint production_isolation_probe`);
+                await client.query(`release savepoint production_isolation_probe`);
+                return (error as Error).message;
+              }
+            };
 
           const violationRows = await client.query<{ id: string }>(
             `select id from users
@@ -532,12 +531,11 @@ describe("migration 0225 auth control-plane foundation", () => {
           );
           syntheticNameFailure = await probeIsolation();
           throw new Error(rollbackMarker);
-        } catch (error) {
-          await client.query('rollback');
-          throw error;
-        } finally {
-          client.release();
-        }
+          } catch (error) {
+            await client.query('rollback');
+            throw error;
+          }
+        });
       })(),
     ).rejects.toThrow(rollbackMarker);
     expect(positivePassed).toBe(true);

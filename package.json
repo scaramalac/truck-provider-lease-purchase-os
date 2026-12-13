@@ -32,7 +32,8 @@
     "test:frontend-performance": "tsx scripts/frontend-performance-audit.ts",
     "calculate:performance": "tsx scripts/calculate-performance-scores.ts",
     "test:request-server-env": "tsx scripts/check-request-server-env.ts",
-    "attest:request-server-env": "tsx scripts/attest-request-server-environment.ts"
+    "attest:request-server-env": "tsx scripts/attest-request-server-environment.ts",
+    "scan:gate-c": "tsx scripts/generate-gate-c-scan-artifact.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

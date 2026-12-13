@@ -2,7 +2,7 @@ import '../load-env-helper';
 import { randomBytes } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
-import { migrationFixtureDb } from '@/scripts/fixture-db';
+import { migrationDb, migrationFixtureDb } from '@/scripts/fixture-db';
 import { encryptSecret, hashToken, randomToken } from '@/lib/crypto';
 import { generateTotpCode, generateTotpSecret } from '@/lib/mfa';
 import { suffix } from './helpers';
@@ -83,7 +83,7 @@ async function createLoginFixture(options: { mfa?: boolean } = {}) {
 }
 
 async function failureCount(email: string) {
-  const result = await systemDb(async (db) => db.query<{ count: string }>(
+  const result = await migrationDb(async (db) => db.query<{ count: string }>(
     `select count(*)::text count from auth_login_attempts where email=$1 and success=false`,
     [email]
   ));
@@ -99,14 +99,14 @@ describe('CUT-core governed authentication conformance', () => {
     expect(destination).not.toBe('/login?error=mfa');
     expect(cookieState.token).toBeTruthy();
 
-    const sessions = await systemDb(async (db) => db.query<{ count: string; raw_count: string }>(
+    const sessions = await migrationDb(async (db) => db.query<{ count: string; raw_count: string }>(
       `select count(*)::text count,count(*) filter(where session_token_hash=$2)::text raw_count
        from auth_sessions where user_id=$1`,
       [fixture.userId, cookieState.token]
     ));
     expect(Number(sessions.rows[0]!.count)).toBe(1);
     expect(Number(sessions.rows[0]!.raw_count)).toBe(0);
-    const governedHash = await systemDb(async (db) => db.query<{ count: string }>(
+    const governedHash = await migrationDb(async (db) => db.query<{ count: string }>(
       `select count(*)::text count from auth_sessions where user_id=$1 and session_token_hash=$2`,
       [fixture.userId, hashToken(cookieState.token!)]
     ));
@@ -179,10 +179,11 @@ describe('CUT-core governed authentication conformance', () => {
       [sessionHash, second]
     );
     expect(denied.rows[0]!.auth_select_session_organization).toBe(false);
-    const unchanged = await systemDb(async (db) => db.query<{ selected_organization_id: string }>(
-      `select selected_organization_id from auth_sessions where session_token_hash=$1`,
+    const unchangedResolution = await anonymous<{ selected_organization_id: string }>(
+      `select * from auth_resolve_session($1,false)`,
       [sessionHash]
-    ));
+    );
+    const unchanged = { rows: [{ selected_organization_id: unchangedResolution.rows[0]!.selected_organization_id }] };
     expect(unchanged.rows[0]!.selected_organization_id).toBe(fixture.organizationId);
 
     await systemDb(async (db) => db.query(
@@ -207,20 +208,30 @@ describe('CUT-core governed authentication conformance', () => {
 
     const wrongDestination = await expectRedirect(rotateMfaSecretAction(form({ password: 'wrong-password' })));
     expect(wrongDestination).toBe('/mfa-setup?error=invalid');
-    const missing = await systemDb(async (db) => db.query<{ count: string }>(
-      `select count(*)::text count from mfa_enrollments where user_id=$1`,
-      [fixture.userId]
-    ));
+    const missingEnrollment = await anonymous(
+      `select * from auth_mfa_enrollment_read($1)`,
+      [hashToken(token)]
+    );
+    const missing = { rows: [{ count: String(missingEnrollment.rows.length) }] };
     expect(Number(missing.rows[0]!.count)).toBe(0);
 
     const destination = await expectRedirect(rotateMfaSecretAction(form({ password })));
     expect(destination).toBe('/mfa-setup');
-    const enrollment = await systemDb(async (db) => db.query<{ secret_ciphertext: string; confirmed_at: string | null; mfa_enabled: boolean }>(
-      `select me.secret_ciphertext,me.confirmed_at,u.mfa_enabled
-         from mfa_enrollments me join users u on u.id=me.user_id
-        where me.user_id=$1`,
-      [fixture.userId]
-    ));
+    const governedEnrollment = await anonymous<{ secret_package: string; confirmed_at: string | null }>(
+      `select * from auth_mfa_enrollment_read($1)`,
+      [hashToken(token)]
+    );
+    const governedSession = await anonymous<{ mfa_enabled: boolean }>(
+      `select * from auth_resolve_session($1,false)`,
+      [hashToken(token)]
+    );
+    const enrollment = {
+      rows: [{
+        secret_ciphertext: governedEnrollment.rows[0]!.secret_package,
+        confirmed_at: governedEnrollment.rows[0]!.confirmed_at,
+        mfa_enabled: governedSession.rows[0]!.mfa_enabled
+      }]
+    };
     expect(enrollment.rows[0]!.confirmed_at).toBeNull();
     expect(enrollment.rows[0]!.mfa_enabled).toBe(false);
     expect(enrollment.rows[0]!.secret_ciphertext.split('.')).toHaveLength(3);
