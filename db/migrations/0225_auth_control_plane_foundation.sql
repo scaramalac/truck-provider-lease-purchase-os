@@ -1196,6 +1196,36 @@ comment on function auth_begin_password_login(text,text,inet) is 'Returns generi
 comment on function auth_complete_password_login(text,text,boolean,bigint,inet,text) is 'Consumes one-time login challenges and binds application-tier MFA assertions. app_verified_mfa/app_verified_otp_step are not database-verified TOTP proof.';
 comment on function auth_mfa_confirm(text,bigint) is 'Monotonically consumes an application-asserted OTP step; database does not independently validate TOTP possession. Secret packages are opaque and versionable.';
 
+-- Register every new SECURITY DEFINER function explicitly. Internal helpers are denied to
+-- all runtime actors; only narrow outer functions are executable by their approved class.
+insert into runtime_security_definer_function_policy(
+  function_identity,allow_runtime_execute,allow_management_execute,allow_contractor_execute,allow_system_execute,allow_anonymous_execute,rationale,migration_version
+) values
+  ('public.auth_password_matches(text, text)',false,false,false,false,false,'internal bcrypt helper is never a runtime oracle','0225'),
+  ('public.auth_session_user_id(text)',false,false,false,false,false,'internal session resolver is not directly executable','0225'),
+  ('public.auth_session_has_permission(text, uuid, text)',false,false,false,false,false,'internal authorization helper is not directly executable','0225'),
+  ('public.auth_insert_audit(uuid, uuid, text, text, text, uuid, jsonb)',false,false,false,false,false,'internal audit helper is not directly executable','0225'),
+  ('public.auth_begin_password_login(text, text, inet)',false,false,false,false,true,'anonymous login challenge beginning is a narrow governed function','0225'),
+  ('public.auth_complete_password_login(text, text, boolean, bigint, inet, text)',false,false,false,false,true,'anonymous login completion/session creation is a narrow governed function','0225'),
+  ('public.auth_resolve_session(text, boolean)',false,false,false,false,true,'anonymous may resolve only the presented session token','0225'),
+  ('public.auth_revoke_session(text)',false,false,false,false,true,'anonymous may revoke only the presented session token','0225'),
+  ('public.auth_list_session_organizations(text)',false,false,false,false,true,'anonymous may list organizations only for the presented session user','0225'),
+  ('public.auth_select_session_organization(text, uuid)',false,false,false,false,true,'anonymous may select organization only for the presented session user','0225'),
+  ('public.auth_session_access_context(text, uuid)',false,false,false,false,true,'anonymous may resolve access context only for the presented session user','0225'),
+  ('public.auth_claim_invitation(text, text)',false,false,false,false,true,'anonymous invitation claim is a narrow governed function','0225'),
+  ('public.auth_claim_password_reset(text, text)',false,false,false,false,true,'anonymous password-reset claim is a narrow governed function','0225'),
+  ('public.auth_mfa_enrollment_read(text)',false,false,false,false,true,'anonymous may read MFA enrollment only for the presented session user','0225'),
+  ('public.auth_mfa_enrollment_replace(text, text, text)',false,false,false,false,true,'anonymous may replace MFA enrollment only after password verification for the presented session user','0225'),
+  ('public.auth_mfa_confirm(text, bigint)',false,false,false,false,true,'anonymous may confirm MFA only for the presented session user using an application-tier assertion','0225'),
+  ('public.admin_issue_password_reset(text, uuid, text, text)',false,true,false,false,false,'management reset issuance is tenant-authorized and function-governed','0225'),
+  ('public.admin_invite_user(text, uuid, text, text, text, uuid, text)',false,true,false,false,false,'management invitation issuance is tenant-authorized and function-governed','0225'),
+  ('public.admin_assign_user_role(text, uuid, uuid, text)',false,true,false,false,false,'management role assignment is tenant-authorized and function-governed','0225'),
+  ('public.admin_revoke_user_role(text, uuid, uuid)',false,true,false,false,false,'management role revocation is tenant-authorized and function-governed','0225'),
+  ('public.admin_revoke_user_sessions(text, uuid, uuid)',false,true,false,false,false,'management session revocation is tenant-authorized and function-governed','0225'),
+  ('public.admin_session_inventory(text, uuid)',false,true,false,false,false,'management session inventory exposes no token hashes','0225'),
+  ('public.audit_insert_scoped(uuid, uuid, uuid, text, text, uuid, jsonb, jsonb)',false,true,true,false,false,'management/contractor caller-class audit fallback validates transaction scope','0225')
+on conflict(function_identity) do nothing;
+
 -- Atomic alignment replacement. Registry coverage is now exhaustive for public tables:
 -- every table must have an explicit row for the mapped actor class, and future
 -- unregistered tables fail closed. legacy_mutable intentionally preserves current broad
