@@ -5,6 +5,7 @@ export type AncillaryTermsSource = {
   serviceKey: string;
   name: string;
   category: string;
+  revenueClassification: string;
   description: string;
   thirdPartyProvider: string | null;
   inclusionKey: string | null;
@@ -28,6 +29,7 @@ export function ancillaryTermsSourceFromDb(row: Record<string, unknown>): Ancill
     serviceKey: String(row.service_key),
     name: String(row.name),
     category: String(row.category),
+    revenueClassification: String(row.revenue_classification),
     description: String(row.description),
     thirdPartyProvider: row.third_party_provider === null ? null : String(row.third_party_provider),
     inclusionKey: row.inclusion_key === null ? null : String(row.inclusion_key),
@@ -53,6 +55,7 @@ export function ancillaryTermsPayload(row: AncillaryTermsSource) {
       key: row.serviceKey,
       name: row.name,
       category: row.category,
+      revenueClassification: row.revenueClassification,
       description: row.description,
       thirdPartyProvider: row.thirdPartyProvider,
       inclusionKey: row.inclusionKey,

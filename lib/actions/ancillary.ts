@@ -69,15 +69,16 @@ export async function upsertAncillaryServiceAction(formData: FormData) {
       const values = [
         context.organizationId, requiredString(formData, 'serviceKey'), requiredString(formData, 'name'), requiredString(formData, 'category'), optionalString(formData, 'serviceSubtype'), requiredString(formData, 'description'), requiredString(formData, 'responsibleLegalEntityId'), optionalString(formData, 'thirdPartyProvider'), optionalString(formData, 'inclusionKey'), requiredLegal, legalStatus, active, legalEvidenceDocumentId, active ? context.session.userId : null, cents(formData, 'contractorDisplayPriceCents'), optionalString(formData, 'contractorDisplayBillingFrequency') ?? 'usage', optionalString(formData, 'contractorCancellationSummary')
       ];
+      const revenueClassification = requiredString(formData, 'revenueClassification');
       const result = serviceId
         ? await db.query<{ id: string }>(
           `update ancillary_service_catalog set service_key=$2,name=$3,category=$4,service_subtype=$5,description=$6,responsible_legal_entity_id=$7,third_party_provider=$8,inclusion_key=$9,required_legal_approval=$10,legal_approval_status=$11,active=$12,legal_evidence_document_id=$13,contractor_display_price_cents=$15,contractor_display_billing_frequency=$16,contractor_cancellation_summary=coalesce($17,contractor_cancellation_summary),management_approved_by=coalesce($14,management_approved_by),management_approved_at=case when $12 then coalesce(management_approved_at,now()) else null end,updated_at=now() where id=$18 and organization_id=$1 returning id`,
           [...values, serviceId]
         )
         : await db.query<{ id: string }>(
-          `insert into ancillary_service_catalog(organization_id,service_key,name,category,service_subtype,description,responsible_legal_entity_id,third_party_provider,inclusion_key,required_legal_approval,legal_approval_status,active,legal_evidence_document_id,management_approved_by,management_approved_at,contractor_display_price_cents,contractor_display_billing_frequency,contractor_cancellation_summary,synthetic)
-           values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,case when $12 then now() else null end,$15,$16,$17,true) returning id`,
-          values
+          `insert into ancillary_service_catalog(organization_id,service_key,name,category,service_subtype,description,responsible_legal_entity_id,third_party_provider,inclusion_key,required_legal_approval,legal_approval_status,active,legal_evidence_document_id,management_approved_by,management_approved_at,contractor_display_price_cents,contractor_display_billing_frequency,contractor_cancellation_summary,revenue_classification,synthetic)
+           values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,case when $12 then now() else null end,$15,$16,$17,$18,true) returning id`,
+          [...values, revenueClassification]
         );
       if (!result.rows[0]) ancillaryError('service-not-found');
       await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: serviceId ? 'ancillary.service_updated' : 'ancillary.service_created', entityType: 'ancillary_service_catalog', entityId: result.rows[0]!.id, afterHash: objectHash({ active, legalStatus }) }, db);
@@ -121,7 +122,7 @@ export async function createAncillaryPriceVersionAction(formData: FormData) {
 
 async function validateElectionInputs(db: { query: (text: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> }, organizationId: string, contractorId: string, serviceId: string, priceVersionId: string) {
   const terms = await db.query(
-    `select s.id service_id,s.service_key,s.name,s.category,s.description,s.third_party_provider,s.inclusion_key,s.contractor_display_price_cents,s.contractor_display_billing_frequency,s.contractor_cancellation_summary,
+    `select s.id service_id,s.service_key,s.name,s.category,s.revenue_classification,s.description,s.third_party_provider,s.inclusion_key,s.contractor_display_price_cents,s.contractor_display_billing_frequency,s.contractor_cancellation_summary,
             v.id price_version_id,v.version,v.contractor_price_cents,v.billing_frequency,v.cancellation_proration_method,v.terms_summary,v.effective_from::text,v.effective_to::text,v.version_hash,v.status price_status,s.active,s.legal_approval_status,s.required_legal_approval
        from ancillary_service_catalog s
        join ancillary_service_price_versions v on v.organization_id=s.organization_id and v.service_catalog_id=s.id and v.id=$3
@@ -360,7 +361,7 @@ export async function electOptionalServiceAction(formData: FormData) {
   try {
     await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => {
       const terms = await db.query(
-        `select s.id service_id,s.service_key,s.name,s.category,s.description,s.third_party_provider,s.inclusion_key,s.contractor_display_price_cents,s.contractor_display_billing_frequency,s.contractor_cancellation_summary,
+        `select s.id service_id,s.service_key,s.name,s.category,s.revenue_classification,s.description,s.third_party_provider,s.inclusion_key,s.contractor_display_price_cents,s.contractor_display_billing_frequency,s.contractor_cancellation_summary,
                 p.price_version_id,p.version,p.contractor_price_cents,p.billing_frequency,p.cancellation_proration_method,p.terms_summary,p.effective_from::text,p.effective_to::text,p.version_hash
            from ancillary_service_catalog s
            join contractor_ancillary_price_options p on p.organization_id=s.organization_id and p.service_catalog_id=s.id

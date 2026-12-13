@@ -128,7 +128,7 @@ async function ensureAncillaryServiceActivationEvidence(db: PoolClient, input: {
 
 async function ensureAncillaryConsentEvidence(db: PoolClient, input: { organizationId: string; contractorId: string; serviceId: string; priceVersionId: string; ownerId: string; consentKey: string; effectiveStart?: string | null }) {
   const terms = await db.query(
-    `select s.id service_id,s.service_key,s.name,s.category,s.description,s.third_party_provider,s.inclusion_key,s.contractor_display_price_cents,s.contractor_display_billing_frequency,s.contractor_cancellation_summary,
+    `select s.id service_id,s.service_key,s.name,s.category,s.revenue_classification,s.description,s.third_party_provider,s.inclusion_key,s.contractor_display_price_cents,s.contractor_display_billing_frequency,s.contractor_cancellation_summary,
             v.id price_version_id,v.version,v.contractor_price_cents,v.billing_frequency,v.cancellation_proration_method,v.terms_summary,v.effective_from::text,v.effective_to::text,v.version_hash
        from ancillary_service_catalog s
        join ancillary_service_price_versions v on v.organization_id=s.organization_id and v.service_catalog_id=s.id
