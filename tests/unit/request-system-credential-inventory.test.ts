@@ -6,16 +6,14 @@ import { systemDb } from '@/lib/db';
 
 const approvedSystemDbFiles = [
   'app/api/webhooks/signature/[provider]/[organizationId]/route.ts',
-  'lib/actions/admin-users.ts',
   'lib/audit.ts',
 ];
 
 const approvedAuditFallbacks = [
   ['app/api/documents/[documentId]/download/route.ts', 17, 'dynamic', 'document.downloaded'],
   ['app/api/legal-documents/package-zip/route.ts', 45, 'management', 'legal.package_zip_generated'],
-  ['lib/actions/admin-users.ts', 95, 'management', 'user.invite_conflict_rejected'],
-  ['lib/actions/admin-users.ts', 112, 'management', 'auth.sessions_revoked'],
-  ['lib/actions/admin-users.ts', 225, 'management', 'auth.password_reset_conflict_rejected'],
+  ['lib/actions/admin-users.ts', 74, 'management', 'user.invite_conflict_rejected'],
+  ['lib/actions/admin-users.ts', 163, 'management', 'auth.password_reset_conflict_rejected'],
   ['lib/actions/auth.ts', 121, 'management', 'auth.mfa_enabled'],
   ['lib/actions/decisions.ts', 44, 'management', 'management_decision.updated'],
   ['lib/actions/financial-scenarios.ts', 17, 'management', 'finance.scenario_saved'],

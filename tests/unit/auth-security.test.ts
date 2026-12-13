@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
-import { systemDb } from '@/lib/db';
+import { systemDb, withDbContext } from '@/lib/db';
 import { generateTotpCode, generateTotpSecret, verifyTotp, verifyTotpStep, base32Decode } from '@/lib/mfa';
 import { encryptSecret, decryptSecret, hashToken, randomToken } from '@/lib/crypto';
 
@@ -160,7 +160,7 @@ describe('authentication and authorization controls', () => {
     const stale = new FormData();
     stale.set('token', staleToken);
     stale.set('password', 'ReplacementPassphrase123!');
-    await expect(acceptInvitationAction(stale)).rejects.toThrow('Active accounts cannot accept');
+    await expect(acceptInvitationAction(stale)).rejects.toThrow(/invalid or expired/);
     const stillOpen = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from auth_invitations where email=$1 and token_hash=$2 and accepted_at is null and revoked_at is null`, [email, hashToken(staleToken)]));
     expect(Number(stillOpen.rows[0]!.count)).toBe(1);
   });
@@ -225,20 +225,33 @@ describe('authentication and authorization controls', () => {
   it('reuses exact password-reset retries and permits only one unresolved reset token per user', async () => {
     const { issuePasswordResetToken } = await import('@/lib/auth/token-issuance');
     const email = `synthetic-reset-${Date.now()}@example.invalid`;
-    await systemDb(async (db) => {
-      await db.query(`insert into users(email,full_name,status,mfa_required,password_hash) values($1,'Synthetic Reset Race','active',true,'not-a-real-hash')`, [email]);
+    const setup = await systemDb(async (db) => {
+      const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
+      const organizationId = organization.rows[0]!.id;
+      const target = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required,password_hash) values($1,'Synthetic Reset Race','active',true,'not-a-real-hash') returning id`, [email]);
+      await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`, [organizationId, target.rows[0]!.id]);
+      const admin = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Reset Admin','active',false) returning id`, [`synthetic-reset-admin-${Date.now()}@example.invalid`]);
+      await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`, [organizationId, admin.rows[0]!.id]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'system_administrator','organization',$1)`, [organizationId, admin.rows[0]!.id]);
+      const token = randomToken(32);
+      await db.query(`insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at,selected_organization_id) values($1,$2,true,now()+interval '2 hours',$3)`, [admin.rows[0]!.id, hashToken(token), organizationId]);
+      return { organizationId, sessionTokenHash: hashToken(token) };
     });
+    const issue = (idempotencyKey: string) => withDbContext({ actorType: 'management', organizationId: setup.organizationId }, async (db) => issuePasswordResetToken(db, {
+      sessionTokenHash: setup.sessionTokenHash,
+      organizationId: setup.organizationId,
+      email,
+      idempotencyKey
+    }));
     const exactKey = `reset-${Date.now()}-exact`;
-    const exactRetries = await Promise.all([
-      systemDb(async (db) => issuePasswordResetToken(db, { email, idempotencyKey: exactKey })),
-      systemDb(async (db) => issuePasswordResetToken(db, { email, idempotencyKey: exactKey }))
-    ]);
+    const exactRetries = await Promise.all([issue(exactKey), issue(exactKey)]);
     expect(exactRetries.map((result) => result.status).sort()).toEqual(['created', 'duplicate']);
     const afterDuplicate = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.used_at is null and prt.revoked_at is null`, [email]));
     expect(Number(afterDuplicate.rows[0]!.count)).toBe(1);
+    const concurrentKey = Date.now();
     const concurrent = await Promise.all([
-      systemDb(async (db) => issuePasswordResetToken(db, { email, idempotencyKey: `reset-${Date.now()}-left` })),
-      systemDb(async (db) => issuePasswordResetToken(db, { email, idempotencyKey: `reset-${Date.now()}-right` }))
+      issue(`reset-${concurrentKey}-left`),
+      issue(`reset-${concurrentKey}-right`)
     ]);
     expect(concurrent.some((result) => result.status === 'created')).toBe(true);
     const afterConcurrent = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.used_at is null and prt.revoked_at is null`, [email]));

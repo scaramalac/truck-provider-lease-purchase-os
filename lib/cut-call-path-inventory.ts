@@ -274,6 +274,7 @@ const baseCutCallPathInventory: CutCallPathEntry[] = [
     currentUse: 'Reads the roles catalog through direct anonymous SQL even though the page is otherwise management-scoped.',
     cutoverRequirement: 'Move role catalog projection into a governed authorization-metadata function or scoped management context; do not leave direct anonymous pool use.',
     conformanceClass: 'nonauth-direct-anonymous',
+    dataClassification: 'nonsecret-nonauthority-metadata',
     priority: 'high'
   }),
   entry({
@@ -285,8 +286,8 @@ const baseCutCallPathInventory: CutCallPathEntry[] = [
     lanes: ['management'],
     identityTables: ['users', 'organization_memberships', 'user_roles', 'auth_sessions'],
     coveredDirectCalls: {},
-    currentUse: 'Reads user, membership, role, MFA status and active-session identity control-plane data for the administration console.',
-    cutoverRequirement: 'Move identity console projections into governed administration read functions with least-privilege columns and organization scoping.',
+    currentUse: 'Reads user, membership, role and MFA status through scoped management SQL; active-session inventory uses admin_session_inventory without direct auth_sessions SQL.',
+    cutoverRequirement: 'Move the remaining user/membership/role console projections into governed administration read functions with least-privilege columns and organization scoping.',
     conformanceClass: 'authorization-metadata',
     priority: 'high'
   }),
@@ -559,7 +560,8 @@ const baseCutCallPathInventory: CutCallPathEntry[] = [
   })
 ];
 export const completedScopedLaneImplementations: Record<string, string> = {
-  'dashboard-migration-probe': 'Scoped-lane CUT complete: the latest schema migration metadata query executes inside the existing requireManagementContext organization-scoped management withDbContext payload; no direct anonymous pool query remains.'
+  'dashboard-migration-probe': 'Scoped-lane CUT complete: the latest schema migration metadata query executes inside the existing requireManagementContext organization-scoped management withDbContext payload; no direct anonymous pool query remains.',
+  'administration-role-catalog-read': 'Scoped-lane CUT complete: the administration page reads the non-identity roles catalog through organization-scoped management context; direct anonymous pool use is removed.'
 };
 
 for (const id of Object.keys(completedScopedLaneImplementations)) {
@@ -584,7 +586,14 @@ const completedGovernedImplementations: Record<string, string> = {
   'session-user-context-resolution': 'CUT complete: getUserContext uses auth_session_access_context for the presented session token hash.',
   'select-organization-membership-listing': 'CUT complete: the organization selection page uses auth_list_session_organizations for the presented session token hash.',
   'mfa-setup-page-enrollment-bootstrap': 'CUT complete: GET /mfa-setup no longer creates enrollment material; it reads only the exact session user\'s opaque package through auth_mfa_enrollment_read for unconfirmed setup rendering, never redisplays confirmed secrets, and setup/rotation POSTs through rotateMfaSecretAction to password-verified auth_mfa_enrollment_replace.',
-  'production-authentication-isolation-probe': 'AUTH-A complete: production isolation uses no-parameter governed auth_assert_production_isolation with opaque failure evidence.'
+  'production-authentication-isolation-probe': 'AUTH-A complete: production isolation uses no-parameter governed auth_assert_production_isolation with opaque failure evidence.',
+  'admin-user-invitation-issuance': 'CUT complete: inviteUserAction invokes admin_invite_user; token hashes, idempotency and audit lineage are enforced inside the governed function.',
+  'admin-session-revocation': 'CUT complete: revokeUserSessionsAction invokes admin_revoke_user_sessions with tenant authorization and audit evidence inside the governed function.',
+  'invitation-acceptance-system-lane': 'CUT complete: acceptInvitationAction invokes auth_claim_invitation in the anonymous lane; bearer-token claim and activation are atomic inside the governed function.',
+  'admin-role-assignment-revocation': 'CUT complete: role administration invokes admin_assign_user_role and admin_revoke_user_role with privilege checks and audit lineage inside governed functions.',
+  'password-reset-request-and-issuance': 'CUT complete: requestPasswordResetAction invokes admin_issue_password_reset with target/actor posture, quota, idempotency, revocation and audit lineage inside the governed function.',
+  'password-reset-confirmation-systemdb': 'CUT complete: confirmPasswordResetAction invokes auth_claim_password_reset in the anonymous lane; bearer-token claim, password rotation and session revocation are atomic inside the governed function.',
+  'password-reset-token-issuance-helper': 'CUT complete: issuePasswordResetToken wraps admin_issue_password_reset and preserves exact-idempotency retry behavior without direct identity-table SQL.'
 };
 
 export const cutCallPathInventory: CutCallPathEntry[] = baseCutCallPathInventory.map((item) => {

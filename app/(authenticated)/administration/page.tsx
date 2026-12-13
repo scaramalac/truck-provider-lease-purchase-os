@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { requireManagementContext } from '@/lib/auth/guard';
-import { query, withDbContext } from '@/lib/db';
+import { withDbContext } from '@/lib/db';
+import { getSessionTokenHash } from '@/lib/auth/session';
 import { InviteUserForm } from '@/components/forms/invite-user-form';
 import { ResetRequestForm } from '@/components/forms/reset-request-form';
 import { assignUserRoleAction, revokeUserRoleAction, revokeUserSessionsAction } from '@/lib/actions/admin-users';
@@ -8,7 +9,7 @@ import { Card, DataTable, Pill } from '@/components/ui/primitives';
 
 export default async function AdministrationPage() {
   const context = await requireManagementContext('users.manage');
-  const roles = await query<{ code: string; name: string }>('select code,name from roles order by name');
+  const roles = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ code: string; name: string }>('select code,name from roles order by name'));
   const privilegedAssignable = context.permissions.has('users.assign_privileged');
   const assignableRoles = privilegedAssignable ? roles.rows : roles.rows.filter((role) => !['company_owner','executive_management','financial_controller','accounting','compliance','legal_counsel','independent_auditor','system_administrator'].includes(role.code));
   const membershipData = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
@@ -16,7 +17,13 @@ export default async function AdministrationPage() {
     const userRolesResult = await db.query<{ id: string; user_id: string; role_code: string; revoked_at: Date | null }>(`select id,user_id,role_code,revoked_at from user_roles where organization_id=$1 and scope_type='organization' order by granted_at desc`, [context.organizationId]);
     return { users: usersResult.rows, userRoles: userRolesResult.rows };
   });
-  const sessions = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ count: string }>(`select count(*)::text count from auth_sessions s where s.revoked_at is null and s.expires_at>now() and exists(select 1 from organization_memberships om where om.user_id=s.user_id and om.organization_id=$1)`, [context.organizationId]));
+  const sessionTokenHash = await getSessionTokenHash();
+  if (!sessionTokenHash) throw new Error('Authenticated session token is required');
+  const sessionInventory = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ active_session_count: string }>(
+    `select * from admin_session_inventory($1,$2)`,
+    [sessionTokenHash, context.organizationId]
+  ));
+  const activeSessionCount = sessionInventory.rows.reduce((sum, row) => sum + Number(row.active_session_count), 0);
   const contractors = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query('select id,legal_name from contractors order by legal_name'));
   const legalEntities = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ legal_name: string; entity_type: string; status: string; independence_evidence_status: string }>('select legal_name,entity_type,status,independence_evidence_status from legal_entities order by legal_name'));
   return <div className="space-y-6">
@@ -49,6 +56,6 @@ export default async function AdministrationPage() {
       ])} />
     </Card>
     <Card title="Password reset"><ResetRequestForm administrative idempotencyKey={randomUUID()} /></Card>
-    <Card title="Session status"><p className="text-sm">Active unexpired sessions across the application: <strong>{sessions.rows[0]?.count ?? '0'}</strong>. Session tokens are stored only as hashes.</p></Card>
+    <Card title="Session status"><p className="text-sm">Active unexpired sessions across the application: <strong>{activeSessionCount}</strong>. Session tokens are stored only as hashes.</p></Card>
   </div>;
 }
