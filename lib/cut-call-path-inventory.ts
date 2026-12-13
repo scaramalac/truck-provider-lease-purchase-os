@@ -568,6 +568,7 @@ const completedGovernedImplementations: Record<string, string> = {
   'session-password-reverification': 'CUT complete: MFA rotation password step-up is performed inside auth_mfa_enrollment_replace; standalone anonymous password-hash reads are removed.',
   'session-user-context-resolution': 'CUT complete: getUserContext uses auth_session_access_context for the presented session token hash.',
   'select-organization-membership-listing': 'CUT complete: the organization selection page uses auth_list_session_organizations for the presented session token hash.',
+  'mfa-setup-page-enrollment-bootstrap': 'CUT complete: GET /mfa-setup no longer creates enrollment material; it reads only the exact session user\'s opaque package through auth_mfa_enrollment_read for unconfirmed setup rendering, never redisplays confirmed secrets, and setup/rotation POSTs through rotateMfaSecretAction to password-verified auth_mfa_enrollment_replace.',
   'production-authentication-isolation-probe': 'AUTH-A complete: production isolation uses no-parameter governed auth_assert_production_isolation with opaque failure evidence.'
 };
 

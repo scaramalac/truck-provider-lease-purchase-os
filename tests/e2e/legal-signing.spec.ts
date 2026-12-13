@@ -3,6 +3,7 @@ import '../load-env-helper';
 import { systemDb } from '../../lib/db';
 import { decryptSecret } from '../../lib/crypto';
 import { generateTotpCode } from '../../lib/mfa';
+import { completePasswordVerifiedMfaSetup } from './mfa-setup-helper';
 import bcrypt from 'bcryptjs';
 import { createGeneratedSignatureFixture } from '../unit/legal-signature-fixture';
 import { sha256Hex } from '../../lib/legal-workflow/signature-provider';
@@ -26,10 +27,7 @@ async function signIn(page: Page, email: string, destination: RegExp) {
   if (!enrollment.rows[0]) {
     await Promise.race([page.waitForURL(/mfa-setup/), page.waitForURL(destination)]);
     if (new URL(page.url()).pathname.includes('mfa-setup')) {
-      const uri = await page.locator('textarea').inputValue();
-      const secret = new URL(uri).searchParams.get('secret');
-      await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
-      await page.getByRole('button', { name: 'Confirm MFA' }).click();
+      await completePasswordVerifiedMfaSetup(page, password());
     }
   }
   await page.waitForURL(destination);

@@ -3,6 +3,7 @@ import '../load-env-helper';
 import { systemDb } from '../../lib/db';
 import { decryptSecret } from '../../lib/crypto';
 import { generateTotpCode } from '../../lib/mfa';
+import { completePasswordVerifiedMfaSetup } from './mfa-setup-helper';
 
 function password() {
   const value = process.env.E2E_OWNER_PASSWORD;
@@ -22,10 +23,7 @@ async function signIn(page: Page, email: string, destination: RegExp) {
   await page.getByRole('button', { name: 'Sign in' }).click();
   if (!enrollment.rows[0] && email === 'info@truckprovider.com') {
     await page.waitForURL(/mfa-setup/);
-    const uri = await page.locator('textarea').inputValue();
-    const secret = new URL(uri).searchParams.get('secret');
-    await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
-    await page.getByRole('button', { name: 'Confirm MFA' }).click();
+    await completePasswordVerifiedMfaSetup(page, password());
   }
   await page.waitForURL(destination);
 }

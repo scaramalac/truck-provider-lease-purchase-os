@@ -4,6 +4,7 @@ import '../load-env-helper';
 import { systemDb } from '../../lib/db';
 import { decryptSecret } from '../../lib/crypto';
 import { generateTotpCode } from '../../lib/mfa';
+import { completePasswordVerifiedMfaSetup } from './mfa-setup-helper';
 
 const ownerEmail = 'info@truckprovider.com';
 
@@ -27,10 +28,7 @@ async function signInManagementUser(page: Page, email: string, destination: RegE
   await page.getByRole('button', { name: 'Sign in' }).click();
   if (!enrollment.rows[0]) {
     await page.waitForURL(/mfa-setup/);
-    const uri = await page.locator('textarea').inputValue();
-    const secret = new URL(uri).searchParams.get('secret');
-    await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
-    await page.getByRole('button', { name: 'Confirm MFA' }).click();
+    await completePasswordVerifiedMfaSetup(page, ownerPassword());
   }
   await page.waitForURL(destination);
 }
@@ -283,10 +281,7 @@ test('owner can invite an auditor who accepts, enrolls MFA, and is denied admini
   await page.locator('input[name="password"]').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.waitForURL(/mfa-setup/);
-  const uri = await page.locator('textarea').inputValue();
-  const secret = new URL(uri).searchParams.get('secret');
-  await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
-  await page.getByRole('button', { name: 'Confirm MFA' }).click();
+  await completePasswordVerifiedMfaSetup(page, password);
   await page.waitForURL(/dashboard/);
   await page.goto('/administration');
   await page.waitForURL(/forbidden/);
@@ -346,10 +341,7 @@ test('legal approver can record evidence-backed approval without unlocking missi
   await page.locator('input[name="password"]').fill(ownerPassword());
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.waitForURL(/mfa-setup/);
-  const uri = await page.locator('textarea').inputValue();
-  const secret = new URL(uri).searchParams.get('secret');
-  await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
-  await page.getByRole('button', { name: 'Confirm MFA' }).click();
+  await completePasswordVerifiedMfaSetup(page, ownerPassword());
   await page.waitForURL(/lease-agreements/);
   await expect(page.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/lease-agreements');
   await expect(page.locator('aside a').first()).toHaveAttribute('href', '/lease-agreements');
