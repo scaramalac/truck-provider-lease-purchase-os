@@ -6,11 +6,8 @@ import { systemDb } from '@/lib/db';
 
 const approvedSystemDbFiles = [
   'app/api/webhooks/signature/[provider]/[organizationId]/route.ts',
-  'app/select-organization/page.tsx',
   'lib/actions/admin-users.ts',
-  'lib/actions/auth.ts',
   'lib/audit.ts',
-  'lib/auth/session.ts'
 ];
 
 const approvedAuditFallbacks = [
@@ -19,9 +16,7 @@ const approvedAuditFallbacks = [
   ['lib/actions/admin-users.ts', 95, 'management', 'user.invite_conflict_rejected'],
   ['lib/actions/admin-users.ts', 112, 'management', 'auth.sessions_revoked'],
   ['lib/actions/admin-users.ts', 225, 'management', 'auth.password_reset_conflict_rejected'],
-  ['lib/actions/auth.ts', 90, 'dynamic', 'auth.login_success'],
-  ['lib/actions/auth.ts', 107, 'management', 'auth.organization_selected'],
-  ['lib/actions/auth.ts', 128, 'management', 'auth.mfa_enabled'],
+  ['lib/actions/auth.ts', 121, 'management', 'auth.mfa_enabled'],
   ['lib/actions/decisions.ts', 44, 'management', 'management_decision.updated'],
   ['lib/actions/financial-scenarios.ts', 17, 'management', 'finance.scenario_saved'],
   ['lib/actions/financial-scenarios.ts', 35, 'management', 'dynamic'],
@@ -132,7 +127,7 @@ function auditFallbackInventory() {
 }
 
 describe('request system-credential extraction inventory', () => {
-  it('ratchets the approved post-AUTH request-path systemDb inventory exactly', () => {
+  it('ratchets the approved post-CUT-core request-path systemDb inventory exactly', () => {
     const actual = ['app', 'lib'].flatMap((root) => sourceFiles(root))
       .filter((file) => file !== 'lib/db.ts')
       .filter((file) => /\bsystemDb\s*\(/.test(readFileSync(file, 'utf8')))
@@ -140,7 +135,7 @@ describe('request system-credential extraction inventory', () => {
     expect(actual).toEqual(approvedSystemDbFiles);
   });
 
-  it('ratchets the exact audit fallback call inventory before caller-class cutover', () => {
+  it('ratchets the exact post-CUT-core audit fallback call inventory before caller-class cutover', () => {
     expect(auditFallbackInventory()).toEqual([...approvedAuditFallbacks]);
   });
 

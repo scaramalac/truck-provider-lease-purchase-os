@@ -5,6 +5,18 @@ import { systemDb } from '@/lib/db';
 import { generateTotpCode, generateTotpSecret, verifyTotp, verifyTotpStep, base32Decode } from '@/lib/mfa';
 import { encryptSecret, decryptSecret, hashToken, randomToken } from '@/lib/crypto';
 
+
+async function insertContextSession(userId: string, organizationId?: string | null) {
+  const sessionHash = hashToken(randomToken());
+  await systemDb(async (db) => {
+    await db.query(
+      `insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at,selected_organization_id) values($1,$2,true,now()+interval '1 hour',$3)`,
+      [userId, sessionHash, organizationId ?? null]
+    );
+  });
+  return sessionHash;
+}
+
 describe('authentication and authorization controls', () => {
   it('generates and verifies valid TOTP codes with a compatible secret length', () => {
     const secret = generateTotpSecret();
@@ -50,14 +62,15 @@ describe('authentication and authorization controls', () => {
     });
     const secondOrgId = await systemDb(async (db) => (await db.query<{ id: string }>(`select id from organizations where legal_name='Synthetic Second Organization'`)).rows[0]!.id);
     const { getUserContext } = await import('@/lib/auth/session');
-    const selected = await getUserContext(userId, secondOrgId);
+    const sessionHash = await insertContextSession(userId, secondOrgId);
+    const selected = await getUserContext(userId, secondOrgId, sessionHash);
     expect(selected.organizationId).toBe(secondOrgId);
     expect(selected.organizationName).toBe('Synthetic Second Organization');
     const primaryOrganizationId = await systemDb(async (db) => (await db.query<{ organization_id: string }>(
       `select organization_id from organization_memberships where user_id=$1 and membership_status='active' order by created_at asc, organization_id asc limit 1`, [userId]
     )).rows[0]!.organization_id);
     const random = '00000000-0000-0000-0000-000000000001';
-    const fallback = await getUserContext(userId, random);
+    const fallback = await getUserContext(userId, random, sessionHash);
     expect(fallback.organizationId).not.toBe(random);
     expect(fallback.organizationId).toBe(primaryOrganizationId);
     expect(fallback.organizationName).toBe('Truck Provider LLC');
@@ -79,10 +92,11 @@ describe('authentication and authorization controls', () => {
       return { userId: user.rows[0]!.id, primaryOrgId, secondOrgId, primaryContractorId: primaryContractor.rows[0]!.id, secondContractorId: secondContractor.rows[0]!.id };
     });
     const { getUserContext } = await import('@/lib/auth/session');
-    const primary = await getUserContext(result.userId, result.primaryOrgId);
+    const sessionHash = await insertContextSession(result.userId, result.primaryOrgId);
+    const primary = await getUserContext(result.userId, result.primaryOrgId, sessionHash);
     expect(primary.contractorIds).toContain(result.primaryContractorId);
     expect(primary.contractorIds).not.toContain(result.secondContractorId);
-    const secondary = await getUserContext(result.userId, result.secondOrgId);
+    const secondary = await getUserContext(result.userId, result.secondOrgId, sessionHash);
     expect(secondary.contractorIds).toContain(result.secondContractorId);
     expect(secondary.contractorIds).not.toContain(result.primaryContractorId);
   });
@@ -101,7 +115,8 @@ describe('authentication and authorization controls', () => {
       return { organizationId: organization.rows[0]!.id, userId: user.rows[0]!.id };
     });
     const { getUserContext } = await import('@/lib/auth/session');
-    const context = await getUserContext(setup.userId, setup.organizationId);
+    const sessionHash = await insertContextSession(setup.userId, setup.organizationId);
+    const context = await getUserContext(setup.userId, setup.organizationId, sessionHash);
     expect(context.roles).toEqual(expect.arrayContaining(['contractor', 'dispatcher']));
     expect(context.permissions.has('documents.download')).toBe(true);
     expect(context.managementPermissions.has('documents.download')).toBe(false);
