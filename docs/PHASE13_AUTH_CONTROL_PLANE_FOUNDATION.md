@@ -22,6 +22,8 @@ Security's authoritative correction is that anonymous `no_access` on existing au
 
 Related bearer-token claim surfaces currently use controlled system-lane fallbacks rather than anonymous direct table access: `password_reset_tokens` through `confirmPasswordResetAction`, and `auth_invitations` through `acceptInvitationAction`. `getUserContext` and organization selection also use controlled system-lane lookups for `organizations`, `contractor_users`, `user_roles`, `permissions`, and `role_permissions`. Those dependencies are CUT inputs, not a reason to make anonymous direct access the target state.
 
+`lib/auth/production-isolation.ts` is explicitly part of that CUT inventory: in AUTH-A it continues to direct-query `users` through the anonymous request-runtime lane so login/session resolution does not break. `0225` does not move the synthetic-user production guard inside governed login/session functions, create a narrow attestation function, or redesign the guard; that choice is reserved for security adjudication in CUT rather than silently decided here. Until CUT/AUTH-B, the transitional `users` row preserves this exact dependency.
+
 Contractor auth/identity narrowing is deferred in AUTH-A because the inventory is short of exact transitive proof for every contractor-lane database callback and helper. The integrated `0224` contractor business/evidence write isolation is unchanged; this deferral applies only to auth/session/identity/RBAC tables. AUTH-B remains the enforcement slice after CUT.
 
 ## Registry completeness and transitional business-table blocker
