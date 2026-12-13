@@ -3,6 +3,7 @@ import type { PoolClient } from 'pg';
 export async function postEquipmentGroupJournal(db: PoolClient, input: {
   organizationId: string;
   actorUserId: string;
+  sessionTokenHash: string | null;
   entryDate: string;
   sourceReference: string;
   memo: string;
@@ -19,17 +20,12 @@ export async function postEquipmentGroupJournal(db: PoolClient, input: {
   const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3::date and period_end>=$3::date and status='open' limit 1`, [input.organizationId, legalEntityId, input.entryDate]);
   if (!period.rows[0]) throw new Error('open Equipment Group accounting period is missing');
   const actorFor = async (permission: 'ledger.prepare' | 'ledger.post', excluded: string[]) => {
-    const actor = await db.query<{ id: string }>(
-      `select u.id from users u
-        join organization_memberships om on om.user_id=u.id and om.organization_id=$2 and om.membership_status='active'
-        join user_roles ur on ur.user_id=u.id and ur.organization_id=$2 and ur.revoked_at is null
-        join role_permissions rp on rp.role_code=ur.role_code and rp.permission_code=$3
-        where u.status='active' and not (u.id = any($1::uuid[]))
-        order by u.created_at, u.id limit 1`,
-      [excluded, input.organizationId, permission]
+    const actor = await db.query<{ user_id: string }>(
+      `select user_id from auth_identity_authority_projection($1,$2,null,$3,null,$4::uuid[]) order by created_at,user_id limit 1`,
+      [input.sessionTokenHash, input.organizationId, permission, excluded]
     );
     if (!actor.rows[0]) throw new Error(`Equipment Group ${permission} actor separation unavailable`);
-    return actor.rows[0]!.id;
+    return actor.rows[0]!.user_id;
   };
   const preparedBy = await actorFor('ledger.prepare', [input.actorUserId]);
   const postedBy = await actorFor('ledger.post', [input.actorUserId, preparedBy]);
@@ -53,11 +49,12 @@ export async function postEquipmentGroupJournal(db: PoolClient, input: {
   return result.rows[0]!.post_journal_entry;
 }
 
-export async function postEquipmentFinancingOriginationJournal(db: PoolClient, input: { organizationId: string; actorUserId: string; entryDate: string; purchaseScheduleId: string; contractorId?: string | null; salePriceCents: number; initialPaymentCents: number; landedCostCents: number }) {
+export async function postEquipmentFinancingOriginationJournal(db: PoolClient, input: { organizationId: string; actorUserId: string; sessionTokenHash: string | null; entryDate: string; purchaseScheduleId: string; contractorId?: string | null; salePriceCents: number; initialPaymentCents: number; landedCostCents: number }) {
   const financedPrincipal = Math.max(0, input.salePriceCents - input.initialPaymentCents);
   return postEquipmentGroupJournal(db, {
     organizationId: input.organizationId,
     actorUserId: input.actorUserId,
+    sessionTokenHash: input.sessionTokenHash,
     entryDate: input.entryDate,
     sourceReference: `origination-${input.purchaseScheduleId}`,
     memo: 'Synthetic in-house equipment sale/financing origination; accounting characterization unresolved',
@@ -71,10 +68,11 @@ export async function postEquipmentFinancingOriginationJournal(db: PoolClient, i
   });
 }
 
-export async function postEquipmentFinancingPaymentJournal(db: PoolClient, input: { organizationId: string; actorUserId: string; paymentId: string; paymentDate: string; contractorId?: string | null; amountCents: number; principalCents: number; financingIncomeCents: number }) {
+export async function postEquipmentFinancingPaymentJournal(db: PoolClient, input: { organizationId: string; actorUserId: string; sessionTokenHash: string | null; paymentId: string; paymentDate: string; contractorId?: string | null; amountCents: number; principalCents: number; financingIncomeCents: number }) {
   return postEquipmentGroupJournal(db, {
     organizationId: input.organizationId,
     actorUserId: input.actorUserId,
+    sessionTokenHash: input.sessionTokenHash,
     entryDate: input.paymentDate,
     sourceReference: `payment-${input.paymentId}`,
     memo: 'Synthetic in-house equipment financing payment allocation; principal is capital recovery, not profit',

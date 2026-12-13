@@ -1,4 +1,5 @@
 import { requireManagementContext } from '@/lib/auth/guard';
+import { getSessionTokenHash } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
 import { calculateEscrowInterestAction, closeEscrowAccountAction, payEscrowInterestAction, processEscrowRefundAction, reconcileEscrowAction, recordTreasuryRateAction, reverseEscrowTransactionAction } from '@/lib/actions/escrow';
 import { buttonClass, Card, DataTable, Field, Pill, inputClass } from '@/components/ui/primitives';
@@ -12,6 +13,8 @@ function money(value: unknown) {
 export default async function EscrowPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
   const context = await requireManagementContext('escrow.read');
+  const sessionTokenHash = await getSessionTokenHash();
+  if (!sessionTokenHash) throw new Error('Authenticated session token is required');
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const accounts = await db.query(
       `select ea.id,c.legal_name,ea.account_type,ea.status,ea.refund_status,ea.termination_date::text,ea.internal_refund_due_date::text,ea.legal_refund_due_date::text,ea.synthetic,
@@ -30,7 +33,10 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
     const rates = await db.query(`select id,auction_date::text,security_term,yield_percent::text,source_record_identifier,source_url,retrieval_date::text from treasury_rate_records where organization_id=$1 order by auction_date desc limit 50`, [context.organizationId]);
     const periods = await db.query(`select p.id,p.escrow_account_id,c.legal_name,ea.account_type,p.period_start::text,p.period_end::text,p.applicable_rate_percent::text,p.interest_cents::text,p.methodology_status,p.day_count_convention from escrow_interest_periods p join escrow_accounts ea on ea.id=p.escrow_account_id and ea.organization_id=p.organization_id join contractors c on c.id=ea.contractor_id and c.organization_id=ea.organization_id where p.organization_id=$1 order by p.period_end desc limit 100`, [context.organizationId]);
     const reconciliations = await db.query(`select reconciliation_type,period_start::text,period_end::text,source_control_total_cents::text,ledger_control_total_cents::text,variance_cents::text,status from reconciliation_records where organization_id=$1 and reconciliation_type ilike '%escrow%' order by created_at desc limit 50`, [context.organizationId]);
-    const postingUsers = await db.query(`select distinct u.id,u.full_name,u.email,u.created_at from users u join organization_memberships om on om.user_id=u.id and om.organization_id=$1 and om.membership_status='active' join user_roles ur on ur.user_id=u.id where u.status='active' and ur.organization_id=$1 and ur.revoked_at is null and ur.role_code in ('company_owner','financial_controller','accounting') order by u.created_at desc limit 8`, [context.organizationId]);
+    const postingUsers = await db.query(
+      `select user_id as id,full_name from auth_identity_authority_projection($1,$2,null,null,$3::text[],null) order by created_at desc limit 8`,
+      [sessionTokenHash, context.organizationId, ['company_owner', 'financial_controller', 'accounting']]
+    );
     return { accounts, transactions, rates, periods, reconciliations, postingUsers };
   });
   const totals = data.accounts.rows.reduce((acc, row) => ({

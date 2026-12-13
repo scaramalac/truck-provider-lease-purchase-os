@@ -1,6 +1,6 @@
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
-import { systemDb } from '@/lib/db';
+import { systemDb, withDbContext } from '@/lib/db';
 import { recordPurchasePayment } from '@/lib/lifecycle/purchase-payments';
 
 describe('purchase payment idempotency', () => {
@@ -21,12 +21,13 @@ describe('purchase payment idempotency', () => {
       principalCents: 1,
       interestCents: 0,
       feeCents: 0,
+      sessionTokenHash: null,
       sourceReference: `source-${key}`,
       idempotencyKey: key
     };
     const retries = await Promise.all([
-      systemDb(async (db) => recordPurchasePayment(db, input)),
-      systemDb(async (db) => recordPurchasePayment(db, input))
+      withDbContext({ actorType: 'system', organizationId: fixture.organizationId }, async (db) => recordPurchasePayment(db, input)),
+      withDbContext({ actorType: 'system', organizationId: fixture.organizationId }, async (db) => recordPurchasePayment(db, input))
     ]);
     expect(retries.map((result) => result.status).sort()).toEqual(['created', 'duplicate']);
     const created = retries.find((result) => result.status === 'created');
@@ -43,9 +44,9 @@ describe('purchase payment idempotency', () => {
     ));
     expect(Number(journalCount.rows[0]!.count)).toBe(fixture.inHouseFinancing ? 1 : 0);
 
-    const conflict = await systemDb(async (db) => recordPurchasePayment(db, { ...input, amountCents: 2, principalCents: 2 }));
+    const conflict = await withDbContext({ actorType: 'system', organizationId: fixture.organizationId }, async (db) => recordPurchasePayment(db, { ...input, amountCents: 2, principalCents: 2 }));
     expect(conflict.status).toBe('conflict');
-    await expect(systemDb(async (db) => recordPurchasePayment(db, { ...input, idempotencyKey: `${key}-different` }))).rejects.toThrow(/duplicate key|already exists/);
+    await expect(withDbContext({ actorType: 'system', organizationId: fixture.organizationId }, async (db) => recordPurchasePayment(db, { ...input, idempotencyKey: `${key}-different` }))).rejects.toThrow(/duplicate key|already exists/);
     const afterConflicts = await systemDb(async (db) => db.query<{ count: string }>(
       `select count(*)::text count from purchase_payment_events where organization_id=$1 and purchase_schedule_id=$2 and source_reference=$3`,
       [fixture.organizationId, fixture.purchaseScheduleId, input.sourceReference]
@@ -66,13 +67,14 @@ describe('purchase payment idempotency', () => {
       principalCents: 1,
       interestCents: 0,
       feeCents: 0,
+      sessionTokenHash: null,
       sourceReference: null,
       idempotencyKey: `purchase-payment-validation-${Date.now()}`
     };
-    await expect(systemDb(async (db) => recordPurchasePayment(db, { ...input, paymentDate: '12/12/2026' }))).rejects.toThrow(/valid ISO/);
-    await expect(systemDb(async (db) => recordPurchasePayment(db, { ...input, paymentDate: '2026-02-31' }))).rejects.toThrow(/valid ISO/);
-    await expect(systemDb(async (db) => recordPurchasePayment(db, { ...input, amountCents: 2 }))).rejects.toThrow(/allocation must equal/);
-    await expect(systemDb(async (db) => recordPurchasePayment(db, { ...input, amountCents: Number.MAX_SAFE_INTEGER + 1, principalCents: Number.MAX_SAFE_INTEGER + 1 }))).rejects.toThrow(/safe integer/);
+    await expect(withDbContext({ actorType: 'system', organizationId: fixture.organizationId }, async (db) => recordPurchasePayment(db, { ...input, paymentDate: '12/12/2026' }))).rejects.toThrow(/valid ISO/);
+    await expect(withDbContext({ actorType: 'system', organizationId: fixture.organizationId }, async (db) => recordPurchasePayment(db, { ...input, paymentDate: '2026-02-31' }))).rejects.toThrow(/valid ISO/);
+    await expect(withDbContext({ actorType: 'system', organizationId: fixture.organizationId }, async (db) => recordPurchasePayment(db, { ...input, amountCents: 2 }))).rejects.toThrow(/allocation must equal/);
+    await expect(withDbContext({ actorType: 'system', organizationId: fixture.organizationId }, async (db) => recordPurchasePayment(db, { ...input, amountCents: Number.MAX_SAFE_INTEGER + 1, principalCents: Number.MAX_SAFE_INTEGER + 1 }))).rejects.toThrow(/safe integer/);
   });
 
   it('enforces canonical source references and preserves migration evidence', async () => {

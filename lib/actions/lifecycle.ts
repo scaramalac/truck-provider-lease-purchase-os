@@ -3,6 +3,7 @@
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { requireContractorContext, requirePermission } from '@/lib/auth/guard';
+import { getSessionTokenHash } from '@/lib/auth/session';
 import { auditLog, objectHash } from '@/lib/audit';
 import { withDbContext } from '@/lib/db';
 import { allocateLevelPayment } from '@/lib/lifecycle';
@@ -205,6 +206,8 @@ export async function createPurchaseScheduleAction(formData: FormData) {
   } catch {
     redirect('/ownership-progress?error=inconsistent-schedule');
   }
+  const sessionTokenHash = await getSessionTokenHash();
+  if (!sessionTokenHash) throw new Error('Authenticated session token is required');
   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const maturity = await db.query<{ maturity: string }>(`select (current_date + (($2)::text || ' weeks')::interval)::date::text maturity`, [parsed.contractInstanceId, parsed.termWeeks + parsed.deferredPaymentWeeks]);
     const financedPrincipal = Math.max(0, parsed.agreedEquipmentValueCents - parsed.initialPaymentCents);
@@ -223,7 +226,7 @@ export async function createPurchaseScheduleAction(formData: FormData) {
       const acquisition = await db.query<{ total_landed_cost_cents: string }>(`select total_landed_cost_cents::text from equipment_acquisition_records where organization_id=$1 and id=$2`, [context.organizationId, parsed.equipmentAcquisitionRecordId]);
       const contract = await db.query<{ contractor_id: string }>(`select contractor_id from contract_instances where organization_id=$1 and id=$2`, [context.organizationId, parsed.contractInstanceId]);
       if (!acquisition.rows[0]) throw new Error('equipment acquisition record not found in organization');
-      await postEquipmentFinancingOriginationJournal(db, { organizationId: context.organizationId, actorUserId: context.session.userId, entryDate: new Date().toISOString().slice(0, 10), purchaseScheduleId: scheduleId, contractorId: contract.rows[0]?.contractor_id ?? null, salePriceCents: parsed.agreedEquipmentValueCents, initialPaymentCents: parsed.initialPaymentCents, landedCostCents: Number(acquisition.rows[0]!.total_landed_cost_cents) });
+      await postEquipmentFinancingOriginationJournal(db, { organizationId: context.organizationId, actorUserId: context.session.userId, sessionTokenHash, entryDate: new Date().toISOString().slice(0, 10), purchaseScheduleId: scheduleId, contractorId: contract.rows[0]?.contractor_id ?? null, salePriceCents: parsed.agreedEquipmentValueCents, initialPaymentCents: parsed.initialPaymentCents, landedCostCents: Number(acquisition.rows[0]!.total_landed_cost_cents) });
     }
     const allocation = allocateLevelPayment(parsed);
     for (const row of allocation) {
@@ -256,11 +259,14 @@ export async function recordPurchasePaymentAction(formData: FormData) {
   const parsed = parsedResult.data;
   if (parsed.principalCents + parsed.interestCents + parsed.feeCents !== parsed.amountCents) redirect('/ownership-progress?error=payment-allocation');
   const sourceReference = parsed.sourceReference?.trim() || null;
+  const sessionTokenHash = await getSessionTokenHash();
+  if (!sessionTokenHash) throw new Error('Authenticated session token is required');
   let outcome;
   try {
     outcome = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => recordPurchasePayment(db, {
       organizationId: context.organizationId,
       actorUserId: context.session.userId,
+      sessionTokenHash,
       purchaseScheduleId: parsed.purchaseScheduleId,
       paymentDate: parsed.paymentDate,
       amountCents: parsed.amountCents,
