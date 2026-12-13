@@ -295,6 +295,17 @@ describe('Phase 12 consolidated requirements traceability', () => {
     expect(coverage[0]?.errorPathSpecs).toEqual([]);
   });
 
+  it('detects controlled not-found helper assertions as route error-path evidence', () => {
+    const inventory = inventoryApplicationRoutes(['app/portal/agreements/sign/[sessionId]/page.tsx']);
+    const coverage = assessApplicationRouteCoverage(inventory, {
+      'phase12-functional-assurance.spec.ts': [
+        "await expectNotFoundPage(page, '/portal/agreements/sign/not-a-valid-session-id');",
+        "await expectNotFoundPage(page, `/portal/agreements/sign/${randomUUID()}`);"
+      ].join('\n')
+    });
+    expect(coverage[0]?.errorPathSpecs).toEqual(['phase12-functional-assurance.spec.ts']);
+  });
+
   it('detects nearby 4xx assertions as route error-path evidence', () => {
     const inventory = inventoryApplicationRoutes(['app/api/documents/[documentId]/download/route.ts']);
     const coverage = assessApplicationRouteCoverage(inventory, {
