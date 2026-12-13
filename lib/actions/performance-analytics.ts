@@ -24,7 +24,7 @@ export async function updatePerformanceAlertRuleAction(formData: FormData) {
       [threshold, severity, enabled, context.organizationId, alertRuleId, [...validRuleType]]
     );
     if (!updated.rows[0]) throw new Error('Performance alert rule not found');
-    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'performance.alert_rule_updated', entityType: 'performance_alert_rule', entityId: alertRuleId, afterHash: objectHash({ threshold, severity, enabled, syntheticOnly: true }) });
+    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'performance.alert_rule_updated', entityType: 'performance_alert_rule', entityId: alertRuleId, afterHash: objectHash({ threshold, severity, enabled, syntheticOnly: true }) }, db);
   });
   revalidatePath('/performance/analytics');
   redirect('/performance/analytics?alertRule=updated');
@@ -44,7 +44,7 @@ export async function updatePerformanceAlertEventAction(formData: FormData) {
       [status, context.session.userId, resolutionNote, context.organizationId, alertEventId]
     );
     if (!updated.rows[0]) throw new Error('Performance alert event not found');
-    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'performance.alert_event_updated', entityType: 'performance_alert_event', entityId: alertEventId, afterHash: objectHash({ status, resolutionEvidenceProvided: Boolean(resolutionNote), noAutomatedAdverseAction: true }) });
+    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'performance.alert_event_updated', entityType: 'performance_alert_event', entityId: alertEventId, afterHash: objectHash({ status, resolutionEvidenceProvided: Boolean(resolutionNote), noAutomatedAdverseAction: true }) }, db);
   });
   revalidatePath('/performance/analytics');
   redirect('/performance/analytics?alertEvent=updated');

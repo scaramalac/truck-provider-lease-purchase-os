@@ -29,6 +29,12 @@ Runtime actor roles are separate login roles without superuser, bypass-RLS, data
 
 After connecting, `withDbContext` verifies that `app_actor_type()` matches the requested lane and rolls back instead of trusting a mismatched pool. Organization, contractor, and user GUCs remain transaction-local scoping inputs inside the authenticated actor class; they are no longer the source of actor-class authority.
 
+## Audit transaction connection boundary
+
+Audit evidence must never cross connections within one logical transaction. When code is already inside `withDbContext`, `systemDb`, or any helper flow executing on their transaction client, `auditLog` must receive that same explicit client so the audit row commits or rolls back with the surrounding work and uses the same audit-chain advisory-lock scope. This rule includes indirect helper flows: a helper that writes audit evidence inside a caller transaction must accept/require the caller client and pass it through rather than calling bare `auditLog`.
+
+The bare separate-connection fallback is not a nested-transaction mechanism. It remains only for request-runtime audit writes outside any surrounding logical transaction, where the governed caller-class insertion can safely use its own connection, or for legitimate controlled system-job audit behavior outside request runtime. Crossing from an active transaction to that fallback can block audit-chain serialization and can split atomic evidence across commit boundaries.
+
 ## Registry transition semantics
 
 Migration `0223` evolves the integrated `0221` registries in place:
