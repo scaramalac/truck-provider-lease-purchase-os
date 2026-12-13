@@ -185,7 +185,7 @@ describe('CUT-core governed authentication conformance', () => {
     ));
     expect(unchanged.rows[0]!.selected_organization_id).toBe(fixture.organizationId);
 
-    await migrationFixtureDb(async (db) => db.query(
+    await systemDb(async (db) => db.query(
       `insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`,
       [second, fixture.userId]
     ));

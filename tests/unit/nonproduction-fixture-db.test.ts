@@ -85,7 +85,7 @@ describe('non-production migration-owner fixture access', () => {
   it('machine-counts representative migration-owner fixture arrangement call sites', () => {
     const countCalls = (file: string) => (fs.readFileSync(path.join(process.cwd(), file), 'utf8').match(/migrationFixtureDb\(async/g) ?? []).length;
     expect(countCalls('scripts/seed.ts')).toBe(1);
-    expect(countCalls('tests/unit/cut-core-auth-conformance.test.ts')).toBe(6);
+    expect(countCalls('tests/unit/cut-core-auth-conformance.test.ts')).toBe(5);
     expect(countCalls('tests/unit/escrow-permission-boundary.test.ts')).toBe(2);
     const escrowSource = fs.readFileSync(path.join(process.cwd(), 'tests/unit/escrow-permission-boundary.test.ts'), 'utf8');
     expect(escrowSource).toContain('const actors = await migrationFixtureDb');
