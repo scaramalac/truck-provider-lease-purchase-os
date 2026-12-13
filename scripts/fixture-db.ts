@@ -29,10 +29,14 @@ export function requireMigrationOwnerFixtureDatabaseUrl(env: NodeJS.ProcessEnv =
  * Non-production fixture/bootstrap arrangement connection owned by the migration role.
  *
  * Use this only to arrange synthetic fixture state in tests, seeds, and non-production
- * scripts. Post-condition inspection may use it only when the assertion concerns fixture
- * arrangement itself, never runtime visibility. Do not use it to execute application behavior under test,
- * controlled-system runtime assertions, or negative privilege/denial probes; those
- * must remain on the exact runtime lane they validate (for example systemDb or an
+ * scripts. Reads of target tables are permitted only as test-control input: values the
+ * test harness itself requires in order to drive or arrange behavior, where the same
+ * value could not have been fixed at arrangement time. Such reads are never evidence:
+ * they must not be asserted as proof of application behavior, runtime visibility, or
+ * lane posture, must not feed or constitute a negative/denial probe, and must not verify
+ * anything the application did. Do not use this helper to execute application behavior
+ * under test, controlled-system runtime assertions, or negative privilege/denial probes;
+ * those must remain on the exact runtime lane they validate (for example systemDb or an
  * explicit withDbContext actor lane).
  */
 export async function migrationFixtureDb<T>(work: (client: PoolClient) => Promise<T>): Promise<T> {
