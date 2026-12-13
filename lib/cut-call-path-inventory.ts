@@ -834,6 +834,7 @@ export const approvedGovernedFunctionNames = [
   'auth_mfa_enrollment_replace',
   'auth_mfa_confirm',
   'auth_identity_authority_projection',
+  'auth_identity_user_projection',
   'admin_issue_password_reset',
   'admin_invite_user',
   'admin_assign_user_role',
@@ -841,8 +842,18 @@ export const approvedGovernedFunctionNames = [
   'admin_revoke_user_sessions',
   'admin_session_inventory',
   'admin_identity_console_projection',
+  'signature_webhook_consume_rate_limit',
+  'signature_webhook_resolve_configuration',
+  'signature_webhook_ingest',
   'audit_insert_scoped'
 ] as const;
+
+export const explainedNonExemptExecutableGovernedFunctions = {
+  legal_record_contractor_consent: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
+  legal_begin_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
+  legal_complete_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
+  legal_decline_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption'
+} as const;
 
 const approvedGovernedFunctions = new Set<string>(approvedGovernedFunctionNames);
 
