@@ -154,9 +154,9 @@ function copyScannerOutside(root: string, dependencyRoot = root) {
   return directory;
 }
 
-function runOutsideScan(root: string, baseline: string, copiedRoot: string) {
+function runOutsideScan(root: string, baseline: string, implementationCommit: string, copiedRoot: string) {
   const script = path.join(copiedRoot, 'scripts/generate-gate-c-scan-artifact.ts');
-  return execFileSync('npx', ['tsx', script, '--scan-core', '--root', root, '--baseline', baseline], {
+  return execFileSync('npx', ['tsx', script, '--scan-core', '--root', root, '--baseline', baseline, '--implementation-commit', implementationCommit], {
     cwd: root,
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
@@ -193,8 +193,8 @@ if (parsed.get('scan-core')) {
     scanRoot = temporaryWorktree;
   }
   const copiedRoot = copyScannerOutside(scanRoot, root);
-  const first = runOutsideScan(scanRoot, baseline, copiedRoot);
-  const second = runOutsideScan(scanRoot, baseline, copiedRoot);
+  const first = runOutsideScan(scanRoot, baseline, implementationCommit, copiedRoot);
+  const second = runOutsideScan(scanRoot, baseline, implementationCommit, copiedRoot);
   const byteIdentical = first === second;
   const core = JSON.parse(first) as Record<string, unknown>;
   const artifact: Record<string, unknown> = {
