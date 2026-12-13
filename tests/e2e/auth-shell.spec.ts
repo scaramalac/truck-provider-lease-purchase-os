@@ -435,11 +435,19 @@ test('administration identity forms persist one-time reset idempotency keys', as
   await resetForm.locator('input[name="email"]').fill(ownerEmail);
   await resetForm.getByRole('button', { name: 'Request reset' }).click();
   await expect(page.getByText('Development reset link ready')).toBeVisible();
-  const persisted = await systemDb(async (db) => db.query<{ count: string }>(
-    `select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.idempotency_key=$2`,
-    [ownerEmail, resetKey]
-  ));
-  expect(Number(persisted.rows[0]!.count)).toBe(1);
+  const resetUrlField = resetForm.locator('textarea');
+  await expect(resetUrlField).toBeVisible();
+  const firstResetUrl = await resetUrlField.inputValue();
+  expect(firstResetUrl).toContain('/reset-password?token=');
+  expect(await resetForm.locator('input[name="idempotencyKey"]').inputValue()).toBe(resetKey);
+  await resetForm.locator('input[name="email"]').fill(ownerEmail);
+  await resetForm.getByRole('button', { name: 'Request reset' }).click();
+  await expect(resetForm.getByText('Duplicate reset request already processed. Use the original reset link; no second reset token was created.')).toBeVisible();
+  await expect(resetForm.locator('textarea')).toHaveCount(0);
+  await page.goto(firstResetUrl);
+  await page.locator('input[name="password"]').fill(ownerPassword());
+  await page.getByRole('button', { name: 'Reset password' }).click();
+  await page.waitForURL(/login\?reset=complete/);
   await migrationFixtureDb(async (db) => db.query(
     `delete from password_reset_tokens prt using users u where prt.user_id=u.id and u.email=$1 and prt.idempotency_key=$2`,
     [ownerEmail, resetKey]

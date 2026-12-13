@@ -2,7 +2,8 @@ import AxeBuilder from '@axe-core/playwright';
 import bcrypt from 'bcryptjs';
 import { expect, test, type Page } from '@playwright/test';
 import '../load-env-helper';
-import { systemDb } from '../../lib/db';
+import { withDbContext } from '../../lib/db';
+import { hashToken } from '../../lib/crypto';
 import { migrationFixtureDb } from '../../scripts/fixture-db';
 import { generateTotpCode } from '../../lib/mfa';
 
@@ -28,12 +29,27 @@ async function createMfaRequiredManagementUser(email: string, plaintextPassword:
   });
 }
 
-async function enrollmentCount(email: string) {
-  const result = await systemDb(async (db) => db.query<{ count: string }>(
-    `select count(*)::text count from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1`,
-    [email]
-  ));
-  return Number(result.rows[0]!.count);
+async function governedSessionEnrollmentEvidence(page: Page) {
+  const token = (await page.context().cookies()).find((cookie) => cookie.name === 'lpos_session')?.value;
+  if (!token) throw new Error('governed MFA evidence requires the browser session cookie');
+  const tokenHash = hashToken(token);
+  return withDbContext({ actorType: 'anonymous' }, async (db) => {
+    const session = await db.query<{ email: string; mfa_enabled: boolean }>(
+      'select email,mfa_enabled from public.auth_resolve_session($1,false)',
+      [tokenHash]
+    );
+    const enrollment = await db.query<{ confirmed_at: Date | string | null }>(
+      'select confirmed_at from public.auth_mfa_enrollment_read($1)',
+      [tokenHash]
+    );
+    return { session, enrollment };
+  });
+}
+
+async function governedEnrollmentCount(page: Page, email: string) {
+  const evidence = await governedSessionEnrollmentEvidence(page);
+  if (evidence.session.rows[0]?.email !== email) throw new Error('governed session evidence does not match the arranged user email');
+  return evidence.enrollment.rows.length;
 }
 
 async function expectNoSeriousAxeViolations(page: Page) {
@@ -47,6 +63,7 @@ test('password-verified MFA bootstrap renders accessibly on mobile and never red
   const plaintextPassword = password();
   const email = `mfa-page-${Date.now()}@example.invalid`;
   await createMfaRequiredManagementUser(email, plaintextPassword);
+  const enrollmentCount = (expectedEmail: string) => governedEnrollmentCount(page, expectedEmail);
 
   await page.goto('/login');
   await page.locator('input[name="email"]').fill(email);
@@ -84,12 +101,9 @@ test('password-verified MFA bootstrap renders accessibly on mobile and never red
   await page.getByRole('button', { name: 'Confirm MFA' }).click();
   await page.waitForURL(/dashboard/);
 
-  const state = await systemDb(async (db) => db.query<{ mfa_enabled: boolean; confirmed: boolean }>(
-    `select u.mfa_enabled,(me.confirmed_at is not null) confirmed
-     from users u join mfa_enrollments me on me.user_id=u.id
-     where u.email=$1 and me.disabled_at is null`,
-    [email]
-  ));
+  const evidence = await governedSessionEnrollmentEvidence(page);
+  if (evidence.session.rows[0]?.email !== email) throw new Error('governed session evidence does not match the arranged user email');
+  const state = { rows: [{ mfa_enabled: evidence.session.rows[0]?.mfa_enabled, confirmed: evidence.enrollment.rows[0]?.confirmed_at !== null }] };
   expect(state.rows[0]).toEqual({ mfa_enabled: true, confirmed: true });
 
   await page.goto('/mfa-setup');
