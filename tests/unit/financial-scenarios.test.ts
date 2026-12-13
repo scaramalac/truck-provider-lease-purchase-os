@@ -39,7 +39,7 @@ describe('financial scenario server validation and permission separation', () =>
   });
 
   it('separates profitability read permission from scenario create/update/approval/archive/delete permissions', async () => {
-    await systemDb(async (db) => {
+    await withDbContext({ actorType: 'management' }, async (db) => {
       const rows = await db.query<{ role_code: string; permission_code: string }>(`select role_code,permission_code from role_permissions where permission_code like 'finance.%'`);
       const byRole = new Map<string, Set<string>>();
       for (const row of rows.rows) byRole.set(row.role_code, new Set([...(byRole.get(row.role_code) ?? []), row.permission_code]));
