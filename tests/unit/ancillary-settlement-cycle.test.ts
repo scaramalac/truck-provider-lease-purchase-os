@@ -221,6 +221,11 @@ describe('ancillary charge settlement ledger cycles', () => {
     await expectActionRedirect(advancePassThroughCorrectionApprovalAction, settlementForm({ ...correctionInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptc-prepare-first-${tag}` }), preparer!, '/settlements?correctionApproval=recorded');
     await expectActionRedirect(advancePassThroughCorrectionApprovalAction, settlementForm({ ...correctionInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptc-review-first-${tag}`, correctionDecisionReason: 'synthetic pass-through correction reviewed' }), approver!, '/settlements?correctionApproval=recorded');
     await expectActionRedirect(advancePassThroughCorrectionApprovalAction, settlementForm({ ...correctionInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptc-approve-first-${tag}`, correctionDecisionReason: 'synthetic pass-through correction approved' }), poster!, '/settlements?correctionApproval=recorded');
+    const approvedArtifact = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from ancillary_charge_correction_artifacts where organization_id=$1 and charge_event_id=$2 and artifact_type='pass_through_reopening' and cycle_number=1`,
+      [organizationId, setup.passThroughChargeId]
+    ));
+    expect(approvedArtifact.rows[0]?.count).toBe('1');
     await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: firstSettlementId, reversalReason: 'synthetic exact reversal cycle validation' }), poster!, '/settlements?reversed=1');
 
     const reopened = await systemDb(async (db) => db.query<{ status: string; settlement_line_id: string; journal_entry_id: string; reversal_journal_entry_id: string; reversal_links: string }>(
