@@ -80,8 +80,9 @@ Current synthetic system-lane inventory for follow-up classification/reduction:
 
 1. Contractor write isolation and least-privilege per-class table grants remain transitional and must be narrowed in the approved `0224` lane.
 2. System-lane call-site reduction/extraction is incomplete as described above.
-3. The mutable database-level `app.environment` restore identity limitation documented in the infrastructure architecture remains unresolved.
-4. The migration owner remains inherently powerful because it owns schema objects; compensating evidence/audit-chain controls are outside this lane.
+3. Organization, contractor, and user GUCs remain client-settable transaction-local scoping inputs inside an authenticated actor class. Cross-tenant rebinding within the management class is still application-enforced defense-in-depth rather than a database-authenticated tenant boundary; SaaS tenant-isolation hardening is a separate follow-up control lane.
+4. The mutable database-level `app.environment` restore identity limitation documented in the infrastructure architecture remains unresolved.
+5. The migration owner remains inherently powerful because it owns schema objects; compensating evidence/audit-chain controls are outside this lane.
 
 ## Focused validation
 
