@@ -755,8 +755,35 @@ function staticSqlText(node: ts.Node | undefined) {
   return null;
 }
 
+export const approvedGovernedFunctionNames = [
+  'auth_assert_production_isolation',
+  'auth_begin_password_login',
+  'auth_complete_password_login',
+  'auth_resolve_session',
+  'auth_revoke_session',
+  'auth_list_session_organizations',
+  'auth_select_session_organization',
+  'auth_session_access_context',
+  'auth_claim_invitation',
+  'auth_claim_password_reset',
+  'auth_mfa_enrollment_read',
+  'auth_mfa_enrollment_replace',
+  'auth_mfa_confirm',
+  'admin_issue_password_reset',
+  'admin_invite_user',
+  'admin_assign_user_role',
+  'admin_revoke_user_role',
+  'admin_revoke_user_sessions',
+  'admin_session_inventory',
+  'audit_insert_scoped'
+] as const;
+
+const approvedGovernedFunctions = new Set<string>(approvedGovernedFunctionNames);
+
 function isGovernedFunctionSql(sql: string | null) {
-  return Boolean(sql && /^\s*select\s+(?:\*\s+from\s+)?(?:public\.)?(?:auth|admin|audit)_[a-z0-9_]+\s*\(/i.test(sql));
+  if (!sql) return false;
+  const match = /^\s*select\s+(?:\*\s+from\s+)?(?:public\.)?([a-z][a-z0-9_]*)\s*\(/i.exec(sql);
+  return Boolean(match && approvedGovernedFunctions.has(match[1]!.toLowerCase()));
 }
 
 export function scanDirectDatabaseAccess(file: string, text: string): CutScanFinding[] {

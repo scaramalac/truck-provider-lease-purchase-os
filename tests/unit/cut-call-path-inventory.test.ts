@@ -2,11 +2,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  approvedGovernedFunctionNames,
   authIdentityTables,
   cutCallPathInventory,
   cutCoreFiles,
   cutCoreFunctionContracts,
   scanCutCoreResiduals,
+  scanDirectDatabaseAccess,
   scanRuntimeCutSurface,
   type DirectAccessKind
 } from '@/lib/cut-call-path-inventory';
@@ -56,6 +58,21 @@ describe('CUT call-path inventory', () => {
     }
 
     expect(Object.fromEntries(inventoriedCounts)).toEqual(Object.fromEntries(scannedCounts));
+  });
+
+  it('exempts only exact approved outer governed functions from direct-access findings', () => {
+    for (const functionName of approvedGovernedFunctionNames) {
+      const bare = scanDirectDatabaseAccess('fixture.ts', `async function f() { await query('select * from ${functionName}($1)'); }`);
+      const qualified = scanDirectDatabaseAccess('fixture.ts', `async function f() { await query('select public.${functionName}($1)'); }`);
+      expect(bare, functionName).toEqual([]);
+      expect(qualified, functionName).toEqual([]);
+    }
+
+    for (const functionName of ['auth_password_matches', 'auth_session_user_id', 'auth_insert_audit', 'auth_resolve_session_future']) {
+      const findings = scanDirectDatabaseAccess('fixture.ts', `async function f() { await query('select * from ${functionName}($1)'); }`);
+      expect(findings, functionName).toHaveLength(1);
+      expect(findings[0]?.kind).toBe('anonymous-query');
+    }
   });
 
   it('covers every auth/identity table SQL reference in runtime source', () => {
