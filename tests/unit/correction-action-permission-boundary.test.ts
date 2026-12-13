@@ -2,6 +2,7 @@ import '../load-env-helper';
 import { describe, expect, it, vi } from 'vitest';
 import type { PoolClient } from 'pg';
 import { systemDb } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
 import { firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
@@ -150,7 +151,7 @@ describe('correction approval action permission boundaries', () => {
   it('rejects missing stage permissions before pass-through evidence, approval, or artifact mutation', async () => {
     const tag = suffix();
     const fixture = await createPassThroughFixture(tag, { withPostedSettlement: true });
-    const actors = await systemDb(async (db) => createActors(db, fixture.organizationId, tag));
+    const actors = await migrationFixtureDb(async (db) => createActors(db, fixture.organizationId, tag));
     const correctionInput = {
       chargeEventId: fixture.chargeEventId,
       cycleNumber: '1',
@@ -189,7 +190,7 @@ describe('correction approval action permission boundaries', () => {
   it('rejects missing stage permissions before classification confirmation evidence, approval, or artifact mutation', async () => {
     const tag = suffix();
     const fixture = await createPassThroughFixture(tag, { inferredLegacy: true });
-    const actors = await systemDb(async (db) => createActors(db, fixture.organizationId, tag));
+    const actors = await migrationFixtureDb(async (db) => createActors(db, fixture.organizationId, tag));
     const confirmationInput = { chargeEventId: fixture.chargeEventId };
     const stateInput = {
       organizationId: fixture.organizationId,
@@ -224,7 +225,7 @@ describe('correction approval action permission boundaries', () => {
   it('preserves separation-of-duties after real permission resolution succeeds', async () => {
     const tag = suffix();
     const fixture = await createPassThroughFixture(tag, { withPostedSettlement: true });
-    const actors = await systemDb(async (db) => createActors(db, fixture.organizationId, tag));
+    const actors = await migrationFixtureDb(async (db) => createActors(db, fixture.organizationId, tag));
     const correctionInput = {
       chargeEventId: fixture.chargeEventId,
       cycleNumber: '1',

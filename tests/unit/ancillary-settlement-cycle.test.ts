@@ -1,6 +1,7 @@
 import '../load-env-helper';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 import { createPassThroughCorrectionApprovalFixture } from './pass-through-correction-test-helper';
@@ -63,7 +64,7 @@ describe('ancillary charge settlement ledger cycles', () => {
     currentOrganizationId = organizationId;
     const ownerId = await firstUser();
 
-    const setup = await systemDb(async (db) => {
+    const setup = await migrationFixtureDb(async (db) => {
       const contract = await db.query<{ id: string; contractor_id: string }>(
         `select ci.id,ci.contractor_id
            from contract_instances ci
@@ -339,7 +340,7 @@ describe('ancillary charge settlement ledger cycles', () => {
     const organizationId = await firstOrganization();
     currentOrganizationId = organizationId;
     const ownerId = await firstUser();
-    const fixture = await systemDb(async (db) => {
+    const fixture = await migrationFixtureDb(async (db) => {
       const contract = await db.query<{ contractor_id: string }>(`select contractor_id from contract_instances where organization_id=$1 limit 1`, [organizationId]);
       const contractorId = contract.rows[0]!.contractor_id;
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);

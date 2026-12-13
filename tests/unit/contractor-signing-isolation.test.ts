@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import type { PoolClient } from 'pg';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { createNonproductionSignatureEnvelope } from '@/lib/legal-workflow/signature-service';
 import { beginContractorEmbeddedSigning, completeContractorEmbeddedSigning, declineContractorEmbeddedSigning, recordContractorElectronicConsent } from '@/lib/legal-workflow/contractor-signing';
 import { sha256Hex } from '@/lib/legal-workflow/signature-provider';
@@ -77,7 +78,7 @@ function contractorDb<T>(context: ContractorContext, fn: (db: Db) => Promise<T>)
 }
 
 async function createContractorPortalUser(organizationId: string, contractorId: string) {
-  return systemDb(async (db) => {
+  return migrationFixtureDb(async (db) => {
     const user = await db.query<{ id: string }>(
       `insert into users(email,full_name,status) values($1,'Synthetic Contractor Portal User','active') returning id`,
       [`contractor-signing-${randomUUID()}@example.invalid`]

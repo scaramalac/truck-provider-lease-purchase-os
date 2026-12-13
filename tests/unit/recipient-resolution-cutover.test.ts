@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { createTaxDeadlineNotification } from '@/lib/ancillary/tax-deadline-notifications';
 import { resolveOrganizationAuthorityRecipientIds } from '@/lib/auth/authority-recipients';
 import { systemDb, withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { computeAndStoreKpis } from '@/lib/kpi';
 import { suffix } from './helpers';
 
@@ -47,7 +48,7 @@ async function insertRole(db: PoolClient, input: { organizationId: string; userI
 
 async function createFixture(): Promise<Fixture> {
   const unique = suffix();
-  return systemDb(async (db) => {
+  return migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(
       `insert into organizations(legal_name,organization_type) values($1,'carrier') returning id`,
       [`Synthetic Recipient Cutover Org ${unique}`]
