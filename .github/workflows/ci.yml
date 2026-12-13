@@ -95,6 +95,12 @@ jobs:
           url="$(grep '^MIGRATION_DATABASE_URL=' .env | cut -d= -f2-)"
           test -n "$url"
           MIGRATION_DATABASE_URL="$url" bash deploy/scripts/grant-runtime-access.sh
+      - id: verify_runtime_role_topology
+        name: Verify runtime role topology and membership isolation
+        run: |
+          url="$(grep '^MIGRATION_DATABASE_URL=' .env | cut -d= -f2-)"
+          test -n "$url"
+          MIGRATION_DATABASE_URL="$url" bash deploy/scripts/check-runtime-role-topology.sh
       - id: verify_actor_runtime_privileges
         name: Verify aligned per-actor CI runtime privileges
         run: |

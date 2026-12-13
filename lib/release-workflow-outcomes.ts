@@ -15,6 +15,7 @@ export const requiredCiOutcomeSteps = [
   'backup_restore_verification',
   'backup_restore_evidence_upload',
   'align_runtime_database_access',
+  'verify_runtime_role_topology',
   'verify_actor_runtime_privileges',
   'lint',
   'public_export',

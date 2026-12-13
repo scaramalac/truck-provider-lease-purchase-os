@@ -60,7 +60,7 @@ export SEED_OWNER_PASSWORD='<random synthetic staging password>'
 bash deploy/scripts/staging-smoke.sh staging
 ```
 
-`staging-smoke.sh` defaults to lightweight validation. Set `RUN_FULL_VALIDATE=1` to run lint, typecheck, unit tests, and build when the staging job has enough time and dependencies.
+`staging-smoke.sh` defaults to lightweight validation. Set `RUN_FULL_VALIDATE=1` to run lint, typecheck, unit tests, and build when the staging job has enough time and dependencies. The smoke wrapper also runs `deploy/scripts/check-runtime-role-topology.sh` after registry-backed alignment: it resolves enabled request/controlled roles from `runtime_actor_role_policy` and fails closed if any serving/controlled role inherits role attributes, is superuser/BYPASSRLS/CREATEDB/CREATEROLE/replication, or has a direct `pg_auth_members` edge with another runtime role or the migration owner.
 
 ## Backup and restore drill
 

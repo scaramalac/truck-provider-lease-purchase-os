@@ -261,7 +261,7 @@ def main() -> int:
         check(field in secrets_checklist, f"secrets rotation checklist missing required evidence field: {field}")
 
     readiness_doc = read_text(Path("docs/PHASE13_OPERATIONAL_READINESS.md"), failures).lower()
-    for phrase in ("monitoring alert validation", "environment drift detection", "cost-ceiling policy validation"):
+    for phrase in ("monitoring alert validation", "environment drift detection", "cost-ceiling policy validation", "runtime role topology validation"):
         check(phrase in readiness_doc, f"operational readiness documentation missing boundary: {phrase}")
 
     if failures:

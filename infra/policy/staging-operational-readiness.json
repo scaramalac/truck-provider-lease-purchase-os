@@ -65,8 +65,13 @@
     "deploy/scripts/grant-runtime-access.sh": [
       "select public.align_runtime_privileges"
     ],
+    "deploy/scripts/check-runtime-role-topology.sh": [
+      "MIGRATION_DATABASE_URL",
+      "check-runtime-role-topology.ts"
+    ],
     "deploy/scripts/staging-smoke.sh": [
       "bash deploy/scripts/grant-runtime-access.sh",
+      "bash deploy/scripts/check-runtime-role-topology.sh",
       "RUN_FULL_VALIDATE"
     ],
     "deploy/scripts/provision-runtime-roles.py": [
