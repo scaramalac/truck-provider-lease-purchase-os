@@ -2,6 +2,7 @@ import '../load-env-helper';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { validateFinancialScenarioPayload } from '@/lib/finance/scenario-validation';
 import { permitRegressionInput } from '@/lib/finance/ancillary';
 import { saveFinancialScenarioRecord } from '@/lib/finance/scenario-store';
@@ -66,7 +67,7 @@ describe('financial scenario server validation and permission separation', () =>
 
   it('serializes concurrent scenario version creation while preserving every historical version', async () => {
     const organizationId = (await systemDb(async (db) => db.query<{ id: string }>(`select id from organizations order by created_at asc limit 1`))).rows[0]!.id;
-    const userId = (await systemDb(async (db) => db.query<{ id: string }>(`select id from users where status='active' order by created_at asc limit 1`))).rows[0]!.id;
+    const userId = (await migrationFixtureDb(async (db) => db.query<{ id: string }>(`select id from users where status='active' order by created_at asc limit 1`))).rows[0]!.id;
     const name = `concurrency-${Date.now()}-${Math.random().toString(16).slice(2)}`;
     const permissions = new Set(['finance.scenario.create', 'finance.scenario.update']);
     const first = structuredClone(validPayload);

@@ -1,6 +1,7 @@
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { cancelSyntheticSignatureEnvelope, declineSyntheticEnvelopeRecipient, expireEmbeddedSigningSessions, recordManualExecution, verifyManualExecution } from '@/lib/legal-workflow/lifecycle-operations';
 import { completeSyntheticEmbeddedSession, createEmbeddedSigningSession, createNonproductionSignatureEnvelope, reconcileSignatureEnvelope, recordAffirmativeElectronicConsent, recordPackageIntent } from '@/lib/legal-workflow/signature-service';
 import { sha256Hex } from '@/lib/legal-workflow/signature-provider';
@@ -134,7 +135,7 @@ describe('Phase 11 lifecycle exception operations', () => {
   it('verifies wet/manual execution separately from electronic completion and creates delivered nonbinding evidence', async () => {
     const organizationId = await firstOrganization();
     const reviewerId = await firstUser();
-    await systemDb(async (db) => {
+    const arrangement = await systemDb(async (db) => {
       const fixture = await createGeneratedSignatureFixture(db, organizationId);
       const hash = sha256Hex(`manual-wet-${fixture.required_document_instance_id}`);
       const object = await db.query<{ id: string }>(
@@ -142,8 +143,15 @@ describe('Phase 11 lifecycle exception operations', () => {
          values($1,$2,'contractor',$2,$3,'wet-signed.pdf','application/pdf',128,$4,'restricted','clean',now()) returning id`,
         [organizationId,fixture.contractor_id,`manual-${hash}`,hash]
       );
-      const submitter = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Manual Submitter','active',true) returning id`, [`synthetic.manual.submitter.${hash.slice(0,12)}@example.invalid`]);
+      return { fixture, object, hash };
+    });
+    const submitter = await migrationFixtureDb(async (db) => {
+      const submitter = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Manual Submitter','active',true) returning id`, [`synthetic.manual.submitter.${arrangement.hash.slice(0,12)}@example.invalid`]);
       await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`, [organizationId, submitter.rows[0]!.id]);
+      return submitter;
+    });
+    await systemDb(async (db) => {
+      const { fixture, object } = arrangement;
       const manualId = await recordManualExecution(db, {
         organizationId,
         workflowInstanceId: fixture.workflow_instance_id,

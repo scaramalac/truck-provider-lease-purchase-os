@@ -2,6 +2,7 @@ import '../load-env-helper';
 import type { PoolClient } from 'pg';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
 import { postEquipmentGroupJournal } from '@/lib/finance/equipment-group-accounting';
 import { suffix } from './helpers';
@@ -68,7 +69,7 @@ function journalInput(input: { organizationId: string; actorUserId: string; sour
 describe('equipment accounting actor authority cutover', () => {
   it('resolves deterministic permissioned surrogate actors through the governed projection in an exact system organization context', async () => {
     const tag = suffix();
-    const fixture = await systemDb(async (db) => {
+    const fixture = await migrationFixtureDb(async (db) => {
       const ledgerOrganization = await createIsolatedLedgerOrganization(db, tag);
       const organizationId = ledgerOrganization.organizationId;
       const baseTime = Date.UTC(2019, 0, 1) + (Number.parseInt(tag, 16) % 1_000_000) * 1000;
@@ -106,7 +107,7 @@ describe('equipment accounting actor authority cutover', () => {
 
   it('uses the explicit management session token hash and rejects a wrong hash before mutation', async () => {
     const tag = suffix();
-    const fixture = await systemDb(async (db) => {
+    const fixture = await migrationFixtureDb(async (db) => {
       const organizationId = (await createIsolatedLedgerOrganization(db, tag)).organizationId;
       const preparerId = await insertActor(db, { organizationId, tag, label: 'mgmtpreparer', roleCode: 'accounting', createdAt: '2020-01-01T00:00:00Z' });
       const posterId = await insertActor(db, { organizationId, tag, label: 'mgmtposter', roleCode: 'accounting', createdAt: '2020-01-02T00:00:00Z' });
@@ -154,7 +155,7 @@ describe('equipment accounting actor authority cutover', () => {
 
   it('fails closed before mutation when the controlled-system lane is not exactly organization-scoped', async () => {
     const tag = suffix();
-    const { organizationId, actorUserId } = await systemDb(async (db) => {
+    const { organizationId, actorUserId } = await migrationFixtureDb(async (db) => {
       const organizationId = (await createIsolatedLedgerOrganization(db, tag)).organizationId;
       const actorUserId = await insertActor(db, { organizationId, tag, label: 'unscopedinitiator', roleCode: 'financial_controller', createdAt: '2020-01-01T00:00:00Z' });
       return { organizationId, actorUserId };

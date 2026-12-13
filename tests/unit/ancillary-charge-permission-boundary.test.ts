@@ -2,6 +2,7 @@ import '../load-env-helper';
 import { describe, expect, it, vi } from 'vitest';
 import type { PoolClient } from 'pg';
 import { systemDb } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
 import { firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
@@ -55,7 +56,7 @@ function useSession(token: string | null) {
 async function createAncillaryFixture(tag: string) {
   const organizationId = await firstOrganization();
   const ownerId = await firstUser();
-  const base = await systemDb(async (db) => {
+  const base = await migrationFixtureDb(async (db) => {
     const contractor = await db.query<{ id: string }>(
       `insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`,
       [organizationId, `Synthetic Ancillary Boundary Contractor ${tag}`]
@@ -115,7 +116,7 @@ describe('ancillary election and charge financial permission boundaries', () => 
   it('rejects missing ancillary.manage before election/charge/financial mutation while authorized real-role paths succeed', async () => {
     const tag = suffix();
     const fixture = await createAncillaryFixture(tag);
-    const actors = await systemDb(async (db) => {
+    const actors = await migrationFixtureDb(async (db) => {
       const denied = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'denied', roleCode: 'executive_management' });
       const manager = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'manager', roleCode: 'accounting' });
       return { denied, manager };

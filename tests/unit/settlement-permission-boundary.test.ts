@@ -2,6 +2,7 @@ import '../load-env-helper';
 import { describe, expect, it, vi } from 'vitest';
 import type { PoolClient } from 'pg';
 import { systemDb } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
 import { firstOrganization, suffix } from './helpers';
 import { approveSettlementAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction } from '@/lib/actions/settlements';
@@ -137,7 +138,7 @@ describe('settlement posting and reversal permission boundaries', () => {
   it('rejects missing post/correct permissions before financial mutation while authorized real-role paths succeed', async () => {
     const tag = suffix();
     const fixture = await createIsolatedSettlementFixture(tag);
-    const actors = await systemDb(async (db) => {
+    const actors = await migrationFixtureDb(async (db) => {
       const preparer = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'preparer', roleCode: 'accounting' });
       const approver = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'approver', roleCode: 'financial_controller' });
       const poster = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'poster', roleCode: 'accounting' });
