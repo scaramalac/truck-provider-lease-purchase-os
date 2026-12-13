@@ -6,11 +6,13 @@ import { completeSyntheticSigningAction, declineSyntheticSigningAction } from '@
 import { signingOperatorMessage } from '@/lib/legal-workflow/signing-action-errors';
 import { withDbContext } from '@/lib/db';
 import { buttonClass, Card, inputClass, Pill, secondaryButtonClass } from '@/components/ui/primitives';
+import { isUuid } from '@/lib/uuid';
 
 export default async function SyntheticSigningSessionPage({ params, searchParams }: { params: Promise<{ sessionId: string }>; searchParams: Promise<{ signing_error?: string }> }) {
   const [{ sessionId }, query] = await Promise.all([params, searchParams]);
   const signingErrorMessage = signingOperatorMessage(query.signing_error);
   const context = await requireContractorContext('legal.workflow.read_self');
+  if (!isUuid(sessionId)) notFound();
   const data = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
     const session = await db.query<{ id: string; status: string; expires_at: string; signature_envelope_id: string; recipient_status: string; expired: boolean }>(
       `select ess.id,ess.status,ess.expires_at::text,ess.signature_envelope_id,ser.status recipient_status,(ess.expires_at<=now()) expired
