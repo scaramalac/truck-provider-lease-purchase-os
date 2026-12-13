@@ -1,0 +1,111 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import {
+  authIdentityTables,
+  cutCallPathInventory,
+  cutCoreFiles,
+  cutCoreFunctionContracts,
+  scanCutCoreResiduals,
+  scanRuntimeCutSurface,
+  type DirectAccessKind
+} from '@/lib/cut-call-path-inventory';
+
+function directCountKey(file: string, kind: DirectAccessKind) {
+  return `${file}|${kind}`;
+}
+
+describe('CUT call-path inventory', () => {
+  it('contains stable, complete entries for known critical request paths', () => {
+    const ids = cutCallPathInventory.map((entry) => entry.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toEqual(expect.arrayContaining([
+      'auth-login-credential-verification',
+      'auth-login-totp-secret-consumption',
+      'session-resolution-and-touch',
+      'mfa-setup-page-enrollment-bootstrap',
+      'administration-identity-console-reads',
+      'select-organization-membership-listing',
+      'signature-webhook-ingest-system-lane',
+      'audit-log-system-fallback'
+    ]));
+    for (const item of cutCallPathInventory) {
+      expect(fs.existsSync(path.join(process.cwd(), item.file)), item.file).toBe(true);
+      expect(item.requestPath.length).toBeGreaterThan(0);
+      expect(item.functions.length).toBeGreaterThan(0);
+      expect(item.currentUse.length).toBeGreaterThan(20);
+      expect(item.cutoverRequirement.length).toBeGreaterThan(20);
+      for (const table of item.identityTables) expect(authIdentityTables).toContain(table);
+    }
+  });
+
+  it('covers every direct anonymous query/systemDb use with exact occurrence accounting', () => {
+    const findings = scanRuntimeCutSurface();
+    const scannedCounts = new Map<string, number>();
+    for (const finding of findings.filter((item) => item.kind !== 'identity-table-sql')) {
+      const key = directCountKey(finding.file, finding.kind as DirectAccessKind);
+      scannedCounts.set(key, (scannedCounts.get(key) ?? 0) + 1);
+    }
+
+    const inventoriedCounts = new Map<string, number>();
+    for (const item of cutCallPathInventory) {
+      for (const [kind, count] of Object.entries(item.coveredDirectCalls) as [DirectAccessKind, number][]) {
+        const key = directCountKey(item.file, kind);
+        inventoriedCounts.set(key, (inventoriedCounts.get(key) ?? 0) + count);
+      }
+    }
+
+    expect(Object.fromEntries(inventoriedCounts)).toEqual(Object.fromEntries(scannedCounts));
+  });
+
+  it('covers every auth/identity table SQL reference in runtime source', () => {
+    const missing = scanRuntimeCutSurface()
+      .filter((finding) => finding.kind === 'identity-table-sql')
+      .filter((finding) => !cutCallPathInventory.some((item) => item.file === finding.file && item.identityTables.includes(finding.table!)))
+      .map((finding) => `${finding.file}:${finding.table}`);
+    expect(missing).toEqual([]);
+  });
+
+
+  it('binds every CUT-core inventory entry to implementation-ready replacement contracts', () => {
+    const entryIds = new Set(cutCallPathInventory.map((item) => item.id));
+    const covered = new Set<string>();
+    for (const contract of cutCoreFunctionContracts) {
+      expect(contract.functionName).toMatch(/^auth_[a-z0-9_]+$/);
+      expect(contract.inputs.length).toBeGreaterThan(0);
+      expect(contract.outputs.length).toBeGreaterThan(0);
+      expect(contract.exactCurrentSemantics.length).toBeGreaterThan(0);
+      expect(contract.transactionality.length).toBeGreaterThan(20);
+      expect(contract.acceptanceProof.length).toBeGreaterThanOrEqual(4);
+      for (const id of contract.coversEntryIds) {
+        expect(entryIds.has(id), `${contract.functionName} references unknown ${id}`).toBe(true);
+        covered.add(id);
+      }
+    }
+    const coreEntries = cutCallPathInventory.filter((item) => (cutCoreFiles as readonly string[]).includes(item.file));
+    expect(coreEntries.length).toBeGreaterThan(0);
+    for (const item of coreEntries) expect(covered.has(item.id), `${item.id} lacks a replacement contract`).toBe(true);
+  });
+
+  it('pins the current CUT-core residual baseline that implementation must drive to zero', () => {
+    const residuals = scanCutCoreResiduals();
+    expect(residuals.filter((item) => item.kind !== 'identity-table-sql')).toHaveLength(24);
+    expect(residuals.filter((item) => item.kind === 'identity-table-sql')).toHaveLength(31);
+    expect(cutCoreFunctionContracts.flatMap((contract) => contract.acceptanceProof).join('\n')).toContain('zero direct query/systemDb calls');
+    const productionIsolation = cutCoreFunctionContracts.find((contract) => contract.functionName === 'auth_assert_production_isolation');
+    expect(productionIsolation?.coversEntryIds).toEqual(['production-authentication-isolation-probe']);
+    expect(productionIsolation?.inputs).toEqual(['No parameters; anonymous-executable governed function']);
+    expect(productionIsolation?.outputs.join(' ')).toContain('opaque production-isolation error');
+    expect(productionIsolation?.exactCurrentSemantics.join(' ')).toContain('must not enumerate');
+  });
+
+  it('keeps the human checklist synchronized with every machine-readable entry', () => {
+    const checklist = fs.readFileSync(path.join(process.cwd(), 'docs/CUT_CALL_PATH_INVENTORY.md'), 'utf8');
+    for (const item of cutCallPathInventory) expect(checklist).toContain(`\`${item.id}\``);
+  });
+
+  it('does not inventory schema, migrations, tests, or implementation changes', () => {
+    expect(cutCallPathInventory.every((item) => !item.file.startsWith('db/'))).toBe(true);
+    expect(cutCallPathInventory.every((item) => !item.file.startsWith('tests/'))).toBe(true);
+  });
+});
