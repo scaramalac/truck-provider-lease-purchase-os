@@ -4,6 +4,7 @@ import { AlertTriangle, ArrowLeft, FileText, LockKeyhole, Scale, ShieldCheck } f
 import { requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { beginManagementCountersignAction, cancelSyntheticPackageAction, prepareSyntheticSigningPackageAction, recalculateLegalWorkflowAction, submitManualExecutionAction, verifyManualExecutionAction } from '@/lib/actions/legal-workflow';
+import { signingOperatorMessage } from '@/lib/legal-workflow/signing-action-errors';
 import { buttonClass, Card, DataTable, inputClass, MetricCard, PageHeader, Pill, secondaryButtonClass } from '@/components/ui/primitives';
 import { isUuid } from '@/lib/uuid';
 
@@ -19,8 +20,9 @@ function tone(status: string) {
   return 'blue' as const;
 }
 
-export default async function LegalWorkflowDetailPage({ params }: { params: Promise<{ workflowId: string }> }) {
-  const { workflowId } = await params;
+export default async function LegalWorkflowDetailPage({ params, searchParams }: { params: Promise<{ workflowId: string }>; searchParams: Promise<{ signing_error?: string }> }) {
+  const [{ workflowId }, query] = await Promise.all([params, searchParams]);
+  const signingErrorMessage = signingOperatorMessage(query.signing_error);
   const context = await requirePermission('legal.workflow.read');
   if (!isUuid(workflowId)) notFound();
   const canManage = context.permissions.has('legal.workflow.manage');
@@ -107,6 +109,8 @@ export default async function LegalWorkflowDetailPage({ params }: { params: Prom
       description="Document-level applicability, missing facts, legal blockers, dependencies and immutable workflow evidence. No document shown here is approved for production execution."
       actions={<><Link href="/legal-workflows" className={secondaryButtonClass}><ArrowLeft className="h-4 w-4" />Command center</Link>{canManage ? <form action={recalculateLegalWorkflowAction}><input type="hidden" name="workflowInstanceId" value={workflow.id} /><input type="hidden" name="returnPath" value={`/legal-workflows/${workflow.id}`} /><button className={buttonClass} type="submit">Recalculate checklist</button></form> : null}</>}
     />
+
+    {signingErrorMessage ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{signingErrorMessage}</p> : null}
 
     <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-7">
       <MetricCard label="Required" value={data.counts.required} detail="mandatory applicable documents" tone="blue" icon={<FileText className="h-5 w-5" />} />

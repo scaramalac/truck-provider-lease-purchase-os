@@ -3,11 +3,13 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, FileSignature, LockKeyhole, ShieldAlert } from 'lucide-react';
 import { requireContractorContext } from '@/lib/auth/guard';
 import { completeSyntheticSigningAction, declineSyntheticSigningAction } from '@/lib/actions/legal-workflow';
+import { signingOperatorMessage } from '@/lib/legal-workflow/signing-action-errors';
 import { withDbContext } from '@/lib/db';
 import { buttonClass, Card, inputClass, Pill, secondaryButtonClass } from '@/components/ui/primitives';
 
-export default async function SyntheticSigningSessionPage({ params }: { params: Promise<{ sessionId: string }> }) {
-  const { sessionId } = await params;
+export default async function SyntheticSigningSessionPage({ params, searchParams }: { params: Promise<{ sessionId: string }>; searchParams: Promise<{ signing_error?: string }> }) {
+  const [{ sessionId }, query] = await Promise.all([params, searchParams]);
+  const signingErrorMessage = signingOperatorMessage(query.signing_error);
   const context = await requireContractorContext('legal.workflow.read_self');
   const data = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
     const session = await db.query<{ id: string; status: string; expires_at: string; signature_envelope_id: string; recipient_status: string; expired: boolean }>(
@@ -42,6 +44,8 @@ export default async function SyntheticSigningSessionPage({ params }: { params: 
         <div><Pill tone="amber">synthetic nonbinding signing simulation</Pill><h1 className="mt-3 text-3xl font-bold">Review and sign package</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-muted">This mobile-first ceremony validates lifecycle evidence only. It is not production execution, not provider evidence and not legal approval.</p></div>
         <Link href="/portal/agreements" className={secondaryButtonClass}><ArrowLeft className="h-4 w-4" />Back to agreements</Link>
       </div>
+
+      {signingErrorMessage ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{signingErrorMessage}</p> : null}
 
       <section className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5">
         <div className="flex items-start gap-3"><ShieldAlert className="mt-1 h-5 w-5 text-warning" /><div><h2 className="font-bold">Read before signing</h2><p className="mt-2 text-sm leading-6 text-muted">Your typed name and checkboxes are evidence only for this exact synthetic package. Login, account creation, unrelated clicks, stored signature images, management actions and AI output are not signatures. This simulation does not create real signed PDF bytes.</p></div></div>
