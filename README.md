@@ -16,12 +16,11 @@ Documented deviations from the preferred managed production stack are in `docs/E
 ## Local setup
 
 1. Install PostgreSQL 14+ and create a local development database/user. Alternatively use `npm run db:up`; the compose file maps container PostgreSQL to host port `54329`, so adjust `DATABASE_URL` accordingly.
-2. Copy `.env.example` to `.env` and fill local values, including explicit `MIGRATION_DATABASE_URL` migration-role credentials. `DATABASE_URL` runtime credentials are never a migration fallback. Never commit `.env`.
+2. Copy `.env.example` to `.env` and fill request-safe local values. Copy `.env.operations.example` to `.env.operations` and fill controlled local migration/system credentials; operational scripts and test harnesses load `.env.operations`, while the Next request server must never see those variables. `DATABASE_URL` runtime credentials are never a migration fallback. Never commit either private env file.
 3. Install dependencies: `npm ci`.
 4. Provision the separated local synthetic actor database roles before migration `0223`; use a controlled local PostgreSQL administrator/provisioning URL and do not commit the values:
 
    ```bash
-   set -a; . ./.env; set +a
    PROVISIONING_DATABASE_URL='postgresql://<local-admin-user>:<local-admin-password>@localhost:5432/postgres' python3 deploy/scripts/provision-runtime-roles.py
    ```
 

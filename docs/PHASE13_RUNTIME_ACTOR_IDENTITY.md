@@ -51,7 +51,7 @@ Migration `0223` evolves the integrated `0221` registries in place:
 CI and synthetic bootstrap must provision database roles before running migrations:
 
 ```bash
-# environment variables or sourced .env must contain actor-specific database URLs
+# the provisioning script loads actor-specific database URLs from .env and .env.operations
 python3 deploy/scripts/provision-runtime-roles.py
 npm run db:migrate
 npm run db:migrate
@@ -68,7 +68,7 @@ The database actor-class enforcement is active, but synthetic request-lane syste
 - `.env.staging.example` and `.env.production.example` intentionally exclude `DATABASE_URL_SYSTEM` from the long-running runtime contract;
 - `deploy/scripts/validate-environment.sh` now defaults to request-serving validation and hard-fails if `DATABASE_URL_SYSTEM` or `MIGRATION_DATABASE_URL` is present, even when empty, while its explicit `controlled-operations` lane may retain those job-only credentials;
 - `deploy/env/staging-operations.env.example` carries `DATABASE_URL_SYSTEM` only as a controlled job value;
-- runtime boot/readiness fail-closed behavior and deployed-environment attestation remain open AUTH-B preparation artifacts.
+- request-server startup now fails closed if `DATABASE_URL_SYSTEM` or `MIGRATION_DATABASE_URL` is present in its own process environment, including empty values; deployed-environment attestation remains an open AUTH-B preparation artifact.
 
 This is a deliberate incremental boundary: `0223` removes mutable actor spoofing and separates credentials/pools, but it does not yet claim complete request-env system-credential extraction.
 

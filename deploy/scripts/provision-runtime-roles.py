@@ -11,9 +11,28 @@ production/staging role provisioning must use the approved secret manager/contro
 import os
 import subprocess
 import sys
+from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 from pg_exec import environment_from_url
+
+
+def load_env_file(path: Path) -> None:
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line or line.lstrip().startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+def load_operations_env() -> None:
+    root = Path(__file__).resolve().parents[2]
+    load_env_file(root / ".env")
+    load_env_file(root / ".env.operations")
+
 
 ROLE_URL_VARIABLES = {
     "management": "DATABASE_URL_MANAGEMENT",
@@ -39,6 +58,7 @@ def parse_actor_url(variable: str, value: str) -> tuple[str, str]:
 
 
 def main() -> int:
+    load_operations_env()
     provisioning_url = os.environ.get("PROVISIONING_DATABASE_URL") or os.environ.get("POSTGRES_ADMIN_DATABASE_URL")
     if not provisioning_url:
         print("PROVISIONING_DATABASE_URL or POSTGRES_ADMIN_DATABASE_URL is required", file=sys.stderr)

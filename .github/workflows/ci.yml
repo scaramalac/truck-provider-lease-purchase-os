@@ -53,21 +53,18 @@ jobs:
             "DATABASE_URL=postgresql://lpos_runtime_anonymous_ci:ci-local-only@localhost:5432/lease_purchase_os" \
             "DATABASE_URL_MANAGEMENT=postgresql://lpos_runtime_management_ci:ci-local-only@localhost:5432/lease_purchase_os" \
             "DATABASE_URL_CONTRACTOR=postgresql://lpos_runtime_contractor_ci:ci-local-only@localhost:5432/lease_purchase_os" \
-            "DATABASE_URL_SYSTEM=postgresql://lpos_runtime_system_ci:ci-local-only@localhost:5432/lease_purchase_os" \
             "APP_ENV=test" \
             "APP_URL=http://127.0.0.1:3100" \
             "AUTH_SECRET=${AUTH_SECRET}" \
-            "APP_VERSION=${GITHUB_SHA::12}" \
-            "MIGRATION_DATABASE_URL=postgresql://lpos_ci:ci-local-only@localhost:5432/lease_purchase_os" > .env
+            "APP_VERSION=${GITHUB_SHA::12}" > .env
+          printf '%s\n' \
+            "DATABASE_URL_SYSTEM=postgresql://lpos_runtime_system_ci:ci-local-only@localhost:5432/lease_purchase_os" \
+            "MIGRATION_DATABASE_URL=postgresql://lpos_ci:ci-local-only@localhost:5432/lease_purchase_os" > .env.operations
           echo "SEED_OWNER_PASSWORD=${OWNER_PASSWORD}" >> "$GITHUB_ENV"
           echo "E2E_OWNER_PASSWORD=${OWNER_PASSWORD}" >> "$GITHUB_ENV"
       - id: provision_runtime_actor_roles
         name: Provision separated synthetic CI runtime actor roles
-        run: |
-          set -a
-          . ./.env
-          set +a
-          python3 deploy/scripts/provision-runtime-roles.py
+        run: python3 deploy/scripts/provision-runtime-roles.py
         env:
           PROVISIONING_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
       - id: database_migrations
@@ -92,20 +89,22 @@ jobs:
       - id: align_runtime_database_access
         name: Verify registry-backed runtime privilege alignment
         run: |
-          url="$(grep '^MIGRATION_DATABASE_URL=' .env | cut -d= -f2-)"
+          url="$(grep '^MIGRATION_DATABASE_URL=' .env.operations | cut -d= -f2-)"
           test -n "$url"
           MIGRATION_DATABASE_URL="$url" bash deploy/scripts/grant-runtime-access.sh
       - id: verify_runtime_role_topology
         name: Verify runtime role topology and membership isolation
         run: |
-          url="$(grep '^MIGRATION_DATABASE_URL=' .env | cut -d= -f2-)"
+          url="$(grep '^MIGRATION_DATABASE_URL=' .env.operations | cut -d= -f2-)"
           test -n "$url"
           MIGRATION_DATABASE_URL="$url" bash deploy/scripts/check-runtime-role-topology.sh
       - id: verify_actor_runtime_privileges
         name: Verify aligned per-actor CI runtime privileges
         run: |
           for variable in DATABASE_URL DATABASE_URL_MANAGEMENT DATABASE_URL_CONTRACTOR DATABASE_URL_SYSTEM; do
-            url="$(grep "^${variable}=" .env | cut -d= -f2-)"
+            env_file=".env"
+            if [[ "$variable" == "DATABASE_URL_SYSTEM" ]]; then env_file=".env.operations"; fi
+            url="$(grep "^${variable}=" "$env_file" | cut -d= -f2-)"
             test -n "$url"
             DATABASE_URL="$url" bash deploy/scripts/check-runtime-privileges.sh
           done
@@ -123,6 +122,9 @@ jobs:
         run: npm run test
       - id: build
         run: npm run build
+      - id: request_server_environment_probe
+        name: Verify request server refuses controlled operations credentials
+        run: npm run test:request-server-env
       - id: playwright_install
         run: npx playwright install chromium
       - id: e2e_tests

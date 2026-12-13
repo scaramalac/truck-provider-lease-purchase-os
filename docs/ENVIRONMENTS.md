@@ -13,6 +13,8 @@ This is a configuration plan, not purchase authorization. Do not purchase servic
 
 Production credentials and databases must not be shared with development. Use separate managed projects, databases, storage buckets, secrets, and access policies. Destructive reset requires `ALLOW_DESTRUCTIVE_RESET=1` and a local database host in addition to non-production `APP_ENV`.
 
+Local and CI environment files are split by process lane: `.env` is request-safe configuration for the Next server, while `.env.operations` holds controlled migration/system credentials loaded only by operational scripts and test harnesses. The request server fails closed if either controlled credential variable is present in its own process environment.
+
 ## Current implementation deviations
 
 1. Authentication/MFA is implemented directly in the application for the local foundation. Supabase Auth or another managed authentication provider should be evaluated before production; migrating must preserve MFA, invitation, reset, revocation, contractor scoping, and audit requirements.
