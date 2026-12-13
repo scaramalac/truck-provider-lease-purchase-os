@@ -1,4 +1,5 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import bcrypt from 'bcryptjs';
 import '../load-env-helper';
 import { systemDb } from '../../lib/db';
@@ -33,6 +34,14 @@ async function signIn(page: Page, email: string) {
   await page.waitForURL(/dashboard/);
 }
 
+async function signInContractor(page: Page, email: string) {
+  await page.goto('/login');
+  await page.locator('input[name="email"]').fill(email);
+  await page.locator('input[name="password"]').fill(password());
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.waitForURL(/\/portal/);
+}
+
 async function createPrivilegedUser(email: string, role = 'company_owner') {
   const organizationId = await systemDb(async (db) => (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id);
   let ownerSecretRow = await systemDb(async (db) => (await db.query<{ secret_ciphertext: string }>(`select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 limit 1`, [ownerEmail])).rows[0]);
@@ -52,13 +61,20 @@ async function createPrivilegedUser(email: string, role = 'company_owner') {
 }
 
 async function createSyntheticContract(contractorName: string) {
+  const portalEmail = `${contractorName.toLowerCase().replace(/[^a-z0-9]+/g, '.')}@example.invalid`;
+  const portalPasswordHash = await bcrypt.hash(password(), 10);
   return systemDb(async (db) => {
     const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
     const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`, [organizationId, contractorName]);
     const source = await db.query<{ config_version_id: string; contract_package_version: string }>(`select config_version_id,contract_package_version from contract_instances where organization_id=$1 and program_option_code='B_STANDARD' order by created_at limit 1`, [organizationId]);
     const portalUser = await db.query<{ id: string }>(
-      `insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`,
-      [`${contractorName.toLowerCase().replace(/[^a-z0-9]+/g, '.')}@example.invalid`, `${contractorName} Portal User`]
+      `insert into users(email,full_name,password_hash,status,mfa_required) values($1,$2,$3,'active',false) returning id`,
+      [portalEmail, `${contractorName} Portal User`, portalPasswordHash]
+    );
+    await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, portalUser.rows[0]!.id]);
+    await db.query(
+      `insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'contractor','organization',$1)`,
+      [organizationId, portalUser.rows[0]!.id]
     );
     await db.query(
       `insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`,
@@ -86,7 +102,7 @@ async function createSyntheticContract(contractorName: string) {
       { ledger_account_id: cash, debit_cents: 100000, credit_cents: 0, memo: 'Synthetic cash funding of contractor escrow principal' },
       { ledger_account_id: escrowPrincipal, contractor_id: contractor.rows[0]!.id, debit_cents: 0, credit_cents: 100000, memo: 'Contractor-owned escrow principal liability' }
     ]), accounting]);
-    return { contractorId: contractor.rows[0]!.id, contractId: contract.rows[0]!.id };
+    return { contractorId: contractor.rows[0]!.id, contractId: contract.rows[0]!.id, portalEmail };
   });
 }
 
@@ -218,6 +234,43 @@ test('synthetic settlement posts through three-person separation and escrow work
     ['Truck Provider LLC', '2230', '2500', '0'],
     ['Truck Provider LLC', '4200', '0', '2500']
   ]);
+
+  const postedSettlement = await systemDb(async (db) => db.query<{ id: string; status: string }>(
+    `select id,status from settlement_statements where contractor_id=$1 order by created_at desc limit 1`,
+    [contract.contractorId]
+  ));
+  expect(postedSettlement.rows[0]?.status).toBe('posted');
+  const contractorPortalContext = await browser.newContext();
+  const contractorPortalPage = await contractorPortalContext.newPage();
+  await signInContractor(contractorPortalPage, contract.portalEmail);
+  await contractorPortalPage.goto('/portal');
+  await contractorPortalPage.getByRole('link', { name: /2026-12-10\s*–\s*2026-12-16/ }).click();
+  await expect(contractorPortalPage).toHaveURL(new RegExp(`/portal/settlements/${postedSettlement.rows[0]!.id}$`));
+  await expect(contractorPortalPage.getByRole('heading', { name: 'Contractor Settlement Statement' })).toBeVisible();
+  await expect(contractorPortalPage.getByText(contractorName).first()).toBeVisible();
+  await expect(contractorPortalPage.getByText(`E2E-FREIGHT-${tag}`)).toBeVisible();
+  await expect(contractorPortalPage.getByRole('columnheader', { name: 'Freight record' })).toBeVisible();
+  await expect(contractorPortalPage.getByRole('rowheader', { name: new RegExp(`E2E-FREIGHT-${tag}`) })).toBeVisible();
+  await expect(contractorPortalPage.getByRole('columnheader', { name: 'Documented basis' })).toBeVisible();
+  await expect(contractorPortalPage.getByRole('heading', { name: 'Settlement summary' })).toBeVisible();
+  const freightTable = contractorPortalPage.locator('table', { hasText: `E2E-FREIGHT-${tag}` });
+  await expect(freightTable.locator('caption')).toHaveText('Freight control totals');
+  await expect(contractorPortalPage.locator('table caption')).toHaveText([
+    'Compensation lines',
+    'Deduction and contractor-owned reserve lines',
+    'Freight control totals'
+  ]);
+  await expect(contractorPortalPage.locator('thead th[scope="col"]')).toHaveCount(9);
+  await expect(freightTable.locator('thead th').first()).toHaveAttribute('scope', 'col');
+  await contractorPortalPage.setViewportSize({ width: 390, height: 844 });
+  await contractorPortalPage.reload();
+  await expect(contractorPortalPage.getByRole('heading', { name: 'Contractor Settlement Statement' })).toBeVisible();
+  await contractorPortalPage.waitForLoadState('networkidle');
+  const portalOverflow = await contractorPortalPage.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(portalOverflow, 'contractor portal settlement mobile horizontal overflow').toBeLessThanOrEqual(1);
+  const portalAccessibility = await new AxeBuilder({ page: contractorPortalPage }).analyze();
+  expect(portalAccessibility.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? ''))).toEqual([]);
+  await contractorPortalContext.close();
   await posterContext.close();
 
   const correctorContext = await browser.newContext();
