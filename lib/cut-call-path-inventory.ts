@@ -452,12 +452,27 @@ const baseCutCallPathInventory: CutCallPathEntry[] = [
     functions: ['DashboardPage'],
     accessClasses: ['anonymous-query'],
     lanes: ['anonymous'],
-    identityTables: ['organization_memberships'],
+    identityTables: [],
     coveredDirectCalls: { 'anonymous-query': 1 },
-    currentUse: 'Reads latest schema migration metadata through direct anonymous SQL; the dashboard also counts organization_memberships inside management-scoped SQL.',
-    cutoverRequirement: 'Move migration/runtime metadata projection and membership counts into governed scoped read functions; remove direct anonymous pool use.',
+    currentUse: 'Reads latest schema migration metadata through direct anonymous SQL.',
+    cutoverRequirement: 'Move migration/runtime metadata projection into scoped management context; remove direct anonymous pool use.',
     conformanceClass: 'nonauth-direct-anonymous',
     dataClassification: 'nonsecret-nonauthority-metadata',
+    priority: 'medium'
+  }),
+  entry({
+    id: 'dashboard-membership-count-projection',
+    file: 'app/(authenticated)/dashboard/page.tsx',
+    requestPath: 'GET /dashboard',
+    functions: ['DashboardPage'],
+    accessClasses: [],
+    lanes: ['management'],
+    identityTables: ['organization_memberships'],
+    coveredDirectCalls: {},
+    currentUse: 'Counts organization membership rows for dashboard operational metadata through scoped management SQL.',
+    cutoverRequirement: 'Move the inactive-inclusive membership count into a governed redacted identity projection while preserving the exact displayed count semantics.',
+    conformanceClass: 'authorization-metadata',
+    dataClassification: 'identity-metadata',
     priority: 'medium'
   }),
   entry({
@@ -604,7 +619,8 @@ const completedGovernedImplementations: Record<string, string> = {
   'ancillary-deadline-recipient-resolution': 'CUT complete: ancillary tax/permit deadline recipients are resolved through auth_identity_authority_projection for compliance, financial_controller, and company_owner roles; active user/membership and unrevoked organization-scoped role predicates are enforced inside the database while exact-title dedupe and notification content remain unchanged. Intentional security narrowing excludes inactive users/memberships, revoked roles, and non-organization-scoped roles from recipients.',
   'escrow-posting-user-options': 'CUT complete: the escrow page resolves active organization posting-role candidates through auth_identity_authority_projection with active-user/membership/unrevoked-organization-scoped-role hardening and renders only the necessary user id/full-name fields.',
   'escrow-ledger-actor-authorization': 'CUT complete: postEscrowJournal validates candidate ledger.prepare and ledger.post actors through auth_identity_authority_projection with active-user/membership/unrevoked-organization-scoped-role hardening rather than direct users/membership/role SQL.',
-  'equipment-accounting-actor-resolution': 'CUT complete: Equipment Group surrogate ledger actors are resolved through auth_identity_authority_projection with exact permission filters, active-user/membership/unrevoked-organization-scoped-role hardening, deterministic ordering, and separation-of-duties exclusions.'
+  'equipment-accounting-actor-resolution': 'CUT complete: Equipment Group surrogate ledger actors are resolved through auth_identity_authority_projection with exact permission filters, active-user/membership/unrevoked-organization-scoped-role hardening, deterministic ordering, and separation-of-duties exclusions.',
+  'dashboard-membership-count-projection': 'CUT complete: the dashboard membership count uses session-and-organization-bound auth_identity_user_projection with inactive-inclusive flags, preserving the exact all-membership count semantics without direct organization_memberships SQL.'
 };
 
 export const cutCallPathInventory: CutCallPathEntry[] = baseCutCallPathInventory.map((item) => {

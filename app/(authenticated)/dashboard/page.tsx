@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { AlertTriangle, ArrowUpRight, BadgeCheck, Banknote, ChartSpline, FileWarning, Landmark, ShieldCheck, Truck, UsersRound, WalletCards } from 'lucide-react';
 import { requireManagementContext } from '@/lib/auth/guard';
+import { getSessionTokenHash } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
 import { Card, DataTable, MetricCard, PageHeader, Pill, secondaryButtonClass } from '@/components/ui/primitives';
 import { formatCents } from '@/lib/lifecycle';
@@ -30,11 +31,12 @@ const cents = (value: unknown) => Number(value ?? 0);
 
 export default async function DashboardPage() {
   const context = await requireManagementContext('dashboard.executive.read');
+  const sessionTokenHash = await getSessionTokenHash();
   const canReadKpis = context.permissions.has('operations.kpi.read');
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const contractors = await db.query<{ total: string; active: string }>(`select count(*)::text total,count(*) filter(where status='active')::text active from contractors where synthetic=true`);
     const equipment = await db.query<{ total: string; assigned: string; available: string }>(`select count(*)::text total,count(*) filter(where status='assigned')::text assigned,count(*) filter(where status='available')::text available from equipment_units where synthetic=true`);
-    const users = await db.query<{ count: string }>('select count(*)::text count from organization_memberships');
+    const users = await db.query<{ count: string }>('select count(*)::text count from auth_identity_user_projection($1,$2,null,false,false)', [sessionTokenHash, context.organizationId]);
     const config = await db.query<{ version: string; status: string; config_hash: string; terms: Record<string, unknown> }>('select version,status,config_hash,terms from business_config_versions order by created_at desc limit 1');
     const integrations = await db.query<{ provider: string; status: string; environment: string }>('select provider,status,environment from integration_connections order by created_at desc limit 1');
     const gates = await db.query<{ status: string; count: string }>('select status,count(*)::text count from launch_gates group by status order by status');

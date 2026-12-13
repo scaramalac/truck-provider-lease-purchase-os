@@ -128,6 +128,13 @@ describe('CUT call-path inventory', () => {
     expect(dashboardProbe?.cutoverStatus).toBe('scoped-lane-cutover-complete');
     expect(dashboardProbe?.coveredDirectCalls).toEqual({});
     expect(dashboardProbe?.governedImplementation).toContain('management withDbContext');
+    const membershipCount = cutCallPathInventory.find((entry) => entry.id === 'dashboard-membership-count-projection');
+    expect(membershipCount?.cutoverStatus).toBe('governed-cutover-complete');
+    expect(membershipCount?.governedImplementation).toContain('auth_identity_user_projection');
+    const dashboardSource = fs.readFileSync(path.join(process.cwd(), 'app/(authenticated)/dashboard/page.tsx'), 'utf8');
+    expect(dashboardSource).toContain('getSessionTokenHash');
+    expect(dashboardSource).toContain('auth_identity_user_projection($1,$2,null,false,false)');
+    expect(dashboardSource).not.toMatch(/\b(?:from|join|into|update)\s+organization_memberships\b/);
   });
 
   it('marks the governed identity display projection cutovers complete with exact evidence', () => {
