@@ -15,7 +15,7 @@
     "rule": "exact-target SQL inside a shared helper is attributed to every reachable caller; any runtime or unresolved reachable caller is a violation"
   },
   "controlled_baseline_at_generation": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
-  "corrected_audit_input": "independent wrapper audit defect corrected: local migrationDb name/body-fragment patterns and type-only imports are never physical proof; exact shared scripts/fixture-db imports are required. scan-017 folded into this controlled closure unit by security adjudication.",
+  "corrected_audit_input": "independent wrapper audit defect corrected: local migrationDb name/body-fragment patterns and type-only imports are never physical proof; exact shared scripts/fixture-db imports are required. scan-017 folded into this controlled closure unit by security adjudication and uses test-owned transaction control plus explicit migration-owner actor-context reset before rollback.",
   "data_classification": {
     "per_row": "current_machine_registration.data_classification_machine plus prose data_classification",
     "vocabulary": [
@@ -37,7 +37,7 @@
     "rule": "every query whose first argument is not completely statically resolved is a hard violation unless exactly registered"
   },
   "final_scan_artifact": {
-    "artifact_payload_sha256": "f56baab557ce26a28e67316eb782a4e27d46a24c3b02800c101a2f782a5a0aa3",
+    "artifact_payload_sha256": "683a5ad8e80eb0ed913bd4259dd9a407dd1a8ec72f3956a5c34dcb290167430f",
     "byte_identical_across_independent_runs": true,
     "escalation_residual_registry_ids": [
       "gatec-011",
@@ -49,18 +49,18 @@
     ],
     "externally_pending_registry_ids": [],
     "final_closure_ready": true,
-    "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+    "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
     "path": "docs/evidence/gate-c-final-zero-count-scan.json",
     "positive_control_count": 18,
     "positive_controls_passed": true,
     "scan016_migration_fixture_wrapper": "integrated scan path remains migrationFixtureDb fixture arrangement; transaction-controlled test callers resolve to migrationOwnerDbClient, so effective lane is migrationOwnerDbClient",
-    "scan017_implementation": "integrated in this closure lane through raw verified migrationOwnerDbClient rollback-controlled transaction scope; no lifecycle nesting or lifecycle-altering parameters",
+    "scan017_implementation": "integrated in this closure lane through raw verified migrationOwnerDbClient rollback-controlled transaction scope; test-owned begin/rollback is preserved, actor GUCs are explicitly reset to empty before rollback, and helper ownership is limited to authority verification plus release; no lifecycle nesting or lifecycle-altering parameters",
     "scan_stage": "closure-candidate",
     "shared_wrapper_export_resolution": "scanner verifies exact imported symbols resolve to exported implementations in canonical scripts/fixture-db or lib/db modules before accepting physical wrapper proof",
     "violations_count": 0
   },
-  "implementation_commit_scope": "successor Gate-C closure correction: exact shared migrationDb imports, strict physical-wrapper proof with local/type-only lookalike positive controls, scan-017 rollback-scoped arrangement conversion, and regenerated closure evidence",
-  "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+  "implementation_commit_scope": "successor Gate-C closure correction: exact shared migrationDb imports, strict physical-wrapper proof with local/type-only lookalike positive controls, scan-017 rollback-scoped arrangement conversion with migration-owner actor-context reset, and regenerated closure evidence",
+  "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
   "interpolation_conservatism": {
     "enforced": true,
     "rule": "unresolved interpolation in SQL mentioning any target table is a hard violation regardless of literal column fragments"
@@ -247,7 +247,7 @@
     "validated_by": "tests/unit/nonproduction-fixture-db.test.ts positive-controls detect scanner evasion forms instead of producing vacuous green"
   },
   "removal_conditions": "per-row current_machine_registration.removal_condition is required; converted-absent rows are permanent absence proofs rather than exemptions",
-  "reproducibility_command": "npx tsx scripts/generate-gate-c-scan-artifact.ts --root <repository> --baseline cb086b1be5fbfb3a80e47a72f98a4e28da84a967 --implementation-commit 7f81121c551375c6d885883a80905f92e04d9cd3 --out docs/evidence/gate-c-final-zero-count-scan.json",
+  "reproducibility_command": "npx tsx scripts/generate-gate-c-scan-artifact.ts --root <repository> --baseline cb086b1be5fbfb3a80e47a72f98a4e28da84a967 --implementation-commit 2b9f6c127b6bd11d48cda93eaa216251bcea816d --out docs/evidence/gate-c-final-zero-count-scan.json",
   "row_count": 31,
   "rows": [
     {
@@ -294,7 +294,7 @@
         "controlled_baseline_observation": "integrated oracle SQL present at controlled baseline, but local migrationDb lookalike physical-proof defect corrected by the successor closure input",
         "controlled_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
         "final_artifact_rule": "the immutable implementation input is the exact commit scanned by the closure artifact; controlled-baseline identity is recorded separately and never branch-based",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "exact registered conformance-oracle SQL is present through physically proven shared migrationDb at immutable implementation input",
         "implementation_status": "integrated-closure-registered"
       },
@@ -354,7 +354,7 @@
         "controlled_baseline_observation": "integrated final implementation present at controlled baseline",
         "controlled_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
         "final_artifact_rule": "the immutable implementation input is the exact commit scanned by the closure artifact; controlled-baseline identity is recorded separately and never branch-based",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct systemDb evidence SQL is absent at immutable implementation input; reappearance is an unregistered runtime hard failure",
         "implementation_status": "integrated-closure-registered"
       },
@@ -420,7 +420,7 @@
         "controlled_baseline_observation": "integrated final implementation present at controlled baseline",
         "controlled_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
         "final_artifact_rule": "the immutable implementation input is the exact commit scanned by the closure artifact; controlled-baseline identity is recorded separately and never branch-based",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct systemDb evidence SQL is absent at immutable implementation input; reappearance is an unregistered runtime hard failure",
         "implementation_status": "integrated-closure-registered"
       },
@@ -486,7 +486,7 @@
         "controlled_baseline_observation": "integrated governed implementation present at controlled baseline, with zero-row presence expression defect corrected by the closure lane",
         "controlled_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
         "final_artifact_rule": "the immutable implementation input is the exact commit scanned by the closure artifact; controlled-baseline identity is recorded separately and never branch-based",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct systemDb evidence SQL is absent at immutable implementation input; reappearance is an unregistered runtime hard failure",
         "implementation_status": "integrated-closure-registered"
       },
@@ -549,7 +549,7 @@
         "controlled_baseline_observation": "integrated oracle SQL present at controlled baseline, but local migrationDb lookalike physical-proof defect corrected by the successor closure input",
         "controlled_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
         "final_artifact_rule": "the immutable implementation input is the exact commit scanned by the closure artifact; controlled-baseline identity is recorded separately and never branch-based",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "exact registered conformance-oracle SQL is present through physically proven shared migrationDb at immutable implementation input",
         "implementation_status": "integrated-closure-registered"
       },
@@ -612,7 +612,7 @@
         "controlled_baseline_observation": "integrated oracle SQL present at controlled baseline, but local migrationDb lookalike physical-proof defect corrected by the successor closure input",
         "controlled_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
         "final_artifact_rule": "the immutable implementation input is the exact commit scanned by the closure artifact; controlled-baseline identity is recorded separately and never branch-based",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "exact registered conformance-oracle SQL is present through physically proven shared migrationDb at immutable implementation input",
         "implementation_status": "integrated-closure-registered"
       },
@@ -675,7 +675,7 @@
         "controlled_baseline_observation": "integrated oracle SQL present at controlled baseline, but local migrationDb lookalike physical-proof defect corrected by the successor closure input",
         "controlled_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
         "final_artifact_rule": "the immutable implementation input is the exact commit scanned by the closure artifact; controlled-baseline identity is recorded separately and never branch-based",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "exact registered conformance-oracle SQL is present through physically proven shared migrationDb at immutable implementation input",
         "implementation_status": "integrated-closure-registered"
       },
@@ -738,7 +738,7 @@
         "controlled_baseline_observation": "integrated oracle SQL present at controlled baseline, but local migrationDb lookalike physical-proof defect corrected by the successor closure input",
         "controlled_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
         "final_artifact_rule": "the immutable implementation input is the exact commit scanned by the closure artifact; controlled-baseline identity is recorded separately and never branch-based",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "exact registered conformance-oracle SQL is present through physically proven shared migrationDb at immutable implementation input",
         "implementation_status": "integrated-closure-registered"
       },
@@ -801,7 +801,7 @@
         "controlled_baseline_observation": "integrated oracle SQL present at controlled baseline, but local migrationDb lookalike physical-proof defect corrected by the successor closure input",
         "controlled_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
         "final_artifact_rule": "the immutable implementation input is the exact commit scanned by the closure artifact; controlled-baseline identity is recorded separately and never branch-based",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "exact registered conformance-oracle SQL is present through physically proven shared migrationDb at immutable implementation input",
         "implementation_status": "integrated-closure-registered"
       },
@@ -865,7 +865,7 @@
         "controlled_baseline_observation": "integrated oracle SQL present at controlled baseline, but local migrationDb lookalike physical-proof defect corrected by the successor closure input",
         "controlled_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
         "final_artifact_rule": "the immutable implementation input is the exact commit scanned by the closure artifact; controlled-baseline identity is recorded separately and never branch-based",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "exact registered conformance-oracle SQL is present through physically proven shared migrationDb at immutable implementation input",
         "implementation_status": "integrated-closure-registered"
       },
@@ -922,7 +922,7 @@
         "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct systemDb row remains as an explicitly registered escalation residual",
         "implementation_status": "residual-escalation-exactly-registered-not-converted"
       },
@@ -979,7 +979,7 @@
         "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct systemDb row remains as an explicitly registered escalation residual",
         "implementation_status": "residual-escalation-exactly-registered-not-converted"
       },
@@ -1034,7 +1034,7 @@
         "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct SQL absent or management/oracle conversion present in immutable implementation commit",
         "implementation_status": "converted-in-immutable-implementation-commit"
       },
@@ -1091,7 +1091,7 @@
         "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct systemDb row remains as an explicitly registered escalation residual",
         "implementation_status": "residual-escalation-exactly-registered-not-converted"
       },
@@ -1149,7 +1149,7 @@
         "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct systemDb row remains as an explicitly registered escalation residual",
         "implementation_status": "residual-escalation-exactly-registered-not-converted"
       },
@@ -1207,7 +1207,7 @@
         "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct systemDb row remains as an explicitly registered escalation residual",
         "implementation_status": "residual-escalation-exactly-registered-not-converted"
       },
@@ -1264,7 +1264,7 @@
         "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct SQL absent or management/oracle conversion present in immutable implementation commit",
         "implementation_status": "converted-in-immutable-implementation-commit"
       },
@@ -1321,7 +1321,7 @@
         "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct SQL absent or management/oracle conversion present in immutable implementation commit",
         "implementation_status": "converted-in-immutable-implementation-commit"
       },
@@ -1378,7 +1378,7 @@
         "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct SQL absent or management/oracle conversion present in immutable implementation commit",
         "implementation_status": "converted-in-immutable-implementation-commit"
       },
@@ -1435,7 +1435,7 @@
         "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct SQL absent or management/oracle conversion present in immutable implementation commit",
         "implementation_status": "converted-in-immutable-implementation-commit"
       },
@@ -1492,7 +1492,7 @@
         "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct SQL absent or management/oracle conversion present in immutable implementation commit",
         "implementation_status": "converted-in-immutable-implementation-commit"
       },
@@ -1549,7 +1549,7 @@
         "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct SQL absent or management/oracle conversion present in immutable implementation commit",
         "implementation_status": "converted-in-immutable-implementation-commit"
       },
@@ -1604,7 +1604,7 @@
         "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct SQL absent or management/oracle conversion present in immutable implementation commit",
         "implementation_status": "converted-in-immutable-implementation-commit"
       },
@@ -1659,7 +1659,7 @@
         "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct SQL absent or management/oracle conversion present in immutable implementation commit",
         "implementation_status": "converted-in-immutable-implementation-commit"
       },
@@ -1715,7 +1715,7 @@
         "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct SQL absent or management/oracle conversion present in immutable implementation commit",
         "implementation_status": "converted-in-immutable-implementation-commit"
       },
@@ -1772,7 +1772,7 @@
         "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct SQL absent or management/oracle conversion present in immutable implementation commit",
         "implementation_status": "converted-in-immutable-implementation-commit"
       },
@@ -1830,7 +1830,7 @@
         "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "original direct systemDb row remains as an explicitly registered escalation residual",
         "implementation_status": "residual-escalation-exactly-registered-not-converted"
       },
@@ -1887,7 +1887,7 @@
         "controlled_baseline_observation": "integrated-management-lane-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "management-lane conversion already present in controlled baseline and immutable implementation commit",
         "implementation_status": "integrated-in-controlled-baseline-by-agent2"
       },
@@ -1944,7 +1944,7 @@
         "controlled_baseline_observation": "integrated-management-lane-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "management-lane conversion already present in controlled baseline and immutable implementation commit",
         "implementation_status": "integrated-in-controlled-baseline-by-agent2"
       },
@@ -2001,7 +2001,7 @@
         "controlled_baseline_observation": "integrated-management-lane-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "management-lane conversion already present in controlled baseline and immutable implementation commit",
         "implementation_status": "integrated-in-controlled-baseline-by-agent2"
       },
@@ -2058,7 +2058,7 @@
         "controlled_baseline_observation": "integrated-management-lane-at-controlled-baseline",
         "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
         "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+        "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
         "implementation_observation": "management-lane conversion already present in controlled baseline and immutable implementation commit",
         "implementation_status": "integrated-in-controlled-baseline-by-agent2"
       },
@@ -2090,7 +2090,7 @@
       "wrapperProof": "physical"
     },
     "blocking_status": "integrated in this closure lane; no externally pending registry rows remain",
-    "implementation": "tests/unit/performance-pipeline.test.ts rollback-scoped transaction-controlled arrangement now uses shared migrationOwnerDbClient; production seed path remains migration-owner fixture arrangement",
+    "implementation": "tests/unit/performance-pipeline.test.ts rollback-scoped transaction-controlled arrangement now uses shared migrationOwnerDbClient, preserves test-owned begin/rollback, resets transaction-local actor GUCs to empty before rollback, and leaves release to the helper; production seed path remains migration-owner fixture arrangement",
     "registration": {
       "approval_source": "Gate-C scan implementation security adjudication 2026-12-13",
       "data_classification": "seed fixture arrangement/test-control input",
@@ -2111,7 +2111,7 @@
     }
   },
   "scan_artifact": {
-    "artifact_payload_sha256": "f56baab557ce26a28e67316eb782a4e27d46a24c3b02800c101a2f782a5a0aa3",
+    "artifact_payload_sha256": "683a5ad8e80eb0ed913bd4259dd9a407dd1a8ec72f3956a5c34dcb290167430f",
     "evaluation_counts": {
       "approved_runtime_lane_exact_target_access_count": 15,
       "physical_wrapper_unproven_count": 0,
@@ -2126,7 +2126,7 @@
       "unresolved_interpolated_sql_count": 0,
       "unresolved_sql_count": 0
     },
-    "implementation_commit_sha": "7f81121c551375c6d885883a80905f92e04d9cd3",
+    "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
     "integration_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
     "path": "docs/evidence/gate-c-final-zero-count-scan.json",
     "reproducibility_byte_identical": true,
@@ -2153,7 +2153,7 @@
     },
     {
       "file": "scripts/gate-c-evidence-registry.ts",
-      "sha256": "1c3c5f7ac2ca70e596c23d7bab8c45e0843a202e72e61c2ec49afa4582b7ef3e"
+      "sha256": "7362b193a0d99dfc46432899704a844cb04a880a57a490b00adc2b8838bb2e33"
     },
     {
       "file": "scripts/gate-c-positive-controls.ts",
@@ -2164,8 +2164,8 @@
       "sha256": "356c31b541eb0a6769a9763aaeab5aa3e566dfc7ce76bc1811e6ee9d8128899c"
     }
   ],
-  "scanner_implementation_sha256": "8593e44771e11d1cef8455dda4957a2c2ca2743ba0843bc3568ec58530d3413f",
-  "scanner_revision": "8593e44771e11d1cef8455dda4957a2c2ca2743ba0843bc3568ec58530d3413f",
+  "scanner_implementation_sha256": "f7e475ef8fc80d739ed9c7409a02323beca4354f71a7fe42de47da0e43a562cc",
+  "scanner_revision": "f7e475ef8fc80d739ed9c7409a02323beca4354f71a7fe42de47da0e43a562cc",
   "schema_version": "gate-c-evidence-registry-addendum/v4",
   "transitional_state_policy": "No externally pending registry rows remain. gatec-002 through gatec-010 and scan-017 are integrated final registrations; the artifact is a closure candidate with zero violations. Escalation residuals remain exact registered residuals, not pending implementation rows.",
   "zero_count_scan_properties": {
