@@ -1,4 +1,6 @@
 import { requireManagementContext } from '@/lib/auth/guard';
+import { getSessionTokenHash } from '@/lib/auth/session';
+import { identityFullNameMap, listIdentityUserProjection } from '@/lib/auth/identity-projection';
 import { withDbContext } from '@/lib/db';
 import { submitLaunchGateApprovalAction } from '@/lib/actions/launch-gates';
 import { cancelSupplementalInsuranceAction, recordIftaComplianceEventAction, updateRelocationTaskAction } from '@/lib/actions/supplemental';
@@ -16,6 +18,7 @@ function triStateText(value: boolean | null) {
 export default async function CompliancePage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
   const context = await requireManagementContext('launch_gate.read');
+  const sessionTokenHash = await getSessionTokenHash();
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const gatesResult = await db.query(`select id,code,name,status,evidence_requirements,required,updated_at from launch_gates order by code`);
     const configsResult = await db.query(`select version,status,effective_from,effective_to,config_hash,management_approved_at,legal_approval_reference,terms from business_config_versions order by created_at desc limit 10`);
@@ -25,14 +28,44 @@ export default async function CompliancePage({ searchParams }: { searchParams: P
     const jurisdictions = await db.query(`select le.legal_name,ej.jurisdiction_type,ej.jurisdiction_code,ej.effective_from::text,ej.effective_to::text,ej.status,ej.notes from entity_jurisdiction_records ej join legal_entities le on le.id=ej.legal_entity_id and le.organization_id=ej.organization_id where ej.organization_id=$1 order by le.legal_name,jurisdiction_type,effective_from`, [context.organizationId]);
     const locations = await db.query(`select le.legal_name,l.location_type,l.state_code,l.city,l.effective_from::text,l.effective_to::text,l.status,l.notes from company_location_records l join legal_entities le on le.id=l.legal_entity_id and le.organization_id=l.organization_id where l.organization_id=$1 order by le.legal_name,l.location_type,l.effective_from`, [context.organizationId]);
     const relocation = await db.query(`select id,category,jurisdiction,title,status,required_evidence,blocks_activation from business_relocation_tasks where organization_id=$1 order by jurisdiction,category,title`, [context.organizationId]);
-    const governanceControls = await db.query(`select g.id,g.control_type,g.title,g.applicable_requirement,g.implementation_status,g.verification_status,g.verification_date::text,g.review_deadline::text,g.outstanding_deficiency,g.corrective_action_summary,g.independent_approval_status,coalesce(u.full_name,g.responsible_role_code,'unassigned') owner from governance_controls g left join users u on u.id=g.responsible_owner_user_id order by g.control_type,g.title limit 100`);
+    const governanceControlRows = await db.query(`select g.id,g.control_type,g.title,g.applicable_requirement,g.implementation_status,g.verification_status,g.verification_date::text,g.review_deadline::text,g.outstanding_deficiency,g.corrective_action_summary,g.independent_approval_status,g.responsible_owner_user_id,g.responsible_role_code from governance_controls g order by g.control_type,g.title limit 100`);
     const risks = await db.query(`select id,category,title,likelihood,impact,status,mitigation_summary,residual_risk,review_deadline::text from risk_register order by impact desc,category,title limit 50`);
     const correctiveActions = await db.query(`select id,title,deficiency_description,corrective_plan,due_date::text,status,effectiveness_notes from corrective_actions order by created_at desc limit 50`);
     const regulatoryChanges = await db.query(`select jurisdiction,topic,source_title,status,impact_assessment,review_deadline::text from regulatory_change_register order by created_at desc limit 30`);
     const conflicts = await db.query(`select id,person_name,relationship_type,related_party,status,mitigation_controls,review_deadline::text,common_ownership,common_management,common_control,guarantee_or_credit_support,financial_support,family_proxy_nominee_relationship,decision_independence,ownership_percent::text,evidence_source,evidence_date::text,counsel_review_status,execution_blocking,evidence_document_id from conflict_of_interest_register order by created_at desc limit 30`);
     const workflowDefinitions = await db.query(`select id,code,name,workflow_domain,trigger_type,default_deadline_hours,requires_evidence from workflow_definitions where active=true order by workflow_domain,name`);
-    const workflowInstances = await db.query(`select wi.id,wd.name,wi.status,wi.trigger_description,wi.deadline_at::text,wi.escalation_level,coalesce(c.legal_name,'organization-level') contractor_name,coalesce(u.full_name,'unassigned') owner_name,count(we.id)::text event_count from workflow_instances wi join workflow_definitions wd on wd.id=wi.workflow_definition_id and wd.organization_id=wi.organization_id left join contractors c on c.id=wi.contractor_id and c.organization_id=wi.organization_id left join users u on u.id=wi.owner_user_id left join workflow_events we on we.workflow_instance_id=wi.id and we.organization_id=wi.organization_id group by wi.id,wd.name,wi.status,wi.trigger_description,wi.deadline_at,wi.escalation_level,c.legal_name,u.full_name order by wi.opened_at desc limit 100`);
-    const users = await db.query(`select u.id,u.full_name from users u join organization_memberships om on om.user_id=u.id where om.organization_id=$1 order by u.full_name`, [context.organizationId]);
+    const workflowInstanceRows = await db.query(`select wi.id,wd.name,wi.status,wi.trigger_description,wi.deadline_at::text,wi.escalation_level,coalesce(c.legal_name,'organization-level') contractor_name,wi.owner_user_id,count(we.id)::text event_count from workflow_instances wi join workflow_definitions wd on wd.id=wi.workflow_definition_id and wd.organization_id=wi.organization_id left join contractors c on c.id=wi.contractor_id and c.organization_id=wi.organization_id left join workflow_events we on we.workflow_instance_id=wi.id and we.organization_id=wi.organization_id group by wi.id,wd.name,wi.status,wi.trigger_description,wi.deadline_at,wi.escalation_level,c.legal_name order by wi.opened_at desc limit 100`);
+    const ownerIds = [...new Set([
+      ...governanceControlRows.rows.map((row) => row.responsible_owner_user_id),
+      ...workflowInstanceRows.rows.map((row) => row.owner_user_id)
+    ].filter((id): id is string => Boolean(id)))];
+    const ownerProjection = await listIdentityUserProjection(db, {
+      sessionTokenHash,
+      organizationId: context.organizationId,
+      userIds: ownerIds,
+      activeMembersOnly: false,
+      activeUsersOnly: false
+    });
+    const ownerNames = identityFullNameMap(ownerProjection);
+    const governanceControls = {
+      rows: governanceControlRows.rows.map(({ responsible_owner_user_id: ownerUserId, responsible_role_code: ownerRoleCode, ...row }) => ({
+        ...row,
+        owner: (ownerUserId ? ownerNames.get(ownerUserId) : null) ?? ownerRoleCode ?? 'unassigned'
+      }))
+    };
+    const workflowInstances = {
+      rows: workflowInstanceRows.rows.map(({ owner_user_id: ownerUserId, ...row }) => ({
+        ...row,
+        owner_name: (ownerUserId ? ownerNames.get(ownerUserId) : null) ?? 'unassigned'
+      }))
+    };
+    const userProjection = await listIdentityUserProjection(db, {
+      sessionTokenHash,
+      organizationId: context.organizationId,
+      activeMembersOnly: false,
+      activeUsersOnly: false
+    });
+    const users = { rows: userProjection.map((row) => ({ id: row.user_id, full_name: row.full_name })) };
     const contractors = await db.query(`select id,legal_name from contractors order by legal_name limit 100`);
     const notifications = await db.query(`select id,severity,title,body,action_url,read_at::text,created_at::text from notifications where recipient_user_id=$1 order by created_at desc limit 30`, [context.session.userId]);
     return { gates: gatesResult, configs: configsResult, ifta, iftaEvents, insurance, jurisdictions, locations, relocation, governanceControls, risks, correctiveActions, regulatoryChanges, conflicts, workflowDefinitions, workflowInstances, users, contractors, notifications };
