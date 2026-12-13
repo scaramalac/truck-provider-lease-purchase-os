@@ -68,16 +68,22 @@ async function createIsolatedSettlementFixture(tag: string) {
       [organizationId]
     );
     if (!source.rows[0]) throw new Error('seed contract instance required');
+    // Concurrent ancillary tests legitimately create authorized charges for the seeded contractor
+    // in scattered 2026 periods; this settlement fixture requires a charge-free contractor.
+    const isolatedContractor = await db.query<{ id: string }>(
+      `insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`,
+      [organizationId, `Synthetic Settlement Boundary Contractor ${tag}`]
+    );
+    const contractorId = isolatedContractor.rows[0]!.id;
     const contract = await db.query<{ id: string; contractor_id: string }>(
       `insert into contract_instances(organization_id,contractor_id,config_version_id,contract_package_version,transaction_type,status,input_hash,rendered_hash,executable,synthetic,counsel_approval_reference,executed_at,program_option_code,program_option_id)
-       select organization_id,contractor_id,config_version_id,contract_package_version,transaction_type,status,input_hash,rendered_hash,executable,synthetic,counsel_approval_reference,executed_at,program_option_code,program_option_id
+       select organization_id,$3,config_version_id,contract_package_version,transaction_type,status,input_hash,rendered_hash,executable,synthetic,counsel_approval_reference,executed_at,program_option_code,program_option_id
          from contract_instances
         where organization_id=$1 and id=$2
        returning id,contractor_id`,
-      [organizationId, source.rows[0]!.id]
+      [organizationId, source.rows[0]!.id, contractorId]
     );
     const contractInstanceId = contract.rows[0]!.id;
-    const contractorId = contract.rows[0]!.contractor_id;
     await db.query(
       `insert into purchase_schedules(organization_id,contract_instance_id,equipment_unit_id,agreed_equipment_value_cents,weekly_payment_cents,term_weeks,purchase_option_cents,prepayment_penalty_cents,status,initial_payment_cents,deferred_payment_weeks,financing_charge_cents,residual_obligation_cents,transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,actual_payoff_at,lien_released_at,title_transfer_status,synthetic,original_purchase_schedule_id,contract_outcome_type,outcome_recorded_at,equipment_acquisition_record_id,financing_provider_entity_id,effective_annual_rate_equivalent_bps,financing_disclosure_status,contractor_payment_continuation_permitted,related_party_disclosure_required,in_house_financing)
        select organization_id,$2,equipment_unit_id,agreed_equipment_value_cents,weekly_payment_cents,term_weeks,purchase_option_cents,prepayment_penalty_cents,status,initial_payment_cents,deferred_payment_weeks,financing_charge_cents,residual_obligation_cents,transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,actual_payoff_at,lien_released_at,title_transfer_status,synthetic,original_purchase_schedule_id,contract_outcome_type,outcome_recorded_at,equipment_acquisition_record_id,financing_provider_entity_id,effective_annual_rate_equivalent_bps,financing_disclosure_status,contractor_payment_continuation_permitted,related_party_disclosure_required,in_house_financing
@@ -90,6 +96,17 @@ async function createIsolatedSettlementFixture(tag: string) {
        values($1,$2,$3,'synthetic',$4,$5::date,650000,0,2200,100,$5::date,'approved_for_settlement',true)`,
       [organizationId, contractorId, contractInstanceId, `BOUNDARY-FREIGHT-${tag}`, periodStart]
     );
+    const preexistingAuthorizedAncillaryCharges = await db.query<{ count: string }>(
+      `select count(*)::text count
+         from ancillary_service_charge_events ce
+         join contractor_service_elections election on election.organization_id=ce.organization_id and election.id=ce.contractor_service_election_id
+        where ce.organization_id=$1 and ce.contractor_id=$2 and ce.status='authorized'
+          and election.status='active' and ce.service_date>=$3::date and ce.service_date<=$4::date`,
+      [organizationId, contractorId, periodStart, periodEnd]
+    );
+    if (preexistingAuthorizedAncillaryCharges.rows[0]!.count !== '0') {
+      throw new Error('settlement permission fixture is not isolated from authorized ancillary charges');
+    }
     return { organizationId, contractorId, contractInstanceId, periodStart, periodEnd };
   });
 }
@@ -143,6 +160,11 @@ describe('settlement posting and reversal permission boundaries', () => {
     ));
     const settlementId = statement.rows[0]!.id;
     expect(statement.rows[0]!.status).toBe('draft');
+    const ancillaryLines = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from settlement_lines where organization_id=$1 and settlement_statement_id=$2 and ancillary_service_charge_event_id is not null`,
+      [fixture.organizationId, settlementId]
+    ));
+    expect(ancillaryLines.rows[0]!.count).toBe('0');
 
     useSession(actors.approver.token);
     await expect(approveSettlementAction(form({ settlementId }))).rejects.toThrow('redirect:/settlements?approved=1');
