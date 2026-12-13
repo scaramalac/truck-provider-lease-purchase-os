@@ -88,7 +88,7 @@ function specReferencesRoute(source: string, route: ApplicationRouteInventoryEnt
 }
 
 function isErrorEvidenceText(source: string) {
-  return /invalid|forbidden|not-a-date|error|alert|denied|unauthori[sz]ed/i.test(source)
+  return /invalid|forbidden|expectNotFoundPage|not-a-date|error|alert|denied|unauthori[sz]ed/i.test(source)
     || /\.status(?:\(\))?[^;\n]*\.toBe\(\s*[45]\d{2}\s*\)/.test(source);
 }
 
