@@ -36,7 +36,7 @@ jobs:
         run: npm audit
       - id: secret_scan
         run: npm run scan:secrets
-      - id: create_ci_migration_database_role
+      - id: create_ci_database_roles
         name: Create non-superuser CI migration database role
         run: |
           psql postgresql://postgres:postgres@localhost:5432/postgres -v ON_ERROR_STOP=1 -c "create user lpos_ci password 'ci-local-only' createdb"

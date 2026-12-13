@@ -5,6 +5,7 @@ import { buildMigrationManifest, compareMigrationManifestEntries } from '@/lib/m
 import { parseCsv, validatePhase12Traceability } from '@/lib/phase12-traceability';
 import { assessApplicationRouteCoverage, inventoryApplicationRoutes, routePathFromAppFile } from '@/lib/route-inventory';
 import { scanPublicArtifactText } from '@/lib/public-artifact-scan';
+import { evaluateRequiredCiOutcomeSteps, requiredCiOutcomeSteps } from '@/lib/release-workflow-outcomes';
 import { migrationDatabaseUrl } from '../../scripts/migration-env';
 
 describe('Phase 12 consolidated requirements traceability', () => {
@@ -39,17 +40,42 @@ describe('Phase 12 consolidated requirements traceability', () => {
     expect(ci).toContain('if: always()');
     expect(ci).toContain('WORKFLOW_STEP_OUTCOMES: ${{ toJSON(steps) }}');
     expect(ci).toContain('printf \'%s\\n\' "$WORKFLOW_STEP_OUTCOMES" > .release-evidence/workflow-step-outcomes.json');
-    for (const stepId of ['checkout', 'setup_node', 'npm_ci', 'npm_audit', 'secret_scan', 'create_ci_migration_database_role', 'configure_ci_environment', 'provision_runtime_actor_roles', 'align_runtime_database_access', 'verify_actor_runtime_privileges']) {
+    for (const stepId of requiredCiOutcomeSteps) {
       expect(ci).toContain(`- id: ${stepId}`);
     }
+    expect(ci).not.toContain('id: switch_runtime_database_role');
+    expect(ci).toContain('python3 deploy/scripts/provision-runtime-roles.py');
+    expect(ci).toContain('bash deploy/scripts/grant-runtime-access.sh');
+    expect(ci).toContain('for variable in DATABASE_URL DATABASE_URL_MANAGEMENT DATABASE_URL_CONTRACTOR DATABASE_URL_SYSTEM; do');
+    expect(ci).toContain('bash deploy/scripts/check-runtime-privileges.sh');
     expect(ci).toContain('phase12-release-candidate-audit-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}');
     expect(ci).toContain('path: .release-evidence');
     expect(ci).toContain('include-hidden-files: true');
     expect(source).toContain("'workflow-step-outcomes.json'");
+    expect(source).toContain('evaluateRequiredCiOutcomeSteps');
     expect(source).toContain("'PUB-001'");
     expect(source).toContain('publicArtifactInputPaths');
     expect(source).toContain("'DB-000'");
     expect(source).toContain('phase12-release-candidate-audit-error.json');
+  });
+
+  it('fails closed when required separated-role workflow steps are missing or unsuccessful', () => {
+    const successfulOutcomes = Object.fromEntries(requiredCiOutcomeSteps.map((step) => [step, 'success']));
+    expect(evaluateRequiredCiOutcomeSteps(successfulOutcomes, true).status).toBe('pass');
+
+    const missingProvision = { ...successfulOutcomes };
+    delete missingProvision.provision_runtime_actor_roles;
+    const missingProvisionResult = evaluateRequiredCiOutcomeSteps(missingProvision, true);
+    expect(missingProvisionResult.status).toBe('fail');
+    expect(missingProvisionResult.unsuccessfulOutcomes).toContain('provision_runtime_actor_roles=not_reported');
+
+    const failedPrivilegeVerification = evaluateRequiredCiOutcomeSteps({ ...successfulOutcomes, verify_actor_runtime_privileges: 'failure' }, true);
+    expect(failedPrivilegeVerification.status).toBe('fail');
+    expect(failedPrivilegeVerification.unsuccessfulOutcomes).toContain('verify_actor_runtime_privileges=failure');
+
+    const failedAlignment = evaluateRequiredCiOutcomeSteps({ ...successfulOutcomes, align_runtime_database_access: 'failure' }, true);
+    expect(failedAlignment.status).toBe('fail');
+    expect(failedAlignment.unsuccessfulOutcomes).toContain('align_runtime_database_access=failure');
   });
 
   it('detects credential-shaped material in public artifact inputs without repeating it', () => {

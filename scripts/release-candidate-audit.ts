@@ -10,6 +10,7 @@ import { buildMigrationManifest, compareMigrationManifestEntries, sha256Text } f
 import { validatePhase12Traceability } from '@/lib/phase12-traceability';
 import { assessApplicationRouteCoverage, inventoryApplicationRoutes, summarizeApplicationRouteCoverage } from '@/lib/route-inventory';
 import { scanPublicArtifactText, type PublicArtifactScanFinding } from '@/lib/public-artifact-scan';
+import { evaluateRequiredCiOutcomeSteps } from '@/lib/release-workflow-outcomes';
 
 type CheckStatus = 'pass' | 'warn' | 'fail';
 
@@ -206,38 +207,6 @@ async function publicArtifactInputPaths() {
   return paths;
 }
 
-const requiredCiOutcomeSteps = [
-  'checkout',
-  'setup_node',
-  'npm_ci',
-  'npm_audit',
-  'secret_scan',
-  'create_ci_migration_database_role',
-  'configure_ci_environment',
-  'provision_runtime_actor_roles',
-  'database_migrations',
-  'migration_repeatability',
-  'database_seed',
-  'backup_restore_verification',
-  'backup_restore_evidence_upload',
-  'align_runtime_database_access',
-  'verify_actor_runtime_privileges',
-  'lint',
-  'public_export',
-  'typecheck',
-  'legal_validation',
-  'phase12_validation',
-  'unit_tests',
-  'build',
-  'playwright_install',
-  'e2e_tests',
-  'lifecycle_simulation',
-  'synthetic_lifecycle_evidence_upload',
-  'performance_smoke',
-  'performance_smoke_evidence_upload',
-  'audit_chain'
-];
-
 function renderMarkdown(report: {
   generatedAt: string;
   gitCommit: string;
@@ -312,9 +281,7 @@ async function main() {
     checkoutBindingStatus === 'fail' ? 'Re-run the workflow on the exact intended checkout; do not use this artifact as release evidence.' : undefined
   ));
 
-  const outcomeEntries = requiredCiOutcomeSteps.map((step) => `${step}=${ci.stepOutcomes[step] ?? 'not_reported'}`);
-  const unsuccessfulOutcomes = outcomeEntries.filter((entry) => !entry.endsWith('=success'));
-  const outcomeStatus: CheckStatus = !ci.runId ? 'warn' : unsuccessfulOutcomes.length ? 'fail' : 'pass';
+  const { outcomeEntries, status: outcomeStatus } = evaluateRequiredCiOutcomeSteps(ci.stepOutcomes, Boolean(ci.runId));
   checks.push(check(
     'EVID-002',
     'Evidence integrity',
