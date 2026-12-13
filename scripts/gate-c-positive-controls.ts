@@ -100,6 +100,13 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
       import { migrationDb } from '@/scripts/fixture-db';
       export async function sensitiveOracle() { await migrationDb(async (db) => db.query('select password_hash from users')); }
     `,
+    'tests/contracts/oracle-local-lookalike.ts': `
+      import { systemDb } from '@/lib/db';
+      async function migrationDb<T>(work: (db: { query: (sql: string) => Promise<unknown> }) => Promise<T>) {
+        return systemDb(work, process.env.MIGRATION_DATABASE_URL) as Promise<T>;
+      }
+      export async function localLookalikeOracle() { await migrationDb(async (db) => db.query('select count(*) from auth_sessions')); }
+    `,
     'tests/generated/oracle-outside-contracts.ts': `
       import { migrationDb } from '@/scripts/fixture-db';
       export async function notOracle() { await migrationDb(async (db) => db.query('select count(*) from auth_sessions')); }
@@ -213,6 +220,12 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
       description: 'sensitive conformance-oracle output is rejected even when wrapper/context match',
       detected: evaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-sensitive.ts' && violation.kind === 'sensitive_conformance_oracle_output'),
       detail: 'password_hash oracle output violation required'
+    },
+    {
+      id: 'local-oracle-lookalike-rejected',
+      description: 'local migrationDb lookalike never counts as physical proof',
+      detected: evaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-local-lookalike.ts' && violation.kind === 'physical_wrapper_unproven'),
+      detail: 'physical_wrapper_unproven violation required for local migrationDb function'
     },
     {
       id: 'registered-oracle-negative-control',

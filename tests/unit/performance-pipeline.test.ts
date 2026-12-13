@@ -1,10 +1,8 @@
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
-import { getPool, systemDb } from '@/lib/db';
-import { getEnv } from '@/lib/env';
+import { systemDb } from '@/lib/db';
 import { reseedPerformanceSettlementFixtures } from '@/scripts/performance-seed';
-import { migrationDatabaseUrl } from '@/scripts/migration-env';
-import { migrationFixtureDb } from '@/scripts/fixture-db';
+import { migrationFixtureDb, migrationOwnerDbClient } from '@/scripts/fixture-db';
 import { firstOrganization, firstUser } from './helpers';
 
 describe('synthetic performance fleet and calculation pipeline', () => {
@@ -41,7 +39,7 @@ describe('synthetic performance fleet and calculation pipeline', () => {
   it('creates open synthetic accounting periods needed by extended-scale fixture settlements without committing them', async () => {
     const organizationId = await firstOrganization();
     const ownerId = await firstUser();
-    const client = await getPool(migrationDatabaseUrl()).connect();
+    await migrationOwnerDbClient(async (client) => {
     try {
       await client.query('begin');
       const contractor = await client.query<{ id: string }>(
@@ -71,15 +69,15 @@ describe('synthetic performance fleet and calculation pipeline', () => {
       expect(period.rows[0]?.count).toBe('1');
     } finally {
       await client.query('rollback').catch(() => undefined);
-      client.release();
     }
+    });
   });
 
   it('preserves reversal lineage through repeated fixture settlement reseeding', async () => {
     const organizationId = await firstOrganization();
     const ownerId = await firstUser();
     const actors = await migrationFixtureDb(async (db) => db.query<{ email: string; id: string }>(`select email,id from users where email in ('synthetic.controller@example.invalid','synthetic.accounting@example.invalid')`, []));
-    const client = await getPool(getEnv().DATABASE_URL_SYSTEM).connect();
+    await migrationOwnerDbClient(async (client) => {
     try {
       await client.query('begin');
       await client.query('select set_config($1,$2,true)', ['app.organization_id', organizationId]);
@@ -180,9 +178,8 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     } catch (error) {
       await client.query('rollback').catch(() => undefined);
       throw error;
-    } finally {
-      client.release();
     }
+    });
   }, 30_000);
 
   it('represents the required diverse scenarios and protected/deduplicated evidence', async () => {

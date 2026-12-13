@@ -147,12 +147,18 @@ function hasExportModifier(node: ts.Node) {
   return ts.canHaveModifiers(node) && (ts.getModifiers(node)?.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword) ?? false);
 }
 
-function moduleLooksLikeFixtureDb(specifier: string) {
-  return specifier === '@/scripts/fixture-db' || specifier.endsWith('/scripts/fixture-db') || /(^|\/)fixture-db$/.test(specifier);
+function resolvedModulePath(importerFile: string, specifier: string) {
+  if (specifier.startsWith('@/')) return specifier.slice(2).replace(/\.tsx?$/, '');
+  if (!specifier.startsWith('.')) return null;
+  return path.posix.normalize(path.posix.join(path.posix.dirname(importerFile), specifier)).replace(/\.tsx?$/, '');
 }
 
-function moduleLooksLikeDb(specifier: string) {
-  return specifier === '@/lib/db' || specifier.endsWith('/lib/db') || /(^|\/)db$/.test(specifier);
+function moduleLooksLikeFixtureDb(importerFile: string, specifier: string) {
+  return resolvedModulePath(importerFile, specifier) === 'scripts/fixture-db';
+}
+
+function moduleLooksLikeDb(importerFile: string, specifier: string) {
+  return resolvedModulePath(importerFile, specifier) === 'lib/db';
 }
 
 function targetTablesInSql(scanText: string) {
@@ -171,7 +177,6 @@ export function analyzeQueryText(file: string, text: string): FileAnalysis {
   const functionDefs = new Map<string, { exported: boolean }>();
   const exportedConstants = new Map<string, ts.Expression>();
   const imports = new Map<string, { moduleSpecifier: string; importedName: string }>();
-  const localMigrationOracleBodies: string[] = [];
 
   const collectDeclarations = (node: ts.Node) => {
     if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
@@ -187,7 +192,6 @@ export function analyzeQueryText(file: string, text: string): FileAnalysis {
     }
     if (ts.isFunctionDeclaration(node) && node.name) {
       functionDefs.set(node.name.text, { exported: hasExportModifier(node) });
-      if (node.name.text === 'migrationDb') localMigrationOracleBodies.push(node.getText(source));
     }
     if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name)) {
       const name = node.name.text;
@@ -211,19 +215,19 @@ export function analyzeQueryText(file: string, text: string): FileAnalysis {
   collectDeclarations(source);
 
   const wrapperProofs: Record<GateCWrapper, boolean> = {
-    migrationDb: localMigrationOracleBodies.some((body) => body.includes('MIGRATION_DATABASE_URL') && body.includes('systemDb')),
+    migrationDb: false,
     migrationFixtureDb: false,
     migrationOwnerDbClient: false,
     systemDb: false,
     withDbContext: false
   };
   for (const imported of imports.values()) {
-    if (moduleLooksLikeFixtureDb(imported.moduleSpecifier)) {
+    if (moduleLooksLikeFixtureDb(file, imported.moduleSpecifier)) {
       if (imported.importedName === 'migrationDb') wrapperProofs.migrationDb = true;
       if (imported.importedName === 'migrationFixtureDb') wrapperProofs.migrationFixtureDb = true;
       if (imported.importedName === 'migrationOwnerDbClient') wrapperProofs.migrationOwnerDbClient = true;
     }
-    if (moduleLooksLikeDb(imported.moduleSpecifier)) {
+    if (moduleLooksLikeDb(file, imported.moduleSpecifier)) {
       if (imported.importedName === 'systemDb') wrapperProofs.systemDb = true;
       if (imported.importedName === 'withDbContext') wrapperProofs.withDbContext = true;
     }
