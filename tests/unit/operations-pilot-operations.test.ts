@@ -121,6 +121,16 @@ describe('pilot control execution state machine', () => {
     expect(() => transitionPilotControl(definition, state, { type: 'evidence_recorded', evidenceId: 'unrelated', occurredAt: '2027-01-04T10:00:00.000Z' })).toThrow(/not required/);
   });
 
+  it('rejects control events that move backward in time', () => {
+    const definition = control('DLY-BACKUP-007');
+    let state = initialPilotControlState(definition);
+    state = transitionPilotControl(definition, state, { type: 'start', occurredAt: '2027-01-04T10:00:00.000Z' });
+    expect(state.lastEventAt).toBe('2027-01-04T10:00:00.000Z');
+    expect(() => transitionPilotControl(definition, state, { type: 'evidence_recorded', evidenceId: 'backup-job-review-record', occurredAt: '2027-01-04T09:59:59.999Z' })).toThrow(/cannot move backward/);
+    state = transitionPilotControl(definition, state, { type: 'evidence_recorded', evidenceId: 'backup-job-review-record', occurredAt: '2027-01-04T10:00:00.000Z' });
+    expect(state.lastEventAt).toBe('2027-01-04T10:00:00.000Z');
+  });
+
   it('keeps exception-open controls incomplete until exceptions resolve', () => {
     const definition = control('WK-EXCEPT-008');
     let state = initialPilotControlState(definition);

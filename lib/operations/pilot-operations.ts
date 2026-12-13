@@ -220,6 +220,7 @@ export type PilotControlState = {
   evidencePresent: Record<string, boolean>;
   openExceptionIds: string[];
   stopWorkActive: boolean;
+  lastEventAt: string | null;
 };
 
 export type PilotControlEvent =
@@ -239,7 +240,8 @@ export function initialPilotControlState(control: PilotControlDefinition): Pilot
     completionRequestedAt: null,
     evidencePresent: Object.fromEntries(control.evidenceRequired.map((evidenceId) => [evidenceId, false])),
     openExceptionIds: [],
-    stopWorkActive: false
+    stopWorkActive: false,
+    lastEventAt: null
   };
 }
 
@@ -257,6 +259,9 @@ function deriveUnblockedStatus(control: PilotControlDefinition, state: PilotCont
 
 export function transitionPilotControl(control: PilotControlDefinition, state: PilotControlState, event: PilotControlEvent): PilotControlState {
   assertIsoDateTime(event.occurredAt, 'Pilot control event timestamp');
+  if (state.lastEventAt && new Date(event.occurredAt).getTime() < new Date(state.lastEventAt).getTime()) {
+    throw new Error('Pilot control events cannot move backward in time');
+  }
   const next: PilotControlState = {
     ...state,
     evidencePresent: { ...state.evidencePresent },
@@ -318,6 +323,7 @@ export function transitionPilotControl(control: PilotControlDefinition, state: P
     }
   }
 
+  next.lastEventAt = event.occurredAt;
   return next;
 }
 
