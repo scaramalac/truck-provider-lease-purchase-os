@@ -4,6 +4,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Pool, type PoolClient } from 'pg';
+import { requireMigrationDatabaseUrl } from './migration-database-url';
+
+export { requireMigrationDatabaseUrl } from './migration-database-url';
 
 const defaultMigrationDir = path.resolve(process.cwd(), 'db/migrations');
 const canonicalMigrationPattern = /^(\d{4,})_[a-z0-9_]+\.sql$/;
@@ -29,14 +32,6 @@ export type MigrationRunResult = {
   applied: string[];
   alreadyApplied: string[];
 };
-
-export function requireMigrationDatabaseUrl(env: NodeJS.ProcessEnv = process.env) {
-  const url = env.MIGRATION_DATABASE_URL?.trim();
-  if (!url) {
-    throw new Error('MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback');
-  }
-  return url;
-}
 
 function databaseUrlUsername(databaseUrl: string | undefined) {
   if (!databaseUrl?.trim()) return undefined;

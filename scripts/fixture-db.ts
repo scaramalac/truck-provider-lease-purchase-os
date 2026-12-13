@@ -1,7 +1,8 @@
+import './load-env';
 import type { PoolClient } from 'pg';
 import { withDbContext } from '@/lib/db';
 import { databaseUrlsUseDistinctRoles } from '@/lib/migration-identity';
-import { requireMigrationDatabaseUrl } from './migrate';
+import { requireMigrationDatabaseUrl } from './migration-database-url';
 
 const runtimeUrlVariables = [
   'DATABASE_URL',
