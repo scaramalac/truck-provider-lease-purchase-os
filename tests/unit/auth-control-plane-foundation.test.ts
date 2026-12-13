@@ -1,8 +1,9 @@
 import "../load-env-helper";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { QueryResultRow } from "pg";
-import { systemDb, withDbContext } from "@/lib/db";
+import { getPool, systemDb, withDbContext } from "@/lib/db";
 import { suffix } from "./helpers";
 
 const password = "CorrectHorseBattery123!";
@@ -467,51 +468,76 @@ describe("migration 0225 auth control-plane foundation", () => {
       "permission denied for function auth_assert_production_isolation",
     );
 
+    const migrationSource = readFileSync('db/migrations/0225_auth_control_plane_foundation.sql', 'utf8');
+    expect(migrationSource).toContain("users.email ilike '%@example.invalid'");
+    expect(migrationSource).toContain("lower(users.full_name) like 'synthetic %'");
     const rollbackMarker = `rollback-production-isolation-${suffix()}`;
     let positivePassed = false;
     let invalidDomainFailure: string | null = null;
     let syntheticNameFailure: string | null = null;
     const unique = suffix();
     await expect(
-      systemDb(async (db) => {
-        await db.query(`lock table users in exclusive mode`);
-        await db.query(`update users set status='suspended'`);
-        const probeIsolation = async () => {
-          await db.query(`savepoint production_isolation_probe`);
-          try {
-            await db.query(`select auth_assert_production_isolation()`);
-            await db.query(`release savepoint production_isolation_probe`);
-            return null;
-          } catch (error) {
-            await db.query(`rollback to savepoint production_isolation_probe`);
-            await db.query(`release savepoint production_isolation_probe`);
-            return (error as Error).message;
+      (async () => {
+        const migrationUrl = process.env.MIGRATION_DATABASE_URL;
+        if (!migrationUrl) throw new Error('MIGRATION_DATABASE_URL is required');
+        const client = await getPool(migrationUrl).connect();
+        try {
+          // A repeatable-read snapshot isolates the probe from concurrent synthetic fixtures
+          // without taking an exclusive table lock against the parallel unit-test suite.
+          // The neutralization predicate intentionally mirrors the exact source patterns asserted above.
+          await client.query('begin isolation level repeatable read');
+          const probeIsolation = async () => {
+            await client.query(`savepoint production_isolation_probe`);
+            try {
+              await client.query(`select auth_assert_production_isolation()`);
+              await client.query(`release savepoint production_isolation_probe`);
+              return null;
+            } catch (error) {
+              await client.query(`rollback to savepoint production_isolation_probe`);
+              await client.query(`release savepoint production_isolation_probe`);
+              return (error as Error).message;
+            }
+          };
+
+          const violationRows = await client.query<{ id: string }>(
+            `select id from users
+              where status='active'
+                and (email ilike '%@example.invalid' or lower(full_name) like 'synthetic %')
+              order by id`
+          );
+          for (const row of violationRows.rows) {
+            await client.query(`update users set status='suspended' where id=$1`, [row.id]);
           }
-        };
 
-        await db.query(
-          `insert into users(email,full_name,status) values($1,'Production Operations Owner','active')`,
-          [`production-owner-${unique}@example.com`],
-        );
-        positivePassed = (await probeIsolation()) === null;
+          await client.query(
+            `insert into users(email,full_name,status) values($1,'Production Operations Owner','active')`,
+            [`production-owner-${unique}@example.com`],
+          );
+          positivePassed = (await probeIsolation()) === null;
 
-        await db.query(
-          `insert into users(email,full_name,status) values($1,'Production Operations Owner','active')`,
-          [`isolation-probe-${unique}@example.invalid`],
-        );
-        invalidDomainFailure = await probeIsolation();
-        await db.query(
-          `update users set status='suspended' where email=$1`,
-          [`isolation-probe-${unique}@example.invalid`],
-        );
+          await client.query(
+            `insert into users(email,full_name,status) values($1,'Production Operations Owner','active')`,
+            [`isolation-probe-${unique}@example.invalid`],
+          );
+          invalidDomainFailure = await probeIsolation();
+          await client.query(
+            `update users set status='suspended' where email=$1`,
+            [`isolation-probe-${unique}@example.invalid`],
+          );
 
-        await db.query(
-          `insert into users(email,full_name,status) values($1,'synthetic operations owner','active')`,
-          [`synthetic-name-${unique}@example.com`],
-        );
-        syntheticNameFailure = await probeIsolation();
-        throw new Error(rollbackMarker);
-      }, process.env.MIGRATION_DATABASE_URL),
+          await client.query(
+            `insert into users(email,full_name,status) values($1,'synthetic operations owner','active')`,
+            [`synthetic-name-${unique}@example.com`],
+          );
+          syntheticNameFailure = await probeIsolation();
+          throw new Error(rollbackMarker);
+        } catch (error) {
+          await client.query('rollback');
+          throw error;
+        } finally {
+          client.release();
+        }
+      })(),
     ).rejects.toThrow(rollbackMarker);
     expect(positivePassed).toBe(true);
     expect(invalidDomainFailure).toContain(
