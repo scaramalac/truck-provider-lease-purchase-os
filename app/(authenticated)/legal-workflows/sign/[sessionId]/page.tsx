@@ -5,10 +5,12 @@ import { requirePermission } from '@/lib/auth/guard';
 import { completeManagementSyntheticSigningAction } from '@/lib/actions/legal-workflow';
 import { withDbContext } from '@/lib/db';
 import { buttonClass, Card, inputClass, Pill, secondaryButtonClass } from '@/components/ui/primitives';
+import { isUuid } from '@/lib/uuid';
 
 export default async function ManagementSyntheticSigningPage({ params }: { params: Promise<{ sessionId: string }> }) {
   const { sessionId } = await params;
   const context = await requirePermission('legal.signature.manage');
+  if (!isUuid(sessionId)) notFound();
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const session = await db.query<{ id: string; status: string; expires_at: string; expired: boolean; signature_envelope_id: string; workflow_instance_id: string; recipient_status: string; recipient_role: string }>(
       `select ess.id,ess.status,ess.expires_at::text,(ess.expires_at<=now()) expired,ess.signature_envelope_id,se.workflow_instance_id,ser.status recipient_status,ser.recipient_role
@@ -30,7 +32,7 @@ export default async function ManagementSyntheticSigningPage({ params }: { param
     return { session: session.rows[0], documents: documents.rows };
   });
   if (!data || data.session.recipient_role !== 'carrier') notFound();
-  return <main className="mx-auto max-w-4xl space-y-6 p-4 md:p-8">
+  return <div className="mx-auto max-w-4xl space-y-6 p-4 md:p-8">
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div><Pill tone="amber">synthetic management countersignature</Pill><h1 className="mt-3 text-3xl font-bold">Carrier countersignature review</h1><p className="mt-2 max-w-2xl text-sm leading-6 text-muted">Nonbinding lifecycle validation only. This is not production execution, provider evidence or legal approval.</p></div>
       <Link href={`/legal-workflows/${data.session.workflow_instance_id}`} className={secondaryButtonClass}><ArrowLeft className="h-4 w-4" />Workflow detail</Link>
@@ -49,5 +51,5 @@ export default async function ManagementSyntheticSigningPage({ params }: { param
         <div><button type="submit" className={buttonClass}>Countersign synthetic package</button></div>
       </form>}
     </Card>
-  </main>;
+  </div>;
 }
