@@ -89,6 +89,12 @@ test('management signing session route rejects malformed or unknown session iden
   await expectNotFoundPage(page, `/legal-workflows/sign/${randomUUID()}`);
 });
 
+test('contractor embedded signing session route rejects malformed or unknown session identifiers', async ({ page }) => {
+  await signInContractor(page);
+  await expectNotFoundPage(page, '/portal/agreements/sign/not-a-valid-session-id');
+  await expectNotFoundPage(page, `/portal/agreements/sign/${randomUUID()}`);
+});
+
 test('settlement detail rejects malformed or unknown identifiers and remains accessible at mobile width', async ({ page }) => {
   await signInOwner(page);
 
