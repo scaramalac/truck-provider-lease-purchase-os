@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import type { PoolClient } from 'pg';
 import { firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
 
@@ -19,6 +20,10 @@ async function financialActors(db: PoolClient, organizationId: string, tag: stri
     await db.query('insert into user_roles(organization_id,user_id,role_code) values($1,$2,$3) on conflict do nothing', [organizationId, user.rows[0]!.id, roleCode]);
   }
   return result as { preparer: string; approver: string; poster: string };
+}
+
+async function financialActorFixture(organizationId: string, tag: string) {
+  return migrationFixtureDb(async (db) => financialActors(db, organizationId, tag));
 }
 
 async function approvedPostingBatch(db: PoolClient, organizationId: string, legalEntityId: string, reference: string, actors: { preparer: string; approver: string }) {
@@ -225,13 +230,13 @@ describe('PostgreSQL foundation controls', () => {
   it('posts a balanced journal transaction atomically and blocks mutation', async () => {
     const organizationId = await firstOrganization();
     const tag = suffix();
+    const actors = await financialActorFixture(organizationId, tag);
     const posted = await systemDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and status='open' limit 1`, [organizationId]);
       const accounts = await db.query<{ id: string; name: string }>(`select id,name from ledger_accounts where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and name in ('Cash','Contractor compensation expense') order by name`, [organizationId]);
       const cash = accounts.rows.find((row) => row.name === 'Cash')!.id;
       const expense = accounts.rows.find((row) => row.name === 'Contractor compensation expense')!.id;
-      const actors = await financialActors(db, organizationId, tag);
       const batchId = await approvedPostingBatch(db, organizationId, entity.rows[0]!.id, `batch-${tag}`, actors);
       const lines = JSON.stringify([
         { ledger_account_id: expense, debit_cents: 12500, memo: 'expense' },
@@ -252,11 +257,11 @@ describe('PostgreSQL foundation controls', () => {
   it('rejects unbalanced journal posting without partial persistence', async () => {
     const organizationId = await firstOrganization();
     const tag = suffix();
+    const actors = await financialActorFixture(organizationId, tag);
     await expect(systemDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and status='open' limit 1`, [organizationId]);
       const accounts = await db.query<{ id: string; name: string }>(`select id,name from ledger_accounts where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and name in ('Cash','Contractor compensation expense') order by name`, [organizationId]);
-      const actors = await financialActors(db, organizationId, tag);
       const batchId = await approvedPostingBatch(db, organizationId, entity.rows[0]!.id, `bad-${tag}`, actors);
       const lines = JSON.stringify([
         { ledger_account_id: accounts.rows[0]!.id, debit_cents: 100 },
@@ -401,10 +406,13 @@ describe('PostgreSQL foundation controls', () => {
     const organizationId = await firstOrganization();
     const contractorId = await firstContractor(organizationId);
     const tag = suffix();
-    await systemDb(async (db) => {
+    const user = await migrationFixtureDb(async (db) => {
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`scoped-ledger-${tag}@example.invalid`, `Scoped Ledger ${tag}`]);
       await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing', [organizationId, user.rows[0]!.id]);
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'accounting','contractor',$3)`, [organizationId, user.rows[0]!.id, contractorId]);
+      return user;
+    });
+    await systemDb(async (db) => {
       const scoped = await db.query<{ allowed: boolean }>(`select user_has_permission($1,$2,'ledger.prepare') allowed`, [organizationId, user.rows[0]!.id]);
       expect(scoped.rows[0]!.allowed).toBe(false);
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'accounting','organization',$1)`, [organizationId, user.rows[0]!.id]);
@@ -469,13 +477,13 @@ describe('PostgreSQL foundation controls', () => {
     const organizationId = await firstOrganization();
     const userId = await firstUser();
     const tag = suffix();
+    const actors = await financialActorFixture(organizationId, tag);
     await systemDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and status='open' limit 1`, [organizationId]);
       const accounts = await db.query<{ id: string; name: string }>(`select id,name from ledger_accounts where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and name in ('Cash','Contractor compensation expense')`, [organizationId]);
       const cash = accounts.rows.find((row) => row.name === 'Cash')!.id;
       const expense = accounts.rows.find((row) => row.name === 'Contractor compensation expense')!.id;
-      const actors = await financialActors(db, organizationId, tag);
       const batchId = await approvedPostingBatch(db, organizationId, entity.rows[0]!.id, `double-${tag}`, actors);
       const lines = JSON.stringify([
         { ledger_account_id: expense, debit_cents: 1000 },
@@ -529,13 +537,13 @@ describe('PostgreSQL foundation controls', () => {
     const organizationId = await firstOrganization();
     const userId = await firstUser();
     const tag = suffix();
+    const actors = await financialActorFixture(organizationId, tag);
     await systemDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and status='open' limit 1`, [organizationId]);
       const accounts = await db.query<{ id: string; name: string }>(`select id,name from ledger_accounts where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and name in ('Cash','Contractor compensation expense')`, [organizationId]);
       const cash = accounts.rows.find((row) => row.name === 'Cash')!.id;
       const expense = accounts.rows.find((row) => row.name === 'Contractor compensation expense')!.id;
-      const actors = await financialActors(db, organizationId, tag);
       const originalBatchId = await approvedPostingBatch(db, organizationId, entity.rows[0]!.id, `reversal-original-${tag}`, actors);
       const originalLines = JSON.stringify([{ ledger_account_id: expense, debit_cents: 1000 },{ ledger_account_id: cash, credit_cents: 1000 }]);
       const original = await db.query<{ id: string }>(`select post_journal_entry($1,$2,$3,$4,current_date,'original',$5::jsonb,$6) id`, [organizationId, entity.rows[0]!.id, originalBatchId, period.rows[0]!.id, originalLines, actors.poster]);
@@ -549,13 +557,13 @@ describe('PostgreSQL foundation controls', () => {
     const organizationId = await firstOrganization();
     const userId = await firstUser();
     const tag = suffix();
+    const actors = await financialActorFixture(organizationId, tag);
     await systemDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and status='open' limit 1`, [organizationId]);
       const accounts = await db.query<{ id: string; name: string }>(`select id,name from ledger_accounts where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and name in ('Cash','Contractor compensation expense')`, [organizationId]);
       const cash = accounts.rows.find((row) => row.name === 'Cash')!.id;
       const expense = accounts.rows.find((row) => row.name === 'Contractor compensation expense')!.id;
-      const actors = await financialActors(db, organizationId, tag);
       const originalBatchId = await approvedPostingBatch(db, organizationId, entity.rows[0]!.id, `positive-original-${tag}`, actors);
       const originalLines = JSON.stringify([{ ledger_account_id: expense, debit_cents: 1000 },{ ledger_account_id: cash, credit_cents: 1000 }]);
       const original = await db.query<{ id: string }>(`select post_journal_entry($1,$2,$3,$4,current_date,'original',$5::jsonb,$6) id`, [organizationId, entity.rows[0]!.id, originalBatchId, period.rows[0]!.id, originalLines, actors.poster]);
@@ -574,6 +582,7 @@ describe('PostgreSQL foundation controls', () => {
     const organizationId = await firstOrganization();
     const userId = await firstUser();
     const tag = suffix();
+    const actors = await financialActorFixture(organizationId, tag);
     const setup = await systemDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const dayOffset = parseInt(tag.slice(0, 6), 16) % 1000;
@@ -584,7 +593,6 @@ describe('PostgreSQL foundation controls', () => {
       const accounts = await db.query<{ id: string; name: string }>(`select id,name from ledger_accounts where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and name in ('Cash','Contractor compensation expense')`, [organizationId]);
       const cash = accounts.rows.find((row) => row.name === 'Cash')!.id;
       const expense = accounts.rows.find((row) => row.name === 'Contractor compensation expense')!.id;
-      const actors = await financialActors(db, organizationId, tag);
       const batchId = await approvedPostingBatch(db, organizationId, setup.entityId, `closed-${tag}`, actors);
       const lines = JSON.stringify([{ ledger_account_id: expense, debit_cents: 1000 },{ ledger_account_id: cash, credit_cents: 1000 }]);
       const entryDate = new Date(Date.UTC(1900, 0, 16 + setup.dayOffset)).toISOString().slice(0, 10);
@@ -629,7 +637,7 @@ describe('PostgreSQL foundation controls', () => {
   it('requires approved batches and a distinct posting identity', async () => {
     const organizationId = await firstOrganization();
     const tag = suffix();
-    const setup = await systemDb(async (db) => {
+    const setup = await migrationFixtureDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and status='open' limit 1`, [organizationId]);
       const actors = await financialActors(db, organizationId, tag);
@@ -703,6 +711,7 @@ describe('PostgreSQL foundation controls', () => {
   it('blocks journal allocation to another legal entity ledger account', async () => {
     const organizationId = await firstOrganization();
     const tag = suffix();
+    const actors = await financialActorFixture(organizationId, tag);
     await systemDb(async (db) => {
       const entities = await db.query<{ id: string; legal_name: string }>('select id,legal_name from legal_entities where organization_id=$1 order by legal_name', [organizationId]);
       const truck = entities.rows.find((row) => row.legal_name === 'Truck Provider LLC')!;
@@ -720,7 +729,6 @@ describe('PostgreSQL foundation controls', () => {
         [organizationId, chartId, equipment.id, `Equipment mismatch ${tag}`.slice(0, 120)]
       );
       const equipmentAccountId = equipmentAccount.rows[0]?.id ?? (await db.query<{ id: string }>('select id from ledger_accounts where organization_id=$1 and chart_account_id=$2 and legal_entity_id=$3 limit 1', [organizationId, chartId, equipment.id])).rows[0]!.id;
-      const actors = await financialActors(db, organizationId, tag);
       const batch = await approvedPostingBatch(db, organizationId, truck.id, `entity-${tag}`, actors);
       await expect(db.query(
         `select post_journal_entry($1,$2,$3,$4,current_date,$5,$6::jsonb,$7)`,
@@ -745,7 +753,7 @@ describe('PostgreSQL foundation controls', () => {
   it('requires explicit ledger permissions for batch preparation approval and posting', async () => {
     const organizationId = await firstOrganization();
     const tag = suffix();
-    const setup = await systemDb(async (db) => {
+    const setup = await migrationFixtureDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const users = await financialActors(db, organizationId, tag);
       const unprivileged = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`unprivileged-${tag}@example.invalid`, `Unprivileged ${tag}`]);
@@ -811,11 +819,15 @@ describe('PostgreSQL foundation controls', () => {
   it('assigning a non-contractor role forces MFA requirement and re-verification', async () => {
     const organizationId = await firstOrganization();
     const tag = suffix();
-    const result = await systemDb(async (db) => {
+    const user = await migrationFixtureDb(async (db) => {
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`mfa-role-${tag}@example.invalid`, `MFA Role ${tag}`]);
       const userId = user.rows[0]!.id;
       await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, userId]);
       await db.query(`insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at) values($1,$2,true,now()+interval '1 hour')`, [userId, hash64(`session-${tag}`)]);
+      return user;
+    });
+    const result = await systemDb(async (db) => {
+      const userId = user.rows[0]!.id;
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'accounting','organization',$1)`, [organizationId, userId]);
       const enforced = await db.query<{ mfa_required: boolean; active_verified_sessions: string }>(`select (select mfa_required from users where id=$1) mfa_required,(select count(*)::text from auth_sessions where user_id=$1 and mfa_verified=true and revoked_at is null) active_verified_sessions`, [userId]);
       return enforced.rows[0]!;

@@ -2,6 +2,7 @@ import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { systemDb, withDbContext } from '../../lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { recordApprovalEvent, recordEvidenceReference, type EvidenceReferenceInput } from '../../lib/evidence/approval-primitives';
 
 function hash64(value: string) {
@@ -9,7 +10,7 @@ function hash64(value: string) {
 }
 
 async function fixture() {
-  return systemDb(async (db) => {
+  return migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
     const contractor = await db.query<{ id: string }>(`select id from contractors where organization_id=$1 order by created_at limit 1`, [organization.rows[0]!.id]);
     const users = await db.query<{ id: string }>(
@@ -56,7 +57,7 @@ function evidenceInput(ids: { organizationId: string; contractorId: string; user
 }
 
 async function createOperationalApprovalActors(organizationId: string, tag: string) {
-  return systemDb(async (db) => {
+  return migrationFixtureDb(async (db) => {
     const result: Record<string, string> = {};
     const roles = { preparer: 'compliance', reviewer: 'executive_management', approver: 'executive_management', legalReviewer: 'legal_counsel', legalApprover: 'legal_counsel' } as const;
     for (const [key, role] of Object.entries(roles)) {
@@ -145,7 +146,7 @@ describe('typed evidence and approval primitives', () => {
     const ids = await fixture();
     const approvalActors = await createOperationalApprovalActors(ids.organizationId, `lifecycle-${randomUUID()}`);
     const { preparer, reviewer, approver, legalReviewer, legalApprover } = approvalActors;
-    const unauthorizedActors = await systemDb(async (db) => {
+    const unauthorizedActors = await migrationFixtureDb(async (db) => {
       const unassigned = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`unassigned.${randomUUID()}@example.invalid`, 'Unassigned approval actor']);
       const scoped = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`scoped.${randomUUID()}@example.invalid`, 'Scoped approval actor']);
       for (const userId of [unassigned.rows[0]!.id, scoped.rows[0]!.id]) {
@@ -232,7 +233,7 @@ describe('typed evidence and approval primitives', () => {
     const evidence = await systemDb(async (db) => recordEvidenceReference(db, evidenceInput(ids, document, 'verification-subject')));
     expect(evidence.status).toBe('created');
     const evidenceSubjectId = evidence.status !== 'conflict' ? evidence.id : '';
-    const verificationActors = await systemDb(async (db) => {
+    const verificationActors = await migrationFixtureDb(async (db) => {
       const createdIds: string[] = [];
       const permissionRoles = { preparer: 'compliance', reviewer: 'compliance', approver: 'financial_controller', verifier: 'independent_auditor', reconciler: 'compliance', reconPreparer: 'compliance', reconReviewer: 'compliance', reconApprover: 'financial_controller' } as const;
       for (const role of ['preparer', 'reviewer', 'approver', 'verifier', 'reconciler', 'reconPreparer', 'reconReviewer', 'reconApprover'] as const) {
@@ -337,7 +338,7 @@ describe('typed evidence and approval primitives', () => {
     expect(created.status).toBe('created');
     const evidenceId = created.status !== 'conflict' ? created.id : '';
 
-    const other = await systemDb(async (db) => {
+    const other = await migrationFixtureDb(async (db) => {
       const contractor = await db.query<{ id: string }>(
         `insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`,
         [ids.organizationId,`Synthetic Other Contractor ${randomUUID()}`]

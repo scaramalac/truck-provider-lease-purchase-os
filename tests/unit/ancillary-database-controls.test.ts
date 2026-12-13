@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 import { recordApprovalEvent, recordEvidenceReference } from '@/lib/evidence/approval-primitives';
@@ -143,7 +144,7 @@ describe('ancillary database controls', () => {
     const ownerId = await firstUser();
     await systemDb(async (db) => db.query(`update ancillary_service_catalog set required_legal_approval=false,legal_approval_status='not_required',active=true,management_approved_by=$3,management_approved_at=now() where id=$1 and organization_id=$2`, [setup.serviceId, setup.organizationId, ownerId]));
     const consent = await systemDb(async (db) => createAncillaryConsentFixture(db, { organizationId: setup.organizationId, contractorId, serviceId: setup.serviceId, priceVersionId: setup.versionId, submittedBy: ownerId, tag: `verified-management-${tag}`, sourceSystem: 'management_intake' }));
-    const actors = await systemDb(async (db) => {
+    const actors = await migrationFixtureDb(async (db) => {
       const ids: string[] = [];
       const permissionRoles = { preparer: 'compliance', reviewer: 'compliance', approver: 'financial_controller', verifier: 'independent_auditor', reconciler: 'compliance', reconPreparer: 'compliance', reconReviewer: 'compliance', reconApprover: 'financial_controller', reconVerifier: 'independent_auditor' } as const;
       for (const role of ['preparer', 'reviewer', 'approver', 'verifier', 'reconciler', 'reconPreparer', 'reconReviewer', 'reconApprover', 'reconVerifier'] as const) {
@@ -159,7 +160,7 @@ describe('ancillary database controls', () => {
     const prepared = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: `prep-${tag}-${randomUUID()}`.slice(0, 128) }));
     const reviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'reviewed', actorUserId: reviewer!, priorEventId: prepared.status !== 'conflict' ? prepared.id : '', idempotencyKey: `rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'custodial artifact reviewed' }));
     const approved = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'approved', actorUserId: approver!, priorEventId: reviewed.status !== 'conflict' ? reviewed.id : '', idempotencyKey: `app-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'custodial artifact approved' }));
-    const contractorScopedReconciler = await systemDb(async (db) => {
+    const contractorScopedReconciler = await migrationFixtureDb(async (db) => {
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`synthetic.contractor-scoped-reconciler.${tag}@example.invalid`, `Synthetic contractor scoped reconciler ${tag}`]);
       await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id]);
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','contractor',$3) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id, contractorId]);
@@ -285,7 +286,7 @@ describe('ancillary database controls', () => {
     await systemDb(async (db) => db.query(`update ancillary_service_catalog set active=true where organization_id=$1 and id=$2`, [setup.organizationId, setup.serviceId]));
     await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, chargeId]))).rejects.toThrow(/active service election|verified contractor eligibility|hold-resolution evidence/);
 
-    const holdActors = await systemDb(async (db) => {
+    const holdActors = await migrationFixtureDb(async (db) => {
       const ids: string[] = [];
       for (const role of ['hold-reviewer', 'hold-approver']) {
         const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`synthetic.${role}.${tag}@example.invalid`, `Synthetic ${role} ${tag}`]);
@@ -310,13 +311,13 @@ describe('ancillary database controls', () => {
     if (holdEvidence.status === 'conflict') throw new Error('hold-resolution financial evidence fixture conflict');
     const chargeBase = { organizationId: setup.organizationId, subjectType: 'charge_event', subjectId: chargeId, approvalScope: 'financial', actorType: 'management' as const };
     const staleChargeBase = { ...chargeBase, subjectId: staleChargeId };
-    const unauthorizedHoldActor = await systemDb(async (db) => {
+    const unauthorizedHoldActor = await migrationFixtureDb(async (db) => {
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`synthetic.hold-unauthorized.${tag}@example.invalid`, `Synthetic hold unauthorized ${tag}`]);
       await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id]);
       return user.rows[0]!.id;
     });
     await expect(systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'prepared', actorUserId: unauthorizedHoldActor, idempotencyKey: `hold-unauthorized-${tag}-${randomUUID()}`.slice(0, 128) }))).rejects.toThrow(/lacks the required lifecycle permission/);
-    const contractorScopedApprover = await systemDb(async (db) => {
+    const contractorScopedApprover = await migrationFixtureDb(async (db) => {
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`synthetic.contractor-scoped-approver.${tag}@example.invalid`, `Synthetic contractor scoped approver ${tag}`]);
       await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id]);
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'financial_controller','contractor',$3) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id, contractorId]);
@@ -393,28 +394,28 @@ describe('ancillary database controls', () => {
     await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set contractor_charge_cents=999999 where organization_id=$1 and id=$2`, [setup.organizationId, refundCharge]))).rejects.toThrow(/amount, and source facts are immutable/);
     await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set invoice_number='MUTATED' where organization_id=$1 and id=$2`, [setup.organizationId, refundCharge]))).rejects.toThrow(/identity, linkage, service/);
     await systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='settled' where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge]));
+    const approver = await migrationFixtureDb(async (db) => db.query<{ user_id: string }>(
+      `select ur.user_id
+         from user_roles ur
+         join role_permissions rp on rp.role_code=ur.role_code
+         join organization_memberships om on om.organization_id=ur.organization_id and om.user_id=ur.user_id
+         join users u on u.id=ur.user_id
+        where ur.organization_id=$1
+          and ur.user_id<>$2
+          and ur.revoked_at is null
+          and om.membership_status='active'
+          and u.status='active'
+          and rp.permission_code='ledger.approve'
+        order by ur.granted_at
+        limit 1`,
+      [setup.organizationId, ownerId]
+    ));
     await systemDb(async (db) => {
       const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=current_date and period_end>=current_date and status='open' limit 1`, [setup.organizationId, setup.entityId]);
       let accountingPeriodId = period.rows[0]?.id;
       if (!accountingPeriodId) {
         accountingPeriodId = (await db.query<{ id: string }>(`insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status) values($1,$2,current_date,current_date,'open') returning id`, [setup.organizationId, setup.entityId])).rows[0]!.id;
       }
-      const approver = await db.query<{ user_id: string }>(
-        `select ur.user_id
-           from user_roles ur
-           join role_permissions rp on rp.role_code=ur.role_code
-           join organization_memberships om on om.organization_id=ur.organization_id and om.user_id=ur.user_id
-           join users u on u.id=ur.user_id
-          where ur.organization_id=$1
-            and ur.user_id<>$2
-            and ur.revoked_at is null
-            and om.membership_status='active'
-            and u.status='active'
-            and rp.permission_code='ledger.approve'
-          order by ur.granted_at
-          limit 1`,
-        [setup.organizationId, ownerId]
-      );
       if (!approver.rows[0]) throw new Error('ledger approval fixture requires an active distinct approver');
       const batch = await db.query<{ id: string }>(`insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic) values($1,$2,'test_reversal',$3,'approved',$4,$5,true) returning id`, [setup.organizationId, setup.entityId, `closed-reversal-${tag}`, ownerId, approver.rows[0]!.user_id]);
       const accounts = await db.query<{ id: string }>(`select id from ledger_accounts where organization_id=$1 and legal_entity_id=$2 order by created_at limit 2`, [setup.organizationId, setup.entityId]);
