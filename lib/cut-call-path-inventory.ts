@@ -594,7 +594,10 @@ const completedGovernedImplementations: Record<string, string> = {
   'admin-role-assignment-revocation': 'CUT complete: role administration invokes admin_assign_user_role and admin_revoke_user_role with privilege checks and audit lineage inside governed functions.',
   'password-reset-request-and-issuance': 'CUT complete: requestPasswordResetAction invokes admin_issue_password_reset with target/actor posture, quota, idempotency, revocation and audit lineage inside the governed function.',
   'password-reset-confirmation-systemdb': 'CUT complete: confirmPasswordResetAction invokes auth_claim_password_reset in the anonymous lane; bearer-token claim, password rotation and session revocation are atomic inside the governed function.',
-  'password-reset-token-issuance-helper': 'CUT complete: issuePasswordResetToken wraps admin_issue_password_reset and preserves exact-idempotency retry behavior without direct identity-table SQL.'
+  'password-reset-token-issuance-helper': 'CUT complete: issuePasswordResetToken wraps admin_issue_password_reset and preserves exact-idempotency retry behavior without direct identity-table SQL.',
+  'signature-webhook-rate-limit-system-lane': 'CUT complete: the webhook route invokes signature_webhook_consume_rate_limit through the anonymous governed lane with a prehashed rate key before payload bytes are read.',
+  'signature-webhook-configuration-system-lane': 'CUT complete: the webhook route invokes signature_webhook_resolve_configuration through the anonymous governed lane with exact organization, provider and endpoint identity.',
+  'signature-webhook-ingest-system-lane': 'CUT complete: the webhook route invokes signature_webhook_ingest through the anonymous governed lane; database-reproduced HMAC/freshness proof and atomic ingest/quarantine replace request-path system SQL.'
 };
 
 export const cutCallPathInventory: CutCallPathEntry[] = baseCutCallPathInventory.map((item) => {

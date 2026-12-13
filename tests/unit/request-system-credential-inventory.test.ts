@@ -5,7 +5,6 @@ import { describe, expect, it } from 'vitest';
 import { systemDb } from '@/lib/db';
 
 const approvedSystemDbFiles = [
-  'app/api/webhooks/signature/[provider]/[organizationId]/route.ts',
   'lib/audit.ts',
 ];
 
@@ -135,12 +134,13 @@ describe('request system-credential extraction inventory', () => {
     expect(auditFallbackInventory()).toEqual([...approvedAuditFallbacks]);
   });
 
-  it('keeps current signature webhook system use to rate limit, configuration lookup, and ingest', () => {
+  it('keeps the signature webhook route on governed anonymous functions without request-path systemDb', () => {
     const route = readFileSync('app/api/webhooks/signature/[provider]/[organizationId]/route.ts', 'utf8');
-    expect(route.match(/systemDb\(async/g)).toHaveLength(3);
-    expect(route).toContain('consumeSignatureWebhookRateLimit');
-    expect(route).toContain('getSignatureWebhookConfiguration');
-    expect(route).toContain('ingestSignatureWebhook');
+    expect(route).not.toContain('systemDb');
+    expect(route).toContain('public.signature_webhook_consume_rate_limit($1,$2)');
+    expect(route).toContain('public.signature_webhook_resolve_configuration($1,$2,$3)');
+    expect(route).toContain('public.signature_webhook_ingest($1,$2,$3,$4::jsonb,$5,$6::text[])');
+    expect(route).toContain('sha256Hex(signatureWebhookRateLimitKey(request))');
   });
 
   it('ratchets post-AUTH transitional access invariants for webhook evidence and audit tables', async () => {
@@ -190,33 +190,6 @@ describe('request system-credential extraction inventory', () => {
 });
 
 describe('AUTH-A/CUT target conformance specifications', () => {
-  describe('signature_webhook_consume_rate_limit', () => {
-    it.todo('is migration-owned SECURITY DEFINER, volatile, fully qualified, registered, and executable only by the approved webhook actor class');
-    it.todo('rejects non-SHA-256 rate-key input without writing raw IP/header material');
-    it.todo('allows exactly 60 requests in a fixed 60-second window and rejects the 61st');
-    it.todo('resets an expired fixed window and keeps independent keys isolated');
-    it.todo('cleans only rows older than 10 minutes');
-    it.todo('is atomic under concurrent same-key execution with no lost updates');
-    it.todo('does not grant direct runtime SELECT/INSERT/UPDATE/DELETE on signature_webhook_rate_limits');
-  });
-
-  describe('signature_webhook_ingest', () => {
-    it.todo('has an explicit coordinator-approved trust boundary: controlled worker verification or independently reproducible database proof');
-    it.todo('never trusts a caller-supplied verified flag or arbitrary caller-selected secret');
-    it.todo('validates provider, organization, environment, configuration state, and exact endpoint identity before verified processing');
-    it.todo('enforces the 64 KiB payload bound and synthetic required-field/timestamp freshness rules');
-    it.todo('accepts active and previous rotation secrets without exposing secret or verifier material');
-    it.todo('quarantines malformed, stale, invalid-signature, unknown-envelope, and nonprogressing evidence with redacted/hashed identifiers');
-    it.todo('retains full raw payload only for verified events matched to an envelope in the same organization and provider');
-    it.todo('deduplicates by organization/provider/event identifier without duplicated side effects');
-    it.todo('atomically writes intake, signature event, reconciliation run, processing event, and processing-state update or none of them');
-    it.todo('preserves terminal and watermark status progression and never creates executed legal documents');
-    it.todo('enforces the 200 quarantined-events-per-hour cap atomically');
-    it.todo('leaves retention deletion to a controlled job rather than request ingest');
-    it.todo('prevents cross-tenant endpoint/configuration/envelope use');
-    it.todo('does not grant direct runtime mutation privileges on webhook-control/evidence tables');
-  });
-
   describe('audit_insert_scoped', () => {
     it.todo('is migration-owned SECURITY DEFINER, volatile, fully qualified, registered, and executable only by management and contractor');
     it.todo('derives actor class and actor user from caller-class database context rather than trusting actorType input');
