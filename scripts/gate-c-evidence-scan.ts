@@ -416,6 +416,28 @@ function evaluateStaticConstant(expression: ts.Expression): string | null {
 export function scanProjectAnalyses(analyses: FileAnalysis[]): QueryScanRow[] {
   const knownFiles = new Set(analyses.map((analysis) => analysis.file));
   const byFile = new Map(analyses.map((analysis) => [analysis.file, analysis]));
+
+  for (const analysis of analyses) {
+    for (const wrapper of ['migrationDb', 'migrationFixtureDb', 'migrationOwnerDbClient'] as const) {
+      if (!analysis.wrapperProofs[wrapper]) continue;
+      const imported = analysis.imports.get(wrapper);
+      const moduleFile = imported ? resolveModuleFile(analysis.file, imported.moduleSpecifier, knownFiles) : null;
+      const implementation = moduleFile ? byFile.get(moduleFile) : null;
+      if (moduleFile !== 'scripts/fixture-db.ts' || !implementation?.functionDefs.get(imported!.importedName)?.exported) {
+        analysis.wrapperProofs[wrapper] = false;
+      }
+    }
+    for (const wrapper of ['systemDb', 'withDbContext'] as const) {
+      if (!analysis.wrapperProofs[wrapper]) continue;
+      const imported = analysis.imports.get(wrapper);
+      const moduleFile = imported ? resolveModuleFile(analysis.file, imported.moduleSpecifier, knownFiles) : null;
+      const implementation = moduleFile ? byFile.get(moduleFile) : null;
+      if (moduleFile !== 'lib/db.ts' || !implementation?.functionDefs.get(imported!.importedName)?.exported) {
+        analysis.wrapperProofs[wrapper] = false;
+      }
+    }
+  }
+
   const globalCallSites = new Map<string, { file: string; wrapper: { wrapper: GateCWrapper | 'unwrapped'; detail: string | null }; enclosingKey: string | null; line: number }[]>();
 
   const resolveCalleeKey = (analysis: FileAnalysis, localName: string) => {
