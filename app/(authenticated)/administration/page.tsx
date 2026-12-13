@@ -7,18 +7,35 @@ import { ResetRequestForm } from '@/components/forms/reset-request-form';
 import { assignUserRoleAction, revokeUserRoleAction, revokeUserSessionsAction } from '@/lib/actions/admin-users';
 import { Card, DataTable, Pill } from '@/components/ui/primitives';
 
+type AdministrationConsoleRoleRow = {
+  role_row_id: string;
+  role_code: string;
+  is_revoked: boolean;
+};
+
+type AdministrationConsoleUserRow = {
+  user_id: string;
+  email: string;
+  full_name: string;
+  status: string;
+  mfa_required: boolean;
+  mfa_enabled: boolean;
+  membership_status: string;
+  role_codes: string | null;
+  role_rows: AdministrationConsoleRoleRow[];
+};
+
 export default async function AdministrationPage() {
   const context = await requireManagementContext('users.manage');
   const roles = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ code: string; name: string }>('select code,name from roles order by name'));
   const privilegedAssignable = context.permissions.has('users.assign_privileged');
   const assignableRoles = privilegedAssignable ? roles.rows : roles.rows.filter((role) => !['company_owner','executive_management','financial_controller','accounting','compliance','legal_counsel','independent_auditor','system_administrator'].includes(role.code));
-  const membershipData = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const usersResult = await db.query<{ id: string; email: string; full_name: string; status: string; mfa_required: boolean; mfa_enabled: boolean; membership_status: string; roles: string | null }>(`select u.id,u.email,u.full_name,u.status,u.mfa_required,u.mfa_enabled,om.membership_status,string_agg(ur.role_code,', ') roles from organization_memberships om join users u on u.id=om.user_id left join user_roles ur on ur.user_id=u.id and ur.organization_id=om.organization_id and ur.revoked_at is null group by u.id,u.email,u.full_name,u.status,u.mfa_required,u.mfa_enabled,om.membership_status order by u.email`);
-    const userRolesResult = await db.query<{ id: string; user_id: string; role_code: string; revoked_at: Date | null }>(`select id,user_id,role_code,revoked_at from user_roles where organization_id=$1 and scope_type='organization' order by granted_at desc`, [context.organizationId]);
-    return { users: usersResult.rows, userRoles: userRolesResult.rows };
-  });
   const sessionTokenHash = await getSessionTokenHash();
   if (!sessionTokenHash) throw new Error('Authenticated session token is required');
+  const membershipData = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<AdministrationConsoleUserRow>(
+    `select * from admin_identity_console_projection($1,$2)`,
+    [sessionTokenHash, context.organizationId]
+  ));
   const sessionInventory = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ active_session_count: string }>(
     `select * from admin_session_inventory($1,$2)`,
     [sessionTokenHash, context.organizationId]
@@ -35,22 +52,22 @@ export default async function AdministrationPage() {
       <DataTable headers={['Legal entity', 'Type', 'Status', 'Independence evidence']} rows={legalEntities.rows.map((row) => [row.legal_name, row.entity_type, row.status, row.independence_evidence_status])} />
     </Card>
     <Card title="Organization users and roles">
-      <DataTable headers={['Email', 'Name', 'Status', 'MFA', 'Membership', 'Roles', 'Session control']} rows={membershipData.users.map((row) => [
+      <DataTable headers={['Email', 'Name', 'Status', 'MFA', 'Membership', 'Roles', 'Session control']} rows={membershipData.rows.map((row) => [
         row.email,
         row.full_name,
         row.status,
         row.mfa_enabled ? <Pill key="mfa" tone="green">enabled</Pill> : row.mfa_required ? <Pill key="mfa" tone="amber">required/not enabled</Pill> : 'not required',
         row.membership_status,
-        row.roles ?? '—',
-        <div key={row.id} className="space-y-2">
-          <form action={revokeUserSessionsAction}><input type="hidden" name="userId" value={row.id} /><button className="text-sm text-primary" type="submit">Revoke sessions</button></form>
+        row.role_codes ?? '—',
+        <div key={row.user_id} className="space-y-2">
+          <form action={revokeUserSessionsAction}><input type="hidden" name="userId" value={row.user_id} /><button className="text-sm text-primary" type="submit">Revoke sessions</button></form>
           <form action={assignUserRoleAction} className="flex flex-wrap gap-2">
-            <input type="hidden" name="userId" value={row.id} />
+            <input type="hidden" name="userId" value={row.user_id} />
             <select name="roleCode" required>{assignableRoles.filter((role) => role.code !== 'contractor').map((role) => <option key={role.code} value={role.code}>{role.name}</option>)}</select>
             <button className="text-sm text-primary" type="submit">Assign role</button>
           </form>
-          {membershipData.userRoles.filter((role) => role.user_id === row.id && !role.revoked_at).map((role) => (
-            <form key={role.id} action={revokeUserRoleAction}><input type="hidden" name="userRoleId" value={role.id} /><button className="text-sm text-primary" type="submit">Revoke {role.role_code}</button></form>
+          {row.role_rows.filter((role) => !role.is_revoked).map((role) => (
+            <form key={role.role_row_id} action={revokeUserRoleAction}><input type="hidden" name="userRoleId" value={role.role_row_id} /><button className="text-sm text-primary" type="submit">Revoke {role.role_code}</button></form>
           ))}
         </div>
       ])} />
