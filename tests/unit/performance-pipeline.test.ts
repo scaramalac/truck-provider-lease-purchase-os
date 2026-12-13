@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { getPool, systemDb } from '@/lib/db';
 import { getEnv } from '@/lib/env';
 import { reseedPerformanceSettlementFixtures } from '@/scripts/performance-seed';
+import { migrationDatabaseUrl } from '@/scripts/migration-env';
 import { firstOrganization, firstUser } from './helpers';
 
 describe('synthetic performance fleet and calculation pipeline', () => {
@@ -35,6 +36,43 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     expect(Number(row.unjournaled_settlement_rows)).toBe(0);
   });
 
+
+  it('creates open synthetic accounting periods needed by extended-scale fixture settlements without committing them', async () => {
+    const organizationId = await firstOrganization();
+    const ownerId = await firstUser();
+    const client = await getPool(migrationDatabaseUrl()).connect();
+    try {
+      await client.query('begin');
+      const contractor = await client.query<{ id: string }>(
+        `select id from contractors where organization_id=$1 and legal_name like 'Synthetic Performance Contractor %' order by legal_name limit 1`,
+        [organizationId]
+      );
+      const contractorId = contractor.rows[0]?.id;
+      if (!contractorId) throw new Error('synthetic performance contractor fixture missing');
+      await client.query('select set_config($1,$2,true)', ['app.organization_id', organizationId]);
+      await client.query('select set_config($1,$2,true)', ['app.contractor_id', '']);
+      await client.query('select set_config($1,$2,true)', ['app.user_id', ownerId]);
+      await reseedPerformanceSettlementFixtures(client, organizationId, ownerId, [{
+        contractorId,
+        periodStart: '2027-01-01',
+        periodEnd: '2027-01-31',
+        grossLinehaulCents: 100000,
+        accessorialPassThroughCents: 0,
+        contractorCompensationCents: 80000,
+        totalDeductionsCents: 10000,
+        netSettlementCents: 70000,
+        sourceReference: 'SYN-P10-SETTLEMENT-SCALE-PERIOD-VALIDATION'
+      }]);
+      const period = await client.query<{ count: string }>(
+        `select count(*)::text count from accounting_periods where organization_id=$1 and period_start=date '2027-01-01' and period_end=date '2027-01-31' and status='open'`,
+        [organizationId]
+      );
+      expect(period.rows[0]?.count).toBe('1');
+    } finally {
+      await client.query('rollback').catch(() => undefined);
+      client.release();
+    }
+  });
 
   it('preserves reversal lineage through repeated fixture settlement reseeding', async () => {
     const organizationId = await firstOrganization();
