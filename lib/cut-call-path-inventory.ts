@@ -737,6 +737,21 @@ export const cutCoreFunctionContracts: CutCoreFunctionContract[] = [
     acceptanceProof: ['Tests cover active tenant selection, inactive/nonmember tenant rejection, cross-session binding rejection, and exact no-mutation behavior on rejection.', ...sharedCutAcceptanceProof]
   },
   {
+    functionName: 'auth_assert_production_isolation',
+    coversEntryIds: ['production-authentication-isolation-probe'],
+    purpose: 'Fail closed when production contains synthetic authentication material, without exposing user data or control-plane rows.',
+    inputs: ['No parameters; anonymous-executable governed function'],
+    outputs: ['void success only; any violation raises one opaque production-isolation error with no user, count, email, or row detail'],
+    exactCurrentSemantics: [
+      'Current application code runs the assertion only when APP_ENV=production and first rejects production when ALLOW_PREVIEW_DEMO_MFA_BYPASS=true.',
+      'Current database probe checks active users whose email matches %@example.invalid or whose lowercase full_name matches the SQL pattern \"synthetic %\".',
+      'The adjudicated CUT interface is no-parameter auth_assert_production_isolation(); the application invokes it only in production with preview bypass disabled.',
+      'Violation evidence must use one opaque error shape and must not enumerate matching users, counts, emails, names, ids, or other row data.'
+    ],
+    transactionality: 'Single no-parameter governed assertion executed inside the anonymous lane; internally reads only what is necessary and externally returns void/error only.',
+    acceptanceProof: ['Tests prove zero, one, and multiple synthetic-user violations produce the same opaque error class/message with no row detail or user enumeration.', 'Tests prove legitimate production-shaped data returns void success and preview-bypass rejection remains application-side before invocation.', 'Runtime privilege tests prove anonymous can execute the function but cannot select users directly.', ...sharedCutAcceptanceProof]
+  },
+  {
     functionName: 'auth_resolve_post_login_context',
     coversEntryIds: ['auth-login-context-and-primary-organization'],
     purpose: 'Resolve the small post-login audit/landing projection currently split across system-lane queries.',

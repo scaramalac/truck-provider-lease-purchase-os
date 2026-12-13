@@ -92,6 +92,11 @@ describe('CUT call-path inventory', () => {
     expect(residuals.filter((item) => item.kind !== 'identity-table-sql')).toHaveLength(24);
     expect(residuals.filter((item) => item.kind === 'identity-table-sql')).toHaveLength(31);
     expect(cutCoreFunctionContracts.flatMap((contract) => contract.acceptanceProof).join('\n')).toContain('zero direct query/systemDb calls');
+    const productionIsolation = cutCoreFunctionContracts.find((contract) => contract.functionName === 'auth_assert_production_isolation');
+    expect(productionIsolation?.coversEntryIds).toEqual(['production-authentication-isolation-probe']);
+    expect(productionIsolation?.inputs).toEqual(['No parameters; anonymous-executable governed function']);
+    expect(productionIsolation?.outputs.join(' ')).toContain('opaque production-isolation error');
+    expect(productionIsolation?.exactCurrentSemantics.join(' ')).toContain('must not enumerate');
   });
 
   it('keeps the human checklist synchronized with every machine-readable entry', () => {
