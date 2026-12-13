@@ -26,6 +26,16 @@ describe('runtime privilege governance', () => {
         `select privilege_mode from runtime_table_privilege_policy where table_name='ancillary_charge_ledger_links'`
       );
       expect(policy.rows[0]?.privilege_mode).toBe('append_only');
+
+      const correctionArtifactPolicies = await db.query<{ actor_class: string; privilege_mode: string }>(
+        `select actor_class,privilege_mode from runtime_table_privilege_policy where table_name='ancillary_charge_correction_artifacts'`
+      );
+      expect(Object.fromEntries(correctionArtifactPolicies.rows.map((row) => [row.actor_class, row.privilege_mode]))).toEqual({
+        management: 'append_only',
+        contractor: 'read_only',
+        system: 'read_only',
+        anonymous: 'read_only'
+      });
     });
   });
 
