@@ -60,6 +60,14 @@ begin
   ) then
     raise exception 'runtime actor roles and migration owner must not be members of one another because SET ROLE would transfer actor authority';
   end if;
+  if exists (
+    select 1
+      from pg_roles runtime_role
+     where runtime_role.rolname in (v_management,v_contractor,v_anonymous,v_system)
+       and (runtime_role.rolsuper or runtime_role.rolbypassrls or runtime_role.rolcreatedb or runtime_role.rolcreaterole or runtime_role.rolreplication)
+  ) then
+    raise exception 'runtime actor roles must not be superuser, bypassrls, createdb, createrole, or replication roles';
+  end if;
 
   insert into runtime_actor_role_policy(role_name,actor_class,lane,rationale,migration_version) values
     (v_management,'management','request_runtime','authenticated management runtime credential','0223'),

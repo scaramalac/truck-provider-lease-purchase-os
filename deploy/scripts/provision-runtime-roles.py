@@ -71,9 +71,9 @@ def main() -> int:
         statements.append(
             f"""-- {actor_class}
   if not exists (select 1 from pg_roles where rolname = {role_literal}) then
-    execute format('create role %I login password %L', {role_literal}, {password_literal});
+    execute format('create role %I login nosuperuser nocreatedb nocreaterole noreplication nobypassrls noinherit password %L', {role_literal}, {password_literal});
   else
-    execute format('alter role %I with login password %L', {role_literal}, {password_literal});
+    execute format('alter role %I with login nosuperuser nocreatedb nocreaterole noreplication nobypassrls noinherit password %L', {role_literal}, {password_literal});
   end if;"""
         )
 

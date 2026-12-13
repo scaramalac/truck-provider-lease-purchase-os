@@ -16,7 +16,7 @@ Actor class is no longer read from the mutable `app.actor_type` GUC. Migration `
 
 Role names are not hard-coded into application code. `scripts/migrate.ts` derives environment-specific role names from `DATABASE_URL`, `DATABASE_URL_MANAGEMENT`, `DATABASE_URL_CONTRACTOR`, and `DATABASE_URL_SYSTEM` and exposes them transaction-locally to migration `0223`; when unset, the canonical synthetic names above are used. Runtime roles must exist before migration because PostgreSQL role creation is infrastructure-owned rather than schema-owned.
 
-Runtime actor roles are separate login roles and migration `0223` fails if any runtime role or the migration owner is a member of another. `app_actor_type()` also fails closed to anonymous when a non-migration `current_user`/`session_user` mismatch indicates `SET ROLE` confusion, so role membership cannot become an authority-transfer path. `set_config('app.actor_type', ...)` now has no effect on database authority checks. SECURITY DEFINER functions execute as their migration-owner role and therefore remain part of the controlled system trusted computing base; direct execution is still governed by the role-aware function registry.
+Runtime actor roles are separate login roles without superuser, bypass-RLS, database-creation, role-creation, or replication attributes. Migration `0223` fails if any runtime role carries one of those attributes or if any runtime role/the migration owner is a member of another. `app_actor_type()` also fails closed to anonymous when a non-migration `current_user`/`session_user` mismatch indicates `SET ROLE` confusion, so role membership cannot become an authority-transfer path. `set_config('app.actor_type', ...)` now has no effect on database authority checks. SECURITY DEFINER functions execute as their migration-owner role and therefore remain part of the controlled system trusted computing base; direct execution is still governed by the role-aware function registry.
 
 ## Runtime connection topology
 
@@ -51,7 +51,7 @@ npm run db:migrate
 npm run db:migrate
 ```
 
-`provision-runtime-roles.py` requires a controlled `PROVISIONING_DATABASE_URL` or `POSTGRES_ADMIN_DATABASE_URL`, derives role usernames/passwords from actor-specific database URLs, creates or updates the four login roles, and prints no credential material. The GitHub Actions CI workflow performs this sequence explicitly before `npm run db:migrate` and then verifies representative least-privilege boundaries for each actor credential.
+`provision-runtime-roles.py` requires a controlled `PROVISIONING_DATABASE_URL` or `POSTGRES_ADMIN_DATABASE_URL`, derives role usernames/passwords from actor-specific database URLs, creates or updates the four least-privilege login roles, explicitly strips dangerous role attributes, and prints no credential material. The GitHub Actions CI workflow performs this sequence explicitly before `npm run db:migrate` and then verifies representative least-privilege boundaries for each actor credential.
 
 For staging, `deploy/scripts/grant-runtime-access.sh` aligns every registered request/controlled role through the migration-owned registry rather than embedding per-table SQL in shell. `staging-smoke.sh` checks representative privileges for every configured actor credential.
 

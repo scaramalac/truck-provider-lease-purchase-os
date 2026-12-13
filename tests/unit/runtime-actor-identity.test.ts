@@ -74,6 +74,18 @@ describe('role-derived runtime actor identity', () => {
     });
   });
 
+  it('keeps serving runtime roles free of privilege-escalation role attributes', async () => {
+    const result = await systemDb(async (db) => db.query<{ rolname: string }>(
+      `select rolname
+         from pg_roles
+        where rolname in (
+          select role_name from runtime_actor_role_policy where enabled and lane in ('request_runtime','controlled_system')
+        )
+          and (rolsuper or rolbypassrls or rolcreatedb or rolcreaterole or rolreplication)`
+    ));
+    expect(result.rows).toEqual([]);
+  });
+
   it('expands immutable table privilege policy across all successor actor classes', async () => {
     const result = await systemDb(async (db) => db.query<{ incomplete_tables: string }>(
       `select count(*)::text incomplete_tables
