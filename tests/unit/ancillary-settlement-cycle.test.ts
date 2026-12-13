@@ -417,7 +417,7 @@ describe('ancillary charge settlement ledger cycles', () => {
       `insert into ancillary_charge_correction_artifacts(organization_id,charge_event_id,cycle_number,artifact_type,classification_snapshot,cycle_attestation,reason,approval_event_id,created_by,synthetic)
        values($1,$2,1,'pass_through_reopening','government_pass_through',$3::jsonb,'synthetic unconfirmed legacy correction',$4,$5,true)`,
       [organizationId, fixture.chargeId, JSON.stringify(attestation), correctionApproval.approvalEventId, ownerId]
-    ))).rejects.toThrow(/management-approved classification confirmation/);
+    ), process.env.MIGRATION_DATABASE_URL)).rejects.toThrow(/management-approved classification confirmation/);
 
     const confirmationInput = { chargeEventId: fixture.chargeId };
     await expectActionRedirect(advanceAncillaryClassificationConfirmationAction, settlementForm({ ...confirmationInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptcc-prepare-${tag}` }), preparer!, '/settlements?classificationConfirmation=recorded');
@@ -427,13 +427,13 @@ describe('ancillary charge settlement ledger cycles', () => {
       `insert into ancillary_charge_correction_artifacts(organization_id,charge_event_id,cycle_number,artifact_type,classification_snapshot,cycle_attestation,reason,approval_event_id,created_by,synthetic)
        values($1,$2,1,'pass_through_reopening','government_pass_through',$3::jsonb,'synthetic confirmed legacy correction',$4,$5,true)`,
       [organizationId, fixture.chargeId, JSON.stringify(attestation), correctionApproval.approvalEventId, ownerId]
-    ));
+    ), process.env.MIGRATION_DATABASE_URL);
     const fabricatedAttestation = { ...attestation, settlementLineId: '00000000-0000-0000-0000-000000000000' };
     await expect(systemDb(async (db) => db.query(
       `insert into ancillary_charge_correction_artifacts(organization_id,charge_event_id,cycle_number,artifact_type,classification_snapshot,cycle_attestation,reason,approval_event_id,created_by,synthetic)
        values($1,$2,1,'pass_through_reopening','government_pass_through',$3::jsonb,'synthetic fabricated correction attestation',$4,$5,true)`,
       [organizationId, fixture.chargeId, JSON.stringify(fabricatedAttestation), correctionApproval.approvalEventId, ownerId]
-    ))).rejects.toThrow(/recomputed ledger lineage/);
+    ), process.env.MIGRATION_DATABASE_URL)).rejects.toThrow(/recomputed ledger lineage/);
 
     await expect(systemDb(async (db) => db.query(
       `update ancillary_charge_correction_artifacts set reason='mutated' where organization_id=$1 and charge_event_id=$2`,
