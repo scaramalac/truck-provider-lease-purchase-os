@@ -4,6 +4,7 @@ import '../load-env-helper';
 import { systemDb } from '../../lib/db';
 import { decryptSecret } from '../../lib/crypto';
 import { generateTotpCode } from '../../lib/mfa';
+import { completePasswordVerifiedMfaSetup } from './mfa-setup-helper';
 
 test.use({ viewport: { width: 390, height: 844 } });
 test.setTimeout(240000);
@@ -23,10 +24,7 @@ async function signInOwnerForMobile(page: import('@playwright/test').Page) {
   await page.getByRole('button', { name: 'Sign in' }).click();
   if (!enrollment.rows[0]) {
     await page.waitForURL(/mfa-setup/);
-    const uri = await page.locator('textarea').inputValue();
-    const secret = new URL(uri).searchParams.get('secret');
-    await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
-    await page.getByRole('button', { name: 'Confirm MFA' }).click();
+    await completePasswordVerifiedMfaSetup(page, password);
   }
   await page.waitForURL(/dashboard/);
 }
