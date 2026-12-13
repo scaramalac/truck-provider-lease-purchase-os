@@ -235,9 +235,9 @@ begin
   ) then
     insert into runtime_table_privilege_policy(table_name,actor_class,privilege_mode,rationale,migration_version) values
       ('ancillary_charge_correction_artifacts','management','append_only','ancillary correction artifacts are immutable machine-verified financial evidence','0222'),
-      ('ancillary_charge_correction_artifacts','contractor','append_only','ancillary correction artifacts are immutable machine-verified financial evidence','0222'),
-      ('ancillary_charge_correction_artifacts','system','append_only','ancillary correction artifacts are immutable machine-verified financial evidence','0222'),
-      ('ancillary_charge_correction_artifacts','anonymous','append_only','ancillary correction artifacts are immutable machine-verified financial evidence','0222')
+      ('ancillary_charge_correction_artifacts','contractor','read_only','contractor actors have no same-lane correction artifact write path; RLS remains defense-in-depth','0222'),
+      ('ancillary_charge_correction_artifacts','system','read_only','controlled system actors validate reversal linkage but do not insert correction artifacts in a same-lane write path','0222'),
+      ('ancillary_charge_correction_artifacts','anonymous','read_only','anonymous actors have no correction artifact write path; RLS remains defense-in-depth','0222')
     on conflict(table_name,actor_class) do nothing;
   else
     insert into runtime_table_privilege_policy(table_name,privilege_mode,rationale,migration_version) values
@@ -246,6 +246,36 @@ begin
   end if;
 end;
 $$;
+
+-- Keep the role-aware successor rows least-privilege even when a fresh bootstrap applies
+-- this migration before 0223 expands the legacy management row. The management row stays
+-- append_only because the real management server-action workflow inserts approved
+-- artifacts. Contractor, controlled-system, and anonymous lanes only need select access
+-- for validation/read paths; no same-lane insert workflow exists, so successor copies are
+-- narrowed to read_only as soon as 0223 introduces actor_class. `to_jsonb(NEW)` keeps this
+-- trigger valid across the pre/post-0223 registry shapes without reading a missing column.
+create or replace function enforce_ancillary_correction_artifact_privilege_mode()
+returns trigger
+language plpgsql
+security invoker
+set search_path = pg_catalog, public
+as $$
+begin
+  if NEW.table_name='ancillary_charge_correction_artifacts' then
+    if coalesce(to_jsonb(NEW)->>'actor_class','management')='management' then
+      NEW.privilege_mode := 'append_only';
+    else
+      NEW.privilege_mode := 'read_only';
+    end if;
+  end if;
+  return NEW;
+end;
+$$;
+
+drop trigger if exists enforce_ancillary_correction_artifact_privilege_mode_trigger on runtime_table_privilege_policy;
+create trigger enforce_ancillary_correction_artifact_privilege_mode_trigger
+before insert or update on runtime_table_privilege_policy
+for each row execute function enforce_ancillary_correction_artifact_privilege_mode();
 
 
 create or replace function ancillary_correction_approval_current(
