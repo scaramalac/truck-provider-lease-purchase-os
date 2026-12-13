@@ -13,6 +13,7 @@ type ContractorContext = { organizationId: string; contractorId: string; userId:
 type Db = Pick<PoolClient, 'query'>;
 
 const triggerProtectedRegistryTables = [
+  'ancillary_charge_correction_artifacts',
   'ancillary_charge_ledger_links',
   'ancillary_service_financial_events',
   'approval_events',
@@ -263,6 +264,7 @@ describe('contractor signing database write isolation', () => {
   it('denies direct contractor inserts into unrelated financial and legal evidence tables', async () => {
     const context = { organizationId: randomUUID(), contractorId: randomUUID(), userId: randomUUID() };
     const deniedTables = [
+      'ancillary_charge_correction_artifacts',
       'escrow_transactions',
       'purchase_payment_events',
       'legal_document_approvals',

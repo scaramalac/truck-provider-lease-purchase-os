@@ -14,6 +14,7 @@ Generated from a static SQL inventory of `app/` and `lib/`, then explicitly revi
 
 | Table | Contractor SELECT needed | Contractor INSERT needed | Reviewed evidence | 0224 contractor decision |
 |---|---:|---:|---|---|
+| `ancillary_charge_correction_artifacts` | no | no | correction artifact inserts are management-lane settlement correction governance paths in `lib/actions/settlements.ts`; integrated migration `0222` already registered contractor and anonymous rows as `read_only`. | remains `read_only` from `0222` |
 | `ancillary_charge_ledger_links` | no | no | inserts are settlement management/system paths in `lib/actions/settlements.ts`. | `read_only` |
 | `ancillary_service_financial_events` | no | no | inserts are management ancillary financial-event paths in `lib/actions/ancillary.ts`. | `read_only` |
 | `approval_events` | no | no | `recordApprovalEvent` accepts only system/management actor types; integration and ancillary approval callers are management/system lanes. | `read_only` |
@@ -42,7 +43,7 @@ Generated from a static SQL inventory of `app/` and `lib/`, then explicitly revi
 
 ## Residual limitation
 
-Preserving direct contractor `INSERT` on `audit_events`, `evidence_references`, and `performance_access_logs` is a transitional compatibility decision, not a claim that those tables are fully resistant to forged contractor-controlled content. They remain append-only and RLS/trigger governed, but a future controlled-function lane should narrow them as well. The anonymous runtime lane has no legitimate direct insert in this inventory and is narrowed to `read_only` for every trigger-protected registry table in 0224.
+Preserving direct contractor `INSERT` on `audit_events`, `evidence_references`, and `performance_access_logs` is a transitional compatibility decision, not a claim that those tables are fully resistant to forged contractor-controlled content. They remain append-only and RLS/trigger governed, but a future controlled-function lane should narrow them as well. The anonymous runtime lane has no legitimate direct insert in this inventory. In the combined `0222`+`0224` registry it is `read_only` for every trigger-protected table; most of that narrowing is applied by `0224`, while `ancillary_charge_correction_artifacts` was already registered `read_only` by `0222`.
 
 ## Mutable signing projection tables registered read-only in 0224
 
