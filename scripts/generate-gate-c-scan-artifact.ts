@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { analyzeRepository, evaluateGateCRepositoryScan, gateCScannerImplementationFiles, gateCTargetTables } from './gate-c-evidence-scan';
+import { analyzeRepository, evaluateGateCRepositoryScan, gateCFinalClosureReady, gateCScannerImplementationFiles, gateCTargetTables } from './gate-c-evidence-scan';
 import { gateCScanRegistry } from './gate-c-evidence-registry';
 import { runGateCPositiveControls } from './gate-c-positive-controls';
 
@@ -74,6 +74,19 @@ function coreArtifact(rootInput: string, integrationBaselineSha: string, impleme
   const scannerRevision = scannerRevisionHash(root);
   const externallyPendingRegistryIds = gateCScanRegistry.filter((entry) => entry.disposition.startsWith('external-pending-')).map((entry) => entry.id);
   const escalationResidualRegistryIds = gateCScanRegistry.filter((entry) => entry.disposition.startsWith('registered-escalation-pending-')).map((entry) => entry.id);
+  const inputHeadSha = git(root, ['rev-parse', 'HEAD']);
+  const inputTreeSha = git(root, ['rev-parse', 'HEAD^{tree}']);
+  const inputCommitTreePinned = Boolean(implementationCommitSha)
+    && inputHeadSha === implementationCommitSha
+    && status.length === 0
+    && /^[0-9a-f]{40}$/.test(inputTreeSha);
+  const closureConditions = {
+    zero_violations: evaluation.violations.length === 0,
+    externally_pending_empty: externallyPendingRegistryIds.length === 0,
+    positive_controls_passed: positive.passed,
+    input_commit_tree_pinned: inputCommitTreePinned
+  };
+  const sqlShapeCoverageControls = positive.controls.filter((control) => control.id.startsWith('sql-shape-'));
   return {
     schema_version: 'gate-c-zero-count-scan/v1',
     input: {
@@ -82,6 +95,9 @@ function coreArtifact(rootInput: string, integrationBaselineSha: string, impleme
       scan_root_status_sha256: sha256Text(status),
       scan_root_mode: implementationCommitSha ? 'clean-detached-immutable-implementation-worktree' : 'local-worktree',
       implementation_commit_sha: implementationCommitSha || null,
+      implementation_tree_sha: inputTreeSha || null,
+      input_head_sha: inputHeadSha || null,
+      input_commit_tree_pinned: inputCommitTreePinned,
       scanner_files_outside_scanned_worktree: !scriptPath.startsWith(root + path.sep),
       ...scannerRevision
     },
@@ -109,7 +125,13 @@ function coreArtifact(rootInput: string, integrationBaselineSha: string, impleme
     },
     scan_stage: {
       stage: externallyPendingRegistryIds.length ? 'pre-integration-transitional' : 'closure-candidate',
-      final_closure_ready: externallyPendingRegistryIds.length === 0,
+      final_closure_ready: gateCFinalClosureReady({
+        violationCount: evaluation.violations.length,
+        externallyPendingCount: externallyPendingRegistryIds.length,
+        positiveControlsPassed: positive.passed,
+        inputCommitTreePinned
+      }),
+      closure_conditions: closureConditions,
       externally_pending_registry_ids: externallyPendingRegistryIds,
       escalation_residual_registry_ids: escalationResidualRegistryIds,
       closure_rule: 'external-pending rows are stage registrations only and must flip to integrated dispositions in the closure commit after owning lanes integrate'
@@ -138,7 +160,8 @@ function coreArtifact(rootInput: string, integrationBaselineSha: string, impleme
       all_eight_target_tables_configured: gateCTargetTables.length === 8,
       oracle_exemption_narrowed_to_physical_migrationDb_conformance_suite: true,
       exemption_drift_invalidation_exact_file_line_sql_wrapper_table_operation: true,
-      sql_shape_coverage_fail_closed: true,
+      sql_shape_coverage_fail_closed: sqlShapeCoverageControls.length >= 4 && sqlShapeCoverageControls.every((control) => control.detected),
+      sql_shape_coverage_positive_controls: sqlShapeCoverageControls.map((control) => ({ id: control.id, detected: control.detected })),
       positive_controls_required_in_same_artifact: true
     },
     positive_controls: {

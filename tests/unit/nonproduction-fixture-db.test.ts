@@ -4,7 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { PoolClient } from 'pg';
 import { migrationFixtureDb, requireMigrationOwnerFixtureDatabaseUrl, verifyMigrationOwnerExecutionAuthority } from '@/scripts/fixture-db';
-import { analyzeRepository, evaluateGateCRepositoryScan } from '@/scripts/gate-c-evidence-scan';
+import { analyzeRepository, evaluateGateCRepositoryScan, gateCFinalClosureReady } from '@/scripts/gate-c-evidence-scan';
 import { runGateCPositiveControls } from '@/scripts/gate-c-positive-controls';
 
 const migrationUrl = 'postgresql://migration_owner:secret@localhost:5432/fixtures';
@@ -136,6 +136,20 @@ describe('non-production migration-owner fixture access', () => {
     expect(evaluation.violations).toEqual([]);
   });
 
+  it('final closure readiness requires nonvacuous scan success and pinned immutable input', () => {
+    const passing = {
+      violationCount: 0,
+      externallyPendingCount: 0,
+      positiveControlsPassed: true,
+      inputCommitTreePinned: true
+    };
+    expect(gateCFinalClosureReady(passing)).toBe(true);
+    expect(gateCFinalClosureReady({ ...passing, violationCount: 1 })).toBe(false);
+    expect(gateCFinalClosureReady({ ...passing, externallyPendingCount: 1 })).toBe(false);
+    expect(gateCFinalClosureReady({ ...passing, positiveControlsPassed: false })).toBe(false);
+    expect(gateCFinalClosureReady({ ...passing, inputCommitTreePinned: false })).toBe(false);
+  });
+
   it('positive-controls detect scanner evasion forms instead of producing vacuous green', () => {
     const positive = runGateCPositiveControls();
     expect(positive.passed).toBe(true);
@@ -154,6 +168,15 @@ describe('non-production migration-owner fixture access', () => {
       'stale-exact-exemption',
       'oracle-wrapper-narrowing',
       'sensitive-oracle-output',
+      'sensitive-oracle-output-cast-function',
+      'sensitive-oracle-output-postgres-cast',
+      'valid-import-nested-shadowing-rejected',
+      'multi-lane-ambiguity-fails-closed',
+      'multi-lane-arrangement-attributed',
+      'sql-shape-comment-inline-select',
+      'sql-shape-comment-prefixed-select',
+      'sql-shape-truncate-target',
+      'sql-shape-copy-target',
       'registered-oracle-negative-control',
       'target-free-business-negative-control',
       'migration-arrangement-negative-control'

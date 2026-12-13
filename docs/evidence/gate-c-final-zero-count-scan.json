@@ -1,5 +1,5 @@
 {
-  "artifact_payload_sha256": "683a5ad8e80eb0ed913bd4259dd9a407dd1a8ec72f3956a5c34dcb290167430f",
+  "artifact_payload_sha256": "2adf09d9876107be572c86ab076a683ec8dd6a9b2b89db46166b5cd19d06cc6c",
   "caller_aware_helper_attribution": {
     "enforced": true,
     "rule": "exact-target SQL inside a shared helper is attributed to every reachable caller; any runtime or unresolved reachable caller is a violation"
@@ -23,38 +23,41 @@
     "rule": "every query whose first argument is not completely statically resolved is a hard violation unless exactly registered"
   },
   "input": {
-    "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
-    "integration_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
+    "implementation_commit_sha": "4db5d7ed77b964fbae3d4ca139ade5e4f2be17e8",
+    "implementation_tree_sha": "0978b650f4c513df936b9ce87e0a50fd43c58690",
+    "input_commit_tree_pinned": true,
+    "input_head_sha": "4db5d7ed77b964fbae3d4ca139ade5e4f2be17e8",
+    "integration_baseline_sha": "e85ce62694b5df242dfd6c2f3d1aaaefb0811dc9",
     "scan_root_clean": true,
     "scan_root_mode": "clean-detached-immutable-implementation-worktree",
     "scan_root_status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "scanner_file_hashes": [
       {
         "file": "scripts/gate-c-evidence-scan.ts",
-        "sha256": "dddfa967a151091708e3ed4303103ff63f00cfa8cff746e168f340fba57a479e"
+        "sha256": "6f95929fc3396afa6d857a3c4756a8472d671c935f839cd0b3a997f4c3a6782b"
       },
       {
         "file": "scripts/gate-c-evidence-registry.ts",
-        "sha256": "7362b193a0d99dfc46432899704a844cb04a880a57a490b00adc2b8838bb2e33"
+        "sha256": "f950ba06e24e57f669dbfbceeec4edc50b258fa2f54e03f04fab6983f5f3b6a5"
       },
       {
         "file": "scripts/gate-c-positive-controls.ts",
-        "sha256": "6570c32badfe008a199ea33556183f74e025da6e3e09dbbd1f1e9eb85cd98631"
+        "sha256": "105e67c5a82addb429a5bd05913b04fbd57e340ca9cb844c61700ef2dc947bed"
       },
       {
         "file": "scripts/generate-gate-c-scan-artifact.ts",
-        "sha256": "356c31b541eb0a6769a9763aaeab5aa3e566dfc7ce76bc1811e6ee9d8128899c"
+        "sha256": "dc784f7d6f22b52bd07d4de8b384661ded2346f4d0db98d541a4b788af071dfe"
       }
     ],
     "scanner_files_outside_scanned_worktree": true,
-    "scanner_revision_sha256": "f7e475ef8fc80d739ed9c7409a02323beca4354f71a7fe42de47da0e43a562cc"
+    "scanner_revision_sha256": "342ba143b1a515e541a26deed296c24661cf7fe6f67b6d7afbc97eead05ef104"
   },
   "interpolation_conservatism": {
     "enforced": true,
     "rule": "unresolved interpolation in SQL mentioning any target table is a hard violation regardless of literal column fragments"
   },
   "inventory": {
-    "exact_target_row_count": 199,
+    "exact_target_row_count": 200,
     "migration_fixture_callback_count": 123,
     "physically_unproven_target_row_count": 0,
     "query_call_count": 2554,
@@ -111,7 +114,7 @@
       },
       {
         "description": "post-behavior evidence SQL inside migrationFixtureDb without exemption",
-        "detail": "2 fixture evidence violation(s)",
+        "detail": "3 fixture evidence violation(s)",
         "detected": true,
         "id": "migration-fixture-post-behavior-evidence"
       },
@@ -144,6 +147,60 @@
         "detail": "password_hash oracle output violation required",
         "detected": true,
         "id": "sensitive-oracle-output"
+      },
+      {
+        "description": "CAST-wrapped sensitive conformance-oracle output is rejected",
+        "detail": "cast(password_hash as text) oracle output violation required",
+        "detected": true,
+        "id": "sensitive-oracle-output-cast-function"
+      },
+      {
+        "description": "PostgreSQL cast-sensitive conformance-oracle output is rejected",
+        "detail": "password_hash::text oracle output violation required",
+        "detected": true,
+        "id": "sensitive-oracle-output-postgres-cast"
+      },
+      {
+        "description": "valid wrapper import does not prove a nested shadowed wrapper binding",
+        "detail": "nested shadowed migrationDb must be unwrapped and physically unproven",
+        "detected": true,
+        "id": "valid-import-nested-shadowing-rejected"
+      },
+      {
+        "description": "helper reachable through distinct migration oracle/fixture lanes is ambiguous rather than priority-collapsed",
+        "detail": "mixed oracle/fixture helper lane must fail closed as ambiguousMigration",
+        "detected": true,
+        "id": "multi-lane-ambiguity-fails-closed"
+      },
+      {
+        "description": "helper reachable through fixture and raw owner arrangement lanes is explicitly arrangement-mixed, not owner-priority-collapsed",
+        "detail": "arrangement-only mixed lanes must retain per-caller migrationFixtureDb and migrationOwnerDbClient attribution",
+        "detected": true,
+        "id": "multi-lane-arrangement-attributed"
+      },
+      {
+        "description": "inline SQL comments do not hide select target-table extraction",
+        "detail": "select id from /*x*/ users must classify select and target users",
+        "detected": true,
+        "id": "sql-shape-comment-inline-select"
+      },
+      {
+        "description": "leading SQL comments do not alter statement classification",
+        "detail": "/*x*/ select id from users must classify select and target users",
+        "detected": true,
+        "id": "sql-shape-comment-prefixed-select"
+      },
+      {
+        "description": "truncate target-table shape is extracted and violation-scanned",
+        "detail": "truncate users must classify truncate and target users",
+        "detected": true,
+        "id": "sql-shape-truncate-target"
+      },
+      {
+        "description": "copy target-table shape is extracted and violation-scanned",
+        "detail": "copy users from stdin must classify copy and target users",
+        "detected": true,
+        "id": "sql-shape-copy-target"
       },
       {
         "description": "local migrationDb lookalike never counts as physical proof",
@@ -180,14 +237,14 @@
     "matrix_status": "pass",
     "positive_control_evaluation_counts": {
       "approved_runtime_lane_exact_target_access_count": 0,
-      "physical_wrapper_unproven_count": 2,
-      "post_behavior_evidence_in_migration_fixture_count": 2,
+      "physical_wrapper_unproven_count": 4,
+      "post_behavior_evidence_in_migration_fixture_count": 3,
       "runtime_exact_target_dml_count": 24,
-      "runtime_lane_exact_target_access_count": 36,
-      "sensitive_conformance_oracle_output_count": 1,
+      "runtime_lane_exact_target_access_count": 44,
+      "sensitive_conformance_oracle_output_count": 3,
       "sign_in_arrangement_secret_ciphertext_readback_count": 1,
       "stale_or_unmatched_exemption_count": 0,
-      "unclassified_exact_target_access_count": 42,
+      "unclassified_exact_target_access_count": 51,
       "unjustified_target_free_migration_fixture_callback_count": 1,
       "unresolved_interpolated_sql_count": 1,
       "unresolved_sql_count": 2
@@ -211,17 +268,17 @@
   "registry": {
     "converted_absent_entry_count": 7,
     "entry_count": 108,
-    "registry_sha256": "7362b193a0d99dfc46432899704a844cb04a880a57a490b00adc2b8838bb2e33",
+    "registry_sha256": "f950ba06e24e57f669dbfbceeec4edc50b258fa2f54e03f04fab6983f5f3b6a5",
     "required_entry_count": 101
   },
   "reproducibility": {
     "byte_identical_canonical_json": true,
     "independent_scan_runs": 2,
-    "rerun_command": "npx tsx scripts/generate-gate-c-scan-artifact.ts --root <repository> --baseline cb086b1be5fbfb3a80e47a72f98a4e28da84a967 --implementation-commit 2b9f6c127b6bd11d48cda93eaa216251bcea816d --out docs/evidence/gate-c-final-zero-count-scan.json",
-    "scanner_execution_copy_sha256": "70f8b64bfaadf52965ba4bfd86d93725f112fdc43c88c677765ade014a8e4b65",
+    "rerun_command": "npx tsx scripts/generate-gate-c-scan-artifact.ts --root <repository> --baseline e85ce62694b5df242dfd6c2f3d1aaaefb0811dc9 --implementation-commit 4db5d7ed77b964fbae3d4ca139ade5e4f2be17e8 --out docs/evidence/gate-c-final-zero-count-scan.json",
+    "scanner_execution_copy_sha256": "04c1fd424e82a734aac716dec950cd46a74a588be64df188be8ea78986abdb86",
     "scanner_files_copied_outside_scanned_worktree": true
   },
-  "reproducibility_command": "npx tsx scripts/generate-gate-c-scan-artifact.ts --root <repository> --baseline cb086b1be5fbfb3a80e47a72f98a4e28da84a967 --implementation-commit 2b9f6c127b6bd11d48cda93eaa216251bcea816d --out docs/evidence/gate-c-final-zero-count-scan.json",
+  "reproducibility_command": "npx tsx scripts/generate-gate-c-scan-artifact.ts --root <repository> --baseline e85ce62694b5df242dfd6c2f3d1aaaefb0811dc9 --implementation-commit 4db5d7ed77b964fbae3d4ca139ade5e4f2be17e8 --out docs/evidence/gate-c-final-zero-count-scan.json",
   "rows": [
     {
       "callerAttribution": [
@@ -3697,7 +3754,7 @@
         "tests/unit/legal-signature-fixture.ts#createGeneratedSignatureFixtureInMigrationLane <- tests/unit/signature-service.test.ts:11 via tests/unit/signature-service.test.ts#signatureReadyDocument",
         "tests/unit/signature-service.test.ts#signatureReadyDocument <- tests/unit/signature-service.test.ts:17 (unattached)",
         "tests/unit/signature-service.test.ts#signatureReadyDocument <- tests/unit/signature-service.test.ts:151 (unattached)",
-        "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/nonproduction-fixture-db.test.ts:188 (unattached)",
+        "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/nonproduction-fixture-db.test.ts:211 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/performance-pipeline.test.ts:85 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/purchase-payment-idempotency.test.ts:9 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/purchase-payment-idempotency.test.ts:59 (unattached)",
@@ -6963,7 +7020,7 @@
         "tests/unit/legal-signature-fixture.ts#createGeneratedSignatureFixtureInMigrationLane <- tests/unit/signature-service.test.ts:11 via tests/unit/signature-service.test.ts#signatureReadyDocument",
         "tests/unit/signature-service.test.ts#signatureReadyDocument <- tests/unit/signature-service.test.ts:17 (unattached)",
         "tests/unit/signature-service.test.ts#signatureReadyDocument <- tests/unit/signature-service.test.ts:151 (unattached)",
-        "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/nonproduction-fixture-db.test.ts:188 (unattached)",
+        "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/nonproduction-fixture-db.test.ts:211 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/performance-pipeline.test.ts:85 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/purchase-payment-idempotency.test.ts:9 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/purchase-payment-idempotency.test.ts:59 (unattached)",
@@ -10229,7 +10286,7 @@
         "tests/unit/legal-signature-fixture.ts#createGeneratedSignatureFixtureInMigrationLane <- tests/unit/signature-service.test.ts:11 via tests/unit/signature-service.test.ts#signatureReadyDocument",
         "tests/unit/signature-service.test.ts#signatureReadyDocument <- tests/unit/signature-service.test.ts:17 (unattached)",
         "tests/unit/signature-service.test.ts#signatureReadyDocument <- tests/unit/signature-service.test.ts:151 (unattached)",
-        "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/nonproduction-fixture-db.test.ts:188 (unattached)",
+        "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/nonproduction-fixture-db.test.ts:211 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/performance-pipeline.test.ts:85 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/purchase-payment-idempotency.test.ts:9 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/purchase-payment-idempotency.test.ts:59 (unattached)",
@@ -13495,7 +13552,7 @@
         "tests/unit/legal-signature-fixture.ts#createGeneratedSignatureFixtureInMigrationLane <- tests/unit/signature-service.test.ts:11 via tests/unit/signature-service.test.ts#signatureReadyDocument",
         "tests/unit/signature-service.test.ts#signatureReadyDocument <- tests/unit/signature-service.test.ts:17 (unattached)",
         "tests/unit/signature-service.test.ts#signatureReadyDocument <- tests/unit/signature-service.test.ts:151 (unattached)",
-        "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/nonproduction-fixture-db.test.ts:188 (unattached)",
+        "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/nonproduction-fixture-db.test.ts:211 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/performance-pipeline.test.ts:85 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/purchase-payment-idempotency.test.ts:9 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/purchase-payment-idempotency.test.ts:59 (unattached)",
@@ -16761,7 +16818,7 @@
         "tests/unit/legal-signature-fixture.ts#createGeneratedSignatureFixtureInMigrationLane <- tests/unit/signature-service.test.ts:11 via tests/unit/signature-service.test.ts#signatureReadyDocument",
         "tests/unit/signature-service.test.ts#signatureReadyDocument <- tests/unit/signature-service.test.ts:17 (unattached)",
         "tests/unit/signature-service.test.ts#signatureReadyDocument <- tests/unit/signature-service.test.ts:151 (unattached)",
-        "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/nonproduction-fixture-db.test.ts:188 (unattached)",
+        "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/nonproduction-fixture-db.test.ts:211 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/performance-pipeline.test.ts:85 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/purchase-payment-idempotency.test.ts:9 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/purchase-payment-idempotency.test.ts:59 (unattached)",
@@ -20027,7 +20084,7 @@
         "tests/unit/legal-signature-fixture.ts#createGeneratedSignatureFixtureInMigrationLane <- tests/unit/signature-service.test.ts:11 via tests/unit/signature-service.test.ts#signatureReadyDocument",
         "tests/unit/signature-service.test.ts#signatureReadyDocument <- tests/unit/signature-service.test.ts:17 (unattached)",
         "tests/unit/signature-service.test.ts#signatureReadyDocument <- tests/unit/signature-service.test.ts:151 (unattached)",
-        "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/nonproduction-fixture-db.test.ts:188 (unattached)",
+        "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/nonproduction-fixture-db.test.ts:211 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/performance-pipeline.test.ts:85 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/purchase-payment-idempotency.test.ts:9 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/purchase-payment-idempotency.test.ts:59 (unattached)",
@@ -23293,7 +23350,7 @@
         "tests/unit/legal-signature-fixture.ts#createGeneratedSignatureFixtureInMigrationLane <- tests/unit/signature-service.test.ts:11 via tests/unit/signature-service.test.ts#signatureReadyDocument",
         "tests/unit/signature-service.test.ts#signatureReadyDocument <- tests/unit/signature-service.test.ts:17 (unattached)",
         "tests/unit/signature-service.test.ts#signatureReadyDocument <- tests/unit/signature-service.test.ts:151 (unattached)",
-        "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/nonproduction-fixture-db.test.ts:188 (unattached)",
+        "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/nonproduction-fixture-db.test.ts:211 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/performance-pipeline.test.ts:85 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/purchase-payment-idempotency.test.ts:9 (unattached)",
         "scripts/fixture-db.ts#migrationFixtureDb <- tests/unit/purchase-payment-idempotency.test.ts:59 (unattached)",
@@ -25300,10 +25357,10 @@
         "scripts/fixture-db.ts#migrationOwnerDbClient <- tests/unit/auth-control-plane-foundation.test.ts:482 (unattached)",
         "scripts/fixture-db.ts#migrationOwnerDbClient <- tests/unit/performance-pipeline.test.ts:42 (unattached)",
         "scripts/fixture-db.ts#migrationOwnerDbClient <- tests/unit/performance-pipeline.test.ts:86 (unattached)",
-        "scripts/fixture-db.ts#verifyMigrationOwnerExecutionAuthority <- tests/unit/nonproduction-fixture-db.test.ts:172 (unattached)",
-        "scripts/fixture-db.ts#verifyMigrationOwnerExecutionAuthority <- tests/unit/nonproduction-fixture-db.test.ts:176 (unattached)",
-        "scripts/fixture-db.ts#verifyMigrationOwnerExecutionAuthority <- tests/unit/nonproduction-fixture-db.test.ts:182 (unattached)",
-        "scripts/fixture-db.ts#verifyMigrationOwnerExecutionAuthority <- tests/unit/nonproduction-fixture-db.test.ts:183 (unattached)"
+        "scripts/fixture-db.ts#verifyMigrationOwnerExecutionAuthority <- tests/unit/nonproduction-fixture-db.test.ts:195 (unattached)",
+        "scripts/fixture-db.ts#verifyMigrationOwnerExecutionAuthority <- tests/unit/nonproduction-fixture-db.test.ts:199 (unattached)",
+        "scripts/fixture-db.ts#verifyMigrationOwnerExecutionAuthority <- tests/unit/nonproduction-fixture-db.test.ts:205 (unattached)",
+        "scripts/fixture-db.ts#verifyMigrationOwnerExecutionAuthority <- tests/unit/nonproduction-fixture-db.test.ts:206 (unattached)"
       ],
       "effectiveWrapper": "mixed",
       "enclosingFunction": "verifyMigrationOwnerExecutionAuthority",
@@ -25872,7 +25929,7 @@
         "scripts/performance-seed.ts#batchInsert <- scripts/performance-seed.ts:830 via scripts/performance-seed.ts#seedPerformanceFleet",
         "scripts/performance-seed.ts#seedPerformanceFleet <- scripts/seed.ts:950 (migrationFixtureDb) in main"
       ],
-      "effectiveWrapper": "migrationOwnerDbClient",
+      "effectiveWrapper": "migrationArrangementMixed",
       "enclosingFunction": "batchInsert",
       "file": "scripts/performance-seed.ts",
       "interpolated": true,
@@ -25903,7 +25960,7 @@
         "scripts/performance-seed.ts#reseedPerformanceSettlementFixtures <- tests/unit/performance-pipeline.test.ts:174 (migrationOwnerDbClient) in top-level",
         "scripts/performance-seed.ts#reseedPerformanceSettlementFixtures <- tests/unit/performance-pipeline.test.ts:180 (migrationOwnerDbClient) in top-level"
       ],
-      "effectiveWrapper": "migrationOwnerDbClient",
+      "effectiveWrapper": "migrationArrangementMixed",
       "enclosingFunction": "postPerformanceSettlementJournals",
       "file": "scripts/performance-seed.ts",
       "interpolated": false,
@@ -26042,7 +26099,7 @@
       "sql": "drop schema public cascade; create schema public; grant all on schema public to public;",
       "sqlExpression": "'drop schema public cascade; create schema public; grant all on schema public to public;'",
       "sqlSha256": "81426834e3a07f1c52a88eda42b4e86a70d0dfc2d473a56197565edf8c64e349",
-      "statementType": "other",
+      "statementType": "drop",
       "targetTables": [],
       "unresolvedReason": null,
       "wrapper": "unwrapped",
@@ -29203,6 +29260,31 @@
       ],
       "unresolvedReason": null,
       "wrapper": "migrationFixtureDb",
+      "wrapperDetail": null,
+      "wrapperProof": "physical"
+    },
+    {
+      "callerAttribution": [
+        "tests/unit/auth-control-plane-foundation.test.ts:488 lexically inside migrationOwnerDbClient"
+      ],
+      "effectiveWrapper": "migrationOwnerDbClient",
+      "enclosingFunction": null,
+      "file": "tests/unit/auth-control-plane-foundation.test.ts",
+      "interpolated": false,
+      "line": 488,
+      "normalizedSql": "lock table users in access exclusive mode",
+      "partialText": "lock table users in access exclusive mode",
+      "position": 20262,
+      "resolution": "static",
+      "sql": "lock table users in access exclusive mode",
+      "sqlExpression": "'lock table users in access exclusive mode'",
+      "sqlSha256": "ce2256465d5d9155809c77fd0148542c5840414be55e0ceda494a7818559e2c9",
+      "statementType": "lock",
+      "targetTables": [
+        "users"
+      ],
+      "unresolvedReason": null,
+      "wrapper": "migrationOwnerDbClient",
       "wrapperDetail": null,
       "wrapperProof": "physical"
     },
@@ -32616,6 +32698,12 @@
     }
   ],
   "scan_stage": {
+    "closure_conditions": {
+      "externally_pending_empty": true,
+      "input_commit_tree_pinned": true,
+      "positive_controls_passed": true,
+      "zero_violations": true
+    },
     "closure_rule": "external-pending rows are stage registrations only and must flip to integrated dispositions in the closure commit after owning lanes integrate",
     "escalation_residual_registry_ids": [
       "gatec-011",
@@ -32629,8 +32717,8 @@
     "final_closure_ready": true,
     "stage": "closure-candidate"
   },
-  "scanner_implementation_sha256": "f7e475ef8fc80d739ed9c7409a02323beca4354f71a7fe42de47da0e43a562cc",
-  "scanner_revision": "f7e475ef8fc80d739ed9c7409a02323beca4354f71a7fe42de47da0e43a562cc",
+  "scanner_implementation_sha256": "342ba143b1a515e541a26deed296c24661cf7fe6f67b6d7afbc97eead05ef104",
+  "scanner_revision": "342ba143b1a515e541a26deed296c24661cf7fe6f67b6d7afbc97eead05ef104",
   "schema_version": "gate-c-zero-count-scan/v1",
   "scope": {
     "scanned_file_count": 322,
@@ -33781,7 +33869,7 @@
       },
       {
         "path": "tests/unit/nonproduction-fixture-db.test.ts",
-        "sha256": "02f4b01767d531431158770fc5e270a2df6499c92dc7fb6211def999ef1e7bcb"
+        "sha256": "6fe5143079dec6a667730560c308b93199cab967896b2c1aa1d53dc8c53bd19b"
       },
       {
         "path": "tests/unit/operations-business-systems.test.ts",
@@ -33924,7 +34012,7 @@
         "sha256": "de5705cc576ad616109b399ee1401d416decd6dfba2197bebc3db5ff8f14c1ff"
       }
     ],
-    "scope_manifest_sha256": "f52c1045a36d3f5e5fdd9cc5119a24e42bd6d5cb3691f7fcca6fac3408cd8018",
+    "scope_manifest_sha256": "7bd54f1613e51d6e9037e7feb7e71b41af622446d690c6ce84a13ce64e33e838",
     "target_tables": [
       "users",
       "auth_sessions",
@@ -33942,6 +34030,24 @@
     "exemption_drift_invalidation_exact_file_line_sql_wrapper_table_operation": true,
     "oracle_exemption_narrowed_to_physical_migrationDb_conformance_suite": true,
     "positive_controls_required_in_same_artifact": true,
-    "sql_shape_coverage_fail_closed": true
+    "sql_shape_coverage_fail_closed": true,
+    "sql_shape_coverage_positive_controls": [
+      {
+        "detected": true,
+        "id": "sql-shape-comment-inline-select"
+      },
+      {
+        "detected": true,
+        "id": "sql-shape-comment-prefixed-select"
+      },
+      {
+        "detected": true,
+        "id": "sql-shape-truncate-target"
+      },
+      {
+        "detected": true,
+        "id": "sql-shape-copy-target"
+      }
+    ]
   }
 }

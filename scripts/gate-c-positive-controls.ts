@@ -118,6 +118,58 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
     'tests/generated/oracle-outside-contracts.ts': `
       import { migrationDb } from '@/scripts/fixture-db';
       export async function notOracle() { await migrationDb(async (db) => db.query('select count(*) from auth_sessions')); }
+    `,
+    'tests/contracts/oracle-valid-import-nested-shadow.ts': `
+      import { migrationDb } from '@/scripts/fixture-db';
+      import { systemDb } from '@/lib/db';
+      export async function outer() {
+        async function nested(migrationDb: typeof systemDb) {
+          await migrationDb(async (db) => db.query('select count(*) from auth_sessions'));
+        }
+        return nested;
+      }
+    `,
+    'tests/contracts/oracle-sensitive-cast-function.ts': `
+      import { migrationDb } from '@/scripts/fixture-db';
+      export async function sensitiveCastFunction() { await migrationDb(async (db) => db.query('select cast(password_hash as text) password_hash from users')); }
+    `,
+    'tests/contracts/oracle-sensitive-postgres-cast.ts': `
+      import { migrationDb } from '@/scripts/fixture-db';
+      export async function sensitivePostgresCast() { await migrationDb(async (db) => db.query('select password_hash::text password_hash from users')); }
+    `,
+    'tests/generated/multi-lane-helper.ts': `
+      export async function multiLaneHelper(db: { query: (sql: string) => Promise<unknown> }) { await db.query('select id from users'); }
+    `,
+    'tests/generated/multi-lane-callers.ts': `
+      import { migrationDb, migrationFixtureDb } from '@/scripts/fixture-db';
+      import { multiLaneHelper } from './multi-lane-helper';
+      export async function fixtureLaneCaller() { await migrationFixtureDb(async (db) => multiLaneHelper(db)); }
+      export async function oracleLaneCaller() { await migrationDb(async (db) => multiLaneHelper(db)); }
+    `,
+    'tests/generated/arrangement-mixed-helper.ts': `
+      export async function arrangementMixedHelper(db: { query: (sql: string) => Promise<unknown> }) { await db.query('select id from users'); }
+    `,
+    'tests/generated/arrangement-mixed-callers.ts': `
+      import { migrationFixtureDb, migrationOwnerDbClient } from '@/scripts/fixture-db';
+      import { arrangementMixedHelper } from './arrangement-mixed-helper';
+      export async function fixtureArrangementCaller() { await migrationFixtureDb(async (db) => arrangementMixedHelper(db)); }
+      export async function ownerArrangementCaller() { await migrationOwnerDbClient(async (db) => arrangementMixedHelper(db)); }
+    `,
+    'tests/generated/sql-comment-inline.ts': `
+      import { systemDb } from '@/lib/db';
+      export async function inlineComment() { await systemDb(async (db) => db.query('select id from /*x*/ users')); }
+    `,
+    'tests/generated/sql-comment-prefixed.ts': `
+      import { systemDb } from '@/lib/db';
+      export async function prefixedComment() { await systemDb(async (db) => db.query('/*x*/ select id from users')); }
+    `,
+    'tests/generated/sql-truncate.ts': `
+      import { systemDb } from '@/lib/db';
+      export async function truncateShape() { await systemDb(async (db) => db.query('truncate users')); }
+    `,
+    'tests/generated/sql-copy.ts': `
+      import { systemDb } from '@/lib/db';
+      export async function copyShape() { await systemDb(async (db) => db.query('copy users from stdin')); }
     `
   };
   const analyses = Object.entries(files).map(([file, text]) => analyzeQueryText(file, text));
@@ -228,6 +280,60 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
       description: 'sensitive conformance-oracle output is rejected even when wrapper/context match',
       detected: evaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-sensitive.ts' && violation.kind === 'sensitive_conformance_oracle_output'),
       detail: 'password_hash oracle output violation required'
+    },
+    {
+      id: 'sensitive-oracle-output-cast-function',
+      description: 'CAST-wrapped sensitive conformance-oracle output is rejected',
+      detected: evaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-sensitive-cast-function.ts' && violation.kind === 'sensitive_conformance_oracle_output'),
+      detail: 'cast(password_hash as text) oracle output violation required'
+    },
+    {
+      id: 'sensitive-oracle-output-postgres-cast',
+      description: 'PostgreSQL cast-sensitive conformance-oracle output is rejected',
+      detected: evaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-sensitive-postgres-cast.ts' && violation.kind === 'sensitive_conformance_oracle_output'),
+      detail: 'password_hash::text oracle output violation required'
+    },
+    {
+      id: 'valid-import-nested-shadowing-rejected',
+      description: 'valid wrapper import does not prove a nested shadowed wrapper binding',
+      detected: evaluation.rows.some((row) => row.file === 'tests/contracts/oracle-valid-import-nested-shadow.ts' && row.effectiveWrapper !== 'migrationDb' && evaluation.violations.some((violation) => violation.file === row.file && violation.line === row.line && violation.kind === 'physical_wrapper_unproven')),
+      detail: 'nested shadowed migrationDb must be unwrapped and physically unproven'
+    },
+    {
+      id: 'multi-lane-ambiguity-fails-closed',
+      description: 'helper reachable through distinct migration oracle/fixture lanes is ambiguous rather than priority-collapsed',
+      detected: evaluation.rows.some((row) => row.file === 'tests/generated/multi-lane-helper.ts' && row.effectiveWrapper === 'ambiguousMigration' && evaluation.violations.some((violation) => violation.file === row.file && violation.line === row.line)),
+      detail: 'mixed oracle/fixture helper lane must fail closed as ambiguousMigration'
+    },
+    {
+      id: 'multi-lane-arrangement-attributed',
+      description: 'helper reachable through fixture and raw owner arrangement lanes is explicitly arrangement-mixed, not owner-priority-collapsed',
+      detected: evaluation.rows.some((row) => row.file === 'tests/generated/arrangement-mixed-helper.ts' && row.effectiveWrapper === 'migrationArrangementMixed' && row.callerAttribution.some((caller) => caller.includes('migrationFixtureDb')) && row.callerAttribution.some((caller) => caller.includes('migrationOwnerDbClient'))),
+      detail: 'arrangement-only mixed lanes must retain per-caller migrationFixtureDb and migrationOwnerDbClient attribution'
+    },
+    {
+      id: 'sql-shape-comment-inline-select',
+      description: 'inline SQL comments do not hide select target-table extraction',
+      detected: evaluation.rows.some((row) => row.file === 'tests/generated/sql-comment-inline.ts' && row.statementType === 'select' && row.targetTables.includes('users') && evaluation.violations.some((violation) => violation.file === row.file && violation.line === row.line)),
+      detail: 'select id from /*x*/ users must classify select and target users'
+    },
+    {
+      id: 'sql-shape-comment-prefixed-select',
+      description: 'leading SQL comments do not alter statement classification',
+      detected: evaluation.rows.some((row) => row.file === 'tests/generated/sql-comment-prefixed.ts' && row.statementType === 'select' && row.targetTables.includes('users') && evaluation.violations.some((violation) => violation.file === row.file && violation.line === row.line)),
+      detail: '/*x*/ select id from users must classify select and target users'
+    },
+    {
+      id: 'sql-shape-truncate-target',
+      description: 'truncate target-table shape is extracted and violation-scanned',
+      detected: evaluation.rows.some((row) => row.file === 'tests/generated/sql-truncate.ts' && row.statementType === 'truncate' && row.targetTables.includes('users') && evaluation.violations.some((violation) => violation.file === row.file && violation.line === row.line)),
+      detail: 'truncate users must classify truncate and target users'
+    },
+    {
+      id: 'sql-shape-copy-target',
+      description: 'copy target-table shape is extracted and violation-scanned',
+      detected: evaluation.rows.some((row) => row.file === 'tests/generated/sql-copy.ts' && row.statementType === 'copy' && row.targetTables.includes('users') && evaluation.violations.some((violation) => violation.file === row.file && violation.line === row.line)),
+      detail: 'copy users from stdin must classify copy and target users'
     },
     {
       id: 'local-oracle-lookalike-rejected',
