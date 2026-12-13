@@ -12,6 +12,7 @@ import { completeSyntheticEmbeddedSession, createEmbeddedSigningSession, createN
 import { scanDocumentBytesLocally, storeDocumentBytes, validateDocumentFile } from '@/lib/storage';
 import { cancelSyntheticSignatureEnvelope, recordManualExecution, verifyManualExecution } from '@/lib/legal-workflow/lifecycle-operations';
 import { beginContractorEmbeddedSigning, completeContractorEmbeddedSigning, declineContractorEmbeddedSigning, recordContractorElectronicConsent } from '@/lib/legal-workflow/contractor-signing';
+import { controlledContractorCompletionErrorCode, controlledPrepareSigningErrorCode } from '@/lib/legal-workflow/signing-action-errors';
 
 const returnPathSchema = z.string().max(300).refine((value) => value.startsWith('/legal-workflows'), 'invalid return path');
 
@@ -134,6 +135,10 @@ export async function prepareSyntheticSigningPackageAction(formData: FormData) {
       createdBy: context.session.userId
     });
     return { contractorId: row.contractor_id, envelope };
+  }).catch((error: unknown) => {
+    const errorCode = controlledPrepareSigningErrorCode(error);
+    if (!errorCode) throw error;
+    redirect(`/legal-workflows/${parsed.workflowInstanceId}?signing_error=${errorCode}`);
   });
   await auditLog({ organizationId: context.organizationId, contractorId: result.contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'legal.synthetic_signature_package_created', entityType: 'signature_envelope', entityId: result.envelope.signatureEnvelopeId });
   revalidatePath(`/legal-workflows/${parsed.workflowInstanceId}`);
@@ -169,7 +174,11 @@ export async function completeSyntheticSigningAction(formData: FormData) {
     identityAssertion: true,
     ipAddress: capture.ipAddress,
     userAgent: capture.userAgent
-  }));
+  })).catch((error: unknown) => {
+    const errorCode = controlledContractorCompletionErrorCode(error);
+    if (!errorCode) throw error;
+    redirect(`/portal/agreements/sign/${parsed.embeddedSigningSessionId}?signing_error=${errorCode}`);
+  });
   revalidatePath('/portal/agreements');
   redirect('/portal/agreements');
 }
