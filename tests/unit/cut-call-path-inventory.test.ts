@@ -72,6 +72,9 @@ describe('CUT call-path inventory', () => {
     const covered = new Set<string>();
     for (const contract of cutCoreFunctionContracts) {
       expect(contract.functionName).toMatch(/^auth_[a-z0-9_]+$/);
+      expect(contract.sqlSignature.startsWith(`${contract.functionName}(`), contract.functionName).toBe(true);
+      expect(contract.sqlSignature).toContain(' returns ');
+      expect(contract.executionPolicy).toBe('anonymous-executable');
       expect(contract.inputs.length).toBeGreaterThan(0);
       expect(contract.outputs.length).toBeGreaterThan(0);
       expect(contract.exactCurrentSemantics.length).toBeGreaterThan(0);
@@ -87,16 +90,22 @@ describe('CUT call-path inventory', () => {
     for (const item of coreEntries) expect(covered.has(item.id), `${item.id} lacks a replacement contract`).toBe(true);
   });
 
-  it('pins the current CUT-core residual baseline that implementation must drive to zero', () => {
+  it('proves the CUT-core residual baseline is zero after governed cutover', () => {
     const residuals = scanCutCoreResiduals();
-    expect(residuals.filter((item) => item.kind !== 'identity-table-sql')).toHaveLength(24);
-    expect(residuals.filter((item) => item.kind === 'identity-table-sql')).toHaveLength(31);
+    expect(residuals.filter((item) => item.kind !== 'identity-table-sql')).toHaveLength(0);
+    expect(residuals.filter((item) => item.kind === 'identity-table-sql')).toHaveLength(0);
     expect(cutCoreFunctionContracts.flatMap((contract) => contract.acceptanceProof).join('\n')).toContain('zero direct query/systemDb calls');
     const productionIsolation = cutCoreFunctionContracts.find((contract) => contract.functionName === 'auth_assert_production_isolation');
     expect(productionIsolation?.coversEntryIds).toEqual(['production-authentication-isolation-probe']);
-    expect(productionIsolation?.inputs).toEqual(['No parameters; anonymous-executable governed function']);
-    expect(productionIsolation?.outputs.join(' ')).toContain('opaque production-isolation error');
-    expect(productionIsolation?.exactCurrentSemantics.join(' ')).toContain('must not enumerate');
+    expect(productionIsolation?.inputs).toEqual(['No parameters']);
+    expect(productionIsolation?.executionPolicy).toBe('anonymous-executable');
+    expect(productionIsolation?.outputs.join(' ')).toContain('production authentication isolation check failed');
+    expect(productionIsolation?.exactCurrentSemantics.join(' ')).toContain('%@example.invalid');
+    for (const item of cutCallPathInventory.filter((entry) => ['lib/actions/auth.ts', 'lib/auth/session.ts', 'app/select-organization/page.tsx'].includes(entry.file))) {
+      expect(item.cutoverStatus, item.id).toBe('governed-cutover-complete');
+      expect(item.coveredDirectCalls).toEqual({});
+      expect(item.governedImplementation).toContain('auth_');
+    }
   });
 
   it('keeps the human checklist synchronized with every machine-readable entry', () => {

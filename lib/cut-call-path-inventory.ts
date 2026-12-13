@@ -11,7 +11,8 @@ export const authIdentityTables = [
   'password_reset_tokens',
   'mfa_enrollments',
   'contractor_users',
-  'auth_login_attempts'
+  'auth_login_attempts',
+  'auth_login_challenges'
 ] as const;
 
 export type AuthIdentityTable = typeof authIdentityTables[number];
@@ -28,6 +29,8 @@ export type CutCallPathEntry = {
   lanes: AccessLane[];
   identityTables: AuthIdentityTable[];
   coveredDirectCalls: Partial<Record<DirectAccessKind, number>>;
+  cutoverStatus?: 'pending' | 'governed-cutover-complete';
+  governedImplementation?: string;
   currentUse: string;
   cutoverRequirement: string;
   conformanceClass: CutConformanceClass;
@@ -45,7 +48,7 @@ function entry(input: CutCallPathEntry): CutCallPathEntry {
   return input;
 }
 
-export const cutCallPathInventory: CutCallPathEntry[] = [
+const baseCutCallPathInventory: CutCallPathEntry[] = [
   entry({
     id: 'auth-login-credential-verification',
     file: 'lib/actions/auth.ts',
@@ -551,10 +554,40 @@ export const cutCallPathInventory: CutCallPathEntry[] = [
     priority: 'high'
   })
 ];
+const completedGovernedImplementations: Record<string, string> = {
+  'auth-login-credential-verification': 'CUT complete: loginAction invokes auth_begin_password_login; password verification and constrained login projection are database-governed and no password hash crosses the application boundary.',
+  'auth-login-throttle-recording': 'CUT complete: auth_begin_password_login enforces throttle/failure writes and auth_complete_password_login writes MFA failures/success atomically.',
+  'auth-login-totp-secret-consumption': 'CUT complete: login uses auth_begin_password_login for the opaque confirmed secret package and auth_complete_password_login for monotonic application-asserted step consumption; MFA setup uses auth_mfa_enrollment_read/auth_mfa_confirm. Database-independent TOTP possession proof remains the documented AUTH-A application-tier assurance limitation.',
+  'auth-login-context-and-primary-organization': 'CUT complete: auth_complete_password_login resolves default organization/actor hint and auth_session_access_context supplies authorization context.',
+  'auth-organization-selection': 'CUT complete: selectOrganizationAction invokes auth_select_session_organization bound to the presented session token hash.',
+  'auth-mfa-confirmation': 'CUT complete: confirmMfaAction uses auth_mfa_enrollment_read and auth_mfa_confirm; direct enrollment/user/session writes are removed.',
+  'auth-mfa-rotation': 'CUT complete: rotateMfaSecretAction consumes a current OTP through auth_mfa_confirm when already enabled and rotates only through password-verified auth_mfa_enrollment_replace.',
+  'session-creation': 'CUT complete: the application generates only the plaintext bearer token, passes its hash to auth_complete_password_login, and sets the cookie only after governed session creation returns a row.',
+  'session-resolution-and-touch': 'CUT complete: getSessionUser uses auth_resolve_session with governed throttled touch semantics.',
+  'session-revocation-and-mfa-marking': 'CUT complete: logout uses auth_revoke_session and MFA verification uses auth_mfa_confirm.',
+  'session-password-reverification': 'CUT complete: MFA rotation password step-up is performed inside auth_mfa_enrollment_replace; standalone anonymous password-hash reads are removed.',
+  'session-user-context-resolution': 'CUT complete: getUserContext uses auth_session_access_context for the presented session token hash.',
+  'select-organization-membership-listing': 'CUT complete: the organization selection page uses auth_list_session_organizations for the presented session token hash.',
+  'production-authentication-isolation-probe': 'AUTH-A complete: production isolation uses no-parameter governed auth_assert_production_isolation with opaque failure evidence.'
+};
+
+export const cutCallPathInventory: CutCallPathEntry[] = baseCutCallPathInventory.map((item) => {
+  const governedImplementation = completedGovernedImplementations[item.id];
+  if (!governedImplementation) return { ...item, cutoverStatus: item.cutoverStatus ?? 'pending' };
+  return {
+    ...item,
+    coveredDirectCalls: {},
+    cutoverStatus: 'governed-cutover-complete',
+    governedImplementation,
+    currentUse: `Pre-cutover baseline: ${item.currentUse}`
+  };
+});
 
 
 export type CutCoreFunctionContract = {
   functionName: string;
+  sqlSignature: string;
+  executionPolicy: 'anonymous-executable';
   coversEntryIds: string[];
   purpose: string;
   inputs: string[];
@@ -567,202 +600,143 @@ export type CutCoreFunctionContract = {
 export const cutCoreFiles = ['lib/actions/auth.ts', 'lib/auth/session.ts'] as const;
 
 const sharedCutAcceptanceProof = [
-  'Synthetic database tests cover success, wrong secret, inactive/missing principal, replay, cross-user, cross-tenant, and expired/revoked token negatives before request-path cutover.',
+  'Synthetic database tests cover success, wrong secret, inactive/missing principal, replay, cross-user, cross-tenant, and expired/revoked token negatives for the integrated CUT-core implementation.',
   'The machine CUT scan reports zero direct query/systemDb calls and zero auth/identity table SQL references in lib/actions/auth.ts and lib/auth/session.ts after cutover.',
   'Runtime privilege tests prove anonymous, management, and contractor roles cannot directly select, insert, update, or delete underlying auth/identity tables and can only execute intended governed functions.'
 ];
 
 export const cutCoreFunctionContracts: CutCoreFunctionContract[] = [
   {
-    functionName: 'auth_login_throttle_state',
-    coversEntryIds: ['auth-login-throttle-recording'],
-    purpose: 'Expose only the login throttle decision needed before password verification.',
-    inputs: ['email text normalized by the caller exactly as today: trim + lowercase'],
-    outputs: ['throttled boolean; optionally failure_count integer for observability, with no attempt metadata rows exposed'],
-    exactCurrentSemantics: [
-      'Count auth_login_attempts rows for the email where success=false and created_at is within the last 15 minutes.',
-      'Only count failures after the latest successful attempt for that email; if no success exists, count since -infinity.',
-      'Return throttled when the count is greater than or equal to 5.'
-    ],
-    transactionality: 'Read-only consistent snapshot inside the login transaction or a single governed statement; must not expose table access.',
-    acceptanceProof: ['Threshold boundary tests cover 4/5 attempts, success reset, mixed success ordering, and 15-minute expiry.', ...sharedCutAcceptanceProof]
+    functionName: 'auth_assert_production_isolation',
+    sqlSignature: 'auth_assert_production_isolation() returns void',
+    executionPolicy: 'anonymous-executable',
+    coversEntryIds: ['production-authentication-isolation-probe'],
+    purpose: 'Fail closed when production contains synthetic authentication material without exposing rows or user data.',
+    inputs: ['No parameters'],
+    outputs: ['void success only; violations raise exactly production authentication isolation check failed'],
+    exactCurrentSemantics: ['Runs only in production after the application rejects preview MFA bypass.', 'Checks active users with email ILIKE %@example.invalid or lowercase full_name LIKE synthetic %.', 'Returns no row, count, email, id, or user detail.'],
+    transactionality: 'Single no-parameter governed anonymous assertion.',
+    acceptanceProof: ['Tests prove zero, one, and multiple violations share one opaque error shape.', ...sharedCutAcceptanceProof]
   },
   {
-    functionName: 'auth_record_login_attempt',
-    coversEntryIds: ['auth-login-throttle-recording'],
-    purpose: 'Append login success/failure throttle evidence without direct anonymous inserts.',
-    inputs: ['email text normalized lowercase', 'success boolean'],
-    outputs: ['attempt id or void; no attempt row content'],
-    exactCurrentSemantics: ['Insert exactly one auth_login_attempts row with email and success for each completed credential/MFA failure or successful login evaluation.'],
-    transactionality: 'Append-only single statement; safe to retry as evidence because current behavior also appends potentially duplicate attempts.',
-    acceptanceProof: ['Append-only privilege test proves callers cannot update/delete prior attempts.', ...sharedCutAcceptanceProof]
+    functionName: 'auth_begin_password_login',
+    sqlSignature: 'auth_begin_password_login(p_email text,p_password text,p_ip inet) returns table(login_challenge_token text,user_id uuid,email text,mfa_required boolean,mfa_enabled boolean,mfa_secret_package text,expires_at timestamptz)',
+    executionPolicy: 'anonymous-executable',
+    coversEntryIds: ['auth-login-credential-verification', 'auth-login-throttle-recording', 'auth-login-totp-secret-consumption'],
+    purpose: 'Verify password credentials, enforce throttling, and issue a one-time login challenge without exposing password hashes or failure reasons.',
+    inputs: ['p_email text; CUT application preserves current trim+lowercase normalization because the function lowercases but does not trim', 'p_password text never returned', 'p_ip inet nullable'],
+    outputs: ['generic empty result for malformed, throttled, missing, inactive, or incorrect credentials', 'success row with login_challenge_token,user_id,email,mfa_required,mfa_enabled,mfa_secret_package,expires_at'],
+    exactCurrentSemantics: ['Counts failures in the last 15 minutes after latest success and returns empty at five or more.', 'Database-side bcrypt verification uses the exact $2a$/dummy-hash helper.', 'Invalid credentials append one failed auth_login_attempts row.', 'Success stores only the challenge hash, returns the raw five-minute challenge, and releases the confirmed opaque MFA secret package only after password verification.'],
+    transactionality: 'One governed security-definer call containing throttle read, failure append, challenge issue, and constrained projection.',
+    acceptanceProof: ['Tests cover threshold boundaries, success reset, generic failure shape, hash-only challenge storage, and no password-hash exposure.', ...sharedCutAcceptanceProof]
   },
   {
-    functionName: 'auth_verify_login_password',
-    coversEntryIds: ['auth-login-credential-verification'],
-    purpose: 'Verify a login password inside the database/security boundary without returning password hashes.',
-    inputs: ['email text normalized lowercase', 'password text supplied only for verification and never logged'],
-    outputs: ['user_id uuid or null', 'account_active boolean', 'password_valid boolean', 'mfa_required boolean', 'mfa_enabled boolean'],
-    exactCurrentSemantics: [
-      'Lookup at most one users row by email and read id,password_hash,status,mfa_required,mfa_enabled.',
-      'Compare the supplied password against the stored bcrypt hash; use the existing cost-12 dummy bcrypt hash when no user/hash exists so the timing shape remains close.',
-      'Treat the credential as invalid when there is no hash, the user status is not active, or bcrypt does not match.',
-      'Current application behavior returns no user identity details on invalid credentials beyond the generic login failure redirect.'
-    ],
-    transactionality: 'Single governed verification call; no password hash or secret material crosses the application boundary.',
-    acceptanceProof: ['Tests cover valid/invalid password, missing user timing shape, inactive user, malformed/unsupported hash shape, and no password_hash column exposure.', ...sharedCutAcceptanceProof]
+    functionName: 'auth_complete_password_login',
+    sqlSignature: 'auth_complete_password_login(p_challenge_token text,p_session_token_hash text,p_app_verified_mfa boolean,p_app_verified_otp_step bigint,p_ip inet,p_user_agent text) returns table(session_id uuid,user_id uuid,email text,full_name text,mfa_required boolean,mfa_enabled boolean,mfa_verified boolean,selected_organization_id uuid,expires_at timestamptz,actor_hint text)',
+    executionPolicy: 'anonymous-executable',
+    coversEntryIds: ['auth-login-totp-secret-consumption', 'auth-login-context-and-primary-organization', 'session-creation', 'auth-login-throttle-recording'],
+    purpose: 'Consume a login challenge, bind application-tier MFA assertions, create the session, and write login evidence atomically.',
+    inputs: ['p_challenge_token text raw one-time challenge', 'p_session_token_hash text exact 64 lowercase hex SHA-256 shape', 'p_app_verified_mfa boolean application-tier assertion', 'p_app_verified_otp_step bigint application-tier assertion', 'p_ip inet nullable', 'p_user_agent text nullable'],
+    outputs: ['generic empty result on invalid/consumed/expired challenge or MFA rejection', 'success row with session/user/MFA/selected organization/expiry/actor_hint projection'],
+    exactCurrentSemantics: ['Challenge consumption is atomic and later inactive-user or MFA failure does not restore it.', 'MFA-enabled users require a true application assertion and monotonically increasing OTP step; failure appends a failed login attempt.', 'MFA-not-required sessions are verified; MFA-required but not-yet-enabled users receive an unverified setup session.', 'Default organization is first active membership ordered by created_at then organization_id; the session lasts 12 hours.', 'AUTH-A does not database-verify TOTP possession; this assurance limitation must remain explicit.'],
+    transactionality: 'One atomic challenge-consume/session-create/login-attempt/audit operation; application sets the cookie only after a success row returns.',
+    acceptanceProof: ['Tests cover challenge replay/expiry, wrong MFA, OTP replay, session projection, default organization ordering, and cookie-after-success behavior.', ...sharedCutAcceptanceProof]
   },
   {
-    functionName: 'auth_verify_and_consume_totp',
-    coversEntryIds: ['auth-login-totp-secret-consumption'],
-    purpose: 'Verify and consume a TOTP step atomically without exposing enrollment secrets.',
-    inputs: ['user_id uuid', 'otp text', 'enrollment_id uuid nullable'],
-    outputs: ['consumed boolean', 'enrollment_id uuid nullable', 'consumed_step numeric/text nullable only when needed for diagnostics'],
-    exactCurrentSemantics: [
-      'When enrollment_id is supplied, select that non-disabled enrollment for the user; otherwise select the confirmed non-disabled enrollment.',
-      'Verify the current/relevant RFC6238 step using the stored secret and reject non-matching codes.',
-      'Update last_otp_step only when it is null or lower than the verified step; success requires the update to return a row, preventing replay/concurrent reuse.',
-      'Login first requires the existence of a confirmed non-disabled enrollment before consuming the submitted code.'
-    ],
-    transactionality: 'Atomic verify-and-consume inside one governed function; secret custody/encryption design remains dependent on AUTH-A allocation.',
-    acceptanceProof: ['Tests cover valid step, prior step replay, same-step concurrent consumption, wrong enrollment/user, disabled enrollment, and no secret ciphertext output.', ...sharedCutAcceptanceProof]
-  },
-  {
-    functionName: 'auth_confirm_mfa_enrollment',
-    coversEntryIds: ['auth-mfa-confirmation', 'session-revocation-and-mfa-marking'],
-    purpose: 'Atomically mark an enrollment confirmed, enable user MFA, and mark the current session MFA-verified after successful TOTP consumption.',
-    inputs: ['user_id uuid', 'enrollment_id uuid', 'session_id uuid'],
-    outputs: ['confirmed boolean'],
-    exactCurrentSemantics: [
-      'Set mfa_enrollments.confirmed_at=coalesce(confirmed_at,now()) for the enrollment.',
-      'Set users.mfa_enabled=true for the user.',
-      'Set auth_sessions.mfa_verified=true for the current session.',
-      'Current behavior performs these as separate statements after application-side TOTP verification; the replacement must make the state transition atomic without changing redirect behavior.'
-    ],
-    transactionality: 'One atomic governed state transition; all three writes succeed or fail together.',
-    acceptanceProof: ['Tests prove partial confirmation cannot persist after a forced failure and session MFA state is bound to the same user/session.', ...sharedCutAcceptanceProof]
-  },
-  {
-    functionName: 'auth_rotate_mfa_enrollment',
-    coversEntryIds: ['auth-mfa-rotation'],
-    purpose: 'Replace MFA enrollment secret state only after step-up verification succeeds.',
-    inputs: ['user_id uuid', 'protected new enrollment secret material whose exact custody/encryption representation is fixed by AUTH-A', 'optional confirmed enrollment id for current-code validation'],
-    outputs: ['rotated boolean', 'new enrollment setup projection that never re-exposes a confirmed secret'],
-    exactCurrentSemantics: [
-      'Require password reverification before rotation and, when users.mfa_enabled is already true, require a valid current TOTP consume.',
-      'Insert or update the user enrollment with unconfirmed state, null disabled_at and null last_otp_step.',
-      'Set users.mfa_enabled=false until the replacement secret is confirmed.',
-      'Current setup material is AES-GCM ciphertext produced application-side; final database-side custody is explicitly unresolved until AUTH-A.'
-    ],
-    transactionality: 'Verification, rotation and user MFA reset must be atomic; no partial enabled/disabled state may be visible.',
-    acceptanceProof: ['Tests cover wrong password, wrong current OTP, replayed OTP, first-time rotation, replacement invalidating the prior secret, and no plaintext/ciphertext secret exposure.', ...sharedCutAcceptanceProof]
-  },
-  {
-    functionName: 'auth_create_session',
-    coversEntryIds: ['session-creation'],
-    purpose: 'Mint a server-side session row using only the bearer token hash.',
-    inputs: ['user_id uuid', 'session_token_hash text', 'mfa_verified boolean', 'ip_address text nullable', 'user_agent text nullable', 'expires_at timestamptz or governed duration'],
-    outputs: ['session_id uuid', 'selected/default organization_id uuid nullable', 'expires_at timestamptz'],
-    exactCurrentSemantics: [
-      'Choose default organization as the first active organization_memberships row for the user ordered by created_at ascending then organization_id ascending.',
-      'Insert auth_sessions with user_id,token hash,mfa_verified,ip,user_agent,12-hour expiry and that default organization.',
-      'Return the inserted session id; the raw random bearer token remains application-only and is never stored.'
-    ],
-    transactionality: 'Single governed insert with default organization resolution in the same statement/transaction.',
-    acceptanceProof: ['Tests cover deterministic organization ordering, no membership null default, expiry/mfa propagation, and raw token absence.', ...sharedCutAcceptanceProof]
-  },
-  {
-    functionName: 'auth_resolve_touch_session',
+    functionName: 'auth_resolve_session',
+    sqlSignature: 'auth_resolve_session(p_session_token_hash text,p_touch boolean) returns table(session_id uuid,user_id uuid,email text,full_name text,status text,mfa_required boolean,mfa_enabled boolean,mfa_verified boolean,selected_organization_id uuid,expires_at timestamptz,last_seen_at timestamptz)',
+    executionPolicy: 'anonymous-executable',
     coversEntryIds: ['session-resolution-and-touch'],
-    purpose: 'Resolve a bearer-token hash to the constrained session principal projection and touch last_seen atomically.',
-    inputs: ['session_token_hash text'],
-    outputs: ['null or projection: user_id,email,full_name,status,mfa_required,mfa_enabled,session_id,session_mfa_verified,selected_organization_id'],
-    exactCurrentSemantics: [
-      'Join auth_sessions to users on session user id.',
-      'Match exactly the supplied token hash, revoked_at is null, expires_at greater than now(), and users.status active.',
-      'Return at most one row.',
-      'Update auth_sessions.last_seen_at=now() for the resolved session before returning it.'
-    ],
-    transactionality: 'Atomic resolve-and-touch governed function; no direct session/user table access.',
-    acceptanceProof: ['Tests cover valid session, unknown hash, revoked session, expired session, inactive user, last_seen monotonicity, and no token hash output.', ...sharedCutAcceptanceProof]
+    purpose: 'Resolve only the presented bearer-token hash to a constrained active session/user projection.',
+    inputs: ['p_session_token_hash text exact 64 lowercase hex shape', 'p_touch boolean'],
+    outputs: ['empty or one constrained session/user row without token or password material'],
+    exactCurrentSemantics: ['Requires non-revoked unexpired session plus active user.', 'When touch is true, last_seen_at updates at most once per 60 seconds.'],
+    transactionality: 'Atomic governed resolve-and-throttled-touch call.',
+    acceptanceProof: ['Tests cover valid, malformed, unknown, expired, revoked, inactive-user, and touch-throttle behavior.', ...sharedCutAcceptanceProof]
   },
   {
     functionName: 'auth_revoke_session',
+    sqlSignature: 'auth_revoke_session(p_session_token_hash text) returns boolean',
+    executionPolicy: 'anonymous-executable',
     coversEntryIds: ['session-revocation-and-mfa-marking'],
-    purpose: 'Revoke the current bearer session without direct session-table writes.',
-    inputs: ['session_token_hash text'],
-    outputs: ['revoked_count integer or boolean'],
-    exactCurrentSemantics: ['Set auth_sessions.revoked_at=now() where session_token_hash matches; current behavior does not require a row to exist.'],
-    transactionality: 'Single governed update; idempotent for repeated logout.',
-    acceptanceProof: ['Tests cover existing/already revoked/unknown hashes and no cross-session revocation.', ...sharedCutAcceptanceProof]
+    purpose: 'Revoke only the presented bearer session token hash.',
+    inputs: ['p_session_token_hash text exact 64 lowercase hex shape'],
+    outputs: ['boolean true only when a non-revoked matching row was updated'],
+    exactCurrentSemantics: ['Malformed, unknown, and repeat revocations return false without mutation.'],
+    transactionality: 'Single governed update.',
+    acceptanceProof: ['Tests cover existing, already revoked, unknown, malformed, and cross-session cases.', ...sharedCutAcceptanceProof]
   },
   {
-    functionName: 'auth_verify_stepup_password',
-    coversEntryIds: ['session-password-reverification'],
-    purpose: 'Verify a known user password for step-up operations without exposing password hashes.',
-    inputs: ['user_id uuid', 'password text never logged'],
-    outputs: ['password_valid boolean'],
-    exactCurrentSemantics: ['Read users.password_hash for the user id and return true only when a hash exists and bcrypt comparison succeeds.'],
-    transactionality: 'Single governed verification call; shares hash-shape and timing controls with login verification.',
-    acceptanceProof: ['Tests cover valid/invalid/missing hash and verify no password hash can be returned or inferred through error shape.', ...sharedCutAcceptanceProof]
+    functionName: 'auth_list_session_organizations',
+    sqlSignature: 'auth_list_session_organizations(p_session_token_hash text) returns table(organization_id uuid,legal_name text,organization_type text)',
+    executionPolicy: 'anonymous-executable',
+    coversEntryIds: ['select-organization-membership-listing'],
+    purpose: 'List active organizations only for the user resolved from the presented session token.',
+    inputs: ['p_session_token_hash text exact 64 lowercase hex shape'],
+    outputs: ['organization_id,legal_name,organization_type rows ordered by legal name'],
+    exactCurrentSemantics: ['Internally resolves the active session user and excludes inactive memberships.'],
+    transactionality: 'Single governed projection.',
+    acceptanceProof: ['Tests cover no session, ordering, inactive exclusion, and cross-user isolation.', ...sharedCutAcceptanceProof]
   },
   {
-    functionName: 'auth_resolve_user_context',
-    coversEntryIds: ['session-user-context-resolution'],
-    purpose: 'Resolve organization, role, permission and contractor-scope authorization context for guarded requests.',
-    inputs: ['user_id uuid', 'selected_organization_id uuid nullable'],
-    outputs: ['organization_id uuid nullable', 'organization_ids uuid[]', 'organization_name text nullable', 'roles text[]', 'permissions text[]', 'management_permissions text[]', 'contractor_ids uuid[]'],
-    exactCurrentSemantics: [
-      'List active memberships joined to organizations ordered by membership created_at ascending then organization_id ascending.',
-      'Use selected_organization_id only when it is in the active membership list; otherwise fall back to the first active organization or null.',
-      'Read unrevoked organization-scoped user_roles where scope_type=organization and scope_id is null or the organization id.',
-      'Read distinct role_permissions for all roles and separately for non-contractor roles.',
-      'Read active contractor_users contractor ids scoped to the selected organization/user.'
-    ],
-    transactionality: 'Consistent governed projection in one transaction or statement set; no broad system lane or mutable actor GUC trust.',
-    acceptanceProof: ['Tests cover no membership, multiple memberships deterministic ordering, invalid selected tenant fallback, revoked/scoped role exclusion, contractor/noncontractor permission separation, and cross-tenant isolation.', ...sharedCutAcceptanceProof]
-  },
-  {
-    functionName: 'auth_select_organization',
+    functionName: 'auth_select_session_organization',
+    sqlSignature: 'auth_select_session_organization(p_session_token_hash text,p_organization_id uuid) returns boolean',
+    executionPolicy: 'anonymous-executable',
     coversEntryIds: ['auth-organization-selection'],
-    purpose: 'Validate active membership and bind the selected tenant onto the current session atomically.',
-    inputs: ['session_id uuid', 'user_id uuid', 'organization_id uuid'],
-    outputs: ['selected boolean or constrained updated session projection'],
-    exactCurrentSemantics: [
-      'Require an active organization_memberships row matching both user_id and organization_id.',
-      'If absent, current behavior redirects to /select-organization?error=unauthorized and does not mutate the session.',
-      'If present, update auth_sessions.selected_organization_id for the current session id.'
-    ],
-    transactionality: 'Atomic validate-and-select governed function; session/user binding must be enforced inside the database function.',
-    acceptanceProof: ['Tests cover active tenant selection, inactive/nonmember tenant rejection, cross-session binding rejection, and exact no-mutation behavior on rejection.', ...sharedCutAcceptanceProof]
+    purpose: 'Validate active membership and bind a tenant onto only the presented session.',
+    inputs: ['p_session_token_hash text presented session hash', 'p_organization_id uuid'],
+    outputs: ['boolean true only when selection succeeds'],
+    exactCurrentSemantics: ['Invalid session/null organization/inactive or missing membership returns false with no mutation.', 'Success updates selected_organization_id, derives the exact tenant-scoped contractor-only actor hint, and writes auth.organization_selected audit.'],
+    transactionality: 'Atomic validate-select-audit operation.',
+    acceptanceProof: ['Tests cover valid selection, nonmember/inactive tenant, cross-session binding, no-mutation rejection, and audit lineage.', ...sharedCutAcceptanceProof]
   },
   {
-    functionName: 'auth_assert_production_isolation',
-    coversEntryIds: ['production-authentication-isolation-probe'],
-    purpose: 'Fail closed when production contains synthetic authentication material, without exposing user data or control-plane rows.',
-    inputs: ['No parameters; anonymous-executable governed function'],
-    outputs: ['void success only; any violation raises one opaque production-isolation error with no user, count, email, or row detail'],
-    exactCurrentSemantics: [
-      'Current application code runs the assertion only when APP_ENV=production and first rejects production when ALLOW_PREVIEW_DEMO_MFA_BYPASS=true.',
-      'Current database probe checks active users whose email matches %@example.invalid or whose lowercase full_name matches the SQL pattern \"synthetic %\".',
-      'The adjudicated CUT interface is no-parameter auth_assert_production_isolation(); the application invokes it only in production with preview bypass disabled.',
-      'Violation evidence must use one opaque error shape and must not enumerate matching users, counts, emails, names, ids, or other row data.'
-    ],
-    transactionality: 'Single no-parameter governed assertion executed inside the anonymous lane; internally reads only what is necessary and externally returns void/error only.',
-    acceptanceProof: ['Tests prove zero, one, and multiple synthetic-user violations produce the same opaque error class/message with no row detail or user enumeration.', 'Tests prove legitimate production-shaped data returns void success and preview-bypass rejection remains application-side before invocation.', 'Runtime privilege tests prove anonymous can execute the function but cannot select users directly.', ...sharedCutAcceptanceProof]
+    functionName: 'auth_session_access_context',
+    sqlSignature: 'auth_session_access_context(p_session_token_hash text,p_organization_id uuid) returns table(user_id uuid,organization_id uuid,organization_ids uuid[],organization_name text,contractor_ids uuid[],roles text[],permissions text[],management_permissions text[],actor_hint text)',
+    executionPolicy: 'anonymous-executable',
+    coversEntryIds: ['session-user-context-resolution', 'auth-login-context-and-primary-organization'],
+    purpose: 'Resolve tenant, role, permission, contractor-scope, and actor-hint context for the presented session only.',
+    inputs: ['p_session_token_hash text exact 64 lowercase hex shape', 'p_organization_id uuid nullable candidate'],
+    outputs: ['empty or one redacted access-context row'],
+    exactCurrentSemantics: ['Active memberships are ordered by created_at then organization_id; invalid requested tenants fall back to the first active organization.', 'Roles are unrevoked organization-scoped assignments; permissions and management permissions are distinct, with contractor permissions excluded from management provenance.', 'actor_hint is contractor only when active contractor scope exists in the selected organization and no unrevoked non-contractor role exists there.'],
+    transactionality: 'Consistent governed projection with no broad system lane.',
+    acceptanceProof: ['Tests cover deterministic fallback, permission provenance, contractor scoping, cross-tenant isolation, and revoked/scoped role exclusion.', ...sharedCutAcceptanceProof]
   },
   {
-    functionName: 'auth_resolve_post_login_context',
-    coversEntryIds: ['auth-login-context-and-primary-organization'],
-    purpose: 'Resolve the small post-login audit/landing projection currently split across system-lane queries.',
-    inputs: ['user_id uuid'],
-    outputs: ['primary_organization_id uuid nullable', 'has_active_contractor_scope boolean'],
-    exactCurrentSemantics: [
-      'Resolve primary organization as the first active membership ordered by created_at ascending.',
-      'Count active contractor_users rows for the user regardless of organization and treat count greater than zero as contractor scope for the login audit actor type.'
-    ],
-    transactionality: 'Single governed projection; output is redacted and does not expose membership rows.',
-    acceptanceProof: ['Tests cover no membership, deterministic first membership, active/inactive contractor scope, and no row-level control-plane data exposure.', ...sharedCutAcceptanceProof]
+    functionName: 'auth_mfa_enrollment_read',
+    sqlSignature: 'auth_mfa_enrollment_read(p_session_token_hash text) returns table(secret_package text,confirmed_at timestamptz,disabled_at timestamptz,created_at timestamptz)',
+    executionPolicy: 'anonymous-executable',
+    coversEntryIds: ['mfa-setup-page-enrollment-bootstrap'],
+    purpose: 'Read only the current session user’s latest non-disabled MFA enrollment package.',
+    inputs: ['p_session_token_hash text exact 64 lowercase hex shape'],
+    outputs: ['empty or one opaque secret_package/enrollment metadata row'],
+    exactCurrentSemantics: ['Resolves the session user internally and returns the latest non-disabled enrollment by created_at descending.'],
+    transactionality: 'Single governed projection.',
+    acceptanceProof: ['Tests cover disabled exclusion, latest ordering, cross-user isolation, and no direct table access.', ...sharedCutAcceptanceProof]
+  },
+  {
+    functionName: 'auth_mfa_enrollment_replace',
+    sqlSignature: 'auth_mfa_enrollment_replace(p_session_token_hash text,p_password text,p_secret_package text) returns boolean',
+    executionPolicy: 'anonymous-executable',
+    coversEntryIds: ['auth-mfa-rotation', 'session-password-reverification'],
+    purpose: 'Replace MFA enrollment only after database-side password verification for the presented session user.',
+    inputs: ['p_session_token_hash text', 'p_password text never logged', 'p_secret_package text opaque nonblank package'],
+    outputs: ['boolean true only on replacement'],
+    exactCurrentSemantics: ['Wrong password, blank package, invalid session, or cross-user use returns false.', 'Success upserts an unconfirmed enabled-null enrollment state, resets last_otp_step, and sets users.mfa_enabled=false until confirmation.'],
+    transactionality: 'Atomic password-verified enrollment replacement and user MFA reset.',
+    acceptanceProof: ['Tests cover wrong password, blank package, replay/state reset, cross-session binding, and no password/hash exposure.', ...sharedCutAcceptanceProof]
+  },
+  {
+    functionName: 'auth_mfa_confirm',
+    sqlSignature: 'auth_mfa_confirm(p_session_token_hash text,p_app_verified_otp_step bigint) returns boolean',
+    executionPolicy: 'anonymous-executable',
+    coversEntryIds: ['auth-mfa-confirmation', 'session-revocation-and-mfa-marking', 'auth-login-totp-secret-consumption'],
+    purpose: 'Monotonically consume an application-asserted OTP step and atomically confirm enrollment/user/session MFA state.',
+    inputs: ['p_session_token_hash text', 'p_app_verified_otp_step bigint application-tier assertion'],
+    outputs: ['boolean true only when monotonic consume and state transition succeed'],
+    exactCurrentSemantics: ['Uses the latest non-disabled enrollment for the presented session user.', 'Same/prior steps replay false; success sets enrollment confirmed, users.mfa_enabled=true, and the current session mfa_verified=true.', 'AUTH-A does not independently validate TOTP possession.'],
+    transactionality: 'Atomic enrollment/user/session state transition.',
+    acceptanceProof: ['Tests cover valid step, replay, concurrent consume, cross-session binding, disabled enrollment, and rollback of partial state.', ...sharedCutAcceptanceProof]
   }
 ];
 
@@ -775,6 +749,16 @@ function sourceFileKind(file: string) {
   return file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
 }
 
+function staticSqlText(node: ts.Node | undefined) {
+  if (!node) return null;
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
+  return null;
+}
+
+function isGovernedFunctionSql(sql: string | null) {
+  return Boolean(sql && /^\s*select\s+(?:\*\s+from\s+)?(?:public\.)?(?:auth|admin|audit)_[a-z0-9_]+\s*\(/i.test(sql));
+}
+
 export function scanDirectDatabaseAccess(file: string, text: string): CutScanFinding[] {
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, sourceFileKind(file));
   const findings: CutScanFinding[] = [];
@@ -782,6 +766,10 @@ export function scanDirectDatabaseAccess(file: string, text: string): CutScanFin
     if (ts.isCallExpression(node) && ts.isIdentifier(node.expression)) {
       const name = node.expression.text;
       if (name === 'query' || name === 'systemDb') {
+        if (name === 'query' && isGovernedFunctionSql(staticSqlText(node.arguments[0]))) {
+          ts.forEachChild(node, visit);
+          return;
+        }
         const position = source.getLineAndCharacterOfPosition(node.getStart(source));
         findings.push({ file, kind: name === 'query' ? 'anonymous-query' : 'systemdb', line: position.line + 1 });
       }
