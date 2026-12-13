@@ -214,7 +214,8 @@ begin
       or NEW.election_request_key is distinct from OLD.election_request_key
       or NEW.terms_disclosure_payload is distinct from OLD.terms_disclosure_payload
       or NEW.terms_disclosure_canonical is distinct from OLD.terms_disclosure_canonical
-      or NEW.affirmative_election is distinct from OLD.affirmative_election then
+      or NEW.affirmative_election is distinct from OLD.affirmative_election
+      or NEW.effective_start is distinct from OLD.effective_start then
       raise exception 'ancillary election identity, pricing and consent evidence are immutable';
     end if;
   end if;

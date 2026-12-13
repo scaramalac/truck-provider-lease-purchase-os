@@ -117,6 +117,7 @@ describe('ancillary database controls', () => {
       [setup.organizationId, created.electionId, wrongCanonicalEvidence.evidenceReferenceId, wrongCanonicalEvidence.requestKey]
     ))).rejects.toThrow(/terms hash does not match exact disclosure content/);
     await expect(systemDb(async (db) => db.query(`update contractor_service_elections set terms_disclosure_hash=$3 where organization_id=$1 and id=$2`, [setup.organizationId, created.electionId, hash64(`mutated-${tag}`)]))).rejects.toThrow(/consent evidence are immutable/);
+    await expect(systemDb(async (db) => db.query(`update contractor_service_elections set effective_start=current_date where organization_id=$1 and id=$2`, [setup.organizationId, created.electionId]))).rejects.toThrow(/consent evidence are immutable/);
     const status = await systemDb(async (db) => db.query<{ status: string; terms_disclosure_hash: string }>(`select status,terms_disclosure_hash from contractor_service_elections where organization_id=$1 and id=$2`, [setup.organizationId, created.electionId]));
     expect(status.rows[0]).toMatchObject({ status: 'elected_pending_activation', terms_disclosure_hash: created.termsHash });
   });
