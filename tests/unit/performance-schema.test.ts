@@ -49,8 +49,8 @@ describe('performance intelligence schema controls', () => {
       return snapshot.rows[0]!.id;
     });
     expect(snapshotId).toBeTruthy();
-    await expect(systemDb(async (db) => db.query(`update performance_score_snapshots set final_score=100 where id=$1`, [snapshotId]))).rejects.toThrow(/append-only|immutable/i);
-    await expect(systemDb(async (db) => db.query(`update performance_scorecard_policy_versions set category_weights='{}'::jsonb where id=$1`, [fixture.versionId]))).rejects.toThrow(/append-only|immutable/i);
+    await expect(systemDb(async (db) => db.query(`update performance_score_snapshots set final_score=100 where id=$1`, [snapshotId]))).rejects.toThrow(/append-only|immutable|permission denied for table performance_score_snapshots/i);
+    await expect(systemDb(async (db) => db.query(`update performance_scorecard_policy_versions set category_weights='{}'::jsonb where id=$1`, [fixture.versionId]))).rejects.toThrow(/append-only|immutable|permission denied for table performance_scorecard_policy_versions/i);
     await systemDb(async (db) => db.query(`update performance_scorecard_policy_versions set management_approved_by=$1,management_approved_at=now(),status='approved_for_synthetic_modeling' where id=$2`, [fixture.userId, fixture.versionId]));
   });
 

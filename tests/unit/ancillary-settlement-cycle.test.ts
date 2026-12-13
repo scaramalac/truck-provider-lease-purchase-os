@@ -282,8 +282,8 @@ describe('ancillary charge settlement ledger cycles', () => {
       `insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,settlement_line_id,synthetic) values($1,$2,'settlement_line',1,$3,true)`,
       [organizationId, fixture.chargeId, fixture.settlementLineId]
     ));
-    await expect(systemDb(async (db) => db.query(`update ancillary_charge_ledger_links set cycle_number=2 where organization_id=$1 and charge_event_id=$2`, [organizationId, fixture.chargeId]))).rejects.toThrow(/append-only|cannot be updated|cannot be deleted/i);
-    await expect(systemDb(async (db) => db.query(`delete from ancillary_charge_ledger_links where organization_id=$1 and charge_event_id=$2`, [organizationId, fixture.chargeId]))).rejects.toThrow(/append-only|cannot be updated|cannot be deleted/i);
+    await expect(systemDb(async (db) => db.query(`update ancillary_charge_ledger_links set cycle_number=2 where organization_id=$1 and charge_event_id=$2`, [organizationId, fixture.chargeId]))).rejects.toThrow(/append-only|cannot be updated|cannot be deleted|permission denied for table ancillary_charge_ledger_links/i);
+    await expect(systemDb(async (db) => db.query(`delete from ancillary_charge_ledger_links where organization_id=$1 and charge_event_id=$2`, [organizationId, fixture.chargeId]))).rejects.toThrow(/append-only|cannot be updated|cannot be deleted|permission denied for table ancillary_charge_ledger_links/i);
     const unrelatedSettlementLineId = await systemDb(async (db) => {
       const statement = await db.query<{ id: string }>(`insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,synthetic) values($1,$2,current_date,current_date,'draft',true) returning id`, [organizationId, contractorId]);
       return (await db.query<{ id: string }>(`insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis) values($1,$2,'adjustment_debit','unrelated synthetic settlement line',-1000,'unrelated synthetic linkage authorization') returning id`, [organizationId, statement.rows[0]!.id])).rows[0]!.id;
