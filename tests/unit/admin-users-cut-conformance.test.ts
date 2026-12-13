@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import "../load-env-helper";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { PoolClient } from "pg";
-import bcrypt from "bcryptjs";
 import { systemDb } from "@/lib/db";
 import { migrationFixtureDb } from "@/scripts/fixture-db";
 import { hashToken, randomToken } from "@/lib/crypto";
@@ -146,6 +145,13 @@ async function capture<T>(promise: Promise<T>): Promise<ActionOutcome<T>> {
   }
 }
 
+// Post-behavior conformance oracle reads use the migration owner because the application action cannot be its own oracle.
+async function migrationDb<T>(work: (client: PoolClient) => Promise<T>): Promise<T> {
+  const connectionString = process.env.MIGRATION_DATABASE_URL;
+  if (!connectionString) throw new Error("MIGRATION_DATABASE_URL is required for migration-owner conformance oracle reads");
+  return systemDb(work, connectionString);
+}
+
 function expectNoSuccessfulAction<T>(outcome: ActionOutcome<T>) {
   if (outcome.kind === "thrown") {
     expect(String((outcome.error as Error).message)).toMatch(
@@ -159,7 +165,7 @@ function expectNoSuccessfulAction<T>(outcome: ActionOutcome<T>) {
 }
 
 async function invitationSnapshot(organizationId: string, email: string) {
-  const result = await systemDb(async (db) =>
+  const result = await migrationDb(async (db) =>
     db.query<{
       user_count: string;
       membership_count: string;
@@ -182,7 +188,7 @@ async function invitationSnapshot(organizationId: string, email: string) {
 }
 
 async function resetSnapshot(userId: string) {
-  const result = await systemDb(async (db) =>
+  const result = await migrationDb(async (db) =>
     db.query<{
       total_count: string;
       unresolved_count: string;
@@ -225,7 +231,7 @@ async function sessionSnapshot(
   targetUserId: string,
   otherUserId: string,
 ) {
-  const result = await systemDb(async (db) =>
+  const result = await migrationDb(async (db) =>
     db.query<{
       target_active: string;
       target_revoked: string;
@@ -346,21 +352,21 @@ describe("CUT-admin governed-function behavior conformance", () => {
     claim.set("password", "SyntheticInvitePass123!");
     await acceptInvitationAction(claim);
 
-    const activation = await systemDb(async (db) =>
+    const activation = await migrationDb(async (db) =>
       db.query<{
         user_status: string;
         membership_status: string;
         active_roles: string;
-        password_hash: string;
+        password_matches: boolean;
       }>(
         `select u.status user_status,om.membership_status,
          count(ur.id) filter(where ur.revoked_at is null and ur.role_code='dispatcher')::text active_roles,
-         u.password_hash
+         (u.password_hash is not null and crypt($3,u.password_hash)=u.password_hash) password_matches
          from users u
          join organization_memberships om on om.user_id=u.id and om.organization_id=$1
          left join user_roles ur on ur.organization_id=om.organization_id and ur.user_id=u.id
         where u.email=$2 group by u.id,om.membership_status`,
-        [organizationId, email],
+        [organizationId, email, "SyntheticInvitePass123!"],
       ),
     );
     expect(activation.rows[0]).toMatchObject({
@@ -368,12 +374,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
       membership_status: "active",
       active_roles: "1",
     });
-    expect(
-      await bcrypt.compare(
-        "SyntheticInvitePass123!",
-        activation.rows[0]!.password_hash,
-      ),
-    ).toBe(true);
+    expect(activation.rows[0]!.password_matches).toBe(true);
     expect(await invitationSnapshot(organizationId, email)).toMatchObject({
       unresolved_count: "0",
       accepted_count: "1",
@@ -461,13 +462,13 @@ describe("CUT-admin governed-function behavior conformance", () => {
     });
     const rawToken = new URL(issued.resetUrl!).searchParams.get("token");
     expect(rawToken).toBeTruthy();
-    const storedToken = await systemDb(async (db) =>
-      db.query<{ token_hash: string }>(
-        `select token_hash from password_reset_tokens where user_id=$1`,
-        [fixture.targetUserId],
+    const storedToken = await migrationDb(async (db) =>
+      db.query<{ token_hash_matches: boolean }>(
+        `select (token_hash=$2) token_hash_matches from password_reset_tokens where user_id=$1`,
+        [fixture.targetUserId, hashToken(rawToken!)],
       ),
     );
-    expect(storedToken.rows[0]!.token_hash).toBe(hashToken(rawToken!));
+    expect(storedToken.rows[0]!.token_hash_matches).toBe(true);
 
     const duplicate = await requestPasswordResetAction(
       idleReset,
@@ -489,28 +490,23 @@ describe("CUT-admin governed-function behavior conformance", () => {
     claim.set("password", "SyntheticResetPass123!");
     await confirmPasswordResetAction(claim);
 
-    const afterClaim = await systemDb(async (db) =>
+    const afterClaim = await migrationDb(async (db) =>
       db.query<{
-        password_hash: string;
+        password_matches: boolean;
         active_sessions: string;
         revoked_sessions: string;
         reset_audit_count: string;
       }>(
-        `select u.password_hash,
+        `select (u.password_hash is not null and crypt($2,u.password_hash)=u.password_hash) password_matches,
          count(s.id) filter(where s.revoked_at is null)::text active_sessions,
          count(s.id) filter(where s.revoked_at is not null)::text revoked_sessions,
          (select count(*)::text from audit_events where entity_type='user' and entity_id=u.id and action='auth.password_reset') reset_audit_count
          from users u left join auth_sessions s on s.user_id=u.id
         where u.id=$1 group by u.id`,
-        [fixture.targetUserId],
+        [fixture.targetUserId, "SyntheticResetPass123!"],
       ),
     );
-    expect(
-      await bcrypt.compare(
-        "SyntheticResetPass123!",
-        afterClaim.rows[0]!.password_hash,
-      ),
-    ).toBe(true);
+    expect(afterClaim.rows[0]!.password_matches).toBe(true);
     expect(afterClaim.rows[0]).toMatchObject({
       active_sessions: "0",
       reset_audit_count: "1",
