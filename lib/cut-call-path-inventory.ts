@@ -29,7 +29,7 @@ export type CutCallPathEntry = {
   lanes: AccessLane[];
   identityTables: AuthIdentityTable[];
   coveredDirectCalls: Partial<Record<DirectAccessKind, number>>;
-  cutoverStatus?: 'pending' | 'governed-cutover-complete';
+  cutoverStatus?: 'pending' | 'governed-cutover-complete' | 'scoped-lane-cutover-complete';
   governedImplementation?: string;
   currentUse: string;
   cutoverRequirement: string;
@@ -554,6 +554,10 @@ const baseCutCallPathInventory: CutCallPathEntry[] = [
     priority: 'high'
   })
 ];
+const completedScopedLaneImplementations: Record<string, string> = {
+  'dashboard-migration-probe': 'Scoped-lane CUT complete: the latest schema migration metadata query executes inside the existing requireManagementContext organization-scoped management withDbContext payload; no direct anonymous pool query remains.'
+};
+
 const completedGovernedImplementations: Record<string, string> = {
   'auth-login-credential-verification': 'CUT complete: loginAction invokes auth_begin_password_login; password verification and constrained login projection are database-governed and no password hash crosses the application boundary.',
   'auth-login-throttle-recording': 'CUT complete: auth_begin_password_login enforces throttle/failure writes and auth_complete_password_login writes MFA failures/success atomically.',
@@ -573,14 +577,26 @@ const completedGovernedImplementations: Record<string, string> = {
 
 export const cutCallPathInventory: CutCallPathEntry[] = baseCutCallPathInventory.map((item) => {
   const governedImplementation = completedGovernedImplementations[item.id];
-  if (!governedImplementation) return { ...item, cutoverStatus: item.cutoverStatus ?? 'pending' };
-  return {
-    ...item,
-    coveredDirectCalls: {},
-    cutoverStatus: 'governed-cutover-complete',
-    governedImplementation,
-    currentUse: `Pre-cutover baseline: ${item.currentUse}`
-  };
+  if (governedImplementation) {
+    return {
+      ...item,
+      coveredDirectCalls: {},
+      cutoverStatus: 'governed-cutover-complete',
+      governedImplementation,
+      currentUse: `Pre-cutover baseline: ${item.currentUse}`
+    };
+  }
+  const scopedLaneImplementation = completedScopedLaneImplementations[item.id];
+  if (scopedLaneImplementation) {
+    return {
+      ...item,
+      coveredDirectCalls: {},
+      cutoverStatus: 'scoped-lane-cutover-complete',
+      governedImplementation: scopedLaneImplementation,
+      currentUse: `Pre-cutover baseline: ${item.currentUse}`
+    };
+  }
+  return { ...item, cutoverStatus: item.cutoverStatus ?? 'pending' };
 });
 
 

@@ -123,6 +123,10 @@ describe('CUT call-path inventory', () => {
       expect(item.coveredDirectCalls).toEqual({});
       expect(item.governedImplementation).toContain('auth_');
     }
+    const dashboardProbe = cutCallPathInventory.find((entry) => entry.id === 'dashboard-migration-probe');
+    expect(dashboardProbe?.cutoverStatus).toBe('scoped-lane-cutover-complete');
+    expect(dashboardProbe?.coveredDirectCalls).toEqual({});
+    expect(dashboardProbe?.governedImplementation).toContain('management withDbContext');
   });
 
   it('keeps the human checklist synchronized with every machine-readable entry', () => {
