@@ -138,7 +138,7 @@ type FixtureState = {
 async function arrangeFixtures(owner: Client, proof: string): Promise<FixtureState> {
   const organizationId = await queryScalar<string>(owner, `select id::text value from public.organizations where legal_name='Truck Provider LLC' and organization_type='carrier' and status='active' order by created_at asc limit 1`);
   const managementUserId = await queryScalar<string>(owner, `select id::text value from public.users where email='info@truckprovider.com' limit 1`);
-  const contractorUserId = await queryScalar<string>(owner, `select id::text value from public.users where email='synthetic.contractor1@example.invalid' limit 1`);
+  const contractorUserId = await queryScalar<string>(owner, `select id::text value from public.users where email='synthetic.contractor1@example.invalid' and status='active' limit 1`);
   if (!organizationId || !managementUserId || !contractorUserId) {
     throw new Error('scratch database lacks required seeded organization/management/contractor user fixtures');
   }
@@ -146,7 +146,7 @@ async function arrangeFixtures(owner: Client, proof: string): Promise<FixtureSta
     `select contractor_users.contractor_id::text,contractors.legal_name
        from public.contractor_users
        join public.contractors on contractors.id=contractor_users.contractor_id and contractors.organization_id=contractor_users.organization_id
-      where contractor_users.user_id=$1 and contractor_users.portal_status='active'
+      where contractor_users.user_id=$1 and contractor_users.portal_status='active' and contractors.status='active' and contractors.synthetic=true
       order by contractor_users.created_at asc
       limit 1`,
     [contractorUserId]
