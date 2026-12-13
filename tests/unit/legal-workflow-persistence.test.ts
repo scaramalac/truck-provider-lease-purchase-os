@@ -151,9 +151,9 @@ describe('Phase 11 legal workflow persistence', () => {
     const { contractorId, contractInstanceId } = await firstContractor(organizationId);
     const workflow = await systemDb(async (db) => syncLegalWorkflowChecklist(db, { organizationId, contractorId, contractInstanceId, facts }));
     const before = await systemDb(async (db) => db.query<{ state: string }>(`select state from legal_required_document_instances where organization_id=$1 and workflow_instance_id=$2 limit 1`, [organizationId, workflow.workflowInstanceId]));
-    await withDbContext({ organizationId, contractorId, actorType: 'contractor' }, async (db) => {
+    await expect(withDbContext({ organizationId, contractorId, actorType: 'contractor' }, async (db) => {
       await db.query(`update legal_required_document_instances set state='fully_executed' where organization_id=$1 and workflow_instance_id=$2`, [organizationId, workflow.workflowInstanceId]);
-    });
+    })).rejects.toThrow(/permission denied|row-level security|cannot write signing tables directly/i);
     const after = await systemDb(async (db) => db.query<{ state: string }>(`select state from legal_required_document_instances where organization_id=$1 and workflow_instance_id=$2 limit 1`, [organizationId, workflow.workflowInstanceId]));
     expect(after.rows[0]!.state).toBe(before.rows[0]!.state);
   });

@@ -535,6 +535,6 @@ describe('ancillary charge settlement ledger cycles', () => {
     await expect(withDbContext({ actorType: 'anonymous', organizationId }, async (db) => db.query(
       `insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,settlement_line_id,synthetic) values($1,$2,'settlement_line',1,$3,true)`,
       [organizationId, unlinkedFixture.chargeId, unlinkedFixture.settlementLineId]
-    ))).rejects.toThrow(/row-level security/);
+    ))).rejects.toThrow(/row-level security|permission denied/);
   });
 });

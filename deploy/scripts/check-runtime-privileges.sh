@@ -22,13 +22,32 @@ select 'audit_insert='||has_table_privilege(current_user,'public.audit_events','
 SQL
 )"
 
-expected='audit_insert=true,audit_update=false,ledger_insert=true,ledger_update=false,evidence_insert=true,evidence_update=false,approval_insert=true,approval_update=false,policy_insert=false,audit_hash_execute=false,workflow_evidence_execute=false,align_execute=false'
+run_psql() {
+  LPOS_DATABASE_URL="$DATABASE_URL" python3 deploy/scripts/pg_exec.py psql --no-psqlrc --quiet --tuples-only --no-align --set=ON_ERROR_STOP=1 --command "$1"
+}
 
-actual="$(LPOS_DATABASE_URL="$DATABASE_URL" python3 deploy/scripts/pg_exec.py psql --no-psqlrc --quiet --tuples-only --no-align --set=ON_ERROR_STOP=1 --command "$privilege_sql")"
+actor_class="$(run_psql 'select public.app_actor_type()')"
+case "$actor_class" in
+  management|system)
+    expected='audit_insert=true,audit_update=false,ledger_insert=true,ledger_update=false,evidence_insert=true,evidence_update=false,approval_insert=true,approval_update=false,policy_insert=false,audit_hash_execute=false,workflow_evidence_execute=false,align_execute=false'
+    ;;
+  contractor)
+    expected='audit_insert=true,audit_update=false,ledger_insert=false,ledger_update=false,evidence_insert=true,evidence_update=false,approval_insert=false,approval_update=false,policy_insert=false,audit_hash_execute=false,workflow_evidence_execute=false,align_execute=false'
+    ;;
+  anonymous)
+    expected='audit_insert=false,audit_update=false,ledger_insert=false,ledger_update=false,evidence_insert=false,evidence_update=false,approval_insert=false,approval_update=false,policy_insert=false,audit_hash_execute=false,workflow_evidence_execute=false,align_execute=false'
+    ;;
+  *)
+    echo "runtime privilege check failed: unhandled actor class" >&2
+    exit 1
+    ;;
+esac
+
+actual="$(run_psql "$privilege_sql")"
 
 if [[ "$actual" != "$expected" ]]; then
-  echo "runtime privilege check failed: $actual" >&2
+  echo "runtime privilege check failed for actor class $actor_class: $actual" >&2
   exit 1
 fi
 
-echo "runtime privilege check passed; no secret values were printed"
+echo "runtime privilege check passed for actor class $actor_class; no secret values were printed"

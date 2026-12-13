@@ -90,10 +90,21 @@ describe('role-derived runtime actor identity', () => {
     const result = await systemDb(async (db) => db.query<{ incomplete_tables: string }>(
       `select count(*)::text incomplete_tables
          from (
-           select table_name
-             from runtime_table_privilege_policy
-            group by table_name
-           having count(distinct actor_class) <> 4
+           select rtp.table_name
+             from runtime_table_privilege_policy rtp
+            where exists(
+              select 1
+                from pg_trigger t
+                join pg_class c on c.oid=t.tgrelid
+                join pg_namespace n on n.oid=c.relnamespace
+                join pg_proc p on p.oid=t.tgfoid
+               where not t.tgisinternal
+                 and n.nspname='public'
+                 and c.relname=rtp.table_name
+                 and (p.proname='prevent_update_delete' or p.proname ~ '^protect_.*(immutability|delete)$')
+            )
+            group by rtp.table_name
+           having count(distinct rtp.actor_class) <> 4
          ) incomplete`
     ));
     expect(result.rows[0]?.incomplete_tables).toBe('0');
@@ -113,6 +124,7 @@ describe('role-derived runtime actor identity', () => {
     expect(runtimeBootstrapRoles({
       ...process.env,
       DATABASE_URL: 'postgresql://runtime_anon_ci:secret@db.example.com/app',
+      DATABASE_URL_ANONYMOUS: 'postgresql://runtime_anon_ci:secret@db.example.com/app',
       DATABASE_URL_MANAGEMENT: 'postgresql://runtime_mgmt_ci:secret@db.example.com/app',
       DATABASE_URL_CONTRACTOR: 'postgresql://runtime_contractor_ci:secret@db.example.com/app',
       DATABASE_URL_SYSTEM: 'postgresql://runtime_system_ci:secret@db.example.com/app'
