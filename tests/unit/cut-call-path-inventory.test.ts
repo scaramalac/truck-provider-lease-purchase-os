@@ -130,6 +130,16 @@ describe('CUT call-path inventory', () => {
     expect(dashboardProbe?.governedImplementation).toContain('management withDbContext');
   });
 
+  it('marks the governed identity display projection cutovers complete with exact evidence', () => {
+    for (const id of ['legal-approval-actor-name-projection', 'compliance-owner-identity-projections']) {
+      const item = cutCallPathInventory.find((entry) => entry.id === id);
+      expect(item?.cutoverStatus, id).toBe('governed-cutover-complete');
+      expect(item?.coveredDirectCalls).toEqual({});
+      expect(item?.governedImplementation, id).toContain('auth_identity_user_projection');
+      expect(item?.governedImplementation, id).toContain('inactive-inclusive');
+    }
+  });
+
   it('accepts scoped-lane completion only for explicit nonsecret nonauthority metadata', () => {
     expect(Object.keys(completedScopedLaneImplementations)).toContain('dashboard-migration-probe');
     for (const id of Object.keys(completedScopedLaneImplementations)) {
