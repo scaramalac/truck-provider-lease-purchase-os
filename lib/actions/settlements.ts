@@ -5,6 +5,8 @@ import { requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
 import { addDaysIso, calculateSettlement } from '@/lib/settlements';
+import { sha256Canonical } from '@/lib/canonical-json';
+import { recordApprovalEvent, recordEvidenceReference } from '@/lib/evidence/approval-primitives';
 
 function integerCents(formData: FormData, key: string, fallback = 0) {
   const raw = String(formData.get(key) ?? '').trim();
@@ -241,6 +243,197 @@ async function ledgerAccountId(db: { query: (text: string, params?: unknown[]) =
   );
   if (!result.rows[0]) throw new Error(`missing ledger account ${code}`);
   return result.rows[0].id;
+}
+
+function correctionApprovalPermission(eventType: string) {
+  if (eventType === 'prepared') return 'financial.approval.prepare';
+  if (eventType === 'reviewed') return 'financial.approval.review';
+  if (eventType === 'approved') return 'financial.approval.approve';
+  return null;
+}
+
+function validateCorrectionApprovalInputs(formData: FormData) {
+  const eventType = requiredString(formData, 'correctionEventType');
+  const approvalRequestKey = requiredString(formData, 'correctionApprovalRequestKey');
+  if (!correctionApprovalPermission(eventType)) throw new Error('correction event type is invalid');
+  if (!/^[A-Za-z0-9_-]{16,128}$/.test(approvalRequestKey)) throw new Error('correction approval request key is invalid');
+  return { eventType, approvalRequestKey, decisionReason: optionalString(formData, 'correctionDecisionReason') };
+}
+
+async function correctionEvidenceId(db: Parameters<Parameters<typeof withDbContext>[1]>[0], input: {
+  organizationId: string;
+  externalReference: string;
+  idempotencyKey: string;
+  evidenceHash: string;
+  purpose: string;
+  submittedBy: string;
+  createIfMissing: boolean;
+}) {
+  const existing = await db.query<{ id: string; evidence_hash: string }>(
+    `select id,evidence_hash from evidence_references where organization_id=$1 and evidence_type='bank_reconciliation' and source_system='synthetic_financial_review' and external_reference=$2 and revision_identifier='original'`,
+    [input.organizationId, input.externalReference]
+  );
+  if (existing.rows[0]) {
+    if (existing.rows[0].evidence_hash !== input.evidenceHash) throw new Error('correction evidence does not match machine-verified correction facts');
+    return existing.rows[0].id;
+  }
+  if (!input.createIfMissing) throw new Error('correction approval requires prepared typed correction evidence');
+  const evidence = await recordEvidenceReference(db, {
+    organizationId: input.organizationId,
+    evidenceType: 'bank_reconciliation',
+    evidenceHash: input.evidenceHash,
+    subjectContentHash: input.evidenceHash,
+    purpose: input.purpose,
+    sourceSystem: 'synthetic_financial_review',
+    externalReference: input.externalReference,
+    idempotencyKey: input.idempotencyKey,
+    submittedBy: input.submittedBy,
+    actorType: 'management'
+  });
+  if (evidence.status === 'conflict') throw new Error('correction evidence idempotency conflict');
+  return evidence.id;
+}
+
+async function priorCorrectionApprovalId(db: Parameters<Parameters<typeof withDbContext>[1]>[0], input: {
+  organizationId: string;
+  subjectId: string;
+  sourceReference: string;
+  eventType: string;
+}) {
+  if (input.eventType === 'prepared') return null;
+  const requiredPriorType = input.eventType === 'reviewed' ? ['prepared','submitted'] : ['reviewed'];
+  const prior = await db.query<{ id: string }>(
+    `select id from approval_events
+      where organization_id=$1 and subject_type='other' and subject_id=$2 and approval_scope='financial' and source_reference=$3 and event_type=any($4::text[])
+      order by created_at desc limit 1`,
+    [input.organizationId, input.subjectId, input.sourceReference, requiredPriorType]
+  );
+  if (!prior.rows[0]) throw new Error('correction approval requires exact prior lifecycle lineage');
+  return prior.rows[0].id;
+}
+
+export async function advancePassThroughCorrectionApprovalAction(formData: FormData) {
+  const { eventType, approvalRequestKey, decisionReason } = validateCorrectionApprovalInputs(formData);
+  const context = await requirePermission(correctionApprovalPermission(eventType)!);
+  const chargeEventId = requiredString(formData, 'chargeEventId');
+  const settlementStatementId = requiredString(formData, 'settlementStatementId');
+  const cycleNumber = Number(requiredString(formData, 'cycleNumber'));
+  if (!Number.isSafeInteger(cycleNumber) || cycleNumber <= 0) throw new Error('correction cycle is invalid');
+  if (eventType !== 'prepared' && !decisionReason) redirect('/settlements?error=correction-decision-reason-required');
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+    const candidate = await db.query<{
+      settlement_line_id: string;
+      revenue_classification: string;
+      contractor_charge_cents: string;
+      commercial_revenue_cents: string;
+      commission_revenue_cents: string;
+      referral_revenue_cents: string;
+      amount_cents: string;
+      statement_status: string;
+      journal_links: string;
+    }>(
+      `select link.settlement_line_id,ce.revenue_classification,ce.contractor_charge_cents::text,ce.commercial_revenue_cents::text,ce.commission_revenue_cents::text,ce.referral_revenue_cents::text,
+              line.amount_cents::text,ss.status statement_status,
+              (select count(*)::text from ancillary_charge_ledger_links journal_link where journal_link.organization_id=link.organization_id and journal_link.charge_event_id=link.charge_event_id and journal_link.link_type='journal_entry' and journal_link.cycle_number=link.cycle_number) journal_links
+         from ancillary_charge_ledger_links link
+         join ancillary_service_charge_events ce on ce.organization_id=link.organization_id and ce.id=link.charge_event_id
+         join settlement_lines line on line.organization_id=link.organization_id and line.id=link.settlement_line_id
+         join settlement_statements ss on ss.organization_id=line.organization_id and ss.id=line.settlement_statement_id
+        where link.organization_id=$1 and link.charge_event_id=$2 and link.link_type='settlement_line' and link.cycle_number=$3 and ss.id=$4`,
+      [context.organizationId, chargeEventId, cycleNumber, settlementStatementId]
+    );
+    const row = candidate.rows[0];
+    if (!row) throw new Error('pass-through correction candidate is missing exact settlement linkage');
+    const commercialRevenue = Number(row.commercial_revenue_cents) + Number(row.commission_revenue_cents) + Number(row.referral_revenue_cents);
+    if (!['external_pass_through','government_pass_through'].includes(row.revenue_classification) || commercialRevenue !== 0 || row.journal_links !== '0' || row.statement_status !== 'posted' || Number(row.amount_cents) !== -Number(row.contractor_charge_cents)) {
+      throw new Error('pass-through correction candidate fails machine-verified zero-recognition facts');
+    }
+    const sourceReference = `pass-through-correction:${chargeEventId}:${cycleNumber}:${settlementStatementId}`;
+    const evidenceReference = `pass-through-correction-evidence:${chargeEventId}:${cycleNumber}:${settlementStatementId}`;
+    const evidenceHash = sha256Canonical({ chargeEventId, cycleNumber, settlementLineId: row.settlement_line_id, settlementStatementId, revenueClassification: row.revenue_classification, zeroRecognition: true });
+    const evidenceId = await correctionEvidenceId(db, {
+      organizationId: context.organizationId,
+      externalReference: evidenceReference,
+      idempotencyKey: `ptc-${chargeEventId}-${cycleNumber}-${settlementStatementId}`,
+      evidenceHash,
+      purpose: 'Synthetic reconciliation evidence for pass-through settlement correction approval',
+      submittedBy: context.session.userId,
+      createIfMissing: eventType === 'prepared'
+    });
+    const priorEventId = await priorCorrectionApprovalId(db, { organizationId: context.organizationId, subjectId: row.settlement_line_id, sourceReference, eventType });
+    const approval = await recordApprovalEvent(db, {
+      organizationId: context.organizationId,
+      subjectType: 'other',
+      subjectId: row.settlement_line_id,
+      approvalScope: 'financial',
+      eventType,
+      actorUserId: context.session.userId,
+      actorType: 'management',
+      priorEventId,
+      evidenceReferenceId: eventType === 'prepared' ? null : evidenceId,
+      idempotencyKey: approvalRequestKey,
+      sourceReference,
+      decisionReason
+    });
+    if (approval.status === 'conflict') throw new Error('correction approval idempotency conflict');
+  });
+  redirect('/settlements?correctionApproval=recorded');
+}
+
+export async function advanceAncillaryClassificationConfirmationAction(formData: FormData) {
+  const { eventType, approvalRequestKey, decisionReason } = validateCorrectionApprovalInputs(formData);
+  const context = await requirePermission(correctionApprovalPermission(eventType)!);
+  const chargeEventId = requiredString(formData, 'chargeEventId');
+  if (eventType !== 'prepared' && !decisionReason) redirect('/settlements?error=correction-decision-reason-required');
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+    const candidate = await db.query<{ revenue_classification: string; commercial_revenue_cents: string; commission_revenue_cents: string; referral_revenue_cents: string }>(
+      `select revenue_classification,commercial_revenue_cents::text,commission_revenue_cents::text,referral_revenue_cents::text
+         from ancillary_service_charge_events
+        where organization_id=$1 and id=$2 and classification_provenance='inferred_legacy'`,
+      [context.organizationId, chargeEventId]
+    );
+    const row = candidate.rows[0];
+    if (!row) throw new Error('classification confirmation requires an inferred legacy charge');
+    const commercialRevenue = Number(row.commercial_revenue_cents) + Number(row.commission_revenue_cents) + Number(row.referral_revenue_cents);
+    if (!['external_pass_through','government_pass_through'].includes(row.revenue_classification) || commercialRevenue !== 0) throw new Error('classification confirmation is limited to zero-revenue pass-through charges');
+    const sourceReference = `classification-confirmation:${chargeEventId}`;
+    const evidenceReference = `classification-confirmation-evidence:${chargeEventId}`;
+    const evidenceHash = sha256Canonical({ chargeEventId, revenueClassification: row.revenue_classification, classificationConfirmation: true });
+    const evidenceId = await correctionEvidenceId(db, {
+      organizationId: context.organizationId,
+      externalReference: evidenceReference,
+      idempotencyKey: `ptcc-${chargeEventId}`,
+      evidenceHash,
+      purpose: 'Synthetic reconciliation evidence for ancillary legacy classification confirmation',
+      submittedBy: context.session.userId,
+      createIfMissing: eventType === 'prepared'
+    });
+    const priorEventId = await priorCorrectionApprovalId(db, { organizationId: context.organizationId, subjectId: chargeEventId, sourceReference, eventType });
+    const approval = await recordApprovalEvent(db, {
+      organizationId: context.organizationId,
+      subjectType: 'other',
+      subjectId: chargeEventId,
+      approvalScope: 'financial',
+      eventType,
+      actorUserId: context.session.userId,
+      actorType: 'management',
+      priorEventId,
+      evidenceReferenceId: eventType === 'prepared' ? null : evidenceId,
+      idempotencyKey: approvalRequestKey,
+      sourceReference,
+      decisionReason
+    });
+    if (approval.status === 'conflict') throw new Error('classification confirmation approval idempotency conflict');
+    if (eventType === 'approved') {
+      await db.query(
+        `insert into ancillary_charge_correction_artifacts(organization_id,charge_event_id,artifact_type,classification_snapshot,cycle_attestation,reason,approval_event_id,created_by,synthetic)
+         values($1,$2,'classification_confirmation',$3,$4::jsonb,$5,$6,$7,true)
+         on conflict do nothing`,
+        [context.organizationId, chargeEventId, row.revenue_classification, JSON.stringify({ chargeEventId, revenueClassification: row.revenue_classification }), `Management-approved legacy classification confirmation: ${decisionReason}`, approval.id, context.session.userId]
+      );
+    }
+  });
+  redirect('/settlements?classificationConfirmation=recorded');
 }
 
 export async function reverseSettlementAction(formData: FormData) {

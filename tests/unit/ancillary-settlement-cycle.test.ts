@@ -3,8 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
-import { createClassificationConfirmationApprovalFixture, createPassThroughCorrectionApprovalFixture } from './pass-through-correction-test-helper';
-import { approveSettlementAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction } from '@/lib/actions/settlements';
+import { createPassThroughCorrectionApprovalFixture } from './pass-through-correction-test-helper';
+import { advanceAncillaryClassificationConfirmationAction, advancePassThroughCorrectionApprovalAction, approveSettlementAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction } from '@/lib/actions/settlements';
 
 const mocks = vi.hoisted(() => ({
   requirePermission: vi.fn()
@@ -217,16 +217,10 @@ describe('ancillary charge settlement ledger cycles', () => {
     ));
 
     await expect(reverseSettlementAction(settlementForm({ settlementId: firstSettlementId, reversalReason: 'synthetic unapproved pass-through reversal validation' }))).rejects.toThrow(/requires approved correction artifact/);
-    await systemDb(async (db) => createPassThroughCorrectionApprovalFixture(db, {
-      organizationId,
-      chargeEventId: setup.passThroughChargeId,
-      cycleNumber: 1,
-      settlementStatementId: firstSettlementId,
-      preparedBy: preparer!,
-      reviewedBy: approver!,
-      approvedBy: poster!,
-      tag: `first-${tag}`
-    }));
+    const correctionInput = { chargeEventId: setup.passThroughChargeId, cycleNumber: '1', settlementStatementId: firstSettlementId };
+    await expectActionRedirect(advancePassThroughCorrectionApprovalAction, settlementForm({ ...correctionInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptc-prepare-first-${tag}` }), preparer!, '/settlements?correctionApproval=recorded');
+    await expectActionRedirect(advancePassThroughCorrectionApprovalAction, settlementForm({ ...correctionInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptc-review-first-${tag}`, correctionDecisionReason: 'synthetic pass-through correction reviewed' }), approver!, '/settlements?correctionApproval=recorded');
+    await expectActionRedirect(advancePassThroughCorrectionApprovalAction, settlementForm({ ...correctionInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptc-approve-first-${tag}`, correctionDecisionReason: 'synthetic pass-through correction approved' }), poster!, '/settlements?correctionApproval=recorded');
     await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: firstSettlementId, reversalReason: 'synthetic exact reversal cycle validation' }), poster!, '/settlements?reversed=1');
 
     const reopened = await systemDb(async (db) => db.query<{ status: string; settlement_line_id: string; journal_entry_id: string; reversal_journal_entry_id: string; reversal_links: string }>(
@@ -420,19 +414,10 @@ describe('ancillary charge settlement ledger cycles', () => {
       [organizationId, fixture.chargeId, JSON.stringify(attestation), correctionApproval.approvalEventId, ownerId]
     ))).rejects.toThrow(/management-approved classification confirmation/);
 
-    const confirmationApproval = await systemDb(async (db) => createClassificationConfirmationApprovalFixture(db, {
-      organizationId,
-      chargeEventId: fixture.chargeId,
-      preparedBy: preparer!,
-      reviewedBy: approver!,
-      approvedBy: poster!,
-      tag: `legacy-confirm-${tag}`
-    }));
-    await systemDb(async (db) => db.query(
-      `insert into ancillary_charge_correction_artifacts(organization_id,charge_event_id,artifact_type,classification_snapshot,cycle_attestation,reason,approval_event_id,created_by,synthetic)
-       values($1,$2,'classification_confirmation','government_pass_through',$3::jsonb,'synthetic legacy classification confirmation',$4,$5,true)`,
-      [organizationId, fixture.chargeId, JSON.stringify({ chargeEventId: fixture.chargeId, revenueClassification: 'government_pass_through' }), confirmationApproval.approvalEventId, ownerId]
-    ));
+    const confirmationInput = { chargeEventId: fixture.chargeId };
+    await expectActionRedirect(advanceAncillaryClassificationConfirmationAction, settlementForm({ ...confirmationInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptcc-prepare-${tag}` }), preparer!, '/settlements?classificationConfirmation=recorded');
+    await expectActionRedirect(advanceAncillaryClassificationConfirmationAction, settlementForm({ ...confirmationInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptcc-review-${tag}`, correctionDecisionReason: 'legacy classification reviewed' }), approver!, '/settlements?classificationConfirmation=recorded');
+    await expectActionRedirect(advanceAncillaryClassificationConfirmationAction, settlementForm({ ...confirmationInput, correctionEventType: 'approved', correctionApprovalRequestKey: `ptcc-approve-${tag}`, correctionDecisionReason: 'legacy classification confirmed' }), poster!, '/settlements?classificationConfirmation=recorded');
     await systemDb(async (db) => db.query(
       `insert into ancillary_charge_correction_artifacts(organization_id,charge_event_id,cycle_number,artifact_type,classification_snapshot,cycle_attestation,reason,approval_event_id,created_by,synthetic)
        values($1,$2,1,'pass_through_reopening','government_pass_through',$3::jsonb,'synthetic confirmed legacy correction',$4,$5,true)`,

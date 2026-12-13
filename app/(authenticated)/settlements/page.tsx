@@ -1,6 +1,7 @@
+import { randomUUID } from 'node:crypto';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
-import { approveSettlementAction, createFreightTransactionAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction } from '@/lib/actions/settlements';
+import { advanceAncillaryClassificationConfirmationAction, advancePassThroughCorrectionApprovalAction, approveSettlementAction, createFreightTransactionAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction } from '@/lib/actions/settlements';
 import { buttonClass, Card, DataTable, Field, Pill, inputClass } from '@/components/ui/primitives';
 import { InteractiveTable } from '@/components/ui/interactive-table';
 import { ConfirmSubmitButton } from '@/components/ui/confirm-submit-button';
@@ -28,7 +29,27 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     );
     const lines = await db.query(`select sl.line_type,sl.description,sl.amount_cents::text,sl.contractual_basis,ss.id statement_id from settlement_lines sl join settlement_statements ss on ss.id=sl.settlement_statement_id and ss.organization_id=sl.organization_id where sl.organization_id=$1 order by sl.created_at desc limit 150`, [context.organizationId]);
     const reconciliations = await db.query(`select reconciliation_type,period_start::text,period_end::text,source_control_total_cents::text,ledger_control_total_cents::text,variance_cents::text,status from reconciliation_records where organization_id=$1 order by created_at desc limit 50`, [context.organizationId]);
-    return { contractors, contracts, freight, settlements, lines, reconciliations };
+    const correctionCandidates = await db.query(
+      `select ce.id charge_event_id,link.cycle_number,ss.id settlement_statement_id,sl.id settlement_line_id,c.legal_name,ce.invoice_number,ce.revenue_classification,ce.classification_provenance,sl.amount_cents::text,
+              (select ae.event_type from approval_events ae where ae.organization_id=sl.organization_id and ae.subject_type='other' and ae.subject_id=sl.id and ae.approval_scope='financial' and ae.source_reference=format('pass-through-correction:%s:%s:%s',ce.id,link.cycle_number,ss.id) order by ae.created_at desc limit 1) approval_stage
+         from ancillary_charge_ledger_links link
+         join ancillary_service_charge_events ce on ce.organization_id=link.organization_id and ce.id=link.charge_event_id
+         join settlement_lines sl on sl.organization_id=link.organization_id and sl.id=link.settlement_line_id
+         join settlement_statements ss on ss.organization_id=sl.organization_id and ss.id=sl.settlement_statement_id
+         join contractors c on c.organization_id=ce.organization_id and c.id=ce.contractor_id
+        where link.organization_id=$1 and link.link_type='settlement_line' and ss.status='posted' and ce.status in ('settled','paid') and ce.revenue_classification in ('external_pass_through','government_pass_through')
+          and not exists(select 1 from ancillary_charge_ledger_links journal_link where journal_link.organization_id=link.organization_id and journal_link.charge_event_id=link.charge_event_id and journal_link.link_type='journal_entry' and journal_link.cycle_number=link.cycle_number)
+        order by ss.created_at desc limit 50`, [context.organizationId]
+    );
+    const classificationCandidates = await db.query(
+      `select ce.id charge_event_id,c.legal_name,ce.invoice_number,ce.revenue_classification,ce.status,
+              (select ae.event_type from approval_events ae where ae.organization_id=ce.organization_id and ae.subject_type='other' and ae.subject_id=ce.id and ae.approval_scope='financial' and ae.source_reference=format('classification-confirmation:%s',ce.id) order by ae.created_at desc limit 1) approval_stage
+         from ancillary_service_charge_events ce join contractors c on c.organization_id=ce.organization_id and c.id=ce.contractor_id
+        where ce.organization_id=$1 and ce.classification_provenance='inferred_legacy' and ce.revenue_classification in ('external_pass_through','government_pass_through') and ce.status not in ('cancelled','reversed')
+          and not exists(select 1 from ancillary_charge_correction_artifacts artifact where artifact.organization_id=ce.organization_id and artifact.charge_event_id=ce.id and artifact.artifact_type='classification_confirmation')
+        order by ce.created_at desc limit 50`, [context.organizationId]
+    );
+    return { contractors, contracts, freight, settlements, lines, reconciliations, correctionCandidates, classificationCandidates };
   });
   const banners: Record<string, string> = {
     'duplicate-freight': 'Freight transaction rejected: this external record/revision already exists for the contractor.',
@@ -39,7 +60,8 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     'separation-of-duties': 'The preparer cannot approve the same settlement.',
     'negative-handling-required': 'Negative settlements require an approved handling method before approval.',
     'not-postable': 'Only approved unposted settlements can be posted.',
-    'closed-or-missing-period': 'Posting blocked because the accounting period is missing or closed.'
+    'closed-or-missing-period': 'Posting blocked because the accounting period is missing or closed.',
+    'correction-decision-reason-required': 'Correction approval review and decision require a documented reason.'
   };
   const settlementTableRows = data.settlements.rows.map((row) => ({
     id: row.id,
@@ -55,7 +77,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     ]
   }));
   return <div className="space-y-6">
-    <div><Pill tone="red">Real settlement posting disabled</Pill><h1 className="mt-3 text-3xl font-bold">Settlements</h1><a className="mt-2 inline-block text-sm font-semibold text-primary" href="/api/finance/general-ledger.csv">Export synthetic general ledger CSV</a><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic settlement workflow with freight control totals, approved-program compensation, documented deduction bases, separation of duties, exact integer-cent ledger posting, reconciliation records, and 15-day payment deadline tracking.</p>{Object.entries(params).map(([key, value]) => key === 'error' && value ? <p key={key} className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{banners[value] ?? value}</p> : null)}{params.freight ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic freight transaction recorded for settlement review.</p> : null}{params.draft ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic settlement draft created and reconciled to source freight.</p> : null}{params.approved ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement approved.</p> : null}{params.posted ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement posted to the balanced synthetic ledger.</p> : null}{params.reversed ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement correction reversal posted; original history preserved.</p> : null}</div>
+    <div><Pill tone="red">Real settlement posting disabled</Pill><h1 className="mt-3 text-3xl font-bold">Settlements</h1><a className="mt-2 inline-block text-sm font-semibold text-primary" href="/api/finance/general-ledger.csv">Export synthetic general ledger CSV</a><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic settlement workflow with freight control totals, approved-program compensation, documented deduction bases, separation of duties, exact integer-cent ledger posting, reconciliation records, and 15-day payment deadline tracking.</p>{Object.entries(params).map(([key, value]) => key === 'error' && value ? <p key={key} className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{banners[value] ?? value}</p> : null)}{params.freight ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic freight transaction recorded for settlement review.</p> : null}{params.draft ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic settlement draft created and reconciled to source freight.</p> : null}{params.approved ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement approved.</p> : null}{params.posted ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement posted to the balanced synthetic ledger.</p> : null}{params.reversed ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement correction reversal posted; original history preserved.</p> : null}{params.correctionApproval ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Pass-through correction approval lifecycle event recorded.</p> : null}{params.classificationConfirmation ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Legacy classification confirmation lifecycle event recorded.</p> : null}</div>
 
     <div className="grid gap-5 xl:grid-cols-2">
       {context.permissions.has('settlement.import') ? <Card title="Record synthetic freight transaction">
@@ -107,6 +129,41 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     </div>
 
     <Card title="Settlement statements" subtitle="Search, filter, sort, paginate, tune columns and preserve row-level lifecycle actions"><InteractiveTable tableKey="settlement-statements" caption="Settlement statements" headers={['Contractor', 'Period', 'Status', 'Linehaul', 'Accessorial', 'Compensation', 'Deductions', 'Net', 'Payment due', 'Negative handling', 'Journal', 'Actions']} rows={settlementTableRows} emptyMessage="No settlement records match the current view" /></Card>
+
+    {(context.permissions.has('financial.approval.prepare') || context.permissions.has('financial.approval.review') || context.permissions.has('financial.approval.approve')) ? <div className="grid gap-5 xl:grid-cols-2">
+      <Card title="Pass-through correction approvals" subtitle="Prepared, reviewed, and approved events must be recorded by distinct management actors before a zero-recognition pass-through charge can be reopened. The approval is bound to the exact charge, cycle, settlement line, and machine-verified reconciliation evidence.">
+        <DataTable headers={['Contractor','Charge/cycle','Classification','Stage','Approval action']} rows={data.correctionCandidates.rows.length ? data.correctionCandidates.rows.map((row) => [
+          row.legal_name,
+          `${row.invoice_number}; cycle ${row.cycle_number}; line ${money(row.amount_cents)}`,
+          `${row.revenue_classification}; ${row.classification_provenance}`,
+          row.approval_stage ?? 'not prepared',
+          <form key={`${row.charge_event_id}-${row.cycle_number}`} action={advancePassThroughCorrectionApprovalAction} className="grid min-w-64 gap-1 text-xs">
+            <input type="hidden" name="chargeEventId" value={row.charge_event_id} />
+            <input type="hidden" name="cycleNumber" value={row.cycle_number} />
+            <input type="hidden" name="settlementStatementId" value={row.settlement_statement_id} />
+            <input type="hidden" name="correctionApprovalRequestKey" value={randomUUID()} />
+            <select aria-label="Correction event type" className="input-compact" name="correctionEventType" defaultValue={row.approval_stage === 'reviewed' ? 'approved' : row.approval_stage ? 'reviewed' : 'prepared'}>{['prepared','reviewed','approved'].map((value) => <option key={value}>{value}</option>)}</select>
+            <input aria-label="Correction decision reason" className="input-compact" name="correctionDecisionReason" placeholder="required for review/approval" />
+            <button className="rounded bg-slate-800 px-2 py-1 text-white" type="submit">Record correction approval</button>
+          </form>
+        ]) : [['No pending pass-through correction candidates','insufficient data','—','—','—']]} />
+      </Card>
+      <Card title="Legacy classification confirmations" subtitle="Inferred legacy pass-through rows cannot support correction artifacts until management records the full financial approval lifecycle. Approval writes the machine-bound classification confirmation artifact.">
+        <DataTable headers={['Contractor','Charge','Classification/status','Stage','Approval action']} rows={data.classificationCandidates.rows.length ? data.classificationCandidates.rows.map((row) => [
+          row.legal_name,
+          row.invoice_number,
+          `${row.revenue_classification}; ${row.status}`,
+          row.approval_stage ?? 'not prepared',
+          <form key={row.charge_event_id} action={advanceAncillaryClassificationConfirmationAction} className="grid min-w-64 gap-1 text-xs">
+            <input type="hidden" name="chargeEventId" value={row.charge_event_id} />
+            <input type="hidden" name="correctionApprovalRequestKey" value={randomUUID()} />
+            <select aria-label="Classification confirmation event type" className="input-compact" name="correctionEventType" defaultValue={row.approval_stage === 'reviewed' ? 'approved' : row.approval_stage ? 'reviewed' : 'prepared'}>{['prepared','reviewed','approved'].map((value) => <option key={value}>{value}</option>)}</select>
+            <input aria-label="Classification decision reason" className="input-compact" name="correctionDecisionReason" placeholder="required for review/approval" />
+            <button className="rounded bg-slate-800 px-2 py-1 text-white" type="submit">Record classification approval</button>
+          </form>
+        ]) : [['No inferred legacy pass-through rows awaiting confirmation','insufficient data','—','—','—']]} />
+      </Card>
+    </div> : null}
 
     <div className="grid gap-5 xl:grid-cols-2">
       <Card title="Freight source transactions"><DataTable headers={['Contractor', 'Record', 'Date', 'Linehaul', 'Accessorial', 'Loaded/empty miles', 'Status']} rows={data.freight.rows.length ? data.freight.rows.map((row) => [row.legal_name, row.external_record_id, row.freight_date, money(row.linehaul_cents), money(row.accessorial_cents), `${row.loaded_miles ?? '—'} / ${row.empty_miles ?? '—'}`, row.status]) : [['—', 'No freight transactions yet', '—', '—', '—', '—', '—']]} /></Card>
