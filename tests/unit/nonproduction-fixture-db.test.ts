@@ -1,3 +1,4 @@
+import '../load-env-helper';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -79,6 +80,8 @@ describe('non-production migration-owner fixture access', () => {
     const helperSource = fs.readFileSync(path.join(process.cwd(), 'scripts/fixture-db.ts'), 'utf8');
     expect(helperSource).not.toMatch(/\bgrant\b/i);
     expect(helperSource).toContain('requireMigrationDatabaseUrl');
+    expect(helperSource).toContain('./migration-database-url');
+    expect(helperSource).not.toContain("from './migrate'");
     expect(helperSource).toContain('databaseUrlsUseDistinctRoles');
   });
 
