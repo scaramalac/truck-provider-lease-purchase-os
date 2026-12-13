@@ -30,6 +30,26 @@ async function approvedPostingBatch(db: PoolClient, organizationId: string, lega
   return batch.rows[0]!.id;
 }
 
+async function closedAccountingPeriodFixture(db: PoolClient, input: { organizationId: string; legalEntityId: string; closedBy: string; dayOffset: number; baseDate?: string }) {
+  const baseDate = input.baseDate ?? '1900-01-01';
+  const insertedPeriod = await db.query<{ id: string }>(
+    `insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status,closed_at,closed_by)
+     values($1,$2,$5::date+$4::int,($5::date+$4::int+30)::date,'closed',now(),$3)
+     on conflict do nothing returning id`,
+    [input.organizationId, input.legalEntityId, input.closedBy, input.dayOffset, baseDate]
+  );
+  const period = insertedPeriod.rows[0]?.id
+    ? { id: insertedPeriod.rows[0].id, status: 'closed' }
+    : (await db.query<{ id: string; status: string }>(
+      `select id,status from accounting_periods
+        where organization_id=$1 and legal_entity_id=$2 and period_start=$3::date+$4::int and period_end=($3::date+$4::int+30)::date`,
+      [input.organizationId, input.legalEntityId, baseDate, input.dayOffset]
+    )).rows[0];
+  if (!period) throw new Error('closed accounting period fixture missing');
+  if (period.status !== 'closed') throw new Error('closed accounting period fixture collision reused a non-closed period');
+  return period.id;
+}
+
 describe('PostgreSQL foundation controls', () => {
   it('has versioned migrations and critical foundation tables', async () => {
     await systemDb(async (db) => {
@@ -557,9 +577,8 @@ describe('PostgreSQL foundation controls', () => {
     const setup = await systemDb(async (db) => {
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
       const dayOffset = parseInt(tag.slice(0, 6), 16) % 1000;
-      const insertedPeriod = await db.query<{ id: string }>(`insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status,closed_at,closed_by) values($1,$2,date '2025-01-01' + $4::int,date '2025-01-31' + $4::int,'closed',now(),$3) on conflict do nothing returning id`, [organizationId, entity.rows[0]!.id, userId, dayOffset]);
-      const periodId = insertedPeriod.rows[0]?.id ?? (await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start=date '2025-01-01' + $3::int`, [organizationId, entity.rows[0]!.id, dayOffset])).rows[0]!.id;
-      return { entityId: entity.rows[0]!.id, periodId };
+      const periodId = await closedAccountingPeriodFixture(db, { organizationId, legalEntityId: entity.rows[0]!.id, closedBy: userId, dayOffset });
+      return { entityId: entity.rows[0]!.id, periodId, dayOffset };
     });
     await expect(systemDb(async (db) => {
       const accounts = await db.query<{ id: string; name: string }>(`select id,name from ledger_accounts where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and name in ('Cash','Contractor compensation expense')`, [organizationId]);
@@ -568,9 +587,29 @@ describe('PostgreSQL foundation controls', () => {
       const actors = await financialActors(db, organizationId, tag);
       const batchId = await approvedPostingBatch(db, organizationId, setup.entityId, `closed-${tag}`, actors);
       const lines = JSON.stringify([{ ledger_account_id: expense, debit_cents: 1000 },{ ledger_account_id: cash, credit_cents: 1000 }]);
-      const entryDate = new Date(Date.UTC(2025, 0, 16 + (parseInt(tag.slice(0, 6), 16) % 1000))).toISOString().slice(0, 10);
+      const entryDate = new Date(Date.UTC(1900, 0, 16 + setup.dayOffset)).toISOString().slice(0, 10);
       await db.query(`select post_journal_entry($1,$2,$3,$4,$7::date,'closed period',$5::jsonb,$6)`, [organizationId, setup.entityId, batchId, setup.periodId, lines, actors.poster, entryDate]);
     })).rejects.toThrow(/closed accounting period/);
+  });
+
+  it('rejects a closed-period fixture collision with an open seeded period', async () => {
+    const organizationId = await firstOrganization();
+    const userId = await firstUser();
+    await systemDb(async (db) => {
+      const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
+      const seededPeriod = await db.query<{ status: string }>(
+        `select status from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start=date '2026-01-01' and period_end=date '2026-01-31'`,
+        [organizationId, entity.rows[0]!.id]
+      );
+      expect(seededPeriod.rows[0]?.status).toBe('open');
+      await expect(closedAccountingPeriodFixture(db, {
+        organizationId,
+        legalEntityId: entity.rows[0]!.id,
+        closedBy: userId,
+        dayOffset: 365,
+        baseDate: '2025-01-01'
+      })).rejects.toThrow(/collision reused a non-closed period/);
+    });
   });
 
 
