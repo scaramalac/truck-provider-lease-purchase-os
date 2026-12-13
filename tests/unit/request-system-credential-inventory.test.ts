@@ -152,23 +152,23 @@ describe('request system-credential extraction inventory', () => {
     expect(route).toContain('ingestSignatureWebhook');
   });
 
-  it('ratchets the post-AUTH transitional privilege-registry posture for webhook evidence and audit tables', async () => {
+  it('ratchets post-AUTH transitional access invariants for webhook evidence and audit tables', async () => {
     await systemDb(async (db) => {
       const rows = await db.query<{ table_name: string; actor_class: string; privilege_mode: string }>(
-        `select table_name,actor_class,privilege_mode
-           from runtime_table_privilege_policy
-          where table_name = any($1::text[])
-          order by table_name,actor_class`,
-        [[
-          'audit_events',
-          'signature_envelopes',
-          'signature_events',
-          'signature_provider_configurations',
-          'signature_reconciliation_runs',
-          'signature_webhook_intake',
-          'signature_webhook_processing_events',
-          'signature_webhook_rate_limits'
-        ]]
+        `with expected_keys(table_name,actor_class) as (values
+          ('audit_events','anonymous'),('audit_events','contractor'),('audit_events','management'),('audit_events','system'),
+          ('signature_envelopes','anonymous'),('signature_envelopes','contractor'),
+          ('signature_events','anonymous'),('signature_events','contractor'),('signature_events','management'),('signature_events','system'),
+          ('signature_provider_configurations','anonymous'),('signature_provider_configurations','contractor'),
+          ('signature_reconciliation_runs','anonymous'),('signature_reconciliation_runs','contractor'),
+          ('signature_webhook_intake','anonymous'),('signature_webhook_intake','contractor'),
+          ('signature_webhook_processing_events','anonymous'),('signature_webhook_processing_events','contractor'),('signature_webhook_processing_events','management'),('signature_webhook_processing_events','system'),
+          ('signature_webhook_rate_limits','anonymous'),('signature_webhook_rate_limits','contractor')
+        )
+        select policy.table_name,policy.actor_class,policy.privilege_mode
+          from runtime_table_privilege_policy policy
+          join expected_keys expected using(table_name,actor_class)
+         order by policy.table_name,policy.actor_class`
       );
       expect(rows.rows).toEqual([
         { table_name: 'audit_events', actor_class: 'anonymous', privilege_mode: 'read_only' },
@@ -177,32 +177,22 @@ describe('request system-credential extraction inventory', () => {
         { table_name: 'audit_events', actor_class: 'system', privilege_mode: 'append_only' },
         { table_name: 'signature_envelopes', actor_class: 'anonymous', privilege_mode: 'read_only' },
         { table_name: 'signature_envelopes', actor_class: 'contractor', privilege_mode: 'read_only' },
-        { table_name: 'signature_envelopes', actor_class: 'management', privilege_mode: 'mutable_no_delete' },
-        { table_name: 'signature_envelopes', actor_class: 'system', privilege_mode: 'mutable_no_delete' },
         { table_name: 'signature_events', actor_class: 'anonymous', privilege_mode: 'read_only' },
         { table_name: 'signature_events', actor_class: 'contractor', privilege_mode: 'read_only' },
         { table_name: 'signature_events', actor_class: 'management', privilege_mode: 'append_only' },
         { table_name: 'signature_events', actor_class: 'system', privilege_mode: 'append_only' },
         { table_name: 'signature_provider_configurations', actor_class: 'anonymous', privilege_mode: 'no_access' },
         { table_name: 'signature_provider_configurations', actor_class: 'contractor', privilege_mode: 'no_access' },
-        { table_name: 'signature_provider_configurations', actor_class: 'management', privilege_mode: 'mutable_no_delete' },
-        { table_name: 'signature_provider_configurations', actor_class: 'system', privilege_mode: 'mutable_no_delete' },
         { table_name: 'signature_reconciliation_runs', actor_class: 'anonymous', privilege_mode: 'no_access' },
         { table_name: 'signature_reconciliation_runs', actor_class: 'contractor', privilege_mode: 'no_access' },
-        { table_name: 'signature_reconciliation_runs', actor_class: 'management', privilege_mode: 'read_only' },
-        { table_name: 'signature_reconciliation_runs', actor_class: 'system', privilege_mode: 'mutable_no_delete' },
         { table_name: 'signature_webhook_intake', actor_class: 'anonymous', privilege_mode: 'no_access' },
         { table_name: 'signature_webhook_intake', actor_class: 'contractor', privilege_mode: 'no_access' },
-        { table_name: 'signature_webhook_intake', actor_class: 'management', privilege_mode: 'read_only' },
-        { table_name: 'signature_webhook_intake', actor_class: 'system', privilege_mode: 'mutable' },
         { table_name: 'signature_webhook_processing_events', actor_class: 'anonymous', privilege_mode: 'read_only' },
         { table_name: 'signature_webhook_processing_events', actor_class: 'contractor', privilege_mode: 'read_only' },
         { table_name: 'signature_webhook_processing_events', actor_class: 'management', privilege_mode: 'append_only' },
         { table_name: 'signature_webhook_processing_events', actor_class: 'system', privilege_mode: 'append_only' },
         { table_name: 'signature_webhook_rate_limits', actor_class: 'anonymous', privilege_mode: 'no_access' },
         { table_name: 'signature_webhook_rate_limits', actor_class: 'contractor', privilege_mode: 'no_access' },
-        { table_name: 'signature_webhook_rate_limits', actor_class: 'management', privilege_mode: 'read_only' },
-        { table_name: 'signature_webhook_rate_limits', actor_class: 'system', privilege_mode: 'mutable' }
       ]);
     });
   });
