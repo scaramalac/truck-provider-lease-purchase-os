@@ -186,7 +186,10 @@ describe('Phase 12 consolidated requirements traceability', () => {
       'app/(authenticated)/reports/page.tsx'
     ]);
     const coverage = assessApplicationRouteCoverage(inventory, {
-      'responsive-matrix.spec.ts': "const paths=['\/dashboard']; AxeBuilder;",
+      'responsive-matrix.spec.ts': [
+        "await page.goto('\/dashboard');",
+        'const accessibility = await new AxeBuilder({ page }).analyze();'
+      ].join('\n'),
       'auth-shell.spec.ts': "await page.goto('\/reports?dateFrom=not-a-date'); expect(error).toBeTruthy();"
     });
     const dashboard = coverage.find((route) => route.path === '/dashboard');
@@ -196,6 +199,42 @@ describe('Phase 12 consolidated requirements traceability', () => {
     expect(dashboard?.coverageGaps).toContain('mobile-viewport');
     expect(reports?.errorPathSpecs).toEqual(['auth-shell.spec.ts']);
     expect(reports?.coverageGaps).toContain('responsive-viewport-matrix');
+  });
+
+  it('does not credit unrelated routes merely because a spec scans one route for accessibility', () => {
+    const inventory = inventoryApplicationRoutes([
+      'app/(authenticated)/dashboard/page.tsx',
+      'app/(authenticated)/reports/page.tsx'
+    ]);
+    const coverage = assessApplicationRouteCoverage(inventory, {
+      'mixed-evidence.spec.ts': [
+        "await page.goto('\/reports');",
+        "await page.goto('\/dashboard');",
+        'await expectNoSeriousAxe(page);',
+        "await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible();"
+      ].join('\n')
+    });
+    expect(coverage.find((route) => route.path === '/dashboard')?.accessibilitySpecs).toEqual(['mixed-evidence.spec.ts']);
+    expect(coverage.find((route) => route.path === '/reports')?.accessibilitySpecs).toEqual([]);
+    expect(coverage.find((route) => route.path === '/reports')?.coverageGaps).toContain('accessibility-scan');
+  });
+
+  it('does not confuse nested portal dynamic routes with management dynamic routes', () => {
+    const inventory = inventoryApplicationRoutes([
+      'app/(authenticated)/settlements/[id]/page.tsx',
+      'app/portal/settlements/[id]/page.tsx'
+    ]);
+    const coverage = assessApplicationRouteCoverage(inventory, {
+      'settlement-escrow.spec.ts': [
+        "test('portal statement renders', async ({ page }) => {",
+        "await expect(page).toHaveURL(new RegExp('/portal/settlements/00000000-0000-0000-0000-000000000000$'));",
+        'await expectNoSeriousAxe(page);',
+        '});'
+      ].join('\n')
+    });
+    expect(coverage.find((route) => route.path === '/settlements/[id]')?.directE2eSpecs).toEqual([]);
+    expect(coverage.find((route) => route.path === '/portal/settlements/[id]')?.directE2eSpecs).toEqual(['settlement-escrow.spec.ts']);
+    expect(coverage.find((route) => route.path === '/portal/settlements/[id]')?.accessibilitySpecs).toEqual(['settlement-escrow.spec.ts']);
   });
 
   it('matches dynamic API route words without confusing endpoint suffixes', () => {

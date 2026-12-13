@@ -62,14 +62,14 @@ function escapeRegExp(value: string) {
 }
 
 function sourceReferencesStaticPath(source: string, routePath: string) {
-  return new RegExp(`${escapeRegExp(routePath)}(?:[?'"\`\\s)]|$)`).test(source);
+  return new RegExp(`(^|[^A-Za-z0-9_/-])${escapeRegExp(routePath)}(?:[?'"\`\\s)]|$)`).test(source);
 }
 
 function dynamicRoutePattern(routePath: string) {
   const pattern = routePath.split('/').filter(Boolean).map((segment) => (
     segment.includes('[') ? '[^/\\s\'"`?]+' : escapeRegExp(segment)
   )).join('/');
-  return new RegExp(`/${pattern}(?:[?'"\`\\s)]|$)`);
+  return new RegExp(`(^|[^A-Za-z0-9_/-])/${pattern}(?:[?'"\`\\s)]|$)`);
 }
 
 function hasNavigationalLinkClick(source: string) {
@@ -101,6 +101,31 @@ function specHasRouteErrorPath(source: string, route: ApplicationRouteInventoryE
   });
 }
 
+function isAccessibilityEvidenceText(source: string) {
+  return /AxeBuilder|expectNoSerious(?:AccessibilityViolations|Axe)|accessibility\.violations/i.test(source);
+}
+
+function specHasRouteAccessibilityEvidence(source: string, route: ApplicationRouteInventoryEntry) {
+  if (!isAccessibilityEvidenceText(source)) return false;
+  const lines = source.split('\n');
+  const blockByLine: number[] = [];
+  let block = 0;
+  lines.forEach((line, index) => {
+    if (/^(?:async\s+function\s+\w+|test\()/.test(line)) block += 1;
+    blockByLine[index] = block;
+  });
+  return lines.some((line, index) => {
+    if (!specReferencesRoute(line, route, false)) return false;
+    for (let cursor = index; cursor < Math.min(lines.length, index + 31); cursor += 1) {
+      if (blockByLine[cursor] !== blockByLine[index]) break;
+      if (isAccessibilityEvidenceText(lines[cursor]!)) return true;
+      if (cursor === index) continue;
+      if (/\bpage\.goto\(/.test(lines[cursor]!) || /getByRole\(\s*['"]link['"][^\n;]*\)\.click\(/.test(lines[cursor]!)) break;
+    }
+    return false;
+  });
+}
+
 export function assessApplicationRouteCoverage(
   routes: ApplicationRouteInventoryEntry[],
   specSources: Record<string, string>
@@ -110,7 +135,7 @@ export function assessApplicationRouteCoverage(
     const referencingSpecs = specs.filter(([, source]) => specReferencesRoute(source, route)).map(([name]) => name);
     const responsiveSpecs = specs.filter(([name, source]) => name.includes('responsive-matrix') && specReferencesRoute(source, route, false)).map(([name]) => name);
     const mobileSpecs = specs.filter(([name, source]) => name.includes('mobile-accessibility') && specReferencesRoute(source, route, false)).map(([name]) => name);
-    const accessibilitySpecs = specs.filter(([name, source]) => source.includes('AxeBuilder') && specReferencesRoute(source, route, false)).map(([name]) => name);
+    const accessibilitySpecs = specs.filter(([name, source]) => specHasRouteAccessibilityEvidence(source, route)).map(([name]) => name);
     const errorPathSpecs = specs.filter(([name, source]) => specHasRouteErrorPath(source, route)).map(([name]) => name);
     const coverageGaps: string[] = [];
     if (!referencingSpecs.length) coverageGaps.push(route.kind === 'api' ? 'api-contract-e2e' : 'direct-e2e');
