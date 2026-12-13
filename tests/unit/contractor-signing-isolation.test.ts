@@ -180,8 +180,11 @@ describe('contractor signing database write isolation', () => {
       return { tablePrivileges: tablePrivileges.rows, projectionPrivileges: projectionPrivileges.rows, functionPrivileges: functionPrivileges.rows, alignCanExecute: alignPrivilege.rows[0]!.can_execute };
     });
 
+    const contractorRole = await systemDb(async (db) => db.query<{ role_name: string }>(
+      `select role_name from runtime_actor_role_policy where actor_class='contractor' and lane='request_runtime' and enabled limit 1`
+    ));
     expect(result.tablePrivileges).toHaveLength(triggerProtectedRegistryTables.length);
-    expect(result.tablePrivileges.every((row) => row.role_name === 'lpos_runtime_contractor')).toBe(true);
+    expect(result.tablePrivileges.every((row) => row.role_name === contractorRole.rows[0]!.role_name)).toBe(true);
     for (const row of result.tablePrivileges) {
       expect(row.can_select, `${row.table_name} select`).toBe(true);
       expect(row.can_insert, `${row.table_name} insert`).toBe(legitimateContractorInsertTables.has(row.table_name));
