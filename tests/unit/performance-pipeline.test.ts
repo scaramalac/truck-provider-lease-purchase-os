@@ -4,6 +4,7 @@ import { getPool, systemDb } from '@/lib/db';
 import { getEnv } from '@/lib/env';
 import { reseedPerformanceSettlementFixtures } from '@/scripts/performance-seed';
 import { migrationDatabaseUrl } from '@/scripts/migration-env';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { firstOrganization, firstUser } from './helpers';
 
 describe('synthetic performance fleet and calculation pipeline', () => {
@@ -77,6 +78,7 @@ describe('synthetic performance fleet and calculation pipeline', () => {
   it('preserves reversal lineage through repeated fixture settlement reseeding', async () => {
     const organizationId = await firstOrganization();
     const ownerId = await firstUser();
+    const actors = await migrationFixtureDb(async (db) => db.query<{ email: string; id: string }>(`select email,id from users where email in ('synthetic.controller@example.invalid','synthetic.accounting@example.invalid')`, []));
     const client = await getPool(getEnv().DATABASE_URL_SYSTEM).connect();
     try {
       await client.query('begin');
@@ -95,7 +97,6 @@ describe('synthetic performance fleet and calculation pipeline', () => {
       );
       const target = targetResult.rows[0];
       if (!target) throw new Error('posted journaled performance fixture settlement missing');
-      const actors = await client.query<{ email: string; id: string }>(`select email,id from users where email in ('synthetic.controller@example.invalid','synthetic.accounting@example.invalid')`, []);
       const controllerId = actors.rows.find((row) => row.email === 'synthetic.controller@example.invalid')?.id;
       const posterId = actors.rows.find((row) => row.email === 'synthetic.accounting@example.invalid')?.id;
       if (!controllerId || !posterId) throw new Error('synthetic reversal actors missing');
