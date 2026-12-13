@@ -38,6 +38,40 @@ export function requireMigrationDatabaseUrl(env: NodeJS.ProcessEnv = process.env
   return url;
 }
 
+function databaseUrlUsername(databaseUrl: string | undefined) {
+  if (!databaseUrl?.trim()) return undefined;
+  const username = decodeURIComponent(new URL(databaseUrl).username);
+  return username || undefined;
+}
+
+export function runtimeBootstrapRoles(env: NodeJS.ProcessEnv = process.env) {
+  return {
+    management: databaseUrlUsername(env.DATABASE_URL_MANAGEMENT),
+    contractor: databaseUrlUsername(env.DATABASE_URL_CONTRACTOR),
+    anonymous: databaseUrlUsername(env.DATABASE_URL_ANONYMOUS ?? env.DATABASE_URL),
+    system: databaseUrlUsername(env.DATABASE_URL_SYSTEM)
+  };
+}
+
+async function alignRegisteredRuntimeRoles(client: PoolClient) {
+  const registry = await client.query<{ name: string | null }>(`select to_regclass('public.runtime_actor_role_policy')::text name`);
+  if (!registry.rows[0]?.name) return;
+
+  const roles = await client.query<{ role_name: string }>(
+    `select role_name
+       from runtime_actor_role_policy
+      where enabled
+        and lane in ('request_runtime','controlled_system')
+      order by role_name`
+  );
+  for (const role of roles.rows) {
+    await client.query('select public.align_runtime_privileges($1)', [role.role_name]);
+  }
+  if (roles.rows.length) {
+    console.log(`runtime privileges aligned for ${roles.rows.length} actor roles`);
+  }
+}
+
 function validationError(errors: string[]) {
   return new Error(`Migration governance validation failed:\n- ${errors.join('\n- ')}`);
 }
@@ -177,6 +211,13 @@ export async function runMigrations(options: { migrationDir?: string; connection
   try {
     await client.query('begin');
     await client.query('select pg_advisory_xact_lock(72741001)');
+    for (const [actorClass, roleName] of Object.entries(runtimeBootstrapRoles())) {
+      if (roleName) {
+        await client.query('select set_config($1,$2,true)', [`runtime_bootstrap.${actorClass}_role`, roleName]);
+      }
+    }
+    // Pre-0223 migrations still read this legacy GUC while they are being applied;
+    // migration 0223 replaces authority resolution with authenticated role mapping.
     await client.query(`select set_config('app.actor_type','system',true)`);
     await client.query(`create table if not exists schema_migrations (
       filename text primary key,
@@ -190,6 +231,7 @@ export async function runMigrations(options: { migrationDir?: string; connection
     }
 
     const result = await executeMigrationPlan(client, migrationDir, planned);
+    await alignRegisteredRuntimeRoles(client);
     await client.query('commit');
     console.log('migrations complete');
     return result;

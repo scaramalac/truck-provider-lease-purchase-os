@@ -28,7 +28,8 @@ Every deployable environment has these independent attributes:
 - `APP_ENV`: exact environment name;
 - `APP_URL`: canonical external URL;
 - `APP_VERSION`: commit/release SHA;
-- `DATABASE_URL`: least-privileged runtime role;
+- `DATABASE_URL`: low-privilege anonymous/pre-tenant runtime role, with `DATABASE_URL_MANAGEMENT` and `DATABASE_URL_CONTRACTOR` as separate authenticated actor runtime roles;
+- `DATABASE_URL_SYSTEM`: controlled system-lane role only where a controlled job explicitly requires it, never in the long-running staging/production request-runtime secret scope;
 - database-level `app.environment` setting matching `APP_ENV`, used as a destructive-restore safety identity check;
 - `MIGRATION_DATABASE_URL`: migration owner role used only by migration jobs;
 - `BACKUP_DATABASE_URL`: backup-capable role used only by controlled backup jobs, never by the runtime application;
@@ -36,7 +37,7 @@ Every deployable environment has these independent attributes:
 - `PRIVATE_STORAGE_ROOT`: environment-specific private storage location;
 - secret references for email/storage/monitoring/provider adapters.
 
-The validation script in `deploy/scripts/validate-environment.sh` checks the contract without needing a cloud provider. It intentionally rejects localhost databases, placeholder values, inherited preview bypasses, mismatched operator confirmation, and shared database role identities across runtime, migration, and backup credentials for staging/production.
+The validation script in `deploy/scripts/validate-environment.sh` checks the contract without needing a cloud provider. It intentionally rejects localhost databases, placeholder values, inherited preview bypasses, mismatched operator confirmation, and shared database role identities across anonymous, management, contractor, controlled-system, migration, and backup credentials for staging/production.
 
 ## IaC skeleton
 
@@ -55,7 +56,8 @@ New scripts are intentionally provider-independent:
 - `deploy/scripts/validate-environment.sh` — validates deployment environment shape and safety confirmations;
 - `deploy/scripts/backup-database.sh` — creates a compressed PostgreSQL custom-format backup plus SHA-256 manifest;
 - `deploy/scripts/restore-database.sh` — restores a backup into an explicitly named target only after destructive-restore confirmation;
-- `deploy/scripts/grant-runtime-access.sh` — reapplies migration-governed least-privilege runtime database grants after migrations or restore drills;
+- `deploy/scripts/provision-runtime-roles.py` — provisions separated synthetic actor login roles before migrations without printing credential material;
+- `deploy/scripts/grant-runtime-access.sh` — reapplies migration-governed least-privilege actor database grants after migrations or restore drills;
 - `deploy/scripts/staging-smoke.sh` — validates the environment, runs migrations twice, applies runtime grants, seeds synthetic data, and optionally runs repository validation commands.
 
 These scripts do not deploy. They are operational primitives a future CI/CD or manual staging runbook can call.
@@ -70,7 +72,7 @@ This skeleton is acceptable only for controlled synthetic integration review. It
 
 1. Replace or strengthen mutable database-level `app.environment` as the destructive-restore identity control with provider-controlled immutable environment metadata, separate restore credentials, or dual-control evidence that cannot be changed by the target database role.
 
-Runtime table/function privilege governance is implemented separately in migration `0221_runtime_privilege_governance.sql` and documented in `docs/PHASE13_RUNTIME_PRIVILEGE_GOVERNANCE.md`; controlled integration must carry that migration and grant-script correction together with this infrastructure skeleton. The remaining restore-identity blocker is intentionally documented rather than implemented here because production security-model changes require coordinator approval.
+Runtime table/function privilege governance is implemented separately in migration `0221_runtime_privilege_governance.sql` and documented in `docs/PHASE13_RUNTIME_PRIVILEGE_GOVERNANCE.md`; controlled integration must carry that migration and grant-script correction together with this infrastructure skeleton. Runtime actor identity enforcement and role-aware privilege alignment are implemented in migration `0223_role_derived_actor_identity.sql` and documented in `docs/PHASE13_RUNTIME_ACTOR_IDENTITY.md`. The remaining restore-identity and system-lane extraction blockers are intentionally documented rather than implemented here because production security-model changes require coordinator approval.
 
 ## Non-goals for this phase slice
 
@@ -80,4 +82,4 @@ Runtime table/function privilege governance is implemented separately in migrati
 - no database migration;
 - no production contractor/legal/financial operation;
 - no provider-specific API integration;
-- no shared CI workflow edit.
+- no provider-specific production deployment automation; CI bootstrap edits are limited to explicit synthetic role provisioning required by migration `0223`.

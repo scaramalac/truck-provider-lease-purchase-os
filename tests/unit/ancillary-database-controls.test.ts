@@ -117,6 +117,7 @@ describe('ancillary database controls', () => {
       [setup.organizationId, created.electionId, wrongCanonicalEvidence.evidenceReferenceId, wrongCanonicalEvidence.requestKey]
     ))).rejects.toThrow(/terms hash does not match exact disclosure content/);
     await expect(systemDb(async (db) => db.query(`update contractor_service_elections set terms_disclosure_hash=$3 where organization_id=$1 and id=$2`, [setup.organizationId, created.electionId, hash64(`mutated-${tag}`)]))).rejects.toThrow(/consent evidence are immutable/);
+    await expect(systemDb(async (db) => db.query(`update contractor_service_elections set effective_start=current_date where organization_id=$1 and id=$2`, [setup.organizationId, created.electionId]))).rejects.toThrow(/consent evidence are immutable/);
     const status = await systemDb(async (db) => db.query<{ status: string; terms_disclosure_hash: string }>(`select status,terms_disclosure_hash from contractor_service_elections where organization_id=$1 and id=$2`, [setup.organizationId, created.electionId]));
     expect(status.rows[0]).toMatchObject({ status: 'elected_pending_activation', terms_disclosure_hash: created.termsHash });
   });
@@ -398,7 +399,24 @@ describe('ancillary database controls', () => {
       if (!accountingPeriodId) {
         accountingPeriodId = (await db.query<{ id: string }>(`insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status) values($1,$2,current_date,current_date,'open') returning id`, [setup.organizationId, setup.entityId])).rows[0]!.id;
       }
-      const batch = await db.query<{ id: string }>(`insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic) values($1,$2,'test_reversal',$3,'approved',$4,(select id from users where id<>$4 order by created_at limit 1),true) returning id`, [setup.organizationId, setup.entityId, `closed-reversal-${tag}`, ownerId]);
+      const approver = await db.query<{ user_id: string }>(
+        `select ur.user_id
+           from user_roles ur
+           join role_permissions rp on rp.role_code=ur.role_code
+           join organization_memberships om on om.organization_id=ur.organization_id and om.user_id=ur.user_id
+           join users u on u.id=ur.user_id
+          where ur.organization_id=$1
+            and ur.user_id<>$2
+            and ur.revoked_at is null
+            and om.membership_status='active'
+            and u.status='active'
+            and rp.permission_code='ledger.approve'
+          order by ur.granted_at
+          limit 1`,
+        [setup.organizationId, ownerId]
+      );
+      if (!approver.rows[0]) throw new Error('ledger approval fixture requires an active distinct approver');
+      const batch = await db.query<{ id: string }>(`insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic) values($1,$2,'test_reversal',$3,'approved',$4,$5,true) returning id`, [setup.organizationId, setup.entityId, `closed-reversal-${tag}`, ownerId, approver.rows[0]!.user_id]);
       const accounts = await db.query<{ id: string }>(`select id from ledger_accounts where organization_id=$1 and legal_entity_id=$2 order by created_at limit 2`, [setup.organizationId, setup.entityId]);
       if (accounts.rows.length < 2) throw new Error('two synthetic ledger accounts required');
       const insertPostedEntry = async (memo: string, reversalOfId: string | null, inverse = false) => {

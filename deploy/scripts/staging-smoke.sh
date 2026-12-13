@@ -20,7 +20,12 @@ npm run db:migrate
 
 echo "applying least-privilege runtime database grants"
 bash deploy/scripts/grant-runtime-access.sh
-bash deploy/scripts/check-runtime-privileges.sh
+for variable in DATABASE_URL DATABASE_URL_MANAGEMENT DATABASE_URL_CONTRACTOR DATABASE_URL_SYSTEM; do
+  url="${!variable:-}"
+  if [[ -n "$url" ]]; then
+    DATABASE_URL="$url" bash deploy/scripts/check-runtime-privileges.sh
+  fi
+done
 
 echo "seeding synthetic fixtures only"
 npm run db:seed

@@ -2,7 +2,7 @@ import '../load-env-helper';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
-import { firstOrganization, firstUser, suffix } from './helpers';
+import { firstContractor, firstOrganization, firstUser, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 
 describe('contractor portal mutation and exposure boundary', () => {
@@ -75,9 +75,9 @@ describe('contractor portal mutation and exposure boundary', () => {
   it('proves contractor service election inserts are scoped to the authenticated contractor identity', async () => {
     const organizationId = await firstOrganization();
     const userId = await firstUser();
+    const contractorAId = await firstContractor(organizationId);
     const tag = suffix();
     const fixture = await systemDb(async (db) => {
-      const contractorA = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Election Contractor A ${tag}`]);
       const contractorB = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Election Contractor B ${tag}`]);
       const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 order by created_at limit 1`, [organizationId]);
       const service = await db.query<{ id: string }>(
@@ -109,16 +109,15 @@ describe('contractor portal mutation and exposure boundary', () => {
       const rentalAssignment = await db.query<{ id: string }>(
         `insert into rental_equipment_assignments(organization_id,rental_equipment_item_id,contractor_id,status,rental_start,weekly_charge_cents,synthetic)
          values($1,$2,$3,'active',current_date,1000,true) returning id`,
-        [organizationId, rentalItem.rows[0]!.id, contractorA.rows[0]!.id]
+        [organizationId, rentalItem.rows[0]!.id, contractorAId]
       );
       const maintenanceOrder = await db.query<{ id: string }>(
         `insert into maintenance_service_orders(organization_id,contractor_id,service_category,service_provider_entity_id,description,invoice_number,status,selling_price_cents,synthetic)
          values($1,$2,'preventive_maintenance',$3,'Boundary maintenance',$4,'completed',5000,true) returning id`,
-        [organizationId, contractorA.rows[0]!.id, entity.rows[0]!.id, `MO-${tag}`]
+        [organizationId, contractorAId, entity.rows[0]!.id, `MO-${tag}`]
       );
-      await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active') on conflict do nothing`, [organizationId, contractorA.rows[0]!.id, userId]);
-      const consent = await createAncillaryConsentFixture(db, { organizationId, contractorId: contractorA.rows[0]!.id, serviceId: service.rows[0]!.id, priceVersionId: version.rows[0]!.id, submittedBy: userId, tag: `boundary-${tag}` });
-      return { contractorA: contractorA.rows[0]!.id, contractorB: contractorB.rows[0]!.id, entityId: entity.rows[0]!.id, serviceId: service.rows[0]!.id, versionId: version.rows[0]!.id, draftVersionId: draftVersion.rows[0]!.id, futureVersionId: futureVersion.rows[0]!.id, rentalAssignmentId: rentalAssignment.rows[0]!.id, maintenanceOrderId: maintenanceOrder.rows[0]!.id, consentEvidenceReferenceId: consent.evidenceReferenceId, consentRequestKey: consent.requestKey, termsHash: consent.termsHash, termsPayload: consent.termsPayload, termsCanonical: consent.termsCanonical };
+      const consent = await createAncillaryConsentFixture(db, { organizationId, contractorId: contractorAId, serviceId: service.rows[0]!.id, priceVersionId: version.rows[0]!.id, submittedBy: userId, tag: `boundary-${tag}` });
+      return { contractorA: contractorAId, contractorB: contractorB.rows[0]!.id, entityId: entity.rows[0]!.id, serviceId: service.rows[0]!.id, versionId: version.rows[0]!.id, draftVersionId: draftVersion.rows[0]!.id, futureVersionId: futureVersion.rows[0]!.id, rentalAssignmentId: rentalAssignment.rows[0]!.id, maintenanceOrderId: maintenanceOrder.rows[0]!.id, consentEvidenceReferenceId: consent.evidenceReferenceId, consentRequestKey: consent.requestKey, termsHash: consent.termsHash, termsPayload: consent.termsPayload, termsCanonical: consent.termsCanonical };
     });
     await withDbContext({ actorType: 'contractor', organizationId, contractorId: fixture.contractorA }, async (db) => {
       const visibleVersions = await db.query<{ id: string }>(`select price_version_id id from contractor_ancillary_price_options where organization_id=$1 and service_catalog_id=$2 order by version`, [organizationId, fixture.serviceId]);

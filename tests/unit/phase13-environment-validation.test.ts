@@ -13,7 +13,9 @@ function environment(overrides: Record<string, string> = {}): NodeJS.ProcessEnv 
     APP_ENV: 'staging',
     APP_URL: 'https://staging.example.com',
     APP_VERSION: 'test-commit',
-    DATABASE_URL: 'postgresql://lpos_runtime:runtime-password@db.example.com:5432/lpos_staging',
+    DATABASE_URL: 'postgresql://lpos_runtime_anonymous:anonymous-password@db.example.com:5432/lpos_staging',
+    DATABASE_URL_MANAGEMENT: 'postgresql://lpos_runtime_management:management-password@db.example.com:5432/lpos_staging',
+    DATABASE_URL_CONTRACTOR: 'postgresql://lpos_runtime_contractor:contractor-password@db.example.com:5432/lpos_staging',
     MIGRATION_DATABASE_URL: 'postgresql://lpos_migration:migration-password@db.example.com:5432/lpos_staging',
     BACKUP_DATABASE_URL: 'postgresql://lpos_backup:backup-password@db.example.com:5432/lpos_staging',
     AUTH_SECRET: 'a'.repeat(32),
@@ -49,6 +51,11 @@ function backupFixture(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
     '#!/usr/bin/env bash\nset -euo pipefail\nout=""\nfor arg in "$@"; do\n  if [[ "$arg" == --file=* ]]; then out="${arg#--file=}"; fi\ndone\n[[ -n "$out" ]] || exit 2\nprintf synthetic-dump > "$out"\n',
     { mode: 0o755 }
   );
+  writeFileSync(
+    path.join(bin, 'psql'),
+    '#!/usr/bin/env bash\nif [[ "${LPOS_TEST_PSQL_FAIL:-}" == "1" ]]; then\n  echo registry unavailable >&2\n  exit 1\nfi\nprintf "%s\\n" lpos_runtime_anonymous lpos_runtime_contractor lpos_runtime_management lpos_runtime_system\n',
+    { mode: 0o755 }
+  );
   return {
     ...env,
     PATH: `${bin}:${env.PATH ?? ''}`,
@@ -65,8 +72,7 @@ describe('Phase 13 database role isolation validation', () => {
 
   it('rejects runtime and migration URLs with the same user but different passwords', () => {
     const result = runValidate(environment({
-      DATABASE_URL: 'postgresql://lpos_runtime:runtime-password@db.example.com:5432/lpos_staging',
-      MIGRATION_DATABASE_URL: 'postgresql://lpos_runtime:migration-password@db.example.com:5432/lpos_staging'
+      MIGRATION_DATABASE_URL: 'postgresql://lpos_runtime_anonymous:migration-password@db.example.com:5432/lpos_staging'
     }));
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('DATABASE_URL and MIGRATION_DATABASE_URL must use distinct database roles');
@@ -74,8 +80,7 @@ describe('Phase 13 database role isolation validation', () => {
 
   it('rejects runtime and backup URLs with the same user but different passwords', () => {
     const result = runValidate(environment({
-      DATABASE_URL: 'postgresql://lpos_runtime:runtime-password@db.example.com:5432/lpos_staging',
-      BACKUP_DATABASE_URL: 'postgresql://lpos_runtime:backup-password@db.example.com:5432/lpos_staging'
+      BACKUP_DATABASE_URL: 'postgresql://lpos_runtime_anonymous:backup-password@db.example.com:5432/lpos_staging'
     }));
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('DATABASE_URL and BACKUP_DATABASE_URL must use distinct database roles');
@@ -92,7 +97,7 @@ describe('Phase 13 database role isolation validation', () => {
 
   it('accepts unrelated connection parameters while comparing role identities', () => {
     const result = runValidate(environment({
-      DATABASE_URL: 'postgresql://lpos_runtime:runtime-password@db.example.com:5432/lpos_staging?ssl=true',
+      DATABASE_URL: 'postgresql://lpos_runtime_anonymous:runtime-password@db.example.com:5432/lpos_staging?ssl=true',
       MIGRATION_DATABASE_URL: 'postgresql://lpos_migration:migration-password@db.example.com:5432/lpos_staging?ssl=true',
       BACKUP_DATABASE_URL: 'postgresql://lpos_backup:backup-password@db.example.com:5432/lpos_staging?ssl=true'
     }));
@@ -100,36 +105,32 @@ describe('Phase 13 database role isolation validation', () => {
     expect(result.stdout).toContain('environment validation passed');
   });
 
-  it('allows a direct backup when runtime and backup roles are distinct', () => {
-    const env = backupFixture(environment({ RUNTIME_DATABASE_USER: 'lpos_runtime' }));
-    delete env.DATABASE_URL;
-    const result = runBackup(env);
+  it('allows a direct backup when the backup role is distinct from registered actor roles', () => {
+    const result = runBackup(backupFixture(environment()));
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('backup complete');
   });
 
-  it('uses DATABASE_URL over the RUNTIME_DATABASE_USER fallback when both are present', () => {
-    const result = runBackup(backupFixture(environment({ RUNTIME_DATABASE_USER: 'lpos_backup' })));
-    expect(result.status).toBe(0);
-    expect(result.stdout).toContain('backup complete');
-  });
-
-  it('rejects a direct backup with the same user but different passwords', () => {
+  it('rejects a direct backup whose role matches any registered runtime actor role', () => {
     const result = runBackup(backupFixture(environment({
-      DATABASE_URL: 'postgresql://lpos_runtime:runtime-password@db.example.com:5432/lpos_staging',
-      BACKUP_DATABASE_URL: 'postgresql://lpos_runtime:backup-password@db.example.com:5432/lpos_staging'
+      BACKUP_DATABASE_URL: 'postgresql://lpos_runtime_management:backup-password@db.example.com:5432/lpos_staging'
     })));
     expect(result.status).toBe(1);
-    expect(result.stderr).toContain('BACKUP_DATABASE_URL must use a distinct database role from the runtime database role');
+    expect(result.stderr).toContain('BACKUP_DATABASE_URL must use a distinct database role from registered runtime actor roles');
     expect(result.stdout).not.toContain('backup complete');
   });
 
-  it('fails closed when a direct backup cannot prove runtime role separation', () => {
+  it('fails closed when the actor role registry cannot be read', () => {
+    const result = runBackup(backupFixture(environment({ LPOS_TEST_PSQL_FAIL: '1' })));
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('unable to read migration-maintained runtime actor role registry');
+  });
+
+  it('requires migration credentials to prove backup actor-role separation', () => {
     const env = backupFixture(environment());
-    delete env.DATABASE_URL;
-    delete env.RUNTIME_DATABASE_USER;
+    delete env.MIGRATION_DATABASE_URL;
     const result = runBackup(env);
     expect(result.status).toBe(1);
-    expect(result.stderr).toContain('DATABASE_URL or RUNTIME_DATABASE_USER is required');
+    expect(result.stderr).toContain('MIGRATION_DATABASE_URL is required');
   });
 });

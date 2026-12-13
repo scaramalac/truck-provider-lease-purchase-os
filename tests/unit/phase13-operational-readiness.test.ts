@@ -24,6 +24,7 @@ function copyFixtureTree() {
   cpSync(path.join(repoRoot, 'deploy/env'), path.join(root, 'deploy/env'), { recursive: true });
   cpSync(path.join(repoRoot, '.env.staging.example'), path.join(root, '.env.staging.example'));
   cpSync(path.join(repoRoot, 'db/migrations/0221_runtime_privilege_governance.sql'), path.join(root, 'db/migrations/0221_runtime_privilege_governance.sql'));
+  cpSync(path.join(repoRoot, 'db/migrations/0223_role_derived_actor_identity.sql'), path.join(root, 'db/migrations/0223_role_derived_actor_identity.sql'));
   for (const document of [
     'PHASE13_STAGING_DEPLOYMENT.md',
     'PHASE13_SECRETS_ROTATION_EVIDENCE.md',

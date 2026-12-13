@@ -1,6 +1,7 @@
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { getPool, systemDb } from '@/lib/db';
+import { getEnv } from '@/lib/env';
 import { reseedPerformanceSettlementFixtures } from '@/scripts/performance-seed';
 import { firstOrganization, firstUser } from './helpers';
 
@@ -38,12 +39,11 @@ describe('synthetic performance fleet and calculation pipeline', () => {
   it('preserves reversal lineage through repeated fixture settlement reseeding', async () => {
     const organizationId = await firstOrganization();
     const ownerId = await firstUser();
-    const client = await getPool().connect();
+    const client = await getPool(getEnv().DATABASE_URL_SYSTEM).connect();
     try {
       await client.query('begin');
       await client.query('select set_config($1,$2,true)', ['app.organization_id', organizationId]);
       await client.query('select set_config($1,$2,true)', ['app.contractor_id', '']);
-      await client.query('select set_config($1,$2,true)', ['app.actor_type', 'system']);
       await client.query('select set_config($1,$2,true)', ['app.user_id', ownerId]);
 
       const targetResult = await client.query<{

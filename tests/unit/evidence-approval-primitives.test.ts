@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { systemDb, withDbContext } from '../../lib/db';
 import { recordApprovalEvent, recordEvidenceReference, type EvidenceReferenceInput } from '../../lib/evidence/approval-primitives';
-import { getEnv } from '../../lib/env';
 
 function hash64(value: string) {
   return value.padEnd(64, '0').slice(0, 64).replace(/[^0-9a-f]/g, 'a');
@@ -358,23 +357,18 @@ describe('typed evidence and approval primitives', () => {
     expect(visible.rowCount).toBe(0);
     let rlsWriteError: unknown;
     try {
-      await systemDb(async (db) => {
-        await db.query(`alter table evidence_references disable trigger validate_evidence_reference_trigger`);
-        await db.query(`select set_config('app.actor_type','contractor',true)`);
-        await db.query(`select set_config('app.organization_id',$1,true)`, [ids.organizationId]);
-        await db.query(`select set_config('app.contractor_id',$1,true)`, [other.contractorId]);
-        await db.query(`select set_config('app.user_id',$1,true)`, [ids.contractorUserId]);
+      await withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: other.contractorId, userId: other.userId }, async (db) => {
         await db.query(
           `insert into evidence_references(organization_id,evidence_type,evidence_hash,evidence_payload_hash,purpose,contractor_id,idempotency_key,submitted_by)
-           values($1,'contractor_consent',$2,$2,'cross-contractor RLS write proof',$3,$4,$5)`,
-          [ids.organizationId,hash64(`cross-contractor-write-${randomUUID()}`),ids.contractorId,randomUUID(),ids.contractorUserId]
+           values($1,'contractor_consent',$2,$2,'cross-contractor write proof',$3,$4,$5)`,
+          [ids.organizationId,hash64(`cross-contractor-write-${randomUUID()}`),ids.contractorId,randomUUID(),other.userId]
         );
         throw new Error('cross-contractor evidence insert unexpectedly succeeded');
-      }, getEnv().MIGRATION_DATABASE_URL);
+      });
     } catch (error) {
       rlsWriteError = error;
     }
-    expect(String(rlsWriteError instanceof Error ? rlsWriteError.message : rlsWriteError)).toMatch(/row-level security/);
+    expect(String(rlsWriteError instanceof Error ? rlsWriteError.message : rlsWriteError)).toMatch(/row-level security|authenticated user|same contractor/);
   });
 
   it('binds management evidence and approval attribution to the authenticated database actor context', async () => {

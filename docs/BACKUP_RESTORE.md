@@ -17,6 +17,6 @@ The validation:
 
 The migration/database-owner role used for this validation needs local `CREATEDB` permission so the temporary restore database can be created. That permission is required only for validation/restoration workflows, not for the application runtime role.
 
-The script uses `PGOPTIONS=-c app.actor_type=system` and `pg_dump --enable-row-security` because tenant tables use forced row-level security. Migration `0027_backup_search_path_hardening.sql` pins application-function search paths so restrictive pg_dump/pg_restore search paths cannot break helper-function resolution.
+The script uses the migration-owner role and `pg_dump --enable-row-security` because tenant tables use forced row-level security. Migration `0223` registers the migration owner in the controlled migration lane, so backup authority is role-derived rather than dependent on the mutable `app.actor_type` GUC. Migration `0027_backup_search_path_hardening.sql` pins application-function search paths so restrictive pg_dump/pg_restore search paths cannot break helper-function resolution.
 
 This is a local coordinated recovery test, not a substitute for production point-in-time recovery, offsite replication, immutable backup retention, restore drills, or managed object-storage versioning. Production backup roles and restore procedures remain launch-gated infrastructure dependencies.
