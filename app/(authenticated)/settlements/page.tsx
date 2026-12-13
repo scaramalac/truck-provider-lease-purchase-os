@@ -137,7 +137,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
           `${row.invoice_number}; cycle ${row.cycle_number}; line ${money(row.amount_cents)}`,
           `${row.revenue_classification}; ${row.classification_provenance}`,
           row.approval_stage ?? 'not prepared',
-          <form key={`${row.charge_event_id}-${row.cycle_number}`} action={advancePassThroughCorrectionApprovalAction} className="grid min-w-64 gap-1 text-xs">
+          row.approval_stage === 'approved' ? <span key={`${row.charge_event_id}-${row.cycle_number}`} className="text-xs text-emerald-800">approved artifact ready for reversal</span> : <form key={`${row.charge_event_id}-${row.cycle_number}`} action={advancePassThroughCorrectionApprovalAction} className="grid min-w-64 gap-1 text-xs">
             <input type="hidden" name="chargeEventId" value={row.charge_event_id} />
             <input type="hidden" name="cycleNumber" value={row.cycle_number} />
             <input type="hidden" name="settlementStatementId" value={row.settlement_statement_id} />

@@ -376,6 +376,22 @@ export async function advancePassThroughCorrectionApprovalAction(formData: FormD
       decisionReason
     });
     if (approval.status === 'conflict') throw new Error('correction approval idempotency conflict');
+    if (eventType === 'approved') {
+      const attestation = {
+        chargeEventId,
+        cycleNumber,
+        settlementLineId: row.settlement_line_id,
+        settlementStatementId,
+        revenueClassification: row.revenue_classification,
+        zeroRecognition: true
+      };
+      await db.query(
+        `insert into ancillary_charge_correction_artifacts(organization_id,charge_event_id,cycle_number,artifact_type,classification_snapshot,cycle_attestation,reason,approval_event_id,created_by,synthetic)
+         values($1,$2,$3,'pass_through_reopening',$4,$5::jsonb,$6,$7,$8,true)
+         on conflict do nothing`,
+        [context.organizationId, chargeEventId, cycleNumber, row.revenue_classification, JSON.stringify(attestation), `Management-approved pass-through correction: ${decisionReason}`, approval.id, context.session.userId]
+      );
+    }
   });
   redirect('/settlements?correctionApproval=recorded');
 }
