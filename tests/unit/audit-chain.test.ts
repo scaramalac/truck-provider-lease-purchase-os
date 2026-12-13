@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { auditLog } from '@/lib/audit';
 import { systemDb, withDbContext } from '@/lib/db';
-import { firstContractor, firstOrganization, firstUser, suffix } from './helpers';
+import { firstOrganization, firstUser, suffix } from './helpers';
 
 describe('tamper-evident audit chain', () => {
   it('links consecutive audit events through hashes', async () => {
@@ -28,9 +28,12 @@ describe('tamper-evident audit chain', () => {
 
   it('continues the organization chain for contractor-scoped audit inserts', async () => {
     const tag = suffix();
-    const organizationId = await firstOrganization();
+    const organizationId = await systemDb(async (db) => db.query<{ id: string }>(
+      `insert into organizations(legal_name) values($1) returning id`,
+      [`Synthetic Audit Contractor Chain ${tag}`]
+    ).then((result) => result.rows[0]!.id));
     const actorUserId = await firstUser();
-    const contractorId = await firstContractor(organizationId);
+    const contractorId = `00000000-0000-4000-8000-${tag.padEnd(12, '0').slice(0, 12)}`;
     const managementAction = `test.audit_chain_management_before_contractor_${tag}`;
     const contractorAction = `test.audit_chain_contractor_${tag}`;
     await systemDb(async (db) => {

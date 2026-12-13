@@ -19,12 +19,14 @@ Required runtime values:
 - `APP_ENV=staging`
 - `APP_URL=https://<staging-host>`
 - `APP_VERSION=<commit-sha>`
-- `DATABASE_URL=<staging-runtime-database-url>`
+- `DATABASE_URL=<staging-anonymous-runtime-database-url>`
+- `DATABASE_URL_MANAGEMENT=<staging-management-runtime-database-url>`
+- `DATABASE_URL_CONTRACTOR=<staging-contractor-runtime-database-url>`
 - `AUTH_SECRET=<environment-unique-random-secret>`
 - `PRIVATE_STORAGE_ROOT=<staging-private-storage-location>`
 - `ALLOW_PREVIEW_DEMO_MFA_BYPASS=false`
 
-Controlled job-only values include `MIGRATION_DATABASE_URL`, `BACKUP_DATABASE_URL`, `RESTORE_DATABASE_URL`, `CONFIRM_ENVIRONMENT`, `SEED_OWNER_PASSWORD`, `BACKUP_ROOT`, and `RUN_FULL_VALIDATE`. They must not be added to the runtime application environment.
+Controlled job-only values include `MIGRATION_DATABASE_URL`, `DATABASE_URL_SYSTEM`, `BACKUP_DATABASE_URL`, `RESTORE_DATABASE_URL`, `CONFIRM_ENVIRONMENT`, `SEED_OWNER_PASSWORD`, `BACKUP_ROOT`, and `RUN_FULL_VALIDATE`. They must not be added to the runtime application environment.
 
 ## Validation commands
 
@@ -35,10 +37,11 @@ export CONFIRM_ENVIRONMENT=staging
 bash deploy/scripts/validate-environment.sh staging
 ```
 
-Run database migrations twice to prove repeatability:
+Provision separated synthetic actor database roles before the first migration, then run database migrations twice to prove repeatability and atomic post-batch privilege alignment:
 
 ```bash
 npm ci
+python3 deploy/scripts/provision-runtime-roles.py
 npm run db:migrate
 npm run db:migrate
 ```
@@ -69,7 +72,7 @@ export BACKUP_DATABASE_URL='<staging-backup-database-url>'
 bash deploy/scripts/backup-database.sh staging
 ```
 
-`BACKUP_DATABASE_URL` is a controlled job credential, not the runtime `DATABASE_URL`. The least-privileged runtime role is intentionally not assumed to have full database backup visibility. The backup job must prove role separation by comparing database role identities, not password-bearing URL strings. Provide `DATABASE_URL` when it is already available to the controlled job; if the runtime credential is intentionally unavailable for credential isolation, provide non-secret `RUNTIME_DATABASE_USER` with the exact runtime PostgreSQL role name instead. The backup script fails closed when neither identity source is present or when both roles resolve to the same user, even if the passwords differ. Because enforced RLS also limits ordinary owners, prefer provider-native snapshots or a read-only backup role explicitly designed and approved to bypass RLS for backup-only use.
+`BACKUP_DATABASE_URL` is a controlled job credential, not the runtime `DATABASE_URL`. The least-privileged runtime role is intentionally not assumed to have full database backup visibility. The backup job proves role separation by comparing the `BACKUP_DATABASE_URL` role identity with every enabled request/controlled actor role in the migration-maintained `runtime_actor_role_policy` registry. `MIGRATION_DATABASE_URL` is therefore required in the controlled backup job even though runtime request credentials need not be present. The backup script fails closed when the registry cannot be read, is empty, or contains the backup role identity. Because enforced RLS also limits ordinary owners, prefer provider-native snapshots or a read-only backup role explicitly designed and approved to bypass RLS for backup-only use.
 
 The script writes a timestamped custom-format dump, SHA-256 digest, and manifest under `backups/staging/` unless `BACKUP_ROOT` overrides the destination.
 
@@ -85,7 +88,7 @@ After restore, reapply runtime grants if required by the managed database provid
 
 ```bash
 bash deploy/scripts/grant-runtime-access.sh
-bash deploy/scripts/check-runtime-privileges.sh
+# staging-smoke.sh checks each configured actor credential with check-runtime-privileges.sh
 npm run verify:audit-chain
 npm run test:backup-restore
 ```

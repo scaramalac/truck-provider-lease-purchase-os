@@ -31,11 +31,10 @@ jobs:
       - run: npm ci
       - run: npm audit
       - run: npm run scan:secrets
-      - name: Create non-superuser CI database role
+      - name: Create non-superuser CI migration database role
         run: |
           psql postgresql://postgres:postgres@localhost:5432/postgres -v ON_ERROR_STOP=1 -c "create user lpos_ci password 'ci-local-only' createdb"
           psql postgresql://postgres:postgres@localhost:5432/postgres -v ON_ERROR_STOP=1 -c "create database lease_purchase_os owner lpos_ci"
-          psql postgresql://postgres:postgres@localhost:5432/postgres -v ON_ERROR_STOP=1 -c "create user lpos_runtime_ci password 'ci-local-only'"
           psql postgresql://postgres:postgres@localhost:5432/lease_purchase_os -v ON_ERROR_STOP=1 -c "create extension if not exists btree_gist"
       - name: Configure ephemeral CI environment
         run: |
@@ -43,9 +42,26 @@ jobs:
           OWNER_PASSWORD=$(openssl rand -base64 24 | tr -dc 'A-Za-z0-9' | head -c 24)
           echo "::add-mask::${AUTH_SECRET}"
           echo "::add-mask::${OWNER_PASSWORD}"
-          printf '%s\n' "DATABASE_URL=postgresql://lpos_ci:ci-local-only@localhost:5432/lease_purchase_os" "APP_ENV=test" "APP_URL=http://127.0.0.1:3100" "AUTH_SECRET=${AUTH_SECRET}" "APP_VERSION=${GITHUB_SHA::12}" "MIGRATION_DATABASE_URL=postgresql://lpos_ci:ci-local-only@localhost:5432/lease_purchase_os" > .env
+          printf '%s\n' \
+            "DATABASE_URL=postgresql://lpos_runtime_anonymous_ci:ci-local-only@localhost:5432/lease_purchase_os" \
+            "DATABASE_URL_MANAGEMENT=postgresql://lpos_runtime_management_ci:ci-local-only@localhost:5432/lease_purchase_os" \
+            "DATABASE_URL_CONTRACTOR=postgresql://lpos_runtime_contractor_ci:ci-local-only@localhost:5432/lease_purchase_os" \
+            "DATABASE_URL_SYSTEM=postgresql://lpos_runtime_system_ci:ci-local-only@localhost:5432/lease_purchase_os" \
+            "APP_ENV=test" \
+            "APP_URL=http://127.0.0.1:3100" \
+            "AUTH_SECRET=${AUTH_SECRET}" \
+            "APP_VERSION=${GITHUB_SHA::12}" \
+            "MIGRATION_DATABASE_URL=postgresql://lpos_ci:ci-local-only@localhost:5432/lease_purchase_os" > .env
           echo "SEED_OWNER_PASSWORD=${OWNER_PASSWORD}" >> "$GITHUB_ENV"
           echo "E2E_OWNER_PASSWORD=${OWNER_PASSWORD}" >> "$GITHUB_ENV"
+      - name: Provision separated synthetic CI runtime actor roles
+        run: |
+          set -a
+          . ./.env
+          set +a
+          python3 deploy/scripts/provision-runtime-roles.py
+        env:
+          PROVISIONING_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
       - run: npm run db:migrate
       - name: Verify migration repeatability
         run: npm run db:migrate
@@ -60,11 +76,13 @@ jobs:
           name: backup-restore-evidence
           path: .backup-evidence/*-evidence.json
           retention-days: 30
-      - name: Align least-privilege CI runtime database access
+      - name: Verify aligned per-actor CI runtime privileges
         run: |
-          psql postgresql://lpos_ci:ci-local-only@localhost:5432/lease_purchase_os -v ON_ERROR_STOP=1 -c "select public.align_runtime_privileges('lpos_runtime_ci')"
-      - name: Switch application validation to runtime database role
-        run: sed -i "s|^DATABASE_URL=.*|DATABASE_URL=postgresql://lpos_runtime_ci:ci-local-only@localhost:5432/lease_purchase_os|" .env
+          for variable in DATABASE_URL DATABASE_URL_MANAGEMENT DATABASE_URL_CONTRACTOR DATABASE_URL_SYSTEM; do
+            url="$(grep "^${variable}=" .env | cut -d= -f2-)"
+            test -n "$url"
+            DATABASE_URL="$url" bash deploy/scripts/check-runtime-privileges.sh
+          done
       - run: npm run lint
       - run: npm run export:public
       - run: npm run typecheck

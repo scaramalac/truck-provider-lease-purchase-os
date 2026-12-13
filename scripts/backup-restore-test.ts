@@ -32,8 +32,7 @@ function pgEnv(url: URL, databaseName?: string) {
     PGPORT: url.port || '5432',
     PGUSER: decodeURIComponent(url.username),
     PGPASSWORD: decodeURIComponent(url.password),
-    PGDATABASE: databaseName ?? url.pathname.replace(/^\//, ''),
-    PGOPTIONS: '-c app.actor_type=system'
+    PGDATABASE: databaseName ?? url.pathname.replace(/^\//, '')
   };
 }
 
@@ -65,7 +64,6 @@ async function walkFiles(root: string, base = root): Promise<Record<string, stri
 async function connectSystemClient(url: URL) {
   const client = new Client({ connectionString: url.toString() });
   await client.connect();
-  await client.query(`select set_config('app.actor_type','system',false)`);
   return client;
 }
 

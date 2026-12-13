@@ -59,6 +59,8 @@ require_var APP_ENV || true
 require_var APP_URL || true
 require_var APP_VERSION || true
 require_var DATABASE_URL || true
+require_var DATABASE_URL_MANAGEMENT || true
+require_var DATABASE_URL_CONTRACTOR || true
 require_var AUTH_SECRET || true
 require_var PRIVATE_STORAGE_ROOT || true
 
@@ -80,9 +82,25 @@ if [[ "$expected_env" == "staging" || "$expected_env" == "production" ]]; then
   if [[ "${DATABASE_URL:-}" =~ localhost|127\.0\.0\.1|host\.docker\.internal ]]; then
     fail "DATABASE_URL must not point at a local database in $expected_env"
   fi
+  require_distinct_database_roles DATABASE_URL DATABASE_URL_MANAGEMENT
+  require_distinct_database_roles DATABASE_URL DATABASE_URL_CONTRACTOR
+  require_distinct_database_roles DATABASE_URL_MANAGEMENT DATABASE_URL_CONTRACTOR
   require_distinct_database_roles DATABASE_URL MIGRATION_DATABASE_URL
+  require_distinct_database_roles DATABASE_URL_MANAGEMENT MIGRATION_DATABASE_URL
+  require_distinct_database_roles DATABASE_URL_CONTRACTOR MIGRATION_DATABASE_URL
+  if [[ -n "${DATABASE_URL_SYSTEM:-}" ]]; then
+    require_distinct_database_roles DATABASE_URL DATABASE_URL_SYSTEM
+    require_distinct_database_roles DATABASE_URL_MANAGEMENT DATABASE_URL_SYSTEM
+    require_distinct_database_roles DATABASE_URL_CONTRACTOR DATABASE_URL_SYSTEM
+    require_distinct_database_roles DATABASE_URL_SYSTEM MIGRATION_DATABASE_URL
+  fi
   if [[ -n "${BACKUP_DATABASE_URL:-}" ]]; then
     require_distinct_database_roles DATABASE_URL BACKUP_DATABASE_URL
+    require_distinct_database_roles DATABASE_URL_MANAGEMENT BACKUP_DATABASE_URL
+    require_distinct_database_roles DATABASE_URL_CONTRACTOR BACKUP_DATABASE_URL
+    if [[ -n "${DATABASE_URL_SYSTEM:-}" ]]; then
+      require_distinct_database_roles DATABASE_URL_SYSTEM BACKUP_DATABASE_URL
+    fi
     require_distinct_database_roles MIGRATION_DATABASE_URL BACKUP_DATABASE_URL
   fi
 fi

@@ -7,12 +7,15 @@
     "APP_URL",
     "APP_VERSION",
     "DATABASE_URL",
+    "DATABASE_URL_CONTRACTOR",
+    "DATABASE_URL_MANAGEMENT",
     "AUTH_SECRET",
     "PRIVATE_STORAGE_ROOT",
     "ALLOW_PREVIEW_DEMO_MFA_BYPASS"
   ],
   "operationsEnvironmentKeys": [
     "MIGRATION_DATABASE_URL",
+    "DATABASE_URL_SYSTEM",
     "BACKUP_DATABASE_URL",
     "RESTORE_DATABASE_URL",
     "CONFIRM_ENVIRONMENT",
@@ -50,7 +53,9 @@
     "deploy/scripts/backup-database.sh": [
       "BACKUP_DATABASE_URL",
       "--format=custom",
-      "sha256"
+      "sha256",
+      "MIGRATION_DATABASE_URL",
+      "runtime_actor_role_policy"
     ],
     "deploy/scripts/restore-database.sh": [
       "CONFIRM_RESTORE",
@@ -63,6 +68,12 @@
     "deploy/scripts/staging-smoke.sh": [
       "bash deploy/scripts/grant-runtime-access.sh",
       "RUN_FULL_VALIDATE"
+    ],
+    "deploy/scripts/provision-runtime-roles.py": [
+      "DATABASE_URL_MANAGEMENT",
+      "DATABASE_URL_CONTRACTOR",
+      "DATABASE_URL_SYSTEM",
+      "no secret values were printed"
     ]
   },
   "forbiddenScriptPatterns": {
@@ -76,6 +87,12 @@
       "create or replace function align_runtime_privileges",
       "revoke all on table public.schema_migrations",
       "grant select on table public.schema_migrations"
+    ],
+    "db/migrations/0223_role_derived_actor_identity.sql": [
+      "create table runtime_actor_role_policy",
+      "create or replace function app_actor_type",
+      "current_user is distinct from session_user",
+      "runtime actor roles and migration owner must not be members of one another"
     ]
   }
 }

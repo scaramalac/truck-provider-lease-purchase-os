@@ -26,14 +26,35 @@ export type ActorContext = {
   requestId?: string | null;
 };
 
+function actorConnectionString(actorType: ActorContext['actorType'], explicitConnectionString?: string) {
+  if (explicitConnectionString) return explicitConnectionString;
+  const env = getEnv();
+  if (actorType === 'management') {
+    if (!env.DATABASE_URL_MANAGEMENT) throw new Error('DATABASE_URL_MANAGEMENT is required for management actor database access');
+    return env.DATABASE_URL_MANAGEMENT;
+  }
+  if (actorType === 'contractor') {
+    if (!env.DATABASE_URL_CONTRACTOR) throw new Error('DATABASE_URL_CONTRACTOR is required for contractor actor database access');
+    return env.DATABASE_URL_CONTRACTOR;
+  }
+  if (actorType === 'system') {
+    if (!env.DATABASE_URL_SYSTEM) throw new Error('DATABASE_URL_SYSTEM is required for controlled system-lane database access');
+    return env.DATABASE_URL_SYSTEM;
+  }
+  return env.DATABASE_URL_ANONYMOUS ?? env.DATABASE_URL;
+}
+
 export async function withDbContext<T>(context: ActorContext, fn: (client: PoolClient) => Promise<T>, connectionString?: string): Promise<T> {
-  const client = await getPool(connectionString).connect();
+  const client = await getPool(actorConnectionString(context.actorType, connectionString)).connect();
   try {
     await client.query('begin');
     await client.query('select set_config($1,$2,true)', ['app.organization_id', context.organizationId ?? '']);
     await client.query('select set_config($1,$2,true)', ['app.contractor_id', context.contractorId ?? '']);
-    await client.query('select set_config($1,$2,true)', ['app.actor_type', context.actorType]);
     await client.query('select set_config($1,$2,true)', ['app.user_id', context.userId ?? '']);
+    const authenticatedActor = await client.query<{ actor_type: string }>('select public.app_actor_type() actor_type');
+    if (authenticatedActor.rows[0]?.actor_type !== context.actorType) {
+      throw new Error(`database actor class ${authenticatedActor.rows[0]?.actor_type ?? 'unknown'} does not match requested ${context.actorType} lane`);
+    }
     const result = await fn(client);
     await client.query('commit');
     return result;

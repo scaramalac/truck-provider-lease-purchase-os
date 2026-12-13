@@ -13,9 +13,8 @@ import { issuePasswordResetToken } from '@/lib/auth/token-issuance';
 export type InviteState = { status: 'idle' | 'error' | 'success'; message: string; inviteUrl?: string };
 
 
-async function bindAnonymousOrganizationContext(db: Pick<PoolClient, 'query'>, organizationId: string, userId?: string | null) {
+async function bindScopedOrganizationContext(db: Pick<PoolClient, 'query'>, organizationId: string, userId?: string | null) {
   await db.query('select set_config($1,$2,true)', ['app.organization_id', organizationId]);
-  await db.query('select set_config($1,$2,true)', ['app.actor_type', 'anonymous']);
   await db.query('select set_config($1,$2,true)', ['app.user_id', userId ?? '']);
 }
 
@@ -118,8 +117,9 @@ export async function acceptInvitationAction(formData: FormData) {
   const password = String(formData.get('password') ?? '');
   if (!token || password.length < 12) throw new Error('A valid token and password of at least 12 characters are required');
   const tokenHash = hashToken(token);
-  // The bearer-token claim is the only pre-tenant step; immediately rebind the
+  // The bearer-token claim is the only pre-tenant step; immediately bind the
   // transaction to the resolved organization before dependent control-plane writes.
+  // This remains a controlled system-lane synthetic flow until anonymous claim functions are implemented.
   await withDbContext({ actorType: 'system' }, async (db) => {
     const invite = await db.query<{ id: string; organization_id: string; email: string; role_code: string; contractor_id: string | null }>(
       `update auth_invitations
@@ -130,13 +130,13 @@ export async function acceptInvitationAction(formData: FormData) {
     );
     const row = invite.rows[0];
     if (!row) throw new Error('Invitation is invalid or expired');
-    await bindAnonymousOrganizationContext(db, row.organization_id);
+    await bindScopedOrganizationContext(db, row.organization_id);
     const existingUser = await db.query<{ id: string; status: string }>(`select id,status from users where email=$1 limit 1`, [row.email]);
     if (existingUser.rows[0]?.status === 'active') throw new Error('Active accounts cannot accept another password-setting invitation; use controlled organization linking and role assignment');
     const passwordHash = await bcrypt.hash(password, 12);
     const activated = await db.query<{ id: string }>(`update users set password_hash=$1,status='active',updated_at=now() where email=$2 and status='invited' returning id`, [passwordHash, row.email]);
     if (!activated.rows[0]) throw new Error('Only invited accounts can accept a password-setting invitation; active, suspended or disabled accounts require controlled organization linking or account recovery');
-    await bindAnonymousOrganizationContext(db, row.organization_id, activated.rows[0].id);
+    await bindScopedOrganizationContext(db, row.organization_id, activated.rows[0].id);
     await db.query(`update auth_invitations set revoked_at=now() where email=$1 and id<>$2 and organization_id=$3 and accepted_at is null and revoked_at is null`, [row.email, row.id, row.organization_id]);
     await db.query(`update organization_memberships set membership_status='active' where organization_id=$1 and user_id=(select id from users where email=$2)`, [row.organization_id, row.email]);
     await db.query(

@@ -33,37 +33,33 @@ database_role_identity() {
   LPOS_DATABASE_URL="$url" python3 deploy/scripts/database-url-user.py 2>/dev/null
 }
 
-database_user_identity() {
-  local user="$1"
-  LPOS_DATABASE_USER="$user" python3 deploy/scripts/database-url-user.py 2>/dev/null
-}
-
 if [[ "$environment" =~ ^(staging|production)$ ]]; then
   if ! backup_identity="$(database_role_identity "$database_url")"; then
     echo "refusing backup: BACKUP_DATABASE_URL must be a valid PostgreSQL URL with an explicit username" >&2
     exit 1
   fi
-
-  runtime_identity=""
-  if [[ -n "${DATABASE_URL:-}" ]]; then
-    if ! runtime_identity="$(database_role_identity "$DATABASE_URL")"; then
-      echo "refusing backup: DATABASE_URL must be a valid PostgreSQL URL with an explicit username when supplied" >&2
-      exit 1
-    fi
-  elif [[ -n "${RUNTIME_DATABASE_USER:-}" ]]; then
-    if ! runtime_identity="$(database_user_identity "$RUNTIME_DATABASE_USER")"; then
-      echo "refusing backup: RUNTIME_DATABASE_USER must identify the runtime database role" >&2
-      exit 1
-    fi
-  else
-    echo "refusing backup: DATABASE_URL or RUNTIME_DATABASE_USER is required in $environment to prove backup/runtime role separation" >&2
+  if [[ -z "${MIGRATION_DATABASE_URL:-}" ]]; then
+    echo "refusing backup: MIGRATION_DATABASE_URL is required in $environment to prove registered actor-role separation" >&2
     exit 1
   fi
 
-  if [[ "$backup_identity" == "$runtime_identity" ]]; then
-    echo "refusing backup: BACKUP_DATABASE_URL must use a distinct database role from the runtime database role" >&2
+  registry_query="select role_name from public.runtime_actor_role_policy where enabled and lane in ('request_runtime','controlled_system') order by role_name"
+  if ! registered_runtime_roles="$(LPOS_DATABASE_URL="$MIGRATION_DATABASE_URL" python3 deploy/scripts/pg_exec.py psql --no-psqlrc --tuples-only --no-align --quiet --set=ON_ERROR_STOP=1 --command "$registry_query" 2>/dev/null)"; then
+    echo "refusing backup: unable to read migration-maintained runtime actor role registry" >&2
     exit 1
   fi
+  if [[ -z "$(printf '%s' "$registered_runtime_roles" | tr -d '[:space:]')" ]]; then
+    echo "refusing backup: runtime actor role registry is empty" >&2
+    exit 1
+  fi
+
+  while IFS= read -r runtime_identity; do
+    [[ -n "$runtime_identity" ]] || continue
+    if [[ "$backup_identity" == "$runtime_identity" ]]; then
+      echo "refusing backup: BACKUP_DATABASE_URL must use a distinct database role from registered runtime actor roles" >&2
+      exit 1
+    fi
+  done <<< "$registered_runtime_roles"
 fi
 
 for command in pg_dump sha256sum python3; do
