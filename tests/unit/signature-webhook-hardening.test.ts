@@ -173,7 +173,7 @@ describe('signature webhook intake hardening', () => {
   });
 
   it('keeps non-synthetic providers and malformed webhook routes closed before database work', async () => {
-    const organizationId = await firstOrganization();
+    const organizationId = await systemDb(async (db) => (await db.query<{ id: string }>(`insert into organizations(legal_name,organization_type) values($1,'equipment_lessor') returning id`, [`Synthetic Closed Webhook Route ${suffix()}`])).rows[0]!.id);
     const countIntake = async () => systemDb(async (db) => Number((await db.query<{ count: string }>(`select count(*)::text count from signature_webhook_intake where organization_id=$1`, [organizationId])).rows[0]!.count));
     const before = await countIntake();
     const { POST } = await import('@/app/api/webhooks/signature/[provider]/[organizationId]/route');
@@ -270,7 +270,10 @@ describe('signature webhook intake hardening', () => {
   it('bounds quarantined evidence volume and purges expired quarantine metadata', async () => {
     const organizationId = await systemDb(async (db) => (await db.query<{ id: string }>(`insert into organizations(legal_name,organization_type) values($1,'equipment_lessor') returning id`, [`Synthetic Quarantine Bound ${Date.now()}`])).rows[0]!.id);
     const secret = 'synthetic-webhook-route-secret';
-    await systemDb(async (db) => db.query(`update signature_webhook_rate_limits set request_count=0`));
+    await systemDb(async (db) => db.query(
+      `update signature_webhook_rate_limits set request_count=0 where rate_key=$1`,
+      [sha256Hex('signature-webhook:untrusted-client')]
+    ));
     await systemDb(async (db) => {
       for (let index = 0; index < SIGNATURE_WEBHOOK_QUARANTINE_HOURLY_LIMIT; index += 1) {
         await db.query(
