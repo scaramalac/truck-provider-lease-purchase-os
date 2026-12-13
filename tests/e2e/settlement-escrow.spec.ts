@@ -3,12 +3,14 @@ import AxeBuilder from '@axe-core/playwright';
 import bcrypt from 'bcryptjs';
 import '../load-env-helper';
 import { systemDb } from '../../lib/db';
-import { decryptSecret, encryptSecret } from '../../lib/crypto';
+import { migrationFixtureDb } from '../../scripts/fixture-db';
+import { encryptSecret } from '../../lib/crypto';
 import { generateTotpCode, generateTotpSecret } from '../../lib/mfa';
 import { suffix } from '../unit/helpers';
 import { createAncillaryConsentFixture } from '../unit/ancillary-consent-test-helper';
 
 const ownerEmail = 'info@truckprovider.com';
+const arrangedTotpSecrets = new Map<string, string>();
 
 function password() {
   const value = process.env.E2E_OWNER_PASSWORD;
@@ -17,19 +19,27 @@ function password() {
 }
 
 async function signIn(page: Page, email: string) {
-  let enrollment = await systemDb(async (db) => db.query<{ secret_ciphertext: string }>(`select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 and me.confirmed_at is not null and me.disabled_at is null limit 1`, [email]));
-  if (!enrollment.rows[0] && email === ownerEmail) {
-    const secret = generateTotpSecret();
-    await systemDb(async (db) => db.query(`insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at) select id,$2,now() from users where email=$1`, [email, encryptSecret(secret)]));
-    await systemDb(async (db) => db.query(`update users set mfa_enabled=true where email=$1`, [email]));
-    enrollment = await systemDb(async (db) => db.query<{ secret_ciphertext: string }>(`select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 and me.confirmed_at is not null and me.disabled_at is null limit 1`, [email]));
+  let secret = arrangedTotpSecrets.get(email);
+  if (!secret && email === ownerEmail) {
+    const arrangedSecret = generateTotpSecret();
+    secret = arrangedSecret;
+    await migrationFixtureDb(async (db) => {
+      await db.query(
+        `insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at,disabled_at,last_otp_step)
+         select id,$2,now(),null,null from users where email=$1
+         on conflict(user_id) do update set secret_ciphertext=excluded.secret_ciphertext,confirmed_at=excluded.confirmed_at,disabled_at=null,last_otp_step=null`,
+        [email, encryptSecret(arrangedSecret)]
+      );
+      await db.query(`update users set mfa_enabled=true where email=$1`, [email]);
+    });
+    arrangedTotpSecrets.set(email, arrangedSecret);
   }
-  if (!enrollment.rows[0]) throw new Error(`confirmed MFA enrollment missing for ${email}`);
-  await systemDb(async (db) => db.query(`update mfa_enrollments set last_otp_step=null where user_id=(select id from users where email=$1)`, [email]));
+  if (!secret) throw new Error(`confirmed MFA enrollment missing for ${email}`);
+  await migrationFixtureDb(async (db) => db.query(`update mfa_enrollments set last_otp_step=null where user_id=(select id from users where email=$1)`, [email]));
   await page.goto('/login');
   await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(password());
-  await page.locator('input[name="otp"]').fill(generateTotpCode(decryptSecret(enrollment.rows[0].secret_ciphertext)));
+  await page.locator('input[name="otp"]').fill(generateTotpCode(secret));
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.waitForURL(/dashboard/);
 }
@@ -44,26 +54,21 @@ async function signInContractor(page: Page, email: string) {
 
 async function createPrivilegedUser(email: string, role = 'company_owner') {
   const organizationId = await systemDb(async (db) => (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id);
-  let ownerSecretRow = await systemDb(async (db) => (await db.query<{ secret_ciphertext: string }>(`select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 limit 1`, [ownerEmail])).rows[0]);
-  if (!ownerSecretRow) {
-    await systemDb(async (db) => db.query(`insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at) select id,$2,now() from users where email=$1`, [ownerEmail, encryptSecret(generateTotpSecret())]));
-    await systemDb(async (db) => db.query(`update users set mfa_enabled=true where email=$1`, [ownerEmail]));
-    ownerSecretRow = await systemDb(async (db) => (await db.query<{ secret_ciphertext: string }>(`select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 limit 1`, [ownerEmail])).rows[0]);
-  }
-  const ownerSecret = ownerSecretRow!.secret_ciphertext;
+  const secret = generateTotpSecret();
+  arrangedTotpSecrets.set(email, secret);
   const hash = await bcrypt.hash(password(), 10);
-  await systemDb(async (db) => {
+  await migrationFixtureDb(async (db) => {
     const user = await db.query<{ id: string }>(`insert into users(email,full_name,password_hash,status,mfa_required,mfa_enabled) values($1,$2,$3,'active',true,true) returning id`, [email, `Synthetic privileged ${email}`, hash]);
     await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
     await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1)`, [organizationId, user.rows[0]!.id, role]);
-    await db.query(`insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at) values($1,$2,now())`, [user.rows[0]!.id, ownerSecret]);
+    await db.query(`insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at) values($1,$2,now())`, [user.rows[0]!.id, encryptSecret(secret)]);
   });
 }
 
 async function createSyntheticContract(contractorName: string) {
   const portalEmail = `${contractorName.toLowerCase().replace(/[^a-z0-9]+/g, '.')}@example.invalid`;
   const portalPasswordHash = await bcrypt.hash(password(), 10);
-  return systemDb(async (db) => {
+  return migrationFixtureDb(async (db) => {
     const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
     const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`, [organizationId, contractorName]);
     const source = await db.query<{ config_version_id: string; contract_package_version: string }>(`select config_version_id,contract_package_version from contract_instances where organization_id=$1 and program_option_code='B_STANDARD' order by created_at limit 1`, [organizationId]);
@@ -107,7 +112,7 @@ async function createSyntheticContract(contractorName: string) {
 }
 
 async function createAncillarySettlementCharges(contractorId: string, tag: string) {
-  return systemDb(async (db) => {
+  return migrationFixtureDb(async (db) => {
     const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
     const ownerId = (await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com' limit 1`)).rows[0]!.id;
     const createCharge = async (key: string, entityName: string, category: string, chargeCents: number, governmentCents: number, commercialCents: number, directCostCents: number) => {
