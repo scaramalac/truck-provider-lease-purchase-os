@@ -274,6 +274,7 @@ const baseCutCallPathInventory: CutCallPathEntry[] = [
     currentUse: 'Reads the roles catalog through direct anonymous SQL even though the page is otherwise management-scoped.',
     cutoverRequirement: 'Move role catalog projection into a governed authorization-metadata function or scoped management context; do not leave direct anonymous pool use.',
     conformanceClass: 'nonauth-direct-anonymous',
+    dataClassification: 'nonsecret-nonauthority-metadata',
     priority: 'high'
   }),
   entry({
@@ -559,7 +560,8 @@ const baseCutCallPathInventory: CutCallPathEntry[] = [
   })
 ];
 export const completedScopedLaneImplementations: Record<string, string> = {
-  'dashboard-migration-probe': 'Scoped-lane CUT complete: the latest schema migration metadata query executes inside the existing requireManagementContext organization-scoped management withDbContext payload; no direct anonymous pool query remains.'
+  'dashboard-migration-probe': 'Scoped-lane CUT complete: the latest schema migration metadata query executes inside the existing requireManagementContext organization-scoped management withDbContext payload; no direct anonymous pool query remains.',
+  'administration-role-catalog-read': 'Scoped-lane CUT complete: the administration page reads the non-identity roles catalog through organization-scoped management context; direct anonymous pool use is removed.'
 };
 
 for (const id of Object.keys(completedScopedLaneImplementations)) {
@@ -585,7 +587,6 @@ const completedGovernedImplementations: Record<string, string> = {
   'select-organization-membership-listing': 'CUT complete: the organization selection page uses auth_list_session_organizations for the presented session token hash.',
   'mfa-setup-page-enrollment-bootstrap': 'CUT complete: GET /mfa-setup no longer creates enrollment material; it reads only the exact session user\'s opaque package through auth_mfa_enrollment_read for unconfirmed setup rendering, never redisplays confirmed secrets, and setup/rotation POSTs through rotateMfaSecretAction to password-verified auth_mfa_enrollment_replace.',
   'production-authentication-isolation-probe': 'AUTH-A complete: production isolation uses no-parameter governed auth_assert_production_isolation with opaque failure evidence.',
-  'administration-role-catalog-read': 'CUT complete: the administration page reads the non-identity roles catalog through scoped management context; direct anonymous pool use is removed.',
   'admin-user-invitation-issuance': 'CUT complete: inviteUserAction invokes admin_invite_user; token hashes, idempotency and audit lineage are enforced inside the governed function.',
   'admin-session-revocation': 'CUT complete: revokeUserSessionsAction invokes admin_revoke_user_sessions with tenant authorization and audit evidence inside the governed function.',
   'invitation-acceptance-system-lane': 'CUT complete: acceptInvitationAction invokes auth_claim_invitation in the anonymous lane; bearer-token claim and activation are atomic inside the governed function.',
