@@ -1,6 +1,6 @@
 import '../load-env-helper';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { systemDb } from '@/lib/db';
+import { systemDb, withDbContext } from '@/lib/db';
 import { firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 import { approveSettlementAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction } from '@/lib/actions/settlements';
@@ -323,15 +323,13 @@ describe('ancillary charge settlement ledger cycles', () => {
       `insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,settlement_line_id,synthetic) values($1,$2,'settlement_line',1,$3,true)`,
       [organizationId, fixture.chargeId, fixture.settlementLineId]
     ))).rejects.toThrow(/duplicate key|cycles must increment sequentially/);
-    const contractorVisibility = await systemDb(async (db) => {
-      await db.query(`select set_config('app.actor_type','contractor',true),set_config('app.organization_id',$1,true),set_config('app.contractor_id',$2,true)`, [organizationId, contractorId]);
-      return db.query<{ count: string }>(`select count(*)::text count from ancillary_charge_ledger_links`);
-    });
+    const contractorVisibility = await withDbContext({ actorType: 'contractor', organizationId, contractorId }, async (db) =>
+      db.query<{ count: string }>(`select count(*)::text count from ancillary_charge_ledger_links`)
+    );
     expect(contractorVisibility.rows[0]!.count).toBe('0');
-    const anonymousVisibility = await systemDb(async (db) => {
-      await db.query(`select set_config('app.actor_type','anonymous',true),set_config('app.organization_id',$1,true)`, [organizationId]);
-      return db.query<{ count: string }>(`select count(*)::text count from ancillary_charge_ledger_links`);
-    });
+    const anonymousVisibility = await withDbContext({ actorType: 'anonymous', organizationId }, async (db) =>
+      db.query<{ count: string }>(`select count(*)::text count from ancillary_charge_ledger_links`)
+    );
     expect(anonymousVisibility.rows[0]!.count).toBe('0');
     const unlinkedFixture = await systemDb(async (db) => {
       const charge = await db.query<{ id: string }>(`insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,commercial_revenue_cents,status,contractual_basis,synthetic) values($1,$2,$3,$4,$5,$6,current_date,1000,1000,'pending_authorization','synthetic anonymous linkage negative basis',true) returning id`, [organizationId, fixture.electionId, contractorId, fixture.serviceId, fixture.entityId, `LINK-ANON-${tag}`]);
@@ -339,12 +337,9 @@ describe('ancillary charge settlement ledger cycles', () => {
       const line = await db.query<{ id: string }>(`insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,ancillary_service_charge_event_id) values($1,$2,'ancillary_service_charge','synthetic anonymous link validation',-1000,'synthetic anonymous linkage authorization',$3) returning id`, [organizationId, statement.rows[0]!.id, charge.rows[0]!.id]);
       return { chargeId: charge.rows[0]!.id, settlementLineId: line.rows[0]!.id };
     });
-    await expect(systemDb(async (db) => {
-      await db.query(`select set_config('app.actor_type','anonymous',true),set_config('app.organization_id',$1,true)`, [organizationId]);
-      return db.query(
-        `insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,settlement_line_id,synthetic) values($1,$2,'settlement_line',1,$3,true)`,
-        [organizationId, unlinkedFixture.chargeId, unlinkedFixture.settlementLineId]
-      );
-    })).rejects.toThrow(/row-level security/);
+    await expect(withDbContext({ actorType: 'anonymous', organizationId }, async (db) => db.query(
+      `insert into ancillary_charge_ledger_links(organization_id,charge_event_id,link_type,cycle_number,settlement_line_id,synthetic) values($1,$2,'settlement_line',1,$3,true)`,
+      [organizationId, unlinkedFixture.chargeId, unlinkedFixture.settlementLineId]
+    ))).rejects.toThrow(/row-level security/);
   });
 });
