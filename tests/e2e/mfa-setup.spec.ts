@@ -36,6 +36,7 @@ async function enrollmentCount(email: string) {
 }
 
 async function expectNoSeriousAxeViolations(page: Page) {
+  await expect(page).toHaveTitle(/Truck Provider Lease-Purchase OS/);
   const accessibility = await new AxeBuilder({ page }).analyze();
   expect(accessibility.violations.filter((violation) => ['serious', 'critical'].includes(violation.impact ?? ''))).toEqual([]);
 }
