@@ -1,5 +1,4 @@
 import type { PoolClient } from 'pg';
-import { hashToken, randomToken } from '@/lib/crypto';
 
 type Db = Pick<PoolClient, 'query'>;
 
@@ -8,37 +7,44 @@ export type PasswordResetIssuance =
   | { status: 'duplicate'; passwordResetTokenId: string }
   | { status: 'unavailable' };
 
-export async function issuePasswordResetToken(db: Db, input: { email: string; idempotencyKey: string }): Promise<PasswordResetIssuance> {
-  const user = await db.query<{ id: string }>(
-    `select id from users where email=$1 and status='active' for update`,
-    [input.email]
-  );
-  const userId = user.rows[0]?.id;
-  if (!userId) return { status: 'unavailable' };
+type GovernedPasswordResetRow = {
+  status: 'created' | 'duplicate' | 'unavailable';
+  password_reset_token_id: string | null;
+  reset_token: string | null;
+};
 
-  const duplicate = await db.query<{ id: string }>(
-    `select id from password_reset_tokens where user_id=$1 and idempotency_key=$2`,
-    [userId, input.idempotencyKey]
-  );
-  if (duplicate.rows[0]) return { status: 'duplicate', passwordResetTokenId: duplicate.rows[0].id };
+function mapIssuance(row: GovernedPasswordResetRow | undefined): PasswordResetIssuance {
+  if (!row || row.status === 'unavailable') return { status: 'unavailable' };
+  if (row.status === 'duplicate') {
+    if (!row.password_reset_token_id) throw new Error('governed password reset duplicate omitted token lineage');
+    return { status: 'duplicate', passwordResetTokenId: row.password_reset_token_id };
+  }
+  if (!row.reset_token || !row.password_reset_token_id) throw new Error('governed password reset issuance omitted token material');
+  return { status: 'created', token: row.reset_token, passwordResetTokenId: row.password_reset_token_id };
+}
 
-  const recent = await db.query<{ count: string }>(
-    `select count(*)::text count from password_reset_tokens where user_id=$1 and created_at>now() - interval '1 hour'`,
-    [userId]
-  );
-  if (Number(recent.rows[0]?.count ?? 0) >= 5) return { status: 'unavailable' };
+export async function issuePasswordResetToken(
+  db: Db,
+  input: { sessionTokenHash: string; organizationId: string; email: string; idempotencyKey: string }
+): Promise<PasswordResetIssuance> {
+  const issue = async () => {
+    const result = await db.query<GovernedPasswordResetRow>(
+      `select * from admin_issue_password_reset($1,$2,$3,$4)`,
+      [input.sessionTokenHash, input.organizationId, input.email, input.idempotencyKey]
+    );
+    return mapIssuance(result.rows[0]);
+  };
 
-  await db.query(
-    `update password_reset_tokens
-        set revoked_at=now()
-      where user_id=$1 and used_at is null and revoked_at is null`,
-    [userId]
-  );
-  const token = randomToken(32);
-  const inserted = await db.query<{ id: string }>(
-    `insert into password_reset_tokens(user_id,token_hash,expires_at,idempotency_key)
-     values($1,$2,now() + interval '30 minutes',$3) returning id`,
-    [userId, hashToken(token), input.idempotencyKey]
-  );
-  return { status: 'created', token, passwordResetTokenId: inserted.rows[0]!.id };
+  await db.query('savepoint governed_password_reset_issue');
+  try {
+    const result = await issue();
+    await db.query('release savepoint governed_password_reset_issue');
+    return result;
+  } catch (error) {
+    await db.query('rollback to savepoint governed_password_reset_issue');
+    if ((error as { code?: string }).code !== '23505') throw error;
+    const retry = await issue();
+    await db.query('release savepoint governed_password_reset_issue');
+    return retry;
+  }
 }
