@@ -107,6 +107,14 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
       }
       export async function localLookalikeOracle() { await migrationDb(async (db) => db.query('select count(*) from auth_sessions')); }
     `,
+    'tests/contracts/oracle-type-only-lookalike.ts': `
+      import type { migrationDb } from '@/scripts/fixture-db';
+      import { systemDb } from '@/lib/db';
+      async function migrationDb<T>(work: (db: { query: (sql: string) => Promise<unknown> }) => Promise<T>) {
+        return systemDb(work, process.env.MIGRATION_DATABASE_URL) as Promise<T>;
+      }
+      export async function typeOnlyLookalikeOracle() { await migrationDb(async (db) => db.query('select count(*) from auth_sessions')); }
+    `,
     'tests/generated/oracle-outside-contracts.ts': `
       import { migrationDb } from '@/scripts/fixture-db';
       export async function notOracle() { await migrationDb(async (db) => db.query('select count(*) from auth_sessions')); }
@@ -226,6 +234,12 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
       description: 'local migrationDb lookalike never counts as physical proof',
       detected: evaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-local-lookalike.ts' && violation.kind === 'physical_wrapper_unproven'),
       detail: 'physical_wrapper_unproven violation required for local migrationDb function'
+    },
+    {
+      id: 'type-only-oracle-import-rejected',
+      description: 'type-only migrationDb imports never count as physical proof',
+      detected: evaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-type-only-lookalike.ts' && violation.kind === 'physical_wrapper_unproven'),
+      detail: 'physical_wrapper_unproven violation required for type-only migrationDb import'
     },
     {
       id: 'registered-oracle-negative-control',

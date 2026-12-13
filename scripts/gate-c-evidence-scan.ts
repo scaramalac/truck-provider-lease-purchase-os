@@ -183,6 +183,7 @@ export function analyzeQueryText(file: string, text: string): FileAnalysis {
       const clause = node.importClause;
       if (clause?.namedBindings && ts.isNamedImports(clause.namedBindings)) {
         for (const element of clause.namedBindings.elements) {
+          if (clause.isTypeOnly || element.isTypeOnly) continue;
           imports.set(element.name.text, {
             moduleSpecifier: node.moduleSpecifier.text,
             importedName: element.propertyName?.text ?? element.name.text
