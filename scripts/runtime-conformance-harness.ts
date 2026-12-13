@@ -136,7 +136,7 @@ type FixtureState = {
 };
 
 async function arrangeFixtures(owner: Client, proof: string): Promise<FixtureState> {
-  const organizationId = await queryScalar<string>(owner, `select id::text value from public.organizations order by created_at asc limit 1`);
+  const organizationId = await queryScalar<string>(owner, `select id::text value from public.organizations where legal_name='Truck Provider LLC' and organization_type='carrier' and status='active' order by created_at asc limit 1`);
   const managementUserId = await queryScalar<string>(owner, `select id::text value from public.users where email='info@truckprovider.com' limit 1`);
   const contractorUserId = await queryScalar<string>(owner, `select id::text value from public.users where email='synthetic.contractor1@example.invalid' limit 1`);
   if (!organizationId || !managementUserId || !contractorUserId) {
@@ -405,6 +405,13 @@ export async function runRuntimeConformance(config: RuntimeConformanceConfig) {
     }
 
     const runtimeRoleIdentity = [];
+    const actorPolicyRows = await owner.query<{ role_name: string; actor_class: string; lane: string; enabled: boolean }>(
+      `select role_name,actor_class,lane,enabled
+         from public.runtime_actor_role_policy
+        where role_name=any($1::text[])`,
+      [runtimeConformanceLanes.map((lane) => decodeURIComponent(new URL(config.laneDatabaseUrls[lane]).username))]
+    );
+    const actorPolicyByRole = new Map(actorPolicyRows.rows.map((row) => [row.role_name, row]));
     for (const lane of runtimeConformanceLanes) {
       let client: Client;
       try {
@@ -412,7 +419,7 @@ export async function runRuntimeConformance(config: RuntimeConformanceConfig) {
       } catch (error) {
         const details = errorDetails(error, sensitiveValues);
         laneClients.set(lane, null);
-        runtimeRoleIdentity.push({ lane, sessionUser: null, currentUser: null, actorType: null, expectedUser: decodeURIComponent(new URL(config.laneDatabaseUrls[lane]).username), identityMatched: false, ...details });
+        runtimeRoleIdentity.push({ lane, sessionUser: null, currentUser: null, actorType: null, expectedUser: decodeURIComponent(new URL(config.laneDatabaseUrls[lane]).username), registryActorClass: null, registryLane: null, registryEnabled: null, registryLaneMatched: false, identityMatched: false, ...details });
         failures.push(`runtimeRoleIdentity:${lane}:connection-failed`);
         continue;
       }
@@ -420,19 +427,26 @@ export async function runRuntimeConformance(config: RuntimeConformanceConfig) {
       try {
         const identity = await client.query<{ session_user: string; current_user: string; actor_type: string }>('select session_user,current_user,public.app_actor_type() actor_type');
         const expectedUser = decodeURIComponent(new URL(config.laneDatabaseUrls[lane]).username);
+        const registryRow = actorPolicyByRole.get(expectedUser);
+        const expectedRegistryLane = lane === 'system' ? 'controlled_system' : 'request_runtime';
+        const registryLaneMatched = registryRow?.enabled === true && registryRow.actor_class === lane && registryRow.lane === expectedRegistryLane;
         const row = {
           lane,
           sessionUser: identity.rows[0]!.session_user,
           currentUser: identity.rows[0]!.current_user,
           actorType: identity.rows[0]!.actor_type,
           expectedUser,
-          identityMatched: identity.rows[0]!.session_user === expectedUser && identity.rows[0]!.current_user === expectedUser && identity.rows[0]!.actor_type === lane
+          registryActorClass: registryRow?.actor_class ?? null,
+          registryLane: registryRow?.lane ?? null,
+          registryEnabled: registryRow?.enabled ?? null,
+          registryLaneMatched,
+          identityMatched: identity.rows[0]!.session_user === expectedUser && identity.rows[0]!.current_user === expectedUser && identity.rows[0]!.actor_type === lane && registryLaneMatched
         };
         runtimeRoleIdentity.push(row);
         if (!row.identityMatched) failures.push(`runtimeRoleIdentity:${lane}:mismatch`);
       } catch (error) {
         const details = errorDetails(error, sensitiveValues);
-        runtimeRoleIdentity.push({ lane, sessionUser: null, currentUser: null, actorType: null, expectedUser: null, identityMatched: false, ...details });
+        runtimeRoleIdentity.push({ lane, sessionUser: null, currentUser: null, actorType: null, expectedUser: null, registryActorClass: null, registryLane: null, registryEnabled: null, registryLaneMatched: false, identityMatched: false, ...details });
         failures.push(`runtimeRoleIdentity:${lane}:identity-query-failed`);
       }
     }

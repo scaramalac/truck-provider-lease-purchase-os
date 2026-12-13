@@ -68,6 +68,7 @@ describe('external runtime conformance harness machine contract', () => {
       'minimum-one-genuine-zero-row-evaluated-missing',
       'oracleErrorLeaked',
       'everyReturnedRowExactlyCodeName',
+      'registryLaneMatched',
       'Runtime Conformance Owner',
       'not-rls-42501-after-granted-insert'
     ]) {
