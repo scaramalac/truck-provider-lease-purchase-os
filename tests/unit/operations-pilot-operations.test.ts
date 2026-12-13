@@ -100,7 +100,7 @@ describe('pilot control definitions and deterministic schedule', () => {
 describe('pilot control execution state machine', () => {
   it('requires every evidence item before completion', () => {
     const definition = control('WK-RECON-006');
-    let state = initialPilotControlState(definition);
+    let state = initialPilotControlState(definition, 'TEST-OCCURRENCE');
     state = transitionPilotControl(definition, state, { type: 'start', occurredAt: '2027-01-04T09:00:00.000Z' });
     state = transitionPilotControl(definition, state, { type: 'completion_requested', occurredAt: '2027-01-04T10:00:00.000Z' });
     expect(state.status).toBe('evidence_required');
@@ -116,14 +116,14 @@ describe('pilot control execution state machine', () => {
 
   it('fails closed on unknown evidence and premature completion', () => {
     const definition = control('DLY-BACKUP-007');
-    const state = initialPilotControlState(definition);
+    const state = initialPilotControlState(definition, 'TEST-OCCURRENCE');
     expect(() => transitionPilotControl(definition, state, { type: 'completion_requested', occurredAt: '2027-01-04T10:00:00.000Z' })).toThrow(/before starting/);
     expect(() => transitionPilotControl(definition, state, { type: 'evidence_recorded', evidenceId: 'unrelated', occurredAt: '2027-01-04T10:00:00.000Z' })).toThrow(/not required/);
   });
 
   it('rejects control events that move backward in time', () => {
     const definition = control('DLY-BACKUP-007');
-    let state = initialPilotControlState(definition);
+    let state = initialPilotControlState(definition, 'TEST-OCCURRENCE');
     state = transitionPilotControl(definition, state, { type: 'start', occurredAt: '2027-01-04T10:00:00.000Z' });
     expect(state.lastEventAt).toBe('2027-01-04T10:00:00.000Z');
     expect(() => transitionPilotControl(definition, state, { type: 'evidence_recorded', evidenceId: 'backup-job-review-record', occurredAt: '2027-01-04T09:59:59.999Z' })).toThrow(/cannot move backward/);
@@ -133,7 +133,7 @@ describe('pilot control execution state machine', () => {
 
   it('keeps exception-open controls incomplete until exceptions resolve', () => {
     const definition = control('WK-EXCEPT-008');
-    let state = initialPilotControlState(definition);
+    let state = initialPilotControlState(definition, 'TEST-OCCURRENCE');
     state = transitionPilotControl(definition, state, { type: 'start', occurredAt: '2027-01-04T09:00:00.000Z' });
     state = transitionPilotControl(definition, state, { type: 'exception_opened', exceptionId: 'EX-1', occurredAt: '2027-01-04T10:00:00.000Z' });
     expect(state.status).toBe('exception_open');
@@ -145,7 +145,7 @@ describe('pilot control execution state machine', () => {
 
   it('blocks execution during stop-work and restores the prior state when cleared', () => {
     const definition = control('DLY-CHANGE-005');
-    let state = initialPilotControlState(definition);
+    let state = initialPilotControlState(definition, 'TEST-OCCURRENCE');
     state = transitionPilotControl(definition, state, { type: 'start', occurredAt: '2027-01-04T09:00:00.000Z' });
     state = transitionPilotControl(definition, state, { type: 'stop_work_triggered', occurredAt: '2027-01-04T10:00:00.000Z' });
     expect(state.status).toBe('stop_work_blocked');
@@ -154,10 +154,23 @@ describe('pilot control execution state machine', () => {
     expect(state.status).toBe('in_progress');
   });
 
+  it('does not let one occurrence completion satisfy another occurrence', () => {
+    const definition = control('DLY-BACKUP-007');
+    const schedule = buildPilotControlSchedule('2027-01-04', 1).filter((item) => item.controlId === definition.id);
+    const first = schedule.find((item) => item.occurrenceKey.endsWith(':day-1'))!;
+    const second = schedule.find((item) => item.occurrenceKey.endsWith(':day-2'))!;
+    let state = initialPilotControlState(definition, first.occurrenceKey);
+    state = transitionPilotControl(definition, state, { type: 'start', occurredAt: '2027-01-04T09:00:00.000Z' });
+    state = transitionPilotControl(definition, state, { type: 'evidence_recorded', evidenceId: 'backup-job-review-record', occurredAt: '2027-01-04T10:00:00.000Z' });
+    state = transitionPilotControl(definition, state, { type: 'completion_requested', occurredAt: '2027-01-04T11:00:00.000Z' });
+    expect(evaluatePilotControlOccurrence(definition, state, first, '2027-01-05T00:00:00.000Z').effectiveStatus).toBe('complete');
+    expect(() => evaluatePilotControlOccurrence(definition, state, second, '2027-01-05T00:00:00.000Z')).toThrow(/does not match the evaluated occurrence/);
+  });
+
   it('derives overdue status without treating completed work as overdue', () => {
     const definition = control('DLY-BACKUP-007');
     const occurrence = buildPilotControlSchedule('2027-01-04', 1).find((item) => item.controlId === definition.id)!;
-    const initial = initialPilotControlState(definition);
+    const initial = initialPilotControlState(definition, occurrence.occurrenceKey);
     const overdue = evaluatePilotControlOccurrence(definition, initial, occurrence, '2027-01-05T00:00:00.000Z');
     expect(overdue.effectiveStatus).toBe('overdue');
     expect(overdue.missingEvidence).toEqual([...definition.evidenceRequired]);

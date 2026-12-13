@@ -213,6 +213,7 @@ export function buildPilotControlSchedule(startDate: string, weeks = 4): PilotCo
 export type PilotControlStatus = 'not_started' | 'in_progress' | 'evidence_required' | 'complete' | 'exception_open' | 'stop_work_blocked' | 'overdue';
 
 export type PilotControlState = {
+  occurrenceKey: string;
   status: Exclude<PilotControlStatus, 'overdue'>;
   startedAt: string | null;
   completedAt: string | null;
@@ -232,8 +233,10 @@ export type PilotControlEvent =
   | { type: 'stop_work_triggered'; occurredAt: string }
   | { type: 'stop_work_cleared'; occurredAt: string };
 
-export function initialPilotControlState(control: PilotControlDefinition): PilotControlState {
+export function initialPilotControlState(control: PilotControlDefinition, occurrenceKey: string): PilotControlState {
+  if (!occurrenceKey.trim()) throw new Error('Pilot control state requires an occurrence key');
   return {
+    occurrenceKey,
     status: 'not_started',
     startedAt: null,
     completedAt: null,
@@ -339,6 +342,7 @@ export type PilotControlEvaluation = {
 export function evaluatePilotControlOccurrence(control: PilotControlDefinition, state: PilotControlState, occurrence: PilotControlOccurrence, now: string): PilotControlEvaluation {
   assertIsoDateTime(now, 'Evaluation timestamp');
   if (occurrence.controlId !== control.id) throw new Error('Control occurrence does not match control definition');
+  if (state.occurrenceKey !== occurrence.occurrenceKey) throw new Error('Control state does not match the evaluated occurrence');
   const overdue = state.status !== 'complete' && new Date(now).getTime() > new Date(occurrence.dueAt).getTime();
   return {
     occurrenceKey: occurrence.occurrenceKey,
