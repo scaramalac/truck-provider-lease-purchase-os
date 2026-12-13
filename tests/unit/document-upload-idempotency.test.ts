@@ -2,6 +2,7 @@ import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { systemDb } from '../../lib/db';
+import { migrationFixtureDb } from '../../scripts/fixture-db';
 import { processDocumentUpload, recordDocumentUpload, type DocumentUploadRecordInput } from '../../lib/documents/upload';
 import { deleteUncommittedDocumentObject, readDocumentBytes, storeDocumentBytes } from '../../lib/storage';
 
@@ -10,7 +11,7 @@ function hash64(value: string) {
 }
 
 async function uploadFixture() {
-  return systemDb(async (db) => {
+  return migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
     const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
     const contractor = await db.query<{ id: string }>(`select id from contractors where organization_id=$1 order by created_at limit 1`, [organization.rows[0]!.id]);

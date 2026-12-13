@@ -1,15 +1,16 @@
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { recordPurchasePayment } from '@/lib/lifecycle/purchase-payments';
 
 describe('purchase payment idempotency', () => {
   it('returns exact concurrent retries without duplicating financial or accounting effects', async () => {
+    const user = await migrationFixtureDb(async (db) => db.query<{ id: string }>(`select id from users order by created_at limit 1`));
     const fixture = await systemDb(async (db) => {
       const schedule = await db.query<{ id: string; organization_id: string; in_house_financing: boolean }>(
         `select id,organization_id,in_house_financing from purchase_schedules where agreed_equipment_value_cents-initial_payment_cents>=100 order by in_house_financing desc,created_at limit 1`
       );
-      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
       expect(schedule.rows[0]).toBeTruthy();
       return { purchaseScheduleId: schedule.rows[0]!.id, organizationId: schedule.rows[0]!.organization_id, inHouseFinancing: schedule.rows[0]!.in_house_financing, actorUserId: user.rows[0]!.id };
     });
@@ -55,9 +56,9 @@ describe('purchase payment idempotency', () => {
   });
 
   it('rejects noncanonical dates and unsafe payment input before insert', async () => {
+    const user = await migrationFixtureDb(async (db) => db.query<{ id: string }>(`select id from users order by created_at limit 1`));
     const fixture = await systemDb(async (db) => {
       const schedule = await db.query<{ id: string; organization_id: string }>(`select id,organization_id from purchase_schedules order by created_at limit 1`);
-      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
       return { purchaseScheduleId: schedule.rows[0]!.id, organizationId: schedule.rows[0]!.organization_id, actorUserId: user.rows[0]!.id };
     });
     const input = {
