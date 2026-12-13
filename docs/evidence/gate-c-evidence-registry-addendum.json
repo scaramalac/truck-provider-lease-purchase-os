@@ -14,8 +14,8 @@
     "enforced": true,
     "rule": "exact-target SQL inside a shared helper is attributed to every reachable caller; any runtime or unresolved reachable caller is a violation"
   },
-  "controlled_baseline_at_generation": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
-  "corrected_audit_input": "independent wrapper audit defect corrected: local migrationDb name/body-fragment patterns and type-only imports are never physical proof; exact shared scripts/fixture-db imports are required. scan-017 folded into this controlled closure unit by security adjudication and uses test-owned transaction control plus explicit migration-owner actor-context reset before rollback.",
+  "controlled_baseline_at_generation": "e85ce62694b5df242dfd6c2f3d1aaaefb0811dc9",
+  "corrected_audit_input": "independent scanner-soundness audit defects corrected: valid-import nested shadowing cannot masquerade as physical proof; final_closure_ready cannot be vacuous; CAST/PostgreSQL-cast sensitive output cannot evade matching; distinct migration lanes are explicitly mixed or ambiguous rather than priority-collapsed; SQL comments and truncate/copy/merge/alter/drop shapes cannot bypass extraction, and unrecognized static target-token SQL fails closed.",
   "data_classification": {
     "per_row": "current_machine_registration.data_classification_machine plus prose data_classification",
     "vocabulary": [
@@ -37,8 +37,14 @@
     "rule": "every query whose first argument is not completely statically resolved is a hard violation unless exactly registered"
   },
   "final_scan_artifact": {
-    "artifact_payload_sha256": "683a5ad8e80eb0ed913bd4259dd9a407dd1a8ec72f3956a5c34dcb290167430f",
+    "artifact_payload_sha256": "78c4ec85418a8274dbfb41079dfb48e4f3a43033417055d11c8fec85b3263730",
     "byte_identical_across_independent_runs": true,
+    "closure_conditions": {
+      "externally_pending_empty": true,
+      "input_commit_tree_pinned": true,
+      "positive_controls_passed": true,
+      "zero_violations": true
+    },
     "escalation_residual_registry_ids": [
       "gatec-011",
       "gatec-012",
@@ -49,18 +55,20 @@
     ],
     "externally_pending_registry_ids": [],
     "final_closure_ready": true,
-    "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
+    "implementation_commit_sha": "558b76ffdef6a0341899115ce3dfbd7f71b054f4",
+    "implementation_tree_sha": "b58f48ed32419276b18a9b798f72b4b2ba02258d",
     "path": "docs/evidence/gate-c-final-zero-count-scan.json",
-    "positive_control_count": 18,
+    "positive_control_count": 26,
     "positive_controls_passed": true,
-    "scan016_migration_fixture_wrapper": "integrated scan path remains migrationFixtureDb fixture arrangement; transaction-controlled test callers resolve to migrationOwnerDbClient, so effective lane is migrationOwnerDbClient",
-    "scan017_implementation": "integrated in this closure lane through raw verified migrationOwnerDbClient rollback-controlled transaction scope; test-owned begin/rollback is preserved, actor GUCs are explicitly reset to empty before rollback, and helper ownership is limited to authority verification plus release; no lifecycle nesting or lifecycle-altering parameters",
+    "scan016_migration_arrangement_wrapper": "distinct migrationFixtureDb and migrationOwnerDbClient arrangement call paths are explicitly represented as migrationArrangementMixed with per-caller attribution rather than priority-collapsed",
+    "scan017_implementation": "scan-017 implementation is unchanged: raw verified migrationOwnerDbClient rollback-controlled test scope plus established migrationFixtureDb production seed arrangement; evidence registration now uses explicit migrationArrangementMixed",
     "scan_stage": "closure-candidate",
-    "shared_wrapper_export_resolution": "scanner verifies exact imported symbols resolve to exported implementations in canonical scripts/fixture-db or lib/db modules before accepting physical wrapper proof",
+    "shared_wrapper_export_resolution": "scanner verifies exact imported symbols resolve to exported implementations in canonical scripts/fixture-db or lib/db modules before accepting physical wrapper proof, and scope-aware shadowing invalidates wrapper-name uses bound nearer than the import",
+    "sql_shape_coverage": "comment normalization, extended statement taxonomy, and raw-target-token fail-closed behavior are proven by sql-shape positive controls; artifact coverage boolean is computed from those controls",
     "violations_count": 0
   },
-  "implementation_commit_scope": "successor Gate-C closure correction: exact shared migrationDb imports, strict physical-wrapper proof with local/type-only lookalike positive controls, scan-017 rollback-scoped arrangement conversion with migration-owner actor-context reset, and regenerated closure evidence",
-  "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
+  "implementation_commit_scope": "scanner-soundness corrective successor: scope-aware wrapper bindings, nonvacuous final closure readiness, sensitive-output cast normalization, explicit multi-lane attribution/ambiguity, SQL comment normalization plus extended fail-closed statement-shape coverage, and permanent positive controls",
+  "implementation_commit_sha": "558b76ffdef6a0341899115ce3dfbd7f71b054f4",
   "interpolation_conservatism": {
     "enforced": true,
     "rule": "unresolved interpolation in SQL mentioning any target table is a hard violation regardless of literal column fragments"
@@ -184,6 +192,54 @@
         "id": "sensitive-oracle-output"
       },
       {
+        "description": "CAST-wrapped sensitive conformance-oracle output is rejected",
+        "detail": "cast(password_hash as text) oracle output violation required",
+        "detected": true,
+        "id": "sensitive-oracle-output-cast-function"
+      },
+      {
+        "description": "PostgreSQL cast-sensitive conformance-oracle output is rejected",
+        "detail": "password_hash::text oracle output violation required",
+        "detected": true,
+        "id": "sensitive-oracle-output-postgres-cast"
+      },
+      {
+        "description": "valid wrapper import does not prove a nested shadowed wrapper binding",
+        "detail": "nested shadowed migrationDb must be unwrapped and physically unproven",
+        "detected": true,
+        "id": "valid-import-nested-shadowing-rejected"
+      },
+      {
+        "description": "helper reachable through distinct migration oracle/fixture lanes is ambiguous rather than priority-collapsed",
+        "detail": "mixed oracle/fixture helper lane must fail closed as ambiguousMigration",
+        "detected": true,
+        "id": "multi-lane-ambiguity-fails-closed"
+      },
+      {
+        "description": "inline SQL comments do not hide select target-table extraction",
+        "detail": "select id from /*x*/ users must classify select and target users",
+        "detected": true,
+        "id": "sql-shape-comment-inline-select"
+      },
+      {
+        "description": "leading SQL comments do not alter statement classification",
+        "detail": "/*x*/ select id from users must classify select and target users",
+        "detected": true,
+        "id": "sql-shape-comment-prefixed-select"
+      },
+      {
+        "description": "truncate target-table shape is extracted and violation-scanned",
+        "detail": "truncate users must classify truncate and target users",
+        "detected": true,
+        "id": "sql-shape-truncate-target"
+      },
+      {
+        "description": "copy target-table shape is extracted and violation-scanned",
+        "detail": "copy users from stdin must classify copy and target users",
+        "detected": true,
+        "id": "sql-shape-copy-target"
+      },
+      {
         "description": "local migrationDb lookalike never counts as physical proof",
         "detail": "physical_wrapper_unproven violation required for local migrationDb function",
         "detected": true,
@@ -218,14 +274,14 @@
     "matrix_status": "pass",
     "positive_control_evaluation_counts": {
       "approved_runtime_lane_exact_target_access_count": 0,
-      "physical_wrapper_unproven_count": 2,
+      "physical_wrapper_unproven_count": 4,
       "post_behavior_evidence_in_migration_fixture_count": 2,
       "runtime_exact_target_dml_count": 24,
-      "runtime_lane_exact_target_access_count": 36,
-      "sensitive_conformance_oracle_output_count": 1,
+      "runtime_lane_exact_target_access_count": 44,
+      "sensitive_conformance_oracle_output_count": 3,
       "sign_in_arrangement_secret_ciphertext_readback_count": 1,
       "stale_or_unmatched_exemption_count": 0,
-      "unclassified_exact_target_access_count": 42,
+      "unclassified_exact_target_access_count": 50,
       "unjustified_target_free_migration_fixture_callback_count": 1,
       "unresolved_interpolated_sql_count": 1,
       "unresolved_sql_count": 2
@@ -247,7 +303,7 @@
     "validated_by": "tests/unit/nonproduction-fixture-db.test.ts positive-controls detect scanner evasion forms instead of producing vacuous green"
   },
   "removal_conditions": "per-row current_machine_registration.removal_condition is required; converted-absent rows are permanent absence proofs rather than exemptions",
-  "reproducibility_command": "npx tsx scripts/generate-gate-c-scan-artifact.ts --root <repository> --baseline cb086b1be5fbfb3a80e47a72f98a4e28da84a967 --implementation-commit 2b9f6c127b6bd11d48cda93eaa216251bcea816d --out docs/evidence/gate-c-final-zero-count-scan.json",
+  "reproducibility_command": "npx tsx scripts/generate-gate-c-scan-artifact.ts --root <repository> --baseline e85ce62694b5df242dfd6c2f3d1aaaefb0811dc9 --implementation-commit 558b76ffdef6a0341899115ce3dfbd7f71b054f4 --out docs/evidence/gate-c-final-zero-count-scan.json",
   "row_count": 31,
   "rows": [
     {
@@ -2080,7 +2136,7 @@
   ],
   "scan_017_arrangement_closure": {
     "artifact_row": {
-      "effectiveWrapper": "migrationOwnerDbClient",
+      "effectiveWrapper": "migrationArrangementMixed",
       "file": "scripts/performance-seed.ts",
       "line": 361,
       "normalizedSql": "select email,id from users where email in ('synthetic.controller@example.invalid','synthetic.accounting@example.invalid')",
@@ -2090,7 +2146,7 @@
       "wrapperProof": "physical"
     },
     "blocking_status": "integrated in this closure lane; no externally pending registry rows remain",
-    "implementation": "tests/unit/performance-pipeline.test.ts rollback-scoped transaction-controlled arrangement now uses shared migrationOwnerDbClient, preserves test-owned begin/rollback, resets transaction-local actor GUCs to empty before rollback, and leaves release to the helper; production seed path remains migration-owner fixture arrangement",
+    "implementation": "tests/unit/performance-pipeline.test.ts rollback-scoped transaction-controlled arrangement continues to use shared migrationOwnerDbClient with test-owned begin/rollback, actor-GUC reset before rollback, and helper-owned release; the production seed path remains migration-owner fixture arrangement, so scanner evidence explicitly represents the combined arrangement-only call lanes as migrationArrangementMixed with per-caller attribution rather than priority-collapsing them.",
     "registration": {
       "approval_source": "Gate-C scan implementation security adjudication 2026-12-13",
       "data_classification": "seed fixture arrangement/test-control input",
@@ -2107,11 +2163,11 @@
       "target_tables": [
         "users"
       ],
-      "wrapper": "migrationOwnerDbClient"
+      "wrapper": "migrationArrangementMixed"
     }
   },
   "scan_artifact": {
-    "artifact_payload_sha256": "683a5ad8e80eb0ed913bd4259dd9a407dd1a8ec72f3956a5c34dcb290167430f",
+    "artifact_payload_sha256": "78c4ec85418a8274dbfb41079dfb48e4f3a43033417055d11c8fec85b3263730",
     "evaluation_counts": {
       "approved_runtime_lane_exact_target_access_count": 15,
       "physical_wrapper_unproven_count": 0,
@@ -2126,13 +2182,21 @@
       "unresolved_interpolated_sql_count": 0,
       "unresolved_sql_count": 0
     },
-    "implementation_commit_sha": "2b9f6c127b6bd11d48cda93eaa216251bcea816d",
-    "integration_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
+    "implementation_commit_sha": "558b76ffdef6a0341899115ce3dfbd7f71b054f4",
+    "implementation_tree_sha": "b58f48ed32419276b18a9b798f72b4b2ba02258d",
+    "input_commit_tree_pinned": true,
+    "integration_baseline_sha": "e85ce62694b5df242dfd6c2f3d1aaaefb0811dc9",
     "path": "docs/evidence/gate-c-final-zero-count-scan.json",
     "reproducibility_byte_identical": true,
     "violation_count": 0
   },
   "scan_stage": {
+    "closure_conditions": {
+      "externally_pending_empty": true,
+      "input_commit_tree_pinned": true,
+      "positive_controls_passed": true,
+      "zero_violations": true
+    },
     "closure_rule": "external-pending rows are stage registrations only and must flip to integrated dispositions in the closure commit after owning lanes integrate",
     "escalation_residual_registry_ids": [
       "gatec-011",
@@ -2149,30 +2213,48 @@
   "scanner_file_hashes": [
     {
       "file": "scripts/gate-c-evidence-scan.ts",
-      "sha256": "dddfa967a151091708e3ed4303103ff63f00cfa8cff746e168f340fba57a479e"
+      "sha256": "376c3b101bfec39d19ca8ba0c37b5dbd907773abc5b3e2a4908253c6971b20b5"
     },
     {
       "file": "scripts/gate-c-evidence-registry.ts",
-      "sha256": "7362b193a0d99dfc46432899704a844cb04a880a57a490b00adc2b8838bb2e33"
+      "sha256": "30bf64bea4d512d11694471d3cb62fc93b86559d2330f683bc018c36d02a6e82"
     },
     {
       "file": "scripts/gate-c-positive-controls.ts",
-      "sha256": "6570c32badfe008a199ea33556183f74e025da6e3e09dbbd1f1e9eb85cd98631"
+      "sha256": "23edf5c463694f52450db7286afc4d215400b563577bd677912462c915b8d5fb"
     },
     {
       "file": "scripts/generate-gate-c-scan-artifact.ts",
-      "sha256": "356c31b541eb0a6769a9763aaeab5aa3e566dfc7ce76bc1811e6ee9d8128899c"
+      "sha256": "dc784f7d6f22b52bd07d4de8b384661ded2346f4d0db98d541a4b788af071dfe"
     }
   ],
-  "scanner_implementation_sha256": "f7e475ef8fc80d739ed9c7409a02323beca4354f71a7fe42de47da0e43a562cc",
-  "scanner_revision": "f7e475ef8fc80d739ed9c7409a02323beca4354f71a7fe42de47da0e43a562cc",
-  "schema_version": "gate-c-evidence-registry-addendum/v4",
-  "transitional_state_policy": "No externally pending registry rows remain. gatec-002 through gatec-010 and scan-017 are integrated final registrations; the artifact is a closure candidate with zero violations. Escalation residuals remain exact registered residuals, not pending implementation rows.",
+  "scanner_implementation_sha256": "8a47b2c8b2a0a7880b7cce5f6929a90f54478010e2e14376c7da2b965468feca",
+  "scanner_revision": "8a47b2c8b2a0a7880b7cce5f6929a90f54478010e2e14376c7da2b965468feca",
+  "schema_version": "gate-c-evidence-registry-addendum/v5",
+  "transitional_state_policy": "No externally pending registry rows remain. The scanner-soundness successor is a closure candidate only because zero violations, empty external-pending state, positive-control pass, and exact clean immutable input commit/tree pinning all hold. Escalation residuals remain exact registered residuals, not pending implementation rows.",
   "zero_count_scan_properties": {
     "all_eight_target_tables_configured": true,
     "exemption_drift_invalidation_exact_file_line_sql_wrapper_table_operation": true,
     "oracle_exemption_narrowed_to_physical_migrationDb_conformance_suite": true,
     "positive_controls_required_in_same_artifact": true,
-    "sql_shape_coverage_fail_closed": true
+    "sql_shape_coverage_fail_closed": true,
+    "sql_shape_coverage_positive_controls": [
+      {
+        "detected": true,
+        "id": "sql-shape-comment-inline-select"
+      },
+      {
+        "detected": true,
+        "id": "sql-shape-comment-prefixed-select"
+      },
+      {
+        "detected": true,
+        "id": "sql-shape-truncate-target"
+      },
+      {
+        "detected": true,
+        "id": "sql-shape-copy-target"
+      }
+    ]
   }
 }
