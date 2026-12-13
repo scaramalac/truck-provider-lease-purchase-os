@@ -9,7 +9,7 @@ Required local components:
 - Node.js 22+;
 - PostgreSQL 14+ locally, PostgreSQL 16 in CI;
 - npm dependencies from `package-lock.json`;
-- a local private `.env` copied from `.env.example`.
+- a local private request-safe `.env` copied from `.env.example`, plus a local private controlled-operations `.env.operations` copied from `.env.operations.example` for migration, seed, fixture, and controlled-job use.
 
 Initial setup:
 
@@ -73,7 +73,7 @@ Phase 9 frontend validation additions:
 ## 3. Database administration
 
 - Apply migrations only in numeric migration-identifier order through `npm run db:migrate`.
-- The migration runner requires an explicit `MIGRATION_DATABASE_URL`; it must not fall back to `DATABASE_URL` runtime credentials.
+- The migration runner requires an explicit `MIGRATION_DATABASE_URL` loaded from the controlled operations environment; it must not fall back to `DATABASE_URL` runtime credentials. Never place migration or controlled system credentials in the Next request-serving environment.
 - Production runtime should use a lower-privilege role that cannot migrate schema.
 - Migration rollback is restore-plus-forward-correction, not arbitrary deletion. Follow `docs/MIGRATION_ROLLBACK.md`.
 - Do not manually edit posted journals, escrow history, audit history, immutable documents, integration history, or launch-gate evidence.

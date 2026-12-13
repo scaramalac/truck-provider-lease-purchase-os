@@ -222,6 +222,24 @@ describe('AUTH-A/CUT target conformance specifications', () => {
       expect(machineEvidence).toContain("not.toContain('migration-password')");
       expect(machineEvidence).toContain('allows a distinct DATABASE_URL_SYSTEM only in controlled-operations validation');
     });
+    it('fail-closes request-server startup when controlled credentials are present in its own process environment', () => {
+      const instrumentation = readFileSync('instrumentation.ts', 'utf8');
+      const guard = readFileSync('lib/request-server-environment.ts', 'utf8');
+      const probe = readFileSync('scripts/check-request-server-env.ts', 'utf8');
+      const machineEvidence = readFileSync('tests/unit/request-server-environment.test.ts', 'utf8');
+      expect(instrumentation.indexOf('assertRequestServerEnvironmentIsolated')).toBeLessThan(instrumentation.indexOf("process.env.NEXT_RUNTIME !== 'nodejs'"));
+      expect(guard).toContain("['DATABASE_URL_SYSTEM', 'MIGRATION_DATABASE_URL']");
+      expect(guard).toContain('Object.prototype.hasOwnProperty.call(env, key)');
+      expect(guard).not.toContain('env[key]');
+      expect(probe).toContain("probeControlledCredential('DATABASE_URL_SYSTEM', controlledValue)");
+      expect(probe).toContain("probeControlledCredential('DATABASE_URL_SYSTEM', '')");
+      expect(probe).toContain("probeControlledCredential('MIGRATION_DATABASE_URL', controlledValue)");
+      expect(probe).toContain("probeControlledCredential('MIGRATION_DATABASE_URL', '')");
+      expect(probe).toContain('sawReadiness');
+      expect(probe).toContain('leakedSecret');
+      expect(machineEvidence).toContain('hard-fails when %s is present with an empty value');
+      expect(machineEvidence).toContain('without exposing its value');
+    });
     it.todo('fails if any request path imports systemDb outside the approved controlled-job allowlist');
     it.todo('proves management and contractor request execution use separate runtime credentials after session resolution');
     it.todo('proves staging and production runtime environments do not contain DATABASE_URL_SYSTEM');
