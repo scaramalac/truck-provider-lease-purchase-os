@@ -478,6 +478,7 @@ async function main() {
   const output = await systemDb(async (db) => {
     const organization = await one<{ id: string; legal_name: string }>(db, `select id,legal_name from organizations order by created_at limit 1`, []);
     const organizationId = organization.id;
+    await db.query('select set_config($1,$2,true)', ['app.organization_id', organizationId]);
     const config = await one<{ id: string; version: string }>(db, `select id,version from business_config_versions where organization_id=$1 order by created_at desc limit 1`, [organizationId]);
     const owner = await one<{ id: string }>(db, `select id from users where email='info@truckprovider.com'`, []);
     const controller = await one<{ id: string }>(db, `select id from users where email='synthetic.controller@example.invalid'`, []);
@@ -1574,7 +1575,7 @@ async function main() {
     const equipmentPortfolioSnapshot = await ensureEquipmentFinancingPortfolioSnapshot(db, { organizationId });
     const datatruckImport = await ensureSyntheticDatatruckImportLifecycle(db, { organizationId, ownerId: owner.id });
 
-    const kpis = await computeAndStoreKpis(db, organizationId, owner.id, '2026-01-01', '2029-01-31');
+    const kpis = await computeAndStoreKpis(db, organizationId, owner.id, '2026-01-01', '2029-01-31', 'selected_date_range', null);
     const ownershipControl = await existingId(db, `select id from governance_controls where organization_id=$1 and control_type='ownership_outcome_tracking' limit 1`, [organizationId]);
     if (ownershipControl) {
       const exists = await existingId(db, `select id from governance_control_events where organization_id=$1 and governance_control_id=$2 and event_type='synthetic_lifecycle_review'`, [organizationId, ownershipControl]);
