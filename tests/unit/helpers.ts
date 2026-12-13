@@ -1,6 +1,7 @@
 import '../load-env-helper';
 import { randomBytes } from 'node:crypto';
 import { systemDb } from '@/lib/db';
+import { migrationFixtureDb } from '@/scripts/fixture-db';
 
 export function suffix() {
   return randomBytes(4).toString('hex');
@@ -15,7 +16,7 @@ export async function firstOrganization() {
 }
 
 export async function firstUser() {
-  return systemDb(async (db) => {
+  return migrationFixtureDb(async (db) => {
     const result = await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com' limit 1`);
     if (!result.rows[0]) throw new Error('seed user missing');
     return result.rows[0].id;
