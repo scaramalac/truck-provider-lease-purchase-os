@@ -74,6 +74,14 @@ describe('runtime role topology validation', () => {
     expect(evaluateRuntimeRoleTopology(topology([{ member_name: memberName, parent_name: parentName }]))).toContain(message);
   });
 
+  it.each([
+    ['runtime_management', 'reporting_role'],
+    ['reporting_role', 'runtime_management']
+  ])('rejects runtime authority-transfer membership edge %s -> %s through an unregistered role', (memberName, parentName) => {
+    expect(evaluateRuntimeRoleTopology(topology([{ member_name: memberName, parent_name: parentName }])))
+      .toContain(`runtime role membership edge ${memberName} -> ${parentName} can transfer actor authority`);
+  });
+
   it('ignores membership edges unrelated to runtime roles and the migration owner', () => {
     expect(evaluateRuntimeRoleTopology(topology([{ member_name: 'reporting_role', parent_name: 'readonly_parent' }]))).toEqual([]);
   });

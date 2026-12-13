@@ -80,14 +80,12 @@ export function evaluateRuntimeRoleTopology(input: RuntimeRoleTopologyInput): st
   for (const edge of input.membershipEdges) {
     const memberIsRuntime = runtimeRoleNames.has(edge.member_name);
     const parentIsRuntime = runtimeRoleNames.has(edge.parent_name);
-    if (memberIsRuntime && parentIsRuntime) {
-      errors.push(`runtime role membership edge ${edge.member_name} -> ${edge.parent_name} can transfer actor authority`);
-    }
     if (memberIsRuntime && edge.parent_name === input.migrationOwner) {
       errors.push(`runtime role ${edge.member_name} is a member of migration owner ${edge.parent_name}`);
-    }
-    if (parentIsRuntime && edge.member_name === input.migrationOwner) {
+    } else if (parentIsRuntime && edge.member_name === input.migrationOwner) {
       errors.push(`migration owner ${edge.member_name} is a member of runtime role ${edge.parent_name}`);
+    } else if (memberIsRuntime || parentIsRuntime) {
+      errors.push(`runtime role membership edge ${edge.member_name} -> ${edge.parent_name} can transfer actor authority`);
     }
   }
 
