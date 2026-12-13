@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import { expect, test, type Page } from '@playwright/test';
 import '../load-env-helper';
 import { systemDb } from '../../lib/db';
+import { migrationFixtureDb } from '../../scripts/fixture-db';
 import { generateTotpCode } from '../../lib/mfa';
 
 test.setTimeout(90_000);
@@ -15,7 +16,7 @@ function password() {
 
 async function createMfaRequiredManagementUser(email: string, plaintextPassword: string) {
   const passwordHash = await bcrypt.hash(plaintextPassword, 12);
-  await systemDb(async (db) => {
+  await migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>('select id from organizations order by created_at limit 1');
     const user = await db.query<{ id: string }>(
       `insert into users(email,full_name,password_hash,status,mfa_required)
