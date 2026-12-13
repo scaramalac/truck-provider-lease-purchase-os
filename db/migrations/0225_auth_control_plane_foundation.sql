@@ -225,6 +225,492 @@ begin
 end;
 $$;
 
+-- Internal password verification helper. It is deliberately executable by no runtime
+-- actor. The regex accepts the exact 60-character bcrypt $2a$ shape; malformed, null, or
+-- absent stored hashes collapse to the same dummy-hash verification path as a missing user.
+create or replace function auth_password_matches(p_stored_hash text, p_password text)
+returns boolean
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+#variable_conflict use_column
+declare
+  v_dummy constant text := '$2a$12$vN8AG4aDbRwcAEWhnYzJ5OuH9z8qNzsGchEmxle1J7P5xTdB7uuNu';
+  v_hash text;
+begin
+  if p_password is null then
+    return false;
+  end if;
+  if p_stored_hash is not null and p_stored_hash ~ '^\$2a\$[0-9]{2}\$[./A-Za-z0-9]{53}$' then
+    v_hash := p_stored_hash;
+  else
+    v_hash := v_dummy;
+  end if;
+  return crypt(p_password, v_hash) = v_hash;
+exception when others then
+  return false;
+end;
+$$;
+
+create or replace function auth_session_user_id(p_session_token_hash text)
+returns uuid
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+#variable_conflict use_column
+declare
+  v_user_id uuid;
+begin
+  if p_session_token_hash is null or p_session_token_hash !~ '^[0-9a-f]{64}$' then
+    return null;
+  end if;
+  select s.user_id into v_user_id
+    from auth_sessions s
+    join users u on u.id=s.user_id
+   where s.session_token_hash=p_session_token_hash
+     and s.revoked_at is null
+     and s.expires_at>now()
+     and u.status='active'
+   limit 1;
+  return v_user_id;
+end;
+$$;
+
+create or replace function auth_session_has_permission(p_session_token_hash text, p_organization_id uuid, p_permission text)
+returns boolean
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+#variable_conflict use_column
+declare
+  v_user_id uuid;
+begin
+  v_user_id := auth_session_user_id(p_session_token_hash);
+  if v_user_id is null or p_organization_id is null or p_permission is null then
+    return false;
+  end if;
+  return exists(
+    select 1
+      from auth_sessions s
+      join users u on u.id=s.user_id
+      join user_roles ur on ur.user_id=u.id
+      join role_permissions rp on rp.role_code=ur.role_code
+     where s.session_token_hash=p_session_token_hash
+       and s.revoked_at is null
+       and s.expires_at>now()
+       and u.status='active'
+       and (not (u.mfa_required or u.mfa_enabled) or s.mfa_verified)
+       and ur.organization_id=p_organization_id
+       and ur.revoked_at is null
+       and ur.scope_type='organization'
+       and (ur.scope_id is null or ur.scope_id=p_organization_id)
+       and rp.permission_code=p_permission
+  );
+end;
+$$;
+
+create or replace function auth_insert_audit(
+  p_organization_id uuid,
+  p_actor_user_id uuid,
+  p_actor_type text,
+  p_action text,
+  p_entity_type text,
+  p_entity_id uuid,
+  p_after_reference jsonb default null
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+#variable_conflict use_column
+declare
+  v_id uuid;
+begin
+  insert into audit_events(
+    organization_id,actor_user_id,actor_type,action,entity_type,entity_id,after_reference,request_id,application_version
+  ) values (
+    p_organization_id,p_actor_user_id,p_actor_type,p_action,p_entity_type,p_entity_id,p_after_reference,gen_random_uuid()::text,'auth-control-plane-foundation-0225'
+  ) returning id into v_id;
+  return v_id;
+end;
+$$;
+
+create or replace function auth_begin_password_login(p_email text, p_password text, p_ip inet)
+returns table(
+  login_challenge_token text,
+  user_id uuid,
+  email text,
+  mfa_required boolean,
+  mfa_enabled boolean,
+  mfa_secret_package text,
+  expires_at timestamptz
+)
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+#variable_conflict use_column
+declare
+  v_user users%rowtype;
+  v_token text;
+  v_hash text;
+  v_expires timestamptz;
+  v_failure_count integer;
+  v_password_matches boolean;
+begin
+  if p_email is null or btrim(p_email)='' or p_password is null then
+    return;
+  end if;
+
+  select count(*) into v_failure_count
+    from auth_login_attempts attempt
+   where attempt.email=lower(p_email)
+     and attempt.success=false
+     and attempt.created_at>now() - interval '15 minutes'
+     and attempt.created_at>coalesce((
+       select max(success_attempt.created_at)
+         from auth_login_attempts success_attempt
+        where success_attempt.email=lower(p_email)
+          and success_attempt.success=true
+     ), '-infinity'::timestamptz);
+  if v_failure_count >= 5 then
+    return;
+  end if;
+
+  select * into v_user
+    from users
+   where users.email=lower(p_email)
+   limit 1;
+
+  v_password_matches := auth_password_matches(v_user.password_hash, p_password);
+  if v_user.id is null or v_user.status <> 'active' or not v_password_matches then
+    insert into auth_login_attempts(email,ip_address,success) values (lower(p_email),p_ip,false);
+    return;
+  end if;
+
+  v_token := encode(gen_random_bytes(32),'hex');
+  v_hash := encode(digest(v_token,'sha256'),'hex');
+  v_expires := now() + interval '5 minutes';
+  insert into auth_login_challenges(user_id,challenge_token_hash,ip_address,expires_at)
+  values(v_user.id,v_hash,p_ip,v_expires);
+
+  return query
+    select v_token,
+           v_user.id,
+           v_user.email::text,
+           v_user.mfa_required,
+           v_user.mfa_enabled,
+           enrollment.secret_ciphertext,
+           v_expires
+      from users u
+      left join mfa_enrollments enrollment
+        on enrollment.user_id=u.id
+       and enrollment.confirmed_at is not null
+       and enrollment.disabled_at is null
+     where u.id=v_user.id;
+end;
+$$;
+
+create or replace function auth_complete_password_login(
+  p_challenge_token text,
+  p_session_token_hash text,
+  p_app_verified_mfa boolean,
+  p_app_verified_otp_step bigint,
+  p_ip inet,
+  p_user_agent text
+)
+returns table(
+  session_id uuid,
+  user_id uuid,
+  email text,
+  full_name text,
+  mfa_required boolean,
+  mfa_enabled boolean,
+  mfa_verified boolean,
+  selected_organization_id uuid,
+  expires_at timestamptz,
+  actor_hint text
+)
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+#variable_conflict use_column
+declare
+  v_challenge auth_login_challenges%rowtype;
+  v_user users%rowtype;
+  v_session_id uuid;
+  v_expires timestamptz := now() + interval '12 hours';
+  v_default_organization uuid;
+  v_mfa_verified boolean := false;
+  v_step_consumed boolean := true;
+  v_actor_hint text;
+begin
+  if p_challenge_token is null or p_session_token_hash is null or p_session_token_hash !~ '^[0-9a-f]{64}$' then
+    return;
+  end if;
+
+  select * into v_challenge
+    from auth_login_challenges
+   where challenge_token_hash=encode(digest(p_challenge_token,'sha256'),'hex')
+   limit 1;
+  if v_challenge.id is null then
+    return;
+  end if;
+
+  update auth_login_challenges
+     set consumed_at=now()
+   where id=v_challenge.id
+     and consumed_at is null
+     and expires_at>now()
+  returning * into v_challenge;
+  if v_challenge.id is null then
+    return;
+  end if;
+
+  select * into v_user from users where id=v_challenge.user_id and status='active' limit 1;
+  if v_user.id is null then
+    return;
+  end if;
+
+  if v_user.mfa_enabled then
+    if not coalesce(p_app_verified_mfa,false) or p_app_verified_otp_step is null then
+      insert into auth_login_attempts(email,ip_address,success) values (v_user.email,p_ip,false);
+      return;
+    end if;
+    update mfa_enrollments
+       set last_otp_step=p_app_verified_otp_step
+     where user_id=v_user.id
+       and confirmed_at is not null
+       and disabled_at is null
+       and (last_otp_step is null or last_otp_step < p_app_verified_otp_step);
+    v_step_consumed := found;
+    if not v_step_consumed then
+      insert into auth_login_attempts(email,ip_address,success) values (v_user.email,p_ip,false);
+      return;
+    end if;
+    v_mfa_verified := true;
+  elsif not v_user.mfa_required then
+    v_mfa_verified := true;
+  end if;
+
+  select membership.organization_id into v_default_organization
+    from organization_memberships membership
+   where membership.user_id=v_user.id
+     and membership.membership_status='active'
+   order by membership.created_at asc, membership.organization_id asc
+   limit 1;
+
+  insert into auth_sessions(user_id,session_token_hash,mfa_verified,ip_address,user_agent,expires_at,selected_organization_id)
+  values(v_user.id,p_session_token_hash,v_mfa_verified,p_ip,p_user_agent,v_expires,v_default_organization)
+  returning id into v_session_id;
+
+  insert into auth_login_attempts(email,ip_address,success) values (v_user.email,p_ip,true);
+  v_actor_hint := case when exists(select 1 from contractor_users where user_id=v_user.id and portal_status='active') then 'contractor' else 'management' end;
+  perform auth_insert_audit(v_default_organization,v_user.id,v_actor_hint,'auth.login_success','user',v_user.id,null);
+
+  return query
+    select v_session_id,v_user.id,v_user.email::text,v_user.full_name,v_user.mfa_required,v_user.mfa_enabled,v_mfa_verified,v_default_organization,v_expires,v_actor_hint;
+end;
+$$;
+
+create or replace function auth_resolve_session(p_session_token_hash text, p_touch boolean)
+returns table(
+  session_id uuid,
+  user_id uuid,
+  email text,
+  full_name text,
+  status text,
+  mfa_required boolean,
+  mfa_enabled boolean,
+  mfa_verified boolean,
+  selected_organization_id uuid,
+  expires_at timestamptz,
+  last_seen_at timestamptz
+)
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+#variable_conflict use_column
+declare
+  v_session auth_sessions%rowtype;
+begin
+  if p_session_token_hash is null or p_session_token_hash !~ '^[0-9a-f]{64}$' then
+    return;
+  end if;
+  select * into v_session
+    from auth_sessions
+   where session_token_hash=p_session_token_hash
+     and revoked_at is null
+     and expires_at>now()
+   limit 1;
+  if v_session.id is null or not exists(select 1 from users u where u.id=v_session.user_id and u.status='active') then
+    return;
+  end if;
+  if coalesce(p_touch,false) and (v_session.last_seen_at is null or v_session.last_seen_at < now() - interval '60 seconds') then
+    update auth_sessions
+       set last_seen_at=now()
+     where id=v_session.id
+       and (last_seen_at is null or last_seen_at < now() - interval '60 seconds')
+    returning last_seen_at into v_session.last_seen_at;
+  end if;
+  return query
+    select v_session.id,u.id,u.email::text,u.full_name,u.status,u.mfa_required,u.mfa_enabled,v_session.mfa_verified,v_session.selected_organization_id,v_session.expires_at,v_session.last_seen_at
+      from users u
+     where u.id=v_session.user_id
+       and u.status='active';
+end;
+$$;
+
+create or replace function auth_revoke_session(p_session_token_hash text)
+returns boolean
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+begin
+  if p_session_token_hash is null or p_session_token_hash !~ '^[0-9a-f]{64}$' then
+    return false;
+  end if;
+  update auth_sessions
+     set revoked_at=now()
+   where session_token_hash=p_session_token_hash
+     and revoked_at is null;
+  return found;
+end;
+$$;
+
+create or replace function auth_list_session_organizations(p_session_token_hash text)
+returns table(organization_id uuid, legal_name text, organization_type text)
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+#variable_conflict use_column
+declare
+  v_user_id uuid;
+begin
+  v_user_id := auth_session_user_id(p_session_token_hash);
+  if v_user_id is null then
+    return;
+  end if;
+  return query
+    select membership.organization_id,o.legal_name,o.organization_type
+      from organization_memberships membership
+      join organizations o on o.id=membership.organization_id
+     where membership.user_id=v_user_id
+       and membership.membership_status='active'
+     order by o.legal_name;
+end;
+$$;
+
+create or replace function auth_select_session_organization(p_session_token_hash text, p_organization_id uuid)
+returns boolean
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+#variable_conflict use_column
+declare
+  v_user_id uuid;
+  v_session_id uuid;
+  v_actor_hint text;
+begin
+  select s.id,s.user_id into v_session_id,v_user_id
+    from auth_sessions s
+    join users u on u.id=s.user_id
+   where s.session_token_hash=p_session_token_hash
+     and s.revoked_at is null
+     and s.expires_at>now()
+     and u.status='active'
+   limit 1;
+  if v_user_id is null or p_organization_id is null then
+    return false;
+  end if;
+  if not exists(
+    select 1 from organization_memberships
+     where user_id=v_user_id
+       and organization_id=p_organization_id
+       and membership_status='active'
+  ) then
+    return false;
+  end if;
+  update auth_sessions
+     set selected_organization_id=p_organization_id
+   where id=v_session_id;
+  v_actor_hint := case
+    when exists(
+      select 1 from contractor_users contractor_mapping
+       where contractor_mapping.organization_id=p_organization_id
+         and contractor_mapping.user_id=v_user_id
+         and contractor_mapping.portal_status='active'
+    ) and not exists(
+      select 1 from user_roles management_role
+       where management_role.organization_id=p_organization_id
+         and management_role.user_id=v_user_id
+         and management_role.revoked_at is null
+         and management_role.role_code<>'contractor'
+    ) then 'contractor'
+    else 'management'
+  end;
+  perform auth_insert_audit(p_organization_id,v_user_id,v_actor_hint,'auth.organization_selected','organization',p_organization_id,null);
+  return true;
+end;
+$$;
+
+create or replace function auth_session_access_context(p_session_token_hash text, p_organization_id uuid)
+returns table(
+  user_id uuid,
+  organization_id uuid,
+  organization_ids uuid[],
+  organization_name text,
+  contractor_ids uuid[],
+  roles text[],
+  permissions text[],
+  management_permissions text[],
+  actor_hint text
+)
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+#variable_conflict use_column
+declare
+  v_user_id uuid;
+  v_organization_ids uuid[];
+  v_selected uuid;
+begin
+  v_user_id := auth_session_user_id(p_session_token_hash);
+  if v_user_id is null then
+    return;
+  end if;
+  select array_agg(membership.organization_id order by membership.created_at asc, membership.organization_id asc)
+    into v_organization_ids
+    from organization_memberships membership
+   where membership.user_id=v_user_id
+     and membership.membership_status='active';
+  if v_organization_ids is null then
+    return;
+  end if;
+  v_selected := case when p_organization_id = any(v_organization_ids) then p_organization_id else v_organization_ids[1] end;
+  return query
+    select v_user_id,
+           v_selected,
+           v_organization_ids,
+           (select o.legal_name from organizations o where o.id=v_selected),
+           coalesce((select array_agg(cu.contractor_id) from contractor_users cu where cu.organization_id=v_selected and cu.user_id=v_user_id and cu.portal_status='active'),array[]::uuid[]),
+           coalesce((select array_agg(ur.role_code) from user_roles ur where ur.organization_id=v_selected and ur.user_id=v_user_id and ur.revoked_at is null and ur.scope_type='organization' and (ur.scope_id is null or ur.scope_id=v_selected)),array[]::text[]),
+           coalesce((select array_agg(distinct rp.permission_code) from user_roles ur join role_permissions rp on rp.role_code=ur.role_code where ur.organization_id=v_selected and ur.user_id=v_user_id and ur.revoked_at is null and ur.scope_type='organization' and (ur.scope_id is null or ur.scope_id=v_selected)),array[]::text[]),
+           coalesce((select array_agg(distinct rp.permission_code) from user_roles ur join role_permissions rp on rp.role_code=ur.role_code where ur.organization_id=v_selected and ur.user_id=v_user_id and ur.revoked_at is null and ur.scope_type='organization' and (ur.scope_id is null or ur.scope_id=v_selected) and ur.role_code<>'contractor'),array[]::text[]),
+           case when exists(select 1 from contractor_users cu where cu.organization_id=v_selected and cu.user_id=v_user_id and cu.portal_status='active') and not exists(select 1 from user_roles ur where ur.organization_id=v_selected and ur.user_id=v_user_id and ur.revoked_at is null and ur.role_code<>'contractor') then 'contractor' else 'management' end;
+end;
+$$;
+
 -- Atomic alignment replacement. Registry coverage is now exhaustive for public tables:
 -- every table must have an explicit row for the mapped actor class, and future
 -- unregistered tables fail closed. legacy_mutable intentionally preserves current broad
