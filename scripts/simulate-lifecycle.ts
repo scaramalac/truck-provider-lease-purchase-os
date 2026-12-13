@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { PoolClient } from 'pg';
 import { systemDb } from '../lib/db';
+import { migrationFixtureDb } from './fixture-db';
 import { migrationDatabaseUrl } from './migration-env';
 import { calculateSettlement, addDaysIso } from '../lib/settlements';
 import { calculateDailyPrincipalBalances, calculateExactSimpleInterestCents } from '../lib/escrow';
@@ -147,20 +148,23 @@ async function ensureAncillaryConsentEvidence(db: PoolClient, input: { organizat
     [input.organizationId, termsHash, input.contractorId, input.consentKey, input.ownerId, input.effectiveStart ?? null]
   );
   const id = inserted.rows[0]?.id ?? (await one<{ id: string }>(db, `select id from evidence_references where organization_id=$1 and idempotency_key=$2`, [input.organizationId, input.consentKey])).id;
-  const actorIds: string[] = [];
   const permissionRoles = { preparer: 'compliance', reviewer: 'compliance', approver: 'financial_controller', verifier: 'independent_auditor', reconciler: 'compliance', reconPreparer: 'compliance', reconReviewer: 'compliance', reconApprover: 'financial_controller' } as const;
-  for (const role of ['preparer', 'reviewer', 'approver', 'verifier', 'reconciler', 'reconPreparer', 'reconReviewer', 'reconApprover'] as const) {
-    const actor = await db.query<{ id: string }>(
-      `insert into users(email,full_name,status,mfa_required)
-       values($1,$2,'active',true)
-       on conflict(email) do update set full_name=excluded.full_name,status='active'
-       returning id`,
-      [`synthetic.consent.${role}@example.invalid`, `Synthetic Consent ${role}`]
-    );
-    await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [input.organizationId, actor.rows[0]!.id]);
-    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1) on conflict do nothing`, [input.organizationId, actor.rows[0]!.id, permissionRoles[role]]);
-    actorIds.push(actor.rows[0]!.id);
-  }
+  const actorIds = await migrationFixtureDb(async (fixtureDb) => {
+    const ids: string[] = [];
+    for (const role of ['preparer', 'reviewer', 'approver', 'verifier', 'reconciler', 'reconPreparer', 'reconReviewer', 'reconApprover'] as const) {
+      const actor = await fixtureDb.query<{ id: string }>(
+        `insert into users(email,full_name,status,mfa_required)
+         values($1,$2,'active',true)
+         on conflict(email) do update set full_name=excluded.full_name,status='active'
+         returning id`,
+        [`synthetic.consent.${role}@example.invalid`, `Synthetic Consent ${role}`]
+      );
+      await fixtureDb.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [input.organizationId, actor.rows[0]!.id]);
+      await fixtureDb.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1) on conflict do nothing`, [input.organizationId, actor.rows[0]!.id, permissionRoles[role]]);
+      ids.push(actor.rows[0]!.id);
+    }
+    return ids;
+  });
   const actors = { rows: actorIds.map((id) => ({ id })) };
   const base = { organizationId: input.organizationId, subjectType: 'evidence_reference', subjectId: id, approvalScope: 'evidence', actorType: 'management' as const };
   const key = (stage: string) => `${input.consentKey.slice(0, 100)}-${stage}-${crypto.createHash('sha256').update(input.consentKey).digest('hex').slice(0, 8)}`;
@@ -293,24 +297,24 @@ async function ensureSyntheticDatatruckImportLifecycle(db: PoolClient, input: { 
   const csvText = await fs.readFile(path.join(fixtureDirectory, 'synthetic-datatruck-lifecycle.csv'), 'utf8');
   if (sha256Text(csvText) !== manifest.sha256) throw new Error('Datatruck lifecycle fixture hash does not match its governed non-public manifest');
 
-  const ensureControlUser = async (email: string, fullName: string, roleCode: string) => {
-    let userId = await existingId(db, `select id from users where email=$1 limit 1`, [email]);
+  const ensureControlUser = async (email: string, fullName: string, roleCode: string) => migrationFixtureDb(async (fixtureDb) => {
+    let userId = await existingId(fixtureDb, `select id from users where email=$1 limit 1`, [email]);
     if (!userId) {
-      userId = (await db.query<{ id: string }>(
+      userId = (await fixtureDb.query<{ id: string }>(
         `insert into users(email,full_name,status,mfa_required,mfa_enabled) values($1,$2,'active',false,false) returning id`,
         [email, fullName]
       )).rows[0]!.id;
     }
-    await db.query(
+    await fixtureDb.query(
       `insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active') on conflict(organization_id,user_id) do nothing`,
       [input.organizationId, userId]
     );
-    await db.query(
+    await fixtureDb.query(
       `insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1) on conflict do nothing`,
       [input.organizationId, userId, roleCode]
     );
     return userId;
-  };
+  });
   const reviewerId = await ensureControlUser('sim.lifecycle.integration.reviewer@example.invalid', 'Synthetic Lifecycle Independent Integration Reviewer', 'compliance');
   const approverId = await ensureControlUser('sim.lifecycle.integration.approver@example.invalid', 'Synthetic Lifecycle Independent Integration Approver', 'financial_controller');
 
@@ -475,14 +479,16 @@ async function ensureEquipmentFinancingPortfolioSnapshot(db: PoolClient, input: 
 }
 
 async function main() {
+  const { owner, controller, poster } = await migrationFixtureDb(async (fixtureDb) => ({
+    owner: await one<{ id: string }>(fixtureDb, `select id from users where email='info@truckprovider.com'`, []),
+    controller: await one<{ id: string }>(fixtureDb, `select id from users where email='synthetic.controller@example.invalid'`, []),
+    poster: await one<{ id: string }>(fixtureDb, `select id from users where email='synthetic.accounting@example.invalid'`, [])
+  }));
   const output = await systemDb(async (db) => {
     const organization = await one<{ id: string; legal_name: string }>(db, `select id,legal_name from organizations order by created_at limit 1`, []);
     const organizationId = organization.id;
     await db.query('select set_config($1,$2,true)', ['app.organization_id', organizationId]);
     const config = await one<{ id: string; version: string }>(db, `select id,version from business_config_versions where organization_id=$1 order by created_at desc limit 1`, [organizationId]);
-    const owner = await one<{ id: string }>(db, `select id from users where email='info@truckprovider.com'`, []);
-    const controller = await one<{ id: string }>(db, `select id from users where email='synthetic.controller@example.invalid'`, []);
-    const poster = await one<{ id: string }>(db, `select id from users where email='synthetic.accounting@example.invalid'`, []);
     const truckProvider = await one<{ id: string }>(db, `select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC'`, [organizationId]);
     const equipmentEntity = await one<{ id: string }>(db, `select id from legal_entities where organization_id=$1 and legal_name='Equipment Group LLC'`, [organizationId]);
 
