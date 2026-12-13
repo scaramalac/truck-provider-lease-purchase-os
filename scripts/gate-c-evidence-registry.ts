@@ -25,6 +25,7 @@ export type GateCRegistryEntry = {
   inventorySqlSha256?: string;
   occurrenceIndex?: number;
   finalNormalizedSql?: string;
+  finalNormalizedSqlStatements?: string[];
   finalEvidenceShape?: string;
   necessityRationale?: string;
   adjudicationStatus?: string;
@@ -81,16 +82,17 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     classification: "a-runtime-governed-replacement",
     disposition: "external-pending-agent5-governed-evidence-lane",
     owner: "Agent5 e2e evidence implementation lane",
-    justification: "Original enrollment count is currently registered only pending Agent5 implementation; final evidence is cardinality of governed auth_mfa_enrollment_read using only metadata, never secret_package assertions.",
-    dataClassification: "opaque governed enrollment state for session user",
+    justification: "Original enrollment count is currently registered only pending Agent5 implementation; final evidence is cardinality of a metadata-only projection from governed auth_mfa_enrollment_read, with secret_package neither selected nor asserted.",
+    dataClassification: "nonsecret governed enrollment metadata projection",
     removalCondition: "Remove only if the governed enrollment-read contract is replaced by a stronger runtime interface.",
     approvalSource: "coordinator Gate-C security adjudication 2026-12-13",
     presence: "required",
     evidenceReadId: "read-003",
     necessityRationale: "Runtime/e2e behavior evidence may not use migration-owner oracle reads; the enrollment secret is fixture-arranged/test-controlled and only enrollment existence cardinality is needed.",
     adjudicationStatus: "security-adjudicated metadata-only governed replacement; implementation pending Agent5",
-    finalNormalizedSql: "select * from auth_mfa_enrollment_read($1)",
-    finalEvidenceShape: "governed enrollment row cardinality mapped one-for-one to count; no secret_package assertion",
+    finalNormalizedSql: "select confirmed_at from auth_mfa_enrollment_read($1)",
+    finalEvidenceShape: "governed enrollment row cardinality mapped one-for-one to count using only confirmed_at metadata projection; secret_package is neither selected nor asserted",
+    finalNormalizedSqlStatements: ["select confirmed_at from auth_mfa_enrollment_read($1)"],
   },
   {
     id: "gatec-004",
@@ -103,16 +105,17 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     classification: "a-runtime-governed-replacement",
     disposition: "external-pending-agent5-governed-evidence-lane",
     owner: "Agent5 e2e evidence implementation lane",
-    justification: "Original MFA enabled/confirmation join is currently registered only pending Agent5 implementation; final evidence derives confirmed metadata and session mfa_enabled through governed runtime reads without asserting secret_package.",
-    dataClassification: "nonsecret boolean governed session/enrollment state",
+    justification: "Original MFA enabled/confirmation join is currently registered only pending Agent5 implementation; final evidence derives confirmed metadata and session mfa_enabled through separately executable governed runtime reads without selecting or asserting secret_package.",
+    dataClassification: "nonsecret boolean governed session/enrollment metadata projection",
     removalCondition: "Remove only if a single governed MFA state projection replaces the two-function observation.",
     approvalSource: "coordinator Gate-C security adjudication 2026-12-13",
     presence: "required",
     evidenceReadId: "read-004",
     necessityRationale: "Runtime/e2e behavior evidence may not use migration-owner oracle reads; only confirmed/enabled metadata is needed and the enrollment secret is fixture-arranged/test-controlled.",
     adjudicationStatus: "security-adjudicated metadata-only governed replacement; implementation pending Agent5",
-    finalNormalizedSql: "select * from auth_mfa_enrollment_read($1) plus select * from auth_resolve_session($1,false)",
-    finalEvidenceShape: "derived {mfa_enabled, confirmed} metadata-only shape; no secret_package assertion",
+    finalNormalizedSql: "select confirmed_at from auth_mfa_enrollment_read($1)",
+    finalEvidenceShape: "derived {mfa_enabled, confirmed} metadata-only shape from two separately executable governed statements; secret_package is neither selected nor asserted",
+    finalNormalizedSqlStatements: ["select confirmed_at from auth_mfa_enrollment_read($1)", "select mfa_enabled from auth_resolve_session($1,false)"],
   },
   {
     id: "gatec-005",
@@ -1907,7 +1910,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-079",
     file: "tests/unit/nonproduction-fixture-db.test.ts",
-    line: 274,
+    line: 163,
     sqlSha256: "a76e49cd760b60968787a19ef6678496ca8bf1307ae9b4630cfd129a401d3861",
     wrapper: "migrationFixtureDb",
     targetTables: [],

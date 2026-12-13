@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { migrationFixtureDb, requireMigrationOwnerFixtureDatabaseUrl } from '@/scripts/fixture-db';
-import { analyzeQueryText, analyzeRepository, evaluateGateCRepositoryScan, evaluateGateCScan, gateCTargetTables } from '@/scripts/gate-c-evidence-scan';
+import { analyzeRepository, evaluateGateCRepositoryScan } from '@/scripts/gate-c-evidence-scan';
+import { runGateCPositiveControls } from '@/scripts/gate-c-positive-controls';
 
 const migrationUrl = 'postgresql://migration_owner:secret@localhost:5432/fixtures';
 
@@ -58,7 +59,7 @@ describe('non-production migration-owner fixture access', () => {
 
   it('machine-restricts migration-owner fixture helpers to non-production test seed and simulation paths', () => {
     const helperTokens = ['migrationFixtureDb', 'requireMigrationOwnerFixtureDatabaseUrl'];
-    const allowedDefinitions = new Set(['scripts/fixture-db.ts', 'scripts/gate-c-evidence-scan.ts', 'scripts/gate-c-evidence-registry.ts', 'tests/unit/nonproduction-fixture-db.test.ts']);
+    const allowedDefinitions = new Set(['scripts/fixture-db.ts', 'scripts/gate-c-evidence-scan.ts', 'scripts/gate-c-evidence-registry.ts', 'scripts/gate-c-positive-controls.ts', 'tests/unit/nonproduction-fixture-db.test.ts']);
     const allowedInvocation = (file: string) => file.startsWith('tests/') || [
       'scripts/seed.ts',
       'scripts/simulate-lifecycle.ts',
@@ -135,139 +136,27 @@ describe('non-production migration-owner fixture access', () => {
   });
 
   it('positive-controls detect scanner evasion forms instead of producing vacuous green', () => {
-    const laneInfrastructure = {
-      'lib/db.ts': `
-        export function getPool() { return { connect: async () => ({ query: async () => ({ rows: [] }), release: () => undefined }) }; }
-        export async function withDbContext(_options: unknown, work: (db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }) => Promise<unknown>) { return work({ query: async () => ({ rows: [] }) }); }
-        export async function systemDb<T>(work: (db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }) => Promise<T>) { return withDbContext({ actorType: 'system' }, work) as Promise<T>; }
-      `,
-      'scripts/fixture-db.ts': `
-        import { getPool, withDbContext } from '@/lib/db';
-        export async function migrationDb<T>(work: (db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }) => Promise<T>) { return withDbContext({ actorType: 'system' }, work) as Promise<T>; }
-        export async function migrationFixtureDb<T>(work: (db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }) => Promise<T>) { return withDbContext({ actorType: 'system' }, work) as Promise<T>; }
-        export async function migrationOwnerDbClient<T>(work: (client: unknown) => Promise<T>) { const client = await getPool().connect(); try { return await work(client); } finally { client.release(); } }
-      `
-    };
-    const directCases = Object.fromEntries(gateCTargetTables.flatMap((table, tableIndex) => [
-      [`tests/generated/direct-select-${table}.ts`, `import { systemDb } from '@/lib/db'; export async function s${tableIndex}() { await systemDb(async (db) => db.query('select id from ${table}')); }`],
-      [`tests/generated/direct-insert-${table}.ts`, `import { systemDb } from '@/lib/db'; export async function i${tableIndex}() { await systemDb(async (db) => db.query('insert into ${table}(id) values ($1)', ['x'])); }`],
-      [`tests/generated/direct-update-${table}.ts`, `import { systemDb } from '@/lib/db'; export async function u${tableIndex}() { await systemDb(async (db) => db.query('update ${table} set id=$1', ['x'])); }`],
-      [`tests/generated/direct-delete-${table}.ts`, `import { systemDb } from '@/lib/db'; export async function d${tableIndex}() { await systemDb(async (db) => db.query('delete from ${table} where id=$1', ['x'])); }`]
+    const positive = runGateCPositiveControls();
+    expect(positive.passed).toBe(true);
+    expect(positive.controls.every((control) => control.detected)).toBe(true);
+    expect(positive.controls.map((control) => control.id)).toEqual(expect.arrayContaining([
+      'direct-runtime-target-dml-all-eight',
+      'direct-runtime-target-select-all-eight',
+      'schema-qualified-multiline-shape',
+      'caller-aware-shared-helper',
+      'imported-identifier-resolution',
+      'interpolation-conservatism',
+      'unresolved-dynamic-sql',
+      'migration-fixture-post-behavior-evidence',
+      'sign-in-ciphertext-readback',
+      'target-free-migration-fixture-callback',
+      'stale-exact-exemption',
+      'oracle-wrapper-narrowing',
+      'sensitive-oracle-output',
+      'registered-oracle-negative-control',
+      'target-free-business-negative-control',
+      'migration-arrangement-negative-control'
     ]));
-    const files = {
-      ...laneInfrastructure,
-      ...directCases,
-      'tests/generated/schema-qualified-multiline.ts': `
-        import { systemDb } from '@/lib/db';
-        export async function shaped() {
-          await systemDb(async (db) => db.query(\`
-            select u.id
-            from public.users u
-            join auth_sessions s on s.user_id=u.id
-          \`));
-        }
-      `,
-      'tests/generated/imported-constant.ts': `export const importedUserSql = 'select id from users';`,
-      'tests/generated/imported-constant-user.ts': `
-        import { systemDb } from '@/lib/db';
-        import { importedUserSql } from './imported-constant';
-        export async function imported() { await systemDb(async (db) => db.query(importedUserSql)); }
-      `,
-      'tests/generated/interpolated.ts': `
-        import { systemDb } from '@/lib/db';
-        declare const column: string;
-        export async function interpolated() { await systemDb(async (db) => db.query(\`select \${column} from users\`)); }
-      `,
-      'tests/generated/unresolved.ts': `
-        import { systemDb } from '@/lib/db';
-        declare const sql: string;
-        export async function unresolved() { await systemDb(async (db) => db.query(sql)); }
-      `,
-      'tests/generated/migration-fixture-evidence.ts': `
-        import { migrationFixtureDb } from '@/scripts/fixture-db';
-        export async function fixtureEvidence() { await migrationFixtureDb(async (db) => db.query('select id from users')); }
-      `,
-      'tests/generated/sign-in-readback.ts': `
-        import { migrationFixtureDb } from '@/scripts/fixture-db';
-        export async function signInReadback() { await migrationFixtureDb(async (db) => db.query('select secret_ciphertext from mfa_enrollments where user_id=$1', ['u'])); }
-      `,
-      'tests/generated/target-free-callback.ts': `
-        import { migrationFixtureDb } from '@/scripts/fixture-db';
-        export async function targetFree() { await migrationFixtureDb(async (db) => db.query('select id from vehicles')); }
-      `,
-      'tests/generated/helper.ts': `
-        export async function sharedHelper(db: { query: (sql: string) => Promise<unknown> }) { await db.query('select id from users'); }
-      `,
-      'tests/generated/mixed-callers.ts': `
-        import { systemDb } from '@/lib/db';
-        import { migrationFixtureDb } from '@/scripts/fixture-db';
-        import { sharedHelper } from './helper';
-        export async function migrationCaller() { await migrationFixtureDb(async (db) => sharedHelper(db)); }
-        export async function runtimeCaller() { await systemDb(async (db) => sharedHelper(db)); }
-      `,
-      'tests/contracts/oracle-permitted.ts': `
-        import { migrationDb } from '@/scripts/fixture-db';
-        export async function oracle() { await migrationDb(async (db) => db.query('select count(*) from auth_sessions')); }
-      `,
-      'tests/contracts/oracle-sensitive.ts': `
-        import { migrationDb } from '@/scripts/fixture-db';
-        export async function sensitiveOracle() { await migrationDb(async (db) => db.query('select password_hash from users')); }
-      `,
-      'tests/generated/oracle-outside-contracts.ts': `
-        import { migrationDb } from '@/scripts/fixture-db';
-        export async function notOracle() { await migrationDb(async (db) => db.query('select count(*) from auth_sessions')); }
-      `
-    };
-    const analyses = Object.entries(files).map(([file, text]) => analyzeQueryText(file, text));
-    const evaluation = evaluateGateCRepositoryScan(analyses, [{
-      id: 'positive-oracle-registration',
-      file: 'tests/contracts/oracle-permitted.ts',
-      line: 3,
-      sqlSha256: '16c5a272741109edd51776b4e47c27666b844f15eca229107c5fc456c7062442',
-      wrapper: 'migrationDb',
-      targetTables: ['auth_sessions'],
-      operation: 'select',
-      classification: 'scan-control',
-      disposition: 'positive-control exact oracle registration',
-      owner: 'Gate-C positive control',
-      justification: 'Proves physical migration-owner oracle reads inside conformance suites are exempt only when exactly registered.',
-      dataClassification: 'synthetic nonsecret count',
-      removalCondition: 'positive control only',
-      approvalSource: 'Gate-C positive control',
-      presence: 'required'
-    }]);
-    expect(evaluation.counts.runtime_exact_target_dml_count).toBeGreaterThanOrEqual(gateCTargetTables.length * 3);
-    expect(evaluation.counts.unclassified_exact_target_access_count).toBeGreaterThanOrEqual(gateCTargetTables.length + 3);
-    expect(evaluation.counts.unresolved_sql_count).toBeGreaterThanOrEqual(2);
-    expect(evaluation.counts.unresolved_interpolated_sql_count).toBeGreaterThanOrEqual(1);
-    expect(evaluation.counts.post_behavior_evidence_in_migration_fixture_count).toBeGreaterThanOrEqual(1);
-    expect(evaluation.counts.sign_in_arrangement_secret_ciphertext_readback_count).toBe(1);
-    expect(evaluation.counts.unjustified_target_free_migration_fixture_callback_count).toBe(1);
-    expect(evaluation.rows.some((row) => row.file === 'tests/generated/imported-constant-user.ts' && row.resolution === 'static' && row.targetTables.includes('users'))).toBe(true);
-    expect(evaluation.rows.some((row) => row.file === 'tests/generated/schema-qualified-multiline.ts' && row.targetTables.includes('users') && row.targetTables.includes('auth_sessions'))).toBe(true);
-    expect(evaluation.rows.some((row) => row.file === 'tests/generated/helper.ts' && row.callerAttribution.some((caller) => caller.includes('runtimeCaller')))).toBe(true);
-    expect(evaluation.violations.some((violation) => violation.file === 'tests/generated/oracle-outside-contracts.ts')).toBe(true);
-    expect(evaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-sensitive.ts' && violation.kind === 'sensitive_conformance_oracle_output')).toBe(true);
-    expect(evaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-permitted.ts')).toBe(false);
-
-    const stale = evaluateGateCScan([], [{
-      id: 'stale-control',
-      file: 'tests/generated/stale.ts',
-      line: 1,
-      sqlSha256: '0'.repeat(64),
-      wrapper: 'systemDb',
-      targetTables: ['users'],
-      operation: 'select',
-      classification: 'scan-control',
-      disposition: 'positive-control stale registration',
-      owner: 'Gate-C positive control',
-      justification: 'Proves required registrations cannot drift silently.',
-      dataClassification: 'synthetic',
-      removalCondition: 'positive control only',
-      approvalSource: 'Gate-C positive control',
-      presence: 'required'
-    }]);
-    expect(stale.counts.stale_or_unmatched_exemption_count).toBe(1);
   });
 
   it('executes through the migration owner while preserving the database system actor context', async () => {

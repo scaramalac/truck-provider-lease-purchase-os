@@ -98,8 +98,19 @@ function sourceFiles(dir: string, out: string[] = []): string[] {
   return out;
 }
 
+export const gateCScannerImplementationFiles = [
+  'scripts/gate-c-evidence-scan.ts',
+  'scripts/gate-c-evidence-registry.ts',
+  'scripts/gate-c-positive-controls.ts',
+  'scripts/generate-gate-c-scan-artifact.ts'
+] as const;
+
 function scanInputFiles(root: string) {
-  return scanRoots.flatMap((dir) => sourceFiles(path.join(root, dir))).map((file) => path.relative(root, file).replace(/\\/g, '/')).sort();
+  const scannerFiles = new Set<string>(gateCScannerImplementationFiles);
+  return scanRoots.flatMap((dir) => sourceFiles(path.join(root, dir)))
+    .map((file) => path.relative(root, file).replace(/\\/g, '/'))
+    .filter((file) => !scannerFiles.has(file))
+    .sort();
 }
 
 function wrapperFor(node: ts.Node, source: ts.SourceFile): { wrapper: GateCWrapper | 'unwrapped'; detail: string | null } {
