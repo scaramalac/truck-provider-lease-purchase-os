@@ -151,6 +151,33 @@ describe('commercial scaling capacity simulation', () => {
     expect(result.months[2]?.endingEquipmentInventory).toBeGreaterThan(0);
   });
 
+  it('reports an already satisfied target as month zero rather than month one', () => {
+    const result = simulateCommercialCapacity(capacityInput({
+      months: 1,
+      startingContractors: 2,
+      targetContractors: 2,
+      initialEquipmentInventory: 0,
+      equipmentPlacementsPerMonth: 0,
+      onboardingCapacityPerMonth: 0
+    }));
+    expect(result.firstMonthTargetReached).toBe(0);
+    expect(result.targetGap).toBe(0);
+  });
+
+  it('surfaces every tied capacity bottleneck rather than hiding tied constraints', () => {
+    const result = simulateCommercialCapacity(capacityInput({
+      months: 1,
+      targetContractors: 5,
+      initialEquipmentInventory: 2,
+      equipmentPlacementsPerMonth: 0,
+      onboardingCapacityPerMonth: 2,
+      settlementMinutesPerContractorPerMonth: 250,
+      settlementCapacityMinutesPerMonth: 500
+    }));
+    expect(result.months[0]?.bottlenecks).toEqual(['onboarding capacity', 'equipment availability', 'staffing capacity']);
+    expect(result.months[0]?.bottleneck).toBe('onboarding capacity');
+  });
+
   it('exposes unstaffed existing workload instead of reporting exact-fit utilization', () => {
     const result = simulateCommercialCapacity(capacityInput({
       months: 1,

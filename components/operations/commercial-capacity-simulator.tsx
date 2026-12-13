@@ -103,8 +103,8 @@ export function CommercialCapacitySimulator() {
         <div className="rounded-xl border border-border bg-panel/60 p-3"><div className="text-xs font-semibold uppercase text-muted">Sustainable contractor limit</div><div className="mt-1 text-2xl font-bold">{sustainableContractorLimitLabel(result.sustainableContractorLimit)}</div><div className="mt-1 text-xs text-muted">staffing-constrained maximum</div></div>
         <div className="rounded-xl border border-border bg-panel/60 p-3"><div className="text-xs font-semibold uppercase text-muted">Ending contractors</div><div className="mt-1 text-2xl font-bold">{result.endingContractors}</div><div className="mt-1 text-xs text-muted">after {input.months} months</div></div>
         <div className="rounded-xl border border-border bg-panel/60 p-3"><div className="text-xs font-semibold uppercase text-muted">Target gap</div><div className="mt-1 text-2xl font-bold">{result.targetGap}</div><div className="mt-1 text-xs text-muted">contractors below target</div></div>
-        <div className="rounded-xl border border-border bg-panel/60 p-3"><div className="text-xs font-semibold uppercase text-muted">Target reached</div><div className="mt-1 text-2xl font-bold">{result.firstMonthTargetReached ? `month ${result.firstMonthTargetReached}` : 'not reached'}</div><div className="mt-1 text-xs text-muted">within projection horizon</div></div>
-        <div className="rounded-xl border border-border bg-panel/60 p-3"><div className="text-xs font-semibold uppercase text-muted">Final bottleneck</div><div className="mt-1 text-2xl font-bold">{finalMonth?.bottleneck ?? '—'}</div><div className="mt-1 text-xs text-muted">synthetic operational constraint</div></div>
+        <div className="rounded-xl border border-border bg-panel/60 p-3"><div className="text-xs font-semibold uppercase text-muted">Target reached</div><div className="mt-1 text-2xl font-bold">{result.firstMonthTargetReached === null ? 'not reached' : result.firstMonthTargetReached === 0 ? 'already at target' : `month ${result.firstMonthTargetReached}`}</div><div className="mt-1 text-xs text-muted">within projection horizon</div></div>
+        <div className="rounded-xl border border-border bg-panel/60 p-3"><div className="text-xs font-semibold uppercase text-muted">Final bottleneck</div><div className="mt-1 text-2xl font-bold">{finalMonth?.bottlenecks.join(' + ') ?? '—'}</div><div className="mt-1 text-xs text-muted">synthetic operational constraint</div></div>
       </div>
       <div className="max-w-full overflow-x-auto rounded-xl border border-border" tabIndex={0} role="region" aria-label="Commercial scaling month-by-month capacity table">
         <table className="w-full min-w-[900px] border-collapse text-sm">
@@ -115,7 +115,7 @@ export function CommercialCapacitySimulator() {
             <td className="px-3 py-2.5">{month.addedContractors}</td>
             <td className="px-3 py-2.5">{month.endingContractors}</td>
             <td className="px-3 py-2.5">{month.endingEquipmentInventory}</td>
-            <td className="px-3 py-2.5"><Pill tone={bottleneckTone(month.bottleneck)}>{month.bottleneck}</Pill></td>
+            <td className="px-3 py-2.5"><Pill tone={bottleneckTone(month.bottleneck)}>{month.bottlenecks.join(' + ')}</Pill></td>
             <td className="px-3 py-2.5">{utilizationLabel(month.settlementUtilizationPercent)}</td>
             <td className="px-3 py-2.5">{utilizationLabel(month.complianceUtilizationPercent)}</td>
             <td className="px-3 py-2.5">{utilizationLabel(month.supportUtilizationPercent)}</td>
