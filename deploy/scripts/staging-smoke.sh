@@ -36,14 +36,18 @@ npm run scan:secrets
 npm run validate:legal
 npm run verify:audit-chain
 
+echo "building production request server for staging-like environment attestation"
+npm run build
+npm run test:request-server-env
+npm run attest:request-server-env
+
 if [[ "${RUN_FULL_VALIDATE:-0}" == "1" ]]; then
-  echo "RUN_FULL_VALIDATE=1: running lint, typecheck, unit tests, and build"
+  echo "RUN_FULL_VALIDATE=1: running lint, typecheck, and unit tests after the attestation build"
   npm run lint
   npm run typecheck
   npm run test
-  npm run build
 else
-  echo "skipping full validation; set RUN_FULL_VALIDATE=1 to run lint, typecheck, unit tests, and build"
+  echo "skipping full validation; set RUN_FULL_VALIDATE=1 to run lint, typecheck, and unit tests after the attestation build"
 fi
 
-echo "staging smoke completed for synthetic fixtures only; no production activation or external write-back was performed"
+echo "staging smoke completed for synthetic fixtures only; request-server environment attestation was written locally; no production activation or external write-back was performed"

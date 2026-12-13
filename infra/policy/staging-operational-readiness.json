@@ -72,6 +72,8 @@
     "deploy/scripts/staging-smoke.sh": [
       "bash deploy/scripts/grant-runtime-access.sh",
       "bash deploy/scripts/check-runtime-role-topology.sh",
+      "npm run test:request-server-env",
+      "npm run attest:request-server-env",
       "RUN_FULL_VALIDATE"
     ],
     "deploy/scripts/provision-runtime-roles.py": [

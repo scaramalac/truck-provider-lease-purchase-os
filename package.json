@@ -31,7 +31,8 @@
     "test:performance": "tsx scripts/performance-smoke.ts",
     "test:frontend-performance": "tsx scripts/frontend-performance-audit.ts",
     "calculate:performance": "tsx scripts/calculate-performance-scores.ts",
-    "test:request-server-env": "tsx scripts/check-request-server-env.ts"
+    "test:request-server-env": "tsx scripts/check-request-server-env.ts",
+    "attest:request-server-env": "tsx scripts/attest-request-server-environment.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
