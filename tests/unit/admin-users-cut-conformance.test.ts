@@ -146,7 +146,7 @@ async function capture<T>(promise: Promise<T>): Promise<ActionOutcome<T>> {
 }
 
 // Post-behavior conformance oracle reads use the migration owner because the application action cannot be its own oracle.
-async function migrationOwnerOracleDb<T>(work: (client: PoolClient) => Promise<T>): Promise<T> {
+async function migrationDb<T>(work: (client: PoolClient) => Promise<T>): Promise<T> {
   const connectionString = process.env.MIGRATION_DATABASE_URL;
   if (!connectionString) throw new Error("MIGRATION_DATABASE_URL is required for migration-owner conformance oracle reads");
   return systemDb(work, connectionString);
@@ -165,7 +165,7 @@ function expectNoSuccessfulAction<T>(outcome: ActionOutcome<T>) {
 }
 
 async function invitationSnapshot(organizationId: string, email: string) {
-  const result = await migrationOwnerOracleDb(async (db) =>
+  const result = await migrationDb(async (db) =>
     db.query<{
       user_count: string;
       membership_count: string;
@@ -188,7 +188,7 @@ async function invitationSnapshot(organizationId: string, email: string) {
 }
 
 async function resetSnapshot(userId: string) {
-  const result = await migrationOwnerOracleDb(async (db) =>
+  const result = await migrationDb(async (db) =>
     db.query<{
       total_count: string;
       unresolved_count: string;
@@ -231,7 +231,7 @@ async function sessionSnapshot(
   targetUserId: string,
   otherUserId: string,
 ) {
-  const result = await migrationOwnerOracleDb(async (db) =>
+  const result = await migrationDb(async (db) =>
     db.query<{
       target_active: string;
       target_revoked: string;
@@ -352,7 +352,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
     claim.set("password", "SyntheticInvitePass123!");
     await acceptInvitationAction(claim);
 
-    const activation = await migrationOwnerOracleDb(async (db) =>
+    const activation = await migrationDb(async (db) =>
       db.query<{
         user_status: string;
         membership_status: string;
@@ -462,7 +462,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
     });
     const rawToken = new URL(issued.resetUrl!).searchParams.get("token");
     expect(rawToken).toBeTruthy();
-    const storedToken = await migrationOwnerOracleDb(async (db) =>
+    const storedToken = await migrationDb(async (db) =>
       db.query<{ token_hash_matches: boolean }>(
         `select (token_hash=$2) token_hash_matches from password_reset_tokens where user_id=$1`,
         [fixture.targetUserId, hashToken(rawToken!)],
@@ -490,7 +490,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
     claim.set("password", "SyntheticResetPass123!");
     await confirmPasswordResetAction(claim);
 
-    const afterClaim = await migrationOwnerOracleDb(async (db) =>
+    const afterClaim = await migrationDb(async (db) =>
       db.query<{
         password_matches: boolean;
         active_sessions: string;
