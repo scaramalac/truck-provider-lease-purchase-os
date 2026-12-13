@@ -69,6 +69,7 @@ The parallel synthetic/production boundary design is treated as a Phase 12 desig
 - `lib/migration-hazards.ts` — migration filename hazard analysis.
 - `lib/migration-manifest.ts` — deterministic SHA-bound migration manifest generation.
 - `lib/route-inventory.ts` — application route inventory and functional coverage assessment.
+- `lib/release-workflow-outcomes.ts` — required CI step ids and fail-closed workflow-outcome evaluation.
 - `scripts/validate-phase12-traceability.ts` — fast validation command for the matrix.
 - `scripts/release-candidate-audit.ts` — integrated release-candidate audit runner.
 - `tests/unit/phase12-traceability.test.ts` — regression coverage for matrix, workflow binding and migration-manifest behavior.
