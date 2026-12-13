@@ -12,7 +12,7 @@ async function managementCall<T extends QueryResultRow>(organizationId: string, 
   return withDbContext({ actorType: 'management', organizationId }, async (db) => db.query<T>(sql, params));
 }
 
-describe('migration 0227 scoped audit native fields', () => {
+describe('migration 0226 scoped audit native fields', () => {
   it('replaces the 8-arg function with one registered expanded governed interface executable only by management and contractor', async () => {
     await systemDb(async (db) => {
       const functions = await db.query<{
@@ -134,7 +134,7 @@ describe('migration 0227 scoped audit native fields', () => {
       [organizationId, action]
     ));
     expect(row.rows[0]).toMatchObject({
-      application_version: 'scoped-audit-native-fields-0227',
+      application_version: 'scoped-audit-native-fields-0226',
       before_hash: null,
       after_hash: null
     });
@@ -162,7 +162,7 @@ describe('migration 0227 scoped audit native fields', () => {
       `select request_id,application_version from audit_events where organization_id=$1 and action=$2`,
       [organizationId, emptyFallbackAction]
     ));
-    expect(emptyFallback.rows[0]!.application_version).toBe('scoped-audit-native-fields-0227');
+    expect(emptyFallback.rows[0]!.application_version).toBe('scoped-audit-native-fields-0226');
     expect(emptyFallback.rows[0]!.request_id).toMatch(/^[0-9a-f-]{36}$/);
   });
 

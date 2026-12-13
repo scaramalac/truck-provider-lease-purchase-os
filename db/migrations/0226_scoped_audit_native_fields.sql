@@ -68,7 +68,7 @@ begin
     p_organization_id,p_contractor_id,p_actor_user_id,v_actor_class,p_action,p_entity_type,p_entity_id,
     p_before_hash,p_after_hash,p_before_reference,p_after_reference,
     coalesce(nullif(p_request_id,''),gen_random_uuid()::text),p_approval_reference,
-    coalesce(nullif(p_application_version,''),'scoped-audit-native-fields-0227'),
+    coalesce(nullif(p_application_version,''),'scoped-audit-native-fields-0226'),
     p_business_config_version_id,p_contract_instance_id
   )
   returning id into v_id;
@@ -89,7 +89,7 @@ begin
          allow_system_execute=false,
          allow_anonymous_execute=false,
          rationale='management/contractor caller-class audit fallback validates transaction scope and preserves native audit evidence fields',
-         migration_version='0227'
+         migration_version='0226'
    where function_identity='public.audit_insert_scoped(uuid, uuid, uuid, text, text, uuid, jsonb, jsonb)';
   if not found then
     raise exception 'expected 0225 audit_insert_scoped runtime execution policy row is missing';
