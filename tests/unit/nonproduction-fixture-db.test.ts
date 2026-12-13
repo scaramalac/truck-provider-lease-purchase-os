@@ -2,8 +2,8 @@ import '../load-env-helper';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import ts from 'typescript';
 import { migrationFixtureDb, requireMigrationOwnerFixtureDatabaseUrl } from '@/scripts/fixture-db';
+import { analyzeQueryText, analyzeRepository, evaluateGateCRepositoryScan, evaluateGateCScan, gateCTargetTables } from '@/scripts/gate-c-evidence-scan';
 
 const migrationUrl = 'postgresql://migration_owner:secret@localhost:5432/fixtures';
 
@@ -25,78 +25,6 @@ function sourceFiles(dir: string): string[] {
 
 function repoSourceFiles() {
   return ['app', 'lib', 'scripts', 'tests'].flatMap((dir) => sourceFiles(path.join(process.cwd(), dir))).map((file) => path.relative(process.cwd(), file).replace(/\\/g, '/'));
-}
-
-type ExecutableSecretRead = {
-  file: string;
-  line: number;
-  sql: string;
-};
-
-function templateText(node: ts.Expression): string | null {
-  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
-  if (ts.isTemplateExpression(node)) {
-    let out = node.head.text;
-    for (const span of node.templateSpans) out += '${expression}' + span.literal.text;
-    return out;
-  }
-  return null;
-}
-
-function executableMfaSecretReads(): ExecutableSecretRead[] {
-  const rows: ExecutableSecretRead[] = [];
-  for (const file of repoSourceFiles()) {
-    if (file.startsWith('tests/contracts/')) continue;
-    const absolute = path.join(process.cwd(), file);
-    const text = fs.readFileSync(absolute, 'utf8');
-    const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
-    const lineOf = (pos: number) => source.getLineAndCharacterOfPosition(pos).line + 1;
-    const declaredSql = new Map<string, { sql: string; pos: number }>();
-    const collectDeclarations = (scope: ts.SourceFile | ts.Block) => {
-      for (const statement of scope.statements) {
-        if (!ts.isVariableStatement(statement)) continue;
-        for (const declaration of statement.declarationList.declarations) {
-          if (!ts.isIdentifier(declaration.name) || !declaration.initializer) continue;
-          const sql = templateText(declaration.initializer);
-          if (sql !== null) declaredSql.set(declaration.name.text, { sql, pos: declaration.initializer.getStart(source) });
-        }
-      }
-    };
-    collectDeclarations(source);
-    const visit = (node: ts.Node) => {
-      const functionBody = ts.isFunctionLike(node) ? (node as ts.FunctionLikeDeclaration).body : undefined;
-      if (functionBody && ts.isBlock(functionBody)) collectDeclarations(functionBody);
-      if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'query') {
-        const argument = node.arguments[0];
-        let sql: string | null = null;
-        let sqlPos = node.getStart(source);
-        if (argument) {
-          sql = templateText(argument);
-          sqlPos = argument.getStart(source);
-          if (sql === null && ts.isIdentifier(argument)) {
-            const declared = declaredSql.get(argument.text);
-            if (declared) {
-              sql = declared.sql;
-              sqlPos = declared.pos;
-            }
-          }
-        }
-        if (sql !== null && /\bselect\b/i.test(sql) && /\bsecret_ciphertext\b/i.test(sql)) {
-          const tableMatch = /\b(?:from|join)\s+(?:public\.)?mfa_enrollments\b/i.exec(sql);
-          if (tableMatch) {
-            rows.push({
-              file,
-              line: lineOf(sqlPos) + sql.slice(0, tableMatch.index).split('\n').length - 1,
-              sql: sql.replace(/\s+/g, ' ').trim()
-            });
-          }
-        }
-      }
-      ts.forEachChild(node, visit);
-    };
-    visit(source);
-  }
-  return rows.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
 }
 
 describe('non-production migration-owner fixture access', () => {
@@ -130,7 +58,7 @@ describe('non-production migration-owner fixture access', () => {
 
   it('machine-restricts migration-owner fixture helpers to non-production test seed and simulation paths', () => {
     const helperTokens = ['migrationFixtureDb', 'requireMigrationOwnerFixtureDatabaseUrl'];
-    const allowedDefinitions = new Set(['scripts/fixture-db.ts', 'tests/unit/nonproduction-fixture-db.test.ts']);
+    const allowedDefinitions = new Set(['scripts/fixture-db.ts', 'scripts/gate-c-evidence-scan.ts', 'scripts/gate-c-evidence-registry.ts', 'tests/unit/nonproduction-fixture-db.test.ts']);
     const allowedInvocation = (file: string) => file.startsWith('tests/') || [
       'scripts/seed.ts',
       'scripts/simulate-lifecycle.ts',
@@ -178,28 +106,168 @@ describe('non-production migration-owner fixture access', () => {
     expect(databaseFoundation).toContain('update audit_events set action=\'tampered\' where id=$1');
   });
 
-  it('machine-ratchets sign-in arrangement MFA secret read-backs with one pending Gate-C exception', () => {
-    const pendingGateCException = {
-      file: 'tests/unit/cut-core-auth-conformance.test.ts',
-      line: 220,
-      disposition: 'pending-Gate-C',
-      owner: 'Gate-C evidence-read classification lane',
-      removeWhen: 'the Gate-C evidence lane resolves this oracle read'
-    } as const;
-    const reads = executableMfaSecretReads();
-    const isRegisteredException = (read: ExecutableSecretRead) => read.file === pendingGateCException.file && read.line === pendingGateCException.line;
-    expect(reads.filter((read) => !isRegisteredException(read))).toEqual([]);
-    expect(reads.filter((read) => read.file === pendingGateCException.file).map((read) => ({
-      line: read.line,
-      disposition: pendingGateCException.disposition,
-      owner: pendingGateCException.owner,
-      removeWhen: pendingGateCException.removeWhen
-    }))).toEqual([{
-      line: pendingGateCException.line,
-      disposition: 'pending-Gate-C',
-      owner: 'Gate-C evidence-read classification lane',
-      removeWhen: 'the Gate-C evidence lane resolves this oracle read'
+  it('machine-ratchets AUTH-B target-table access and makes sign-in ciphertext read-backs absolute', () => {
+    const evaluation = evaluateGateCRepositoryScan(analyzeRepository({ root: process.cwd() }));
+    expect({
+      unresolved_sql_count: evaluation.counts.unresolved_sql_count,
+      unresolved_interpolated_sql_count: evaluation.counts.unresolved_interpolated_sql_count,
+      runtime_exact_target_dml_count: evaluation.counts.runtime_exact_target_dml_count,
+      unclassified_exact_target_access_count: evaluation.counts.unclassified_exact_target_access_count,
+      post_behavior_evidence_in_migration_fixture_count: evaluation.counts.post_behavior_evidence_in_migration_fixture_count,
+      sign_in_arrangement_secret_ciphertext_readback_count: evaluation.counts.sign_in_arrangement_secret_ciphertext_readback_count,
+      sensitive_conformance_oracle_output_count: evaluation.counts.sensitive_conformance_oracle_output_count,
+      stale_or_unmatched_exemption_count: evaluation.counts.stale_or_unmatched_exemption_count,
+      physical_wrapper_unproven_count: evaluation.counts.physical_wrapper_unproven_count,
+      unjustified_target_free_migration_fixture_callback_count: evaluation.counts.unjustified_target_free_migration_fixture_callback_count
+    }).toEqual({
+      unresolved_sql_count: 0,
+      unresolved_interpolated_sql_count: 0,
+      runtime_exact_target_dml_count: 0,
+      unclassified_exact_target_access_count: 0,
+      post_behavior_evidence_in_migration_fixture_count: 0,
+      sign_in_arrangement_secret_ciphertext_readback_count: 0,
+      sensitive_conformance_oracle_output_count: 0,
+      stale_or_unmatched_exemption_count: 0,
+      physical_wrapper_unproven_count: 0,
+      unjustified_target_free_migration_fixture_callback_count: 0
+    });
+    expect(evaluation.violations).toEqual([]);
+  });
+
+  it('positive-controls detect scanner evasion forms instead of producing vacuous green', () => {
+    const laneInfrastructure = {
+      'lib/db.ts': `
+        export function getPool() { return { connect: async () => ({ query: async () => ({ rows: [] }), release: () => undefined }) }; }
+        export async function withDbContext(_options: unknown, work: (db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }) => Promise<unknown>) { return work({ query: async () => ({ rows: [] }) }); }
+        export async function systemDb<T>(work: (db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }) => Promise<T>) { return withDbContext({ actorType: 'system' }, work) as Promise<T>; }
+      `,
+      'scripts/fixture-db.ts': `
+        import { getPool, withDbContext } from '@/lib/db';
+        export async function migrationDb<T>(work: (db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }) => Promise<T>) { return withDbContext({ actorType: 'system' }, work) as Promise<T>; }
+        export async function migrationFixtureDb<T>(work: (db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }) => Promise<T>) { return withDbContext({ actorType: 'system' }, work) as Promise<T>; }
+        export async function migrationOwnerDbClient<T>(work: (client: unknown) => Promise<T>) { const client = await getPool().connect(); try { return await work(client); } finally { client.release(); } }
+      `
+    };
+    const directCases = Object.fromEntries(gateCTargetTables.flatMap((table, tableIndex) => [
+      [`tests/generated/direct-select-${table}.ts`, `import { systemDb } from '@/lib/db'; export async function s${tableIndex}() { await systemDb(async (db) => db.query('select id from ${table}')); }`],
+      [`tests/generated/direct-insert-${table}.ts`, `import { systemDb } from '@/lib/db'; export async function i${tableIndex}() { await systemDb(async (db) => db.query('insert into ${table}(id) values ($1)', ['x'])); }`],
+      [`tests/generated/direct-update-${table}.ts`, `import { systemDb } from '@/lib/db'; export async function u${tableIndex}() { await systemDb(async (db) => db.query('update ${table} set id=$1', ['x'])); }`],
+      [`tests/generated/direct-delete-${table}.ts`, `import { systemDb } from '@/lib/db'; export async function d${tableIndex}() { await systemDb(async (db) => db.query('delete from ${table} where id=$1', ['x'])); }`]
+    ]));
+    const files = {
+      ...laneInfrastructure,
+      ...directCases,
+      'tests/generated/schema-qualified-multiline.ts': `
+        import { systemDb } from '@/lib/db';
+        export async function shaped() {
+          await systemDb(async (db) => db.query(\`
+            select u.id
+            from public.users u
+            join auth_sessions s on s.user_id=u.id
+          \`));
+        }
+      `,
+      'tests/generated/imported-constant.ts': `export const importedUserSql = 'select id from users';`,
+      'tests/generated/imported-constant-user.ts': `
+        import { systemDb } from '@/lib/db';
+        import { importedUserSql } from './imported-constant';
+        export async function imported() { await systemDb(async (db) => db.query(importedUserSql)); }
+      `,
+      'tests/generated/interpolated.ts': `
+        import { systemDb } from '@/lib/db';
+        declare const column: string;
+        export async function interpolated() { await systemDb(async (db) => db.query(\`select \${column} from users\`)); }
+      `,
+      'tests/generated/unresolved.ts': `
+        import { systemDb } from '@/lib/db';
+        declare const sql: string;
+        export async function unresolved() { await systemDb(async (db) => db.query(sql)); }
+      `,
+      'tests/generated/migration-fixture-evidence.ts': `
+        import { migrationFixtureDb } from '@/scripts/fixture-db';
+        export async function fixtureEvidence() { await migrationFixtureDb(async (db) => db.query('select id from users')); }
+      `,
+      'tests/generated/sign-in-readback.ts': `
+        import { migrationFixtureDb } from '@/scripts/fixture-db';
+        export async function signInReadback() { await migrationFixtureDb(async (db) => db.query('select secret_ciphertext from mfa_enrollments where user_id=$1', ['u'])); }
+      `,
+      'tests/generated/target-free-callback.ts': `
+        import { migrationFixtureDb } from '@/scripts/fixture-db';
+        export async function targetFree() { await migrationFixtureDb(async (db) => db.query('select id from vehicles')); }
+      `,
+      'tests/generated/helper.ts': `
+        export async function sharedHelper(db: { query: (sql: string) => Promise<unknown> }) { await db.query('select id from users'); }
+      `,
+      'tests/generated/mixed-callers.ts': `
+        import { systemDb } from '@/lib/db';
+        import { migrationFixtureDb } from '@/scripts/fixture-db';
+        import { sharedHelper } from './helper';
+        export async function migrationCaller() { await migrationFixtureDb(async (db) => sharedHelper(db)); }
+        export async function runtimeCaller() { await systemDb(async (db) => sharedHelper(db)); }
+      `,
+      'tests/contracts/oracle-permitted.ts': `
+        import { migrationDb } from '@/scripts/fixture-db';
+        export async function oracle() { await migrationDb(async (db) => db.query('select count(*) from auth_sessions')); }
+      `,
+      'tests/contracts/oracle-sensitive.ts': `
+        import { migrationDb } from '@/scripts/fixture-db';
+        export async function sensitiveOracle() { await migrationDb(async (db) => db.query('select password_hash from users')); }
+      `,
+      'tests/generated/oracle-outside-contracts.ts': `
+        import { migrationDb } from '@/scripts/fixture-db';
+        export async function notOracle() { await migrationDb(async (db) => db.query('select count(*) from auth_sessions')); }
+      `
+    };
+    const analyses = Object.entries(files).map(([file, text]) => analyzeQueryText(file, text));
+    const evaluation = evaluateGateCRepositoryScan(analyses, [{
+      id: 'positive-oracle-registration',
+      file: 'tests/contracts/oracle-permitted.ts',
+      line: 3,
+      sqlSha256: '16c5a272741109edd51776b4e47c27666b844f15eca229107c5fc456c7062442',
+      wrapper: 'migrationDb',
+      targetTables: ['auth_sessions'],
+      operation: 'select',
+      classification: 'scan-control',
+      disposition: 'positive-control exact oracle registration',
+      owner: 'Gate-C positive control',
+      justification: 'Proves physical migration-owner oracle reads inside conformance suites are exempt only when exactly registered.',
+      dataClassification: 'synthetic nonsecret count',
+      removalCondition: 'positive control only',
+      approvalSource: 'Gate-C positive control',
+      presence: 'required'
     }]);
+    expect(evaluation.counts.runtime_exact_target_dml_count).toBeGreaterThanOrEqual(gateCTargetTables.length * 3);
+    expect(evaluation.counts.unclassified_exact_target_access_count).toBeGreaterThanOrEqual(gateCTargetTables.length + 3);
+    expect(evaluation.counts.unresolved_sql_count).toBeGreaterThanOrEqual(2);
+    expect(evaluation.counts.unresolved_interpolated_sql_count).toBeGreaterThanOrEqual(1);
+    expect(evaluation.counts.post_behavior_evidence_in_migration_fixture_count).toBeGreaterThanOrEqual(1);
+    expect(evaluation.counts.sign_in_arrangement_secret_ciphertext_readback_count).toBe(1);
+    expect(evaluation.counts.unjustified_target_free_migration_fixture_callback_count).toBe(1);
+    expect(evaluation.rows.some((row) => row.file === 'tests/generated/imported-constant-user.ts' && row.resolution === 'static' && row.targetTables.includes('users'))).toBe(true);
+    expect(evaluation.rows.some((row) => row.file === 'tests/generated/schema-qualified-multiline.ts' && row.targetTables.includes('users') && row.targetTables.includes('auth_sessions'))).toBe(true);
+    expect(evaluation.rows.some((row) => row.file === 'tests/generated/helper.ts' && row.callerAttribution.some((caller) => caller.includes('runtimeCaller')))).toBe(true);
+    expect(evaluation.violations.some((violation) => violation.file === 'tests/generated/oracle-outside-contracts.ts')).toBe(true);
+    expect(evaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-sensitive.ts' && violation.kind === 'sensitive_conformance_oracle_output')).toBe(true);
+    expect(evaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-permitted.ts')).toBe(false);
+
+    const stale = evaluateGateCScan([], [{
+      id: 'stale-control',
+      file: 'tests/generated/stale.ts',
+      line: 1,
+      sqlSha256: '0'.repeat(64),
+      wrapper: 'systemDb',
+      targetTables: ['users'],
+      operation: 'select',
+      classification: 'scan-control',
+      disposition: 'positive-control stale registration',
+      owner: 'Gate-C positive control',
+      justification: 'Proves required registrations cannot drift silently.',
+      dataClassification: 'synthetic',
+      removalCondition: 'positive control only',
+      approvalSource: 'Gate-C positive control',
+      presence: 'required'
+    }]);
+    expect(stale.counts.stale_or_unmatched_exemption_count).toBe(1);
   });
 
   it('executes through the migration owner while preserving the database system actor context', async () => {

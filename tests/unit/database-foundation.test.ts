@@ -789,7 +789,7 @@ describe('PostgreSQL foundation controls', () => {
 
 
   it('keeps privileged role assignment permission away from system administrator', async () => {
-    const rows = await systemDb(async (db) => db.query<{ role_code: string; count: string }>(
+    const rows = await withDbContext({ actorType: 'management' }, async (db) => db.query<{ role_code: string; count: string }>(
       `select role_code,count(*)::text count from role_permissions where permission_code='users.assign_privileged' and role_code in ('company_owner','system_administrator') group by role_code`
     ));
     expect(rows.rows).toEqual([{ role_code: 'company_owner', count: '1' }]);

@@ -1,6 +1,6 @@
 import './load-env';
 import type { PoolClient } from 'pg';
-import { withDbContext } from '@/lib/db';
+import { getPool, withDbContext } from '@/lib/db';
 import { databaseUrlsUseDistinctRoles } from '@/lib/migration-identity';
 import { requireMigrationDatabaseUrl } from './migration-database-url';
 
@@ -42,4 +42,29 @@ export function requireMigrationOwnerFixtureDatabaseUrl(env: NodeJS.ProcessEnv =
  */
 export async function migrationFixtureDb<T>(work: (client: PoolClient) => Promise<T>): Promise<T> {
   return withDbContext({ actorType: 'system' }, work, requireMigrationOwnerFixtureDatabaseUrl());
+}
+
+/**
+ * Non-production migration-owner conformance oracle lane.
+ *
+ * Use only in database-function conformance/projection suites for post-execution state
+ * that is nonsecret or boolean-comparison-only. Never use this lane for runtime behavior
+ * evidence, application-integration evidence, sign-in arrangement, or secret read-back.
+ */
+export async function migrationDb<T>(work: (client: PoolClient) => Promise<T>): Promise<T> {
+  return withDbContext({ actorType: 'system' }, work, requireMigrationOwnerFixtureDatabaseUrl());
+}
+
+/**
+ * Non-production raw migration-owner client for probes that intentionally control their
+ * own transaction isolation. Callers remain responsible for rollback/cleanup and must not
+ * use this lane for runtime evidence or application behavior.
+ */
+export async function migrationOwnerDbClient<T>(work: (client: PoolClient) => Promise<T>): Promise<T> {
+  const client = await getPool(requireMigrationOwnerFixtureDatabaseUrl()).connect();
+  try {
+    return await work(client);
+  } finally {
+    client.release();
+  }
 }

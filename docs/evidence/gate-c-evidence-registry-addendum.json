@@ -1,0 +1,1070 @@
+{
+  "controlled_baseline_at_generation": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
+  "matrix_audit_input": "https://app.devin.ai/attachments/9546ad5c-1bdd-49b1-82bf-cb25b222e392/gatec-matrix-independent-audit-report.md",
+  "row_count": 31,
+  "rows": [
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "oracle",
+      "current_machine_registration": {
+        "disposition": "converted-conformance-oracle",
+        "file": "tests/contracts/auth-cut-conformance.test.ts",
+        "line": 242,
+        "operation": "select",
+        "owner": "Agent1 Gate-C evidence lane",
+        "presence": "required",
+        "sql_sha256": "68d47b72fdd172ee729efc119bafb27dc9eee2e09b0748b68f15831e4f7f23e0",
+        "target_tables": [
+          "auth_sessions"
+        ],
+        "wrapper": "migrationDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": "select count(*)::text count from auth_sessions where user_id=$1",
+        "exact_final_sql_sha256": "68d47b72fdd172ee729efc119bafb27dc9eee2e09b0748b68f15831e4f7f23e0",
+        "lane_and_exemption_scope": "migrationDb inside tests/contracts conformance oracle only",
+        "output_shape": "nonsecret aggregate count"
+      },
+      "id": "gatec-001",
+      "necessity_rationale": "Exact session-count mutation evidence for the database-function conformance subject is noncircular only as a migration-owner oracle; assertions are byte-identical.",
+      "stable_inventory_identity": {
+        "file": "tests/contracts/auth-cut-conformance.test.ts",
+        "normalized_sql": "select count(*)::text count from auth_sessions where user_id=$1",
+        "normalized_sql_sha256": "68d47b72fdd172ee729efc119bafb27dc9eee2e09b0748b68f15831e4f7f23e0",
+        "occurrence_index": 1,
+        "scanner_sql_line": 243
+      }
+    },
+    {
+      "adjudication_status": "security-adjudicated browser proof shape; implementation pending Agent5",
+      "classification": "behavior-inferential",
+      "current_machine_registration": {
+        "disposition": "external-pending-agent5-governed-evidence-lane",
+        "file": "tests/e2e/auth-shell.spec.ts",
+        "line": 438,
+        "operation": "select",
+        "owner": "Agent5 e2e evidence implementation lane",
+        "presence": "required",
+        "sql_sha256": "9c01b57b04214704199a9edf308da4e248a1032a4c5692f22eeca9b2373052b4",
+        "target_tables": [
+          "users",
+          "password_reset_tokens"
+        ],
+        "wrapper": "systemDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "Before: `expect(Number(persisted.rows[0]!.count)).toBe(1)`. After: visible first reset URL, duplicate-submit message \u201cno second reset token was created\u201d, and URL removal.",
+        "exact_final_sql": null,
+        "exact_final_sql_sha256": null,
+        "lane_and_exemption_scope": "browser runtime behavior only; no database evidence read",
+        "output_shape": "positive first visible working reset URL, then exact-key duplicate stable copy \u201cDuplicate reset request already processed. Use the original reset link; no second reset token was created.\u201d and URL removal"
+      },
+      "id": "gatec-002",
+      "necessity_rationale": "Runtime/e2e behavior evidence may not use migration-owner oracle reads; exact-key idempotent creation must be inferred through governed browser behavior using the same hidden idempotency key for both submissions.",
+      "stable_inventory_identity": {
+        "file": "tests/e2e/auth-shell.spec.ts",
+        "normalized_sql": "select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.idempotency_key=$2",
+        "normalized_sql_sha256": "9c01b57b04214704199a9edf308da4e248a1032a4c5692f22eeca9b2373052b4",
+        "occurrence_index": 1,
+        "scanner_sql_line": 439
+      }
+    },
+    {
+      "adjudication_status": "security-adjudicated metadata-only governed replacement; implementation pending Agent5",
+      "classification": "governed replacement",
+      "current_machine_registration": {
+        "disposition": "external-pending-agent5-governed-evidence-lane",
+        "file": "tests/e2e/mfa-setup.spec.ts",
+        "line": 32,
+        "operation": "select",
+        "owner": "Agent5 e2e evidence implementation lane",
+        "presence": "required",
+        "sql_sha256": "d58a2891e20c56fd7042bee14ac48866c8457aef9dbc6a5362e4cfdafb552222",
+        "target_tables": [
+          "users",
+          "mfa_enrollments"
+        ],
+        "wrapper": "systemDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": "select * from auth_mfa_enrollment_read($1)",
+        "exact_final_sql_sha256": "3c1db86572c79c4b2d697cc0d05db534c8bc763ea5c474ce88e39ee88ea27812",
+        "lane_and_exemption_scope": "anonymous/runtime governed read; metadata cardinality only",
+        "output_shape": "governed enrollment row cardinality mapped one-for-one to count; no secret_package assertion"
+      },
+      "id": "gatec-003",
+      "necessity_rationale": "Runtime/e2e behavior evidence may not use migration-owner oracle reads; the enrollment secret is fixture-arranged/test-controlled and only enrollment existence cardinality is needed.",
+      "stable_inventory_identity": {
+        "file": "tests/e2e/mfa-setup.spec.ts",
+        "normalized_sql": "select count(*)::text count from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1",
+        "normalized_sql_sha256": "d58a2891e20c56fd7042bee14ac48866c8457aef9dbc6a5362e4cfdafb552222",
+        "occurrence_index": 1,
+        "scanner_sql_line": 33
+      }
+    },
+    {
+      "adjudication_status": "security-adjudicated metadata-only governed replacement; implementation pending Agent5",
+      "classification": "governed replacement",
+      "current_machine_registration": {
+        "disposition": "external-pending-agent5-governed-evidence-lane",
+        "file": "tests/e2e/mfa-setup.spec.ts",
+        "line": 87,
+        "operation": "select",
+        "owner": "Agent5 e2e evidence implementation lane",
+        "presence": "required",
+        "sql_sha256": "3ccfd051636bf8f95869029352b5b905f5fe21e7f15650932af9054197713852",
+        "target_tables": [
+          "users",
+          "mfa_enrollments"
+        ],
+        "wrapper": "systemDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": "select * from auth_mfa_enrollment_read($1); select * from auth_resolve_session($1,false)",
+        "exact_final_sql_sha256": "ef4139cdf2b19b2b324a0261bfb56539b0a2e075ce979d7fcab2206fc422e55c",
+        "lane_and_exemption_scope": "anonymous/runtime governed reads; metadata only",
+        "output_shape": "derived {mfa_enabled, confirmed} metadata-only shape; no secret_package assertion"
+      },
+      "id": "gatec-004",
+      "necessity_rationale": "Runtime/e2e behavior evidence may not use migration-owner oracle reads; only confirmed/enabled metadata is needed and the enrollment secret is fixture-arranged/test-controlled.",
+      "stable_inventory_identity": {
+        "file": "tests/e2e/mfa-setup.spec.ts",
+        "normalized_sql": "select u.mfa_enabled,(me.confirmed_at is not null) confirmed from users u join mfa_enrollments me on me.user_id=u.id where u.email=$1 and me.disabled_at is null",
+        "normalized_sql_sha256": "3ccfd051636bf8f95869029352b5b905f5fe21e7f15650932af9054197713852",
+        "occurrence_index": 1,
+        "scanner_sql_line": 89
+      }
+    },
+    {
+      "adjudication_status": "implementation pending Agent4; final oracle necessity binding",
+      "classification": "oracle",
+      "current_machine_registration": {
+        "disposition": "external-pending-agent4-oracle-implementation",
+        "file": "tests/unit/admin-users-cut-conformance.test.ts",
+        "line": 163,
+        "operation": "select",
+        "owner": "Agent4 admin-users evidence implementation lane",
+        "presence": "required",
+        "sql_sha256": "94a95d8a183961fc88b52a7e13965e493b56a818fef42bb3b1a59f454cd8c69b",
+        "target_tables": [
+          "users"
+        ],
+        "wrapper": "systemDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": "select (select count(*)::text from users where email=$2) user_count, (select count(*)::text from organization_memberships om join users u on u.id=om.user_id where om.organization_id=$1 and u.email=$2) membership_count, (select count(*)::text from auth_invitations ai where ai.organization_id=$1 and ai.email=$2) invitation_count, (select count(*)::text from auth_invitations ai where ai.organization_id=$1 and ai.email=$2 and ai.accepted_at is null and ai.revoked_at is null) unresolved_count, (select count(*)::text from auth_invitations ai where ai.organization_id=$1 and ai.email=$2 and ai.accepted_at is not null) accepted_count, (select count(*)::text from audit_events ae join auth_invitations ai on ai.id=ae.entity_id where ai.organization_id=$1 and ai.email=$2 and ae.action in ('user.invited','user.invite_duplicate_retry','user.invite_conflict_rejected','user.invitation_accepted')) audit_count",
+        "exact_final_sql_sha256": "94a95d8a183961fc88b52a7e13965e493b56a818fef42bb3b1a59f454cd8c69b",
+        "lane_and_exemption_scope": "migrationDb inside admin-users conformance oracle only",
+        "output_shape": "nonsecret aggregate counts"
+      },
+      "id": "gatec-005",
+      "necessity_rationale": "Exact isolated aggregate contract state is required for this conformance assertion and is not contract-completely runtime-observable noncircularly; final output is count/nonsecret only.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/admin-users-cut-conformance.test.ts",
+        "normalized_sql": "select (select count(*)::text from users where email=$2) user_count, (select count(*)::text from organization_memberships om join users u on u.id=om.user_id where om.organization_id=$1 and u.email=$2) membership_count, (select count(*)::text from auth_invitations ai where ai.organization_id=$1 and ai.email=$2) invitation_count, (select count(*)::text from auth_invitations ai where ai.organization_id=$1 and ai.email=$2 and ai.accepted_at is null and ai.revoked_at is null) unresolved_count, (select count(*)::text from auth_invitations ai where ai.organization_id=$1 and ai.email=$2 and ai.accepted_at is not null) accepted_count, (select count(*)::text from audit_events ae join auth_invitations ai on ai.id=ae.entity_id where ai.organization_id=$1 and ai.email=$2 and ae.action in ('user.invited','user.invite_duplicate_retry','user.invite_conflict_rejected','user.invitation_accepted')) audit_count",
+        "normalized_sql_sha256": "94a95d8a183961fc88b52a7e13965e493b56a818fef42bb3b1a59f454cd8c69b",
+        "occurrence_index": 1,
+        "scanner_sql_line": 172
+      }
+    },
+    {
+      "adjudication_status": "implementation pending Agent4; final oracle necessity binding",
+      "classification": "oracle",
+      "current_machine_registration": {
+        "disposition": "external-pending-agent4-oracle-implementation",
+        "file": "tests/unit/admin-users-cut-conformance.test.ts",
+        "line": 186,
+        "operation": "select",
+        "owner": "Agent4 admin-users evidence implementation lane",
+        "presence": "required",
+        "sql_sha256": "37aef6e5cfe54ff5d24ccdfe75d1ace41712eaa27f6cee3ebfa4e14a6298e8de",
+        "target_tables": [
+          "password_reset_tokens"
+        ],
+        "wrapper": "systemDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": "select count(*)::text total_count, count(*) filter(where used_at is null and revoked_at is null)::text unresolved_count, count(*) filter(where used_at is not null)::text used_count, count(*) filter(where revoked_at is not null)::text revoked_count from password_reset_tokens where user_id=$1",
+        "exact_final_sql_sha256": "37aef6e5cfe54ff5d24ccdfe75d1ace41712eaa27f6cee3ebfa4e14a6298e8de",
+        "lane_and_exemption_scope": "migrationDb inside admin-users conformance oracle only",
+        "output_shape": "nonsecret aggregate counts"
+      },
+      "id": "gatec-006",
+      "necessity_rationale": "Exact isolated aggregate contract state is required for this conformance assertion and is not contract-completely runtime-observable noncircularly; final output is count/nonsecret only.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/admin-users-cut-conformance.test.ts",
+        "normalized_sql": "select count(*)::text total_count, count(*) filter(where used_at is null and revoked_at is null)::text unresolved_count, count(*) filter(where used_at is not null)::text used_count, count(*) filter(where revoked_at is not null)::text revoked_count from password_reset_tokens where user_id=$1",
+        "normalized_sql_sha256": "37aef6e5cfe54ff5d24ccdfe75d1ace41712eaa27f6cee3ebfa4e14a6298e8de",
+        "occurrence_index": 1,
+        "scanner_sql_line": 196
+      }
+    },
+    {
+      "adjudication_status": "implementation pending Agent4; final oracle necessity binding",
+      "classification": "oracle",
+      "current_machine_registration": {
+        "disposition": "external-pending-agent4-oracle-implementation",
+        "file": "tests/unit/admin-users-cut-conformance.test.ts",
+        "line": 229,
+        "operation": "select",
+        "owner": "Agent4 admin-users evidence implementation lane",
+        "presence": "required",
+        "sql_sha256": "345385214faa17c318bf158ec782fcf91d00de4847707ed11eed73b9d19670cf",
+        "target_tables": [
+          "auth_sessions"
+        ],
+        "wrapper": "systemDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": "select (select count(*)::text from auth_sessions where user_id=$2 and revoked_at is null) target_active, (select count(*)::text from auth_sessions where user_id=$2 and revoked_at is not null) target_revoked, (select count(*)::text from auth_sessions where user_id=$3 and revoked_at is null) other_active, (select count(*)::text from audit_events where organization_id=$1 and entity_type='user' and entity_id=$2 and action in ('auth.sessions_revoked','user.sessions_revoked')) audit_count",
+        "exact_final_sql_sha256": "345385214faa17c318bf158ec782fcf91d00de4847707ed11eed73b9d19670cf",
+        "lane_and_exemption_scope": "migrationDb inside admin-users conformance oracle only",
+        "output_shape": "nonsecret aggregate counts"
+      },
+      "id": "gatec-007",
+      "necessity_rationale": "Exact isolated aggregate contract state is required for this conformance assertion and is not contract-completely runtime-observable noncircularly; final output is count/nonsecret only.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/admin-users-cut-conformance.test.ts",
+        "normalized_sql": "select (select count(*)::text from auth_sessions where user_id=$2 and revoked_at is null) target_active, (select count(*)::text from auth_sessions where user_id=$2 and revoked_at is not null) target_revoked, (select count(*)::text from auth_sessions where user_id=$3 and revoked_at is null) other_active, (select count(*)::text from audit_events where organization_id=$1 and entity_type='user' and entity_id=$2 and action in ('auth.sessions_revoked','user.sessions_revoked')) audit_count",
+        "normalized_sql_sha256": "345385214faa17c318bf158ec782fcf91d00de4847707ed11eed73b9d19670cf",
+        "occurrence_index": 1,
+        "scanner_sql_line": 236
+      }
+    },
+    {
+      "adjudication_status": "implementation pending Agent4; booleanization is mandatory not optional",
+      "classification": "oracle",
+      "current_machine_registration": {
+        "disposition": "external-pending-agent4-boolean-oracle-implementation",
+        "file": "tests/unit/admin-users-cut-conformance.test.ts",
+        "line": 350,
+        "operation": "select",
+        "owner": "Agent4 admin-users evidence implementation lane",
+        "presence": "required",
+        "sql_sha256": "aad4a7dd551cf00a75e5ab75b997d7f7aab5ba158fc6c06e12196c292228f455",
+        "target_tables": [
+          "users"
+        ],
+        "wrapper": "systemDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "Before: `bcrypt.compare(plaintext, activation.rows[0]!.password_hash)`. After: `expect(activation.rows[0]!.password_matches).toBe(true)` using boolean-only oracle state.",
+        "exact_final_sql": "select u.status user_status,om.membership_status, count(ur.id) filter(where ur.revoked_at is null and ur.role_code='dispatcher')::text active_roles, auth_password_matches(u.password_hash,$3) password_matches from users u join organization_memberships om on om.user_id=u.id and om.organization_id=$1 left join user_roles ur on ur.organization_id=om.organization_id and ur.user_id=u.id where u.email=$2 group by u.id,om.membership_status",
+        "exact_final_sql_sha256": "d296f60bb864fcdad322ad753d00a6599b4bad31a7c7389fb912fa7c1c2a11af",
+        "lane_and_exemption_scope": "migrationDb inside admin-users conformance oracle only; boolean/count/nonsecret output",
+        "output_shape": "nonsecret state plus boolean-only password comparison"
+      },
+      "id": "gatec-008",
+      "necessity_rationale": "Exact isolated contract state is required, but sensitive password/token material is boolean-only in the final conformance oracle because plaintext/token is test-controlled.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/admin-users-cut-conformance.test.ts",
+        "normalized_sql": "select u.status user_status,om.membership_status, count(ur.id) filter(where ur.revoked_at is null and ur.role_code='dispatcher')::text active_roles, u.password_hash from users u join organization_memberships om on om.user_id=u.id and om.organization_id=$1 left join user_roles ur on ur.organization_id=om.organization_id and ur.user_id=u.id where u.email=$2 group by u.id,om.membership_status",
+        "normalized_sql_sha256": "aad4a7dd551cf00a75e5ab75b997d7f7aab5ba158fc6c06e12196c292228f455",
+        "occurrence_index": 1,
+        "scanner_sql_line": 359
+      }
+    },
+    {
+      "adjudication_status": "implementation pending Agent4; booleanization is mandatory not optional",
+      "classification": "oracle",
+      "current_machine_registration": {
+        "disposition": "external-pending-agent4-boolean-oracle-implementation",
+        "file": "tests/unit/admin-users-cut-conformance.test.ts",
+        "line": 465,
+        "operation": "select",
+        "owner": "Agent4 admin-users evidence implementation lane",
+        "presence": "required",
+        "sql_sha256": "6747d7e4d98f448447a88dc76331d9e8bcc2af65322dc573aa2792ed8e02461c",
+        "target_tables": [
+          "password_reset_tokens"
+        ],
+        "wrapper": "systemDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "Before: `expect(storedToken.rows[0]!.token_hash).toBe(hashToken(rawToken!))`. After: `expect(storedToken.rows[0]!.token_hash_matches).toBe(true)`.",
+        "exact_final_sql": "select (token_hash=$2) token_hash_matches from password_reset_tokens where user_id=$1",
+        "exact_final_sql_sha256": "97cee921bf476736d7664b7ff6d4953cea21ee95597f051792ffd1eb780a20db",
+        "lane_and_exemption_scope": "migrationDb inside admin-users conformance oracle only; boolean-only sensitive comparison",
+        "output_shape": "boolean-only token-hash comparison"
+      },
+      "id": "gatec-009",
+      "necessity_rationale": "Exact isolated contract state is required, but sensitive password/token material is boolean-only in the final conformance oracle because plaintext/token is test-controlled.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/admin-users-cut-conformance.test.ts",
+        "normalized_sql": "select token_hash from password_reset_tokens where user_id=$1",
+        "normalized_sql_sha256": "6747d7e4d98f448447a88dc76331d9e8bcc2af65322dc573aa2792ed8e02461c",
+        "occurrence_index": 1,
+        "scanner_sql_line": 466
+      }
+    },
+    {
+      "adjudication_status": "implementation pending Agent4; booleanization is mandatory not optional",
+      "classification": "oracle",
+      "current_machine_registration": {
+        "disposition": "external-pending-agent4-boolean-oracle-implementation",
+        "file": "tests/unit/admin-users-cut-conformance.test.ts",
+        "line": 493,
+        "operation": "select",
+        "owner": "Agent4 admin-users evidence implementation lane",
+        "presence": "required",
+        "sql_sha256": "60a0c336b01696177de1fb8f082eb7e6ac67137c7c6034c288d6ea09b05659b0",
+        "target_tables": [
+          "users",
+          "auth_sessions"
+        ],
+        "wrapper": "systemDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "Before: `bcrypt.compare(plaintext, afterClaim.rows[0]!.password_hash)`. After: `expect(afterClaim.rows[0]!.password_matches).toBe(true)`.",
+        "exact_final_sql": "select auth_password_matches(u.password_hash,$2) password_matches, count(s.id) filter(where s.revoked_at is null)::text active_sessions, count(s.id) filter(where s.revoked_at is not null)::text revoked_sessions, (select count(*)::text from audit_events where entity_type='user' and entity_id=u.id and action='auth.password_reset') reset_audit_count from users u left join auth_sessions s on s.user_id=u.id where u.id=$1 group by u.id",
+        "exact_final_sql_sha256": "8114b4c86e55a1a6c932dcadf6308afb3b3d6e762a1d5ed1b2ee39fb8bbf64f6",
+        "lane_and_exemption_scope": "migrationDb inside admin-users conformance oracle only; boolean/count/nonsecret output",
+        "output_shape": "nonsecret counts plus boolean-only password comparison"
+      },
+      "id": "gatec-010",
+      "necessity_rationale": "Exact isolated contract state is required, but sensitive password/token material is boolean-only in the final conformance oracle because plaintext/token is test-controlled.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/admin-users-cut-conformance.test.ts",
+        "normalized_sql": "select u.password_hash, count(s.id) filter(where s.revoked_at is null)::text active_sessions, count(s.id) filter(where s.revoked_at is not null)::text revoked_sessions, (select count(*)::text from audit_events where entity_type='user' and entity_id=u.id and action='auth.password_reset') reset_audit_count from users u left join auth_sessions s on s.user_id=u.id where u.id=$1 group by u.id",
+        "normalized_sql_sha256": "60a0c336b01696177de1fb8f082eb7e6ac67137c7c6034c288d6ea09b05659b0",
+        "occurrence_index": 1,
+        "scanner_sql_line": 503
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "governed replacement",
+      "current_machine_registration": {
+        "disposition": "registered-escalation-pending-governed-interface",
+        "file": "tests/unit/auth-control-plane-foundation.test.ts",
+        "line": 695,
+        "operation": "select",
+        "owner": "Agent1 Gate-C evidence lane",
+        "presence": "required",
+        "sql_sha256": "e30126c9ae21d04e7722445dfbaf91b6ac53b82704cd84d735e29e3056a9d7f2",
+        "target_tables": [
+          "users"
+        ],
+        "wrapper": "systemDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": null,
+        "exact_final_sql_sha256": null,
+        "lane_and_exemption_scope": "escalated exact systemDb occurrence pending governed replacement",
+        "output_shape": "nonsecret membership state"
+      },
+      "id": "gatec-011",
+      "necessity_rationale": "Post-claim user/membership/role state has no noncircular governed projection and this integration file is outside the narrowed conformance-oracle pattern; the exact runtime read is registered as an escalation rather than moved or weakened.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/auth-control-plane-foundation.test.ts",
+        "normalized_sql": "select u.status,om.membership_status,ur.role_code from users u join organization_memberships om on om.user_id=u.id and om.organization_id=$2 join user_roles ur on ur.user_id=u.id and ur.organization_id=$2 and ur.revoked_at is null where u.email=$1",
+        "normalized_sql_sha256": "e30126c9ae21d04e7722445dfbaf91b6ac53b82704cd84d735e29e3056a9d7f2",
+        "occurrence_index": 1,
+        "scanner_sql_line": 699
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "governed replacement",
+      "current_machine_registration": {
+        "disposition": "registered-escalation-pending-governed-interface",
+        "file": "tests/unit/auth-security.test.ts",
+        "line": 143,
+        "operation": "select",
+        "owner": "Agent1 Gate-C evidence lane",
+        "presence": "required",
+        "sql_sha256": "f5a8df1fd3b4a708ccaeb1d1b8a306f35458c4c739f8291606d4ec2b8130a359",
+        "target_tables": [
+          "users"
+        ],
+        "wrapper": "systemDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": null,
+        "exact_final_sql_sha256": null,
+        "lane_and_exemption_scope": "escalated exact systemDb occurrence pending governed replacement",
+        "output_shape": "nonsecret aggregate state"
+      },
+      "id": "gatec-012",
+      "necessity_rationale": "This application-integration read combines user activation with invitation aggregate state and has no governed replacement; it is registered rather than moved to a migration lane or weakened.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/auth-security.test.ts",
+        "normalized_sql": "select count(distinct u.id) filter(where u.status='active')::text active, count(*) filter(where ai.accepted_at is null and ai.revoked_at is null)::text open_invites, count(*) filter(where ai.revoked_at is not null)::text revoked_invites from users u left join auth_invitations ai on ai.email=u.email where u.email=$1 group by u.id",
+        "normalized_sql_sha256": "f5a8df1fd3b4a708ccaeb1d1b8a306f35458c4c739f8291606d4ec2b8130a359",
+        "occurrence_index": 1,
+        "scanner_sql_line": 147
+      }
+    },
+    {
+      "adjudication_status": "resolved as governed behavior proof; hard prerequisite closed",
+      "classification": "governed replacement",
+      "current_machine_registration": {
+        "disposition": "converted-governed-behavior-proof",
+        "file": "tests/unit/auth-security.test.ts",
+        "line": 193,
+        "operation": "select",
+        "owner": "Agent1 Gate-C evidence lane",
+        "presence": "converted-absent",
+        "sql_sha256": "c795bca627834ab061d32d9feb5c4210b825b1a0981adfd790ae85644c7167dc",
+        "target_tables": [
+          "users"
+        ],
+        "wrapper": "systemDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "Before: application-side bcrypt.compare against direct password_hash readback. After: expect(credentialLogin.rows[0]?.email).toBe(email) through governed login behavior.",
+        "exact_final_sql": "select * from auth_begin_password_login($1,$2,null)",
+        "exact_final_sql_sha256": "f1649aad42dd927b6d83ed7e2f7fd8762f9c54ead49a9a999b035fe883a6c3b8",
+        "lane_and_exemption_scope": "anonymous/runtime governed behavior proof; no migration-owner oracle and no sensitive database output",
+        "output_shape": "successful governed login challenge row for the invited email; assertion observes only the email identity"
+      },
+      "id": "gatec-013",
+      "necessity_rationale": "The evidence requirement is only that the accepted credential can authenticate. The governed login contract proves that exact runtime behavior without exposing password-hash implementation state.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/auth-security.test.ts",
+        "normalized_sql": "select password_hash from users where email=$1",
+        "normalized_sql_sha256": "c795bca627834ab061d32d9feb5c4210b825b1a0981adfd790ae85644c7167dc",
+        "occurrence_index": 1,
+        "scanner_sql_line": 193
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "governed replacement",
+      "current_machine_registration": {
+        "disposition": "registered-escalation-pending-governed-interface",
+        "file": "tests/unit/auth-security.test.ts",
+        "line": 216,
+        "operation": "select",
+        "owner": "Agent1 Gate-C evidence lane",
+        "presence": "required",
+        "sql_sha256": "31db35097e2f828932b0478c111c1ea5ba9d263f37439e1b95adb34d23fc64c2",
+        "target_tables": [
+          "users"
+        ],
+        "wrapper": "systemDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": null,
+        "exact_final_sql_sha256": null,
+        "lane_and_exemption_scope": "escalated exact systemDb occurrence pending governed replacement",
+        "output_shape": "nonsecret account status"
+      },
+      "id": "gatec-014",
+      "necessity_rationale": "The suspended-status denial outcome has no governed user-status read; it remains runtime evidence pending adjudicated replacement.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/auth-security.test.ts",
+        "normalized_sql": "select status from users where email=$1",
+        "normalized_sql_sha256": "31db35097e2f828932b0478c111c1ea5ba9d263f37439e1b95adb34d23fc64c2",
+        "occurrence_index": 1,
+        "scanner_sql_line": 214
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "behavior-inferential",
+      "current_machine_registration": {
+        "disposition": "registered-escalation-pending-behavior-redesign",
+        "file": "tests/unit/auth-security.test.ts",
+        "line": 252,
+        "operation": "select",
+        "owner": "Agent1 Gate-C evidence lane",
+        "presence": "required",
+        "sql_sha256": "df0871406fdd7a3cd6b2cb13de285f75a57dbe010d4d1b861fab0d6bd374a7a2",
+        "target_tables": [
+          "users",
+          "password_reset_tokens"
+        ],
+        "wrapper": "systemDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": null,
+        "exact_final_sql_sha256": null,
+        "lane_and_exemption_scope": "escalated exact systemDb occurrence pending behavior-inferential redesign; occurrence 1",
+        "output_shape": "nonsecret aggregate count"
+      },
+      "id": "gatec-015",
+      "necessity_rationale": "The exact unresolved reset count proves uniqueness after exact-key retry but lacks a governed read; it remains registered rather than weakening evidence.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/auth-security.test.ts",
+        "normalized_sql": "select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.used_at is null and prt.revoked_at is null",
+        "normalized_sql_sha256": "df0871406fdd7a3cd6b2cb13de285f75a57dbe010d4d1b861fab0d6bd374a7a2",
+        "occurrence_index": 1,
+        "scanner_sql_line": 250
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "behavior-inferential",
+      "current_machine_registration": {
+        "disposition": "registered-escalation-pending-behavior-redesign",
+        "file": "tests/unit/auth-security.test.ts",
+        "line": 260,
+        "operation": "select",
+        "owner": "Agent1 Gate-C evidence lane",
+        "presence": "required",
+        "sql_sha256": "df0871406fdd7a3cd6b2cb13de285f75a57dbe010d4d1b861fab0d6bd374a7a2",
+        "target_tables": [
+          "users",
+          "password_reset_tokens"
+        ],
+        "wrapper": "systemDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": null,
+        "exact_final_sql_sha256": null,
+        "lane_and_exemption_scope": "escalated exact systemDb occurrence pending behavior-inferential redesign; occurrence 2",
+        "output_shape": "nonsecret aggregate count"
+      },
+      "id": "gatec-016",
+      "necessity_rationale": "The exact unresolved reset count proves convergence after concurrent differing keys but lacks a governed read; it remains registered rather than weakening evidence.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/auth-security.test.ts",
+        "normalized_sql": "select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.used_at is null and prt.revoked_at is null",
+        "normalized_sql_sha256": "df0871406fdd7a3cd6b2cb13de285f75a57dbe010d4d1b861fab0d6bd374a7a2",
+        "occurrence_index": 2,
+        "scanner_sql_line": 258
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "escalation",
+      "current_machine_registration": {
+        "disposition": "registered-management-reference-read",
+        "file": "tests/unit/auth-security.test.ts",
+        "line": 267,
+        "operation": "select",
+        "owner": "Agent1 Gate-C evidence lane",
+        "presence": "required",
+        "sql_sha256": "085f7bbc374f80210b098a59d50b1d11e22174db5efda0835007601db9bc9fcc",
+        "target_tables": [
+          "role_permissions"
+        ],
+        "wrapper": "withDbContext"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": "select permission_code from role_permissions where role_code='dispatcher'",
+        "exact_final_sql_sha256": "085f7bbc374f80210b098a59d50b1d11e22174db5efda0835007601db9bc9fcc",
+        "lane_and_exemption_scope": "management runtime lane static catalog reference",
+        "output_shape": "nonsecret static RBAC reference catalog"
+      },
+      "id": "gatec-017",
+      "necessity_rationale": "Static dispatcher role-permission catalog assertions remain byte-identical and now execute on the real management runtime lane sanctioned by the PR114 reference-select amendment.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/auth-security.test.ts",
+        "normalized_sql": "select permission_code from role_permissions where role_code='dispatcher'",
+        "normalized_sql_sha256": "085f7bbc374f80210b098a59d50b1d11e22174db5efda0835007601db9bc9fcc",
+        "occurrence_index": 1,
+        "scanner_sql_line": 266
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "escalation",
+      "current_machine_registration": {
+        "disposition": "registered-management-reference-read",
+        "file": "tests/unit/auth-security.test.ts",
+        "line": 279,
+        "operation": "select",
+        "owner": "Agent1 Gate-C evidence lane",
+        "presence": "required",
+        "sql_sha256": "d6a94010e53dd29752972a86298b6325a0e39b7c50a4de8b42b5ed776c7f6dd9",
+        "target_tables": [
+          "role_permissions"
+        ],
+        "wrapper": "withDbContext"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": "select permission_code from role_permissions where role_code='contractor'",
+        "exact_final_sql_sha256": "d6a94010e53dd29752972a86298b6325a0e39b7c50a4de8b42b5ed776c7f6dd9",
+        "lane_and_exemption_scope": "management runtime lane static catalog reference",
+        "output_shape": "nonsecret static RBAC reference catalog"
+      },
+      "id": "gatec-018",
+      "necessity_rationale": "Static contractor role-permission catalog assertions remain byte-identical and now execute on the real management runtime lane sanctioned by the PR114 reference-select amendment.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/auth-security.test.ts",
+        "normalized_sql": "select permission_code from role_permissions where role_code='contractor'",
+        "normalized_sql_sha256": "d6a94010e53dd29752972a86298b6325a0e39b7c50a4de8b42b5ed776c7f6dd9",
+        "occurrence_index": 1,
+        "scanner_sql_line": 278
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "escalation",
+      "current_machine_registration": {
+        "disposition": "registered-management-reference-read",
+        "file": "tests/unit/auth-security.test.ts",
+        "line": 307,
+        "operation": "select",
+        "owner": "Agent1 Gate-C evidence lane",
+        "presence": "required",
+        "sql_sha256": "a9ac79a73a03631a4740cef523240bd69fc5696c34a08cbdf23f577da60c5413",
+        "target_tables": [
+          "permissions"
+        ],
+        "wrapper": "withDbContext"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": "select code from permissions where code in ('settlement.draft','settlement.approve','escrow.post_draft','escrow.approve_disbursement')",
+        "exact_final_sql_sha256": "a9ac79a73a03631a4740cef523240bd69fc5696c34a08cbdf23f577da60c5413",
+        "lane_and_exemption_scope": "management runtime lane static catalog reference",
+        "output_shape": "nonsecret static RBAC reference catalog"
+      },
+      "id": "gatec-019",
+      "necessity_rationale": "Static permissions catalog existence assertions remain byte-identical and now execute on the real management runtime lane sanctioned by the PR114 reference-select amendment.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/auth-security.test.ts",
+        "normalized_sql": "select code from permissions where code in ('settlement.draft','settlement.approve','escrow.post_draft','escrow.approve_disbursement')",
+        "normalized_sql_sha256": "a9ac79a73a03631a4740cef523240bd69fc5696c34a08cbdf23f577da60c5413",
+        "occurrence_index": 1,
+        "scanner_sql_line": 305
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "oracle",
+      "current_machine_registration": {
+        "disposition": "converted-conformance-oracle",
+        "file": "tests/unit/cut-core-auth-conformance.test.ts",
+        "line": 86,
+        "operation": "select",
+        "owner": "Agent1 Gate-C evidence lane",
+        "presence": "required",
+        "sql_sha256": "3e819df4e217d51d867e77fd4891bff7a84646e55c8064adb29586930e8d7838",
+        "target_tables": [
+          "auth_login_attempts"
+        ],
+        "wrapper": "migrationDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": "select count(*)::text count from auth_login_attempts where email=$1 and success=false",
+        "exact_final_sql_sha256": "3e819df4e217d51d867e77fd4891bff7a84646e55c8064adb29586930e8d7838",
+        "lane_and_exemption_scope": "migrationDb inside cut-core conformance oracle only",
+        "output_shape": "nonsecret aggregate count"
+      },
+      "id": "gatec-020",
+      "necessity_rationale": "Failed-login attempt count is nonsecret mutation evidence for the conformance subject; migration-owner oracle avoids runtime-lane table evidence while assertions remain byte-identical.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/cut-core-auth-conformance.test.ts",
+        "normalized_sql": "select count(*)::text count from auth_login_attempts where email=$1 and success=false",
+        "normalized_sql_sha256": "3e819df4e217d51d867e77fd4891bff7a84646e55c8064adb29586930e8d7838",
+        "occurrence_index": 1,
+        "scanner_sql_line": 87
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "oracle",
+      "current_machine_registration": {
+        "disposition": "converted-conformance-oracle",
+        "file": "tests/unit/cut-core-auth-conformance.test.ts",
+        "line": 102,
+        "operation": "select",
+        "owner": "Agent1 Gate-C evidence lane",
+        "presence": "required",
+        "sql_sha256": "7562096d82cedcca817982026117ad7569d68925d92bfcf7d0df675c201edefb",
+        "target_tables": [
+          "auth_sessions"
+        ],
+        "wrapper": "migrationDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": "select count(*)::text count,count(*) filter(where session_token_hash=$2)::text raw_count from auth_sessions where user_id=$1",
+        "exact_final_sql_sha256": "7562096d82cedcca817982026117ad7569d68925d92bfcf7d0df675c201edefb",
+        "lane_and_exemption_scope": "migrationDb inside cut-core conformance oracle only",
+        "output_shape": "nonsecret aggregate counts and hash-shape comparison"
+      },
+      "id": "gatec-021",
+      "necessity_rationale": "Exact session count and raw-token-absence count are conformance oracle evidence; raw token comparison is nonsecret because the raw value never matches the stored hash shape.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/cut-core-auth-conformance.test.ts",
+        "normalized_sql": "select count(*)::text count,count(*) filter(where session_token_hash=$2)::text raw_count from auth_sessions where user_id=$1",
+        "normalized_sql_sha256": "7562096d82cedcca817982026117ad7569d68925d92bfcf7d0df675c201edefb",
+        "occurrence_index": 1,
+        "scanner_sql_line": 104
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "oracle",
+      "current_machine_registration": {
+        "disposition": "converted-conformance-oracle",
+        "file": "tests/unit/cut-core-auth-conformance.test.ts",
+        "line": 109,
+        "operation": "select",
+        "owner": "Agent1 Gate-C evidence lane",
+        "presence": "required",
+        "sql_sha256": "3621510653eca69fc900ee4fdcb2ce8cab7302e537d12d6a1ba209b0ce501458",
+        "target_tables": [
+          "auth_sessions"
+        ],
+        "wrapper": "migrationDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": "select count(*)::text count from auth_sessions where user_id=$1 and session_token_hash=$2",
+        "exact_final_sql_sha256": "3621510653eca69fc900ee4fdcb2ce8cab7302e537d12d6a1ba209b0ce501458",
+        "lane_and_exemption_scope": "migrationDb inside cut-core conformance oracle only",
+        "output_shape": "boolean-equivalent hash count, no token disclosure"
+      },
+      "id": "gatec-022",
+      "necessity_rationale": "Exact governed-hash count is conformance oracle evidence proving storage of only the hash; assertions remain byte-identical.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/cut-core-auth-conformance.test.ts",
+        "normalized_sql": "select count(*)::text count from auth_sessions where user_id=$1 and session_token_hash=$2",
+        "normalized_sql_sha256": "3621510653eca69fc900ee4fdcb2ce8cab7302e537d12d6a1ba209b0ce501458",
+        "occurrence_index": 1,
+        "scanner_sql_line": 110
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "governed replacement",
+      "current_machine_registration": {
+        "disposition": "converted-auth-resolve-session-replacement",
+        "file": "tests/unit/cut-core-auth-conformance.test.ts",
+        "line": 183,
+        "operation": "select",
+        "owner": "Agent1 Gate-C evidence lane",
+        "presence": "converted-absent",
+        "sql_sha256": "fdcbf84276b21ea7f9a9ecd1781e8ab0a843473d23d35544eef4e911bef06e68",
+        "target_tables": [
+          "auth_sessions"
+        ],
+        "wrapper": "systemDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "Before: direct `auth_sessions.selected_organization_id`. After: same value observed through governed `auth_resolve_session`; assertion body unchanged.",
+        "exact_final_sql": "select * from auth_resolve_session($1,false)",
+        "exact_final_sql_sha256": "d40764803d01b6366099cf6dd0ebd892b237b0fd308388b927b95226125d539b",
+        "lane_and_exemption_scope": "anonymous/runtime governed replacement wrapped to prior selected_organization_id shape",
+        "output_shape": "nonsecret governed selected organization state"
+      },
+      "id": "gatec-023",
+      "necessity_rationale": "Denied organization selection is now observed through auth_resolve_session selected_organization_id on the exact runtime boundary, which is stronger one-for-one evidence; the expect body is byte-identical.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/cut-core-auth-conformance.test.ts",
+        "normalized_sql": "select selected_organization_id from auth_sessions where session_token_hash=$1",
+        "normalized_sql_sha256": "fdcbf84276b21ea7f9a9ecd1781e8ab0a843473d23d35544eef4e911bef06e68",
+        "occurrence_index": 1,
+        "scanner_sql_line": 183
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "governed replacement",
+      "current_machine_registration": {
+        "disposition": "converted-governed-enrollment-read",
+        "file": "tests/unit/cut-core-auth-conformance.test.ts",
+        "line": 211,
+        "operation": "select",
+        "owner": "Agent1 Gate-C evidence lane",
+        "presence": "converted-absent",
+        "sql_sha256": "76cad012b3caf1af3456f4017dc050f291da52a26750a7cdf8731426d0a8089c",
+        "target_tables": [
+          "mfa_enrollments"
+        ],
+        "wrapper": "systemDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "Before: direct `mfa_enrollments` count. After: zero/one cardinality of governed enrollment read; assertion body unchanged.",
+        "exact_final_sql": "select * from auth_mfa_enrollment_read($1)",
+        "exact_final_sql_sha256": "3c1db86572c79c4b2d697cc0d05db534c8bc763ea5c474ce88e39ee88ea27812",
+        "lane_and_exemption_scope": "anonymous/runtime governed replacement cardinality only",
+        "output_shape": "governed opaque enrollment presence"
+      },
+      "id": "gatec-024",
+      "necessity_rationale": "Absent enrollment after wrong-password denial is now proven by zero rows from auth_mfa_enrollment_read for the actual session, preserving the numeric expect body byte-identically.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/cut-core-auth-conformance.test.ts",
+        "normalized_sql": "select count(*)::text count from mfa_enrollments where user_id=$1",
+        "normalized_sql_sha256": "76cad012b3caf1af3456f4017dc050f291da52a26750a7cdf8731426d0a8089c",
+        "occurrence_index": 1,
+        "scanner_sql_line": 211
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "governed replacement",
+      "current_machine_registration": {
+        "disposition": "converted-governed-enrollment-session-replacement",
+        "file": "tests/unit/cut-core-auth-conformance.test.ts",
+        "line": 220,
+        "operation": "select",
+        "owner": "Agent1 Gate-C evidence lane",
+        "presence": "converted-absent",
+        "sql_sha256": "05f20414f1993b274d5decd17e6fafb6828cd5ea9d924312baf7c82017c76f48",
+        "target_tables": [
+          "users",
+          "mfa_enrollments"
+        ],
+        "wrapper": "systemDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "Before: direct `secret_ciphertext/confirmed_at/mfa_enabled` join. After: governed `secret_package/confirmed_at` plus session `mfa_enabled`; assertion bodies unchanged.",
+        "exact_final_sql": "select * from auth_mfa_enrollment_read($1); select * from auth_resolve_session($1,false)",
+        "exact_final_sql_sha256": "ef4139cdf2b19b2b324a0261bfb56539b0a2e075ce979d7fcab2206fc422e55c",
+        "lane_and_exemption_scope": "anonymous/runtime governed replacement; secret_package must be wrapped back into prior secret_ciphertext field shape and never independently asserted",
+        "output_shape": "opaque governed secret package and nonsecret boolean state"
+      },
+      "id": "gatec-025",
+      "necessity_rationale": "The implementation-column ciphertext read is replaced by opaque secret_package from auth_mfa_enrollment_read plus mfa_enabled from auth_resolve_session; all three original expect bodies remain byte-identical.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/cut-core-auth-conformance.test.ts",
+        "normalized_sql": "select me.secret_ciphertext,me.confirmed_at,u.mfa_enabled from mfa_enrollments me join users u on u.id=me.user_id where me.user_id=$1",
+        "normalized_sql_sha256": "05f20414f1993b274d5decd17e6fafb6828cd5ea9d924312baf7c82017c76f48",
+        "occurrence_index": 1,
+        "scanner_sql_line": 220
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "escalation",
+      "current_machine_registration": {
+        "disposition": "registered-management-reference-read",
+        "file": "tests/unit/database-foundation.test.ts",
+        "line": 792,
+        "operation": "select",
+        "owner": "Agent1 Gate-C evidence lane",
+        "presence": "required",
+        "sql_sha256": "916f133f6a863574a4fbe122bd7fcb6ce553d8d8bfe82d90123a4b460be402c3",
+        "target_tables": [
+          "role_permissions"
+        ],
+        "wrapper": "withDbContext"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": "select role_code,count(*)::text count from role_permissions where permission_code='users.assign_privileged' and role_code in ('company_owner','system_administrator') group by role_code",
+        "exact_final_sql_sha256": "916f133f6a863574a4fbe122bd7fcb6ce553d8d8bfe82d90123a4b460be402c3",
+        "lane_and_exemption_scope": "management runtime lane static catalog reference",
+        "output_shape": "nonsecret static RBAC reference catalog"
+      },
+      "id": "gatec-026",
+      "necessity_rationale": "Privileged-assignment role-permission catalog assertion remains byte-identical and now executes on the real management runtime lane sanctioned by the PR114 reference-select amendment.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/database-foundation.test.ts",
+        "normalized_sql": "select role_code,count(*)::text count from role_permissions where permission_code='users.assign_privileged' and role_code in ('company_owner','system_administrator') group by role_code",
+        "normalized_sql_sha256": "916f133f6a863574a4fbe122bd7fcb6ce553d8d8bfe82d90123a4b460be402c3",
+        "occurrence_index": 1,
+        "scanner_sql_line": 793
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "governed replacement",
+      "current_machine_registration": {
+        "disposition": "registered-escalation-pending-governed-interface",
+        "file": "tests/unit/database-foundation.test.ts",
+        "line": 832,
+        "operation": "select",
+        "owner": "Agent1 Gate-C evidence lane",
+        "presence": "required",
+        "sql_sha256": "64e0c7a877a2fb9bbde9a8503447a824fdd129a195a47bd01f8ad35d9f13cd47",
+        "target_tables": [
+          "users",
+          "auth_sessions"
+        ],
+        "wrapper": "systemDb"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": null,
+        "exact_final_sql_sha256": null,
+        "lane_and_exemption_scope": "escalated exact systemDb occurrence pending governed replacement",
+        "output_shape": "nonsecret boolean and aggregate state"
+      },
+      "id": "gatec-027",
+      "necessity_rationale": "The trigger outcome combines user mfa_required with verified-session count; because the session is revoked no noncircular governed session read exposes both facts, so the exact evidence is registered pending adjudicated replacement.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/database-foundation.test.ts",
+        "normalized_sql": "select (select mfa_required from users where id=$1) mfa_required,(select count(*)::text from auth_sessions where user_id=$1 and mfa_verified=true and revoked_at is null) active_verified_sessions",
+        "normalized_sql_sha256": "64e0c7a877a2fb9bbde9a8503447a824fdd129a195a47bd01f8ad35d9f13cd47",
+        "occurrence_index": 1,
+        "scanner_sql_line": 832
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "escalation",
+      "current_machine_registration": {
+        "disposition": "integrated-agent2-management-reference-read",
+        "file": "tests/unit/financial-scenarios.test.ts",
+        "line": 43,
+        "operation": "select",
+        "owner": "Agent2 catalog management-lane slice",
+        "presence": "required",
+        "sql_sha256": "25e57d02f6cbd1e4616b69de92ae633900bf1cd404110838afa153ab5349e74d",
+        "target_tables": [
+          "role_permissions"
+        ],
+        "wrapper": "withDbContext"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": "select role_code,permission_code from role_permissions where permission_code like 'finance.%'",
+        "exact_final_sql_sha256": "25e57d02f6cbd1e4616b69de92ae633900bf1cd404110838afa153ab5349e74d",
+        "lane_and_exemption_scope": "management runtime lane static catalog reference",
+        "output_shape": "nonsecret static RBAC reference catalog"
+      },
+      "id": "gatec-028",
+      "necessity_rationale": "Static RBAC catalog assertions are byte-identical and now execute on the real management runtime lane sanctioned by the PR114 reference-select amendment; Agent2 integrated this pure catalog lane.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/financial-scenarios.test.ts",
+        "normalized_sql": "select role_code,permission_code from role_permissions where permission_code like 'finance.%'",
+        "normalized_sql_sha256": "25e57d02f6cbd1e4616b69de92ae633900bf1cd404110838afa153ab5349e74d",
+        "occurrence_index": 1,
+        "scanner_sql_line": 43
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "escalation",
+      "current_machine_registration": {
+        "disposition": "integrated-agent2-management-reference-read",
+        "file": "tests/unit/performance-schema.test.ts",
+        "line": 169,
+        "operation": "select",
+        "owner": "Agent2 catalog management-lane slice",
+        "presence": "required",
+        "sql_sha256": "d62f7b2e56b640a7e874ef98c2374b6dedd4b68f0554eb9a16406251fff47545",
+        "target_tables": [
+          "permissions"
+        ],
+        "wrapper": "withDbContext"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": "select code from permissions where code like 'performance.%'",
+        "exact_final_sql_sha256": "d62f7b2e56b640a7e874ef98c2374b6dedd4b68f0554eb9a16406251fff47545",
+        "lane_and_exemption_scope": "management runtime lane static catalog reference",
+        "output_shape": "nonsecret static RBAC reference catalog"
+      },
+      "id": "gatec-029",
+      "necessity_rationale": "Static RBAC catalog assertions are byte-identical and now execute on the real management runtime lane sanctioned by the PR114 reference-select amendment; Agent2 integrated this pure catalog lane.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/performance-schema.test.ts",
+        "normalized_sql": "select code from permissions where code like 'performance.%'",
+        "normalized_sql_sha256": "d62f7b2e56b640a7e874ef98c2374b6dedd4b68f0554eb9a16406251fff47545",
+        "occurrence_index": 1,
+        "scanner_sql_line": 169
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "escalation",
+      "current_machine_registration": {
+        "disposition": "integrated-agent2-management-reference-read",
+        "file": "tests/unit/performance-schema.test.ts",
+        "line": 171,
+        "operation": "select",
+        "owner": "Agent2 catalog management-lane slice",
+        "presence": "required",
+        "sql_sha256": "5ff8d6ce9aa1a03b561dafdb4c6f7d05774f9007d1da4ee9ff0c8c30eb9abcaf",
+        "target_tables": [
+          "role_permissions"
+        ],
+        "wrapper": "withDbContext"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": "select permission_code code from role_permissions where role_code='contractor' and permission_code like 'performance.%'",
+        "exact_final_sql_sha256": "5ff8d6ce9aa1a03b561dafdb4c6f7d05774f9007d1da4ee9ff0c8c30eb9abcaf",
+        "lane_and_exemption_scope": "management runtime lane static catalog reference",
+        "output_shape": "nonsecret static RBAC reference catalog"
+      },
+      "id": "gatec-030",
+      "necessity_rationale": "Static RBAC catalog assertions are byte-identical and now execute on the real management runtime lane sanctioned by the PR114 reference-select amendment; Agent2 integrated this pure catalog lane.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/performance-schema.test.ts",
+        "normalized_sql": "select permission_code code from role_permissions where role_code='contractor' and permission_code like 'performance.%'",
+        "normalized_sql_sha256": "5ff8d6ce9aa1a03b561dafdb4c6f7d05774f9007d1da4ee9ff0c8c30eb9abcaf",
+        "occurrence_index": 1,
+        "scanner_sql_line": 171
+      }
+    },
+    {
+      "adjudication_status": "registered binding matrix disposition",
+      "classification": "escalation",
+      "current_machine_registration": {
+        "disposition": "integrated-agent2-management-reference-read",
+        "file": "tests/unit/performance-schema.test.ts",
+        "line": 173,
+        "operation": "select",
+        "owner": "Agent2 catalog management-lane slice",
+        "presence": "required",
+        "sql_sha256": "cd9d91bd832654a0d14faf55979bbd2cb35904f80f67112dcb1e4cc14035c666",
+        "target_tables": [
+          "role_permissions"
+        ],
+        "wrapper": "withDbContext"
+      },
+      "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
+      "final_evidence": {
+        "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
+        "exact_final_sql": "select count(*)::text count from role_permissions where role_code='company_owner' and permission_code in ('performance.read','performance.analytics.read','performance.manage','performance.coach','performance.dispute.review','performance.screening.review')",
+        "exact_final_sql_sha256": "cd9d91bd832654a0d14faf55979bbd2cb35904f80f67112dcb1e4cc14035c666",
+        "lane_and_exemption_scope": "management runtime lane static catalog reference",
+        "output_shape": "nonsecret static RBAC reference catalog"
+      },
+      "id": "gatec-031",
+      "necessity_rationale": "Static RBAC catalog assertions are byte-identical and now execute on the real management runtime lane sanctioned by the PR114 reference-select amendment; Agent2 integrated this pure catalog lane.",
+      "stable_inventory_identity": {
+        "file": "tests/unit/performance-schema.test.ts",
+        "normalized_sql": "select count(*)::text count from role_permissions where role_code='company_owner' and permission_code in ('performance.read','performance.analytics.read','performance.manage','performance.coach','performance.dispute.review','performance.screening.review')",
+        "normalized_sql_sha256": "cd9d91bd832654a0d14faf55979bbd2cb35904f80f67112dcb1e4cc14035c666",
+        "occurrence_index": 1,
+        "scanner_sql_line": 173
+      }
+    }
+  ],
+  "schema_version": "gate-c-evidence-registry-addendum/v1"
+}

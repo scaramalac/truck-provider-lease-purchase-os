@@ -190,9 +190,11 @@ describe('authentication and authorization controls', () => {
     accepted.set('token', firstToken);
     accepted.set('password', 'FirstPassphrase123!');
     await acceptInvitationAction(accepted);
-    const passwordHash = await systemDb(async (db) => (await db.query<{ password_hash: string }>(`select password_hash from users where email=$1`, [email])).rows[0]!.password_hash);
-    const bcrypt = (await import('bcryptjs')).default;
-    expect(await bcrypt.compare('FirstPassphrase123!', passwordHash)).toBe(true);
+    const credentialLogin = await withDbContext({ actorType: 'anonymous' }, async (db) => db.query<{ email: string }>(
+      `select * from auth_begin_password_login($1,$2,null)`,
+      [email, 'FirstPassphrase123!']
+    ));
+    expect(credentialLogin.rows[0]?.email).toBe(email);
   });
 
 
@@ -261,7 +263,7 @@ describe('authentication and authorization controls', () => {
 
 
   it('dispatcher role lacks sensitive financial, complaint, escrow, litigation, and profitability permissions', async () => {
-    await systemDb(async (db) => {
+    await withDbContext({ actorType: 'management' }, async (db) => {
       const result = await db.query<{ permission_code: string }>(
         `select permission_code from role_permissions where role_code='dispatcher'`
       );
@@ -273,7 +275,7 @@ describe('authentication and authorization controls', () => {
   });
 
   it('contractor role has no administrative, approval, profitability, or cross-contractor permissions', async () => {
-    await systemDb(async (db) => {
+    await withDbContext({ actorType: 'management' }, async (db) => {
       const result = await db.query<{ permission_code: string }>(
         `select permission_code from role_permissions where role_code='contractor'`
       );
@@ -301,7 +303,7 @@ describe('authentication and authorization controls', () => {
   });
 
   it('financial preparation and approval permissions are distinct', async () => {
-    await systemDb(async (db) => {
+    await withDbContext({ actorType: 'management' }, async (db) => {
       const permissions = await db.query<{ code: string }>(`select code from permissions where code in ('settlement.draft','settlement.approve','escrow.post_draft','escrow.approve_disbursement')`);
       expect(permissions.rows).toHaveLength(4);
     });

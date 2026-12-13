@@ -239,7 +239,7 @@ describe('AUTH-A contract-first CUT consumer conformance', () => {
     expect(complete.rows[0]!.actor_hint).toBe('management');
     expectNoSecretOutput(complete.rows[0]!, [password, passwordHash, sessionTokenHash, challengeToken]);
 
-    const countSessions = async () => (await systemDb(async (db) => db.query<{ count: string }>(
+    const countSessions = async () => (await migrationDb(async (db) => db.query<{ count: string }>(
       `select count(*)::text count from auth_sessions where user_id=$1`,
       [fixture.userId]
     ))).rows[0]!.count;
