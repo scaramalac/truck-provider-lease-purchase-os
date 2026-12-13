@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { QueryResultRow } from "pg";
 import { getPool, systemDb, withDbContext } from "@/lib/db";
+import { migrationFixtureDb } from "@/scripts/fixture-db";
 import { suffix } from "./helpers";
 
 const password = "CorrectHorseBattery123!";
@@ -24,7 +25,7 @@ type Fixture = {
 async function createFixture(): Promise<Fixture> {
   const unique = suffix();
   const email = `synthetic.auth.${unique}@example.invalid`;
-  return systemDb(async (db) => {
+  return migrationFixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(
       `insert into organizations(legal_name,organization_type) values($1,'carrier') returning id`,
       [`Synthetic Auth Org ${unique}`],
@@ -267,7 +268,7 @@ describe("migration 0225 auth control-plane foundation", () => {
     const malformedHashEmail = `synthetic.malformed.${suffix()}@example.invalid`;
     const nullHashEmail = `synthetic.nullhash.${suffix()}@example.invalid`;
     const inactiveEmail = `synthetic.inactive.${suffix()}@example.invalid`;
-    await systemDb(async (db) => {
+    await migrationFixtureDb(async (db) => {
       await db.query(
         `insert into users(email,full_name,status,password_hash) values($1,'Synthetic Malformed Hash','active','not-bcrypt'),($2,'Synthetic Null Hash','active',null),($3,'Synthetic Inactive','suspended',$4)`,
         [malformedHashEmail, nullHashEmail, inactiveEmail, passwordHash],
@@ -376,7 +377,7 @@ describe("migration 0225 auth control-plane foundation", () => {
     expect(context.rows[0]).not.toHaveProperty("session_token_hash");
     expect(context.rows[0]).not.toHaveProperty("password_hash");
 
-    await systemDb(async (db) =>
+    await migrationFixtureDb(async (db) =>
       db.query(`update users set status='suspended' where id=$1`, [
         fixture.userId,
       ]),
