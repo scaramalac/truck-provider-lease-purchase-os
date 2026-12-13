@@ -57,7 +57,7 @@ For staging, `deploy/scripts/grant-runtime-access.sh` aligns every registered re
 
 ## System-lane confinement status
 
-The database actor-class enforcement is active, but synthetic request-lane system usage is not fully eliminated yet. Current synthetic auth/audit/admin/signature flows still use `systemDb` in request-adjacent code, and contractor signing redesign is reserved for migration `0224`. Therefore:
+The database actor-class enforcement is active, but synthetic request-lane system usage is not fully eliminated yet. Current synthetic auth/audit/admin/signature flows still use `systemDb` in request-adjacent code, and contractor signing redesign and write isolation are reserved for migration `0224`. Therefore:
 
 - `.env.staging.example` and `.env.production.example` intentionally exclude `DATABASE_URL_SYSTEM` from the long-running runtime contract;
 - `deploy/env/staging-operations.env.example` carries `DATABASE_URL_SYSTEM` only as a controlled job value;
@@ -74,7 +74,6 @@ Current synthetic system-lane inventory for follow-up classification/reduction:
 | `lib/audit.ts` | fallback audit insert when no caller transaction is available | caller-class audit insertion where possible |
 | `app/select-organization/page.tsx` | pre-selection organization discovery | anonymous/membership-scoped lane |
 | `app/api/webhooks/signature/[provider]/[organizationId]/route.ts` | signature-provider ingest | authenticated ingest worker or narrow security-definer ingest function |
-| `lib/actions/legal-workflow.ts`, `lib/legal-workflow/lifecycle-operations.ts` | synthetic signing/legal controlled operations | `0224` signing redesign and controlled job lanes |
 
 ## Remaining production-release blockers
 
