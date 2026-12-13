@@ -22,6 +22,8 @@
     "export:public": "tsx scripts/export-public-allowlist.ts",
     "test:backup-restore": "tsx scripts/backup-restore-test.ts",
     "validate:legal": "tsx scripts/validate-legal-package.ts",
+    "validate:phase12": "tsx scripts/validate-phase12-traceability.ts",
+    "audit:release-candidate": "tsx scripts/release-candidate-audit.ts",
     "scan:secrets": "tsx scripts/secret-scan.ts",
     "verify:audit-chain": "tsx scripts/verify-audit-chain.ts",
     "simulate:lifecycle": "tsx scripts/simulate-lifecycle.ts",
