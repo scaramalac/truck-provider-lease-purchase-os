@@ -2,8 +2,9 @@
 set -euo pipefail
 
 expected_env="${1:-}"
-if [[ ! "$expected_env" =~ ^(development|test|staging|production)$ ]]; then
-  echo "usage: $0 development|test|staging|production" >&2
+environment_lane="${2:-request-serving}"
+if [[ ! "$expected_env" =~ ^(development|test|staging|production)$ || ! "$environment_lane" =~ ^(request-serving|controlled-operations)$ ]]; then
+  echo "usage: $0 development|test|staging|production [request-serving|controlled-operations]" >&2
   exit 64
 fi
 
@@ -64,12 +65,20 @@ require_var DATABASE_URL_CONTRACTOR || true
 require_var AUTH_SECRET || true
 require_var PRIVATE_STORAGE_ROOT || true
 
-if [[ "$expected_env" == "staging" || "$expected_env" == "production" ]]; then
+if [[ "$environment_lane" == "controlled-operations" && ( "$expected_env" == "staging" || "$expected_env" == "production" ) ]]; then
   require_var MIGRATION_DATABASE_URL || true
 fi
 
 if [[ -n "${APP_ENV:-}" && "$APP_ENV" != "$expected_env" ]]; then
   fail "APP_ENV does not match requested environment $expected_env"
+fi
+
+if [[ "$environment_lane" == "request-serving" && -v DATABASE_URL_SYSTEM ]]; then
+  fail "DATABASE_URL_SYSTEM must not be present in a request-serving environment"
+fi
+
+if [[ "$environment_lane" == "request-serving" && -v MIGRATION_DATABASE_URL ]]; then
+  fail "MIGRATION_DATABASE_URL must not be present in a request-serving environment"
 fi
 
 if [[ "$expected_env" == "staging" || "$expected_env" == "production" ]]; then
@@ -88,7 +97,7 @@ if [[ "$expected_env" == "staging" || "$expected_env" == "production" ]]; then
   require_distinct_database_roles DATABASE_URL MIGRATION_DATABASE_URL
   require_distinct_database_roles DATABASE_URL_MANAGEMENT MIGRATION_DATABASE_URL
   require_distinct_database_roles DATABASE_URL_CONTRACTOR MIGRATION_DATABASE_URL
-  if [[ -n "${DATABASE_URL_SYSTEM:-}" ]]; then
+  if [[ "$environment_lane" == "controlled-operations" && -n "${DATABASE_URL_SYSTEM:-}" ]]; then
     require_distinct_database_roles DATABASE_URL DATABASE_URL_SYSTEM
     require_distinct_database_roles DATABASE_URL_MANAGEMENT DATABASE_URL_SYSTEM
     require_distinct_database_roles DATABASE_URL_CONTRACTOR DATABASE_URL_SYSTEM
@@ -98,7 +107,7 @@ if [[ "$expected_env" == "staging" || "$expected_env" == "production" ]]; then
     require_distinct_database_roles DATABASE_URL BACKUP_DATABASE_URL
     require_distinct_database_roles DATABASE_URL_MANAGEMENT BACKUP_DATABASE_URL
     require_distinct_database_roles DATABASE_URL_CONTRACTOR BACKUP_DATABASE_URL
-    if [[ -n "${DATABASE_URL_SYSTEM:-}" ]]; then
+    if [[ "$environment_lane" == "controlled-operations" && -n "${DATABASE_URL_SYSTEM:-}" ]]; then
       require_distinct_database_roles DATABASE_URL_SYSTEM BACKUP_DATABASE_URL
     fi
     require_distinct_database_roles MIGRATION_DATABASE_URL BACKUP_DATABASE_URL
@@ -121,4 +130,4 @@ if [[ $failures -gt 0 ]]; then
   exit 1
 fi
 
-echo "environment validation passed for $expected_env; no secret values were printed"
+echo "environment validation passed for $expected_env $environment_lane; no secret values were printed"

@@ -66,8 +66,9 @@ For staging, `deploy/scripts/grant-runtime-access.sh` aligns every registered re
 The database actor-class enforcement is active, but synthetic request-lane system usage is not fully eliminated yet. Current synthetic auth/audit/admin/signature flows still use `systemDb` in request-adjacent code, and contractor signing redesign and write isolation are reserved for migration `0224`. Therefore:
 
 - `.env.staging.example` and `.env.production.example` intentionally exclude `DATABASE_URL_SYSTEM` from the long-running runtime contract;
+- `deploy/scripts/validate-environment.sh` now defaults to request-serving validation and hard-fails if `DATABASE_URL_SYSTEM` or `MIGRATION_DATABASE_URL` is present, even when empty, while its explicit `controlled-operations` lane may retain those job-only credentials;
 - `deploy/env/staging-operations.env.example` carries `DATABASE_URL_SYSTEM` only as a controlled job value;
-- full extraction of the system credential from request-serving environments remains a production-release blocker until auth/audit/system webhook lanes and the 0224 signing redesign are completed.
+- runtime boot/readiness fail-closed behavior and deployed-environment attestation remain open AUTH-B preparation artifacts.
 
 This is a deliberate incremental boundary: `0223` removes mutable actor spoofing and separates credentials/pools, but it does not yet claim complete request-env system-credential extraction.
 
