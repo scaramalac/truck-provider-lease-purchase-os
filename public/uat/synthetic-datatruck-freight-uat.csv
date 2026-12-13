@@ -1,7 +1,10 @@
-entity_type,external_record_id,legal_name,email,unit_number,vin,model_year,make,model,truck_external_record_id,contractor_external_record_id,assigned_at,transaction_date,gross_amount_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at
-contractor,uat-contractor-101,UAT Synthetic Carrier 101 LLC,uat.contractor101@example.invalid,,,,,,,,,,,,,,
-truck,uat-truck-101,,,UAT-TR-101,SYNTHETICUATTRACTOR1,2021,Synthetic Motors,Day Cab,,,,,,,,,
-equipment_assignment,uat-assignment-101,,,,,,,,uat-truck-101,uat-contractor-101,2026-01-05T08:00:00Z,,,,,,
-freight_transaction,uat-freight-2026-01-05-a,,,,,,,,,uat-contractor-101,,2026-01-05,400000,25000,512.5,38.2,2026-01-07
-freight_transaction,uat-freight-2026-01-07-b,,,,,,,,,uat-contractor-101,,2026-01-07,350000,15000,468.1,44.0,2026-01-08
-freight_transaction,uat-freight-2026-01-09-c,,,,,,,,,uat-contractor-101,,2026-01-09,450000,20000,533.7,41.5,2026-01-10
+entity_type,external_record_id,legal_name,email,unit_number,vin,model_year,make,model,truck_external_record_id,contractor_external_record_id,assigned_at,transaction_date,gross_amount_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,freight_external_record_id,document_type
+contractor,uat-contractor-101,UAT Synthetic Carrier 101 LLC,uat.contractor101@example.invalid,,,,,,,,,,,,,,,,
+truck,uat-truck-101,,,UAT-TR-101,SYNTHETICUATTRACTOR1,2021,Synthetic Motors,Day Cab,,,,,,,,,,,
+equipment_assignment,uat-assignment-101,,,,,,,,uat-truck-101,uat-contractor-101,2026-01-05T08:00:00Z,,,,,,,,
+freight_transaction,uat-freight-2026-01-05-a,,,,,,,,,uat-contractor-101,,2026-01-05,400000,25000,512.5,38.2,2026-01-07,,
+freight_transaction,uat-freight-2026-01-07-b,,,,,,,,,uat-contractor-101,,2026-01-07,350000,15000,468.1,44.0,2026-01-08,,
+freight_transaction,uat-freight-2026-01-09-c,,,,,,,,,uat-contractor-101,,2026-01-09,450000,20000,533.7,41.5,2026-01-10,,
+delivery_document,uat-delivery-document-2026-01-05-a-pod,,,,,,,,,,,,,,,,,uat-freight-2026-01-05-a,proof_of_delivery
+delivery_document,uat-delivery-document-2026-01-07-b-pod,,,,,,,,,,,,,,,,,uat-freight-2026-01-07-b,proof_of_delivery
+delivery_document,uat-delivery-document-2026-01-09-c-pod,,,,,,,,,,,,,,,,,uat-freight-2026-01-09-c,proof_of_delivery

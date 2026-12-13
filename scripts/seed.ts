@@ -1010,7 +1010,7 @@ async function main() {
     console.log(`synthetic legal workflow foundation complete: ${legalWorkflowCount} contractor checklist workflows`);
 
     const integrationConnections = [
-      ['datatruck', 'csv_import', 'inbound', ['contractor','truck','trailer','equipment_assignment','freight_transaction','settlement_line','delivery_document'], { mode: 'versioned_csv_foundation', writeback: false, liveApiDocumentationAvailable: false, syntheticFixtures: true }],
+      ['datatruck', 'csv_import', 'inbound', ['contractor','truck','trailer','equipment_assignment','freight_transaction','delivery_document'], { mode: 'versioned_csv_foundation', writeback: false, liveApiDocumentationAvailable: false, syntheticFixtures: true }],
       ['accounting_system', 'general_ledger_export', 'outbound', ['journal_entry','account_mapping','reconciliation'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],
       ['bank_statement', 'statement_import', 'inbound', ['bank_transaction','reconciliation'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],
       ['fuel_card', 'transaction_import', 'inbound', ['fuel_transaction','fuel_tax_allocation'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],

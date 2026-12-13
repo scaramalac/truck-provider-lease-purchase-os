@@ -173,21 +173,48 @@ test('owner can upload/download a private document and validate/approve a synthe
   await expect(page.getByText(/CSV rejected before preview: Malformed CSV: unclosed quoted field/)).toBeVisible();
 
   const unique = Date.now().toString();
+  const reviewerEmail = `integration-reviewer-${unique}@example.invalid`;
+  const approverEmail = `integration-approver-${unique}@example.invalid`;
+  await systemDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    for (const [email, fullName] of [[reviewerEmail, 'Synthetic Integration Reviewer'], [approverEmail, 'Synthetic Integration Approver']] as const) {
+      const user = await db.query<{ id: string }>(
+        `insert into users(email,full_name,password_hash,status,mfa_required)
+         select $1,$2,password_hash,'active',false from users where email=$3 returning id`,
+        [email, fullName, ownerEmail]
+      );
+      await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'company_owner','organization',$1)`, [organizationId, user.rows[0]!.id]);
+    }
+  });
   const csvRows = [
-    ['entity_type','external_record_id','legal_name','unit_number','model_year','truck_external_record_id','contractor_external_record_id','assigned_at','transaction_date','gross_amount_cents','accessorial_cents'],
-    ['contractor',`csv-${unique}`,'Playwright Synthetic Carrier','','','','','','','',''],
-    ['truck',`truck-${unique}`,'',`T-${unique}`,'2024','','','','','',''],
-    ['equipment_assignment',`assign-${unique}`,'','','',`truck-${unique}`,`csv-${unique}`,'2026-12-10T12:00:00Z','','',''],
-    ['freight_transaction',`freight-${unique}`,'','','','',`csv-${unique}`,'','2026-12-11','123456','1234']
+    ['entity_type','external_record_id','legal_name','unit_number','model_year','truck_external_record_id','contractor_external_record_id','assigned_at','transaction_date','gross_amount_cents','accessorial_cents','freight_external_record_id','document_type'],
+    ['contractor',`csv-${unique}`,'Playwright Synthetic Carrier','','','','','','','','','',''],
+    ['truck',`truck-${unique}`,'',`T-${unique}`,'2024','','','','','','','',''],
+    ['equipment_assignment',`assign-${unique}`,'','','',`truck-${unique}`,`csv-${unique}`,'2026-12-10T12:00:00Z','','','','',''],
+    ['freight_transaction',`freight-${unique}`,'','','','',`csv-${unique}`,'','2026-12-11','123456','1234','',''],
+    ['delivery_document',`delivery-${unique}`,'','','','','','','','','',`freight-${unique}`,'proof_of_delivery']
   ];
   const csv = `${csvRows.map((row) => row.map((value) => /[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value).join(',')).join('\n')}\n`;
   await page.locator('input[name="file"]').setInputFiles({ name: 'datatruck.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) });
   await page.getByRole('button', { name: 'Preview CSV import' }).click();
   await page.waitForURL(/integrations\?batch=/);
   await expect(page.getByText('imported_needs_review').first()).toBeVisible();
-  await page.getByRole('button', { name: 'Approve import batch' }).first().click();
+  await page.getByRole('button', { name: 'Process validated import' }).first().click();
+  await page.waitForURL(/processed=1/);
+  await page.context().clearCookies();
+  await signInManagementUser(page, reviewerEmail);
+  await page.goto('/integrations');
+  await page.getByRole('button', { name: 'Record independent review' }).first().click();
+  await page.waitForURL(/reviewed=1/);
+  await page.context().clearCookies();
+  await signInManagementUser(page, approverEmail);
+  await page.goto('/integrations');
+  await page.getByRole('button', { name: 'Record final approval' }).first().click();
   await page.waitForURL(/approved=1/);
   await expect(page.getByText('approved').first()).toBeVisible();
+  await page.context().clearCookies();
+  await signInOwner(page);
   const workflowCount = await systemDb(async (db) => db.query<{ count: string }>(
     `select count(*)::text count from workflow_instances wi
      where wi.status='completed' and exists(
@@ -201,9 +228,11 @@ test('owner can upload/download a private document and validate/approve a synthe
     freightCount: (await db.query<{ count: string }>(`select count(*)::text count from freight_transactions ft join integration_entity_mappings em on em.internal_freight_transaction_id=ft.id and em.organization_id=ft.organization_id where ft.provider='datatruck' and ft.external_record_id=$1 and ft.status='approved_for_settlement'`, [`freight-${unique}`])).rows[0]!.count,
     contractorMapped: (await db.query<{ count: string }>(`select count(*)::text count from integration_entity_mappings where entity_type='contractor' and external_record_id=$1 and internal_contractor_id is not null`, [`csv-${unique}`])).rows[0]!.count,
     equipmentMapped: (await db.query<{ count: string }>(`select count(*)::text count from integration_entity_mappings where entity_type='truck' and external_record_id=$1 and internal_equipment_unit_id is not null`, [`truck-${unique}`])).rows[0]!.count,
-    assignmentMapped: (await db.query<{ count: string }>(`select count(*)::text count from integration_entity_mappings where entity_type='equipment_assignment' and external_record_id=$1 and internal_equipment_assignment_id is not null`, [`assign-${unique}`])).rows[0]!.count
+    assignmentMapped: (await db.query<{ count: string }>(`select count(*)::text count from integration_entity_mappings where entity_type='equipment_assignment' and external_record_id=$1 and internal_equipment_assignment_id is not null`, [`assign-${unique}`])).rows[0]!.count,
+    deliveryEvidence: (await db.query<{ count: string }>(`select count(*)::text count from evidence_references where evidence_type='delivery_document' and external_reference=$1 and document_object_id is not null`, [`delivery-${unique}`])).rows[0]!.count,
+    independentApprovals: (await db.query<{ count: string }>(`select count(*)::text count from approval_events s join approval_events r on r.prior_event_id=s.id join approval_events a on a.prior_event_id=r.id join freight_transactions ft on ft.id=a.subject_id where ft.external_record_id=$1 and s.event_type='submitted' and r.event_type='reviewed' and a.event_type='approved' and s.actor_user_id<>r.actor_user_id and r.actor_user_id<>a.actor_user_id and s.actor_user_id<>a.actor_user_id and a.evidence_reference_id is not null`, [`freight-${unique}`])).rows[0]!.count
   }));
-  expect(integrationResults).toEqual({ freightCount: '1', contractorMapped: '1', equipmentMapped: '1', assignmentMapped: '1' });
+  expect(integrationResults).toEqual({ freightCount: '1', contractorMapped: '1', equipmentMapped: '1', assignmentMapped: '1', deliveryEvidence: '1', independentApprovals: '1' });
 
   await page.goto('/reports');
   await expect(page.getByRole('heading', { name: 'Reports', exact: true })).toBeVisible();

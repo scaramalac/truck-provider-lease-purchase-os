@@ -13,6 +13,8 @@ import { storeDocumentBytes, readDocumentBytes } from '../lib/storage';
 import { auditLog, objectHash } from '../lib/audit';
 import { ancillaryTermsCanonicalJson, ancillaryTermsDisclosureHash, ancillaryTermsPayload, ancillaryTermsSourceFromDb } from '../lib/ancillary/terms';
 import { recordApprovalEvent, recordEvidenceReference } from '../lib/evidence/approval-primitives';
+import { sha256Text } from '../lib/integrations/csv';
+import { approveDatatruckImportBatch, processDatatruckImportBatch, reviewDatatruckImportBatch, uploadDatatruckCsvImport } from '../lib/integrations/datatruck-import';
 
 const SIM = 'synthetic-lifecycle-v1';
 const START = '2026-01-05';
@@ -282,6 +284,41 @@ async function ensureLifecycleEvent(db: PoolClient, organizationId: string, cont
      values($1,$2,$3,$4,$5::jsonb,$6::timestamptz) returning id`,
     [organizationId, contractorId, actorUserId, eventType, JSON.stringify({ ...payload, simulation: SIM, syntheticOnly: true }), isoTime(occurredDate)]
   )).rows[0]!.id;
+}
+
+async function ensureSyntheticDatatruckImportLifecycle(db: PoolClient, input: { organizationId: string; ownerId: string }) {
+  const fixtureDirectory = path.resolve('scripts/fixtures');
+  const manifest = JSON.parse(await fs.readFile(path.join(fixtureDirectory, 'synthetic-datatruck-lifecycle.manifest.json'), 'utf8')) as { sha256: string; syntheticOnly: boolean };
+  if (!manifest.syntheticOnly) throw new Error('Datatruck lifecycle fixture manifest must declare syntheticOnly');
+  const csvText = await fs.readFile(path.join(fixtureDirectory, 'synthetic-datatruck-lifecycle.csv'), 'utf8');
+  if (sha256Text(csvText) !== manifest.sha256) throw new Error('Datatruck lifecycle fixture hash does not match its governed non-public manifest');
+
+  const ensureControlUser = async (email: string, fullName: string, roleCode: string) => {
+    let userId = await existingId(db, `select id from users where email=$1 limit 1`, [email]);
+    if (!userId) {
+      userId = (await db.query<{ id: string }>(
+        `insert into users(email,full_name,status,mfa_required,mfa_enabled) values($1,$2,'active',false,false) returning id`,
+        [email, fullName]
+      )).rows[0]!.id;
+    }
+    await db.query(
+      `insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active') on conflict(organization_id,user_id) do nothing`,
+      [input.organizationId, userId]
+    );
+    await db.query(
+      `insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1) on conflict do nothing`,
+      [input.organizationId, userId, roleCode]
+    );
+    return userId;
+  };
+  const reviewerId = await ensureControlUser('sim.lifecycle.integration.reviewer@example.invalid', 'Synthetic Lifecycle Independent Integration Reviewer', 'compliance');
+  const approverId = await ensureControlUser('sim.lifecycle.integration.approver@example.invalid', 'Synthetic Lifecycle Independent Integration Approver', 'financial_controller');
+
+  const upload = await uploadDatatruckCsvImport(db, { organizationId: input.organizationId, actorUserId: input.ownerId, csvText });
+  await processDatatruckImportBatch(db, { organizationId: input.organizationId, actorUserId: input.ownerId, batchId: upload.batchId });
+  await reviewDatatruckImportBatch(db, { organizationId: input.organizationId, actorUserId: reviewerId, batchId: upload.batchId });
+  const approval = await approveDatatruckImportBatch(db, { organizationId: input.organizationId, actorUserId: approverId, batchId: upload.batchId });
+  return { batchId: upload.batchId, batchReference: upload.batchReference, rowCount: upload.rowCount, freightCount: approval.freightCount, fixtureSha256: manifest.sha256, fixturePath: 'scripts/fixtures/synthetic-datatruck-lifecycle.csv' };
 }
 
 async function main() {
@@ -1381,6 +1418,8 @@ async function main() {
       }
     }
 
+    const datatruckImport = await ensureSyntheticDatatruckImportLifecycle(db, { organizationId, ownerId: owner.id });
+
     const kpis = await computeAndStoreKpis(db, organizationId, owner.id, '2026-01-01', '2029-01-31');
     const ownershipControl = await existingId(db, `select id from governance_controls where organization_id=$1 and control_type='ownership_outcome_tracking' limit 1`, [organizationId]);
     if (ownershipControl) {
@@ -1535,6 +1574,13 @@ async function main() {
       ancillaryLegacyLinkedDependentCount: await counts(`select ((select count(*) from ancillary_service_charge_events ce join contractor_service_elections e on e.id=ce.contractor_service_election_id and e.organization_id=ce.organization_id where ce.organization_id=$1 and ce.source_reference like $2 and ce.status <> 'cancelled' and e.status='legacy_evidence_required') + (select count(*) from tax_compliance_filings f join contractor_service_elections e on e.id=f.contractor_service_election_id and e.organization_id=f.organization_id where f.organization_id=$1 and e.status='legacy_evidence_required'))::text count`, [organizationId, `${SIM}-permit-charge-1%`]),
       ancillaryTaxFilingCount: await counts(`select count(*)::text count from tax_compliance_filings f join contractor_service_elections e on e.id=f.contractor_service_election_id and e.organization_id=f.organization_id join contract_instances ci on ci.contractor_id=f.contractor_id and ci.organization_id=f.organization_id where f.organization_id=$1 and ci.input_hash like $2`, [organizationId, `${SIM}-contract-%`]),
       indianaScenarioCount: await counts(`select count(*)::text count from financial_scenarios where organization_id=$1 and name=$2 and inputs->>'indiana_relocation_scenario_enabled'='1'`, [organizationId, `${SIM} Indiana relocation sensitivity`]),
+      datatruckImportBatchCount: await counts(`select count(*)::text count from integration_import_batches where organization_id=$1 and batch_reference=$2 and status='approved' and approved_at is not null`, [organizationId, datatruckImport.batchReference]),
+      datatruckImportLinkedRowCount: await counts(`select count(*)::text count from integration_import_rows where organization_id=$1 and batch_id=$2 and validation_status='imported_linked'`, [organizationId, datatruckImport.batchId]),
+      datatruckImportMappingCount: await counts(`select count(*)::text count from integration_import_rows r join integration_entity_mappings m on m.organization_id=r.organization_id and m.provider=r.provider and m.environment=r.environment and m.entity_type=r.entity_type and m.external_record_id=r.external_record_id and m.revision_identifier=r.revision_identifier where r.organization_id=$1 and r.batch_id=$2 and m.mapping_status='active' and m.approved_at is not null`, [organizationId, datatruckImport.batchId]),
+      datatruckImportedFreightCount: await counts(`select count(*)::text count from integration_import_rows r join freight_transactions ft on ft.organization_id=r.organization_id and ft.provider=r.provider and ft.external_record_id=r.external_record_id and ft.revision_identifier=r.revision_identifier where r.organization_id=$1 and r.batch_id=$2 and r.entity_type='freight_transaction' and ft.status='approved_for_settlement'`, [organizationId, datatruckImport.batchId]),
+      datatruckDeliveryEvidenceCount: await counts(`select count(distinct er.id)::text count from integration_import_rows r join evidence_references er on er.organization_id=r.organization_id and er.source_system='datatruck_csv' and er.external_reference=r.external_record_id and er.revision_identifier=r.revision_identifier where r.organization_id=$1 and r.batch_id=$2 and r.entity_type='delivery_document' and er.evidence_type='delivery_document' and er.document_object_id is not null`, [organizationId, datatruckImport.batchId]),
+      datatruckActiveAssignmentCount: await counts(`select count(*)::text count from integration_import_rows r join integration_entity_mappings m on m.organization_id=r.organization_id and m.provider=r.provider and m.environment=r.environment and m.entity_type=r.entity_type and m.external_record_id=r.external_record_id and m.revision_identifier=r.revision_identifier join equipment_assignments ea on ea.id=m.internal_equipment_assignment_id and ea.organization_id=m.organization_id where r.organization_id=$1 and r.batch_id=$2 and r.entity_type='equipment_assignment' and ea.status='active'`, [organizationId, datatruckImport.batchId]),
+      datatruckIndependentApprovalChainCount: await counts(`select count(distinct ft.id)::text count from integration_import_rows r join freight_transactions ft on ft.organization_id=r.organization_id and ft.provider=r.provider and ft.external_record_id=r.external_record_id and ft.revision_identifier=r.revision_identifier where r.organization_id=$1 and r.batch_id=$2 and r.entity_type='freight_transaction' and exists(select 1 from approval_events s where s.organization_id=ft.organization_id and s.subject_type='freight_transaction' and s.subject_id=ft.id and s.approval_scope='evidence' and s.event_type='submitted') and exists(select 1 from approval_events s join approval_events rev on rev.prior_event_id=s.id and rev.organization_id=s.organization_id join approval_events app on app.prior_event_id=rev.id and app.organization_id=rev.organization_id where s.organization_id=ft.organization_id and s.subject_type='freight_transaction' and s.subject_id=ft.id and s.approval_scope='evidence' and s.event_type='submitted' and rev.subject_type='freight_transaction' and rev.subject_id=ft.id and rev.approval_scope='evidence' and rev.event_type='reviewed' and rev.actor_user_id<>s.actor_user_id and app.subject_type='freight_transaction' and app.subject_id=ft.id and app.approval_scope='evidence' and app.event_type='approved' and app.actor_user_id<>rev.actor_user_id and app.actor_user_id<>s.actor_user_id and app.evidence_reference_id is not null)`, [organizationId, datatruckImport.batchId]),
       kpiSnapshotCount: await counts(`select count(*)::text count from kpi_snapshots where organization_id=$1 and period_start=date '2026-01-01' and period_end=date '2029-01-31'`, [organizationId]),
       journalEntryEvidenceCount: evidencedJournalEntryIds.length,
       productionContractExecutionGateApproved: (await db.query<{ approved: boolean }>(`select launch_gate_approved($1,'contract_execution') approved`, [organizationId])).rows[0]!.approved
@@ -1571,6 +1617,7 @@ async function main() {
       ['Equipment Group acquisitions financing ledger and credit workflow', invariants.equipmentAcquisitionRecordCount >= 5 && invariants.inHouseFinancingScheduleCount >= 5 && invariants.equipmentFinancingJournalCount >= 228 && invariants.equipmentDelinquencyEventCount === 1 && invariants.equipmentCreditLossAssessmentCount === 1 && invariants.equipmentRecoveryWorkflowCount === 1],
       ['partial and overdue escrow refund control records', invariants.partialEscrowRefundCount === 1 && invariants.overdueOpenEscrowAccountCount >= 1],
       ['ancillary elections insurance cancellation permit transaction tax filings and Indiana scenario', invariants.ancillaryLifecycleElectionCount === 5 && invariants.ancillaryLegacyLinkedDependentCount === 0 && invariants.ancillaryCancelledInsuranceCount === 1 && invariants.ancillaryPermitPendingChargeCount === 1 && invariants.ancillaryTaxFilingCount === 5 && invariants.indianaScenarioCount === 1],
+      ['Datatruck application-path import lifecycle evidence linked', invariants.datatruckImportBatchCount === 1 && invariants.datatruckImportLinkedRowCount === datatruckImport.rowCount && invariants.datatruckImportMappingCount === datatruckImport.rowCount && invariants.datatruckImportedFreightCount === datatruckImport.freightCount && invariants.datatruckDeliveryEvidenceCount === datatruckImport.freightCount && invariants.datatruckActiveAssignmentCount === 1 && invariants.datatruckIndependentApprovalChainCount === datatruckImport.freightCount],
       ['KPI snapshots computed', invariants.kpiSnapshotCount > 0],
       ['journal evidence includes lifecycle postings', invariants.journalEntryEvidenceCount >= 40],
       ['production execution gate remains unapproved', !invariants.productionContractExecutionGateApproved]
@@ -1597,6 +1644,7 @@ async function main() {
       kpis,
       invariants,
       financialTotals,
+      datatruckImport,
       failures,
       skippedInterestPeriods,
       settlementIds,

@@ -1,0 +1,10 @@
+entity_type,external_record_id,legal_name,email,unit_number,vin,model_year,make,model,truck_external_record_id,contractor_external_record_id,assigned_at,transaction_date,gross_amount_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,freight_external_record_id,document_type
+contractor,sim-evidence-contractor-101,Synthetic Evidence Datatruck Carrier 101 LLC,sim.evidence.contractor101@example.invalid,,,,,,,,,,,,,,,,
+truck,sim-evidence-truck-101,,,SIM-EVIDENCE-TR-101,SYNTHETICEVTRACTOR1,2021,Synthetic Motors,Day Cab,,,,,,,,,,,
+equipment_assignment,sim-evidence-assignment-101,,,,,,,,sim-evidence-truck-101,sim-evidence-contractor-101,2026-01-05T08:00:00Z,,,,,,,,
+freight_transaction,sim-evidence-freight-2026-01-05-a,,,,,,,,,sim-evidence-contractor-101,,2026-01-05,400000,25000,512.5,38.2,2026-01-07,,
+freight_transaction,sim-evidence-freight-2026-01-07-b,,,,,,,,,sim-evidence-contractor-101,,2026-01-07,350000,15000,468.1,44.0,2026-01-08,,
+freight_transaction,sim-evidence-freight-2026-01-09-c,,,,,,,,,sim-evidence-contractor-101,,2026-01-09,450000,20000,533.7,41.5,2026-01-10,,
+delivery_document,sim-evidence-delivery-document-2026-01-05-a-pod,,,,,,,,,,,,,,,,,sim-evidence-freight-2026-01-05-a,proof_of_delivery
+delivery_document,sim-evidence-delivery-document-2026-01-07-b-pod,,,,,,,,,,,,,,,,,sim-evidence-freight-2026-01-07-b,proof_of_delivery
+delivery_document,sim-evidence-delivery-document-2026-01-09-c-pod,,,,,,,,,,,,,,,,,sim-evidence-freight-2026-01-09-c,proof_of_delivery

@@ -4,8 +4,7 @@ import { systemDb } from '../../lib/db';
 import { decryptSecret } from '../../lib/crypto';
 import { generateTotpCode } from '../../lib/mfa';
 
-async function signInOwner(page: import('@playwright/test').Page) {
-  const ownerEmail = 'info@truckprovider.com';
+async function signInUser(page: import('@playwright/test').Page, ownerEmail: string) {
   const password = process.env.E2E_OWNER_PASSWORD;
   if (!password) throw new Error('E2E_OWNER_PASSWORD is required');
   const enrollment = await systemDb(async (db) => db.query<{ secret_ciphertext: string }>(
@@ -17,11 +16,22 @@ async function signInOwner(page: import('@playwright/test').Page) {
   await page.locator('input[name="password"]').fill(password);
   if (enrollment.rows[0]) await page.locator('input[name="otp"]').fill(generateTotpCode(decryptSecret(enrollment.rows[0].secret_ciphertext)));
   await page.getByRole('button', { name: 'Sign in' }).click();
+  if (!enrollment.rows[0]) {
+    await page.waitForURL(/mfa-setup/);
+    const uri = await page.locator('textarea').inputValue();
+    const secret = new URL(uri).searchParams.get('secret');
+    await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
+    await page.getByRole('button', { name: 'Confirm MFA' }).click();
+  }
   await page.waitForURL(/dashboard/);
 }
 
+async function signInOwner(page: import('@playwright/test').Page) {
+  await signInUser(page, 'info@truckprovider.com');
+}
+
 test('interactive management UAT walkthrough covers twenty controlled lifecycle and performance-intelligence steps without exposing credentials', async ({ page }) => {
-  await signInOwner(page);
+  await signInUser(page, 'info@truckprovider.com');
   await page.goto('/uat');
   await expect(page.getByRole('heading', { name: 'Interactive final acceptance walkthrough' })).toBeVisible();
   await expect(page.getByText('Role-specific access instructions')).toBeVisible();
@@ -60,12 +70,36 @@ test('interactive management UAT walkthrough covers twenty controlled lifecycle 
 
   const unique = Date.now().toString(36);
   const uploadText = fixtureText.replaceAll('uat-', `uat-${unique}-`).replaceAll('UAT-TR-101', `UAT-TR-${unique}`).replaceAll('SYNTHETICUATTRACTOR1', `SYN${unique}UATTRAC`);
+  const reviewerEmail = `uat-integration-reviewer-${unique}@example.invalid`;
+  const approverEmail = `uat-integration-approver-${unique}@example.invalid`;
+  await systemDb(async (db) => {
+    const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
+    for (const [email, fullName] of [[reviewerEmail, 'UAT Integration Reviewer'], [approverEmail, 'UAT Integration Approver']] as const) {
+      const user = await db.query<{ id: string }>(
+        `insert into users(email,full_name,password_hash,status,mfa_required)
+         select $1,$2,password_hash,'active',false from users where email='info@truckprovider.com' returning id`,
+        [email, fullName]
+      );
+      await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2)', [organizationId, user.rows[0]!.id]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'company_owner','organization',$1)`, [organizationId, user.rows[0]!.id]);
+    }
+  });
   await page.goto('/integrations');
   await page.locator('input[name="file"]').setInputFiles({ name: `uat-freight-${unique}.csv`, mimeType: 'text/csv', buffer: Buffer.from(uploadText) });
   await page.getByRole('button', { name: 'Preview CSV import' }).click();
   await page.waitForURL(/integrations\?batch=/);
   await expect(page.getByText('imported_needs_review').first()).toBeVisible();
-  await page.getByRole('button', { name: 'Approve import batch' }).first().click();
+  await page.getByRole('button', { name: 'Process validated import' }).first().click();
+  await page.waitForURL(/processed=1/);
+  await page.context().clearCookies();
+  await signInUser(page, reviewerEmail);
+  await page.goto('/integrations');
+  await page.getByRole('button', { name: 'Record independent review' }).first().click();
+  await page.waitForURL(/reviewed=1/);
+  await page.context().clearCookies();
+  await signInUser(page, approverEmail);
+  await page.goto('/integrations');
+  await page.getByRole('button', { name: 'Record final approval' }).first().click();
   await page.waitForURL(/approved=1/);
   const evidence = await systemDb(async (db) => db.query<{ freight: string; contractor: string }>(
     `select count(distinct ft.id)::text freight,count(distinct c.id)::text contractor from freight_transactions ft join contractors c on c.id=ft.contractor_id and c.organization_id=ft.organization_id where ft.external_record_id like $1 and c.legal_name='UAT Synthetic Carrier 101 LLC'`,
