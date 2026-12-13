@@ -37,7 +37,7 @@
     "rule": "every query whose first argument is not completely statically resolved is a hard violation unless exactly registered"
   },
   "final_scan_artifact": {
-    "artifact_payload_sha256": "78c4ec85418a8274dbfb41079dfb48e4f3a43033417055d11c8fec85b3263730",
+    "artifact_payload_sha256": "2adf09d9876107be572c86ab076a683ec8dd6a9b2b89db46166b5cd19d06cc6c",
     "byte_identical_across_independent_runs": true,
     "closure_conditions": {
       "externally_pending_empty": true,
@@ -55,10 +55,10 @@
     ],
     "externally_pending_registry_ids": [],
     "final_closure_ready": true,
-    "implementation_commit_sha": "558b76ffdef6a0341899115ce3dfbd7f71b054f4",
-    "implementation_tree_sha": "b58f48ed32419276b18a9b798f72b4b2ba02258d",
+    "implementation_commit_sha": "4db5d7ed77b964fbae3d4ca139ade5e4f2be17e8",
+    "implementation_tree_sha": "0978b650f4c513df936b9ce87e0a50fd43c58690",
     "path": "docs/evidence/gate-c-final-zero-count-scan.json",
-    "positive_control_count": 26,
+    "positive_control_count": 27,
     "positive_controls_passed": true,
     "scan016_migration_arrangement_wrapper": "distinct migrationFixtureDb and migrationOwnerDbClient arrangement call paths are explicitly represented as migrationArrangementMixed with per-caller attribution rather than priority-collapsed",
     "scan017_implementation": "scan-017 implementation is unchanged: raw verified migrationOwnerDbClient rollback-controlled test scope plus established migrationFixtureDb production seed arrangement; evidence registration now uses explicit migrationArrangementMixed",
@@ -68,7 +68,7 @@
     "violations_count": 0
   },
   "implementation_commit_scope": "scanner-soundness corrective successor: scope-aware wrapper bindings, nonvacuous final closure readiness, sensitive-output cast normalization, explicit multi-lane attribution/ambiguity, SQL comment normalization plus extended fail-closed statement-shape coverage, and permanent positive controls",
-  "implementation_commit_sha": "558b76ffdef6a0341899115ce3dfbd7f71b054f4",
+  "implementation_commit_sha": "4db5d7ed77b964fbae3d4ca139ade5e4f2be17e8",
   "interpolation_conservatism": {
     "enforced": true,
     "rule": "unresolved interpolation in SQL mentioning any target table is a hard violation regardless of literal column fragments"
@@ -157,7 +157,7 @@
       },
       {
         "description": "post-behavior evidence SQL inside migrationFixtureDb without exemption",
-        "detail": "2 fixture evidence violation(s)",
+        "detail": "3 fixture evidence violation(s)",
         "detected": true,
         "id": "migration-fixture-post-behavior-evidence"
       },
@@ -214,6 +214,12 @@
         "detail": "mixed oracle/fixture helper lane must fail closed as ambiguousMigration",
         "detected": true,
         "id": "multi-lane-ambiguity-fails-closed"
+      },
+      {
+        "description": "helper reachable through fixture and raw owner arrangement lanes is explicitly arrangement-mixed, not owner-priority-collapsed",
+        "detail": "arrangement-only mixed lanes must retain per-caller migrationFixtureDb and migrationOwnerDbClient attribution",
+        "detected": true,
+        "id": "multi-lane-arrangement-attributed"
       },
       {
         "description": "inline SQL comments do not hide select target-table extraction",
@@ -275,13 +281,13 @@
     "positive_control_evaluation_counts": {
       "approved_runtime_lane_exact_target_access_count": 0,
       "physical_wrapper_unproven_count": 4,
-      "post_behavior_evidence_in_migration_fixture_count": 2,
+      "post_behavior_evidence_in_migration_fixture_count": 3,
       "runtime_exact_target_dml_count": 24,
       "runtime_lane_exact_target_access_count": 44,
       "sensitive_conformance_oracle_output_count": 3,
       "sign_in_arrangement_secret_ciphertext_readback_count": 1,
       "stale_or_unmatched_exemption_count": 0,
-      "unclassified_exact_target_access_count": 50,
+      "unclassified_exact_target_access_count": 51,
       "unjustified_target_free_migration_fixture_callback_count": 1,
       "unresolved_interpolated_sql_count": 1,
       "unresolved_sql_count": 2
@@ -303,7 +309,7 @@
     "validated_by": "tests/unit/nonproduction-fixture-db.test.ts positive-controls detect scanner evasion forms instead of producing vacuous green"
   },
   "removal_conditions": "per-row current_machine_registration.removal_condition is required; converted-absent rows are permanent absence proofs rather than exemptions",
-  "reproducibility_command": "npx tsx scripts/generate-gate-c-scan-artifact.ts --root <repository> --baseline e85ce62694b5df242dfd6c2f3d1aaaefb0811dc9 --implementation-commit 558b76ffdef6a0341899115ce3dfbd7f71b054f4 --out docs/evidence/gate-c-final-zero-count-scan.json",
+  "reproducibility_command": "npx tsx scripts/generate-gate-c-scan-artifact.ts --root <repository> --baseline e85ce62694b5df242dfd6c2f3d1aaaefb0811dc9 --implementation-commit 4db5d7ed77b964fbae3d4ca139ade5e4f2be17e8 --out docs/evidence/gate-c-final-zero-count-scan.json",
   "row_count": 31,
   "rows": [
     {
@@ -2167,7 +2173,7 @@
     }
   },
   "scan_artifact": {
-    "artifact_payload_sha256": "78c4ec85418a8274dbfb41079dfb48e4f3a43033417055d11c8fec85b3263730",
+    "artifact_payload_sha256": "2adf09d9876107be572c86ab076a683ec8dd6a9b2b89db46166b5cd19d06cc6c",
     "evaluation_counts": {
       "approved_runtime_lane_exact_target_access_count": 15,
       "physical_wrapper_unproven_count": 0,
@@ -2182,8 +2188,8 @@
       "unresolved_interpolated_sql_count": 0,
       "unresolved_sql_count": 0
     },
-    "implementation_commit_sha": "558b76ffdef6a0341899115ce3dfbd7f71b054f4",
-    "implementation_tree_sha": "b58f48ed32419276b18a9b798f72b4b2ba02258d",
+    "implementation_commit_sha": "4db5d7ed77b964fbae3d4ca139ade5e4f2be17e8",
+    "implementation_tree_sha": "0978b650f4c513df936b9ce87e0a50fd43c58690",
     "input_commit_tree_pinned": true,
     "integration_baseline_sha": "e85ce62694b5df242dfd6c2f3d1aaaefb0811dc9",
     "path": "docs/evidence/gate-c-final-zero-count-scan.json",
@@ -2213,23 +2219,23 @@
   "scanner_file_hashes": [
     {
       "file": "scripts/gate-c-evidence-scan.ts",
-      "sha256": "376c3b101bfec39d19ca8ba0c37b5dbd907773abc5b3e2a4908253c6971b20b5"
+      "sha256": "6f95929fc3396afa6d857a3c4756a8472d671c935f839cd0b3a997f4c3a6782b"
     },
     {
       "file": "scripts/gate-c-evidence-registry.ts",
-      "sha256": "30bf64bea4d512d11694471d3cb62fc93b86559d2330f683bc018c36d02a6e82"
+      "sha256": "f950ba06e24e57f669dbfbceeec4edc50b258fa2f54e03f04fab6983f5f3b6a5"
     },
     {
       "file": "scripts/gate-c-positive-controls.ts",
-      "sha256": "23edf5c463694f52450db7286afc4d215400b563577bd677912462c915b8d5fb"
+      "sha256": "105e67c5a82addb429a5bd05913b04fbd57e340ca9cb844c61700ef2dc947bed"
     },
     {
       "file": "scripts/generate-gate-c-scan-artifact.ts",
       "sha256": "dc784f7d6f22b52bd07d4de8b384661ded2346f4d0db98d541a4b788af071dfe"
     }
   ],
-  "scanner_implementation_sha256": "8a47b2c8b2a0a7880b7cce5f6929a90f54478010e2e14376c7da2b965468feca",
-  "scanner_revision": "8a47b2c8b2a0a7880b7cce5f6929a90f54478010e2e14376c7da2b965468feca",
+  "scanner_implementation_sha256": "342ba143b1a515e541a26deed296c24661cf7fe6f67b6d7afbc97eead05ef104",
+  "scanner_revision": "342ba143b1a515e541a26deed296c24661cf7fe6f67b6d7afbc97eead05ef104",
   "schema_version": "gate-c-evidence-registry-addendum/v5",
   "transitional_state_policy": "No externally pending registry rows remain. The scanner-soundness successor is a closure candidate only because zero violations, empty external-pending state, positive-control pass, and exact clean immutable input commit/tree pinning all hold. Escalation residuals remain exact registered residuals, not pending implementation rows.",
   "zero_count_scan_properties": {
