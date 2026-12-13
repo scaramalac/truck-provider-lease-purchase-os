@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { AlertTriangle, ArrowUpRight, BadgeCheck, Banknote, ChartSpline, FileWarning, Landmark, ShieldCheck, Truck, UsersRound, WalletCards } from 'lucide-react';
 import { requireManagementContext } from '@/lib/auth/guard';
-import { withDbContext, query } from '@/lib/db';
+import { withDbContext } from '@/lib/db';
 import { Card, DataTable, MetricCard, PageHeader, Pill, secondaryButtonClass } from '@/components/ui/primitives';
 import { formatCents } from '@/lib/lifecycle';
 import { AncillaryContributionChart, EquipmentEconomicsChart, FinancingMixChart, SettlementTrendChart } from '@/components/dashboard/executive-charts';
@@ -57,9 +57,9 @@ export default async function DashboardPage() {
     const latestKpis = canReadKpis
       ? await db.query<{ metric_key: string; name: string; target_text: string; value_text: string | null; data_quality_status: string | null; period_end: string | null }>(`select d.metric_key,d.name,d.target_text,s.value_text,s.data_quality_status,s.period_end::text from kpi_metric_definitions d left join lateral (select value_text,data_quality_status,period_end from kpi_snapshots snap where snap.metric_definition_id=d.id and snap.organization_id=d.organization_id order by period_end desc,computed_at desc limit 1) s on true where d.active=true order by d.category,d.name limit 12`)
       : { rows: [] as { metric_key: string; name: string; target_text: string; value_text: string | null; data_quality_status: string | null; period_end: string | null }[] };
-    return { contractors: contractors.rows[0]!, equipment: equipment.rows[0]!, users, config: config.rows[0], integration: integrations.rows[0], gates: gates.rows, operationalGates: operationalGates.rows, documents, notifications, openWorkflows, equipmentSchedules: equipmentSchedules.rows, equipmentPayments: equipmentPayments.rows, acquisitionTotals: acquisitionTotals.rows[0]!, creditExposure: creditExposure.rows[0]!, settlementTotals: settlementTotals.rows[0]!, monthlySettlements: monthlySettlements.rows, escrowRows: escrowRows.rows, ancillaryRows: ancillaryRows.rows, ancillaryTotals: ancillaryTotals.rows[0]!, maintenanceDue: maintenanceDue.rows[0]!, openDisputes: openDisputes.rows[0]!, ownership: ownership.rows[0]!, latestKpis: latestKpis.rows };
+    const migrations = await db.query<{ filename: string; applied_at: string }>('select filename,applied_at::text from schema_migrations order by filename desc limit 1');
+    return { contractors: contractors.rows[0]!, equipment: equipment.rows[0]!, users, config: config.rows[0], integration: integrations.rows[0], gates: gates.rows, operationalGates: operationalGates.rows, documents, notifications, openWorkflows, equipmentSchedules: equipmentSchedules.rows, equipmentPayments: equipmentPayments.rows, acquisitionTotals: acquisitionTotals.rows[0]!, creditExposure: creditExposure.rows[0]!, settlementTotals: settlementTotals.rows[0]!, monthlySettlements: monthlySettlements.rows, escrowRows: escrowRows.rows, ancillaryRows: ancillaryRows.rows, ancillaryTotals: ancillaryTotals.rows[0]!, maintenanceDue: maintenanceDue.rows[0]!, openDisputes: openDisputes.rows[0]!, ownership: ownership.rows[0]!, latestKpis: latestKpis.rows, migrations };
   });
-  const migrations = await query<{ filename: string; applied_at: string }>('select filename,applied_at::text from schema_migrations order by filename desc limit 1');
   const paymentBySchedule = new Map(data.equipmentPayments.map((row) => [row.purchase_schedule_id, row]));
   const equipmentPortfolio = data.equipmentSchedules.reduce((summary, row) => {
     const payment = paymentBySchedule.get(row.id);
@@ -161,7 +161,7 @@ export default async function DashboardPage() {
       <Card title="Release and configuration identity">
         <DataTable caption="Release and configuration identity" headers={['Item', 'Value']} rows={[
           ['Application release', process.env.APP_VERSION ?? '0.1.0-foundation'],
-          ['Database migration', migrations.rows[0]?.filename ?? 'none'],
+          ['Database migration', data.migrations.rows[0]?.filename ?? 'none'],
           ['Business configuration', data.config ? `${data.config.version} (${data.config.status})` : 'not seeded'],
           ['Configuration hash', data.config?.config_hash?.slice(0, 16) ?? '—'],
           ['Contract package version', data.config?.terms?.contract_package_version_reference ? `${String(data.config.terms.contract_package_version_reference)} (${String(data.config.terms.contract_package_activation_status)})` : 'not configured'],

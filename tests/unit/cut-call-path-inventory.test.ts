@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
   approvedGovernedFunctionNames,
   authIdentityTables,
+  completedScopedLaneImplementations,
   cutCallPathInventory,
   cutCoreFiles,
   cutCoreFunctionContracts,
@@ -122,6 +123,19 @@ describe('CUT call-path inventory', () => {
       expect(item.cutoverStatus, item.id).toBe('governed-cutover-complete');
       expect(item.coveredDirectCalls).toEqual({});
       expect(item.governedImplementation).toContain('auth_');
+    }
+    const dashboardProbe = cutCallPathInventory.find((entry) => entry.id === 'dashboard-migration-probe');
+    expect(dashboardProbe?.cutoverStatus).toBe('scoped-lane-cutover-complete');
+    expect(dashboardProbe?.coveredDirectCalls).toEqual({});
+    expect(dashboardProbe?.governedImplementation).toContain('management withDbContext');
+  });
+
+  it('accepts scoped-lane completion only for explicit nonsecret nonauthority metadata', () => {
+    expect(Object.keys(completedScopedLaneImplementations)).toContain('dashboard-migration-probe');
+    for (const id of Object.keys(completedScopedLaneImplementations)) {
+      const item = cutCallPathInventory.find((entry) => entry.id === id);
+      expect(item?.dataClassification, id).toBe('nonsecret-nonauthority-metadata');
+      expect(item?.cutoverStatus, id).toBe('scoped-lane-cutover-complete');
     }
   });
 

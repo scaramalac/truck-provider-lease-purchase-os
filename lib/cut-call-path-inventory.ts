@@ -20,6 +20,8 @@ export type DirectAccessKind = 'anonymous-query' | 'systemdb';
 export type AccessLane = 'anonymous' | 'system' | 'management' | 'inherited-caller' | 'none';
 export type CutConformanceClass = 'critical-auth-secret' | 'critical-auth-control-plane' | 'external-system-lane' | 'authorization-metadata' | 'nonauth-direct-anonymous';
 
+export type CutDataClassification = 'nonsecret-nonauthority-metadata' | 'identity-metadata' | 'authority-metadata' | 'secret-material';
+
 export type CutCallPathEntry = {
   id: string;
   file: string;
@@ -29,11 +31,12 @@ export type CutCallPathEntry = {
   lanes: AccessLane[];
   identityTables: AuthIdentityTable[];
   coveredDirectCalls: Partial<Record<DirectAccessKind, number>>;
-  cutoverStatus?: 'pending' | 'governed-cutover-complete';
+  cutoverStatus?: 'pending' | 'governed-cutover-complete' | 'scoped-lane-cutover-complete';
   governedImplementation?: string;
   currentUse: string;
   cutoverRequirement: string;
   conformanceClass: CutConformanceClass;
+  dataClassification?: CutDataClassification;
   priority: 'critical' | 'high' | 'medium';
 };
 
@@ -453,6 +456,7 @@ const baseCutCallPathInventory: CutCallPathEntry[] = [
     currentUse: 'Reads latest schema migration metadata through direct anonymous SQL; the dashboard also counts organization_memberships inside management-scoped SQL.',
     cutoverRequirement: 'Move migration/runtime metadata projection and membership counts into governed scoped read functions; remove direct anonymous pool use.',
     conformanceClass: 'nonauth-direct-anonymous',
+    dataClassification: 'nonsecret-nonauthority-metadata',
     priority: 'medium'
   }),
   entry({
@@ -554,6 +558,17 @@ const baseCutCallPathInventory: CutCallPathEntry[] = [
     priority: 'high'
   })
 ];
+export const completedScopedLaneImplementations: Record<string, string> = {
+  'dashboard-migration-probe': 'Scoped-lane CUT complete: the latest schema migration metadata query executes inside the existing requireManagementContext organization-scoped management withDbContext payload; no direct anonymous pool query remains.'
+};
+
+for (const id of Object.keys(completedScopedLaneImplementations)) {
+  const item = baseCutCallPathInventory.find((entry) => entry.id === id);
+  if (!item || item.dataClassification !== 'nonsecret-nonauthority-metadata') {
+    throw new Error(`scoped-lane CUT completion ${id} requires explicit nonsecret-nonauthority metadata classification`);
+  }
+}
+
 const completedGovernedImplementations: Record<string, string> = {
   'auth-login-credential-verification': 'CUT complete: loginAction invokes auth_begin_password_login; password verification and constrained login projection are database-governed and no password hash crosses the application boundary.',
   'auth-login-throttle-recording': 'CUT complete: auth_begin_password_login enforces throttle/failure writes and auth_complete_password_login writes MFA failures/success atomically.',
@@ -573,14 +588,26 @@ const completedGovernedImplementations: Record<string, string> = {
 
 export const cutCallPathInventory: CutCallPathEntry[] = baseCutCallPathInventory.map((item) => {
   const governedImplementation = completedGovernedImplementations[item.id];
-  if (!governedImplementation) return { ...item, cutoverStatus: item.cutoverStatus ?? 'pending' };
-  return {
-    ...item,
-    coveredDirectCalls: {},
-    cutoverStatus: 'governed-cutover-complete',
-    governedImplementation,
-    currentUse: `Pre-cutover baseline: ${item.currentUse}`
-  };
+  if (governedImplementation) {
+    return {
+      ...item,
+      coveredDirectCalls: {},
+      cutoverStatus: 'governed-cutover-complete',
+      governedImplementation,
+      currentUse: `Pre-cutover baseline: ${item.currentUse}`
+    };
+  }
+  const scopedLaneImplementation = completedScopedLaneImplementations[item.id];
+  if (scopedLaneImplementation) {
+    return {
+      ...item,
+      coveredDirectCalls: {},
+      cutoverStatus: 'scoped-lane-cutover-complete',
+      governedImplementation: scopedLaneImplementation,
+      currentUse: `Pre-cutover baseline: ${item.currentUse}`
+    };
+  }
+  return { ...item, cutoverStatus: item.cutoverStatus ?? 'pending' };
 });
 
 
