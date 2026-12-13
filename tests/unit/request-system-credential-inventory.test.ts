@@ -206,7 +206,7 @@ describe('AUTH-A/CUT target conformance specifications', () => {
   });
 
   describe('request-runtime extraction attestation', () => {
-    it('fails if DATABASE_URL_SYSTEM is present in request-serving environment validation', () => {
+    it('fails if DATABASE_URL_SYSTEM or MIGRATION_DATABASE_URL is present in request-serving environment validation', () => {
       const script = readFileSync('deploy/scripts/validate-environment.sh', 'utf8');
       const machineEvidence = readFileSync('tests/unit/phase13-environment-validation.test.ts', 'utf8');
       expect(script).toContain('environment_lane="${2:-request-serving}"');
@@ -215,7 +215,11 @@ describe('AUTH-A/CUT target conformance specifications', () => {
       expect(script).toContain('if [[ "$environment_lane" == "request-serving" && -v MIGRATION_DATABASE_URL ]]; then');
       expect(script).toContain('MIGRATION_DATABASE_URL must not be present in a request-serving environment');
       expect(machineEvidence).toContain('hard-fails when DATABASE_URL_SYSTEM is present in a default request-serving environment');
+      expect(machineEvidence).toContain('hard-fails when DATABASE_URL_SYSTEM is present even with an empty value in an explicit request-serving environment');
       expect(machineEvidence).toContain('hard-fails when MIGRATION_DATABASE_URL is present in a default request-serving environment');
+      expect(machineEvidence).toContain('hard-fails when MIGRATION_DATABASE_URL is present even with an empty value in an explicit request-serving environment');
+      expect(machineEvidence).toContain("not.toContain('system-password')");
+      expect(machineEvidence).toContain("not.toContain('migration-password')");
       expect(machineEvidence).toContain('allows a distinct DATABASE_URL_SYSTEM only in controlled-operations validation');
     });
     it.todo('fails if any request path imports systemDb outside the approved controlled-job allowlist');

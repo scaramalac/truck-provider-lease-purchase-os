@@ -37,7 +37,7 @@ Every deployable environment has these independent attributes:
 - `PRIVATE_STORAGE_ROOT`: environment-specific private storage location;
 - secret references for email/storage/monitoring/provider adapters.
 
-The validation script in `deploy/scripts/validate-environment.sh` checks the contract without needing a cloud provider. It intentionally rejects localhost databases, placeholder values, inherited preview bypasses, mismatched operator confirmation, and shared database role identities across anonymous, management, contractor, controlled-system, migration, and backup credentials for staging/production. Its default `request-serving` lane hard-fails if `DATABASE_URL_SYSTEM` is present, even when empty; the explicit `controlled-operations` lane is the only validation mode that may retain that controlled-job credential.
+The validation script in `deploy/scripts/validate-environment.sh` checks the contract without needing a cloud provider. It intentionally rejects localhost databases, placeholder values, inherited preview bypasses, mismatched operator confirmation, and shared database role identities across anonymous, management, contractor, controlled-system, migration, and backup credentials for staging/production. Its default `request-serving` lane hard-fails if `DATABASE_URL_SYSTEM` or `MIGRATION_DATABASE_URL` is present, even when empty; the explicit `controlled-operations` lane is the only validation mode that may retain those controlled-job credentials.
 
 ## IaC skeleton
 

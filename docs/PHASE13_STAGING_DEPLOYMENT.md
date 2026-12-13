@@ -32,7 +32,7 @@ Controlled job-only values include `MIGRATION_DATABASE_URL`, `DATABASE_URL_SYSTE
 
 From the repository root on the deployment operator's machine or controlled job runner:
 
-Validate the long-running request-serving environment without controlled-job credentials:
+Validate the long-running request-serving environment without controlled-job credentials. Request-serving validation hard-fails if `DATABASE_URL_SYSTEM` or `MIGRATION_DATABASE_URL` is present, even when empty:
 
 ```bash
 CONFIRM_ENVIRONMENT=staging bash deploy/scripts/validate-environment.sh staging request-serving

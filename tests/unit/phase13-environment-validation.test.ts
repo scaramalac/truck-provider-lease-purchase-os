@@ -26,6 +26,14 @@ function environment(overrides: Record<string, string> = {}): NodeJS.ProcessEnv 
   };
 }
 
+function requestEnvironment(overrides: Record<string, string> = {}): NodeJS.ProcessEnv {
+  const env = environment();
+  delete env.DATABASE_URL_SYSTEM;
+  delete env.MIGRATION_DATABASE_URL;
+  delete env.BACKUP_DATABASE_URL;
+  return { ...env, ...overrides };
+}
+
 function runValidate(env: NodeJS.ProcessEnv, lane?: 'request-serving' | 'controlled-operations') {
   const args = ['deploy/scripts/validate-environment.sh', 'staging'];
   if (lane) args.push(lane);
@@ -72,45 +80,47 @@ describe('Phase 13 database role isolation validation', () => {
     expect(result.stdout).toContain('environment validation passed');
   });
 
-  it('validates a request-serving environment without controlled migration credentials', () => {
-    const env = environment();
-    delete env.MIGRATION_DATABASE_URL;
-    delete env.BACKUP_DATABASE_URL;
-    const result = runValidate(env, 'request-serving');
+  it('validates a request-serving environment without controlled system or migration credentials', () => {
+    const result = runValidate(requestEnvironment(), 'request-serving');
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('environment validation passed for staging request-serving');
   });
 
   it('hard-fails when DATABASE_URL_SYSTEM is present in a default request-serving environment', () => {
-    const result = runValidate(environment({
+    const result = runValidate(requestEnvironment({
       DATABASE_URL_SYSTEM: 'postgresql://lpos_runtime_system:system-password@db.example.com:5432/lpos_staging'
     }));
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('DATABASE_URL_SYSTEM must not be present in a request-serving environment');
+    expect(result.stderr).not.toContain('MIGRATION_DATABASE_URL must not be present');
     expect(result.stderr).not.toContain('system-password');
   });
 
   it('hard-fails when DATABASE_URL_SYSTEM is present even with an empty value in an explicit request-serving environment', () => {
-    const result = runValidate(environment({
+    const result = runValidate(requestEnvironment({
       DATABASE_URL_SYSTEM: ''
     }), 'request-serving');
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('DATABASE_URL_SYSTEM must not be present in a request-serving environment');
+    expect(result.stderr).not.toContain('MIGRATION_DATABASE_URL must not be present');
   });
 
   it('hard-fails when MIGRATION_DATABASE_URL is present in a default request-serving environment', () => {
-    const result = runValidate(environment());
+    const result = runValidate(requestEnvironment({
+      MIGRATION_DATABASE_URL: 'postgresql://lpos_migration:migration-password@db.example.com:5432/lpos_staging'
+    }));
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('MIGRATION_DATABASE_URL must not be present in a request-serving environment');
     expect(result.stderr).not.toContain('migration-password');
   });
 
   it('hard-fails when MIGRATION_DATABASE_URL is present even with an empty value in an explicit request-serving environment', () => {
-    const result = runValidate(environment({
+    const result = runValidate(requestEnvironment({
       MIGRATION_DATABASE_URL: ''
     }), 'request-serving');
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('MIGRATION_DATABASE_URL must not be present in a request-serving environment');
+    expect(result.stderr).not.toContain('DATABASE_URL_SYSTEM must not be present');
   });
 
   it('allows a distinct DATABASE_URL_SYSTEM only in controlled-operations validation', () => {
