@@ -711,6 +711,190 @@ begin
 end;
 $$;
 
+create or replace function auth_claim_invitation(p_invitation_token_hash text, p_password_hash text)
+returns table(user_id uuid, organization_id uuid)
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+#variable_conflict use_column
+declare
+  v_invitation auth_invitations%rowtype;
+  v_user_id uuid;
+begin
+  if p_invitation_token_hash is null or p_invitation_token_hash !~ '^[0-9a-f]{64}$'
+     or p_password_hash is null or p_password_hash !~ '^\$2a\$[0-9]{2}\$[./A-Za-z0-9]{53}$' then
+    return;
+  end if;
+  update auth_invitations
+     set accepted_at=now()
+   where token_hash=p_invitation_token_hash
+     and accepted_at is null
+     and revoked_at is null
+     and expires_at>now()
+  returning * into v_invitation;
+  if v_invitation.id is null then
+    return;
+  end if;
+  update users
+     set password_hash=p_password_hash,status='active',updated_at=now()
+   where users.email=v_invitation.email
+     and users.status='invited'
+  returning users.id into v_user_id;
+  if v_user_id is null then
+    raise exception 'invitation claim rejected: account is not in invited state';
+  end if;
+  update auth_invitations
+     set revoked_at=now()
+   where auth_invitations.email=v_invitation.email
+     and auth_invitations.id<>v_invitation.id
+     and auth_invitations.organization_id=v_invitation.organization_id
+     and auth_invitations.accepted_at is null
+     and auth_invitations.revoked_at is null;
+  update organization_memberships
+     set membership_status='active'
+   where organization_id=v_invitation.organization_id
+     and organization_memberships.user_id=v_user_id;
+  insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id)
+  values(v_invitation.organization_id,v_user_id,v_invitation.role_code,'organization',v_invitation.organization_id)
+  on conflict(organization_id,user_id,role_code,scope_type,scope_id) do update set revoked_at=null;
+  if v_invitation.role_code='contractor' and v_invitation.contractor_id is not null then
+    insert into contractor_users(organization_id,contractor_id,user_id,portal_status)
+    values(v_invitation.organization_id,v_invitation.contractor_id,v_user_id,'active')
+    on conflict(organization_id,contractor_id,user_id) do nothing;
+  end if;
+  perform auth_insert_audit(v_invitation.organization_id,v_user_id,'anonymous','user.invitation_accepted','auth_invitation',v_invitation.id,null);
+  return query select v_user_id,v_invitation.organization_id;
+end;
+$$;
+
+create or replace function auth_claim_password_reset(p_reset_token_hash text, p_password_hash text)
+returns table(user_id uuid)
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+#variable_conflict use_column
+declare
+  v_reset password_reset_tokens%rowtype;
+begin
+  if p_reset_token_hash is null or p_reset_token_hash !~ '^[0-9a-f]{64}$'
+     or p_password_hash is null or p_password_hash !~ '^\$2a\$[0-9]{2}\$[./A-Za-z0-9]{53}$' then
+    return;
+  end if;
+  update password_reset_tokens
+     set used_at=now()
+   where token_hash=p_reset_token_hash
+     and used_at is null
+     and revoked_at is null
+     and expires_at>now()
+  returning * into v_reset;
+  if v_reset.id is null then
+    return;
+  end if;
+  update users set password_hash=p_password_hash,updated_at=now() where id=v_reset.user_id;
+  update auth_sessions set revoked_at=now() where auth_sessions.user_id=v_reset.user_id and revoked_at is null;
+  perform auth_insert_audit((select membership.organization_id from organization_memberships membership where membership.user_id=v_reset.user_id and membership.membership_status='active' order by membership.created_at limit 1),v_reset.user_id,'anonymous','auth.password_reset','user',v_reset.user_id,null);
+  return query select v_reset.user_id;
+end;
+$$;
+
+create or replace function auth_mfa_enrollment_read(p_session_token_hash text)
+returns table(secret_package text, confirmed_at timestamptz, disabled_at timestamptz, created_at timestamptz)
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+#variable_conflict use_column
+declare
+  v_user_id uuid;
+begin
+  v_user_id := auth_session_user_id(p_session_token_hash);
+  if v_user_id is null then
+    return;
+  end if;
+  return query
+    select enrollment.secret_ciphertext,enrollment.confirmed_at,enrollment.disabled_at,enrollment.created_at
+      from mfa_enrollments enrollment
+     where enrollment.user_id=v_user_id
+       and enrollment.disabled_at is null
+     order by enrollment.created_at desc
+     limit 1;
+end;
+$$;
+
+create or replace function auth_mfa_enrollment_replace(p_session_token_hash text, p_password text, p_secret_package text)
+returns boolean
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+#variable_conflict use_column
+declare
+  v_user users%rowtype;
+begin
+  select u.* into v_user
+    from users u
+   where u.id=auth_session_user_id(p_session_token_hash)
+   limit 1;
+  if v_user.id is null or p_secret_package is null or btrim(p_secret_package)='' or not auth_password_matches(v_user.password_hash,p_password) then
+    return false;
+  end if;
+  insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at,disabled_at,last_otp_step)
+  values(v_user.id,p_secret_package,null,null,null)
+  on conflict(user_id) do update set secret_ciphertext=excluded.secret_ciphertext,confirmed_at=null,disabled_at=null,last_otp_step=null;
+  update users set mfa_enabled=false where id=v_user.id;
+  return true;
+end;
+$$;
+
+create or replace function auth_mfa_confirm(p_session_token_hash text, p_app_verified_otp_step bigint)
+returns boolean
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+#variable_conflict use_column
+declare
+  v_user_id uuid;
+  v_enrollment_id uuid;
+  v_session_id uuid;
+begin
+  select s.user_id,s.id into v_user_id,v_session_id
+    from auth_sessions s
+    join users u on u.id=s.user_id
+   where s.session_token_hash=p_session_token_hash
+     and s.revoked_at is null
+     and s.expires_at>now()
+     and u.status='active'
+   limit 1;
+  if v_user_id is null or p_app_verified_otp_step is null then
+    return false;
+  end if;
+  update mfa_enrollments
+     set confirmed_at=coalesce(confirmed_at,now()),
+         last_otp_step=p_app_verified_otp_step
+   where id=(
+     select enrollment.id
+       from mfa_enrollments enrollment
+      where enrollment.user_id=v_user_id
+        and enrollment.disabled_at is null
+      order by enrollment.created_at desc
+      limit 1
+   )
+     and user_id=v_user_id
+     and disabled_at is null
+     and (last_otp_step is null or last_otp_step < p_app_verified_otp_step)
+  returning id into v_enrollment_id;
+  if v_enrollment_id is null then
+    return false;
+  end if;
+  update users set mfa_enabled=true where id=v_user_id;
+  update auth_sessions set mfa_verified=true where id=v_session_id;
+  return true;
+end;
+$$;
+
 -- Atomic alignment replacement. Registry coverage is now exhaustive for public tables:
 -- every table must have an explicit row for the mapped actor class, and future
 -- unregistered tables fail closed. legacy_mutable intentionally preserves current broad
