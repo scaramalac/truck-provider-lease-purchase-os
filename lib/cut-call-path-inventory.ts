@@ -534,7 +534,7 @@ const baseCutCallPathInventory: CutCallPathEntry[] = [
     id: 'ancillary-deadline-recipient-resolution',
     file: 'lib/actions/ancillary.ts',
     requestPath: 'Ancillary filing lifecycle actions',
-    functions: ['createTaxDeadlineNotification', 'recordTaxComplianceFilingAction', 'updateTaxComplianceFilingAction'],
+    functions: ['recordTaxComplianceFilingAction', 'updateTaxComplianceFilingAction'],
     accessClasses: [],
     lanes: ['management'],
     identityTables: ['user_roles'],
@@ -599,7 +599,9 @@ const completedGovernedImplementations: Record<string, string> = {
   'compliance-owner-identity-projections': 'CUT complete: compliance governance owner labels, workflow owner labels, and workflow owner selection options are resolved through session-and-organization-bound auth_identity_user_projection using inactive-inclusive display flags; direct users/organization_memberships SQL is removed without adding authority filters.',
   'signature-webhook-rate-limit-system-lane': 'CUT complete: the webhook route invokes signature_webhook_consume_rate_limit through the anonymous governed lane with a prehashed rate key before payload bytes are read.',
   'signature-webhook-configuration-system-lane': 'CUT complete: the webhook route invokes signature_webhook_resolve_configuration through the anonymous governed lane with exact organization, provider and endpoint identity.',
-  'signature-webhook-ingest-system-lane': 'CUT complete: the webhook route invokes signature_webhook_ingest through the anonymous governed lane; database-reproduced HMAC/freshness proof and atomic ingest/quarantine replace request-path system SQL.'
+  'signature-webhook-ingest-system-lane': 'CUT complete: the webhook route invokes signature_webhook_ingest through the anonymous governed lane; database-reproduced HMAC/freshness proof and atomic ingest/quarantine replace request-path system SQL.',
+  'kpi-alert-recipient-resolution': 'CUT complete: KPI alert recipients are resolved through auth_identity_authority_projection for company_owner, executive_management, and compliance roles; active user/membership and unrevoked organization-scoped role predicates are enforced inside the database while notification severity, body, action URL, dedupe, and insertion behavior remain unchanged. Intentional security narrowing excludes inactive users/memberships, revoked roles, and non-organization-scoped roles from recipients.',
+  'ancillary-deadline-recipient-resolution': 'CUT complete: ancillary tax/permit deadline recipients are resolved through auth_identity_authority_projection for compliance, financial_controller, and company_owner roles; active user/membership and unrevoked organization-scoped role predicates are enforced inside the database while exact-title dedupe and notification content remain unchanged. Intentional security narrowing excludes inactive users/memberships, revoked roles, and non-organization-scoped roles from recipients.'
 };
 
 export const cutCallPathInventory: CutCallPathEntry[] = baseCutCallPathInventory.map((item) => {
@@ -812,6 +814,7 @@ export const approvedGovernedFunctionNames = [
   'auth_mfa_enrollment_read',
   'auth_mfa_enrollment_replace',
   'auth_mfa_confirm',
+  'auth_identity_authority_projection',
   'admin_issue_password_reset',
   'admin_invite_user',
   'admin_assign_user_role',

@@ -4,10 +4,12 @@ import crypto from 'node:crypto';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { requireContractorContext, requirePermission } from '@/lib/auth/guard';
+import { getSessionTokenHash } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
 import { calculateAncillaryServiceEconomics, type AncillaryPricingMode } from '@/lib/finance/ancillary';
 import { ancillaryTermsCanonicalJson, ancillaryTermsDisclosureHash, ancillaryTermsPayload, ancillaryTermsSourceFromDb } from '@/lib/ancillary/terms';
+import { createTaxDeadlineNotification } from '@/lib/ancillary/tax-deadline-notifications';
 import { recordApprovalEvent, recordEvidenceReference } from '@/lib/evidence/approval-primitives';
 
 function requiredString(formData: FormData, key: string) {
@@ -608,24 +610,15 @@ export async function returnRentalEquipmentAction(formData: FormData) {
   redirect('/ancillary-revenue?rental=returned');
 }
 
-async function createTaxDeadlineNotification(db: { query: (text: string, params?: unknown[]) => Promise<unknown> }, organizationId: string, filingId: string) {
-  await db.query(
-    `insert into notifications(organization_id,recipient_user_id,severity,title,body,action_url)
-     select $1,ur.user_id,case when f.due_date < current_date then 'critical' else 'warning' end,
-            'Ancillary tax/permit deadline ' || f.jurisdiction_code || ' ' || f.program_type || ' ' || f.id::text,
-            'Synthetic filing deadline ' || coalesce(f.due_date::text,'not set') || '; verify jurisdiction applicability, evidence, reconciliation, and pass-through allocation. This alert must never automate punitive contractor action.',
-            '/compliance'
-       from tax_compliance_filings f
-       join user_roles ur on ur.organization_id=f.organization_id and ur.role_code in ('compliance','financial_controller','company_owner')
-      where f.id=$2 and f.organization_id=$1 and f.due_date is not null and f.due_date <= current_date + interval '14 days'
-        and f.status not in ('filed','accepted','cancelled','not_applicable')
-        and not exists (select 1 from notifications n where n.organization_id=f.organization_id and n.recipient_user_id=ur.user_id and n.title='Ancillary tax/permit deadline ' || f.jurisdiction_code || ' ' || f.program_type || ' ' || f.id::text)`,
-    [organizationId, filingId]
-  );
+async function requireSessionTokenHash() {
+  const tokenHash = await getSessionTokenHash();
+  if (!tokenHash) redirect('/login');
+  return tokenHash;
 }
 
 export async function recordTaxComplianceFilingAction(formData: FormData) {
   const context = await requirePermission('ancillary.manage');
+  const sessionTokenHash = await requireSessionTokenHash();
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       const result = await db.query<{ id: string }>(
@@ -634,7 +627,7 @@ export async function recordTaxComplianceFilingAction(formData: FormData) {
         [context.organizationId, optionalString(formData, 'contractorId'), optionalString(formData, 'electionId'), optionalString(formData, 'serviceCatalogId'), requiredString(formData, 'responsibleLegalEntityId'), requiredString(formData, 'jurisdictionCode'), requiredString(formData, 'programType'), Number(optionalString(formData, 'periodYear') ?? 0) || null, Number(optionalString(formData, 'periodQuarter') ?? 0) || null, optionalString(formData, 'periodStart'), optionalString(formData, 'periodEnd'), optionalString(formData, 'filingFrequency'), optionalString(formData, 'dueDate'), optionalString(formData, 'renewalDate'), quantity(formData, 'miles', 0) || null, cents(formData, 'taxLiabilityCents'), cents(formData, 'governmentPaymentCents'), cents(formData, 'administrationFeeCents'), formData.get('appliesToOperations') === 'on', formData.get('contractorAllocationPermitted') === 'on', requiredString(formData, 'allocationLegalReviewStatus'), requiredString(formData, 'status'), optionalString(formData, 'reconciliationNotes')]
       );
       await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.tax_filing_recorded', entityType: 'tax_compliance_filing', entityId: result.rows[0]!.id }, db);
-      await createTaxDeadlineNotification(db, context.organizationId!, result.rows[0]!.id);
+      await createTaxDeadlineNotification(db, context.organizationId!, result.rows[0]!.id, sessionTokenHash);
     });
   } catch (error) {
     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-tax-compliance-filing');
@@ -646,6 +639,7 @@ export async function recordTaxComplianceFilingAction(formData: FormData) {
 
 export async function updateTaxComplianceFilingAction(formData: FormData) {
   const context = await requirePermission('ancillary.manage');
+  const sessionTokenHash = await requireSessionTokenHash();
   const filingId = requiredString(formData, 'taxFilingId');
   const status = requiredString(formData, 'status');
   const evidence = optionalString(formData, 'filingEvidenceDocumentId');
@@ -657,7 +651,7 @@ export async function updateTaxComplianceFilingAction(formData: FormData) {
     );
     if (!updated.rows[0]) ancillaryError('tax-filing-not-found');
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.tax_filing_updated', entityType: 'tax_compliance_filing', entityId: filingId, afterHash: objectHash({ status }) }, db);
-      await createTaxDeadlineNotification(db, context.organizationId!, filingId);
+    await createTaxDeadlineNotification(db, context.organizationId!, filingId, sessionTokenHash);
   });
   revalidatePath('/ancillary-revenue');
   redirect('/ancillary-revenue?tax=updated');

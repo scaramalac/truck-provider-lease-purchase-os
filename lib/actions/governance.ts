@@ -3,6 +3,7 @@
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { requireManagementContext, requirePermission } from '@/lib/auth/guard';
+import { getSessionTokenHash } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
 import { computeAndStoreKpis, validateKpiReportingPeriod, type KpiReportingMode } from '@/lib/kpi';
@@ -34,8 +35,10 @@ export async function recalculateKpiSnapshotsAction(formData: FormData) {
   } catch {
     redirect(`/operating-kpis?error=${encodeURIComponent('period does not match reporting mode')}&periodStart=${periodStart}&periodEnd=${periodEnd}&reportingMode=${reportingMode}`);
   }
+  const sessionTokenHash = await getSessionTokenHash();
+  if (!sessionTokenHash) redirect('/login');
   const stored = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const result = await computeAndStoreKpis(db, context.organizationId, context.session.userId, periodStart, periodEnd, reportingMode);
+    const result = await computeAndStoreKpis(db, context.organizationId, context.session.userId, periodStart, periodEnd, reportingMode, sessionTokenHash);
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'kpi.snapshots_recalculated', entityType: 'kpi_snapshot', entityId: null, afterHash: objectHash({ periodStart, periodEnd, reportingMode, count: result.length }), afterReference: { periodStart, periodEnd, reportingMode, count: result.length } }, db);
     return result;
   });
