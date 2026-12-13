@@ -270,7 +270,7 @@ async function correctionEvidenceId(db: Parameters<Parameters<typeof withDbConte
   createIfMissing: boolean;
 }) {
   const existing = await db.query<{ id: string; evidence_hash: string }>(
-    `select id,evidence_hash from evidence_references where organization_id=$1 and evidence_type='bank_reconciliation' and source_system='synthetic_financial_review' and external_reference=$2 and revision_identifier='original'`,
+    `select id,evidence_hash from evidence_references where organization_id=$1 and evidence_type='bank_reconciliation' and source_system='management_correction_review' and external_reference=$2 and revision_identifier='original'`,
     [input.organizationId, input.externalReference]
   );
   if (existing.rows[0]) {
@@ -284,7 +284,7 @@ async function correctionEvidenceId(db: Parameters<Parameters<typeof withDbConte
     evidenceHash: input.evidenceHash,
     subjectContentHash: input.evidenceHash,
     purpose: input.purpose,
-    sourceSystem: 'synthetic_financial_review',
+    sourceSystem: 'management_correction_review',
     externalReference: input.externalReference,
     idempotencyKey: input.idempotencyKey,
     submittedBy: input.submittedBy,
@@ -331,9 +331,10 @@ export async function advancePassThroughCorrectionApprovalAction(formData: FormD
       amount_cents: string;
       statement_status: string;
       journal_links: string;
+      charge_synthetic: boolean;
     }>(
       `select link.settlement_line_id,ce.revenue_classification,ce.contractor_charge_cents::text,ce.commercial_revenue_cents::text,ce.commission_revenue_cents::text,ce.referral_revenue_cents::text,
-              line.amount_cents::text,ss.status statement_status,
+              line.amount_cents::text,ss.status statement_status,ce.synthetic charge_synthetic,
               (select count(*)::text from ancillary_charge_ledger_links journal_link where journal_link.organization_id=link.organization_id and journal_link.charge_event_id=link.charge_event_id and journal_link.link_type='journal_entry' and journal_link.cycle_number=link.cycle_number) journal_links
          from ancillary_charge_ledger_links link
          join ancillary_service_charge_events ce on ce.organization_id=link.organization_id and ce.id=link.charge_event_id
@@ -354,9 +355,9 @@ export async function advancePassThroughCorrectionApprovalAction(formData: FormD
     const evidenceId = await correctionEvidenceId(db, {
       organizationId: context.organizationId,
       externalReference: evidenceReference,
-      idempotencyKey: `ptc-${chargeEventId}-${cycleNumber}-${settlementStatementId}`,
+      idempotencyKey: `ptc-correction-${chargeEventId}-${cycleNumber}-${settlementStatementId}`,
       evidenceHash,
-      purpose: 'Synthetic reconciliation evidence for pass-through settlement correction approval',
+      purpose: 'Management reconciliation evidence for pass-through settlement correction approval',
       submittedBy: context.session.userId,
       createIfMissing: eventType === 'prepared'
     });
@@ -387,9 +388,9 @@ export async function advancePassThroughCorrectionApprovalAction(formData: FormD
       };
       await db.query(
         `insert into ancillary_charge_correction_artifacts(organization_id,charge_event_id,cycle_number,artifact_type,classification_snapshot,cycle_attestation,reason,approval_event_id,created_by,synthetic)
-         values($1,$2,$3,'pass_through_reopening',$4,$5::jsonb,$6,$7,$8,true)
+         values($1,$2,$3,'pass_through_reopening',$4,$5::jsonb,$6,$7,$8,$9)
          on conflict do nothing`,
-        [context.organizationId, chargeEventId, cycleNumber, row.revenue_classification, JSON.stringify(attestation), `Management-approved pass-through correction: ${decisionReason}`, approval.id, context.session.userId]
+        [context.organizationId, chargeEventId, cycleNumber, row.revenue_classification, JSON.stringify(attestation), `Management-approved pass-through correction: ${decisionReason}`, approval.id, context.session.userId, row.charge_synthetic]
       );
     }
   });
@@ -402,8 +403,8 @@ export async function advanceAncillaryClassificationConfirmationAction(formData:
   const chargeEventId = requiredString(formData, 'chargeEventId');
   if (eventType !== 'prepared' && !decisionReason) redirect('/settlements?error=correction-decision-reason-required');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
-    const candidate = await db.query<{ revenue_classification: string; commercial_revenue_cents: string; commission_revenue_cents: string; referral_revenue_cents: string }>(
-      `select revenue_classification,commercial_revenue_cents::text,commission_revenue_cents::text,referral_revenue_cents::text
+    const candidate = await db.query<{ revenue_classification: string; commercial_revenue_cents: string; commission_revenue_cents: string; referral_revenue_cents: string; charge_synthetic: boolean }>(
+      `select revenue_classification,commercial_revenue_cents::text,commission_revenue_cents::text,referral_revenue_cents::text,synthetic charge_synthetic
          from ancillary_service_charge_events
         where organization_id=$1 and id=$2 and classification_provenance='inferred_legacy'`,
       [context.organizationId, chargeEventId]
@@ -418,9 +419,9 @@ export async function advanceAncillaryClassificationConfirmationAction(formData:
     const evidenceId = await correctionEvidenceId(db, {
       organizationId: context.organizationId,
       externalReference: evidenceReference,
-      idempotencyKey: `ptcc-${chargeEventId}`,
+      idempotencyKey: `classification-confirmation-${chargeEventId}`,
       evidenceHash,
-      purpose: 'Synthetic reconciliation evidence for ancillary legacy classification confirmation',
+      purpose: 'Management reconciliation evidence for ancillary legacy classification confirmation',
       submittedBy: context.session.userId,
       createIfMissing: eventType === 'prepared'
     });
@@ -443,9 +444,9 @@ export async function advanceAncillaryClassificationConfirmationAction(formData:
     if (eventType === 'approved') {
       await db.query(
         `insert into ancillary_charge_correction_artifacts(organization_id,charge_event_id,artifact_type,classification_snapshot,cycle_attestation,reason,approval_event_id,created_by,synthetic)
-         values($1,$2,'classification_confirmation',$3,$4::jsonb,$5,$6,$7,true)
+         values($1,$2,'classification_confirmation',$3,$4::jsonb,$5,$6,$7,$8)
          on conflict do nothing`,
-        [context.organizationId, chargeEventId, row.revenue_classification, JSON.stringify({ chargeEventId, revenueClassification: row.revenue_classification }), `Management-approved legacy classification confirmation: ${decisionReason}`, approval.id, context.session.userId]
+        [context.organizationId, chargeEventId, row.revenue_classification, JSON.stringify({ chargeEventId, revenueClassification: row.revenue_classification }), `Management-approved legacy classification confirmation: ${decisionReason}`, approval.id, context.session.userId, row.charge_synthetic]
       );
     }
   });
@@ -469,8 +470,8 @@ export async function reverseSettlementAction(formData: FormData) {
     const originalBatch = await db.query<{ prepared_by: string; approved_by: string }>(`select prepared_by,approved_by from posting_batches where id=$1 and organization_id=$2`, [originalEntry.posting_batch_id, context.organizationId]);
     const actors = originalBatch.rows[0];
     if (!actors?.prepared_by || !actors.approved_by) redirect('/settlements?error=not-reversible');
-    const passThroughReopenings = await db.query<{ charge_event_id: string; cycle_number: string; settlement_line_id: string; revenue_classification: string }>(
-      `select ce.id charge_event_id,settlement_link.cycle_number,settlement_link.settlement_line_id,ce.revenue_classification
+    const passThroughReopenings = await db.query<{ charge_event_id: string; cycle_number: string; settlement_line_id: string; revenue_classification: string; charge_synthetic: boolean }>(
+      `select ce.id charge_event_id,settlement_link.cycle_number,settlement_link.settlement_line_id,ce.revenue_classification,ce.synthetic charge_synthetic
          from settlement_lines sl
          join ancillary_charge_ledger_links settlement_link
            on settlement_link.organization_id=sl.organization_id
@@ -514,8 +515,8 @@ export async function reverseSettlementAction(formData: FormData) {
       };
       await db.query(
         `insert into ancillary_charge_correction_artifacts(organization_id,charge_event_id,cycle_number,artifact_type,classification_snapshot,cycle_attestation,reason,approval_event_id,created_by,synthetic)
-         values($1,$2,$3,'pass_through_reopening',$4,$5::jsonb,$6,$7,$8,true)`,
-        [context.organizationId, reopening.charge_event_id, Number(reopening.cycle_number), reopening.revenue_classification, JSON.stringify(attestation), `Pass-through settlement reopening correction: ${reason}`, approval.rows[0]!.id, context.session.userId]
+         values($1,$2,$3,'pass_through_reopening',$4,$5::jsonb,$6,$7,$8,$9)`,
+        [context.organizationId, reopening.charge_event_id, Number(reopening.cycle_number), reopening.revenue_classification, JSON.stringify(attestation), `Pass-through settlement reopening correction: ${reason}`, approval.rows[0]!.id, context.session.userId, reopening.charge_synthetic]
       );
     }
     const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [context.organizationId, originalEntry.legal_entity_id, statement.period_end]);
