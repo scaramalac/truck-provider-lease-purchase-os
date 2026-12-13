@@ -5,6 +5,7 @@ import { postEquipmentFinancingPaymentJournal } from '@/lib/finance/equipment-gr
 export type PurchasePaymentInput = {
   organizationId: string;
   actorUserId: string;
+  sessionTokenHash: string | null;
   purchaseScheduleId: string;
   paymentDate: string;
   amountCents: number;
@@ -109,7 +110,7 @@ export async function recordPurchasePayment(db: PoolClient, rawInput: PurchasePa
   );
   const paymentId = inserted.rows[0]!.id;
   if (schedule.rows[0]!.in_house_financing) {
-    await postEquipmentFinancingPaymentJournal(db, { organizationId: input.organizationId, actorUserId: input.actorUserId, paymentId, paymentDate: input.paymentDate, contractorId: schedule.rows[0]!.contractor_id, amountCents: input.amountCents, principalCents: input.principalCents, financingIncomeCents: input.interestCents + input.feeCents });
+    await postEquipmentFinancingPaymentJournal(db, { organizationId: input.organizationId, actorUserId: input.actorUserId, sessionTokenHash: input.sessionTokenHash, paymentId, paymentDate: input.paymentDate, contractorId: schedule.rows[0]!.contractor_id, amountCents: input.amountCents, principalCents: input.principalCents, financingIncomeCents: input.interestCents + input.feeCents });
   }
   await auditLog({
     organizationId: input.organizationId,

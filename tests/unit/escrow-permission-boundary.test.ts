@@ -1,4 +1,5 @@
 import '../load-env-helper';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import type { PoolClient } from 'pg';
 import { systemDb } from '@/lib/db';
@@ -127,8 +128,9 @@ describe('escrow disbursement and reversal permission boundaries', () => {
       const disbursementApprover = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'approver', roleCode: 'financial_controller' });
       const ledgerPreparer = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'ledgerprepare', roleCode: 'accounting' });
       const ledgerPoster = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'ledgerpost', roleCode: 'accounting' });
+      const ledgerIneligible = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'ledgerineligible', roleCode: 'executive_management' });
       const reversalDenied = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'reversaldenied', roleCode: 'executive_management' });
-      return { accountingActor, disbursementApprover, ledgerPreparer, ledgerPoster, reversalDenied };
+      return { accountingActor, disbursementApprover, ledgerPreparer, ledgerPoster, ledgerIneligible, reversalDenied };
     });
 
     const refundInput = {
@@ -146,6 +148,14 @@ describe('escrow disbursement and reversal permission boundaries', () => {
     expect(beforeRefundDenied).toMatchObject({ account_status: 'open', refund_status: 'not_applicable', transaction_count: '1', reversal_count: '0', principal_balance: '100000', posting_batches: '0', journal_entries: '0', escrow_audit_events: '0' });
 
     useSession(actors.disbursementApprover.token);
+    const beforeInvalidPreparer = await escrowSnapshot(fixture.organizationId, fixture.accountId);
+    await expect(processEscrowRefundAction(form({ ...refundInput, preparedByUserId: actors.ledgerIneligible.userId }))).rejects.toThrow('redirect:/escrow-reserves?error=invalid-preparer-user');
+    expect(await escrowSnapshot(fixture.organizationId, fixture.accountId)).toEqual(beforeInvalidPreparer);
+
+    const beforeInvalidPoster = await escrowSnapshot(fixture.organizationId, fixture.accountId);
+    await expect(processEscrowRefundAction(form({ ...refundInput, postingUserId: actors.ledgerIneligible.userId }))).rejects.toThrow('redirect:/escrow-reserves?error=invalid-posting-user');
+    expect(await escrowSnapshot(fixture.organizationId, fixture.accountId)).toEqual(beforeInvalidPoster);
+
     await expect(processEscrowRefundAction(form(refundInput))).rejects.toThrow('redirect:/escrow-reserves?refund=recorded');
     const refunded = await escrowSnapshot(fixture.organizationId, fixture.accountId);
     expect(refunded).toMatchObject({ account_status: 'open', refund_status: 'pending', transaction_count: '2', principal_balance: '90000', posting_batches: '1', journal_entries: '1', escrow_audit_events: '1' });
@@ -166,6 +176,23 @@ describe('escrow disbursement and reversal permission boundaries', () => {
     await expect(reverseEscrowTransactionAction(form({ transactionId: refundTransactionId }))).rejects.toThrow('redirect:/escrow-reserves?reversal=recorded');
     const reversed = await escrowSnapshot(fixture.organizationId, fixture.accountId);
     expect(reversed).toMatchObject({ transaction_count: '3', reversal_count: '1', principal_balance: '100000', escrow_audit_events: '2' });
+    useSession(null);
+  });
+
+  it('renders posting-user options through the governed authority projection', async () => {
+    const tag = suffix();
+    const organizationId = await firstOrganization();
+    const actor = await systemDb(async (db) => createSessionUser(db, { organizationId, tag, label: 'pageactor', roleCode: 'financial_controller' }));
+
+    useSession(actor.token);
+    const { default: EscrowPage } = await import('@/app/(authenticated)/escrow-reserves/page');
+    const page = await EscrowPage({ searchParams: Promise.resolve({}) });
+    expect(page).toBeTruthy();
+
+    const source = readFileSync('app/(authenticated)/escrow-reserves/page.tsx', 'utf8');
+    expect(source).toContain('auth_identity_authority_projection');
+    expect(source).not.toMatch(/from users\b/);
+    expect(source).not.toMatch(/join user_roles\b/);
     useSession(null);
   });
 });

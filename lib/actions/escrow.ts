@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { requirePermission } from '@/lib/auth/guard';
+import { getSessionTokenHash } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
 import { addDaysIso } from '@/lib/settlements';
@@ -27,6 +28,12 @@ function integerCents(formData: FormData, key: string) {
   return value;
 }
 
+async function requiredSessionTokenHash() {
+  const sessionTokenHash = await getSessionTokenHash();
+  if (!sessionTokenHash) throw new Error('Authenticated session token is required');
+  return sessionTokenHash;
+}
+
 async function ledgerAccountId(db: PoolClient, organizationId: string, legalEntityId: string, code: string) {
   const result = await db.query<{ id: string }>(
     `select la.id from ledger_accounts la join chart_of_accounts ca on ca.id=la.chart_account_id and ca.organization_id=la.organization_id where la.organization_id=$1 and la.legal_entity_id=$2 and ca.code=$3 limit 1`,
@@ -40,19 +47,17 @@ async function ledgerAccountId(db: PoolClient, organizationId: string, legalEnti
 async function postEscrowJournal(
   db: PoolClient,
   context: { organizationId: string; session: { userId: string } },
-  input: { accountId: string; transactionId: string; transactionDate: string; transactionType: 'interest_accrual' | 'interest_payment' | 'refund'; amountCents: number; preparedByUserId: string; postingUserId: string }
+  input: { accountId: string; transactionId: string; transactionDate: string; transactionType: 'interest_accrual' | 'interest_payment' | 'refund'; amountCents: number; preparedByUserId: string; postingUserId: string; sessionTokenHash: string }
 ) {
   if (input.postingUserId === context.session.userId || input.preparedByUserId === context.session.userId || input.postingUserId === input.preparedByUserId) redirect('/escrow-reserves?error=separation-of-duties');
-  const preparer = await db.query<{ id: string }>(
-    `select u.id from users u join organization_memberships om on om.user_id=u.id and om.organization_id=$2 and om.membership_status='active' join user_roles ur on ur.user_id=u.id join role_permissions rp on rp.role_code=ur.role_code and rp.permission_code='ledger.prepare'
-      where u.id=$1 and u.status='active' and ur.organization_id=$2 and ur.revoked_at is null limit 1`,
-    [input.preparedByUserId, context.organizationId]
+  const preparer = await db.query<{ user_id: string }>(
+    `select user_id from auth_identity_authority_projection($1,$2,$3::uuid[],$4,null,null) limit 1`,
+    [input.sessionTokenHash, context.organizationId, [input.preparedByUserId], 'ledger.prepare']
   );
   if (!preparer.rows[0]) redirect('/escrow-reserves?error=invalid-preparer-user');
-  const poster = await db.query<{ id: string }>(
-    `select u.id from users u join organization_memberships om on om.user_id=u.id and om.organization_id=$2 and om.membership_status='active' join user_roles ur on ur.user_id=u.id join role_permissions rp on rp.role_code=ur.role_code and rp.permission_code='ledger.post'
-      where u.id=$1 and u.status='active' and ur.organization_id=$2 and ur.revoked_at is null limit 1`,
-    [input.postingUserId, context.organizationId]
+  const poster = await db.query<{ user_id: string }>(
+    `select user_id from auth_identity_authority_projection($1,$2,$3::uuid[],$4,null,null) limit 1`,
+    [input.sessionTokenHash, context.organizationId, [input.postingUserId], 'ledger.post']
   );
   if (!poster.rows[0]) redirect('/escrow-reserves?error=invalid-posting-user');
   const account = await db.query<{ contractor_id: string; account_type: string }>(`select contractor_id,account_type from escrow_accounts where id=$1 and organization_id=$2`, [input.accountId, context.organizationId]);
@@ -120,6 +125,7 @@ export async function calculateEscrowInterestAction(formData: FormData) {
   const periodEnd = requiredString(formData, 'periodEnd');
   const preparedByUserId = requiredString(formData, 'preparedByUserId');
   const postingUserId = requiredString(formData, 'postingUserId');
+  const sessionTokenHash = await requiredSessionTokenHash();
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       const rate = await db.query<{ yield_percent: string }>(`select yield_percent::text from treasury_rate_records where id=$1 and organization_id=$2`, [rateRecordId, context.organizationId]);
@@ -154,7 +160,7 @@ export async function calculateEscrowInterestAction(formData: FormData) {
            values($1,$2,$3,'accrual',$4)`,
           [context.organizationId, period.rows[0]!.id, transaction.rows[0]!.id, interest.interestCents.toString()]
         );
-        await postEscrowJournal(db, context, { accountId, transactionId: transaction.rows[0]!.id, transactionDate: periodEnd, transactionType: 'interest_accrual', amountCents: Number(interest.interestCents), preparedByUserId, postingUserId });
+        await postEscrowJournal(db, context, { accountId, transactionId: transaction.rows[0]!.id, transactionDate: periodEnd, transactionType: 'interest_accrual', amountCents: Number(interest.interestCents), preparedByUserId, postingUserId, sessionTokenHash });
       }
       await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'escrow.interest_calculated', entityType: 'escrow_interest_period', entityId: period.rows[0]!.id, afterHash: objectHash({ interestCents: interest.interestCents.toString(), principalDayCents: interest.principalDayCents.toString() }) }, db);
     });
@@ -175,6 +181,7 @@ export async function payEscrowInterestAction(formData: FormData) {
   const interestPeriodId = requiredString(formData, 'escrowInterestPeriodId');
   const preparedByUserId = requiredString(formData, 'preparedByUserId');
   const postingUserId = requiredString(formData, 'postingUserId');
+  const sessionTokenHash = await requiredSessionTokenHash();
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const balance = await db.query<{ interest: string }>(`select coalesce(sum(interest_effect_cents),0)::text interest from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [context.organizationId, accountId]);
     if (Number(balance.rows[0]!.interest) < amountCents) redirect('/escrow-reserves?error=insufficient-interest-payable');
@@ -193,7 +200,7 @@ export async function payEscrowInterestAction(formData: FormData) {
       [context.organizationId, accountId, paymentDate, seq.rows[0]!.next, amountCents, context.session.userId]
     );
     await db.query(`insert into escrow_interest_postings(organization_id,escrow_interest_period_id,escrow_transaction_id,posting_type,amount_cents) values($1,$2,$3,'payment',$4)`, [context.organizationId, interestPeriodId, result.rows[0]!.id, amountCents]);
-    await postEscrowJournal(db, context, { accountId, transactionId: result.rows[0]!.id, transactionDate: paymentDate, transactionType: 'interest_payment', amountCents, preparedByUserId, postingUserId });
+    await postEscrowJournal(db, context, { accountId, transactionId: result.rows[0]!.id, transactionDate: paymentDate, transactionType: 'interest_payment', amountCents, preparedByUserId, postingUserId, sessionTokenHash });
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'escrow.interest_paid_synthetic', entityType: 'escrow_transaction', entityId: result.rows[0]!.id }, db);
   });
   revalidatePath('/escrow-reserves');
@@ -305,6 +312,7 @@ export async function processEscrowRefundAction(formData: FormData) {
   const description = optionalString(formData, 'description') ?? 'Synthetic escrow refund; no real funds moved';
   const preparedByUserId = requiredString(formData, 'preparedByUserId');
   const postingUserId = requiredString(formData, 'postingUserId');
+  const sessionTokenHash = await requiredSessionTokenHash();
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const balance = await db.query<{ principal: string; interest: string; legal_due: string | null }>(`select (select coalesce(sum(principal_effect_cents),0) from escrow_transactions t where t.escrow_account_id=a.id and t.organization_id=a.organization_id)::text principal,(select coalesce(sum(interest_effect_cents),0) from escrow_transactions t where t.escrow_account_id=a.id and t.organization_id=a.organization_id)::text interest,a.legal_refund_due_date::text legal_due from escrow_accounts a where a.id=$1 and a.organization_id=$2`, [accountId, context.organizationId]);
     const row = balance.rows[0];
@@ -315,7 +323,7 @@ export async function processEscrowRefundAction(formData: FormData) {
        values($1,$2,$3,$4,'refund',$5,(-1 * $5::bigint),0,$6,$7,true) returning id`,
       [context.organizationId, accountId, refundDate, seq.rows[0]!.next, amountCents, description, context.session.userId]
     );
-    await postEscrowJournal(db, context, { accountId, transactionId: result.rows[0]!.id, transactionDate: refundDate, transactionType: 'refund', amountCents, preparedByUserId, postingUserId });
+    await postEscrowJournal(db, context, { accountId, transactionId: result.rows[0]!.id, transactionDate: refundDate, transactionType: 'refund', amountCents, preparedByUserId, postingUserId, sessionTokenHash });
     const remaining = Number(row.principal) - amountCents;
     if (remaining === 0 && Number(row.interest) !== 0) redirect('/escrow-reserves?error=interest-payment-required');
     let finalDocumentId: string | null = null;
