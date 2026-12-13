@@ -76,6 +76,11 @@ jobs:
           name: backup-restore-evidence
           path: .backup-evidence/*-evidence.json
           retention-days: 30
+      - name: Verify registry-backed runtime privilege alignment
+        run: |
+          url="$(grep '^MIGRATION_DATABASE_URL=' .env | cut -d= -f2-)"
+          test -n "$url"
+          MIGRATION_DATABASE_URL="$url" bash deploy/scripts/grant-runtime-access.sh
       - name: Verify aligned per-actor CI runtime privileges
         run: |
           for variable in DATABASE_URL DATABASE_URL_MANAGEMENT DATABASE_URL_CONTRACTOR DATABASE_URL_SYSTEM; do
