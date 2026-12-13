@@ -339,6 +339,24 @@ begin
 end;
 $$;
 
+create or replace function auth_assert_production_isolation()
+returns void
+language plpgsql
+security definer
+set search_path = pg_catalog, public
+as $$
+begin
+  if exists(
+    select 1
+      from users
+     where users.status='active'
+       and (users.email ilike '%@example.invalid' or lower(users.full_name) like 'synthetic %')
+  ) then
+    raise exception 'production authentication isolation check failed';
+  end if;
+end;
+$$;
+
 create or replace function auth_begin_password_login(p_email text, p_password text, p_ip inet)
 returns table(
   login_challenge_token text,
@@ -1203,6 +1221,7 @@ insert into runtime_security_definer_function_policy(
 ) values
   ('public.auth_password_matches(text, text)',false,false,false,false,false,'internal bcrypt helper is never a runtime oracle','0225'),
   ('public.auth_session_user_id(text)',false,false,false,false,false,'internal session resolver is not directly executable','0225'),
+  ('public.auth_assert_production_isolation()',false,false,false,false,true,'anonymous pre-authentication production isolation attestation is opaque and migration-owned','0225'),
   ('public.auth_session_has_permission(text, uuid, text)',false,false,false,false,false,'internal authorization helper is not directly executable','0225'),
   ('public.auth_insert_audit(uuid, uuid, text, text, text, uuid, jsonb)',false,false,false,false,false,'internal audit helper is not directly executable','0225'),
   ('public.auth_begin_password_login(text, text, inet)',false,false,false,false,true,'anonymous login challenge beginning is a narrow governed function','0225'),

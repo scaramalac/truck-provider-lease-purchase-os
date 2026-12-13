@@ -448,6 +448,84 @@ describe("migration 0225 auth control-plane foundation", () => {
     });
   });
 
+  it("enforces production isolation through an opaque anonymous-attestation function", async () => {
+    const seededFailure = await anonymous(
+      `select auth_assert_production_isolation()`,
+    ).then(
+      () => null,
+      (error: unknown) => error as Error,
+    );
+    expect(seededFailure).toBeInstanceOf(Error);
+    expect(seededFailure!.message).toContain(
+      "production authentication isolation check failed",
+    );
+    expect(seededFailure!.message).not.toContain("@example.invalid");
+    expect(seededFailure!.message).not.toContain("synthetic %");
+    await expect(
+      contractor(`select auth_assert_production_isolation()`),
+    ).rejects.toThrow(
+      "permission denied for function auth_assert_production_isolation",
+    );
+
+    const rollbackMarker = `rollback-production-isolation-${suffix()}`;
+    let positivePassed = false;
+    let invalidDomainFailure: string | null = null;
+    let syntheticNameFailure: string | null = null;
+    const unique = suffix();
+    await expect(
+      systemDb(async (db) => {
+        await db.query(`lock table users in exclusive mode`);
+        await db.query(`update users set status='suspended'`);
+        const probeIsolation = async () => {
+          await db.query(`savepoint production_isolation_probe`);
+          try {
+            await db.query(`select auth_assert_production_isolation()`);
+            await db.query(`release savepoint production_isolation_probe`);
+            return null;
+          } catch (error) {
+            await db.query(`rollback to savepoint production_isolation_probe`);
+            await db.query(`release savepoint production_isolation_probe`);
+            return (error as Error).message;
+          }
+        };
+
+        await db.query(
+          `insert into users(email,full_name,status) values($1,'Production Operations Owner','active')`,
+          [`production-owner-${unique}@example.com`],
+        );
+        positivePassed = (await probeIsolation()) === null;
+
+        await db.query(
+          `insert into users(email,full_name,status) values($1,'Production Operations Owner','active')`,
+          [`isolation-probe-${unique}@example.invalid`],
+        );
+        invalidDomainFailure = await probeIsolation();
+        await db.query(
+          `update users set status='suspended' where email=$1`,
+          [`isolation-probe-${unique}@example.invalid`],
+        );
+
+        await db.query(
+          `insert into users(email,full_name,status) values($1,'synthetic operations owner','active')`,
+          [`synthetic-name-${unique}@example.com`],
+        );
+        syntheticNameFailure = await probeIsolation();
+        throw new Error(rollbackMarker);
+      }, process.env.MIGRATION_DATABASE_URL),
+    ).rejects.toThrow(rollbackMarker);
+    expect(positivePassed).toBe(true);
+    expect(invalidDomainFailure).toContain(
+      "production authentication isolation check failed",
+    );
+    expect(invalidDomainFailure).not.toContain("@example.invalid");
+    expect(invalidDomainFailure).not.toContain(`isolation-probe-${unique}`);
+    expect(syntheticNameFailure).toContain(
+      "production authentication isolation check failed",
+    );
+    expect(syntheticNameFailure).not.toContain("synthetic %");
+    expect(syntheticNameFailure).not.toContain("synthetic operations owner");
+  });
+
   it("replaces and confirms opaque MFA packages monotonically without database-verified TOTP claims", async () => {
     const fixture = await createFixture();
     const begin = await anonymous<{ login_challenge_token: string }>(
