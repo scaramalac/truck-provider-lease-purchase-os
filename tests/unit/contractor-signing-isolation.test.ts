@@ -45,6 +45,13 @@ const triggerProtectedRegistryTables = [
 ];
 
 const legitimateContractorInsertTables = new Set(['audit_events', 'evidence_references', 'performance_access_logs']);
+const transitionalLegacyTriggerProtectedTables = new Set(['ancillary_service_catalog', 'ancillary_service_charge_events']);
+const noAccessTriggerProtectedTables = new Set(['signature_webhook_intake']);
+const expectedTriggerProtectedTables = [
+  ...triggerProtectedRegistryTables,
+  ...transitionalLegacyTriggerProtectedTables,
+  ...noAccessTriggerProtectedTables
+].sort();
 const signingProjectionTables = [
   'embedded_signing_sessions',
   'signature_envelope_recipients',
@@ -187,10 +194,22 @@ describe('contractor signing database write isolation', () => {
     expect(result.tablePrivileges).toHaveLength(triggerProtectedRegistryTables.length);
     expect(result.tablePrivileges.every((row) => row.role_name === contractorRole.rows[0]!.role_name)).toBe(true);
     for (const row of result.tablePrivileges) {
-      expect(row.can_select, `${row.table_name} select`).toBe(true);
-      expect(row.can_insert, `${row.table_name} insert`).toBe(legitimateContractorInsertTables.has(row.table_name));
-      expect(row.can_update, `${row.table_name} update`).toBe(false);
-      expect(row.can_delete, `${row.table_name} delete`).toBe(false);
+      if (noAccessTriggerProtectedTables.has(row.table_name)) {
+        expect(row.can_select, `${row.table_name} select`).toBe(false);
+        expect(row.can_insert, `${row.table_name} insert`).toBe(false);
+        expect(row.can_update, `${row.table_name} update`).toBe(false);
+        expect(row.can_delete, `${row.table_name} delete`).toBe(false);
+      } else if (transitionalLegacyTriggerProtectedTables.has(row.table_name)) {
+        expect(row.can_select, `${row.table_name} select`).toBe(true);
+        expect(row.can_insert, `${row.table_name} transitional legacy insert`).toBe(true);
+        expect(row.can_update, `${row.table_name} transitional legacy update`).toBe(true);
+        expect(row.can_delete, `${row.table_name} transitional legacy delete`).toBe(true);
+      } else {
+        expect(row.can_select, `${row.table_name} select`).toBe(true);
+        expect(row.can_insert, `${row.table_name} insert`).toBe(legitimateContractorInsertTables.has(row.table_name));
+        expect(row.can_update, `${row.table_name} update`).toBe(false);
+        expect(row.can_delete, `${row.table_name} delete`).toBe(false);
+      }
     }
     expect(result.projectionPrivileges).toHaveLength(signingProjectionTables.length);
     for (const row of result.projectionPrivileges) {
@@ -236,7 +255,7 @@ describe('contractor signing database write isolation', () => {
           and (p.proname='prevent_update_delete' or p.proname ~ '^protect_.*(immutability|delete)$')
         order by c.relname`
     ));
-    expect(triggerProtected.rows.map((row) => row.table_name)).toEqual([...triggerProtectedRegistryTables].sort());
+    expect(triggerProtected.rows.map((row) => row.table_name)).toEqual(expectedTriggerProtectedTables);
   });
 
   it('denies anonymous insert, update, and delete privileges on governed evidence and signing tables', async () => {
