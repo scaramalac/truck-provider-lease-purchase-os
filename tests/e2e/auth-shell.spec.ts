@@ -2,11 +2,13 @@ import bcrypt from 'bcryptjs';
 import { expect, test, type Page } from '@playwright/test';
 import '../load-env-helper';
 import { systemDb } from '../../lib/db';
-import { decryptSecret } from '../../lib/crypto';
-import { generateTotpCode } from '../../lib/mfa';
+import { migrationFixtureDb } from '../../scripts/fixture-db';
+import { encryptSecret } from '../../lib/crypto';
+import { generateTotpCode, generateTotpSecret } from '../../lib/mfa';
 import { completePasswordVerifiedMfaSetup } from './mfa-setup-helper';
 
 const ownerEmail = 'info@truckprovider.com';
+const capturedTotpSecrets = new Map<string, string>();
 
 function ownerPassword() {
   const password = process.env.E2E_OWNER_PASSWORD;
@@ -14,21 +16,34 @@ function ownerPassword() {
   return password;
 }
 
+async function arrangeConfirmedMfaEnrollment(email: string) {
+  const secret = generateTotpSecret();
+  await migrationFixtureDb(async (db) => {
+    await db.query(
+      `insert into mfa_enrollments(user_id,secret_ciphertext,confirmed_at,disabled_at,last_otp_step)
+       select id,$2,now(),null,null from users where email=$1
+       on conflict(user_id) do update set secret_ciphertext=excluded.secret_ciphertext,confirmed_at=excluded.confirmed_at,disabled_at=null,last_otp_step=null`,
+      [email, encryptSecret(secret)]
+    );
+    await db.query('update users set mfa_enabled=true where email=$1', [email]);
+  });
+  capturedTotpSecrets.set(email, secret);
+}
+
 async function signInManagementUser(page: Page, email: string, destination: RegExp = /dashboard/) {
-  const enrollment = await systemDb(async (db) => db.query<{ secret_ciphertext: string }>(
-    `select me.secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=$1 and me.confirmed_at is not null and me.disabled_at is null limit 1`, [email]
-  ));
-  await systemDb(async (db) => db.query(`update mfa_enrollments set last_otp_step=null where user_id=(select id from users where email=$1)`, [email]));
+  let secret = capturedTotpSecrets.get(email);
+  await migrationFixtureDb(async (db) => db.query(`update mfa_enrollments set last_otp_step=null where user_id=(select id from users where email=$1)`, [email]));
   await page.goto('/login');
   await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(ownerPassword());
-  if (enrollment.rows[0]) {
-    await page.locator('input[name="otp"]').fill(generateTotpCode(decryptSecret(enrollment.rows[0].secret_ciphertext)));
+  if (secret) {
+    await page.locator('input[name="otp"]').fill(generateTotpCode(secret));
   }
   await page.getByRole('button', { name: 'Sign in' }).click();
-  if (!enrollment.rows[0]) {
+  if (!secret) {
     await page.waitForURL(/mfa-setup/);
-    await completePasswordVerifiedMfaSetup(page, ownerPassword());
+    secret = await completePasswordVerifiedMfaSetup(page, ownerPassword());
+    capturedTotpSecrets.set(email, secret);
   }
   await page.waitForURL(destination);
 }
@@ -38,7 +53,7 @@ async function signInOwner(page: Page) {
 }
 
 test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation shell', async ({ page }) => {
-  await systemDb(async (db) => {
+  await migrationFixtureDb(async (db) => {
     await db.query(`update users set mfa_enabled=false where email=$1`, [ownerEmail]);
     await db.query(`delete from mfa_enrollments where user_id=(select id from users where email=$1)`, [ownerEmail]);
   });
@@ -98,7 +113,8 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
 
 test('financial controller dashboard does not expose restricted operating KPI values', async ({ page }) => {
   const controllerEmail = 'synthetic.controller@example.invalid';
-  await systemDb(async (db) => db.query('update users set password_hash=$1 where email=$2', [await bcrypt.hash(ownerPassword(), 10), controllerEmail]));
+  await migrationFixtureDb(async (db) => db.query('update users set password_hash=$1 where email=$2', [await bcrypt.hash(ownerPassword(), 10), controllerEmail]));
+  await arrangeConfirmedMfaEnrollment(controllerEmail);
   await signInManagementUser(page, controllerEmail);
   await expect(page.getByRole('heading', { name: 'Executive Dashboard' })).toBeVisible();
   await expect(page.getByText('KPI values require operations.kpi.read permission and are not exposed on this dashboard.')).toBeVisible();
@@ -173,7 +189,7 @@ test('owner can upload/download a private document and validate/approve a synthe
   const unique = Date.now().toString();
   const reviewerEmail = `integration-reviewer-${unique}@example.invalid`;
   const approverEmail = `integration-approver-${unique}@example.invalid`;
-  await systemDb(async (db) => {
+  await migrationFixtureDb(async (db) => {
     const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
     for (const [email, fullName] of [[reviewerEmail, 'Synthetic Integration Reviewer'], [approverEmail, 'Synthetic Integration Approver']] as const) {
       const user = await db.query<{ id: string }>(
@@ -290,7 +306,7 @@ test('owner can invite an auditor who accepts, enrolls MFA, and is denied admini
 test('owner can issue and use a password reset token', async ({ page }) => {
   await signInOwner(page);
   const resetEmail = `reset-${Date.now()}@example.invalid`;
-  await systemDb(async (db) => {
+  await migrationFixtureDb(async (db) => {
     const organizationId = (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id;
     const user = await db.query<{ id: string }>(
       `insert into users(email,full_name,password_hash,status,mfa_required)
@@ -325,7 +341,7 @@ test('legal approver can record evidence-backed approval without unlocking missi
   expect(evidence.rows[0]).toBeTruthy();
   const organizationId = evidence.rows[0]!.organization_id;
   const legalEmail = `legal-${unique}@example.invalid`;
-  await systemDb(async (db) => {
+  await migrationFixtureDb(async (db) => {
     const user = await db.query<{ id: string }>(
       `insert into users(email,full_name,password_hash,status,mfa_required)
        select $1,'Synthetic Legal Approver',password_hash,'active',true from users where email=$2 returning id`,
@@ -389,7 +405,7 @@ test('contractor portal requires MFA verification when MFA becomes required mid-
   await page.locator('input[name="password"]').fill(ownerPassword());
   await page.getByRole('button', { name: 'Sign in' }).click();
   await page.waitForURL(/portal/);
-  await systemDb(async (db) => {
+  await migrationFixtureDb(async (db) => {
     await db.query('update users set mfa_required=true where email=$1', [contractorEmail]);
     await db.query('update auth_sessions set mfa_verified=false where user_id=(select id from users where email=$1) and revoked_at is null', [contractorEmail]);
   });
@@ -398,7 +414,7 @@ test('contractor portal requires MFA verification when MFA becomes required mid-
     await page.waitForURL(/mfa-setup/);
     await expect(page.getByText(/multifactor/i).first()).toBeVisible();
   } finally {
-    await systemDb(async (db) => {
+    await migrationFixtureDb(async (db) => {
       await db.query('update users set mfa_required=false where email=$1', [contractorEmail]);
       await db.query('update auth_sessions set mfa_verified=true where user_id=(select id from users where email=$1) and revoked_at is null', [contractorEmail]);
     });
@@ -424,7 +440,7 @@ test('administration identity forms persist one-time reset idempotency keys', as
     [ownerEmail, resetKey]
   ));
   expect(Number(persisted.rows[0]!.count)).toBe(1);
-  await systemDb(async (db) => db.query(
+  await migrationFixtureDb(async (db) => db.query(
     `delete from password_reset_tokens prt using users u where prt.user_id=u.id and u.email=$1 and prt.idempotency_key=$2`,
     [ownerEmail, resetKey]
   ));

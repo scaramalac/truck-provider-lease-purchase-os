@@ -2,6 +2,7 @@ import '../load-env-helper';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import ts from 'typescript';
 import { migrationFixtureDb, requireMigrationOwnerFixtureDatabaseUrl } from '@/scripts/fixture-db';
 
 const migrationUrl = 'postgresql://migration_owner:secret@localhost:5432/fixtures';
@@ -26,6 +27,77 @@ function repoSourceFiles() {
   return ['app', 'lib', 'scripts', 'tests'].flatMap((dir) => sourceFiles(path.join(process.cwd(), dir))).map((file) => path.relative(process.cwd(), file).replace(/\\/g, '/'));
 }
 
+type ExecutableSecretRead = {
+  file: string;
+  line: number;
+  sql: string;
+};
+
+function templateText(node: ts.Expression): string | null {
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
+  if (ts.isTemplateExpression(node)) {
+    let out = node.head.text;
+    for (const span of node.templateSpans) out += '${expression}' + span.literal.text;
+    return out;
+  }
+  return null;
+}
+
+function executableMfaSecretReads(): ExecutableSecretRead[] {
+  const rows: ExecutableSecretRead[] = [];
+  for (const file of repoSourceFiles()) {
+    if (file.startsWith('tests/contracts/')) continue;
+    const absolute = path.join(process.cwd(), file);
+    const text = fs.readFileSync(absolute, 'utf8');
+    const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
+    const lineOf = (pos: number) => source.getLineAndCharacterOfPosition(pos).line + 1;
+    const declaredSql = new Map<string, { sql: string; pos: number }>();
+    const collectDeclarations = (scope: ts.SourceFile | ts.Block) => {
+      for (const statement of scope.statements) {
+        if (!ts.isVariableStatement(statement)) continue;
+        for (const declaration of statement.declarationList.declarations) {
+          if (!ts.isIdentifier(declaration.name) || !declaration.initializer) continue;
+          const sql = templateText(declaration.initializer);
+          if (sql !== null) declaredSql.set(declaration.name.text, { sql, pos: declaration.initializer.getStart(source) });
+        }
+      }
+    };
+    collectDeclarations(source);
+    const visit = (node: ts.Node) => {
+      const functionBody = ts.isFunctionLike(node) ? (node as ts.FunctionLikeDeclaration).body : undefined;
+      if (functionBody && ts.isBlock(functionBody)) collectDeclarations(functionBody);
+      if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'query') {
+        const argument = node.arguments[0];
+        let sql: string | null = null;
+        let sqlPos = node.getStart(source);
+        if (argument) {
+          sql = templateText(argument);
+          sqlPos = argument.getStart(source);
+          if (sql === null && ts.isIdentifier(argument)) {
+            const declared = declaredSql.get(argument.text);
+            if (declared) {
+              sql = declared.sql;
+              sqlPos = declared.pos;
+            }
+          }
+        }
+        if (sql !== null && /\bselect\b/i.test(sql) && /\bsecret_ciphertext\b/i.test(sql)) {
+          const tableMatch = /\b(?:from|join)\s+(?:public\.)?mfa_enrollments\b/i.exec(sql);
+          if (tableMatch) {
+            rows.push({
+              file,
+              line: lineOf(sqlPos) + sql.slice(0, tableMatch.index).split('\n').length - 1,
+              sql: sql.replace(/\s+/g, ' ').trim()
+            });
+          }
+        }
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(source);
+  }
+  return rows.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line);
+}
 
 describe('non-production migration-owner fixture access', () => {
   it('requires an explicit migration database URL', () => {
@@ -104,6 +176,30 @@ describe('non-production migration-owner fixture access', () => {
     const databaseFoundation = fs.readFileSync(path.join(process.cwd(), 'tests/unit/database-foundation.test.ts'), 'utf8');
     expect(databaseFoundation).toContain('prevents audit event mutation');
     expect(databaseFoundation).toContain('update audit_events set action=\'tampered\' where id=$1');
+  });
+
+  it('machine-ratchets sign-in arrangement MFA secret read-backs with one pending Gate-C exception', () => {
+    const pendingGateCException = {
+      file: 'tests/unit/cut-core-auth-conformance.test.ts',
+      line: 220,
+      disposition: 'pending-Gate-C',
+      owner: 'Gate-C evidence-read classification lane',
+      removeWhen: 'the Gate-C evidence lane resolves this oracle read'
+    } as const;
+    const reads = executableMfaSecretReads();
+    const isRegisteredException = (read: ExecutableSecretRead) => read.file === pendingGateCException.file && read.line === pendingGateCException.line;
+    expect(reads.filter((read) => !isRegisteredException(read))).toEqual([]);
+    expect(reads.filter((read) => read.file === pendingGateCException.file).map((read) => ({
+      line: read.line,
+      disposition: pendingGateCException.disposition,
+      owner: pendingGateCException.owner,
+      removeWhen: pendingGateCException.removeWhen
+    }))).toEqual([{
+      line: pendingGateCException.line,
+      disposition: 'pending-Gate-C',
+      owner: 'Gate-C evidence-read classification lane',
+      removeWhen: 'the Gate-C evidence lane resolves this oracle read'
+    }]);
   });
 
   it('executes through the migration owner while preserving the database system actor context', async () => {
