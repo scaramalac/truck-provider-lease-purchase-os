@@ -14,8 +14,8 @@
     "enforced": true,
     "rule": "exact-target SQL inside a shared helper is attributed to every reachable caller; any runtime or unresolved reachable caller is a violation"
   },
-  "controlled_baseline_at_generation": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
-  "corrected_audit_input": "https://app.devin.ai/attachments/3bd6ee6a-ab83-409a-911e-801079285f8a/corrected-gatec-independent-audit-report.md",
+  "controlled_baseline_at_generation": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
+  "corrected_audit_input": "post-integration closure correction: direct database-side crypt() is security-approved for gatec-008/010; no auth_password_matches helper conversion or new AUTH-B migration surface",
   "data_classification": {
     "per_row": "current_machine_registration.data_classification_machine plus prose data_classification",
     "vocabulary": [
@@ -36,13 +36,45 @@
     "enforced": true,
     "rule": "every query whose first argument is not completely statically resolved is a hard violation unless exactly registered"
   },
-  "implementation_commit_scope": "immutable clean detached scan input containing scanner/registry/retained-file implementation; artifact JSON commits are outside scanner scope and do not alter the scanned TypeScript surface",
-  "implementation_commit_sha": "3f946662ccb7269d0da65fcbc72c9797705f0c73",
+  "implementation_commit_scope": "Gate-C closure registry fidelity, migrationDb execution-time authority validation, and zero-row-aware MFA metadata expression; evidence artifact/addendum committed separately",
+  "implementation_commit_sha": "e5f032269ffb8bf932b4aa1744e68ed79181b0d8",
   "interpolation_conservatism": {
     "enforced": true,
     "rule": "unresolved interpolation in SQL mentioning any target table is a hard violation regardless of literal column fragments"
   },
   "matrix_audit_input": "https://app.devin.ai/attachments/9546ad5c-1bdd-49b1-82bf-cb25b222e392/gatec-matrix-independent-audit-report.md",
+  "migration_owner_execution_authority": {
+    "exact_normalized_sql": "select d.datname database_name,current_user current_role from pg_catalog.pg_database d where d.datname=current_database()",
+    "fail_closed_checks": [
+      "nonproduction APP_ENV/NODE_ENV",
+      "exact migration URL database identity",
+      "production-like pg_database.datname rejection",
+      "current_user exact migration role equality",
+      "distinctness from configured runtime actor roles"
+    ],
+    "registration": {
+      "approval_source": "security final adjudication event-01a2704e03e27ebdb56c5ade77a30bf8",
+      "data_classification": "database identity metadata only; no application or target-table data",
+      "data_classification_machine": "nonsecret-runtime-metadata",
+      "disposition": "registered-migration-owner-execution-authority-verification",
+      "file": "scripts/fixture-db.ts",
+      "line": 54,
+      "line_semantics": "scanner SQL occurrence line for present rows; original stable inventory line for converted-absent rows",
+      "operation": "select",
+      "owner": "Agent1 Gate-C evidence lane",
+      "presence": "required",
+      "removal_condition": "Remove only if migration-owner execution authority is verified by a stronger machine-pinned mechanism.",
+      "sql_sha256": "880443ab3cb4fb0638e5a1f41e1f917ae562d03df40848eb26855a4a6354f215",
+      "target_tables": [],
+      "wrapper": "mixed"
+    },
+    "shared_by": [
+      "migrationDb",
+      "migrationFixtureDb",
+      "migrationOwnerDbClient"
+    ],
+    "wrapper_attribution_note": "scan effective wrapper is mixed because the shared authority verification helper is physically reachable through all three migration-owner wrappers; the exact query shape is pinned by scan-080"
+  },
   "physical_wrapper_proof": {
     "enforced": true,
     "physically_unproven_target_row_count": 1,
@@ -180,7 +212,7 @@
     "validated_by": "tests/unit/nonproduction-fixture-db.test.ts positive-controls detect scanner evasion forms instead of producing vacuous green"
   },
   "removal_conditions": "per-row current_machine_registration.removal_condition is required; converted-absent rows are permanent absence proofs rather than exemptions",
-  "reproducibility_command": "npx tsx scripts/generate-gate-c-scan-artifact.ts --root <repository> --baseline 6fc84cc3903145897b8d504fc9b69172b2f6d4c4 --implementation-commit 3f946662ccb7269d0da65fcbc72c9797705f0c73 --out docs/evidence/gate-c-final-zero-count-scan.json",
+  "reproducibility_command": "npx tsx scripts/generate-gate-c-scan-artifact.ts --root <repository> --baseline cb086b1be5fbfb3a80e47a72f98a4e28da84a967 --implementation-commit e5f032269ffb8bf932b4aa1744e68ed79181b0d8 --out docs/evidence/gate-c-final-zero-count-scan.json",
   "row_count": 31,
   "rows": [
     {
@@ -241,23 +273,23 @@
       }
     },
     {
-      "adjudication_status": "security-adjudicated browser proof shape; implementation pending Agent5; closure commit must flip this exact row from external-pending to integrated-governed-evidence only after Agent5 integration",
+      "adjudication_status": "integrated governed behavior evidence; closure security sign-off recorded",
       "caller_aware_attribution": [
-        "tests/e2e/auth-shell.spec.ts:438 lexically inside systemDb"
+        "original direct row absent; no active caller attribution exists"
       ],
       "classification": "behavior-inferential",
-      "closure_transition": "must flip exact row from external-pending to integrated governed/oracle disposition in the same Gate-C closure commit after the owning agent PR integrates",
+      "closure_transition": null,
       "current_machine_registration": {
-        "approval_source": "coordinator Gate-C security adjudication 2026-12-13",
+        "approval_source": "security final adjudication event-01a2704e03e27ebdb56c5ade77a30bf8 and closure integration event-01a2704145a171a89e97961dc081dd60",
         "data_classification": "behavioral reset-link/idempotency outcome",
-        "data_classification_machine": "runtime-behavior-metadata",
-        "disposition": "external-pending-agent5-governed-evidence-lane",
+        "data_classification_machine": "nonsecret-runtime-metadata",
+        "disposition": "integrated-governed-behavior-evidence",
         "file": "tests/e2e/auth-shell.spec.ts",
         "line": 438,
         "line_semantics": "scanner SQL occurrence line for present rows; original stable inventory line for converted-absent rows",
         "operation": "select",
         "owner": "Agent5 e2e evidence implementation lane",
-        "presence": "required",
+        "presence": "converted-absent",
         "removal_condition": "None; conversion is complete unless security requires stronger duplicate-use behavior evidence.",
         "sql_sha256": "9c01b57b04214704199a9edf308da4e248a1032a4c5692f22eeca9b2373052b4",
         "target_tables": [
@@ -271,23 +303,25 @@
         "before_after_pair": "Before: `expect(Number(persisted.rows[0]!.count)).toBe(1)`. After: visible first reset URL, duplicate-submit message \u201cno second reset token was created\u201d, and URL removal.",
         "exact_final_sql": null,
         "exact_final_sql_sha256": null,
-        "lane_and_exemption_scope": "browser runtime behavior only; no database evidence read",
+        "exact_final_sql_statement_sha256": null,
+        "exact_final_sql_statements": null,
+        "lane_and_exemption_scope": "runtime governed behavior/evidence only; migration-owner oracle categorically prohibited in runtime/e2e behavior tests",
         "output_shape": "positive first visible working reset URL, then exact-key duplicate stable copy \u201cDuplicate reset request already processed. Use the original reset link; no second reset token was created.\u201d and URL removal"
       },
       "id": "gatec-002",
       "implementation_truth": {
-        "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
-        "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
-        "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "3f946662ccb7269d0da65fcbc72c9797705f0c73",
-        "implementation_observation": "original direct systemDb row remains exactly registered pending owning agent integration",
-        "implementation_status": "external-pending-not-implemented-in-this-lane"
+        "controlled_baseline_observation": "integrated final implementation present at controlled baseline",
+        "controlled_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
+        "final_artifact_rule": "the immutable implementation input is the exact commit scanned by the closure artifact; controlled-baseline identity is recorded separately and never branch-based",
+        "implementation_commit_sha": "e5f032269ffb8bf932b4aa1744e68ed79181b0d8",
+        "implementation_observation": "original direct systemDb evidence SQL is absent at immutable implementation input; reappearance is an unregistered runtime hard failure",
+        "implementation_status": "integrated-closure-registered"
       },
       "necessity_rationale": "Runtime/e2e behavior evidence may not use migration-owner oracle reads; exact-key idempotent creation must be inferred through governed browser behavior using the same hidden idempotency key for both submissions.",
       "physical_wrapper_proof": {
         "effective_wrapper": "systemDb",
-        "proof_rule": "physical callback/call-graph wrapper attribution only; TypeScript brands/casts are not accepted",
-        "status": "physical",
+        "proof_rule": "converted-absent original runtime row; physical scanner verifies exact absence and reappearance as an unregistered violation",
+        "status": "absent-original",
         "wrapper_detail": null
       },
       "stable_inventory_identity": {
@@ -299,23 +333,23 @@
       }
     },
     {
-      "adjudication_status": "security-adjudicated metadata-only governed replacement; implementation pending Agent5; closure commit must flip this exact row from external-pending to integrated-governed-evidence only after Agent5 integration",
+      "adjudication_status": "integrated governed metadata evidence; closure security sign-off recorded",
       "caller_aware_attribution": [
-        "tests/e2e/mfa-setup.spec.ts:32 lexically inside systemDb"
+        "original direct row absent; no active caller attribution exists"
       ],
       "classification": "governed replacement",
-      "closure_transition": "must flip exact row from external-pending to integrated governed/oracle disposition in the same Gate-C closure commit after the owning agent PR integrates",
+      "closure_transition": null,
       "current_machine_registration": {
-        "approval_source": "coordinator Gate-C security adjudication 2026-12-13",
-        "data_classification": "nonsecret governed enrollment metadata projection",
-        "data_classification_machine": "nonsecret-governed-metadata-projection",
-        "disposition": "external-pending-agent5-governed-evidence-lane",
+        "approval_source": "security final adjudication event-01a2704e03e27ebdb56c5ade77a30bf8 and closure integration event-01a2704145a171a89e97961dc081dd60",
+        "data_classification": "nonsecret governed session/enrollment metadata projection",
+        "data_classification_machine": "nonsecret-runtime-metadata",
+        "disposition": "integrated-governed-metadata-evidence",
         "file": "tests/e2e/mfa-setup.spec.ts",
         "line": 32,
         "line_semantics": "scanner SQL occurrence line for present rows; original stable inventory line for converted-absent rows",
         "operation": "select",
         "owner": "Agent5 e2e evidence implementation lane",
-        "presence": "required",
+        "presence": "converted-absent",
         "removal_condition": "Remove only if the governed enrollment-read contract is replaced by a stronger runtime interface.",
         "sql_sha256": "d58a2891e20c56fd7042bee14ac48866c8457aef9dbc6a5362e4cfdafb552222",
         "target_tables": [
@@ -327,28 +361,33 @@
       "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
       "final_evidence": {
         "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
-        "exact_final_sql": "select confirmed_at from auth_mfa_enrollment_read($1)",
-        "exact_final_sql_sha256": "a92c932c04c38ad949a7282e61c0fe6bbdd925f283df3d3140b9a3317ccf276f",
-        "exact_final_sql_statements": [
-          "select confirmed_at from auth_mfa_enrollment_read($1)"
+        "exact_final_sql": "select email,mfa_enabled from public.auth_resolve_session($1,false)",
+        "exact_final_sql_sha256": "2eb51dc036a7f5ec0eedfa69e8cc807146b93eb8228a5674b925eb233325f9f9",
+        "exact_final_sql_statement_sha256": [
+          "2eb51dc036a7f5ec0eedfa69e8cc807146b93eb8228a5674b925eb233325f9f9",
+          "df67967f95895b0928fd3618a7fa4d2a12cf8f194d13acbe0ed80ce46644a4b5"
         ],
-        "lane_and_exemption_scope": "anonymous/runtime governed read; metadata cardinality only",
-        "output_shape": "cardinality/count derived only from confirmed_at metadata projection; secret_package is neither selected nor asserted"
+        "exact_final_sql_statements": [
+          "select email,mfa_enabled from public.auth_resolve_session($1,false)",
+          "select confirmed_at from public.auth_mfa_enrollment_read($1)"
+        ],
+        "lane_and_exemption_scope": "runtime governed behavior/evidence only; migration-owner oracle categorically prohibited in runtime/e2e behavior tests",
+        "output_shape": "governed enrollment row cardinality using confirmed_at metadata projection only; secret_package neither selected nor asserted"
       },
       "id": "gatec-003",
       "implementation_truth": {
-        "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
-        "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
-        "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "3f946662ccb7269d0da65fcbc72c9797705f0c73",
-        "implementation_observation": "original direct systemDb row remains exactly registered pending owning agent integration",
-        "implementation_status": "external-pending-not-implemented-in-this-lane"
+        "controlled_baseline_observation": "integrated final implementation present at controlled baseline",
+        "controlled_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
+        "final_artifact_rule": "the immutable implementation input is the exact commit scanned by the closure artifact; controlled-baseline identity is recorded separately and never branch-based",
+        "implementation_commit_sha": "e5f032269ffb8bf932b4aa1744e68ed79181b0d8",
+        "implementation_observation": "original direct systemDb evidence SQL is absent at immutable implementation input; reappearance is an unregistered runtime hard failure",
+        "implementation_status": "integrated-closure-registered"
       },
       "necessity_rationale": "Runtime/e2e behavior evidence may not use migration-owner oracle reads; the enrollment secret is fixture-arranged/test-controlled and only enrollment existence cardinality is needed.",
       "physical_wrapper_proof": {
         "effective_wrapper": "systemDb",
-        "proof_rule": "physical callback/call-graph wrapper attribution only; TypeScript brands/casts are not accepted",
-        "status": "physical",
+        "proof_rule": "converted-absent original runtime row; physical scanner verifies exact absence and reappearance as an unregistered violation",
+        "status": "absent-original",
         "wrapper_detail": null
       },
       "stable_inventory_identity": {
@@ -360,23 +399,23 @@
       }
     },
     {
-      "adjudication_status": "security-adjudicated metadata-only governed replacement; implementation pending Agent5; closure commit must flip this exact row from external-pending to integrated-governed-evidence only after Agent5 integration",
+      "adjudication_status": "integrated governed metadata evidence; closure security sign-off recorded; confirmed uses explicit zero-row-aware rows.length presence semantics",
       "caller_aware_attribution": [
-        "tests/e2e/mfa-setup.spec.ts:87 lexically inside systemDb"
+        "original direct row absent; no active caller attribution exists"
       ],
       "classification": "governed replacement",
-      "closure_transition": "must flip exact row from external-pending to integrated governed/oracle disposition in the same Gate-C closure commit after the owning agent PR integrates",
+      "closure_transition": null,
       "current_machine_registration": {
-        "approval_source": "coordinator Gate-C security adjudication 2026-12-13",
-        "data_classification": "nonsecret boolean governed session/enrollment metadata projection",
-        "data_classification_machine": "nonsecret-governed-metadata-projection",
-        "disposition": "external-pending-agent5-governed-evidence-lane",
+        "approval_source": "security final adjudication event-01a2704e03e27ebdb56c5ade77a30bf8 and closure integration event-01a2704145a171a89e97961dc081dd60",
+        "data_classification": "nonsecret governed session/enrollment metadata projection",
+        "data_classification_machine": "nonsecret-runtime-metadata",
+        "disposition": "integrated-governed-metadata-evidence",
         "file": "tests/e2e/mfa-setup.spec.ts",
         "line": 87,
         "line_semantics": "scanner SQL occurrence line for present rows; original stable inventory line for converted-absent rows",
         "operation": "select",
         "owner": "Agent5 e2e evidence implementation lane",
-        "presence": "required",
+        "presence": "converted-absent",
         "removal_condition": "Remove only if a single governed MFA state projection replaces the two-function observation.",
         "sql_sha256": "3ccfd051636bf8f95869029352b5b905f5fe21e7f15650932af9054197713852",
         "target_tables": [
@@ -388,33 +427,33 @@
       "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
       "final_evidence": {
         "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
-        "exact_final_sql": "select confirmed_at from auth_mfa_enrollment_read($1)",
-        "exact_final_sql_sha256": "a92c932c04c38ad949a7282e61c0fe6bbdd925f283df3d3140b9a3317ccf276f",
+        "exact_final_sql": "select email,mfa_enabled from public.auth_resolve_session($1,false)",
+        "exact_final_sql_sha256": "2eb51dc036a7f5ec0eedfa69e8cc807146b93eb8228a5674b925eb233325f9f9",
         "exact_final_sql_statement_sha256": [
-          "a92c932c04c38ad949a7282e61c0fe6bbdd925f283df3d3140b9a3317ccf276f",
-          "adf8fd2d3198a6520d5f34a07aa6c589c05de0d3cd2abcd994070f187d53f4a5"
+          "2eb51dc036a7f5ec0eedfa69e8cc807146b93eb8228a5674b925eb233325f9f9",
+          "df67967f95895b0928fd3618a7fa4d2a12cf8f194d13acbe0ed80ce46644a4b5"
         ],
         "exact_final_sql_statements": [
-          "select confirmed_at from auth_mfa_enrollment_read($1)",
-          "select mfa_enabled from auth_resolve_session($1,false)"
+          "select email,mfa_enabled from public.auth_resolve_session($1,false)",
+          "select confirmed_at from public.auth_mfa_enrollment_read($1)"
         ],
-        "lane_and_exemption_scope": "anonymous/runtime governed reads; metadata only",
-        "output_shape": "derived mfa_enabled/confirmed metadata from two separately executable governed statements; secret_package is neither selected nor asserted"
+        "lane_and_exemption_scope": "runtime governed behavior/evidence only; migration-owner oracle categorically prohibited in runtime/e2e behavior tests",
+        "output_shape": "derived mfa_enabled plus zero-row-aware confirmed presence semantics from separately executable governed metadata projections; secret_package neither selected nor asserted"
       },
       "id": "gatec-004",
       "implementation_truth": {
-        "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
-        "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
-        "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "3f946662ccb7269d0da65fcbc72c9797705f0c73",
-        "implementation_observation": "original direct systemDb row remains exactly registered pending owning agent integration",
-        "implementation_status": "external-pending-not-implemented-in-this-lane"
+        "controlled_baseline_observation": "integrated governed implementation present at controlled baseline, with zero-row presence expression defect corrected by this closure lane",
+        "controlled_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
+        "final_artifact_rule": "the immutable implementation input is the exact commit scanned by the closure artifact; controlled-baseline identity is recorded separately and never branch-based",
+        "implementation_commit_sha": "e5f032269ffb8bf932b4aa1744e68ed79181b0d8",
+        "implementation_observation": "original direct systemDb evidence SQL is absent at immutable implementation input; reappearance is an unregistered runtime hard failure",
+        "implementation_status": "integrated-closure-registered"
       },
       "necessity_rationale": "Runtime/e2e behavior evidence may not use migration-owner oracle reads; only confirmed/enabled metadata is needed and the enrollment secret is fixture-arranged/test-controlled.",
       "physical_wrapper_proof": {
         "effective_wrapper": "systemDb",
-        "proof_rule": "physical callback/call-graph wrapper attribution only; TypeScript brands/casts are not accepted",
-        "status": "physical",
+        "proof_rule": "converted-absent original runtime row; physical scanner verifies exact absence and reappearance as an unregistered violation",
+        "status": "absent-original",
         "wrapper_detail": null
       },
       "stable_inventory_identity": {
@@ -426,19 +465,19 @@
       }
     },
     {
-      "adjudication_status": "implementation pending Agent4; final oracle necessity binding; closure commit must flip this exact row from external-pending to integrated-oracle only after Agent4 integration",
+      "adjudication_status": "integrated conformance oracle; exact wrapper/line/SQL registration active at closure",
       "caller_aware_attribution": [
-        "tests/unit/admin-users-cut-conformance.test.ts:163 lexically inside systemDb"
+        "tests/unit/admin-users-cut-conformance.test.ts:169 lexically inside migrationDb"
       ],
       "classification": "oracle",
-      "closure_transition": "must flip exact row from external-pending to integrated governed/oracle disposition in the same Gate-C closure commit after the owning agent PR integrates",
+      "closure_transition": null,
       "current_machine_registration": {
-        "approval_source": "coordinator Gate-C security adjudication 2026-12-13",
+        "approval_source": "security final adjudication event-01a2704e03e27ebdb56c5ade77a30bf8 and closure integration event-01a2704145a171a89e97961dc081dd60",
         "data_classification": "nonsecret aggregate counts",
         "data_classification_machine": "nonsecret-aggregate-count",
-        "disposition": "external-pending-agent4-oracle-implementation",
+        "disposition": "integrated-conformance-oracle",
         "file": "tests/unit/admin-users-cut-conformance.test.ts",
-        "line": 163,
+        "line": 169,
         "line_semantics": "scanner SQL occurrence line for present rows; original stable inventory line for converted-absent rows",
         "operation": "select",
         "owner": "Agent4 admin-users evidence implementation lane",
@@ -448,28 +487,34 @@
         "target_tables": [
           "users"
         ],
-        "wrapper": "systemDb"
+        "wrapper": "migrationDb"
       },
       "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
       "final_evidence": {
         "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
         "exact_final_sql": "select (select count(*)::text from users where email=$2) user_count, (select count(*)::text from organization_memberships om join users u on u.id=om.user_id where om.organization_id=$1 and u.email=$2) membership_count, (select count(*)::text from auth_invitations ai where ai.organization_id=$1 and ai.email=$2) invitation_count, (select count(*)::text from auth_invitations ai where ai.organization_id=$1 and ai.email=$2 and ai.accepted_at is null and ai.revoked_at is null) unresolved_count, (select count(*)::text from auth_invitations ai where ai.organization_id=$1 and ai.email=$2 and ai.accepted_at is not null) accepted_count, (select count(*)::text from audit_events ae join auth_invitations ai on ai.id=ae.entity_id where ai.organization_id=$1 and ai.email=$2 and ae.action in ('user.invited','user.invite_duplicate_retry','user.invite_conflict_rejected','user.invitation_accepted')) audit_count",
         "exact_final_sql_sha256": "94a95d8a183961fc88b52a7e13965e493b56a818fef42bb3b1a59f454cd8c69b",
-        "lane_and_exemption_scope": "migrationDb inside admin-users conformance oracle only",
-        "output_shape": "nonsecret aggregate counts"
+        "exact_final_sql_statement_sha256": [
+          "94a95d8a183961fc88b52a7e13965e493b56a818fef42bb3b1a59f454cd8c69b"
+        ],
+        "exact_final_sql_statements": [
+          "select (select count(*)::text from users where email=$2) user_count, (select count(*)::text from organization_memberships om join users u on u.id=om.user_id where om.organization_id=$1 and u.email=$2) membership_count, (select count(*)::text from auth_invitations ai where ai.organization_id=$1 and ai.email=$2) invitation_count, (select count(*)::text from auth_invitations ai where ai.organization_id=$1 and ai.email=$2 and ai.accepted_at is null and ai.revoked_at is null) unresolved_count, (select count(*)::text from auth_invitations ai where ai.organization_id=$1 and ai.email=$2 and ai.accepted_at is not null) accepted_count, (select count(*)::text from audit_events ae join auth_invitations ai on ai.id=ae.entity_id where ai.organization_id=$1 and ai.email=$2 and ae.action in ('user.invited','user.invite_duplicate_retry','user.invite_conflict_rejected','user.invitation_accepted')) audit_count"
+        ],
+        "lane_and_exemption_scope": "migrationDb inside admin-users conformance oracle only; physically verified nonproduction migration-owner authority at execution time",
+        "output_shape": "unchanged count/nonsecret oracle output through verified migrationDb conformance lane"
       },
       "id": "gatec-005",
       "implementation_truth": {
-        "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
-        "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
-        "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "3f946662ccb7269d0da65fcbc72c9797705f0c73",
-        "implementation_observation": "original direct systemDb row remains exactly registered pending owning agent integration",
-        "implementation_status": "external-pending-not-implemented-in-this-lane"
+        "controlled_baseline_observation": "integrated final implementation present at controlled baseline",
+        "controlled_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
+        "final_artifact_rule": "the immutable implementation input is the exact commit scanned by the closure artifact; controlled-baseline identity is recorded separately and never branch-based",
+        "implementation_commit_sha": "e5f032269ffb8bf932b4aa1744e68ed79181b0d8",
+        "implementation_observation": "exact registered conformance-oracle SQL is present through physical migrationDb at immutable implementation input",
+        "implementation_status": "integrated-closure-registered"
       },
       "necessity_rationale": "Exact isolated aggregate contract state is required for this conformance assertion and is not contract-completely runtime-observable noncircularly; final output is count/nonsecret only.",
       "physical_wrapper_proof": {
-        "effective_wrapper": "systemDb",
+        "effective_wrapper": "migrationDb",
         "proof_rule": "physical callback/call-graph wrapper attribution only; TypeScript brands/casts are not accepted",
         "status": "physical",
         "wrapper_detail": null
@@ -483,19 +528,19 @@
       }
     },
     {
-      "adjudication_status": "implementation pending Agent4; final oracle necessity binding; closure commit must flip this exact row from external-pending to integrated-oracle only after Agent4 integration",
+      "adjudication_status": "integrated conformance oracle; exact wrapper/line/SQL registration active at closure",
       "caller_aware_attribution": [
-        "tests/unit/admin-users-cut-conformance.test.ts:186 lexically inside systemDb"
+        "tests/unit/admin-users-cut-conformance.test.ts:192 lexically inside migrationDb"
       ],
       "classification": "oracle",
-      "closure_transition": "must flip exact row from external-pending to integrated governed/oracle disposition in the same Gate-C closure commit after the owning agent PR integrates",
+      "closure_transition": null,
       "current_machine_registration": {
-        "approval_source": "coordinator Gate-C security adjudication 2026-12-13",
+        "approval_source": "security final adjudication event-01a2704e03e27ebdb56c5ade77a30bf8 and closure integration event-01a2704145a171a89e97961dc081dd60",
         "data_classification": "nonsecret aggregate counts",
         "data_classification_machine": "nonsecret-aggregate-count",
-        "disposition": "external-pending-agent4-oracle-implementation",
+        "disposition": "integrated-conformance-oracle",
         "file": "tests/unit/admin-users-cut-conformance.test.ts",
-        "line": 186,
+        "line": 192,
         "line_semantics": "scanner SQL occurrence line for present rows; original stable inventory line for converted-absent rows",
         "operation": "select",
         "owner": "Agent4 admin-users evidence implementation lane",
@@ -505,28 +550,34 @@
         "target_tables": [
           "password_reset_tokens"
         ],
-        "wrapper": "systemDb"
+        "wrapper": "migrationDb"
       },
       "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
       "final_evidence": {
         "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
         "exact_final_sql": "select count(*)::text total_count, count(*) filter(where used_at is null and revoked_at is null)::text unresolved_count, count(*) filter(where used_at is not null)::text used_count, count(*) filter(where revoked_at is not null)::text revoked_count from password_reset_tokens where user_id=$1",
         "exact_final_sql_sha256": "37aef6e5cfe54ff5d24ccdfe75d1ace41712eaa27f6cee3ebfa4e14a6298e8de",
-        "lane_and_exemption_scope": "migrationDb inside admin-users conformance oracle only",
-        "output_shape": "nonsecret aggregate counts"
+        "exact_final_sql_statement_sha256": [
+          "37aef6e5cfe54ff5d24ccdfe75d1ace41712eaa27f6cee3ebfa4e14a6298e8de"
+        ],
+        "exact_final_sql_statements": [
+          "select count(*)::text total_count, count(*) filter(where used_at is null and revoked_at is null)::text unresolved_count, count(*) filter(where used_at is not null)::text used_count, count(*) filter(where revoked_at is not null)::text revoked_count from password_reset_tokens where user_id=$1"
+        ],
+        "lane_and_exemption_scope": "migrationDb inside admin-users conformance oracle only; physically verified nonproduction migration-owner authority at execution time",
+        "output_shape": "unchanged count/nonsecret oracle output through verified migrationDb conformance lane"
       },
       "id": "gatec-006",
       "implementation_truth": {
-        "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
-        "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
-        "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "3f946662ccb7269d0da65fcbc72c9797705f0c73",
-        "implementation_observation": "original direct systemDb row remains exactly registered pending owning agent integration",
-        "implementation_status": "external-pending-not-implemented-in-this-lane"
+        "controlled_baseline_observation": "integrated final implementation present at controlled baseline",
+        "controlled_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
+        "final_artifact_rule": "the immutable implementation input is the exact commit scanned by the closure artifact; controlled-baseline identity is recorded separately and never branch-based",
+        "implementation_commit_sha": "e5f032269ffb8bf932b4aa1744e68ed79181b0d8",
+        "implementation_observation": "exact registered conformance-oracle SQL is present through physical migrationDb at immutable implementation input",
+        "implementation_status": "integrated-closure-registered"
       },
       "necessity_rationale": "Exact isolated aggregate contract state is required for this conformance assertion and is not contract-completely runtime-observable noncircularly; final output is count/nonsecret only.",
       "physical_wrapper_proof": {
-        "effective_wrapper": "systemDb",
+        "effective_wrapper": "migrationDb",
         "proof_rule": "physical callback/call-graph wrapper attribution only; TypeScript brands/casts are not accepted",
         "status": "physical",
         "wrapper_detail": null
@@ -540,19 +591,19 @@
       }
     },
     {
-      "adjudication_status": "implementation pending Agent4; final oracle necessity binding; closure commit must flip this exact row from external-pending to integrated-oracle only after Agent4 integration",
+      "adjudication_status": "integrated conformance oracle; exact wrapper/line/SQL registration active at closure",
       "caller_aware_attribution": [
-        "tests/unit/admin-users-cut-conformance.test.ts:229 lexically inside systemDb"
+        "tests/unit/admin-users-cut-conformance.test.ts:235 lexically inside migrationDb"
       ],
       "classification": "oracle",
-      "closure_transition": "must flip exact row from external-pending to integrated governed/oracle disposition in the same Gate-C closure commit after the owning agent PR integrates",
+      "closure_transition": null,
       "current_machine_registration": {
-        "approval_source": "coordinator Gate-C security adjudication 2026-12-13",
+        "approval_source": "security final adjudication event-01a2704e03e27ebdb56c5ade77a30bf8 and closure integration event-01a2704145a171a89e97961dc081dd60",
         "data_classification": "nonsecret aggregate counts",
         "data_classification_machine": "nonsecret-aggregate-count",
-        "disposition": "external-pending-agent4-oracle-implementation",
+        "disposition": "integrated-conformance-oracle",
         "file": "tests/unit/admin-users-cut-conformance.test.ts",
-        "line": 229,
+        "line": 235,
         "line_semantics": "scanner SQL occurrence line for present rows; original stable inventory line for converted-absent rows",
         "operation": "select",
         "owner": "Agent4 admin-users evidence implementation lane",
@@ -562,28 +613,34 @@
         "target_tables": [
           "auth_sessions"
         ],
-        "wrapper": "systemDb"
+        "wrapper": "migrationDb"
       },
       "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
       "final_evidence": {
         "before_after_pair": "No evidence-shape difference: assertion bodies and observed field shape remain byte-identical; only the execution lane/wrapper changes where applicable.",
         "exact_final_sql": "select (select count(*)::text from auth_sessions where user_id=$2 and revoked_at is null) target_active, (select count(*)::text from auth_sessions where user_id=$2 and revoked_at is not null) target_revoked, (select count(*)::text from auth_sessions where user_id=$3 and revoked_at is null) other_active, (select count(*)::text from audit_events where organization_id=$1 and entity_type='user' and entity_id=$2 and action in ('auth.sessions_revoked','user.sessions_revoked')) audit_count",
         "exact_final_sql_sha256": "345385214faa17c318bf158ec782fcf91d00de4847707ed11eed73b9d19670cf",
-        "lane_and_exemption_scope": "migrationDb inside admin-users conformance oracle only",
-        "output_shape": "nonsecret aggregate counts"
+        "exact_final_sql_statement_sha256": [
+          "345385214faa17c318bf158ec782fcf91d00de4847707ed11eed73b9d19670cf"
+        ],
+        "exact_final_sql_statements": [
+          "select (select count(*)::text from auth_sessions where user_id=$2 and revoked_at is null) target_active, (select count(*)::text from auth_sessions where user_id=$2 and revoked_at is not null) target_revoked, (select count(*)::text from auth_sessions where user_id=$3 and revoked_at is null) other_active, (select count(*)::text from audit_events where organization_id=$1 and entity_type='user' and entity_id=$2 and action in ('auth.sessions_revoked','user.sessions_revoked')) audit_count"
+        ],
+        "lane_and_exemption_scope": "migrationDb inside admin-users conformance oracle only; physically verified nonproduction migration-owner authority at execution time",
+        "output_shape": "unchanged count/nonsecret oracle output through verified migrationDb conformance lane"
       },
       "id": "gatec-007",
       "implementation_truth": {
-        "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
-        "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
-        "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "3f946662ccb7269d0da65fcbc72c9797705f0c73",
-        "implementation_observation": "original direct systemDb row remains exactly registered pending owning agent integration",
-        "implementation_status": "external-pending-not-implemented-in-this-lane"
+        "controlled_baseline_observation": "integrated final implementation present at controlled baseline",
+        "controlled_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
+        "final_artifact_rule": "the immutable implementation input is the exact commit scanned by the closure artifact; controlled-baseline identity is recorded separately and never branch-based",
+        "implementation_commit_sha": "e5f032269ffb8bf932b4aa1744e68ed79181b0d8",
+        "implementation_observation": "exact registered conformance-oracle SQL is present through physical migrationDb at immutable implementation input",
+        "implementation_status": "integrated-closure-registered"
       },
       "necessity_rationale": "Exact isolated aggregate contract state is required for this conformance assertion and is not contract-completely runtime-observable noncircularly; final output is count/nonsecret only.",
       "physical_wrapper_proof": {
-        "effective_wrapper": "systemDb",
+        "effective_wrapper": "migrationDb",
         "proof_rule": "physical callback/call-graph wrapper attribution only; TypeScript brands/casts are not accepted",
         "status": "physical",
         "wrapper_detail": null
@@ -597,50 +654,56 @@
       }
     },
     {
-      "adjudication_status": "implementation pending Agent4; booleanization is mandatory not optional; closure commit must flip this exact row from external-pending to integrated-boolean-oracle only after Agent4 integration",
+      "adjudication_status": "integrated boolean conformance oracle with explicit closure security sign-off; exact crypt/equality SQL registered as implemented",
       "caller_aware_attribution": [
-        "tests/unit/admin-users-cut-conformance.test.ts:350 lexically inside systemDb"
+        "tests/unit/admin-users-cut-conformance.test.ts:356 lexically inside migrationDb"
       ],
       "classification": "oracle",
-      "closure_transition": "must flip exact row from external-pending to integrated governed/oracle disposition in the same Gate-C closure commit after the owning agent PR integrates",
+      "closure_transition": null,
       "current_machine_registration": {
-        "approval_source": "coordinator Gate-C security adjudication 2026-12-13",
+        "approval_source": "security final adjudication event-01a2704e03e27ebdb56c5ade77a30bf8 and closure integration event-01a2704145a171a89e97961dc081dd60",
         "data_classification": "nonsecret state plus boolean-only password comparison",
         "data_classification_machine": "booleanized-sensitive-comparison",
-        "disposition": "external-pending-agent4-boolean-oracle-implementation",
+        "disposition": "integrated-boolean-conformance-oracle",
         "file": "tests/unit/admin-users-cut-conformance.test.ts",
-        "line": 350,
+        "line": 356,
         "line_semantics": "scanner SQL occurrence line for present rows; original stable inventory line for converted-absent rows",
         "operation": "select",
         "owner": "Agent4 admin-users evidence implementation lane",
         "presence": "required",
         "removal_condition": "Remove if a governed post-claim activation projection supplies equivalent noncircular evidence.",
-        "sql_sha256": "aad4a7dd551cf00a75e5ab75b997d7f7aab5ba158fc6c06e12196c292228f455",
+        "sql_sha256": "f2abe8a1c840105d9dee381577d7801a00a13e6499620a2fe8cd0a117263b49c",
         "target_tables": [
           "users"
         ],
-        "wrapper": "systemDb"
+        "wrapper": "migrationDb"
       },
       "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
       "final_evidence": {
         "before_after_pair": "Before: `bcrypt.compare(plaintext, activation.rows[0]!.password_hash)`. After: `expect(activation.rows[0]!.password_matches).toBe(true)` using boolean-only oracle state.",
-        "exact_final_sql": "select u.status user_status,om.membership_status, count(ur.id) filter(where ur.revoked_at is null and ur.role_code='dispatcher')::text active_roles, auth_password_matches(u.password_hash,$3) password_matches from users u join organization_memberships om on om.user_id=u.id and om.organization_id=$1 left join user_roles ur on ur.organization_id=om.organization_id and ur.user_id=u.id where u.email=$2 group by u.id,om.membership_status",
-        "exact_final_sql_sha256": "d296f60bb864fcdad322ad753d00a6599b4bad31a7c7389fb912fa7c1c2a11af",
-        "lane_and_exemption_scope": "migrationDb inside admin-users conformance oracle only; boolean/count/nonsecret output",
-        "output_shape": "nonsecret state plus boolean-only password comparison"
+        "exact_final_sql": "select u.status user_status,om.membership_status, count(ur.id) filter(where ur.revoked_at is null and ur.role_code='dispatcher')::text active_roles, (u.password_hash is not null and crypt($3,u.password_hash)=u.password_hash) password_matches from users u join organization_memberships om on om.user_id=u.id and om.organization_id=$1 left join user_roles ur on ur.organization_id=om.organization_id and ur.user_id=u.id where u.email=$2 group by u.id,om.membership_status",
+        "exact_final_sql_sha256": "f2abe8a1c840105d9dee381577d7801a00a13e6499620a2fe8cd0a117263b49c",
+        "exact_final_sql_statement_sha256": [
+          "f2abe8a1c840105d9dee381577d7801a00a13e6499620a2fe8cd0a117263b49c"
+        ],
+        "exact_final_sql_statements": [
+          "select u.status user_status,om.membership_status, count(ur.id) filter(where ur.revoked_at is null and ur.role_code='dispatcher')::text active_roles, (u.password_hash is not null and crypt($3,u.password_hash)=u.password_hash) password_matches from users u join organization_memberships om on om.user_id=u.id and om.organization_id=$1 left join user_roles ur on ur.organization_id=om.organization_id and ur.user_id=u.id where u.email=$2 group by u.id,om.membership_status"
+        ],
+        "lane_and_exemption_scope": "migrationDb inside admin-users conformance oracle only; physically verified nonproduction migration-owner authority at execution time",
+        "output_shape": "boolean-only sensitive comparison plus otherwise nonsecret/count output through verified migrationDb conformance lane"
       },
       "id": "gatec-008",
       "implementation_truth": {
-        "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
-        "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
-        "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "3f946662ccb7269d0da65fcbc72c9797705f0c73",
-        "implementation_observation": "original direct systemDb row remains exactly registered pending owning agent integration",
-        "implementation_status": "external-pending-not-implemented-in-this-lane"
+        "controlled_baseline_observation": "integrated final implementation present at controlled baseline",
+        "controlled_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
+        "final_artifact_rule": "the immutable implementation input is the exact commit scanned by the closure artifact; controlled-baseline identity is recorded separately and never branch-based",
+        "implementation_commit_sha": "e5f032269ffb8bf932b4aa1744e68ed79181b0d8",
+        "implementation_observation": "exact registered conformance-oracle SQL is present through physical migrationDb at immutable implementation input",
+        "implementation_status": "integrated-closure-registered"
       },
       "necessity_rationale": "Exact isolated contract state is required, but sensitive password/token material is boolean-only in the final conformance oracle because plaintext/token is test-controlled.",
       "physical_wrapper_proof": {
-        "effective_wrapper": "systemDb",
+        "effective_wrapper": "migrationDb",
         "proof_rule": "physical callback/call-graph wrapper attribution only; TypeScript brands/casts are not accepted",
         "status": "physical",
         "wrapper_detail": null
@@ -654,50 +717,56 @@
       }
     },
     {
-      "adjudication_status": "implementation pending Agent4; booleanization is mandatory not optional; closure commit must flip this exact row from external-pending to integrated-boolean-oracle only after Agent4 integration",
+      "adjudication_status": "integrated boolean conformance oracle with explicit closure security sign-off; exact crypt/equality SQL registered as implemented",
       "caller_aware_attribution": [
-        "tests/unit/admin-users-cut-conformance.test.ts:465 lexically inside systemDb"
+        "tests/unit/admin-users-cut-conformance.test.ts:466 lexically inside migrationDb"
       ],
       "classification": "oracle",
-      "closure_transition": "must flip exact row from external-pending to integrated governed/oracle disposition in the same Gate-C closure commit after the owning agent PR integrates",
+      "closure_transition": null,
       "current_machine_registration": {
-        "approval_source": "coordinator Gate-C security adjudication 2026-12-13",
+        "approval_source": "security final adjudication event-01a2704e03e27ebdb56c5ade77a30bf8 and closure integration event-01a2704145a171a89e97961dc081dd60",
         "data_classification": "boolean-only token-hash comparison",
         "data_classification_machine": "booleanized-sensitive-comparison",
-        "disposition": "external-pending-agent4-boolean-oracle-implementation",
+        "disposition": "integrated-boolean-conformance-oracle",
         "file": "tests/unit/admin-users-cut-conformance.test.ts",
-        "line": 465,
+        "line": 466,
         "line_semantics": "scanner SQL occurrence line for present rows; original stable inventory line for converted-absent rows",
         "operation": "select",
         "owner": "Agent4 admin-users evidence implementation lane",
         "presence": "required",
         "removal_condition": "Remove if a governed reset-claim proof makes the internal equality oracle unnecessary.",
-        "sql_sha256": "6747d7e4d98f448447a88dc76331d9e8bcc2af65322dc573aa2792ed8e02461c",
+        "sql_sha256": "97cee921bf476736d7664b7ff6d4953cea21ee95597f051792ffd1eb780a20db",
         "target_tables": [
           "password_reset_tokens"
         ],
-        "wrapper": "systemDb"
+        "wrapper": "migrationDb"
       },
       "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
       "final_evidence": {
         "before_after_pair": "Before: `expect(storedToken.rows[0]!.token_hash).toBe(hashToken(rawToken!))`. After: `expect(storedToken.rows[0]!.token_hash_matches).toBe(true)`.",
         "exact_final_sql": "select (token_hash=$2) token_hash_matches from password_reset_tokens where user_id=$1",
         "exact_final_sql_sha256": "97cee921bf476736d7664b7ff6d4953cea21ee95597f051792ffd1eb780a20db",
-        "lane_and_exemption_scope": "migrationDb inside admin-users conformance oracle only; boolean-only sensitive comparison",
-        "output_shape": "boolean-only token-hash comparison"
+        "exact_final_sql_statement_sha256": [
+          "97cee921bf476736d7664b7ff6d4953cea21ee95597f051792ffd1eb780a20db"
+        ],
+        "exact_final_sql_statements": [
+          "select (token_hash=$2) token_hash_matches from password_reset_tokens where user_id=$1"
+        ],
+        "lane_and_exemption_scope": "migrationDb inside admin-users conformance oracle only; physically verified nonproduction migration-owner authority at execution time",
+        "output_shape": "boolean-only sensitive comparison plus otherwise nonsecret/count output through verified migrationDb conformance lane"
       },
       "id": "gatec-009",
       "implementation_truth": {
-        "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
-        "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
-        "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "3f946662ccb7269d0da65fcbc72c9797705f0c73",
-        "implementation_observation": "original direct systemDb row remains exactly registered pending owning agent integration",
-        "implementation_status": "external-pending-not-implemented-in-this-lane"
+        "controlled_baseline_observation": "integrated final implementation present at controlled baseline",
+        "controlled_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
+        "final_artifact_rule": "the immutable implementation input is the exact commit scanned by the closure artifact; controlled-baseline identity is recorded separately and never branch-based",
+        "implementation_commit_sha": "e5f032269ffb8bf932b4aa1744e68ed79181b0d8",
+        "implementation_observation": "exact registered conformance-oracle SQL is present through physical migrationDb at immutable implementation input",
+        "implementation_status": "integrated-closure-registered"
       },
       "necessity_rationale": "Exact isolated contract state is required, but sensitive password/token material is boolean-only in the final conformance oracle because plaintext/token is test-controlled.",
       "physical_wrapper_proof": {
-        "effective_wrapper": "systemDb",
+        "effective_wrapper": "migrationDb",
         "proof_rule": "physical callback/call-graph wrapper attribution only; TypeScript brands/casts are not accepted",
         "status": "physical",
         "wrapper_detail": null
@@ -711,51 +780,57 @@
       }
     },
     {
-      "adjudication_status": "implementation pending Agent4; booleanization is mandatory not optional; closure commit must flip this exact row from external-pending to integrated-boolean-oracle only after Agent4 integration",
+      "adjudication_status": "integrated boolean conformance oracle with explicit closure security sign-off; exact crypt/equality SQL registered as implemented",
       "caller_aware_attribution": [
-        "tests/unit/admin-users-cut-conformance.test.ts:493 lexically inside systemDb"
+        "tests/unit/admin-users-cut-conformance.test.ts:494 lexically inside migrationDb"
       ],
       "classification": "oracle",
-      "closure_transition": "must flip exact row from external-pending to integrated governed/oracle disposition in the same Gate-C closure commit after the owning agent PR integrates",
+      "closure_transition": null,
       "current_machine_registration": {
-        "approval_source": "coordinator Gate-C security adjudication 2026-12-13",
+        "approval_source": "security final adjudication event-01a2704e03e27ebdb56c5ade77a30bf8 and closure integration event-01a2704145a171a89e97961dc081dd60",
         "data_classification": "nonsecret counts plus boolean-only password comparison",
         "data_classification_machine": "booleanized-sensitive-comparison",
-        "disposition": "external-pending-agent4-boolean-oracle-implementation",
+        "disposition": "integrated-boolean-conformance-oracle",
         "file": "tests/unit/admin-users-cut-conformance.test.ts",
-        "line": 493,
+        "line": 494,
         "line_semantics": "scanner SQL occurrence line for present rows; original stable inventory line for converted-absent rows",
         "operation": "select",
         "owner": "Agent4 admin-users evidence implementation lane",
         "presence": "required",
         "removal_condition": "Remove if a governed reset completion projection supplies equivalent noncircular evidence.",
-        "sql_sha256": "60a0c336b01696177de1fb8f082eb7e6ac67137c7c6034c288d6ea09b05659b0",
+        "sql_sha256": "ca074f49ef7990ece8cbb993501bcb7f92f106553010c3482239ec7b2cea1373",
         "target_tables": [
           "users",
           "auth_sessions"
         ],
-        "wrapper": "systemDb"
+        "wrapper": "migrationDb"
       },
       "drift_invalidation": "exact file+line/occurrence+normalized-SQL-hash+physical-wrapper+target-table-set+operation; original SQL reappearance after conversion is hard failure; no wildcard/directory/perpetual exemption",
       "final_evidence": {
         "before_after_pair": "Before: `bcrypt.compare(plaintext, afterClaim.rows[0]!.password_hash)`. After: `expect(afterClaim.rows[0]!.password_matches).toBe(true)`.",
-        "exact_final_sql": "select auth_password_matches(u.password_hash,$2) password_matches, count(s.id) filter(where s.revoked_at is null)::text active_sessions, count(s.id) filter(where s.revoked_at is not null)::text revoked_sessions, (select count(*)::text from audit_events where entity_type='user' and entity_id=u.id and action='auth.password_reset') reset_audit_count from users u left join auth_sessions s on s.user_id=u.id where u.id=$1 group by u.id",
-        "exact_final_sql_sha256": "8114b4c86e55a1a6c932dcadf6308afb3b3d6e762a1d5ed1b2ee39fb8bbf64f6",
-        "lane_and_exemption_scope": "migrationDb inside admin-users conformance oracle only; boolean/count/nonsecret output",
-        "output_shape": "nonsecret counts plus boolean-only password comparison"
+        "exact_final_sql": "select (u.password_hash is not null and crypt($2,u.password_hash)=u.password_hash) password_matches, count(s.id) filter(where s.revoked_at is null)::text active_sessions, count(s.id) filter(where s.revoked_at is not null)::text revoked_sessions, (select count(*)::text from audit_events where entity_type='user' and entity_id=u.id and action='auth.password_reset') reset_audit_count from users u left join auth_sessions s on s.user_id=u.id where u.id=$1 group by u.id",
+        "exact_final_sql_sha256": "ca074f49ef7990ece8cbb993501bcb7f92f106553010c3482239ec7b2cea1373",
+        "exact_final_sql_statement_sha256": [
+          "ca074f49ef7990ece8cbb993501bcb7f92f106553010c3482239ec7b2cea1373"
+        ],
+        "exact_final_sql_statements": [
+          "select (u.password_hash is not null and crypt($2,u.password_hash)=u.password_hash) password_matches, count(s.id) filter(where s.revoked_at is null)::text active_sessions, count(s.id) filter(where s.revoked_at is not null)::text revoked_sessions, (select count(*)::text from audit_events where entity_type='user' and entity_id=u.id and action='auth.password_reset') reset_audit_count from users u left join auth_sessions s on s.user_id=u.id where u.id=$1 group by u.id"
+        ],
+        "lane_and_exemption_scope": "migrationDb inside admin-users conformance oracle only; physically verified nonproduction migration-owner authority at execution time",
+        "output_shape": "boolean-only sensitive comparison plus otherwise nonsecret/count output through verified migrationDb conformance lane"
       },
       "id": "gatec-010",
       "implementation_truth": {
-        "controlled_baseline_observation": "original-direct-systemDb-present-at-controlled-baseline",
-        "controlled_baseline_sha": "6fc84cc3903145897b8d504fc9b69172b2f6d4c4",
-        "final_artifact_rule": "converted-absent is valid only against the immutable implementation/final integration input where the original SQL is absent; it is not a claim about the plain controlled baseline",
-        "implementation_commit_sha": "3f946662ccb7269d0da65fcbc72c9797705f0c73",
-        "implementation_observation": "original direct systemDb row remains exactly registered pending owning agent integration",
-        "implementation_status": "external-pending-not-implemented-in-this-lane"
+        "controlled_baseline_observation": "integrated final implementation present at controlled baseline",
+        "controlled_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
+        "final_artifact_rule": "the immutable implementation input is the exact commit scanned by the closure artifact; controlled-baseline identity is recorded separately and never branch-based",
+        "implementation_commit_sha": "e5f032269ffb8bf932b4aa1744e68ed79181b0d8",
+        "implementation_observation": "exact registered conformance-oracle SQL is present through physical migrationDb at immutable implementation input",
+        "implementation_status": "integrated-closure-registered"
       },
       "necessity_rationale": "Exact isolated contract state is required, but sensitive password/token material is boolean-only in the final conformance oracle because plaintext/token is test-controlled.",
       "physical_wrapper_proof": {
-        "effective_wrapper": "systemDb",
+        "effective_wrapper": "migrationDb",
         "proof_rule": "physical callback/call-graph wrapper attribution only; TypeScript brands/casts are not accepted",
         "status": "physical",
         "wrapper_detail": null
@@ -1963,12 +2038,26 @@
     }
   ],
   "scan_artifact": {
-    "artifact_payload_sha256": "4484eb29fd0e5b48f0c7dea3faecf2d836ce5886a2dd2036e83e6d8f4bd0d545",
-    "byte_identical_canonical_json": true,
-    "implementation_commit_sha": "3f946662ccb7269d0da65fcbc72c9797705f0c73",
+    "artifact_payload_sha256": "7f5c88b4cc72648072a0a7149f48aaff68b9b6086552bff79015f09879955d06",
+    "evaluation_counts": {
+      "approved_runtime_lane_exact_target_access_count": 16,
+      "physical_wrapper_unproven_count": 0,
+      "post_behavior_evidence_in_migration_fixture_count": 0,
+      "runtime_exact_target_dml_count": 0,
+      "runtime_lane_exact_target_access_count": 16,
+      "sensitive_conformance_oracle_output_count": 0,
+      "sign_in_arrangement_secret_ciphertext_readback_count": 0,
+      "stale_or_unmatched_exemption_count": 0,
+      "unclassified_exact_target_access_count": 0,
+      "unjustified_target_free_migration_fixture_callback_count": 0,
+      "unresolved_interpolated_sql_count": 0,
+      "unresolved_sql_count": 0
+    },
+    "implementation_commit_sha": "e5f032269ffb8bf932b4aa1744e68ed79181b0d8",
+    "integration_baseline_sha": "cb086b1be5fbfb3a80e47a72f98a4e28da84a967",
     "path": "docs/evidence/gate-c-final-zero-count-scan.json",
-    "scan_root_mode": "clean-detached-immutable-implementation-worktree",
-    "sha256": "da33d07dec5340d577c58d2fd21f2793b6f1de7c9a617bf95eb205ce86cf8a38"
+    "reproducibility_byte_identical": true,
+    "violation_count": 0
   },
   "scan_stage": {
     "closure_rule": "external-pending rows are stage registrations only and must flip to integrated dispositions in the closure commit after owning lanes integrate",
@@ -1981,15 +2070,6 @@
       "gatec-027"
     ],
     "externally_pending_registry_ids": [
-      "gatec-002",
-      "gatec-003",
-      "gatec-004",
-      "gatec-005",
-      "gatec-006",
-      "gatec-007",
-      "gatec-008",
-      "gatec-009",
-      "gatec-010",
       "scan-017"
     ],
     "final_closure_ready": false,
@@ -2002,7 +2082,7 @@
     },
     {
       "file": "scripts/gate-c-evidence-registry.ts",
-      "sha256": "52495b3e0aac83f9395306a824d404151c2a9b054aa1eacd7a658b30d0b266c4"
+      "sha256": "2714722df7d1f1caa82a084e0893d1894428f35f6c591d94a1d80018b90a3314"
     },
     {
       "file": "scripts/gate-c-positive-controls.ts",
@@ -2013,10 +2093,10 @@
       "sha256": "356c31b541eb0a6769a9763aaeab5aa3e566dfc7ce76bc1811e6ee9d8128899c"
     }
   ],
-  "scanner_implementation_sha256": "fc0a9b96d374338fcddb7c5e98f6ad1b81855374d9fab706116fe1b766e630b2",
-  "scanner_revision": "fc0a9b96d374338fcddb7c5e98f6ad1b81855374d9fab706116fe1b766e630b2",
-  "schema_version": "gate-c-evidence-registry-addendum/v2",
-  "transitional_state_policy": "Rows converted only in this lane are explicitly tied to implementation_commit_sha. The plain controlled baseline still contains their original direct systemDb SQL. No converted-absent claim is made against that baseline. Agent4/Agent5 external-pending rows must flip to integrated dispositions only in the final closure commit after their PRs integrate.",
+  "scanner_implementation_sha256": "c9dab7b624e7b1586c6dbb9c136b9999c7248467beec720c50516bf1d6a7a73e",
+  "scanner_revision": "c9dab7b624e7b1586c6dbb9c136b9999c7248467beec720c50516bf1d6a7a73e",
+  "schema_version": "gate-c-evidence-registry-addendum/v3",
+  "transitional_state_policy": "gatec-002 through gatec-010 are integrated final registrations. scan-017 remains externally pending seed arrangement ownership and therefore the artifact remains pre-integration-transitional rather than final-closure-ready even though scan violations are zero.",
   "zero_count_scan_properties": {
     "all_eight_target_tables_configured": true,
     "exemption_drift_invalidation_exact_file_line_sql_wrapper_table_operation": true,
