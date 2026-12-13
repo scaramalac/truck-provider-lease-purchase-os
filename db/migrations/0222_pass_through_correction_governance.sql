@@ -220,9 +220,32 @@ create unique index if not exists ancillary_charge_classification_confirmation_u
 create index if not exists ancillary_charge_correction_artifacts_charge_idx
   on ancillary_charge_correction_artifacts(organization_id,charge_event_id,artifact_type,cycle_number);
 
-insert into runtime_table_privilege_policy(table_name,privilege_mode,rationale,migration_version) values
-  ('ancillary_charge_correction_artifacts','append_only','ancillary correction artifacts are immutable machine-verified financial evidence','0222')
-on conflict(table_name) do nothing;
+-- Fresh installations apply 0222 before the 0223 role-aware registry expansion, while
+-- controlled upgrades may already have 0223. Populate the legacy management row when the
+-- pre-0223 shape is present; 0223 expands it to every actor class. On post-0223 upgrades,
+-- write the explicit per-class rows directly so role-aware alignment cannot fail closed.
+do $$
+begin
+  if exists (
+    select 1
+      from information_schema.columns
+     where table_schema='public'
+       and table_name='runtime_table_privilege_policy'
+       and column_name='actor_class'
+  ) then
+    insert into runtime_table_privilege_policy(table_name,actor_class,privilege_mode,rationale,migration_version) values
+      ('ancillary_charge_correction_artifacts','management','append_only','ancillary correction artifacts are immutable machine-verified financial evidence','0222'),
+      ('ancillary_charge_correction_artifacts','contractor','append_only','ancillary correction artifacts are immutable machine-verified financial evidence','0222'),
+      ('ancillary_charge_correction_artifacts','system','append_only','ancillary correction artifacts are immutable machine-verified financial evidence','0222'),
+      ('ancillary_charge_correction_artifacts','anonymous','append_only','ancillary correction artifacts are immutable machine-verified financial evidence','0222')
+    on conflict(table_name,actor_class) do nothing;
+  else
+    insert into runtime_table_privilege_policy(table_name,privilege_mode,rationale,migration_version) values
+      ('ancillary_charge_correction_artifacts','append_only','ancillary correction artifacts are immutable machine-verified financial evidence','0222')
+    on conflict(table_name) do nothing;
+  end if;
+end;
+$$;
 
 
 create or replace function ancillary_correction_approval_current(
