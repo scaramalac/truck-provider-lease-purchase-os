@@ -7,6 +7,7 @@ import { auditLog, objectHash } from '@/lib/audit';
 import { addDaysIso, calculateSettlement } from '@/lib/settlements';
 import { sha256Canonical } from '@/lib/canonical-json';
 import { recordApprovalEvent, recordEvidenceReference } from '@/lib/evidence/approval-primitives';
+import { isIsoDateString, isUuidString } from '@/lib/validation-guards';
 
 function integerCents(formData: FormData, key: string, fallback = 0) {
   const raw = String(formData.get(key) ?? '').trim();
@@ -35,6 +36,14 @@ function numericField(formData: FormData, key: string) {
   return value;
 }
 
+function settlementDate(formData: FormData, key: string, options: { required: true }): string;
+function settlementDate(formData: FormData, key: string, options?: { required?: false }): string | null;
+function settlementDate(formData: FormData, key: string, options: { required?: boolean } = {}) {
+  const value = options.required ? requiredString(formData, key) : optionalString(formData, key);
+  if (value && !isIsoDateString(value)) redirect(`/settlements?error=invalid-${key.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}`);
+  return value;
+}
+
 function weekProratedCents(weeklyCents: number, start: string, end: string) {
   const days = Math.round((new Date(`${end}T00:00:00Z`).getTime() - new Date(`${start}T00:00:00Z`).getTime()) / 86400000) + 1;
   return Math.round(weeklyCents * days / 7);
@@ -44,13 +53,14 @@ export async function createFreightTransactionAction(formData: FormData) {
   const context = await requirePermission('settlement.import');
   const contractorId = requiredString(formData, 'contractorId');
   const contractInstanceId = optionalString(formData, 'contractInstanceId');
+  if (!isUuidString(contractorId) || (contractInstanceId && !isUuidString(contractInstanceId))) redirect('/settlements?error=invalid-freight-input');
   const externalRecordId = requiredString(formData, 'externalRecordId');
-  const freightDate = requiredString(formData, 'freightDate');
+  const freightDate = settlementDate(formData, 'freightDate', { required: true });
   const linehaulCents = integerCents(formData, 'linehaulCents');
   const accessorialCents = integerCents(formData, 'accessorialCents');
   const loadedMiles = numericField(formData, 'loadedMiles');
   const emptyMiles = numericField(formData, 'emptyMiles');
-  const docsDate = optionalString(formData, 'deliveryDocumentsSubmittedAt') ?? freightDate;
+  const docsDate = settlementDate(formData, 'deliveryDocumentsSubmittedAt') ?? freightDate;
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       const result = await db.query<{ id: string }>(
@@ -71,8 +81,10 @@ export async function createSettlementDraftAction(formData: FormData) {
   const context = await requirePermission('settlement.draft');
   const contractorId = requiredString(formData, 'contractorId');
   const contractInstanceId = requiredString(formData, 'contractInstanceId');
-  const periodStart = requiredString(formData, 'periodStart');
-  const periodEnd = requiredString(formData, 'periodEnd');
+  if (!isUuidString(contractorId) || !isUuidString(contractInstanceId)) redirect('/settlements?error=invalid-settlement-input');
+  const periodStart = settlementDate(formData, 'periodStart', { required: true });
+  const periodEnd = settlementDate(formData, 'periodEnd', { required: true });
+  if (periodEnd < periodStart) redirect('/settlements?error=invalid-settlement-period');
   const baseSourceReference = `synthetic-settlement-${contractorId}-${periodStart}-${periodEnd}`;
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
@@ -93,7 +105,7 @@ export async function createSettlementDraftAction(formData: FormData) {
         [contractInstanceId, context.organizationId, contractorId]
       );
       const program = contract.rows[0];
-      if (!program) throw new Error('contract must reference an exact approved program option');
+      if (!program) redirect('/settlements?error=contract-not-found');
       const freight = await db.query<{ id: string; linehaul_cents: string; accessorial_cents: string; delivery_documents_submitted_at: string }>(
         `select id,linehaul_cents::text,accessorial_cents::text,delivery_documents_submitted_at::text
            from freight_transactions
@@ -220,6 +232,7 @@ export async function createSettlementDraftAction(formData: FormData) {
 export async function approveSettlementAction(formData: FormData) {
   const context = await requirePermission('settlement.approve');
   const settlementId = requiredString(formData, 'settlementId');
+  if (!isUuidString(settlementId)) redirect('/settlements?error=not-approvable');
   const negativeHandling = optionalString(formData, 'negativeHandling');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const existing = await db.query<{ status: string; net_settlement_cents: string; prepared_by: string | null }>(`select status,net_settlement_cents::text,prepared_by from settlement_statements where id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
@@ -318,7 +331,8 @@ export async function advancePassThroughCorrectionApprovalAction(formData: FormD
   const chargeEventId = requiredString(formData, 'chargeEventId');
   const settlementStatementId = requiredString(formData, 'settlementStatementId');
   const cycleNumber = Number(requiredString(formData, 'cycleNumber'));
-  if (!Number.isSafeInteger(cycleNumber) || cycleNumber <= 0) throw new Error('correction cycle is invalid');
+  if (!isUuidString(chargeEventId) || !isUuidString(settlementStatementId)) redirect('/settlements?error=invalid-correction-input');
+  if (!Number.isSafeInteger(cycleNumber) || cycleNumber <= 0) redirect('/settlements?error=correction-cycle-invalid');
   if (eventType !== 'prepared' && !decisionReason) redirect('/settlements?error=correction-decision-reason-required');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
     const candidate = await db.query<{
@@ -401,6 +415,7 @@ export async function advanceAncillaryClassificationConfirmationAction(formData:
   const { eventType, approvalRequestKey, decisionReason } = validateCorrectionApprovalInputs(formData);
   const context = await requirePermission(correctionApprovalPermission(eventType)!);
   const chargeEventId = requiredString(formData, 'chargeEventId');
+  if (!isUuidString(chargeEventId)) redirect('/settlements?error=invalid-correction-input');
   if (eventType !== 'prepared' && !decisionReason) redirect('/settlements?error=correction-decision-reason-required');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
     const candidate = await db.query<{ revenue_classification: string; commercial_revenue_cents: string; commission_revenue_cents: string; referral_revenue_cents: string; charge_synthetic: boolean }>(
@@ -456,6 +471,7 @@ export async function advanceAncillaryClassificationConfirmationAction(formData:
 export async function reverseSettlementAction(formData: FormData) {
   const context = await requirePermission('settlement.correct');
   const settlementId = requiredString(formData, 'settlementId');
+  if (!isUuidString(settlementId)) redirect('/settlements?error=not-reversible');
   const reason = requiredString(formData, 'reversalReason');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const statementResult = await db.query<{ contractor_id: string; period_end: string; journal_entry_id: string | null; status: string }>(
@@ -693,6 +709,7 @@ export async function reverseSettlementAction(formData: FormData) {
 export async function postSettlementAction(formData: FormData) {
   const context = await requirePermission('settlement.post');
   const settlementId = requiredString(formData, 'settlementId');
+  if (!isUuidString(settlementId)) redirect('/settlements?error=not-postable');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const statementResult = await db.query<{ id: string; contractor_id: string; period_end: string; status: string; contractor_compensation_cents: string; total_deductions_cents: string; net_settlement_cents: string; approved_by: string; prepared_by: string; journal_entry_id: string | null }>(
       `select id,contractor_id,period_end::text,status,contractor_compensation_cents::text,total_deductions_cents::text,net_settlement_cents::text,approved_by,prepared_by,journal_entry_id from settlement_statements where id=$1 and organization_id=$2`,
