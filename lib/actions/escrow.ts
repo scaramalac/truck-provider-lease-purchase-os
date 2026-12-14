@@ -137,6 +137,7 @@ export async function calculateEscrowInterestAction(formData: FormData) {
   if (periodEnd < periodStart) redirect('/escrow-reserves?error=invalid-interest-period');
   const preparedByUserId = requiredString(formData, 'preparedByUserId');
   const postingUserId = requiredString(formData, 'postingUserId');
+  if (!isUuidString(preparedByUserId) || !isUuidString(postingUserId)) redirect('/escrow-reserves?error=invalid-ledger-user');
   const sessionTokenHash = await requiredSessionTokenHash();
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
@@ -195,6 +196,7 @@ export async function payEscrowInterestAction(formData: FormData) {
   if (!isUuidString(interestPeriodId)) redirect('/escrow-reserves?error=interest-period-not-found');
   const preparedByUserId = requiredString(formData, 'preparedByUserId');
   const postingUserId = requiredString(formData, 'postingUserId');
+  if (!isUuidString(preparedByUserId) || !isUuidString(postingUserId)) redirect('/escrow-reserves?error=invalid-ledger-user');
   const sessionTokenHash = await requiredSessionTokenHash();
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const balance = await db.query<{ interest: string }>(`select coalesce(sum(interest_effect_cents),0)::text interest from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [context.organizationId, accountId]);
@@ -330,6 +332,7 @@ export async function processEscrowRefundAction(formData: FormData) {
   const description = optionalString(formData, 'description') ?? 'Synthetic escrow refund; no real funds moved';
   const preparedByUserId = requiredString(formData, 'preparedByUserId');
   const postingUserId = requiredString(formData, 'postingUserId');
+  if (!isUuidString(preparedByUserId) || !isUuidString(postingUserId)) redirect('/escrow-reserves?error=invalid-ledger-user');
   const sessionTokenHash = await requiredSessionTokenHash();
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const balance = await db.query<{ principal: string; interest: string; legal_due: string | null }>(`select (select coalesce(sum(principal_effect_cents),0) from escrow_transactions t where t.escrow_account_id=a.id and t.organization_id=a.organization_id)::text principal,(select coalesce(sum(interest_effect_cents),0) from escrow_transactions t where t.escrow_account_id=a.id and t.organization_id=a.organization_id)::text interest,a.legal_refund_due_date::text legal_due from escrow_accounts a where a.id=$1 and a.organization_id=$2`, [accountId, context.organizationId]);
