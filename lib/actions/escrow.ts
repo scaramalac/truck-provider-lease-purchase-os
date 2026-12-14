@@ -237,7 +237,7 @@ export async function payEscrowInterestAction(formData: FormData) {
     const balance = await db.query<{ interest: string }>(`select coalesce(sum(interest_effect_cents),0)::text interest from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [context.organizationId, accountId]);
     if (Number(balance.rows[0]!.interest) < amountCents) redirect('/escrow-reserves?error=insufficient-interest-payable');
     const period = await db.query<{ interest_cents: string; paid: string }>(
-      `select p.interest_cents::text,coalesce(sum(case when ep.posting_type='payment' then ep.amount_cents else 0 end),0)::text paid
+      `select p.interest_cents::text,coalesce(sum(case when ep.posting_type='payment' then ep.amount_cents when ep.posting_type='reversal' then -ep.amount_cents else 0 end),0)::text paid
          from escrow_interest_periods p left join escrow_interest_postings ep on ep.escrow_interest_period_id=p.id and ep.organization_id=p.organization_id
         where p.id=$1 and p.organization_id=$2 and p.escrow_account_id=$3 group by p.id`,
       [interestPeriodId, context.organizationId, accountId]
@@ -504,6 +504,18 @@ export async function reverseEscrowTransactionAction(formData: FormData) {
        values($1,$2,current_date,$3,$4,$5,$6,$7,'Reversal/correction of prior escrow transaction',$8,null,$9,true) returning id,transaction_date::text`,
       [context.organizationId, row.escrow_account_id, seq.rows[0]!.next, reversalType, row.amount_cents, -Number(row.principal_effect_cents), -Number(row.interest_effect_cents), context.session.userId, transactionId]
     );
+    if (row.transaction_type === 'interest_payment') {
+      const paidPosting = await db.query<{ escrow_interest_period_id: string; amount_cents: string }>(
+        `select escrow_interest_period_id,amount_cents::text from escrow_interest_postings where organization_id=$1 and escrow_transaction_id=$2 and posting_type='payment' order by created_at`,
+        [context.organizationId, transactionId]
+      );
+      for (const posting of paidPosting.rows) {
+        await db.query(
+          `insert into escrow_interest_postings(organization_id,escrow_interest_period_id,escrow_transaction_id,posting_type,amount_cents) values($1,$2,$3,'reversal',$4)`,
+          [context.organizationId, posting.escrow_interest_period_id, result.rows[0]!.id, posting.amount_cents]
+        );
+      }
+    }
     let reversalJournalEntryId: string | null = null;
     if (['interest_accrual', 'interest_payment', 'refund', 'maintenance_disbursement', 'authorized_deduction', 'withdrawal'].includes(row.transaction_type)) {
       reversalJournalEntryId = await postEscrowReversalJournal(db, context, { originalTransactionId: transactionId, originalSourceReference: row.source_reference, reversalTransactionId: result.rows[0]!.id, reversalDate: result.rows[0]!.transaction_date });
