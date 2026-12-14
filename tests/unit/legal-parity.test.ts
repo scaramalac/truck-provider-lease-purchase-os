@@ -13,6 +13,14 @@ function sourceText(sections: DocumentDataEntry['sections']) {
   return sections.map((section) => `${section.heading}\n${section.body}`).join('\n');
 }
 
+function signatureSectionBody(slug: string) {
+  const document = documents.find((entry) => entry.slug === slug);
+  if (!document) throw new Error(`missing document ${slug}`);
+  const section = document.sections.find((entry) => entry.heading === 'Acknowledgment and signatures');
+  if (!section) throw new Error(`missing acknowledgment and signatures section in ${slug}`);
+  return section.body;
+}
+
 describe('comprehensive substantive legal parity validation', () => {
   it('verifies every substantive paragraph, heading, amount, deadline, right, remedy, signature line and exhibit text across HTML, DOCX and PDF for all 41 documents', async () => {
     expect(documents).toHaveLength(41);
@@ -147,6 +155,50 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(validateApprovalExecutionStatusManifest({ ...manifest, not_for_signature: false }).length).toBeGreaterThan(0);
     expect(validateApprovalExecutionStatusManifest({ ...manifest, independent_attorney_approval_required: false }).length).toBeGreaterThan(0);
     expect(validateApprovalExecutionStatusManifest({ ...manifest, documents: [{ slug: 'status-test', approval_status: 'approved for execution' }] }).length).toBeGreaterThan(0);
+  });
+
+  it('GINO-B2/COORD-W1-1 removes the ambiguous Contractor/lessee inversion and uses document-role capacity labels', () => {
+    for (const document of documents) {
+      expect(sourceText(document.sections), `${document.slug} retains ambiguous Contractor/lessee label`).not.toContain('Contractor/lessee');
+    }
+
+    const expectedLabels = new Map<string, string>([
+      ['independent-contractor-operating-agreement', 'Contractor legal name'],
+      ['equipment-lease-part-376-addendum', 'Contractor (equipment owner/lessor) legal name'],
+      ['lease-purchase-agreement', 'Contractor (equipment lessee) legal name'],
+      ['walk-away-lease-option-addendum', 'Contractor (equipment lessee) legal name'],
+      ['equipment-schedule', 'Contractor (equipment lessee) legal name'],
+      ['equipment-purchase-financial-disclosure', 'Contractor (equipment lessee) legal name'],
+      ['compensation-accessorial-addendum', 'Contractor (equipment owner/lessor) legal name'],
+      ['settlement-deduction-chargeback-authorization', 'Contractor (equipment owner/lessor) legal name'],
+      ['maintenance-reserve-agreement', 'Contractor legal name'],
+      ['tire-reserve-agreement', 'Contractor legal name'],
+      ['security-escrow-agreement', 'Contractor (equipment owner/lessor) legal name'],
+      ['insurance-elections-certificates', 'Contractor legal name'],
+      ['fuel-card-toll-advance-agreement', 'Contractor legal name'],
+      ['trailer-interchange-lease-addendum', 'Contractor (trailer lessee) legal name'],
+      ['equipment-delivery-condition-report', 'Contractor legal name'],
+      ['flatbed-equipment-inventory', 'Contractor legal name'],
+      ['cargo-property-damage-chargeback-packet', 'Contractor legal name'],
+      ['walk-away-voluntary-termination-notice', 'Contractor legal name'],
+      ['equipment-return-checklist', 'Contractor legal name'],
+      ['final-settlement-statement', 'Contractor legal name'],
+      ['title-transfer-bill-sale-lien-release', 'Contractor (buyer/transferee) legal name'],
+      ['driver-facing-total-cost-disclosure', 'Contractor legal name'],
+      ['business-training-acknowledgment', 'Contractor legal name'],
+      ['settlement-dispute-form', 'Contractor legal name'],
+      ['security-interest-ucc-authorization', 'Contractor (debtor) legal name'],
+      ['illinois-compliance-structural-addendum', 'Contractor legal name'],
+      ['independent-contractor-1099-onboarding-certification', 'Contractor legal name'],
+      ['equipment-group-tri-party-lease-consent', 'Contractor (equipment lessee under the direct equipment agreement and equipment owner/lessor to Carrier) legal name'],
+      ['downtime-repair-market-hardship-policy', 'Contractor legal name'],
+      ['part-376-schedule-a-operating-cost-allocation', 'Contractor (equipment owner/lessor) legal name'],
+      ['trailer-program-selection-cost-disclosure', 'Contractor legal name']
+    ]);
+
+    for (const [slug, label] of expectedLabels) {
+      expect(signatureSectionBody(slug), `${slug} missing expected signer capacity`).toContain(`${label}: [`);
+    }
   });
 
 });
