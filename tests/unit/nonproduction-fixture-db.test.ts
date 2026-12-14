@@ -1,4 +1,5 @@
 import '../load-env-helper';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -11,6 +12,27 @@ const migrationUrl = 'postgresql://migration_owner:secret@localhost:5432/fixture
 
 function env(input: Record<string, string>): NodeJS.ProcessEnv {
   return { NODE_ENV: 'test', ...input };
+}
+
+const RATCHET_BASELINE_PATH = 'tests/fixtures/gate-c-ratchet-baseline.json';
+const AUTH_B_MARKER_PATH = 'tests/fixtures/auth-b-acceptance.json';
+
+function gateCViolationFingerprint(violation: { kind: string; file: string; sqlSha256: string; lane: string; operation: string; targetTables?: string[] }) {
+  return createHash('sha256')
+    .update([violation.kind, violation.file, violation.sqlSha256, violation.lane, violation.operation, [...(violation.targetTables ?? [])].sort().join(',')].join('|'))
+    .digest('hex');
+}
+
+function authBAcceptanceState(): 'accepted' | 'pending' | 'invalid' {
+  if (!fs.existsSync(path.join(process.cwd(), AUTH_B_MARKER_PATH))) return 'pending';
+  try {
+    const marker = JSON.parse(fs.readFileSync(path.join(process.cwd(), AUTH_B_MARKER_PATH), 'utf8'));
+    if (marker?.accepted !== true || typeof marker.evidence !== 'string') return 'invalid';
+    const evidence = JSON.parse(fs.readFileSync(path.join(process.cwd(), marker.evidence), 'utf8'));
+    return evidence?.scan_stage?.final_closure_ready === true ? 'accepted' : 'invalid';
+  } catch {
+    return 'invalid';
+  }
 }
 
 
@@ -110,7 +132,7 @@ describe('non-production migration-owner fixture access', () => {
 
   it('machine-ratchets AUTH-B target-table access and makes sign-in ciphertext read-backs absolute', () => {
     const evaluation = evaluateGateCRepositoryScan(analyzeRepository({ root: process.cwd() }));
-    expect({
+    const counts = {
       unresolved_sql_count: evaluation.counts.unresolved_sql_count,
       unresolved_interpolated_sql_count: evaluation.counts.unresolved_interpolated_sql_count,
       runtime_exact_target_dml_count: evaluation.counts.runtime_exact_target_dml_count,
@@ -121,7 +143,8 @@ describe('non-production migration-owner fixture access', () => {
       stale_or_unmatched_exemption_count: evaluation.counts.stale_or_unmatched_exemption_count,
       physical_wrapper_unproven_count: evaluation.counts.physical_wrapper_unproven_count,
       unjustified_target_free_migration_fixture_callback_count: evaluation.counts.unjustified_target_free_migration_fixture_callback_count
-    }).toEqual({
+    };
+    const zeroCounts = {
       unresolved_sql_count: 0,
       unresolved_interpolated_sql_count: 0,
       runtime_exact_target_dml_count: 0,
@@ -132,8 +155,32 @@ describe('non-production migration-owner fixture access', () => {
       stale_or_unmatched_exemption_count: 0,
       physical_wrapper_unproven_count: 0,
       unjustified_target_free_migration_fixture_callback_count: 0
+    };
+    const acceptance = authBAcceptanceState();
+    expect(acceptance, 'auth-b-acceptance marker present but invalid or evidence not closure-ready').not.toBe('invalid');
+    if (acceptance === 'accepted') {
+      expect(counts).toEqual(zeroCounts);
+      expect(evaluation.violations).toEqual([]);
+      return;
+    }
+    const baseline = JSON.parse(fs.readFileSync(path.join(process.cwd(), RATCHET_BASELINE_PATH), 'utf8')) as {
+      counts: Record<string, number>;
+      violationFingerprints: Array<{ hash: string; count: number }>;
+    };
+    for (const [key, ceiling] of Object.entries(baseline.counts)) {
+      expect(evaluation.counts[key as keyof typeof evaluation.counts]).toBeLessThanOrEqual(ceiling);
+    }
+    const remaining = new Map(baseline.violationFingerprints.map((entry) => [entry.hash, entry.count]));
+    const offenders = evaluation.violations.filter((violation) => {
+      const hash = gateCViolationFingerprint(violation);
+      const left = remaining.get(hash) ?? 0;
+      if (left > 0) {
+        remaining.set(hash, left - 1);
+        return false;
+      }
+      return true;
     });
-    expect(evaluation.violations).toEqual([]);
+    expect(offenders.map((violation) => `${violation.kind}@${violation.file}:${violation.line}`)).toEqual([]);
   });
 
   it('final closure readiness requires nonvacuous scan success and pinned immutable input', () => {

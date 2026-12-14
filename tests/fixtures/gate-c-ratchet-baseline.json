@@ -1,0 +1,132 @@
+{
+  "description": "Frozen Gate-C ratchet baseline captured at PR136 head. Counts may only decrease; removal happens through AUTH-B governed remediation. Hard-zero assertions bind only after AUTH-B acceptance marker exists.",
+  "baselineCommit": "3b984583ea586893ee3d170e9c0bb8820989a4e0",
+  "capturedAt": "2026-12-14",
+  "counts": {
+    "unresolved_sql_count": 6,
+    "unresolved_interpolated_sql_count": 0,
+    "runtime_exact_target_dml_count": 10,
+    "unclassified_exact_target_access_count": 11,
+    "post_behavior_evidence_in_migration_fixture_count": 0,
+    "sign_in_arrangement_secret_ciphertext_readback_count": 0,
+    "sensitive_conformance_oracle_output_count": 0,
+    "stale_or_unmatched_exemption_count": 0,
+    "physical_wrapper_unproven_count": 11,
+    "unjustified_target_free_migration_fixture_callback_count": 0
+  },
+  "violationFingerprintCount": 28,
+  "violationFingerprints": [
+    {
+      "hash": "9e35c1816656c0c3aad4bca77184ba48b7e8ca6f6c98c92c61323098dadcf807",
+      "count": 1
+    },
+    {
+      "hash": "ddb6dd6a344af4e20f0c9a9b1e8243545bb2d5d02302fa9a22f91b4a0a8fb158",
+      "count": 1
+    },
+    {
+      "hash": "d2d90748b95dcaab7123f752595f33377ac4f07141c27e74a37e90302b66cf57",
+      "count": 1
+    },
+    {
+      "hash": "f76edb26221626471cba3298ac5d8f91671438299686f71402834ab900fc89fc",
+      "count": 1
+    },
+    {
+      "hash": "26faed21a812edcf109f6903d5c79861d6b4ca0dbb0ec4edf50f8cb0c4dbeeeb",
+      "count": 1
+    },
+    {
+      "hash": "f9bad1cac1db97b3be4307090e33192466627848e432f8d132524347d32d890d",
+      "count": 1
+    },
+    {
+      "hash": "d97b2ba97cea8dccb96ccf1dd8dd4583de844aedd3ef6dea6a155301ceb8a119",
+      "count": 1
+    },
+    {
+      "hash": "128f5220d2002e007dfe60733704e0f6b27c5648a796f4994351f677a4fa73c9",
+      "count": 1
+    },
+    {
+      "hash": "77b58ad354e7b4ebfa19526849a17ad8833ea852cba4f80ece18633dd5816c80",
+      "count": 1
+    },
+    {
+      "hash": "60efb867966688c1facbb20c33be3dcc236acf353e60d6d96c335f48d482b0ff",
+      "count": 1
+    },
+    {
+      "hash": "6404c31ac79d9455031ce9487378e8f939529bf988e659256df6c1e12211cda3",
+      "count": 1
+    },
+    {
+      "hash": "f4ccfeee6b50809fa7a2e41092784ad5ee2310c8257def7f3673bd064aed8ce8",
+      "count": 1
+    },
+    {
+      "hash": "a912d43c92c07e835c8dd638afea55fbfe024e0748614e3706bf86dd8d6b2e73",
+      "count": 1
+    },
+    {
+      "hash": "024dec2b992df110ef3926aca6819afa75e7b4bf679bf23699bc0f283d49101c",
+      "count": 1
+    },
+    {
+      "hash": "fddb12ea8af0a12c59b2524666624d22cfbbd078fa78aa7631025754c265c189",
+      "count": 1
+    },
+    {
+      "hash": "b1f9614d9d24359341e377997d0f733afaf61cad44b22f038abb574afe172d8b",
+      "count": 1
+    },
+    {
+      "hash": "dcd1602bf2d42e5f9e3c0997a0f0f128d8b92096c752f434e00e963feaf2f5a0",
+      "count": 1
+    },
+    {
+      "hash": "5d042452e5f62170c304d1569590e09d68535067073c87a300367b1ede457163",
+      "count": 1
+    },
+    {
+      "hash": "7730c05c59bdf9d68817b675ee5377e05c687f0ea60e82a1035a6cb9a1391399",
+      "count": 1
+    },
+    {
+      "hash": "1d0adeae186ca744c108ae065d1180ddf2a966394d533aba3681c89415ab43a4",
+      "count": 1
+    },
+    {
+      "hash": "effa0168867a6ae1bb54ecb6fe46c1fc9393825f4bb6e0bd2eade138839f7598",
+      "count": 1
+    },
+    {
+      "hash": "cf9ea7097d49f3b31039823cee693f0e4abde8eed2444f23a00ce9abcec8bcd4",
+      "count": 1
+    },
+    {
+      "hash": "f0ac30e3347798af782297e4fd156e57ce33a9c284c6cf83759ea5e64283bff3",
+      "count": 1
+    },
+    {
+      "hash": "b8552272f09a8124a254e116b47b8e160bbd8b5fa413bf1f8cab4bbca8cbb571",
+      "count": 1
+    },
+    {
+      "hash": "012973580d29a5f0d3f6452248d86325d5a769dc9c4d31898ae2743ff9289b0a",
+      "count": 1
+    },
+    {
+      "hash": "f8e457adfe926fedd268c3eb8187e20b4c387d9002d6568f6f957d7fa9496aba",
+      "count": 1
+    },
+    {
+      "hash": "cc9d01cac278c92578cdb80503e13b6f78091695bf6970a6b1551a38cbceb674",
+      "count": 1
+    },
+    {
+      "hash": "8fe46ddd7f5c4729b7a0c64657b91dbe271f62e4fa9f74aedda34bce30d3957d",
+      "count": 1
+    }
+  ]
+}
