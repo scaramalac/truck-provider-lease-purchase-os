@@ -639,4 +639,59 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(sectionBody('walk-away-lease-option-addendum', '1. Option selection and controlling documents')).toContain('TP-LP-002 Equipment Lease and 49 CFR Part 376 Addendum');
   });
 
+
+  it('COORD-W2 RR-009 activates conditional-sale default/cure/repossession/disposition machinery', () => {
+    const procedure = documents.find((document) => document.slug === 'equipment-default-cure-repossession-disposition-procedure');
+    if (!procedure) throw new Error('missing equipment-default-cure-repossession-disposition-procedure');
+    const procedureSource = sourceText(procedure.sections);
+
+    // Spec VERIFY: grep-zero 'pending characterization' in TP-LP-041; machinery activated.
+    expect(procedureSource).not.toContain('pending characterization');
+    expect(sectionBody('equipment-default-cure-repossession-disposition-procedure', '1. Execution blocker')).toContain('fixed default, cure, repossession, disposition, surplus, deficiency, redemption and reinstatement machinery');
+
+    // Fixed default events + notice/cure chain.
+    const defaultCure = sectionBody('equipment-default-cure-repossession-disposition-procedure', '2. Default events, notice and cure');
+    for (const required of [
+      'payment default',
+      'lapse of required insurance',
+      'unauthorized use or sublease',
+      'abandonment',
+      'fraud or material misrepresentation',
+      'written default notice',
+      'deemed received',
+      'at least 10 days',
+      'at least 15 days',
+      'cure and reinstate',
+      'no reinstatement fee'
+    ]) {
+      expect(defaultCure, `TP-LP-041 sec.2 missing ${required}`).toContain(required);
+    }
+
+    // Peaceful repossession + inventory/condition report + personal property return.
+    const repossession = sectionBody('equipment-default-cure-repossession-disposition-procedure', '3. Repossession and recovery controls');
+    expect(repossession).toContain('without breach of the peace');
+    expect(repossession).toContain('inventory and condition report');
+    expect(repossession).toContain('returned to Contractor');
+
+    // UCC Art.9 disposition machinery: notice, commercial reasonableness, proceeds order, surplus 30 days, redemption, no double recovery.
+    const disposition = sectionBody('equipment-default-cure-repossession-disposition-procedure', '4. Disposition, surplus, deficiency and redemption');
+    for (const required of [
+      'written notice of disposition',
+      'commercially reasonable',
+      'costs of repossession and disposition',
+      'arrears due',
+      'remaining conditional-sale balance',
+      'within 30 days',
+      'no prepayment penalty',
+      'no double recovery'
+    ]) {
+      expect(disposition, `TP-LP-041 sec.4 missing ${required}`).toContain(required);
+    }
+
+    // TP-LP-003 default sections reference the fixed TP-LP-041 machinery; TP-LP-024 unconditional.
+    expect(sectionBody('lease-purchase-agreement', '13. Defined default')).toContain('TP-LP-041 Equipment Default, Cure, Repossession and Disposition Procedure');
+    expect(sectionBody('lease-purchase-agreement', '14. Remedies and mitigation')).toContain('within 30 days');
+    expect(sectionBody('security-interest-ucc-authorization', 'UCC default, cure, repossession and disposition limits')).not.toContain('If the transaction is a conditional sale');
+  });
+
 });
