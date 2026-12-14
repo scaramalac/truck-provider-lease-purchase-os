@@ -149,7 +149,7 @@ export async function recordContractorLifecycleTransitionAction(formData: FormDa
       [context.organizationId, parsed.contractorId, nextStatus]
     );
     if (parsed.transition === 'voluntary_termination') {
-      await db.query(`update equipment_assignments set status='ended',ended_at=coalesce(ended_at,now()),updated_at=now() where organization_id=$1 and contractor_id=$2 and status='active'`, [context.organizationId, parsed.contractorId]);
+      await db.query(`update equipment_assignments set status='ended',ended_at=coalesce(ended_at,now()) where organization_id=$1 and contractor_id=$2 and status='active'`, [context.organizationId, parsed.contractorId]);
     }
     await db.query(
       `insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,$4,$5)`,
@@ -209,7 +209,7 @@ export async function createPurchaseScheduleAction(formData: FormData) {
   const sessionTokenHash = await getSessionTokenHash();
   if (!sessionTokenHash) throw new Error('Authenticated session token is required');
   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const maturity = await db.query<{ maturity: string }>(`select (current_date + (($2)::text || ' weeks')::interval)::date::text maturity`, [parsed.contractInstanceId, parsed.termWeeks + parsed.deferredPaymentWeeks]);
+    const maturity = await db.query<{ maturity: string }>(`select (current_date + (($1)::text || ' weeks')::interval)::date::text maturity`, [parsed.termWeeks + parsed.deferredPaymentWeeks]);
     const financedPrincipal = Math.max(0, parsed.agreedEquipmentValueCents - parsed.initialPaymentCents);
     const rate = financingRateEquivalentPercent({ financedBalanceCents: financedPrincipal, weeklyPaymentCents: parsed.weeklyPaymentCents, termWeeks: parsed.termWeeks, startupDeferralWeeks: parsed.deferredPaymentWeeks });
     const equipmentGroup = parsed.inHouseFinancing ? await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Equipment Group LLC' limit 1`, [context.organizationId]) : { rows: [] as { id: string }[] };
