@@ -129,7 +129,17 @@ export async function recordContractorLifecycleTransitionAction(formData: FormDa
     transition: z.enum(['voluntary_termination','default_review','default_cured','successful_completion','post_title_retention']),
     notes: z.string().min(5).max(2000)
   }).parse(Object.fromEntries(formData));
+  const allowedSourceStates: Record<typeof parsed.transition, string[]> = {
+    voluntary_termination: ['prospect', 'onboarding', 'active', 'suspended'],
+    default_review: ['active'],
+    default_cured: ['suspended'],
+    successful_completion: ['active'],
+    post_title_retention: ['completed']
+  };
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const current = await db.query<{ status: string }>(`select status from contractors where organization_id=$1 and id=$2 and synthetic=true`, [context.organizationId, parsed.contractorId]);
+    const sourceStatus = current.rows[0]?.status;
+    if (!sourceStatus || !allowedSourceStates[parsed.transition].includes(sourceStatus)) redirect('/contractors?error=invalid-lifecycle-transition');
     let nextStatus: string | null = null;
     if (parsed.transition === 'voluntary_termination') nextStatus = 'terminated';
     if (parsed.transition === 'default_review') nextStatus = 'suspended';
@@ -141,14 +151,15 @@ export async function recordContractorLifecycleTransitionAction(formData: FormDa
          where ps.organization_id=$1 and ci.contractor_id=$2 and ps.title_transfer_status='transferred'`,
         [context.organizationId, parsed.contractorId]
       );
-      if (Number(transferred.rows[0]!.count) === 0) throw new Error('post-title retention requires a completed synthetic title transfer record');
+      if (Number(transferred.rows[0]!.count) === 0) redirect('/contractors?error=invalid-lifecycle-transition');
       nextStatus = 'post_title_retention';
     }
-    await db.query(
+    const transitioned = await db.query<{ id: string }>(
       `update contractors set status=$3,terminated_at=case when $3='terminated' then coalesce(terminated_at,now()) else terminated_at end,updated_at=now()
-       where organization_id=$1 and id=$2 and synthetic=true`,
-      [context.organizationId, parsed.contractorId, nextStatus]
+       where organization_id=$1 and id=$2 and synthetic=true and status=$4 returning id`,
+      [context.organizationId, parsed.contractorId, nextStatus, sourceStatus]
     );
+    if (!transitioned.rows[0]) redirect('/contractors?error=invalid-lifecycle-transition');
     if (parsed.transition === 'voluntary_termination') {
       await db.query(`update equipment_assignments set status='ended',ended_at=coalesce(ended_at,now()) where organization_id=$1 and contractor_id=$2 and status='active'`, [context.organizationId, parsed.contractorId]);
     }

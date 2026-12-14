@@ -40,7 +40,7 @@ export default async function ContractorsPage({ searchParams }: { searchParams: 
       title="Contractor lifecycle management"
       description="Application, qualification, onboarding, compliance records, program selection, activation status, disputes, termination and post-title lifecycle are tracked without authorizing real contractor enrollment."
     />
-    {params.error ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{params.error === 'invalid-application' ? 'Application rejected. Check required fields, email format, experience, and program selection.' : 'Action failed. Verify required onboarding/compliance state and references.'}</p> : null}
+    {params.error ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{params.error === 'invalid-application' ? 'Application rejected. Check required fields, email format, experience, and program selection.' : params.error === 'invalid-lifecycle-transition' ? 'Lifecycle transition rejected. The transition is not valid from the contractor\'s current state.' : 'Action failed. Verify required onboarding/compliance state and references.'}</p> : null}
 
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
       <MetricCard label="Contractors" value={metrics.total} detail="all synthetic lifecycle records" tone="blue" icon={<UsersRound className="h-5 w-5" />} />

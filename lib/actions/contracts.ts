@@ -178,7 +178,7 @@ export async function createDraftContractAction(formData: FormData) {
   if (!contractorId || !programCode) redirect('/lease-agreements?error=missing');
   const context = await requireManagementContext('contracts.draft');
   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const contractor = await db.query(`select id from contractors where organization_id=$1 and id=$2 and synthetic=true`, [context.organizationId, contractorId]);
+    const contractor = await db.query(`select id from contractors where organization_id=$1 and id=$2 and synthetic=true and status not in ('terminated','suspended','completed','post_title_retention') for update`, [context.organizationId, contractorId]);
     const config = await db.query<{ id: string; version: string }>(`select id,version from business_config_versions where organization_id=$1 and status='approved_for_modeling' order by created_at desc limit 1`, [context.organizationId]);
     const program = await db.query<{ id: string }>(
       `select po.id from program_options po join business_config_versions bcv on bcv.id=po.config_version_id and bcv.organization_id=po.organization_id where po.organization_id=$1 and bcv.id=$2 and po.code=$3`,
