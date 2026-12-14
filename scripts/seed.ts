@@ -855,6 +855,7 @@ async function main() {
         ['2210', 'Supplemental insurance clearing', 'liability', 'credit'],
         ['2230', 'Ancillary service collections clearing', 'liability', 'credit'],
         ['2300', 'Due to ancillary service providers', 'liability', 'credit'],
+        ['2310', 'Equipment financing pass-through payable', 'liability', 'credit'],
         ['4100', 'IFTA administration revenue', 'revenue', 'credit'],
         ['4200', 'Ancillary optional-service revenue', 'revenue', 'credit'],
         ['4210', 'Ancillary commission and referral revenue', 'revenue', 'credit'],
