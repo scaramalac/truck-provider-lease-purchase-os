@@ -1,6 +1,7 @@
 import type { PoolClient } from 'pg';
 import { auditLog, objectHash } from '@/lib/audit';
 import { postEquipmentFinancingPaymentJournal } from '@/lib/finance/equipment-group-accounting';
+import { allocateDirectPaymentToInstallments, assertNoUnreconciledPurchasePaymentEvents } from '@/lib/lifecycle/purchase-payment-allocation';
 
 export type PurchasePaymentInput = {
   organizationId: string;
@@ -42,6 +43,7 @@ function canonicalPaymentInput(input: PurchasePaymentInput): PurchasePaymentInpu
   for (const value of [input.amountCents, input.principalCents, input.interestCents, input.feeCents]) {
     if (!Number.isSafeInteger(value) || value < 0 || value > MAX_PURCHASE_PAYMENT_CENTS) throw new Error('payment amounts must be non-negative safe integer cents within the configured business maximum');
   }
+  if (input.amountCents <= 0) throw new Error('payment amount must be positive integer cents');
   if (input.principalCents + input.interestCents + input.feeCents !== input.amountCents) throw new Error('payment allocation must equal payment amount');
   return { ...input, sourceReference };
 }
@@ -94,8 +96,9 @@ export async function recordPurchasePayment(db: PoolClient, rawInput: PurchasePa
     return { status: exact ? 'duplicate' : 'conflict', paymentId: existing.rows[0].id };
   }
 
+  await assertNoUnreconciledPurchasePaymentEvents(db, { organizationId: input.organizationId, purchaseScheduleId: input.purchaseScheduleId });
   const priorPrincipal = await db.query<{ total: string }>(
-    `select coalesce(sum(principal_cents),0)::text total
+    `select coalesce(sum(case when payment_event_type='reversal' then -principal_cents else principal_cents end),0)::text total
        from purchase_payment_events
       where organization_id=$1 and purchase_schedule_id=$2`,
     [input.organizationId, input.purchaseScheduleId]
@@ -109,6 +112,15 @@ export async function recordPurchasePayment(db: PoolClient, rawInput: PurchasePa
     [input.organizationId, input.purchaseScheduleId, input.paymentDate, input.amountCents, input.principalCents, input.interestCents, input.feeCents, input.sourceReference, input.idempotencyKey]
   );
   const paymentId = inserted.rows[0]!.id;
+  const allocation = await allocateDirectPaymentToInstallments(db, {
+    organizationId: input.organizationId,
+    purchaseScheduleId: input.purchaseScheduleId,
+    paymentEventId: paymentId,
+    amountCents: input.amountCents
+  });
+  if (allocation.principalCents !== input.principalCents || allocation.financingChargeCents !== input.interestCents || allocation.feeCents !== input.feeCents) {
+    throw new Error('direct payment component allocation does not match exact installment decomposition');
+  }
   if (schedule.rows[0]!.in_house_financing) {
     await postEquipmentFinancingPaymentJournal(db, { organizationId: input.organizationId, actorUserId: input.actorUserId, sessionTokenHash: input.sessionTokenHash, paymentId, paymentDate: input.paymentDate, contractorId: schedule.rows[0]!.contractor_id, amountCents: input.amountCents, principalCents: input.principalCents, financingIncomeCents: input.interestCents + input.feeCents });
   }

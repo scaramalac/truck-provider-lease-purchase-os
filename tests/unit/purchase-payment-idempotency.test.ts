@@ -4,16 +4,57 @@ import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { recordPurchasePayment } from '@/lib/lifecycle/purchase-payments';
 
+async function createCleanPaymentFixture() {
+  const user = await migrationFixtureDb(async (db) => db.query<{ id: string }>(`select id from users order by created_at limit 1`));
+  const fixture = await migrationFixtureDb(async (db) => {
+    const source = await db.query<{ schedule_id: string; contract_instance_id: string; organization_id: string; contractor_id: string; in_house_financing: boolean }>(
+      `select ps.id schedule_id,ps.contract_instance_id,ps.organization_id,ci.contractor_id,ps.in_house_financing
+         from purchase_schedules ps
+         join contract_instances ci on ci.organization_id=ps.organization_id and ci.id=ps.contract_instance_id
+        where exists (
+          select 1 from purchase_schedule_installments installment
+           where installment.organization_id=ps.organization_id and installment.purchase_schedule_id=ps.id
+        )
+        order by ps.in_house_financing desc,ps.created_at
+        limit 1`
+    );
+    if (!source.rows[0]) throw new Error('seed purchase schedule fixture required');
+    const contract = await db.query<{ id: string }>(
+      `insert into contract_instances(organization_id,contractor_id,config_version_id,contract_package_version,transaction_type,status,input_hash,rendered_hash,executable,synthetic,counsel_approval_reference,executed_at,program_option_code,program_option_id)
+       select organization_id,contractor_id,config_version_id,contract_package_version,transaction_type,status,input_hash,rendered_hash,executable,synthetic,counsel_approval_reference,executed_at,program_option_code,program_option_id
+         from contract_instances
+        where organization_id=$1 and id=$2
+       returning id`,
+      [source.rows[0]!.organization_id, source.rows[0]!.contract_instance_id]
+    );
+    const schedule = await db.query<{ id: string; in_house_financing: boolean }>(
+      `insert into purchase_schedules(organization_id,contract_instance_id,equipment_unit_id,agreed_equipment_value_cents,weekly_payment_cents,term_weeks,purchase_option_cents,prepayment_penalty_cents,status,initial_payment_cents,deferred_payment_weeks,financing_charge_cents,residual_obligation_cents,transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,actual_payoff_at,lien_released_at,title_transfer_status,synthetic,original_purchase_schedule_id,contract_outcome_type,outcome_recorded_at,equipment_acquisition_record_id,financing_provider_entity_id,effective_annual_rate_equivalent_bps,financing_disclosure_status,contractor_payment_continuation_permitted,related_party_disclosure_required,in_house_financing)
+       select organization_id,$2,equipment_unit_id,agreed_equipment_value_cents,weekly_payment_cents,term_weeks,purchase_option_cents,prepayment_penalty_cents,status,initial_payment_cents,deferred_payment_weeks,financing_charge_cents,residual_obligation_cents,transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,actual_payoff_at,lien_released_at,title_transfer_status,synthetic,original_purchase_schedule_id,contract_outcome_type,outcome_recorded_at,equipment_acquisition_record_id,financing_provider_entity_id,effective_annual_rate_equivalent_bps,financing_disclosure_status,contractor_payment_continuation_permitted,related_party_disclosure_required,in_house_financing
+         from purchase_schedules
+        where organization_id=$1 and id=$3
+       returning id,in_house_financing`,
+      [source.rows[0]!.organization_id, contract.rows[0]!.id, source.rows[0]!.schedule_id]
+    );
+    await db.query(
+      `insert into purchase_schedule_installments(organization_id,purchase_schedule_id,installment_number,due_date,scheduled_amount_cents,principal_cents,financing_charge_cents,fee_cents,status)
+       select organization_id,$2,installment_number,due_date,scheduled_amount_cents,principal_cents,financing_charge_cents,fee_cents,'scheduled'
+         from purchase_schedule_installments
+        where organization_id=$1 and purchase_schedule_id=$3`,
+      [source.rows[0]!.organization_id, schedule.rows[0]!.id, source.rows[0]!.schedule_id]
+    );
+    return {
+      purchaseScheduleId: schedule.rows[0]!.id,
+      organizationId: source.rows[0]!.organization_id,
+      inHouseFinancing: schedule.rows[0]!.in_house_financing,
+      actorUserId: user.rows[0]!.id
+    };
+  });
+  return fixture;
+}
+
 describe('purchase payment idempotency', () => {
   it('returns exact concurrent retries without duplicating financial or accounting effects', async () => {
-    const user = await migrationFixtureDb(async (db) => db.query<{ id: string }>(`select id from users order by created_at limit 1`));
-    const fixture = await systemDb(async (db) => {
-      const schedule = await db.query<{ id: string; organization_id: string; in_house_financing: boolean }>(
-        `select id,organization_id,in_house_financing from purchase_schedules where agreed_equipment_value_cents-initial_payment_cents>=100 order by in_house_financing desc,created_at limit 1`
-      );
-      expect(schedule.rows[0]).toBeTruthy();
-      return { purchaseScheduleId: schedule.rows[0]!.id, organizationId: schedule.rows[0]!.organization_id, inHouseFinancing: schedule.rows[0]!.in_house_financing, actorUserId: user.rows[0]!.id };
-    });
+    const fixture = await createCleanPaymentFixture();
     const key = `purchase-payment-exact-${Date.now()}`;
     const input = {
       ...fixture,
@@ -56,11 +97,7 @@ describe('purchase payment idempotency', () => {
   });
 
   it('rejects noncanonical dates and unsafe payment input before insert', async () => {
-    const user = await migrationFixtureDb(async (db) => db.query<{ id: string }>(`select id from users order by created_at limit 1`));
-    const fixture = await systemDb(async (db) => {
-      const schedule = await db.query<{ id: string; organization_id: string }>(`select id,organization_id from purchase_schedules order by created_at limit 1`);
-      return { purchaseScheduleId: schedule.rows[0]!.id, organizationId: schedule.rows[0]!.organization_id, actorUserId: user.rows[0]!.id };
-    });
+    const fixture = await createCleanPaymentFixture();
     const input = {
       ...fixture,
       paymentDate: '2026-12-12',
@@ -75,6 +112,7 @@ describe('purchase payment idempotency', () => {
     await expect(withDbContext({ actorType: 'system', organizationId: fixture.organizationId }, async (db) => recordPurchasePayment(db, { ...input, paymentDate: '12/12/2026' }))).rejects.toThrow(/valid ISO/);
     await expect(withDbContext({ actorType: 'system', organizationId: fixture.organizationId }, async (db) => recordPurchasePayment(db, { ...input, paymentDate: '2026-02-31' }))).rejects.toThrow(/valid ISO/);
     await expect(withDbContext({ actorType: 'system', organizationId: fixture.organizationId }, async (db) => recordPurchasePayment(db, { ...input, amountCents: 2 }))).rejects.toThrow(/allocation must equal/);
+    await expect(withDbContext({ actorType: 'system', organizationId: fixture.organizationId }, async (db) => recordPurchasePayment(db, { ...input, amountCents: 0, principalCents: 0 }))).rejects.toThrow(/amount must be positive/);
     await expect(withDbContext({ actorType: 'system', organizationId: fixture.organizationId }, async (db) => recordPurchasePayment(db, { ...input, amountCents: Number.MAX_SAFE_INTEGER + 1, principalCents: Number.MAX_SAFE_INTEGER + 1 }))).rejects.toThrow(/safe integer/);
   });
 

@@ -2,11 +2,14 @@
 
 import { redirect } from 'next/navigation';
 import { requirePermission } from '@/lib/auth/guard';
+import { getSessionTokenHash } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
 import { addDaysIso, calculateSettlement } from '@/lib/settlements';
 import { sha256Canonical } from '@/lib/canonical-json';
 import { recordApprovalEvent, recordEvidenceReference } from '@/lib/evidence/approval-primitives';
+import { assertNoUnreconciledPurchasePaymentEvents, consumeExactScheduledInstallments, loadPurchaseInstallmentState, PurchasePaymentAllocationConflictError, reversePurchasePaymentApplications } from '@/lib/lifecycle/purchase-payment-allocation';
+import { postEquipmentFinancingPaymentJournal, postEquipmentFinancingPaymentReversalJournal } from '@/lib/finance/equipment-group-accounting';
 
 function integerCents(formData: FormData, key: string, fallback = 0) {
   const raw = String(formData.get(key) ?? '').trim();
@@ -107,10 +110,58 @@ export async function createSettlementDraftAction(formData: FormData) {
       const grossLinehaul = freight.rows.reduce((sum, row) => sum + Number(row.linehaul_cents), 0);
       const accessorial = freight.rows.reduce((sum, row) => sum + Number(row.accessorial_cents), 0);
       const latestDocs = freight.rows.map((row) => String(row.delivery_documents_submitted_at).slice(0, 10)).sort().at(-1) ?? periodEnd;
-      const schedule = await db.query<{ weekly_payment_cents: string }>(
-        `select weekly_payment_cents::text from purchase_schedules where organization_id=$1 and contract_instance_id=$2 and status in ('draft','active') order by created_at desc limit 1`,
-        [context.organizationId, contractInstanceId]
+      const periodDays = Math.round((new Date(`${periodEnd}T00:00:00Z`).getTime() - new Date(`${periodStart}T00:00:00Z`).getTime()) / 86400000) + 1;
+      const settlementWeeks = periodDays / 7;
+      const purchaseSchedules = await db.query<{ id: string; weekly_payment_cents: string; election_id: string }>(
+        `select ps.id,ps.weekly_payment_cents::text,latest_election.id election_id
+           from purchase_schedules ps
+           join lateral (
+             select election.id,election.election_event_type,election.effective_date
+               from purchase_payment_method_elections election
+              where election.organization_id=ps.organization_id
+                and election.purchase_schedule_id=ps.id
+                and election.effective_date<=$3::date
+              order by election.effective_date desc,election.election_sequence desc
+              limit 1
+           ) latest_election on true
+          where ps.organization_id=$1
+            and ps.contract_instance_id=$2
+            and ps.status='active'
+            and ps.legal_characterization_status in ('purchase_option_lease_approved','secured_financing_approved')
+            and ps.financing_disclosure_status in ('management_counsel_approved','independent_counsel_approved')
+            and ps.contractor_payment_continuation_permitted
+            and latest_election.election_event_type='settlement_pass_through_elected'
+            and latest_election.effective_date<=$4::date`,
+        [context.organizationId, contractInstanceId, periodEnd, periodStart]
       );
+      if (purchaseSchedules.rows.length > 1) throw new Error('ambiguous active purchase schedules for settlement pass-through deduction');
+      const schedule = purchaseSchedules.rows[0] ?? null;
+      if (schedule) {
+        const activeScheduleCount = await db.query<{ count: string }>(
+          `select count(*)::text count from purchase_schedules where organization_id=$1 and contract_instance_id=$2 and status='active'`,
+          [context.organizationId, contractInstanceId]
+        );
+        if (Number(activeScheduleCount.rows[0]!.count) !== 1) throw new Error('ambiguous active purchase schedules for settlement pass-through deduction');
+      }
+      if (schedule && !Number.isInteger(settlementWeeks)) {
+        throw new Error('settlement pass-through tractor payments are authorized only for whole 7-day settlement periods; partial-week deductions are not authorized');
+      }
+      const tractorPaymentCents = schedule ? Number(schedule.weekly_payment_cents) * settlementWeeks : 0;
+      if (schedule) await assertNoUnreconciledPurchasePaymentEvents(db, { organizationId: context.organizationId, purchaseScheduleId: schedule.id });
+      const tractorInstallments: Awaited<ReturnType<typeof loadPurchaseInstallmentState>> = [];
+      if (schedule) {
+        for (const installment of await loadPurchaseInstallmentState(db, { organizationId: context.organizationId, purchaseScheduleId: schedule.id })) {
+          if (tractorInstallments.length === settlementWeeks) break;
+          const fullyConsumed = installment.netAmountCents >= installment.scheduledAmountCents || installment.status === 'paid';
+          if (fullyConsumed || ['waived_approved','void'].includes(installment.status)) continue;
+          if (['scheduled','deferred'].includes(installment.status) && installment.netAmountCents === 0) {
+            tractorInstallments.push(installment);
+          } else {
+            throw new Error('purchase installment funding channel conflict: earliest unpaid installment has direct-payment activity requiring reconciliation before settlement pass-through');
+          }
+        }
+      }
+      if (schedule && tractorInstallments.length !== settlementWeeks) throw new Error('insufficient unconsumed purchase schedule installments for settlement pass-through deduction');
       const ancillaryCharges = await db.query<{ id: string; invoice_number: string; contractor_charge_cents: string; contractual_basis: string | null; service_name: string; next_cycle_number: string }>(
         `select ce.id,ce.invoice_number,ce.contractor_charge_cents::text,ce.contractual_basis,sc.name service_name,
                 (select coalesce(max(existing.cycle_number),0)+1
@@ -132,7 +183,7 @@ export async function createSettlementDraftAction(formData: FormData) {
         grossLinehaulCents: grossLinehaul,
         accessorialPassThroughCents: accessorial,
         contractorPercent: Number(program.contractor_percent),
-        tractorPaymentCents: schedule.rows[0] ? weekProratedCents(Number(schedule.rows[0].weekly_payment_cents), periodStart, periodEnd) : 0,
+        tractorPaymentCents,
         trailerRentalCents: weekProratedCents(program.weekly_trailer_rent_cents, periodStart, periodEnd),
         irpChargeCents: weekProratedCents(6500, periodStart, periodEnd),
         eldChargeCents: Math.round(20000 * (Math.round((new Date(`${periodEnd}T00:00:00Z`).getTime() - new Date(`${periodStart}T00:00:00Z`).getTime()) / 86400000) + 1) * 12 / 365),
@@ -164,6 +215,9 @@ export async function createSettlementDraftAction(formData: FormData) {
           sourceReference: `ancillary-charge-${charge.id}${Number(charge.next_cycle_number) > 1 ? `-cycle-${charge.next_cycle_number}` : ''}`
         }))
       }, sourceReference);
+      if (tractorPaymentCents > 0 && calculated.netSettlementCents < 0) {
+        throw new Error('insufficient settlement for exact whole-week tractor payment; settlement pass-through fails closed without proration');
+      }
       const statement = await db.query<{ id: string }>(
         `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,prepared_by,payment_due_date,negative_handling,final_settlement,delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,synthetic)
          values($1,$2,$3,$4,$5,'draft',$6,$7,$8,$9,$10,'synthetic_freight',$11,$12,$13,$14,$15,$16,$17,$18,true) returning id`,
@@ -172,10 +226,21 @@ export async function createSettlementDraftAction(formData: FormData) {
       const statementId = statement.rows[0]!.id;
       for (const line of calculated.lines) {
         const insertedLine = await db.query<{ id: string }>(
-          `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,deduction_category,ancillary_service_charge_event_id)
-           values($1,$2,$3,$4,$5,$6,$7,$8,$9) returning id`,
-          [context.organizationId, statementId, line.lineType, line.description, line.amountCents, line.sourceReference ?? null, line.contractualBasis ?? null, line.deductionCategory ?? null, line.chargeEventId ?? null]
+          `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,deduction_category,ancillary_service_charge_event_id,purchase_schedule_id)
+           values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) returning id`,
+          [context.organizationId, statementId, line.lineType, line.description, line.amountCents, line.sourceReference ?? null, line.contractualBasis ?? null, line.deductionCategory ?? null, line.chargeEventId ?? null, line.lineType === 'tractor_payment' ? schedule?.id ?? null : null]
         );
+        if (line.lineType === 'tractor_payment') {
+          if (!schedule || !tractorInstallments.length) throw new Error('tractor settlement line requires exact purchase schedule allocation intent');
+          const settlementLineId = insertedLine.rows[0]!.id;
+          for (const installment of tractorInstallments) {
+            await db.query(
+              `insert into settlement_tractor_payment_allocation_intents(organization_id,settlement_line_id,purchase_schedule_installment_id,amount_cents,principal_cents,financing_charge_cents,fee_cents)
+               values($1,$2,$3,$4,$5,$6,$7)`,
+              [context.organizationId, settlementLineId, installment.id, installment.scheduledAmountCents, installment.principalCents, installment.financingChargeCents, installment.feeCents]
+            );
+          }
+        }
         if (line.chargeEventId) {
           const settlementLineId = insertedLine.rows[0]!.id;
           await db.query(
@@ -459,7 +524,7 @@ export async function reverseSettlementAction(formData: FormData) {
   const reason = requiredString(formData, 'reversalReason');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const statementResult = await db.query<{ contractor_id: string; period_end: string; journal_entry_id: string | null; status: string }>(
-      `select contractor_id,period_end::text,journal_entry_id,status from settlement_statements where id=$1 and organization_id=$2`,
+      `select contractor_id,period_end::text,journal_entry_id,status from settlement_statements where id=$1 and organization_id=$2 for update`,
       [settlementId, context.organizationId]
     );
     const statement = statementResult.rows[0];
@@ -539,6 +604,64 @@ export async function reverseSettlementAction(formData: FormData) {
       [context.organizationId, originalEntry.legal_entity_id, batch.rows[0]!.id, period.rows[0]!.id, statement.period_end, `Reversal of synthetic settlement ${settlementId}: ${reason}`, JSON.stringify(reversalLines), context.session.userId, statement.journal_entry_id]
     );
     await db.query(`update journal_entries set status='reversed' where id=$1 and organization_id=$2`, [statement.journal_entry_id, context.organizationId]);
+    const paymentReversals: Array<{ originalPaymentEventId: string; reversalPaymentEventId: string }> = [];
+    const settlementFundedPayments = await db.query<{ id: string; purchase_schedule_id: string; amount_cents: string; principal_cents: string; interest_cents: string; fee_cents: string; settlement_line_id: string; in_house_financing: boolean; contractor_id: string }>(
+      `select pe.id,pe.purchase_schedule_id,pe.amount_cents::text,pe.principal_cents::text,pe.interest_cents::text,pe.fee_cents::text,pe.settlement_line_id,ps.in_house_financing,ci.contractor_id
+         from settlement_lines sl
+         join purchase_payment_events pe
+           on pe.organization_id=sl.organization_id
+          and pe.settlement_line_id=sl.id
+         join purchase_schedules ps
+           on ps.organization_id=pe.organization_id
+          and ps.id=pe.purchase_schedule_id
+         join contract_instances ci
+           on ci.organization_id=ps.organization_id
+          and ci.id=ps.contract_instance_id
+        where sl.organization_id=$1
+          and sl.settlement_statement_id=$2
+          and pe.payment_event_type='payment'
+        order by pe.created_at,pe.id
+        for update of ps`,
+      [context.organizationId, settlementId]
+    );
+    for (const originalPayment of settlementFundedPayments.rows) {
+      const existingReversal = await db.query<{ count: string }>(
+        `select count(*)::text count from purchase_payment_events where organization_id=$1 and reversal_of_id=$2`,
+        [context.organizationId, originalPayment.id]
+      );
+      if (Number(existingReversal.rows[0]!.count) > 0) throw new Error('settlement-funded purchase payment already has reversal evidence');
+      const reversalPayment = await db.query<{ id: string }>(
+        `insert into purchase_payment_events(organization_id,purchase_schedule_id,payment_date,amount_cents,principal_cents,interest_cents,fee_cents,source_reference,idempotency_key,payment_channel,payment_event_type,settlement_line_id,reversal_of_id)
+         values($1,$2,$3::date,$4,$5,$6,$7,$8,$9,'settlement_pass_through','reversal',$10,$11) returning id`,
+        [context.organizationId, originalPayment.purchase_schedule_id, statement.period_end, Number(originalPayment.amount_cents), Number(originalPayment.principal_cents), Number(originalPayment.interest_cents), Number(originalPayment.fee_cents), `payment-reversal-${originalPayment.id}`, `payment-reversal-${originalPayment.id}`, originalPayment.settlement_line_id, originalPayment.id]
+      );
+      const reversalPaymentEventId = reversalPayment.rows[0]!.id;
+      await reversePurchasePaymentApplications(db, {
+        organizationId: context.organizationId,
+        purchaseScheduleId: originalPayment.purchase_schedule_id,
+        originalPaymentEventId: originalPayment.id,
+        reversalPaymentEventId,
+        settlementLineId: originalPayment.settlement_line_id
+      });
+      if (originalPayment.in_house_financing) {
+        const sessionTokenHash = await getSessionTokenHash();
+        if (!sessionTokenHash) throw new Error('Authenticated session token is required');
+        await postEquipmentFinancingPaymentReversalJournal(db, {
+          organizationId: context.organizationId,
+          actorUserId: context.session.userId,
+          sessionTokenHash,
+          originalPaymentId: originalPayment.id,
+          reversalPaymentId: reversalPaymentEventId,
+          paymentDate: statement.period_end,
+          contractorId: originalPayment.contractor_id,
+          amountCents: Number(originalPayment.amount_cents),
+          principalCents: Number(originalPayment.principal_cents),
+          financingIncomeCents: Number(originalPayment.interest_cents) + Number(originalPayment.fee_cents),
+          receiptAccountCode: '1200'
+        });
+      }
+      paymentReversals.push({ originalPaymentEventId: originalPayment.id, reversalPaymentEventId });
+    }
     const ancillaryRecognitionEntries = await db.query<{ journal_entry_id: string; cycle_number: string; legal_entity_id: string; posting_batch_id: string; charge_id: string; journal_status: string }>(
       `select journal_link.journal_entry_id,journal_link.cycle_number,je.legal_entity_id,je.posting_batch_id,ce.id charge_id,je.status journal_status
          from settlement_lines sl
@@ -685,7 +808,7 @@ export async function reverseSettlementAction(formData: FormData) {
       );
     }
     await db.query(`update settlement_statements set status='corrected' where id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
-    await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.reversed_corrected', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ reversalJournalEntryId: posted.rows[0]!.post_journal_entry, reason }) }, db);
+    await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.reversed_corrected', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ reversalJournalEntryId: posted.rows[0]!.post_journal_entry, paymentReversals, reason }) }, db);
   });
   redirect('/settlements?reversed=1');
 }
@@ -694,8 +817,8 @@ export async function postSettlementAction(formData: FormData) {
   const context = await requirePermission('settlement.post');
   const settlementId = requiredString(formData, 'settlementId');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const statementResult = await db.query<{ id: string; contractor_id: string; period_end: string; status: string; contractor_compensation_cents: string; total_deductions_cents: string; net_settlement_cents: string; approved_by: string; prepared_by: string; journal_entry_id: string | null }>(
-      `select id,contractor_id,period_end::text,status,contractor_compensation_cents::text,total_deductions_cents::text,net_settlement_cents::text,approved_by,prepared_by,journal_entry_id from settlement_statements where id=$1 and organization_id=$2`,
+    const statementResult = await db.query<{ id: string; contractor_id: string; period_start: string; period_end: string; status: string; contractor_compensation_cents: string; total_deductions_cents: string; net_settlement_cents: string; approved_by: string; prepared_by: string; journal_entry_id: string | null }>(
+      `select id,contractor_id,period_start::text,period_end::text,status,contractor_compensation_cents::text,total_deductions_cents::text,net_settlement_cents::text,approved_by,prepared_by,journal_entry_id from settlement_statements where id=$1 and organization_id=$2 for update`,
       [settlementId, context.organizationId]
     );
     const statement = statementResult.rows[0];
@@ -711,7 +834,7 @@ export async function postSettlementAction(formData: FormData) {
        values($1,$2,'settlement',$3,'approved',$4,$5,true) returning id`,
       [context.organizationId, legalEntityId, `settlement-${settlementId}`, statement.prepared_by, statement.approved_by]
     );
-    const lines = await db.query<{ id: string; line_type: string; amount_cents: string; source_reference: string | null }>(`select id,line_type,amount_cents::text,source_reference from settlement_lines where settlement_statement_id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
+    const lines = await db.query<{ id: string; line_type: string; amount_cents: string; source_reference: string | null; purchase_schedule_id: string | null }>(`select id,line_type,amount_cents::text,source_reference,purchase_schedule_id from settlement_lines where settlement_statement_id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
     const reserveAmount = (lineType: string) => lines.rows.filter((row) => row.line_type === lineType).reduce((sum, row) => sum + -Number(row.amount_cents), 0);
     const maintenanceReserveTotal = reserveAmount('maintenance_reserve_contribution');
     const tireReserveTotal = reserveAmount('tire_reserve_contribution');
@@ -719,8 +842,96 @@ export async function postSettlementAction(formData: FormData) {
     const iftaAdministrationTotal = reserveAmount('ifta_administration_charge');
     const supplementalInsuranceTotal = reserveAmount('supplemental_insurance_charge');
     const ancillaryServiceTotal = reserveAmount('ancillary_service_charge');
+    const tractorLines = lines.rows.filter((row) => row.line_type === 'tractor_payment');
+    if (tractorLines.length > 1) throw new Error('ambiguous tractor-payment settlement lines are not postable');
+    const tractorPaymentTotal = tractorLines.reduce((sum, row) => sum + -Number(row.amount_cents), 0);
+    const tractorPayments: Array<{ paymentEventId: string; settlementLineId: string; purchaseScheduleId: string; amountCents: number }> = [];
+    for (const tractorLine of tractorLines) {
+      if (!tractorLine.purchase_schedule_id) throw new Error('tractor-payment settlement line is missing machine-readable purchase schedule linkage');
+      const scheduleResult = await db.query<{ in_house_financing: boolean; contractor_id: string; legal_characterization_status: string; financing_disclosure_status: string; contractor_payment_continuation_permitted: boolean }>(
+        `select ps.in_house_financing,ci.contractor_id,ps.legal_characterization_status,ps.financing_disclosure_status,ps.contractor_payment_continuation_permitted
+           from purchase_schedules ps
+           join contract_instances ci on ci.organization_id=ps.organization_id and ci.id=ps.contract_instance_id
+          where ps.organization_id=$1 and ps.id=$2 and ps.status='active'
+          for update of ps`,
+        [context.organizationId, tractorLine.purchase_schedule_id]
+      );
+      const schedule = scheduleResult.rows[0];
+      if (!schedule) throw new Error('settlement pass-through requires an active purchase schedule');
+      if (!['purchase_option_lease_approved','secured_financing_approved'].includes(schedule.legal_characterization_status)
+        || !['management_counsel_approved','independent_counsel_approved'].includes(schedule.financing_disclosure_status)
+        || !schedule.contractor_payment_continuation_permitted) {
+        throw new Error('settlement pass-through fails closed because purchase-schedule legal or disclosure authorization is unresolved');
+      }
+      await assertNoUnreconciledPurchasePaymentEvents(db, { organizationId: context.organizationId, purchaseScheduleId: tractorLine.purchase_schedule_id });
+      const electionResult = await db.query<{ id: string; election_event_type: string; effective_date: string }>(
+        `select id,election_event_type,effective_date::text
+           from purchase_payment_method_elections
+          where organization_id=$1 and purchase_schedule_id=$2 and effective_date<=$3::date
+          order by effective_date desc,election_sequence desc
+          limit 1`,
+        [context.organizationId, tractorLine.purchase_schedule_id, statement.period_end]
+      );
+      const election = electionResult.rows[0];
+      if (!election || election.election_event_type !== 'settlement_pass_through_elected' || election.effective_date > statement.period_start) {
+        throw new Error('settlement pass-through election is not continuously effective for the settlement period');
+      }
+      const intents = await db.query<{ purchase_schedule_installment_id: string; amount_cents: string; principal_cents: string; financing_charge_cents: string; fee_cents: string }>(
+        `select intent.purchase_schedule_installment_id,intent.amount_cents::text,intent.principal_cents::text,intent.financing_charge_cents::text,intent.fee_cents::text
+           from settlement_tractor_payment_allocation_intents intent
+           join purchase_schedule_installments installment
+             on installment.organization_id=intent.organization_id
+            and installment.id=intent.purchase_schedule_installment_id
+          where intent.organization_id=$1 and intent.settlement_line_id=$2
+          order by installment.installment_number`,
+        [context.organizationId, tractorLine.id]
+      );
+      if (!intents.rows.length) throw new Error('tractor-payment settlement line is missing exact installment allocation intent');
+      const amountCents = intents.rows.reduce((sum, row) => sum + Number(row.amount_cents), 0);
+      const principalCents = intents.rows.reduce((sum, row) => sum + Number(row.principal_cents), 0);
+      const financingCents = intents.rows.reduce((sum, row) => sum + Number(row.financing_charge_cents), 0);
+      const feeCents = intents.rows.reduce((sum, row) => sum + Number(row.fee_cents), 0);
+      if (amountCents !== -Number(tractorLine.amount_cents)) throw new Error('tractor-payment allocation intent does not exactly equal the settlement deduction');
+      const payment = await db.query<{ id: string }>(
+        `insert into purchase_payment_events(organization_id,purchase_schedule_id,payment_date,amount_cents,principal_cents,interest_cents,fee_cents,source_reference,idempotency_key,payment_channel,payment_event_type,settlement_line_id)
+         values($1,$2,$3::date,$4,$5,$6,$7,$8,$9,'settlement_pass_through','payment',$10) returning id`,
+        [context.organizationId, tractorLine.purchase_schedule_id, statement.period_end, amountCents, principalCents, financingCents, feeCents, `settlement-payment-${tractorLine.id}`, `settlement-payment-${tractorLine.id}`, tractorLine.id]
+      );
+      const paymentEventId = payment.rows[0]!.id;
+      await consumeExactScheduledInstallments(db, {
+        organizationId: context.organizationId,
+        purchaseScheduleId: tractorLine.purchase_schedule_id,
+        paymentEventId,
+        settlementLineId: tractorLine.id,
+        applications: intents.rows.map((row) => ({
+          purchaseScheduleInstallmentId: row.purchase_schedule_installment_id,
+          amountCents: Number(row.amount_cents),
+          principalCents: Number(row.principal_cents),
+          financingChargeCents: Number(row.financing_charge_cents),
+          feeCents: Number(row.fee_cents)
+        }))
+      });
+      if (schedule.in_house_financing) {
+        const sessionTokenHash = await getSessionTokenHash();
+        if (!sessionTokenHash) throw new Error('Authenticated session token is required');
+        await postEquipmentFinancingPaymentJournal(db, {
+          organizationId: context.organizationId,
+          actorUserId: context.session.userId,
+          sessionTokenHash,
+          paymentId: paymentEventId,
+          paymentDate: statement.period_end,
+          contractorId: schedule.contractor_id,
+          amountCents,
+          principalCents,
+          financingIncomeCents: financingCents + feeCents,
+          receiptAccountCode: '1200',
+          receiptMemo: 'Settlement pass-through clearing receipt for equipment financing payment'
+        });
+      }
+      tractorPayments.push({ paymentEventId, settlementLineId: tractorLine.id, purchaseScheduleId: tractorLine.purchase_schedule_id, amountCents });
+    }
     const reserveTotal = maintenanceReserveTotal + tireReserveTotal + escrowReserveTotal;
-    const otherDeductions = Number(statement.total_deductions_cents) - reserveTotal - iftaAdministrationTotal - supplementalInsuranceTotal - ancillaryServiceTotal;
+    const otherDeductions = Number(statement.total_deductions_cents) - reserveTotal - iftaAdministrationTotal - supplementalInsuranceTotal - ancillaryServiceTotal - tractorPaymentTotal;
     const compensationDebit = Number(statement.contractor_compensation_cents) + lines.rows.filter((row) => row.line_type === 'adjustment_credit').reduce((sum, row) => sum + Number(row.amount_cents), 0);
     const net = Number(statement.net_settlement_cents);
     const ancillaryGroups = await db.query<{ responsible_legal_entity_id: string; charge_total: string; commercial: string; external: string; charge_ids: string[] }>(
@@ -748,6 +959,7 @@ export async function postSettlementAction(formData: FormData) {
       { code: '2210', debit: 0, credit: supplementalInsuranceTotal, memo: 'Supplemental insurance clearing pending insurer-approved premium allocation' },
       { code: '2230', debit: 0, credit: carrierAncillaryServiceTotal, memo: 'Carrier-responsible ancillary collections clearing; government/premium pass-through excluded from profit' },
       { code: '2300', debit: 0, credit: externalAncillaryServiceTotal, memo: 'Ancillary collections due to responsible service-provider legal entities' },
+      { code: '2310', debit: 0, credit: tractorPaymentTotal, memo: 'Equipment financing pass-through payable; contractor payment convenience is not carrier revenue' },
       { code: '2200', debit: 0, credit: otherDeductions, memo: 'Other authorized contractor deductions clearing' }
     ].filter((row) => row.debit || row.credit);
     const journalLineInputs = [];
@@ -825,6 +1037,22 @@ export async function postSettlementAction(formData: FormData) {
         [context.organizationId, account.rows[0]!.id, seq.rows[0]!.next, -Number(row.amount_cents), `Reserve contribution from settlement ${settlementId}`, context.session.userId, statement.approved_by, row.id, row.source_reference]
       );
     }
+    const passThroughControl = await db.query<{ total: string }>(
+      `select coalesce(sum(jl.credit_cents),0)::text total
+         from journal_lines jl
+         join ledger_accounts la on la.organization_id=jl.organization_id and la.id=jl.ledger_account_id
+         join chart_of_accounts ca on ca.organization_id=la.organization_id and ca.id=la.chart_account_id
+        where jl.organization_id=$1 and jl.journal_entry_id=$2 and ca.code='2310'`,
+      [context.organizationId, journalEntryId]
+    );
+    if (Number(passThroughControl.rows[0]!.total) !== tractorPaymentTotal) throw new Error('settlement pass-through payable ledger control does not match tractor-payment deduction evidence');
+    if (tractorPaymentTotal > 0) {
+      await db.query(
+        `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,settlement_statement_id,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status)
+         values($1,$2,'purchase_settlement_payment_linkage',$3,$4::date,$5::date,$6,$7,'matched')`,
+        [context.organizationId, legalEntityId, settlementId, statement.period_start, statement.period_end, tractorPaymentTotal, Number(passThroughControl.rows[0]!.total)]
+      );
+    }
     await db.query(
       `insert into reconciliation_records(organization_id,legal_entity_id,reconciliation_type,settlement_statement_id,period_start,period_end,source_control_total_cents,ledger_control_total_cents,status)
        select $1,$2,'settlement_journal_control',ss.id,ss.period_start,ss.period_end,ss.contractor_compensation_cents,
@@ -832,7 +1060,10 @@ export async function postSettlementAction(formData: FormData) {
          from settlement_statements ss where ss.id=$3 and ss.organization_id=$1`,
       [context.organizationId, legalEntityId, settlementId, journalEntryId]
     );
-    await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.posted', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ journalEntryId }) }, db);
+    await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.posted', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ journalEntryId, tractorPayments }) }, db);
+  }).catch((error: unknown) => {
+    if (error instanceof PurchasePaymentAllocationConflictError) redirect('/settlements?error=purchase-payment-allocation-conflict');
+    throw error;
   });
   redirect('/settlements?posted=1');
 }

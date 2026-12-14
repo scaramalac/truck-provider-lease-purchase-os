@@ -16,6 +16,7 @@ import { ancillaryTermsCanonicalJson, ancillaryTermsDisclosureHash, ancillaryTer
 import { recordApprovalEvent, recordEvidenceReference } from '../lib/evidence/approval-primitives';
 import { sha256Text } from '../lib/integrations/csv';
 import { approveDatatruckImportBatch, processDatatruckImportBatch, reviewDatatruckImportBatch, uploadDatatruckCsvImport } from '../lib/integrations/datatruck-import';
+import { allocateDirectPaymentToInstallments } from '../lib/lifecycle/purchase-payment-allocation';
 
 const SIM = 'synthetic-lifecycle-v1';
 const START = '2026-01-05';
@@ -719,11 +720,17 @@ async function main() {
         const sourceReference = `${SIM}-purchase-${spec.index}-week-${installment}`;
         const exists = await existingId(db, `select id from purchase_payment_events where organization_id=$1 and purchase_schedule_id=$2 and source_reference=$3`, [organizationId, scheduleId, sourceReference]);
         if (!exists) {
-          await db.query(
+          const payment = await db.query<{ id: string }>(
             `insert into purchase_payment_events(organization_id,purchase_schedule_id,payment_date,amount_cents,principal_cents,interest_cents,fee_cents,source_reference,synthetic)
-             values($1,$2,$3::date,$4,$5,$6,0,$7,true)`,
+             values($1,$2,$3::date,$4,$5,$6,0,$7,true) returning id`,
             [organizationId, scheduleId, addWeeks(START, installment), spec.weeklyPaymentCents, spec.weeklyPaymentCents - financing, financing, sourceReference]
           );
+          await allocateDirectPaymentToInstallments(db, {
+            organizationId,
+            purchaseScheduleId: scheduleId,
+            paymentEventId: payment.rows[0]!.id,
+            amountCents: spec.weeklyPaymentCents
+          });
           journalEntryIds.push(await postJournal(db, {
             organizationId,
             legalEntityId: equipmentEntity.id,
@@ -775,11 +782,17 @@ async function main() {
         const sourceReference = `${SIM}-purchase-${spec.index}-early-payoff-zero-penalty`;
         const exists = await existingId(db, `select id from purchase_payment_events where organization_id=$1 and purchase_schedule_id=$2 and source_reference=$3`, [organizationId, scheduleId, sourceReference]);
         if (!exists) {
-          await db.query(
+          const payment = await db.query<{ id: string }>(
             `insert into purchase_payment_events(organization_id,purchase_schedule_id,payment_date,amount_cents,principal_cents,interest_cents,fee_cents,source_reference,synthetic)
-             values($1,$2,$3::date,$4,$5,$6,0,$7,true)`,
+             values($1,$2,$3::date,$4,$5,$6,0,$7,true) returning id`,
             [organizationId, scheduleId, payoffDate, Number(remaining.amount), Number(remaining.principal), Number(remaining.financing), sourceReference]
           );
+          await allocateDirectPaymentToInstallments(db, {
+            organizationId,
+            purchaseScheduleId: scheduleId,
+            paymentEventId: payment.rows[0]!.id,
+            amountCents: Number(remaining.amount)
+          });
           journalEntryIds.push(await postJournal(db, {
             organizationId,
             legalEntityId: equipmentEntity.id,
