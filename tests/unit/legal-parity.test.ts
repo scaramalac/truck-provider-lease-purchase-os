@@ -583,4 +583,60 @@ describe('comprehensive substantive legal parity validation', () => {
   });
 
 
+
+  it('COORD-W2 RR-001 conforms accelerated ownership track to fixed lease-to-own conditional-sale character', () => {
+    const ownershipSlugs = [
+      'lease-purchase-agreement',
+      'equipment-purchase-agreement',
+      'equipment-financing-cost-payment-disclosure',
+      'equipment-schedule',
+      'equipment-purchase-financial-disclosure',
+      'security-interest-ucc-authorization'
+    ];
+    const ownershipSource = documents
+      .filter((document) => ownershipSlugs.includes(document.slug))
+      .map((document) => sourceText(document.sections))
+      .join('\n');
+
+    // Spec VERIFY: zero residual characterization hedges in ownership-track operative documents.
+    for (const hedge of [
+      'rather than a true lease',
+      'If the transaction is treated',
+      'If the structure is financed',
+      'zero-interest or interest-bearing characterization',
+      'total financing charge or zero-interest characterization',
+      'pending characterization'
+    ]) {
+      expect(ownershipSource, `ownership-track hedge persists: ${hedge}`).not.toContain(hedge);
+    }
+
+    // Fixed characterization statements present.
+    expect(sectionBody('lease-purchase-agreement', 'In-house financing characterization and contractor choice')).toContain('lease-to-own conditional-sale ownership path');
+    expect(sectionBody('equipment-purchase-agreement', '1. Parties, election and characterization warning')).toContain('lease-to-own conditional-sale ownership path');
+    expect(sectionBody('lease-purchase-agreement', '5. Weekly payment and startup deferral')).toContain('counts toward ownership of the equipment');
+    expect(sectionBody('lease-purchase-agreement', '7. Purchase credit and payment allocation')).toContain('principal-equivalent credit applied and the remaining balance');
+
+    // TP-LP-024 security interest unconditional; TP-LP-039 finance-charge disclosure mandatory fill-in.
+    expect(sectionBody('security-interest-ucc-authorization', '2. Security interest granted')).toContain('Contractor grants Lessor a security interest');
+    expect(sectionBody('equipment-financing-cost-payment-disclosure', '1. Required financing disclosures')).toContain('mandatory fill-in fields');
+    expect(sectionBody('equipment-financing-cost-payment-disclosure', '1. Required financing disclosures')).toContain('execution blocker');
+
+    // Track separation: TP-LP-001 entire-agreement clause enumerates track-specific documents exactly.
+    const entireAgreement = sectionBody('independent-contractor-operating-agreement', '20. Entire agreement, severability, and electronic signatures');
+    expect(entireAgreement).toContain('for the accelerated ownership track');
+    expect(entireAgreement).toContain('for the walk-away lease track');
+    expect(entireAgreement).toContain('TP-LP-004 Walk-Away Lease Option Addendum');
+    expect(entireAgreement).toContain('mutually exclusive');
+
+    // Spec VERIFY: walk-away track contains no ownership credit.
+    const walkAway = documents.find((document) => document.slug === 'walk-away-lease-option-addendum');
+    if (!walkAway) throw new Error('missing walk-away-lease-option-addendum');
+    const walkAwaySource = sourceText(walkAway.sections);
+    expect(walkAwaySource).not.toContain('counts toward ownership');
+    expect(walkAwaySource).toContain('do not create equity');
+
+    // TP-LP-004 exact-ID separation, no ambiguous shared lease reference.
+    expect(sectionBody('walk-away-lease-option-addendum', '1. Option selection and controlling documents')).toContain('TP-LP-002 Equipment Lease and 49 CFR Part 376 Addendum');
+  });
+
 });
