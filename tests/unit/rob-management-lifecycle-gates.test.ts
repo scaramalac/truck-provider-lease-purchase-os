@@ -97,32 +97,25 @@ describe('DEFECT-E: assignEquipmentAction blocks new assignments on non-writable
     ['terminated'],
     ['suspended'],
     ['completed'],
-    ['post_title_retention']
-  ])('denies a new equipment assignment for %s contractor', async (status) => {
-    const db = fakeDb([[/from contractors where organization_id=\$1 and id=\$2/i, [{ status }]]]);
+    ['post_title_retention'],
+    ['missing']
+  ])('denies a new equipment assignment for %s contractor', async () => {
+    const db = fakeDb([[/insert into equipment_assignments/i, []]]);
     mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
     await expect(assignEquipmentAction(form({ equipmentId: uuid1, contractorId: uuid2 })))
       .rejects.toThrow('redirect:/equipment?error=contractor-not-active');
-    expect(db.calls.some((sql) => /insert into equipment_assignments/i.test(sql))).toBe(false);
+    expect(db.calls.some((sql) => /update equipment_units set status='assigned'/i.test(sql))).toBe(false);
   });
 
-  it('denies a new equipment assignment when the contractor row is missing', async () => {
-    const db = fakeDb([[/from contractors where organization_id=\$1 and id=\$2/i, []]]);
-    mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
-    await expect(assignEquipmentAction(form({ equipmentId: uuid1, contractorId: uuid2 })))
-      .rejects.toThrow('redirect:/equipment?error=contractor-not-active');
-    expect(db.calls.some((sql) => /insert into equipment_assignments/i.test(sql))).toBe(false);
-  });
-
-  it('allows assignment for an active contractor', async () => {
-    const db = fakeDb([
-      [/from contractors where organization_id=\$1 and id=\$2/i, [{ status: 'active' }]],
-      [/insert into equipment_assignments/i, [{ id: 'assign-1' }]]
-    ]);
+  it('gates the assignment insert atomically on contractor writability', async () => {
+    const db = fakeDb([[/insert into equipment_assignments/i, [{ id: 'assign-1' }]]]);
     mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
     await expect(assignEquipmentAction(form({ equipmentId: uuid1, contractorId: uuid2 })))
       .rejects.toThrow('redirect:/equipment');
-    expect(db.calls.some((sql) => /insert into equipment_assignments/i.test(sql))).toBe(true);
+    const insert = db.calls.find((sql) => /insert into equipment_assignments/i.test(sql));
+    expect(insert).toMatch(/select \$1,\$2,\$3/i);
+    expect(insert).toMatch(/where exists\(select 1 from contractors/i);
+    expect(insert).toMatch(/status not in \('terminated','suspended','completed','post_title_retention'\)/i);
   });
 });
 
@@ -148,6 +141,7 @@ describe('DEFECT-F: createDraftContractAction blocks drafts on non-writable cont
       .rejects.toThrow('redirect:/lease-agreements?error=invalid');
     expect(db.calls.some((sql) => /insert into contract_instances/i.test(sql))).toBe(false);
     expect(db.calls.find((sql) => /from contractors/i.test(sql))).toMatch(/status not in \('terminated','suspended','completed','post_title_retention'\)/i);
+    expect(db.calls.find((sql) => /from contractors/i.test(sql))).toMatch(/for update/i);
   });
 });
 
@@ -197,6 +191,17 @@ describe('DEFECT-G: lifecycle transitions enforce source-state allowlist', () =>
     expect(db.calls.some((sql) => /insert into contractor_lifecycle_events/i.test(sql))).toBe(true);
   });
 
+  it('pins the status write atomically to the observed source state', async () => {
+    const db = fakeDb([
+      [/select status from contractors/i, [{ status: 'active' }]],
+      [/update contractors/i, [{ id: uuid1 }]]
+    ]);
+    mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
+    await expect(recordContractorLifecycleTransitionAction(transitionForm('voluntary_termination')))
+      .rejects.toThrow('redirect:/contractors');
+    expect(db.calls.find((sql) => /update contractors set status/i.test(sql))).toMatch(/status=\$4 returning id/i);
+  });
+
   it('denies transition when the contractor row is missing', async () => {
     const db = fakeDb([[/select status from contractors/i, []]]);
     mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
@@ -238,6 +243,7 @@ describe('STATIC: management-side new elections/consent blocked on non-writable 
       consentEvidenceReferenceId: '44444444-4444-4444-8444-444444444444', affirmativeElection: 'on'
     }))).rejects.toThrow('redirect:/ancillary-revenue?error=contractor-not-active');
     expect(db.calls.some((sql) => /insert into contractor_service_elections/i.test(sql))).toBe(false);
+    expect(db.calls.find((sql) => /from contractors where id=/i.test(sql))).toMatch(/for update/i);
   });
 
   it.each([
