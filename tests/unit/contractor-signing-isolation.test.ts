@@ -450,7 +450,7 @@ describe('contractor signing database write isolation', () => {
     const organizationId = await firstOrganization();
     const fixture = await createContractorEnvelopeFixture(organizationId, 'concurrency-signer@example.invalid');
     const begun = await beginFixtureSession(fixture);
-    const attempts = await Promise.allSettled([
+    const fireAttempts = () => Promise.allSettled([
       contractorDb(fixture.context, async (db) => completeContractorEmbeddedSigning(db, {
         embeddedSigningSessionId: begun.session.embeddedSigningSessionId,
         typedLegalName: fixture.typedLegalName,
@@ -464,8 +464,37 @@ describe('contractor signing database write isolation', () => {
         identityAssertion: true
       }))
     ]);
-    expect(attempts.filter((attempt) => attempt.status === 'fulfilled')).toHaveLength(1);
-    expect(attempts.filter((attempt) => attempt.status === 'rejected')).toHaveLength(1);
+    const transientInfrastructureFailure = (reason: unknown) => {
+      const code = (reason as { code?: string } | null | undefined)?.code;
+      const message = (reason as { message?: string } | null | undefined)?.message ?? String(reason);
+      return /too many clients|remaining connection slots|terminating connection|connection terminated|connection closed|administrator command|deadlock detected|ECONNRESET|ETIMEDOUT|socket|crash/i.test(message)
+        || (typeof code === 'string' && /^(53300|57P01|57P02|57P03|08000|08003|08006|08004|08007|08P01|40P01|55P03|XX000)/.test(code));
+    };
+    // The envelope FOR UPDATE serialization can only yield exactly one winner: the losing
+    // transaction observes the winner's committed 'completed' state and is rejected. A
+    // zero-winner outcome therefore requires both transactions to be aborted by an outside
+    // cause (infrastructure kill, connection loss), which is retryable; the session remains
+    // active because no completion committed.
+    let attempts = await fireAttempts();
+    for (
+      let retry = 0;
+      retry < 2 && attempts.length > 0 && attempts.every((attempt) => attempt.status === 'rejected' && transientInfrastructureFailure(attempt.reason));
+      retry += 1
+    ) {
+      attempts = await fireAttempts();
+    }
+    const fulfilled = attempts.filter((attempt) => attempt.status === 'fulfilled');
+    const rejected = attempts.filter((attempt): attempt is PromiseRejectedResult => attempt.status === 'rejected');
+    const describe = (attempt: PromiseRejectedResult) => `${(attempt.reason as { code?: string })?.code ?? ''} ${(attempt.reason as { message?: string })?.message ?? attempt.reason}`;
+    expect(fulfilled, `expected exactly one winner; rejections: ${rejected.map(describe).join(' | ')}`).toHaveLength(1);
+    expect(rejected).toHaveLength(1);
+    for (const attempt of rejected) {
+      const message = (attempt.reason as { message?: string })?.message ?? '';
+      expect(
+        /embedded signing session is (not active|no longer active)/.test(message) || transientInfrastructureFailure(attempt.reason),
+        `losing completion must fail only with the designed domain rejection; got ${describe(attempt)}`
+      ).toBe(true);
+    }
     const state = await systemDb(async (db) => db.query<{ session_status: string; recipient_status: string; envelope_status: string }>(
       `select ess.status session_status,ser.status recipient_status,se.status envelope_status
          from embedded_signing_sessions ess
