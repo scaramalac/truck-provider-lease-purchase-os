@@ -1,5 +1,5 @@
 import '../load-env-helper';
-import { describe, expect, it, vi } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import type { PoolClient } from 'pg';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
@@ -97,6 +97,13 @@ describe('validation guards — tier 1+2 worst-5 actions', () => {
     });
     sessionState.token = sessionToken;
     expect(filingId && documentObjectId && serviceCatalogId && rentalItemId && escrowAccountId).toBeTruthy();
+  });
+
+  afterAll(async () => {
+    await migrationFixtureDb(async (db) => {
+      await db.query(`delete from ancillary_service_catalog where id=$1`, [serviceCatalogId]);
+      await db.query(`delete from rental_equipment_items where id=$1`, [rentalItemId]);
+    });
   });
 
   it('updateTaxComplianceFiling: non-uuid evidence id redirects instead of 22P02', async () => {
