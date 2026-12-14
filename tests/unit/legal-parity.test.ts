@@ -486,7 +486,7 @@ describe('comprehensive substantive legal parity validation', () => {
     const taxBaselines = sectionBody('ancillary-tax-permit-maintenance-rental-terms', '2. Tax and registration filing services');
     for (const required of [
       'reclassification to monthly filing when prior-calendar-year HUT liability exceeds $12,000',
-      'annual filing when prior-calendar-year HUT liability is $1,200 or less',
+      'annual filing when prior-calendar-year HUT liability is $1,200 or less and the carrier was subject to HUT for the entire preceding calendar year',
       'Kentucky KYU quarterly filing even when zero miles were traveled',
       'electronic filing required when tax is paid for two or more trucks',
       'Oregon weight-mile monthly reporting by default',
