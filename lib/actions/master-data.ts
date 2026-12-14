@@ -71,8 +71,14 @@ export async function assignEquipmentAction(formData: FormData) {
   const equipmentId = String(formData.get('equipmentId') ?? '');
   const contractorId = String(formData.get('contractorId') ?? '');
   if (!equipmentId || !contractorId) redirect('/equipment?error=missing-assignment');
+  let contractorBlocked = false;
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      const contractor = await db.query<{ status: string }>(`select status from contractors where organization_id=$1 and id=$2`, [context.organizationId, contractorId]);
+      if (!contractor.rows[0] || ['terminated','suspended','completed','post_title_retention'].includes(contractor.rows[0].status)) {
+        contractorBlocked = true;
+        return;
+      }
       const result = await db.query<{ id: string }>(
         `insert into equipment_assignments(organization_id,equipment_unit_id,contractor_id,status,assignment_reason)
          values($1,$2,$3,'active','manual synthetic assignment') returning id`,
@@ -84,5 +90,6 @@ export async function assignEquipmentAction(formData: FormData) {
   } catch {
     redirect('/equipment?error=assignment-conflict');
   }
+  if (contractorBlocked) redirect('/equipment?error=contractor-not-active');
   redirect('/equipment');
 }
