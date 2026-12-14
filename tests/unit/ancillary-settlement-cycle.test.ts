@@ -217,7 +217,7 @@ describe('ancillary charge settlement ledger cycles', () => {
       [organizationId, `CYCLE-INITIAL-FREIGHT-${tag}-0`]
     ));
 
-    await expect(reverseSettlementAction(settlementForm({ settlementId: firstSettlementId, reversalReason: 'synthetic unapproved pass-through reversal validation' }))).rejects.toThrow(/requires approved correction artifact/);
+    await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: firstSettlementId, reversalReason: 'synthetic unapproved pass-through reversal validation' }), poster!, '/settlements?error=pass-through-lineage-required');
     const correctionInput = { chargeEventId: setup.passThroughChargeId, cycleNumber: '1', settlementStatementId: firstSettlementId };
     await expectActionRedirect(advancePassThroughCorrectionApprovalAction, settlementForm({ ...correctionInput, correctionEventType: 'prepared', correctionApprovalRequestKey: `ptc-prepare-first-${tag}` }), preparer!, '/settlements?correctionApproval=recorded');
     await expectActionRedirect(advancePassThroughCorrectionApprovalAction, settlementForm({ ...correctionInput, correctionEventType: 'reviewed', correctionApprovalRequestKey: `ptc-review-first-${tag}`, correctionDecisionReason: 'synthetic pass-through correction reviewed' }), approver!, '/settlements?correctionApproval=recorded');
