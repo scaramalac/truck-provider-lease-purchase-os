@@ -8,6 +8,12 @@ import { selectApplicableContractDocuments } from '@/lib/contracts/document-sele
 import { captureTemplateSnapshots, generatePopulatedContractPackage, saveTransactionInput } from '@/lib/contracts/generation';
 import { compareAllRenditions, verifyZipArtifacts, validateApprovalExecutionStatusManifest } from '@/lib/legal-parity';
 
+async function firstUserId() {
+  const result = await systemDb(async (db) => db.query<{ id: string }>(`select id from users order by created_at limit 1`), process.env.MIGRATION_DATABASE_URL);
+  if (!result.rows[0]) throw new Error('seed user missing');
+  return result.rows[0].id;
+}
+
 function basePayload(overrides: Partial<ContractTransactionPayload> = {}): ContractTransactionPayload {
   return {
     transactionType: 'accelerated_lease_purchase',
@@ -123,7 +129,7 @@ describe('transaction-specific contract generation', () => {
   it('generates populated immutable agreements from preserved template snapshots and a verifiable ZIP manifest', async () => {
     const generatedResult = await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
+      const userId = await firstUserId();
       const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const program = await db.query<{ id: string; code: string; contractor_percent: string; gross_pool_percent: string; weekly_trailer_rent_cents: number; config_version_id: string }>(`select id,code,contractor_percent::text,gross_pool_percent::text,weekly_trailer_rent_cents,config_version_id from program_options where organization_id=$1 and code='B_STANDARD' limit 1`, [org.rows[0]!.id]);
       const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='tractor' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
@@ -138,7 +144,7 @@ describe('transaction-specific contract generation', () => {
         [org.rows[0]!.id, contractor.rows[0]!.id, program.rows[0]!.id, program.rows[0]!.config_version_id]
       );
       const contractId = contract.rows[0]!.id;
-      expect(await captureTemplateSnapshots(db, org.rows[0]!.id, contractId, user.rows[0]!.id)).toBe(41);
+      expect(await captureTemplateSnapshots(db, org.rows[0]!.id, contractId, userId)).toBe(41);
 
       const firstTemplate = await db.query<{ template_id: string; version_id: string; version: string }>(`select template_id,version_id,version from contract_template_version_snapshots where organization_id=$1 and contract_instance_id=$2 and slug='lease-purchase-agreement'`, [org.rows[0]!.id, contractId]);
       const replacement = await db.query<{ id: string }>(
@@ -165,9 +171,9 @@ describe('transaction-specific contract generation', () => {
         carrierPercent: Number(program.rows[0]!.gross_pool_percent),
         weeklyTrailerRentCents: program.rows[0]!.weekly_trailer_rent_cents
       });
-      const saved = await saveTransactionInput(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, contractorId: contractor.rows[0]!.id, programOptionId: program.rows[0]!.id, tractorEquipmentUnitId: tractor.rows[0]!.id, trailerEquipmentUnitId: trailer.rows[0]!.id, payload, userId: user.rows[0]!.id });
+      const saved = await saveTransactionInput(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, contractorId: contractor.rows[0]!.id, programOptionId: program.rows[0]!.id, tractorEquipmentUnitId: tractor.rows[0]!.id, trailerEquipmentUnitId: trailer.rows[0]!.id, payload, userId: userId });
       expect(saved.hash).toMatch(/^[0-9a-f]{64}$/);
-      const generated = await generatePopulatedContractPackage(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, userId: user.rows[0]!.id });
+      const generated = await generatePopulatedContractPackage(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, userId: userId });
       expect(generated.documentCount).toBeGreaterThanOrEqual(20);
       expect(generated.documentCount).toBeLessThan(41);
       const leaseDocument = generated.documents.find((document) => document.slug === 'lease-purchase-agreement')!;
@@ -232,7 +238,7 @@ describe('transaction-specific contract generation', () => {
       expect(Object.keys(zip.files).filter((name) => name.endsWith('.html')).length).toBe(generated.documentCount);
       expect(await verifyZipArtifacts(zipBytes, manifest.documents)).toEqual([]);
       expect(validateApprovalExecutionStatusManifest(manifest)).toEqual([]);
-      return { organizationId: org.rows[0]!.id, contractId, userId: user.rows[0]!.id, generated };
+      return { organizationId: org.rows[0]!.id, contractId, userId: userId, generated };
     });
     const duplicate = await systemDb(async (db) => generatePopulatedContractPackage(db, { organizationId: generatedResult.organizationId, contractInstanceId: generatedResult.contractId, userId: generatedResult.userId }));
     expect(duplicate.duplicate).toBe(true);
@@ -255,7 +261,7 @@ describe('transaction-specific contract generation', () => {
   it('serializes concurrent package generation and returns the original assembly exactly once', async () => {
     const fixture = await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
+      const userId = await firstUserId();
       const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='tractor' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const trailer = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='trailer' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
@@ -271,7 +277,7 @@ describe('transaction-specific contract generation', () => {
         [org.rows[0]!.id,contractor.rows[0]!.id,program.rows[0]!.id,program.rows[0]!.config_version_id]
       );
       const contractId = contract.rows[0]!.id;
-      await captureTemplateSnapshots(db, org.rows[0]!.id, contractId, user.rows[0]!.id);
+      await captureTemplateSnapshots(db, org.rows[0]!.id, contractId, userId);
       const payload = basePayload({
         contractorLegalName: contractor.rows[0]!.legal_name,
         contractorEmail: contractor.rows[0]!.email ?? 'contractor@example.invalid',
@@ -301,8 +307,8 @@ describe('transaction-specific contract generation', () => {
           tractorTiresIncluded: false
         }
       });
-      await saveTransactionInput(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, contractorId: contractor.rows[0]!.id, programOptionId: program.rows[0]!.id, tractorEquipmentUnitId: tractor.rows[0]!.id, trailerEquipmentUnitId: trailer.rows[0]!.id, payload, userId: user.rows[0]!.id });
-      return { organizationId: org.rows[0]!.id, contractId, userId: user.rows[0]!.id };
+      await saveTransactionInput(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, contractorId: contractor.rows[0]!.id, programOptionId: program.rows[0]!.id, tractorEquipmentUnitId: tractor.rows[0]!.id, trailerEquipmentUnitId: trailer.rows[0]!.id, payload, userId: userId });
+      return { organizationId: org.rows[0]!.id, contractId, userId: userId };
     });
     const generationInput = { organizationId: fixture.organizationId, contractInstanceId: fixture.contractId, userId: fixture.userId };
     const results = await Promise.all([
@@ -328,12 +334,12 @@ describe('transaction-specific contract generation', () => {
       const version = await db.query<{ id: string; template_id: string; organization_id: string }>(
         `select id,template_id,organization_id from legal_document_versions where immutable=true order by created_at limit 1`
       );
-      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
+      const userId = await firstUserId();
       expect(version.rows[0]).toBeTruthy();
       const approval = await db.query<{ id: string }>(
         `insert into legal_document_approvals(organization_id,template_id,version_id,approval_type,status,approver_user_id,decision_text,decided_at)
          values($1,$2,$3,'technical','approved',$4,'synthetic append-only approval test',now()) returning id`,
-        [version.rows[0]!.organization_id,version.rows[0]!.template_id,version.rows[0]!.id,user.rows[0]!.id]
+        [version.rows[0]!.organization_id,version.rows[0]!.template_id,version.rows[0]!.id,userId]
       );
       return { versionId: version.rows[0]!.id, organizationId: version.rows[0]!.organization_id, approvalId: approval.rows[0]!.id };
     });
@@ -352,7 +358,7 @@ describe('transaction-specific contract generation', () => {
   it('generates representative rendered packages for all four programs and the walk-away financing structure', async () => {
     await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
+      const userId = await firstUserId();
       const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='tractor' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const trailer = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='trailer' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
@@ -375,7 +381,7 @@ describe('transaction-specific contract generation', () => {
           [org.rows[0]!.id, contractor.rows[0]!.id, program.id, program.config_version_id]
         );
         const contractId = contract.rows[0]!.id;
-        await captureTemplateSnapshots(db, org.rows[0]!.id, contractId, user.rows[0]!.id);
+        await captureTemplateSnapshots(db, org.rows[0]!.id, contractId, userId);
         const useEquipmentGroupFinancing = program.code === 'D_INCLUSIVE' || testCase.transactionType === 'walkaway_lease';
         const relatedPartySummary = useEquipmentGroupFinancing
           ? 'Synthetic Equipment Group common ownership/control matrix incomplete; execution blocked pending counsel.'
@@ -414,8 +420,8 @@ describe('transaction-specific contract generation', () => {
             tractorTiresIncluded: false
           }
         });
-        await saveTransactionInput(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, contractorId: contractor.rows[0]!.id, programOptionId: program.id, tractorEquipmentUnitId: tractor.rows[0]!.id, trailerEquipmentUnitId: trailer.rows[0]!.id, payload, userId: user.rows[0]!.id });
-        const generated = await generatePopulatedContractPackage(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, userId: user.rows[0]!.id });
+        await saveTransactionInput(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, contractorId: contractor.rows[0]!.id, programOptionId: program.id, tractorEquipmentUnitId: tractor.rows[0]!.id, trailerEquipmentUnitId: trailer.rows[0]!.id, payload, userId: userId });
+        const generated = await generatePopulatedContractPackage(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, userId: userId });
         const slugs = generated.documents.map((document) => document.slug);
         if (testCase.transactionType === 'accelerated_lease_purchase') expect(slugs).toContain('lease-purchase-agreement');
         else expect(slugs).not.toContain('lease-purchase-agreement');

@@ -15,7 +15,7 @@ async function uploadFixture() {
     const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
     const contractor = await db.query<{ id: string }>(`select id from contractors where organization_id=$1 order by created_at limit 1`, [organization.rows[0]!.id]);
     return { organizationId: organization.rows[0]!.id, userId: user.rows[0]!.id, contractorId: contractor.rows[0]!.id };
-  });
+  }, process.env.MIGRATION_DATABASE_URL);
 }
 
 function inputFor(fixture: { organizationId: string; userId: string; contractorId: string }, key: string, tag: string): DocumentUploadRecordInput {

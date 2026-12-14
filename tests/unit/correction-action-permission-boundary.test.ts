@@ -150,7 +150,7 @@ describe('correction approval action permission boundaries', () => {
   it('rejects missing stage permissions before pass-through evidence, approval, or artifact mutation', async () => {
     const tag = suffix();
     const fixture = await createPassThroughFixture(tag, { withPostedSettlement: true });
-    const actors = await systemDb(async (db) => createActors(db, fixture.organizationId, tag));
+    const actors = await systemDb(async (db) => createActors(db, fixture.organizationId, tag), process.env.MIGRATION_DATABASE_URL);
     const correctionInput = {
       chargeEventId: fixture.chargeEventId,
       cycleNumber: '1',
@@ -189,7 +189,7 @@ describe('correction approval action permission boundaries', () => {
   it('rejects missing stage permissions before classification confirmation evidence, approval, or artifact mutation', async () => {
     const tag = suffix();
     const fixture = await createPassThroughFixture(tag, { inferredLegacy: true });
-    const actors = await systemDb(async (db) => createActors(db, fixture.organizationId, tag));
+    const actors = await systemDb(async (db) => createActors(db, fixture.organizationId, tag), process.env.MIGRATION_DATABASE_URL);
     const confirmationInput = { chargeEventId: fixture.chargeEventId };
     const stateInput = {
       organizationId: fixture.organizationId,
@@ -224,7 +224,7 @@ describe('correction approval action permission boundaries', () => {
   it('preserves separation-of-duties after real permission resolution succeeds', async () => {
     const tag = suffix();
     const fixture = await createPassThroughFixture(tag, { withPostedSettlement: true });
-    const actors = await systemDb(async (db) => createActors(db, fixture.organizationId, tag));
+    const actors = await systemDb(async (db) => createActors(db, fixture.organizationId, tag), process.env.MIGRATION_DATABASE_URL);
     const correctionInput = {
       chargeEventId: fixture.chargeEventId,
       cycleNumber: '1',

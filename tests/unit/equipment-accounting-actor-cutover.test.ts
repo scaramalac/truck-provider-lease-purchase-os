@@ -80,7 +80,7 @@ describe('equipment accounting actor authority cutover', () => {
       const posterId = await insertActor(db, { organizationId, tag, label: 'poster', roleCode: 'accounting', createdAt: timestamp(40) });
       const initiatorId = await insertActor(db, { organizationId, tag, label: 'initiator', roleCode: 'financial_controller', createdAt: timestamp(50) });
       return { organizationId, scopedOlderId, revokedOlderId, inactiveOlderId, preparerId, posterId, initiatorId };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
 
     const organizationId = fixture.organizationId;
     const sourceReference = `equipment-actor-projection-${tag}`;
@@ -118,7 +118,7 @@ describe('equipment accounting actor authority cutover', () => {
         [initiatorId, hashToken(token), organizationId]
       );
       return { organizationId, preparerId, posterId, initiatorId, token };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
 
     const sourceReference = `equipment-actor-management-${tag}`;
     await withDbContext({ actorType: 'management', organizationId: fixture.organizationId }, async (db) => postEquipmentGroupJournal(db, journalInput({
@@ -158,7 +158,7 @@ describe('equipment accounting actor authority cutover', () => {
       const organizationId = (await createIsolatedLedgerOrganization(db, tag)).organizationId;
       const actorUserId = await insertActor(db, { organizationId, tag, label: 'unscopedinitiator', roleCode: 'financial_controller', createdAt: '2020-01-01T00:00:00Z' });
       return { organizationId, actorUserId };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     const sourceReference = `equipment-actor-unscoped-${tag}`;
 
     await expect(

@@ -87,7 +87,7 @@ async function createContractorPortalUser(organizationId: string, contractorId: 
     await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'contractor','organization',$1)`, [organizationId, id]);
     await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`, [organizationId, contractorId, id]);
     return id;
-  });
+  }, process.env.MIGRATION_DATABASE_URL);
 }
 
 async function createContractorEnvelopeFixture(organizationId: string, email = 'isolation-signer@example.invalid') {

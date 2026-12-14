@@ -1,8 +1,13 @@
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
+import type { PoolClient } from 'pg';
 import { systemDb, withDbContext } from '../../lib/db';
 import { recordApprovalEvent, recordEvidenceReference, type EvidenceReferenceInput } from '../../lib/evidence/approval-primitives';
+
+function ownerLaneDb<T>(fn: (db: PoolClient) => Promise<T>) {
+  return systemDb(fn, process.env.MIGRATION_DATABASE_URL);
+}
 
 function hash64(value: string) {
   return value.padEnd(64, '0').slice(0, 64).replace(/[^0-9a-f]/g, 'a');
@@ -28,7 +33,7 @@ async function fixture() {
       contractorUserId: contractorUser.rows[0]?.user_id ?? null,
       userIds: users.rows.map((row) => row.id)
     };
-  });
+  }, process.env.MIGRATION_DATABASE_URL);
 }
 
 async function createEvidenceDocument(ids: { organizationId: string; contractorId: string; userIds: string[] }, tag: string) {
@@ -66,7 +71,7 @@ async function createOperationalApprovalActors(organizationId: string, tag: stri
       result[key] = user.rows[0]!.id;
     }
     return result as { preparer: string; reviewer: string; approver: string; legalReviewer: string; legalApprover: string };
-  });
+  }, process.env.MIGRATION_DATABASE_URL);
 }
 
 describe('typed evidence and approval primitives', () => {
@@ -74,8 +79,8 @@ describe('typed evidence and approval primitives', () => {
     const ids = await fixture();
     const document = await createEvidenceDocument(ids, `retry-${randomUUID()}`);
     const input = evidenceInput(ids, document, 'retry');
-    const first = await systemDb(async (db) => recordEvidenceReference(db, input));
-    const second = await systemDb(async (db) => recordEvidenceReference(db, input));
+    const first = await ownerLaneDb(async (db) => recordEvidenceReference(db, input));
+    const second = await ownerLaneDb(async (db) => recordEvidenceReference(db, input));
     expect(first.status).toBe('created');
     expect(second.status).toBe('duplicate');
     expect(second.status !== 'conflict' && first.status !== 'conflict' && second.id === first.id).toBe(true);
@@ -93,9 +98,9 @@ describe('typed evidence and approval primitives', () => {
     const ids = await fixture();
     const document = await createEvidenceDocument(ids, `conflict-${randomUUID()}`);
     const input = evidenceInput(ids, document, 'conflict');
-    const created = await systemDb(async (db) => recordEvidenceReference(db, input));
+    const created = await ownerLaneDb(async (db) => recordEvidenceReference(db, input));
     expect(created.status).toBe('created');
-    const conflict = await systemDb(async (db) => recordEvidenceReference(db, { ...input, purpose: 'changed purpose for the same key' }));
+    const conflict = await ownerLaneDb(async (db) => recordEvidenceReference(db, { ...input, purpose: 'changed purpose for the same key' }));
     expect(conflict.status).toBe('conflict');
     const count = await systemDb(async (db) => db.query<{ count: string }>(
       `select count(*)::text count from evidence_references where organization_id=$1 and evidence_type=$2 and idempotency_key=$3`,
@@ -108,7 +113,7 @@ describe('typed evidence and approval primitives', () => {
     const ids = await fixture();
     const document = await createEvidenceDocument(ids, `negative-${randomUUID()}`);
     const input = evidenceInput(ids, document, 'negative');
-    await expect(systemDb(async (db) => recordEvidenceReference(db, { ...input, evidenceHash: hash64('wrong-document-hash') }))).rejects.toThrow('typed evidence hash does not match');
+    await expect(ownerLaneDb(async (db) => recordEvidenceReference(db, { ...input, evidenceHash: hash64('wrong-document-hash') }))).rejects.toThrow('typed evidence hash does not match');
 
     const pendingHash = hash64(`pending-evidence-${randomUUID()}`);
     const pendingScan = await systemDb(async (db) => db.query<{ id: string }>(
@@ -116,14 +121,14 @@ describe('typed evidence and approval primitives', () => {
        values($1,$2,'contractor',$2,$3,'pending.txt','text/plain',100,$4,'internal',$5) returning id`,
       [ids.organizationId,ids.contractorId,`test/evidence/pending-${randomUUID()}.txt`,pendingHash,ids.userIds[0]]
     ));
-    await expect(systemDb(async (db) => recordEvidenceReference(db, { ...input, documentObjectId: pendingScan.rows[0]!.id, evidenceHash: pendingHash, idempotencyKey: randomUUID() }))).rejects.toThrow('cannot satisfy typed evidence');
+    await expect(ownerLaneDb(async (db) => recordEvidenceReference(db, { ...input, documentObjectId: pendingScan.rows[0]!.id, evidenceHash: pendingHash, idempotencyKey: randomUUID() }))).rejects.toThrow('cannot satisfy typed evidence');
 
     const otherContractor = await systemDb(async (db) => db.query<{ id: string }>(`select id from contractors where organization_id=$1 and id<>$2 order by created_at limit 1`, [ids.organizationId,ids.contractorId]));
     if (otherContractor.rows[0]) {
-      await expect(systemDb(async (db) => recordEvidenceReference(db, { ...input, contractorId: otherContractor.rows[0]!.id, idempotencyKey: randomUUID() }))).rejects.toThrow('contractor lineage mismatch');
+      await expect(ownerLaneDb(async (db) => recordEvidenceReference(db, { ...input, contractorId: otherContractor.rows[0]!.id, idempotencyKey: randomUUID() }))).rejects.toThrow('contractor lineage mismatch');
     }
 
-    const created = await systemDb(async (db) => recordEvidenceReference(db, input));
+    const created = await ownerLaneDb(async (db) => recordEvidenceReference(db, input));
     expect(created.status).toBe('created');
     const evidenceId = created.status !== 'conflict' ? created.id : '';
     await expect(systemDb(async (db) => db.query(`update evidence_references set purpose='mutated' where organization_id=$1 and id=$2`, [ids.organizationId,evidenceId]))).rejects.toThrow();
@@ -153,28 +158,28 @@ describe('typed evidence and approval primitives', () => {
       }
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'executive_management','contractor',$3)`, [ids.organizationId, scoped.rows[0]!.id, ids.contractorId]);
       return { unassigned: unassigned.rows[0]!.id, scoped: scoped.rows[0]!.id };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     const subjectId = randomUUID();
     const base = { organizationId: ids.organizationId, subjectType: 'service_price_version', subjectId, approvalScope: 'operational', actorType: 'management' as const };
-    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: unauthorizedActors.unassigned, idempotencyKey: randomUUID() }))).rejects.toThrow(/lacks the required lifecycle permission/);
-    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: unauthorizedActors.scoped, idempotencyKey: randomUUID() }))).rejects.toThrow(/lacks the required lifecycle permission/);
-    const prepared = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: randomUUID() }));
+    await expect(ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: unauthorizedActors.unassigned, idempotencyKey: randomUUID() }))).rejects.toThrow(/lacks the required lifecycle permission/);
+    await expect(ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: unauthorizedActors.scoped, idempotencyKey: randomUUID() }))).rejects.toThrow(/lacks the required lifecycle permission/);
+    const prepared = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: randomUUID() }));
     const preparedId = prepared.status !== 'conflict' ? prepared.id : '';
-    const reviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'reviewed', actorUserId: reviewer!, idempotencyKey: randomUUID(), priorEventId: preparedId, decisionReason: 'reviewed evidence package' }));
+    const reviewed = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'reviewed', actorUserId: reviewer!, idempotencyKey: randomUUID(), priorEventId: preparedId, decisionReason: 'reviewed evidence package' }));
     const reviewedId = reviewed.status !== 'conflict' ? reviewed.id : '';
     const approvedInput = { ...base, eventType: 'approved', actorUserId: approver!, idempotencyKey: randomUUID(), priorEventId: reviewedId, decisionReason: 'approved after independent review' };
-    const approved = await systemDb(async (db) => recordApprovalEvent(db, approvedInput));
-    const approvedRetry = await systemDb(async (db) => recordApprovalEvent(db, approvedInput));
+    const approved = await ownerLaneDb(async (db) => recordApprovalEvent(db, approvedInput));
+    const approvedRetry = await ownerLaneDb(async (db) => recordApprovalEvent(db, approvedInput));
     expect(prepared.status).toBe('created');
     expect(reviewed.status).toBe('created');
     expect(approved.status).toBe('created');
     expect(approvedRetry.status).toBe('duplicate');
     const approvalEventId = approved.status !== 'conflict' ? approved.id : '';
-    const corrected = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'corrected', actorUserId: reviewer!, idempotencyKey: randomUUID(), priorEventId: approvalEventId, decisionReason: 'corrected with exact lineage' }));
+    const corrected = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'corrected', actorUserId: reviewer!, idempotencyKey: randomUUID(), priorEventId: approvalEventId, decisionReason: 'corrected with exact lineage' }));
     expect(corrected.status).toBe('created');
-    const secondRoot = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: randomUUID() }));
+    const secondRoot = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: randomUUID() }));
     expect(secondRoot.status).toBe('conflict');
-    const siblingReview = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'reviewed', actorUserId: approver!, idempotencyKey: randomUUID(), priorEventId: preparedId, decisionReason: 'attempted sibling review' }));
+    const siblingReview = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'reviewed', actorUserId: approver!, idempotencyKey: randomUUID(), priorEventId: preparedId, decisionReason: 'attempted sibling review' }));
     expect(siblingReview.status).toBe('conflict');
     const chainCounts = await systemDb(async (db) => db.query<{ roots: string; consumedPrepared: string }>(
       `select count(*) filter (where event_type in ('prepared','submitted'))::text roots,
@@ -187,33 +192,33 @@ describe('typed evidence and approval primitives', () => {
     await expect(systemDb(async (db) => db.query(`update approval_events set decision_reason='mutated' where organization_id=$1 and id=$2`, [ids.organizationId,approvalEventId]))).rejects.toThrow();
 
     const selfSubject = randomUUID();
-    const selfPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...base, subjectId: selfSubject, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: randomUUID() }));
-    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...base, subjectId: selfSubject, eventType: 'reviewed', actorUserId: preparer!, idempotencyKey: randomUUID(), priorEventId: selfPrepared.status !== 'conflict' ? selfPrepared.id : '', decisionReason: 'self review' }))).rejects.toThrow('distinct from the preparer');
+    const selfPrepared = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, subjectId: selfSubject, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: randomUUID() }));
+    await expect(ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, subjectId: selfSubject, eventType: 'reviewed', actorUserId: preparer!, idempotencyKey: randomUUID(), priorEventId: selfPrepared.status !== 'conflict' ? selfPrepared.id : '', decisionReason: 'self review' }))).rejects.toThrow('distinct from the preparer');
 
     const reviewerApproveSubject = randomUUID();
-    const reviewerPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...base, subjectId: reviewerApproveSubject, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: randomUUID() }));
-    const reviewerReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...base, subjectId: reviewerApproveSubject, eventType: 'reviewed', actorUserId: reviewer!, idempotencyKey: randomUUID(), priorEventId: reviewerPrepared.status !== 'conflict' ? reviewerPrepared.id : '', decisionReason: 'reviewed' }));
-    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...base, subjectId: reviewerApproveSubject, eventType: 'approved', actorUserId: reviewer!, idempotencyKey: randomUUID(), priorEventId: reviewerReviewed.status !== 'conflict' ? reviewerReviewed.id : '', decisionReason: 'self approve' }))).rejects.toThrow('distinct from the reviewer');
+    const reviewerPrepared = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, subjectId: reviewerApproveSubject, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: randomUUID() }));
+    const reviewerReviewed = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, subjectId: reviewerApproveSubject, eventType: 'reviewed', actorUserId: reviewer!, idempotencyKey: randomUUID(), priorEventId: reviewerPrepared.status !== 'conflict' ? reviewerPrepared.id : '', decisionReason: 'reviewed' }));
+    await expect(ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, subjectId: reviewerApproveSubject, eventType: 'approved', actorUserId: reviewer!, idempotencyKey: randomUUID(), priorEventId: reviewerReviewed.status !== 'conflict' ? reviewerReviewed.id : '', decisionReason: 'self approve' }))).rejects.toThrow('distinct from the reviewer');
 
     const legalSubject = randomUUID();
     const legalBase = { ...base, subjectId: legalSubject, approvalScope: 'legal' };
-    const legalPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...legalBase, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: randomUUID() }));
-    const legalReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...legalBase, eventType: 'reviewed', actorUserId: legalReviewer!, idempotencyKey: randomUUID(), priorEventId: legalPrepared.status !== 'conflict' ? legalPrepared.id : '', decisionReason: 'reviewed' }));
-    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...legalBase, eventType: 'approved', actorUserId: legalApprover!, idempotencyKey: randomUUID(), priorEventId: legalReviewed.status !== 'conflict' ? legalReviewed.id : '', decisionReason: 'legal approval without evidence' }))).rejects.toThrow('high-impact approval requires typed evidence');
+    const legalPrepared = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...legalBase, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: randomUUID() }));
+    const legalReviewed = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...legalBase, eventType: 'reviewed', actorUserId: legalReviewer!, idempotencyKey: randomUUID(), priorEventId: legalPrepared.status !== 'conflict' ? legalPrepared.id : '', decisionReason: 'reviewed' }));
+    await expect(ownerLaneDb(async (db) => recordApprovalEvent(db, { ...legalBase, eventType: 'approved', actorUserId: legalApprover!, idempotencyKey: randomUUID(), priorEventId: legalReviewed.status !== 'conflict' ? legalReviewed.id : '', decisionReason: 'legal approval without evidence' }))).rejects.toThrow('high-impact approval requires typed evidence');
 
     const approvalDocument = await createEvidenceDocument(ids, `legal-relevance-${randomUUID()}`);
     const unrelatedEvidenceInput = evidenceInput(ids, approvalDocument, 'legal-relevance-unrelated');
-    const unrelatedEvidence = await systemDb(async (db) => recordEvidenceReference(db, unrelatedEvidenceInput));
+    const unrelatedEvidence = await ownerLaneDb(async (db) => recordEvidenceReference(db, unrelatedEvidenceInput));
     expect(unrelatedEvidence.status).toBe('created');
-    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...legalBase, eventType: 'approved', actorUserId: legalApprover!, evidenceReferenceId: unrelatedEvidence.status !== 'conflict' ? unrelatedEvidence.id : '', idempotencyKey: randomUUID(), priorEventId: legalReviewed.status !== 'conflict' ? legalReviewed.id : '', decisionReason: 'legal approval with unrelated delivery evidence' }))).rejects.toThrow('legal approval requires legal approval or licensing evidence');
-    const legalEvidence = await systemDb(async (db) => recordEvidenceReference(db, {
+    await expect(ownerLaneDb(async (db) => recordApprovalEvent(db, { ...legalBase, eventType: 'approved', actorUserId: legalApprover!, evidenceReferenceId: unrelatedEvidence.status !== 'conflict' ? unrelatedEvidence.id : '', idempotencyKey: randomUUID(), priorEventId: legalReviewed.status !== 'conflict' ? legalReviewed.id : '', decisionReason: 'legal approval with unrelated delivery evidence' }))).rejects.toThrow('legal approval requires legal approval or licensing evidence');
+    const legalEvidence = await ownerLaneDb(async (db) => recordEvidenceReference(db, {
       ...unrelatedEvidenceInput,
       evidenceType: 'legal_approval',
       purpose: 'Controlled legal approval artifact',
       idempotencyKey: randomUUID()
     }));
     expect(legalEvidence.status).toBe('created');
-    const legalApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...legalBase, eventType: 'approved', actorUserId: legalApprover!, evidenceReferenceId: legalEvidence.status !== 'conflict' ? legalEvidence.id : '', idempotencyKey: randomUUID(), priorEventId: legalReviewed.status !== 'conflict' ? legalReviewed.id : '', decisionReason: 'legal approval with scope-relevant evidence' }));
+    const legalApproved = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...legalBase, eventType: 'approved', actorUserId: legalApprover!, evidenceReferenceId: legalEvidence.status !== 'conflict' ? legalEvidence.id : '', idempotencyKey: randomUUID(), priorEventId: legalReviewed.status !== 'conflict' ? legalReviewed.id : '', decisionReason: 'legal approval with scope-relevant evidence' }));
     expect(legalApproved.status).toBe('created');
   });
 
@@ -223,13 +228,13 @@ describe('typed evidence and approval primitives', () => {
     const subjectId = randomUUID();
     const sharedKey = randomUUID();
     const base = { organizationId: ids.organizationId, subjectType: 'service_price_version', subjectId, approvalScope: 'operational', actorType: 'management' as const };
-    const prepared = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: sharedKey }));
+    const prepared = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: sharedKey }));
     expect(prepared.status).toBe('created');
-    const conflictingReview = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'reviewed', actorUserId: reviewer!, priorEventId: prepared.status !== 'conflict' ? prepared.id : '', idempotencyKey: sharedKey, decisionReason: 'same key reused across a lifecycle stage' }));
+    const conflictingReview = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'reviewed', actorUserId: reviewer!, priorEventId: prepared.status !== 'conflict' ? prepared.id : '', idempotencyKey: sharedKey, decisionReason: 'same key reused across a lifecycle stage' }));
     expect(conflictingReview.status).toBe('conflict');
 
     const document = await createEvidenceDocument(ids, `verification-${randomUUID()}`);
-    const evidence = await systemDb(async (db) => recordEvidenceReference(db, evidenceInput(ids, document, 'verification-subject')));
+    const evidence = await ownerLaneDb(async (db) => recordEvidenceReference(db, evidenceInput(ids, document, 'verification-subject')));
     expect(evidence.status).toBe('created');
     const evidenceSubjectId = evidence.status !== 'conflict' ? evidence.id : '';
     const verificationActors = await systemDb(async (db) => {
@@ -242,14 +247,14 @@ describe('typed evidence and approval primitives', () => {
         createdIds.push(user.rows[0]!.id);
       }
       return createdIds;
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     const [independentPreparer, independentReviewer, independentApprover, independentVerifier, independentReconciler, reconPreparer, reconReviewer, reconApprover] = verificationActors;
     const verificationBase = { organizationId: ids.organizationId, subjectType: 'evidence_reference', subjectId: evidenceSubjectId, approvalScope: 'evidence', actorType: 'management' as const };
-    const verificationPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'prepared', actorUserId: independentPreparer!, idempotencyKey: randomUUID() }));
-    const verificationReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'reviewed', actorUserId: independentReviewer!, priorEventId: verificationPrepared.status !== 'conflict' ? verificationPrepared.id : '', idempotencyKey: randomUUID(), decisionReason: 'custodial artifact reviewed' }));
-    const verificationApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'approved', actorUserId: independentApprover!, priorEventId: verificationReviewed.status !== 'conflict' ? verificationReviewed.id : '', idempotencyKey: randomUUID(), decisionReason: 'custodial artifact approved without circular proof' }));
+    const verificationPrepared = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'prepared', actorUserId: independentPreparer!, idempotencyKey: randomUUID() }));
+    const verificationReviewed = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'reviewed', actorUserId: independentReviewer!, priorEventId: verificationPrepared.status !== 'conflict' ? verificationPrepared.id : '', idempotencyKey: randomUUID(), decisionReason: 'custodial artifact reviewed' }));
+    const verificationApproved = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'approved', actorUserId: independentApprover!, priorEventId: verificationReviewed.status !== 'conflict' ? verificationReviewed.id : '', idempotencyKey: randomUUID(), decisionReason: 'custodial artifact approved without circular proof' }));
     const reconciliationDocument = await createEvidenceDocument(ids, `reconciliation-${randomUUID()}`);
-    const reconciliationEvidence = await systemDb(async (db) => recordEvidenceReference(db, {
+    const reconciliationEvidence = await ownerLaneDb(async (db) => recordEvidenceReference(db, {
       organizationId: ids.organizationId,
       evidenceType: 'external_reconciliation',
       documentObjectId: reconciliationDocument.documentObjectId,
@@ -266,16 +271,16 @@ describe('typed evidence and approval primitives', () => {
     expect(reconciliationEvidence.status).toBe('created');
     const reconciliationEvidenceId = reconciliationEvidence.status !== 'conflict' ? reconciliationEvidence.id : '';
     const reconciliationBase = { organizationId: ids.organizationId, subjectType: 'evidence_reference', subjectId: reconciliationEvidenceId, approvalScope: 'evidence', actorType: 'management' as const };
-    const reconPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'prepared', actorUserId: reconPreparer!, idempotencyKey: randomUUID() }));
-    const reconReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'reviewed', actorUserId: reconReviewer!, priorEventId: reconPrepared.status !== 'conflict' ? reconPrepared.id : '', idempotencyKey: randomUUID(), decisionReason: 'external reconciliation artifact reviewed' }));
-    const reconApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'approved', actorUserId: reconApprover!, priorEventId: reconReviewed.status !== 'conflict' ? reconReviewed.id : '', idempotencyKey: randomUUID(), decisionReason: 'external reconciliation artifact approved' }));
+    const reconPrepared = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'prepared', actorUserId: reconPreparer!, idempotencyKey: randomUUID() }));
+    const reconReviewed = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'reviewed', actorUserId: reconReviewer!, priorEventId: reconPrepared.status !== 'conflict' ? reconPrepared.id : '', idempotencyKey: randomUUID(), decisionReason: 'external reconciliation artifact reviewed' }));
+    const reconApproved = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'approved', actorUserId: reconApprover!, priorEventId: reconReviewed.status !== 'conflict' ? reconReviewed.id : '', idempotencyKey: randomUUID(), decisionReason: 'external reconciliation artifact approved' }));
     expect([reconPrepared.status, reconReviewed.status, reconApproved.status]).toEqual(['created','created','created']);
-    const verificationVerified = await systemDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'verified', actorUserId: independentVerifier!, priorEventId: verificationApproved.status !== 'conflict' ? verificationApproved.id : '', evidenceReferenceId: reconciliationEvidence.status !== 'conflict' ? reconciliationEvidence.id : '', idempotencyKey: randomUUID(), decisionReason: 'external custodial reference reconciled' }));
+    const verificationVerified = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...verificationBase, eventType: 'verified', actorUserId: independentVerifier!, priorEventId: verificationApproved.status !== 'conflict' ? verificationApproved.id : '', evidenceReferenceId: reconciliationEvidence.status !== 'conflict' ? reconciliationEvidence.id : '', idempotencyKey: randomUUID(), decisionReason: 'external custodial reference reconciled' }));
     expect(verificationPrepared.status).toBe('created');
     expect(verificationReviewed.status).toBe('created');
     expect(verificationApproved.status).toBe('created');
     expect(verificationVerified.status).toBe('created');
-    await expect(systemDb(async (db) => db.query(
+    await expect(ownerLaneDb(async (db) => db.query(
       `insert into approval_events(organization_id,subject_type,subject_id,approval_scope,event_type,actor_user_id,evidence_reference_id,idempotency_key,event_payload_hash)
        values($1,'evidence_reference',$2,'evidence','prepared',$3,$2,$4,$4)`,
       [ids.organizationId,evidenceSubjectId,independentPreparer,randomUUID()]
@@ -348,7 +353,7 @@ describe('typed evidence and approval primitives', () => {
       );
       await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`, [ids.organizationId,contractor.rows[0]!.id,user.rows[0]!.id]);
       return { contractorId: contractor.rows[0]!.id, userId: user.rows[0]!.id };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
 
     const visible = await withDbContext({ actorType: 'contractor', organizationId: ids.organizationId, contractorId: other.contractorId, userId: other.userId }, async (db) => db.query<{ id: string }>(
       `select id from evidence_references where organization_id=$1 and id=$2`,

@@ -171,7 +171,7 @@ async function createFixture(): Promise<Fixture> {
       unverifiedMfaSessionHash,
       revokedSessionHash
     };
-  });
+  }, process.env.MIGRATION_DATABASE_URL);
 }
 
 describe('migration 0229 administration identity console projection', () => {

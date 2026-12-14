@@ -137,7 +137,7 @@ describe('Phase 11 management legal operations under tenant-scoped RLS', () => {
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Manual RLS Submitter','active',false) returning id`, [`manual-rls-${tag}@example.invalid`]);
       await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`, [organizationId, user.rows[0]!.id]);
       return user.rows[0]!.id;
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
 
     const manual = await withDbContext(managementContext(organizationId, submitterId), async (db) => {
       const object = await db.query<{ id: string }>(

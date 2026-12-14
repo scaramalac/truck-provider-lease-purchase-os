@@ -1,9 +1,14 @@
 import { randomUUID } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
+import type { PoolClient } from 'pg';
 import { systemDb, withDbContext } from '@/lib/db';
 import { firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 import { recordApprovalEvent, recordEvidenceReference } from '@/lib/evidence/approval-primitives';
+
+function ownerLaneDb<T>(fn: (db: PoolClient) => Promise<T>) {
+  return systemDb(fn, process.env.MIGRATION_DATABASE_URL);
+}
 
 async function seedService(tag: string) {
   const organizationId = await firstOrganization();
@@ -153,23 +158,23 @@ describe('ancillary database controls', () => {
         ids.push(user.rows[0]!.id);
       }
       return ids;
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     const [preparer, reviewer, approver, verifier, reconciler, reconPreparer, reconReviewer, reconApprover, reconVerifier] = actors;
     const base = { organizationId: setup.organizationId, subjectType: 'evidence_reference', subjectId: consent.evidenceReferenceId, approvalScope: 'evidence', actorType: 'management' as const };
-    const prepared = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: `prep-${tag}-${randomUUID()}`.slice(0, 128) }));
-    const reviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'reviewed', actorUserId: reviewer!, priorEventId: prepared.status !== 'conflict' ? prepared.id : '', idempotencyKey: `rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'custodial artifact reviewed' }));
-    const approved = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'approved', actorUserId: approver!, priorEventId: reviewed.status !== 'conflict' ? reviewed.id : '', idempotencyKey: `app-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'custodial artifact approved' }));
+    const prepared = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'prepared', actorUserId: preparer!, idempotencyKey: `prep-${tag}-${randomUUID()}`.slice(0, 128) }));
+    const reviewed = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'reviewed', actorUserId: reviewer!, priorEventId: prepared.status !== 'conflict' ? prepared.id : '', idempotencyKey: `rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'custodial artifact reviewed' }));
+    const approved = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'approved', actorUserId: approver!, priorEventId: reviewed.status !== 'conflict' ? reviewed.id : '', idempotencyKey: `app-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'custodial artifact approved' }));
     const contractorScopedReconciler = await systemDb(async (db) => {
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`synthetic.contractor-scoped-reconciler.${tag}@example.invalid`, `Synthetic contractor scoped reconciler ${tag}`]);
       await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id]);
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','contractor',$3) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id, contractorId]);
       return user.rows[0]!.id;
-    });
-    await expect(systemDb(async (db) => createExternalReconciliationFixture(db, { organizationId: setup.organizationId, contractorId, subjectEvidenceReferenceId: consent.evidenceReferenceId, submittedBy: contractorScopedReconciler, tag: `contractor-scoped-${tag}` }))).rejects.toThrow(/reconciliation permission/);
-    const chainControlledReconciliationId = await systemDb(async (db) => createExternalReconciliationFixture(db, { organizationId: setup.organizationId, contractorId, subjectEvidenceReferenceId: consent.evidenceReferenceId, submittedBy: preparer!, tag: `chain-controlled-${tag}` }));
-    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', evidenceReferenceId: chainControlledReconciliationId, idempotencyKey: `ver-chain-controlled-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'chain member incorrectly registered reconciliation' }))).rejects.toThrow(/independent from the submitter and verification chain/);
-    const reconciliationEvidenceId = await systemDb(async (db) => createExternalReconciliationFixture(db, { organizationId: setup.organizationId, contractorId, subjectEvidenceReferenceId: consent.evidenceReferenceId, submittedBy: reconciler!, tag }));
-    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', idempotencyKey: `ver-missing-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'external custodial artifact reconciled' }))).rejects.toThrow(/independent reconciliation evidence/);
+    }, process.env.MIGRATION_DATABASE_URL);
+    await expect(ownerLaneDb(async (db) => createExternalReconciliationFixture(db, { organizationId: setup.organizationId, contractorId, subjectEvidenceReferenceId: consent.evidenceReferenceId, submittedBy: contractorScopedReconciler, tag: `contractor-scoped-${tag}` }))).rejects.toThrow(/reconciliation permission/);
+    const chainControlledReconciliationId = await ownerLaneDb(async (db) => createExternalReconciliationFixture(db, { organizationId: setup.organizationId, contractorId, subjectEvidenceReferenceId: consent.evidenceReferenceId, submittedBy: preparer!, tag: `chain-controlled-${tag}` }));
+    await expect(ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', evidenceReferenceId: chainControlledReconciliationId, idempotencyKey: `ver-chain-controlled-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'chain member incorrectly registered reconciliation' }))).rejects.toThrow(/independent from the submitter and verification chain/);
+    const reconciliationEvidenceId = await ownerLaneDb(async (db) => createExternalReconciliationFixture(db, { organizationId: setup.organizationId, contractorId, subjectEvidenceReferenceId: consent.evidenceReferenceId, submittedBy: reconciler!, tag }));
+    await expect(ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', idempotencyKey: `ver-missing-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'external custodial artifact reconciled' }))).rejects.toThrow(/independent reconciliation evidence/);
     const duplicateArtifactId = await systemDb(async (db) => {
       const duplicateDocument = await db.query<{ id: string }>(
         `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,uploaded_by,malware_scan_status,malware_scan_completed_at,scan_evidence_reference,contractor_visible,contractor_shared_purpose)
@@ -192,16 +197,16 @@ describe('ancillary database controls', () => {
       });
       if (duplicateEvidence.status === 'conflict') throw new Error('duplicate reconciliation fixture conflict');
       return duplicateEvidence.id;
-    });
-    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', evidenceReferenceId: duplicateArtifactId, idempotencyKey: `ver-copy-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'duplicate artifact incorrectly reused' }))).rejects.toThrow(/distinct artifact/);
-    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', evidenceReferenceId: reconciliationEvidenceId, idempotencyKey: `ver-unapproved-recon-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'unapproved reconciliation artifact incorrectly used' }))).rejects.toThrow(/current independent approved reconciliation evidence chain/);
+    }, process.env.MIGRATION_DATABASE_URL);
+    await expect(ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', evidenceReferenceId: duplicateArtifactId, idempotencyKey: `ver-copy-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'duplicate artifact incorrectly reused' }))).rejects.toThrow(/distinct artifact/);
+    await expect(ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', evidenceReferenceId: reconciliationEvidenceId, idempotencyKey: `ver-unapproved-recon-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'unapproved reconciliation artifact incorrectly used' }))).rejects.toThrow(/current independent approved reconciliation evidence chain/);
     const reconciliationBase = { organizationId: setup.organizationId, subjectType: 'evidence_reference', subjectId: reconciliationEvidenceId, approvalScope: 'evidence', actorType: 'management' as const };
-    const reconPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'prepared', actorUserId: reconPreparer!, idempotencyKey: `recon-prep-${tag}-${randomUUID()}`.slice(0, 128) }));
-    const reconReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'reviewed', actorUserId: reconReviewer!, priorEventId: reconPrepared.status !== 'conflict' ? reconPrepared.id : '', idempotencyKey: `recon-rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'external reconciliation artifact reviewed' }));
-    const reconApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'approved', actorUserId: reconApprover!, priorEventId: reconReviewed.status !== 'conflict' ? reconReviewed.id : '', idempotencyKey: `recon-app-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'external reconciliation artifact approved' }));
-    const reconVerified = await systemDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'verified', actorUserId: reconVerifier!, priorEventId: reconApproved.status !== 'conflict' ? reconApproved.id : '', idempotencyKey: `recon-ver-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'external reconciliation artifact verified without recursive reconciliation' }));
+    const reconPrepared = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'prepared', actorUserId: reconPreparer!, idempotencyKey: `recon-prep-${tag}-${randomUUID()}`.slice(0, 128) }));
+    const reconReviewed = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'reviewed', actorUserId: reconReviewer!, priorEventId: reconPrepared.status !== 'conflict' ? reconPrepared.id : '', idempotencyKey: `recon-rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'external reconciliation artifact reviewed' }));
+    const reconApproved = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'approved', actorUserId: reconApprover!, priorEventId: reconReviewed.status !== 'conflict' ? reconReviewed.id : '', idempotencyKey: `recon-app-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'external reconciliation artifact approved' }));
+    const reconVerified = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...reconciliationBase, eventType: 'verified', actorUserId: reconVerifier!, priorEventId: reconApproved.status !== 'conflict' ? reconApproved.id : '', idempotencyKey: `recon-ver-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'external reconciliation artifact verified without recursive reconciliation' }));
     expect([reconPrepared.status, reconReviewed.status, reconApproved.status, reconVerified.status]).toEqual(['created','created','created','created']);
-    const verified = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', evidenceReferenceId: reconciliationEvidenceId, idempotencyKey: `ver-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'external custodial artifact reconciled' }));
+    const verified = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'verified', actorUserId: verifier!, priorEventId: approved.status !== 'conflict' ? approved.id : '', evidenceReferenceId: reconciliationEvidenceId, idempotencyKey: `ver-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'external custodial artifact reconciled' }));
     expect([prepared.status, reviewed.status, approved.status, verified.status]).toEqual(['created','created','created','created']);
     const election = await systemDb(async (db) => db.query<{ id: string }>(
       `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,status,affirmative_election,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
@@ -209,7 +214,7 @@ describe('ancillary database controls', () => {
       [setup.organizationId, contractorId, setup.serviceId, setup.versionId, consent.evidenceReferenceId, consent.termsHash, JSON.stringify(consent.termsPayload), consent.termsCanonical, consent.requestKey]
     ));
     expect(election.rows[0]?.id).toBeTruthy();
-    const corrected = await systemDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'corrected', actorUserId: approver!, priorEventId: verified.status !== 'conflict' ? verified.id : '', idempotencyKey: `cor-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'custodial reconciliation reversed after error' }));
+    const corrected = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...base, eventType: 'corrected', actorUserId: approver!, priorEventId: verified.status !== 'conflict' ? verified.id : '', idempotencyKey: `cor-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'custodial reconciliation reversed after error' }));
     expect(corrected.status).toBe('created');
     const quarantined = await systemDb(async (db) => db.query<{ status: string }>(`select status from contractor_service_elections where organization_id=$1 and id=$2`, [setup.organizationId, election.rows[0]!.id]));
     expect(quarantined.rows[0]?.status).toBe('legacy_evidence_required');
@@ -294,8 +299,8 @@ describe('ancillary database controls', () => {
         ids.push(user.rows[0]!.id);
       }
       return ids;
-    });
-    const holdEvidence = await systemDb(async (db) => recordEvidenceReference(db, {
+    }, process.env.MIGRATION_DATABASE_URL);
+    const holdEvidence = await ownerLaneDb(async (db) => recordEvidenceReference(db, {
       organizationId: setup.organizationId,
       evidenceType: 'vendor_invoice',
       evidenceHash: hash64(`hold-resolution-invoice-${tag}`),
@@ -314,20 +319,20 @@ describe('ancillary database controls', () => {
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`synthetic.hold-unauthorized.${tag}@example.invalid`, `Synthetic hold unauthorized ${tag}`]);
       await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id]);
       return user.rows[0]!.id;
-    });
-    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'prepared', actorUserId: unauthorizedHoldActor, idempotencyKey: `hold-unauthorized-${tag}-${randomUUID()}`.slice(0, 128) }))).rejects.toThrow(/lacks the required lifecycle permission/);
+    }, process.env.MIGRATION_DATABASE_URL);
+    await expect(ownerLaneDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'prepared', actorUserId: unauthorizedHoldActor, idempotencyKey: `hold-unauthorized-${tag}-${randomUUID()}`.slice(0, 128) }))).rejects.toThrow(/lacks the required lifecycle permission/);
     const contractorScopedApprover = await systemDb(async (db) => {
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`synthetic.contractor-scoped-approver.${tag}@example.invalid`, `Synthetic contractor scoped approver ${tag}`]);
       await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id]);
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'financial_controller','contractor',$3) on conflict do nothing`, [setup.organizationId, user.rows[0]!.id, contractorId]);
       return user.rows[0]!.id;
-    });
-    await expect(systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'prepared', actorUserId: contractorScopedApprover, idempotencyKey: `hold-contractor-scoped-${tag}-${randomUUID()}`.slice(0, 128) }))).rejects.toThrow(/lacks the required lifecycle permission/);
+    }, process.env.MIGRATION_DATABASE_URL);
+    await expect(ownerLaneDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'prepared', actorUserId: contractorScopedApprover, idempotencyKey: `hold-contractor-scoped-${tag}-${randomUUID()}`.slice(0, 128) }))).rejects.toThrow(/lacks the required lifecycle permission/);
 
-    const stalePrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'prepared', actorUserId: ownerId, idempotencyKey: `stale-hold-prep-${tag}-${randomUUID()}`.slice(0, 128) }));
-    const staleReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'reviewed', actorUserId: holdActors[0]!, priorEventId: stalePrepared.status !== 'conflict' ? stalePrepared.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `stale-hold-rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'stale service hold reviewed' }));
-    const staleApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'approved', actorUserId: holdActors[1]!, priorEventId: staleReviewed.status !== 'conflict' ? staleReviewed.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `stale-hold-app-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'stale service hold approved' }));
-    const staleCorrected = await systemDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'corrected', actorUserId: holdActors[1]!, priorEventId: staleApproved.status !== 'conflict' ? staleApproved.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `stale-hold-cor-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'stale service hold approval corrected' }));
+    const stalePrepared = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'prepared', actorUserId: ownerId, idempotencyKey: `stale-hold-prep-${tag}-${randomUUID()}`.slice(0, 128) }));
+    const staleReviewed = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'reviewed', actorUserId: holdActors[0]!, priorEventId: stalePrepared.status !== 'conflict' ? stalePrepared.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `stale-hold-rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'stale service hold reviewed' }));
+    const staleApproved = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'approved', actorUserId: holdActors[1]!, priorEventId: staleReviewed.status !== 'conflict' ? staleReviewed.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `stale-hold-app-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'stale service hold approved' }));
+    const staleCorrected = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...staleChargeBase, eventType: 'corrected', actorUserId: holdActors[1]!, priorEventId: staleApproved.status !== 'conflict' ? staleApproved.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `stale-hold-cor-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'stale service hold approval corrected' }));
     expect(staleCorrected.status).toBe('created');
     await expect(systemDb(async (db) => db.query(
       `insert into ancillary_service_financial_events(organization_id,charge_event_id,event_type,amount_cents,responsible_legal_entity_id,event_date,status,notes,synthetic,approval_event_id)
@@ -335,9 +340,9 @@ describe('ancillary database controls', () => {
       [setup.organizationId, staleChargeId, setup.entityId, staleApproved.status !== 'conflict' ? staleApproved.id : '']
     ))).rejects.toThrow(/current approved charge financial decision/);
 
-    const holdPrepared = await systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'prepared', actorUserId: ownerId, idempotencyKey: `hold-prep-${tag}-${randomUUID()}`.slice(0, 128) }));
-    const holdReviewed = await systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'reviewed', actorUserId: holdActors[0]!, priorEventId: holdPrepared.status !== 'conflict' ? holdPrepared.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `hold-rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'service hold reviewed' }));
-    const holdApproved = await systemDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'approved', actorUserId: holdActors[1]!, priorEventId: holdReviewed.status !== 'conflict' ? holdReviewed.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `hold-app-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'service hold adjudicated for restoration' }));
+    const holdPrepared = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'prepared', actorUserId: ownerId, idempotencyKey: `hold-prep-${tag}-${randomUUID()}`.slice(0, 128) }));
+    const holdReviewed = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'reviewed', actorUserId: holdActors[0]!, priorEventId: holdPrepared.status !== 'conflict' ? holdPrepared.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `hold-rev-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'service hold reviewed' }));
+    const holdApproved = await ownerLaneDb(async (db) => recordApprovalEvent(db, { ...chargeBase, eventType: 'approved', actorUserId: holdActors[1]!, priorEventId: holdReviewed.status !== 'conflict' ? holdReviewed.id : '', evidenceReferenceId: holdEvidence.id, idempotencyKey: `hold-app-${tag}-${randomUUID()}`.slice(0, 128), decisionReason: 'service hold adjudicated for restoration' }));
     expect([holdPrepared.status, holdReviewed.status, holdApproved.status]).toEqual(['created','created','created']);
     await systemDb(async (db) => db.query(
       `insert into ancillary_service_financial_events(organization_id,charge_event_id,event_type,amount_cents,responsible_legal_entity_id,event_date,status,notes,synthetic,approval_event_id)
@@ -393,30 +398,30 @@ describe('ancillary database controls', () => {
     await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set contractor_charge_cents=999999 where organization_id=$1 and id=$2`, [setup.organizationId, refundCharge]))).rejects.toThrow(/amount, and source facts are immutable/);
     await expect(systemDb(async (db) => db.query(`update ancillary_service_charge_events set invoice_number='MUTATED' where organization_id=$1 and id=$2`, [setup.organizationId, refundCharge]))).rejects.toThrow(/identity, linkage, service/);
     await systemDb(async (db) => db.query(`update ancillary_service_charge_events set status='settled' where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge]));
+    const reversalApprover = await systemDb(async (db) => db.query<{ user_id: string }>(
+      `select ur.user_id
+         from user_roles ur
+         join role_permissions rp on rp.role_code=ur.role_code
+         join organization_memberships om on om.organization_id=ur.organization_id and om.user_id=ur.user_id
+         join users u on u.id=ur.user_id
+        where ur.organization_id=$1
+          and ur.user_id<>$2
+          and ur.revoked_at is null
+          and om.membership_status='active'
+          and u.status='active'
+          and rp.permission_code='ledger.approve'
+        order by ur.granted_at
+        limit 1`,
+      [setup.organizationId, ownerId]
+    ), process.env.MIGRATION_DATABASE_URL);
+    if (!reversalApprover.rows[0]) throw new Error('ledger approval fixture requires an active distinct approver');
     await systemDb(async (db) => {
       const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=current_date and period_end>=current_date and status='open' limit 1`, [setup.organizationId, setup.entityId]);
       let accountingPeriodId = period.rows[0]?.id;
       if (!accountingPeriodId) {
         accountingPeriodId = (await db.query<{ id: string }>(`insert into accounting_periods(organization_id,legal_entity_id,period_start,period_end,status) values($1,$2,current_date,current_date,'open') returning id`, [setup.organizationId, setup.entityId])).rows[0]!.id;
       }
-      const approver = await db.query<{ user_id: string }>(
-        `select ur.user_id
-           from user_roles ur
-           join role_permissions rp on rp.role_code=ur.role_code
-           join organization_memberships om on om.organization_id=ur.organization_id and om.user_id=ur.user_id
-           join users u on u.id=ur.user_id
-          where ur.organization_id=$1
-            and ur.user_id<>$2
-            and ur.revoked_at is null
-            and om.membership_status='active'
-            and u.status='active'
-            and rp.permission_code='ledger.approve'
-          order by ur.granted_at
-          limit 1`,
-        [setup.organizationId, ownerId]
-      );
-      if (!approver.rows[0]) throw new Error('ledger approval fixture requires an active distinct approver');
-      const batch = await db.query<{ id: string }>(`insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic) values($1,$2,'test_reversal',$3,'approved',$4,$5,true) returning id`, [setup.organizationId, setup.entityId, `closed-reversal-${tag}`, ownerId, approver.rows[0]!.user_id]);
+      const batch = await db.query<{ id: string }>(`insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic) values($1,$2,'test_reversal',$3,'approved',$4,$5,true) returning id`, [setup.organizationId, setup.entityId, `closed-reversal-${tag}`, ownerId, reversalApprover.rows[0]!.user_id]);
       const accounts = await db.query<{ id: string }>(`select id from ledger_accounts where organization_id=$1 and legal_entity_id=$2 order by created_at limit 2`, [setup.organizationId, setup.entityId]);
       if (accounts.rows.length < 2) throw new Error('two synthetic ledger accounts required');
       const insertPostedEntry = async (memo: string, reversalOfId: string | null, inverse = false) => {
@@ -451,7 +456,7 @@ describe('ancillary database controls', () => {
       expect(sharedJournalRejected).toBe(true);
       await db.query(`update ancillary_service_charge_events set status='cancelled' where organization_id=$1 and id=$2`, [setup.organizationId, settlementCharge]);
       await db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [setup.organizationId, reversalCharge]);
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     await expect(systemDb(async (db) => db.query(
       `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,contractor_charge_cents,status,contractual_basis,synthetic)
        values($1,$2,$3,$4,$5,$6,current_date,1000,'reversed','direct terminal insertion must fail',true)`,

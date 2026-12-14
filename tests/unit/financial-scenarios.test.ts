@@ -52,7 +52,7 @@ describe('financial scenario server validation and permission separation', () =>
       expect(controller.has('finance.scenario.delete')).toBe(false);
       const owner = byRole.get('company_owner') ?? new Set<string>();
       expect(owner.has('finance.scenario.delete')).toBe(true);
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
   });
 
   it('uses serialized scenario version creation and database uniqueness for historical preservation', async () => {
@@ -66,7 +66,7 @@ describe('financial scenario server validation and permission separation', () =>
 
   it('serializes concurrent scenario version creation while preserving every historical version', async () => {
     const organizationId = (await systemDb(async (db) => db.query<{ id: string }>(`select id from organizations order by created_at asc limit 1`))).rows[0]!.id;
-    const userId = (await systemDb(async (db) => db.query<{ id: string }>(`select id from users where status='active' order by created_at asc limit 1`))).rows[0]!.id;
+    const userId = (await systemDb(async (db) => db.query<{ id: string }>(`select id from users where status='active' order by created_at asc limit 1`), process.env.MIGRATION_DATABASE_URL)).rows[0]!.id;
     const name = `concurrency-${Date.now()}-${Math.random().toString(16).slice(2)}`;
     const permissions = new Set(['finance.scenario.create', 'finance.scenario.update']);
     const first = structuredClone(validPayload);

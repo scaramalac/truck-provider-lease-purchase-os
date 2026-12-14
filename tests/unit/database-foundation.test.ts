@@ -242,7 +242,7 @@ describe('PostgreSQL foundation controls', () => {
         [organizationId, entity.rows[0]!.id, batchId, period.rows[0]!.id, `test posting ${tag}`, lines, actors.poster]
       );
       return result.rows[0]!.post_journal_entry;
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     expect(posted).toBeTruthy();
     await systemDb(async (db) => {
       await expect(db.query(`update journal_entries set memo='tamper' where id=$1`, [posted])).rejects.toThrow(/cannot be changed/);
@@ -263,7 +263,7 @@ describe('PostgreSQL foundation controls', () => {
         { ledger_account_id: accounts.rows[1]!.id, credit_cents: 99 }
       ]);
       await db.query(`select post_journal_entry($1,$2,$3,$4,current_date,$5,$6::jsonb,$7)`, [organizationId, entity.rows[0]!.id, batchId, period.rows[0]!.id, `bad posting ${tag}`, lines, actors.poster]);
-    })).rejects.toThrow(/must balance/);
+    }, process.env.MIGRATION_DATABASE_URL)).rejects.toThrow(/must balance/);
     await systemDb(async (db) => {
       const count = await db.query<{ count: string }>(`select count(*)::text count from journal_entries where memo=$1`, [`bad posting ${tag}`]);
       expect(count.rows[0]!.count).toBe('0');
@@ -428,7 +428,7 @@ describe('PostgreSQL foundation controls', () => {
       if (validTargets.rows[0]?.legal_entity_id) {
         await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'compliance','legal_entity',$3) on conflict do nothing`, [organizationId, user.rows[0]!.id, validTargets.rows[0]!.legal_entity_id]);
       }
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
   });
 
   it('prevents the same user from preparing and approving a posting batch', async () => {
@@ -440,7 +440,7 @@ describe('PostgreSQL foundation controls', () => {
         `insert into posting_batches(organization_id,legal_entity_id,source_type,status,prepared_by,approved_by) values($1,$2,'test','approved',$3,$3)`,
         [organizationId, entity.rows[0]!.id, userId]
       )).rejects.toThrow(/separation of duties/);
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
   });
 
 
@@ -483,7 +483,7 @@ describe('PostgreSQL foundation controls', () => {
       ]);
       await db.query(`select post_journal_entry($1,$2,$3,$4,current_date,'first',$5::jsonb,$6)`, [organizationId, entity.rows[0]!.id, batchId, period.rows[0]!.id, lines, actors.poster]);
       await expect(db.query(`select post_journal_entry($1,$2,$3,$4,current_date,'second',$5::jsonb,$6)`, [organizationId, entity.rows[0]!.id, batchId, period.rows[0]!.id, lines, actors.poster])).rejects.toThrow(/approved posting batch|posted again/);
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
   });
 
 
@@ -540,7 +540,7 @@ describe('PostgreSQL foundation controls', () => {
       const originalLines = JSON.stringify([{ ledger_account_id: expense, debit_cents: 1000 },{ ledger_account_id: cash, credit_cents: 1000 }]);
       const original = await db.query<{ id: string }>(`select post_journal_entry($1,$2,$3,$4,current_date,'original',$5::jsonb,$6) id`, [organizationId, entity.rows[0]!.id, originalBatchId, period.rows[0]!.id, originalLines, actors.poster]);
       await expect(db.query(`update journal_entries set status='reversed' where id=$1`, [original.rows[0]!.id])).rejects.toThrow(/linked reversal/);
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
   });
 
 
@@ -565,7 +565,7 @@ describe('PostgreSQL foundation controls', () => {
       await db.query(`update journal_entries set status='reversed' where id=$1`, [original.rows[0]!.id]);
       const status = await db.query<{ status: string }>(`select status from journal_entries where id=$1`, [original.rows[0]!.id]);
       expect(status.rows[0]!.status).toBe('reversed');
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
   });
 
 
@@ -589,7 +589,7 @@ describe('PostgreSQL foundation controls', () => {
       const lines = JSON.stringify([{ ledger_account_id: expense, debit_cents: 1000 },{ ledger_account_id: cash, credit_cents: 1000 }]);
       const entryDate = new Date(Date.UTC(1900, 0, 16 + setup.dayOffset)).toISOString().slice(0, 10);
       await db.query(`select post_journal_entry($1,$2,$3,$4,$7::date,'closed period',$5::jsonb,$6)`, [organizationId, setup.entityId, batchId, setup.periodId, lines, actors.poster, entryDate]);
-    })).rejects.toThrow(/closed accounting period/);
+    }, process.env.MIGRATION_DATABASE_URL)).rejects.toThrow(/closed accounting period/);
   });
 
   it('rejects a closed-period fixture collision with an open seeded period', async () => {
@@ -636,15 +636,15 @@ describe('PostgreSQL foundation controls', () => {
       const draft = await db.query<{ id: string }>(`insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by) values($1,$2,'test',$3,'prepared',$4) returning id`, [organizationId, entity.rows[0]!.id, `draft-control-${tag}`, actors.preparer]);
       const approvedId = await approvedPostingBatch(db, organizationId, entity.rows[0]!.id, `approved-control-${tag}`, actors);
       return { entityId: entity.rows[0]!.id, periodId: period.rows[0]!.id, actors, draftId: draft.rows[0]!.id, approvedId };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     const lines = await systemDb(async (db) => {
       const accounts = await db.query<{ id: string; name: string }>(`select id,name from ledger_accounts where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and name in ('Cash','Contractor compensation expense')`, [organizationId]);
       return JSON.stringify([{ ledger_account_id: accounts.rows.find((row) => row.name === 'Contractor compensation expense')!.id, debit_cents: 1000 },{ ledger_account_id: accounts.rows.find((row) => row.name === 'Cash')!.id, credit_cents: 1000 }]);
     });
-    await expect(systemDb(async (db) => db.query(`select post_journal_entry($1,$2,$3,$4,current_date,'draft blocked',$5::jsonb,$6)`, [organizationId, setup.entityId, setup.draftId, setup.periodId, lines, setup.actors.poster]))).rejects.toThrow(/only an approved posting batch/);
-    await expect(systemDb(async (db) => db.query(`select post_journal_entry($1,$2,$3,$4,current_date,'preparer blocked',$5::jsonb,$6)`, [organizationId, setup.entityId, setup.approvedId, setup.periodId, lines, setup.actors.preparer]))).rejects.toThrow(/preparer cannot post/);
-    await expect(systemDb(async (db) => db.query(`select post_journal_entry($1,$2,$3,$4,current_date,'approver blocked',$5::jsonb,$6)`, [organizationId, setup.entityId, setup.approvedId, setup.periodId, lines, setup.actors.approver]))).rejects.toThrow(/approver cannot post/);
-    await expect(systemDb(async (db) => db.query(`select post_journal_entry($1,$2,$3,$4,current_date,'poster allowed',$5::jsonb,$6)`, [organizationId, setup.entityId, setup.approvedId, setup.periodId, lines, setup.actors.poster]))).resolves.toBeDefined();
+    await expect(systemDb(async (db) => db.query(`select post_journal_entry($1,$2,$3,$4,current_date,'draft blocked',$5::jsonb,$6)`, [organizationId, setup.entityId, setup.draftId, setup.periodId, lines, setup.actors.poster]), process.env.MIGRATION_DATABASE_URL)).rejects.toThrow(/only an approved posting batch/);
+    await expect(systemDb(async (db) => db.query(`select post_journal_entry($1,$2,$3,$4,current_date,'preparer blocked',$5::jsonb,$6)`, [organizationId, setup.entityId, setup.approvedId, setup.periodId, lines, setup.actors.preparer]), process.env.MIGRATION_DATABASE_URL)).rejects.toThrow(/preparer cannot post/);
+    await expect(systemDb(async (db) => db.query(`select post_journal_entry($1,$2,$3,$4,current_date,'approver blocked',$5::jsonb,$6)`, [organizationId, setup.entityId, setup.approvedId, setup.periodId, lines, setup.actors.approver]), process.env.MIGRATION_DATABASE_URL)).rejects.toThrow(/approver cannot post/);
+    await expect(systemDb(async (db) => db.query(`select post_journal_entry($1,$2,$3,$4,current_date,'poster allowed',$5::jsonb,$6)`, [organizationId, setup.entityId, setup.approvedId, setup.periodId, lines, setup.actors.poster]), process.env.MIGRATION_DATABASE_URL)).resolves.toBeDefined();
   });
 
 
@@ -658,7 +658,7 @@ describe('PostgreSQL foundation controls', () => {
       const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=(select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1) and status='open' limit 1`, [organizationId]);
       const batch = await db.query<{ id: string }>(`insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,prepared_by) values($1,$2,'test',$3,$4) returning id`, [organizationId, entity.rows[0]!.id, `direct-unbalanced-${tag}`, userId]);
       await db.query(`insert into journal_entries(organization_id,legal_entity_id,posting_batch_id,accounting_period_id,entry_date,status,memo,posted_by,posted_at) values($1,$2,$3,$4,current_date,'posted','direct unbalanced',$5,now())`, [organizationId, entity.rows[0]!.id, batch.rows[0]!.id, period.rows[0]!.id, userId]);
-    })).rejects.toThrow(/must balance/);
+    }, process.env.MIGRATION_DATABASE_URL)).rejects.toThrow(/must balance/);
   });
 
 
@@ -737,7 +737,7 @@ describe('PostgreSQL foundation controls', () => {
           actors.poster
         ]
       )).rejects.toThrow(/legal entity/);
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
   });
 
 
@@ -762,20 +762,20 @@ describe('PostgreSQL foundation controls', () => {
           { ledger_account_id: accounts.rows[1]!.id, debit_cents: 0, credit_cents: 100 }
         ])
       };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     await expect(systemDb(async (db) => {
       await db.query(
         `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by) values($1,$2,'test',$3,'prepared',$4)`,
         [organizationId, setup.entityId, `unauthorized-prepare-${tag}`, setup.unprivilegedId]
       );
-    })).rejects.toThrow(/ledger\.prepare/);
+    }, process.env.MIGRATION_DATABASE_URL)).rejects.toThrow(/ledger\.prepare/);
     await expect(systemDb(async (db) => {
       const batch = await approvedPostingBatch(db, organizationId, setup.entityId, `permission-${tag}`, setup.users);
       await db.query(
         `select post_journal_entry($1,$2,$3,$4,current_date,$5,$6::jsonb,$7)`,
         [organizationId, setup.entityId, batch, setup.periodId, `unauthorized poster ${tag}`, setup.lines, setup.unprivilegedId]
       );
-    })).rejects.toThrow(/ledger\.post/);
+    }, process.env.MIGRATION_DATABASE_URL)).rejects.toThrow(/ledger\.post/);
   });
 
 
@@ -783,7 +783,7 @@ describe('PostgreSQL foundation controls', () => {
   it('keeps privileged role assignment permission away from system administrator', async () => {
     const rows = await systemDb(async (db) => db.query<{ role_code: string; count: string }>(
       `select role_code,count(*)::text count from role_permissions where permission_code='users.assign_privileged' and role_code in ('company_owner','system_administrator') group by role_code`
-    ));
+    ), process.env.MIGRATION_DATABASE_URL);
     expect(rows.rows).toEqual([{ role_code: 'company_owner', count: '1' }]);
   });
 
@@ -819,7 +819,7 @@ describe('PostgreSQL foundation controls', () => {
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'accounting','organization',$1)`, [organizationId, userId]);
       const enforced = await db.query<{ mfa_required: boolean; active_verified_sessions: string }>(`select (select mfa_required from users where id=$1) mfa_required,(select count(*)::text from auth_sessions where user_id=$1 and mfa_verified=true and revoked_at is null) active_verified_sessions`, [userId]);
       return enforced.rows[0]!;
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     expect(result).toEqual({ mfa_required: true, active_verified_sessions: '0' });
   });
 

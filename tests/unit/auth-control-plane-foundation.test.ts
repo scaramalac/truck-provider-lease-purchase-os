@@ -46,7 +46,7 @@ async function createFixture(): Promise<Fixture> {
       userId: user.rows[0]!.id,
       email,
     };
-  });
+  }, process.env.MIGRATION_DATABASE_URL);
 }
 
 async function anonymous<T extends QueryResultRow>(sql: string, params: unknown[] = []) {
@@ -184,12 +184,10 @@ describe("migration 0225 auth control-plane foundation", () => {
   });
 
   it("applies representative positive and negative table privileges by actor lane", async () => {
-    const contractorTransitionalReads = await contractor<{ count: string }>(
+    const contractorAuthTableReads = await contractor<{ count: string }>(
       `select count(*)::text count from users`,
     );
-    expect(Number(contractorTransitionalReads.rows[0]!.count)).toBeGreaterThan(
-      0,
-    );
+    expect(Number(contractorAuthTableReads.rows[0]!.count)).toBe(0);
     await expect(contractor(`delete from users`)).rejects.toThrow(
       "permission denied for table users",
     );
@@ -219,7 +217,7 @@ describe("migration 0225 auth control-plane foundation", () => {
     const roleRows = await anonymous<{ count: string }>(
       `select count(*)::text count from roles`,
     );
-    expect(Number(roleRows.rows[0]!.count)).toBeGreaterThan(0);
+    expect(Number(roleRows.rows[0]!.count)).toBe(0);
 
     await systemDb(async (db) => {
       await db.query(
@@ -272,7 +270,7 @@ describe("migration 0225 auth control-plane foundation", () => {
         `insert into users(email,full_name,status,password_hash) values($1,'Synthetic Malformed Hash','active','not-bcrypt'),($2,'Synthetic Null Hash','active',null),($3,'Synthetic Inactive','suspended',$4)`,
         [malformedHashEmail, nullHashEmail, inactiveEmail, passwordHash],
       );
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     for (const email of [malformedHashEmail, nullHashEmail, inactiveEmail]) {
       expect(
         (
@@ -380,6 +378,7 @@ describe("migration 0225 auth control-plane foundation", () => {
       db.query(`update users set status='suspended' where id=$1`, [
         fixture.userId,
       ]),
+    process.env.MIGRATION_DATABASE_URL,
     );
     expect(
       (await anonymous(`select * from auth_resolve_session($1,false)`, [sessionHash])).rows,
@@ -701,6 +700,7 @@ describe("migration 0225 auth control-plane foundation", () => {
         where u.email=$1`,
         [invitedEmail, fixture.organizationId],
       ),
+    process.env.MIGRATION_DATABASE_URL,
     );
     expect(membership.rows[0]).toMatchObject({
       status: "active",

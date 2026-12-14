@@ -172,7 +172,7 @@ describe('performance intelligence schema controls', () => {
       expect(contractorPermissions.rows.map((row) => row.code)).toEqual(['performance.read_self']);
       const ownerPermissions = await db.query<{ count: string }>(`select count(*)::text count from role_permissions where role_code='company_owner' and permission_code in ('performance.read','performance.analytics.read','performance.manage','performance.coach','performance.dispute.review','performance.screening.review')`);
       expect(Number(ownerPermissions.rows[0]?.count)).toBe(6);
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
   });
 
 });

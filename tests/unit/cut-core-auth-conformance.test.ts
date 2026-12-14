@@ -78,14 +78,14 @@ async function createLoginFixture(options: { mfa?: boolean } = {}) {
       );
     }
     return { organizationId: organization.rows[0]!.id, userId: user.rows[0]!.id, email, secret };
-  });
+  }, process.env.MIGRATION_DATABASE_URL);
 }
 
 async function failureCount(email: string) {
   const result = await systemDb(async (db) => db.query<{ count: string }>(
     `select count(*)::text count from auth_login_attempts where email=$1 and success=false`,
     [email]
-  ));
+  ), process.env.MIGRATION_DATABASE_URL);
   return Number(result.rows[0]!.count);
 }
 
@@ -102,13 +102,13 @@ describe('CUT-core governed authentication conformance', () => {
       `select count(*)::text count,count(*) filter(where session_token_hash=$2)::text raw_count
        from auth_sessions where user_id=$1`,
       [fixture.userId, cookieState.token]
-    ));
+    ), process.env.MIGRATION_DATABASE_URL);
     expect(Number(sessions.rows[0]!.count)).toBe(1);
     expect(Number(sessions.rows[0]!.raw_count)).toBe(0);
     const governedHash = await systemDb(async (db) => db.query<{ count: string }>(
       `select count(*)::text count from auth_sessions where user_id=$1 and session_token_hash=$2`,
       [fixture.userId, hashToken(cookieState.token!)]
-    ));
+    ), process.env.MIGRATION_DATABASE_URL);
     expect(Number(governedHash.rows[0]!.count)).toBe(1);
   });
 
@@ -151,7 +151,7 @@ describe('CUT-core governed authentication conformance', () => {
         `insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at) values($1,$2,true,now()-interval '1 minute'),($1,$3,true,now()+interval '1 hour')`,
         [fixture.userId, expiredHash, revokedHash]
       );
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     expect((await anonymous(`select * from auth_resolve_session($1,false)`, [expiredHash])).rows).toEqual([]);
     expect((await anonymous<{ auth_revoke_session: boolean }>(`select * from auth_revoke_session($1)`, [revokedHash])).rows[0]!.auth_revoke_session).toBe(true);
     expect((await anonymous(`select * from auth_resolve_session($1,false)`, [revokedHash])).rows).toEqual([]);
@@ -171,7 +171,7 @@ describe('CUT-core governed authentication conformance', () => {
         [fixture.userId, sessionHash, fixture.organizationId]
       );
       return other.rows[0]!.id;
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
 
     const denied = await anonymous<{ auth_select_session_organization: boolean }>(
       `select * from auth_select_session_organization($1,$2)`,
@@ -181,7 +181,7 @@ describe('CUT-core governed authentication conformance', () => {
     const unchanged = await systemDb(async (db) => db.query<{ selected_organization_id: string }>(
       `select selected_organization_id from auth_sessions where session_token_hash=$1`,
       [sessionHash]
-    ));
+    ), process.env.MIGRATION_DATABASE_URL);
     expect(unchanged.rows[0]!.selected_organization_id).toBe(fixture.organizationId);
 
     await systemDb(async (db) => db.query(
@@ -201,7 +201,7 @@ describe('CUT-core governed authentication conformance', () => {
     await systemDb(async (db) => db.query(
       `insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at,selected_organization_id) values($1,$2,true,now()+interval '1 hour',$3)`,
       [fixture.userId, hashToken(token), fixture.organizationId]
-    ));
+    ), process.env.MIGRATION_DATABASE_URL);
     cookieState.token = token;
 
     const wrongDestination = await expectRedirect(rotateMfaSecretAction(form({ password: 'wrong-password' })));
@@ -209,7 +209,7 @@ describe('CUT-core governed authentication conformance', () => {
     const missing = await systemDb(async (db) => db.query<{ count: string }>(
       `select count(*)::text count from mfa_enrollments where user_id=$1`,
       [fixture.userId]
-    ));
+    ), process.env.MIGRATION_DATABASE_URL);
     expect(Number(missing.rows[0]!.count)).toBe(0);
 
     const destination = await expectRedirect(rotateMfaSecretAction(form({ password })));
@@ -219,7 +219,7 @@ describe('CUT-core governed authentication conformance', () => {
          from mfa_enrollments me join users u on u.id=me.user_id
         where me.user_id=$1`,
       [fixture.userId]
-    ));
+    ), process.env.MIGRATION_DATABASE_URL);
     expect(enrollment.rows[0]!.confirmed_at).toBeNull();
     expect(enrollment.rows[0]!.mfa_enabled).toBe(false);
     expect(enrollment.rows[0]!.secret_ciphertext.split('.')).toHaveLength(3);

@@ -144,7 +144,7 @@ describe('settlement posting and reversal permission boundaries', () => {
       const corrector = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'corrector', roleCode: 'financial_controller' });
       const postDenied = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'postdenied', roleCode: 'executive_management' });
       return { preparer, approver, poster, corrector, postDenied };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
 
     useSession(actors.preparer.token);
     await expect(createSettlementDraftAction(form({

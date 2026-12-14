@@ -4,7 +4,7 @@ import { systemDb } from '@/lib/db';
 import { cancelSyntheticSignatureEnvelope, declineSyntheticEnvelopeRecipient, expireEmbeddedSigningSessions, recordManualExecution, verifyManualExecution } from '@/lib/legal-workflow/lifecycle-operations';
 import { completeSyntheticEmbeddedSession, createEmbeddedSigningSession, createNonproductionSignatureEnvelope, reconcileSignatureEnvelope, recordAffirmativeElectronicConsent, recordPackageIntent } from '@/lib/legal-workflow/signature-service';
 import { sha256Hex } from '@/lib/legal-workflow/signature-provider';
-import { firstOrganization, firstUser } from './helpers';
+import { firstOrganization, firstUser, suffix } from './helpers';
 import { createGeneratedSignatureFixture } from './legal-signature-fixture';
 
 type Db = Parameters<Parameters<typeof systemDb>[0]>[0];
@@ -134,6 +134,12 @@ describe('Phase 11 lifecycle exception operations', () => {
   it('verifies wet/manual execution separately from electronic completion and creates delivered nonbinding evidence', async () => {
     const organizationId = await firstOrganization();
     const reviewerId = await firstUser();
+    const submitterId = await systemDb(async (db) => {
+      const tag = suffix();
+      const submitter = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Manual Submitter','active',true) returning id`, [`synthetic.manual.submitter.${tag}@example.invalid`]);
+      await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`, [organizationId, submitter.rows[0]!.id]);
+      return submitter.rows[0]!.id;
+    }, process.env.MIGRATION_DATABASE_URL);
     await systemDb(async (db) => {
       const fixture = await createGeneratedSignatureFixture(db, organizationId);
       const hash = sha256Hex(`manual-wet-${fixture.required_document_instance_id}`);
@@ -142,20 +148,18 @@ describe('Phase 11 lifecycle exception operations', () => {
          values($1,$2,'contractor',$2,$3,'wet-signed.pdf','application/pdf',128,$4,'restricted','clean',now()) returning id`,
         [organizationId,fixture.contractor_id,`manual-${hash}`,hash]
       );
-      const submitter = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Manual Submitter','active',true) returning id`, [`synthetic.manual.submitter.${hash.slice(0,12)}@example.invalid`]);
-      await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`, [organizationId, submitter.rows[0]!.id]);
       const manualId = await recordManualExecution(db, {
         organizationId,
         workflowInstanceId: fixture.workflow_instance_id,
         requiredDocumentInstanceId: fixture.required_document_instance_id,
         executionMethod: 'wet_signature',
         receivedDocumentObjectId: object.rows[0]!.id,
-        actorUserId: submitter.rows[0]!.id,
+        actorUserId: submitterId,
         evidence: { testFixture: true }
       });
       const pending = await db.query<{ state: string }>(`select state from legal_required_document_instances where organization_id=$1 and id=$2`, [organizationId,fixture.required_document_instance_id]);
       expect(pending.rows[0]!.state).toBe('awaiting_wet_signature');
-      await expect(verifyManualExecution(db, { organizationId, manualExecutionRecordId: manualId, reviewerUserId: submitter.rows[0]!.id, verificationNotes: 'self review attempt' })).rejects.toThrow('independent review');
+      await expect(verifyManualExecution(db, { organizationId, manualExecutionRecordId: manualId, reviewerUserId: submitterId, verificationNotes: 'self review attempt' })).rejects.toThrow('independent review');
       const verified = await verifyManualExecution(db, { organizationId, manualExecutionRecordId: manualId, reviewerUserId: reviewerId, verificationNotes: 'synthetic scan and hash verified' });
       const evidence = await db.query<{ state: string; execution_method: string; validated: string; delivered: string; immutable: boolean }>(
         `select rdi.state,eld.execution_method,eld.independent_validation_status validated,

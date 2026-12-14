@@ -131,7 +131,7 @@ describe('escrow disbursement and reversal permission boundaries', () => {
       const ledgerIneligible = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'ledgerineligible', roleCode: 'executive_management' });
       const reversalDenied = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'reversaldenied', roleCode: 'executive_management' });
       return { accountingActor, disbursementApprover, ledgerPreparer, ledgerPoster, ledgerIneligible, reversalDenied };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
 
     const refundInput = {
       escrowAccountId: fixture.accountId,
@@ -182,7 +182,7 @@ describe('escrow disbursement and reversal permission boundaries', () => {
   it('renders posting-user options through the governed authority projection', async () => {
     const tag = suffix();
     const organizationId = await firstOrganization();
-    const actor = await systemDb(async (db) => createSessionUser(db, { organizationId, tag, label: 'pageactor', roleCode: 'financial_controller' }));
+    const actor = await systemDb(async (db) => createSessionUser(db, { organizationId, tag, label: 'pageactor', roleCode: 'financial_controller' }), process.env.MIGRATION_DATABASE_URL);
 
     useSession(actor.token);
     const { default: EscrowPage } = await import('@/app/(authenticated)/escrow-reserves/page');

@@ -128,7 +128,7 @@ async function createFixture(): Promise<Fixture> {
       revokedRoleUserId,
       legalEntityScopedUserId
     };
-  });
+  }, process.env.MIGRATION_DATABASE_URL);
 }
 
 function sorted(values: string[]) {

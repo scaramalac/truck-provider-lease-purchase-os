@@ -80,7 +80,7 @@ async function createAncillaryFixture(tag: string) {
       [organizationId, service.rows[0]!.id, hash64(`boundary-service-${tag}`), ownerId]
     );
     return { organizationId, contractorId, serviceId: service.rows[0]!.id, priceVersionId: version.rows[0]!.id, ownerId };
-  });
+  }, process.env.MIGRATION_DATABASE_URL);
   const consent = await systemDb(async (db) => createAncillaryConsentFixture(db, {
     organizationId,
     contractorId: base.contractorId,
@@ -119,7 +119,7 @@ describe('ancillary election and charge financial permission boundaries', () => 
       const denied = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'denied', roleCode: 'executive_management' });
       const manager = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'manager', roleCode: 'accounting' });
       return { denied, manager };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
 
     const electionInput = {
       contractorId: fixture.contractorId,

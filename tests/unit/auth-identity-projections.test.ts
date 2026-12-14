@@ -123,7 +123,7 @@ async function createFixture(): Promise<Fixture> {
       contractorOnlySessionHash,
       unverifiedMfaSessionHash
     };
-  });
+  }, process.env.MIGRATION_DATABASE_URL);
 }
 
 describe('migration 0228 auth identity projections', () => {

@@ -176,6 +176,7 @@ async function invitationSnapshot(organizationId: string, email: string) {
        (select count(*)::text from audit_events ae join auth_invitations ai on ai.id=ae.entity_id where ai.organization_id=$1 and ai.email=$2 and ae.action in ('user.invited','user.invite_duplicate_retry','user.invite_conflict_rejected','user.invitation_accepted')) audit_count`,
       [organizationId, email],
     ),
+    process.env.MIGRATION_DATABASE_URL,
   );
   return result.rows[0]!;
 }
@@ -195,6 +196,7 @@ async function resetSnapshot(userId: string) {
        from password_reset_tokens where user_id=$1`,
       [userId],
     ),
+    process.env.MIGRATION_DATABASE_URL,
   );
   return result.rows[0]!;
 }
@@ -238,6 +240,7 @@ async function sessionSnapshot(
        (select count(*)::text from audit_events where organization_id=$1 and entity_type='user' and entity_id=$2 and action in ('auth.sessions_revoked','user.sessions_revoked')) audit_count`,
       [organizationId, targetUserId, otherUserId],
     ),
+    process.env.MIGRATION_DATABASE_URL,
   );
   return result.rows[0]!;
 }
@@ -260,7 +263,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
         label: "inviteadmin",
         roleCode: "system_administrator",
       }),
-    }));
+    }), process.env.MIGRATION_DATABASE_URL);
     const idempotencyKey = `invite_${tag}_exact_key`;
 
     useSession(actors.denied.token);
@@ -361,6 +364,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
         where u.email=$2 group by u.id,om.membership_status`,
         [organizationId, email],
       ),
+      process.env.MIGRATION_DATABASE_URL,
     );
     expect(activation.rows[0]).toMatchObject({
       user_status: "active",
@@ -409,7 +413,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
         roleCode: "system_administrator",
       });
       return { targetUserId, ownerTargetId, denied, admin };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     const targetEmail = `synthetic.cutadmin.resettarget.${tag}@example.invalid`;
     const ownerEmail = `synthetic.cutadmin.resetowner.${tag}@example.invalid`;
 
@@ -465,6 +469,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
         `select token_hash from password_reset_tokens where user_id=$1`,
         [fixture.targetUserId],
       ),
+      process.env.MIGRATION_DATABASE_URL,
     );
     expect(storedToken.rows[0]!.token_hash).toBe(hashToken(rawToken!));
 
@@ -482,6 +487,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
 
     const priorSession = await systemDb(async (db) =>
       createAuthSession(db, { userId: fixture.targetUserId, organizationId }),
+      process.env.MIGRATION_DATABASE_URL,
     );
     const claim = new FormData();
     claim.set("token", rawToken!);
@@ -503,6 +509,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
         where u.id=$1 group by u.id`,
         [fixture.targetUserId],
       ),
+      process.env.MIGRATION_DATABASE_URL,
     );
     expect(
       await bcrypt.compare(
@@ -580,7 +587,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
         owner,
         externalRoleId: externalRole.rows[0]!.id,
       };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
 
     useSession(fixture.denied.token);
     const beforeDenied = await roleSnapshot(
@@ -714,7 +721,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
       await createAuthSession(db, { userId: targetUserId, organizationId });
       await createAuthSession(db, { userId: otherUserId, organizationId });
       return { targetUserId, otherUserId, denied, admin };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
 
     useSession(fixture.denied.token);
     const beforeDenied = await sessionSnapshot(
@@ -765,6 +772,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
         label: "pageadmin",
         roleCode: "system_administrator",
       }),
+      process.env.MIGRATION_DATABASE_URL,
     );
 
     useSession(admin.token);

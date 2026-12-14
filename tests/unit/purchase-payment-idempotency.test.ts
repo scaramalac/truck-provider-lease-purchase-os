@@ -12,7 +12,7 @@ describe('purchase payment idempotency', () => {
       const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
       expect(schedule.rows[0]).toBeTruthy();
       return { purchaseScheduleId: schedule.rows[0]!.id, organizationId: schedule.rows[0]!.organization_id, inHouseFinancing: schedule.rows[0]!.in_house_financing, actorUserId: user.rows[0]!.id };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     const key = `purchase-payment-exact-${Date.now()}`;
     const input = {
       ...fixture,
@@ -59,7 +59,7 @@ describe('purchase payment idempotency', () => {
       const schedule = await db.query<{ id: string; organization_id: string }>(`select id,organization_id from purchase_schedules order by created_at limit 1`);
       const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
       return { purchaseScheduleId: schedule.rows[0]!.id, organizationId: schedule.rows[0]!.organization_id, actorUserId: user.rows[0]!.id };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     const input = {
       ...fixture,
       paymentDate: '2026-12-12',

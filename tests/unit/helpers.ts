@@ -19,7 +19,7 @@ export async function firstUser() {
     const result = await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com' limit 1`);
     if (!result.rows[0]) throw new Error('seed user missing');
     return result.rows[0].id;
-  });
+  }, process.env.MIGRATION_DATABASE_URL);
 }
 
 export async function firstContractor(organizationId: string) {

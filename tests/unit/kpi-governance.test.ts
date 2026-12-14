@@ -32,7 +32,7 @@ describe('KPI, governance, workflow, and notification controls', () => {
       `insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at)
        values($1,$2,true,now()+interval '1 hour')`,
       [actor, sessionTokenHash]
-    ));
+    ), process.env.MIGRATION_DATABASE_URL);
     await withDbContext({ actorType: 'management', organizationId }, async (db) => {
       await db.query(`update kpi_metric_definitions set alert_operator='lte',alert_threshold=100 where organization_id=$1 and metric_key='negative_settlement_frequency'`, [organizationId]);
       try {

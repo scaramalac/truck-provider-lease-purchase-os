@@ -140,7 +140,7 @@ describe('ancillary charge settlement ledger cycles', () => {
         actorIds.push(user.rows[0]!.id);
       }
       return { contractInstanceId, contractorId, serviceId: service.rows[0]!.id, chargeId: charge.rows[0]!.id, passThroughChargeId: passThroughCharge.rows[0]!.id, actorIds };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
 
     const [preparer, approver, poster] = setup.actorIds;
     const draftInput = {
@@ -321,7 +321,7 @@ describe('ancillary charge settlement ledger cycles', () => {
       reviewedBy: approver!,
       approvedBy: poster!,
       tag: `second-${tag}`
-    }));
+    }), process.env.MIGRATION_DATABASE_URL);
     await expectActionRedirect(reverseSettlementAction, settlementForm({ settlementId: secondSettlementId, reversalReason: 'synthetic reissue reversal validation' }), poster!, '/settlements?reversed=1');
     const revisionState = await systemDb(async (db) => db.query<{ revision_identifier: string; status: string; settlement_statement_id: string | null }>(
       `select revision_identifier,status,settlement_statement_id::text from freight_transactions
@@ -375,7 +375,7 @@ describe('ancillary charge settlement ledger cycles', () => {
         actorIds.push(user.rows[0]!.id);
       }
       return { chargeId: charge.rows[0]!.id, contractorId, serviceId: service.rows[0]!.id, versionId: version.rows[0]!.id, settlementId: statement.rows[0]!.id, settlementLineId: line.rows[0]!.id, actorIds };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     await expect(systemDb(async (db) => db.query(
       `update ancillary_service_catalog set revenue_classification='commercial_revenue' where organization_id=$1 and id=(select service_catalog_id from ancillary_service_charge_events where organization_id=$1 and id=$2)`,
       [organizationId, fixture.chargeId]
@@ -404,7 +404,7 @@ describe('ancillary charge settlement ledger cycles', () => {
       reviewedBy: approver!,
       approvedBy: poster!,
       tag: `legacy-reopen-${tag}`
-    }));
+    }), process.env.MIGRATION_DATABASE_URL);
     const attestation = {
       chargeEventId: fixture.chargeId,
       cycleNumber: 1,

@@ -13,7 +13,7 @@ async function insertContextSession(userId: string, organizationId?: string | nu
       `insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at,selected_organization_id) values($1,$2,true,now()+interval '1 hour',$3)`,
       [userId, sessionHash, organizationId ?? null]
     );
-  });
+  }, process.env.MIGRATION_DATABASE_URL);
   return sessionHash;
 }
 
@@ -59,7 +59,7 @@ describe('authentication and authorization controls', () => {
       }
       await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active') on conflict do nothing`, [secondOrgId, user.rows[0]!.id]);
       return user.rows[0]!.id;
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     const secondOrgId = await systemDb(async (db) => (await db.query<{ id: string }>(`select id from organizations where legal_name='Synthetic Second Organization'`)).rows[0]!.id);
     const { getUserContext } = await import('@/lib/auth/session');
     const sessionHash = await insertContextSession(userId, secondOrgId);
@@ -90,7 +90,7 @@ describe('authentication and authorization controls', () => {
       await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active') on conflict(organization_id,contractor_id,user_id) do nothing`, [primaryOrgId, primaryContractor.rows[0]!.id, user.rows[0]!.id]);
       await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active') on conflict(organization_id,contractor_id,user_id) do nothing`, [secondOrgId, secondContractor.rows[0]!.id, user.rows[0]!.id]);
       return { userId: user.rows[0]!.id, primaryOrgId, secondOrgId, primaryContractorId: primaryContractor.rows[0]!.id, secondContractorId: secondContractor.rows[0]!.id };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     const { getUserContext } = await import('@/lib/auth/session');
     const sessionHash = await insertContextSession(result.userId, result.primaryOrgId);
     const primary = await getUserContext(result.userId, result.primaryOrgId, sessionHash);
@@ -113,7 +113,7 @@ describe('authentication and authorization controls', () => {
         await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1)`, [organization.rows[0]!.id, user.rows[0]!.id, role]);
       }
       return { organizationId: organization.rows[0]!.id, userId: user.rows[0]!.id };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     const { getUserContext } = await import('@/lib/auth/session');
     const sessionHash = await insertContextSession(setup.userId, setup.organizationId);
     const context = await getUserContext(setup.userId, setup.organizationId, sessionHash);
@@ -134,7 +134,7 @@ describe('authentication and authorization controls', () => {
       await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'invited') on conflict do nothing`, [org.rows[0]!.id, user.rows[0]!.id]);
       const invitation = await db.query<{ id: string }>(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour') returning id`, [org.rows[0]!.id, email, hashToken(firstToken)]);
       return { userId: user.rows[0]!.id, firstToken, invitationId: invitation.rows[0]!.id };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     const accepted = new FormData();
     accepted.set('token', setup.firstToken);
     accepted.set('password', 'SyntheticPassphrase123!');
@@ -145,7 +145,7 @@ describe('authentication and authorization controls', () => {
         count(*) filter(where ai.revoked_at is not null)::text revoked_invites
        from users u left join auth_invitations ai on ai.email=u.email where u.email=$1 group by u.id`,
       [email]
-    ));
+    ), process.env.MIGRATION_DATABASE_URL);
     expect(afterFirst.rows[0]).toMatchObject({ active: '1', open_invites: '0', revoked_invites: '0' });
     const acceptanceAudit = await systemDb(async (db) => db.query<{ actor_type: string }>(
       `select actor_type from audit_events where action='user.invitation_accepted' and entity_type='auth_invitation' and entity_id=$1`,
@@ -181,7 +181,7 @@ describe('authentication and authorization controls', () => {
       }
       await db.query(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour')`, [orgs.rows[0]!.id, email, hashToken(firstToken)]);
       return orgs.rows.map((row) => row.id);
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     await expect(systemDb(async (db) => {
       await db.query(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour')`, [organizationIds[1]!, email, hashToken(secondToken)]);
     })).rejects.toThrow(/duplicate key|already exists/);
@@ -189,7 +189,7 @@ describe('authentication and authorization controls', () => {
     accepted.set('token', firstToken);
     accepted.set('password', 'FirstPassphrase123!');
     await acceptInvitationAction(accepted);
-    const passwordHash = await systemDb(async (db) => (await db.query<{ password_hash: string }>(`select password_hash from users where email=$1`, [email])).rows[0]!.password_hash);
+    const passwordHash = await systemDb(async (db) => (await db.query<{ password_hash: string }>(`select password_hash from users where email=$1`, [email])).rows[0]!.password_hash, process.env.MIGRATION_DATABASE_URL);
     const bcrypt = (await import('bcryptjs')).default;
     expect(await bcrypt.compare('FirstPassphrase123!', passwordHash)).toBe(true);
   });
@@ -205,12 +205,12 @@ describe('authentication and authorization controls', () => {
       await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'invited')`, [organization.rows[0]!.id, user.rows[0]!.id]);
       await db.query(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour')`, [organization.rows[0]!.id, email, hashToken(token)]);
       await db.query(`update users set status='suspended' where id=$1`, [user.rows[0]!.id]);
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     const form = new FormData();
     form.set('token', token);
     form.set('password', 'SuspendedPassphrase123!');
     await expect(acceptInvitationAction(form)).rejects.toThrow(/invalid or expired/);
-    const status = await systemDb(async (db) => (await db.query<{ status: string }>(`select status from users where email=$1`, [email])).rows[0]!.status);
+    const status = await systemDb(async (db) => (await db.query<{ status: string }>(`select status from users where email=$1`, [email])).rows[0]!.status, process.env.MIGRATION_DATABASE_URL);
     expect(status).toBe('suspended');
     const revoked = await systemDb(async (db) => (await db.query<{ revoked_at: string | null }>(`select revoked_at from auth_invitations where email=$1`, [email])).rows[0]!.revoked_at);
     expect(revoked).toBeTruthy();
@@ -236,7 +236,7 @@ describe('authentication and authorization controls', () => {
       const token = randomToken(32);
       await db.query(`insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at,selected_organization_id) values($1,$2,true,now()+interval '2 hours',$3)`, [admin.rows[0]!.id, hashToken(token), organizationId]);
       return { organizationId, sessionTokenHash: hashToken(token) };
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
     const issue = (idempotencyKey: string) => withDbContext({ actorType: 'management', organizationId: setup.organizationId }, async (db) => issuePasswordResetToken(db, {
       sessionTokenHash: setup.sessionTokenHash,
       organizationId: setup.organizationId,
@@ -246,7 +246,7 @@ describe('authentication and authorization controls', () => {
     const exactKey = `reset-${Date.now()}-exact`;
     const exactRetries = await Promise.all([issue(exactKey), issue(exactKey)]);
     expect(exactRetries.map((result) => result.status).sort()).toEqual(['created', 'duplicate']);
-    const afterDuplicate = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.used_at is null and prt.revoked_at is null`, [email]));
+    const afterDuplicate = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.used_at is null and prt.revoked_at is null`, [email]), process.env.MIGRATION_DATABASE_URL);
     expect(Number(afterDuplicate.rows[0]!.count)).toBe(1);
     const concurrentKey = Date.now();
     const concurrent = await Promise.all([
@@ -254,7 +254,7 @@ describe('authentication and authorization controls', () => {
       issue(`reset-${concurrentKey}-right`)
     ]);
     expect(concurrent.some((result) => result.status === 'created')).toBe(true);
-    const afterConcurrent = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.used_at is null and prt.revoked_at is null`, [email]));
+    const afterConcurrent = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.used_at is null and prt.revoked_at is null`, [email]), process.env.MIGRATION_DATABASE_URL);
     expect(Number(afterConcurrent.rows[0]!.count)).toBe(1);
   });
 
@@ -268,7 +268,7 @@ describe('authentication and authorization controls', () => {
       for (const denied of ['finance.profitability.read','operations.kpi.read','contractor.financial_sensitive.read','escrow.read','litigation_hold.manage','settlement.correct','escrow.approve_disbursement']) {
         expect(permissions.has(denied)).toBe(false);
       }
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
   });
 
   it('contractor role has no administrative, approval, profitability, or cross-contractor permissions', async () => {
@@ -280,7 +280,7 @@ describe('authentication and authorization controls', () => {
       for (const denied of ['users.manage','settlement.approve','escrow.approve_disbursement','finance.profitability.read','config.approve','contracts.execute']) {
         expect(permissions.has(denied)).toBe(false);
       }
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
   });
 
   it('does not query management-only reconciliation records from contractor settlement pages', () => {
@@ -303,6 +303,6 @@ describe('authentication and authorization controls', () => {
     await systemDb(async (db) => {
       const permissions = await db.query<{ code: string }>(`select code from permissions where code in ('settlement.draft','settlement.approve','escrow.post_draft','escrow.approve_disbursement')`);
       expect(permissions.rows).toHaveLength(4);
-    });
+    }, process.env.MIGRATION_DATABASE_URL);
   });
 });
