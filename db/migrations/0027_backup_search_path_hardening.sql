@@ -43,6 +43,7 @@ begin
     join pg_catalog.pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public'
       and p.proowner = current_user::regrole
+      and p.prokind in ('f','w')
   loop
     execute format('alter function public.%I(%s) set search_path = public', function_record.proname, function_record.identity_arguments);
   end loop;

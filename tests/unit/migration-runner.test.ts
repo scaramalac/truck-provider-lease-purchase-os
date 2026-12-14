@@ -205,4 +205,31 @@ describe('migration execution governance', () => {
     const rows = await databaseRows<{ id: number }>(database.connectionString, 'select id from legacy_z_evidence');
     expect(rows).toEqual([{ id: 1 }]);
   });
+
+  it('pins search_path on application functions when extension-owned aggregates share the schema', async () => {
+    const database = await createFreshDatabase();
+    const dir = fixtureDirectory({
+      '0001_extension.sql': `create extension if not exists citext;
+        create function app_actor_type() returns text language sql stable as 'select ''system''::text';
+        create function app_current_contractor_id() returns uuid language sql stable as 'select null::uuid';
+        create table users(id uuid, status text);
+        create table organization_memberships(organization_id uuid, user_id uuid, membership_status text);
+        create table user_roles(organization_id uuid, user_id uuid, role_code text, revoked_at timestamptz);
+        create table role_permissions(role_code text, permission_code text);`,
+      '0027_backup_search_path_hardening.sql': fs.readFileSync(path.resolve(process.cwd(), 'db/migrations/0027_backup_search_path_hardening.sql'), 'utf8')
+    });
+
+    const result = await runMigrations({ migrationDir: dir, connectionString: database.connectionString });
+    expect(result.applied).toEqual(['0001_extension.sql', '0027_backup_search_path_hardening.sql']);
+
+    const unpinned = await databaseRows<{ name: string }>(
+      database.connectionString,
+      `select p.proname||'('||oidvectortypes(p.proargtypes)||')' name
+         from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+        where n.nspname = 'public' and p.prokind <> 'a'
+          and p.proname in ('contractor_visible', 'user_has_permission')
+          and (p.proconfig is null or not array_to_string(p.proconfig, ',') ilike '%search_path=public%')`
+    );
+    expect(unpinned).toEqual([]);
+  });
 });
