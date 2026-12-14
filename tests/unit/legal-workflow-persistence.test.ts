@@ -7,6 +7,7 @@ import type { LegalTransactionFacts } from '@/lib/legal-workflow/rules-engine';
 import { firstOrganization } from './helpers';
 
 const manifestDocumentCount = (JSON.parse(fs.readFileSync('legal-package/phase11-legal-document-manifest.json', 'utf8')) as { documents: unknown[] }).documents.length;
+const internalOnlyDocumentCount = (JSON.parse(fs.readFileSync('legal-package/phase11-legal-document-manifest.json', 'utf8')) as { documents: { requiredStatus: string }[] }).documents.filter((document) => document.requiredStatus === 'internal_only').length;
 
 const facts: LegalTransactionFacts = {
   contractorType: 'independent_contractor',
@@ -75,7 +76,7 @@ describe('Phase 11 legal workflow persistence', () => {
     expect(Number(counts.rows[0]!.conditional)).toBeGreaterThan(0);
     expect(Number(counts.rows[0]!.notApplicable)).toBeGreaterThan(0);
     expect(Number(counts.rows[0]!.notYetApplicable)).toBeGreaterThan(0);
-    expect(Number(counts.rows[0]!.internalOnly)).toBe(3);
+    expect(Number(counts.rows[0]!.internalOnly)).toBe(internalOnlyDocumentCount);
     expect(Number(counts.rows[0]!.blocked)).toBeGreaterThan(30);
 
     const repeat = await systemDb(async (db) => syncLegalWorkflowChecklist(db, { organizationId, contractorId, contractInstanceId, facts }));
