@@ -137,7 +137,7 @@ async function validateElectionInputs(db: { query: (text: string, params?: unkno
   if (row.price_status !== 'approved_for_modeling') ancillaryError('price-version-not-approved');
   const contractor = await db.query(`select id,status from contractors where id=$1 and organization_id=$2`, [contractorId, organizationId]);
   if (!contractor.rows[0]) ancillaryError('contractor-not-found');
-  if (contractor.rows[0].status === 'terminated' || contractor.rows[0].status === 'suspended') ancillaryError('contractor-not-active');
+  if (['terminated','suspended','completed','post_title_retention'].includes(String(contractor.rows[0].status))) ancillaryError('contractor-not-active');
   const termsSource = ancillaryTermsSourceFromDb(row);
   return { inclusion_key: row.inclusion_key as string | null, termsHash: ancillaryTermsDisclosureHash(termsSource), termsPayload: ancillaryTermsPayload(termsSource), termsCanonical: ancillaryTermsCanonicalJson(termsSource) };
 }

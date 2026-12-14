@@ -126,7 +126,7 @@ describe('DEFECT-E: assignEquipmentAction blocks new assignments on non-writable
   });
 });
 
-describe('DEFECT-F: createDraftContractAction blocks drafts on terminated/suspended contractors', () => {
+describe('DEFECT-F: createDraftContractAction blocks drafts on non-writable contractors', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.requireManagementContext.mockResolvedValue({ ...managementContext });
@@ -134,7 +134,9 @@ describe('DEFECT-F: createDraftContractAction blocks drafts on terminated/suspen
 
   it.each([
     ['terminated'],
-    ['suspended']
+    ['suspended'],
+    ['completed'],
+    ['post_title_retention']
   ])('denies a new draft for %s contractor', async (status) => {
     const db = fakeDb([
       [/from contractors where organization_id=\$1 and id=\$2/i, []],
@@ -145,6 +147,7 @@ describe('DEFECT-F: createDraftContractAction blocks drafts on terminated/suspen
     await expect(createDraftContractAction(form({ contractorId: uuid1, programCode: 'A_OWNER' })))
       .rejects.toThrow('redirect:/lease-agreements?error=invalid');
     expect(db.calls.some((sql) => /insert into contract_instances/i.test(sql))).toBe(false);
+    expect(db.calls.find((sql) => /from contractors/i.test(sql))).toMatch(/status not in \('terminated','suspended','completed','post_title_retention'\)/i);
   });
 });
 
@@ -213,7 +216,7 @@ describe('DEFECT-G: lifecycle transitions enforce source-state allowlist', () =>
   });
 });
 
-describe('STATIC: management-side new elections/consent blocked on terminated/suspended', () => {
+describe('STATIC: management-side new elections/consent blocked on non-writable contractors', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.requirePermission.mockResolvedValue({ ...managementContext });
@@ -221,7 +224,9 @@ describe('STATIC: management-side new elections/consent blocked on terminated/su
 
   it.each([
     ['terminated'],
-    ['suspended']
+    ['suspended'],
+    ['completed'],
+    ['post_title_retention']
   ])('denies management election record for %s contractor', async (status) => {
     const db = fakeDb([
       [/from ancillary_service_catalog s\s*join ancillary_service_price_versions/i, [{ ...eligibleServiceRow }]],
@@ -237,7 +242,9 @@ describe('STATIC: management-side new elections/consent blocked on terminated/su
 
   it.each([
     ['terminated'],
-    ['suspended']
+    ['suspended'],
+    ['completed'],
+    ['post_title_retention']
   ])('denies management consent evidence for %s contractor', async (status) => {
     const db = fakeDb([
       [/from ancillary_service_catalog s\s*join ancillary_service_price_versions/i, [{ ...eligibleServiceRow }]],
