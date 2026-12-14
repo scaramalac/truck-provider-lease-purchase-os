@@ -13,7 +13,7 @@ describe('legal document package lifecycle foundation', () => {
     expect(rows[0]).toMatchObject({ identifier: 'PH-0001', documentIdentifier: 'TP-LP-001', blocksExecution: true });
   });
 
-  it('imports all 41 immutable templates with HTML, DOCX, PDF, hashes, and dependency mappings', async () => {
+  it('imports all 47 immutable templates with HTML, DOCX, PDF, hashes, and dependency mappings', async () => {
     await systemDb(async (db) => {
       const counts = await db.query<{ templates: string; versions: string; dependencies: string; decisions: string; missing_pdf: string }>(
         `select
@@ -23,8 +23,8 @@ describe('legal document package lifecycle foundation', () => {
            (select count(*)::text from management_decisions) decisions,
            (select count(*)::text from legal_document_versions where pdf_bytes is null or pdf_sha256 is null) missing_pdf`
       );
-      expect(counts.rows[0]).toMatchObject({ templates: '41', missing_pdf: '0' });
-      expect(Number(counts.rows[0]!.versions)).toBeGreaterThanOrEqual(41);
+      expect(counts.rows[0]).toMatchObject({ templates: '47', missing_pdf: '0' });
+      expect(Number(counts.rows[0]!.versions)).toBeGreaterThanOrEqual(47);
       expect(Number(counts.rows[0]!.dependencies)).toBeGreaterThanOrEqual(35);
       expect(Number(counts.rows[0]!.decisions)).toBeGreaterThanOrEqual(182);
       const invalid = await db.query(

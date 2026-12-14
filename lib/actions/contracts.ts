@@ -193,7 +193,7 @@ export async function createDraftContractAction(formData: FormData) {
     );
     const contractInstanceId = inserted.rows[0]!.id;
     const snapshotCount = await captureTemplateSnapshots(db, context.organizationId, contractInstanceId, context.session.userId);
-    if (snapshotCount !== 41) throw new Error(`expected 41 legal template snapshots, captured ${snapshotCount}`);
+    if (snapshotCount !== 47) throw new Error(`expected 47 legal template snapshots, captured ${snapshotCount}`);
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'contract.draft_created', entityType: 'contract_instance', entityId: contractInstanceId, afterHash: inputHash, afterReference: { programCode, synthetic: true, templateSnapshotsCaptured: snapshotCount } }, db);
     return { id: contractInstanceId };
   });
