@@ -21,6 +21,14 @@ function signatureSectionBody(slug: string) {
   return section.body;
 }
 
+function sectionBody(slug: string, heading: string) {
+  const document = documents.find((entry) => entry.slug === slug);
+  if (!document) throw new Error(`missing document ${slug}`);
+  const section = document.sections.find((entry) => entry.heading === heading);
+  if (!section) throw new Error(`missing section ${heading} in ${slug}`);
+  return section.body;
+}
+
 describe('comprehensive substantive legal parity validation', () => {
   it('verifies every substantive paragraph, heading, amount, deadline, right, remedy, signature line and exhibit text across HTML, DOCX and PDF for all 41 documents', async () => {
     expect(documents).toHaveLength(41);
@@ -247,6 +255,48 @@ describe('comprehensive substantive legal parity validation', () => {
 
     for (const [slug, label] of expectedLabels) {
       expect(signatureSectionBody(slug), `${slug} missing expected signer capacity`).toContain(`${label}: [`);
+    }
+  });
+
+  it('COORD-W2A corrects wrong-title references and uses controlled IDs in TP-LP-025', () => {
+    const exactTitleExpectations: Array<[string, string, string]> = [
+      ['independent-contractor-operating-agreement', '9. Insurance', 'Insurance Elections and Certificates'],
+      ['lease-purchase-agreement', '11. Insurance', 'Insurance Elections and Certificates'],
+      ['equipment-group-tri-party-lease-consent', '6. Insurance and loss-payee allocation', 'Insurance Elections and Certificates'],
+      ['independent-contractor-operating-agreement', '16. Dispute resolution', 'Settlement Dispute Form'],
+      ['walk-away-lease-option-addendum', '9. Final accounting', 'Settlement Dispute Form'],
+      ['ifta-administration-service-addendum', '6. Exceptions, remedies, and no activation', 'Settlement Dispute Form'],
+      ['supplemental-insurance-participation-disclosure', '5. Licensing, approval gate, exceptions, and remedies', 'Settlement Dispute Form'],
+      ['optional-services-election-disclosure', '5. No double charging, included-service protection, and remedies', 'Settlement Dispute Form'],
+      ['ancillary-tax-permit-maintenance-rental-terms', '7. Cancellation, refund, records, disputes, and activation restriction', 'Settlement Dispute Form'],
+      ['walk-away-lease-option-addendum', '8. Return procedure', 'signed Equipment Return Checklist'],
+      ['equipment-return-checklist', '2. Joint condition inspection', 'Equipment Delivery and Condition Report']
+    ];
+
+    for (const [slug, heading, expected] of exactTitleExpectations) {
+      expect(sectionBody(slug, heading), `${slug} ${heading} missing ${expected}`).toContain(expected);
+    }
+
+    const allSource = documents.map((document) => sourceText(document.sections)).join('\n');
+    for (const stale of [
+      'Insurance Election Form',
+      'Settlement Dispute Procedure',
+      'settlement dispute procedure',
+      'return condition report',
+      'Equipment Group Tri-Party Lease Consent'
+    ]) {
+      expect(allSource, `stale wrong-title reference remains: ${stale}`).not.toContain(stale);
+    }
+    expect(sectionBody('equipment-return-checklist', '2. Joint condition inspection')).not.toContain('as the Delivery Condition Report:');
+
+    const launchChecklist = sectionBody('same-day-launch-readiness-checklist', '3. Required driver-facing documents complete');
+    for (const controlled of [
+      'TP-LP-006 Compensation and Accessorial Addendum',
+      'TP-LP-007 Settlement Deduction and Charge-Back Authorization',
+      'TP-LP-011 Insurance Elections and Certificates',
+      'TP-LP-028 Equipment Financing Election, Related-Party Disclosure and Carrier Consent'
+    ]) {
+      expect(launchChecklist, `TP-LP-025 missing controlled reference ${controlled}`).toContain(controlled);
     }
   });
 
