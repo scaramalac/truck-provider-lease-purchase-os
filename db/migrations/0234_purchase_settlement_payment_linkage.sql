@@ -34,7 +34,7 @@ select id,organization_id,reversal_of_id,payment_event_type
  where reversal_of_id is not null;
 
 insert into financial_migration_evidence(migration_name,table_name,operation,affected_row_count,before_hash,approval_reference)
-select '0232_purchase_settlement_payment_linkage',
+select '0234_purchase_settlement_payment_linkage',
        'purchase_payment_events',
        'normalize_existing_reversal_lineage_event_type:before',
        count(*),
@@ -49,7 +49,7 @@ update purchase_payment_events
 alter table purchase_payment_events enable trigger purchase_payment_events_append_only;
 
 insert into financial_migration_evidence(migration_name,table_name,operation,affected_row_count,after_hash,approval_reference)
-select '0232_purchase_settlement_payment_linkage',
+select '0234_purchase_settlement_payment_linkage',
        'purchase_payment_events',
        'normalize_existing_reversal_lineage_event_type:after',
        count(*),
@@ -134,7 +134,7 @@ begin
      group by organization_id,reversal_of_id
     having count(*)>1
   ) then
-    raise exception 'existing duplicate purchase-payment reversal lineage requires manual reconciliation before migration 0232';
+    raise exception 'existing duplicate purchase-payment reversal lineage requires manual reconciliation before migration 0234';
   end if;
 end $$;
 
@@ -556,7 +556,7 @@ with legacy_unallocated_rows as (
    )
 )
 insert into financial_migration_evidence(migration_name,table_name,operation,affected_row_count,before_hash,after_hash,approval_reference)
-select '0232_purchase_settlement_payment_linkage',
+select '0234_purchase_settlement_payment_linkage',
        'purchase_payment_events',
        'legacy_unallocated_payment_events_detected_no_backfill',
        count(*),
@@ -700,7 +700,7 @@ on conflict (organization_id,legal_entity_id,name) do nothing;
 
 -- ---------- runtime privilege registry ----------
 insert into runtime_table_privilege_policy(table_name,actor_class,privilege_mode,rationale,migration_version)
-select table_name,actor_class,privilege_mode,rationale,'0232'
+select table_name,actor_class,privilege_mode,rationale,'0234'
   from (
     values
       ('purchase_payment_method_elections','management','append_only'),
