@@ -10,6 +10,7 @@ services:
       - "54329:5432"
     volumes:
       - lpos-postgres-data:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U lpos -d lease_purchase_os"]
       interval: 2s
