@@ -71,18 +71,26 @@ export async function assignEquipmentAction(formData: FormData) {
   const equipmentId = String(formData.get('equipmentId') ?? '');
   const contractorId = String(formData.get('contractorId') ?? '');
   if (!equipmentId || !contractorId) redirect('/equipment?error=missing-assignment');
+  let contractorBlocked = false;
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       const result = await db.query<{ id: string }>(
         `insert into equipment_assignments(organization_id,equipment_unit_id,contractor_id,status,assignment_reason)
-         values($1,$2,$3,'active','manual synthetic assignment') returning id`,
+         select $1,$2,$3,'active','manual synthetic assignment'
+         where exists(select 1 from contractors where organization_id=$1 and id=$3 and status not in ('terminated','suspended','completed','post_title_retention'))
+         returning id`,
         [context.organizationId, equipmentId, contractorId]
       );
+      if (!result.rows[0]) {
+        contractorBlocked = true;
+        return;
+      }
       await db.query(`update equipment_units set status='assigned',updated_at=now() where id=$1 and organization_id=$2`, [equipmentId, context.organizationId]);
       await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'equipment.assigned', entityType: 'equipment_assignment', entityId: result.rows[0]!.id }, db);
     });
   } catch {
     redirect('/equipment?error=assignment-conflict');
   }
+  if (contractorBlocked) redirect('/equipment?error=contractor-not-active');
   redirect('/equipment');
 }
