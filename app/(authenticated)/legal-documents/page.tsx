@@ -32,7 +32,7 @@ export default async function LegalDocumentsPage({ searchParams }: { searchParam
   const libraryRows = data.templates.rows.map((row) => ({ ...row, has_redline: redlineSlugs.has(row.slug) }));
   return <div className="space-y-6">
     <PageHeader
-      eyebrow={<Pill tone="blue">41-document authoritative legal package</Pill>}
+      eyebrow={<Pill tone="blue">{data.templates.rows.length}-document authoritative legal package</Pill>}
       title="Legal document workspace"
       description="Versioned substantive legal templates with full-content parity validation, dependency visibility, execution blockers and controlled downloads. Documents remain pending counsel/business approval and are not executable agreements."
       actions={<div className="flex flex-wrap gap-3">{context.permissions.has('documents.download') ? <a className={buttonClass} href="/api/legal-documents/package-zip">Download package ZIP</a> : null}<Link className={secondaryButtonClass} href="/administration/decisions">Decision register</Link></div>}

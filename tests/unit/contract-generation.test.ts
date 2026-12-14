@@ -1,4 +1,5 @@
 import '../load-env-helper';
+import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import JSZip from 'jszip';
 import { systemDb } from '@/lib/db';
@@ -6,6 +7,8 @@ import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { readDocumentBytes } from '@/lib/storage';
 import { validateContractTransactionPayload, type ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
 import { selectApplicableContractDocuments } from '@/lib/contracts/document-selection';
+
+const inventoryDocumentCount = (JSON.parse(fs.readFileSync('legal-package/document-inventory.json', 'utf8')) as unknown[]).length;
 import { captureTemplateSnapshots, generatePopulatedContractPackage, saveTransactionInput } from '@/lib/contracts/generation';
 import { compareAllRenditions, verifyZipArtifacts, validateApprovalExecutionStatusManifest } from '@/lib/legal-parity';
 
@@ -139,7 +142,7 @@ describe('transaction-specific contract generation', () => {
         [org.rows[0]!.id, contractor.rows[0]!.id, program.rows[0]!.id, program.rows[0]!.config_version_id]
       );
       const contractId = contract.rows[0]!.id;
-      expect(await captureTemplateSnapshots(db, org.rows[0]!.id, contractId, user.rows[0]!.id)).toBe(41);
+      expect(await captureTemplateSnapshots(db, org.rows[0]!.id, contractId, user.rows[0]!.id)).toBe(inventoryDocumentCount);
 
       const firstTemplate = await db.query<{ template_id: string; version_id: string; version: string }>(`select template_id,version_id,version from contract_template_version_snapshots where organization_id=$1 and contract_instance_id=$2 and slug='lease-purchase-agreement'`, [org.rows[0]!.id, contractId]);
       const replacement = await db.query<{ id: string }>(
@@ -170,7 +173,7 @@ describe('transaction-specific contract generation', () => {
       expect(saved.hash).toMatch(/^[0-9a-f]{64}$/);
       const generated = await generatePopulatedContractPackage(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, userId: user.rows[0]!.id });
       expect(generated.documentCount).toBeGreaterThanOrEqual(20);
-      expect(generated.documentCount).toBeLessThan(41);
+      expect(generated.documentCount).toBeLessThan(inventoryDocumentCount);
       const leaseDocument = generated.documents.find((document) => document.slug === 'lease-purchase-agreement')!;
       expect(leaseDocument.template_version).toBe(firstTemplate.rows[0]!.version);
       expect(generated.documents.some((document) => document.slug === 'same-day-launch-readiness-checklist')).toBe(false);

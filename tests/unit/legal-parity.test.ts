@@ -30,8 +30,8 @@ function sectionBody(slug: string, heading: string) {
 }
 
 describe('comprehensive substantive legal parity validation', () => {
-  it('verifies every substantive paragraph, heading, amount, deadline, right, remedy, signature line and exhibit text across HTML, DOCX and PDF for all 41 documents', async () => {
-    expect(documents).toHaveLength(41);
+  it('verifies every substantive paragraph, heading, amount, deadline, right, remedy, signature line and exhibit text across HTML, DOCX and PDF for all 47 documents', async () => {
+    expect(documents).toHaveLength(47);
     const failures: string[] = [];
     for (const document of documents) {
       const html = fs.readFileSync(path.join('legal-package/documents', `${document.slug}.html`), 'utf8');
@@ -388,9 +388,9 @@ describe('comprehensive substantive legal parity validation', () => {
     }
 
     expect(sectionBody('driver-facing-total-cost-disclosure', '8. Questions acknowledgement')).toContain('sample settlement');
-    expect(sectionBody('equipment-lease-part-376-addendum', '1. Parties, equipment, and duration')).toContain('attached Equipment Schedule');
+    expect(sectionBody('equipment-lease-part-376-addendum', '1. Parties, equipment, and duration')).toContain('attached TP-LP-005 Equipment Schedule');
     expect(sectionBody('equipment-lease-part-376-addendum', '13. Identification devices and termination receipt')).not.toContain('TP-LP-018 Equipment Return Checklist');
-    expect(sectionBody('trailer-interchange-lease-addendum', '1. Trailer identification and possession')).toContain('attached trailer inspection report');
+    expect(sectionBody('trailer-interchange-lease-addendum', '1. Trailer identification and possession')).not.toContain('attached trailer inspection report');
   });
 
   it('COORD-W3 applies register mechanical corrections RR-044/046/049/059/036/029', () => {
@@ -516,5 +516,71 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(stressTest).not.toContain('same baseline assumptions as the program examples');
     expect(stressTest).not.toContain('77% start share');
   });
+
+  it('COORD-ART creates artifact-creation rows RR-037/039/045/053/054/058 against Gino specs', () => {
+    // RR-039 TP-LP-020 enumerated lists + filing block close the open-ended carve-outs.
+    const lienRelease = sectionBody('title-transfer-bill-sale-lien-release', '4. Lien release');
+    expect(lienRelease).toContain('Surviving-obligations list');
+    expect(lienRelease).toContain('No other obligations survive completion');
+    expect(lienRelease).toContain('NO obligations survive completion');
+    expect(lienRelease).toContain('UCC termination and lien-release filing block');
+    expect(lienRelease).toContain('Payoff-ledger hash cross-reference');
+    expect(lienRelease).not.toContain('except obligations expressly stated as surviving completion');
+    expect(lienRelease).not.toContain('including but not limited to');
+    const titleDeadline = sectionBody('title-transfer-bill-sale-lien-release', '5. Title delivery deadline');
+    expect(titleDeadline).toContain('Purchase-obligations list');
+    expect(titleDeadline).toContain('every obligation enumerated in the purchase-obligations list');
+    expect(titleDeadline).not.toContain('specifically listed purchase obligations');
+    expect(sectionBody('title-transfer-bill-sale-lien-release', 'Title completion process')).toContain('every obligation enumerated in the purchase-obligations list in sec.5');
+    expect(sectionBody('title-transfer-bill-sale-lien-release', 'Title completion process')).not.toContain('specifically listed purchase obligations');
+    expect(sectionBody('title-transfer-bill-sale-lien-release', 'Acknowledgment and signatures')).toContain('receipt-only');
+
+    // RR-045 TP-LP-005 sec.9 carrier-lease facts and allocations + TP-LP-002 exact xref.
+    const carrierFacts = sectionBody('equipment-schedule', '9. Carrier-Lease Facts and Allocations');
+    for (const label of ['Carrier-lease start date and time', 'Carrier-lease end date and time or circumstance', 'Possession-transfer date and time of day', 'Sales/use tax, if applicable', 'Title and registration fees', 'Periodic inspection responsibility', 'IRP/plate treatment', '2290 responsibility', 'Refund or credit for unused prepaid items', 'Security-interest scope cross-reference']) {
+      expect(carrierFacts, `TP-LP-005 sec.9 missing ${label}`).toContain(label);
+    }
+    expect(carrierFacts).toContain('TP-LP-002 sec.1 <-> TP-LP-005 sec.9');
+    expect(sectionBody('equipment-lease-part-376-addendum', '1. Parties, equipment, and duration')).toContain('TP-LP-005 sec.9');
+
+    // RR-053 TP-LP-042 startup-deferral confirmation with verbatim fixed statements and both citing agreements.
+    const deferral = sectionBody('startup-deferral-confirmation', '1. Fixed deferral confirmation statements');
+    expect(deferral).toContain('deferred, not waived');
+    expect(deferral).toContain('startup-deferred payments');
+    expect(deferral).toContain('does not modify any other payment');
+    expect(sectionBody('startup-deferral-confirmation', '4. Signatures')).toContain('receipt-only');
+    expect(sectionBody('lease-purchase-agreement', '5. Weekly payment and startup deferral')).toContain('TP-LP-042 Startup-Deferral Confirmation');
+    expect(sectionBody('walk-away-lease-option-addendum', '2. Equipment and lease economics')).toContain('TP-LP-042 Startup-Deferral Confirmation');
+
+    // RR-054 TP-LP-043/044/045 maintenance artifacts.
+    const pmSchedule = sourceText(documents.find((document) => document.slug === 'preventive-maintenance-schedule')?.sections ?? []);
+    for (const label of ['PM-A safety inspection interval', 'PM-B oil/filter and chassis service interval', 'PM-C annual or deep inspection interval', 'Federally required periodic inspection interval', 'Brakes', 'Tires', 'Alignment', 'Aftertreatment/DEF', 'Cooling system', 'Fifth wheel', 'Lights', 'Mudflaps', 'Whether maintenance-account funds may be used', 'included in the lease payment']) {
+      expect(pmSchedule, `TP-LP-043 missing ${label}`).toContain(label);
+    }
+    expect(pmSchedule).toContain('receipt-only');
+    const inspectionForm = sourceText(documents.find((document) => document.slug === 'thirty-day-inspection-form')?.sections ?? []);
+    for (const label of ['Inspection date', 'Odometer', 'Trailer number', 'Defects found', 'Repairs required', 'Next PM due date/mileage', 'Priority-service status', 'at least every 30 days']) {
+      expect(inspectionForm, `TP-LP-044 missing ${label}`).toContain(label);
+    }
+    const gfsDoc = sourceText(documents.find((document) => document.slug === 'gfs-service-documentation')?.sections ?? []);
+    for (const label of ['service-shop address', 'Inspection cost allocation', 'Priority-service arrangement', 'Escalation process', 'before first dispatch']) {
+      expect(gfsDoc, `TP-LP-045 missing ${label}`).toContain(label);
+    }
+
+    // RR-058 TP-LP-046 trailer inspection report + TP-LP-013 resolution.
+    const trailerReport = sourceText(documents.find((document) => document.slug === 'trailer-inspection-report')?.sections ?? []);
+    for (const label of ['Trailer VIN', 'Axle configuration', 'Possession-transfer date and time of day', 'tread depth and age', 'Road-hazard damage notation', 'Securement equipment inventory', 'Conspicuity tape', 'Pre-existing damage lines', 'receipt-and-condition-agreement']) {
+      expect(trailerReport, `TP-LP-046 missing ${label}`).toContain(label);
+    }
+    expect(sectionBody('trailer-interchange-lease-addendum', '1. Trailer identification and possession')).toContain('TP-LP-046 Trailer Inspection Report');
+
+    // RR-037 TP-LP-047 six-artifact Indiana evidence set.
+    const indianaSet = sourceText(documents.find((document) => document.slug === 'indiana-relocation-evidence-artifact-set')?.sections ?? []);
+    for (const label of ['TP-LP-047-A', 'TP-LP-047-B', 'TP-LP-047-C', 'TP-LP-047-D', 'TP-LP-047-E', 'TP-LP-047-F', 'evidence source', 'affected provisions', 'consent required', 'rollback', 'parallel', 'approver name', 'Artifact hash', 'activation']) {
+      expect(indianaSet, `TP-LP-047 missing ${label}`).toContain(label);
+    }
+    expect(indianaSet).toContain('never grant activation approval');
+  });
+
 
 });

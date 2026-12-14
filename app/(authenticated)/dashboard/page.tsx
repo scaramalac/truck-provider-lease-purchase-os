@@ -21,7 +21,7 @@ const modules = [
   ['Settlements', 'synthetic settlement generation, deduction basis enforcement, three-person posting separation, disputes, reversals and reconciliation implemented'],
   ['Escrow/reserves', 'synthetic account ledgers, daily interest, funding/refund tracking, journal linkage and reconciliation implemented'],
   ['Ownership progress/title', 'synthetic schedules, installments, payment allocation, balances, legal blockers, and title milestones implemented; production transfer disabled'],
-  ['Legal document lifecycle', '41-template library, immutable versions, decisions, approvals, packages implemented; counsel approval still required'],
+  ['Legal document lifecycle', 'controlled template library, immutable versions, decisions, approvals, packages implemented; counsel approval still required'],
   ['Profitability analytics', 'interactive synthetic scenario dashboard implemented'],
   ['Operating KPIs/compliance operations', 'synthetic KPI scorecards, governance register, workflow engine, notifications, corrective actions and evidence-gated verification implemented'],
   ['Datatruck integration', 'CSV foundation only; live API disabled']

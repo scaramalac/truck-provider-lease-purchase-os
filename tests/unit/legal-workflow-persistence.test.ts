@@ -1,9 +1,13 @@
 import '../load-env-helper';
+import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { syncLegalWorkflowChecklist, syncLegalWorkflowChecklistFromAuthoritativeFacts, upsertLegalWorkflowFoundation } from '@/lib/legal-workflow/persistence';
 import type { LegalTransactionFacts } from '@/lib/legal-workflow/rules-engine';
 import { firstOrganization } from './helpers';
+
+const manifestDocumentCount = (JSON.parse(fs.readFileSync('legal-package/phase11-legal-document-manifest.json', 'utf8')) as { documents: unknown[] }).documents.length;
+const internalOnlyDocumentCount = (JSON.parse(fs.readFileSync('legal-package/phase11-legal-document-manifest.json', 'utf8')) as { documents: { requiredStatus: string }[] }).documents.filter((document) => document.requiredStatus === 'internal_only').length;
 
 const facts: LegalTransactionFacts = {
   contractorType: 'independent_contractor',
@@ -44,7 +48,7 @@ describe('Phase 11 legal workflow persistence', () => {
         (select count(*)::text from legal_workflow_versions where organization_id=$1 and immutable=true) versions`,
       [organizationId]
     ));
-    expect(Number(counts.rows[0]!.entries)).toBe(41);
+    expect(Number(counts.rows[0]!.entries)).toBe(manifestDocumentCount);
     expect(Number(counts.rows[0]!.dependencies)).toBeGreaterThan(40);
     expect(Number(counts.rows[0]!.versions)).toBeGreaterThanOrEqual(1);
   });
@@ -53,7 +57,7 @@ describe('Phase 11 legal workflow persistence', () => {
     const organizationId = await firstOrganization();
     const { contractorId, contractInstanceId } = await firstContractor(organizationId);
     const result = await systemDb(async (db) => syncLegalWorkflowChecklist(db, { organizationId, contractorId, contractInstanceId, facts }));
-    expect(result.upsertedDocuments).toBe(41);
+    expect(result.upsertedDocuments).toBe(manifestDocumentCount);
     expect(result.resolution.workflowBlockers).toHaveLength(5);
 
     const counts = await systemDb(async (db) => db.query<{ required: string; conditional: string; notApplicable: string; notYetApplicable: string; internalOnly: string; blocked: string; hashCount: string }>(
@@ -72,7 +76,7 @@ describe('Phase 11 legal workflow persistence', () => {
     expect(Number(counts.rows[0]!.conditional)).toBeGreaterThan(0);
     expect(Number(counts.rows[0]!.notApplicable)).toBeGreaterThan(0);
     expect(Number(counts.rows[0]!.notYetApplicable)).toBeGreaterThan(0);
-    expect(Number(counts.rows[0]!.internalOnly)).toBe(3);
+    expect(Number(counts.rows[0]!.internalOnly)).toBe(internalOnlyDocumentCount);
     expect(Number(counts.rows[0]!.blocked)).toBeGreaterThan(30);
 
     const repeat = await systemDb(async (db) => syncLegalWorkflowChecklist(db, { organizationId, contractorId, contractInstanceId, facts }));
