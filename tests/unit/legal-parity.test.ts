@@ -157,6 +157,31 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(validateApprovalExecutionStatusManifest({ ...manifest, documents: [{ slug: 'status-test', approval_status: 'approved for execution' }] }).length).toBeGreaterThan(0);
   });
 
+  it('COORD-W1-3 replaces aggregate deduction blanks with itemized deduction grid rows', () => {
+    const gridForms = [
+      'cargo-property-damage-chargeback-packet',
+      'equipment-return-checklist',
+      'final-settlement-statement'
+    ];
+    const header = 'Item | evidence ref | estimate/invoice | causal analysis | disputed amount | final determination';
+
+    for (const slug of gridForms) {
+      const text = sourceText(documents.find((entry) => entry.slug === slug)!.sections);
+      expect(text, `${slug} missing itemized deduction grid introduction`).toContain('Itemized deduction grid');
+      expect(text, `${slug} missing required deduction grid fields`).toContain(header);
+      for (const row of ['Row 1', 'Row 2', 'Row 3']) {
+        expect(text, `${slug} missing ${row}`).toContain(`${row}: [____] | [____] | [____] | [____] | $[____] | [____]`);
+      }
+    }
+
+    const returnChecklist = sourceText(documents.find((entry) => entry.slug === 'equipment-return-checklist')!.sections);
+    expect(returnChecklist).not.toContain('Preliminary damage or missing-item deductions, if any: $[____].');
+    expect(returnChecklist).toContain('Preliminary deduction total supported by the itemized rows');
+
+    const chargebackPacket = sourceText(documents.find((entry) => entry.slug === 'cargo-property-damage-chargeback-packet')!.sections);
+    expect(chargebackPacket).toContain('Final deduction total supported by the itemized deduction grid');
+  });
+
   it('COORD-W1-2 places receipt-only no-waiver statements before evidentiary-form contractor signatures', () => {
     const evidentiaryForms = [
       'equipment-delivery-condition-report',
