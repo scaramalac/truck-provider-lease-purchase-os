@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { deleteUncommittedDocumentObject, scanDocumentBytesLocally, storeDocumentBytes, validateDocumentFile } from '@/lib/storage';
+import { isUuidString } from '@/lib/validation-guards';
 import { checkDocumentUploadRetry, processDocumentUpload, type DocumentUploadRecordInput } from '@/lib/documents/upload';
 
 const documentClassifications = new Set(['public','internal','confidential','restricted','legal_hold']);
@@ -17,6 +18,7 @@ export async function uploadDocumentAction(formData: FormData) {
   const contractorVisible = ['true','on','1'].includes(String(formData.get('contractorVisible') ?? '').toLowerCase());
   const contractorSharedPurpose = String(formData.get('contractorSharedPurpose') ?? '').trim();
   if (!documentClassifications.has(classification)) throw new Error('Invalid document classification');
+  if (contractorId && !isUuidString(contractorId)) redirect('/legal-documents?error=invalid-contractor-id');
   if (contractorVisible && !contractorId) throw new Error('A contractor-visible document must belong to a contractor');
   if (contractorVisible && !contractorSharedPurpose) throw new Error('A contractor-visible document requires an explicit shared purpose');
   if (contractorSharedPurpose.length > 500) throw new Error('Contractor shared purpose must not exceed 500 characters');

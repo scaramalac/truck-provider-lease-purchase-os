@@ -5,6 +5,8 @@ import { revalidatePath } from 'next/cache';
 import { requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
+import { documentObjectExists, isIsoDateString, isUuidString } from '@/lib/validation-guards';
+import type { PoolClient } from 'pg';
 
 function requiredString(formData: FormData, key: string) {
   const value = String(formData.get(key) ?? '').trim();
@@ -24,6 +26,17 @@ function nonnegativeCents(formData: FormData, key: string) {
   return value;
 }
 
+function supplementalDate(formData: FormData, key: string, options: { required?: boolean } = {}) {
+  const value = options.required ? requiredString(formData, key) : optionalString(formData, key);
+  if (value && !isIsoDateString(value)) redirect(`/compliance?supplemental_error=invalid-${key.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}`);
+  return value;
+}
+
+async function requireEvidenceDocument(db: PoolClient, organizationId: string, value: string | null) {
+  if (!value) return;
+  if (!isUuidString(value) || !(await documentObjectExists(db, organizationId, value))) redirect('/compliance?supplemental_error=invalid-evidence-document');
+}
+
 export async function recordIftaComplianceEventAction(formData: FormData) {
   const context = await requirePermission('governance.manage');
   const enrollmentId = requiredString(formData, 'iftaEnrollmentId');
@@ -33,8 +46,11 @@ export async function recordIftaComplianceEventAction(formData: FormData) {
   const periodQuarterRaw = optionalString(formData, 'periodQuarter');
   const periodYear = periodYearRaw ? Number(periodYearRaw) : null;
   const periodQuarter = periodQuarterRaw ? Number(periodQuarterRaw) : null;
-  if (periodYear !== null && (!Number.isInteger(periodYear) || periodYear < 2000 || periodYear > 2200)) throw new Error('invalid period year');
-  if (periodQuarter !== null && (!Number.isInteger(periodQuarter) || periodQuarter < 1 || periodQuarter > 4)) throw new Error('invalid period quarter');
+  if (!isUuidString(enrollmentId)) redirect('/compliance?supplemental_error=enrollment-not-found');
+  if (!['quarterly_return','mileage_fuel_reconciliation','annual_registration','registration_renewal','decal_replacement','additional_permit','refund','reconciliation'].includes(eventType)) redirect('/compliance?supplemental_error=invalid-ifta-event-type');
+  if (periodYear !== null && (!Number.isInteger(periodYear) || periodYear < 2000 || periodYear > 2200)) redirect('/compliance?supplemental_error=invalid-period-year');
+  if (periodQuarter !== null && (!Number.isInteger(periodQuarter) || periodQuarter < 1 || periodQuarter > 4)) redirect('/compliance?supplemental_error=invalid-period-quarter');
+  const dueDate = supplementalDate(formData, 'dueDate');
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       const enrollment = await db.query<{ contractor_id: string }>(`select contractor_id from ifta_service_enrollments where id=$1 and organization_id=$2`, [enrollmentId, context.organizationId]);
@@ -42,7 +58,7 @@ export async function recordIftaComplianceEventAction(formData: FormData) {
       const result = await db.query<{ id: string }>(
         `insert into ifta_compliance_events(organization_id,ifta_service_enrollment_id,contractor_id,event_type,event_subtype,period_year,period_quarter,due_date,status,government_pass_through_cents,administration_revenue_cents,servicing_cost_cents,reconciliation_notes,synthetic)
          values($1,$2,$3,$4,$5,$6,$7,$8::date,'not_started',$9,$10,$11,$12,true) returning id`,
-        [context.organizationId, enrollmentId, enrollment.rows[0]!.contractor_id, eventType, eventSubtype, periodYear, periodQuarter, optionalString(formData, 'dueDate'), nonnegativeCents(formData, 'governmentPassThroughCents'), nonnegativeCents(formData, 'administrationRevenueCents'), nonnegativeCents(formData, 'servicingCostCents'), optionalString(formData, 'reconciliationNotes')]
+        [context.organizationId, enrollmentId, enrollment.rows[0]!.contractor_id, eventType, eventSubtype, periodYear, periodQuarter, dueDate, nonnegativeCents(formData, 'governmentPassThroughCents'), nonnegativeCents(formData, 'administrationRevenueCents'), nonnegativeCents(formData, 'servicingCostCents'), optionalString(formData, 'reconciliationNotes')]
       );
       await auditLog({ organizationId: context.organizationId, contractorId: enrollment.rows[0]!.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ifta.compliance_event_recorded', entityType: 'ifta_compliance_event', entityId: result.rows[0]!.id, afterHash: objectHash({ eventType, periodYear, periodQuarter }) }, db);
     });
@@ -57,7 +73,8 @@ export async function recordIftaComplianceEventAction(formData: FormData) {
 export async function cancelSupplementalInsuranceAction(formData: FormData) {
   const context = await requirePermission('governance.manage');
   const enrollmentId = requiredString(formData, 'insuranceEnrollmentId');
-  const cancellationDate = requiredString(formData, 'cancellationDate');
+  if (!isUuidString(enrollmentId)) redirect('/compliance?supplemental_error=insurance-not-found');
+  const cancellationDate = supplementalDate(formData, 'cancellationDate', { required: true });
   const refundCents = nonnegativeCents(formData, 'cancellationRefundCents');
   const method = requiredString(formData, 'proratedRefundMethod');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
@@ -78,14 +95,18 @@ export async function cancelSupplementalInsuranceAction(formData: FormData) {
 export async function updateRelocationTaskAction(formData: FormData) {
   const context = await requirePermission('governance.manage');
   const taskId = requiredString(formData, 'relocationTaskId');
+  if (!isUuidString(taskId)) redirect('/compliance?supplemental_error=relocation-task-not-found');
   const status = requiredString(formData, 'status');
   const notes = requiredString(formData, 'completionNotes');
+  const evidenceDocumentId = optionalString(formData, 'evidenceDocumentId');
+  const effectiveDate = supplementalDate(formData, 'effectiveDate');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    if (status === 'completed' && !optionalString(formData, 'evidenceDocumentId')) redirect('/compliance?supplemental_error=relocation-evidence-required');
+    if (status === 'completed' && !evidenceDocumentId) redirect('/compliance?supplemental_error=relocation-evidence-required');
+    await requireEvidenceDocument(db, context.organizationId, evidenceDocumentId);
     const updated = await db.query<{ id: string }>(
       `update business_relocation_tasks set status=$3,evidence_document_id=$4,completion_notes=$5,effective_date=$6::date,updated_at=now()
         where id=$1 and organization_id=$2 returning id`,
-      [taskId, context.organizationId, status, optionalString(formData, 'evidenceDocumentId'), notes, optionalString(formData, 'effectiveDate')]
+      [taskId, context.organizationId, status, evidenceDocumentId, notes, effectiveDate]
     );
     if (!updated.rows[0]) redirect('/compliance?supplemental_error=relocation-task-not-found');
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'relocation.task_updated', entityType: 'business_relocation_task', entityId: taskId, afterHash: objectHash({ status }) }, db);

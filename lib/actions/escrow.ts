@@ -9,7 +9,7 @@ import { auditLog, objectHash } from '@/lib/audit';
 import { addDaysIso } from '@/lib/settlements';
 import { storeDocumentBytes } from '@/lib/storage';
 import { calculateDailyPrincipalBalances, calculateExactSimpleInterestCents } from '@/lib/escrow';
-import { isFiniteNumericString, isIsoDateString } from '@/lib/validation-guards';
+import { isFiniteNumericString, isIsoDateString, isUuidString } from '@/lib/validation-guards';
 import type { PoolClient } from 'pg';
 
 function requiredString(formData: FormData, key: string) {
@@ -130,6 +130,8 @@ export async function calculateEscrowInterestAction(formData: FormData) {
   const context = await requirePermission('escrow.post_draft');
   const accountId = requiredString(formData, 'escrowAccountId');
   const rateRecordId = requiredString(formData, 'treasuryRateRecordId');
+  if (!isUuidString(accountId)) redirect('/escrow-reserves?error=account-not-found');
+  if (!isUuidString(rateRecordId)) redirect('/escrow-reserves?error=rate-not-found');
   const periodStart = escrowDateField(formData, 'periodStart');
   const periodEnd = escrowDateField(formData, 'periodEnd');
   if (periodEnd < periodStart) redirect('/escrow-reserves?error=invalid-interest-period');
@@ -189,6 +191,8 @@ export async function payEscrowInterestAction(formData: FormData) {
   const amountCents = integerCents(formData, 'amountCents');
   const paymentDate = escrowDateField(formData, 'paymentDate');
   const interestPeriodId = requiredString(formData, 'escrowInterestPeriodId');
+  if (!isUuidString(accountId)) redirect('/escrow-reserves?error=account-not-found');
+  if (!isUuidString(interestPeriodId)) redirect('/escrow-reserves?error=interest-period-not-found');
   const preparedByUserId = requiredString(formData, 'preparedByUserId');
   const postingUserId = requiredString(formData, 'postingUserId');
   const sessionTokenHash = await requiredSessionTokenHash();
@@ -219,9 +223,11 @@ export async function payEscrowInterestAction(formData: FormData) {
 
 export async function reconcileEscrowAction(formData: FormData) {
   const context = await requirePermission('escrow.reconcile');
-  const periodStart = requiredString(formData, 'periodStart');
-  const periodEnd = requiredString(formData, 'periodEnd');
+  const periodStart = escrowDateField(formData, 'periodStart');
+  const periodEnd = escrowDateField(formData, 'periodEnd');
+  if (periodEnd < periodStart) redirect('/escrow-reserves?error=invalid-reconciliation-period');
   const escrowAccountId = optionalString(formData, 'escrowAccountId');
+  if (escrowAccountId && !isUuidString(escrowAccountId)) redirect('/escrow-reserves?error=account-not-found');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [context.organizationId]);
     if (!entity.rows[0]) throw new Error('Truck Provider legal entity missing');
@@ -268,7 +274,8 @@ export async function reconcileEscrowAction(formData: FormData) {
 export async function closeEscrowAccountAction(formData: FormData) {
   const context = await requirePermission('escrow.post_draft');
   const accountId = requiredString(formData, 'escrowAccountId');
-  const terminationDate = requiredString(formData, 'terminationDate');
+  if (!isUuidString(accountId)) redirect('/escrow-reserves?error=account-not-found');
+  const terminationDate = escrowDateField(formData, 'terminationDate');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const account = await db.query<{ contractor_id: string; legal_name: string; account_type: string; final_accounting_document_id: string | null }>(
       `select a.contractor_id,c.legal_name,a.account_type,a.final_accounting_document_id from escrow_accounts a join contractors c on c.id=a.contractor_id and c.organization_id=a.organization_id where a.id=$1 and a.organization_id=$2`,
@@ -317,8 +324,9 @@ export async function closeEscrowAccountAction(formData: FormData) {
 export async function processEscrowRefundAction(formData: FormData) {
   const context = await requirePermission('escrow.approve_disbursement');
   const accountId = requiredString(formData, 'escrowAccountId');
+  if (!isUuidString(accountId)) redirect('/escrow-reserves?error=account-not-found');
   const amountCents = integerCents(formData, 'amountCents');
-  const refundDate = requiredString(formData, 'refundDate');
+  const refundDate = escrowDateField(formData, 'refundDate');
   const description = optionalString(formData, 'description') ?? 'Synthetic escrow refund; no real funds moved';
   const preparedByUserId = requiredString(formData, 'preparedByUserId');
   const postingUserId = requiredString(formData, 'postingUserId');
@@ -372,6 +380,7 @@ export async function processEscrowRefundAction(formData: FormData) {
 export async function reverseEscrowTransactionAction(formData: FormData) {
   const context = await requirePermission('escrow.post_draft');
   const transactionId = requiredString(formData, 'transactionId');
+  if (!isUuidString(transactionId)) redirect('/escrow-reserves?error=transaction-not-found');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const original = await db.query<{ escrow_account_id: string; amount_cents: string; principal_effect_cents: string; interest_effect_cents: string; transaction_type: string }>(
       `select escrow_account_id,amount_cents::text,principal_effect_cents::text,interest_effect_cents::text,transaction_type from escrow_transactions where id=$1 and organization_id=$2`,
