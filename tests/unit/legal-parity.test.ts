@@ -694,4 +694,45 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(sectionBody('security-interest-ucc-authorization', 'UCC default, cure, repossession and disposition limits')).not.toContain('If the transaction is a conditional sale');
   });
 
+
+  it('COORD-W2 RR-004 fixes purchase-credit forfeiture text and dollar-exact exit accounting', () => {
+    // Spec VERIFY: identical forfeiture text at every exit path.
+    const canon = 'Purchase-credit forfeiture on early exit: if the transaction ends before completion by walk-away, voluntary termination, or uncured default, all accrued purchase credits are forfeited in full. Completion of the purchase or early payoff never causes forfeiture.';
+    const fullCanon = canon + ' This forfeiture is the loss of ownership-path credit only; it is not liquidated damages, not a penalty, and not an additional charge, and it does not reduce or eliminate any surplus, redemption, or other non-waivable right in any disposition. Escrow and reserve balances are contractor funds, are never forfeited, and are accounted and refunded separately under the applicable reserve/escrow controlled agreement.';
+    for (const slug of [
+      'walk-away-voluntary-termination-notice',
+      'final-settlement-statement',
+      'lease-purchase-agreement',
+      'equipment-purchase-agreement',
+      'driver-facing-total-cost-disclosure',
+      'equipment-schedule'
+    ]) {
+      const document = documents.find((entry) => entry.slug === slug);
+      if (!document) throw new Error(`missing ${slug}`);
+      expect(sourceText(document.sections), `${slug} missing identical forfeiture text`).toContain(fullCanon);
+    }
+
+    // Dollar-exact exit-accounting lines in TP-LP-019; canonical case computable (both lines shown).
+    const settlement = sectionBody('final-settlement-statement', '4. Lease payoff or balance');
+    for (const line of [
+      'Payments made toward equipment',
+      'Purchase credit accrued from payments made',
+      'Purchase credit forfeited on early exit',
+      'Purchase credit applied at completion or early payoff',
+      'silent stranding of accrued credit is prohibited'
+    ]) {
+      expect(settlement, `TP-LP-019 missing ${line}`).toContain(line);
+    }
+    expect(settlement).not.toContain('Initial equity credit');
+
+    // Pre-signing conspicuous dollars-at-risk disclosure in TP-LP-021/005.
+    expect(sectionBody('driver-facing-total-cost-disclosure', '6. Walk-away and exit disclosure')).toContain('dollars-at-risk terms using your own figures');
+    expect(sectionBody('equipment-schedule', '4. Early-equity disclosure')).toContain('dollars-at-risk terms using the contractor-specific figures');
+
+    // Zero-prepayment hedge tails conformed to fixed term (same class as RR-001).
+    const allSource = documents.map((document) => sourceText(document.sections)).join('\n');
+    expect(allSource).not.toContain('subject to counsel approval and transaction characterization before execution');
+    expect(allSource).not.toContain('subject to counsel approval and transaction characterization.');
+  });
+
 });
