@@ -679,7 +679,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-002",
     file: "lib/actions/escrow.ts",
-    line: 220,
+    line: 271,
     sqlSha256: "94d6285c2b62493c4c693578a5932340492239e486c020dec28a5393c1e56f44",
     wrapper: "withDbContext",
     targetTables: [],
@@ -696,7 +696,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-003",
     file: "lib/actions/escrow.ts",
-    line: 228,
+    line: 279,
     sqlSha256: "f54682da7fd960354451fd2129183f43acf631b6e58aa476f0a717f1d604c662",
     wrapper: "withDbContext",
     targetTables: [],

@@ -1,7 +1,8 @@
+import { randomUUID } from 'node:crypto';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { getSessionTokenHash } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
-import { calculateEscrowInterestAction, closeEscrowAccountAction, payEscrowInterestAction, processEscrowRefundAction, reconcileEscrowAction, recordTreasuryRateAction, reverseEscrowTransactionAction } from '@/lib/actions/escrow';
+import { calculateEscrowInterestAction, closeEscrowAccountAction, payEscrowInterestAction, processEscrowRefundAction, processMaintenanceDisbursementAction, reconcileEscrowAction, recordTreasuryRateAction, reverseEscrowTransactionAction } from '@/lib/actions/escrow';
 import { buttonClass, Card, DataTable, Field, Pill, inputClass } from '@/components/ui/primitives';
 import { InteractiveTable } from '@/components/ui/interactive-table';
 import { ConfirmSubmitButton } from '@/components/ui/confirm-submit-button';
@@ -17,7 +18,7 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
   if (!sessionTokenHash) throw new Error('Authenticated session token is required');
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const accounts = await db.query(
-      `select ea.id,c.legal_name,ea.account_type,ea.status,ea.refund_status,ea.termination_date::text,ea.internal_refund_due_date::text,ea.legal_refund_due_date::text,ea.synthetic,
+      `select ea.id,ea.contractor_id,c.legal_name,ea.account_type,ea.status,ea.refund_status,ea.termination_date::text,ea.internal_refund_due_date::text,ea.legal_refund_due_date::text,ea.synthetic,
         coalesce(sum(et.principal_effect_cents),0)::text principal_cents,
         coalesce(sum(et.interest_effect_cents),0)::text interest_payable_cents,
         coalesce(sum(case when et.transaction_type='interest_payment' then et.amount_cents else 0 end),0)::text interest_paid_cents
@@ -37,7 +38,11 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
       `select user_id as id,full_name from auth_identity_authority_projection($1,$2,null,null,$3::text[],null) order by created_at desc limit 8`,
       [sessionTokenHash, context.organizationId, ['company_owner', 'financial_controller', 'accounting']]
     );
-    return { accounts, transactions, rates, periods, reconciliations, postingUsers };
+    const supportingDocuments = await db.query(
+      `select id,contractor_id,original_filename,created_at::text from document_objects where organization_id=$1 and owner_type='contractor' and contractor_id is not null and malware_scan_status in ('clean','not_required') order by created_at desc limit 100`,
+      [context.organizationId]
+    );
+    return { accounts, transactions, rates, periods, reconciliations, postingUsers, supportingDocuments };
   });
   const totals = data.accounts.rows.reduce((acc, row) => ({
     principal: acc.principal + Number(row.principal_cents),
@@ -56,6 +61,14 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
     'exceeds-period-interest': 'Interest payment exceeds the unpaid amount for the selected accrual period.',
     'interest-payment-required': 'Final principal refund blocked until accrued interest payable is fully paid or corrected.',
     'insufficient-principal': 'Refund exceeds available contractor escrow principal.',
+    'insufficient-maintenance-principal': 'Maintenance disbursement exceeds available contractor maintenance reserve principal.',
+    'not-maintenance-reserve': 'Maintenance disbursements are limited to maintenance reserve accounts.',
+    'escrow-account-not-found': 'Escrow account not found in this organization.',
+    'supporting-document-not-found': 'Supporting document was not found in this organization.',
+    'supporting-document-scope': 'Supporting document must belong to the same contractor as the reserve account.',
+    'supporting-document-scan': 'Supporting document must have a clean or not-required malware scan result.',
+    'maintenance-disbursement-idempotency-conflict': 'That maintenance disbursement idempotency key was already used with different details.',
+    'escrow-journal-not-found': 'The original escrow journal required for reversal was not found.',
     'transaction-not-found': 'Escrow transaction not found.',
     'account-not-found': 'Escrow account not found.',
     'reversal-already-exists': 'A reversal already exists for that escrow transaction.',
@@ -65,7 +78,7 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
     'invalid-preparer-user': 'Preparer user must be an active user with ledger preparation permission.',
     'closed-or-missing-period': 'No open accounting period exists for that transaction date.'
   };
-  const successMessage = params.interest === 'calculated' ? 'Provisional Treasury-based interest calculated and journal-posted.' : params.interest === 'paid' ? 'Synthetic interest payment recorded; no real funds moved.' : params.closing ? 'Synthetic termination refund workflow started.' : params.refund ? 'Synthetic escrow refund recorded; no real funds moved.' : params.reversal ? 'Escrow reversal recorded.' : params.reconciliation ? 'Escrow reconciliation recorded.' : params.rate ? 'Treasury rate evidence recorded.' : 'Synthetic escrow workflow update recorded.';
+  const successMessage = params['maintenance-disbursement'] === 'recorded' ? 'Synthetic maintenance reserve disbursement recorded; no real funds moved.' : params['maintenance-disbursement'] === 'duplicate' ? 'Duplicate maintenance disbursement request ignored; no additional entry was created.' : params.interest === 'calculated' ? 'Provisional Treasury-based interest calculated and journal-posted.' : params.interest === 'paid' ? 'Synthetic interest payment recorded; no real funds moved.' : params.closing ? 'Synthetic termination refund workflow started.' : params.refund ? 'Synthetic escrow refund recorded; no real funds moved.' : params.reversal ? 'Escrow reversal recorded.' : params.reconciliation ? 'Escrow reconciliation recorded.' : params.rate ? 'Treasury rate evidence recorded.' : 'Synthetic escrow workflow update recorded.';
   const transactionRows = data.transactions.rows.map((row) => ({
     id: row.id,
     searchText: [row.legal_name, row.account_type, row.transaction_date, row.transaction_type, row.description].filter(Boolean).join(' '),
@@ -76,7 +89,7 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
     ]
   }));
   return <div className="space-y-6">
-    <div><Pill tone="red">Real escrow contributions and disbursements disabled</Pill><h1 className="mt-3 text-3xl font-bold">Escrow and Reserves</h1><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic contractor-owned escrow/reserve accounting. Principal remains a contractor liability, never carrier revenue. Interest calculations are provisional pending counsel-approved production methodology.</p>{params.error ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{errorMessages[params.error] ?? params.error}</p> : null}{params.rate || params.interest || params.closing || params.refund || params.reversal || params.reconciliation ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">{successMessage}</p> : null}</div>
+    <div><Pill tone="red">Real escrow contributions and disbursements disabled</Pill><h1 className="mt-3 text-3xl font-bold">Escrow and Reserves</h1><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic contractor-owned escrow/reserve accounting. Principal remains a contractor liability, never carrier revenue. Interest calculations are provisional pending counsel-approved production methodology.</p>{params.error ? <p className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{errorMessages[params.error] ?? params.error}</p> : null}{params.rate || params.interest || params.closing || params.refund || params.reversal || params.reconciliation || params['maintenance-disbursement'] ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">{successMessage}</p> : null}</div>
 
     <div className="grid gap-4 md:grid-cols-3 xl:grid-cols-6">
       <Card title="Escrow principal"><div className="text-2xl font-bold">{money(totals.principal)}</div><p className="text-xs text-muted">synthetic contractor liability</p></Card>
@@ -135,6 +148,7 @@ export default async function EscrowPage({ searchParams }: { searchParams: Promi
         {context.permissions.has('escrow.approve_disbursement') ? <>
           <form data-account-name={row.legal_name} data-action="pay-interest" data-account-type={row.account_type} action={payEscrowInterestAction} className="flex min-w-0 flex-wrap gap-1"><input type="hidden" name="escrowAccountId" value={row.id} /><select aria-label="Interest period" className="input-compact min-w-0 max-w-full" name="escrowInterestPeriodId" required>{data.periods.rows.filter((period) => period.escrow_account_id === row.id).map((period) => <option key={period.id} value={period.id}>{period.period_start} – {period.period_end}</option>)}</select><select aria-label="Preparer user" className="input-compact min-w-0 max-w-full" name="preparedByUserId" required>{data.postingUsers.rows.map((user) => <option key={user.id} value={user.id}>{user.full_name}</option>)}</select><select aria-label="Posting user" className="input-compact min-w-0 max-w-full" name="postingUserId" required>{data.postingUsers.rows.map((user) => <option key={user.id} value={user.id}>{user.full_name}</option>)}</select><input aria-label="Interest payment cents" className="w-24 input-compact" name="amountCents" placeholder="cents" required /><input aria-label="Interest payment date" className="input-compact" name="paymentDate" type="date" required /><button className="text-primary" type="submit">Pay interest</button></form>
           <form data-account-name={row.legal_name} data-action="refund" data-account-type={row.account_type} action={processEscrowRefundAction} className="flex min-w-0 flex-wrap gap-1"><input type="hidden" name="escrowAccountId" value={row.id} /><select aria-label="Preparer user" className="input-compact min-w-0 max-w-full" name="preparedByUserId" required>{data.postingUsers.rows.map((user) => <option key={user.id} value={user.id}>{user.full_name}</option>)}</select><select aria-label="Posting user" className="input-compact min-w-0 max-w-full" name="postingUserId" required>{data.postingUsers.rows.map((user) => <option key={user.id} value={user.id}>{user.full_name}</option>)}</select><input aria-label="Refund cents" className="w-24 input-compact" name="amountCents" placeholder="cents" required /><input aria-label="Refund date" className="input-compact" name="refundDate" type="date" required /><button className="text-primary" type="submit">Record refund</button></form>
+          {row.account_type === 'maintenance_reserve' && row.status === 'open' ? (data.supportingDocuments.rows.filter((document) => document.contractor_id === row.contractor_id).length ? <form data-account-name={row.legal_name} data-action="maintenance-disbursement" data-account-type={row.account_type} action={processMaintenanceDisbursementAction} className="flex min-w-0 flex-wrap gap-1"><input type="hidden" name="escrowAccountId" value={row.id} /><input type="hidden" name="idempotencyKey" value={randomUUID()} /><select aria-label="Supporting document" className="input-compact min-w-0 max-w-full" name="supportingDocumentId" required><option value="">Select supporting document</option>{data.supportingDocuments.rows.filter((document) => document.contractor_id === row.contractor_id).map((document) => <option key={document.id} value={document.id}>{document.original_filename}</option>)}</select><select aria-label="Preparer user" className="input-compact min-w-0 max-w-full" name="preparedByUserId" required>{data.postingUsers.rows.map((user) => <option key={user.id} value={user.id}>{user.full_name}</option>)}</select><select aria-label="Posting user" className="input-compact min-w-0 max-w-full" name="postingUserId" required>{data.postingUsers.rows.map((user) => <option key={user.id} value={user.id}>{user.full_name}</option>)}</select><input aria-label="Maintenance disbursement cents" className="w-24 input-compact" name="amountCents" placeholder="cents" required /><input aria-label="Maintenance disbursement date" className="input-compact" name="disbursementDate" type="date" required /><input aria-label="Maintenance disbursement description" className="input-compact min-w-0 max-w-full" name="description" placeholder="repair invoice/reference" /><button className="text-primary" type="submit">Record maintenance disbursement</button></form> : <p className="text-xs text-muted">No clean contractor-scoped supporting documents are available for maintenance disbursement.</p>) : null}
         </> : null}
         {row.status === 'open' && context.permissions.has('escrow.post_draft') ? <form data-account-name={row.legal_name} data-action="close" data-account-type={row.account_type} action={closeEscrowAccountAction} className="flex min-w-0 flex-wrap gap-1"><input type="hidden" name="escrowAccountId" value={row.id} /><input aria-label="Termination date" className="input-compact" name="terminationDate" type="date" required /><button className="text-primary" type="submit">Start termination refund</button></form> : null}
           </div></section>)}
