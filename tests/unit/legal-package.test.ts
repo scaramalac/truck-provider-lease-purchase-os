@@ -6,6 +6,8 @@ import { systemDb, withDbContext } from '@/lib/db';
 import { parseManagementDecisionWorkbook } from '@/lib/legal-package';
 import { compareAllRenditions } from '@/lib/legal-parity';
 
+const inventoryDocumentCount = (JSON.parse(fs.readFileSync('legal-package/document-inventory.json', 'utf8')) as unknown[]).length;
+
 describe('legal document package lifecycle foundation', () => {
   it('parses the complete management decision workbook', () => {
     const rows = parseManagementDecisionWorkbook(fs.readFileSync('legal-package/management-decision-workbook.html', 'utf8'));
@@ -36,11 +38,11 @@ describe('legal document package lifecycle foundation', () => {
     });
   });
 
-  it('verifies substantive source parity across HTML, DOCX and PDF renditions for all 41 current database versions', async () => {
+  it('verifies substantive source parity across HTML, DOCX and PDF renditions for all 47 current database versions', async () => {
     const rows = await systemDb(async (db) => db.query<{ slug: string; title: string; html_content: string; docx_bytes: Buffer; pdf_bytes: Buffer; source_sections: { heading: string; body: string }[] }>(
       `select t.slug,t.title,v.html_content,v.docx_bytes,v.pdf_bytes,v.source_sections from legal_document_templates t join legal_document_versions v on v.id=t.current_version_id and v.organization_id=t.organization_id order by t.document_identifier`
     ));
-    expect(rows.rows).toHaveLength(41);
+    expect(rows.rows).toHaveLength(inventoryDocumentCount);
     const failures: string[] = [];
     for (const row of rows.rows) {
       const issues = await compareAllRenditions({ slug: row.slug, title: row.title, html: row.html_content, docx: row.docx_bytes, pdf: row.pdf_bytes, sections: row.source_sections });

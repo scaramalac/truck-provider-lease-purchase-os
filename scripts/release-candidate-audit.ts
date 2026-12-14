@@ -546,14 +546,15 @@ async function main() {
       fixtureStatementsWithoutJournal ? 'Either generate fixture accounting entries or relabel fixtures so posted operational settlements are not confused with unposted performance data.' : undefined
     ));
 
+    const expectedManifestEntries = (JSON.parse(readFileSync(path.join(process.cwd(), 'legal-package/phase11-legal-document-manifest.json'), 'utf8')) as { documents: unknown[] }).documents.length;
     const manifestCount = await scalar(db, 'select count(*)::text as count from legal_document_manifest_entries');
     const legalWorkflowCount = await scalar(db, 'select count(*)::text as count from legal_workflow_instances');
     const signatureEnvelopeCount = await scalar(db, 'select count(*)::text as count from signature_envelopes');
     checks.push(check(
       'LEG-001',
       'Legal workflow',
-      manifestCount === 41 && legalWorkflowCount > 0 ? (signatureEnvelopeCount ? 'pass' : 'warn') : 'fail',
-      manifestCount === 41 && legalWorkflowCount > 0
+      manifestCount === expectedManifestEntries && legalWorkflowCount > 0 ? (signatureEnvelopeCount ? 'pass' : 'warn') : 'fail',
+      manifestCount === expectedManifestEntries && legalWorkflowCount > 0
         ? signatureEnvelopeCount
           ? 'Legal manifest, workflows and signature envelope evidence are present'
           : 'Legal manifest and workflows are present, but no seeded signature envelopes exist'

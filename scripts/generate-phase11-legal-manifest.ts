@@ -298,7 +298,7 @@ const missingWorkflowDocumentTypes = [
     lifecycleStage: 'application_initial_disclosures',
     status: 'missing_from_current_inventory',
     blockingEffect: 'personal_information_collection_and_screening_blocked_until_created_and_approved',
-    reason: 'No dedicated privacy/information-collection disclosure is present in the current 41-document inventory.'
+    reason: 'No dedicated privacy/information-collection disclosure is present in the current controlled inventory.'
   },
   {
     gapId: 'GAP-ECOMM-001',
