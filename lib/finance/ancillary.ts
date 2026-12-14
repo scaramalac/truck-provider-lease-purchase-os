@@ -200,7 +200,7 @@ export function calculateAncillaryServiceEconomics(input: AncillaryServiceModelI
   const exactCommercial = commercialPerEvent * annualEvents;
   const exactGross = exactCommercial - input.actualCostCents * annualEvents;
   const recurring = ['weekly','monthly','quarterly','annual'].includes(input.billingFrequency);
-  const legalApprovalStatus = input.legalApprovalStatus ?? ((compensationPercent > 0 || referral > 0) ? 'pending' : 'not_required');
+  const legalApprovalStatus = input.legalApprovalStatus ?? 'pending';
   const legallyApprovedForRevenue = legalApprovalStatus === 'approved' || legalApprovalStatus === 'not_required';
   return {
     key: input.key,
