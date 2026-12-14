@@ -157,6 +157,26 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(validateApprovalExecutionStatusManifest({ ...manifest, documents: [{ slug: 'status-test', approval_status: 'approved for execution' }] }).length).toBeGreaterThan(0);
   });
 
+  it('COORD-W1-2 places receipt-only no-waiver statements before evidentiary-form contractor signatures', () => {
+    const evidentiaryForms = [
+      'equipment-delivery-condition-report',
+      'flatbed-equipment-inventory',
+      'cargo-property-damage-chargeback-packet',
+      'equipment-return-checklist',
+      'final-settlement-statement',
+      'business-training-acknowledgment'
+    ];
+
+    for (const slug of evidentiaryForms) {
+      const body = signatureSectionBody(slug);
+      const contractorSignature = body.indexOf('Signature: [________________________________]');
+      const statement = body.match(/(?:Receipt|Receipt\/inspection|Training-receipt)-only acknowledgment; no waiver: [^\n]+/);
+      expect(statement, `${slug} missing limited receipt/no-waiver statement`).toBeTruthy();
+      expect(statement![0], `${slug} missing non-waiver rights preservation`).toContain('does not waive any dispute right, defect claim, legal right, defense, or remedy');
+      expect(statement!.index, `${slug} statement is not before contractor signature`).toBeLessThan(contractorSignature);
+    }
+  });
+
   it('GINO-B2/COORD-W1-1 removes the ambiguous Contractor/lessee inversion and uses document-role capacity labels', () => {
     for (const document of documents) {
       expect(sourceText(document.sections), `${document.slug} retains ambiguous Contractor/lessee label`).not.toContain('Contractor/lessee');
