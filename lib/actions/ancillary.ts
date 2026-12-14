@@ -364,7 +364,7 @@ export async function electOptionalServiceAction(formData: FormData) {
   if (!context.organizationId || !context.contractorId) redirect('/portal?ancillary_error=contractor-context-required');
   try {
     await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => {
-      await requireWritableContractorStatus(db, context.organizationId, context.contractorId, '/portal?ancillary_error=contractor-not-active');
+      await requireWritableContractorStatus(db, context.organizationId, context.contractorId, '/portal?error=contractor-not-active');
       const terms = await db.query(
         `select s.id service_id,s.service_key,s.name,s.category,s.revenue_classification,s.description,s.third_party_provider,s.inclusion_key,s.contractor_display_price_cents,s.contractor_display_billing_frequency,s.contractor_cancellation_summary,
                 p.price_version_id,p.version,p.contractor_price_cents,p.billing_frequency,p.cancellation_proration_method,p.terms_summary,p.effective_from::text,p.effective_to::text,p.version_hash

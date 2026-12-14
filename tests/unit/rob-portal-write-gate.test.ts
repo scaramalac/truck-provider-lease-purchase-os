@@ -138,7 +138,15 @@ describe('terminated/suspended contractor write gate', () => {
       termsDisclosureHash: 'a'.repeat(64),
       electionRequestKey: 'probe-election-key-01',
       affirmativeElection: 'on'
-    }))).rejects.toThrow('redirect:/portal?ancillary_error=contractor-not-active');
+    }))).rejects.toThrow('redirect:/portal?error=contractor-not-active');
+  });
+
+  it('fails closed when the contractor row is missing or RLS-invisible', async () => {
+    const db = fakeDb([[/from contractors where organization_id=\$1 and id=\$2/i, []]]);
+    mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
+    await expect(submitContractorDisputeAction(form({ category: 'settlement', subject: 'fail-closed probe', description: 'missing contractor row must not be writable', priority: 'normal' })))
+      .rejects.toThrow('redirect:/portal?error=contractor-not-active');
+    expect(db.calls.some((sql) => /insert into contractor_disputes/i.test(sql))).toBe(false);
   });
 
   it('blocks suspended contractor from submitting a performance dispute', async () => {

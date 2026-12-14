@@ -9,5 +9,5 @@ import type { PoolClient } from 'pg';
 export async function requireWritableContractorStatus(db: PoolClient, organizationId: string, contractorId: string, redirectPath: string) {
   const contractor = await db.query<{ status: string }>(`select status from contractors where organization_id=$1 and id=$2`, [organizationId, contractorId]);
   const status = contractor.rows[0]?.status;
-  if (status === 'terminated' || status === 'suspended') redirect(redirectPath);
+  if (status === undefined || status === 'terminated' || status === 'suspended') redirect(redirectPath);
 }
