@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { QueryResultRow } from "pg";
 import { getPool, systemDb, withDbContext } from "@/lib/db";
-import { suffix } from "./helpers";
+import { fixtureDb, suffix } from "./helpers";
 
 const password = "CorrectHorseBattery123!";
 // bcrypt hash for `password`, cost 12. It is fixture material only and is never asserted back out.
@@ -24,7 +24,7 @@ type Fixture = {
 async function createFixture(): Promise<Fixture> {
   const unique = suffix();
   const email = `synthetic.auth.${unique}@example.invalid`;
-  return systemDb(async (db) => {
+  return fixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(
       `insert into organizations(legal_name,organization_type) values($1,'carrier') returning id`,
       [`Synthetic Auth Org ${unique}`],
@@ -187,9 +187,8 @@ describe("migration 0225 auth control-plane foundation", () => {
     const contractorTransitionalReads = await contractor<{ count: string }>(
       `select count(*)::text count from users`,
     );
-    expect(Number(contractorTransitionalReads.rows[0]!.count)).toBeGreaterThan(
-      0,
-    );
+    // 0230 forced RLS: contractor lanes resolve zero control-plane rows.
+    expect(Number(contractorTransitionalReads.rows[0]!.count)).toBe(0);
     await expect(contractor(`delete from users`)).rejects.toThrow(
       "permission denied for table users",
     );
@@ -219,7 +218,8 @@ describe("migration 0225 auth control-plane foundation", () => {
     const roleRows = await anonymous<{ count: string }>(
       `select count(*)::text count from roles`,
     );
-    expect(Number(roleRows.rows[0]!.count)).toBeGreaterThan(0);
+    // 0230 forced RLS: anonymous lanes resolve zero control-plane rows.
+    expect(Number(roleRows.rows[0]!.count)).toBe(0);
 
     await systemDb(async (db) => {
       await db.query(
@@ -267,7 +267,7 @@ describe("migration 0225 auth control-plane foundation", () => {
     const malformedHashEmail = `synthetic.malformed.${suffix()}@example.invalid`;
     const nullHashEmail = `synthetic.nullhash.${suffix()}@example.invalid`;
     const inactiveEmail = `synthetic.inactive.${suffix()}@example.invalid`;
-    await systemDb(async (db) => {
+    await fixtureDb(async (db) => {
       await db.query(
         `insert into users(email,full_name,status,password_hash) values($1,'Synthetic Malformed Hash','active','not-bcrypt'),($2,'Synthetic Null Hash','active',null),($3,'Synthetic Inactive','suspended',$4)`,
         [malformedHashEmail, nullHashEmail, inactiveEmail, passwordHash],
@@ -376,7 +376,7 @@ describe("migration 0225 auth control-plane foundation", () => {
     expect(context.rows[0]).not.toHaveProperty("session_token_hash");
     expect(context.rows[0]).not.toHaveProperty("password_hash");
 
-    await systemDb(async (db) =>
+    await fixtureDb(async (db) =>
       db.query(`update users set status='suspended' where id=$1`, [
         fixture.userId,
       ]),
@@ -692,7 +692,7 @@ describe("migration 0225 auth control-plane foundation", () => {
         ])
       ).rows,
     ).toEqual([]);
-    const membership = await systemDb(async (db) =>
+    const membership = await fixtureDb(async (db) =>
       db.query(
         `select u.status,om.membership_status,ur.role_code
          from users u

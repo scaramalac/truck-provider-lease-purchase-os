@@ -6,7 +6,7 @@ import { createTaxDeadlineNotification } from '@/lib/ancillary/tax-deadline-noti
 import { resolveOrganizationAuthorityRecipientIds } from '@/lib/auth/authority-recipients';
 import { systemDb, withDbContext } from '@/lib/db';
 import { computeAndStoreKpis } from '@/lib/kpi';
-import { suffix } from './helpers';
+import { fixtureDb, suffix } from './helpers';
 
 type Fixture = {
   organizationId: string;
@@ -47,7 +47,7 @@ async function insertRole(db: PoolClient, input: { organizationId: string; userI
 
 async function createFixture(): Promise<Fixture> {
   const unique = suffix();
-  return systemDb(async (db) => {
+  return fixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(
       `insert into organizations(legal_name,organization_type) values($1,'carrier') returning id`,
       [`Synthetic Recipient Cutover Org ${unique}`]

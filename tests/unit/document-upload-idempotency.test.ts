@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { systemDb } from '../../lib/db';
 import { processDocumentUpload, recordDocumentUpload, type DocumentUploadRecordInput } from '../../lib/documents/upload';
+import { fixtureDb } from './helpers';
 import { deleteUncommittedDocumentObject, readDocumentBytes, storeDocumentBytes } from '../../lib/storage';
 
 function hash64(value: string) {
@@ -12,7 +13,7 @@ function hash64(value: string) {
 async function uploadFixture() {
   return systemDb(async (db) => {
     const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-    const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
+    const user = await fixtureDb((inner) => inner.query<{ id: string }>(`select id from users order by created_at limit 1`));
     const contractor = await db.query<{ id: string }>(`select id from contractors where organization_id=$1 order by created_at limit 1`, [organization.rows[0]!.id]);
     return { organizationId: organization.rows[0]!.id, userId: user.rows[0]!.id, contractorId: contractor.rows[0]!.id };
   });

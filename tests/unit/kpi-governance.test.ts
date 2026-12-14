@@ -2,7 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { computeAndStoreKpis, computeOperatingKpis } from '@/lib/kpi';
-import { firstOrganization, firstUser, suffix } from './helpers';
+import { firstOrganization, firstUser, fixtureDb, suffix } from './helpers';
 
 describe('KPI, governance, workflow, and notification controls', () => {
   it('computes genuine missing-data states without substituting zero', async () => {
@@ -28,7 +28,7 @@ describe('KPI, governance, workflow, and notification controls', () => {
     const organizationId = await firstOrganization();
     const actor = await firstUser();
     const sessionTokenHash = randomBytes(32).toString('hex');
-    await systemDb(async (db) => db.query(
+    await fixtureDb(async (db) => db.query(
       `insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at)
        values($1,$2,true,now()+interval '1 hour')`,
       [actor, sessionTokenHash]

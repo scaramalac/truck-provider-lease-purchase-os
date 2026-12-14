@@ -1,7 +1,7 @@
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
-import { firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { firstContractor, firstOrganization, firstUser, fixtureDb, hash64, suffix } from './helpers';
 
 async function performanceFixture() {
   const organizationId = await firstOrganization();
@@ -165,7 +165,7 @@ describe('performance intelligence schema controls', () => {
   });
 
   it('grants performance UI permissions without broad contractor management access', async () => {
-    await systemDb(async (db) => {
+    await fixtureDb(async (db) => {
       const permissions = await db.query<{ code: string }>(`select code from permissions where code like 'performance.%'`);
       expect(permissions.rows.map((row) => row.code).sort()).toEqual(['performance.analytics.read','performance.coach','performance.dispute.review','performance.manage','performance.read','performance.read_self','performance.screening.review'].sort());
       const contractorPermissions = await db.query<{ code: string }>(`select permission_code code from role_permissions where role_code='contractor' and permission_code like 'performance.%'`);

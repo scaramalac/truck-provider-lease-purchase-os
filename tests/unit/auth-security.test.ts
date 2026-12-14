@@ -4,11 +4,12 @@ import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { generateTotpCode, generateTotpSecret, verifyTotp, verifyTotpStep, base32Decode } from '@/lib/mfa';
 import { encryptSecret, decryptSecret, hashToken, randomToken } from '@/lib/crypto';
+import { fixtureDb, firstUser } from './helpers';
 
 
 async function insertContextSession(userId: string, organizationId?: string | null) {
   const sessionHash = hashToken(randomToken());
-  await systemDb(async (db) => {
+  await fixtureDb(async (db) => {
     await db.query(
       `insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at,selected_organization_id) values($1,$2,true,now()+interval '1 hour',$3)`,
       [userId, sessionHash, organizationId ?? null]
@@ -51,7 +52,7 @@ describe('authentication and authorization controls', () => {
 
   it('uses only an explicitly selected active organization membership for session context', async () => {
     const userId = await systemDb(async (db) => {
-      const user = await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com'`);
+      const user = { rows: [{ id: await firstUser() }] };
       const secondOrg = await db.query<{ id: string }>(`insert into organizations(legal_name,organization_type) values('Synthetic Second Organization','equipment_lessor') on conflict do nothing returning id`);
       let secondOrgId = secondOrg.rows[0]?.id;
       if (!secondOrgId) {
@@ -80,7 +81,7 @@ describe('authentication and authorization controls', () => {
 
   it('scopes contractor portal identity to the selected organization', async () => {
     const result = await systemDb(async (db) => {
-      const user = await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com'`);
+      const user = { rows: [{ id: await firstUser() }] };
       const secondOrgId = (await db.query<{ id: string }>(`select id from organizations where legal_name='Synthetic Second Organization'`)).rows[0]!.id;
       const primaryOrgId = (await db.query<{ organization_id: string }>(
         `select organization_id from organization_memberships where user_id=$1 and membership_status='active' order by created_at asc, organization_id asc limit 1`, [user.rows[0]!.id]
@@ -107,7 +108,7 @@ describe('authentication and authorization controls', () => {
     const email = `synthetic-dual-role-${Date.now()}@example.invalid`;
     const setup = await systemDb(async (db) => {
       const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Dual Role','active',false) returning id`, [email]);
+      const user = await fixtureDb((inner) => inner.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Dual Role','active',false) returning id`, [email]));
       await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`, [organization.rows[0]!.id, user.rows[0]!.id]);
       for (const role of ['contractor', 'dispatcher']) {
         await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1)`, [organization.rows[0]!.id, user.rows[0]!.id, role]);
@@ -129,7 +130,7 @@ describe('authentication and authorization controls', () => {
     const email = `synthetic-invite-${Date.now()}@example.invalid`;
     const setup = await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Invite Race','invited',true) returning id`, [email]);
+      const user = await fixtureDb((inner) => inner.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Invite Race','invited',true) returning id`, [email]));
       const firstToken = randomToken(32);
       await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'invited') on conflict do nothing`, [org.rows[0]!.id, user.rows[0]!.id]);
       const invitation = await db.query<{ id: string }>(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour') returning id`, [org.rows[0]!.id, email, hashToken(firstToken)]);
@@ -139,7 +140,7 @@ describe('authentication and authorization controls', () => {
     accepted.set('token', setup.firstToken);
     accepted.set('password', 'SyntheticPassphrase123!');
     await acceptInvitationAction(accepted);
-    const afterFirst = await systemDb(async (db) => db.query<{ active: string; open_invites: string; revoked_invites: string }>(
+    const afterFirst = await fixtureDb(async (db) => db.query<{ active: string; open_invites: string; revoked_invites: string }>(
       `select count(distinct u.id) filter(where u.status='active')::text active,
         count(*) filter(where ai.accepted_at is null and ai.revoked_at is null)::text open_invites,
         count(*) filter(where ai.revoked_at is not null)::text revoked_invites
@@ -175,7 +176,7 @@ describe('authentication and authorization controls', () => {
     const organizationIds = await systemDb(async (db) => {
       const orgs = await db.query<{ id: string }>(`select id from organizations order by created_at limit 2`);
       expect(orgs.rows.length).toBeGreaterThanOrEqual(2);
-      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Invite Concurrent Race','invited',true) returning id`, [email]);
+      const user = await fixtureDb((inner) => inner.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Invite Concurrent Race','invited',true) returning id`, [email]));
       for (const org of orgs.rows.slice(0, 2)) {
         await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'invited') on conflict do nothing`, [org.id, user.rows[0]!.id]);
       }
@@ -189,7 +190,7 @@ describe('authentication and authorization controls', () => {
     accepted.set('token', firstToken);
     accepted.set('password', 'FirstPassphrase123!');
     await acceptInvitationAction(accepted);
-    const passwordHash = await systemDb(async (db) => (await db.query<{ password_hash: string }>(`select password_hash from users where email=$1`, [email])).rows[0]!.password_hash);
+    const passwordHash = await fixtureDb(async (db) => (await db.query<{ password_hash: string }>(`select password_hash from users where email=$1`, [email])).rows[0]!.password_hash);
     const bcrypt = (await import('bcryptjs')).default;
     expect(await bcrypt.compare('FirstPassphrase123!', passwordHash)).toBe(true);
   });
@@ -199,7 +200,7 @@ describe('authentication and authorization controls', () => {
     const { acceptInvitationAction } = await import('@/lib/actions/admin-users');
     const email = `synthetic-invite-suspended-${Date.now()}@example.invalid`;
     const token = randomToken(32);
-    await systemDb(async (db) => {
+    await fixtureDb(async (db) => {
       const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Suspended Invite','invited',true) returning id`, [email]);
       await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'invited')`, [organization.rows[0]!.id, user.rows[0]!.id]);
@@ -210,7 +211,7 @@ describe('authentication and authorization controls', () => {
     form.set('token', token);
     form.set('password', 'SuspendedPassphrase123!');
     await expect(acceptInvitationAction(form)).rejects.toThrow(/invalid or expired/);
-    const status = await systemDb(async (db) => (await db.query<{ status: string }>(`select status from users where email=$1`, [email])).rows[0]!.status);
+    const status = await fixtureDb(async (db) => (await db.query<{ status: string }>(`select status from users where email=$1`, [email])).rows[0]!.status);
     expect(status).toBe('suspended');
     const revoked = await systemDb(async (db) => (await db.query<{ revoked_at: string | null }>(`select revoked_at from auth_invitations where email=$1`, [email])).rows[0]!.revoked_at);
     expect(revoked).toBeTruthy();
@@ -225,7 +226,7 @@ describe('authentication and authorization controls', () => {
   it('reuses exact password-reset retries and permits only one unresolved reset token per user', async () => {
     const { issuePasswordResetToken } = await import('@/lib/auth/token-issuance');
     const email = `synthetic-reset-${Date.now()}@example.invalid`;
-    const setup = await systemDb(async (db) => {
+    const setup = await fixtureDb(async (db) => {
       const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
       const organizationId = organization.rows[0]!.id;
       const target = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required,password_hash) values($1,'Synthetic Reset Race','active',true,'not-a-real-hash') returning id`, [email]);
@@ -246,7 +247,7 @@ describe('authentication and authorization controls', () => {
     const exactKey = `reset-${Date.now()}-exact`;
     const exactRetries = await Promise.all([issue(exactKey), issue(exactKey)]);
     expect(exactRetries.map((result) => result.status).sort()).toEqual(['created', 'duplicate']);
-    const afterDuplicate = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.used_at is null and prt.revoked_at is null`, [email]));
+    const afterDuplicate = await fixtureDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.used_at is null and prt.revoked_at is null`, [email]));
     expect(Number(afterDuplicate.rows[0]!.count)).toBe(1);
     const concurrentKey = Date.now();
     const concurrent = await Promise.all([
@@ -254,13 +255,13 @@ describe('authentication and authorization controls', () => {
       issue(`reset-${concurrentKey}-right`)
     ]);
     expect(concurrent.some((result) => result.status === 'created')).toBe(true);
-    const afterConcurrent = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.used_at is null and prt.revoked_at is null`, [email]));
+    const afterConcurrent = await fixtureDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.used_at is null and prt.revoked_at is null`, [email]));
     expect(Number(afterConcurrent.rows[0]!.count)).toBe(1);
   });
 
 
   it('dispatcher role lacks sensitive financial, complaint, escrow, litigation, and profitability permissions', async () => {
-    await systemDb(async (db) => {
+    await fixtureDb(async (db) => {
       const result = await db.query<{ permission_code: string }>(
         `select permission_code from role_permissions where role_code='dispatcher'`
       );
@@ -272,7 +273,7 @@ describe('authentication and authorization controls', () => {
   });
 
   it('contractor role has no administrative, approval, profitability, or cross-contractor permissions', async () => {
-    await systemDb(async (db) => {
+    await fixtureDb(async (db) => {
       const result = await db.query<{ permission_code: string }>(
         `select permission_code from role_permissions where role_code='contractor'`
       );
@@ -300,7 +301,7 @@ describe('authentication and authorization controls', () => {
   });
 
   it('financial preparation and approval permissions are distinct', async () => {
-    await systemDb(async (db) => {
+    await fixtureDb(async (db) => {
       const permissions = await db.query<{ code: string }>(`select code from permissions where code in ('settlement.draft','settlement.approve','escrow.post_draft','escrow.approve_disbursement')`);
       expect(permissions.rows).toHaveLength(4);
     });

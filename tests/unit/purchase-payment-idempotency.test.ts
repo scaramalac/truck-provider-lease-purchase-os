@@ -2,6 +2,7 @@ import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { recordPurchasePayment } from '@/lib/lifecycle/purchase-payments';
+import { fixtureDb } from './helpers';
 
 describe('purchase payment idempotency', () => {
   it('returns exact concurrent retries without duplicating financial or accounting effects', async () => {
@@ -9,7 +10,17 @@ describe('purchase payment idempotency', () => {
       const schedule = await db.query<{ id: string; organization_id: string; in_house_financing: boolean }>(
         `select id,organization_id,in_house_financing from purchase_schedules where agreed_equipment_value_cents-initial_payment_cents>=100 order by in_house_financing desc,created_at limit 1`
       );
-      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
+      const user = await fixtureDb((inner) => inner.query<{ id: string }>(
+        `select ur.user_id id
+           from user_roles ur
+           join role_permissions rp on rp.role_code=ur.role_code
+           join organization_memberships om on om.organization_id=ur.organization_id and om.user_id=ur.user_id
+           join users u on u.id=ur.user_id
+          where ur.organization_id=$1 and ur.revoked_at is null and om.membership_status='active' and u.status='active'
+            and rp.permission_code='ledger.approve'
+          order by ur.user_id limit 1`,
+        [schedule.rows[0]!.organization_id]
+      ));
       expect(schedule.rows[0]).toBeTruthy();
       return { purchaseScheduleId: schedule.rows[0]!.id, organizationId: schedule.rows[0]!.organization_id, inHouseFinancing: schedule.rows[0]!.in_house_financing, actorUserId: user.rows[0]!.id };
     });
@@ -57,7 +68,7 @@ describe('purchase payment idempotency', () => {
   it('rejects noncanonical dates and unsafe payment input before insert', async () => {
     const fixture = await systemDb(async (db) => {
       const schedule = await db.query<{ id: string; organization_id: string }>(`select id,organization_id from purchase_schedules order by created_at limit 1`);
-      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
+      const user = await fixtureDb((inner) => inner.query<{ id: string }>(`select id from users order by created_at limit 1`));
       return { purchaseScheduleId: schedule.rows[0]!.id, organizationId: schedule.rows[0]!.organization_id, actorUserId: user.rows[0]!.id };
     });
     const input = {

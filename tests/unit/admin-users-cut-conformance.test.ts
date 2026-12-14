@@ -5,7 +5,7 @@ import type { PoolClient } from "pg";
 import bcrypt from "bcryptjs";
 import { systemDb } from "@/lib/db";
 import { hashToken, randomToken } from "@/lib/crypto";
-import { firstOrganization, suffix } from "./helpers";
+import { firstOrganization, fixtureDb, suffix } from "./helpers";
 import {
   acceptInvitationAction,
   assignUserRoleAction,
@@ -158,7 +158,7 @@ function expectNoSuccessfulAction<T>(outcome: ActionOutcome<T>) {
 }
 
 async function invitationSnapshot(organizationId: string, email: string) {
-  const result = await systemDb(async (db) =>
+  const result = await fixtureDb(async (db) =>
     db.query<{
       user_count: string;
       membership_count: string;
@@ -181,7 +181,7 @@ async function invitationSnapshot(organizationId: string, email: string) {
 }
 
 async function resetSnapshot(userId: string) {
-  const result = await systemDb(async (db) =>
+  const result = await fixtureDb(async (db) =>
     db.query<{
       total_count: string;
       unresolved_count: string;
@@ -224,7 +224,7 @@ async function sessionSnapshot(
   targetUserId: string,
   otherUserId: string,
 ) {
-  const result = await systemDb(async (db) =>
+  const result = await fixtureDb(async (db) =>
     db.query<{
       target_active: string;
       target_revoked: string;
@@ -247,7 +247,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
     const tag = suffix();
     const organizationId = await firstOrganization();
     const email = `synthetic.cutadmin.invitee.${tag}@example.invalid`;
-    const actors = await systemDb(async (db) => ({
+    const actors = await fixtureDb(async (db) => ({
       denied: await createActor(db, {
         organizationId,
         tag,
@@ -345,7 +345,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
     claim.set("password", "SyntheticInvitePass123!");
     await acceptInvitationAction(claim);
 
-    const activation = await systemDb(async (db) =>
+    const activation = await fixtureDb(async (db) =>
       db.query<{
         user_status: string;
         membership_status: string;
@@ -383,7 +383,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
   it("keeps public reset non-mutating, enforces administrative reset authority, and preserves claim/session revocation semantics", async () => {
     const tag = suffix();
     const organizationId = await firstOrganization();
-    const fixture = await systemDb(async (db) => {
+    const fixture = await fixtureDb(async (db) => {
       const targetUserId = await createMemberUser(db, {
         organizationId,
         tag,
@@ -460,7 +460,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
     });
     const rawToken = new URL(issued.resetUrl!).searchParams.get("token");
     expect(rawToken).toBeTruthy();
-    const storedToken = await systemDb(async (db) =>
+    const storedToken = await fixtureDb(async (db) =>
       db.query<{ token_hash: string }>(
         `select token_hash from password_reset_tokens where user_id=$1`,
         [fixture.targetUserId],
@@ -480,7 +480,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
       used_count: "0",
     });
 
-    const priorSession = await systemDb(async (db) =>
+    const priorSession = await fixtureDb(async (db) =>
       createAuthSession(db, { userId: fixture.targetUserId, organizationId }),
     );
     const claim = new FormData();
@@ -488,7 +488,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
     claim.set("password", "SyntheticResetPass123!");
     await confirmPasswordResetAction(claim);
 
-    const afterClaim = await systemDb(async (db) =>
+    const afterClaim = await fixtureDb(async (db) =>
       db.query<{
         password_hash: string;
         active_sessions: string;
@@ -535,7 +535,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
   it("enforces role-assignment permission, privileged-role authority, tenant-scoped revocation, and positive role lifecycle", async () => {
     const tag = suffix();
     const organizationId = await firstOrganization();
-    const fixture = await systemDb(async (db) => {
+    const fixture = await fixtureDb(async (db) => {
       const targetUserId = await createMemberUser(db, {
         organizationId,
         tag,
@@ -687,7 +687,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
   it("rejects unauthorized session revocation before mutation and revokes only the authorized target user sessions", async () => {
     const tag = suffix();
     const organizationId = await firstOrganization();
-    const fixture = await systemDb(async (db) => {
+    const fixture = await fixtureDb(async (db) => {
       const targetUserId = await createMemberUser(db, {
         organizationId,
         tag,
@@ -758,7 +758,7 @@ describe("CUT-admin governed-function behavior conformance", () => {
   it("renders administration session status through the governed inventory function", async () => {
     const tag = suffix();
     const organizationId = await firstOrganization();
-    const admin = await systemDb(async (db) =>
+    const admin = await fixtureDb(async (db) =>
       createActor(db, {
         organizationId,
         tag,

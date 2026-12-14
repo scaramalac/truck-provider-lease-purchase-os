@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { PoolClient } from 'pg';
 import { systemDb } from '@/lib/db';
 import { hashToken, randomToken } from '@/lib/crypto';
-import { firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { firstOrganization, firstUser, fixtureDb, hash64, suffix } from './helpers';
 import { createAncillaryConsentFixture } from './ancillary-consent-test-helper';
 import { authorizeAncillaryChargeAction, createAncillaryChargeEventAction, recordAncillaryFinancialEventAction, recordContractorServiceElectionAction } from '@/lib/actions/ancillary';
 
@@ -61,13 +61,16 @@ async function createAncillaryFixture(tag: string) {
       [organizationId, `Synthetic Ancillary Boundary Contractor ${tag}`]
     );
     const contractorId = contractor.rows[0]!.id;
-    const portalUser = await db.query<{ id: string }>(
-      `insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`,
-      [`synthetic.ancillary.portal.${tag}@example.invalid`, `Synthetic Ancillary Portal ${tag}`]
-    );
-    await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, portalUser.rows[0]!.id]);
-    await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'contractor','organization',$1)`, [organizationId, portalUser.rows[0]!.id]);
-    await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`, [organizationId, contractorId, portalUser.rows[0]!.id]);
+    const portalUserId = await fixtureDb(async (inner) => {
+      const portalUser = await inner.query<{ id: string }>(
+        `insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`,
+        [`synthetic.ancillary.portal.${tag}@example.invalid`, `Synthetic Ancillary Portal ${tag}`]
+      );
+      await inner.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, portalUser.rows[0]!.id]);
+      await inner.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'contractor','organization',$1)`, [organizationId, portalUser.rows[0]!.id]);
+      return portalUser.rows[0]!.id;
+    });
+    await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`, [organizationId, contractorId, portalUserId]);
     const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
     const service = await db.query<{ id: string }>(
       `insert into ancillary_service_catalog(organization_id,service_key,name,category,description,responsible_legal_entity_id,required_legal_approval,legal_approval_status,active,management_approved_by,management_approved_at,contractor_display_price_cents,contractor_display_billing_frequency,revenue_classification,classification_provenance,synthetic)
@@ -115,7 +118,7 @@ describe('ancillary election and charge financial permission boundaries', () => 
   it('rejects missing ancillary.manage before election/charge/financial mutation while authorized real-role paths succeed', async () => {
     const tag = suffix();
     const fixture = await createAncillaryFixture(tag);
-    const actors = await systemDb(async (db) => {
+    const actors = await fixtureDb(async (db) => {
       const denied = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'denied', roleCode: 'executive_management' });
       const manager = await createSessionUser(db, { organizationId: fixture.organizationId, tag, label: 'manager', roleCode: 'accounting' });
       return { denied, manager };

@@ -7,6 +7,7 @@ import { validateContractTransactionPayload, type ContractTransactionPayload } f
 import { selectApplicableContractDocuments } from '@/lib/contracts/document-selection';
 import { captureTemplateSnapshots, generatePopulatedContractPackage, saveTransactionInput } from '@/lib/contracts/generation';
 import { compareAllRenditions, verifyZipArtifacts, validateApprovalExecutionStatusManifest } from '@/lib/legal-parity';
+import { fixtureDb } from './helpers';
 
 function basePayload(overrides: Partial<ContractTransactionPayload> = {}): ContractTransactionPayload {
   return {
@@ -123,7 +124,7 @@ describe('transaction-specific contract generation', () => {
   it('generates populated immutable agreements from preserved template snapshots and a verifiable ZIP manifest', async () => {
     const generatedResult = await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
+      const user = await fixtureDb((inner) => inner.query<{ id: string }>(`select id from users order by created_at limit 1`));
       const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const program = await db.query<{ id: string; code: string; contractor_percent: string; gross_pool_percent: string; weekly_trailer_rent_cents: number; config_version_id: string }>(`select id,code,contractor_percent::text,gross_pool_percent::text,weekly_trailer_rent_cents,config_version_id from program_options where organization_id=$1 and code='B_STANDARD' limit 1`, [org.rows[0]!.id]);
       const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='tractor' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
@@ -255,7 +256,7 @@ describe('transaction-specific contract generation', () => {
   it('serializes concurrent package generation and returns the original assembly exactly once', async () => {
     const fixture = await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
+      const user = await fixtureDb((inner) => inner.query<{ id: string }>(`select id from users order by created_at limit 1`));
       const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='tractor' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const trailer = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='trailer' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
@@ -328,7 +329,7 @@ describe('transaction-specific contract generation', () => {
       const version = await db.query<{ id: string; template_id: string; organization_id: string }>(
         `select id,template_id,organization_id from legal_document_versions where immutable=true order by created_at limit 1`
       );
-      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
+      const user = await fixtureDb((inner) => inner.query<{ id: string }>(`select id from users order by created_at limit 1`));
       expect(version.rows[0]).toBeTruthy();
       const approval = await db.query<{ id: string }>(
         `insert into legal_document_approvals(organization_id,template_id,version_id,approval_type,status,approver_user_id,decision_text,decided_at)
@@ -352,7 +353,7 @@ describe('transaction-specific contract generation', () => {
   it('generates representative rendered packages for all four programs and the walk-away financing structure', async () => {
     await systemDb(async (db) => {
       const org = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
-      const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
+      const user = await fixtureDb((inner) => inner.query<{ id: string }>(`select id from users order by created_at limit 1`));
       const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='tractor' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);
       const trailer = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(`select id,unit_number,vin,model_year,make,model from equipment_units where organization_id=$1 and unit_type='trailer' and vin is not null order by created_at limit 1`, [org.rows[0]!.id]);

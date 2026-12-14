@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import { encryptSecret, hashToken, randomToken } from '@/lib/crypto';
 import { generateTotpCode, generateTotpSecret } from '@/lib/mfa';
-import { suffix } from './helpers';
+import { fixtureDb, suffix } from './helpers';
 import { loginAction, rotateMfaSecretAction } from '@/lib/actions/auth';
 
 const password = 'CorrectHorseBattery123!';
@@ -52,7 +52,7 @@ async function expectRedirect(promise: Promise<unknown>) {
 async function createLoginFixture(options: { mfa?: boolean } = {}) {
   const unique = suffix();
   const email = `synthetic.cut.${unique}@example.invalid`;
-  return systemDb(async (db) => {
+  return fixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(
       `insert into organizations(legal_name,organization_type) values($1,'carrier') returning id`,
       [`Synthetic CUT Org ${unique}`]
@@ -82,7 +82,7 @@ async function createLoginFixture(options: { mfa?: boolean } = {}) {
 }
 
 async function failureCount(email: string) {
-  const result = await systemDb(async (db) => db.query<{ count: string }>(
+  const result = await fixtureDb(async (db) => db.query<{ count: string }>(
     `select count(*)::text count from auth_login_attempts where email=$1 and success=false`,
     [email]
   ));
@@ -98,14 +98,14 @@ describe('CUT-core governed authentication conformance', () => {
     expect(destination).not.toBe('/login?error=mfa');
     expect(cookieState.token).toBeTruthy();
 
-    const sessions = await systemDb(async (db) => db.query<{ count: string; raw_count: string }>(
+    const sessions = await fixtureDb(async (db) => db.query<{ count: string; raw_count: string }>(
       `select count(*)::text count,count(*) filter(where session_token_hash=$2)::text raw_count
        from auth_sessions where user_id=$1`,
       [fixture.userId, cookieState.token]
     ));
     expect(Number(sessions.rows[0]!.count)).toBe(1);
     expect(Number(sessions.rows[0]!.raw_count)).toBe(0);
-    const governedHash = await systemDb(async (db) => db.query<{ count: string }>(
+    const governedHash = await fixtureDb(async (db) => db.query<{ count: string }>(
       `select count(*)::text count from auth_sessions where user_id=$1 and session_token_hash=$2`,
       [fixture.userId, hashToken(cookieState.token!)]
     ));
@@ -146,7 +146,7 @@ describe('CUT-core governed authentication conformance', () => {
     const fixture = await createLoginFixture();
     const expiredHash = randomBytes(32).toString('hex');
     const revokedHash = randomBytes(32).toString('hex');
-    await systemDb(async (db) => {
+    await fixtureDb(async (db) => {
       await db.query(
         `insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at) values($1,$2,true,now()-interval '1 minute'),($1,$3,true,now()+interval '1 hour')`,
         [fixture.userId, expiredHash, revokedHash]
@@ -161,7 +161,7 @@ describe('CUT-core governed authentication conformance', () => {
   it('rejects cross-tenant organization selection without mutation and accepts an active membership', async () => {
     const fixture = await createLoginFixture();
     const sessionHash = randomBytes(32).toString('hex');
-    const second = await systemDb(async (db) => {
+    const second = await fixtureDb(async (db) => {
       const other = await db.query<{ id: string }>(
         `insert into organizations(legal_name,organization_type) values($1,'carrier') returning id`,
         [`Synthetic CUT Other Org ${suffix()}`]
@@ -178,7 +178,7 @@ describe('CUT-core governed authentication conformance', () => {
       [sessionHash, second]
     );
     expect(denied.rows[0]!.auth_select_session_organization).toBe(false);
-    const unchanged = await systemDb(async (db) => db.query<{ selected_organization_id: string }>(
+    const unchanged = await fixtureDb(async (db) => db.query<{ selected_organization_id: string }>(
       `select selected_organization_id from auth_sessions where session_token_hash=$1`,
       [sessionHash]
     ));
@@ -198,7 +198,7 @@ describe('CUT-core governed authentication conformance', () => {
   it('requires password through governed replacement for initial MFA bootstrap material', async () => {
     const fixture = await createLoginFixture();
     const token = randomToken(32);
-    await systemDb(async (db) => db.query(
+    await fixtureDb(async (db) => db.query(
       `insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at,selected_organization_id) values($1,$2,true,now()+interval '1 hour',$3)`,
       [fixture.userId, hashToken(token), fixture.organizationId]
     ));
@@ -206,7 +206,7 @@ describe('CUT-core governed authentication conformance', () => {
 
     const wrongDestination = await expectRedirect(rotateMfaSecretAction(form({ password: 'wrong-password' })));
     expect(wrongDestination).toBe('/mfa-setup?error=invalid');
-    const missing = await systemDb(async (db) => db.query<{ count: string }>(
+    const missing = await fixtureDb(async (db) => db.query<{ count: string }>(
       `select count(*)::text count from mfa_enrollments where user_id=$1`,
       [fixture.userId]
     ));
@@ -214,7 +214,7 @@ describe('CUT-core governed authentication conformance', () => {
 
     const destination = await expectRedirect(rotateMfaSecretAction(form({ password })));
     expect(destination).toBe('/mfa-setup');
-    const enrollment = await systemDb(async (db) => db.query<{ secret_ciphertext: string; confirmed_at: string | null; mfa_enabled: boolean }>(
+    const enrollment = await fixtureDb(async (db) => db.query<{ secret_ciphertext: string; confirmed_at: string | null; mfa_enabled: boolean }>(
       `select me.secret_ciphertext,me.confirmed_at,u.mfa_enabled
          from mfa_enrollments me join users u on u.id=me.user_id
         where me.user_id=$1`,

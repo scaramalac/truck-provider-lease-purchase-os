@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import type { PoolClient, QueryResultRow } from 'pg';
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
-import { suffix } from './helpers';
+import { fixtureDb, suffix } from './helpers';
 
 const projectionIdentity = 'public.admin_identity_console_projection(text, uuid)';
 const projectionCall = 'select * from admin_identity_console_projection($1,$2)';
@@ -83,7 +83,7 @@ async function insertSession(db: PoolClient, userId: string, mfaVerified = true,
 
 async function createFixture(): Promise<Fixture> {
   const unique = suffix();
-  return systemDb(async (db) => {
+  return fixtureDb(async (db) => {
     const organization = await db.query<{ id: string }>(
       `insert into organizations(legal_name,organization_type) values($1,'carrier') returning id`,
       [`Synthetic Admin Projection Org ${unique}`]

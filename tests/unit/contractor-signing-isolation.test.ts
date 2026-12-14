@@ -6,7 +6,7 @@ import { systemDb, withDbContext } from '@/lib/db';
 import { createNonproductionSignatureEnvelope } from '@/lib/legal-workflow/signature-service';
 import { beginContractorEmbeddedSigning, completeContractorEmbeddedSigning, declineContractorEmbeddedSigning, recordContractorElectronicConsent } from '@/lib/legal-workflow/contractor-signing';
 import { sha256Hex } from '@/lib/legal-workflow/signature-provider';
-import { firstOrganization } from './helpers';
+import { firstOrganization, fixtureDb } from './helpers';
 import { createGeneratedSignatureFixture } from './legal-signature-fixture';
 
 type ContractorContext = { organizationId: string; contractorId: string; userId: string };
@@ -37,13 +37,16 @@ const triggerProtectedRegistryTables = [
   'performance_access_logs',
   'performance_metric_results',
   'performance_score_snapshots',
+  'purchase_payment_applications',
   'purchase_payment_events',
+  'purchase_payment_method_elections',
+  'settlement_tractor_payment_allocation_intents',
   'signature_events',
   'signature_package_intent_records',
   'workflow_events'
 ];
 
-const legitimateContractorInsertTables = new Set(['audit_events', 'evidence_references', 'performance_access_logs']);
+const legitimateContractorInsertTables = new Set(['audit_events', 'evidence_references', 'performance_access_logs', 'purchase_payment_method_elections']);
 const transitionalLegacyTriggerProtectedTables = new Set(['ancillary_service_catalog', 'ancillary_service_charge_events']);
 const noAccessTriggerProtectedTables = new Set(['signature_webhook_intake', 'signature_webhook_processing_events']);
 const expectedTriggerProtectedTables = [
@@ -77,7 +80,7 @@ function contractorDb<T>(context: ContractorContext, fn: (db: Db) => Promise<T>)
 }
 
 async function createContractorPortalUser(organizationId: string, contractorId: string) {
-  return systemDb(async (db) => {
+  return fixtureDb(async (db) => {
     const user = await db.query<{ id: string }>(
       `insert into users(email,full_name,status) values($1,'Synthetic Contractor Portal User','active') returning id`,
       [`contractor-signing-${randomUUID()}@example.invalid`]

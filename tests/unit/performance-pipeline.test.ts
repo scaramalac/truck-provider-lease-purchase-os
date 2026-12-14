@@ -77,7 +77,7 @@ describe('synthetic performance fleet and calculation pipeline', () => {
   it('preserves reversal lineage through repeated fixture settlement reseeding', async () => {
     const organizationId = await firstOrganization();
     const ownerId = await firstUser();
-    const client = await getPool(getEnv().DATABASE_URL_SYSTEM).connect();
+    const client = await getPool(migrationDatabaseUrl()).connect();
     try {
       await client.query('begin');
       await client.query('select set_config($1,$2,true)', ['app.organization_id', organizationId]);

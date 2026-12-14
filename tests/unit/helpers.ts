@@ -1,9 +1,16 @@
 import '../load-env-helper';
 import { randomBytes } from 'node:crypto';
+import type { PoolClient } from 'pg';
 import { systemDb } from '@/lib/db';
 
 export function suffix() {
   return randomBytes(4).toString('hex');
+}
+
+export async function fixtureDb<T>(fn: (client: PoolClient) => Promise<T>) {
+  const url = process.env.MIGRATION_DATABASE_URL;
+  if (!url) throw new Error('MIGRATION_DATABASE_URL is required for control-plane fixture access under forced RLS');
+  return systemDb(fn, url);
 }
 
 export async function firstOrganization() {
@@ -15,7 +22,7 @@ export async function firstOrganization() {
 }
 
 export async function firstUser() {
-  return systemDb(async (db) => {
+  return fixtureDb(async (db) => {
     const result = await db.query<{ id: string }>(`select id from users where email='info@truckprovider.com' limit 1`);
     if (!result.rows[0]) throw new Error('seed user missing');
     return result.rows[0].id;

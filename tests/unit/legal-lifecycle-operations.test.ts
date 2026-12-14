@@ -4,7 +4,7 @@ import { systemDb } from '@/lib/db';
 import { cancelSyntheticSignatureEnvelope, declineSyntheticEnvelopeRecipient, expireEmbeddedSigningSessions, recordManualExecution, verifyManualExecution } from '@/lib/legal-workflow/lifecycle-operations';
 import { completeSyntheticEmbeddedSession, createEmbeddedSigningSession, createNonproductionSignatureEnvelope, reconcileSignatureEnvelope, recordAffirmativeElectronicConsent, recordPackageIntent } from '@/lib/legal-workflow/signature-service';
 import { sha256Hex } from '@/lib/legal-workflow/signature-provider';
-import { firstOrganization, firstUser } from './helpers';
+import { firstOrganization, firstUser, fixtureDb } from './helpers';
 import { createGeneratedSignatureFixture } from './legal-signature-fixture';
 
 type Db = Parameters<Parameters<typeof systemDb>[0]>[0];
@@ -134,7 +134,7 @@ describe('Phase 11 lifecycle exception operations', () => {
   it('verifies wet/manual execution separately from electronic completion and creates delivered nonbinding evidence', async () => {
     const organizationId = await firstOrganization();
     const reviewerId = await firstUser();
-    await systemDb(async (db) => {
+    await fixtureDb(async (db) => {
       const fixture = await createGeneratedSignatureFixture(db, organizationId);
       const hash = sha256Hex(`manual-wet-${fixture.required_document_instance_id}`);
       const object = await db.query<{ id: string }>(

@@ -5,6 +5,7 @@ import { systemDb, withDbContext } from '@/lib/db';
 import { validateFinancialScenarioPayload } from '@/lib/finance/scenario-validation';
 import { permitRegressionInput } from '@/lib/finance/ancillary';
 import { saveFinancialScenarioRecord } from '@/lib/finance/scenario-store';
+import { fixtureDb } from './helpers';
 
 const validPayload = {
   name: 'validation scenario',
@@ -38,7 +39,7 @@ describe('financial scenario server validation and permission separation', () =>
   });
 
   it('separates profitability read permission from scenario create/update/approval/archive/delete permissions', async () => {
-    await systemDb(async (db) => {
+    await fixtureDb(async (db) => {
       const rows = await db.query<{ role_code: string; permission_code: string }>(`select role_code,permission_code from role_permissions where permission_code like 'finance.%'`);
       const byRole = new Map<string, Set<string>>();
       for (const row of rows.rows) byRole.set(row.role_code, new Set([...(byRole.get(row.role_code) ?? []), row.permission_code]));
@@ -66,7 +67,7 @@ describe('financial scenario server validation and permission separation', () =>
 
   it('serializes concurrent scenario version creation while preserving every historical version', async () => {
     const organizationId = (await systemDb(async (db) => db.query<{ id: string }>(`select id from organizations order by created_at asc limit 1`))).rows[0]!.id;
-    const userId = (await systemDb(async (db) => db.query<{ id: string }>(`select id from users where status='active' order by created_at asc limit 1`))).rows[0]!.id;
+    const userId = (await fixtureDb(async (db) => db.query<{ id: string }>(`select id from users where status='active' order by created_at asc limit 1`))).rows[0]!.id;
     const name = `concurrency-${Date.now()}-${Math.random().toString(16).slice(2)}`;
     const permissions = new Set(['finance.scenario.create', 'finance.scenario.update']);
     const first = structuredClone(validPayload);
