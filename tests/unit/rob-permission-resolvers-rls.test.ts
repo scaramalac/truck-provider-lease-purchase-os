@@ -97,18 +97,26 @@ describe('0231 enforcement permission resolvers under forced control-plane RLS',
             db.query(`select public.${fn}($1,$2,$3)`, [fx.organizationId, fx.authorizedUserId, 'ledger.post']))
         ).rejects.toThrow(/permission denied/);
       }
-      await withDbContext({ actorType: lane, organizationId: fx.organizationId }, async (db) => {
-        const probe = await db.query<{ v: boolean }>(
-          `select public.evidence_submission_org_permission($1,$2,'ancillary.consent.reconcile') v`,
-          [fx.organizationId, fx.authorizedUserId]
-        );
-        expect(probe.rows[0]!.v).toBe(true);
-        const deniedProbe = await db.query<{ v: boolean }>(
-          `select public.evidence_submission_org_permission($1,$2,'ancillary.consent.reconcile') v`,
-          [fx.organizationId, fx.deniedUserId]
-        );
-        expect(deniedProbe.rows[0]!.v).toBe(false);
-      });
+      if (lane === 'contractor') {
+        await withDbContext({ actorType: lane, organizationId: fx.organizationId }, async (db) => {
+          const probe = await db.query<{ v: boolean }>(
+            `select public.evidence_submission_org_permission($1,$2,'ancillary.consent.reconcile') v`,
+            [fx.organizationId, fx.authorizedUserId]
+          );
+          expect(probe.rows[0]!.v).toBe(true);
+          const deniedProbe = await db.query<{ v: boolean }>(
+            `select public.evidence_submission_org_permission($1,$2,'ancillary.consent.reconcile') v`,
+            [fx.organizationId, fx.deniedUserId]
+          );
+          expect(deniedProbe.rows[0]!.v).toBe(false);
+        });
+      } else {
+        await expect(
+          withDbContext({ actorType: lane, organizationId: fx.organizationId }, async (db) =>
+            db.query(`select public.evidence_submission_org_permission($1,$2,'ancillary.consent.reconcile')`, [fx.organizationId, fx.authorizedUserId])
+          )
+        ).rejects.toThrow(/permission denied/);
+      }
     }
   );
 
@@ -153,7 +161,7 @@ describe('0231 enforcement permission resolvers under forced control-plane RLS',
       expect(registry.rows).toEqual(expect.arrayContaining([
         { function_identity: 'public.user_has_permission(uuid, uuid, text)', allow_management_execute: true, allow_contractor_execute: false, allow_system_execute: true, allow_anonymous_execute: false },
         { function_identity: 'public.approval_actor_has_permission(uuid, uuid, text)', allow_management_execute: true, allow_contractor_execute: false, allow_system_execute: true, allow_anonymous_execute: false },
-        { function_identity: 'public.evidence_submission_org_permission(uuid, uuid, text)', allow_management_execute: true, allow_contractor_execute: true, allow_system_execute: true, allow_anonymous_execute: true }
+        { function_identity: 'public.evidence_submission_org_permission(uuid, uuid, text)', allow_management_execute: true, allow_contractor_execute: true, allow_system_execute: true, allow_anonymous_execute: false }
       ]));
 
       const roles = await db.query<{ role_name: string; actor_class: string }>(
@@ -169,10 +177,11 @@ describe('0231 enforcement permission resolvers under forced control-plane RLS',
         }
       }
       for (const role of roles.rows) {
+        const allowed = role.actor_class !== 'anonymous';
         const check = await db.query<{ ok: boolean }>(
           `select has_function_privilege($1,'public.evidence_submission_org_permission(uuid,uuid,text)','EXECUTE') ok`, [role.role_name]
         );
-        expect(check.rows[0]!.ok, `${role.role_name} must EXECUTE the evidence resolver (its lane writes evidence)`).toBe(true);
+        expect(check.rows[0]!.ok, `${role.role_name} EXECUTE on evidence resolver (evidence INSERT lanes only)`).toBe(allowed);
       }
     });
   });
