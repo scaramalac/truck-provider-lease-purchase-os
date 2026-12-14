@@ -206,7 +206,7 @@ export default async function LegalWorkflowDetailPage({ params, searchParams }: 
       />
     </Card>
 
-    <Card title="Dependency matrix evidence" subtitle="Cross-document dependencies resolved from the authoritative 41-document manifest.">
+    <Card title="Dependency matrix evidence" subtitle={`Cross-document dependencies resolved from the authoritative ${data.documents.length}-document manifest.`}>
       <DataTable headers={['Document', 'Depends on', 'Type', 'Required']} rows={data.dependencies.map((dependency) => [dependency.document_identifier, dependency.depends_on ?? dependency.external_reference ?? 'unresolved', dependency.dependency_type.replaceAll('_', ' '), dependency.required ? 'yes' : 'no'])} />
     </Card>
   </div>;
