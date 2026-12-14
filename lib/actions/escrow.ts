@@ -486,8 +486,8 @@ export async function reverseEscrowTransactionAction(formData: FormData) {
   const context = await requirePermission('escrow.post_draft');
   const transactionId = requiredString(formData, 'transactionId');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const original = await db.query<{ escrow_account_id: string; amount_cents: string; principal_effect_cents: string; interest_effect_cents: string; transaction_type: string; source_reference: string | null }>(
-      `select escrow_account_id,amount_cents::text,principal_effect_cents::text,interest_effect_cents::text,transaction_type,source_reference from escrow_transactions where id=$1 and organization_id=$2`,
+    const original = await db.query<{ escrow_account_id: string; amount_cents: string; principal_effect_cents: string; interest_effect_cents: string; transaction_type: string; source_reference: string | null; reversal_of_id: string | null }>(
+      `select escrow_account_id,amount_cents::text,principal_effect_cents::text,interest_effect_cents::text,transaction_type,source_reference,reversal_of_id from escrow_transactions where id=$1 and organization_id=$2`,
       [transactionId, context.organizationId]
     );
     const row = original.rows[0];
@@ -495,6 +495,7 @@ export async function reverseEscrowTransactionAction(formData: FormData) {
     await db.query(`select id from escrow_accounts where id=$1 and organization_id=$2 for update`, [row.escrow_account_id, context.organizationId]);
     const existing = await db.query<{ count: string }>(`select count(*)::text count from escrow_transactions where reversal_of_id=$1 and organization_id=$2`, [transactionId, context.organizationId]);
     if (Number(existing.rows[0]!.count) > 0) redirect('/escrow-reserves?error=reversal-already-exists');
+    if (['interest_accrual_reversal', 'interest_payment_reversal', 'correction'].includes(row.transaction_type) || row.reversal_of_id) redirect('/escrow-reserves?error=cannot-reverse-reversal');
     const balances = await db.query<{ principal: string; interest: string }>(`select coalesce(sum(principal_effect_cents),0)::text principal,coalesce(sum(interest_effect_cents),0)::text interest from escrow_transactions where escrow_account_id=$1 and organization_id=$2`, [row.escrow_account_id, context.organizationId]);
     if (Number(balances.rows[0]!.principal) - Number(row.principal_effect_cents) < 0 || Number(balances.rows[0]!.interest) - Number(row.interest_effect_cents) < 0) redirect('/escrow-reserves?error=reversal-would-negative-balance');
     const seq = await db.query<{ next: string }>(`select coalesce(max(sequence_number),0)+1 next from escrow_transactions where escrow_account_id=$1 and organization_id=$2`, [row.escrow_account_id, context.organizationId]);
