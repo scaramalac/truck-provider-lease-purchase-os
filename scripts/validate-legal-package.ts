@@ -5,6 +5,7 @@ import path from 'node:path';
 import JSZip from 'jszip';
 import { parseManagementDecisionWorkbook } from '@/lib/legal-package';
 import { compareAllRenditions } from '@/lib/legal-parity';
+import { validateLegalCrossReferences } from '@/lib/legal-xref';
 import { renderSectionsPdf } from '@/lib/pdf-renderer';
 
 type InventoryEntry = { document_id: string; slug: string; title: string; version: string; generated_html_path: string; downloadable_docx_path: string };
@@ -129,6 +130,11 @@ async function main() {
   const decisions = parseManagementDecisionWorkbook(fs.readFileSync(path.join(root, 'management-decision-workbook.html'), 'utf8'));
   if (decisions.length !== 185) errors.push(`decision workbook row count ${decisions.length}; expected 185`);
 
+  const crossReferenceValidation = validateLegalCrossReferences(inventory, data);
+  for (const issue of crossReferenceValidation.discrepancies.filter((item) => item.blocking)) {
+    errors.push(`${issue.slug} ${issue.section_heading} line ${issue.line}: ${issue.message}`);
+  }
+
   const report = {
     generated_at: new Date().toISOString(),
     status: errors.length ? 'fail' : 'pass_with_execution_blockers',
@@ -137,6 +143,7 @@ async function main() {
     errors,
     warnings,
     documents: rows,
+    cross_reference_validation: crossReferenceValidation,
     legal_quality_boundary: 'Automated consistency and drafting-hygiene validation only. This is not independent attorney approval and does not establish legal compliance.'
   };
   fs.mkdirSync(path.resolve(process.cwd(), 'build'), { recursive: true });
@@ -145,7 +152,7 @@ async function main() {
     console.error(`legal package validation failed: ${errors.length} errors`);
     process.exit(1);
   }
-  console.log(`legal package validation passed with execution blockers: ${rows.length} documents, ${decisions.length} decision rows`);
+  console.log(`legal package validation passed with execution blockers: ${rows.length} documents, ${decisions.length} decision rows; cross-references: ${crossReferenceValidation.blocking_discrepancy_count} blocking discrepancies, ${crossReferenceValidation.report_discrepancy_count} report-mode discrepancies`);
 }
 
 main().catch((error) => {
