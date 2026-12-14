@@ -89,11 +89,16 @@ export async function completeOnboardingTaskAction(formData: FormData) {
 export async function upsertComplianceRecordAction(formData: FormData) {
   const context = await requirePermission('contractor.onboarding.manage');
   const parsed = z.object({ contractorId: uuid, recordType: z.enum(['insurance','registration','operating_authority','financial_disclosure','tax_form','safety_qualification']), identifier: z.string().max(120).optional(), effectiveDate: z.string().optional(), expirationDate: z.string().optional(), notes: z.string().max(1000).optional() }).parse(Object.fromEntries(formData));
-  const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ id: string }>(
+  if ((parsed.effectiveDate && !isIsoDateString(parsed.effectiveDate)) || (parsed.expirationDate && !isIsoDateString(parsed.expirationDate)) || (parsed.effectiveDate && parsed.expirationDate && parsed.expirationDate < parsed.effectiveDate)) redirect('/contractors?error=invalid-compliance-dates');
+  const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const contractor = await db.query(`select 1 from contractors where id=$1 and organization_id=$2`, [parsed.contractorId, context.organizationId]);
+    if (!contractor.rows[0]) redirect('/contractors?error=contractor-not-found');
+    return db.query<{ id: string }>(
     `insert into contractor_compliance_records(organization_id,contractor_id,record_type,status,identifier,effective_date,expiration_date,notes,synthetic)
      values($1,$2,$3,'submitted',$4,nullif($5,'')::date,nullif($6,'')::date,$7,true) returning id`,
     [context.organizationId, parsed.contractorId, parsed.recordType, parsed.identifier || null, parsed.effectiveDate || '', parsed.expirationDate || '', parsed.notes || null]
-  ));
+    );
+  });
   await auditLog({ organizationId: context.organizationId, contractorId: parsed.contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'contractor.compliance_record_created', entityType: 'contractor_compliance_record', entityId: result.rows[0]!.id });
   redirect('/contractors');
 }
@@ -175,6 +180,7 @@ export async function recordContractorLifecycleTransitionAction(formData: FormDa
 export async function updateEquipmentDetailsAction(formData: FormData) {
   const context = await requirePermission('equipment.write');
   const parsed = z.object({ equipmentId: uuid, acquisitionDate: z.string().optional(), acquisitionCostCents: z.coerce.number().int().min(0).optional(), financingSource: z.string().max(160).optional(), mileage: z.coerce.number().min(0).optional(), conditionStatus: z.enum(['unknown','serviceable','inspection_required','out_of_service','damaged','disposed']), warrantyExpiration: z.string().optional(), titleStatus: z.enum(['not_in_process','held_by_lessor','documentation_pending','lien_release_pending','transfer_ready','transferred','title_issue']) }).parse(Object.fromEntries(formData));
+  if ((parsed.acquisitionDate && !isIsoDateString(parsed.acquisitionDate)) || (parsed.warrantyExpiration && !isIsoDateString(parsed.warrantyExpiration))) redirect('/equipment?error=invalid-equipment-dates');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     await db.query(`update equipment_units set acquisition_date=nullif($3,'')::date,acquisition_cost_cents=$4,financing_source=$5,mileage=$6,condition_status=$7,warranty_expiration=nullif($8,'')::date,title_status=$9,updated_at=now() where organization_id=$1 and id=$2`, [context.organizationId, parsed.equipmentId, parsed.acquisitionDate || '', parsed.acquisitionCostCents ?? null, parsed.financingSource || null, parsed.mileage ?? null, parsed.conditionStatus, parsed.warrantyExpiration || '', parsed.titleStatus]);
     await db.query(`insert into equipment_history_events(organization_id,equipment_unit_id,actor_user_id,event_type,mileage,cost_cents,condition_status,payload,synthetic) values($1,$2,$3,'acquisition',$4,$5,$6,$7,true)`, [context.organizationId, parsed.equipmentId, context.session.userId, parsed.mileage ?? null, parsed.acquisitionCostCents ?? null, parsed.conditionStatus, JSON.stringify({ financingSource: parsed.financingSource || null, titleStatus: parsed.titleStatus })]);
@@ -220,7 +226,9 @@ export async function createPurchaseScheduleAction(formData: FormData) {
   }
   const sessionTokenHash = await getSessionTokenHash();
   if (!sessionTokenHash) throw new Error('Authenticated session token is required');
-  const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+  let result: string | undefined;
+  try {
+    result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const maturity = await db.query<{ maturity: string }>(`select (current_date + (($1)::text || ' weeks')::interval)::date::text maturity`, [parsed.termWeeks + parsed.deferredPaymentWeeks]);
     const financedPrincipal = Math.max(0, parsed.agreedEquipmentValueCents - parsed.initialPaymentCents);
     const rate = financingRateEquivalentPercent({ financedBalanceCents: financedPrincipal, weeklyPaymentCents: parsed.weeklyPaymentCents, termWeeks: parsed.termWeeks, startupDeferralWeeks: parsed.deferredPaymentWeeks });
@@ -250,7 +258,13 @@ export async function createPurchaseScheduleAction(formData: FormData) {
     }
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'purchase.schedule_created', entityType: 'purchase_schedule', entityId: scheduleId, afterHash: objectHash({ parsed, installments: allocation.length }) }, db);
     return scheduleId;
-  });
+    });
+  } catch (error) {
+    const message = String(error instanceof Error ? error.message : error);
+    if (message.includes('duplicate key')) redirect('/ownership-progress?error=duplicate-purchase-schedule');
+    if (message.includes('foreign key')) redirect('/ownership-progress?error=invalid-schedule-reference');
+    throw error;
+  }
   if (!result) throw new Error('purchase schedule not created');
   redirect('/ownership-progress');
 }
