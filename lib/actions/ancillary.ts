@@ -7,6 +7,7 @@ import { requireContractorContext, requirePermission } from '@/lib/auth/guard';
 import { getSessionTokenHash } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
+import { requireWritableContractorStatus } from '@/lib/contractor-write-gate';
 import { calculateAncillaryServiceEconomics, type AncillaryPricingMode } from '@/lib/finance/ancillary';
 import { ancillaryTermsCanonicalJson, ancillaryTermsDisclosureHash, ancillaryTermsPayload, ancillaryTermsSourceFromDb } from '@/lib/ancillary/terms';
 import { createTaxDeadlineNotification } from '@/lib/ancillary/tax-deadline-notifications';
@@ -66,6 +67,7 @@ export async function upsertAncillaryServiceAction(formData: FormData) {
   const legalEvidenceDocumentId = optionalString(formData, 'legalEvidenceDocumentId');
   const requiredLegal = formData.get('requiredLegalApproval') === 'on';
   if (active && requiredLegal && (legalStatus !== 'approved' || !legalEvidenceDocumentId)) ancillaryError('activation-legal-evidence-required');
+  if (!serviceId && !optionalString(formData, 'contractorCancellationSummary')) ancillaryError('cancellation-summary-required');
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       const values = [
@@ -362,6 +364,7 @@ export async function electOptionalServiceAction(formData: FormData) {
   if (!context.organizationId || !context.contractorId) redirect('/portal?ancillary_error=contractor-context-required');
   try {
     await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId, userId: context.session.userId }, async (db) => {
+      await requireWritableContractorStatus(db, context.organizationId, context.contractorId, '/portal?ancillary_error=contractor-not-active');
       const terms = await db.query(
         `select s.id service_id,s.service_key,s.name,s.category,s.revenue_classification,s.description,s.third_party_provider,s.inclusion_key,s.contractor_display_price_cents,s.contractor_display_billing_frequency,s.contractor_cancellation_summary,
                 p.price_version_id,p.version,p.contractor_price_cents,p.billing_frequency,p.cancellation_proration_method,p.terms_summary,p.effective_from::text,p.effective_to::text,p.version_hash
@@ -484,6 +487,7 @@ export async function createAncillaryChargeEventAction(formData: FormData) {
   const premium = cents(formData, 'premiumReimbursementCents');
   const commercial = cents(formData, 'commercialRevenueCents');
   if (contractorCharge < government + premium + commercial) ancillaryError('charge-components-exceed-contractor-charge');
+  if (!optionalString(formData, 'contractualBasis')) ancillaryError('contractual-basis-required');
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       const election = await db.query<{ contractor_id: string; service_catalog_id: string; responsible_legal_entity_id: string; status: string }>(

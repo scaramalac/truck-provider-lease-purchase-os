@@ -504,7 +504,7 @@ export async function reverseSettlementAction(formData: FormData) {
         `select id from approval_events where organization_id=$1 and subject_type='other' and subject_id=$2 and approval_scope='financial' and event_type='approved' and source_reference=$3`,
         [context.organizationId, reopening.settlement_line_id, approvalReference]
       );
-      if (!approval.rows[0]) throw new Error('pass-through settlement reopening requires approved correction artifact lineage');
+      if (!approval.rows[0]) redirect('/settlements?error=pass-through-lineage-required');
       const attestation = {
         chargeEventId: reopening.charge_event_id,
         cycleNumber: Number(reopening.cycle_number),
@@ -571,13 +571,13 @@ export async function reverseSettlementAction(formData: FormData) {
           `select id from journal_entries where organization_id=$1 and reversal_of_id=$2 and status='posted' order by created_at desc limit 1`,
           [context.organizationId, recognition.journal_entry_id]
         );
-        if (!existingReversal.rows[0]) throw new Error('independently reversed ancillary recognition lacks a posted reversal journal');
+        if (!existingReversal.rows[0]) redirect('/settlements?error=recognition-reversal-entry-missing');
         recognitionReversalEntryId = existingReversal.rows[0]!.id;
       } else {
         const recognitionBatch = await db.query<{ prepared_by: string; approved_by: string }>(`select prepared_by,approved_by from posting_batches where id=$1 and organization_id=$2`, [recognition.posting_batch_id, context.organizationId]);
-        if (!recognitionBatch.rows[0]?.prepared_by || !recognitionBatch.rows[0].approved_by) throw new Error('missing ancillary recognition posting actors');
+        if (!recognitionBatch.rows[0]?.prepared_by || !recognitionBatch.rows[0].approved_by) redirect('/settlements?error=recognition-actors-missing');
         const recognitionPeriod = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [context.organizationId, recognition.legal_entity_id, statement.period_end]);
-        if (!recognitionPeriod.rows[0]) throw new Error('missing open accounting period for ancillary recognition reversal');
+        if (!recognitionPeriod.rows[0]) redirect('/settlements?error=closed-or-missing-period');
         const reversalBatch = await db.query<{ id: string }>(
           `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
            values($1,$2,'ancillary_revenue_recognition',$3,'approved',$4,$5,true) returning id`,

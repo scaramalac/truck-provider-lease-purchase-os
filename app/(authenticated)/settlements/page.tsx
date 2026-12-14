@@ -61,7 +61,10 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     'negative-handling-required': 'Negative settlements require an approved handling method before approval.',
     'not-postable': 'Only approved unposted settlements can be posted.',
     'closed-or-missing-period': 'Posting blocked because the accounting period is missing or closed.',
-    'correction-decision-reason-required': 'Correction approval review and decision require a documented reason.'
+    'correction-decision-reason-required': 'Correction approval review and decision require a documented reason.',
+    'pass-through-lineage-required': 'Reversal blocked: this settlement carries pass-through charges that require an approved correction artifact before reopening.',
+    'recognition-reversal-entry-missing': 'Reversal blocked: an ancillary recognition journal was already reversed but lacks a posted reversal entry.',
+    'recognition-actors-missing': 'Reversal blocked: ancillary recognition posting actors are missing from the original batch.'
   };
   const settlementTableRows = data.settlements.rows.map((row) => ({
     id: row.id,

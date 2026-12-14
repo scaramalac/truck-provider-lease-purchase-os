@@ -17,7 +17,8 @@ function stageSort(stageCode: string) {
   return order.indexOf(stageCode) === -1 ? 99 : order.indexOf(stageCode);
 }
 
-export default async function ContractorAgreementsPage() {
+export default async function ContractorAgreementsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  const params = await searchParams;
   const context = await requireContractorContext('legal.workflow.read_self');
   const data = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
     const workflows = await db.query<{ id: string; status: string; current_stage: string; blocking_reason: string; transaction_facts: Record<string, unknown>; updated_at: string }>(
@@ -82,6 +83,7 @@ export default async function ContractorAgreementsPage() {
         <div className="min-w-0"><Pill tone="blue">Secure contractor legal profile</Pill><h1 className="mt-3 text-3xl font-bold">Agreements and signing readiness</h1><p className="mt-2 max-w-3xl text-sm leading-6 text-muted">This page shows the agreements applicable to your synthetic transaction, why each applies, and what is blocked. Internal legal research and management-only documents are excluded.</p></div>
         <Link href="/portal" className={secondaryButtonClass}><ArrowLeft className="h-4 w-4" />Portal home</Link>
       </div>
+      {params.error === 'contractor-not-active' ? <div className="rounded-2xl border border-danger/30 bg-danger/10 p-4 text-sm font-semibold text-foreground">Your contractor record is no longer active, so agreements and signing are read-only: document status remains visible but consent and signature actions cannot be submitted.</div> : null}
 
       {!data.workflow ? <Card title="No legal workflow"><Pill tone="amber">insufficient data</Pill><p className="mt-3 text-sm text-muted">No deterministic legal workflow exists for this contractor yet. Missing workflow data is not treated as approval or completion.</p></Card> : <>
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
