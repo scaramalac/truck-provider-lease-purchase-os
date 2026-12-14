@@ -113,8 +113,8 @@ describe('validation guards — hardening (adversarial crafted inputs)', () => {
     expect(legalEntityId && documentObjectId && governanceControlId && escrowAccountId && contractorId).toBeTruthy();
   });
 
-  it.each([['0x10'], ['0b11'], ['0o17'], ['1e+9'], ['Infinity']])(
-    'recordTreasuryRate: PG-inconsistent numeric %s redirects instead of raw 22023',
+  it.each([['0x10'], ['0b11'], ['0o17'], ['1e+9'], ['Infinity'], ['9999999999'], ['10000']])(
+    'recordTreasuryRate: PG-inconsistent numeric %s redirects instead of raw 22023/22003',
     async (yieldPercent) => {
       await expect(recordTreasuryRateAction(form({
         auctionDate: '2026-12-08', securityTerm: '13-week', yieldPercent,
@@ -122,6 +122,23 @@ describe('validation guards — hardening (adversarial crafted inputs)', () => {
       }))).rejects.toThrow('redirect:/escrow-reserves?error=invalid-yield-percent');
     }
   );
+
+  it.each([['2026-01-01T10:00+24:00'], ['2026-01-01T10:00-15:30'], ['2026-01-01T10:00+10:60']])(
+    'createWorkflowInstance: out-of-range UTC offset %s redirects instead of raw 22023',
+    async (deadlineAt) => {
+      await expect(createWorkflowInstanceAction(form({
+        workflowDefinitionId: fakeUuid, triggerDescription: 'synthetic trigger',
+        deadlineAt
+      }))).rejects.toThrow('redirect:/compliance?workflow_error=invalid-deadline');
+    }
+  );
+
+  it('createWorkflowInstance: in-range UTC offset passes the deadline guard', async () => {
+    await expect(createWorkflowInstanceAction(form({
+      workflowDefinitionId: fakeUuid, triggerDescription: 'synthetic trigger',
+      deadlineAt: '2026-01-01T10:00+05:30'
+    }))).rejects.toThrow('redirect:/compliance?workflow_error=definition-not-found');
+  });
 
   it('createWorkflowInstance: rolled-over Feb-30 deadline redirects instead of raw 22008', async () => {
     await expect(createWorkflowInstanceAction(form({

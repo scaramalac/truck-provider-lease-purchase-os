@@ -109,7 +109,7 @@ export async function recordTreasuryRateAction(formData: FormData) {
   const retrievalDate = requiredString(formData, 'retrievalDate');
   if (!/^https:\/\/([^/]+\.)?treasury\.gov\//.test(sourceUrl) && !/^https:\/\/home\.treasury\.gov\//.test(sourceUrl)) redirect('/escrow-reserves?error=unofficial-rate-source');
   if (!isIsoDateString(auctionDate) || !isIsoDateString(retrievalDate)) redirect('/escrow-reserves?error=invalid-rate-dates');
-  if (!isFiniteNumericString(yieldPercent) || Number(yieldPercent) < 0) redirect('/escrow-reserves?error=invalid-yield-percent');
+  if (!isFiniteNumericString(yieldPercent) || Number(yieldPercent) < 0 || Number(yieldPercent) >= 10000) redirect('/escrow-reserves?error=invalid-yield-percent');
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       const result = await db.query<{ id: string }>(
