@@ -387,22 +387,134 @@ describe('comprehensive substantive legal parity validation', () => {
       }
     }
 
-    const launchChecklist = sectionBody('same-day-launch-readiness-checklist', '3. Required driver-facing documents complete');
-    for (const ambiguous of ['program-option agreement', 'reserve agreements', 'inspection forms', 'exit forms']) {
-      expect(launchChecklist, `ambiguous TP-LP-025 reference was changed: ${ambiguous}`).toContain(ambiguous);
-    }
-    expect(sectionBody('independent-contractor-operating-agreement', '20. Entire agreement, severability, and electronic signatures')).toContain('equipment financing documents');
-    expect(sectionBody('independent-contractor-operating-agreement', '12. Term and termination')).toContain('independent equipment agreement');
-    expect(sectionBody('driver-facing-total-cost-disclosure', '8. Questions acknowledgement')).toContain('reserve agreements');
     expect(sectionBody('driver-facing-total-cost-disclosure', '8. Questions acknowledgement')).toContain('sample settlement');
-    expect(sectionBody('independent-contractor-operating-agreement', '10. Equipment lease-purchase relationship')).toContain('separate Lease-Purchase Agreement and Equipment Schedule');
     expect(sectionBody('equipment-lease-part-376-addendum', '1. Parties, equipment, and duration')).toContain('attached Equipment Schedule');
     expect(sectionBody('equipment-lease-part-376-addendum', '13. Identification devices and termination receipt')).not.toContain('TP-LP-018 Equipment Return Checklist');
     expect(sectionBody('trailer-interchange-lease-addendum', '1. Trailer identification and possession')).toContain('attached trailer inspection report');
-    expect(sectionBody('equipment-group-tri-party-lease-consent', '10. Required attachments')).toContain('Equipment Schedule; carrier equipment lease');
-    expect(sectionBody('equipment-group-tri-party-lease-consent', '10. Required attachments')).toContain('contractor equipment-source selection acknowledgment');
-    expect(sectionBody('lease-purchase-agreement', 'Financing cost disclosure')).toContain('Equipment Schedule and Equipment Purchase and Financial Disclosure');
-    expect(sectionBody('security-interest-ucc-authorization', '2. Security interest granted')).toContain('Lease-Purchase Agreement and Equipment Schedule');
+  });
+
+  it('COORD-W3 applies register mechanical corrections RR-044/046/049/059/036/029', () => {
+    // RR-044 remaining stale self-title in TP-LP-028 section 1.
+    expect(sectionBody('equipment-group-tri-party-lease-consent', '1. Parties and structural chain')).toContain('This Equipment Financing Election, Related-Party Disclosure and Carrier Consent is entered into by');
+    const allSource = documents.map((document) => sourceText(document.sections)).join('\n');
+    expect(allSource).not.toContain('Tri-Party Lease Consent and Acknowledgment');
+
+    // RR-046 launch-checklist controlled aliases with exact candidate IDs.
+    const launchChecklist = sectionBody('same-day-launch-readiness-checklist', '3. Required driver-facing documents complete');
+    for (const controlled of [
+      'TP-LP-003 Accelerated Lease-Purchase Agreement',
+      'TP-LP-004 Walk-Away Lease Option Addendum',
+      'TP-LP-031 Trailer Program Selection and Cost Disclosure',
+      'TP-LP-005 Equipment Schedule',
+      'TP-LP-008 Maintenance Reserve Agreement',
+      'TP-LP-009 Tire Reserve Agreement',
+      'TP-LP-010 Security Escrow Agreement',
+      'TP-LP-014 Equipment Delivery and Condition Report',
+      'TP-LP-018 Equipment Return Checklist',
+      'TP-LP-017 Walk-Away / Voluntary Termination Notice',
+      'TP-LP-019 Final Settlement Statement'
+    ]) {
+      expect(launchChecklist, `TP-LP-025 missing controlled candidate ${controlled}`).toContain(controlled);
+    }
+    for (const ambiguous of ['program-option agreement', 'reserve agreements', 'inspection forms', 'exit forms']) {
+      expect(launchChecklist, `ambiguous TP-LP-025 reference remains: ${ambiguous}`).not.toContain(ambiguous);
+    }
+
+    // RR-049 financing-chain integration across the stale lease-purchase-only references.
+    const operatingRelationship = sectionBody('independent-contractor-operating-agreement', '10. Equipment lease-purchase relationship');
+    expect(operatingRelationship).toContain('TP-LP-003 Accelerated Lease-Purchase Agreement or TP-LP-038 Equipment Purchase Agreement');
+    expect(operatingRelationship).toContain('TP-LP-039 Equipment Financing Cost and Payment Schedule Disclosure');
+    expect(operatingRelationship).not.toContain('separate Lease-Purchase Agreement and Equipment Schedule');
+    for (const heading of ['3. Bill of sale language', '4. Lien release']) {
+      expect(sectionBody('title-transfer-bill-sale-lien-release', heading)).toContain('TP-LP-003 Accelerated Lease-Purchase Agreement or TP-LP-038 Equipment Purchase Agreement');
+    }
+    const securityInterest = sectionBody('security-interest-ucc-authorization', '2. Security interest granted');
+    expect(securityInterest).toContain('TP-LP-003 Accelerated Lease-Purchase Agreement or TP-LP-038 Equipment Purchase Agreement');
+    expect(securityInterest).not.toContain('Lease-Purchase Agreement and Equipment Schedule');
+    for (const heading of ['Financing cost disclosure', 'Financing cost, rate and payment allocation controls']) {
+      const body = sectionBody('lease-purchase-agreement', heading);
+      expect(body).toContain('TP-LP-005 Equipment Schedule');
+      expect(body).toContain('TP-LP-032 Equipment Purchase and Financial Disclosure or TP-LP-039 Equipment Financing Cost and Payment Schedule Disclosure');
+    }
+    const attachments = sectionBody('equipment-group-tri-party-lease-consent', '10. Required attachments');
+    for (const controlled of [
+      'TP-LP-003 Accelerated Lease-Purchase Agreement or TP-LP-038 Equipment Purchase Agreement',
+      'TP-LP-005 Equipment Schedule',
+      'TP-LP-039 Equipment Financing Cost and Payment Schedule Disclosure',
+      'TP-LP-041 Equipment Default, Cure, Repossession and Disposition Procedure',
+      'TP-LP-002 Equipment Lease and 49 CFR Part 376 Addendum',
+      'TP-LP-040 Contractor Equipment Financing Election and Related-Party Acknowledgment'
+    ]) {
+      expect(attachments, `TP-LP-028 attachments missing ${controlled}`).toContain(controlled);
+    }
+    expect(attachments).not.toContain('contractor equipment-source selection acknowledgment');
+    expect(attachments).not.toContain('Equipment Schedule; carrier equipment lease');
+
+    // RR-059 controlled-alias definitions and exact IDs.
+    const entireAgreement = sectionBody('independent-contractor-operating-agreement', '20. Entire agreement, severability, and electronic signatures');
+    expect(entireAgreement).toContain('TP-LP-038 Equipment Purchase Agreement');
+    expect(entireAgreement).toContain('TP-LP-040 Contractor Equipment Financing Election and Related-Party Acknowledgment');
+    expect(entireAgreement).not.toContain('equipment financing documents');
+    expect(sectionBody('independent-contractor-operating-agreement', '12. Term and termination')).not.toContain('independent equipment agreement');
+    expect(sectionBody('independent-contractor-operating-agreement', '12. Term and termination')).toContain('TP-LP-003 Accelerated Lease-Purchase Agreement or TP-LP-038 Equipment Purchase Agreement');
+    expect(sectionBody('independent-contractor-operating-agreement', '18. Assignment and amendment')).not.toContain('independent equipment financing agreement');
+    for (const [slug, heading] of [
+      ['compensation-accessorial-addendum', '6. Weekly settlement comparison'],
+      ['walk-away-voluntary-termination-notice', '6. Final settlement and refunds'],
+      ['driver-facing-total-cost-disclosure', '6. Walk-away and exit disclosure']
+    ] as Array<[string, string]>) {
+      const body = sectionBody(slug, heading);
+      expect(body, `${slug} ${heading} missing reserve controlled alias`).toContain('TP-LP-008 Maintenance Reserve Agreement, TP-LP-009 Tire Reserve Agreement, or TP-LP-010 Security Escrow Agreement');
+    }
+    const questionsAck = sectionBody('driver-facing-total-cost-disclosure', '8. Questions acknowledgement');
+    expect(questionsAck).toContain('TP-LP-008 Maintenance Reserve Agreement, TP-LP-009 Tire Reserve Agreement, and TP-LP-010 Security Escrow Agreement');
+    expect(questionsAck).not.toContain('reserve agreements');
+    expect(sectionBody('walk-away-lease-option-addendum', '9. Final accounting')).toContain('provide a TP-LP-019 Final Settlement Statement showing');
+    expect(sectionBody('security-escrow-agreement', '5. Return conditions')).toContain('[TP-LP-019 Final Settlement Statement complete');
+    expect(sectionBody('equipment-group-tri-party-lease-consent', '9. Termination coordination')).toContain('completion of the TP-LP-019 Final Settlement Statement');
+    expect(sectionBody('driver-facing-total-cost-disclosure', '6. Walk-away and exit disclosure')).toContain('the written procedure in TP-LP-004 Walk-Away Lease Option Addendum and TP-LP-017 Walk-Away / Voluntary Termination Notice, as applicable');
+    expect(sectionBody('downtime-repair-market-hardship-policy', '9. Exit protection')).toContain('the written procedure in TP-LP-004 Walk-Away Lease Option Addendum and TP-LP-017 Walk-Away / Voluntary Termination Notice, as applicable');
+    expect(allSource).not.toContain('written walk-away or termination procedure');
+    expect(sectionBody('equipment-schedule', '1. Equipment identification')).toContain('TP-LP-014 Equipment Delivery and Condition Report date');
+    expect(sectionBody('equipment-purchase-financial-disclosure', '1. Equipment and transaction identification')).toContain('TP-LP-014 Equipment Delivery and Condition Report date');
+    expect(sectionBody('equipment-schedule', '6. Warranty and maintenance baseline')).toContain('position-by-position tire section of TP-LP-014 Equipment Delivery and Condition Report');
+    expect(allSource).not.toContain('Equipment condition report date');
+    expect(sectionBody('equipment-group-tri-party-lease-consent', '8. Repossession and disposition controls')).not.toContain('the direct equipment agreement,');
+    expect(sectionBody('equipment-group-tri-party-lease-consent', '9. Termination coordination')).toContain('that controlled equipment-financing agreement terminates');
+
+    // RR-036 tax-calendar wording corrections.
+    const taxBaselines = sectionBody('ancillary-tax-permit-maintenance-rental-terms', '2. Tax and registration filing services');
+    for (const required of [
+      'reclassification to monthly filing when prior-calendar-year HUT liability exceeds $12,000',
+      'annual filing when prior-calendar-year HUT liability is $1,200 or less',
+      'Kentucky KYU quarterly filing even when zero miles were traveled',
+      'electronic filing required when tax is paid for two or more trucks',
+      'Oregon weight-mile monthly reporting by default',
+      'quarterly reporting available only through an approved ODOT election or designation'
+    ]) {
+      expect(taxBaselines, `tax baselines missing ${required}`).toContain(required);
+    }
+    expect(taxBaselines).not.toContain('including zero-mile filing, New Mexico weight-distance quarterly due the last day of the following month and electronic filing requirements, and Oregon weight-mile reports subject to ODOT filing frequency and due-date rules');
+
+    // RR-029 stress-test assumption labels; published arithmetic must remain byte-identical.
+    const stressTest = sectionBody('downtime-repair-market-hardship-policy', '7. Market downturn, $3-per-mile downturn, and $2-per-mile stress test');
+    for (const required of [
+      '$4/net-gallon fuel sensitivity input',
+      '$5.091 effective fuel input used in TP-LP-006 Compensation and Accessorial Addendum',
+      'fixed 77% contractor share with no compensation-percentage escalation',
+      'independent-lessor obligation payable directly by default rather than a presumed carrier settlement deduction',
+      '16.5% deadhead',
+      'approximately $1,954 before tax',
+      'approximately $2,645 before tax',
+      'approximately $3,681 before tax',
+      'approximately $29 before tax',
+      'approximately $335 before tax',
+      'approximately $793 before tax'
+    ]) {
+      expect(stressTest, `stress test missing ${required}`).toContain(required);
+    }
+    expect(stressTest).not.toContain('same baseline assumptions as the program examples');
+    expect(stressTest).not.toContain('77% start share');
   });
 
 });
