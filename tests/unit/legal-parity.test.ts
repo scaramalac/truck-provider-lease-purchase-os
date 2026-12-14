@@ -238,7 +238,11 @@ describe('comprehensive substantive legal parity validation', () => {
       ['equipment-group-tri-party-lease-consent', 'Contractor (equipment lessee under the direct equipment agreement and equipment owner/lessor to Carrier) legal name'],
       ['downtime-repair-market-hardship-policy', 'Contractor legal name'],
       ['part-376-schedule-a-operating-cost-allocation', 'Contractor (equipment owner/lessor) legal name'],
-      ['trailer-program-selection-cost-disclosure', 'Contractor legal name']
+      ['trailer-program-selection-cost-disclosure', 'Contractor legal name'],
+      ['equipment-purchase-agreement', 'Contractor (equipment financing obligor) legal name'],
+      ['equipment-financing-cost-payment-disclosure', 'Contractor (equipment financing disclosure recipient) legal name'],
+      ['contractor-equipment-financing-election-acknowledgment', 'Contractor (equipment financing election declarant) legal name'],
+      ['equipment-default-cure-repossession-disposition-procedure', 'Contractor (equipment financing obligor) legal name']
     ]);
 
     for (const [slug, label] of expectedLabels) {
