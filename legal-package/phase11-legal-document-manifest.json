@@ -2,7 +2,7 @@
   "manifestVersion": "1.0.0-phase11-discovery-synthetic",
   "deterministicGeneratedFrom": {
     "inventoryPath": "legal-package/document-inventory.json",
-    "inventorySha256": "fc334e87772f576e224fa20660d1635812ee349ed18af658d455860a20cae2bd",
+    "inventorySha256": "2853ccc2c02c7fb72e0f10101e7d53122eeba917df653a7806cb6cb8c5510450",
     "assessmentPath": "legal-package/legal-document-assessments.json"
   },
   "generationMode": "deterministic; no execution approval inferred",
@@ -2192,7 +2192,15 @@
       "executionBlockingEffect": "equipment_return_closeout",
       "legalAuthority": "pending legal requirements traceability and licensed counsel review",
       "operationalStatus": "blocked_for_execution",
-      "dependencies": [],
+      "dependencies": [
+        {
+          "dependencyType": "cross_reference",
+          "referencedSlug": "trailer-inspection-report",
+          "referencedDocumentId": "TP-LP-046",
+          "resolutionStatus": "resolved_in_inventory",
+          "blocking": true
+        }
+      ],
       "blockingExceptions": [
         "document_not_approved_for_signature",
         "licensed_counsel_review_required",
