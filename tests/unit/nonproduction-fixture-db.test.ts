@@ -118,7 +118,7 @@ describe('non-production migration-owner fixture access', () => {
       unclassified_exact_target_access_count: evaluation.counts.unclassified_exact_target_access_count,
       post_behavior_evidence_in_migration_fixture_count: evaluation.counts.post_behavior_evidence_in_migration_fixture_count,
       sign_in_arrangement_secret_ciphertext_readback_count: evaluation.counts.sign_in_arrangement_secret_ciphertext_readback_count,
-      sensitive_conformance_oracle_output_count: evaluation.counts.sensitive_conformance_oracle_output_count,
+      sensitive_evidence_output_count: evaluation.counts.sensitive_evidence_output_count, conformance_oracle_dml_count: evaluation.counts.conformance_oracle_dml_count,
       stale_or_unmatched_exemption_count: evaluation.counts.stale_or_unmatched_exemption_count,
       physical_wrapper_unproven_count: evaluation.counts.physical_wrapper_unproven_count,
       unjustified_target_free_migration_fixture_callback_count: evaluation.counts.unjustified_target_free_migration_fixture_callback_count
@@ -129,7 +129,7 @@ describe('non-production migration-owner fixture access', () => {
       unclassified_exact_target_access_count: 0,
       post_behavior_evidence_in_migration_fixture_count: 0,
       sign_in_arrangement_secret_ciphertext_readback_count: 0,
-      sensitive_conformance_oracle_output_count: 0,
+      sensitive_evidence_output_count: 0, conformance_oracle_dml_count: 0,
       stale_or_unmatched_exemption_count: 0,
       physical_wrapper_unproven_count: 0,
       unjustified_target_free_migration_fixture_callback_count: 0
@@ -178,9 +178,9 @@ describe('non-production migration-owner fixture access', () => {
       'sql-shape-comment-prefixed-select',
       'sql-shape-truncate-target',
       'sql-shape-copy-target',
-      'registered-oracle-negative-control',
-      'target-free-business-negative-control',
-      'migration-arrangement-negative-control'
+      'registered-oracle-negative-control', 'oracle-dml-ineligible-registration', 'oracle-dml-outside-conformance', 'oracle-nonselect-registry-validation', 'oracle-nonselect-forged-match-still-fires',
+      'target-free-business-negative-control', 'arrangement-dml-unregistered-fails', 'registered-arrangement-dml-negative', 'sensitive-evidence-probe-lane', 'sensitive-evidence-arrangement-lane',
+      'migration-arrangement-negative-control', 'sensitive-evidence-runtime-lane-excluded', 'sensitive-evidence-aggregate-exception', 'conformance-oracle-dml-count', 'sensitive-evidence-returning-oracle', 'sensitive-evidence-returning-arrangement', 'sensitive-evidence-returning-probe', 'arrangement-dml-no-returning-negative'
     ]));
   });
 

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { analyzeRepository, evaluateGateCRepositoryScan, gateCFinalClosureReady, gateCScannerImplementationFiles, gateCTargetTables } from './gate-c-evidence-scan';
-import { gateCScanRegistry } from './gate-c-evidence-registry';
+import { gateCScanRegistry, validateGateCRegistry } from './gate-c-evidence-registry';
 import { runGateCPositiveControls } from './gate-c-positive-controls';
 
 const scannerFiles = gateCScannerImplementationFiles;
@@ -59,6 +59,7 @@ function scannerRevisionHash(root: string) {
 
 function coreArtifact(rootInput: string, integrationBaselineSha: string, implementationCommitSha: string) {
   const root = path.resolve(rootInput);
+  validateGateCRegistry();
   const analyses = analyzeRepository({ root });
   const evaluation = evaluateGateCRepositoryScan(analyses);
   const rows = evaluation.rows;

@@ -2539,3 +2539,10 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     presence: "required",
   },
 ];
+
+export function validateGateCRegistry(registry: GateCRegistryEntry[] = gateCScanRegistry): void {
+  const ineligible = registry.filter((entry) => entry.wrapper === 'migrationDb' && entry.operation !== 'select');
+  if (ineligible.length) {
+    throw new Error(`Gate-C registry validation failed: migrationDb conformance-oracle registrations are select-only and non-select oracle-lane access is ineligible for registration: ${ineligible.map((entry) => entry.id).join(', ')}`);
+  }
+}

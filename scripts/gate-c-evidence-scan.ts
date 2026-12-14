@@ -3,7 +3,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
-import { gateCScanRegistry, type GateCRegistryEntry } from './gate-c-evidence-registry';
+import { gateCScanRegistry, validateGateCRegistry, type GateCRegistryEntry } from './gate-c-evidence-registry';
 
 export const gateCTargetTables = [
   'users',
@@ -15,6 +15,19 @@ export const gateCTargetTables = [
   'permissions',
   'role_permissions'
 ] as const;
+
+export const sensitiveEvidenceOutputLanes: ReadonlySet<GateCLane> = new Set([
+  'migrationDb',
+  'migrationFixtureDb',
+  'migrationOwnerDbClient',
+  'migrationArrangementMixed',
+  'ambiguousMigration',
+  'runtimeLaneProbeDb'
+]);
+
+const conformanceOracleDmlOperations: ReadonlySet<string> = new Set([
+  'insert', 'update', 'delete', 'truncate', 'copy', 'merge', 'alter', 'drop', 'lock', 'other'
+]);
 
 export type GateCWrapper = 'migrationDb' | 'migrationFixtureDb' | 'migrationOwnerDbClient' | 'systemDb' | 'withDbContext' | 'runtimeLaneProbeDb';
 export type GateCLane = GateCWrapper | 'unwrapped' | 'mixed' | 'migrationArrangementMixed' | 'ambiguousMigration';
@@ -739,13 +752,13 @@ export type GateCScanViolation = {
     | 'unresolved_interpolated_sql'
     | 'unclassified_exact_target_access'
     | 'unregistered_runtime_exact_target_access'
-    | 'unregistered_migration_fixture_read'
-    | 'unregistered_conformance_oracle_read'
+    | 'unregistered_migration_fixture_access'
+    | 'unregistered_conformance_oracle_access'
     | 'oracle_outside_conformance_suite'
     | 'physical_wrapper_unproven'
     | 'unjustified_target_free_migration_fixture_callback'
     | 'sign_in_arrangement_secret_ciphertext_readback'
-    | 'sensitive_conformance_oracle_output'
+    | 'sensitive_evidence_output'
     | 'stale_or_unmatched_exemption';
   file: string;
   line: number;
@@ -770,7 +783,8 @@ export type GateCScanEvaluation = {
     approved_runtime_lane_exact_target_access_count: number;
     post_behavior_evidence_in_migration_fixture_count: number;
     sign_in_arrangement_secret_ciphertext_readback_count: number;
-    sensitive_conformance_oracle_output_count: number;
+    sensitive_evidence_output_count: number;
+    conformance_oracle_dml_count: number;
     stale_or_unmatched_exemption_count: number;
     physical_wrapper_unproven_count: number;
     unjustified_target_free_migration_fixture_callback_count: number;
@@ -826,6 +840,105 @@ function stripCastExpressions(value: string): string {
     index = end + 1;
   }
   return out;
+}
+
+function splitProjectionItems(text: string): string[] {
+  const outputItems: string[] = [];
+  let depth = 0;
+  let current = '';
+  for (const character of text) {
+    if (character === '(') depth += 1;
+    if (character === ')') depth -= 1;
+    if (character === ',' && depth === 0) {
+      outputItems.push(current.trim());
+      current = '';
+    } else {
+      current += character;
+    }
+  }
+  if (current.trim()) outputItems.push(current.trim());
+  return outputItems;
+}
+
+function sensitiveOutputClauseEvents(sql: string) {
+  const events: Array<{ kind: 'semi' | 'returning'; pos: number; end: number }> = [];
+  let depth = 0;
+  let quote: string | null = null;
+  let dollarQuote: string | null = null;
+  let index = 0;
+  while (index < sql.length) {
+    const character = sql[index]!;
+    if (dollarQuote) {
+      if (sql.startsWith(dollarQuote, index)) {
+        index += dollarQuote.length;
+        dollarQuote = null;
+      } else {
+        index += 1;
+      }
+      continue;
+    }
+    if (quote) {
+      if (character === quote) {
+        if (sql[index + 1] === quote) index += 1;
+        else quote = null;
+      }
+      index += 1;
+      continue;
+    }
+    if (character === "'") { quote = "'"; index += 1; continue; }
+    if (character === '"') { quote = '"'; index += 1; continue; }
+    if (character === '$') {
+      const tag = /^\$[A-Za-z_][A-Za-z0-9_]*\$|^\$\$/.exec(sql.slice(index))?.[0];
+      if (tag) {
+        dollarQuote = tag;
+        index += tag.length;
+        continue;
+      }
+    }
+    if (character === '(') { depth += 1; index += 1; continue; }
+    if (character === ')') { depth = Math.max(0, depth - 1); index += 1; continue; }
+    if (depth === 0 && /[a-z_]/i.test(character)) {
+      const word = /^[a-z_][a-z0-9_]*/i.exec(sql.slice(index))?.[0] ?? '';
+      const previous = sql[index - 1];
+      if (word.toLowerCase() === 'returning' && (previous === undefined || !/[a-z0-9_$]/i.test(previous))) {
+        events.push({ kind: 'returning', pos: index, end: index + word.length });
+      }
+      index += word.length;
+      continue;
+    }
+    if (depth === 0 && character === ';') events.push({ kind: 'semi', pos: index, end: index + 1 });
+    index += 1;
+  }
+  return events;
+}
+
+function returningProjectionTexts(sql: string): string[] {
+  const events = sensitiveOutputClauseEvents(sql);
+  const segments: string[] = [];
+  for (let eventIndex = 0; eventIndex < events.length; eventIndex += 1) {
+    const event = events[eventIndex]!;
+    if (event.kind !== 'returning') continue;
+    let segmentEnd = sql.length;
+    for (let cursor = eventIndex + 1; cursor < events.length; cursor += 1) {
+      if (events[cursor]!.pos >= event.end) {
+        segmentEnd = events[cursor]!.pos;
+        break;
+      }
+    }
+    segments.push(sql.slice(event.end, segmentEnd));
+  }
+  return segments;
+}
+
+function sensitiveOutputProjectionTexts(row: QueryScanRow): string[] {
+  const normalizedSql = stripSqlComments(row.normalizedSql ?? '');
+  const texts: string[] = [];
+  if (row.statementType === 'select') {
+    const selectHead = /^select\s+(.*?)\s+from\s+/i.exec(normalizedSql)?.[1];
+    if (selectHead !== undefined) texts.push(selectHead);
+  }
+  texts.push(...returningProjectionTexts(normalizedSql));
+  return texts;
 }
 
 function normalizeSensitiveOutputItem(item: string) {
@@ -972,26 +1085,15 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
     }
 
 
-    if (row.effectiveWrapper === 'migrationDb' && row.statementType === 'select' && row.normalizedSql) {
-      const selectHead = /^select\s+(.*?)\s+from\s+/i.exec(row.normalizedSql)?.[1] ?? '';
-      const outputItems: string[] = [];
-      let depth = 0;
-      let current = '';
-      for (const character of selectHead) {
-        if (character === '(') depth += 1;
-        if (character === ')') depth -= 1;
-        if (character === ',' && depth === 0) {
-          outputItems.push(current.trim());
-          current = '';
-        } else {
-          current += character;
-        }
-      }
-      if (current.trim()) outputItems.push(current.trim());
-      const directSensitiveOutput = outputItems.some((item) => /^(?:[a-z_][a-z0-9_]*\.)?(?:password_hash|token_hash|secret_ciphertext|session_token_hash)(?:\s+(?:as\s+)?[a-z_][a-z0-9_]*)?$/i.test(normalizeSensitiveOutputItem(item)));
+    if (sensitiveEvidenceOutputLanes.has(row.effectiveWrapper) && row.normalizedSql) {
+      const directSensitiveOutput = sensitiveOutputProjectionTexts(row).some((projectionText) => splitProjectionItems(projectionText).some((item) => /^(?:[a-z_][a-z0-9_]*\.)?(?:password_hash|token_hash|secret_ciphertext|session_token_hash)(?:\s+(?:as\s+)?[a-z_][a-z0-9_]*)?$/i.test(normalizeSensitiveOutputItem(item))));
       if (directSensitiveOutput) {
-        violations.push(violationFor(row, 'sensitive_conformance_oracle_output', 'conformance oracle selects sensitive material directly instead of boolean/count-only output', match?.id));
+        violations.push(violationFor(row, 'sensitive_evidence_output', 'non-production evidence lane projects sensitive material into a result set instead of boolean/count-only output', match?.id));
       }
+    }
+
+    if (row.effectiveWrapper === 'migrationDb' && row.statementType !== 'select') {
+      violations.push(violationFor(row, 'unregistered_conformance_oracle_access', 'non-select migration-owner oracle-lane access is ineligible for registration; the oracle lane legitimates select-only conformance evidence', match?.id));
     }
 
     const physicalProofEscalated = Boolean(match?.disposition.startsWith('external-pending-'));
@@ -1005,10 +1107,10 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
       } else if (row.effectiveWrapper === 'ambiguousMigration') {
         violations.push(violationFor(row, 'unregistered_runtime_exact_target_access', 'exact-target access is reachable through multiple distinct migration lane semantics including an oracle lane; per-lane meaning is ambiguous and cannot be collapsed'));
       } else if (row.effectiveWrapper === 'migrationFixtureDb' || row.effectiveWrapper === 'migrationOwnerDbClient' || row.effectiveWrapper === 'migrationArrangementMixed') {
-        if (row.statementType === 'select') violations.push(violationFor(row, 'unregistered_migration_fixture_read', 'exact-target migration-owner fixture read is not individually registered as arrangement/test-control'));
+        violations.push(violationFor(row, 'unregistered_migration_fixture_access', 'exact-target migration-owner fixture access is not individually registered as arrangement/test-control'));
       } else if (row.effectiveWrapper === 'migrationDb') {
         if (!isConformanceSuiteFile(row.file)) violations.push(violationFor(row, 'oracle_outside_conformance_suite', 'migration-owner oracle lane used outside the conformance-suite pattern'));
-        if (row.statementType === 'select') violations.push(violationFor(row, 'unregistered_conformance_oracle_read', 'migration-owner conformance oracle read is not individually registered'));
+        if (row.statementType === 'select') violations.push(violationFor(row, 'unregistered_conformance_oracle_access', 'migration-owner conformance oracle read is not individually registered'));
       } else {
         violations.push(violationFor(row, 'unregistered_runtime_exact_target_access', `exact-target ${row.statementType} access remains on runtime/untrusted lane ${row.effectiveWrapper}`));
       }
@@ -1048,12 +1150,13 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
       unresolved_sql_count: count('unresolved_sql'),
       unresolved_interpolated_sql_count: count('unresolved_interpolated_sql'),
       runtime_exact_target_dml_count: violations.filter((violation) => violation.kind === 'unregistered_runtime_exact_target_access' && ['insert', 'update', 'delete'].includes(violation.operation)).length,
-      unclassified_exact_target_access_count: count('unclassified_exact_target_access') + count('unregistered_runtime_exact_target_access') + count('unregistered_migration_fixture_read') + count('unregistered_conformance_oracle_read'),
+      unclassified_exact_target_access_count: count('unclassified_exact_target_access') + count('unregistered_runtime_exact_target_access') + count('unregistered_migration_fixture_access') + count('unregistered_conformance_oracle_access'),
       runtime_lane_exact_target_access_count: runtimeRows.length,
       approved_runtime_lane_exact_target_access_count: approvedRuntimeRows.length,
-      post_behavior_evidence_in_migration_fixture_count: count('unregistered_migration_fixture_read'),
+      post_behavior_evidence_in_migration_fixture_count: count('unregistered_migration_fixture_access'),
       sign_in_arrangement_secret_ciphertext_readback_count: count('sign_in_arrangement_secret_ciphertext_readback'),
-      sensitive_conformance_oracle_output_count: count('sensitive_conformance_oracle_output'),
+      sensitive_evidence_output_count: count('sensitive_evidence_output'),
+      conformance_oracle_dml_count: violations.filter((violation) => violation.kind === 'unregistered_conformance_oracle_access' && conformanceOracleDmlOperations.has(violation.operation)).length,
       stale_or_unmatched_exemption_count: count('stale_or_unmatched_exemption'),
       physical_wrapper_unproven_count: count('physical_wrapper_unproven'),
       unjustified_target_free_migration_fixture_callback_count: count('unjustified_target_free_migration_fixture_callback')
@@ -1062,6 +1165,7 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
 }
 
 export function evaluateGateCRepositoryScan(analyses: FileAnalysis[], registry: GateCRegistryEntry[] = gateCScanRegistry): GateCScanEvaluation & { rows: QueryScanRow[] } {
+  validateGateCRegistry(registry);
   const rows = scanProjectAnalyses(analyses);
   const evaluation = evaluateGateCScan(rows, registry);
   const callbackViolations = evaluateMigrationFixtureCallbacks(analyses, rows, registry);

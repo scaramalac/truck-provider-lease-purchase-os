@@ -1,4 +1,4 @@
-import type { GateCRegistryEntry } from './gate-c-evidence-registry';
+import { validateGateCRegistry, type GateCRegistryEntry } from './gate-c-evidence-registry';
 import { analyzeQueryText, evaluateGateCRepositoryScan, evaluateGateCScan, gateCTargetTables } from './gate-c-evidence-scan';
 
 export type GateCPositiveControlResult = {
@@ -25,6 +25,7 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
       export async function migrationDb<T>(work: (db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }) => Promise<T>) { return withDbContext({ actorType: 'system' }, work) as Promise<T>; }
       export async function migrationFixtureDb<T>(work: (db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }) => Promise<T>) { return withDbContext({ actorType: 'system' }, work) as Promise<T>; }
       export async function migrationOwnerDbClient<T>(work: (client: unknown) => Promise<T>) { const client = await getPool().connect(); try { return await work(client); } finally { client.release(); } }
+      export async function runtimeLaneProbeDb<T>(work: (db: { query: (sql: string, params?: unknown[]) => Promise<unknown> }) => Promise<T>) { return withDbContext({ actorType: 'system' }, work) as Promise<T>; }
     `
   };
   const directCases = Object.fromEntries(gateCTargetTables.flatMap((table, tableIndex) => [
@@ -170,6 +171,54 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
     'tests/generated/sql-copy.ts': `
       import { systemDb } from '@/lib/db';
       export async function copyShape() { await systemDb(async (db) => db.query('copy users from stdin')); }
+    `,
+    'tests/contracts/oracle-dml-insert.ts': `
+      import { migrationDb } from '@/scripts/fixture-db';
+      export async function oracleInsert() { await migrationDb(async (db) => db.query('insert into users(id) values ($1)', ['u'])); }
+    `,
+    'tests/generated/oracle-dml-update.ts': `
+      import { migrationDb } from '@/scripts/fixture-db';
+      export async function oracleUpdate() { await migrationDb(async (db) => db.query('update users set id=$1 where id=$2', ['u','v'])); }
+    `,
+    'tests/contracts/oracle-dml-delete.ts': `
+      import { migrationDb } from '@/scripts/fixture-db';
+      export async function oracleDelete() { await migrationDb(async (db) => db.query('delete from users where id=$1', ['u'])); }
+    `,
+    'tests/generated/arrangement-dml-unregistered.ts': `
+      import { migrationFixtureDb } from '@/scripts/fixture-db';
+      export async function unregisteredArrangementDml() { await migrationFixtureDb(async (db) => db.query('insert into auth_sessions(id) values ($1)', ['s'])); }
+    `,
+    'tests/generated/probe-sensitive.ts': `
+      import { runtimeLaneProbeDb } from '@/scripts/fixture-db';
+      export async function probeSensitive() { await runtimeLaneProbeDb(async (db) => db.query('select password_hash from users')); }
+    `,
+    'tests/contracts/arrangement-sensitive.ts': `
+      import { migrationFixtureDb } from '@/scripts/fixture-db';
+      export async function arrangementSensitive() { await migrationFixtureDb(async (db) => db.query('select password_hash from users')); }
+    `,
+    'tests/generated/runtime-sensitive-negative.ts': `
+      import { systemDb } from '@/lib/db';
+      export async function runtimeSensitive() { await systemDb(async (db) => db.query('select password_hash from users')); }
+    `,
+    'tests/contracts/oracle-aggregate-negative.ts': `
+      import { migrationDb } from '@/scripts/fixture-db';
+      export async function oracleAggregate() { await migrationDb(async (db) => db.query('select count(*) from users')); }
+    `,
+    'tests/contracts/oracle-boolean-negative.ts': `
+      import { migrationDb } from '@/scripts/fixture-db';
+      export async function oracleBoolean() { await migrationDb(async (db) => db.query('select (password_hash = $1) matches from users', ['x'])); }
+    `,
+    'tests/contracts/oracle-returning-sensitive.ts': `
+      import { migrationDb } from '@/scripts/fixture-db';
+      export async function oracleReturning() { await migrationDb(async (db) => db.query('insert into users(id) values ($1) returning password_hash', ['u'])); }
+    `,
+    'tests/contracts/arrangement-returning-sensitive.ts': `
+      import { migrationFixtureDb } from '@/scripts/fixture-db';
+      export async function arrangementReturning() { await migrationFixtureDb(async (db) => db.query('update users set id=$1 returning token_hash', ['u'])); }
+    `,
+    'tests/generated/probe-returning-sensitive.ts': `
+      import { runtimeLaneProbeDb } from '@/scripts/fixture-db';
+      export async function probeReturning() { await runtimeLaneProbeDb(async (db) => db.query('delete from users where id=$1 returning secret_ciphertext', ['u'])); }
     `
   };
   const analyses = Object.entries(files).map(([file, text]) => analyzeQueryText(file, text));
@@ -190,7 +239,26 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
     approvalSource: 'Gate-C positive control',
     presence: 'required'
   };
-  const evaluation = evaluateGateCRepositoryScan(analyses, [oracleRegistration]);
+  const discoveryEvaluation = evaluateGateCRepositoryScan(analyses, [oracleRegistration]);
+  const arrangementRow = discoveryEvaluation.rows.find((row) => row.file === 'tests/generated/migration-fixture-arrangement.ts');
+  const arrangementRegistration: GateCRegistryEntry = {
+    id: 'positive-arrangement-registration',
+    file: arrangementRow?.file ?? 'tests/generated/migration-fixture-arrangement.ts',
+    line: arrangementRow?.line ?? 0,
+    sqlSha256: arrangementRow?.sqlSha256 ?? '',
+    wrapper: arrangementRow?.effectiveWrapper ?? 'migrationFixtureDb',
+    targetTables: [...(arrangementRow?.targetTables ?? [])],
+    operation: arrangementRow?.statementType ?? 'insert',
+    classification: 'scan-control',
+    disposition: 'positive-control exact arrangement registration',
+    owner: 'Gate-C positive control',
+    justification: 'Proves physically wrapped arrangement DML is exempt only when exactly registered.',
+    dataClassification: 'synthetic fixture arrangement',
+    removalCondition: 'positive control only',
+    approvalSource: 'Gate-C positive control',
+    presence: 'required'
+  };
+  const evaluation = evaluateGateCRepositoryScan(analyses, [oracleRegistration, arrangementRegistration]);
   const stale = evaluateGateCScan([], [{
     ...oracleRegistration,
     id: 'stale-control',
@@ -200,6 +268,35 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
     disposition: 'positive-control stale registration',
     justification: 'Proves required registrations cannot drift silently.'
   }]);
+  const forgedRow = evaluation.rows.find((row) => row.file === 'tests/contracts/oracle-dml-delete.ts');
+  const forgedOracleDml: GateCRegistryEntry | null = forgedRow ? {
+    id: 'forged-oracle-dml-registration',
+    file: forgedRow.file,
+    line: forgedRow.line,
+    sqlSha256: forgedRow.sqlSha256,
+    wrapper: 'migrationDb',
+    targetTables: [...forgedRow.targetTables],
+    operation: forgedRow.statementType,
+    classification: 'scan-control',
+    disposition: 'forged positive-control registration',
+    owner: 'Gate-C positive control',
+    justification: 'Proves non-select oracle-lane access cannot be legitimated by a registry entry.',
+    dataClassification: 'synthetic nonsecret',
+    removalCondition: 'positive control only',
+    approvalSource: 'Gate-C positive control',
+    presence: 'required'
+  } : null;
+  let forgedValidationRejected = false;
+  let forgedScanStillFires = false;
+  if (forgedOracleDml) {
+    try {
+      validateGateCRegistry([forgedOracleDml]);
+    } catch {
+      forgedValidationRejected = true;
+    }
+    const forgedEvaluation = evaluateGateCScan(evaluation.rows, [forgedOracleDml]);
+    forgedScanStillFires = forgedEvaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-dml-delete.ts' && violation.kind === 'unregistered_conformance_oracle_access');
+  }
   const directDmlTables = new Set(evaluation.rows.filter((row) => row.file.startsWith('tests/generated/direct-') && ['insert','update','delete'].includes(row.statementType)).flatMap((row) => row.targetTables));
   const directSelectTables = new Set(evaluation.rows.filter((row) => row.file.startsWith('tests/generated/direct-select-') && row.statementType === 'select').flatMap((row) => row.targetTables));
   const controls = [
@@ -278,19 +375,19 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
     {
       id: 'sensitive-oracle-output',
       description: 'sensitive conformance-oracle output is rejected even when wrapper/context match',
-      detected: evaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-sensitive.ts' && violation.kind === 'sensitive_conformance_oracle_output'),
+      detected: evaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-sensitive.ts' && violation.kind === 'sensitive_evidence_output'),
       detail: 'password_hash oracle output violation required'
     },
     {
       id: 'sensitive-oracle-output-cast-function',
       description: 'CAST-wrapped sensitive conformance-oracle output is rejected',
-      detected: evaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-sensitive-cast-function.ts' && violation.kind === 'sensitive_conformance_oracle_output'),
+      detected: evaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-sensitive-cast-function.ts' && violation.kind === 'sensitive_evidence_output'),
       detail: 'cast(password_hash as text) oracle output violation required'
     },
     {
       id: 'sensitive-oracle-output-postgres-cast',
       description: 'PostgreSQL cast-sensitive conformance-oracle output is rejected',
-      detected: evaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-sensitive-postgres-cast.ts' && violation.kind === 'sensitive_conformance_oracle_output'),
+      detected: evaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-sensitive-postgres-cast.ts' && violation.kind === 'sensitive_evidence_output'),
       detail: 'password_hash::text oracle output violation required'
     },
     {
@@ -364,6 +461,99 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
       description: 'physically migration-wrapped fixture arrangement DML is not a runtime violation',
       detected: !evaluation.violations.some((violation) => violation.file === 'tests/generated/migration-fixture-arrangement.ts' && violation.kind === 'unregistered_runtime_exact_target_access'),
       detail: 'migration arrangement insert must not count as runtime DML'
+    },
+    {
+      id: 'oracle-dml-ineligible-registration',
+      description: 'migrationDb non-select access inside the conformance suite is ineligible for registration',
+      detected: evaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-dml-insert.ts' && violation.kind === 'unregistered_conformance_oracle_access'),
+      detail: 'non-select oracle-lane access violation required'
+    },
+    {
+      id: 'oracle-dml-outside-conformance',
+      description: 'migrationDb non-select access outside the conformance suite fires access and suite violations',
+      detected: evaluation.violations.some((violation) => violation.file === 'tests/generated/oracle-dml-update.ts' && violation.kind === 'unregistered_conformance_oracle_access')
+        && evaluation.violations.some((violation) => violation.file === 'tests/generated/oracle-dml-update.ts' && violation.kind === 'oracle_outside_conformance_suite'),
+      detail: 'oracle access plus outside-conformance violations required'
+    },
+    {
+      id: 'oracle-nonselect-registry-validation',
+      description: 'registry validation rejects non-select migrationDb registrations fail-closed',
+      detected: forgedValidationRejected,
+      detail: 'validateGateCRegistry must throw on a forged non-select oracle entry'
+    },
+    {
+      id: 'oracle-nonselect-forged-match-still-fires',
+      description: 'a forged non-select oracle registration cannot legitimate access even when scan-time matching is bypassed',
+      detected: forgedScanStillFires,
+      detail: 'unregistered_conformance_oracle_access must fire despite an exact registry match'
+    },
+    {
+      id: 'arrangement-dml-unregistered-fails',
+      description: 'unregistered arrangement-lane DML violates symmetrically to unregistered reads',
+      detected: evaluation.violations.some((violation) => violation.file === 'tests/generated/arrangement-dml-unregistered.ts' && violation.kind === 'unregistered_migration_fixture_access'),
+      detail: 'unregistered arrangement insert must fire fixture access violation'
+    },
+    {
+      id: 'registered-arrangement-dml-negative',
+      description: 'exactly registered arrangement-lane DML is accepted',
+      detected: !evaluation.violations.some((violation) => violation.file === 'tests/generated/migration-fixture-arrangement.ts' && violation.kind === 'unregistered_migration_fixture_access'),
+      detail: 'registered arrangement insert must not fire fixture access violation'
+    },
+    {
+      id: 'sensitive-evidence-probe-lane',
+      description: 'runtime lane probe sensitive output is rejected',
+      detected: evaluation.violations.some((violation) => violation.file === 'tests/generated/probe-sensitive.ts' && violation.kind === 'sensitive_evidence_output'),
+      detail: 'probe-lane password_hash output violation required'
+    },
+    {
+      id: 'sensitive-evidence-arrangement-lane',
+      description: 'arrangement-lane sensitive output is rejected',
+      detected: evaluation.violations.some((violation) => violation.file === 'tests/contracts/arrangement-sensitive.ts' && violation.kind === 'sensitive_evidence_output'),
+      detail: 'arrangement-lane password_hash output violation required'
+    },
+    {
+      id: 'sensitive-evidence-runtime-lane-excluded',
+      description: 'runtime application lanes are outside sensitive-evidence scope',
+      detected: !evaluation.violations.some((violation) => violation.file === 'tests/generated/runtime-sensitive-negative.ts' && violation.kind === 'sensitive_evidence_output'),
+      detail: 'systemDb password_hash select must not fire sensitive_evidence_output'
+    },
+    {
+      id: 'sensitive-evidence-aggregate-exception',
+      description: 'aggregate and boolean-only oracle output shapes remain allowed',
+      detected: !evaluation.violations.some((violation) => (violation.file === 'tests/contracts/oracle-aggregate-negative.ts' || violation.file === 'tests/contracts/oracle-boolean-negative.ts') && violation.kind === 'sensitive_evidence_output'),
+      detail: 'count(*) and boolean-comparison oracle output must not fire sensitive_evidence_output'
+    },
+    {
+      id: 'conformance-oracle-dml-count',
+      description: 'oracle-lane DML is counted under conformance_oracle_dml_count',
+      detected: evaluation.counts.conformance_oracle_dml_count >= 3
+        && evaluation.counts.conformance_oracle_dml_count === evaluation.violations.filter((violation) => violation.kind === 'unregistered_conformance_oracle_access' && violation.operation !== 'select').length,
+      detail: `${evaluation.counts.conformance_oracle_dml_count} oracle DML violation(s)`
+    },
+    {
+      id: 'sensitive-evidence-returning-oracle',
+      description: 'oracle-lane insert returning a sensitive column violates on output reachability',
+      detected: evaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-returning-sensitive.ts' && violation.kind === 'sensitive_evidence_output'),
+      detail: 'insert returning password_hash must fire sensitive_evidence_output'
+    },
+    {
+      id: 'sensitive-evidence-returning-arrangement',
+      description: 'arrangement-lane update returning a sensitive column violates on output reachability',
+      detected: evaluation.violations.some((violation) => violation.file === 'tests/contracts/arrangement-returning-sensitive.ts' && violation.kind === 'sensitive_evidence_output'),
+      detail: 'update returning token_hash must fire sensitive_evidence_output'
+    },
+    {
+      id: 'sensitive-evidence-returning-probe',
+      description: 'probe-lane delete returning a sensitive column violates on output reachability',
+      detected: evaluation.violations.some((violation) => violation.file === 'tests/generated/probe-returning-sensitive.ts' && violation.kind === 'sensitive_evidence_output'),
+      detail: 'delete returning secret_ciphertext must fire sensitive_evidence_output'
+    },
+    {
+      id: 'arrangement-dml-no-returning-negative',
+      description: 'arrangement DML without RETURNING stays arrangement-eligible and fires no sensitive-output violation',
+      detected: evaluation.violations.some((violation) => violation.file === 'tests/generated/arrangement-dml-unregistered.ts' && violation.kind === 'unregistered_migration_fixture_access')
+        && !evaluation.violations.some((violation) => violation.file === 'tests/generated/arrangement-dml-unregistered.ts' && violation.kind === 'sensitive_evidence_output'),
+      detail: 'unregistered arrangement insert must fire fixture access but not sensitive output'
     }
   ];
   return { controls, passed: controls.every((control) => control.detected), evaluation, staleEvaluation: stale };
