@@ -53,6 +53,7 @@ export default async function ContractorPerformancePortalPage({ searchParams }: 
         <div className="flex flex-wrap gap-2"><a className={secondaryButtonClass} href="/api/portal/performance-report.pdf"><FileText className="h-4 w-4" />Download PDF</a><Pill tone="amber">synthetic modeling preview</Pill></div>
       </div>
       {params.dispute === 'submitted' ? <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm font-semibold text-success">Your performance dispute was submitted for independent review.</div> : null}
+      {params.error === 'contractor-not-active' ? <div className="rounded-2xl border border-danger/30 bg-danger/10 p-4 text-sm font-semibold text-foreground">Your contractor record is no longer active, so this portal is read-only: score history remains visible but disputes cannot be submitted.</div> : null}
       <section className="premium-panel rounded-3xl p-5 sm:p-7">
         <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
           <div><h1 className="premium-gradient-text text-3xl font-bold tracking-tight sm:text-4xl">My performance scorecard</h1><p className="mt-2 max-w-3xl text-sm leading-6 text-muted">Transparent synthetic score preview with exact evidence, missing-data status and improvement explanations. This is not an FMCSA/CSA/SMS, insurance or government rating and cannot by itself trigger termination, repossession, withheld compensation or other adverse action.</p></div>

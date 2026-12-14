@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { requireContractorContext, requirePermission } from '@/lib/auth/guard';
 import { auditLog, objectHash } from '@/lib/audit';
 import { withDbContext } from '@/lib/db';
+import { requireWritableContractorStatus } from '@/lib/contractor-write-gate';
 import { performanceCategoryWeights } from '@/lib/performance/scoring';
 import { assertSafePerformanceDataQualityRules, validatePerformancePolicyConfiguration } from '@/lib/performance/policy-config';
 
@@ -91,6 +92,7 @@ export async function submitPerformanceDisputeAction(formData: FormData) {
     supportingEvidence: z.string().max(4000).optional()
   }).parse(Object.fromEntries(formData));
   const id = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
+    await requireWritableContractorStatus(db, context.organizationId, context.contractorId, '/portal/performance?error=contractor-not-active');
     if (parsed.snapshotId) {
       const snapshot = await db.query(`select id from performance_score_snapshots where organization_id=$1 and id=$2 and contractor_id=$3`, [context.organizationId, parsed.snapshotId, context.contractorId]);
       if (!snapshot.rows[0]) throw new Error('performance snapshot not found for contractor');
