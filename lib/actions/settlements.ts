@@ -415,6 +415,7 @@ export async function advanceAncillaryClassificationConfirmationAction(formData:
   const { eventType, approvalRequestKey, decisionReason } = validateCorrectionApprovalInputs(formData);
   const context = await requirePermission(correctionApprovalPermission(eventType)!);
   const chargeEventId = requiredString(formData, 'chargeEventId');
+  if (!isUuidString(chargeEventId)) redirect('/settlements?error=invalid-correction-input');
   if (eventType !== 'prepared' && !decisionReason) redirect('/settlements?error=correction-decision-reason-required');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
     const candidate = await db.query<{ revenue_classification: string; commercial_revenue_cents: string; commission_revenue_cents: string; referral_revenue_cents: string; charge_synthetic: boolean }>(

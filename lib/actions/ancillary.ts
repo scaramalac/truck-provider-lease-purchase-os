@@ -713,12 +713,20 @@ export async function recordTaxComplianceFilingAction(formData: FormData) {
   const periodQuarter = optionalString(formData, 'periodQuarter');
   if ((periodYear && (!/^\d+$/.test(periodYear) || Number(periodYear) < 2000 || Number(periodYear) > 2200)) ||
       (periodQuarter && !/^[1-4]$/.test(periodQuarter))) ancillaryError('invalid-filing-period');
+  const filingContractorId = optionalString(formData, 'contractorId');
+  const filingElectionId = optionalString(formData, 'electionId');
+  const filingServiceCatalogId = optionalString(formData, 'serviceCatalogId');
+  const filingLegalEntityId = requiredString(formData, 'responsibleLegalEntityId');
+  if (filingContractorId && !isUuidString(filingContractorId)) ancillaryError('contractor-not-found');
+  if (filingElectionId && !isUuidString(filingElectionId)) ancillaryError('election-not-found');
+  if (filingServiceCatalogId && !isUuidString(filingServiceCatalogId)) ancillaryError('service-not-found');
+  if (!isUuidString(filingLegalEntityId)) ancillaryError('legal-entity-not-found');
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       const result = await db.query<{ id: string }>(
         `insert into tax_compliance_filings(organization_id,contractor_id,contractor_service_election_id,service_catalog_id,responsible_legal_entity_id,jurisdiction_code,program_type,period_year,period_quarter,period_start,period_end,filing_frequency,due_date,renewal_date,miles,tax_liability_cents,government_payment_cents,administration_fee_cents,applies_to_operations,contractor_allocation_permitted,allocation_legal_review_status,status,reconciliation_notes,synthetic)
          values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::date,$11::date,$12,$13::date,$14::date,$15,$16,$17,$18,$19,$20,$21,$22,$23,true) returning id`,
-        [context.organizationId, optionalString(formData, 'contractorId'), optionalString(formData, 'electionId'), optionalString(formData, 'serviceCatalogId'), requiredString(formData, 'responsibleLegalEntityId'), requiredString(formData, 'jurisdictionCode'), requiredString(formData, 'programType'), Number(periodYear ?? 0) || null, Number(periodQuarter ?? 0) || null, periodStart, periodEnd, optionalString(formData, 'filingFrequency'), dueDate, renewalDate, quantity(formData, 'miles', 0) || null, cents(formData, 'taxLiabilityCents'), cents(formData, 'governmentPaymentCents'), cents(formData, 'administrationFeeCents'), formData.get('appliesToOperations') === 'on', formData.get('contractorAllocationPermitted') === 'on', requiredString(formData, 'allocationLegalReviewStatus'), requiredString(formData, 'status'), optionalString(formData, 'reconciliationNotes')]
+        [context.organizationId, filingContractorId, filingElectionId, filingServiceCatalogId, filingLegalEntityId, requiredString(formData, 'jurisdictionCode'), requiredString(formData, 'programType'), Number(periodYear ?? 0) || null, Number(periodQuarter ?? 0) || null, periodStart, periodEnd, optionalString(formData, 'filingFrequency'), dueDate, renewalDate, quantity(formData, 'miles', 0) || null, cents(formData, 'taxLiabilityCents'), cents(formData, 'governmentPaymentCents'), cents(formData, 'administrationFeeCents'), formData.get('appliesToOperations') === 'on', formData.get('contractorAllocationPermitted') === 'on', requiredString(formData, 'allocationLegalReviewStatus'), requiredString(formData, 'status'), optionalString(formData, 'reconciliationNotes')]
       );
       await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.tax_filing_recorded', entityType: 'tax_compliance_filing', entityId: result.rows[0]!.id }, db);
       await createTaxDeadlineNotification(db, context.organizationId!, result.rows[0]!.id, sessionTokenHash);
@@ -758,10 +766,18 @@ export async function upsertMaintenanceServiceOrderAction(formData: FormData) {
   const context = await requirePermission('ancillary.manage');
   const orderId = optionalString(formData, 'maintenanceOrderId');
   if (orderId && !isUuidString(orderId)) ancillaryError('maintenance-order-not-found');
+  const orderContractorId = requiredString(formData, 'contractorId');
+  const orderEquipmentUnitId = optionalString(formData, 'equipmentUnitId');
+  const orderElectionId = optionalString(formData, 'electionId');
+  const orderServiceProviderEntityId = requiredString(formData, 'serviceProviderEntityId');
+  if (!isUuidString(orderContractorId)) ancillaryError('contractor-not-found');
+  if (orderEquipmentUnitId && !isUuidString(orderEquipmentUnitId)) ancillaryError('equipment-unit-not-found');
+  if (orderElectionId && !isUuidString(orderElectionId)) ancillaryError('election-not-found');
+  if (!isUuidString(orderServiceProviderEntityId)) ancillaryError('service-provider-not-found');
   const covered = formData.get('coveredByAgreement') === 'on';
   if (covered && cents(formData, 'sellingPriceCents') > 0) ancillaryError('included-maintenance-cannot-be-charged');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const params = [context.organizationId, requiredString(formData, 'contractorId'), optionalString(formData, 'equipmentUnitId'), optionalString(formData, 'electionId'), requiredString(formData, 'serviceCategory'), requiredString(formData, 'serviceProviderEntityId'), requiredString(formData, 'description'), requiredString(formData, 'invoiceNumber'), requiredString(formData, 'status'), cents(formData, 'estimatedPartsCostCents'), cents(formData, 'estimatedLaborCostCents'), cents(formData, 'actualPartsCostCents'), cents(formData, 'actualLaborCostCents'), cents(formData, 'vendorExpenseCents'), cents(formData, 'sellingPriceCents'), covered, optionalString(formData, 'sourceReference')];
+    const params = [context.organizationId, orderContractorId, orderEquipmentUnitId, orderElectionId, requiredString(formData, 'serviceCategory'), orderServiceProviderEntityId, requiredString(formData, 'description'), requiredString(formData, 'invoiceNumber'), requiredString(formData, 'status'), cents(formData, 'estimatedPartsCostCents'), cents(formData, 'estimatedLaborCostCents'), cents(formData, 'actualPartsCostCents'), cents(formData, 'actualLaborCostCents'), cents(formData, 'vendorExpenseCents'), cents(formData, 'sellingPriceCents'), covered, optionalString(formData, 'sourceReference')];
     const result = orderId
       ? await db.query<{ id: string }>(`update maintenance_service_orders set contractor_id=$2,equipment_unit_id=$3,contractor_service_election_id=$4,service_category=$5,service_provider_entity_id=$6,description=$7,invoice_number=$8,status=$9,estimated_parts_cost_cents=$10,estimated_labor_cost_cents=$11,actual_parts_cost_cents=$12,actual_labor_cost_cents=$13,vendor_expense_cents=$14,selling_price_cents=$15,covered_by_agreement=$16,source_reference=$17,updated_at=now() where id=$18 and organization_id=$1 returning id`, [...params, orderId])
       : await db.query<{ id: string }>(`insert into maintenance_service_orders(organization_id,contractor_id,equipment_unit_id,contractor_service_election_id,service_category,service_provider_entity_id,description,invoice_number,status,estimated_parts_cost_cents,estimated_labor_cost_cents,actual_parts_cost_cents,actual_labor_cost_cents,vendor_expense_cents,selling_price_cents,covered_by_agreement,source_reference,synthetic) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,true) returning id`, params);

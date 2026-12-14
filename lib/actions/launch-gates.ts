@@ -29,13 +29,13 @@ export async function submitLaunchGateApprovalAction(formData: FormData) {
     const evidence = await db.query<{ sha256: string }>('select sha256 from document_objects where id=$1 and organization_id=$2', [evidenceDocumentId, context.organizationId]);
     if (!evidence.rows[0]) redirect('/compliance?error=evidence-document-not-found');
     if (artifactHash && evidence.rows[0].sha256 !== artifactHash.toLowerCase()) throw new Error('Artifact hash does not match evidence document SHA-256');
+    const gate = await db.query<{ code: string }>('select code from launch_gates where id=$1 and organization_id=$2', [launchGateId, context.organizationId]);
+    if (!gate.rows[0]) redirect('/compliance?error=launch-gate-not-found');
     const approval = await db.query<{ id: string }>(
       `insert into launch_gate_approvals(organization_id,launch_gate_id,approver_user_id,approver_role,status,evidence_document_id,artifact_hash,conditions)
        values($1,$2,$3,$4,$5,$6,$7,$8) returning id`,
       [context.organizationId, launchGateId, context.session.userId, domain, conditions ? 'approved_with_conditions' : 'approved', evidenceDocumentId, artifactHash, conditions]
     );
-    const gate = await db.query<{ code: string }>('select code from launch_gates where id=$1 and organization_id=$2', [launchGateId, context.organizationId]);
-    if (!gate.rows[0]) throw new Error('Launch gate does not exist in this organization');
     const complete = await db.query<{ approved: boolean }>('select launch_gate_approved($1,$2) approved', [context.organizationId, gate.rows[0].code]);
     const nextStatus = !conditions && complete.rows[0]?.approved ? 'approved' : conditions ? 'approved_with_conditions' : 'evidence_submitted';
     await db.query(`update launch_gates set status=$1,updated_at=now() where id=$2 and organization_id=$3`, [nextStatus, launchGateId, context.organizationId]);

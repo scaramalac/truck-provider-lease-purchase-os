@@ -7,7 +7,7 @@ import { getSessionTokenHash } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
 import { computeAndStoreKpis, validateKpiReportingPeriod, type KpiReportingMode } from '@/lib/kpi';
-import { documentObjectExists, isIsoTimestampString, isUuidString } from '@/lib/validation-guards';
+import { documentObjectExists, isIsoDateString, isIsoTimestampString, isUuidString } from '@/lib/validation-guards';
 import type { PoolClient } from 'pg';
 
 function requiredString(formData: FormData, key: string) {
@@ -22,7 +22,7 @@ function optionalString(formData: FormData, key: string) {
 }
 
 function validDate(value: string) {
-  return /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
+  return isIsoDateString(value);
 }
 
 async function requireEvidenceDocument(db: PoolClient, organizationId: string, value: string | null, errorParam: 'governance_error' | 'workflow_error') {
@@ -56,6 +56,7 @@ export async function recalculateKpiSnapshotsAction(formData: FormData) {
 export async function acknowledgeKpiAlertAction(formData: FormData) {
   const context = await requirePermission('operations.kpi.manage');
   const alertId = requiredString(formData, 'alertId');
+  if (!isUuidString(alertId)) redirect('/operating-kpis?error=alert-not-found');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const updated = await db.query(`update kpi_alert_events set status='acknowledged',acknowledged_by=$3,acknowledged_at=now() where id=$1 and organization_id=$2 returning id`, [alertId, context.organizationId, context.session.userId]);
     if (!updated.rows[0]) redirect('/operating-kpis?error=alert-not-found');
@@ -105,11 +106,15 @@ export async function createCorrectiveActionAction(formData: FormData) {
   const plan = requiredString(formData, 'correctivePlan');
   const dueDate = requiredString(formData, 'dueDate');
   if (!validDate(dueDate)) redirect('/compliance?governance_error=invalid-corrective-due-date');
+  const governanceControlId = optionalString(formData, 'governanceControlId');
+  const riskId = optionalString(formData, 'riskId');
+  if (governanceControlId && !isUuidString(governanceControlId)) redirect('/compliance?governance_error=control-not-found');
+  if (riskId && !isUuidString(riskId)) redirect('/compliance?governance_error=risk-not-found');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const result = await db.query<{ id: string }>(
       `insert into corrective_actions(organization_id,governance_control_id,risk_id,title,deficiency_description,corrective_plan,owner_user_id,owner_role_code,due_date,status,synthetic)
        values($1,$2,$3,$4,$5,$6,$7,'compliance',$8::date,'open',true) returning id`,
-      [context.organizationId, optionalString(formData, 'governanceControlId'), optionalString(formData, 'riskId'), title, deficiency, plan, context.session.userId, dueDate]
+      [context.organizationId, governanceControlId, riskId, title, deficiency, plan, context.session.userId, dueDate]
     );
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'corrective_action.created', entityType: 'corrective_action', entityId: result.rows[0]!.id, afterHash: objectHash({ title, dueDate }) }, db);
   });
@@ -153,10 +158,12 @@ export async function createWorkflowInstanceAction(formData: FormData) {
   if (contractorId && !isUuidString(contractorId)) redirect('/compliance?workflow_error=definition-not-found');
   const deadlineAt = optionalString(formData, 'deadlineAt');
   if (deadlineAt && !isIsoTimestampString(deadlineAt)) redirect('/compliance?workflow_error=invalid-deadline');
+  const ownerUserId = optionalString(formData, 'ownerUserId');
+  if (ownerUserId && !isUuidString(ownerUserId)) redirect('/compliance?workflow_error=owner-not-found');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const definition = await db.query<{ id: string; default_deadline_hours: number | null; requires_evidence: boolean }>(`select id,default_deadline_hours,requires_evidence from workflow_definitions where id=$1 and organization_id=$2 and active=true`, [definitionId, context.organizationId]);
     if (!definition.rows[0]) redirect('/compliance?workflow_error=definition-not-found');
-    const ownerId = optionalString(formData, 'ownerUserId') ?? context.session.userId;
+    const ownerId = ownerUserId ?? context.session.userId;
     const evidenceDocumentId = optionalString(formData, 'evidenceDocumentId');
     await requireEvidenceDocument(db, context.organizationId, evidenceDocumentId, 'workflow_error');
     const instance = await db.query<{ id: string }>(
@@ -208,6 +215,7 @@ export async function updateWorkflowInstanceAction(formData: FormData) {
 export async function markNotificationReadAction(formData: FormData) {
   const context = await requireManagementContext();
   const notificationId = requiredString(formData, 'notificationId');
+  if (!isUuidString(notificationId)) redirect('/dashboard?notification=invalid');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     await db.query(`update notifications set read_at=coalesce(read_at,now()) where id=$1 and organization_id=$2 and recipient_user_id=$3`, [notificationId, context.organizationId, context.session.userId]);
   });
