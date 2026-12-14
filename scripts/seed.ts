@@ -6,6 +6,7 @@ import { getEnv } from '@/lib/env';
 import { importLegalPackage } from '@/lib/legal-package';
 import { seedPerformanceFleet } from './performance-seed';
 import { syncLegalWorkflowChecklist } from '@/lib/legal-workflow/persistence';
+import { allocateDirectPaymentToInstallments } from '@/lib/lifecycle/purchase-payment-allocation';
 
 const roles = [
   ['company_owner', 'Company owner'],
@@ -544,11 +545,25 @@ async function main() {
       }
       const paymentExists = await db.query(`select id from purchase_payment_events where organization_id=$1 and purchase_schedule_id=$2 and source_reference='synthetic-seed-week-1'`, [organizationId, scheduleId]);
       if (!paymentExists.rows[0]) {
-        await db.query(
-          `insert into purchase_payment_events(organization_id,purchase_schedule_id,payment_date,amount_cents,principal_cents,interest_cents,fee_cents,source_reference)
-           values($1,$2,current_date - interval '7 days',65000,64103,897,0,'synthetic-seed-week-1')`,
+        const firstInstallment = await db.query<{ scheduled_amount_cents: string; principal_cents: string; financing_charge_cents: string; fee_cents: string }>(
+          `select scheduled_amount_cents::text,principal_cents::text,financing_charge_cents::text,fee_cents::text
+             from purchase_schedule_installments
+            where organization_id=$1 and purchase_schedule_id=$2 and installment_number=1`,
           [organizationId, scheduleId]
         );
+        if (!firstInstallment.rows[0]) throw new Error('seed purchase payment requires first installment');
+        const installment = firstInstallment.rows[0];
+        const payment = await db.query<{ id: string }>(
+          `insert into purchase_payment_events(organization_id,purchase_schedule_id,payment_date,amount_cents,principal_cents,interest_cents,fee_cents,source_reference)
+           values($1,$2,current_date - interval '7 days',$3,$4,$5,$6,'synthetic-seed-week-1') returning id`,
+          [organizationId, scheduleId, Number(installment.scheduled_amount_cents), Number(installment.principal_cents), Number(installment.financing_charge_cents), Number(installment.fee_cents)]
+        );
+        await allocateDirectPaymentToInstallments(db, {
+          organizationId,
+          purchaseScheduleId: scheduleId,
+          paymentEventId: payment.rows[0]!.id,
+          amountCents: Number(installment.scheduled_amount_cents)
+        });
       }
 
       let iftaEnrollment = await db.query<{ id: string }>(`select id from ifta_service_enrollments where organization_id=$1 and contractor_id=$2 order by created_at limit 1`, [organizationId, contractors[0]]);
