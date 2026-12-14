@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { auditLog } from '@/lib/audit';
+import { isUuidString } from '@/lib/validation-guards';
 
 const domainPermission: Record<string, string> = {
   business: 'launch_gate.approve_business',
@@ -22,9 +23,11 @@ export async function submitLaunchGateApprovalAction(formData: FormData) {
   const artifactHash = String(formData.get('artifactHash') ?? '') || null;
   const conditions = String(formData.get('conditions') ?? '') || null;
   if (!evidenceDocumentId) throw new Error('Evidence document is required');
+  if (!isUuidString(evidenceDocumentId)) redirect('/compliance?error=evidence-document-not-found');
+  if (!isUuidString(launchGateId)) redirect('/compliance?error=launch-gate-not-found');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const evidence = await db.query<{ sha256: string }>('select sha256 from document_objects where id=$1 and organization_id=$2', [evidenceDocumentId, context.organizationId]);
-    if (!evidence.rows[0]) throw new Error('Evidence document does not exist in this organization');
+    if (!evidence.rows[0]) redirect('/compliance?error=evidence-document-not-found');
     if (artifactHash && evidence.rows[0].sha256 !== artifactHash.toLowerCase()) throw new Error('Artifact hash does not match evidence document SHA-256');
     const approval = await db.query<{ id: string }>(
       `insert into launch_gate_approvals(organization_id,launch_gate_id,approver_user_id,approver_role,status,evidence_document_id,artifact_hash,conditions)

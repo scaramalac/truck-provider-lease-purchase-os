@@ -10,6 +10,7 @@ import { withDbContext } from '@/lib/db';
 import { requireWritableContractorStatus } from '@/lib/contractor-write-gate';
 import { performanceCategoryWeights } from '@/lib/performance/scoring';
 import { assertSafePerformanceDataQualityRules, validatePerformancePolicyConfiguration } from '@/lib/performance/policy-config';
+import { isIsoDateString } from '@/lib/validation-guards';
 
 const uuid = z.string().uuid();
 const returnPathSchema = z.string().max(300).refine((value) => value.startsWith('/performance'), 'invalid return path');
@@ -38,15 +39,22 @@ export async function createPerformanceCoachingPlanAction(formData: FormData) {
     targetCompletionDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     returnPath: z.string().optional()
   }).parse(Object.fromEntries(formData));
+  if (!isIsoDateString(parsed.targetCompletionDate)) redirect('/performance?error=invalid-target-date');
   if (parsed.planClassification === 'legally_required_corrective_action' && !context.roles.some((role) => ['company_owner','executive_management','compliance'].includes(role))) {
     redirect('/performance?error=legally-required-coaching-needs-compliance-authority');
   }
   const id = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const contractor = await db.query(`select 1 from contractors where organization_id=$1 and id=$2`, [context.organizationId, parsed.contractorId]);
+    if (!contractor.rows[0]) redirect('/performance?error=contractor-not-found');
+    if (parsed.driverId) {
+      const driver = await db.query(`select 1 from performance_drivers where organization_id=$1 and id=$2`, [context.organizationId, parsed.driverId]);
+      if (!driver.rows[0]) redirect('/performance?error=driver-not-found');
+    }
     const subject = await db.query<{ contractor_id: string }>(
       `select contractor_id from performance_score_snapshots where organization_id=$1 and id=$2`,
       [context.organizationId, parsed.snapshotId ?? '']
     );
-    if (parsed.snapshotId && subject.rows[0]?.contractor_id !== parsed.contractorId) throw new Error('coaching subject does not match snapshot');
+    if (parsed.snapshotId && subject.rows[0]?.contractor_id !== parsed.contractorId) redirect('/performance?error=coaching-snapshot-mismatch');
     const result = await db.query<{ id: string }>(
       `insert into performance_coaching_plans(organization_id,contractor_id,driver_id,coaching_type,plan_classification,identified_issue,evidence_summary,applicable_standard,agreed_corrective_action,responsible_reviewer_user_id,target_completion_date,status)
        values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11::date,'open') returning id`,
@@ -76,7 +84,7 @@ export async function updatePerformanceCoachingPlanAction(formData: FormData) {
     [context.organizationId, parsed.coachingPlanId, parsed.status, parsed.completionEvidence || null, parsed.followUpReview || null, parsed.measuredImprovement || null]
   ));
   const row = updated.rows[0];
-  if (!row) throw new Error('coaching plan not found');
+  if (!row) redirect('/performance?error=coaching-plan-not-found');
   await auditLog({ organizationId: context.organizationId, contractorId: row.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'performance.coaching_plan_updated', entityType: 'performance_coaching_plan', entityId: row.id, afterHash: objectHash(parsed) });
   revalidatePath('/performance');
   redirect(safeReturnPath(formData.get('returnPath')));
@@ -95,7 +103,15 @@ export async function submitPerformanceDisputeAction(formData: FormData) {
     await requireWritableContractorStatus(db, context.organizationId, context.contractorId, '/portal/performance?error=contractor-not-active');
     if (parsed.snapshotId) {
       const snapshot = await db.query(`select id from performance_score_snapshots where organization_id=$1 and id=$2 and contractor_id=$3`, [context.organizationId, parsed.snapshotId, context.contractorId]);
-      if (!snapshot.rows[0]) throw new Error('performance snapshot not found for contractor');
+      if (!snapshot.rows[0]) redirect('/portal/performance?error=dispute-reference-not-found');
+    }
+    if (parsed.metricResultId) {
+      const metric = await db.query(`select 1 from performance_metric_results where organization_id=$1 and id=$2`, [context.organizationId, parsed.metricResultId]);
+      if (!metric.rows[0]) redirect('/portal/performance?error=dispute-reference-not-found');
+    }
+    if (parsed.canonicalEventId) {
+      const event = await db.query(`select 1 from performance_canonical_events where organization_id=$1 and id=$2`, [context.organizationId, parsed.canonicalEventId]);
+      if (!event.rows[0]) redirect('/portal/performance?error=dispute-reference-not-found');
     }
     const result = await db.query<{ id: string }>(
       `insert into performance_score_disputes(organization_id,contractor_id,snapshot_id,metric_result_id,canonical_event_id,submitted_by_user_id,disagreement_text,supporting_evidence,acknowledgment_due_at,initial_review_due_at,target_resolution_due_at)
@@ -121,8 +137,8 @@ export async function reviewPerformanceDisputeAction(formData: FormData) {
   if (['decision_issued','resolved_corrected','resolved_unchanged','closed'].includes(parsed.status) && (parsed.decisionText ?? '').trim().length < 10) redirect('/performance?error=dispute-decision-required');
   const updated = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const existing = await db.query<{ submitted_by_user_id: string | null }>(`select submitted_by_user_id from performance_score_disputes where organization_id=$1 and id=$2`, [context.organizationId, parsed.disputeId]);
-    if (!existing.rows[0]) throw new Error('performance dispute not found');
-    if (existing.rows[0].submitted_by_user_id === context.session.userId) throw new Error('independent dispute review required');
+    if (!existing.rows[0]) redirect('/performance?error=dispute-not-found');
+    if (existing.rows[0].submitted_by_user_id === context.session.userId) redirect('/performance?error=independent-dispute-review-required');
     return db.query<{ id: string; contractor_id: string | null }>(
       `update performance_score_disputes set status=$3,decision_text=coalesce($4,decision_text),extension_reason=coalesce($5,extension_reason),reviewer_user_id=$6,decided_at=case when $3 in ('decision_issued','resolved_corrected','resolved_unchanged','closed') then now() else decided_at end,updated_at=now()
         where organization_id=$1 and id=$2 returning id,contractor_id`,
