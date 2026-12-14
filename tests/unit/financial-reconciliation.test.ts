@@ -44,7 +44,7 @@ describe('final synthetic financial reconciliation', () => {
       { ...permitRegressionInput(1, 1), key: 'pending_insurance', category: 'insurance', legalApprovalStatus: 'pending' },
       { ...permitRegressionInput(1, 1), key: 'approved_service', legalApprovalStatus: 'approved' }
     ]);
-    expect(portfolio.totalAnnualNetContributionCents).toBe(48000);
+    expect(portfolio.totalAnnualNetContributionCents).toBe(24000);
     expect(portfolio.approvedAnnualNetContributionCents).toBe(24000);
     expect(portfolio.unapprovedAnnualNetContributionCents).toBe(24000);
   });

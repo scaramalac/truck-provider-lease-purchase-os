@@ -26,7 +26,7 @@ describe('ancillary service economics', () => {
     expect(service.annualGrossContributionCents).toBe(2000);
     expect(service.annualNetContributionCents).toBe(2000);
     expect(service.grossMarginPercent).toBeCloseTo(66.6667, 3);
-    const portfolio = calculateAncillaryPortfolio([permitRegressionInput(1 / 12, 1)]);
+    const portfolio = calculateAncillaryPortfolio([{ ...permitRegressionInput(1 / 12, 1), legalApprovalStatus: 'approved' }]);
     expect(portfolio.blendedGrossMarginPercent).toBeCloseTo(66.6667, 3);
   });
 
@@ -82,11 +82,11 @@ describe('ancillary service economics', () => {
       { ...permitRegressionInput(1, 1), key: 'approved_rental', legalApprovalStatus: 'approved', responsibleEntityKey: 'equipment_group' },
       { ...permitRegressionInput(1, 1), key: 'disabled_service', enabled: false }
     ]);
-    expect(portfolio.totalAnnualNetContributionCents).toBe(48000);
+    expect(portfolio.totalAnnualNetContributionCents).toBe(24000);
     expect(portfolio.approvedAnnualNetContributionCents).toBe(24000);
     expect(portfolio.unapprovedAnnualNetContributionCents).toBe(24000);
     expect(portfolio.annualNetContributionByEntityCents.equipment_group).toBe(24000);
-    expect(portfolio.annualNetContributionByEntityCents.truck_provider).toBe(24000);
+    expect(portfolio.annualNetContributionByEntityCents.truck_provider ?? 0).toBe(0);
   });
 
 
@@ -105,8 +105,8 @@ describe('ancillary service economics', () => {
 
   it('prevents double-counting services already in the legacy ancillary model', () => {
     const portfolio = calculateAncillaryPortfolio([
-      { ...permitRegressionInput(5, 1) },
-      { ...permitRegressionInput(5, 1), key: 'ifta_duplicate', alreadyIncludedInLegacyModel: true }
+      { ...permitRegressionInput(5, 1), legalApprovalStatus: 'approved' },
+      { ...permitRegressionInput(5, 1), key: 'ifta_duplicate', legalApprovalStatus: 'approved', alreadyIncludedInLegacyModel: true }
     ]);
     expect(portfolio.services).toHaveLength(2);
     expect(portfolio.totalAnnualGrossContributionCents).toBe(120000);
