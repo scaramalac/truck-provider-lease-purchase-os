@@ -54,7 +54,7 @@ async function ledgerAccountId(db: PoolClient, organizationId: string, legalEnti
 async function postEscrowJournal(
   db: PoolClient,
   context: { organizationId: string; session: { userId: string } },
-  input: { accountId: string; transactionId: string; transactionDate: string; transactionType: 'interest_accrual' | 'interest_payment' | 'refund'; amountCents: number; preparedByUserId: string; postingUserId: string; sessionTokenHash: string }
+  input: { accountId: string; transactionId: string; transactionDate: string; transactionType: 'interest_accrual' | 'interest_payment' | 'refund' | 'maintenance_disbursement'; amountCents: number; preparedByUserId: string; postingUserId: string; sessionTokenHash: string; postingSourceReference?: string }
 ) {
   if (input.postingUserId === context.session.userId || input.preparedByUserId === context.session.userId || input.postingUserId === input.preparedByUserId) redirect('/escrow-reserves?error=separation-of-duties');
   const preparer = await db.query<{ user_id: string }>(
@@ -76,12 +76,13 @@ async function postEscrowJournal(
   const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [context.organizationId, legalEntityId, input.transactionDate]);
   const accountingPeriodId = period.rows[0]?.id;
   if (!accountingPeriodId) redirect('/escrow-reserves?error=closed-or-missing-period');
-  const liabilityAccount = await ledgerAccountId(db, context.organizationId, legalEntityId, input.transactionType === 'refund' ? (accountType === 'maintenance_reserve' ? '2120' : accountType === 'tire_reserve' ? '2130' : '2100') : '2110');
+  const usesInterestLiability = input.transactionType === 'interest_accrual' || input.transactionType === 'interest_payment';
+  const liabilityAccount = await ledgerAccountId(db, context.organizationId, legalEntityId, usesInterestLiability ? '2110' : accountType === 'maintenance_reserve' ? '2120' : accountType === 'tire_reserve' ? '2130' : '2100');
   const cashOrExpenseAccount = await ledgerAccountId(db, context.organizationId, legalEntityId, input.transactionType === 'interest_accrual' ? '6000' : '1000');
   const batch = await db.query<{ id: string }>(
     `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
      values($1,$2,'escrow_cash_disbursement',$3,'approved',$5,$4,true) returning id`,
-    [context.organizationId, legalEntityId, `escrow-transaction-${input.transactionId}`, context.session.userId, input.preparedByUserId]
+    [context.organizationId, legalEntityId, input.postingSourceReference ?? `escrow-transaction-${input.transactionId}`, context.session.userId, input.preparedByUserId]
   );
   const batchId = batch.rows[0]?.id;
   if (!batchId) throw new Error('posting batch insert failed');
@@ -92,10 +93,60 @@ async function postEscrowJournal(
     { ledger_account_id: liabilityAccount, contractor_id: contractorId, debit_cents: input.amountCents, credit_cents: 0, memo: `Synthetic escrow ${input.transactionType} liability reduction` },
     { ledger_account_id: cashOrExpenseAccount, contractor_id: null, debit_cents: 0, credit_cents: input.amountCents, memo: `Synthetic escrow ${input.transactionType} cash credit; no real funds moved` }
   ];
-  await db.query<{ post_journal_entry: string }>(
+  const posted = await db.query<{ post_journal_entry: string }>(
     `select post_journal_entry($1,$2,$3,$4,$5,$6,$7::jsonb,$8,null) as post_journal_entry`,
     [context.organizationId, legalEntityId, batchId, accountingPeriodId, input.transactionDate, `Synthetic escrow ${input.transactionType} ${input.transactionId}`, JSON.stringify(lines), input.postingUserId]
   );
+  return posted.rows[0]!.post_journal_entry;
+}
+
+async function postEscrowReversalJournal(
+  db: PoolClient,
+  context: { organizationId: string; session: { userId: string } },
+  input: { originalTransactionId: string; originalSourceReference: string | null; reversalTransactionId: string; reversalDate: string }
+) {
+  const originalJournal = await db.query<{ id: string; legal_entity_id: string; posting_batch_id: string; status: string }>(
+    `select je.id,je.legal_entity_id,je.posting_batch_id,je.status
+       from journal_entries je
+       join posting_batches pb on pb.organization_id=je.organization_id and pb.id=je.posting_batch_id
+      where je.organization_id=$1 and pb.source_type='escrow_cash_disbursement' and pb.source_reference=coalesce($3,$2)
+      order by je.created_at desc limit 1`,
+    [context.organizationId, `escrow-transaction-${input.originalTransactionId}`, input.originalSourceReference]
+  );
+  const journal = originalJournal.rows[0];
+  if (!journal || journal.status !== 'posted') redirect('/escrow-reserves?error=escrow-journal-not-found');
+  const originalBatch = await db.query<{ prepared_by: string | null; approved_by: string | null }>(`select prepared_by,approved_by from posting_batches where organization_id=$1 and id=$2`, [context.organizationId, journal.posting_batch_id]);
+  const actors = originalBatch.rows[0];
+  if (!actors?.prepared_by || !actors.approved_by) redirect('/escrow-reserves?error=escrow-journal-not-found');
+  if (actors.prepared_by === context.session.userId || actors.approved_by === context.session.userId) redirect('/escrow-reserves?error=separation-of-duties');
+  const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=$3 and period_end>=$3 and status='open' limit 1`, [context.organizationId, journal.legal_entity_id, input.reversalDate]);
+  const accountingPeriodId = period.rows[0]?.id;
+  if (!accountingPeriodId) redirect('/escrow-reserves?error=closed-or-missing-period');
+  const reversalBatch = await db.query<{ id: string }>(
+    `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
+     values($1,$2,'escrow_cash_disbursement_reversal',$3,'approved',$4,$5,true) returning id`,
+    [context.organizationId, journal.legal_entity_id, `escrow-transaction-reversal-${input.reversalTransactionId}`, actors.prepared_by, actors.approved_by]
+  );
+  const reversalBatchId = reversalBatch.rows[0]?.id;
+  if (!reversalBatchId) throw new Error('reversal posting batch insert failed');
+  const sourceLines = await db.query<{ ledger_account_id: string; contractor_id: string | null; debit_cents: string; credit_cents: string; memo: string | null }>(
+    `select ledger_account_id,contractor_id,debit_cents::text,credit_cents::text,memo from journal_lines where organization_id=$1 and journal_entry_id=$2 order by created_at,id`,
+    [context.organizationId, journal.id]
+  );
+  if (sourceLines.rows.length === 0) throw new Error('original escrow journal lines missing');
+  const reversalLines = sourceLines.rows.map((line) => ({
+    ledger_account_id: line.ledger_account_id,
+    contractor_id: line.contractor_id,
+    debit_cents: Number(line.credit_cents),
+    credit_cents: Number(line.debit_cents),
+    memo: `Reversal: ${line.memo ?? 'escrow journal line'}`
+  }));
+  const posted = await db.query<{ post_journal_entry: string }>(
+    `select post_journal_entry($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9) as post_journal_entry`,
+    [context.organizationId, journal.legal_entity_id, reversalBatchId, accountingPeriodId, input.reversalDate, `Reversal of synthetic escrow transaction ${input.originalTransactionId}`, JSON.stringify(reversalLines), context.session.userId, journal.id]
+  );
+  await db.query(`update journal_entries set status='reversed' where organization_id=$1 and id=$2`, [context.organizationId, journal.id]);
+  return posted.rows[0]!.post_journal_entry;
 }
 
 
@@ -202,7 +253,7 @@ export async function payEscrowInterestAction(formData: FormData) {
     const balance = await db.query<{ interest: string }>(`select coalesce(sum(interest_effect_cents),0)::text interest from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [context.organizationId, accountId]);
     if (Number(balance.rows[0]!.interest) < amountCents) redirect('/escrow-reserves?error=insufficient-interest-payable');
     const period = await db.query<{ interest_cents: string; paid: string }>(
-      `select p.interest_cents::text,coalesce(sum(case when ep.posting_type='payment' then ep.amount_cents else 0 end),0)::text paid
+      `select p.interest_cents::text,coalesce(sum(case when ep.posting_type='payment' then ep.amount_cents when ep.posting_type='reversal' then -ep.amount_cents else 0 end),0)::text paid
          from escrow_interest_periods p left join escrow_interest_postings ep on ep.escrow_interest_period_id=p.id and ep.organization_id=p.organization_id
         where p.id=$1 and p.organization_id=$2 and p.escrow_account_id=$3 group by p.id`,
       [interestPeriodId, context.organizationId, accountId]
@@ -335,6 +386,8 @@ export async function processEscrowRefundAction(formData: FormData) {
   if (!isUuidString(preparedByUserId) || !isUuidString(postingUserId)) redirect('/escrow-reserves?error=invalid-ledger-user');
   const sessionTokenHash = await requiredSessionTokenHash();
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    const accountLock = await db.query<{ id: string }>(`select id from escrow_accounts where id=$1 and organization_id=$2 for update`, [accountId, context.organizationId]);
+    if (!accountLock.rows[0]) redirect('/escrow-reserves?error=insufficient-principal');
     const balance = await db.query<{ principal: string; interest: string; legal_due: string | null }>(`select (select coalesce(sum(principal_effect_cents),0) from escrow_transactions t where t.escrow_account_id=a.id and t.organization_id=a.organization_id)::text principal,(select coalesce(sum(interest_effect_cents),0) from escrow_transactions t where t.escrow_account_id=a.id and t.organization_id=a.organization_id)::text interest,a.legal_refund_due_date::text legal_due from escrow_accounts a where a.id=$1 and a.organization_id=$2`, [accountId, context.organizationId]);
     const row = balance.rows[0];
     if (!row || Number(row.principal) < amountCents) redirect('/escrow-reserves?error=insufficient-principal');
@@ -380,29 +433,117 @@ export async function processEscrowRefundAction(formData: FormData) {
   redirect('/escrow-reserves?refund=recorded');
 }
 
+export async function processMaintenanceDisbursementAction(formData: FormData) {
+  const context = await requirePermission('escrow.approve_disbursement');
+  const accountId = requiredString(formData, 'escrowAccountId');
+  const amountCents = integerCents(formData, 'amountCents');
+  const disbursementDate = requiredString(formData, 'disbursementDate');
+  const supportingDocumentId = requiredString(formData, 'supportingDocumentId');
+  const description = optionalString(formData, 'description') ?? 'Synthetic maintenance reserve disbursement; no real funds moved';
+  const preparedByUserId = requiredString(formData, 'preparedByUserId');
+  const postingUserId = requiredString(formData, 'postingUserId');
+  const idempotencyKey = requiredString(formData, 'idempotencyKey');
+  if (!/^[A-Za-z0-9_-]{16,128}$/.test(idempotencyKey)) throw new Error('A valid maintenance disbursement idempotency key is required');
+  const sessionTokenHash = await requiredSessionTokenHash();
+  const sourceReference = `maintenance-disbursement:${idempotencyKey}`;
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      const account = await db.query<{ contractor_id: string; account_type: string }>(
+        `select contractor_id,account_type from escrow_accounts where id=$1 and organization_id=$2 for update`,
+        [accountId, context.organizationId]
+      );
+      const accountRow = account.rows[0];
+      if (!accountRow) redirect('/escrow-reserves?error=escrow-account-not-found');
+      if (accountRow.account_type !== 'maintenance_reserve') redirect('/escrow-reserves?error=not-maintenance-reserve');
+      const balance = await db.query<{ principal: string }>(
+        `select coalesce(sum(principal_effect_cents),0)::text principal from escrow_transactions where escrow_account_id=$1 and organization_id=$2`,
+        [accountId, context.organizationId]
+      );
+      const principalBefore = Number(balance.rows[0]!.principal);
+      const existing = await db.query<{ escrow_account_id: string; transaction_date: string; amount_cents: string; supporting_document_id: string; description: string }>(
+        `select escrow_account_id,transaction_date::text,amount_cents::text,supporting_document_id,description
+           from escrow_transactions
+          where organization_id=$1 and transaction_type='maintenance_disbursement' and source_reference=$2
+          order by created_at limit 1`,
+        [context.organizationId, sourceReference]
+      );
+      const existingRow = existing.rows[0];
+      if (existingRow) {
+        const exactRetry = existingRow.escrow_account_id === accountId
+          && existingRow.transaction_date === disbursementDate
+          && Number(existingRow.amount_cents) === amountCents
+          && existingRow.supporting_document_id === supportingDocumentId
+          && existingRow.description === description;
+        redirect(exactRetry ? '/escrow-reserves?maintenance-disbursement=duplicate' : '/escrow-reserves?error=maintenance-disbursement-idempotency-conflict');
+      }
+      const document = await db.query<{ contractor_id: string | null; malware_scan_status: string }>(
+        `select contractor_id,malware_scan_status from document_objects where organization_id=$1 and id=$2`,
+        [context.organizationId, supportingDocumentId]
+      );
+      const documentRow = document.rows[0];
+      if (!documentRow) redirect('/escrow-reserves?error=supporting-document-not-found');
+      if (documentRow.contractor_id !== accountRow.contractor_id) redirect('/escrow-reserves?error=supporting-document-scope');
+      if (!['clean', 'not_required'].includes(documentRow.malware_scan_status)) redirect('/escrow-reserves?error=supporting-document-scan');
+      if (principalBefore < amountCents) redirect('/escrow-reserves?error=insufficient-maintenance-principal');
+      const seq = await db.query<{ next: string }>(`select coalesce(max(sequence_number),0)+1 next from escrow_transactions where escrow_account_id=$1 and organization_id=$2`, [accountId, context.organizationId]);
+      const result = await db.query<{ id: string }>(
+        `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,supporting_document_id,authorized_by,approved_by,source_reference,synthetic)
+         values($1,$2,$3,$4,'maintenance_disbursement',$5,(-1 * $5::bigint),0,$6,$7,null,$8,$9,true) returning id`,
+        [context.organizationId, accountId, disbursementDate, seq.rows[0]!.next, amountCents, description, supportingDocumentId, context.session.userId, sourceReference]
+      );
+      const journalEntryId = await postEscrowJournal(db, context, { accountId, transactionId: result.rows[0]!.id, transactionDate: disbursementDate, transactionType: 'maintenance_disbursement', amountCents, preparedByUserId, postingUserId, sessionTokenHash, postingSourceReference: sourceReference });
+      await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', contractorId: accountRow.contractor_id, action: 'escrow.maintenance_disbursement_recorded_synthetic', entityType: 'escrow_transaction', entityId: result.rows[0]!.id, beforeHash: objectHash({ principal: principalBefore }), afterHash: objectHash({ principal: principalBefore - amountCents, amountCents, disbursementDate, supportingDocumentId, journalEntryId }) }, db);
+    });
+  } catch (error) {
+    const pgError = error as { code?: string; constraint?: string };
+    if (pgError.code === '23505' && pgError.constraint === 'posting_batches_source_unique') redirect('/escrow-reserves?error=maintenance-disbursement-idempotency-conflict');
+    throw error;
+  }
+  revalidatePath('/escrow-reserves');
+  redirect('/escrow-reserves?maintenance-disbursement=recorded');
+}
+
 export async function reverseEscrowTransactionAction(formData: FormData) {
   const context = await requirePermission('escrow.post_draft');
   const transactionId = requiredString(formData, 'transactionId');
   if (!isUuidString(transactionId)) redirect('/escrow-reserves?error=transaction-not-found');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const original = await db.query<{ escrow_account_id: string; amount_cents: string; principal_effect_cents: string; interest_effect_cents: string; transaction_type: string }>(
-      `select escrow_account_id,amount_cents::text,principal_effect_cents::text,interest_effect_cents::text,transaction_type from escrow_transactions where id=$1 and organization_id=$2`,
+    const original = await db.query<{ escrow_account_id: string; amount_cents: string; principal_effect_cents: string; interest_effect_cents: string; transaction_type: string; source_reference: string | null; reversal_of_id: string | null }>(
+      `select escrow_account_id,amount_cents::text,principal_effect_cents::text,interest_effect_cents::text,transaction_type,source_reference,reversal_of_id from escrow_transactions where id=$1 and organization_id=$2`,
       [transactionId, context.organizationId]
     );
     const row = original.rows[0];
     if (!row) redirect('/escrow-reserves?error=transaction-not-found');
+    await db.query(`select id from escrow_accounts where id=$1 and organization_id=$2 for update`, [row.escrow_account_id, context.organizationId]);
     const existing = await db.query<{ count: string }>(`select count(*)::text count from escrow_transactions where reversal_of_id=$1 and organization_id=$2`, [transactionId, context.organizationId]);
     if (Number(existing.rows[0]!.count) > 0) redirect('/escrow-reserves?error=reversal-already-exists');
+    if (['interest_accrual_reversal', 'interest_payment_reversal', 'correction'].includes(row.transaction_type) || row.reversal_of_id) redirect('/escrow-reserves?error=cannot-reverse-reversal');
     const balances = await db.query<{ principal: string; interest: string }>(`select coalesce(sum(principal_effect_cents),0)::text principal,coalesce(sum(interest_effect_cents),0)::text interest from escrow_transactions where escrow_account_id=$1 and organization_id=$2`, [row.escrow_account_id, context.organizationId]);
     if (Number(balances.rows[0]!.principal) - Number(row.principal_effect_cents) < 0 || Number(balances.rows[0]!.interest) - Number(row.interest_effect_cents) < 0) redirect('/escrow-reserves?error=reversal-would-negative-balance');
     const seq = await db.query<{ next: string }>(`select coalesce(max(sequence_number),0)+1 next from escrow_transactions where escrow_account_id=$1 and organization_id=$2`, [row.escrow_account_id, context.organizationId]);
     const reversalType = row.transaction_type === 'interest_accrual' ? 'interest_accrual_reversal' : row.transaction_type === 'interest_payment' ? 'interest_payment_reversal' : 'correction';
-    const result = await db.query<{ id: string }>(
+    const result = await db.query<{ id: string; transaction_date: string }>(
       `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,authorized_by,approved_by,reversal_of_id,synthetic)
-       values($1,$2,current_date,$3,$4,$5,$6,$7,'Reversal/correction of prior escrow transaction',$8,null,$9,true) returning id`,
+       values($1,$2,current_date,$3,$4,$5,$6,$7,'Reversal/correction of prior escrow transaction',$8,null,$9,true) returning id,transaction_date::text`,
       [context.organizationId, row.escrow_account_id, seq.rows[0]!.next, reversalType, row.amount_cents, -Number(row.principal_effect_cents), -Number(row.interest_effect_cents), context.session.userId, transactionId]
     );
-    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'escrow.transaction_reversed', entityType: 'escrow_transaction', entityId: result.rows[0]!.id, beforeHash: objectHash(row) }, db);
+    if (row.transaction_type === 'interest_payment') {
+      const paidPosting = await db.query<{ escrow_interest_period_id: string; amount_cents: string }>(
+        `select escrow_interest_period_id,amount_cents::text from escrow_interest_postings where organization_id=$1 and escrow_transaction_id=$2 and posting_type='payment' order by created_at`,
+        [context.organizationId, transactionId]
+      );
+      for (const posting of paidPosting.rows) {
+        await db.query(
+          `insert into escrow_interest_postings(organization_id,escrow_interest_period_id,escrow_transaction_id,posting_type,amount_cents) values($1,$2,$3,'reversal',$4)`,
+          [context.organizationId, posting.escrow_interest_period_id, result.rows[0]!.id, posting.amount_cents]
+        );
+      }
+    }
+    let reversalJournalEntryId: string | null = null;
+    if (['interest_accrual', 'interest_payment', 'refund', 'maintenance_disbursement', 'authorized_deduction', 'withdrawal'].includes(row.transaction_type)) {
+      reversalJournalEntryId = await postEscrowReversalJournal(db, context, { originalTransactionId: transactionId, originalSourceReference: row.source_reference, reversalTransactionId: result.rows[0]!.id, reversalDate: result.rows[0]!.transaction_date });
+    }
+    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'escrow.transaction_reversed', entityType: 'escrow_transaction', entityId: result.rows[0]!.id, beforeHash: objectHash(row), afterHash: objectHash({ reversalJournalEntryId }) }, db);
   });
   revalidatePath('/escrow-reserves');
   redirect('/escrow-reserves?reversal=recorded');
