@@ -188,9 +188,8 @@ describe("migration 0225 auth control-plane foundation", () => {
     const contractorTransitionalReads = await contractor<{ count: string }>(
       `select count(*)::text count from users`,
     );
-    expect(Number(contractorTransitionalReads.rows[0]!.count)).toBeGreaterThan(
-      0,
-    );
+    // 0230 forced RLS: contractor lanes resolve zero control-plane rows.
+    expect(Number(contractorTransitionalReads.rows[0]!.count)).toBe(0);
     await expect(contractor(`delete from users`)).rejects.toThrow(
       "permission denied for table users",
     );
@@ -220,7 +219,8 @@ describe("migration 0225 auth control-plane foundation", () => {
     const roleRows = await anonymous<{ count: string }>(
       `select count(*)::text count from roles`,
     );
-    expect(Number(roleRows.rows[0]!.count)).toBeGreaterThan(0);
+    // 0230 forced RLS: anonymous lanes resolve zero control-plane rows.
+    expect(Number(roleRows.rows[0]!.count)).toBe(0);
 
     await systemDb(async (db) => {
       await db.query(
@@ -691,7 +691,7 @@ describe("migration 0225 auth control-plane foundation", () => {
         ])
       ).rows,
     ).toEqual([]);
-    const membership = await systemDb(async (db) =>
+    const membership = await migrationFixtureDb(async (db) =>
       db.query(
         `select u.status,om.membership_status,ur.role_code
          from users u
