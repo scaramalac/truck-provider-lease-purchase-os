@@ -9,6 +9,7 @@ import { auditLog, objectHash } from '@/lib/audit';
 import { addDaysIso } from '@/lib/settlements';
 import { storeDocumentBytes } from '@/lib/storage';
 import { calculateDailyPrincipalBalances, calculateExactSimpleInterestCents } from '@/lib/escrow';
+import { isFiniteNumericString, isIsoDateString } from '@/lib/validation-guards';
 import type { PoolClient } from 'pg';
 
 function requiredString(formData: FormData, key: string) {
@@ -25,6 +26,12 @@ function optionalString(formData: FormData, key: string) {
 function integerCents(formData: FormData, key: string) {
   const value = Number(String(formData.get(key) ?? '').trim());
   if (!Number.isSafeInteger(value) || value <= 0) throw new Error(`${key} must be positive integer cents`);
+  return value;
+}
+
+function escrowDateField(formData: FormData, key: string) {
+  const value = requiredString(formData, key);
+  if (!isIsoDateString(value)) redirect(`/escrow-reserves?error=invalid-${key.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}`);
   return value;
 }
 
@@ -101,6 +108,8 @@ export async function recordTreasuryRateAction(formData: FormData) {
   const sourceUrl = requiredString(formData, 'sourceUrl');
   const retrievalDate = requiredString(formData, 'retrievalDate');
   if (!/^https:\/\/([^/]+\.)?treasury\.gov\//.test(sourceUrl) && !/^https:\/\/home\.treasury\.gov\//.test(sourceUrl)) redirect('/escrow-reserves?error=unofficial-rate-source');
+  if (!isIsoDateString(auctionDate) || !isIsoDateString(retrievalDate)) redirect('/escrow-reserves?error=invalid-rate-dates');
+  if (!isFiniteNumericString(yieldPercent) || Number(yieldPercent) < 0) redirect('/escrow-reserves?error=invalid-yield-percent');
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       const result = await db.query<{ id: string }>(
@@ -121,8 +130,9 @@ export async function calculateEscrowInterestAction(formData: FormData) {
   const context = await requirePermission('escrow.post_draft');
   const accountId = requiredString(formData, 'escrowAccountId');
   const rateRecordId = requiredString(formData, 'treasuryRateRecordId');
-  const periodStart = requiredString(formData, 'periodStart');
-  const periodEnd = requiredString(formData, 'periodEnd');
+  const periodStart = escrowDateField(formData, 'periodStart');
+  const periodEnd = escrowDateField(formData, 'periodEnd');
+  if (periodEnd < periodStart) redirect('/escrow-reserves?error=invalid-interest-period');
   const preparedByUserId = requiredString(formData, 'preparedByUserId');
   const postingUserId = requiredString(formData, 'postingUserId');
   const sessionTokenHash = await requiredSessionTokenHash();
@@ -177,7 +187,7 @@ export async function payEscrowInterestAction(formData: FormData) {
   const context = await requirePermission('escrow.approve_disbursement');
   const accountId = requiredString(formData, 'escrowAccountId');
   const amountCents = integerCents(formData, 'amountCents');
-  const paymentDate = requiredString(formData, 'paymentDate');
+  const paymentDate = escrowDateField(formData, 'paymentDate');
   const interestPeriodId = requiredString(formData, 'escrowInterestPeriodId');
   const preparedByUserId = requiredString(formData, 'preparedByUserId');
   const postingUserId = requiredString(formData, 'postingUserId');

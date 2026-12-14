@@ -1,6 +1,7 @@
 'use server';
 
 import crypto from 'node:crypto';
+import type { PoolClient } from 'pg';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { requireContractorContext, requirePermission } from '@/lib/auth/guard';
@@ -12,6 +13,7 @@ import { calculateAncillaryServiceEconomics, type AncillaryPricingMode } from '@
 import { ancillaryTermsCanonicalJson, ancillaryTermsDisclosureHash, ancillaryTermsPayload, ancillaryTermsSourceFromDb } from '@/lib/ancillary/terms';
 import { createTaxDeadlineNotification } from '@/lib/ancillary/tax-deadline-notifications';
 import { recordApprovalEvent, recordEvidenceReference } from '@/lib/evidence/approval-primitives';
+import { documentObjectExists, isIsoDateString, isUuidString } from '@/lib/validation-guards';
 
 function requiredString(formData: FormData, key: string) {
   const value = String(formData.get(key) ?? '').trim();
@@ -45,6 +47,29 @@ function quantity(formData: FormData, key: string, fallback = 1) {
 }
 function ancillaryError(message: string): never {
   redirect(`/ancillary-revenue?error=${encodeURIComponent(message)}`);
+}
+
+function isoDateField(formData: FormData, key: string, options: { required?: boolean } = {}) {
+  const value = options.required ? requiredString(formData, key) : optionalString(formData, key);
+  if (value && !isIsoDateString(value)) ancillaryError(`invalid-${key.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}`);
+  return value;
+}
+
+function requireDateOrder(start: string | null, end: string | null, slug: string, strict = false) {
+  if (start && end && (strict ? end <= start : end < start)) ancillaryError(slug);
+}
+
+async function existingDocumentObject(db: PoolClient, organizationId: string, value: string | null, slug: string) {
+  if (!value) return;
+  if (!isUuidString(value) || !(await documentObjectExists(db, organizationId, value))) ancillaryError(slug);
+}
+
+function boundedPercent(formData: FormData, key: string, maxInclusive: number, exclusiveMax = false) {
+  const raw = String(formData.get(key) ?? '').trim();
+  if (!raw) return null;
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value < 0 || (exclusiveMax ? value >= maxInclusive : value > maxInclusive)) ancillaryError('invalid-price-percent');
+  return value;
 }
 
 function validElectionRequestKey(formData: FormData) {
@@ -99,23 +124,42 @@ export async function upsertAncillaryServiceAction(formData: FormData) {
 export async function createAncillaryPriceVersionAction(formData: FormData) {
   const context = await requirePermission('ancillary.manage');
   const serviceId = requiredString(formData, 'serviceCatalogId');
+  const pricingMode = requiredString(formData, 'pricingMode') as AncillaryPricingMode;
+  const effectiveFrom = isoDateField(formData, 'effectiveFrom', { required: true });
+  const effectiveTo = isoDateField(formData, 'effectiveTo');
+  requireDateOrder(effectiveFrom, effectiveTo, 'invalid-price-dates', true);
+  const percentageMarkup = percent(formData, 'percentageMarkup');
+  const targetGrossMargin = boundedPercent(formData, 'targetGrossMarginPercent', 100, true);
+  const authorizedCompensation = boundedPercent(formData, 'authorizedCompensationPercent', 100);
+  const participationRate = boundedPercent(formData, 'participationRatePercent', 100);
+  const fixedAdministrationFee = cents(formData, 'fixedAdministrationFeeCents');
+  const authorizedReferralCompensation = cents(formData, 'authorizedReferralCompensationCents');
+  const contractorPrice = cents(formData, 'contractorPriceCents');
+  const modeFieldPairs: Array<[string, number | null]> = [
+    ['cost_plus_percentage_markup', percentageMarkup],
+    ['target_gross_margin', targetGrossMargin],
+    ['cost_plus_fixed_administration_fee', fixedAdministrationFee],
+    ['authorized_percentage_commission', authorizedCompensation],
+    ['authorized_fixed_referral_compensation', authorizedReferralCompensation]
+  ];
+  if (modeFieldPairs.some(([mode, value]) => value !== null && value !== 0 && pricingMode !== mode)) ancillaryError('invalid-pricing-fields');
+  if (contractorPrice !== 0 && !modeFieldPairs.some(([mode]) => mode === pricingMode) && pricingMode !== 'pass_through_only') ancillaryError('invalid-pricing-fields');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const next = await db.query<{ next: string }>(`select coalesce(max(version),0)+1 next from ancillary_service_price_versions where organization_id=$1 and service_catalog_id=$2`, [context.organizationId, serviceId]);
     const payload = Object.fromEntries(formData.entries());
-    const pricingMode = requiredString(formData, 'pricingMode') as AncillaryPricingMode;
     calculateAncillaryServiceEconomics({
-      key: serviceId, name: 'server validation', category: 'validation', fleetSize: 1, participationRatePercent: percent(formData, 'participationRatePercent') || 1,
-      eventsPerTruckPerYear: 1, contractorPriceCents: cents(formData, 'contractorPriceCents'), actualCostCents: cents(formData, 'actualCostCents'),
-      governmentFeeCents: cents(formData, 'governmentFeeCents'), premiumReimbursementCents: cents(formData, 'premiumReimbursementCents'), fixedAdministrationFeeCents: cents(formData, 'fixedAdministrationFeeCents'),
-      percentageMarkupPercent: percent(formData, 'percentageMarkup'), targetGrossMarginPercent: percent(formData, 'targetGrossMarginPercent'),
-      authorizedCompensationPercent: percent(formData, 'authorizedCompensationPercent'), authorizedReferralCompensationCents: cents(formData, 'authorizedReferralCompensationCents'),
+      key: serviceId, name: 'server validation', category: 'validation', fleetSize: 1, participationRatePercent: participationRate || 1,
+      eventsPerTruckPerYear: 1, contractorPriceCents: contractorPrice, actualCostCents: cents(formData, 'actualCostCents'),
+      governmentFeeCents: cents(formData, 'governmentFeeCents'), premiumReimbursementCents: cents(formData, 'premiumReimbursementCents'), fixedAdministrationFeeCents: fixedAdministrationFee,
+      percentageMarkupPercent: percentageMarkup, targetGrossMarginPercent: targetGrossMargin ?? 0,
+      authorizedCompensationPercent: authorizedCompensation ?? 0, authorizedReferralCompensationCents: authorizedReferralCompensation,
       incrementalAdministrationCostCents: cents(formData, 'incrementalAdministrationCostCents'), discountCreditCents: cents(formData, 'discountCreditCents'),
       billingFrequency: requiredString(formData, 'billingFrequency') as never, pricingMode
     });
     const result = await db.query<{ id: string }>(
       `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,effective_to,status,actual_cost_cents,government_fee_cents,premium_reimbursement_cents,contractor_price_cents,fixed_administration_fee_cents,percentage_markup,target_gross_margin_percent,authorized_compensation_percent,authorized_referral_compensation_cents,incremental_administration_cost_cents,pricing_mode,billing_frequency,participation_rate_percent,discount_credit_cents,cancellation_proration_method,terms_summary,version_hash,approved_by,approved_at)
        values($1,$2,$3,$4::date,$5::date,'approved_for_modeling',$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,now()) returning id`,
-      [context.organizationId, serviceId, next.rows[0]!.next, requiredString(formData, 'effectiveFrom'), optionalString(formData, 'effectiveTo'), cents(formData, 'actualCostCents'), cents(formData, 'governmentFeeCents'), cents(formData, 'premiumReimbursementCents'), cents(formData, 'contractorPriceCents'), cents(formData, 'fixedAdministrationFeeCents'), percent(formData, 'percentageMarkup'), percent(formData, 'targetGrossMarginPercent'), percent(formData, 'authorizedCompensationPercent'), cents(formData, 'authorizedReferralCompensationCents'), cents(formData, 'incrementalAdministrationCostCents'), pricingMode, requiredString(formData, 'billingFrequency'), percent(formData, 'participationRatePercent'), cents(formData, 'discountCreditCents'), requiredString(formData, 'cancellationProrationMethod'), optionalString(formData, 'termsSummary'), crypto.createHash('sha256').update(JSON.stringify(payload)).digest('hex'), context.session.userId]
+      [context.organizationId, serviceId, next.rows[0]!.next, effectiveFrom, effectiveTo, cents(formData, 'actualCostCents'), cents(formData, 'governmentFeeCents'), cents(formData, 'premiumReimbursementCents'), contractorPrice, fixedAdministrationFee, percentageMarkup, targetGrossMargin ?? 0, authorizedCompensation ?? 0, authorizedReferralCompensation, cents(formData, 'incrementalAdministrationCostCents'), pricingMode, requiredString(formData, 'billingFrequency'), participationRate ?? 0, cents(formData, 'discountCreditCents'), requiredString(formData, 'cancellationProrationMethod'), optionalString(formData, 'termsSummary'), crypto.createHash('sha256').update(JSON.stringify(payload)).digest('hex'), context.session.userId]
     );
     await db.query(`update ancillary_service_price_versions set status='superseded' where organization_id=$1 and service_catalog_id=$2 and id<>$3 and status='approved_for_modeling' and effective_to is null`, [context.organizationId, serviceId, result.rows[0]!.id]);
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.price_version_created', entityType: 'ancillary_service_price_version', entityId: result.rows[0]!.id, afterHash: objectHash(payload) }, db);
@@ -578,6 +622,9 @@ export async function assignRentalEquipmentAction(formData: FormData) {
   const context = await requirePermission('ancillary.manage');
   const itemId = requiredString(formData, 'rentalItemId');
   const contractorId = requiredString(formData, 'contractorId');
+  const rentalStart = isoDateField(formData, 'rentalStart', { required: true });
+  const rentalEnd = isoDateField(formData, 'rentalEnd');
+  requireDateOrder(rentalStart, rentalEnd, 'invalid-rental-period');
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       const item = await db.query<{ included_with_required_equipment: boolean; status: string }>(`select included_with_required_equipment,status from rental_equipment_items where id=$1 and organization_id=$2`, [itemId, context.organizationId]);
@@ -586,7 +633,7 @@ export async function assignRentalEquipmentAction(formData: FormData) {
       const result = await db.query<{ id: string }>(
         `insert into rental_equipment_assignments(organization_id,rental_equipment_item_id,contractor_id,contractor_service_election_id,status,rental_start,rental_end,weekly_charge_cents,deposit_cents,synthetic)
          values($1,$2,$3,$4,'active',$5::date,$6::date,$7,$8,true) returning id`,
-        [context.organizationId, itemId, contractorId, optionalString(formData, 'electionId'), requiredString(formData, 'rentalStart'), optionalString(formData, 'rentalEnd'), cents(formData, 'weeklyChargeCents'), cents(formData, 'depositCents')]
+        [context.organizationId, itemId, contractorId, optionalString(formData, 'electionId'), rentalStart, rentalEnd, cents(formData, 'weeklyChargeCents'), cents(formData, 'depositCents')]
       );
       await db.query(`update rental_equipment_items set status='assigned',updated_at=now() where id=$1 and organization_id=$2`, [itemId, context.organizationId]);
       await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.rental_equipment_assigned', entityType: 'rental_equipment_assignment', entityId: result.rows[0]!.id }, db);
@@ -624,12 +671,21 @@ async function requireSessionTokenHash() {
 export async function recordTaxComplianceFilingAction(formData: FormData) {
   const context = await requirePermission('ancillary.manage');
   const sessionTokenHash = await requireSessionTokenHash();
+  const periodStart = isoDateField(formData, 'periodStart');
+  const periodEnd = isoDateField(formData, 'periodEnd');
+  requireDateOrder(periodStart, periodEnd, 'invalid-filing-period');
+  const dueDate = isoDateField(formData, 'dueDate');
+  const renewalDate = isoDateField(formData, 'renewalDate');
+  const periodYear = optionalString(formData, 'periodYear');
+  const periodQuarter = optionalString(formData, 'periodQuarter');
+  if ((periodYear && (!/^\d+$/.test(periodYear) || Number(periodYear) < 2000 || Number(periodYear) > 2200)) ||
+      (periodQuarter && !/^[1-4]$/.test(periodQuarter))) ancillaryError('invalid-filing-period');
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       const result = await db.query<{ id: string }>(
         `insert into tax_compliance_filings(organization_id,contractor_id,contractor_service_election_id,service_catalog_id,responsible_legal_entity_id,jurisdiction_code,program_type,period_year,period_quarter,period_start,period_end,filing_frequency,due_date,renewal_date,miles,tax_liability_cents,government_payment_cents,administration_fee_cents,applies_to_operations,contractor_allocation_permitted,allocation_legal_review_status,status,reconciliation_notes,synthetic)
          values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::date,$11::date,$12,$13::date,$14::date,$15,$16,$17,$18,$19,$20,$21,$22,$23,true) returning id`,
-        [context.organizationId, optionalString(formData, 'contractorId'), optionalString(formData, 'electionId'), optionalString(formData, 'serviceCatalogId'), requiredString(formData, 'responsibleLegalEntityId'), requiredString(formData, 'jurisdictionCode'), requiredString(formData, 'programType'), Number(optionalString(formData, 'periodYear') ?? 0) || null, Number(optionalString(formData, 'periodQuarter') ?? 0) || null, optionalString(formData, 'periodStart'), optionalString(formData, 'periodEnd'), optionalString(formData, 'filingFrequency'), optionalString(formData, 'dueDate'), optionalString(formData, 'renewalDate'), quantity(formData, 'miles', 0) || null, cents(formData, 'taxLiabilityCents'), cents(formData, 'governmentPaymentCents'), cents(formData, 'administrationFeeCents'), formData.get('appliesToOperations') === 'on', formData.get('contractorAllocationPermitted') === 'on', requiredString(formData, 'allocationLegalReviewStatus'), requiredString(formData, 'status'), optionalString(formData, 'reconciliationNotes')]
+        [context.organizationId, optionalString(formData, 'contractorId'), optionalString(formData, 'electionId'), optionalString(formData, 'serviceCatalogId'), requiredString(formData, 'responsibleLegalEntityId'), requiredString(formData, 'jurisdictionCode'), requiredString(formData, 'programType'), Number(periodYear ?? 0) || null, Number(periodQuarter ?? 0) || null, periodStart, periodEnd, optionalString(formData, 'filingFrequency'), dueDate, renewalDate, quantity(formData, 'miles', 0) || null, cents(formData, 'taxLiabilityCents'), cents(formData, 'governmentPaymentCents'), cents(formData, 'administrationFeeCents'), formData.get('appliesToOperations') === 'on', formData.get('contractorAllocationPermitted') === 'on', requiredString(formData, 'allocationLegalReviewStatus'), requiredString(formData, 'status'), optionalString(formData, 'reconciliationNotes')]
       );
       await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.tax_filing_recorded', entityType: 'tax_compliance_filing', entityId: result.rows[0]!.id }, db);
       await createTaxDeadlineNotification(db, context.organizationId!, result.rows[0]!.id, sessionTokenHash);
@@ -648,8 +704,11 @@ export async function updateTaxComplianceFilingAction(formData: FormData) {
   const filingId = requiredString(formData, 'taxFilingId');
   const status = requiredString(formData, 'status');
   const evidence = optionalString(formData, 'filingEvidenceDocumentId');
+  if (!isUuidString(filingId)) ancillaryError('tax-filing-not-found');
   if (['filed','accepted'].includes(status) && !evidence) ancillaryError('filing-evidence-required');
+  if (evidence && !isUuidString(evidence)) ancillaryError('invalid-filing-evidence-document');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    await existingDocumentObject(db, context.organizationId!, evidence, 'invalid-filing-evidence-document');
     const updated = await db.query(
       `update tax_compliance_filings set status=$3,government_payment_cents=$4,administration_fee_cents=$5,filing_evidence_document_id=coalesce($6,filing_evidence_document_id),filed_at=case when $3 in ('filed','accepted') then now() else filed_at end,confirmation_number=$7,reconciliation_notes=$8,updated_at=now() where id=$1 and organization_id=$2 returning id`,
       [filingId, context.organizationId, status, cents(formData, 'governmentPaymentCents'), cents(formData, 'administrationFeeCents'), evidence, optionalString(formData, 'confirmationNumber'), optionalString(formData, 'reconciliationNotes')]
