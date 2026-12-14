@@ -91,8 +91,13 @@ async function runMigrationAndSeed(databaseName: string, urls: ReturnType<typeof
   }
 }
 
-async function applyExternal0230(migrationUrl: string, migrationPath: string) {
-  const sql = fs.readFileSync(migrationPath, 'utf8');
+async function applyExternal0230(migrationUrl: string, migrationPath: string, expectedSha256: string) {
+  const sqlBytes = fs.readFileSync(migrationPath);
+  const sqlSha256 = crypto.createHash('sha256').update(sqlBytes).digest('hex');
+  if (sqlSha256 !== expectedSha256) {
+    throw new Error(`0230 migration bytes sha256 mismatch: expected ${expectedSha256}, file produced ${sqlSha256}; refusing to execute`);
+  }
+  const sql = sqlBytes.toString('utf8');
   const client = await connect(migrationUrl);
   try {
     await client.query('begin');
@@ -166,6 +171,8 @@ async function cleanupDatabaseWithProof(admin: Client, databaseName: string, sen
 async function main() {
   const migration0230Path = process.env.RUNTIME_CONFORMANCE_0230_MIGRATION_PATH;
   if (!migration0230Path) throw new Error('RUNTIME_CONFORMANCE_0230_MIGRATION_PATH is required');
+  const expectedMigration0230Sha256 = process.env.RUNTIME_CONFORMANCE_0230_SHA256;
+  if (!expectedMigration0230Sha256) throw new Error('RUNTIME_CONFORMANCE_0230_SHA256 is required: the externally supplied 0230 migration must be pinned by byte hash before execution');
   const resolvedMigrationPath = path.resolve(process.cwd(), migration0230Path);
   if (!fs.existsSync(resolvedMigrationPath)) throw new Error('0230 migration path does not exist');
   if (!path.basename(resolvedMigrationPath).startsWith('0230_')) throw new Error('0230 migration path must identify the externally supplied 0230 migration SQL');
@@ -203,7 +210,7 @@ async function main() {
     await admin.query(`create database ${quoteIdentifier(negativeDatabase)} template ${quoteIdentifier(positiveDatabase)}`);
     negativeCreated = true;
 
-    await applyExternal0230(positiveUrls.migration, resolvedMigrationPath);
+    await applyExternal0230(positiveUrls.migration, resolvedMigrationPath, expectedMigration0230Sha256);
 
     fs.mkdirSync(artifactDirectory, { recursive: true });
     const positiveArtifact = await runRuntimeConformance({

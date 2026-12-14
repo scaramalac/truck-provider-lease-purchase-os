@@ -2,8 +2,9 @@ import bcrypt from 'bcryptjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { Client, type ClientBase } from 'pg';
+import type { ClientBase } from 'pg';
 import { withDbContext } from '@/lib/db';
+import { migrationFixtureDb, runtimeLaneProbeDb } from './fixture-db';
 
 export const runtimeConformanceTargetTables = [
   'users',
@@ -70,16 +71,6 @@ export function validateRuntimeConformanceScratchUrls(config: RuntimeConformance
   }
 }
 
-async function connect(connectionString: string) {
-  const client = new Client({ connectionString });
-  await client.connect();
-  return client;
-}
-
-async function closeClient(client: Client) {
-  await client.end().catch(() => undefined);
-}
-
 async function closeWithDbContextPools() {
   const pools = global.__lposPgPools;
   if (!pools) return;
@@ -117,11 +108,6 @@ function errorDetails(error: unknown, sensitiveValues: string[]) {
   };
 }
 
-async function queryScalar<T>(db: ClientBase, sql: string, params: unknown[] = []) {
-  const result = await db.query<{ value: T }>(sql, params);
-  return result.rows[0]?.value;
-}
-
 type FixtureState = {
   proof: string;
   organizationId: string;
@@ -137,14 +123,14 @@ type FixtureState = {
   customPermissionCode: string;
 };
 
-async function arrangeFixtures(owner: Client, proof: string): Promise<FixtureState> {
-  const organizationId = await queryScalar<string>(owner, `select id::text value from public.organizations where legal_name='Truck Provider LLC' and organization_type='carrier' and status='active' order by created_at asc limit 1`);
-  const managementUserId = await queryScalar<string>(owner, `select id::text value from public.users where email='info@truckprovider.com' limit 1`);
-  const contractorUserId = await queryScalar<string>(owner, `select id::text value from public.users where email='synthetic.contractor1@example.invalid' and status='active' limit 1`);
+async function arrangeFixtures(db: ClientBase, proof: string): Promise<FixtureState> {
+  const organizationId = (await db.query<{ value: string }>(`select id::text value from public.organizations where legal_name='Truck Provider LLC' and organization_type='carrier' and status='active' order by created_at asc limit 1`)).rows[0]?.value;
+  const managementUserId = (await db.query<{ value: string }>(`select id::text value from public.users where email='info@truckprovider.com' limit 1`)).rows[0]?.value;
+  const contractorUserId = (await db.query<{ value: string }>(`select id::text value from public.users where email='synthetic.contractor1@example.invalid' and status='active' limit 1`)).rows[0]?.value;
   if (!organizationId || !managementUserId || !contractorUserId) {
     throw new Error('scratch database lacks required seeded organization/management/contractor user fixtures');
   }
-  const contractorRow = await owner.query<{ contractor_id: string; legal_name: string }>(
+  const contractorRow = await db.query<{ contractor_id: string; legal_name: string }>(
     `select contractor_users.contractor_id::text,contractors.legal_name
        from public.contractor_users
        join public.contractors on contractors.id=contractor_users.contractor_id and contractors.organization_id=contractor_users.organization_id
@@ -160,30 +146,30 @@ async function arrangeFixtures(owner: Client, proof: string): Promise<FixtureSta
   const managementEmail = `conformance-${proof}-owner@example.invalid`;
   const managementPassword = crypto.randomBytes(24).toString('base64url');
   const passwordHash = await bcrypt.hash(managementPassword, 10);
-  await owner.query('update public.users set email=$2,full_name=$3,password_hash=$4,status=$5,mfa_required=true,updated_at=now() where id=$1', [managementUserId, managementEmail, `Runtime Conformance Owner ${proof}`, passwordHash, 'active']);
+  await db.query('update public.users set email=$2,full_name=$3,password_hash=$4,status=$5,mfa_required=true,updated_at=now() where id=$1', [managementUserId, managementEmail, `Runtime Conformance Owner ${proof}`, passwordHash, 'active']);
 
   const customRoleCode = `cfm_${proof}`;
   const customPermissionCode = `conformance.${proof}`;
-  await owner.query('insert into public.roles(code,name,description,is_system) values($1,$2,$3,false)', [customRoleCode, 'Runtime conformance custom role', 'Synthetic external runtime conformance fixture']);
-  await owner.query('insert into public.permissions(code,description) values($1,$2)', [customPermissionCode, 'Synthetic external runtime conformance permission']);
-  await owner.query('insert into public.role_permissions(role_code,permission_code) values($1,$2)', [customRoleCode, customPermissionCode]);
-  await owner.query('insert into public.user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,$4,$1)', [organizationId, managementUserId, customRoleCode, 'organization']);
+  await db.query('insert into public.roles(code,name,description,is_system) values($1,$2,$3,false)', [customRoleCode, 'Runtime conformance custom role', 'Synthetic external runtime conformance fixture']);
+  await db.query('insert into public.permissions(code,description) values($1,$2)', [customPermissionCode, 'Synthetic external runtime conformance permission']);
+  await db.query('insert into public.role_permissions(role_code,permission_code) values($1,$2)', [customRoleCode, customPermissionCode]);
+  await db.query('insert into public.user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,$4,$1)', [organizationId, managementUserId, customRoleCode, 'organization']);
 
   const sessionTokenHash = crypto.randomBytes(32).toString('hex');
-  await owner.query(
+  await db.query(
     `insert into public.auth_sessions(user_id,session_token_hash,mfa_verified,ip_address,user_agent,expires_at,selected_organization_id)
      values($1,$2,true,'127.0.0.1'::inet,'runtime-conformance',now()+interval '30 minutes',$3)`,
     [managementUserId, sessionTokenHash, organizationId]
   );
   const revokedSessionTokenHash = crypto.randomBytes(32).toString('hex');
-  await owner.query(
+  await db.query(
     `insert into public.auth_sessions(user_id,session_token_hash,mfa_verified,ip_address,user_agent,expires_at,revoked_at,selected_organization_id)
      values($1,$2,true,'127.0.0.1'::inet,'runtime-conformance',now()+interval '30 minutes',now(),$3)`,
     [managementUserId, revokedSessionTokenHash, organizationId]
   );
-  await owner.query('insert into public.auth_login_attempts(email,ip_address,success) values($1,$2,false)', [managementEmail, '127.0.0.1']);
-  await owner.query(`insert into public.mfa_enrollments(user_id,secret_ciphertext,confirmed_at) values($1,$2,now())`, [managementUserId, `conformance-${proof}-not-a-real-secret`]);
-  await owner.query(
+  await db.query('insert into public.auth_login_attempts(email,ip_address,success) values($1,$2,false)', [managementEmail, '127.0.0.1']);
+  await db.query(`insert into public.mfa_enrollments(user_id,secret_ciphertext,confirmed_at) values($1,$2,now())`, [managementUserId, `conformance-${proof}-not-a-real-secret`]);
+  await db.query(
     `insert into public.password_reset_tokens(user_id,token_hash,expires_at,idempotency_key)
      values($1,encode(digest($2,'sha256'),'hex'),now()+interval '30 minutes',$3)`,
     [managementUserId, `reset-${proof}`, `cfm${proof}reset`]
@@ -205,8 +191,8 @@ async function arrangeFixtures(owner: Client, proof: string): Promise<FixtureSta
   };
 }
 
-async function catalogEvidence(owner: Client) {
-  const flags = await owner.query<{ table_name: string; enabled: boolean; forced: boolean }>(
+async function catalogEvidence(db: ClientBase) {
+  const flags = await db.query<{ table_name: string; enabled: boolean; forced: boolean }>(
     `select table_row.relname table_name,table_row.relrowsecurity enabled,table_row.relforcerowsecurity forced
        from pg_class table_row
        join pg_namespace schema_row on schema_row.oid=table_row.relnamespace
@@ -216,7 +202,7 @@ async function catalogEvidence(owner: Client) {
       order by table_row.relname`,
     [[...runtimeConformanceTargetTables]]
   );
-  const policies = await owner.query<{ tablename: string; policyname: string; cmd: string; roles: string; qual: string | null; with_check: string | null }>(
+  const policies = await db.query<{ tablename: string; policyname: string; cmd: string; roles: string; qual: string | null; with_check: string | null }>(
     `select tablename,policyname,cmd,roles::text roles,qual,with_check
        from pg_policies
       where schemaname='public'
@@ -227,8 +213,8 @@ async function catalogEvidence(owner: Client) {
   return { flags: flags.rows, policies: policies.rows };
 }
 
-async function environmentEvidence(owner: Client, config: RuntimeConformanceConfig) {
-  const row = await owner.query<{ current_user: string; rolbypassrls: boolean; rolsuper: boolean; version: string; current_database: string }>(
+async function environmentEvidence(db: ClientBase, config: RuntimeConformanceConfig) {
+  const row = await db.query<{ current_user: string; rolbypassrls: boolean; rolsuper: boolean; version: string; current_database: string }>(
     `select current_user,
             (select rolbypassrls from pg_roles where rolname=current_user) rolbypassrls,
             (select rolsuper from pg_roles where rolname=current_user) rolsuper,
@@ -380,36 +366,67 @@ export async function runRuntimeConformance(config: RuntimeConformanceConfig) {
     failures: []
   };
 
-  const owner = await connect(config.migrationDatabaseUrl);
-  const laneClients = new Map<RuntimeConformanceLane, Client | null>();
   try {
-    artifact.environment = (await environmentEvidence(owner, config)) as unknown as JsonValue;
+    const ownerPhase = await migrationFixtureDb(async (db) => {
+      const environment = await environmentEvidence(db, config);
+      const fixture = await arrangeFixtures(db, proof);
+      sensitiveValues.push(fixture.sessionTokenHash, fixture.revokedSessionTokenHash, fixture.managementPassword);
+
+      const fixturePreconditions: Record<string, number> = {};
+      const fixturePreconditionQueries = {
+        users: (q: ClientBase) => q.query<{ value: string }>('select count(*)::text value from public.users'),
+        auth_sessions: (q: ClientBase) => q.query<{ value: string }>('select count(*)::text value from public.auth_sessions'),
+        auth_login_attempts: (q: ClientBase) => q.query<{ value: string }>('select count(*)::text value from public.auth_login_attempts'),
+        mfa_enrollments: (q: ClientBase) => q.query<{ value: string }>('select count(*)::text value from public.mfa_enrollments'),
+        password_reset_tokens: (q: ClientBase) => q.query<{ value: string }>('select count(*)::text value from public.password_reset_tokens'),
+        roles: (q: ClientBase) => q.query<{ value: string }>('select count(*)::text value from public.roles'),
+        permissions: (q: ClientBase) => q.query<{ value: string }>('select count(*)::text value from public.permissions'),
+        role_permissions: (q: ClientBase) => q.query<{ value: string }>('select count(*)::text value from public.role_permissions')
+      } as const;
+      for (const table of runtimeConformanceTargetTables) {
+        const count = Number((await fixturePreconditionQueries[table](db)).rows[0]?.value);
+        fixturePreconditions[table] = count;
+        if (!(count > 0)) failures.push(`fixturePreconditions:${table}:vacuous-zero-row-risk`);
+      }
+
+      const catalog = await catalogEvidence(db);
+      const managementReferenceInventoryRows = await db.query<{ table_name: string; actor_class: string; privilege_mode: string; migration_version: string; rationale: string | null }>(
+        `select table_name,actor_class,privilege_mode,migration_version,rationale
+           from public.runtime_table_privilege_policy
+          where actor_class='management'
+            and privilege_mode='read_only'
+            and migration_version='0225'
+            and table_name=any($1::text[])`,
+        [[...runtimeConformanceManagementReferenceTables]]
+      );
+      const actorPolicyRows = await db.query<{ role_name: string; actor_class: string; lane: string; enabled: boolean }>(
+        `select role_name,actor_class,lane,enabled
+           from public.runtime_actor_role_policy
+          where role_name=any($1::text[])`,
+        [runtimeConformanceLanes.map((lane) => decodeURIComponent(new URL(config.laneDatabaseUrls[lane]).username))]
+      );
+      const managementRolePolicyRows = await db.query<{ role_name: string }>(
+        `select role_name
+           from public.runtime_actor_role_policy
+          where actor_class='management'
+            and lane='request_runtime'
+            and enabled
+          order by role_name`
+      );
+      return { environment, fixture, fixturePreconditions, catalog, managementReferenceInventoryRows, actorPolicyRows, managementRolePolicyRows };
+    }, config.migrationDatabaseUrl);
+
+    artifact.environment = ownerPhase.environment as unknown as JsonValue;
     if ((artifact.environment as { databaseName?: string }).databaseName !== config.scratchDatabaseName) {
       failures.push('environment:database-name-mismatch');
     }
-    const fixture = await arrangeFixtures(owner, proof);
-    sensitiveValues.push(fixture.sessionTokenHash, fixture.revokedSessionTokenHash, fixture.managementPassword);
+    const fixture = ownerPhase.fixture;
+    artifact.fixturePreconditions = ownerPhase.fixturePreconditions as unknown as JsonValue;
 
-    const fixturePreconditions: Record<string, number> = {};
-    for (const table of runtimeConformanceTargetTables) {
-      const count = Number(await queryScalar<string>(owner, `select count(*)::text value from public.${table}`));
-      fixturePreconditions[table] = count;
-      if (!(count > 0)) failures.push(`fixturePreconditions:${table}:vacuous-zero-row-risk`);
-    }
-    artifact.fixturePreconditions = fixturePreconditions as unknown as JsonValue;
-
-    const catalog = await catalogEvidence(owner);
+    const catalog = ownerPhase.catalog;
     artifact.catalog = catalog as unknown as JsonValue;
 
-    const managementReferenceInventoryRows = await owner.query<{ table_name: string; actor_class: string; privilege_mode: string; migration_version: string; rationale: string | null }>(
-      `select table_name,actor_class,privilege_mode,migration_version,rationale
-         from public.runtime_table_privilege_policy
-        where actor_class='management'
-          and privilege_mode='read_only'
-          and migration_version='0225'
-          and table_name=any($1::text[])`,
-      [[...runtimeConformanceManagementReferenceTables]]
-    );
+    const managementReferenceInventoryRows = ownerPhase.managementReferenceInventoryRows;
     const inventoryTables = new Set(managementReferenceInventoryRows.rows.map((row) => row.table_name));
     const managementReferenceInventoryMatched =
       managementReferenceInventoryRows.rows.length === runtimeConformanceManagementReferenceTables.length &&
@@ -427,28 +444,16 @@ export async function runRuntimeConformance(config: RuntimeConformanceConfig) {
     }
 
     const runtimeRoleIdentity = [];
-    const actorPolicyRows = await owner.query<{ role_name: string; actor_class: string; lane: string; enabled: boolean }>(
-      `select role_name,actor_class,lane,enabled
-         from public.runtime_actor_role_policy
-        where role_name=any($1::text[])`,
-      [runtimeConformanceLanes.map((lane) => decodeURIComponent(new URL(config.laneDatabaseUrls[lane]).username))]
-    );
+    const actorPolicyRows = ownerPhase.actorPolicyRows;
     const actorPolicyByRole = new Map(actorPolicyRows.rows.map((row) => [row.role_name, row]));
     for (const lane of runtimeConformanceLanes) {
-      let client: Client;
+      const expectedUser = decodeURIComponent(new URL(config.laneDatabaseUrls[lane]).username);
       try {
-        client = await connect(config.laneDatabaseUrls[lane]);
-      } catch (error) {
-        const details = errorDetails(error, sensitiveValues);
-        laneClients.set(lane, null);
-        runtimeRoleIdentity.push({ lane, sessionUser: null, currentUser: null, actorType: null, expectedUser: decodeURIComponent(new URL(config.laneDatabaseUrls[lane]).username), registryActorClass: null, registryLane: null, registryEnabled: null, registryLaneMatched: false, identityMatched: false, ...details });
-        failures.push(`runtimeRoleIdentity:${lane}:connection-failed`);
-        continue;
-      }
-      laneClients.set(lane, client);
-      try {
-        const identity = await client.query<{ session_user: string; current_user: string; actor_type: string }>('select session_user,current_user,public.app_actor_type() actor_type');
-        const expectedUser = decodeURIComponent(new URL(config.laneDatabaseUrls[lane]).username);
+        const identity = await runtimeLaneProbeDb(
+          (db) => db.query<{ session_user: string; current_user: string; actor_type: string }>('select session_user,current_user,public.app_actor_type() actor_type'),
+          config.laneDatabaseUrls[lane],
+          { role: expectedUser, database: config.scratchDatabaseName }
+        );
         const registryRow = actorPolicyByRole.get(expectedUser);
         const expectedRegistryLane = lane === 'system' ? 'controlled_system' : 'request_runtime';
         const registryLaneMatched = registryRow?.enabled === true && registryRow.actor_class === lane && registryRow.lane === expectedRegistryLane;
@@ -468,8 +473,9 @@ export async function runRuntimeConformance(config: RuntimeConformanceConfig) {
         if (!row.identityMatched) failures.push(`runtimeRoleIdentity:${lane}:mismatch`);
       } catch (error) {
         const details = errorDetails(error, sensitiveValues);
-        runtimeRoleIdentity.push({ lane, sessionUser: null, currentUser: null, actorType: null, expectedUser: null, registryActorClass: null, registryLane: null, registryEnabled: null, registryLaneMatched: false, identityMatched: false, ...details });
-        failures.push(`runtimeRoleIdentity:${lane}:identity-query-failed`);
+        const probeInfraFailure = error instanceof Error && error.message.startsWith('runtime-lane probe');
+        runtimeRoleIdentity.push({ lane, sessionUser: null, currentUser: null, actorType: null, expectedUser: probeInfraFailure ? expectedUser : null, registryActorClass: null, registryLane: null, registryEnabled: null, registryLaneMatched: false, identityMatched: false, ...details });
+        failures.push(probeInfraFailure ? `runtimeRoleIdentity:${lane}:connection-failed` : `runtimeRoleIdentity:${lane}:identity-query-failed`);
       }
     }
     artifact.runtimeRoleIdentity = runtimeRoleIdentity as unknown as JsonValue;
@@ -638,43 +644,63 @@ export async function runRuntimeConformance(config: RuntimeConformanceConfig) {
 
     const directVisibility = [];
     for (const lane of runtimeConformanceLanes) {
-      const client = laneClients.get(lane);
-      for (const table of runtimeConformanceTargetTables) {
-        if (!client) {
-          directVisibility.push({ lane, table, permissionGranted: null, outcome: 'error', visibleRowCount: null, sqlstate: null, errorClass: 'connection_failed', mechanism: 'connection_failed', failureText: 'runtime lane connection failed before direct-read probe' });
-          failures.push(`directVisibility:${lane}:${table}:connection-failed`);
-          continue;
-        }
-        let outcome: Record<string, JsonValue>;
-        try {
-          const permission = await client.query<{ granted: boolean }>('select has_table_privilege(current_user,$1,$2) granted', [`public.${table}`, 'SELECT']);
-          const permissionGranted = permission.rows[0]!.granted;
-          const result = await client.query<{ count: string }>(`select count(*)::text count from public.${table}`);
-          const visibleRowCount = Number(result.rows[0]!.count);
-          const mechanism = visibleRowCount === 0 ? 'rls_filtered_zero_rows' : 'rows_visible';
-          outcome = {
-            lane,
-            table,
-            permissionGranted,
-            outcome: 'success',
-            visibleRowCount,
-            sqlstate: null,
-            errorClass: null,
-            mechanism
-          };
-        } catch (error) {
-          const details = errorDetails(error, sensitiveValues);
-          outcome = {
-            lane,
-            table,
-            permissionGranted: null,
-            outcome: 'error',
-            visibleRowCount: null,
-            mechanism: /permission denied for table/i.test(details.failureText ?? '') ? 'privilege_acl_denial' : 'other_error',
-            ...details
-          };
-        }
+      const expectedProbeUser = decodeURIComponent(new URL(config.laneDatabaseUrls[lane]).username);
+      let laneOutcomes: Record<string, JsonValue>[];
+      try {
+        laneOutcomes = await runtimeLaneProbeDb(async (db) => {
+          const directVisibilityQueries = {
+            users: (q: ClientBase) => q.query<{ count: string }>('select count(*)::text count from public.users'),
+            auth_sessions: (q: ClientBase) => q.query<{ count: string }>('select count(*)::text count from public.auth_sessions'),
+            auth_login_attempts: (q: ClientBase) => q.query<{ count: string }>('select count(*)::text count from public.auth_login_attempts'),
+            mfa_enrollments: (q: ClientBase) => q.query<{ count: string }>('select count(*)::text count from public.mfa_enrollments'),
+            password_reset_tokens: (q: ClientBase) => q.query<{ count: string }>('select count(*)::text count from public.password_reset_tokens'),
+            roles: (q: ClientBase) => q.query<{ count: string }>('select count(*)::text count from public.roles'),
+            permissions: (q: ClientBase) => q.query<{ count: string }>('select count(*)::text count from public.permissions'),
+            role_permissions: (q: ClientBase) => q.query<{ count: string }>('select count(*)::text count from public.role_permissions')
+          } as const;
+          const outcomes: Record<string, JsonValue>[] = [];
+          for (const table of runtimeConformanceTargetTables) {
+            let outcome: Record<string, JsonValue>;
+            try {
+              const permission = await db.query<{ granted: boolean }>('select has_table_privilege(current_user,$1,$2) granted', [`public.${table}`, 'SELECT']);
+              const permissionGranted = permission.rows[0]!.granted;
+              const result = await directVisibilityQueries[table](db);
+              const visibleRowCount = Number(result.rows[0]!.count);
+              const mechanism = visibleRowCount === 0 ? 'rls_filtered_zero_rows' : 'rows_visible';
+              outcome = {
+                lane,
+                table,
+                permissionGranted,
+                outcome: 'success',
+                visibleRowCount,
+                sqlstate: null,
+                errorClass: null,
+                mechanism
+              };
+            } catch (error) {
+              const details = errorDetails(error, sensitiveValues);
+              outcome = {
+                lane,
+                table,
+                permissionGranted: null,
+                outcome: 'error',
+                visibleRowCount: null,
+                mechanism: /permission denied for table/i.test(details.failureText ?? '') ? 'privilege_acl_denial' : 'other_error',
+                ...details
+              };
+            }
+            outcomes.push(outcome);
+          }
+          return outcomes;
+        }, config.laneDatabaseUrls[lane], { role: expectedProbeUser, database: config.scratchDatabaseName });
+      } catch {
+        laneOutcomes = runtimeConformanceTargetTables.map((table) => ({ lane, table, permissionGranted: null, outcome: 'error', visibleRowCount: null, sqlstate: null, errorClass: 'connection_failed', mechanism: 'connection_failed', failureText: 'runtime lane connection failed before direct-read probe' }));
+        for (const table of runtimeConformanceTargetTables) failures.push(`directVisibility:${lane}:${table}:connection-failed`);
+      }
+      for (const outcome of laneOutcomes) {
         directVisibility.push(outcome);
+        if (outcome.mechanism === 'connection_failed') continue;
+        const table = outcome.table as RuntimeConformanceTable;
         const sanctioned = lane === 'management' && (runtimeConformanceManagementReferenceTables as readonly string[]).includes(table);
         if (sanctioned) {
           if (!(outcome.outcome === 'success' && Number(outcome.visibleRowCount) > 0)) failures.push(`directVisibility:${lane}:${table}:sanctioned-read-not-nonzero`);
@@ -691,72 +717,66 @@ export async function runRuntimeConformance(config: RuntimeConformanceConfig) {
 
     const directWrites = [];
     for (const lane of runtimeConformanceLanes) {
-      const client = laneClients.get(lane);
-      if (!client) {
-        directWrites.push({ lane, table: 'users', permissionGranted: null, outcome: 'error', sqlstate: null, errorClass: 'connection_failed', mechanism: 'connection_failed', failureText: 'runtime lane connection failed before direct-write probe' });
-        failures.push(`directWrites:${lane}:users:connection-failed`);
-        continue;
-      }
+      const expectedProbeUser = decodeURIComponent(new URL(config.laneDatabaseUrls[lane]).username);
       let row: Record<string, JsonValue>;
       try {
-        const permission = await client.query<{ granted: boolean }>('select has_table_privilege(current_user,$1,$2) granted', ['public.users', 'INSERT']);
-        await client.query('insert into public.users(email,full_name,status) values($1,$2,$3)', [`conformance-${proof}-${lane}@example.invalid`, 'RLS denied write', 'disabled']);
-        row = {
-          lane,
-          table: 'users',
-          permissionGranted: permission.rows[0]!.granted,
-          outcome: 'unexpected_success',
-          sqlstate: null,
-          errorClass: null,
-          mechanism: classifyRuntimeConformanceWriteError(null, true),
-          failureText: null
-        };
-      } catch (error) {
-        const details = errorDetails(error, sensitiveValues);
-        const mechanism = classifyRuntimeConformanceWriteError(error as QueryErrorLike, false);
-        let permissionGranted: boolean | null = null;
-        try {
-          const permission = await client.query<{ granted: boolean }>('select has_table_privilege(current_user,$1,$2) granted', ['public.users', 'INSERT']);
-          permissionGranted = permission.rows[0]!.granted;
-        } catch {
-          permissionGranted = null;
-        }
-        row = {
-          lane,
-          table: 'users',
-          permissionGranted,
-          outcome: 'error',
-          mechanism,
-          ...details
-        };
+        row = await runtimeLaneProbeDb(async (db) => {
+          const permission = await db.query<{ granted: boolean }>('select has_table_privilege(current_user,$1,$2) granted', ['public.users', 'INSERT']);
+          try {
+            await db.query('insert into public.users(email,full_name,status) values($1,$2,$3)', [`conformance-${proof}-${lane}@example.invalid`, 'RLS denied write', 'disabled']);
+            return {
+              lane,
+              table: 'users',
+              permissionGranted: permission.rows[0]!.granted,
+              outcome: 'unexpected_success',
+              sqlstate: null,
+              errorClass: null,
+              mechanism: classifyRuntimeConformanceWriteError(null, true),
+              failureText: null
+            };
+          } catch (error) {
+            const details = errorDetails(error, sensitiveValues);
+            const mechanism = classifyRuntimeConformanceWriteError(error as QueryErrorLike, false);
+            let permissionGranted: boolean | null = null;
+            try {
+              const permissionRetry = await db.query<{ granted: boolean }>('select has_table_privilege(current_user,$1,$2) granted', ['public.users', 'INSERT']);
+              permissionGranted = permissionRetry.rows[0]!.granted;
+            } catch {
+              permissionGranted = null;
+            }
+            return {
+              lane,
+              table: 'users',
+              permissionGranted,
+              outcome: 'error',
+              mechanism,
+              ...details
+            };
+          }
+        }, config.laneDatabaseUrls[lane], { role: expectedProbeUser, database: config.scratchDatabaseName });
+      } catch {
+        row = { lane, table: 'users', permissionGranted: null, outcome: 'error', sqlstate: null, errorClass: 'connection_failed', mechanism: 'connection_failed', failureText: 'runtime lane connection failed before direct-write probe' };
+        failures.push(`directWrites:${lane}:users:connection-failed`);
       }
       directWrites.push(row);
-      if (!(row.mechanism === 'rls_write_denial' && row.sqlstate === '42501' && row.permissionGranted === true)) {
+      if (row.mechanism !== 'connection_failed' && !(row.mechanism === 'rls_write_denial' && row.sqlstate === '42501' && row.permissionGranted === true)) {
         failures.push(`directWrites:${lane}:users:not-rls-42501-after-granted-insert`);
       }
     }
     artifact.directWrites = directWrites as unknown as JsonValue;
 
-    const managementClient = laneClients.get('management');
+    const managementExpectedUser = decodeURIComponent(new URL(config.laneDatabaseUrls.management).username);
     let managementRolesReferenceRead: Record<string, JsonValue>;
-    if (!managementClient) {
-      managementRolesReferenceRead = { outcome: 'error', rowCount: null, exactColumnList: [], exactColumnsMatched: false, expectedManagementRole: null, policyName: null, policyRole: null, policyRoleMatched: false, policyCommand: null, policyQual: null, sqlstate: null, failureText: 'management runtime lane connection failed before roles reference read' };
-      failures.push('managementRolesReferenceRead:connection-failed');
-      artifact.managementRolesReferenceRead = managementRolesReferenceRead as unknown as JsonValue;
-    } else try {
-      const result = await managementClient.query<Record<string, unknown>>('select code,name from public.roles order by code limit 5');
+    try {
+      const result = await runtimeLaneProbeDb(
+        (db) => db.query<Record<string, unknown>>('select code,name from public.roles order by code limit 5'),
+        config.laneDatabaseUrls.management,
+        { role: managementExpectedUser, database: config.scratchDatabaseName }
+      );
       const columns = exactKeys(result.rows[0]);
       const everyReturnedRowExactlyCodeName = result.rows.every((row) => keysEqual(exactKeys(row), ['code', 'name']));
       const managementPolicy = catalog.policies.find((policy) => policy.tablename === 'roles' && policy.policyname === 'roles_management_reference_read');
-      const managementRoleRows = await owner.query<{ role_name: string }>(
-        `select role_name
-           from public.runtime_actor_role_policy
-          where actor_class='management'
-            and lane='request_runtime'
-            and enabled
-          order by role_name`
-      );
-      const expectedManagementRole = managementRoleRows.rows.length === 1 ? managementRoleRows.rows[0]!.role_name : null;
+      const expectedManagementRole = ownerPhase.managementRolePolicyRows.rows.length === 1 ? ownerPhase.managementRolePolicyRows.rows[0]!.role_name : null;
       const expectedManagementPolicyRoles = expectedManagementRole ? `{${expectedManagementRole}}` : null;
       const policyRoleMatched = managementPolicy?.roles === expectedManagementPolicyRoles;
       managementRolesReferenceRead = {
@@ -779,8 +799,11 @@ export async function runRuntimeConformance(config: RuntimeConformanceConfig) {
       }
     } catch (error) {
       const details = errorDetails(error, sensitiveValues);
-      managementRolesReferenceRead = { outcome: 'error', rowCount: null, exactColumnList: [], exactColumnsMatched: false, policyName: null, policyRole: null, policyCommand: null, policyQual: null, ...details };
-      failures.push('managementRolesReferenceRead:execution-failed');
+      const probeInfraFailure = error instanceof Error && error.message.startsWith('runtime-lane probe');
+      managementRolesReferenceRead = probeInfraFailure
+        ? { outcome: 'error', rowCount: null, exactColumnList: [], exactColumnsMatched: false, expectedManagementRole: null, policyName: null, policyRole: null, policyRoleMatched: false, policyCommand: null, policyQual: null, sqlstate: null, failureText: 'management runtime lane connection failed before roles reference read' }
+        : { outcome: 'error', rowCount: null, exactColumnList: [], exactColumnsMatched: false, policyName: null, policyRole: null, policyCommand: null, policyQual: null, ...details };
+      failures.push(probeInfraFailure ? 'managementRolesReferenceRead:connection-failed' : 'managementRolesReferenceRead:execution-failed');
     }
     artifact.managementRolesReferenceRead = managementRolesReferenceRead as unknown as JsonValue;
   } catch (error) {
@@ -788,8 +811,6 @@ export async function runRuntimeConformance(config: RuntimeConformanceConfig) {
     artifact.arrangementFailure = details as unknown as JsonValue;
     failures.push(`arrangement:${details.failureText ? 'failed' : 'unknown'}`);
   } finally {
-    await Promise.all([...laneClients.values()].filter((client): client is Client => client !== null).map(closeClient));
-    await closeClient(owner);
     await closeWithDbContextPools();
   }
 
