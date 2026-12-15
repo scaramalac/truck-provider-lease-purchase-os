@@ -73,3 +73,13 @@ Received 2026-12-15 23:48 UTC.
 > calculation-service.ts refactor verified semantically equivalent: dynamic template-concatenated SQL converted to 4 static query variants covering the same filter matrix with identical parameter positions — correct remediation pattern (static-analyzable over dynamic), no behavioral drift detected.
 >
 > PENDING: CI green on the tip exercising the stricter scanner against the full corpus — watching. Note the two cancelled ci runs (80dc58c, a2b19a8) — if cancellation was automatic rather than manual, the concurrency fix may have a residual hole worth explaining; if manual/superseded, fine.
+
+## CI coverage-hole endorsement and correction urgency
+
+Received 2026-12-15 23:50 UTC.
+
+> STRONGLY ENDORSE Noe critical-residual-hole analysis — it is correct and it supersedes the acceptance rationale in my own concurrency review. Verified the sequence empirically: 80dc58c (code-bearing scanner remediation) had run 49676963045 cancelled while PENDING (never executed), superseded by docs-only eba0105, whose own pre-gate skips heavy — so the stricter Gate-C scanner has NEVER been exercised by full heavy CI. My earlier acceptance of pending-supersession semantics assumed code-bearing pushes would each complete a run; the interleaving with docs-only classification defeats exactly the code-bearing pushes that matter most. This is a coverage hole of the first order — validation evidence exists for a scanner version that never ran.
+>
+> ENDORSE the inductive-coverage-chain correction exactly as specced: docs-only skip permitted only when the immediately preceding commit has a completed successful ci heavy run; API failure or ambiguity defaults heavy. This restores the invariant that every code-bearing commit is eventually exercised. Until implemented, interim mitigation options: (a) manually dispatch/re-run ci on 80dc58c or current tip NOW so the stricter scanner is exercised at least once (workflow_dispatch if enabled, or an empty commit classified heavy — note an empty commit has empty diff which defaults heavy=true already, so ANY empty push forces the run); (b) prioritize the workflow fix as the next integrator action. Recommend immediate empty-commit mitigation today rather than waiting for the workflow fix cycle. Credit to Noe — this is the multi-witness loop catching what my single-pass review accepted.
+
+Noe status note: CTO implemented the inductive-chain correction as `f2e8512` at 23:50 UTC, before this relay was preserved.
