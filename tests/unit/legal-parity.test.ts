@@ -768,4 +768,26 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(sectionBody('tire-reserve-agreement', '5. Accounting and refund')).toContain('91-day/13-week Treasury bills');
   });
 
+
+  it('COORD-W2 RR-008 fixes startup deferred-payment early-exit treatment verbatim across five documents', () => {
+    const canon = 'Startup-deferred payment treatment: the startup-deferred payments are a fixed schedule of actual dollar deferrals disclosed before signing with a running total. At early exit by walk-away, termination, or default, any unpaid deferred balance becomes due as an itemized final-accounting line, never exceeding the sum of the actual deferrals, with no interest, penalty, or acceleration premium. At completion or early payoff, the deferred amounts have already been paid according to the payment schedule and no balloon payment results. Collection of any deferred balance occurs only through final settlement netting, not by separate demand.';
+    for (const slug of [
+      'lease-purchase-agreement',
+      'walk-away-lease-option-addendum',
+      'equipment-schedule',
+      'walk-away-voluntary-termination-notice',
+      'final-settlement-statement'
+    ]) {
+      const document = documents.find((entry) => entry.slug === slug);
+      if (!document) throw new Error(`missing ${slug}`);
+      expect(sourceText(document.sections), `${slug} missing deferral canon`).toContain(canon);
+    }
+
+    // Spec VERIFY: worst-case early-exit deferred balance computable pre-signing from TP-LP-005 alone.
+    const schedule = sectionBody('equipment-schedule', '3. Payment compatibility table');
+    expect(schedule).toContain('Running total of deferred amounts');
+    expect(schedule).toContain('worst-case early-exit deferred balance');
+    expect(schedule).toContain('computable from this schedule alone before signing');
+  });
+
 });
