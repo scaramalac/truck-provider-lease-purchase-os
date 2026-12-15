@@ -23,7 +23,7 @@ All hard gates in sections 4–12 pass on the same exact commit and same CI run.
 
 ## 2. Evidence authority and pinning rules
 
-1. The only authoritative integrated evidence is the GitHub Actions artifact for the exact final pushed commit.
+1. The only authoritative integrated evidence is the GitHub Actions artifact for the exact final pushed commit. The run must execute the `validate` job; a push skipped by documentation-only/heavy-validation gating is not release-candidate evidence.
 2. `git rev-parse HEAD`, `CHECKOUT_SHA`/`GITHUB_SHA`, the audit report `gitCommit`, migration manifest commit, Gate-C implementation commit, and artifact names must all refer to the same 40-hex commit.
 3. The scanned/tested worktree must be clean for immutable scanners that require it. Lane evidence or generated local files must not contaminate the release evidence tree.
 4. Local runs are development evidence only and are non-authoritative unless explicitly labeled local.
@@ -100,7 +100,7 @@ These gates are partially implemented in workflow steps and partially inside the
 
 ## 6. Integrated release-audit checks
 
-`npm run audit:release-candidate` must run in CI and exit 0. It exits nonzero only on `fail` checks; therefore warnings require explicit disposition. The artifact must include `phase12-release-candidate-audit.json/.md`, `migration-manifest.json`, `functional-route-coverage.json`, `workflow-step-outcomes.json`, lifecycle evidence, performance evidence, and `artifact-manifest.json`.
+`npm run audit:release-candidate` must run in CI and exit 0. It exits nonzero only on `fail` checks; therefore warnings require explicit disposition. The artifact must include `phase12-release-candidate-audit.json/.md`, `migration-manifest.json`, `functional-route-coverage.json`, `workflow-step-outcomes.json`, lifecycle evidence, performance evidence, request-server environment attestation evidence, and `artifact-manifest.json`.
 
 | Audit check | Required verdict for `AUTOMATED_RC_PASS` | Required for `RC_COMPLETE` / disposition |
 |---|---|---|
@@ -136,9 +136,9 @@ These gates are partially implemented in workflow steps and partially inside the
 
 The audit's workflow-outcome evaluator requires successful outcomes for these same-job steps:
 
-`checkout`, `setup_node`, `npm_ci`, `npm_audit`, `secret_scan`, `create_ci_database_roles`, `configure_ci_environment`, `provision_runtime_actor_roles`, `database_migrations`, `migration_repeatability`, `database_seed`, `backup_restore_verification`, `backup_restore_evidence_upload`, `align_runtime_database_access`, `verify_runtime_role_topology`, `verify_actor_runtime_privileges`, `lint`, `public_export`, `typecheck`, `legal_validation`, `phase12_validation`, `unit_tests`, `build`, `playwright_install`, `e2e_tests`, `lifecycle_simulation`, `synthetic_lifecycle_evidence_upload`, `performance_smoke`, `performance_smoke_evidence_upload`, `audit_chain`.
+`checkout`, `setup_node`, `npm_ci`, `npm_audit`, `secret_scan`, `create_ci_database_roles`, `configure_ci_environment`, `provision_runtime_actor_roles`, `database_migrations`, `migration_repeatability`, `database_seed`, `backup_restore_verification`, `backup_restore_evidence_upload`, `align_runtime_database_access`, `verify_runtime_role_topology`, `verify_actor_runtime_privileges`, `lint`, `public_export`, `typecheck`, `legal_validation`, `phase12_validation`, `unit_tests`, `build`, `request_server_environment_probe`, `request_server_environment_attestation`, `request_server_environment_attestation_upload`, `playwright_install`, `e2e_tests`, `lifecycle_simulation`, `synthetic_lifecycle_evidence_upload`, `performance_smoke`, `performance_smoke_evidence_upload`, `audit_chain`.
 
-Pass: every listed step outcome is exactly `success`. Fail: any missing, skipped, failed, cancelled, or unreported outcome. Warning outside CI is non-authoritative.
+Pass: every listed step outcome is exactly `success`. Fail: any missing, skipped, failed, cancelled, or unreported outcome. Warning outside CI is non-authoritative. `lib/release-workflow-outcomes.ts` must match this list exactly; an implementation omission is a nonconforming evaluator, not a relaxation of this plan. Self-referential capture/audit/upload steps cannot be required inside the captured outcome set unless the capture mechanism is redesigned and independently verified.
 
 ## 8. Explicitly non-passing evidence
 
@@ -170,6 +170,8 @@ Warnings that cannot be honestly dispositioned block `RC_COMPLETE`.
 Before recording a verdict, an independent reviewer must verify:
 
 - artifact belongs to exact final commit and branch/ref intended for release;
+- the `validate` job executed rather than being skipped by documentation-only gating;
+- request-server probe and attestation steps succeeded, and the attestation artifact is included in or hash-bound to the release evidence package;
 - CI run attempt is the same run that produced all step outcomes;
 - artifact manifest hashes match downloaded files;
 - no `fail` checks exist;
