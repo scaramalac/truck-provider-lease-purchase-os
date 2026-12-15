@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 const REPO = 'C:/Users/scara/lane-work/rob';
-const TIP = 'a48b6cf49c8a0ad52cdc0c0e3fefba3caf42f71e';
+const TIP = process.argv[2] || 'a48b6cf49c8a0ad52cdc0c0e3fefba3caf42f71e';
 const BASELINE = 'e85ce62694b5df242dfd6c2f3d1aaaefb0811dc9';
 const GIT = 'C:/Users/scara/AppData/Local/Temp/mingit/cmd/git.exe';
 const SCANNER_FILES = [
@@ -21,23 +21,25 @@ const canonicalize = (v) => Array.isArray(v) ? v.map(canonicalize)
 const canonicalJson = (v) => `${JSON.stringify(canonicalize(v), null, 2)}\n`;
 
 // 1. clean detached worktree at tip (mirrors implementation-worktree mode)
+const TIP_FULL = execFileSync(GIT, ['-C', REPO, 'rev-parse', TIP], { encoding: 'utf8' }).trim();
 const wt = fs.mkdtempSync(path.join(os.tmpdir(), 'rob-scan-input-'));
 execFileSync(GIT, ['-C', REPO, 'worktree', 'add', '--detach', wt, TIP], { stdio: 'inherit' });
 
-// 2. copy scanner outside scanned worktree (junction node_modules)
+// 2. copy scanner outside scanned worktree — files come FROM THE SCANNED TREE
+// (canonical: copyScannerOutside(scanRoot, dependencyRoot)); node_modules from repo
 const scannerDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rob-gate-c-scanner-'));
 fs.symlinkSync(path.join(REPO, 'node_modules'), path.join(scannerDir, 'node_modules'), 'junction');
 for (const f of SCANNER_FILES) {
   const dest = path.join(scannerDir, f);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
-  fs.copyFileSync(path.join(REPO, f), dest);
+  fs.copyFileSync(path.join(wt, f), dest);
 }
 const script = path.join(scannerDir, 'scripts/generate-gate-c-scan-artifact.ts');
 const tsxCli = path.join(scannerDir, 'node_modules/tsx/dist/cli.mjs');
 
 // 3. two independent scan-core runs
 const runScan = () => execFileSync(process.execPath,
-  [tsxCli, script, '--scan-core', '--root', wt, '--baseline', BASELINE, '--implementation-commit', TIP],
+  [tsxCli, script, '--scan-core', '--root', wt, '--baseline', BASELINE, '--implementation-commit', TIP_FULL],
   { cwd: wt, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
 const first = runScan();
 const second = runScan();
@@ -57,7 +59,7 @@ const artifact = {
 artifact.artifact_payload_sha256 = sha256Text(canonicalJson(artifact));
 
 fs.mkdirSync(path.join(REPO, 'lane-evidence/rob'), { recursive: true });
-fs.writeFileSync(path.join(REPO, 'lane-evidence/rob/gate-c-tip-scan-a48b6cf.json'), canonicalJson(artifact));
+fs.writeFileSync(path.join(REPO, `lane-evidence/rob/gate-c-tip-scan-${TIP.slice(0, 7)}.json`), canonicalJson(artifact));
 
 console.log(JSON.stringify({
   byte_identical: byteIdentical,
