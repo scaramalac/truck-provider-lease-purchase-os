@@ -21,7 +21,7 @@
 
 ## CM-2 — Worker-classification independence of Equipment Group — PILOT-BLOCKING
 
-**Source:** C-1 @ 37daf41; X-2/X-3 verification amendments; TP-LP-048/049 verified @ commit 542833e (wave-2), reaffirmed in current inventory.
+**Source:** C-1 @ 37daf41; X-2/X-3 verification amendments; TP-LP-048/049 created @ 542833e0ed8549c86e92538f6d05cc8d1bd2ca35 (verified as resolvable ancestor of the integration branch) and re-verified at current tip by this lane: both documents present with NOT-FOR-SIGNATURE banner + controlled Document ID + pinned version — part of the 49/49 execution-blocking uniformity verification @ 9cc28be.
 **Exact language/treatment at issue:** TP-LP-048 Related-Party Disclosure Attachment (contractor-facing, execution-blocking) + TP-LP-049 Internal Control Inventory (never contractor-facing) — the representation schedule is deliberately **fact-neutral**: independence of Equipment Group LLC is never asserted; UNKNOWN facts block execution; LPA text: "If Equipment Group LLC provides financing, Equipment Group LLC is not represented as independent."
 **Decisions needed:**
 1. What evidence must exist before any independence representation may execute (820 ILCS 405/212.1 six conjunctive conditions, incl. (a)(1) registration and (a)(5) not-separately-reimbursed)?
