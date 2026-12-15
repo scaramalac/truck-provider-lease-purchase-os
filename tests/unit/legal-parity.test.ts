@@ -6,7 +6,7 @@ import JSZip from 'jszip';
 import { compareAllRenditions, compareLegalRendition, sha256, verifyZipArtifacts, validateApprovalExecutionStatusManifest } from '@/lib/legal-parity';
 import { renderSectionsPdf } from '@/lib/pdf-renderer';
 
-type DocumentDataEntry = { slug: string; title: string; sections: { heading: string; body: string }[] };
+type DocumentDataEntry = { slug: string; title: string; document_id?: string; sections: { heading: string; body: string }[] };
 const documents = (JSON.parse(fs.readFileSync('legal-package/documents-data.json', 'utf8')) as { documents: DocumentDataEntry[] }).documents;
 
 function sourceText(sections: DocumentDataEntry['sections']) {
@@ -1137,6 +1137,7 @@ describe('comprehensive substantive legal parity validation', () => {
       expect(t).not.toContain('subject to final legal approval');
     }
     const efd = documents.find((entry) => entry.slug === 'equipment-financing-cost-payment-disclosure');
+    if (!efd) throw new Error('missing equipment-financing-cost-payment-disclosure');
     expect(sourceText(efd.sections)).toContain('Hidden yield maintenance and unearned remaining payments are prohibited.');
     expect(sourceText(efd.sections)).not.toContain('unless counsel expressly determines');
     const t20 = documents.find((entry) => entry.slug === 'title-transfer-bill-sale-lien-release');
