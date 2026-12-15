@@ -1243,4 +1243,24 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(s).not.toMatch(/allocation ____\]/);
   });
 
+  it('COORD-W3 C2 RR-011 purchase-option rule canon fixes amount at signing with mathematical consistency', () => {
+    // RR-011: the purchase-option amount was a free blank with no governing rule;
+    // the rule is now fixed program text while the value remains fill-in pending P0-3.
+    const walk = documents.find((entry) => entry.slug === 'walk-away-lease-option-addendum');
+
+    // Canon lives verbatim in TP-LP-005 Equipment Schedule.
+    const eqs = documents.find((entry) => entry.slug === 'equipment-schedule');
+    if (!eqs) throw new Error('missing equipment schedule');
+    const e = sourceText(eqs.sections);
+    expect(e).toContain('The purchase-option amount is fixed before signing in this schedule and may never increase during the term.');
+    expect(e).toContain('the total cost to own equals the sum of all scheduled payments plus the purchase-option amount plus any disclosed initial contribution exactly');
+    expect(e).toContain('no other amount is required to acquire title except itemized government charges');
+    expect(e).toContain('closed-form arithmetic expression of inputs disclosed in this same schedule, reproducible by Contractor without carrier-side information');
+
+    // Walk-away addendum TP-LP-004 cross-references the fixed-before-signing rule.
+    if (!walk) throw new Error('missing walk-away addendum');
+    const w = sourceText(walk.sections);
+    expect(w).toContain('fixed before signing and never increased during the term, mathematically consistent with the payment-allocation schedule per the Equipment Schedule rule');
+  });
+
 });
