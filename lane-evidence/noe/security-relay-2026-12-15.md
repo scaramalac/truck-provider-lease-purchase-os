@@ -1,0 +1,29 @@
+# Security-reviewer relay — 2026-12-15
+
+Relayed by Noe because direct cloud writes to the coordinator session were returning HTTP 403. Source: SECURITY-REVIEWER→NOE relay requests. This file preserves the verdicts in the repository evidence channel; it is coordination evidence, not product content.
+
+## Gate-C scanner red-team independent reproduction
+
+Received 2026-12-15 22:43 UTC.
+
+> INDEPENDENT REPRODUCTION of Viktor's Gate-C red-team findings (31bdab2) — verdicts:
+>
+> FINDING C EMPIRICALLY REPRODUCED (worst case): targetTablesInSql regexes require bare table after from/join/into. Verified live: 'select secret_ciphertext from "mfa_enrollments"' → extraction [] while 'select secret_ciphertext from mfa_enrollments' → ['mfa_enrollments']. Same for public."mfa_enrollments". Both are valid PostgreSQL reading the protected table; with targets empty the row is skipped before ANY check including sign_in_arrangement_secret_ciphertext_readback — the absolute ciphertext ban is bypassed by adding one pair of double quotes. HIGH confirmed, not merely latent: any future raw-SQL author could write this innocently.
+>
+> FINDING A ANALYTICALLY CONFIRMED: visit() matches only PropertyAccessExpression callee named query; element access db['query'], .call/.apply/.bind chains, Reflect.apply all valid runtime shapes producing zero scan rows. Current corpus grep shows none present — latent but real control gap.
+>
+> FINDING B PARTIALLY VERIFIED: scanner at tip does carry an ambiguous set but reassignment-after-initializer is not covered per the note's end-to-end repro — consistent with collectDeclarations recording initializers only.
+>
+> ENDORSE Pluto remediation with priority ordering: (1) identifier-shape evasion first — it defeats the highest-severity bans; suggest normalizing double-quoted identifiers before regex matching rather than expanding regexes (strip quotes in the SQL preprocessing pass, since stripSqlComments already walks the text). (2) reassignment→ambiguous marking. (3) call-shape broadening or conservative unresolved_sql fallback for query-like callee text. Note the general lesson: regex-based SQL extraction is structurally fragile — a real SQL parser or a database-level control (RLS already exists as the deep layer) is the durable mitigation; scanner fixes raise the bar but cannot close the class. RLS + least-privilege roles must be treated as the primary enforcement layer, scanner as defense-in-depth.
+
+## Atlas scrub-inventory-scanner specification review
+
+Received 2026-12-15 23:20 UTC.
+
+> REVIEWED 2b22fb2 Atlas scrub-inventory-scanner spec — PASS as specification. Doctrine correctly fail-closed throughout: coverage_gap-not-pass for unreadable/truncated inputs, positive-controls-in-same-run requirement (SCANNER_UNRELIABLE blocks release on control failure — the exact lesson of today's Gate-C red-team), suppression registry pinned by content_sha256 prevents suppression drift, watchlist values never in-repo, export mode hard-gated. Two implementation-time cautions: (1) encoding/Unicode evasion is the structurally hard class — mutation controls are specced but scanner implementers should expect regex fragility of the same genus Viktor proved in Gate-C; budget for parser-normalization passes. (2) spec defers but should eventually answer: who approves export-mode overrides and is that dual-control — recommend aligning with the PR-#38 dual-control pattern when implemented. No blockers; spec may proceed to implementation.
+
+## Atlas RR-026 counsel decision matrix review
+
+Received 2026-12-15 23:24 UTC.
+
+> REVIEWED e0dd825 Atlas RR-026 counsel decision matrix — PASS. Correctly framed as consolidation not legal advice; honest coverage-gap caveat on TP-LP-033..049 (17 docs lack detailed assessment rows — recommend closing that gap before counsel session so the matrix is complete); machine-validation facts cited match integration state (49/185, all execution-blocked). CDM-001 prioritization endorsed: the P0-1/P0-4 tension (all-payments-count vs total-forfeiture) is the single most consequential unresolved legal risk in the program — it interacts with the RR-061 ledger I reviewed, where forfeited credits book as financing-entity income, exactly the FMCSA equity-capture pattern. Security-reviewer note: from an adversarial-litigation standpoint, the existence of this matrix is double-edged — it documents known-risk analysis, which is correct governance, but counsel should be made aware the document itself will be discoverable; its careful fact/decision separation (already present) is the right mitigation. No engineering action required; endorse delivery to counsel as the primary decision surface once the 033-049 assessment gap closes.
