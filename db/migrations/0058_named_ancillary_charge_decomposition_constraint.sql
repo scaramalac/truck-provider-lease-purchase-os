@@ -1,4 +1,0 @@
-alter table ancillary_service_charge_events drop constraint if exists ancillary_service_charge_events_check1;
-alter table ancillary_service_charge_events
-  add constraint ancillary_charge_decomposition_within_contractor_charge
-  check (contractor_charge_cents >= government_fee_cents + premium_reimbursement_cents + commercial_revenue_cents);
