@@ -1767,7 +1767,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-069",
     file: "tests/unit/legal-signature-fixture.ts",
-    line: 113,
+    line: 115,
     sqlSha256: "289dc6c618004500737b0b887363ffef1d42d9b2223bdad6ff4a922ad59a870d",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
