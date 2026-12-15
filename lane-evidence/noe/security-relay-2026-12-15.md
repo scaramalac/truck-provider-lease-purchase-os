@@ -39,3 +39,11 @@ Received 2026-12-15 23:32 UTC.
 Received 2026-12-15 23:38 UTC.
 
 > REVIEWED b6d3f2a Atlas phase-12 RC validation plan — PASS. Three-tier verdict model correctly implements the foundational boundary doctrine: RC_COMPLETE explicitly not production authorization (stated 3x). Evidence-pinning rules correct (single 40-hex commit across all artifacts, CI-authoritative, no hand-edited proof, evidence tree uncontaminated by lane artifacts). Export boundary gate RC-G05 present. Endorse as the validation spine for phase 12.
+
+## CI documentation-only pre-gate review — Security endorsement with Noe discrepancy note
+
+Received 2026-12-15 23:43 UTC.
+
+> REVIEWED 3f23f48 CI docs-only pre-gate — PASS, adversarially verified. Fail-closed in every edge: diff failure/empty diff/first-push/non-push events all default heavy=true; mixed commits caught by the any-non-doc-file loop; machine-read carve-outs (traceability CSV, docs/evidence, PHASE13 cutover contracts) correctly re-trigger; shell case-pattern semantics verified (docs/* matches nested paths, but carve-out grep runs FIRST so evidence docs still gate); workflow-file changes never skip. Structure confirmed: validate is the single heavy job and the only consumer of the gate. Residual coverage note (advisory, not blocking): legal-package canon content is documents-data.json — JSON, not markdown — so legal corpus changes always trigger the full battery including validate:legal; correct. AGENTS.md-class files are agent-machine-read but heavy CI does not test their semantics anyway, so no loss. The RC-validation spine re-runs all gates on the exact final commit regardless, which closes the residual window for a docs-only tip commit. CI-starvation fix endorsed.
+
+Noe discrepancy note: Security's review validates the path-classification logic but does not address workflow-level concurrency cancellation. Empirically, full CI run `49675563141` for `b6d3f2a` was cancelled at 23:42:04 when `3f23f48` created a new `ci` run. Therefore the path gate may be correct while the starvation fix is still incomplete. See `lane-evidence/noe/ci-starvation-observation.md` addendum.
