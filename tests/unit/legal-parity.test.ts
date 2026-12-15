@@ -790,4 +790,33 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(schedule).toContain('computable from this schedule alone before signing');
   });
 
+
+  it('COORD-W2 RR-022 makes final settlement enforceable: 45-day deadline, receipt-only caption, no signature-conditioned payment', () => {
+    const statement = documents.find((entry) => entry.slug === 'final-settlement-statement');
+    if (!statement) throw new Error('missing final-settlement-statement');
+    const full = sourceText(statement.sections);
+
+    // (a) enforceable 45-day issuance deadline aligned to 376.12(d)(4).
+    expect(full).toContain('within 45 days after termination of the lease or return of the equipment');
+    expect(full).toContain('376.12(d)(4)');
+
+    // (b) exact receipt-only caption.
+    expect(full).toContain(
+      'RECEIPT ONLY — signature acknowledges receipt, not agreement; dispute rights per Settlement Dispute Form unaffected'
+    );
+
+    // (c) signing is not a condition of payment; disputed portions frozen, not forfeited.
+    expect(full).toContain('Signing this statement is not a condition of payment');
+    expect(full).toContain('undisputed amounts must be paid when due regardless of whether the Contractor signs');
+    expect(full).toContain('frozen pending resolution');
+
+    // (e) mandatory exit-accounting lines per RR-004.
+    expect(full).toContain('Purchase credit accrued from payments made');
+    expect(full).toContain('Purchase credit forfeited on early exit');
+    expect(full).toContain('Final net amount due Contractor');
+
+    // (d) deferred-startup inclusion per RR-008.
+    expect(full).toContain('Startup-deferred first two truck payments remaining');
+  });
+
 });
