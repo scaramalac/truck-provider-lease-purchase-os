@@ -2,6 +2,8 @@ import type { PoolClient } from 'pg';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { captureTemplateSnapshots, generatePopulatedContractPackage, saveTransactionInput } from '@/lib/contracts/generation';
 import type { ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
+import { systemDb } from '@/lib/db';
+import { createNonproductionSignatureEnvelope, recordAffirmativeElectronicConsent } from '@/lib/legal-workflow/signature-service';
 
 export function signatureFixturePayload(input: {
   contractorLegalName: string;
@@ -154,4 +156,32 @@ async function createGeneratedSignatureFixtureWithClient(db: PoolClient, organiz
   if (!fixture.rows[0]) throw new Error('generated package did not link TP-LP-001 to the legal workflow');
   await db.query(`update legal_required_document_instances set generated_document_id=$1,state='ready_for_signature' where organization_id=$2 and id=$3`, [fixture.rows[0].generated_document_id, organizationId, fixture.rows[0].required_document_instance_id]);
   return fixture.rows[0];
+}
+
+// Webhook tests must target a dedicated envelope they created themselves.
+// Selecting the newest org-wide synthetic envelope is a cross-file race: parallel
+// test files can terminalize each other's in-flight envelopes through webhook ingestion.
+export async function createDedicatedWebhookTargetEnvelope(organizationId: string) {
+  const fixture = await createGeneratedSignatureFixtureInMigrationLane(organizationId);
+  await systemDb(async (db) => recordAffirmativeElectronicConsent(db, {
+    organizationId,
+    contractorId: fixture.contractor_id,
+    consentDocumentVersion: 'synthetic-consent-v1',
+    typedLegalName: 'Synthetic Contractor Signer',
+    affirmativeConsent: true,
+    affirmativeIntent: true,
+    identityAssertion: true,
+    userAgent: 'vitest-webhook-target-fixture'
+  }));
+  const created = await systemDb(async (db) => createNonproductionSignatureEnvelope(db, {
+    organizationId,
+    workflowInstanceId: fixture.workflow_instance_id,
+    requestType: 'synthetic_preview',
+    provider: 'synthetic',
+    signingMode: 'embedded',
+    documentInstanceIds: [fixture.required_document_instance_id],
+    recipients: [{ key: 'contractor', role: 'contractor', fullName: 'Synthetic Contractor Signer', email: 'webhook-target@example.invalid', signingOrder: 1, authenticationLevel: 'enhanced' as const }],
+    fields: [{ documentKey: fixture.required_document_instance_id, recipientKey: 'contractor', fieldType: 'signature' as const, pageNumber: 1, xPosition: 72, yPosition: 72, width: 144, height: 36, required: true }]
+  }));
+  return { signatureEnvelopeId: created.signatureEnvelopeId, providerEnvelopeId: created.providerEnvelope.providerEnvelopeId };
 }

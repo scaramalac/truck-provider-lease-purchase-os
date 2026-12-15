@@ -13,6 +13,7 @@ import {
   SIGNATURE_WEBHOOK_QUARANTINE_HOURLY_LIMIT
 } from '@/lib/legal-workflow/signature-service';
 import { firstOrganization, firstUser, suffix } from './helpers';
+import { createDedicatedWebhookTargetEnvelope } from './legal-signature-fixture';
 
 describe('signature webhook intake hardening', () => {
   it('redacts quarantined payload bytes while preserving hash/size evidence', async () => {
@@ -117,11 +118,9 @@ describe('signature webhook intake hardening', () => {
         [organizationId]
       ).then((result) => result.rows[0]));
       if (!configuration?.webhook_endpoint_identifier) throw new Error('approved synthetic webhook configuration missing');
-      const envelope = await systemDb(async (db) => db.query<{ id: string; provider_envelope_id: string }>(
-        `select id,provider_envelope_id from signature_envelopes where organization_id=$1 and provider='synthetic' and provider_envelope_id is not null order by created_at desc limit 1`,
-        [organizationId]
-      ).then((result) => result.rows[0]));
-      if (!envelope) throw new Error('synthetic provider envelope fixture missing');
+      const dedicated = await createDedicatedWebhookTargetEnvelope(organizationId);
+      const envelope = { id: dedicated.signatureEnvelopeId, provider_envelope_id: dedicated.providerEnvelopeId };
+      if (!envelope.provider_envelope_id) throw new Error('synthetic provider envelope fixture missing');
 
       const endpointIdentifier = configuration.webhook_endpoint_identifier;
       const derivedSecret = createHmac('sha256', masterSecret).update(`${organizationId}:synthetic:${endpointIdentifier}`).digest('hex');
