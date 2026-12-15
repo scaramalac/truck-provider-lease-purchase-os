@@ -314,7 +314,7 @@ describe('comprehensive substantive legal parity validation', () => {
       ['equipment-lease-part-376-addendum', '14. Lease copies and equipment carriage', ['or TP-LP-030 Part 376 Schedule A — Operating Cost and Revenue Allocation affecting']],
       ['lease-purchase-agreement', 'In-house financing characterization and contractor choice', ['separate from TP-LP-001 Independent Contractor Operating Agreement']],
       ['lease-purchase-agreement', '1. Parties and relationship disclosure', ['separate TP-LP-002 Equipment Lease and 49 CFR Part 376 Addendum and TP-LP-001 Independent Contractor Operating Agreement']],
-      ['lease-purchase-agreement', '10. Use, exclusive possession rights, maintenance, and inspection', ['subject only to TP-LP-002 Equipment Lease and 49 CFR Part 376 Addendum']],
+      ['lease-purchase-agreement', '10. Use and possession priority, maintenance, and inspection', ['only to TP-LP-002 Equipment Lease and 49 CFR Part 376 Addendum']],
       ['trailer-interchange-lease-addendum', 'Trailer program economic limits', ['completed TP-LP-031 Trailer Program Selection and Cost Disclosure']],
       ['final-settlement-statement', '3. Deduction summary', ['signed TP-LP-007 Settlement Deduction and Charge-Back Authorization']],
       ['driver-facing-total-cost-disclosure', '8. Questions acknowledgement', [
@@ -469,7 +469,7 @@ describe('comprehensive substantive legal parity validation', () => {
     const questionsAck = sectionBody('driver-facing-total-cost-disclosure', '8. Questions acknowledgement');
     expect(questionsAck).toContain('TP-LP-008 Maintenance Reserve Agreement, TP-LP-009 Tire Reserve Agreement, and TP-LP-010 Security Escrow Agreement');
     expect(questionsAck).not.toContain('reserve agreements');
-    expect(sectionBody('walk-away-lease-option-addendum', '9. Final accounting')).toContain('provide a TP-LP-019 Final Settlement Statement showing');
+    expect(sectionBody('walk-away-lease-option-addendum', '9. Final accounting')).toContain('provide the completed TP-LP-019 Final Settlement Statement showing');
     expect(sectionBody('security-escrow-agreement', '5. Return conditions')).toContain('[TP-LP-019 Final Settlement Statement complete');
     expect(sectionBody('equipment-group-tri-party-lease-consent', '9. Termination coordination')).toContain('completion of the TP-LP-019 Final Settlement Statement');
     expect(sectionBody('driver-facing-total-cost-disclosure', '6. Walk-away and exit disclosure')).toContain('the written procedure in TP-LP-004 Walk-Away Lease Option Addendum and TP-LP-017 Walk-Away / Voluntary Termination Notice, as applicable');
@@ -582,5 +582,548 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(indianaSet).toContain('never grant activation approval');
   });
 
+
+
+  it('COORD-W2 RR-001 conforms accelerated ownership track to fixed lease-to-own conditional-sale character', () => {
+    const ownershipSlugs = [
+      'lease-purchase-agreement',
+      'equipment-purchase-agreement',
+      'equipment-financing-cost-payment-disclosure',
+      'equipment-schedule',
+      'equipment-purchase-financial-disclosure',
+      'security-interest-ucc-authorization'
+    ];
+    const ownershipSource = documents
+      .filter((document) => ownershipSlugs.includes(document.slug))
+      .map((document) => sourceText(document.sections))
+      .join('\n');
+
+    // Spec VERIFY: zero residual characterization hedges in ownership-track operative documents.
+    for (const hedge of [
+      'rather than a true lease',
+      'If the transaction is treated',
+      'If the structure is financed',
+      'zero-interest or interest-bearing characterization',
+      'total financing charge or zero-interest characterization',
+      'pending characterization'
+    ]) {
+      expect(ownershipSource, `ownership-track hedge persists: ${hedge}`).not.toContain(hedge);
+    }
+
+    // Fixed characterization statements present.
+    expect(sectionBody('lease-purchase-agreement', 'In-house financing characterization and contractor choice')).toContain('lease-to-own conditional-sale ownership path');
+    expect(sectionBody('equipment-purchase-agreement', '1. Parties, election and characterization warning')).toContain('lease-to-own conditional-sale ownership path');
+    expect(sectionBody('lease-purchase-agreement', '5. Weekly payment and startup deferral')).toContain('counts toward ownership of the equipment');
+    expect(sectionBody('lease-purchase-agreement', '7. Purchase credit and payment allocation')).toContain('principal-equivalent credit applied and the remaining balance');
+
+    // TP-LP-024 security interest unconditional; TP-LP-039 finance-charge disclosure mandatory fill-in.
+    expect(sectionBody('security-interest-ucc-authorization', '2. Security interest granted')).toContain('Contractor grants Lessor a security interest');
+    expect(sectionBody('equipment-financing-cost-payment-disclosure', '1. Required financing disclosures')).toContain('mandatory fill-in fields');
+    expect(sectionBody('equipment-financing-cost-payment-disclosure', '1. Required financing disclosures')).toContain('execution blocker');
+
+    // Track separation: TP-LP-001 entire-agreement clause enumerates track-specific documents exactly.
+    const entireAgreement = sectionBody('independent-contractor-operating-agreement', '20. Entire agreement, severability, and electronic signatures');
+    expect(entireAgreement).toContain('for the accelerated ownership track');
+    expect(entireAgreement).toContain('for the walk-away lease track');
+    expect(entireAgreement).toContain('TP-LP-004 Walk-Away Lease Option Addendum');
+    expect(entireAgreement).toContain('mutually exclusive');
+
+    // Spec VERIFY: walk-away track contains no ownership credit.
+    const walkAway = documents.find((document) => document.slug === 'walk-away-lease-option-addendum');
+    if (!walkAway) throw new Error('missing walk-away-lease-option-addendum');
+    const walkAwaySource = sourceText(walkAway.sections);
+    expect(walkAwaySource).not.toContain('counts toward ownership');
+    expect(walkAwaySource).toContain('do not create equity');
+
+    // TP-LP-004 exact-ID separation, no ambiguous shared lease reference.
+    expect(sectionBody('walk-away-lease-option-addendum', '1. Option selection and controlling documents')).toContain('TP-LP-002 Equipment Lease and 49 CFR Part 376 Addendum');
+  });
+
+
+  it('COORD-W2 RR-009 activates conditional-sale default/cure/repossession/disposition machinery', () => {
+    const procedure = documents.find((document) => document.slug === 'equipment-default-cure-repossession-disposition-procedure');
+    if (!procedure) throw new Error('missing equipment-default-cure-repossession-disposition-procedure');
+    const procedureSource = sourceText(procedure.sections);
+
+    // Spec VERIFY: grep-zero 'pending characterization' in TP-LP-041; machinery activated.
+    expect(procedureSource).not.toContain('pending characterization');
+    expect(sectionBody('equipment-default-cure-repossession-disposition-procedure', '1. Execution blocker')).toContain('fixed default, cure, repossession, disposition, surplus, deficiency, redemption and reinstatement machinery');
+
+    // Fixed default events + notice/cure chain.
+    const defaultCure = sectionBody('equipment-default-cure-repossession-disposition-procedure', '2. Default events, notice and cure');
+    for (const required of [
+      'payment default',
+      'lapse of required insurance',
+      'unauthorized use or sublease',
+      'abandonment',
+      'fraud or material misrepresentation',
+      'written default notice',
+      'deemed received',
+      'at least 10 days',
+      'at least 15 days',
+      'cure and reinstate',
+      'no reinstatement fee'
+    ]) {
+      expect(defaultCure, `TP-LP-041 sec.2 missing ${required}`).toContain(required);
+    }
+
+    // Peaceful repossession + inventory/condition report + personal property return.
+    const repossession = sectionBody('equipment-default-cure-repossession-disposition-procedure', '3. Repossession and recovery controls');
+    expect(repossession).toContain('without breach of the peace');
+    expect(repossession).toContain('inventory and condition report');
+    expect(repossession).toContain('returned to Contractor');
+
+    // UCC Art.9 disposition machinery: notice, commercial reasonableness, proceeds order, surplus 30 days, redemption, no double recovery.
+    const disposition = sectionBody('equipment-default-cure-repossession-disposition-procedure', '4. Disposition, surplus, deficiency and redemption');
+    for (const required of [
+      'written notice of disposition',
+      'commercially reasonable',
+      'costs of repossession and disposition',
+      'arrears due',
+      'remaining conditional-sale balance',
+      'within 30 days',
+      'no prepayment penalty',
+      'no double recovery'
+    ]) {
+      expect(disposition, `TP-LP-041 sec.4 missing ${required}`).toContain(required);
+    }
+
+    // TP-LP-003 default sections reference the fixed TP-LP-041 machinery; TP-LP-024 unconditional.
+    expect(sectionBody('lease-purchase-agreement', '13. Defined default')).toContain('TP-LP-041 Equipment Default, Cure, Repossession and Disposition Procedure');
+    expect(sectionBody('lease-purchase-agreement', '14. Remedies and mitigation')).toContain('within 30 days');
+    expect(sectionBody('security-interest-ucc-authorization', 'UCC default, cure, repossession and disposition limits')).not.toContain('If the transaction is a conditional sale');
+  });
+
+
+  it('COORD-W2 RR-004 fixes purchase-credit forfeiture text and dollar-exact exit accounting', () => {
+    // Spec VERIFY: identical forfeiture text at every exit path.
+    const canon = 'Purchase-credit forfeiture on early exit: if the transaction ends before completion by walk-away, voluntary termination, or uncured default, all accrued purchase credits are forfeited in full. Completion of the purchase or early payoff never causes forfeiture.';
+    const fullCanon = canon + ' This forfeiture is the loss of ownership-path credit only; it is not liquidated damages, not a penalty, and not an additional charge, and it does not reduce or eliminate any surplus, redemption, or other non-waivable right in any disposition. Escrow and reserve balances are contractor funds, are never forfeited, and are accounted and refunded separately under the applicable reserve/escrow controlled agreement.';
+    for (const slug of [
+      'walk-away-voluntary-termination-notice',
+      'final-settlement-statement',
+      'lease-purchase-agreement',
+      'equipment-purchase-agreement',
+      'driver-facing-total-cost-disclosure',
+      'equipment-schedule'
+    ]) {
+      const document = documents.find((entry) => entry.slug === slug);
+      if (!document) throw new Error(`missing ${slug}`);
+      expect(sourceText(document.sections), `${slug} missing identical forfeiture text`).toContain(fullCanon);
+    }
+
+    // Dollar-exact exit-accounting lines in TP-LP-019; canonical case computable (both lines shown).
+    const settlement = sectionBody('final-settlement-statement', '4. Lease payoff or balance');
+    for (const line of [
+      'Payments made toward equipment',
+      'Purchase credit accrued from payments made',
+      'Purchase credit forfeited on early exit',
+      'Purchase credit applied at completion or early payoff',
+      'silent stranding of accrued credit is prohibited'
+    ]) {
+      expect(settlement, `TP-LP-019 missing ${line}`).toContain(line);
+    }
+    expect(settlement).not.toContain('Initial equity credit');
+
+    // Pre-signing conspicuous dollars-at-risk disclosure in TP-LP-021/005.
+    expect(sectionBody('driver-facing-total-cost-disclosure', '6. Walk-away and exit disclosure')).toContain('dollars-at-risk terms using your own figures');
+    expect(sectionBody('equipment-schedule', '4. Early-equity disclosure')).toContain('dollars-at-risk terms using the contractor-specific figures');
+
+    // Zero-prepayment hedge tails conformed to fixed term (same class as RR-001).
+    const allSource = documents.map((document) => sourceText(document.sections)).join('\n');
+    expect(allSource).not.toContain('subject to counsel approval and transaction characterization before execution');
+    expect(allSource).not.toContain('subject to counsel approval and transaction characterization.');
+  });
+
+
+  it('COORD-W2 RR-016 fixes escrow characterization and reserve mechanics', () => {
+    const allSource = documents.map((document) => sourceText(document.sections)).join('\n');
+
+    // Spec VERIFY: grep-zero 'not escrow' framing package-wide.
+    for (const probe of ['not an escrow', 'not a carrier security escrow', 'not a security escrow', 'non-refundable reserve']) {
+      expect(allSource, `escrow-disclaimer persists: ${probe}`).not.toContain(probe);
+    }
+
+    // Fixed characterization: contractor-funded carrier-held reserves are escrows under 376.12(d).
+    expect(sectionBody('maintenance-reserve-agreement', '1. Optional or required status')).toContain('escrow fund for purposes of 49 CFR 376.12(d) regardless of label');
+    expect(sectionBody('tire-reserve-agreement', '1. Contribution')).toContain('escrow fund for purposes of 49 CFR 376.12(d) regardless of label');
+
+    // Pinned rate basis: per total mile; tire reserve separate sub-account with no cross-use.
+    expect(sectionBody('maintenance-reserve-agreement', '2. Contribution')).toContain('per total mile');
+    expect(sectionBody('tire-reserve-agreement', '1. Contribution')).toContain('per total mile');
+    expect(sectionBody('tire-reserve-agreement', '1. Contribution')).toContain('separate ledger sub-account');
+    expect(sectionBody('tire-reserve-agreement', '1. Contribution')).toContain('no cross-use');
+
+    // No-negative-balance / no-carryforward-debt skip rule in all three reserve documents.
+    expect(sectionBody('maintenance-reserve-agreement', '2. Contribution')).toContain('never create a negative settlement balance');
+    expect(sectionBody('tire-reserve-agreement', '5. Accounting and refund')).toContain('never create a negative settlement balance');
+    expect(sectionBody('security-escrow-agreement', '3. Accounting')).toContain('never create a negative settlement balance');
+
+    // No commingling / no operating-capital use.
+    expect(sectionBody('maintenance-reserve-agreement', '3. Ownership of funds')).toContain('shall not be commingled');
+    expect(sectionBody('security-escrow-agreement', '3. Accounting')).toContain('shall not be commingled');
+
+    // Quarterly interest unconditional in maintenance reserve; tire reserve T-bill machinery present.
+    expect(sectionBody('maintenance-reserve-agreement', '9. Accounting and interest')).toContain('interest shall be paid at least quarterly.');
+    expect(sectionBody('tire-reserve-agreement', '5. Accounting and refund')).toContain('91-day/13-week Treasury bills');
+  });
+
+
+  it('COORD-W2 RR-008 fixes startup deferred-payment early-exit treatment verbatim across five documents', () => {
+    const canon = 'Startup-deferred payment treatment: the startup-deferred payments are a fixed schedule of actual dollar deferrals disclosed before signing with a running total. At early exit by walk-away, termination, or default, any unpaid deferred balance becomes due as an itemized final-accounting line, never exceeding the sum of the actual deferrals, with no interest, penalty, or acceleration premium. At completion or early payoff, the deferred amounts have already been paid according to the payment schedule and no balloon payment results. Collection of any deferred balance occurs only through final settlement netting, not by separate demand.';
+    for (const slug of [
+      'lease-purchase-agreement',
+      'walk-away-lease-option-addendum',
+      'equipment-schedule',
+      'walk-away-voluntary-termination-notice',
+      'final-settlement-statement'
+    ]) {
+      const document = documents.find((entry) => entry.slug === slug);
+      if (!document) throw new Error(`missing ${slug}`);
+      expect(sourceText(document.sections), `${slug} missing deferral canon`).toContain(canon);
+    }
+
+    // Spec VERIFY: worst-case early-exit deferred balance computable pre-signing from TP-LP-005 alone.
+    const schedule = sectionBody('equipment-schedule', '3. Payment compatibility table');
+    expect(schedule).toContain('Running total of deferred amounts');
+    expect(schedule).toContain('worst-case early-exit deferred balance');
+    expect(schedule).toContain('computable from this schedule alone before signing');
+  });
+
+
+  it('COORD-W2 RR-022 makes final settlement enforceable: 45-day deadline, receipt-only caption, no signature-conditioned payment', () => {
+    const statement = documents.find((entry) => entry.slug === 'final-settlement-statement');
+    if (!statement) throw new Error('missing final-settlement-statement');
+    const full = sourceText(statement.sections);
+
+    // (a) enforceable 45-day issuance deadline aligned to 376.12(d)(4).
+    expect(full).toContain('within 45 days after termination of the lease or return of the equipment');
+    expect(full).toContain('376.12(d)(4)');
+
+    // (b) exact receipt-only caption.
+    expect(full).toContain(
+      'RECEIPT ONLY — signature acknowledges receipt, not agreement; dispute rights per Settlement Dispute Form unaffected'
+    );
+
+    // (c) signing is not a condition of payment; disputed portions frozen, not forfeited.
+    expect(full).toContain('Signing this statement is not a condition of payment');
+    expect(full).toContain('undisputed amounts must be paid when due regardless of whether the Contractor signs');
+    expect(full).toContain('frozen pending resolution');
+
+    // (e) mandatory exit-accounting lines per RR-004.
+    expect(full).toContain('Purchase credit accrued from payments made');
+    expect(full).toContain('Purchase credit forfeited on early exit');
+    expect(full).toContain('Final net amount due Contractor');
+
+    // (d) deferred-startup inclusion per RR-008.
+    expect(full).toContain('Startup-deferred first two truck payments remaining');
+  });
+
+
+  it('COORD-W2 RR-034 makes walk-away notice machinery operative end-to-end', () => {
+    const notice = documents.find((entry) => entry.slug === 'walk-away-voluntary-termination-notice');
+    const addendum = documents.find((entry) => entry.slug === 'walk-away-lease-option-addendum');
+    if (!notice || !addendum) throw new Error('missing walk-away documents');
+    const n = sourceText(notice.sections);
+    const a = sourceText(addendum.sections);
+
+    // (a) exact eligibility window + good-standing definition in both documents.
+    for (const full of [n, a]) {
+      expect(full).toContain('program menu of 12, 18, 24, 30, or 36 months');
+      expect(full).toContain('no uncured default');
+      // (f) unconditional continuation during notice period; no carrier discretion.
+      expect(full).toContain('no discretion to refuse, condition, or delay');
+      expect(full).toContain('receipt-only');
+      // (b) amounts-due limited to arrears + itemized chargebacks.
+      expect(full).toContain('never amounts due at notice');
+    }
+
+    // (e) enforceable 45-day final accounting deadline aligned to 376.12(d)(4).
+    expect(n).toContain('must be completed within 45 days after equipment return');
+    expect(n).toContain('376.12(d)(4)');
+    expect(a).toContain('shall pay all refundable reserve and escrow balances within that same 45-day deadline');
+
+    // Evidence: notice pinned by content hash; no conditional framing survives.
+    expect(n).toContain('pinned by content hash');
+    expect(n).not.toContain('Subject to the written lease terms');
+
+    // (c)+(d) RR-008 deferral canon and RR-004 forfeiture canon present in notice.
+    expect(n).toContain('Startup-deferred payment treatment');
+    expect(n).toContain('accrued purchase credits are forfeited in full');
+  });
+
+
+  it('COORD-W2 RR-048/050 make financing election operative and independence representations factual', () => {
+    // RR-048: mutually exclusive checkbox election, exactly 3 options, validation gate, hash pin.
+    const election = documents.find((entry) => entry.slug === 'contractor-equipment-financing-election-acknowledgment');
+    if (!election) throw new Error('missing election document');
+    const e = sourceText(election.sections);
+    expect(e).toContain('Exactly one box MUST be checked');
+    expect(e).toContain('No box is pre-selected');
+    expect(e).toContain('[ ] OPTION A — Contractor-owned equipment');
+    expect(e).toContain('[ ] OPTION B — Independent third-party equipment financing');
+    expect(e).toContain('[ ] OPTION C — Equipment Group LLC in-house financing');
+    expect(e).toContain('pinned by content hash');
+    expect(e).toContain('may never be conditioned on which option is elected');
+
+    // RR-050: per-item factual representation schedule, both managers, truthfully answerable.
+    const consent = documents.find((entry) => entry.slug === 'equipment-group-tri-party-lease-consent');
+    if (!consent) throw new Error('missing tri-party consent');
+    const c = sourceText(consent.sections);
+    expect(c).toContain('owner-verified facts true as of signing');
+    expect(c).toContain('not certifications by the Contractor');
+    expect(c).toContain('each acting through its own manager');
+    expect(c).toContain('(a) Equipment Group LLC ownership chain');
+    expect(c).toContain('(b) Shared members or owners');
+    expect(c).toContain('(c) Shared officers or managers');
+    expect(c).toContain('(d) Shared directors or equivalent control persons');
+    expect(c).toContain('(g) Common-control statement');
+    expect(c).toContain('(h) Arms-length pricing representation');
+    expect(c).toContain('affiliation is the expected fact pattern');
+    expect(c).not.toContain('represent that they are not owned, controlled, operated, or commonly controlled');
+
+    // TP-LP-003 requires the completed schedule attached before signing.
+    const lp = documents.find((entry) => entry.slug === 'lease-purchase-agreement');
+    if (!lp) throw new Error('missing lease-purchase agreement');
+    expect(sourceText(lp.sections)).toContain('must be attached to this lease package before signing');
+  });
+
+
+  it('COORD-W2 RR-002/012 conform independence facts and order possession priority without conflicting exclusive grants', () => {
+    // RR-012: express priority ordering in TP-LP-028 and residual-ownership rewording.
+    const consent = documents.find((entry) => entry.slug === 'equipment-group-tri-party-lease-consent');
+    if (!consent) throw new Error('missing tri-party consent');
+    const c = sourceText(consent.sections);
+    expect(c).toContain('as a residual ownership right');
+    expect(c).toContain('Possession priority is expressly ordered');
+    expect(c).toContain('No document grants exclusive possession or exclusive use to two parties over the same period');
+
+    // TP-LP-002: contractor use rights residual, subordinated to carrier possession.
+    const lease = documents.find((entry) => entry.slug === 'equipment-lease-part-376-addendum');
+    if (!lease) throw new Error('missing 376 addendum');
+    const l = sourceText(lease.sections);
+    expect(l).toContain('Contractor use rights are residual ownership rights subject to Carrier exclusive possession');
+    expect(l).not.toContain('holds the right to exclusive use and lease/sublease');
+
+    // TP-LP-003: no contradictory simultaneous exclusive-use grant survives.
+    const lp = documents.find((entry) => entry.slug === 'lease-purchase-agreement');
+    if (!lp) throw new Error('missing lease-purchase agreement');
+    const lpText = sourceText(lp.sections);
+    expect(lpText).not.toContain('right to exclusive use of the equipment');
+    expect(lpText).toContain('residual ownership right');
+
+    // RR-002: Indiana relocation never represented as curing common control.
+    const indiana = documents.find((entry) => entry.slug === 'indiana-relocation-governance-checklist');
+    if (!indiana) throw new Error('missing indiana checklist');
+    expect(sourceText(indiana.sections)).toContain('never represented as curing common control');
+
+    // RR-002: 212.1 independence facts established by owner-verified evidence only.
+    const illinois = documents.find((entry) => entry.slug === 'illinois-compliance-structural-addendum');
+    if (!illinois) throw new Error('missing illinois addendum');
+    expect(sourceText(illinois.sections)).toContain('established only by owner-verified evidence');
+  });
+
+
+  it('COORD-W2 RR-014 makes tire reserve always-on with exclusive-or double-charge controls', () => {
+    // Always-on, not elective, $0.018 per total mile (C3 pin).
+    const tire = documents.find((entry) => entry.slug === 'tire-reserve-agreement');
+    if (!tire) throw new Error('missing tire reserve agreement');
+    const tr = sourceText(tire.sections);
+    expect(tr).toContain('$[0.018] per total mile');
+    expect(tr).toContain('always-on as a program structure, not elective');
+    expect(tr).not.toContain('If elected or required');
+
+    // TP-LP-007 election matrix with exclusive-or controls.
+    const auth = documents.find((entry) => entry.slug === 'settlement-deduction-chargeback-authorization');
+    if (!auth) throw new Error('missing deduction authorization');
+    const a = sourceText(auth.sections);
+    expect(a).toContain('Reserve and deduction election matrix');
+    expect(a).toContain('no tire expense may be charged to the maintenance reserve or vice versa');
+    expect(a).toContain('exactly one of Options A/B/C/D');
+    expect(a).not.toContain('Where a tire reserve is elected or required');
+
+    // TP-LP-008 maintenance coverage excludes tires.
+    const maint = documents.find((entry) => entry.slug === 'maintenance-reserve-agreement');
+    if (!maint) throw new Error('missing maintenance reserve agreement');
+    const m = sourceText(maint.sections);
+    expect(m).toContain('Tire expenses are never charged to the maintenance reserve');
+    expect(m).toContain('no maintenance expense may be charged to the tire reserve');
+
+    // TP-LP-013 Option D exclusive-or: no reserve charging while all-inclusive elected.
+    const trailer = documents.find((entry) => entry.slug === 'trailer-interchange-lease-addendum');
+    if (!trailer) throw new Error('missing trailer interchange');
+    expect(sourceText(trailer.sections)).toContain('including from any reserve or escrow account');
+  });
+
+
+  it('COORD-W2 RR-013 closes chargeback enumerations with amendment-only expansion', () => {
+    const addendum = documents.find((entry) => entry.slug === 'walk-away-lease-option-addendum');
+    const auth = documents.find((entry) => entry.slug === 'settlement-deduction-chargeback-authorization');
+    if (!addendum || !auth) throw new Error('missing chargeback documents');
+    const wa = sourceText(addendum.sections);
+    const au = sourceText(auth.sections);
+
+    // TP-LP-004 sec.4: exhaustive closed contractor-paid enumeration with P0-7 classification.
+    expect(wa).toContain('exhaustively enumerated items and no others');
+    expect(wa).toContain('classified per the binding P0-7 deduction-cap framework');
+    expect(wa).not.toContain('authorized items such as');
+
+    // TP-LP-007 sec.6: closed six-category chargeback list; amendment-only expansion.
+    expect(au).toContain('exhaustively enumerated categories');
+    expect(au).toContain('(6) customer deductions caused by Contractor');
+    expect(au).toContain('written amendment signed by both parties, never by unilateral schedule');
+    expect(au).not.toContain('Examples include');
+
+    // TP-LP-007 sec.7: prohibited items absolute — open exception deleted.
+    expect(au).toContain('prohibited in all cases, and no signature, schedule, or amendment may authorize them');
+    expect(au).not.toContain('Unless specifically signed');
+  });
+
+
+  it('COORD-W2 RR-015 fixes total-mile measurement mechanics reproducible from ELD export', () => {
+    const canon = 'Total-mile measurement mechanics: the mileage base is total miles, meaning all miles the unit is operated including loaded, deadhead, repositioning, and empty miles, with no exclusion.';
+    for (const slug of [
+      'settlement-deduction-chargeback-authorization',
+      'maintenance-reserve-agreement',
+      'driver-facing-total-cost-disclosure',
+      'compensation-accessorial-addendum'
+    ]) {
+      const document = documents.find((entry) => entry.slug === slug);
+      if (!document) throw new Error(`missing ${slug}`);
+      const full = sourceText(document.sections);
+      expect(full, `${slug} missing measurement canon`).toContain(canon);
+      expect(full).toContain('primary mileage source is the ELD odometer record');
+      expect(full).toContain('hubodometer reading is the fallback source');
+      expect(full).toContain('reconciled monthly in a documented reconciliation statement');
+      expect(full).toContain('rounded to the nearest whole mile');
+      expect(full).toContain('no monthly truncation');
+      expect(full).toContain('within 30 days with supporting documentation');
+      expect(full).toContain('reproducible from the ELD export alone');
+    }
+  });
+
+
+  it('COORD-W2 RR-020 fixes compensation revenue definition, nonpayment risk, and freight-bill delivery', () => {
+    const nonpay = 'Customer nonpayment, short-payment, or insolvency is Carrier credit risk and never reduces, delays, or claws back contractor compensation.';
+    const freight = '49 CFR 376.12(g)';
+    for (const slug of ['compensation-accessorial-addendum', 'part-376-schedule-a-operating-cost-allocation', 'final-settlement-statement']) {
+      const document = documents.find((entry) => entry.slug === slug);
+      if (!document) throw new Error(`missing ${slug}`);
+      const full = sourceText(document.sections);
+      expect(full, `${slug} missing nonpayment canon`).toContain(nonpay);
+      expect(full, `${slug} missing freight-bill delivery`).toContain(freight);
+    }
+
+    // Compensation base = amounts received, not billed.
+    const comp = documents.find((entry) => entry.slug === 'compensation-accessorial-addendum');
+    if (!comp) throw new Error('missing compensation addendum');
+    const c = sourceText(comp.sections);
+    expect(c).toContain('amounts actually received, not merely billed');
+    expect(c).not.toContain('amount billed or received');
+
+    // Accessorials closed-list in both compensation documents; no open other-election.
+    expect(c).toContain('exhaustively enumerated types: tarp, extra-stop, detention, layover, and lumper service');
+    expect(c).not.toContain('and similar accessorials');
+    const sched = documents.find((entry) => entry.slug === 'part-376-schedule-a-operating-cost-allocation');
+    if (!sched) throw new Error('missing schedule a');
+    const s = sourceText(sched.sections);
+    expect(s).not.toContain('Layover and other accessorial services');
+  });
+
+
+  it('COORD-W2 RR-010 makes acquisition-cost disclosure mandatory with visible markup line', () => {
+    // TP-LP-005: mandatory pre-signing fill-in fields.
+    const schedule = documents.find((entry) => entry.slug === 'equipment-schedule');
+    if (!schedule) throw new Error('missing equipment schedule');
+    const s = sourceText(schedule.sections);
+    expect(s).toContain('Lessor acquisition cost: $[____]');
+    expect(s).toContain('mandatory pre-signing disclosure to Contractor');
+    expect(s).toContain('Markup or margin over acquisition cost: $[____], stated as a distinct visible line item');
+    expect(s).toContain('disclosed-profit item under the P0-7 deduction-cap framework');
+
+    // TP-LP-032/038: confidential framings deleted — disclosure mandatory.
+    for (const slug of ['equipment-purchase-financial-disclosure', 'equipment-purchase-agreement']) {
+      const document = documents.find((entry) => entry.slug === slug);
+      if (!document) throw new Error(`missing ${slug}`);
+      const full = sourceText(document.sections);
+      expect(full, `${slug} still confidential`).toContain('never confidential as against Contractor');
+      expect(full).not.toContain('confidential internal economics');
+    }
+    const disclosure = documents.find((entry) => entry.slug === 'equipment-purchase-financial-disclosure');
+    if (!disclosure) throw new Error('missing financial disclosure');
+    expect(sourceText(disclosure.sections)).not.toContain('confidential management economics');
+  });
+
+
+  it('COORD-W2 RR-005/018/056/041 complete exit-machinery conformance', () => {
+    // RR-005: $0 prepayment penalty is a binding fixed term, no conditional hedge.
+    const lp = documents.find((entry) => entry.slug === 'lease-purchase-agreement');
+    if (!lp) throw new Error('missing lease-purchase agreement');
+    const lptext = sourceText(lp.sections);
+    expect(lptext).toContain('$0 prepayment penalty as a binding fixed term');
+    expect(lptext).not.toContain('prepayment penalty subject to final legal approval');
+
+    // RR-018: undisputed escrow excess returned regardless of disputes; no circular retention.
+    const escrow = documents.find((entry) => entry.slug === 'security-escrow-agreement');
+    if (!escrow) throw new Error('missing security escrow agreement');
+    const es = sourceText(escrow.sections);
+    expect(es).toContain('within 45 days after termination regardless of any pending dispute');
+    expect(es).toContain('retain only the specific disputed amount, itemized with evidence');
+    expect(es).toContain('circular retention of any amount merely because any item is disputed is prohibited');
+
+    // RR-056: affirmative per-deduction continuation elections; no default continuation.
+    const notice = documents.find((entry) => entry.slug === 'walk-away-voluntary-termination-notice');
+    if (!notice) throw new Error('missing walk-away notice');
+    const n = sourceText(notice.sections);
+    expect(n).toContain('no deduction continues by default');
+    expect(n).toContain('Equipment payment direct continuation: [continue / revoke]');
+    expect(n).toContain('Every unchecked or blank election is treated as revoked');
+    expect(n).toContain('pinned by content hash');
+
+    // RR-041: bidirectional incorporation of the walk-away addendum in TP-LP-002.
+    const lease = documents.find((entry) => entry.slug === 'equipment-lease-part-376-addendum');
+    if (!lease) throw new Error('missing 376 addendum');
+    const l = sourceText(lease.sections);
+    expect(l).toContain('TP-LP-004 Walk-Away Lease Option Addendum is attached to and incorporated into this lease');
+    expect(l).toContain('the incorporation is bidirectional');
+    expect(l).not.toContain('This Equipment Lease is made between');
+  });
+
+
+  it('COORD-W2 RR-028/035/055 complete hardship, IFTA, and ancillary election machinery', () => {
+    // RR-028: TP-LP-029 reclassified operative; abatement spans all fixed deductions with exact machinery.
+    const hardship = documents.find((entry) => entry.slug === 'downtime-repair-market-hardship-policy');
+    if (!hardship) throw new Error('missing hardship policy');
+    const h = sourceText(hardship.sections);
+    expect(h).toContain('Document type: operative legal agreement');
+    expect(h).not.toContain('Document type: internal policy or checklist');
+    expect(h).toContain('applies to all fixed deductions allocated to the downtime period');
+    expect(h).toContain('daily rate for any fixed weekly deduction is exactly the weekly amount divided by 7');
+    expect(h).toContain('named program decision-maker');
+    expect(h).toContain('5 business days after complete evidence submission');
+    expect(h).toContain('downtime abatement and the protected settlement floor operate independently');
+
+    // RR-035: fixed IFTA allocation terms.
+    const ifta = documents.find((entry) => entry.slug === 'ifta-administration-service-addendum');
+    if (!ifta) throw new Error('missing ifta addendum');
+    const i = sourceText(ifta.sections);
+    expect(i).toContain('IFTA licensee and account holder is named here');
+    expect(i).toContain('at Carrier cost');
+    expect(i).toContain('retained exactly 4 years or longer where law requires');
+    expect(i).toContain('recipient of every charge disclosed');
+
+    // RR-055: affirmative election artifact rows; never preselected; xref in all four docs.
+    const optional = documents.find((entry) => entry.slug === 'optional-services-election-disclosure');
+    if (!optional) throw new Error('missing optional services disclosure');
+    const o = sourceText(optional.sections);
+    expect(o).toContain('no row is ever preselected or pre-marked');
+    expect(o).toContain('elected: [yes / no]');
+    expect(o).toContain('pricing-version reference');
+    for (const slug of ['ifta-administration-service-addendum', 'supplemental-insurance-participation-disclosure', 'ancillary-tax-permit-maintenance-rental-terms']) {
+      const document = documents.find((entry) => entry.slug === slug);
+      if (!document) throw new Error(`missing ${slug}`);
+      expect(sourceText(document.sections)).toContain('TP-LP-036 Optional Services Election');
+    }
+  });
 
 });
