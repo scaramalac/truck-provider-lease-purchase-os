@@ -85,7 +85,11 @@ describe('role-derived runtime actor identity', () => {
   it('keeps serving runtime roles free of privilege-escalation role attributes', async () => {
     await systemDb(async (db) => {
       const roleUniverse = await db.query<{ count: string }>(
-        `select count(*)::text count from runtime_actor_role_policy where enabled and lane in ('request_runtime','controlled_system')`
+        `select count(*)::text count
+           from pg_roles
+          where rolname in (
+            select role_name from runtime_actor_role_policy where enabled and lane in ('request_runtime','controlled_system')
+          )`
       );
       expect(Number(roleUniverse.rows[0]!.count)).toBeGreaterThan(0);
       const result = await db.query<{ rolname: string }>(
@@ -103,14 +107,19 @@ describe('role-derived runtime actor identity', () => {
   it('expands immutable table privilege policy across all successor actor classes', async () => {
     await systemDb(async (db) => {
       const triggerTableUniverse = await db.query<{ count: string }>(
-        `select count(distinct c.relname)::text count
-           from pg_trigger t
-           join pg_class c on c.oid=t.tgrelid
-           join pg_namespace n on n.oid=c.relnamespace
-           join pg_proc p on p.oid=t.tgfoid
-          where not t.tgisinternal
-            and n.nspname='public'
-            and (p.proname='prevent_update_delete' or p.proname ~ '^protect_.*(immutability|delete)$')`
+        `select count(distinct rtp.table_name)::text count
+           from runtime_table_privilege_policy rtp
+          where exists(
+            select 1
+              from pg_trigger t
+              join pg_class c on c.oid=t.tgrelid
+              join pg_namespace n on n.oid=c.relnamespace
+              join pg_proc p on p.oid=t.tgfoid
+             where not t.tgisinternal
+               and n.nspname='public'
+               and c.relname=rtp.table_name
+               and (p.proname='prevent_update_delete' or p.proname ~ '^protect_.*(immutability|delete)$')
+          )`
       );
       expect(Number(triggerTableUniverse.rows[0]!.count)).toBeGreaterThan(0);
       const result = await db.query<{ incomplete_tables: string }>(
