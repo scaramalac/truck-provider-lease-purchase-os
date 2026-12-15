@@ -1977,7 +1977,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     approvalSource: "security final adjudication event-01a2704e03e27ebdb56c5ade77a30bf8",
     presence: "required",
   },
-﻿  {
+  {
     id: "scan-081",
     file: "tests/unit/purchase-payment-idempotency.test.ts",
     line: 44,
