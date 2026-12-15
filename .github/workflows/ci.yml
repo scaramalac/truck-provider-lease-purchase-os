@@ -50,15 +50,15 @@ jobs:
           echo "::add-mask::${AUTH_SECRET}"
           echo "::add-mask::${OWNER_PASSWORD}"
           printf '%s\n' \
-            "DATABASE_URL=postgresql://lpos_runtime_anonymous_ci:ci-local-only@localhost:5432/lease_purchase_os" \
-            "DATABASE_URL_MANAGEMENT=postgresql://lpos_runtime_management_ci:ci-local-only@localhost:5432/lease_purchase_os" \
-            "DATABASE_URL_CONTRACTOR=postgresql://lpos_runtime_contractor_ci:ci-local-only@localhost:5432/lease_purchase_os" \
+            "DATABASE_URL=postgresql://lpos_runtime_anonymous:ci-local-only@localhost:5432/lease_purchase_os" \
+            "DATABASE_URL_MANAGEMENT=postgresql://lpos_runtime_management:ci-local-only@localhost:5432/lease_purchase_os" \
+            "DATABASE_URL_CONTRACTOR=postgresql://lpos_runtime_contractor:ci-local-only@localhost:5432/lease_purchase_os" \
             "APP_ENV=test" \
             "APP_URL=http://127.0.0.1:3100" \
             "AUTH_SECRET=${AUTH_SECRET}" \
             "APP_VERSION=${GITHUB_SHA::12}" > .env
           printf '%s\n' \
-            "DATABASE_URL_SYSTEM=postgresql://lpos_runtime_system_ci:ci-local-only@localhost:5432/lease_purchase_os" \
+            "DATABASE_URL_SYSTEM=postgresql://lpos_runtime_system:ci-local-only@localhost:5432/lease_purchase_os" \
             "MIGRATION_DATABASE_URL=postgresql://lpos_ci:ci-local-only@localhost:5432/lease_purchase_os" > .env.operations
           echo "SEED_OWNER_PASSWORD=${OWNER_PASSWORD}" >> "$GITHUB_ENV"
           echo "E2E_OWNER_PASSWORD=${OWNER_PASSWORD}" >> "$GITHUB_ENV"
