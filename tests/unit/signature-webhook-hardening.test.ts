@@ -1,5 +1,6 @@
 import '../load-env-helper';
 import { createHmac } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { systemDb } from '@/lib/db';
 import { sha256Hex } from '@/lib/legal-workflow/signature-provider';
@@ -12,8 +13,11 @@ import {
   SIGNATURE_WEBHOOK_MAX_BODY_BYTES,
   SIGNATURE_WEBHOOK_QUARANTINE_HOURLY_LIMIT
 } from '@/lib/legal-workflow/signature-service';
+import type { MockProviderFixture } from '@/lib/integrations/mock-providers';
 import { firstOrganization, firstUser, suffix } from './helpers';
 import { createDedicatedWebhookTargetEnvelope } from './legal-signature-fixture';
+
+const phase14IntegrationFixture = JSON.parse(readFileSync('scripts/fixtures/phase14-integration-providers.json', 'utf8')) as MockProviderFixture;
 
 describe('signature webhook intake hardening', () => {
   it('redacts quarantined payload bytes while preserving hash/size evidence', async () => {
@@ -124,8 +128,15 @@ describe('signature webhook intake hardening', () => {
 
       const endpointIdentifier = configuration.webhook_endpoint_identifier;
       const derivedSecret = createHmac('sha256', masterSecret).update(`${organizationId}:synthetic:${endpointIdentifier}`).digest('hex');
-      const eventId = `evt-route-positive-${suffix()}`;
-      const body = JSON.stringify({ eventId, envelopeId: envelope.provider_envelope_id, eventType: 'completed', occurredAt: new Date().toISOString() });
+      const webhookFixture = phase14IntegrationFixture.providers.electronic_signature?.webhookFixtures?.[0];
+      if (!webhookFixture) throw new Error('missing Phase 14 synthetic webhook fixture');
+      const eventId = `${String(webhookFixture.event.eventId)}-route-${suffix()}`;
+      const body = JSON.stringify({
+        ...webhookFixture.event,
+        eventId,
+        envelopeId: envelope.provider_envelope_id,
+        occurredAt: new Date(Date.now() + (webhookFixture.occurredAtOffsetSeconds ?? 0) * 1000).toISOString()
+      });
       const signature = createHmac('sha256', derivedSecret).update(body).digest('hex');
       const { POST } = await import('@/app/api/webhooks/signature/[provider]/[organizationId]/route');
       const makeRequest = () => new Request('https://synthetic.local/api/webhooks/signature/test', {
