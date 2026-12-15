@@ -1089,4 +1089,41 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(l).not.toContain('This Equipment Lease is made between');
   });
 
+
+  it('COORD-W2 RR-028/035/055 complete hardship, IFTA, and ancillary election machinery', () => {
+    // RR-028: TP-LP-029 reclassified operative; abatement spans all fixed deductions with exact machinery.
+    const hardship = documents.find((entry) => entry.slug === 'downtime-repair-market-hardship-policy');
+    if (!hardship) throw new Error('missing hardship policy');
+    const h = sourceText(hardship.sections);
+    expect(h).toContain('Document type: operative legal agreement');
+    expect(h).not.toContain('Document type: internal policy or checklist');
+    expect(h).toContain('applies to all fixed deductions allocated to the downtime period');
+    expect(h).toContain('daily rate for any fixed weekly deduction is exactly the weekly amount divided by 7');
+    expect(h).toContain('named program decision-maker');
+    expect(h).toContain('5 business days after complete evidence submission');
+    expect(h).toContain('downtime abatement and the protected settlement floor operate independently');
+
+    // RR-035: fixed IFTA allocation terms.
+    const ifta = documents.find((entry) => entry.slug === 'ifta-administration-service-addendum');
+    if (!ifta) throw new Error('missing ifta addendum');
+    const i = sourceText(ifta.sections);
+    expect(i).toContain('IFTA licensee and account holder is named here');
+    expect(i).toContain('at Carrier cost');
+    expect(i).toContain('retained exactly 4 years or longer where law requires');
+    expect(i).toContain('recipient of every charge disclosed');
+
+    // RR-055: affirmative election artifact rows; never preselected; xref in all four docs.
+    const optional = documents.find((entry) => entry.slug === 'optional-services-election-disclosure');
+    if (!optional) throw new Error('missing optional services disclosure');
+    const o = sourceText(optional.sections);
+    expect(o).toContain('no row is ever preselected or pre-marked');
+    expect(o).toContain('elected: [yes / no]');
+    expect(o).toContain('pricing-version reference');
+    for (const slug of ['ifta-administration-service-addendum', 'supplemental-insurance-participation-disclosure', 'ancillary-tax-permit-maintenance-rental-terms']) {
+      const document = documents.find((entry) => entry.slug === slug);
+      if (!document) throw new Error(`missing ${slug}`);
+      expect(sourceText(document.sections)).toContain('TP-LP-036 Optional Services Election');
+    }
+  });
+
 });
