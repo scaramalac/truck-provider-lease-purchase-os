@@ -955,4 +955,28 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(sourceText(trailer.sections)).toContain('including from any reserve or escrow account');
   });
 
+
+  it('COORD-W2 RR-013 closes chargeback enumerations with amendment-only expansion', () => {
+    const addendum = documents.find((entry) => entry.slug === 'walk-away-lease-option-addendum');
+    const auth = documents.find((entry) => entry.slug === 'settlement-deduction-chargeback-authorization');
+    if (!addendum || !auth) throw new Error('missing chargeback documents');
+    const wa = sourceText(addendum.sections);
+    const au = sourceText(auth.sections);
+
+    // TP-LP-004 sec.4: exhaustive closed contractor-paid enumeration with P0-7 classification.
+    expect(wa).toContain('exhaustively enumerated items and no others');
+    expect(wa).toContain('classified per the binding P0-7 deduction-cap framework');
+    expect(wa).not.toContain('authorized items such as');
+
+    // TP-LP-007 sec.6: closed six-category chargeback list; amendment-only expansion.
+    expect(au).toContain('exhaustively enumerated categories');
+    expect(au).toContain('(6) customer deductions caused by Contractor');
+    expect(au).toContain('written amendment signed by both parties, never by unilateral schedule');
+    expect(au).not.toContain('Examples include');
+
+    // TP-LP-007 sec.7: prohibited items absolute — open exception deleted.
+    expect(au).toContain('prohibited in all cases, and no signature, schedule, or amendment may authorize them');
+    expect(au).not.toContain('Unless specifically signed');
+  });
+
 });
