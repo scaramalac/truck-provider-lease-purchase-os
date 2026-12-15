@@ -5,6 +5,7 @@ import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { generateTotpCode, generateTotpSecret, verifyTotp, verifyTotpStep, base32Decode } from '@/lib/mfa';
 import { encryptSecret, decryptSecret, hashToken, randomToken } from '@/lib/crypto';
+import { firstOrganization, suffix } from './helpers';
 
 
 async function insertContextSession(userId: string, organizationId?: string | null) {
@@ -16,6 +17,34 @@ async function insertContextSession(userId: string, organizationId?: string | nu
     );
   });
   return sessionHash;
+}
+
+async function arrangeRolePermissionProbeUser(roleCode: string, label: string) {
+  const organizationId = await firstOrganization();
+  const userId = await migrationFixtureDb(async (db) => {
+    const user = await db.query<{ id: string }>(
+      `insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`,
+      [`synthetic-rbac-probe-${label}-${suffix()}@example.invalid`, `Synthetic RBAC Probe ${label}`]
+    );
+    await db.query(
+      `insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`,
+      [organizationId, user.rows[0]!.id]
+    );
+    await db.query(
+      `insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,$3,'organization',$1)`,
+      [organizationId, user.rows[0]!.id, roleCode]
+    );
+    return user.rows[0]!.id;
+  });
+  return { organizationId, userId };
+}
+
+async function probeUserPermissions(organizationId: string, userId: string, permissionCodes: string[]) {
+  return withDbContext({ actorType: 'management', organizationId, userId }, async (db) => db.query<{ permission_code: string; permitted: boolean }>(
+    `select probe.permission_code,public.user_has_permission($1,$2,probe.permission_code) permitted
+       from unnest($3::text[]) probe(permission_code)`,
+    [organizationId, userId, permissionCodes]
+  ));
 }
 
 describe('authentication and authorization controls', () => {
@@ -263,27 +292,35 @@ describe('authentication and authorization controls', () => {
 
 
   it('dispatcher role lacks sensitive financial, complaint, escrow, litigation, and profitability permissions', async () => {
-    await withDbContext({ actorType: 'management' }, async (db) => {
-      const result = await db.query<{ permission_code: string }>(
-        `select permission_code from role_permissions where role_code='dispatcher'`
-      );
-      const permissions = new Set(result.rows.map((row) => row.permission_code));
-      for (const denied of ['finance.profitability.read','operations.kpi.read','contractor.financial_sensitive.read','escrow.read','litigation_hold.manage','settlement.correct','escrow.approve_disbursement']) {
-        expect(permissions.has(denied)).toBe(false);
-      }
-    });
+    const grantedWitnesses = ['contractor.read','equipment.read','performance.read'];
+    const deniedPermissions = ['finance.profitability.read','operations.kpi.read','contractor.financial_sensitive.read','escrow.read','litigation_hold.manage','settlement.correct','escrow.approve_disbursement'];
+    const fixture = await arrangeRolePermissionProbeUser('dispatcher', 'dispatcher');
+    const probes = [...grantedWitnesses, ...deniedPermissions];
+    const result = await probeUserPermissions(fixture.organizationId, fixture.userId, probes);
+    expect(result.rows).toHaveLength(probes.length);
+    const permissions = new Map(result.rows.map((row) => [row.permission_code, row.permitted]));
+    for (const grantedWitness of grantedWitnesses) {
+      expect(permissions.get(grantedWitness)).toBe(true);
+    }
+    for (const denied of deniedPermissions) {
+      expect(permissions.get(denied)).toBe(false);
+    }
   });
 
   it('contractor role has no administrative, approval, profitability, or cross-contractor permissions', async () => {
-    await withDbContext({ actorType: 'management' }, async (db) => {
-      const result = await db.query<{ permission_code: string }>(
-        `select permission_code from role_permissions where role_code='contractor'`
-      );
-      const permissions = new Set(result.rows.map((row) => row.permission_code));
-      for (const denied of ['users.manage','settlement.approve','escrow.approve_disbursement','finance.profitability.read','config.approve','contracts.execute']) {
-        expect(permissions.has(denied)).toBe(false);
-      }
-    });
+    const grantedWitnesses = ['performance.read_self','legal.workflow.read_self','ancillary.elect_self','documents.download'];
+    const deniedPermissions = ['users.manage','settlement.approve','escrow.approve_disbursement','finance.profitability.read','config.approve','contracts.execute'];
+    const fixture = await arrangeRolePermissionProbeUser('contractor', 'contractor');
+    const probes = [...grantedWitnesses, ...deniedPermissions];
+    const result = await probeUserPermissions(fixture.organizationId, fixture.userId, probes);
+    expect(result.rows).toHaveLength(probes.length);
+    const permissions = new Map(result.rows.map((row) => [row.permission_code, row.permitted]));
+    for (const grantedWitness of grantedWitnesses) {
+      expect(permissions.get(grantedWitness)).toBe(true);
+    }
+    for (const denied of deniedPermissions) {
+      expect(permissions.get(denied)).toBe(false);
+    }
   });
 
   it('does not query management-only reconciliation records from contractor settlement pages', () => {
