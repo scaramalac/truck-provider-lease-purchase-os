@@ -1447,4 +1447,18 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(sourceText(ded.sections)).not.toContain('$[0.018]');
   });
 
+  it('COORD-W4 C4 fixes accessorial compensation to pass-through-only', () => {
+    // Binding P0-3 owner matrix decision 6: no minimum accessorial pay schedule.
+    const comp = documents.find((entry) => entry.slug === 'compensation-accessorial-addendum');
+    if (!comp) throw new Error('missing compensation addendum');
+    const c = sourceText(comp.sections);
+    expect(c).toContain('passed through at 100% when customer-billed');
+    expect(c).toContain('pass-through-only accessorial compensation');
+    expect(c).toContain('no minimum accessorial pay schedule exists');
+    expect(c).toContain('accessorials are paid only as documented and customer-billed');
+    expect(c).not.toContain('state it here: tarp');
+    expect(c).not.toContain('tarp $[____]');
+    expect(c).not.toContain('[100]%');
+  });
+
 });
