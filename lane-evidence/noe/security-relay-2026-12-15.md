@@ -33,3 +33,9 @@ Received 2026-12-15 23:24 UTC.
 Received 2026-12-15 23:32 UTC.
 
 > REVIEWED 0257254 Atlas phase-15 runbooks — PASS. incident-response: correct credential-handling doctrine (no secrets in tickets/chat, revoke-before-reset, real-data-in-synthetic = production-security event, ACC-SEC-001 gate before production). escrow-accounting: segregation + integer-cents + canon-correct treatment of security escrow as canon exception — note this runbook ALREADY embodies the F-1 canon position, reinforcing that lib/settlements.ts escrow_contribution live path is the divergent element requiring the fail-closed fix. Runbooks are consistent with canon throughout spot review.
+
+## Atlas phase-12 release-candidate validation plan review
+
+Received 2026-12-15 23:38 UTC.
+
+> REVIEWED b6d3f2a Atlas phase-12 RC validation plan — PASS. Three-tier verdict model correctly implements the foundational boundary doctrine: RC_COMPLETE explicitly not production authorization (stated 3x). Evidence-pinning rules correct (single 40-hex commit across all artifacts, CI-authoritative, no hand-edited proof, evidence tree uncontaminated by lane artifacts). Export boundary gate RC-G05 present. Endorse as the validation spine for phase 12.
