@@ -222,6 +222,8 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
     const linkageRows = (hasSuppliedLinkages ? objectRows(request.payload.settlementDeductionLinkages) : this.records.filter((record) => record.entityType === 'settlement_deduction_linkage').map((record) => record.payload))
       .map((row) => ({
         fuelTransactionExternalRecordId: stringField(row, 'fuelTransactionExternalRecordId') ?? stringField(row, 'transactionExternalRecordId'),
+        contractorExternalRecordId: stringField(row, 'contractorExternalRecordId') ?? stringField(row, 'cardholderExternalRecordId'),
+        serviceExternalRecordId: stringField(row, 'serviceExternalRecordId') ?? stringField(row, 'serviceKey'),
         electionExternalRecordId: stringField(row, 'electionExternalRecordId') ?? stringField(row, 'electionId'),
         electionSignedAffirmatively: row.electionSignedAffirmatively === true,
         amountCents: typeof row.amountCents === 'number' ? row.amountCents : null
@@ -236,6 +238,12 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
       }
       if (!linkage.electionExternalRecordId || !linkage.electionSignedAffirmatively) {
         differences.push(`fuel transaction ${transaction.externalRecordId} deduction lacks signed affirmative election linkage`);
+        continue;
+      }
+      const transactionContractor = stringField(transaction.payload, 'cardholderExternalRecordId') ?? stringField(transaction.payload, 'contractorExternalRecordId');
+      const transactionService = stringField(transaction.payload, 'serviceExternalRecordId') ?? 'fuel_card';
+      if (!linkage.contractorExternalRecordId || !linkage.serviceExternalRecordId || linkage.contractorExternalRecordId !== transactionContractor || linkage.serviceExternalRecordId !== transactionService) {
+        differences.push(`fuel transaction ${transaction.externalRecordId} election linkage grain mismatch`);
         continue;
       }
       const transactionAmount = typeof transaction.payload.amountCents === 'number' ? transaction.payload.amountCents : null;

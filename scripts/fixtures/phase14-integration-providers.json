@@ -126,6 +126,7 @@
             "unitExternalRecordId": "unit-phase14-001",
             "cardExternalRecordId": "card-phase14-001",
             "cardholderExternalRecordId": "cardholder-phase14-001",
+            "serviceExternalRecordId": "fuel_card",
             "amountCents": 12550,
             "deriveSettlementDeduction": true
           }
@@ -140,6 +141,7 @@
             "unitExternalRecordId": "unit-phase14-001",
             "cardExternalRecordId": "card-phase14-001",
             "cardholderExternalRecordId": "cardholder-phase14-001",
+            "serviceExternalRecordId": "fuel_card",
             "amountCents": 8425,
             "deriveSettlementDeduction": true
           }
@@ -163,6 +165,8 @@
           "payload": {
             "synthetic": true,
             "fuelTransactionExternalRecordId": "fuel-phase14-transaction-linked-001",
+            "contractorExternalRecordId": "cardholder-phase14-001",
+            "serviceExternalRecordId": "fuel_card",
             "electionExternalRecordId": "synthetic-election-affirmative-001",
             "electionSignedAffirmatively": true,
             "amountCents": 12550

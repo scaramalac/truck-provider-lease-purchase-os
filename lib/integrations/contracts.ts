@@ -97,6 +97,10 @@ export type ElectronicSignatureEnvelopeStateProjection = {
 export type FuelCardSettlementDeductionLinkageProjection = {
   fuelTransactionExternalRecordId?: string;
   transactionExternalRecordId?: string;
+  contractorExternalRecordId?: string;
+  cardholderExternalRecordId?: string;
+  serviceExternalRecordId?: string;
+  serviceKey?: string;
   electionExternalRecordId?: string;
   electionId?: string;
   electionSignedAffirmatively?: boolean;

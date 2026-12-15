@@ -172,6 +172,8 @@ describe('Phase 14 synthetic integration provider contracts', () => {
         enforceElectionLinkage: true,
         settlementDeductionLinkages: [{
           fuelTransactionExternalRecordId: 'fuel-phase14-transaction-linked-001',
+          contractorExternalRecordId: 'cardholder-phase14-001',
+          serviceExternalRecordId: 'fuel_card',
           electionExternalRecordId: 'synthetic-election-affirmative-001',
           electionSignedAffirmatively: true,
           amountCents: 12550
@@ -183,6 +185,28 @@ describe('Phase 14 synthetic integration provider contracts', () => {
     expect(reconcile.value.matched).toBe(false);
     expect(reconcile.value.expected.recordCount).toBe(2);
     expect(reconcile.value.actual.recordCount).toBe(1);
+  });
+
+  it('rejects fuel-card election linkage at the wrong contractor or service grain', async () => {
+    const adapter = createMockIntegrationProviderAdapter('fuel_card', fixture);
+    const linkageBase = {
+      contractorExternalRecordId: 'cardholder-phase14-001',
+      serviceExternalRecordId: 'fuel_card',
+      electionSignedAffirmatively: true
+    };
+    const reconcile = await adapter.reconcile({
+      ...request('fuel_card', 'reconcile'),
+      payload: {
+        enforceElectionLinkage: true,
+        settlementDeductionLinkages: [
+          { ...linkageBase, fuelTransactionExternalRecordId: 'fuel-phase14-transaction-linked-001', electionExternalRecordId: 'synthetic-election-affirmative-001', amountCents: 12550 },
+          { ...linkageBase, fuelTransactionExternalRecordId: 'fuel-phase14-transaction-unlinked-001', contractorExternalRecordId: 'different-cardholder', electionExternalRecordId: 'synthetic-election-affirmative-002', amountCents: 8425 }
+        ]
+      }
+    });
+    if (reconcile.outcome !== 'success') throw new Error('expected success');
+    expect(reconcile.value.differences).toEqual(['fuel transaction fuel-phase14-transaction-unlinked-001 election linkage grain mismatch']);
+    expect(reconcile.value.matched).toBe(false);
   });
 
   it('detects control-total tampering during reconciliation', async () => {
