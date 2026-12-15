@@ -469,7 +469,7 @@ describe('comprehensive substantive legal parity validation', () => {
     const questionsAck = sectionBody('driver-facing-total-cost-disclosure', '8. Questions acknowledgement');
     expect(questionsAck).toContain('TP-LP-008 Maintenance Reserve Agreement, TP-LP-009 Tire Reserve Agreement, and TP-LP-010 Security Escrow Agreement');
     expect(questionsAck).not.toContain('reserve agreements');
-    expect(sectionBody('walk-away-lease-option-addendum', '9. Final accounting')).toContain('provide a TP-LP-019 Final Settlement Statement showing');
+    expect(sectionBody('walk-away-lease-option-addendum', '9. Final accounting')).toContain('provide the completed TP-LP-019 Final Settlement Statement showing');
     expect(sectionBody('security-escrow-agreement', '5. Return conditions')).toContain('[TP-LP-019 Final Settlement Statement complete');
     expect(sectionBody('equipment-group-tri-party-lease-consent', '9. Termination coordination')).toContain('completion of the TP-LP-019 Final Settlement Statement');
     expect(sectionBody('driver-facing-total-cost-disclosure', '6. Walk-away and exit disclosure')).toContain('the written procedure in TP-LP-004 Walk-Away Lease Option Addendum and TP-LP-017 Walk-Away / Voluntary Termination Notice, as applicable');
@@ -817,6 +817,39 @@ describe('comprehensive substantive legal parity validation', () => {
 
     // (d) deferred-startup inclusion per RR-008.
     expect(full).toContain('Startup-deferred first two truck payments remaining');
+  });
+
+
+  it('COORD-W2 RR-034 makes walk-away notice machinery operative end-to-end', () => {
+    const notice = documents.find((entry) => entry.slug === 'walk-away-voluntary-termination-notice');
+    const addendum = documents.find((entry) => entry.slug === 'walk-away-lease-option-addendum');
+    if (!notice || !addendum) throw new Error('missing walk-away documents');
+    const n = sourceText(notice.sections);
+    const a = sourceText(addendum.sections);
+
+    // (a) exact eligibility window + good-standing definition in both documents.
+    for (const full of [n, a]) {
+      expect(full).toContain('program menu of 12, 18, 24, 30, or 36 months');
+      expect(full).toContain('no uncured default');
+      // (f) unconditional continuation during notice period; no carrier discretion.
+      expect(full).toContain('no discretion to refuse, condition, or delay');
+      expect(full).toContain('receipt-only');
+      // (b) amounts-due limited to arrears + itemized chargebacks.
+      expect(full).toContain('never amounts due at notice');
+    }
+
+    // (e) enforceable 45-day final accounting deadline aligned to 376.12(d)(4).
+    expect(n).toContain('must be completed within 45 days after equipment return');
+    expect(n).toContain('376.12(d)(4)');
+    expect(a).toContain('shall pay all refundable reserve and escrow balances within that same 45-day deadline');
+
+    // Evidence: notice pinned by content hash; no conditional framing survives.
+    expect(n).toContain('pinned by content hash');
+    expect(n).not.toContain('Subject to the written lease terms');
+
+    // (c)+(d) RR-008 deferral canon and RR-004 forfeiture canon present in notice.
+    expect(n).toContain('Startup-deferred payment treatment');
+    expect(n).toContain('accrued purchase credits are forfeited in full');
   });
 
 });
