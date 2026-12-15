@@ -111,6 +111,7 @@ function evaluateSpecialRule(rule: LegalApplicabilityRule, facts: LegalTransacti
     case 'internal_downtime_policy':
     case 'internal_launch_control':
     case 'internal_indiana_relocation_governance':
+    case 'related_party_disclosure_attachment_required':
       return true;
     case 'trailer_program_or_interchange_selected':
       if (!facts.programCode) { missing(missingFacts, 'programCode'); return null; }
