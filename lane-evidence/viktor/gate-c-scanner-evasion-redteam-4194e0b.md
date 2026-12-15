@@ -2,7 +2,9 @@
 
 **Lane:** VIKTOR (adversarial verification, evidence-integrity). **Date:** 2026-12-15.
 **Basis:** integration tip `4194e0b`; scanner `scripts/gate-c-evidence-scan.ts` sha256 `754642f6e97fefb4…` (full hash reproducible via `sha256sum`).
-**Method:** 56 synthetic probe cases run through `analyzeQueryText` + `evaluateGateCScan` (empty registry to isolate detection logic — registry entries can only add matches/suppressions, never create rows; every bypass below produces **zero scan rows or zero-target rows that hit `if (!row.targetTables.length) continue` before any check**). Controls (`select * from users`, `update users`, dynamic template SQL) produce the expected violations, proving the harness exercises the real detection path. Findings-only per mission; no evasion fixtures committed to `app/ lib/ scripts/ tests/`.
+**Method:** 56 synthetic probe cases run through `analyzeQueryText` + `evaluateGateCScan` (empty registry to isolate detection logic — registry entries can only add matches/suppressions, never create rows; every bypass below produces **zero scan rows or zero-target rows that hit `if (!row.targetTables.length) continue` before any check**). Controls (`select * from users`, `update users`, dynamic template SQL) produce the expected violations, proving the harness exercises the real detection path.
+
+**End-to-end confirmation (real pipeline):** a temporary `tests/viktor-evasion-probe.test.ts` containing one representative per class (A1 `db['query']`, B let-reassign, C1 `"users"`, C8 `update only users`, C-secret `select secret_ciphertext from "mfa_enrollments"`) plus a plain `select * from users` control was scanned by the **unmodified `scripts/gate-c-evidence-scan.ts` main()** on the full repo tree with the real 297-entry registry: `queryCalls=2926`, `stale_or_unmatched_exemption=0`, and the **only violations in the entire run were the 2 expected ones on the control line** (`physical_wrapper_unproven` + `unregistered_runtime_exact_target_access`). All five evasions: zero violations. Probe file deleted after the run; never committed.
 
 ## Verdict: 3 EXPLOITABLE BLIND-SPOT CLASSES + 1 INFORMATIONAL CLASS
 
