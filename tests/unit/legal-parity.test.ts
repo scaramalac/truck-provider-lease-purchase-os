@@ -1184,6 +1184,22 @@ describe('comprehensive substantive legal parity validation', () => {
     }
   });
 
+
+  it('COORD-W2 X-4/X-5 residuals: reserve-election traceability and representation-schedule exact-title resolution', () => {
+    // X-4: TP-LP-008 optional reserve election must be recorded on a signed TP-LP-036 election row.
+    const mr = documents.find((entry) => entry.slug === 'maintenance-reserve-agreement');
+    if (!mr) throw new Error('missing maintenance reserve agreement');
+    const m = sourceText(mr.sections);
+    expect(m).toContain('signed affirmative election row under TP-LP-036 Optional Services Election');
+    expect(m).toContain('no reserve charge may be imposed');
+
+    // X-5: TP-LP-003 resolves the representation schedule to the exact TP-LP-028 sec.4 title.
+    const lp = documents.find((entry) => entry.slug === 'lease-purchase-agreement');
+    if (!lp) throw new Error('missing lease-purchase agreement');
+    expect(sourceText(lp.sections)).toContain('TP-LP-028 Equipment Financing Election, Related-Party Disclosure and Carrier Consent sec.4 Independence representation');
+  });
+
 });
+
 
 
