@@ -2,8 +2,6 @@ name: ci
 
 on:
   push:
-    paths-ignore:
-      - 'lane-evidence/**'
   pull_request:
 
 concurrency:
@@ -11,7 +9,43 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      run_heavy: ${{ steps.gate.outputs.run_heavy }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: gate
+        run: |
+          heavy=true
+          if [ "${{ github.event_name }}" = "push" ]; then
+            BEFORE="${{ github.event.before }}"
+            if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+              if git diff --name-only "$BEFORE" "${{ github.sha }}" > /tmp/changed.txt 2>/dev/null && [ -s /tmp/changed.txt ]; then
+                heavy=false
+                if grep -qE '^(docs/PHASE12_REQUIREMENTS_TRACEABILITY\.csv|docs/evidence/|docs/PHASE13_RUNTIME_ACTOR_IDENTITY\.md|docs/CUT_CALL_PATH_INVENTORY\.md|docs/PHASE13_STAGING_DEPLOYMENT\.md|docs/signature-webhook-route-cutover-contract\.md)' /tmp/changed.txt; then
+                  heavy=true
+                fi
+                if [ "$heavy" = false ]; then
+                  while IFS= read -r f; do
+                    case "$f" in
+                      lane-evidence/*|docs/*|*.md) ;;
+                      *) heavy=true; break ;;
+                    esac
+                  done < /tmp/changed.txt
+                fi
+              fi
+            fi
+          fi
+          echo "changed files (heavy=$heavy):"
+          cat /tmp/changed.txt 2>/dev/null || echo "(unavailable)"
+          echo "run_heavy=$heavy" >> "$GITHUB_OUTPUT"
+
   validate:
+    needs: changes
+    if: needs.changes.outputs.run_heavy == 'true'
     runs-on: ubuntu-latest
     services:
       postgres:

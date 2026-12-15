@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - 'lane-evidence/**'
+      - 'docs/**'
+      - '**.md'
 
 concurrency:
   group: evidence-scan-${{ github.ref }}
