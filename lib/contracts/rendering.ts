@@ -147,7 +147,8 @@ const STRUCTURED_BODY_REPLACEMENTS: StructuredReplacement[] = [
   { id: 'equipment.tractor_identity', fieldKeys: ['tractorYearMakeModel','tractorVin','tractorOdometerMiles'], pattern: /\[year\/make\/model\], VIN \[____\], odometer \[____\]/g, render: (payload) => `${payload.tractorYearMakeModel}, VIN ${payload.tractorVin}, odometer ${payload.tractorOdometerMiles.toLocaleString('en-US')}` },
   { id: 'financing.purchase_price_range', fieldKeys: ['purchasePriceCents'], pattern: /\$\[30,000–70,000\]|\[30,000–70,000\]/g, render: (payload) => money(payload.purchasePriceCents) },
   { id: 'financing.payment_term_long', fieldKeys: ['paymentTermMonths'], pattern: /\[12 months \/ 18 months \/ 24 months \/ 30 months \/ 36 months\]|\[12 months \/ 18 months \/ 24 months \/ 30 months\]|\[12 \/ 18 \/ 24 \/ 30 \/ 36\]|\[12 \/ 18 \/ 24 \/ 30\]|\[12\/18\/24\/30\/36\]|\[12\/18\/24\/30\]/g, render: (payload) => `${payload.paymentTermMonths} months` },
-  { id: 'financing.weekly_payment_range', fieldKeys: ['weeklyPaymentCents'], pattern: /\$\[500–750\]|\[500–750\]|\$\[750–850 modeled range\]|\[750–850 modeled range\]|\$\[750–850\]|\[750–850\]/g, render: (payload) => money(payload.weeklyPaymentCents) },
+  { id: 'financing.weekly_payment_dual_track', fieldKeys: ['weeklyPaymentCents','transactionType'], pattern: /accelerated ownership track \$\[500–750\] or walk-away lease track \$\[500–850\]/g, render: (payload) => `${money(payload.weeklyPaymentCents)} — ${payload.transactionType === 'walkaway_lease' ? 'walk-away lease track' : 'accelerated ownership track'} selected` },
+  { id: 'financing.weekly_payment_range', fieldKeys: ['weeklyPaymentCents'], pattern: /\$\[500–750\]|\[500–750\]|\$\[500–850 modeled range\]|\[500–850 modeled range\]|\$\[500–850\]|\[500–850\]|\$\[750–850 modeled range\]|\[750–850 modeled range\]|\$\[750–850\]|\[750–850\]/g, render: (payload) => money(payload.weeklyPaymentCents) },
   { id: 'trailer.weekly_rent', fieldKeys: ['weeklyTrailerRentCents'], pattern: /\$\[350 standard \/ 400 newer\]|\$\[350 standard used flatbed \/ 400 newer-model trailer\]/g, render: (payload) => payload.trailerRentalElection ? money(payload.weeklyTrailerRentCents) : '$0.00 (no trailer rental elected)' },
   { id: 'compensation.selected_program_percent', fieldKeys: ['contractorPercent','compensationProgramCode'], pattern: /\[77% under Option A\/B\/C \/ 70% under Option D \/ other approved written rate ____\]/g, render: (payload) => `${payload.contractorPercent}% under selected program ${payload.compensationProgramCode}` },
   { id: 'program.selected_option', fieldKeys: ['compensationProgramCode'], pattern: /\[A contractor-owned trailer \/ B standard trailer rental \/ C newer-model trailer rental \/ D all-inclusive trailer program\]/g, render: (payload) => `${payload.compensationProgramCode} — ${payload.businessConfigurationSnapshot.programLabel}` }
@@ -266,10 +267,10 @@ export function scanUnresolvedContractFields(documentSlug: string, sections: Con
     for (const rawLine of section.body.split(/\n+/)) {
       const line = rawLine.trim();
       if (!line) continue;
-      const hasUnresolvedToken = /BUSINESS INPUT REQUIRED|\[____\]|\[____________\]|\[________________________________\]|\[[^\]\n]*(?:____|\/)[^\]\n]*\]/i.test(line);
+      const hasUnresolvedToken = /BUSINESS INPUT REQUIRED|\[____\]|\[____________\]|\[________________________________\]|\[[^\]\n]*(?:____|\/)[^\]\n]*\]|\$\[[^\]\n]*\]/i.test(line);
       if (!hasUnresolvedToken || /^\[[ xX]?\]/.test(line)) continue;
       const futureEvent = /signature|printed name|\bdate:\s*\[|initials|inspection|observation|approval:\s*\[name\/date\]|GO \/ NO GO|payoff quote good through|training on \[date\]/i.test(line);
-      const missingTransactionInput = /\$\[(?:30,000–70,000|500–750|750–850[^\]]*)\]|\[(?:12 months \/ 18 months \/ 24 months \/ 30 months|12 \/ 18 \/ 24 \/ 30|12\/18\/24\/30)\]|\[CONTRACTOR LEGAL NAME\]|\[year\/make\/model\]/i.test(line);
+      const missingTransactionInput = /\$\[(?:30,000–70,000|500–750|500–850[^\]]*|750–850[^\]]*)\]|\[(?:12 months \/ 18 months \/ 24 months \/ 30 months|12 \/ 18 \/ 24 \/ 30|12\/18\/24\/30)\]|\[CONTRACTOR LEGAL NAME\]|\[year\/make\/model\]/i.test(line);
       entries.push({
         documentSlug,
         heading: section.heading,

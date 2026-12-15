@@ -76,6 +76,39 @@ describe('structured transaction-specific contract rendering', () => {
     expect(report.find((entry) => entry.line.includes('Signature'))?.classification).toBe('intentional_future_event');
   });
 
+  it('populates the dual-track weekly payment line transaction-type-aware without injecting into the wrong track label', () => {
+    const line = 'Weekly truck payment: accelerated ownership track $[500–750] or walk-away lease track $[500–850].';
+    const accelerated = populateTemplateSections([{ heading: 'Test', body: line }], payload({ weeklyPaymentCents: 65000 }), 'driver-facing-total-cost-disclosure');
+    const acceleratedBody = accelerated.map((section) => section.body).join('\n');
+    expect(acceleratedBody).toContain('Weekly truck payment: $650.00 — accelerated ownership track selected.');
+    expect(acceleratedBody).not.toContain('[500–750]');
+    expect(acceleratedBody).not.toContain('[500–850]');
+    const walkaway = populateTemplateSections([{ heading: 'Test', body: line }], payload({ transactionType: 'walkaway_lease', weeklyPaymentCents: 85000 }), 'driver-facing-total-cost-disclosure');
+    const walkawayBody = walkaway.map((section) => section.body).join('\n');
+    expect(walkawayBody).toContain('Weekly truck payment: $850.00 — walk-away lease track selected.');
+    expect(walkawayBody).not.toContain('accelerated ownership track $850.00');
+    expect(walkawayBody).not.toContain('[500–850]');
+  });
+
+  it('populates walk-away bracket forms including the modeled-range variant', () => {
+    const input = payload({ transactionType: 'walkaway_lease', weeklyPaymentCents: 80000 });
+    const sections = populateTemplateSections([{ heading: 'Test', body: [
+      'Weekly walk-away lease payment: $[500–850 modeled range].',
+      'Walk-away lease payment: $[500–850] weekly per Walk-Away Lease Option Addendum.'
+    ].join('\n') }], input, 'walk-away-lease-option-addendum');
+    const body = sections.map((section) => section.body).join('\n');
+    expect(body).toContain('Weekly walk-away lease payment: $800.00.');
+    expect(body).toContain('Walk-away lease payment: $800.00 weekly per Walk-Away Lease Option Addendum.');
+    expect(body).not.toContain('[500–850');
+  });
+
+  it('classifies surviving 500–850 bracket forms as missing transaction input', () => {
+    const report = scanUnresolvedContractFields('test-document', [
+      { heading: 'Test', body: 'Weekly walk-away lease payment: $[500–850 modeled range].' }
+    ]);
+    expect(report.find((entry) => entry.line.includes('500–850'))?.classification).toBe('missing_transaction_input');
+  });
+
   it('detects cross-document controlled-term inconsistency', () => {
     const input = payload();
     const first = populateTemplateSections([{ heading: 'A', body: 'A' }], input, 'first');
