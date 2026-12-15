@@ -470,7 +470,7 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(questionsAck).toContain('TP-LP-008 Maintenance Reserve Agreement, TP-LP-009 Tire Reserve Agreement, and TP-LP-010 Security Escrow Agreement');
     expect(questionsAck).not.toContain('reserve agreements');
     expect(sectionBody('walk-away-lease-option-addendum', '9. Final accounting')).toContain('provide the completed TP-LP-019 Final Settlement Statement showing');
-    expect(sectionBody('security-escrow-agreement', '5. Return conditions')).toContain('[TP-LP-019 Final Settlement Statement complete');
+    expect(sectionBody('security-escrow-agreement', '5. Return conditions')).toContain('Not used — the program does not use a security escrow');
     expect(sectionBody('equipment-group-tri-party-lease-consent', '9. Termination coordination')).toContain('completion of the TP-LP-019 Final Settlement Statement');
     expect(sectionBody('driver-facing-total-cost-disclosure', '6. Walk-away and exit disclosure')).toContain('the written procedure in TP-LP-004 Walk-Away Lease Option Addendum and TP-LP-017 Walk-Away / Voluntary Termination Notice, as applicable');
     expect(sectionBody('downtime-repair-market-hardship-policy', '9. Exit protection')).toContain('the written procedure in TP-LP-004 Walk-Away Lease Option Addendum and TP-LP-017 Walk-Away / Voluntary Termination Notice, as applicable');
@@ -757,11 +757,11 @@ describe('comprehensive substantive legal parity validation', () => {
     // No-negative-balance / no-carryforward-debt skip rule in all three reserve documents.
     expect(sectionBody('maintenance-reserve-agreement', '2. Contribution')).toContain('never create a negative settlement balance');
     expect(sectionBody('tire-reserve-agreement', '5. Accounting and refund')).toContain('never create a negative settlement balance');
-    expect(sectionBody('security-escrow-agreement', '3. Accounting')).toContain('never create a negative settlement balance');
+    expect(sectionBody('security-escrow-agreement', '3. Accounting')).toContain('never operative in the program');
 
     // No commingling / no operating-capital use.
     expect(sectionBody('maintenance-reserve-agreement', '3. Ownership of funds')).toContain('shall not be commingled');
-    expect(sectionBody('security-escrow-agreement', '3. Accounting')).toContain('shall not be commingled');
+    expect(sectionBody('security-escrow-agreement', '1. Escrow amount')).toContain('NOT USED — the program does not use a security escrow');
 
     // Quarterly interest unconditional in maintenance reserve; tire reserve T-bill machinery present.
     expect(sectionBody('maintenance-reserve-agreement', '9. Accounting and interest')).toContain('interest shall be paid at least quarterly.');
@@ -1070,6 +1070,16 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(es).toContain('within 45 days after termination regardless of any pending dispute');
     expect(es).toContain('retain only the specific disputed amount, itemized with evidence');
     expect(es).toContain('circular retention of any amount merely because any item is disputed is prohibited');
+    const maint018 = documents.find((entry) => entry.slug === 'maintenance-reserve-agreement');
+    if (!maint018) throw new Error('missing maintenance reserve agreement');
+    const m018 = sourceText(maint018.sections);
+    expect(m018).toContain('within 45 days after termination regardless of any pending dispute');
+    expect(m018).toContain('circular retention of any amount merely because any item is disputed is prohibited');
+    const tire018 = documents.find((entry) => entry.slug === 'tire-reserve-agreement');
+    if (!tire018) throw new Error('missing tire reserve agreement');
+    const t018 = sourceText(tire018.sections);
+    expect(t018).toContain('within 45 days after termination regardless of any pending dispute');
+    expect(t018).toContain('circular retention of any amount merely because any item is disputed is prohibited');
 
     // RR-056: affirmative per-deduction continuation elections; no default continuation.
     const notice = documents.find((entry) => entry.slug === 'walk-away-voluntary-termination-notice');
@@ -1284,15 +1294,16 @@ describe('comprehensive substantive legal parity validation', () => {
   });
 
   it('COORD-W3 C4 RR-006/007 escrow funding constraints and reserve cap-overflow election mechanics', () => {
-    // RR-006: weekly escrow funding deductions are fixed, disclosed, never discretionary,
-    // never debt-creating; skipped-not-deferred on insufficient settlement.
+    // RR-006 superseded by binding P0-3 owner matrix decision 3: the program does not use a
+    // security escrow. TP-LP-010 is a not-used controlled form; the funding mechanics are moot
+    // and the section asserts the fixed not-used position instead.
     const escrow = documents.find((entry) => entry.slug === 'security-escrow-agreement');
     if (!escrow) throw new Error('missing security escrow agreement');
     const es = sourceText(escrow.sections);
-    expect(es).toContain('fixed equal amount per week disclosed before signing with a stated funding-completion week, never variable at Carrier discretion');
-    expect(es).toContain('Escrow funding deductions never create a negative settlement balance or carryforward debt');
-    expect(es).toContain('the deduction is skipped for that period rather than deferred or accumulated');
-    expect(es).toContain('funding-completion week extends only by the number of skipped weeks');
+    expect(es).toContain('NOT USED');
+    expect(es).toContain('No security escrow is required, collected, funded, or held');
+    expect(es).toContain('no security-escrow deduction of any kind appears in any settlement');
+    expect(es).not.toContain('Escrow amount: $[____]');
 
     // RR-007: cap-overflow election has RR-048-grade mechanics; no silent forfeiture.
     const maint = documents.find((entry) => entry.slug === 'maintenance-reserve-agreement');
@@ -1372,6 +1383,42 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(f).toContain('Purchase-option price: $0');
     expect(f).toContain('Total finance-charge equivalent: $0');
     expect(f).toContain('never applicable');
+  });
+
+  it('COORD-W4 C2 converts TP-LP-010 to a not-used controlled form (no security escrow)', () => {
+    // Binding P0-3 owner matrix decision 3: the program does not use a security escrow.
+    const esc = documents.find((entry) => entry.slug === 'security-escrow-agreement');
+    if (!esc) throw new Error('missing security escrow agreement');
+    const s = sourceText(esc.sections);
+    expect(s).toContain('NOT USED');
+    expect(s).toContain('the program does not use a security escrow');
+    expect(s).toContain('No security escrow is required, collected, funded, or held');
+    expect(s).toContain('no security-escrow deduction of any kind appears in any settlement');
+    expect(s).toContain('reissued under version control');
+    expect(s).not.toContain('Escrow amount: $[____]');
+    expect(s).not.toContain('specifically listed obligations: [____]');
+    expect(s).not.toContain('If weekly-deduction funding is used');
+
+    // TP-LP-002 sec.12 framework keyed to the not-used position, machinery retained.
+    const lease = documents.find((entry) => entry.slug === 'equipment-lease-part-376-addendum');
+    if (!lease) throw new Error('missing equipment lease addendum');
+    const l = sourceText(lease.sections);
+    expect(l).toContain('No security escrow is used in the program');
+    expect(l).toContain('regulatory-required framework of 49 CFR 376.12(k)');
+    expect(l).toContain('91-day, 13-week Treasury bills');
+
+    // Election-matrix and final-settlement conformance.
+    const ded = documents.find((entry) => entry.slug === 'settlement-deduction-chargeback-authorization');
+    if (!ded) throw new Error('missing settlement deduction authorization');
+    const d = sourceText(ded.sections);
+    expect(d).toContain('security escrow');
+    expect(d).toContain('not used; the program does not use a security escrow');
+
+    const fin = documents.find((entry) => entry.slug === 'final-settlement-statement');
+    if (!fin) throw new Error('missing final settlement statement');
+    const f = sourceText(fin.sections);
+    expect(f).toContain('Security escrow: not used');
+    expect(f).not.toContain('Security escrow same.');
   });
 
 });
