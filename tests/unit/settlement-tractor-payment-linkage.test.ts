@@ -771,12 +771,16 @@ describe('settlement tractor payment linkage', () => {
     const fixture = await createTractorFixture(tag);
     const actors = await createActors(fixture.organizationId, tag);
     await migrationFixtureDb(async (db) => {
-      await db.query(`select set_config('session_replication_role','replica',true)`);
-      await db.query(
-        `insert into purchase_payment_events(organization_id,purchase_schedule_id,payment_date,amount_cents,principal_cents,interest_cents,fee_cents,source_reference,idempotency_key)
-         values($1,$2,$3::date,1,1,0,0,$4,$4)`,
-        [fixture.organizationId, fixture.purchaseScheduleId, fixture.periodStart, `legacy-payment-${tag}`]
-      );
+      await db.query(`alter table purchase_payment_events disable trigger purchase_payment_events_exact_application_coverage`);
+      try {
+        await db.query(
+          `insert into purchase_payment_events(organization_id,purchase_schedule_id,payment_date,amount_cents,principal_cents,interest_cents,fee_cents,source_reference,idempotency_key)
+           values($1,$2,$3::date,1,1,0,0,$4,$4)`,
+          [fixture.organizationId, fixture.purchaseScheduleId, fixture.periodStart, `legacy-payment-${tag}`]
+        );
+      } finally {
+        await db.query(`alter table purchase_payment_events enable trigger purchase_payment_events_exact_application_coverage`);
+      }
     });
     await expect(withDbContext({ actorType: 'management', organizationId: fixture.organizationId, userId: actors.paymentRecorder.userId }, async (db) => recordPurchasePayment(db, {
       organizationId: fixture.organizationId,

@@ -39,14 +39,15 @@ const triggerProtectedRegistryTables = [
   'performance_metric_results',
   'performance_score_snapshots',
   'purchase_payment_events',
+  'purchase_payment_method_elections',
   'signature_events',
   'signature_package_intent_records',
   'workflow_events'
 ];
 
-const legitimateContractorInsertTables = new Set(['audit_events', 'evidence_references', 'performance_access_logs']);
+const legitimateContractorInsertTables = new Set(['audit_events', 'evidence_references', 'performance_access_logs', 'purchase_payment_method_elections']);
 const transitionalLegacyTriggerProtectedTables = new Set(['ancillary_service_catalog', 'ancillary_service_charge_events']);
-const noAccessTriggerProtectedTables = new Set(['signature_webhook_intake', 'signature_webhook_processing_events']);
+const noAccessTriggerProtectedTables = new Set(['purchase_payment_applications', 'settlement_tractor_payment_allocation_intents', 'signature_webhook_intake', 'signature_webhook_processing_events']);
 const expectedTriggerProtectedTables = [
   ...triggerProtectedRegistryTables,
   ...transitionalLegacyTriggerProtectedTables,
@@ -285,7 +286,9 @@ describe('contractor signing database write isolation', () => {
     const deniedTables = [
       'ancillary_charge_correction_artifacts',
       'escrow_transactions',
+      'purchase_payment_applications',
       'purchase_payment_events',
+      'settlement_tractor_payment_allocation_intents',
       'legal_document_approvals',
       'workflow_events',
       'document_scan_events',

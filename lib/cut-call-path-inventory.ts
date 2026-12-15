@@ -852,7 +852,10 @@ export const explainedNonExemptExecutableGovernedFunctions = {
   legal_record_contractor_consent: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
   legal_begin_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
   legal_complete_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
-  legal_decline_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption'
+  legal_decline_contractor_embedded_signing: 'contractor-transaction-internal governed function invoked through a caller-supplied transaction client, not an approved bare outer direct-access exemption',
+  user_has_permission: 'enforcement-chain boolean permission oracle resolving governed ledger/approval writes through definer rights, not an approved bare outer direct-access exemption',
+  approval_actor_has_permission: 'enforcement-chain boolean permission oracle resolving governed approval writes through definer rights, not an approved bare outer direct-access exemption',
+  evidence_submission_org_permission: 'external-reconciliation boolean permission oracle resolving evidence-submission writes through definer rights, not an approved bare outer direct-access exemption'
 } as const;
 
 const approvedGovernedFunctions = new Set<string>(approvedGovernedFunctionNames);
