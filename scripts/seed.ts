@@ -312,7 +312,7 @@ async function main() {
     }
 
     const legalImport = await importLegalPackage(db, organizationId, ownerId);
-    if (legalImport.templates !== 47) throw new Error(`expected 47 legal document templates, imported ${legalImport.templates}`);
+    if (legalImport.templates !== 49) throw new Error(`expected 49 legal document templates, imported ${legalImport.templates}`);
 
     const managementSelections = [
       ['MD-0001', 'Early payoff penalty', 'Zero prepayment penalty selected by management, subject to applicable counsel approval.', 'resolved'],
