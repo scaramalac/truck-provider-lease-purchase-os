@@ -219,6 +219,105 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
     'tests/generated/probe-returning-sensitive.ts': `
       import { runtimeLaneProbeDb } from '@/scripts/fixture-db';
       export async function probeReturning() { await runtimeLaneProbeDb(async (db) => db.query('delete from users where id=$1 returning secret_ciphertext', ['u'])); }
+    `,
+    'tests/generated/sql-identifier-normalization.ts': `
+      import { systemDb } from '@/lib/db';
+      export async function identifierShapes() {
+        await systemDb(async (db) => db.query('select id from "users"'));
+        await systemDb(async (db) => db.query('select id from "public"."users"'));
+        await systemDb(async (db) => db.query('select id from public . users'));
+        await systemDb(async (db) => db.query('select id from public. users'));
+        await systemDb(async (db) => db.query('select id from public .users'));
+        await systemDb(async (db) => db.query('select o.id from orders join "users" on true'));
+        await systemDb(async (db) => db.query('insert into "users"(id) values ($1)', ['u']));
+        await systemDb(async (db) => db.query('select id from only users'));
+        await systemDb(async (db) => db.query('update only auth_sessions set id=$1', ['s']));
+        await systemDb(async (db) => db.query('delete from only users where id=$1', ['u']));
+        await systemDb(async (db) => db.query('select id from (users)'));
+        await systemDb(async (db) => db.query('select id from only (users)'));
+      }
+    `,
+    'tests/generated/sign-in-readback-quoted.ts': `
+      import { migrationFixtureDb } from '@/scripts/fixture-db';
+      export async function signInReadbackQuoted() { await migrationFixtureDb(async (db) => db.query('select secret_ciphertext from "mfa_enrollments" where user_id=$1', ['u'])); }
+    `,
+    'tests/generated/mutable-crossfile-exporter.ts': `
+      export let crossFileStatement = 'select 1';
+      export function mutateCrossFileStatement() { crossFileStatement = 'select id from users'; }
+    `,
+    'tests/generated/mutable-crossfile-consumer.ts': `
+      import { systemDb } from '@/lib/db';
+      import { crossFileStatement } from './mutable-crossfile-exporter';
+      export async function mutableCrossFileBinding() { await systemDb(async (db) => db.query(crossFileStatement)); }
+    `,
+    'tests/generated/mutable-binding-stale.ts': `
+      import { systemDb } from '@/lib/db';
+      export async function mutableBinding() {
+        await systemDb(async (db) => {
+          let statement = 'select 1';
+          statement = 'select id from users';
+          await db.query(statement);
+        });
+      }
+    `,
+    'tests/generated/mutable-binding-derived.ts': `
+      import { systemDb } from '@/lib/db';
+      export async function mutableDerivedBinding() {
+        await systemDb(async (db) => {
+          let head = 'select 1';
+          head = 'select id from users';
+          const tail = ' where id=$1';
+          const derived = head + tail;
+          await db.query(derived, ['u']);
+        });
+      }
+    `,
+    'tests/generated/query-callee-shape-static.ts': `
+      import { systemDb } from '@/lib/db';
+      export async function staticCalleeShapes() {
+        await systemDb(async (db) => {
+          db['query']('select id from users');
+          (db.query)('select id from users');
+          const { query } = db;
+          query('select id from users');
+          const { query: boundQuery } = db;
+          boundQuery.bind(db)('select id from users');
+          db.query.bind(db)('select id from users');
+          db.query.call(db, 'select id from users');
+          db.query.apply(db, ['select id from users']);
+          Reflect.apply(db.query, db, ['select id from users']);
+          (0, db.query).call(db, 'select id from users');
+        });
+      }
+    `,
+    'tests/generated/query-callee-unproven-bare.ts': `
+      export async function unprovenBareQueryShape(query: (sql: string) => Promise<unknown>) { await query('select id from users'); }
+    `,
+    'tests/generated/query-callee-imported-helper.ts': `
+      import { query as centralQuery } from '@/lib/db';
+      export async function importedHelperShape() { await centralQuery('select id from users'); }
+    `,
+    'tests/generated/query-callee-shape-fail-closed.ts': `
+      import { systemDb } from '@/lib/db';
+      export async function failClosedCalleeShapes() {
+        await systemDb(async (db) => {
+          const method: string = 'query';
+          db[method]('select id from users');
+          db.execute('select id from users');
+          db.query.bind(db, 'select id from users');
+          Function.prototype.call.call(db.query, db, 'select id from users');
+        });
+      }
+    `,
+    'tests/generated/query-callee-shape-tagged.ts': `
+      import { systemDb } from '@/lib/db';
+      export async function taggedCalleeShapes() {
+        await systemDb(async (db) => {
+          db.query\`select id from users\`;
+          const sql = (parts: TemplateStringsArray) => parts.join('');
+          sql\`select id from users\`;
+        });
+      }
     `
   };
   const analyses = Object.entries(files).map(([file, text]) => analyzeQueryText(file, text));
@@ -351,7 +450,7 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
     {
       id: 'sign-in-ciphertext-readback',
       description: 'select of mfa_enrollments.secret_ciphertext used as sign-in arrangement',
-      detected: evaluation.counts.sign_in_arrangement_secret_ciphertext_readback_count === 1,
+      detected: evaluation.counts.sign_in_arrangement_secret_ciphertext_readback_count === 2,
       detail: `${evaluation.counts.sign_in_arrangement_secret_ciphertext_readback_count} ciphertext read-back violation(s)`
     },
     {
@@ -547,6 +646,88 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
       description: 'probe-lane delete returning a sensitive column violates on output reachability',
       detected: evaluation.violations.some((violation) => violation.file === 'tests/generated/probe-returning-sensitive.ts' && violation.kind === 'sensitive_evidence_output'),
       detail: 'delete returning secret_ciphertext must fire sensitive_evidence_output'
+    },
+    {
+      id: 'sql-shape-quoted-identifiers',
+      description: 'quoted and schema-qualified quoted target identifiers are extracted',
+      detected: evaluation.rows.some((row) => row.file === 'tests/generated/sql-identifier-normalization.ts' && row.sql?.includes('from "users"') && row.targetTables.includes('users'))
+        && evaluation.rows.some((row) => row.file === 'tests/generated/sql-identifier-normalization.ts' && row.sql?.includes('from "public"."users"') && row.targetTables.includes('users'))
+        && evaluation.rows.some((row) => row.file === 'tests/generated/sql-identifier-normalization.ts' && row.sql?.includes('join "users"') && row.targetTables.includes('users'))
+        && evaluation.rows.some((row) => row.file === 'tests/generated/sql-identifier-normalization.ts' && row.sql?.startsWith('insert into "users"') && row.targetTables.includes('users')),
+      detail: 'quoted select/join/insert and quoted schema-qualified forms must target users'
+    },
+    {
+      id: 'sql-shape-spaced-qualified-and-only',
+      description: 'whitespace-qualified and ONLY target identifiers are extracted across select/update/delete',
+      detected: evaluation.rows.some((row) => row.file === 'tests/generated/sql-identifier-normalization.ts' && row.sql?.includes('public . users') && row.targetTables.includes('users'))
+        && evaluation.rows.some((row) => row.file === 'tests/generated/sql-identifier-normalization.ts' && row.sql?.includes('public. users') && row.targetTables.includes('users'))
+        && evaluation.rows.some((row) => row.file === 'tests/generated/sql-identifier-normalization.ts' && row.sql?.includes('public .users') && row.targetTables.includes('users'))
+        && evaluation.rows.some((row) => row.file === 'tests/generated/sql-identifier-normalization.ts' && row.sql?.startsWith('select id from only users') && row.targetTables.includes('users'))
+        && evaluation.rows.some((row) => row.file === 'tests/generated/sql-identifier-normalization.ts' && row.sql?.startsWith('update only auth_sessions') && row.targetTables.includes('auth_sessions'))
+        && evaluation.rows.some((row) => row.file === 'tests/generated/sql-identifier-normalization.ts' && row.sql?.startsWith('delete from only users') && row.targetTables.includes('users'))
+        && evaluation.rows.some((row) => row.file === 'tests/generated/sql-identifier-normalization.ts' && row.sql?.startsWith('select id from (users)') && row.targetTables.includes('users'))
+        && evaluation.rows.some((row) => row.file === 'tests/generated/sql-identifier-normalization.ts' && row.sql?.startsWith('select id from only (users)') && row.targetTables.includes('users')),
+      detail: 'public . users, select/update/delete ONLY, and parenthesized forms must target exact tables'
+    },
+    {
+      id: 'sign-in-ciphertext-readback-quoted-table',
+      description: 'quoted mfa_enrollments cannot bypass the absolute secret_ciphertext readback ban',
+      detected: evaluation.violations.some((violation) => violation.file === 'tests/generated/sign-in-readback-quoted.ts' && violation.kind === 'sign_in_arrangement_secret_ciphertext_readback'),
+      detail: 'select secret_ciphertext from "mfa_enrollments" must fire ciphertext readback violation'
+    },
+    {
+      id: 'mutable-binding-reassignment-ambiguous',
+      description: 'reassigned mutable SQL bindings fail closed instead of resolving to stale initializers',
+      detected: evaluation.rows.some((row) => row.file === 'tests/generated/mutable-binding-stale.ts' && row.resolution === 'unresolved')
+        && evaluation.violations.some((violation) => violation.file === 'tests/generated/mutable-binding-stale.ts' && violation.kind === 'unresolved_sql'),
+      detail: 'let statement initialized then reassigned must not certify the stale initializer'
+    },
+    {
+      id: 'mutable-binding-cross-file-export-ambiguous',
+      description: 'reassigned exported SQL constant cannot be certified cross-file from its stale initializer',
+      detected: evaluation.rows.some((row) => row.file === 'tests/generated/mutable-crossfile-consumer.ts' && row.resolution === 'unresolved')
+        && evaluation.violations.some((violation) => violation.file === 'tests/generated/mutable-crossfile-consumer.ts' && violation.kind === 'unresolved_sql'),
+      detail: 'imported mutable SQL binding must remain unresolved rather than stale-static'
+    },
+    {
+      id: 'mutable-binding-derived-ambiguous',
+      description: 'derived constants depending on reassigned mutable bindings fail closed',
+      detected: evaluation.rows.some((row) => row.file === 'tests/generated/mutable-binding-derived.ts' && row.resolution === 'unresolved')
+        && evaluation.violations.some((violation) => violation.file === 'tests/generated/mutable-binding-derived.ts' && violation.kind === 'unresolved_sql'),
+      detail: 'derived const SQL must not trust a reassigned mutable dependency'
+    },
+    {
+      id: 'query-callee-shape-static-indirections',
+      description: 'element, parenthesized, destructured, bound, call/apply, Reflect.apply, and sequence-call query shapes are scanned',
+      detected: evaluation.rows.filter((row) => row.file === 'tests/generated/query-callee-shape-static.ts' && row.resolution === 'static' && row.statementType === 'select' && row.targetTables.includes('users')).length === 9,
+      detail: 'all nine statically provable indirect query forms must produce target rows'
+    },
+    {
+      id: 'query-callee-unproven-bare-fail-closed',
+      description: 'unproven bare query callee fails closed instead of disappearing',
+      detected: evaluation.rows.some((row) => row.file === 'tests/generated/query-callee-unproven-bare.ts' && row.resolution === 'unresolved')
+        && evaluation.violations.some((violation) => violation.file === 'tests/generated/query-callee-unproven-bare.ts' && violation.kind === 'unresolved_sql'),
+      detail: 'bare query-like callee must produce unresolved_sql unless proven as the central helper or destructured db query'
+    },
+    {
+      id: 'query-callee-imported-helper',
+      description: 'imported lib/db query helper is treated as a query execution callee',
+      detected: evaluation.rows.some((row) => row.file === 'tests/generated/query-callee-imported-helper.ts' && row.resolution === 'static' && row.targetTables.includes('users'))
+        && evaluation.violations.some((violation) => violation.file === 'tests/generated/query-callee-imported-helper.ts'),
+      detail: 'central imported query helper must produce a scanned target row'
+    },
+    {
+      id: 'query-callee-shape-fail-closed',
+      description: 'computed method, execute, and bind query callee shapes fail closed',
+      detected: evaluation.rows.filter((row) => row.file === 'tests/generated/query-callee-shape-fail-closed.ts' && row.resolution === 'unresolved').length === 4
+        && evaluation.violations.filter((violation) => violation.file === 'tests/generated/query-callee-shape-fail-closed.ts' && violation.kind === 'unresolved_sql').length >= 4,
+      detail: 'db[method], db.execute, query.bind, and higher-order query call must produce fail-closed rows'
+    },
+    {
+      id: 'query-callee-shape-tagged-templates',
+      description: 'query and sql tagged-template SQL shapes are scanned',
+      detected: evaluation.rows.filter((row) => row.file === 'tests/generated/query-callee-shape-tagged.ts' && row.resolution === 'static' && row.statementType === 'select' && row.targetTables.includes('users')).length === 2,
+      detail: 'db.query`...` and sql`...` must produce target rows'
     },
     {
       id: 'arrangement-dml-no-returning-negative',

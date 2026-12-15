@@ -241,23 +241,30 @@ export async function calculatePerformanceSnapshots(
   const isRollingPeriod = periodType in rollingPeriodDays;
   const isMonthlyAggregatePeriod = isRollingPeriod || ['calendar_quarter', 'year_to_date', 'lifetime'].includes(periodType);
   const sourcePeriodType = isMonthlyAggregatePeriod ? 'calendar_month' : periodType;
-  const params: unknown[] = [organizationId, sourcePeriodType];
-  let filters = '';
-  if (options.periodEnd && !isMonthlyAggregatePeriod) {
-    params.push(options.periodEnd);
-    filters += ` and o.period_end = $${params.length}::date`;
-  }
-  if (options.subjectType) {
-    params.push(options.subjectType);
-    filters += ` and o.subject_type = $${params.length}`;
-  }
-  const observations = await db.query<PerformanceSourceObservationRow>(
-    `select o.contractor_id,o.driver_id,o.subject_type,o.metric_code,o.period_start::text,o.period_end::text,o.numerator::text,o.denominator::text,o.confidence_status,o.applicable,o.exclusion_reason,pd.driver_type,o.source_references
+  const observationSelectBase = `select o.contractor_id,o.driver_id,o.subject_type,o.metric_code,o.period_start::text,o.period_end::text,o.numerator::text,o.denominator::text,o.confidence_status,o.applicable,o.exclusion_reason,pd.driver_type,o.source_references
        from performance_metric_observations o left join performance_drivers pd on pd.id=o.driver_id and pd.organization_id=o.organization_id
-      where o.organization_id=$1 and o.period_type=$2 ${filters}
-      order by o.subject_type,o.contractor_id,o.driver_id,o.period_end,o.metric_code`,
-    params
-  );
+      where o.organization_id=$1 and o.period_type=$2`;
+  const observationOrder = ' order by o.subject_type,o.contractor_id,o.driver_id,o.period_end,o.metric_code';
+  const usePeriodEnd = Boolean(options.periodEnd && !isMonthlyAggregatePeriod);
+  const observations = usePeriodEnd && options.subjectType
+    ? await db.query<PerformanceSourceObservationRow>(
+      observationSelectBase + ' and o.period_end = $3::date and o.subject_type = $4' + observationOrder,
+      [organizationId, sourcePeriodType, options.periodEnd, options.subjectType]
+    )
+    : usePeriodEnd
+      ? await db.query<PerformanceSourceObservationRow>(
+        observationSelectBase + ' and o.period_end = $3::date' + observationOrder,
+        [organizationId, sourcePeriodType, options.periodEnd]
+      )
+      : options.subjectType
+        ? await db.query<PerformanceSourceObservationRow>(
+          observationSelectBase + ' and o.subject_type = $3' + observationOrder,
+          [organizationId, sourcePeriodType, options.subjectType]
+        )
+        : await db.query<PerformanceSourceObservationRow>(
+          observationSelectBase + observationOrder,
+          [organizationId, sourcePeriodType]
+        );
   const populationFilteredObservations = observations.rows.filter((row) => populationAllowsSubject(row, policyVersion.exposure_requirements));
   const observationRows = isMonthlyAggregatePeriod
     ? [...new Set(populationFilteredObservations.map((row) => row.period_end))].sort().flatMap((endPeriod) => {
@@ -307,22 +314,22 @@ export async function calculatePerformanceSnapshots(
       return { ...assessment, weight: Number(policyVersion.category_weights?.[category] ?? performanceCategoryWeights[category]) };
     }) satisfies CategoryAssessment[];
 
-    const gateParams = [organizationId, first.period_end, first.period_start];
-    let subjectFilter = '';
-    if (first.subject_type === 'driver') {
-      gateParams.push(first.driver_id ?? '');
-      subjectFilter = 'and driver_id=$4';
-    } else {
-      gateParams.push(first.contractor_id ?? '');
-      subjectFilter = 'and contractor_id=$4';
-    }
-    const gates = await db.query<{ gate_level: string; status: 'review_required' | 'active' | 'temporarily_restricted' | 'resolved' | 'expired' | 'dismissed' }>(
-      `select gate_level,status from performance_safety_gates
-        where organization_id=$1 and activated_at <= $2::date + interval '1 day'
-          and (resolved_at is null or resolved_at >= $3::date)
-          ${subjectFilter}`,
-      gateParams
-    );
+    const gateParams = [organizationId, first.period_end, first.period_start, first.subject_type === 'driver' ? first.driver_id ?? '' : first.contractor_id ?? ''];
+    const gates = first.subject_type === 'driver'
+      ? await db.query<{ gate_level: string; status: 'review_required' | 'active' | 'temporarily_restricted' | 'resolved' | 'expired' | 'dismissed' }>(
+        `select gate_level,status from performance_safety_gates
+          where organization_id=$1 and activated_at <= $2::date + interval '1 day'
+            and (resolved_at is null or resolved_at >= $3::date)
+            and driver_id=$4`,
+        gateParams
+      )
+      : await db.query<{ gate_level: string; status: 'review_required' | 'active' | 'temporarily_restricted' | 'resolved' | 'expired' | 'dismissed' }>(
+        `select gate_level,status from performance_safety_gates
+          where organization_id=$1 and activated_at <= $2::date + interval '1 day'
+            and (resolved_at is null or resolved_at >= $3::date)
+            and contractor_id=$4`,
+        gateParams
+      );
     const configuredCeilings = gates.rows
       .filter((row) => ['review_required', 'active', 'temporarily_restricted'].includes(row.status))
       .map((row) => {

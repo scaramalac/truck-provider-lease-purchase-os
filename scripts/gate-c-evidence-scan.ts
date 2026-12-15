@@ -333,17 +333,30 @@ export function classifySqlStatement(sql: string): QueryScanRow['statementType']
   return 'other';
 }
 
+function escapeRegExp(text: string) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function sqlIdentifierPattern(identifier: string) {
+  return `(?:${escapeRegExp(identifier)}|"${escapeRegExp(identifier)}")`;
+}
+
+function qualifiedTablePattern(table: string) {
+  return `(?:${sqlIdentifierPattern('public')}\\s*\\.\\s*)?${sqlIdentifierPattern(table)}`;
+}
+
 function targetTablesInSql(scanText: string) {
   const sql = stripSqlComments(scanText);
   return gateCTargetTables.filter((table) => {
-    const qualified = `(?:public\\.)?${table}\\b`;
-    const access = new RegExp(`\\b(?:from|join|into|update|using)\\s+${qualified}`, 'i').test(sql);
-    const deleteFrom = new RegExp(`\\bdelete\\s+from\\s+${qualified}`, 'i').test(sql);
-    const truncate = new RegExp(`\\btruncate\\s+(?:table\\s+)?(?:if\\s+exists\\s+)?(?:only\\s+)?(?:[^\\s,]+\\s*,\\s*)*${qualified}`, 'i').test(sql);
-    const copy = new RegExp(`\\bcopy\\s+${qualified}`, 'i').test(sql);
-    const alter = new RegExp(`\\balter\\s+table\\s+(?:if\\s+exists\\s+)?(?:only\\s+)?${qualified}`, 'i').test(sql);
-    const drop = new RegExp(`\\bdrop\\s+table\\s+(?:if\\s+exists\\s+)?(?:[^\\s,]+\\s*,\\s*)*${qualified}`, 'i').test(sql);
-    const lock = new RegExp(`\\block\\s+(?:table\\s+)?(?:only\\s+)?(?:[^\\s,]+\\s*,\\s*)*${qualified}`, 'i').test(sql);
+    const qualified = `(?:\\(\\s*)*${qualifiedTablePattern(table)}(?:\\s*\\))*`;
+    const boundary = `(?![A-Za-z0-9_$])`;
+    const access = new RegExp(`\\b(?:from|join|into|update|using)\\s+(?:only\\s+)?${qualified}${boundary}`, 'i').test(sql);
+    const deleteFrom = new RegExp(`\\bdelete\\s+from\\s+(?:only\\s+)?${qualified}${boundary}`, 'i').test(sql);
+    const truncate = new RegExp(`\\btruncate\\s+(?:table\\s+)?(?:if\\s+exists\\s+)?(?:only\\s+)?(?:[^\\s,]+\\s*,\\s*)*${qualified}${boundary}`, 'i').test(sql);
+    const copy = new RegExp(`\\bcopy\\s+${qualified}${boundary}`, 'i').test(sql);
+    const alter = new RegExp(`\\balter\\s+table\\s+(?:if\\s+exists\\s+)?(?:only\\s+)?${qualified}${boundary}`, 'i').test(sql);
+    const drop = new RegExp(`\\bdrop\\s+table\\s+(?:if\\s+exists\\s+)?(?:[^\\s,]+\\s*,\\s*)*${qualified}${boundary}`, 'i').test(sql);
+    const lock = new RegExp(`\\block\\s+(?:table\\s+)?(?:only\\s+)?(?:[^\\s,]+\\s*,\\s*)*${qualified}${boundary}`, 'i').test(sql);
     return access || deleteFrom || truncate || copy || alter || drop || lock;
   });
 }
@@ -357,9 +370,98 @@ export function analyzeQueryText(file: string, text: string): FileAnalysis {
   const lineOf = (pos: number) => source.getLineAndCharacterOfPosition(pos).line + 1;
   const declarations = new Map<string, ts.Expression>();
   const ambiguous = new Set<string>();
+  const declaredBindings = new Set<string>();
+  const reassignedBindings = new Set<string>();
+  const queryReferenceBindings = new Set<string>();
   const functionDefs = new Map<string, { exported: boolean }>();
   const exportedConstants = new Map<string, ts.Expression>();
   const imports = new Map<string, { moduleSpecifier: string; importedName: string }>();
+
+  const unwrapExpression = (expression: ts.Expression): ts.Expression => {
+    let current = expression;
+    for (;;) {
+      if (ts.isParenthesizedExpression(current) || ts.isAsExpression(current) || ts.isSatisfiesExpression(current) || ts.isTypeAssertionExpression(current)) {
+        current = current.expression;
+        continue;
+      }
+      if (ts.isBinaryExpression(current) && current.operatorToken.kind === ts.SyntaxKind.CommaToken) {
+        current = current.right;
+        continue;
+      }
+      return current;
+    }
+  };
+
+  const isQueryMemberExpression = (expression: ts.Expression) => {
+    const unwrapped = unwrapExpression(expression);
+    if (ts.isPropertyAccessExpression(unwrapped) && unwrapped.name.text === 'query') return true;
+    if (ts.isElementAccessExpression(unwrapped)) {
+      const argument = unwrapped.argumentExpression;
+      if (argument && (ts.isStringLiteral(argument) || ts.isNoSubstitutionTemplateLiteral(argument)) && argument.text === 'query') return true;
+    }
+    return ts.isIdentifier(unwrapped) && queryReferenceBindings.has(unwrapped.text);
+  };
+
+  const expressionContainsQueryReference = (node: ts.Node): boolean => {
+    if (ts.isExpression(node) && isQueryMemberExpression(node)) return true;
+    let found = false;
+    node.forEachChild((child) => {
+      if (!found && expressionContainsQueryReference(child)) found = true;
+    });
+    return found;
+  };
+
+  const isQueryReferenceInitializer = (expression: ts.Expression): boolean => {
+    const unwrapped = unwrapExpression(expression);
+    if (isQueryMemberExpression(unwrapped)) return true;
+    if (!ts.isCallExpression(unwrapped)) return false;
+    const callee = unwrapExpression(unwrapped.expression);
+    return ts.isPropertyAccessExpression(callee)
+      && callee.name.text === 'bind'
+      && expressionContainsQueryReference(callee.expression);
+  };
+
+  const collectBindingIdentifiers = (bindingName: ts.BindingName) => {
+    if (ts.isIdentifier(bindingName)) {
+      declaredBindings.add(bindingName.text);
+      return;
+    }
+    for (const element of bindingName.elements) {
+      if (!ts.isOmittedExpression(element)) collectBindingIdentifiers(element.name);
+    }
+  };
+
+  const collectDestructuredQueryBindings = (bindingName: ts.BindingName) => {
+    if (!ts.isObjectBindingPattern(bindingName)) return;
+    for (const element of bindingName.elements) {
+      const propertyName = element.propertyName ?? element.name;
+      if (ts.isIdentifier(propertyName) && propertyName.text === 'query' && ts.isIdentifier(element.name)) {
+        queryReferenceBindings.add(element.name.text);
+      }
+    }
+  };
+
+  const markAssignmentTarget = (target: ts.Expression) => {
+    const unwrapped = unwrapExpression(target);
+    if (ts.isIdentifier(unwrapped)) {
+      reassignedBindings.add(unwrapped.text);
+      return;
+    }
+    if (ts.isArrayLiteralExpression(unwrapped)) {
+      for (const element of unwrapped.elements) {
+        if (ts.isSpreadElement(element)) markAssignmentTarget(element.expression);
+        else if (!ts.isOmittedExpression(element)) markAssignmentTarget(element);
+      }
+      return;
+    }
+    if (ts.isObjectLiteralExpression(unwrapped)) {
+      for (const property of unwrapped.properties) {
+        if (ts.isShorthandPropertyAssignment(property)) reassignedBindings.add(property.name.text);
+        else if (ts.isPropertyAssignment(property)) markAssignmentTarget(property.initializer);
+        else if (ts.isSpreadAssignment(property)) markAssignmentTarget(property.expression);
+      }
+    }
+  };
 
   const collectDeclarations = (node: ts.Node) => {
     if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
@@ -377,6 +479,7 @@ export function analyzeQueryText(file: string, text: string): FileAnalysis {
     if (ts.isFunctionDeclaration(node) && node.name) {
       functionDefs.set(node.name.text, { exported: hasExportModifier(node) });
     }
+    if (ts.isVariableDeclaration(node)) collectBindingIdentifiers(node.name);
     if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name)) {
       const name = node.name.text;
       if (node.initializer) {
@@ -392,11 +495,28 @@ export function analyzeQueryText(file: string, text: string): FileAnalysis {
         if (ts.isVariableDeclarationList(node.parent) && ts.isVariableStatement(node.parent.parent) && hasExportModifier(node.parent.parent)) {
           exportedConstants.set(name, node.initializer);
         }
+        if (isQueryReferenceInitializer(node.initializer)) queryReferenceBindings.add(name);
       }
+    }
+    if (ts.isVariableDeclaration(node) && node.initializer) collectDestructuredQueryBindings(node.name);
+    if (ts.isBinaryExpression(node) && node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment && node.operatorToken.kind <= ts.SyntaxKind.LastAssignment) {
+      markAssignmentTarget(node.left);
+    }
+    if ((ts.isPrefixUnaryExpression(node) || ts.isPostfixUnaryExpression(node)) && (node.operator === ts.SyntaxKind.PlusPlusToken || node.operator === ts.SyntaxKind.MinusMinusToken)) {
+      markAssignmentTarget(node.operand);
+    }
+    if ((ts.isForInStatement(node) || ts.isForOfStatement(node)) && !ts.isVariableDeclarationList(node.initializer)) {
+      markAssignmentTarget(node.initializer);
     }
     ts.forEachChild(node, collectDeclarations);
   };
   collectDeclarations(source);
+  for (const name of reassignedBindings) {
+    if (!declaredBindings.has(name)) continue;
+    ambiguous.add(name);
+    declarations.delete(name);
+    exportedConstants.delete(name);
+  }
 
   const wrapperProofs: Record<GateCWrapper, boolean> = {
     migrationDb: false,
@@ -501,56 +621,187 @@ export function analyzeQueryText(file: string, text: string): FileAnalysis {
   };
   collectFixtureCallbacks(source);
 
-  const visit = (node: ts.Node) => {
-    if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'query') {
-      const argument = node.arguments[0];
-      const wrapper = wrapperFor(node, source);
-      const enclosingFunction = functionNameFor(node);
-      const base = {
-        file,
-        line: lineOf(node.getStart(source)),
-        position: node.getStart(source),
-        wrapper: wrapper.wrapper,
-        wrapperDetail: wrapper.detail,
-        enclosingFunction,
-        sqlExpression: argument?.getText(source) ?? ''
-      };
-      if (!argument) {
-        rawRows.push({
-          ...base,
-          resolution: 'unresolved',
-          unresolvedReason: 'missing query SQL argument',
-          interpolated: false,
-          partialText: '',
-          sql: null,
-          sqlSha256: sha256Text(''),
-          statementType: 'unresolved',
-          targetTables: [],
-          normalizedSql: null
-        });
-      } else {
-        const resolved = resolve(argument);
-        const scanText = resolved.kind === 'static' ? resolved.text : resolved.partialText;
-        const analysisText = stripSqlComments(scanText);
-        const statementType: QueryScanRow['statementType'] = resolved.kind === 'unresolved'
-          ? 'unresolved'
-          : classifySqlStatement(analysisText);
-        const extractedTargetTables = targetTablesInSql(analysisText);
-        const rawMentionedTargetTables = targetTablesMentionedInRawSql(scanText);
-        const normalized = normalizeSql(scanText);
-        rawRows.push({
-          ...base,
-          resolution: resolved.kind,
-          unresolvedReason: resolved.kind === 'unresolved' ? resolved.reason : null,
-          interpolated: resolved.interpolated,
-          partialText: normalized,
-          sql: resolved.kind === 'static' ? resolved.text : null,
-          sqlSha256: sha256Text(normalized),
-          statementType,
-          targetTables: [...new Set([...extractedTargetTables, ...(statementType === 'other' ? rawMentionedTargetTables : [])])],
-          normalizedSql: resolved.kind === 'static' ? normalized : null
-        });
+  const isDbLikeObject = (expression: ts.Expression) => {
+    const objectText = unwrapExpression(expression).getText(source);
+    return /(?:^|\.)(?:db|client|pool|connection)$/.test(objectText);
+  };
+
+  const expressionHasAmbiguousQueryBinding = (node: ts.Node): boolean => {
+    if (ts.isIdentifier(node) && queryReferenceBindings.has(node.text) && ambiguous.has(node.text)) return true;
+    let found = false;
+    node.forEachChild((child) => {
+      if (!found && expressionHasAmbiguousQueryBinding(child)) found = true;
+    });
+    return found;
+  };
+
+  type QueryInvocation = { argument?: ts.Expression | undefined; failClosedReason?: string | undefined };
+
+  const applyArrayArgument = (expression: ts.Expression | undefined, shape: string): QueryInvocation => {
+    if (!expression) return { failClosedReason: `${shape} is missing its argument-list array` };
+    const unwrapped = unwrapExpression(expression);
+    if (!ts.isArrayLiteralExpression(unwrapped)) {
+      return { failClosedReason: `${shape} argument list is not a static array literal` };
+    }
+    const first = unwrapped.elements[0];
+    if (!first || ts.isOmittedExpression(first)) return { failClosedReason: `${shape} argument-list array has no SQL first argument` };
+    if (ts.isSpreadElement(first)) return { failClosedReason: `${shape} argument-list array spreads its SQL first argument` };
+    return { argument: first };
+  };
+
+  const queryInvocationForCall = (node: ts.CallExpression): QueryInvocation | null => {
+    const callee = unwrapExpression(node.expression);
+    if (ts.isIdentifier(callee)) {
+      const imported = imports.get(callee.text);
+      if (imported?.importedName === 'query' && moduleLooksLikeDb(file, imported.moduleSpecifier)) return { argument: node.arguments[0] };
+    }
+    if (isQueryMemberExpression(callee)) {
+      if (ts.isIdentifier(callee) && ambiguous.has(callee.text)) {
+        return { argument: node.arguments[0], failClosedReason: `query reference binding ${callee.text} is reassigned or redeclared` };
       }
+      return { argument: node.arguments[0] };
+    }
+
+    if (ts.isPropertyAccessExpression(callee) && callee.name.text === 'apply' && ts.isIdentifier(callee.expression) && callee.expression.text === 'Reflect') {
+      const target = node.arguments[0];
+      if (target && expressionContainsQueryReference(target)) {
+        const extracted = applyArrayArgument(node.arguments[2], 'Reflect.apply query invocation');
+        return {
+          ...extracted,
+          failClosedReason: extracted.failClosedReason ?? (expressionHasAmbiguousQueryBinding(target) ? 'Reflect.apply query target binding is reassigned or redeclared' : undefined)
+        };
+      }
+    }
+
+    if (ts.isPropertyAccessExpression(callee) && ['call', 'apply', 'bind'].includes(callee.name.text) && expressionContainsQueryReference(callee.expression)) {
+      const method = callee.name.text;
+      if (method === 'bind') {
+        if (ts.isCallExpression(node.parent) && node.parent.expression === node) return null;
+        return { failClosedReason: 'query bind indirection cannot be proven to execute the scanned SQL shape' };
+      }
+      const ambiguousReason = expressionHasAmbiguousQueryBinding(callee.expression) ? `query ${method} target binding is reassigned or redeclared` : undefined;
+      if (method === 'call') return { argument: node.arguments[1], failClosedReason: ambiguousReason };
+      const extracted = applyArrayArgument(node.arguments[1], `query.${method} invocation`);
+      return { ...extracted, failClosedReason: extracted.failClosedReason ?? ambiguousReason };
+    }
+
+    if (ts.isPropertyAccessExpression(callee) && ['call', 'apply', 'bind'].includes(callee.name.text) && node.arguments.some((argument) => expressionContainsQueryReference(argument))) {
+      return { failClosedReason: `higher-order query ${callee.name.text} invocation is not a statically provable SQL execution shape` };
+    }
+
+    if (ts.isElementAccessExpression(callee)) {
+      const argument = callee.argumentExpression;
+      const literalName = argument && (ts.isStringLiteral(argument) || ts.isNoSubstitutionTemplateLiteral(argument)) ? argument.text : null;
+      if (isDbLikeObject(callee.expression) && (literalName === null || literalName === 'execute')) {
+        return { failClosedReason: literalName === null ? 'computed database method callee is not statically provable as query execution' : 'database execute callee shape is not a proven query execution contract' };
+      }
+    }
+
+    if (ts.isPropertyAccessExpression(callee) && callee.name.text === 'execute' && isDbLikeObject(callee.expression)) {
+      return { failClosedReason: 'database execute callee shape is not a proven query execution contract' };
+    }
+
+    if (ts.isCallExpression(callee) && expressionContainsQueryReference(callee)) {
+      return { argument: node.arguments[0] };
+    }
+
+    if (ts.isIdentifier(callee) && callee.text === 'query') {
+      return { failClosedReason: 'unproven bare query callee shape is not a statically proven database query execution' };
+    }
+    if (ts.isPropertyAccessExpression(callee) && ['execute', 'sql'].includes(callee.name.text)) {
+      return { failClosedReason: `${callee.name.text} callee shape is not a statically proven database query execution` };
+    }
+    if (ts.isElementAccessExpression(callee)) {
+      const argument = callee.argumentExpression;
+      if (argument && (ts.isStringLiteral(argument) || ts.isNoSubstitutionTemplateLiteral(argument)) && ['execute', 'sql'].includes(argument.text)) {
+        return { failClosedReason: `${argument.text} callee shape is not a statically proven database query execution` };
+      }
+    }
+
+    return null;
+  };
+
+  const isQueryTaggedTemplate = (node: ts.TaggedTemplateExpression) => {
+    const tag = unwrapExpression(node.tag);
+    if (isQueryMemberExpression(tag)) return true;
+    if (ts.isIdentifier(tag) && tag.text === 'sql') return true;
+    return ts.isPropertyAccessExpression(tag) && ['execute', 'sql'].includes(tag.name.text) && isDbLikeObject(tag.expression);
+  };
+
+  const pushQueryRow = (node: ts.Node, argument: ts.Expression | undefined, failClosedReason?: string) => {
+    const wrapper = wrapperFor(node, source);
+    const enclosingFunction = functionNameFor(node);
+    const base = {
+      file,
+      line: lineOf(node.getStart(source)),
+      position: node.getStart(source),
+      wrapper: wrapper.wrapper,
+      wrapperDetail: wrapper.detail,
+      enclosingFunction,
+      sqlExpression: argument?.getText(source) ?? ''
+    };
+    if (!argument) {
+      rawRows.push({
+        ...base,
+        resolution: 'unresolved',
+        unresolvedReason: failClosedReason ?? 'missing query SQL argument',
+        interpolated: false,
+        partialText: '',
+        sql: null,
+        sqlSha256: sha256Text(''),
+        statementType: 'unresolved',
+        targetTables: [],
+        normalizedSql: null
+      });
+      return;
+    }
+
+    const resolved = resolve(argument);
+    const scanText = resolved.kind === 'static' ? resolved.text : resolved.partialText;
+    const analysisText = stripSqlComments(scanText);
+    const normalized = normalizeSql(scanText);
+    if (failClosedReason) {
+      rawRows.push({
+        ...base,
+        resolution: 'unresolved',
+        unresolvedReason: `${failClosedReason}; SQL operand resolution: ${resolved.kind === 'unresolved' ? resolved.reason : 'static'}`,
+        interpolated: resolved.interpolated,
+        partialText: normalized,
+        sql: null,
+        sqlSha256: sha256Text(normalized),
+        statementType: 'unresolved',
+        targetTables: [],
+        normalizedSql: null
+      });
+      return;
+    }
+
+    const statementType: QueryScanRow['statementType'] = resolved.kind === 'unresolved'
+      ? 'unresolved'
+      : classifySqlStatement(analysisText);
+    const extractedTargetTables = targetTablesInSql(analysisText);
+    const rawMentionedTargetTables = targetTablesMentionedInRawSql(scanText);
+    rawRows.push({
+      ...base,
+      resolution: resolved.kind,
+      unresolvedReason: resolved.kind === 'unresolved' ? resolved.reason : null,
+      interpolated: resolved.interpolated,
+      partialText: normalized,
+      sql: resolved.kind === 'static' ? resolved.text : null,
+      sqlSha256: sha256Text(normalized),
+      statementType,
+      targetTables: [...new Set([...extractedTargetTables, ...(statementType === 'other' ? rawMentionedTargetTables : [])])],
+      normalizedSql: resolved.kind === 'static' ? normalized : null
+    });
+  };
+
+  const visit = (node: ts.Node) => {
+    if (ts.isCallExpression(node)) {
+      const invocation = queryInvocationForCall(node);
+      if (invocation) pushQueryRow(node, invocation.argument, invocation.failClosedReason);
+    }
+    if (ts.isTaggedTemplateExpression(node) && isQueryTaggedTemplate(node)) {
+      pushQueryRow(node, node.template as ts.Expression);
     }
     ts.forEachChild(node, visit);
   };
@@ -1073,13 +1324,6 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
       }
     }
 
-    if (!row.targetTables.length) continue;
-
-    const unrecognizedStaticTargetShape = row.resolution === 'static' && row.statementType === 'other';
-    if (unrecognizedStaticTargetShape) {
-      violations.push(violationFor(row, 'unclassified_exact_target_access', 'static SQL shape remains unrecognized after comment normalization but mentions a target-table token'));
-    }
-
     if (row.statementType === 'select' && /\bmfa_enrollments\b/i.test(row.partialText) && /\bsecret_ciphertext\b/i.test(row.partialText)) {
       violations.push(violationFor(row, 'sign_in_arrangement_secret_ciphertext_readback', 'executable select reads mfa_enrollments.secret_ciphertext outside the absolute ciphertext ban', match?.id));
     }
@@ -1090,6 +1334,14 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
       if (directSensitiveOutput) {
         violations.push(violationFor(row, 'sensitive_evidence_output', 'non-production evidence lane projects sensitive material into a result set instead of boolean/count-only output', match?.id));
       }
+    }
+
+
+    if (!row.targetTables.length) continue;
+
+    const unrecognizedStaticTargetShape = row.resolution === 'static' && row.statementType === 'other';
+    if (unrecognizedStaticTargetShape) {
+      violations.push(violationFor(row, 'unclassified_exact_target_access', 'static SQL shape remains unrecognized after comment normalization but mentions a target-table token'));
     }
 
     if (row.effectiveWrapper === 'migrationDb' && row.statementType !== 'select') {
