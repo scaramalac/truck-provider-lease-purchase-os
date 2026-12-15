@@ -2,7 +2,7 @@
   "manifestVersion": "1.0.0-phase11-discovery-synthetic",
   "deterministicGeneratedFrom": {
     "inventoryPath": "legal-package/document-inventory.json",
-    "inventorySha256": "2853ccc2c02c7fb72e0f10101e7d53122eeba917df653a7806cb6cb8c5510450",
+    "inventorySha256": "50b3acbe2d320c179986703a2686fb4e97483b55fdbd9f543d6244abee3e3919",
     "assessmentPath": "legal-package/legal-document-assessments.json"
   },
   "generationMode": "deterministic; no execution approval inferred",
@@ -26,8 +26,8 @@
     "internal_governance"
   ],
   "coverage": {
-    "inventoryDocumentCount": 47,
-    "manifestDocumentCount": 47,
+    "inventoryDocumentCount": 49,
+    "manifestDocumentCount": 49,
     "unassignedInventoryDocumentIds": [],
     "completeInventoryCoverage": true,
     "missingWorkflowDocumentTypeCount": 5
@@ -5286,6 +5286,237 @@
           "dependencyType": "cross_reference",
           "referencedSlug": "indiana-relocation-governance-checklist",
           "referencedDocumentId": "TP-LP-035",
+          "resolutionStatus": "resolved_in_inventory",
+          "blocking": true
+        }
+      ],
+      "blockingExceptions": [
+        "document_not_approved_for_signature",
+        "licensed_counsel_review_required",
+        "effective_date_business_input_required"
+      ],
+      "counselReviewRequirements": [
+        "licensed counsel must verify applicability, execution method, parties, timing and retention before production use"
+      ],
+      "residualRisk": "unassessed in legacy assessment file; treat as pending high-priority legal review"
+    },
+    {
+      "documentId": "TP-LP-048",
+      "slug": "related-party-disclosure-attachment",
+      "title": "Related-Party Disclosure Attachment",
+      "currentVersion": "1.0.0-artifact-creation-review-pending-counsel-2026-12-15",
+      "effectiveDate": "BUSINESS INPUT REQUIRED",
+      "category": "Ownership path disclosure",
+      "documentType": "contractor disclosure",
+      "legalPurpose": "pending legal-purpose enrichment; inventory title/category preserved",
+      "executionScope": "TEMPLATE DOCUMENT",
+      "parties": "Truck Provider LLC, the equipment lessor or financing provider, and Contractor",
+      "sourcePath": "wave2-followup-avatar-2026-12-15",
+      "sourceHashBasis": "source inventory package hash recorded at manifest level",
+      "approvalStatus": {
+        "inventoryStatus": "FINAL-FORM AGREEMENT PENDING LEGAL AND BUSINESS APPROVAL — NOT FOR SIGNATURE",
+        "counselReviewStatus": "COUNSEL REVIEW REQUIRED",
+        "executionApproval": "not_approved",
+        "managementApproval": "pending",
+        "attorneyApproval": "pending"
+      },
+      "lifecycleStage": "precontract_disclosures_review",
+      "signingStage": "precontract_disclosures_review",
+      "deliveryStage": "pre_execution_delivery",
+      "requiredStatus": "conditional",
+      "applicabilityRule": {
+        "ruleType": "related_party_disclosure_attachment_required",
+        "description": "Applies when equipment financing terms require the completed related-party ownership/control/conflict matrix attached before execution.",
+        "contractorTypes": [
+          "independent_contractor"
+        ],
+        "programCodes": [
+          "A_OWNER",
+          "B_STANDARD",
+          "C_NEWER",
+          "D_INCLUSIVE"
+        ],
+        "equipmentOwnershipStructures": [
+          "equipment_group_financed_tractor",
+          "third_party_financed_tractor"
+        ],
+        "optionalServiceSlugs": [],
+        "triggerEvent": null
+      },
+      "applicabilityConfidence": "provisional_operational_hypothesis_pending_licensed_counsel_review",
+      "signatureRequirement": "required",
+      "requiredSignatories": [
+        {
+          "role": "contractor",
+          "label": "Contractor or authorized contractor-business representative",
+          "capacity": "pending counsel verification of individual/representative authority"
+        },
+        {
+          "role": "carrier",
+          "label": "Truck Provider LLC authorized signatory",
+          "capacity": "authorized company representative capacity pending counsel verification"
+        },
+        {
+          "role": "equipment_party",
+          "label": "Transaction-specific equipment seller, lessor, secured party or financing provider",
+          "capacity": "external party authority pending transaction verification"
+        }
+      ],
+      "signatoryCapacity": "authority and capacity must be verified for every signer; synthetic users may not represent genuine human authorization",
+      "requiredAcknowledgments": [
+        "Contractor acknowledgment of receipt"
+      ],
+      "requiredInitials": "pending document-specific counsel-approved field mapping",
+      "notarizationRequirement": "none currently approved; pending counsel verification",
+      "witnessRequirements": "none currently approved; pending counsel verification",
+      "electronicSignatureEligibility": "provisional_eligible_pending_counsel",
+      "electronicSignatureRestrictions": [],
+      "requiredSupportingDocumentation": [],
+      "applicableJurisdictions": [
+        "Illinois",
+        "Indiana pending effective-dated relocation analysis"
+      ],
+      "applicableLegalEntities": [
+        "contractor",
+        "carrier",
+        "equipment_party"
+      ],
+      "earliestExecutionEvent": "precontract_disclosures_review",
+      "legalDeadline": "pending counsel-approved deadline matrix",
+      "expirationRequirement": "not currently specified; pending legal retention/deadline matrix",
+      "renewalRequirement": "not currently specified",
+      "retentionRequirement": "pending approved legal record-retention schedule; preserve immutable synthetic evidence meanwhile",
+      "executionBlockingEffect": "financing_approval_and_activation",
+      "legalAuthority": "pending legal requirements traceability and licensed counsel review",
+      "operationalStatus": "blocked_for_execution",
+      "dependencies": [
+        {
+          "dependencyType": "cross_reference",
+          "referencedSlug": "equipment-group-tri-party-lease-consent",
+          "referencedDocumentId": "TP-LP-028",
+          "resolutionStatus": "resolved_in_inventory",
+          "blocking": true
+        },
+        {
+          "dependencyType": "cross_reference",
+          "referencedSlug": "contractor-equipment-financing-election-acknowledgment",
+          "referencedDocumentId": "TP-LP-040",
+          "resolutionStatus": "resolved_in_inventory",
+          "blocking": true
+        },
+        {
+          "dependencyType": "cross_reference",
+          "referencedSlug": "internal-control-inventory",
+          "referencedDocumentId": "TP-LP-049",
+          "resolutionStatus": "resolved_in_inventory",
+          "blocking": true
+        }
+      ],
+      "blockingExceptions": [
+        "document_not_approved_for_signature",
+        "licensed_counsel_review_required",
+        "effective_date_business_input_required"
+      ],
+      "counselReviewRequirements": [
+        "licensed counsel must verify applicability, execution method, parties, timing and retention before production use"
+      ],
+      "residualRisk": "unassessed in legacy assessment file; treat as pending high-priority legal review"
+    },
+    {
+      "documentId": "TP-LP-049",
+      "slug": "internal-control-inventory",
+      "title": "Internal Control Inventory",
+      "currentVersion": "1.0.0-artifact-creation-review-pending-counsel-2026-12-15",
+      "effectiveDate": "BUSINESS INPUT REQUIRED",
+      "category": "Compliance",
+      "documentType": "internal policy or checklist",
+      "legalPurpose": "pending legal-purpose enrichment; inventory title/category preserved",
+      "executionScope": "INTERNAL-ONLY CONTROL DOCUMENT",
+      "parties": "internal only — Truck Provider LLC governance",
+      "sourcePath": "wave2-followup-avatar-2026-12-15",
+      "sourceHashBasis": "source inventory package hash recorded at manifest level",
+      "approvalStatus": {
+        "inventoryStatus": "INTERNAL GOVERNANCE RECORD — NOT FOR SIGNATURE",
+        "counselReviewStatus": "COUNSEL REVIEW REQUIRED",
+        "executionApproval": "not_approved",
+        "managementApproval": "pending",
+        "attorneyApproval": "pending"
+      },
+      "lifecycleStage": "internal_governance",
+      "signingStage": "internal_governance",
+      "deliveryStage": "internal_governance_records",
+      "requiredStatus": "internal_only",
+      "applicabilityRule": {
+        "ruleType": "internal_control_inventory",
+        "description": "Internal-only control inventory feeding the counsel independence-review matrix; never contractor-facing.",
+        "contractorTypes": [],
+        "programCodes": [
+          "A_OWNER",
+          "B_STANDARD",
+          "C_NEWER",
+          "D_INCLUSIVE"
+        ],
+        "equipmentOwnershipStructures": [
+          "contractor_owned_tractor",
+          "equipment_group_financed_tractor",
+          "third_party_financed_tractor"
+        ],
+        "optionalServiceSlugs": [],
+        "triggerEvent": "launch_review"
+      },
+      "applicabilityConfidence": "provisional_operational_hypothesis_pending_licensed_counsel_review",
+      "signatureRequirement": "not_applicable",
+      "requiredSignatories": [],
+      "signatoryCapacity": "authority and capacity must be verified for every signer; synthetic users may not represent genuine human authorization",
+      "requiredAcknowledgments": [
+        "none — internal control document"
+      ],
+      "requiredInitials": "pending document-specific counsel-approved field mapping",
+      "notarizationRequirement": "none currently approved; pending counsel verification",
+      "witnessRequirements": "none currently approved; pending counsel verification",
+      "electronicSignatureEligibility": "not_applicable_internal_only",
+      "electronicSignatureRestrictions": [
+        "do not execute electronically until counsel/agency/provider eligibility is approved"
+      ],
+      "requiredSupportingDocumentation": [
+        "qualification evidence",
+        "entity verification",
+        "applicable jurisdiction determination"
+      ],
+      "applicableJurisdictions": [
+        "Illinois",
+        "Indiana pending effective-dated relocation analysis"
+      ],
+      "applicableLegalEntities": [
+        "carrier"
+      ],
+      "earliestExecutionEvent": "internal_governance",
+      "legalDeadline": "pending counsel-approved deadline matrix",
+      "expirationRequirement": "not currently specified; pending legal retention/deadline matrix",
+      "renewalRequirement": "not currently specified",
+      "retentionRequirement": "pending approved legal record-retention schedule; preserve immutable synthetic evidence meanwhile",
+      "executionBlockingEffect": "internal_policy_governance",
+      "legalAuthority": "pending legal requirements traceability and licensed counsel review",
+      "operationalStatus": "blocked_for_execution",
+      "dependencies": [
+        {
+          "dependencyType": "cross_reference",
+          "referencedSlug": "related-party-disclosure-attachment",
+          "referencedDocumentId": "TP-LP-048",
+          "resolutionStatus": "resolved_in_inventory",
+          "blocking": true
+        },
+        {
+          "dependencyType": "cross_reference",
+          "referencedSlug": "equipment-group-tri-party-lease-consent",
+          "referencedDocumentId": "TP-LP-028",
+          "resolutionStatus": "resolved_in_inventory",
+          "blocking": true
+        },
+        {
+          "dependencyType": "cross_reference",
+          "referencedSlug": "contractor-equipment-financing-election-acknowledgment",
+          "referencedDocumentId": "TP-LP-040",
           "resolutionStatus": "resolved_in_inventory",
           "blocking": true
         }

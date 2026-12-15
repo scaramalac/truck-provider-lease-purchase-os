@@ -31,7 +31,7 @@ function sectionBody(slug: string, heading: string) {
 
 describe('comprehensive substantive legal parity validation', () => {
   it('verifies every substantive paragraph, heading, amount, deadline, right, remedy, signature line and exhibit text across HTML, DOCX and PDF for all 47 documents', async () => {
-    expect(documents).toHaveLength(47);
+    expect(documents).toHaveLength(49);
     const failures: string[] = [];
     for (const document of documents) {
       const html = fs.readFileSync(path.join('legal-package/documents', `${document.slug}.html`), 'utf8');
@@ -1126,4 +1126,80 @@ describe('comprehensive substantive legal parity validation', () => {
     }
   });
 
+
+  it('COORD-W2-LOW1 prepay-hedge conformance: binding fixed-term language replaces counsel-approval hedges', () => {
+    const fixed = 'binding fixed term of the accelerated ownership track';
+    for (const slug of ['equipment-purchase-agreement', 'equipment-financing-cost-payment-disclosure']) {
+      const document = documents.find((entry) => entry.slug === slug);
+      if (!document) throw new Error(`missing ${slug}`);
+      const t = sourceText(document.sections);
+      expect(t).toContain(`Early payoff penalty is $0 as a ${fixed}`);
+      expect(t).not.toContain('subject to final legal approval');
+    }
+    const efd = documents.find((entry) => entry.slug === 'equipment-financing-cost-payment-disclosure');
+    expect(sourceText(efd.sections)).toContain('Hidden yield maintenance and unearned remaining payments are prohibited.');
+    expect(sourceText(efd.sections)).not.toContain('unless counsel expressly determines');
+    const t20 = documents.find((entry) => entry.slug === 'title-transfer-bill-sale-lien-release');
+    if (!t20) throw new Error('missing title transfer doc');
+    const t = sourceText(t20.sections);
+    expect(t).toContain('prepayment-penalty treatment as a binding fixed term');
+    expect(t).not.toContain('subject to counsel approval');
+    // package-wide: no remaining prepay-hedge class
+    for (const document of documents) {
+      expect(sourceText(document.sections)).not.toMatch(/prepay[a-z -]*subject to (final )?(legal|counsel) approval/i);
+    }
+  });
+
+
+  it('COORD-W2 RR-051 creates the related-party disclosure attachment + internal control inventory pair with exact-title resolution', () => {
+    // (a) TP-LP-048 contractor-facing, execution-blocking, fact-neutral.
+    const rpa = documents.find((entry) => entry.slug === 'related-party-disclosure-attachment');
+    if (!rpa) throw new Error('missing related-party disclosure attachment');
+    expect(rpa.document_id).toBe('TP-LP-048');
+    const r = sourceText(rpa.sections);
+    expect(r).toContain('Document type: contractor disclosure');
+    expect(r).toContain('execution of the referencing documents is blocked');
+    expect(r).toContain('states verified facts only');
+    expect(r).toContain('never asserts independence');
+    expect(r).toContain('TP-LP-028 Equipment Financing Election, Related-Party Disclosure and Carrier Consent');
+    expect(r).toContain('TP-LP-040 Contractor Equipment Financing Election and Related-Party Acknowledgment');
+    expect(r).toContain('Contractor receipt acknowledgment — receipt only, no waiver of any right');
+
+    // (b) TP-LP-049 internal-only control inventory feeding the counsel matrix.
+    const ici = documents.find((entry) => entry.slug === 'internal-control-inventory');
+    if (!ici) throw new Error('missing internal control inventory');
+    expect(ici.document_id).toBe('TP-LP-049');
+    const i49 = sourceText(ici.sections);
+    expect(i49).toContain('NOT CONTRACTOR-FACING');
+    expect(i49).toContain('Document type: internal policy or checklist');
+    expect(i49).toContain('feeds the counsel');
+    expect(i49).toContain('TP-LP-048 Related-Party Disclosure Attachment');
+    expect(i49).toContain('new controlled version');
+
+    // X-5: referencing docs resolve to the exact TP-LP-048 title.
+    for (const slug of ['equipment-group-tri-party-lease-consent', 'contractor-equipment-financing-election-acknowledgment']) {
+      const document = documents.find((entry) => entry.slug === slug);
+      if (!document) throw new Error(`missing ${slug}`);
+      expect(sourceText(document.sections)).toContain('TP-LP-048 Related-Party Disclosure Attachment');
+    }
+  });
+
+
+  it('COORD-W2 X-4/X-5 residuals: reserve-election traceability and representation-schedule exact-title resolution', () => {
+    // X-4: TP-LP-008 optional reserve election must be recorded on a signed TP-LP-036 election row.
+    const mr = documents.find((entry) => entry.slug === 'maintenance-reserve-agreement');
+    if (!mr) throw new Error('missing maintenance reserve agreement');
+    const m = sourceText(mr.sections);
+    expect(m).toContain('signed affirmative election row under TP-LP-036 Optional Services Election');
+    expect(m).toContain('no reserve charge may be imposed');
+
+    // X-5: TP-LP-003 resolves the representation schedule to the exact TP-LP-028 sec.4 title.
+    const lp = documents.find((entry) => entry.slug === 'lease-purchase-agreement');
+    if (!lp) throw new Error('missing lease-purchase agreement');
+    expect(sourceText(lp.sections)).toContain('TP-LP-028 Equipment Financing Election, Related-Party Disclosure and Carrier Consent sec.4 Independence representation');
+  });
+
 });
+
+
+

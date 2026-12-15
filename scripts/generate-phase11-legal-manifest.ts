@@ -260,6 +260,14 @@ const documentRules: Record<string, DocumentRule> = {
   'TP-LP-047': {
     signingStage: 'internal_governance', deliveryStage: 'internal_governance_records', requiredStatus: 'internal_only', applicabilityRule: rule('internal_indiana_relocation_governance', 'Internal Indiana relocation governance evidence artifacts only; not a contractor signature document.', { contractorTypes: [], triggerEvent: 'indiana_relocation_review' }),
     signatureRequirement: 'not_applicable', electronicSignatureEligibility: 'not_applicable_internal_only', executionBlockingEffect: 'indiana_relocation_activation'
+  },
+  'TP-LP-048': {
+    signingStage: 'precontract_disclosures_review', deliveryStage: 'pre_execution_delivery', requiredStatus: 'conditional', applicabilityRule: rule('related_party_disclosure_attachment_required', 'Applies when equipment financing terms require the completed related-party ownership/control/conflict matrix attached before execution.', { equipmentOwnershipStructures: equipmentFinanced }),
+    signatureRequirement: 'required', electronicSignatureEligibility: 'provisional_eligible_pending_counsel', executionBlockingEffect: 'financing_approval_and_activation'
+  },
+  'TP-LP-049': {
+    signingStage: 'internal_governance', deliveryStage: 'internal_governance_records', requiredStatus: 'internal_only', applicabilityRule: rule('internal_control_inventory', 'Internal-only control inventory feeding the counsel independence-review matrix; never contractor-facing.', { contractorTypes: [], triggerEvent: 'launch_review' }),
+    signatureRequirement: 'not_applicable', electronicSignatureEligibility: 'not_applicable_internal_only', executionBlockingEffect: 'internal_policy_governance'
   }
 };
 
