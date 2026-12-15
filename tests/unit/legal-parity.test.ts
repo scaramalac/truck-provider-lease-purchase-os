@@ -1002,4 +1002,32 @@ describe('comprehensive substantive legal parity validation', () => {
     }
   });
 
+
+  it('COORD-W2 RR-020 fixes compensation revenue definition, nonpayment risk, and freight-bill delivery', () => {
+    const nonpay = 'Customer nonpayment, short-payment, or insolvency is Carrier credit risk and never reduces, delays, or claws back contractor compensation.';
+    const freight = '49 CFR 376.12(g)';
+    for (const slug of ['compensation-accessorial-addendum', 'part-376-schedule-a-operating-cost-allocation', 'final-settlement-statement']) {
+      const document = documents.find((entry) => entry.slug === slug);
+      if (!document) throw new Error(`missing ${slug}`);
+      const full = sourceText(document.sections);
+      expect(full, `${slug} missing nonpayment canon`).toContain(nonpay);
+      expect(full, `${slug} missing freight-bill delivery`).toContain(freight);
+    }
+
+    // Compensation base = amounts received, not billed.
+    const comp = documents.find((entry) => entry.slug === 'compensation-accessorial-addendum');
+    if (!comp) throw new Error('missing compensation addendum');
+    const c = sourceText(comp.sections);
+    expect(c).toContain('amounts actually received, not merely billed');
+    expect(c).not.toContain('amount billed or received');
+
+    // Accessorials closed-list in both compensation documents; no open other-election.
+    expect(c).toContain('exhaustively enumerated types: tarp, extra-stop, detention, layover, and lumper service');
+    expect(c).not.toContain('and similar accessorials');
+    const sched = documents.find((entry) => entry.slug === 'part-376-schedule-a-operating-cost-allocation');
+    if (!sched) throw new Error('missing schedule a');
+    const s = sourceText(sched.sections);
+    expect(s).not.toContain('Layover and other accessorial services');
+  });
+
 });
