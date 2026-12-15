@@ -280,7 +280,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "gatec-011",
     file: "tests/unit/auth-control-plane-foundation.test.ts",
-    line: 695,
+    line: 721,
     sqlSha256: "e30126c9ae21d04e7722445dfbaf91b6ac53b82704cd84d735e29e3056a9d7f2",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -1359,7 +1359,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-045",
     file: "tests/unit/auth-control-plane-foundation.test.ts",
-    line: 174,
+    line: 180,
     sqlSha256: "7cced236c4d21eadebdac4a7a46fa77287c5bd93714f606ed096fbceba74e37f",
     wrapper: "systemDb",
     targetTables: [],
@@ -1376,7 +1376,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-046",
     file: "tests/unit/auth-control-plane-foundation.test.ts",
-    line: 502,
+    line: 528,
     sqlSha256: "4b03909b0e656184432b1ef72e209546b6b17f0e63abc418569ac9ef183978c2",
     wrapper: "migrationOwnerDbClient",
     targetTables: ["users"],

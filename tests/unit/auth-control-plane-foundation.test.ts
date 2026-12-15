@@ -95,6 +95,12 @@ async function createVerifiedSession(fixture: Fixture) {
 describe("migration 0225 auth control-plane foundation", () => {
   it("has complete per-actor table registry rows and links transitional legacy rows to the named hardening blocker", async () => {
     await systemDb(async (db) => {
+      const tableUniverse = await db.query<{ count: string }>(
+        `select count(*)::text count
+           from pg_class c join pg_namespace n on n.oid=c.relnamespace
+          where n.nspname='public' and c.relkind='r'`,
+      );
+      expect(Number(tableUniverse.rows[0]!.count)).toBeGreaterThan(0);
       const missing = await db.query(
         `select tables.table_name,actors.actor_class
            from (select c.relname table_name from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r') tables
@@ -185,6 +191,28 @@ describe("migration 0225 auth control-plane foundation", () => {
   });
 
   it("applies representative positive and negative table privileges by actor lane", async () => {
+    const fixture = await createFixture();
+    const controlSeed = suffix();
+    const controlRoleCode = `rls_control_${controlSeed}`;
+    const arrangementWitness = await migrationFixtureDb(async (db) => {
+      const role = await db.query<{ code: string }>(
+        `insert into roles(code,name) values($1,'RLS lane arrangement witness') returning code`,
+        [controlRoleCode],
+      );
+      const reset = await db.query<{ id: string }>(
+        `insert into password_reset_tokens(user_id,token_hash,expires_at,idempotency_key) values($1,$2,now()+interval '5 minutes',$3) returning id`,
+        [
+          fixture.userId,
+          sha256(`rls-reset-token-${controlSeed}`),
+          `rls-reset-${controlSeed}`,
+        ],
+      );
+      return { roleCode: role.rows[0]?.code, resetId: reset.rows[0]?.id };
+    });
+    expect(fixture.userId).toBeTruthy();
+    expect(arrangementWitness.roleCode).toBe(controlRoleCode);
+    expect(arrangementWitness.resetId).toBeTruthy();
+
     const contractorTransitionalReads = await contractor<{ count: string }>(
       `select count(*)::text count from users`,
     );
@@ -202,9 +230,7 @@ describe("migration 0225 auth control-plane foundation", () => {
     const transitionalResetReads = await anonymous<{ count: string }>(
       `select count(*)::text count from password_reset_tokens`,
     );
-    expect(
-      Number(transitionalResetReads.rows[0]!.count),
-    ).toBeGreaterThanOrEqual(0);
+    expect(Number(transitionalResetReads.rows[0]!.count)).toBe(0);
     await expect(
       anonymous(`delete from password_reset_tokens`),
     ).rejects.toThrow("permission denied for table password_reset_tokens");
@@ -215,7 +241,7 @@ describe("migration 0225 auth control-plane foundation", () => {
     const anonymousReads = await anonymous<{ count: string }>(
       `select count(*)::text count from organization_memberships`,
     );
-    expect(Number(anonymousReads.rows[0]!.count)).toBeGreaterThanOrEqual(0);
+    expect(Number(anonymousReads.rows[0]!.count)).toBe(0);
     const roleRows = await anonymous<{ count: string }>(
       `select count(*)::text count from roles`,
     );
