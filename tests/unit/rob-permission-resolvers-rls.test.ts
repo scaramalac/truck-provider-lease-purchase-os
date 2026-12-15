@@ -1,20 +1,14 @@
 import '../load-env-helper';
 import { randomUUID } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import type { PoolClient } from 'pg';
 import { systemDb, withDbContext } from '@/lib/db';
 import { firstOrganization, hash64, suffix } from './helpers';
 import { recordEvidenceReference } from '@/lib/evidence/approval-primitives';
-
-function ownerDb<T>(fn: (db: PoolClient) => Promise<T>) {
-  const url = process.env.MIGRATION_DATABASE_URL;
-  if (!url) throw new Error('MIGRATION_DATABASE_URL is required for control-plane fixture setup under forced RLS');
-  return systemDb(fn, url);
-}
+import { migrationOwnerDbClient } from '@/scripts/fixture-db';
 
 async function buildPermissionFixture(tag: string) {
   const organizationId = await firstOrganization();
-  return ownerDb(async (db) => {
+  return migrationOwnerDbClient(async (db) => {
     const legalEntity = await db.query<{ id: string }>(
       `select id from legal_entities where organization_id=$1 order by created_at limit 1`,
       [organizationId]
@@ -91,12 +85,14 @@ describe('0231 enforcement permission resolvers under forced control-plane RLS',
     'denies direct resolver execution under the %s lane', async (lane) => {
       const tag = suffix();
       const fx = await buildPermissionFixture(tag);
-      for (const fn of ['user_has_permission', 'approval_actor_has_permission'] as const) {
-        await expect(
-          withDbContext({ actorType: lane, organizationId: fx.organizationId }, async (db) =>
-            db.query(`select public.${fn}($1,$2,$3)`, [fx.organizationId, fx.authorizedUserId, 'ledger.post']))
-        ).rejects.toThrow(/permission denied/);
-      }
+      await expect(
+        withDbContext({ actorType: lane, organizationId: fx.organizationId }, async (db) =>
+          db.query(`select public.user_has_permission($1,$2,$3)`, [fx.organizationId, fx.authorizedUserId, 'ledger.post']))
+      ).rejects.toThrow(/permission denied/);
+      await expect(
+        withDbContext({ actorType: lane, organizationId: fx.organizationId }, async (db) =>
+          db.query(`select public.approval_actor_has_permission($1,$2,$3)`, [fx.organizationId, fx.authorizedUserId, 'ledger.post']))
+      ).rejects.toThrow(/permission denied/);
       if (lane === 'contractor') {
         await withDbContext({ actorType: lane, organizationId: fx.organizationId }, async (db) => {
           const probe = await db.query<{ v: boolean }>(
@@ -121,7 +117,7 @@ describe('0231 enforcement permission resolvers under forced control-plane RLS',
   );
 
   it('pins resolver ownership, definer flags, pinned search paths, and registry-scoped grants', async () => {
-    await ownerDb(async (db) => {
+    await migrationOwnerDbClient(async (db) => {
       const owner = (await db.query<{ u: string }>(`select current_user u`)).rows[0]!.u;
       const fns = await db.query<{ proname: string; prosecdef: boolean; owner: string; config: string }>(
         `select p.proname, p.prosecdef, r.rolname owner, coalesce(array_to_string(p.proconfig,','),'') config
@@ -189,14 +185,14 @@ describe('0231 enforcement permission resolvers under forced control-plane RLS',
   it('executes posting-batch and evidence-reference enforcement chains truthfully under the management lane', async () => {
     const tag = suffix();
     const fx = await buildPermissionFixture(tag);
-    const contractor = await ownerDb(async (db) => db.query<{ id: string }>(
+    const contractor = await migrationOwnerDbClient(async (db) => db.query<{ id: string }>(
       `insert into contractors(organization_id,legal_name,status,synthetic) values($1,$2,'active',true) returning id`,
       [fx.organizationId, `Synthetic 0231 Contractor ${tag}`]
     ));
     const contractorId = contractor.rows[0]!.id;
 
     const docSha = hash64(`reconciliation-doc-${tag}`);
-    const prepared = await ownerDb(async (db) => {
+    const prepared = await migrationOwnerDbClient(async (db) => {
       const doc = await db.query<{ id: string }>(
         `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,uploaded_by,malware_scan_status,malware_scan_completed_at,scan_evidence_reference,contractor_visible,contractor_shared_purpose)
          values($1,$2,'contractor',$2,$3,$4,'text/plain',100,$5,'internal',$6,'clean',now(),$7,true,'synthetic reconciliation validation') returning id`,
