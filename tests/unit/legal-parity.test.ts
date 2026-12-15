@@ -314,7 +314,7 @@ describe('comprehensive substantive legal parity validation', () => {
       ['equipment-lease-part-376-addendum', '14. Lease copies and equipment carriage', ['or TP-LP-030 Part 376 Schedule A — Operating Cost and Revenue Allocation affecting']],
       ['lease-purchase-agreement', 'In-house financing characterization and contractor choice', ['separate from TP-LP-001 Independent Contractor Operating Agreement']],
       ['lease-purchase-agreement', '1. Parties and relationship disclosure', ['separate TP-LP-002 Equipment Lease and 49 CFR Part 376 Addendum and TP-LP-001 Independent Contractor Operating Agreement']],
-      ['lease-purchase-agreement', '10. Use, exclusive possession rights, maintenance, and inspection', ['subject only to TP-LP-002 Equipment Lease and 49 CFR Part 376 Addendum']],
+      ['lease-purchase-agreement', '10. Use and possession priority, maintenance, and inspection', ['only to TP-LP-002 Equipment Lease and 49 CFR Part 376 Addendum']],
       ['trailer-interchange-lease-addendum', 'Trailer program economic limits', ['completed TP-LP-031 Trailer Program Selection and Cost Disclosure']],
       ['final-settlement-statement', '3. Deduction summary', ['signed TP-LP-007 Settlement Deduction and Charge-Back Authorization']],
       ['driver-facing-total-cost-disclosure', '8. Questions acknowledgement', [
@@ -886,6 +886,41 @@ describe('comprehensive substantive legal parity validation', () => {
     const lp = documents.find((entry) => entry.slug === 'lease-purchase-agreement');
     if (!lp) throw new Error('missing lease-purchase agreement');
     expect(sourceText(lp.sections)).toContain('must be attached to this lease package before signing');
+  });
+
+
+  it('COORD-W2 RR-002/012 conform independence facts and order possession priority without conflicting exclusive grants', () => {
+    // RR-012: express priority ordering in TP-LP-028 and residual-ownership rewording.
+    const consent = documents.find((entry) => entry.slug === 'equipment-group-tri-party-lease-consent');
+    if (!consent) throw new Error('missing tri-party consent');
+    const c = sourceText(consent.sections);
+    expect(c).toContain('as a residual ownership right');
+    expect(c).toContain('Possession priority is expressly ordered');
+    expect(c).toContain('No document grants exclusive possession or exclusive use to two parties over the same period');
+
+    // TP-LP-002: contractor use rights residual, subordinated to carrier possession.
+    const lease = documents.find((entry) => entry.slug === 'equipment-lease-part-376-addendum');
+    if (!lease) throw new Error('missing 376 addendum');
+    const l = sourceText(lease.sections);
+    expect(l).toContain('Contractor use rights are residual ownership rights subject to Carrier exclusive possession');
+    expect(l).not.toContain('holds the right to exclusive use and lease/sublease');
+
+    // TP-LP-003: no contradictory simultaneous exclusive-use grant survives.
+    const lp = documents.find((entry) => entry.slug === 'lease-purchase-agreement');
+    if (!lp) throw new Error('missing lease-purchase agreement');
+    const lpText = sourceText(lp.sections);
+    expect(lpText).not.toContain('right to exclusive use of the equipment');
+    expect(lpText).toContain('residual ownership right');
+
+    // RR-002: Indiana relocation never represented as curing common control.
+    const indiana = documents.find((entry) => entry.slug === 'indiana-relocation-governance-checklist');
+    if (!indiana) throw new Error('missing indiana checklist');
+    expect(sourceText(indiana.sections)).toContain('never represented as curing common control');
+
+    // RR-002: 212.1 independence facts established by owner-verified evidence only.
+    const illinois = documents.find((entry) => entry.slug === 'illinois-compliance-structural-addendum');
+    if (!illinois) throw new Error('missing illinois addendum');
+    expect(sourceText(illinois.sections)).toContain('established only by owner-verified evidence');
   });
 
 });
