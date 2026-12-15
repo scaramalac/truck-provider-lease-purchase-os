@@ -140,7 +140,7 @@ describe('authentication and authorization controls', () => {
     accepted.set('token', setup.firstToken);
     accepted.set('password', 'SyntheticPassphrase123!');
     await acceptInvitationAction(accepted);
-    const afterFirst = await systemDb(async (db) => db.query<{ active: string; open_invites: string; revoked_invites: string }>(
+    const afterFirst = await migrationFixtureDb(async (db) => db.query<{ active: string; open_invites: string; revoked_invites: string }>(
       `select count(distinct u.id) filter(where u.status='active')::text active,
         count(*) filter(where ai.accepted_at is null and ai.revoked_at is null)::text open_invites,
         count(*) filter(where ai.revoked_at is not null)::text revoked_invites
@@ -213,7 +213,7 @@ describe('authentication and authorization controls', () => {
     form.set('token', token);
     form.set('password', 'SuspendedPassphrase123!');
     await expect(acceptInvitationAction(form)).rejects.toThrow(/invalid or expired/);
-    const status = await systemDb(async (db) => (await db.query<{ status: string }>(`select status from users where email=$1`, [email])).rows[0]!.status);
+    const status = await migrationFixtureDb(async (db) => (await db.query<{ status: string }>(`select status from users where email=$1`, [email])).rows[0]!.status);
     expect(status).toBe('suspended');
     const revoked = await systemDb(async (db) => (await db.query<{ revoked_at: string | null }>(`select revoked_at from auth_invitations where email=$1`, [email])).rows[0]!.revoked_at);
     expect(revoked).toBeTruthy();
@@ -249,7 +249,7 @@ describe('authentication and authorization controls', () => {
     const exactKey = `reset-${Date.now()}-exact`;
     const exactRetries = await Promise.all([issue(exactKey), issue(exactKey)]);
     expect(exactRetries.map((result) => result.status).sort()).toEqual(['created', 'duplicate']);
-    const afterDuplicate = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.used_at is null and prt.revoked_at is null`, [email]));
+    const afterDuplicate = await migrationFixtureDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.used_at is null and prt.revoked_at is null`, [email]));
     expect(Number(afterDuplicate.rows[0]!.count)).toBe(1);
     const concurrentKey = Date.now();
     const concurrent = await Promise.all([
@@ -257,7 +257,7 @@ describe('authentication and authorization controls', () => {
       issue(`reset-${concurrentKey}-right`)
     ]);
     expect(concurrent.some((result) => result.status === 'created')).toBe(true);
-    const afterConcurrent = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.used_at is null and prt.revoked_at is null`, [email]));
+    const afterConcurrent = await migrationFixtureDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from password_reset_tokens prt join users u on u.id=prt.user_id where u.email=$1 and prt.used_at is null and prt.revoked_at is null`, [email]));
     expect(Number(afterConcurrent.rows[0]!.count)).toBe(1);
   });
 
@@ -303,7 +303,7 @@ describe('authentication and authorization controls', () => {
   });
 
   it('financial preparation and approval permissions are distinct', async () => {
-    await withDbContext({ actorType: 'management' }, async (db) => {
+    await migrationFixtureDb(async (db) => {
       const permissions = await db.query<{ code: string }>(`select code from permissions where code in ('settlement.draft','settlement.approve','escrow.post_draft','escrow.approve_disbursement')`);
       expect(permissions.rows).toHaveLength(4);
     });

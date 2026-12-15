@@ -789,7 +789,7 @@ describe('PostgreSQL foundation controls', () => {
 
 
   it('keeps privileged role assignment permission away from system administrator', async () => {
-    const rows = await withDbContext({ actorType: 'management' }, async (db) => db.query<{ role_code: string; count: string }>(
+    const rows = await migrationFixtureDb(async (db) => db.query<{ role_code: string; count: string }>(
       `select role_code,count(*)::text count from role_permissions where permission_code='users.assign_privileged' and role_code in ('company_owner','system_administrator') group by role_code`
     ));
     expect(rows.rows).toEqual([{ role_code: 'company_owner', count: '1' }]);
@@ -826,7 +826,7 @@ describe('PostgreSQL foundation controls', () => {
       await db.query(`insert into auth_sessions(user_id,session_token_hash,mfa_verified,expires_at) values($1,$2,true,now()+interval '1 hour')`, [userId, hash64(`session-${tag}`)]);
       return user;
     });
-    const result = await systemDb(async (db) => {
+    const result = await migrationFixtureDb(async (db) => {
       const userId = user.rows[0]!.id;
       await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values($1,$2,'accounting','organization',$1)`, [organizationId, userId]);
       const enforced = await db.query<{ mfa_required: boolean; active_verified_sessions: string }>(`select (select mfa_required from users where id=$1) mfa_required,(select count(*)::text from auth_sessions where user_id=$1 and mfa_verified=true and revoked_at is null) active_verified_sessions`, [userId]);
