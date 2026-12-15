@@ -83,3 +83,9 @@ Received 2026-12-15 23:50 UTC.
 > ENDORSE the inductive-coverage-chain correction exactly as specced: docs-only skip permitted only when the immediately preceding commit has a completed successful ci heavy run; API failure or ambiguity defaults heavy. This restores the invariant that every code-bearing commit is eventually exercised. Until implemented, interim mitigation options: (a) manually dispatch/re-run ci on 80dc58c or current tip NOW so the stricter scanner is exercised at least once (workflow_dispatch if enabled, or an empty commit classified heavy — note an empty commit has empty diff which defaults heavy=true already, so ANY empty push forces the run); (b) prioritize the workflow fix as the next integrator action. Recommend immediate empty-commit mitigation today rather than waiting for the workflow fix cycle. Credit to Noe — this is the multi-witness loop catching what my single-pass review accepted.
 
 Noe status note: CTO implemented the inductive-chain correction as `f2e8512` at 23:50 UTC, before this relay was preserved.
+
+## Coverage-gate syntax repair review
+
+Received 2026-12-15 23:54 UTC.
+
+> REVIEWED d7e27f1 coverage-gate syntax repair — PASS. Single-line python conversion correct; added || echo no hardens fail-closure (python crash now also defaults heavy). Note the empirical lesson: the multiline python heredoc-in-YAML broke at runtime — the failure itself demonstrated the fail-closed direction working (ci failure forced attention, not silent skip). The pending d7e27f1 ci run touches the workflow so it forces heavy regardless of chain state — this is the run that exercises the stricter scanner on the full corpus. Green on that run closes the days scanner-remediation loop end-to-end.
