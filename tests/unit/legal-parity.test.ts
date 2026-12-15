@@ -1263,4 +1263,46 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(w).toContain('fixed before signing and never increased during the term, mathematically consistent with the payment-allocation schedule per the Equipment Schedule rule');
   });
 
+  it('COORD-W3 C3 RR-021/047 term-menu conformance and rollup computation rule', () => {
+    // RR-021: canonical menu 12/18/24/30/36 package-wide with concept labeling (binding ruling).
+    const eqs = documents.find((entry) => entry.slug === 'equipment-schedule');
+    if (!eqs) throw new Error('missing equipment schedule');
+    const e = sourceText(eqs.sections);
+    expect(e).toContain('Maximum accelerated ownership term selected (accelerated-ownership track term selection): [12 / 18 / 24 / 30 / 36] months.');
+    expect(e).not.toContain('[12 / 18 / 24 / 30] months');
+    expect(e).not.toContain('exceeds a 30-month cap');
+    expect(e).toContain('where a price and payment combination would exceed the maximum term, a higher payment, transparent purchase-option residual, or lower truck price is required');
+
+    const disc = documents.find((entry) => entry.slug === 'driver-facing-total-cost-disclosure');
+    if (!disc) throw new Error('missing driver-facing disclosure');
+    const d = sourceText(disc.sections);
+    expect(d).toContain('Maximum program term (both the accelerated ownership track and the walk-away lease track): [12/18/24/30/36] months.');
+
+    // RR-047: rollup computation rule fixed.
+    expect(d).toContain('The total fixed weekly cost equals the exact arithmetic sum of the component lines stated in this section');
+    expect(d).toContain('the total is recomputed and restated whenever any component changes during the term');
+  });
+
+  it('COORD-W3 C4 RR-006/007 escrow funding constraints and reserve cap-overflow election mechanics', () => {
+    // RR-006: weekly escrow funding deductions are fixed, disclosed, never discretionary,
+    // never debt-creating; skipped-not-deferred on insufficient settlement.
+    const escrow = documents.find((entry) => entry.slug === 'security-escrow-agreement');
+    if (!escrow) throw new Error('missing security escrow agreement');
+    const es = sourceText(escrow.sections);
+    expect(es).toContain('fixed equal amount per week disclosed before signing with a stated funding-completion week, never variable at Carrier discretion');
+    expect(es).toContain('Escrow funding deductions never create a negative settlement balance or carryforward debt');
+    expect(es).toContain('the deduction is skipped for that period rather than deferred or accumulated');
+    expect(es).toContain('funding-completion week extends only by the number of skipped weeks');
+
+    // RR-007: cap-overflow election has RR-048-grade mechanics; no silent forfeiture.
+    const maint = documents.find((entry) => entry.slug === 'maintenance-reserve-agreement');
+    if (!maint) throw new Error('missing maintenance reserve agreement');
+    const m = sourceText(maint.sections);
+    expect(m).toContain('signed election artifact recorded with the equipment file');
+    expect(m).toContain('revocable prospectively by written notice effective on the next settlement');
+    expect(m).toContain('Absent a recorded election, amounts that would exceed the cap are never deducted');
+    expect(m).toContain('any amount deducted in excess of the cap is refunded in the next settlement with itemization');
+    expect(m).not.toContain('pause at the cap unless Contractor elects otherwise');
+  });
+
 });
