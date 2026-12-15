@@ -1054,4 +1054,39 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(sourceText(disclosure.sections)).not.toContain('confidential management economics');
   });
 
+
+  it('COORD-W2 RR-005/018/056/041 complete exit-machinery conformance', () => {
+    // RR-005: $0 prepayment penalty is a binding fixed term, no conditional hedge.
+    const lp = documents.find((entry) => entry.slug === 'lease-purchase-agreement');
+    if (!lp) throw new Error('missing lease-purchase agreement');
+    const lptext = sourceText(lp.sections);
+    expect(lptext).toContain('$0 prepayment penalty as a binding fixed term');
+    expect(lptext).not.toContain('prepayment penalty subject to final legal approval');
+
+    // RR-018: undisputed escrow excess returned regardless of disputes; no circular retention.
+    const escrow = documents.find((entry) => entry.slug === 'security-escrow-agreement');
+    if (!escrow) throw new Error('missing security escrow agreement');
+    const es = sourceText(escrow.sections);
+    expect(es).toContain('within 45 days after termination regardless of any pending dispute');
+    expect(es).toContain('retain only the specific disputed amount, itemized with evidence');
+    expect(es).toContain('circular retention of any amount merely because any item is disputed is prohibited');
+
+    // RR-056: affirmative per-deduction continuation elections; no default continuation.
+    const notice = documents.find((entry) => entry.slug === 'walk-away-voluntary-termination-notice');
+    if (!notice) throw new Error('missing walk-away notice');
+    const n = sourceText(notice.sections);
+    expect(n).toContain('no deduction continues by default');
+    expect(n).toContain('Equipment payment direct continuation: [continue / revoke]');
+    expect(n).toContain('Every unchecked or blank election is treated as revoked');
+    expect(n).toContain('pinned by content hash');
+
+    // RR-041: bidirectional incorporation of the walk-away addendum in TP-LP-002.
+    const lease = documents.find((entry) => entry.slug === 'equipment-lease-part-376-addendum');
+    if (!lease) throw new Error('missing 376 addendum');
+    const l = sourceText(lease.sections);
+    expect(l).toContain('TP-LP-004 Walk-Away Lease Option Addendum is attached to and incorporated into this lease');
+    expect(l).toContain('the incorporation is bidirectional');
+    expect(l).not.toContain('This Equipment Lease is made between');
+  });
+
 });
