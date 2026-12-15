@@ -103,4 +103,17 @@ The ciphertext/readback and sensitive-output checks only run after the target-fr
 3. **A** — broaden callee-shape coverage or fail-closed on query-like call shapes.
 4. Re-run this probe suite as a positive-control fixture (in `scripts/` or a dedicated evasion test) so regressions are caught by CI, not by red-team luck.
 
-*Probes were executed from the lane clone worktree (`probe-redteam.ts`, `probe2.ts`, `probe3.ts`, `e2e.ts`, `retest.js` — untracked, not committed). Raw row-level output available on request.*
+## ADDENDUM (post-publication probes, same basis @4194e0b scanner)
+
+**C-class extensions confirmed** (all `res=static, targets=[] → clean`):
+
+- Parenthesized relations: `select * from (users)`, `from ((users)) u`, `join (users) u on true` — valid PG table refs.
+- Quoted/mixed schema qualification: `from "public" . "users"`, `from public."users"`, `from "public".users`.
+- Compound `only`+paren: `select * from only (users)`.
+- Held: `lateral (select * from users)`, `tablesample`, `with ordinality`, `for update` (inner/bare mentions still caught).
+
+**B-class cross-file extension confirmed:** `export let Q = 'select 1'` in `tests/a.ts` + `Q = 'select * from users'` inside an exported function + `import { Q }` + `db.query(Q)` in `tests/b.test.ts` → `scanProjectAnalyses` resolves `static 'select 1'`, `targets=[]`, **zero violations**. `exportedConstants` records only the initializer expression; the reassignment in the exporting file is invisible to the importing file's analysis. Verified via `analyzeQueryText`×2 → `scanProjectAnalyses` → `evaluateGateCScan(rows, [])`: 0 violations. This is worse than the local case — the benign-looking query and the mutation live in different files.
+
+*Addendum probes: `probe4.ts`, `probe5.ts` (untracked, lane clone worktree).*
+
+*Probes were executed from the lane clone worktree (`probe-redteam.ts`, `probe2.ts`, `probe3.ts`, `probe4.ts`, `probe5.ts`, `e2e.ts`, `retest.js`, `obs1-demo.ts` — untracked, not committed). Raw row-level output available on request.*
