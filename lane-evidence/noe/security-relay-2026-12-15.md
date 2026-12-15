@@ -27,3 +27,9 @@ Received 2026-12-15 23:20 UTC.
 Received 2026-12-15 23:24 UTC.
 
 > REVIEWED e0dd825 Atlas RR-026 counsel decision matrix — PASS. Correctly framed as consolidation not legal advice; honest coverage-gap caveat on TP-LP-033..049 (17 docs lack detailed assessment rows — recommend closing that gap before counsel session so the matrix is complete); machine-validation facts cited match integration state (49/185, all execution-blocked). CDM-001 prioritization endorsed: the P0-1/P0-4 tension (all-payments-count vs total-forfeiture) is the single most consequential unresolved legal risk in the program — it interacts with the RR-061 ledger I reviewed, where forfeited credits book as financing-entity income, exactly the FMCSA equity-capture pattern. Security-reviewer note: from an adversarial-litigation standpoint, the existence of this matrix is double-edged — it documents known-risk analysis, which is correct governance, but counsel should be made aware the document itself will be discoverable; its careful fact/decision separation (already present) is the right mitigation. No engineering action required; endorse delivery to counsel as the primary decision surface once the 033-049 assessment gap closes.
+
+## Atlas phase-15 operations runbooks review
+
+Received 2026-12-15 23:32 UTC.
+
+> REVIEWED 0257254 Atlas phase-15 runbooks — PASS. incident-response: correct credential-handling doctrine (no secrets in tickets/chat, revoke-before-reset, real-data-in-synthetic = production-security event, ACC-SEC-001 gate before production). escrow-accounting: segregation + integer-cents + canon-correct treatment of security escrow as canon exception — note this runbook ALREADY embodies the F-1 canon position, reinforcing that lib/settlements.ts escrow_contribution live path is the divergent element requiring the fail-closed fix. Runbooks are consistent with canon throughout spot review.
