@@ -137,8 +137,8 @@ describe('createPurchaseScheduleAction', () => {
       `select ps.id,ps.status,
          (select count(*) from purchase_schedule_installments i where i.purchase_schedule_id=ps.id and i.organization_id=ps.organization_id)::text installments,
          ps.contractual_maturity_date::text maturity
-       from purchase_schedules ps where ps.organization_id=$1 order by ps.created_at desc limit 1`,
-      [organizationId]
+       from purchase_schedules ps where ps.organization_id=$1 and ps.equipment_unit_id=$2 order by ps.created_at desc limit 1`,
+      [organizationId, seeds.equipmentUnitId]
     ));
     expect(schedule.rows[0]!.status).toBe('draft');
     expect(schedule.rows[0]!.installments).toBe('52');
