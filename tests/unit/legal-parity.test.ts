@@ -1126,4 +1126,29 @@ describe('comprehensive substantive legal parity validation', () => {
     }
   });
 
+
+  it('COORD-W2-LOW1 prepay-hedge conformance: binding fixed-term language replaces counsel-approval hedges', () => {
+    const fixed = 'binding fixed term of the accelerated ownership track';
+    for (const slug of ['equipment-purchase-agreement', 'equipment-financing-cost-payment-disclosure']) {
+      const document = documents.find((entry) => entry.slug === slug);
+      if (!document) throw new Error(`missing ${slug}`);
+      const t = sourceText(document.sections);
+      expect(t).toContain(`Early payoff penalty is $0 as a ${fixed}`);
+      expect(t).not.toContain('subject to final legal approval');
+    }
+    const efd = documents.find((entry) => entry.slug === 'equipment-financing-cost-payment-disclosure');
+    expect(sourceText(efd.sections)).toContain('Hidden yield maintenance and unearned remaining payments are prohibited.');
+    expect(sourceText(efd.sections)).not.toContain('unless counsel expressly determines');
+    const t20 = documents.find((entry) => entry.slug === 'title-transfer-bill-sale-lien-release');
+    if (!t20) throw new Error('missing title transfer doc');
+    const t = sourceText(t20.sections);
+    expect(t).toContain('prepayment-penalty treatment as a binding fixed term');
+    expect(t).not.toContain('subject to counsel approval');
+    // package-wide: no remaining prepay-hedge class
+    for (const document of documents) {
+      expect(sourceText(document.sections)).not.toMatch(/prepay[a-z -]*subject to (final )?(legal|counsel) approval/i);
+    }
+  });
+
 });
+
