@@ -298,8 +298,11 @@ describe('contractor signing database write isolation', () => {
       )), `${tableName} direct insert`).rejects.toThrow(/permission denied/i);
     }
     for (const tableName of legitimateContractorInsertTables) {
+      const columnProbe = tableName === 'purchase_payment_method_elections'
+        ? `insert into ${tableName}(organization_id,purchase_schedule_id,contractor_id,election_event_type,effective_date,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,affirmative_election,created_by) select organization_id,purchase_schedule_id,contractor_id,election_event_type,effective_date,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,affirmative_election,created_by from ${tableName} limit 0`
+        : `insert into ${tableName} select * from ${tableName} limit 0`;
       await expect(contractorDb(context, async (db) => db.query(
-        `insert into ${tableName} select * from ${tableName} limit 0`
+        columnProbe
       )), `${tableName} compatibility insert`).resolves.toMatchObject({ rowCount: 0 });
     }
   });
