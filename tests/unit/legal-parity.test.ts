@@ -979,4 +979,27 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(au).not.toContain('Unless specifically signed');
   });
 
+
+  it('COORD-W2 RR-015 fixes total-mile measurement mechanics reproducible from ELD export', () => {
+    const canon = 'Total-mile measurement mechanics: the mileage base is total miles, meaning all miles the unit is operated including loaded, deadhead, repositioning, and empty miles, with no exclusion.';
+    for (const slug of [
+      'settlement-deduction-chargeback-authorization',
+      'maintenance-reserve-agreement',
+      'driver-facing-total-cost-disclosure',
+      'compensation-accessorial-addendum'
+    ]) {
+      const document = documents.find((entry) => entry.slug === slug);
+      if (!document) throw new Error(`missing ${slug}`);
+      const full = sourceText(document.sections);
+      expect(full, `${slug} missing measurement canon`).toContain(canon);
+      expect(full).toContain('primary mileage source is the ELD odometer record');
+      expect(full).toContain('hubodometer reading is the fallback source');
+      expect(full).toContain('reconciled monthly in a documented reconciliation statement');
+      expect(full).toContain('rounded to the nearest whole mile');
+      expect(full).toContain('no monthly truncation');
+      expect(full).toContain('within 30 days with supporting documentation');
+      expect(full).toContain('reproducible from the ELD export alone');
+    }
+  });
+
 });
