@@ -30,7 +30,7 @@ function sectionBody(slug: string, heading: string) {
 }
 
 describe('comprehensive substantive legal parity validation', () => {
-  it('verifies every substantive paragraph, heading, amount, deadline, right, remedy, signature line and exhibit text across HTML, DOCX and PDF for all 47 documents', async () => {
+  it('verifies every substantive paragraph, heading, amount, deadline, right, remedy, signature line and exhibit text across HTML, DOCX and PDF for all 49 documents', async () => {
     expect(documents).toHaveLength(49);
     const failures: string[] = [];
     for (const document of documents) {
