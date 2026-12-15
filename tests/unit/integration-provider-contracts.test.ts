@@ -14,7 +14,7 @@ function request(provider: IntegrationProviderKey, operation: 'pull' | 'push' | 
 
 describe('Phase 14 synthetic integration provider contracts', () => {
   it('declares mock-only capabilities without production activation or writeback', () => {
-    for (const provider of ['datatruck','eld_provider','gps_provider','accounting_system','electronic_signature'] as const) {
+    for (const provider of ['datatruck','eld_provider','gps_provider','accounting_system','electronic_signature','fuel_card'] as const) {
       const adapter = createMockIntegrationProviderAdapter(provider, fixture);
       expect(adapter.capabilities.mockOnly).toBe(true);
       expect(adapter.capabilities.productionActivated).toBe(false);
@@ -66,6 +66,22 @@ describe('Phase 14 synthetic integration provider contracts', () => {
     if (result.outcome !== 'success') throw new Error('expected success');
     expect(result.value.providerReference).toMatch(/^synthetic-accounting_system-/);
     expect(result.production).toBe(false);
+  });
+
+  it('declares the exact fuel-card provider capability contract', () => {
+    const adapter = createMockIntegrationProviderAdapter('fuel_card', fixture);
+    expect(adapter.capabilities).toEqual({
+      provider: 'fuel_card',
+      direction: 'inbound',
+      supportedOperations: ['pull', 'reconcile', 'health'],
+      supportedEntityTypes: ['fuel_card_account', 'fuel_transaction', 'fuel_card_status', 'settlement_deduction_linkage'],
+      mockOnly: true,
+      productionActivated: false,
+      productionWritebackEnabled: false,
+      idempotencyRequired: true,
+      retryOwnership: 'application',
+      webhookAuthentication: 'not_applicable'
+    });
   });
 
   it('simulates electronic-signature send-envelope pushes and pulls envelope status records', async () => {
@@ -146,6 +162,83 @@ describe('Phase 14 synthetic integration provider contracts', () => {
     expect(validated.providerEnvelopeId).toBe(String(webhookFixture.event.envelopeId));
     const tamperedBody = rawBody.replace('"completed"', '"sent"');
     expect(() => validateSyntheticIntegrationWebhookFixture({ rawBody: tamperedBody, secret, signature })).toThrow(/signature validation failed/);
+  });
+
+  it('fuel-card positive control: one election-linked and one unlinked deduction produces exactly one diff', async () => {
+    const adapter = createMockIntegrationProviderAdapter('fuel_card', fixture);
+    const reconcile = await adapter.reconcile({
+      ...request('fuel_card', 'reconcile'),
+      payload: {
+        enforceElectionLinkage: true,
+        settlementDeductionLinkages: [{
+          fuelTransactionExternalRecordId: 'fuel-phase14-transaction-linked-001',
+          electionExternalRecordId: 'synthetic-election-affirmative-001',
+          electionSignedAffirmatively: true,
+          amountCents: 12550
+        }]
+      }
+    });
+    if (reconcile.outcome !== 'success') throw new Error('expected success');
+    expect(reconcile.value.differences).toEqual(['fuel transaction fuel-phase14-transaction-unlinked-001 missing signed affirmative election linkage']);
+    expect(reconcile.value.matched).toBe(false);
+    expect(reconcile.value.expected.recordCount).toBe(2);
+    expect(reconcile.value.actual.recordCount).toBe(1);
+  });
+
+  it('detects control-total tampering during reconciliation', async () => {
+    const adapter = createMockIntegrationProviderAdapter('fuel_card', fixture);
+    const pull = await adapter.pull({ ...request('fuel_card', 'pull'), entityType: 'fuel_transaction' });
+    if (pull.outcome !== 'success') throw new Error('expected success');
+    const tampered = await adapter.reconcile({
+      ...request('fuel_card', 'reconcile'),
+      entityType: 'fuel_transaction',
+      expectedControlTotals: { ...pull.value.controlTotals, payloadSha256: '0'.repeat(64) }
+    });
+    if (tampered.outcome !== 'success') throw new Error('expected success');
+    expect(tampered.value.matched).toBe(false);
+    expect(tampered.value.differences).toContain('payload hash mismatch');
+  });
+
+  it('replays adapter pull and reconciliation operations idempotently', async () => {
+    const store = new InMemoryIntegrationIdempotencyStore();
+    const adapter = createMockIntegrationProviderAdapter('fuel_card', fixture);
+    const pullRequest = { ...request('fuel_card', 'pull'), entityType: 'fuel_transaction' };
+    let pullCalls = 0;
+    const pullInput = {
+      store,
+      scope: 'phase14-fuel-card-test',
+      idempotencyKey: 'phase14-fuel-card-pull-replay-001',
+      request: pullRequest,
+      operation: async () => {
+        pullCalls += 1;
+        return adapter.pull(pullRequest);
+      }
+    };
+    const firstPull = await executeIdempotentIntegrationOperation(pullInput);
+    const secondPull = await executeIdempotentIntegrationOperation(pullInput);
+    expect(firstPull.replayed).toBe(false);
+    expect(secondPull.replayed).toBe(true);
+    expect(pullCalls).toBe(1);
+    if (firstPull.result.outcome !== 'success' || secondPull.result.outcome !== 'success') throw new Error('expected success');
+    expect(secondPull.result.value.controlTotals).toEqual(firstPull.result.value.controlTotals);
+
+    const reconcileRequest = { ...request('fuel_card', 'reconcile'), payload: { enforceElectionLinkage: true } };
+    let reconcileCalls = 0;
+    const reconcileInput = {
+      store,
+      scope: 'phase14-fuel-card-test',
+      idempotencyKey: 'phase14-fuel-card-reconcile-replay-001',
+      request: reconcileRequest,
+      operation: async () => {
+        reconcileCalls += 1;
+        return adapter.reconcile(reconcileRequest);
+      }
+    };
+    const firstReconcile = await executeIdempotentIntegrationOperation(reconcileInput);
+    const secondReconcile = await executeIdempotentIntegrationOperation(reconcileInput);
+    expect(firstReconcile.replayed).toBe(false);
+    expect(secondReconcile.replayed).toBe(true);
+    expect(reconcileCalls).toBe(1);
   });
 
   it('replays identical idempotent operations and rejects key reuse for changed requests', async () => {

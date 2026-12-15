@@ -100,6 +100,75 @@
           }
         }
       ]
+    },
+    "fuel_card": {
+      "records": [
+        {
+          "entityType": "fuel_card_account",
+          "externalRecordId": "fuel-phase14-account-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-05T16:00:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "unitExternalRecordId": "unit-phase14-001",
+            "cardExternalRecordId": "card-phase14-001",
+            "cardholderExternalRecordId": "cardholder-phase14-001",
+            "accountStatus": "active"
+          }
+        },
+        {
+          "entityType": "fuel_transaction",
+          "externalRecordId": "fuel-phase14-transaction-linked-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-05T16:05:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "unitExternalRecordId": "unit-phase14-001",
+            "cardExternalRecordId": "card-phase14-001",
+            "cardholderExternalRecordId": "cardholder-phase14-001",
+            "amountCents": 12550,
+            "deriveSettlementDeduction": true
+          }
+        },
+        {
+          "entityType": "fuel_transaction",
+          "externalRecordId": "fuel-phase14-transaction-unlinked-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-05T16:10:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "unitExternalRecordId": "unit-phase14-001",
+            "cardExternalRecordId": "card-phase14-001",
+            "cardholderExternalRecordId": "cardholder-phase14-001",
+            "amountCents": 8425,
+            "deriveSettlementDeduction": true
+          }
+        },
+        {
+          "entityType": "fuel_card_status",
+          "externalRecordId": "fuel-phase14-status-001",
+          "revisionIdentifier": null,
+          "occurredAt": "2026-01-05T16:15:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "cardExternalRecordId": "card-phase14-001",
+            "status": "active"
+          }
+        },
+        {
+          "entityType": "settlement_deduction_linkage",
+          "externalRecordId": "fuel-phase14-linkage-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-05T16:20:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "fuelTransactionExternalRecordId": "fuel-phase14-transaction-linked-001",
+            "electionExternalRecordId": "synthetic-election-affirmative-001",
+            "electionSignedAffirmatively": true,
+            "amountCents": 12550
+          }
+        }
+      ]
     }
   }
 }

@@ -1,6 +1,6 @@
 import { sha256Canonical } from '@/lib/canonical-json';
 
-export type IntegrationProviderKey = 'datatruck' | 'eld_provider' | 'gps_provider' | 'accounting_system' | 'electronic_signature';
+export type IntegrationProviderKey = 'datatruck' | 'eld_provider' | 'gps_provider' | 'accounting_system' | 'electronic_signature' | 'fuel_card';
 export type IntegrationEnvironment = 'development' | 'staging' | 'production';
 export type IntegrationOperationKind = 'pull' | 'push' | 'reconcile' | 'health';
 export type IntegrationDirection = 'inbound' | 'outbound' | 'bidirectional';
@@ -93,6 +93,16 @@ export type ElectronicSignatureEnvelopeStateProjection = {
   documentHash?: string;
 };
 
+/** Synthetic settlement-ledger deduction projection used only for reconciliation diffs, never deduction application. */
+export type FuelCardSettlementDeductionLinkageProjection = {
+  fuelTransactionExternalRecordId?: string;
+  transactionExternalRecordId?: string;
+  electionExternalRecordId?: string;
+  electionId?: string;
+  electionSignedAffirmatively?: boolean;
+  amountCents?: number;
+};
+
 export type IntegrationHealthResult = {
   status: 'mock_ready' | 'disabled';
   productionConnectivity: 'not_configured';
@@ -100,6 +110,14 @@ export type IntegrationHealthResult = {
   capabilities: IntegrationProviderCapabilities;
 };
 
+/**
+ * Framework invariant for inbound cost-bearing integrations: provider-derived
+ * deduction candidates are evidence inputs only. Every derived deduction must
+ * trace to a signed affirmative election row at the exact contractor/service
+ * election grain. Missing or invalid linkage is a reconciliation difference and
+ * must never be auto-applied to settlement state. The fuel-card adapter is the
+ * canonical implementation of this doctrine for all inbound cost-bearing adapters.
+ */
 export interface IntegrationProviderAdapter {
   capabilities: IntegrationProviderCapabilities;
   pull(request: IntegrationRequest): Promise<IntegrationOperationResult<IntegrationPullResult>>;

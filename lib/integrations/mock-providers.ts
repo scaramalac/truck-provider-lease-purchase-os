@@ -84,6 +84,17 @@ const providerCapabilities: Record<IntegrationProviderKey, Omit<IntegrationProvi
     idempotencyRequired: true,
     retryOwnership: 'application',
     webhookAuthentication: 'provider_specific_required'
+  },
+  fuel_card: {
+    direction: 'inbound',
+    supportedOperations: ['pull', 'reconcile', 'health'],
+    supportedEntityTypes: ['fuel_card_account', 'fuel_transaction', 'fuel_card_status', 'settlement_deduction_linkage'],
+    mockOnly: true,
+    productionActivated: false,
+    productionWritebackEnabled: false,
+    idempotencyRequired: true,
+    retryOwnership: 'application',
+    webhookAuthentication: 'not_applicable'
   }
 };
 
@@ -200,6 +211,52 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
     return { matched: differences.length === 0, expected: totals(localRows), actual: totals(providerRows), differences };
   }
 
+  private reconcileFuelCardElectionLinkage(request: IntegrationRequest): IntegrationReconciliationResult | null {
+    // settlementDeductionLinkages is the synthetic caller-supplied settlement-ledger
+    // deduction projection. Reconciliation only reports missing/invalid election
+    // linkage as diffs; it never applies or mutates a deduction line.
+    if (!request.payload || request.payload.enforceElectionLinkage !== true) return null;
+    const transactions = this.records.filter((record) => record.entityType === 'fuel_transaction');
+    const requiredTransactions = transactions.filter((record) => record.payload.deriveSettlementDeduction === true);
+    const hasSuppliedLinkages = Object.prototype.hasOwnProperty.call(request.payload, 'settlementDeductionLinkages');
+    const linkageRows = (hasSuppliedLinkages ? objectRows(request.payload.settlementDeductionLinkages) : this.records.filter((record) => record.entityType === 'settlement_deduction_linkage').map((record) => record.payload))
+      .map((row) => ({
+        fuelTransactionExternalRecordId: stringField(row, 'fuelTransactionExternalRecordId') ?? stringField(row, 'transactionExternalRecordId'),
+        electionExternalRecordId: stringField(row, 'electionExternalRecordId') ?? stringField(row, 'electionId'),
+        electionSignedAffirmatively: row.electionSignedAffirmatively === true,
+        amountCents: typeof row.amountCents === 'number' ? row.amountCents : null
+      }));
+    const differences: string[] = [];
+    const validRows: typeof linkageRows = [];
+    for (const transaction of requiredTransactions) {
+      const linkage = linkageRows.find((row) => row.fuelTransactionExternalRecordId === transaction.externalRecordId);
+      if (!linkage) {
+        differences.push(`fuel transaction ${transaction.externalRecordId} missing signed affirmative election linkage`);
+        continue;
+      }
+      if (!linkage.electionExternalRecordId || !linkage.electionSignedAffirmatively) {
+        differences.push(`fuel transaction ${transaction.externalRecordId} deduction lacks signed affirmative election linkage`);
+        continue;
+      }
+      const transactionAmount = typeof transaction.payload.amountCents === 'number' ? transaction.payload.amountCents : null;
+      if (transactionAmount !== null && linkage.amountCents !== null && transactionAmount !== linkage.amountCents) {
+        differences.push(`fuel transaction ${transaction.externalRecordId} deduction amount differs from settlement linkage`);
+        continue;
+      }
+      validRows.push(linkage);
+    }
+    for (const linkage of linkageRows) {
+      if (linkage.fuelTransactionExternalRecordId && !requiredTransactions.some((record) => record.externalRecordId === linkage.fuelTransactionExternalRecordId)) {
+        differences.push(`settlement deduction linkage ${linkage.fuelTransactionExternalRecordId} has no derived fuel transaction`);
+      }
+    }
+    const expectedRows = requiredTransactions.map((record) => ({
+      fuelTransactionExternalRecordId: record.externalRecordId,
+      amountCents: typeof record.payload.amountCents === 'number' ? record.payload.amountCents : null
+    }));
+    return { matched: differences.length === 0, expected: totals(expectedRows), actual: totals(validRows), differences };
+  }
+
   async pull(request: IntegrationRequest): Promise<IntegrationOperationResult<IntegrationPullResult>> {
     const invalid = this.validate(request, 'pull');
     if (invalid) return invalid;
@@ -256,7 +313,9 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
     if (invalid) return invalid;
     const specialized = this.capabilities.provider === 'electronic_signature'
       ? this.reconcileElectronicSignature(request)
-      : null;
+      : this.capabilities.provider === 'fuel_card'
+        ? this.reconcileFuelCardElectionLinkage(request)
+        : null;
     if (specialized) {
       return { outcome: 'success', synthetic: true, production: false, value: specialized };
     }
