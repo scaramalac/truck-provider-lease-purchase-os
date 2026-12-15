@@ -103,6 +103,11 @@ describe('auth control-plane forced RLS migration', () => {
       expect(typeof ownerAttributes.rows[0]!.rolbypassrls).toBe('boolean');
       expect(typeof ownerAttributes.rows[0]!.rolsuper).toBe('boolean');
 
+      const registryUniverse = await db.query<{ count: string }>(
+        `select count(*)::text count from public.runtime_security_definer_function_policy`
+      );
+      expect(Number(registryUniverse.rows[0]!.count)).toBeGreaterThan(0);
+
       const violations = await db.query<{ function_identity: string }>(
         `select function_policy.function_identity
            from public.runtime_security_definer_function_policy function_policy
