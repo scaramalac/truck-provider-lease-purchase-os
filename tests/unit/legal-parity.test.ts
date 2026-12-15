@@ -1305,4 +1305,40 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(m).not.toContain('pause at the cap unless Contractor elects otherwise');
   });
 
+  it('COORD-W3 C5 residual census closes deductible, IRP/plate, and inspection-cost rule blanks', () => {
+    // Security-reviewer residual note: rule-shaped blanks outside the first batch scope.
+    // Master pattern applied uniformly across the TP-LP-005 sec.11 allocations block.
+    const eqs = documents.find((entry) => entry.slug === 'equipment-schedule');
+    if (!eqs) throw new Error('missing equipment schedule');
+    const e = sourceText(eqs.sections);
+    expect(e).not.toContain('Periodic inspection responsibility: [____]');
+    expect(e).not.toContain('IRP/plate treatment: [____]');
+    expect(e).not.toContain('2290 responsibility: [____]');
+    expect(e).not.toContain('Title and registration fees: [____]');
+    expect(e).not.toContain('Sales/use tax, if applicable: [____].');
+    expect(e).not.toContain('Refund or credit for unused prepaid items: [____].');
+    expect(e).toContain('election recorded in the election artifact');
+    expect(e).toContain('49 CFR 396.17');
+    expect(e).toContain('fixed $65/week program charge');
+    expect(e).toContain('no plate-related charge exceeds documented cost with no markup');
+    expect(e).toContain('governed by the Schedule A unused-prepaid-amounts rule');
+    expect(e).toContain('no later than 45 days after termination or the end of the coverage period');
+
+    // TP-LP-011 cargo/deductible allocation closed against the pinned margin position.
+    const ins = documents.find((entry) => entry.slug === 'insurance-elections-certificates');
+    if (!ins) throw new Error('missing insurance election disclosure');
+    const i = sourceText(ins.sections);
+    expect(i).not.toContain('Cargo liability responsibility or deductible allocation: [____]');
+    expect(i).toContain('cargo liability is included in Carrier margin under the program structure');
+    expect(i).toContain('pre-printed as an exact dollar amount in this schedule');
+    expect(i).toContain('no allocation term is drafted at signing');
+
+    // TP-LP-045 inspection cost allocation closed.
+    const vendor = documents.find((entry) => entry.slug === 'gfs-service-documentation');
+    if (!vendor) throw new Error('missing vendor inspection documentation');
+    const v = sourceText(vendor.sections);
+    expect(v).not.toContain('Inspection cost allocation: [____]');
+    expect(v).toContain('vendor documented rate with no markup, itemized by inspection type and date');
+  });
+
 });
