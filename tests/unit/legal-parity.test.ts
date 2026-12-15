@@ -923,4 +923,36 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(sourceText(illinois.sections)).toContain('established only by owner-verified evidence');
   });
 
+
+  it('COORD-W2 RR-014 makes tire reserve always-on with exclusive-or double-charge controls', () => {
+    // Always-on, not elective, $0.018 per total mile (C3 pin).
+    const tire = documents.find((entry) => entry.slug === 'tire-reserve-agreement');
+    if (!tire) throw new Error('missing tire reserve agreement');
+    const tr = sourceText(tire.sections);
+    expect(tr).toContain('$[0.018] per total mile');
+    expect(tr).toContain('always-on as a program structure, not elective');
+    expect(tr).not.toContain('If elected or required');
+
+    // TP-LP-007 election matrix with exclusive-or controls.
+    const auth = documents.find((entry) => entry.slug === 'settlement-deduction-chargeback-authorization');
+    if (!auth) throw new Error('missing deduction authorization');
+    const a = sourceText(auth.sections);
+    expect(a).toContain('Reserve and deduction election matrix');
+    expect(a).toContain('no tire expense may be charged to the maintenance reserve or vice versa');
+    expect(a).toContain('exactly one of Options A/B/C/D');
+    expect(a).not.toContain('Where a tire reserve is elected or required');
+
+    // TP-LP-008 maintenance coverage excludes tires.
+    const maint = documents.find((entry) => entry.slug === 'maintenance-reserve-agreement');
+    if (!maint) throw new Error('missing maintenance reserve agreement');
+    const m = sourceText(maint.sections);
+    expect(m).toContain('Tire expenses are never charged to the maintenance reserve');
+    expect(m).toContain('no maintenance expense may be charged to the tire reserve');
+
+    // TP-LP-013 Option D exclusive-or: no reserve charging while all-inclusive elected.
+    const trailer = documents.find((entry) => entry.slug === 'trailer-interchange-lease-addendum');
+    if (!trailer) throw new Error('missing trailer interchange');
+    expect(sourceText(trailer.sections)).toContain('including from any reserve or escrow account');
+  });
+
 });
