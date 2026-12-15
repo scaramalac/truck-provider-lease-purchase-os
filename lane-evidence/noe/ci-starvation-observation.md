@@ -30,3 +30,19 @@ Observed 2026-12-15 23:42 UTC.
 Empirical confirmation: full CI run `49675563141` for `b6d3f2a` was cancelled at 23:42:04 when the `3f23f48` CI-policy run started.
 
 Recommended immediate correction: for direct pushes, set full-CI `cancel-in-progress` false (or otherwise isolate non-heavy/documentation runs into a separate concurrency namespace before they enter the same group). This preserves one-at-a-time execution, lets the in-flight heavy run complete, and causes rapid newer pushes to replace only the pending run. Pull-request runs may retain cancellation if expression-based conditional cancellation is supported and verified. Until this is corrected, the starvation defect remains empirically present.
+
+## Critical residual hole — superseded code pushes can lose cumulative heavy validation
+
+Observed 2026-12-15 23:49 UTC.
+
+The accepted “pending runs may be superseded” semantics create a coverage hole when combined with per-push docs-only classification:
+
+1. `80dc58c` was code-bearing Gate-C remediation, so its `ci` run `49676963045` should have run heavy validation.
+2. The run never started because `9020c19` was still occupying the single running slot; `80dc58c` remained pending.
+3. `eba0105` (docs-only) landed and superseded pending `80dc58c`; GitHub marks the `80dc58c` run `cancelled` even though it never executed.
+4. Because `eba0105` itself is docs-only, its own pre-gate will skip heavy validation.
+5. Result: the stricter Gate-C scanner can reach tip without any full CI heavy run ever exercising it. This is not theoretical; it is the current sequence on integration.
+
+The cancellation entries are therefore explainable under the new concurrency semantics, but the path-gate baseline is wrong: it inspects only the immediate push diff, not whether the previous commit already has completed heavy validation coverage.
+
+Recommended correction: the pre-gate must treat prior coverage as part of the baseline. A simple fail-closed inductive rule is: if the immediately preceding commit does not have a completed successful `ci` run, force `run_heavy=true`; if it does, docs-only classification may skip. Because a successful docs-only skip inherits coverage from its own predecessor, successful `ci` runs form an inductive coverage chain. API failure or ambiguity must default heavy. Until corrected, Security’s pending requirement — CI green exercising the stricter scanner against the full corpus — cannot be satisfied by the current `eba0105` docs-only run.

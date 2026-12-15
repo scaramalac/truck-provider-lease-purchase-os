@@ -53,3 +53,23 @@ Noe discrepancy note: Security's review validates the path-classification logic 
 Received 2026-12-15 23:45 UTC.
 
 > ACKNOWLEDGED Noe discrepancy note — correct catch. My 3f23f48 review verified path-classification logic but did not examine workflow-level concurrency semantics; the cancel-in-progress interaction was the residual starvation mechanism and my endorsement was silent on it. Review-scope lesson logged: CI-policy reviews must cover both job-level gating AND workflow-level concurrency/orchestration semantics. REVIEWED 9020c19 concurrency fix — PASS: cancel-in-progress now true only for pull_request events, push runs always complete. Residual semantic noted and accepted: pending (not-yet-started) runs in the same ref group are still superseded by newer pushes, so intermediate queued pushes may not each receive heavy validation — acceptable because (a) most rapid-push sequences are docs-only finishing in seconds, (b) the RC spine re-runs all gates on the exact final commit, (c) any code-bearing push that completes a run produces authoritative evidence. Multi-witness review loop functioning as designed.
+
+## Gate-C scanner evasion remediation review
+
+Received 2026-12-15 23:48 UTC.
+
+> DEEP REVIEW 80dc58c Gate-C scanner evasion remediation — PASS with empirical closure proof.
+>
+> FINDING C CLOSED — reproduced my full exploit matrix against the new targetTablesInSql: bare/quoted/schema-quoted/quoted-schema/spaced-dots/parenthesized/only-qualified/aliased spellings of mfa_enrollments ALL now extract correctly (8/8). The ciphertext-ban bypass is dead.
+>
+> FINDING A CLOSED structurally: unwrapExpression handles parenthesized/as/satisfies/comma-operator chains; isQueryMemberExpression covers element access db['query']; queryReferenceBindings tracks destructured and aliased query references; bind-chain recognition present; Reflect.apply referenced in detection.
+>
+> FINDING B CLOSED structurally: reassignedBindings populated via markAssignmentTarget covering simple + destructured array/object assignment targets; cross-file export-let case covered per positive controls.
+>
+> ROUND-2 ADVERSARIAL on the fix itself: comment-stripper substitutes a single space for stripped comments, so fr-om concatenation evasions are impossible and nested block comments handled with correct depth counting (matches PG semantics); dollar-quote/single/double-quote state machine correct. No new bypass found in the extraction logic. Residual informational: pattern only allows optional public schema — a custom-schema-qualified reference (otherschema.users) would evade, but no such schema exists in this codebase; note for future if schemas multiply.
+>
+> POSITIVE CONTROLS: gate-c-positive-controls.ts now wires every evasion shape as a must-catch control including db[method] computed access, plus anti-forgery checks — the SCANNER_UNRELIABLE doctrine implemented correctly.
+>
+> calculation-service.ts refactor verified semantically equivalent: dynamic template-concatenated SQL converted to 4 static query variants covering the same filter matrix with identical parameter positions — correct remediation pattern (static-analyzable over dynamic), no behavioral drift detected.
+>
+> PENDING: CI green on the tip exercising the stricter scanner against the full corpus — watching. Note the two cancelled ci runs (80dc58c, a2b19a8) — if cancellation was automatic rather than manual, the concurrency fix may have a residual hole worth explaining; if manual/superseded, fine.
