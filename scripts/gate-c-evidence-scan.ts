@@ -16,7 +16,7 @@ export const gateCTargetTables = [
   'role_permissions'
 ] as const;
 
-export type GateCWrapper = 'migrationDb' | 'migrationFixtureDb' | 'migrationOwnerDbClient' | 'systemDb' | 'withDbContext';
+export type GateCWrapper = 'migrationDb' | 'migrationFixtureDb' | 'migrationOwnerDbClient' | 'systemDb' | 'withDbContext' | 'runtimeLaneProbeDb';
 export type GateCLane = GateCWrapper | 'unwrapped' | 'mixed' | 'migrationArrangementMixed' | 'ambiguousMigration';
 
 export function gateCFinalClosureReady(input: {
@@ -167,7 +167,7 @@ function wrapperFor(node: ts.Node, source: ts.SourceFile): { wrapper: GateCWrapp
     if (!ts.isCallExpression(current)) continue;
     if (ts.isIdentifier(current.expression)) {
       const name = current.expression.text;
-      if (name === 'migrationDb' || name === 'migrationFixtureDb' || name === 'migrationOwnerDbClient' || name === 'systemDb' || name === 'withDbContext') {
+      if (name === 'migrationDb' || name === 'migrationFixtureDb' || name === 'migrationOwnerDbClient' || name === 'systemDb' || name === 'withDbContext' || name === 'runtimeLaneProbeDb') {
         if (wrapperIdentifierIsShadowed(current.expression, name)) return { wrapper: 'unwrapped', detail: null };
         return { wrapper: name, detail: name === 'withDbContext' ? current.arguments[0]?.getText(source) ?? null : null };
       }
@@ -390,13 +390,15 @@ export function analyzeQueryText(file: string, text: string): FileAnalysis {
     migrationFixtureDb: false,
     migrationOwnerDbClient: false,
     systemDb: false,
-    withDbContext: false
+    withDbContext: false,
+    runtimeLaneProbeDb: false
   };
   for (const imported of imports.values()) {
     if (moduleLooksLikeFixtureDb(file, imported.moduleSpecifier)) {
       if (imported.importedName === 'migrationDb') wrapperProofs.migrationDb = true;
       if (imported.importedName === 'migrationFixtureDb') wrapperProofs.migrationFixtureDb = true;
       if (imported.importedName === 'migrationOwnerDbClient') wrapperProofs.migrationOwnerDbClient = true;
+      if (imported.importedName === 'runtimeLaneProbeDb') wrapperProofs.runtimeLaneProbeDb = true;
     }
     if (moduleLooksLikeDb(file, imported.moduleSpecifier)) {
       if (imported.importedName === 'systemDb') wrapperProofs.systemDb = true;
@@ -582,7 +584,7 @@ export function scanProjectAnalyses(analyses: FileAnalysis[]): QueryScanRow[] {
   const byFile = new Map(analyses.map((analysis) => [analysis.file, analysis]));
 
   for (const analysis of analyses) {
-    for (const wrapper of ['migrationDb', 'migrationFixtureDb', 'migrationOwnerDbClient'] as const) {
+    for (const wrapper of ['migrationDb', 'migrationFixtureDb', 'migrationOwnerDbClient', 'runtimeLaneProbeDb'] as const) {
       if (!analysis.wrapperProofs[wrapper]) continue;
       const imported = analysis.imports.get(wrapper);
       const moduleFile = imported ? resolveModuleFile(analysis.file, imported.moduleSpecifier, knownFiles) : null;

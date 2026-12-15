@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { PoolClient } from 'pg';
-import { migrationFixtureDb, requireMigrationOwnerFixtureDatabaseUrl, verifyMigrationOwnerExecutionAuthority } from '@/scripts/fixture-db';
+import { migrationFixtureDb, requireMigrationOwnerFixtureDatabaseUrl, runtimeLaneProbeDb, verifyMigrationOwnerExecutionAuthority } from '@/scripts/fixture-db';
 import { analyzeRepository, evaluateGateCRepositoryScan, gateCFinalClosureReady } from '@/scripts/gate-c-evidence-scan';
 import { runGateCPositiveControls } from '@/scripts/gate-c-positive-controls';
 
@@ -59,12 +59,13 @@ describe('non-production migration-owner fixture access', () => {
 
 
   it('machine-restricts migration-owner fixture helpers to non-production test seed and simulation paths', () => {
-    const helperTokens = ['migrationFixtureDb', 'requireMigrationOwnerFixtureDatabaseUrl'];
+    const helperTokens = ['migrationFixtureDb', 'requireMigrationOwnerFixtureDatabaseUrl', 'runtimeLaneProbeDb'];
     const allowedDefinitions = new Set(['scripts/fixture-db.ts', 'scripts/gate-c-evidence-scan.ts', 'scripts/gate-c-evidence-registry.ts', 'scripts/gate-c-positive-controls.ts', 'tests/unit/nonproduction-fixture-db.test.ts']);
     const allowedInvocation = (file: string) => file.startsWith('tests/') || [
       'scripts/seed.ts',
       'scripts/simulate-lifecycle.ts',
-      'scripts/frontend-performance-audit.ts'
+      'scripts/frontend-performance-audit.ts',
+      'scripts/runtime-conformance-harness.ts'
     ].includes(file);
     const violations: string[] = [];
     const runtimeViolations: string[] = [];
@@ -218,5 +219,44 @@ describe('non-production migration-owner fixture access', () => {
       if (!runtimeUrl) continue;
       expect(row.current_role).not.toBe(decodeURIComponent(new URL(runtimeUrl).username));
     }
+  });
+
+  it('runtimeLaneProbeDb refuses production environments before connecting', async () => {
+    const previousAppEnv = process.env.APP_ENV;
+    let workInvoked = false;
+    try {
+      process.env.APP_ENV = 'production';
+      await expect(runtimeLaneProbeDb(async () => { workInvoked = true; }, 'postgresql://probe_role:secret@localhost:5432/lpos_conformance_scratch_test', { role: 'probe_role', database: 'lpos_conformance_scratch_test' })).rejects.toThrow(/non-production only/);
+      expect(workInvoked).toBe(false);
+    } finally {
+      if (previousAppEnv === undefined) delete process.env.APP_ENV; else process.env.APP_ENV = previousAppEnv;
+    }
+  });
+
+  it('runtimeLaneProbeDb refuses production-like and mismatched probe databases before connecting', async () => {
+    let workInvoked = false;
+    const work = async () => { workInvoked = true; };
+    await expect(runtimeLaneProbeDb(work, 'postgresql://probe_role:secret@localhost:5432/app_prod', { role: 'probe_role', database: 'app_prod' })).rejects.toThrow(/exactly match the declared non-production probe database/);
+    await expect(runtimeLaneProbeDb(work, 'postgresql://probe_role:secret@localhost:5432/lpos_conformance_scratch_other', { role: 'probe_role', database: 'lpos_conformance_scratch_test' })).rejects.toThrow(/exactly match the declared non-production probe database/);
+    await expect(runtimeLaneProbeDb(work, 'postgresql://probe_role:secret@localhost:5432/', { role: 'probe_role', database: 'lpos_conformance_scratch_test' })).rejects.toThrow(/exactly match the declared non-production probe database/);
+    expect(workInvoked).toBe(false);
+  });
+
+  it('runtimeLaneProbeDb surfaces connection failure before invoking work', async () => {
+    let workInvoked = false;
+    await expect(runtimeLaneProbeDb(async () => { workInvoked = true; }, 'postgresql://probe_role:secret@127.0.0.1:1/lpos_conformance_scratch_test', { role: 'probe_role', database: 'lpos_conformance_scratch_test' })).rejects.toThrow(/runtime-lane probe connection failed/);
+    expect(workInvoked).toBe(false);
+  });
+
+  it('runtimeLaneProbeDb preserves bare-role semantics with zero set_config calls', () => {
+    const source = fs.readFileSync(path.join(process.cwd(), 'scripts/fixture-db.ts'), 'utf8');
+    const start = source.indexOf('export async function runtimeLaneProbeDb');
+    expect(start).toBeGreaterThan(-1);
+    const body = source.slice(start);
+    expect(body).not.toContain('set_config');
+    expect(body).not.toContain('withDbContext');
+    expect(body).not.toContain('app_actor_type');
+    expect(body).toContain('session_user,current_user,current_database()');
+    expect(body).toContain('client.end()');
   });
 });
