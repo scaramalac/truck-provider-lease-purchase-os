@@ -59,7 +59,7 @@ test('profitability dashboard recalculates, saves scenarios, compares, and expor
   await expect(page.getByLabel('IFTA admin charge / month numeric input')).toHaveValue('40');
   await page.locator('summary', { hasText: 'Indiana relocation' }).click();
   await page.getByLabel('IN liability savings % numeric input').fill('20');
-  await expect(page.getByText('IN liability savings', { exact: true })).toBeVisible();
+  await expect(page.getByText('IN liability savings (not used)', { exact: true })).toBeVisible();
   const before = await page.getByText('Recurring carrier/equipment contribution').locator('xpath=following-sibling::*[1]').textContent();
   await page.getByLabel('Annual freight / truck numeric input').fill('600000');
   const after = await page.getByText('Recurring carrier/equipment contribution').locator('xpath=following-sibling::*[1]').textContent();

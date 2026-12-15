@@ -1232,22 +1232,22 @@ async function main() {
     }
 
     const indianaInputs = {
-      indiana_relocation_scenario_enabled: 1,
-      indiana_liability_insurance_savings_percent: 8,
-      indiana_physical_damage_savings_percent: 6,
-      indiana_other_operating_savings_monthly: 100,
-      indiana_relocation_one_time_cost: 120000,
-      indiana_contractor_premium_savings_annual: 1000,
-      indiana_registration_licensing_expense_annual: 500,
-      indiana_recurring_operating_cost_increase_annual: 300,
-      indiana_authorized_insurance_compensation_change_annual: 100
+      indiana_relocation_scenario_enabled: 0,
+      indiana_liability_insurance_savings_percent: 0,
+      indiana_physical_damage_savings_percent: 0,
+      indiana_other_operating_savings_monthly: 0,
+      indiana_relocation_one_time_cost: 0,
+      indiana_contractor_premium_savings_annual: 0,
+      indiana_registration_licensing_expense_annual: 0,
+      indiana_recurring_operating_cost_increase_annual: 0,
+      indiana_authorized_insurance_compensation_change_annual: 0
     };
     const indianaHash = crypto.createHash('sha256').update(JSON.stringify({ indianaInputs, simulation: SIM })).digest('hex');
-    const indianaScenario = await existingId(db, `select id from financial_scenarios where organization_id=$1 and name=$2 and version=1`, [organizationId, `${SIM} Indiana relocation sensitivity`]);
+    const indianaScenario = await existingId(db, `select id from financial_scenarios where organization_id=$1 and name=$2 and version=1`, [organizationId, `${SIM} Indiana relocation sensitivity (not used)`]);
     if (!indianaScenario) {
       const inserted = await db.query<{ id: string }>(
         `insert into financial_scenarios(organization_id,name,version,scenario_type,inputs,fleet_counts,scenario_hash,created_by) values($1,$2,1,'custom',$3,$4,$5,$6) returning id`,
-        [organizationId, `${SIM} Indiana relocation sensitivity`, JSON.stringify(indianaInputs), JSON.stringify({ contractor_owned: 1, standard_rental: 2, newer_rental: 1, all_inclusive: 1 }), indianaHash, owner.id]
+        [organizationId, `${SIM} Indiana relocation sensitivity (not used)`, JSON.stringify(indianaInputs), JSON.stringify({ contractor_owned: 1, standard_rental: 2, newer_rental: 1, all_inclusive: 1 }), indianaHash, owner.id]
       );
       await db.query(`insert into financial_scenario_events(organization_id,financial_scenario_id,actor_user_id,event_type,event_payload) values($1,$2,$3,'saved',$4)`, [organizationId, inserted.rows[0]!.id, owner.id, JSON.stringify({ simulation: SIM, syntheticOnly: true })]);
     }
@@ -1750,7 +1750,7 @@ async function main() {
       ancillaryPermitPendingChargeCount: await counts(`select count(*)::text count from ancillary_service_charge_events where organization_id=$1 and source_reference=$2 and status='pending_authorization'`, [organizationId, permitChargeSource]),
       ancillaryLegacyLinkedDependentCount: await counts(`select ((select count(*) from ancillary_service_charge_events ce join contractor_service_elections e on e.id=ce.contractor_service_election_id and e.organization_id=ce.organization_id where ce.organization_id=$1 and ce.source_reference like $2 and ce.status <> 'cancelled' and e.status='legacy_evidence_required') + (select count(*) from tax_compliance_filings f join contractor_service_elections e on e.id=f.contractor_service_election_id and e.organization_id=f.organization_id where f.organization_id=$1 and e.status='legacy_evidence_required'))::text count`, [organizationId, `${SIM}-permit-charge-1%`]),
       ancillaryTaxFilingCount: await counts(`select count(*)::text count from tax_compliance_filings f join contractor_service_elections e on e.id=f.contractor_service_election_id and e.organization_id=f.organization_id join contract_instances ci on ci.contractor_id=f.contractor_id and ci.organization_id=f.organization_id where f.organization_id=$1 and ci.input_hash like $2`, [organizationId, `${SIM}-contract-%`]),
-      indianaScenarioCount: await counts(`select count(*)::text count from financial_scenarios where organization_id=$1 and name=$2 and inputs->>'indiana_relocation_scenario_enabled'='1'`, [organizationId, `${SIM} Indiana relocation sensitivity`]),
+      indianaScenarioCount: await counts(`select count(*)::text count from financial_scenarios where organization_id=$1 and name=$2 and inputs->>'indiana_relocation_scenario_enabled'='0'`, [organizationId, `${SIM} Indiana relocation sensitivity (not used)`]),
       datatruckImportBatchCount: await counts(`select count(*)::text count from integration_import_batches where organization_id=$1 and batch_reference=$2 and status='approved' and approved_at is not null`, [organizationId, datatruckImport.batchReference]),
       datatruckImportLinkedRowCount: await counts(`select count(*)::text count from integration_import_rows where organization_id=$1 and batch_id=$2 and validation_status='imported_linked'`, [organizationId, datatruckImport.batchId]),
       datatruckImportMappingCount: await counts(`select count(*)::text count from integration_import_rows r join integration_entity_mappings m on m.organization_id=r.organization_id and m.provider=r.provider and m.environment=r.environment and m.entity_type=r.entity_type and m.external_record_id=r.external_record_id and m.revision_identifier=r.revision_identifier where r.organization_id=$1 and r.batch_id=$2 and m.mapping_status='active' and m.approved_at is not null`, [organizationId, datatruckImport.batchId]),
@@ -1794,7 +1794,7 @@ async function main() {
       ['Equipment Group acquisitions financing ledger and credit workflow', invariants.equipmentAcquisitionRecordCount >= 5 && invariants.inHouseFinancingScheduleCount >= 5 && invariants.equipmentFinancingJournalCount >= 228 && invariants.equipmentDelinquencyEventCount === 1 && invariants.equipmentCreditLossAssessmentCount === 1 && invariants.equipmentRecoveryWorkflowCount === 1],
       ['Equipment Group financing portfolio snapshot reconciled', invariants.equipmentPortfolioSnapshotCount === 1 && invariants.equipmentPortfolioSnapshotScheduleCount === 5 && invariants.equipmentPortfolioSnapshotReconciled],
       ['partial and overdue escrow refund control records', invariants.partialEscrowRefundCount === 1 && invariants.overdueOpenEscrowAccountCount >= 1],
-      ['ancillary elections insurance cancellation permit transaction tax filings and Indiana scenario', invariants.ancillaryLifecycleElectionCount === 5 && invariants.ancillaryLegacyLinkedDependentCount === 0 && invariants.ancillaryCancelledInsuranceCount === 1 && invariants.ancillaryPermitPendingChargeCount === 1 && invariants.ancillaryTaxFilingCount === 5 && invariants.indianaScenarioCount === 1],
+      ['ancillary elections insurance cancellation permit transaction tax filings and dormant Indiana not-used scenario', invariants.ancillaryLifecycleElectionCount === 5 && invariants.ancillaryLegacyLinkedDependentCount === 0 && invariants.ancillaryCancelledInsuranceCount === 1 && invariants.ancillaryPermitPendingChargeCount === 1 && invariants.ancillaryTaxFilingCount === 5 && invariants.indianaScenarioCount === 1],
       ['Datatruck application-path import lifecycle evidence linked', invariants.datatruckImportBatchCount === 1 && invariants.datatruckImportLinkedRowCount === datatruckImport.rowCount && invariants.datatruckImportMappingCount === datatruckImport.rowCount && invariants.datatruckImportedFreightCount === datatruckImport.freightCount && invariants.datatruckDeliveryEvidenceCount === datatruckImport.freightCount && invariants.datatruckActiveAssignmentCount === 1 && invariants.datatruckIndependentApprovalChainCount === datatruckImport.freightCount],
       ['KPI snapshots computed', invariants.kpiSnapshotCount > 0],
       ['journal evidence includes lifecycle postings', invariants.journalEntryEvidenceCount >= 40],

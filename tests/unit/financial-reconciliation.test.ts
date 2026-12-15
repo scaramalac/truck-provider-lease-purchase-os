@@ -49,7 +49,7 @@ describe('final synthetic financial reconciliation', () => {
     expect(portfolio.unapprovedAnnualNetContributionCents).toBe(24000);
   });
 
-  it('reconciles every program profit bridge exactly after ancillary, Indiana, escrow-interest and incremental entity expenses', () => {
+  it('reconciles every program profit bridge exactly after ancillary, dormant Indiana, escrow-interest and incremental entity expenses', () => {
     const inputs = {
       equipment_group_enabled: 0,
       indiana_relocation_scenario_enabled: 1,
@@ -71,7 +71,7 @@ describe('final synthetic financial reconciliation', () => {
       expect(result.profitAfterSeparatelyModeledCostsAnnual).toBeCloseTo(result.profitBeforeSeparatelyModeledCostsAnnual - 2100, 2);
       expect(result.profitAfterSeparatelyModeledCostsMonthly).toBeCloseTo(result.profitAfterSeparatelyModeledCostsAnnual / 12, 2);
       expect(result.ancillaryCatalog.totalNetAnnual).toBe(240);
-      expect(result.indianaRelocationComparison.scenarioEnabled).toBe(true);
+      expect(result.indianaRelocationComparison.scenarioEnabled).toBe(false);
     }
   });
 

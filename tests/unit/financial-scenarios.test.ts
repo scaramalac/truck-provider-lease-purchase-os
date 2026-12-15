@@ -12,7 +12,7 @@ const validPayload = {
   scenarioType: 'custom' as const,
   inputs: {
     annual_freight_revenue_per_truck: 500000,
-    indiana_relocation_scenario_enabled: 1,
+    indiana_relocation_scenario_enabled: 0,
     ancillary_service_catalog: [permitRegressionInput(1, 1)],
     separately_modeled_cost_entity_allocations: { equipment_recovery_remarketing_cost_annual: 'equipment_owner' as const }
   },
@@ -20,7 +20,7 @@ const validPayload = {
 };
 
 describe('financial scenario server validation and permission separation', () => {
-  it('accepts complete ancillary catalog, entity allocation, and Indiana assumptions', () => {
+  it('accepts complete ancillary catalog, entity allocation, and dormant Indiana assumptions', () => {
     expect(() => validateFinancialScenarioPayload(validPayload)).not.toThrow();
   });
 
@@ -96,6 +96,12 @@ describe('financial scenario server validation and permission separation', () =>
     expect(permissionMigration).toContain("'financial_controller'");
     const auditorMigration = readFileSync('db/migrations/0079_readonly_financial_auditor.sql', 'utf8');
     expect(auditorMigration.indexOf('insert into permissions')).toBeLessThan(auditorMigration.indexOf('insert into role_permissions'));
+  });
+
+  it('rejects any enabled Indiana relocation scenario because Illinois is permanent', () => {
+    const payload = structuredClone(validPayload);
+    payload.inputs.indiana_relocation_scenario_enabled = 1;
+    expect(() => validateFinancialScenarioPayload(payload)).toThrow(/Indiana relocation is not used/);
   });
 
 });

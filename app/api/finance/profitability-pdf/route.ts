@@ -61,7 +61,7 @@ export async function POST(request: Request) {
     doc.text(`Independent equipment-lessor net: $${fleet.annualEquipmentLessorNetIndependentScenario.toLocaleString()}`);
     doc.text(`Working capital requirement: $${fleet.workingCapitalRequirement.toLocaleString()}`);
     doc.text(`IFTA commercial administration net: $${fleet.supplementalIftaCommercialNetAnnual.toLocaleString()}; supplemental insurance net: $${fleet.supplementalPhysicalDamageInsuranceNetAnnual.toLocaleString()}`);
-    doc.text(`Indiana modeled fleet savings: $${fleet.indianaModeledFleetSavingsAnnual.toLocaleString()}; relocation break-even months: ${fleet.indianaRelocationComparison.relocationBreakEvenMonths ?? "insufficient savings"}`);
+    doc.text(`Indiana relocation: NOT USED — Illinois permanent; modeled fleet savings $${fleet.indianaModeledFleetSavingsAnnual.toLocaleString()}; break-even ${fleet.indianaRelocationComparison.relocationBreakEvenMonths ?? "not applicable"}`);
     doc.text('Government taxes/fees are pass-through items excluded from carrier profit. Insurance and IFTA charges remain inactive pending insurer, licensing, counsel, and state review.');
     if (fleet.equipmentGroupPortfolio.enabled && 'acquisition' in fleet.equipmentGroupPortfolio) {
       const eg = fleet.equipmentGroupPortfolio;

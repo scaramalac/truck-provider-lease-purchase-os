@@ -309,6 +309,8 @@ export function ancillaryContribution(inputs: FinancialInputs) {
   };
 }
 
+export const INDIANA_RELOCATION_NOT_USED = true;
+
 export function indianaRelocationComparison(inputs: FinancialInputs) {
   const ancillary = ancillaryContribution(inputs);
   const illinoisLiabilityAnnual = inputs.liability_insurance_weekly * WEEKS_PER_YEAR;
@@ -323,7 +325,7 @@ export function indianaRelocationComparison(inputs: FinancialInputs) {
   const registrationLicensingExpense = inputs.indiana_registration_licensing_expense_annual;
   const compensationChange = inputs.indiana_authorized_insurance_compensation_change_annual;
   const carrierRecurringProfitImpact = carrierRetainedSavings + compensationChange - recurringOperatingCostIncrease - registrationLicensingExpense;
-  const enabled = inputs.indiana_relocation_scenario_enabled === 1;
+  const enabled = inputs.indiana_relocation_scenario_enabled === 1 && !INDIANA_RELOCATION_NOT_USED;
   const firstYearProfitImpact = enabled ? carrierRecurringProfitImpact - inputs.indiana_relocation_one_time_cost : 0;
   const subsequentYearProfitImpact = enabled ? carrierRecurringProfitImpact : 0;
   const monthlySavings = grossInsuranceAndOperatingSavings / MONTHS_PER_YEAR;
@@ -331,25 +333,25 @@ export function indianaRelocationComparison(inputs: FinancialInputs) {
     scenarioEnabled: enabled,
     illinoisLiabilityInsuranceAnnual: roundMoney(illinoisLiabilityAnnual),
     illinoisPhysicalDamageActualPremiumAnnual: roundMoney(illinoisPhysicalDamageAnnual),
-    indianaModeledLiabilitySavingsAnnual: roundMoney(liabilitySavings),
-    indianaModeledPhysicalDamageSavingsAnnual: roundMoney(physicalDamageSavings),
-    indianaOtherOperatingSavingsAnnual: roundMoney(otherSavings),
-    indianaTotalModeledAnnualSavings: roundMoney(grossInsuranceAndOperatingSavings),
-    indianaTotalModeledMonthlySavings: roundMoney(monthlySavings),
-    contractorPremiumSavingsAnnual: roundMoney(contractorPremiumSavings),
-    carrierRetainedInsuranceSavingsAnnual: roundMoney(carrierRetainedSavings),
-    authorizedInsuranceCompensationChangeAnnual: roundMoney(compensationChange),
-    registrationLicensingExpenseAnnual: roundMoney(registrationLicensingExpense),
-    recurringOperatingCostIncreaseAnnual: roundMoney(recurringOperatingCostIncrease),
+    indianaModeledLiabilitySavingsAnnual: roundMoney(enabled ? liabilitySavings : 0),
+    indianaModeledPhysicalDamageSavingsAnnual: roundMoney(enabled ? physicalDamageSavings : 0),
+    indianaOtherOperatingSavingsAnnual: roundMoney(enabled ? otherSavings : 0),
+    indianaTotalModeledAnnualSavings: roundMoney(enabled ? grossInsuranceAndOperatingSavings : 0),
+    indianaTotalModeledMonthlySavings: roundMoney(enabled ? monthlySavings : 0),
+    contractorPremiumSavingsAnnual: roundMoney(enabled ? contractorPremiumSavings : 0),
+    carrierRetainedInsuranceSavingsAnnual: roundMoney(enabled ? carrierRetainedSavings : 0),
+    authorizedInsuranceCompensationChangeAnnual: roundMoney(enabled ? compensationChange : 0),
+    registrationLicensingExpenseAnnual: roundMoney(enabled ? registrationLicensingExpense : 0),
+    recurringOperatingCostIncreaseAnnual: roundMoney(enabled ? recurringOperatingCostIncrease : 0),
     carrierRecurringProfitImpactAnnual: roundMoney(enabled ? carrierRecurringProfitImpact : 0),
     firstYearProfitImpact: roundMoney(firstYearProfitImpact),
     subsequentYearProfitImpact: roundMoney(subsequentYearProfitImpact),
-    relocationOneTimeCost: roundMoney(inputs.indiana_relocation_one_time_cost),
+    relocationOneTimeCost: roundMoney(enabled ? inputs.indiana_relocation_one_time_cost : 0),
     relocationBreakEvenMonths: enabled && carrierRecurringProfitImpact > 0 ? roundMoney(inputs.indiana_relocation_one_time_cost / (carrierRecurringProfitImpact / MONTHS_PER_YEAR)) : null,
     supplementalNetContributionBeforeRelocationSavings: roundMoney(ancillary.iftaNet + ancillary.physicalDamageInsuranceNet),
-    historicalAgreementTreatment: 'Illinois historical agreements and addresses remain unchanged; Indiana is a separate effective-dated scenario only',
-    factualActivationRequirement: 'actual garaging, operational substance, registration, insurance, tax and jurisdiction evidence required before production changes',
-    status: 'MODELING ONLY — genuine Indiana operations, filings, insurance eligibility, licensing, tax, employment/contractor-classification, and counsel review required before activation'
+    historicalAgreementTreatment: 'Illinois historical agreements and addresses remain unchanged; Indiana relocation is not used',
+    factualActivationRequirement: 'not applicable — Indiana relocation is not used because Illinois is permanent under the owner decision',
+    status: 'NOT USED — Illinois is permanent under the owner decision; Indiana relocation machinery is retained but inactive, no relocation scenario is populated, and no Indiana assumption affects carrier economics'
   };
 }
 

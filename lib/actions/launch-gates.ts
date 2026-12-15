@@ -31,6 +31,7 @@ export async function submitLaunchGateApprovalAction(formData: FormData) {
     if (artifactHash && evidence.rows[0].sha256 !== artifactHash.toLowerCase()) throw new Error('Artifact hash does not match evidence document SHA-256');
     const gate = await db.query<{ code: string }>('select code from launch_gates where id=$1 and organization_id=$2', [launchGateId, context.organizationId]);
     if (!gate.rows[0]) redirect('/compliance?error=launch-gate-not-found');
+    if (gate.rows[0].code === 'indiana_relocation_activation') redirect('/compliance?error=indiana-relocation-not-used-illinois-permanent');
     const approval = await db.query<{ id: string }>(
       `insert into launch_gate_approvals(organization_id,launch_gate_id,approver_user_id,approver_role,status,evidence_document_id,artifact_hash,conditions)
        values($1,$2,$3,$4,$5,$6,$7,$8) returning id`,

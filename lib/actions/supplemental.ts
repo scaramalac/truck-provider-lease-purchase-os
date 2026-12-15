@@ -100,8 +100,8 @@ export async function updateRelocationTaskAction(formData: FormData) {
   const notes = requiredString(formData, 'completionNotes');
   const evidenceDocumentId = optionalString(formData, 'evidenceDocumentId');
   const effectiveDate = supplementalDate(formData, 'effectiveDate');
+  if (status !== 'not_applicable' || evidenceDocumentId || effectiveDate) redirect('/compliance?supplemental_error=relocation-not-used-illinois-permanent');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    if (status === 'completed' && !evidenceDocumentId) redirect('/compliance?supplemental_error=relocation-evidence-required');
     await requireEvidenceDocument(db, context.organizationId, evidenceDocumentId);
     const updated = await db.query<{ id: string }>(
       `update business_relocation_tasks set status=$3,evidence_document_id=$4,completion_notes=$5,effective_date=$6::date,updated_at=now()

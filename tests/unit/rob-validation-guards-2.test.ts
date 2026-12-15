@@ -198,3 +198,15 @@ describe('validation guards — tier 1+2 sweep across files', () => {
     }))).rejects.toThrow('redirect:/escrow-reserves?error=transaction-not-found');
   });
 });
+
+it('supplemental: relocation status reactivation is fail-closed because Indiana is not used', async () => {
+  await expect(updateRelocationTaskAction(form({
+    relocationTaskId: ZERO_UUID, status: 'in_progress', completionNotes: 'x'
+  }))).rejects.toThrow('redirect:/compliance?supplemental_error=relocation-not-used-illinois-permanent');
+});
+
+it('supplemental: relocation evidence population is fail-closed because Indiana is not used', async () => {
+  await expect(updateRelocationTaskAction(form({
+    relocationTaskId: ZERO_UUID, status: 'not_applicable', completionNotes: 'x', evidenceDocumentId: ZERO_UUID
+  }))).rejects.toThrow('redirect:/compliance?supplemental_error=relocation-not-used-illinois-permanent');
+});

@@ -3,7 +3,7 @@ import type { PoolClient } from 'pg';
 import JSZip from 'jszip';
 import type { ContractTransactionPayload } from './field-dictionary';
 import { CONTRACT_FIELD_DICTIONARY, CONTRACT_FIELD_DICTIONARY_VERSION, validateContractTransactionPayload } from './field-dictionary';
-import { selectApplicableContractDocuments } from './document-selection';
+import { INTERNAL_POLICY_OR_CHECKLIST_SLUGS, selectApplicableContractDocuments } from './document-selection';
 import { populateTemplateSections, renderGeneratedArtifacts, scanUnresolvedContractFields, sha256, transactionControlSection, validateCrossDocumentConsistency, DOCUMENT_FIELD_MAPPINGS } from './rendering';
 import { safeFilename } from '@/lib/legal-document-access';
 import { syncLegalWorkflowChecklistFromAuthoritativeFacts } from '@/lib/legal-workflow/persistence';
@@ -242,7 +242,7 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
     source_record_references: { contractorId: transactionInput.contractor_id, programOptionId: transactionInput.program_option_id, tractorEquipmentUnitId: transactionInput.tractor_equipment_unit_id, trailerEquipmentUnitId: transactionInput.trailer_equipment_unit_id, businessConfigurationVersionId: transactionInput.payload.businessConfigurationSnapshot.configVersionId, ancillaryElectionIds: transactionInput.payload.ancillaryServiceElections.map((service) => service.electionId), ancillaryPriceVersionIds: transactionInput.payload.ancillaryServiceElections.map((service) => service.priceVersionId) },
     structured_field_sources: CONTRACT_FIELD_DICTIONARY.map((field) => ({ key: field.key, required: field.required, source: field.source, validation: field.validation, crossDocumentDependencies: field.crossDocumentDependencies })),
     unresolved_field_summary: manifestDocuments.reduce((summary, document) => ({ total: summary.total + document.unresolved_field_count, executionBlockers: summary.executionBlockers + document.unresolved_execution_blocker_count, intentionalFutureEventBlanks: summary.intentionalFutureEventBlanks + document.intentional_future_event_blank_count }), { total: 0, executionBlockers: 0, intentionalFutureEventBlanks: 0 }),
-    omitted_internal_policy_or_checklist_documents: ['same-day-launch-readiness-checklist','downtime-repair-market-hardship-policy','indiana-relocation-governance-checklist'],
+    omitted_internal_policy_or_checklist_documents: [...INTERNAL_POLICY_OR_CHECKLIST_SLUGS].sort(),
     documents: manifestDocuments
   };
   const manifestHash = sha256(canonicalJson(manifest));

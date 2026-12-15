@@ -1431,6 +1431,8 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(m).not.toContain('program modeling assumptions');
     expect(m).not.toContain('$[0.12]');
     expect(m).toContain('Contractor contributes $0.12 per total mile');
+    expect(m).toContain('The reserve cap is $10,000.');
+    expect(m).not.toContain('$[10,000]');
 
     const walk = documents.find((entry) => entry.slug === 'walk-away-lease-option-addendum');
     if (!walk) throw new Error('missing walk-away addendum');
@@ -1459,6 +1461,49 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(c).not.toContain('state it here: tarp');
     expect(c).not.toContain('tarp $[____]');
     expect(c).not.toContain('[100]%');
+  });
+
+
+  it('COORD-W4 C5 conforms payment brackets, Indiana not-used forms, completion statistics, and zero-charge keying', () => {
+    const ded = documents.find((entry) => entry.slug === 'settlement-deduction-chargeback-authorization');
+    if (!ded) throw new Error('missing settlement deduction authorization');
+    const d = sourceText(ded.sections);
+    expect(d).toContain('walk-away lease payment: $[500–850] weekly');
+    expect(d).not.toContain('$[750–850]');
+    const walkaway = sourceText(documents.find((entry) => entry.slug === 'walk-away-lease-option-addendum')!.sections);
+    expect(walkaway).toContain('Weekly walk-away lease payment: $[500–850 modeled range]');
+    expect(JSON.stringify(documents)).not.toContain('750–850');
+
+    const cost = sectionBody('driver-facing-total-cost-disclosure', '2. Truck cost disclosure');
+    expect(cost).toContain('accelerated ownership track $[500–750] or walk-away lease track $[500–850]');
+    expect(cost).toContain('Purchase option: $0 under the accelerated ownership track');
+    expect(cost).toContain('Finance-charge equivalent: $0');
+    expect(cost).not.toContain('Purchase option: $[____]');
+    expect(cost).not.toContain('Finance-charge equivalent: $[____]');
+
+    const driver = documents.find((entry) => entry.slug === 'driver-facing-total-cost-disclosure');
+    if (!driver) throw new Error('missing driver-facing disclosure');
+    const outcome = sectionBody('driver-facing-total-cost-disclosure', '7. Company outcome disclosure');
+    expect(outcome).toContain('not applicable — no mature cohort data exists');
+    expect(outcome).toContain('No completion history exists yet');
+    expect(outcome).toContain('must not be filled with estimates, projections, or selectively observed short-term outcomes');
+    expect(outcome).not.toContain('[____%]');
+
+    for (const slug of ['indiana-relocation-governance-checklist', 'indiana-relocation-evidence-artifact-set']) {
+      const controlled = documents.find((entry) => entry.slug === slug);
+      if (!controlled) throw new Error(`missing ${slug}`);
+      const text = sourceText(controlled.sections);
+      expect(text).toContain('NOT USED — Illinois is permanent under the owner decision');
+      expect(text).toContain('inactive version-controlled machinery');
+      expect(text).toContain('must not be populated, activated, relied on, or represented as a pending relocation plan');
+    }
+    const artifacts = sourceText(documents.find((entry) => entry.slug === 'indiana-relocation-evidence-artifact-set')!.sections);
+    for (const label of ['TP-LP-047-A', 'TP-LP-047-B', 'TP-LP-047-C', 'TP-LP-047-D', 'TP-LP-047-E', 'TP-LP-047-F']) expect(artifacts).toContain(label);
+
+    const illinois = sectionBody('illinois-compliance-structural-addendum', '8. Illinois prepayment-charge control');
+    expect(illinois).toContain('unearned finance-charge equivalent where applicable (never applicable — no finance charge exists under zero-charge pure amortization)');
+    const accelerated = sectionBody('lease-purchase-agreement', '5. Weekly payment and startup deferral');
+    expect(accelerated).toContain('mandatory financing-cost disclosure before signing (never applicable — no finance charge exists under zero-charge pure amortization)');
   });
 
 });

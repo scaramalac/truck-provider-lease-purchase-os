@@ -95,7 +95,7 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
   await insuranceCancelForm.getByRole('button', { name: 'Record modeling cancellation' }).click();
   await expect(page.getByText('Synthetic supplemental control update recorded')).toBeVisible();
   const relocationForm = page.locator('form:has(select[name="relocationTaskId"])');
-  await relocationForm.locator('select[name="status"]').selectOption('in_progress');
+  await relocationForm.locator('select[name="status"]').selectOption('not_applicable');
   await relocationForm.locator('input[name="completionNotes"]').fill('Synthetic checklist workflow regression note.');
   await relocationForm.getByRole('button', { name: 'Update checklist' }).click();
   await expect(page.getByText('Synthetic supplemental control update recorded')).toBeVisible();

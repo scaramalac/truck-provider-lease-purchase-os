@@ -204,10 +204,10 @@ async function main() {
             activation_status: 'insurer_counsel_and_insurance_licensing_review_required'
           },
           indiana_relocation: {
+            not_used: true, not_used_reason: 'Illinois is permanent under the owner decision; Indiana relocation machinery is retained but inactive',
             illinois_and_indiana_records_must_be_effective_dated: true,
             address_change_alone_does_not_establish_eligibility_or_governing_law: true,
-            editable_insurance_savings_scenarios_percent: ['0','10','15','20','25','30','35','40'],
-            activation_status: 'actual_indiana_addresses_effective_dates_operations_filings_and_counsel_review_required'
+            editable_insurance_savings_scenarios_percent: [], activation_status: 'not_used_illinois_permanent_owner_decision'
           }
         },
         financial_rounding_rules_subject_to_accounting_approval: {
@@ -613,7 +613,7 @@ async function main() {
       const entityId = truckProviderEntity.rows[0].id;
       const locations = [
         ['principal', 'IL', '601 N East St', '', 'Gardner', '60424', '2026-01-01', null, 'active_synthetic'],
-        ['operations', 'IN', 'Indiana address pending', '', 'Pending', '00000', '2027-01-01', null, 'pending_verification']
+        ['operations', 'IN', 'Indiana address not used', '', 'Not used', '00000', '2027-01-01', null, 'rejected']
       ];
       for (const [locationType, state, line1, line2, city, postal, effectiveFrom, effectiveTo, status] of locations) {
         const existingLocation = await db.query(`select id from company_location_records where organization_id=$1 and legal_entity_id=$2 and location_type=$3 and state_code=$4 and effective_from=$5`, [organizationId, entityId, locationType, state, effectiveFrom]);
@@ -621,14 +621,14 @@ async function main() {
           await db.query(
             `insert into company_location_records(organization_id,legal_entity_id,location_type,state_code,address_line_1,address_line_2,city,postal_code,effective_from,effective_to,status,notes,synthetic)
              values($1,$2,$3,$4,$5,$6,$7,$8,$9::date,$10::date,$11,$12,true)`,
-            [organizationId, entityId, locationType, state, line1, line2, city, postal, effectiveFrom, effectiveTo, status, state === 'IN' ? 'Placeholder only; actual Indiana address and effective date must be obtained before activation.' : 'Synthetic representation of current management-provided Illinois address.']
+            [organizationId, entityId, locationType, state, line1, line2, city, postal, effectiveFrom, effectiveTo, status, state === 'IN' ? 'NOT USED — Illinois is permanent under the owner decision; this inactive controlled record is rejected and never evidences Indiana operations.' : 'Synthetic representation of current management-provided Illinois address.']
           );
         }
       }
       const jurisdictionRows = [
         ['formation', 'IL', '2026-01-01', null, 'active_synthetic', 'Synthetic representation of current Illinois formation/jurisdiction baseline; verify against formation records.'],
         ['principal_operations', 'IL', '2026-01-01', null, 'active_synthetic', 'Synthetic representation of current Illinois operations baseline.'],
-        ['principal_operations', 'IN', '2027-01-01', null, 'pending_verification', 'Placeholder only; actual Indiana operations and effective date required.'],
+        ['principal_operations', 'IN', '2027-01-01', null, 'rejected', 'NOT USED — Illinois is permanent under the owner decision; Indiana operations are inactive controlled machinery only.'],
         ['irp_base', 'IL', '2026-01-01', null, 'active_synthetic', 'Current base jurisdiction requires verification before any transition.'],
         ['ifta_base', 'IL', '2026-01-01', null, 'active_synthetic', 'Current base jurisdiction requires verification before any transition.']
       ];
@@ -657,7 +657,7 @@ async function main() {
       for (const [category, jurisdiction, title] of relocationTasks) {
         await db.query(
           `insert into business_relocation_tasks(organization_id,legal_entity_id,category,jurisdiction,title,status,required_evidence,blocks_activation,synthetic)
-           values($1,$2,$3,$4,$5,'not_started','licensed counsel, agency filing, insurer confirmation, or actual address/effective-date evidence as applicable',true,true)
+           values($1,$2,$3,$4,$5,'not_applicable','NOT USED — Illinois is permanent under the owner decision; no relocation evidence is required or activation-effective',false,true)
            on conflict(organization_id,category,jurisdiction,title) do nothing`,
           [organizationId, entityId, category, jurisdiction, title]
         );
@@ -674,13 +674,13 @@ async function main() {
       ['production_enrollment', 'Production contractor enrollment', 'All legal, security, accounting, operational, data, and technical launch gates'],
       ['ifta_charge_activation', 'IFTA administration charge activation', 'Truth-in-Leasing/state/counsel review, exact contractor disclosure, reconciliation/refund controls, duplicate-charge review, and written management approval'],
       ['supplemental_insurance_charge_activation', 'Supplemental insurance charge activation', 'Insurer approval, applicable insurance licensing evidence, counsel-approved compensation/disclosure structure, contractor choice preservation, cancellation/proration controls, and written management approval'],
-      ['indiana_relocation_activation', 'Indiana relocation activation', 'Actual Indiana addresses/effective dates, genuine operations evidence, all activation-blocking relocation checklist evidence, agency/insurance/tax/counsel verification, and written management approval']
+      ['indiana_relocation_activation', 'Indiana relocation activation', 'NOT USED — Illinois is permanent under the owner decision; the gate is documented not applicable and cannot activate relocation']
     ];
     for (const [code, name, evidence] of gates) {
       await db.query(
         `insert into launch_gates(organization_id,code,name,status,evidence_requirements)
-         values($1,$2,$3,'blocked_not_started',$4) on conflict(organization_id,code) do nothing`,
-        [organizationId, code, name, evidence]
+         values($1,$2,$3,$5,$4) on conflict(organization_id,code) do nothing`,
+        [organizationId, code, name, evidence, code === 'indiana_relocation_activation' ? 'not_applicable_documented' : 'blocked_not_started']
       );
     }
 
@@ -781,7 +781,7 @@ async function main() {
     );
     await db.query(
       `insert into regulatory_change_register(organization_id,jurisdiction,topic,source_title,source_url,change_summary,impact_assessment,status,owner_user_id,owner_role_code,review_deadline,synthetic)
-       values($1,'Federal/Illinois/Indiana','Lease-purchase deductions, escrow, contractor classification and relocation','Synthetic initial counsel-review placeholder','', 'No regulatory conclusion is represented. This row tracks required counsel review of Truth-in-Leasing, state classification, escrow, tax, insurance and relocation requirements.','Potentially material to contract execution, deductions, escrow and Indiana relocation.','counsel_review',$2,'legal_counsel',date '2027-01-31',true)
+       values($1,'Federal/Illinois','Lease-purchase deductions, escrow, and contractor classification','Synthetic initial counsel-review placeholder','', 'No regulatory conclusion is represented. This row tracks required counsel review of Truth-in-Leasing, Illinois classification, escrow, tax, and insurance requirements. Indiana relocation is not used because Illinois is permanent under the owner decision.','Potentially material to contract execution, deductions, and escrow.','counsel_review',$2,'legal_counsel',date '2027-01-31',true)
        on conflict(organization_id,jurisdiction,topic,source_title) do nothing`, [organizationId, ownerId]
     );
     await db.query(

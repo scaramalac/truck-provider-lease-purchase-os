@@ -94,7 +94,7 @@ describe('transaction-specific contract generation', () => {
     const errors = validateContractTransactionPayload(invalid);
     expect(errors.join('\n')).toContain('purchasePriceCents must be between $30,000 and $70,000');
     expect(errors.join('\n')).toContain('downPaymentCents must be safe nonnegative integer cents');
-    expect(errors.join('\n')).toContain('weeklyPaymentCents must be between $500 and $750');
+    expect(errors.join('\n')).toContain('weeklyPaymentCents must be between $500 and $750 for the selected transaction type');
     expect(errors.join('\n')).toContain('paymentTermMonths must be 12, 18, 24, 30, or 36');
     expect(errors.join('\n')).toContain('tractorVin must be 8–32 characters');
     expect(errors.join('\n')).toContain('lessorIndependenceConfirmed');
@@ -118,7 +118,7 @@ describe('transaction-specific contract generation', () => {
     expect(slugs).not.toContain('tire-reserve-agreement');
     expect(slugs).not.toContain('same-day-launch-readiness-checklist');
     expect(slugs).not.toContain('downtime-repair-market-hardship-policy');
-    expect(slugs).not.toContain('indiana-relocation-governance-checklist');
+    expect(slugs).not.toEqual(expect.arrayContaining(['indiana-relocation-governance-checklist','indiana-relocation-evidence-artifact-set']));
     const walkaway = selectApplicableContractDocuments(basePayload({ transactionType: 'walkaway_lease', trailerRentalElection: false, weeklyTrailerRentCents: 0, insuranceElections: { tractorPhysicalDamage: false, trailerPhysicalDamage: false, occupationalAccident: false, nonTruckingLiability: false }, escrowReserveElections: { maintenanceReserve: false, tireReserve: false, securityEscrow: false } }));
     expect(walkaway.map((document) => document.slug)).not.toContain('lease-purchase-agreement');
     expect(walkaway.map((document) => document.slug)).toContain('walk-away-lease-option-addendum');
@@ -450,5 +450,11 @@ describe('transaction-specific contract generation', () => {
       }
     });
   }, 180_000);
+
+  it('enforces transaction-type-aware weekly payment hard bounds', () => {
+    expect(validateContractTransactionPayload(basePayload({ transactionType: 'walkaway_lease', weeklyPaymentCents: 85_000, paymentTermMonths: 12, paymentTermWeeks: 52, purchasePriceCents: 85_000 * 52 + 100, residualAmountCents: 100, financingChargeCents: 0, nominalAnnualFinancingRatePercent: 0 }))).toEqual([]);
+    expect(validateContractTransactionPayload(basePayload({ transactionType: 'walkaway_lease', weeklyPaymentCents: 85_001 })).join('\n')).toContain('weeklyPaymentCents must be between $500 and $850 for the selected transaction type');
+    expect(validateContractTransactionPayload(basePayload({ weeklyPaymentCents: 75_001 })).join('\n')).toContain('weeklyPaymentCents must be between $500 and $750 for the selected transaction type');
+  });
 
 });

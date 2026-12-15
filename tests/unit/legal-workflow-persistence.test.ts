@@ -76,7 +76,7 @@ describe('Phase 11 legal workflow persistence', () => {
     expect(Number(counts.rows[0]!.conditional)).toBeGreaterThan(0);
     expect(Number(counts.rows[0]!.notApplicable)).toBeGreaterThan(0);
     expect(Number(counts.rows[0]!.notYetApplicable)).toBeGreaterThan(0);
-    expect(Number(counts.rows[0]!.internalOnly)).toBe(internalOnlyDocumentCount);
+    expect(Number(counts.rows[0]!.internalOnly)).toBe(internalOnlyDocumentCount - 2);
     expect(Number(counts.rows[0]!.blocked)).toBeGreaterThan(30);
 
     const repeat = await systemDb(async (db) => syncLegalWorkflowChecklist(db, { organizationId, contractorId, contractInstanceId, facts }));
