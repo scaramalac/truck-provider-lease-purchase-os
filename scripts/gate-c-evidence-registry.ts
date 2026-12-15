@@ -1886,7 +1886,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-076",
     file: "tests/unit/runtime-privilege-governance.test.ts",
-    line: 78,
+    line: 97,
     sqlSha256: "f5068cc4d034cb7ba362adb2c447e3a83dee3600f2a35f79d4e379045f7bee51",
     wrapper: "systemDb",
     targetTables: [],

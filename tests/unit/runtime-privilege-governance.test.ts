@@ -7,6 +7,17 @@ import { suffix } from './helpers';
 describe('runtime privilege governance', () => {
   it('keeps every append-only trigger table in the migration-maintained privilege registry', async () => {
     await systemDb(async (db) => {
+      const triggerUniverse = await db.query<{ count: string }>(
+        `select count(distinct c.relname)::text count
+           from pg_trigger t
+           join pg_class c on c.oid=t.tgrelid
+           join pg_namespace n on n.oid=c.relnamespace
+           join pg_proc p on p.oid=t.tgfoid
+          where not t.tgisinternal
+            and n.nspname='public'
+            and p.proname='prevent_update_delete'`
+      );
+      expect(Number(triggerUniverse.rows[0]!.count)).toBeGreaterThan(0);
       const result = await db.query<{ table_name: string }>(
         `select distinct c.relname table_name
            from pg_trigger t
@@ -41,6 +52,14 @@ describe('runtime privilege governance', () => {
 
   it('requires every security definer function to have an explicit runtime execution decision', async () => {
     await systemDb(async (db) => {
+      const securityDefinerUniverse = await db.query<{ count: string }>(
+        `select count(*)::text count
+           from pg_proc p
+           join pg_namespace n on n.oid=p.pronamespace
+          where n.nspname='public'
+            and p.prosecdef`
+      );
+      expect(Number(securityDefinerUniverse.rows[0]!.count)).toBeGreaterThan(0);
       const missing = await db.query<{ function_identity: string }>(
         `select format('%I.%I(%s)',n.nspname,p.proname,oidvectortypes(p.proargtypes)) function_identity
            from pg_proc p
