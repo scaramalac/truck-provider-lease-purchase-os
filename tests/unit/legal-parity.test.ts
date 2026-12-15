@@ -1341,4 +1341,37 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(v).toContain('vendor documented rate with no markup, itemized by inspection type and date');
   });
 
+  it('COORD-W4 C1 ships RR-017 Variant A zero-charge amortization and purchase-option $0', () => {
+    // Binding P0-3 owner matrix: purchase-option $0 fully amortized, zero finance charge.
+    const eqs = documents.find((entry) => entry.slug === 'equipment-schedule');
+    if (!eqs) throw new Error('missing equipment schedule');
+    const e = sourceText(eqs.sections);
+    expect(e).toContain('Purchase-option amount at completion: $0');
+    expect(e).toContain('fully amortized through the scheduled payments');
+    expect(e).toContain('Finance-charge equivalent: $0');
+    expect(e).toContain('zero-charge pure amortization');
+    expect(e).not.toContain('Finance-charge equivalent, if any: $[____]');
+    expect(e).not.toContain('Implicit annualized cost estimate, if any: [____%]');
+
+    // Variant A canon verbatim in TP-LP-003.
+    const accel = documents.find((entry) => entry.slug === 'lease-purchase-agreement');
+    if (!accel) throw new Error('missing accelerated ownership agreement');
+    const a = sourceText(accel.sections);
+    expect(a).toContain('the entire remainder is principal-equivalent purchase credit');
+    expect(a).toContain('No interest, finance charge, rent, or time-price differential accrues at any time');
+    expect(a).toContain('disclosed entirely within the cash price as the itemized markup over acquisition cost');
+    expect(a).not.toContain('Where any financing charge, interest, or lease cost forms part of the transaction economics');
+
+    // TP-LP-032 conditional finance blanks resolved to fixed zero-charge positions.
+    const fin = documents.find((entry) => entry.slug === 'equipment-purchase-financial-disclosure');
+    if (!fin) throw new Error('missing financial disclosure');
+    const f = sourceText(fin.sections);
+    expect(f).not.toContain('Stated interest or finance charge, if any');
+    expect(f).not.toContain('Residual or balloon payment, if any: $[____]');
+    expect(f).not.toContain('Purchase-option price: $[____]');
+    expect(f).toContain('Purchase-option price: $0');
+    expect(f).toContain('Total finance-charge equivalent: $0');
+    expect(f).toContain('never applicable');
+  });
+
 });
