@@ -1,4 +1,5 @@
 import { sha256Canonical } from '@/lib/canonical-json';
+import { createSignatureProviderAdapter, type ProviderWebhookEvent } from '@/lib/legal-workflow/signature-provider';
 import {
   createIntegrationRecord,
   integrationControlTotals,
@@ -17,9 +18,15 @@ import {
 
 type FixtureRecord = Omit<IntegrationRecordEnvelope, 'payloadHash'> & { payloadHash?: string };
 
+export type MockProviderWebhookFixture = {
+  event: Record<string, unknown>;
+  secret: string;
+  occurredAtOffsetSeconds?: number;
+};
+
 export type MockProviderFixture = {
   syntheticOnly: true;
-  providers: Partial<Record<IntegrationProviderKey, { records: FixtureRecord[] }>>;
+  providers: Partial<Record<IntegrationProviderKey, { records: FixtureRecord[]; webhookFixtures?: MockProviderWebhookFixture[] }>>;
 };
 
 const providerCapabilities: Record<IntegrationProviderKey, Omit<IntegrationProviderCapabilities, 'provider'>> = {
@@ -90,14 +97,35 @@ function failure(code: string, message: string): IntegrationOperationResult<neve
   return { outcome: 'permanent_failure', synthetic: true, production: false, failure: { category: 'permanent', code, message } };
 }
 
+function objectRows(value: unknown): Record<string, unknown>[] {
+  return Array.isArray(value) ? value.filter((row): row is Record<string, unknown> => typeof row === 'object' && row !== null && !Array.isArray(row)) : [];
+}
+
+function stringField(row: Record<string, unknown>, key: string) {
+  const value = row[key];
+  return typeof value === 'string' && value.length > 0 ? value : null;
+}
+
+function totals(rows: Record<string, unknown>[]) {
+  return { recordCount: rows.length, payloadSha256: sha256Canonical(rows) };
+}
+
+export function validateSyntheticIntegrationWebhookFixture(input: { rawBody: string; secret: string; signature: string }): ProviderWebhookEvent {
+  return createSignatureProviderAdapter('synthetic').validateWebhook({
+    headers: { 'x-synthetic-signature': input.signature },
+    rawBody: input.rawBody,
+    secret: input.secret
+  });
+}
+
 export class MockIntegrationProviderAdapter implements IntegrationProviderAdapter {
   readonly capabilities: IntegrationProviderCapabilities;
-  private readonly records: IntegrationRecordEnvelope[];
+  private readonly records: IntegrationRecordEnvelope[] = [];
 
   constructor(provider: IntegrationProviderKey, fixture: MockProviderFixture) {
     if (!fixture.syntheticOnly) throw new Error('mock integration fixtures must be explicitly synthetic-only');
     this.capabilities = Object.freeze({ provider, ...providerCapabilities[provider] });
-    this.records = (fixture.providers[provider]?.records ?? []).map((record) => {
+    this.records.push(...(fixture.providers[provider]?.records ?? []).map((record) => {
       const normalized = createIntegrationRecord({
         entityType: record.entityType,
         externalRecordId: record.externalRecordId,
@@ -107,7 +135,7 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
       });
       if (record.payloadHash && record.payloadHash !== normalized.payloadHash) throw new Error(`fixture payload hash mismatch for ${provider} ${record.externalRecordId}`);
       return normalized;
-    });
+    }));
   }
 
   private validate(request: IntegrationRequest, operation: IntegrationRequest['operation']) {
@@ -120,6 +148,56 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
     const start = cursorOffset(request.cursor);
     const filtered = this.records.filter((record) => !request.entityType || record.entityType === request.entityType);
     return filtered.slice(start, start + (request.limit ?? 100));
+  }
+
+  private upsertRecord(record: IntegrationRecordEnvelope) {
+    const existing = this.records.findIndex((candidate) => candidate.entityType === record.entityType && candidate.externalRecordId === record.externalRecordId);
+    if (existing >= 0) this.records[existing] = record;
+    else this.records.push(record);
+  }
+
+  private reconcileElectronicSignature(request: IntegrationRequest): IntegrationReconciliationResult | null {
+    // localEnvelopeStates is the synthetic caller-supplied projection of
+    // legal_required_document_instances joined to signature_envelopes. The adapter
+    // compares that read-only projection with provider envelope state and reports
+    // diffs; it never writes legal or signature state.
+    if (!request.payload || !Array.isArray(request.payload.localEnvelopeStates)) return null;
+    const localRows = objectRows(request.payload.localEnvelopeStates).map((row) => ({
+      providerEnvelopeId: stringField(row, 'providerEnvelopeId'),
+      signatureEnvelopeId: stringField(row, 'signatureEnvelopeId'),
+      documentInstanceId: stringField(row, 'requiredDocumentInstanceId') ?? stringField(row, 'documentInstanceId'),
+      status: stringField(row, 'status'),
+      documentSha256: stringField(row, 'documentHash') ?? stringField(row, 'documentSha256')
+    }));
+    const providerRows = this.records
+      .filter((record) => record.entityType === 'contract_envelope')
+      .map((record) => ({
+        providerEnvelopeId: record.externalRecordId,
+        signatureEnvelopeId: stringField(record.payload, 'signatureEnvelopeId'),
+        documentInstanceId: stringField(record.payload, 'requiredDocumentInstanceId') ?? stringField(record.payload, 'documentInstanceId'),
+        status: stringField(record.payload, 'envelopeStatus') ?? stringField(record.payload, 'status'),
+        documentSha256: stringField(record.payload, 'documentHash') ?? stringField(record.payload, 'documentSha256')
+      }));
+    const matches = (left: typeof localRows[number], right: typeof providerRows[number]) =>
+      Boolean(
+        (left.providerEnvelopeId && left.providerEnvelopeId === right.providerEnvelopeId) ||
+        (left.signatureEnvelopeId && left.signatureEnvelopeId === right.signatureEnvelopeId) ||
+        (left.documentInstanceId && left.documentInstanceId === right.documentInstanceId)
+      );
+    const differences: string[] = [];
+    for (const local of localRows) {
+      const provider = providerRows.find((row) => matches(local, row));
+      if (!provider) {
+        differences.push(`legal document instance ${local.documentInstanceId ?? local.providerEnvelopeId ?? 'unknown'} has no provider envelope`);
+        continue;
+      }
+      if (local.status && provider.status && local.status !== provider.status) differences.push(`envelope ${provider.providerEnvelopeId} status differs: legal=${local.status} provider=${provider.status}`);
+      if (local.documentSha256 && provider.documentSha256 && local.documentSha256 !== provider.documentSha256) differences.push(`envelope ${provider.providerEnvelopeId} document hash differs`);
+    }
+    for (const provider of providerRows) {
+      if (!localRows.some((row) => matches(row, provider))) differences.push(`provider envelope ${provider.providerEnvelopeId} has no legal required-document state`);
+    }
+    return { matched: differences.length === 0, expected: totals(localRows), actual: totals(providerRows), differences };
   }
 
   async pull(request: IntegrationRequest): Promise<IntegrationOperationResult<IntegrationPullResult>> {
@@ -144,17 +222,44 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
     if (invalid) return invalid;
     if (!request.payload) return failure('payload_required', 'push requires a canonical payload');
     const payloadSha256 = sha256Canonical(request.payload);
+    const providerReference = `synthetic-${this.capabilities.provider}-${payloadSha256.slice(0, 24)}`;
+    if (this.capabilities.provider === 'electronic_signature') {
+      const documentInstanceId = typeof request.payload.requiredDocumentInstanceId === 'string' ? request.payload.requiredDocumentInstanceId : typeof request.payload.documentInstanceId === 'string' ? request.payload.documentInstanceId : `synthetic-document-${payloadSha256.slice(0, 16)}`;
+      const documentSha256 = typeof request.payload.documentHash === 'string' ? request.payload.documentHash : typeof request.payload.documentSha256 === 'string' ? request.payload.documentSha256 : null;
+      this.upsertRecord(createIntegrationRecord({
+        entityType: 'contract_envelope',
+        externalRecordId: providerReference,
+        revisionIdentifier: 'rev-1',
+        occurredAt: typeof request.payload.occurredAt === 'string' ? request.payload.occurredAt : '2026-01-01T00:00:00.000Z',
+        payload: {
+          synthetic: true,
+          nonbinding: true,
+          requiredDocumentInstanceId: documentInstanceId,
+          documentHash: documentSha256,
+          signatureEnvelopeId: typeof request.payload.signatureEnvelopeId === 'string' ? request.payload.signatureEnvelopeId : null,
+          envelopeStatus: typeof request.payload.envelopeStatus === 'string' ? request.payload.envelopeStatus : 'sent',
+          realProviderField: request.payload.realProviderField ?? null,
+          sourcePayload: request.payload
+        }
+      }));
+    }
     return {
       outcome: 'success',
       synthetic: true,
       production: false,
-      value: { providerReference: `synthetic-${this.capabilities.provider}-${payloadSha256.slice(0, 24)}`, payloadSha256, accepted: true }
+      value: { providerReference, payloadSha256, accepted: true }
     };
   }
 
   async reconcile(request: IntegrationRequest): Promise<IntegrationOperationResult<IntegrationReconciliationResult>> {
     const invalid = this.validate(request, 'reconcile');
     if (invalid) return invalid;
+    const specialized = this.capabilities.provider === 'electronic_signature'
+      ? this.reconcileElectronicSignature(request)
+      : null;
+    if (specialized) {
+      return { outcome: 'success', synthetic: true, production: false, value: specialized };
+    }
     if (!request.expectedControlTotals) return failure('control_totals_required', 'reconciliation requires expected control totals');
     const records = this.selectedRecords(request);
     const actual = integrationControlTotals(records);

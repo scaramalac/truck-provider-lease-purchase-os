@@ -62,6 +62,20 @@
     "electronic_signature": {
       "records": [
         {
+          "entityType": "contract_envelope",
+          "externalRecordId": "sig-phase14-envelope-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-05T14:55:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "nonbinding": true,
+            "requiredDocumentInstanceId": "synthetic-required-document-001",
+            "documentHash": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+            "envelopeStatus": "completed",
+            "realProviderField": "synthetic-provider-field-only"
+          }
+        },
+        {
           "entityType": "signature_evidence",
           "externalRecordId": "sig-phase14-evidence-001",
           "revisionIdentifier": null,
@@ -71,6 +85,18 @@
             "nonbinding": true,
             "envelopeExternalRecordId": "sig-phase14-envelope-001",
             "eventType": "completed"
+          }
+        }
+      ],
+      "webhookFixtures": [
+        {
+          "secret": "synthetic-webhook-fixture-secret",
+          "occurredAtOffsetSeconds": -60,
+          "event": {
+            "eventId": "sig-phase14-webhook-001",
+            "envelopeId": "sig-phase14-envelope-001",
+            "eventType": "completed",
+            "synthetic": true
           }
         }
       ]

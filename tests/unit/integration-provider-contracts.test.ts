@@ -1,13 +1,14 @@
+import { createHmac } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { integrationControlTotals } from '@/lib/integrations/contracts';
+import { integrationControlTotals, type IntegrationProviderKey } from '@/lib/integrations/contracts';
 import { executeIdempotentIntegrationOperation, InMemoryIntegrationIdempotencyStore } from '@/lib/integrations/idempotency';
-import { createMockIntegrationProviderAdapter, type MockProviderFixture } from '@/lib/integrations/mock-providers';
+import { createMockIntegrationProviderAdapter, validateSyntheticIntegrationWebhookFixture, type MockProviderFixture } from '@/lib/integrations/mock-providers';
 import { integrationRetryDelayMs, shouldRetryIntegrationResult, syntheticIntegrationRetryPolicy } from '@/lib/integrations/retry';
 
 const fixture = JSON.parse(readFileSync('scripts/fixtures/phase14-integration-providers.json', 'utf8')) as MockProviderFixture;
 
-function request(provider: 'datatruck' | 'eld_provider' | 'gps_provider' | 'accounting_system' | 'electronic_signature', operation: 'pull' | 'push' | 'reconcile') {
+function request(provider: IntegrationProviderKey, operation: 'pull' | 'push' | 'reconcile') {
   return { provider, operation, environment: 'development' as const, idempotencyKey: `phase14-${provider}-${operation}` };
 }
 
@@ -65,6 +66,86 @@ describe('Phase 14 synthetic integration provider contracts', () => {
     if (result.outcome !== 'success') throw new Error('expected success');
     expect(result.value.providerReference).toMatch(/^synthetic-accounting_system-/);
     expect(result.production).toBe(false);
+  });
+
+  it('simulates electronic-signature send-envelope pushes and pulls envelope status records', async () => {
+    const emptySignatureFixture: MockProviderFixture = { syntheticOnly: true, providers: { electronic_signature: { records: [] } } };
+    const adapter = createMockIntegrationProviderAdapter('electronic_signature', emptySignatureFixture);
+    const documentSha256 = 'a'.repeat(64);
+    const push = await adapter.push({
+      ...request('electronic_signature', 'push'),
+      payload: {
+        synthetic: true,
+        requiredDocumentInstanceId: 'synthetic-required-document-push-001',
+        documentHash: documentSha256,
+        signatureEnvelopeId: 'synthetic-signature-envelope-row-001',
+        envelopeStatus: 'sent',
+        occurredAt: '2026-01-05T15:05:00.000Z',
+        realProviderField: 'synthetic-provider-field-only'
+      }
+    });
+    if (push.outcome !== 'success') throw new Error('expected success');
+    const pull = await adapter.pull({ ...request('electronic_signature', 'pull'), entityType: 'contract_envelope' });
+    if (pull.outcome !== 'success') throw new Error('expected success');
+    expect(pull.value.records).toHaveLength(1);
+    expect(pull.value.records[0]?.externalRecordId).toBe(push.value.providerReference);
+    expect(pull.value.records[0]?.payload.envelopeStatus).toBe('sent');
+
+    const reconcile = await adapter.reconcile({
+      ...request('electronic_signature', 'reconcile'),
+      payload: {
+        localEnvelopeStates: [{
+          providerEnvelopeId: push.value.providerReference,
+          requiredDocumentInstanceId: 'synthetic-required-document-push-001',
+          signatureEnvelopeId: 'synthetic-signature-envelope-row-001',
+          status: 'sent',
+          documentHash: documentSha256
+        }]
+      }
+    });
+    if (reconcile.outcome !== 'success') throw new Error('expected success');
+    expect(reconcile.value.matched).toBe(true);
+    expect(reconcile.value.differences).toEqual([]);
+  });
+
+  it('detects electronic-signature legal-state reconciliation diffs without mutating either side', async () => {
+    const emptySignatureFixture: MockProviderFixture = { syntheticOnly: true, providers: { electronic_signature: { records: [] } } };
+    const adapter = createMockIntegrationProviderAdapter('electronic_signature', emptySignatureFixture);
+    const push = await adapter.push({
+      ...request('electronic_signature', 'push'),
+      payload: { synthetic: true, requiredDocumentInstanceId: 'synthetic-required-document-diff-001', envelopeStatus: 'sent' }
+    });
+    if (push.outcome !== 'success') throw new Error('expected success');
+    const reconcile = await adapter.reconcile({
+      ...request('electronic_signature', 'reconcile'),
+      payload: {
+        localEnvelopeStates: [{
+          providerEnvelopeId: push.value.providerReference,
+          requiredDocumentInstanceId: 'synthetic-required-document-diff-001',
+          status: 'completed'
+        }]
+      }
+    });
+    if (reconcile.outcome !== 'success') throw new Error('expected success');
+    expect(reconcile.value.matched).toBe(false);
+    expect(reconcile.value.differences.join(' ')).toMatch(/status differs/);
+  });
+
+  it('validates synthetic HMAC webhook fixtures and rejects tampered bodies', () => {
+    const webhookFixture = fixture.providers.electronic_signature?.webhookFixtures?.[0];
+    if (!webhookFixture) throw new Error('missing synthetic webhook fixture');
+    const event = {
+      ...webhookFixture.event,
+      occurredAt: new Date(Date.now() + (webhookFixture.occurredAtOffsetSeconds ?? 0) * 1000).toISOString()
+    };
+    const rawBody = JSON.stringify(event);
+    const secret = webhookFixture.secret;
+    const signature = createHmac('sha256', secret).update(rawBody).digest('hex');
+    const validated = validateSyntheticIntegrationWebhookFixture({ rawBody, secret, signature });
+    expect(validated.providerEventIdentifier).toBe(String(webhookFixture.event.eventId));
+    expect(validated.providerEnvelopeId).toBe(String(webhookFixture.event.envelopeId));
+    const tamperedBody = rawBody.replace('"completed"', '"sent"');
+    expect(() => validateSyntheticIntegrationWebhookFixture({ rawBody: tamperedBody, secret, signature })).toThrow(/signature validation failed/);
   });
 
   it('replays identical idempotent operations and rejects key reuse for changed requests', async () => {

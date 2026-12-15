@@ -84,6 +84,15 @@ export type IntegrationReconciliationResult = {
   differences: string[];
 };
 
+/** Synthetic projection of legal_required_document_instances joined through signature_envelope_documents to signature_envelopes. */
+export type ElectronicSignatureEnvelopeStateProjection = {
+  providerEnvelopeId?: string;
+  signatureEnvelopeId?: string;
+  requiredDocumentInstanceId?: string;
+  status?: string;
+  documentHash?: string;
+};
+
 export type IntegrationHealthResult = {
   status: 'mock_ready' | 'disabled';
   productionConnectivity: 'not_configured';
