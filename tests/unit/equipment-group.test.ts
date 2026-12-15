@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_FINANCIAL_INPUTS, fleetMix } from '@/lib/finance/engine';
-import { equipmentAcquisitionModel, equipmentFinancingModel, projectEquipmentGroupPortfolio, validateEquipmentGroupAssumptions } from '@/lib/finance/equipment-group';
+import { equipmentAcquisitionModel, equipmentFinancingModel, FIXED_PROGRAM_MARKUP_RATE, projectEquipmentGroupPortfolio, validateEquipmentGroupAssumptions } from '@/lib/finance/equipment-group';
 import { validateFinancialScenarioPayload } from '@/lib/finance/scenario-validation';
 
 const fleetCounts = { contractor_owned: 0, standard_rental: 5, newer_rental: 5, all_inclusive: 5 };
@@ -27,42 +27,68 @@ describe('Equipment Group auction acquisition, resale and in-house financing eco
     expect(result.fairMarketValue).toBe(60000);
     expect(result.auctionPurchasePrice).toBe(42000);
     expect(result.totalLandedAcquisitionCostPerTruck).toBe(45000);
-    expect(result.contractorSellingPrice).toBe(60000);
-    expect(result.grossEquipmentSaleProfitPerTruck).toBe(15000);
-    expect(result.grossMarginPercent).toBe(25);
-    expect(result.totalSellingValue).toBe(900000);
+    expect(result.documentedVehiclePurchaseCost).toBe(42000);
+    expect(result.documentedPreSaleReconditioningCost).toBe(1000);
+    expect(result.documentedAcquisitionCostBasis).toBe(43000);
+    expect(result.fixedProgramMarkupRate).toBe(0.25);
+    expect(result.fixedProgramMarkupAmount).toBe(10750);
+    expect(result.contractorSellingPrice).toBe(53750);
+    expect(result.grossEquipmentSaleProfitPerTruck).toBe(8750);
+    expect(result.grossMarginPercent).toBe(16.28);
+    expect(result.totalSellingValue).toBe(806250);
     expect(result.capitalDeployedForPurchases).toBe(675000);
-    expect(result.grossEquipmentSaleContributionBeforeExpenses).toBe(225000);
+    expect(result.grossEquipmentSaleContributionBeforeExpenses).toBe(131250);
     expect(result.valuationControl).toContain('comparable equipment');
     expect(result.profitRecognitionControl).toContain('not recurring annual revenue');
+    expect(result.fixedMarkupControl).toContain('fixed program markup of exactly 25 percent');
+  });
+
+
+  it('derives cash price only from documented purchase plus documented pre-sale reconditioning cost', () => {
+    const result = equipmentAcquisitionModel({ ...DEFAULT_FINANCIAL_INPUTS, equipment_auction_purchase_price: 40000, equipment_reconditioning_repairs_cost: 2000, equipment_auction_buyer_fees: 3000, equipment_transportation_cost: 1500 });
+    expect(FIXED_PROGRAM_MARKUP_RATE).toBe(0.25);
+    expect(result.documentedVehiclePurchaseCost).toBe(40000);
+    expect(result.documentedPreSaleReconditioningCost).toBe(2000);
+    expect(result.documentedAcquisitionCostBasis).toBe(42000);
+    expect(result.fixedProgramMarkupAmount).toBe(10500);
+    expect(result.contractorSellingPrice).toBe(52500);
+    expect(result.totalLandedAcquisitionCostPerTruck).toBe(47000);
+  });
+
+  it('fails closed rather than rounding when exactly 25 percent is not cent-exact', () => {
+    expect(() => equipmentAcquisitionModel({ ...DEFAULT_FINANCIAL_INPUTS, equipment_auction_purchase_price: 40000.01, equipment_reconditioning_repairs_cost: 2000 })).toThrow(/cent-exact fixed markup/);
+    expect(() => validateFinancialScenarioPayload({ name: 'non-cent-exact', scenarioType: 'custom', inputs: { equipment_auction_purchase_price: 40000.01, equipment_reconditioning_repairs_cost: 2000 }, fleetCounts })).toThrow(/cent-exact fixed markup/);
   });
 
   it('keeps financed principal repayment separate from profit in the zero-interest baseline', () => {
     const financing = equipmentFinancingModel(DEFAULT_FINANCIAL_INPUTS);
-    expect(financing.financedBalance).toBe(60000);
-    expect(financing.totalScheduledPaymentsExcludingDownPayment).toBe(60000);
+    expect(financing.financedBalance).toBe(53750);
+    expect(financing.totalScheduledPaymentsExcludingDownPayment).toBe(53750);
     expect(financing.totalFinancingCharges).toBe(0);
     expect(financing.effectiveAnnualRateEquivalentPercent).toBe(0);
     expect(financing.finalOutstandingBalance).toBe(0);
-    expect(financing.schedule.reduce((sum, row) => sum + row.principalCents, 0)).toBe(6000000);
+    expect(financing.schedule.reduce((sum, row) => sum + row.principalCents, 0)).toBe(5375000);
     expect(financing.allocationMethod).toContain('Principal repayment is never profit');
     expect(financing.legalControl).toContain('UNAPPROVED MODELING INPUT');
   });
 
   it('allocates configurable financing charges without treating them as approved production terms', () => {
     const financing = equipmentFinancingModel({ ...DEFAULT_FINANCIAL_INPUTS, equipment_financing_weekly_installment: 650, equipment_financing_residual_payment: 0 });
-    expect(financing.totalScheduledPaymentsExcludingDownPayment).toBeGreaterThan(60000);
+    expect(financing.totalScheduledPaymentsExcludingDownPayment).toBeGreaterThan(53750);
     expect(financing.totalFinancingCharges).toBeGreaterThan(0);
     expect(financing.effectiveAnnualRateEquivalentPercent).toBeGreaterThan(0);
-    expect(financing.schedule.reduce((sum, row) => sum + row.principalCents, 0)).toBeLessThanOrEqual(6000000);
+    expect(financing.schedule.reduce((sum, row) => sum + row.principalCents, 0)).toBeLessThanOrEqual(5375000);
   });
 
-  it('supports lower auction-discount and higher-reconditioning stress scenarios independently', () => {
+  it('recomputes lower auction-discount and higher-reconditioning inputs through the fixed-markup documented-cost basis', () => {
     const base = equipmentAcquisitionModel(DEFAULT_FINANCIAL_INPUTS);
     const stressed = equipmentAcquisitionModel({ ...DEFAULT_FINANCIAL_INPUTS, equipment_auction_discount_percent: 20, equipment_reconditioning_repairs_cost: 5000 });
     expect(stressed.totalLandedAcquisitionCostPerTruck).toBe(55000);
-    expect(stressed.grossEquipmentSaleProfitPerTruck).toBe(5000);
-    expect(stressed.grossEquipmentSaleProfitPerTruck).toBeLessThan(base.grossEquipmentSaleProfitPerTruck);
+    expect(stressed.documentedAcquisitionCostBasis).toBe(53000);
+    expect(stressed.fixedProgramMarkupAmount).toBe(13250);
+    expect(stressed.contractorSellingPrice).toBe(66250);
+    expect(stressed.grossEquipmentSaleProfitPerTruck).toBe(11250);
+    expect(stressed.grossEquipmentSaleProfitPerTruck).toBeGreaterThan(base.grossEquipmentSaleProfitPerTruck);
   });
 
   it('projects sixty months with separate capital recovery, credit losses, cost of capital and reinvestment controls', () => {
@@ -91,16 +117,17 @@ describe('Equipment Group auction acquisition, resale and in-house financing eco
     const base = projectEquipmentGroupPortfolio(DEFAULT_FINANCIAL_INPUTS);
     const delayed = projectEquipmentGroupPortfolio({ ...DEFAULT_FINANCIAL_INPUTS, equipment_placement_delay_months: 6 });
     const liquidityShortage = projectEquipmentGroupPortfolio({ ...DEFAULT_FINANCIAL_INPUTS, equipment_reinvest_collections_enabled: 0, equipment_minimum_liquidity_reserve: 300000 });
-    const reducedValue = projectEquipmentGroupPortfolio({ ...DEFAULT_FINANCIAL_INPUTS, equipment_fair_market_value: 54000, equipment_contractor_selling_price: 54000, equipment_auction_purchase_price: 42000 });
-    const earlyExit = projectEquipmentGroupPortfolio({ ...DEFAULT_FINANCIAL_INPUTS, equipment_placement_delay_months: 0, equipment_financing_term_months: 12, equipment_financing_weekly_installment: 1153.85, equipment_reinvest_collections_enabled: 0 });
+    const baseWithoutReinvestment = projectEquipmentGroupPortfolio({ ...DEFAULT_FINANCIAL_INPUTS, equipment_reinvest_collections_enabled: 0 });
+    const reducedValue = projectEquipmentGroupPortfolio({ ...DEFAULT_FINANCIAL_INPUTS, equipment_reinvest_collections_enabled: 0, equipment_fair_market_value: 54000, equipment_auction_purchase_price: 0 });
+    const earlyExit = projectEquipmentGroupPortfolio({ ...cleanPortfolioInputs, equipment_financing_term_months: 12, equipment_financing_weekly_installment: 1033.65, equipment_financing_residual_payment: 0.2 });
     const elevatedDefaults = projectEquipmentGroupPortfolio({ ...DEFAULT_FINANCIAL_INPUTS, equipment_financing_default_rate_percent: 15, equipment_financing_credit_loss_percent: 7 });
-    for (const projection of [base, delayed, liquidityShortage, reducedValue, earlyExit, elevatedDefaults]) if (!projection.enabled) throw new Error('expected enabled portfolio');
-    if (!base.enabled || !delayed.enabled || !liquidityShortage.enabled || !reducedValue.enabled || !earlyExit.enabled || !elevatedDefaults.enabled) return;
+    for (const projection of [base, delayed, liquidityShortage, baseWithoutReinvestment, reducedValue, earlyExit, elevatedDefaults]) if (!projection.enabled) throw new Error('expected enabled portfolio');
+    if (!base.enabled || !delayed.enabled || !liquidityShortage.enabled || !baseWithoutReinvestment.enabled || !reducedValue.enabled || !earlyExit.enabled || !elevatedDefaults.enabled) return;
     expect(Number(delayed.monthly[0]!.activeFinancedTrucks)).toBe(0);
     expect(Number((base.enabled ? base : null)?.monthly[1]?.activeFinancedTrucks ?? 0)).toBeGreaterThan(0);
     expect(liquidityShortage.fleetGrowthFundedThroughReinvestedCollectionsUnits).toBe(0);
     expect(base.fleetGrowthFundedThroughReinvestedCollectionsUnits).toBeGreaterThan(0);
-    expect(Number(reducedValue.equipmentSaleProfitRecognized)).toBeLessThan(Number(base.equipmentSaleProfitRecognized));
+    expect(Number(reducedValue.equipmentSaleProfitRecognized)).toBeLessThan(Number(baseWithoutReinvestment.equipmentSaleProfitRecognized));
     expect(Number(earlyExit.monthly[12]!.activeFinancedTrucks)).toBe(0);
     expect(Number(elevatedDefaults.expectedCreditLosses)).toBeGreaterThan(Number(base.expectedCreditLosses));
   });
@@ -115,20 +142,20 @@ describe('Equipment Group auction acquisition, resale and in-house financing eco
     const portfolio = projectEquipmentGroupPortfolio(cleanPortfolioInputs, 24);
     if (!portfolio.enabled) throw new Error('expected enabled portfolio');
     expect(portfolio.capitalDeployed).toBe(675000);
-    expect(portfolio.totalContractualSellingValue).toBe(900000);
-    expect(portfolio.grossEquipmentSaleContribution).toBe(225000);
-    expect(portfolio.equipmentSaleProfitRecognized).toBe(225000);
-    expect(portfolio.principalRecovered).toBe(900000);
-    expect(portfolio.actualCashCollections).toBe(900000);
-    expect(portfolio.totalInstallmentCollections).toBe(900000);
+    expect(portfolio.totalContractualSellingValue).toBe(806250);
+    expect(portfolio.grossEquipmentSaleContribution).toBe(131250);
+    expect(portfolio.equipmentSaleProfitRecognized).toBe(131250);
+    expect(portfolio.principalRecovered).toBe(806250);
+    expect(portfolio.actualCashCollections).toBe(806250);
+    expect(portfolio.totalInstallmentCollections).toBe(806250);
     expect(portfolio.finalPrincipalBalance).toBe(0);
     expect(portfolio.endingReceivables).toBe(0);
     expect(portfolio.financingIncomeCollected).toBe(0);
     expect(portfolio.financingIncomeAccrued).toBe(0);
-    expect(portfolio.cashFlow).toBe(900000);
-    expect(portfolio.netOperatingProfit).toBe(225000);
-    expect(portfolio.grossReturnOnAcquisitionCostPercent).toBe(33.33);
-    expect(portfolio.netPresentValue).toBe(225000);
+    expect(portfolio.cashFlow).toBe(806250);
+    expect(portfolio.netOperatingProfit).toBe(131250);
+    expect(portfolio.grossReturnOnAcquisitionCostPercent).toBe(19.44);
+    expect(portfolio.netPresentValue).toBe(131250);
     expect(portfolio.internalRateOfReturnPercent).not.toBeNull();
     expect(portfolio.cohortReconciliations!.every((row) => Math.abs(Number(row.reconciliationDifference)) < 0.01)).toBe(true);
   });
@@ -140,8 +167,8 @@ describe('Equipment Group auction acquisition, resale and in-house financing eco
     expect(Number(portfolio.monthly[0]!.newlySoldTrucks)).toBe(10);
     expect(Number(portfolio.monthly[0]!.activeFinancedTrucks)).toBe(10);
     expect(portfolio.equipmentInventoryUnits).toBe(5);
-    expect(portfolio.totalInstallmentCollections).toBe(600000);
-    expect(portfolio.equipmentSaleProfitRecognized).toBe(150000);
+    expect(portfolio.totalInstallmentCollections).toBe(537500);
+    expect(portfolio.equipmentSaleProfitRecognized).toBe(87500);
     expect(portfolio.remainingInventoryValue).toBe(225000);
   });
 
@@ -155,7 +182,7 @@ describe('Equipment Group auction acquisition, resale and in-house financing eco
     expect(Number(deferred.monthly[0]!.scheduledPayments)).toBe(0);
     expect(Number(deferred.monthly[1]!.scheduledPayments)).toBe(0);
     expect(Number(deferred.monthly[2]!.scheduledPayments)).toBeGreaterThan(0);
-    expect(deferred.totalInstallmentCollections).toBe(900000);
+    expect(deferred.totalInstallmentCollections).toBe(806250);
     expect(deferred.finalPrincipalBalance).toBe(0);
   });
 
@@ -165,31 +192,31 @@ describe('Equipment Group auction acquisition, resale and in-house financing eco
     expect(Number(portfolio.monthly[23]!.scheduledPayments)).toBeGreaterThan(300000);
     expect(portfolio.finalPrincipalBalance).toBe(0);
     expect(portfolio.endingReceivables).toBe(0);
-    expect(portfolio.principalRecovered).toBe(900000);
+    expect(portfolio.principalRecovered).toBe(806250);
     expect(Number(portfolio.financingIncomeCollected)).toBeCloseTo(Number(portfolio.financingIncomeAccrued), 2);
   });
 
   it('models financing-disabled sales as cash sales without financing receivables', () => {
     const portfolio = projectEquipmentGroupPortfolio({ ...cleanPortfolioInputs, equipment_financing_enabled: 0 }, 24);
     if (!portfolio.enabled) throw new Error('expected enabled portfolio');
-    expect(portfolio.cashSaleCollections).toBe(900000);
+    expect(portfolio.cashSaleCollections).toBe(806250);
     expect(portfolio.totalInstallmentCollections).toBe(0);
     expect(portfolio.outstandingPrincipal).toBe(0);
     expect(portfolio.endingReceivables).toBe(0);
     expect(Number(portfolio.monthly[0]!.activeFinancedTrucks)).toBe(0);
-    expect(portfolio.cashFlow).toBe(900000);
+    expect(portfolio.cashFlow).toBe(806250);
   });
 
   it('separates expected defaults, delayed recoveries, write-offs and unpaid principal', () => {
     const portfolio = projectEquipmentGroupPortfolio({ ...cleanPortfolioInputs, equipment_financing_default_rate_percent: 10, equipment_financing_credit_loss_percent: 50 }, 25);
     if (!portfolio.enabled) throw new Error('expected enabled portfolio');
-    expect(portfolio.delinquencyModeledAmount).toBeCloseTo(90000, 2);
-    expect(portfolio.expectedCreditLosses).toBeCloseTo(45000, 2);
-    expect(portfolio.recoveryProceeds).toBeCloseTo(45000, 2);
-    expect(portfolio.principalRecovered).toBeCloseTo(855000, 2);
+    expect(portfolio.delinquencyModeledAmount).toBeCloseTo(80625, 2);
+    expect(portfolio.expectedCreditLosses).toBeCloseTo(40312.54, 2);
+    expect(portfolio.recoveryProceeds).toBeCloseTo(40312.46, 2);
+    expect(portfolio.principalRecovered).toBeCloseTo(765937.46, 2);
     expect(portfolio.finalPrincipalBalance).toBe(0);
     expect(portfolio.endingReceivables).toBe(0);
-    expect(portfolio.cashFlow).toBeCloseTo(855000, 2);
+    expect(portfolio.cashFlow).toBeCloseTo(765937.46, 2);
     expect(portfolio.cohortReconciliations!.every((row) => Math.abs(Number(row.reconciliationDifference)) < 0.01)).toBe(true);
   });
 
@@ -215,9 +242,9 @@ describe('Equipment Group auction acquisition, resale and in-house financing eco
     if (!portfolio.enabled) throw new Error('expected enabled portfolio');
     expect(Number(portfolio.monthly[5]!.earlyPayoffCollections)).toBeGreaterThan(0);
     expect(Number(portfolio.monthly[6]!.installmentCollections)).toBe(0);
-    expect(portfolio.principalRecovered).toBe(900000);
+    expect(portfolio.principalRecovered).toBe(806250);
     expect(portfolio.financingIncomeCollected).toBe(0);
-    expect(portfolio.netOperatingProfit).toBe(225000);
+    expect(portfolio.netOperatingProfit).toBe(131250);
   });
 
   it('returns null rather than an arbitrary IRR when cash flows have no valid sign-changing solution', () => {

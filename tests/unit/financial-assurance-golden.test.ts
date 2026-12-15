@@ -80,7 +80,7 @@ describe('golden financial assurance vectors', () => {
     for (const fixture of goldenFixtures.equipmentFinancing) {
       it(`${fixture.name}: independent reference, stored golden vector, and engine reconcile exactly`, () => {
         const overrides = fixture.overrides as EquipmentOverride;
-        const reference = referenceEquipmentFinancing(overrides);
+        const reference = referenceEquipmentFinancing({ ...DEFAULT_FINANCIAL_INPUTS, ...overrides });
         expectMoneyClose(reference.financedBalanceDollars, fixture.expected.financedBalanceDollars);
         expectMoneyClose(reference.totalScheduledPaymentsDollars, fixture.expected.totalScheduledPaymentsDollars);
         expectMoneyClose(reference.totalFinancingChargesDollars, fixture.expected.totalFinancingChargesDollars);

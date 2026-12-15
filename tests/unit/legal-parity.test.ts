@@ -1506,4 +1506,36 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(accelerated).toContain('mandatory financing-cost disclosure before signing (never applicable — no finance charge exists under zero-charge pure amortization)');
   });
 
+
+  it('COORD-W4 C6 fixes the 25 percent documented-acquisition-cost markup canon without deleting transaction blanks', () => {
+    const fixedRule = 'The cash price equals the documented acquisition cost plus the fixed program markup of exactly 25 percent, never more. Documented acquisition cost means the sum of the documented vehicle purchase cost and documented pre-sale reconditioning cost, each evidenced by invoices or equivalent records retained in the transaction file. The markup percentage is a fixed program term and is not negotiable per transaction; the per-transaction dollar amount of the markup remains a mandatory visible itemized line calculated as exactly 25 percent of the documented acquisition-cost basis.';
+
+    const schedule = sectionBody('equipment-schedule', '2. Price and term selection');
+    expect(schedule).toContain('Lessor acquisition cost: $[____]');
+    expect(schedule).toContain('Markup or margin over acquisition cost: $[____], stated as a distinct visible line item');
+    expect(schedule).toContain(fixedRule);
+    expect(schedule.indexOf('Markup or margin over acquisition cost: $[____]')).toBeLessThan(schedule.indexOf(fixedRule));
+
+    const scheduleCost = sectionBody('equipment-schedule', '5. Cost and financing disclosure');
+    expect(scheduleCost).toContain('itemized markup of exactly 25 percent over documented acquisition cost');
+    expect(scheduleCost).not.toContain('itemized markup over acquisition cost.');
+
+    const valuation = sectionBody('equipment-purchase-financial-disclosure', '2. Valuation and price disclosure');
+    expect(valuation).toContain('Lessor acquisition cost, if required for review: $[____]');
+    expect(valuation).toContain('Documented reconditioning cost included in price: $[____]');
+    expect(valuation).toContain('itemized markup of exactly 25 percent over documented acquisition cost');
+
+    const inHouse = sectionBody('equipment-purchase-financial-disclosure', 'In-house financing cost disclosure');
+    expect(inHouse).toContain('itemized markup of exactly 25 percent over documented acquisition cost');
+    const financingCost = sectionBody('equipment-purchase-financial-disclosure', '4. Financing charge and total cost');
+    expect(financingCost).toContain('the itemized markup of exactly 25 percent over documented acquisition cost disclosed in the Equipment Schedule as a distinct visible line item');
+
+    const accelerated = sectionBody('lease-purchase-agreement', 'Financing cost disclosure');
+    expect(accelerated).toContain('For the current program, that financing return is the fixed 25-percent markup over documented acquisition cost disclosed in the TP-LP-005 Equipment Schedule.');
+    expect(accelerated).toContain('The parties shall not describe the transaction as zero-interest merely because no stated interest rate appears');
+
+    const prohibited = sectionBody('settlement-deduction-chargeback-authorization', '7. Prohibited deductions');
+    expect(prohibited).toContain('markup on insurance or carrier services');
+  });
+
 });

@@ -133,7 +133,10 @@ function referenceSolveWeeklyRate(balanceCents: number, payments: Array<{ week: 
 }
 
 export type EquipmentFinancingReferenceInput = {
-  equipment_contractor_selling_price: number;
+  equipment_fair_market_value: number;
+  equipment_auction_discount_percent: number;
+  equipment_auction_purchase_price: number;
+  equipment_reconditioning_repairs_cost: number;
   equipment_financing_down_payment: number;
   equipment_financing_term_months: number;
   equipment_financing_weekly_installment: number;
@@ -143,7 +146,13 @@ export type EquipmentFinancingReferenceInput = {
 };
 
 export function referenceEquipmentFinancing(input: EquipmentFinancingReferenceInput) {
-  const financedBalanceCents = centsFromDollars(Math.max(0, input.equipment_contractor_selling_price - input.equipment_financing_down_payment));
+  const auctionPurchasePriceCents = input.equipment_auction_purchase_price > 0
+    ? centsFromDollars(input.equipment_auction_purchase_price)
+    : Math.round(centsFromDollars(input.equipment_fair_market_value) * (1 - input.equipment_auction_discount_percent / 100));
+  const documentedAcquisitionCostBasisCents = auctionPurchasePriceCents + centsFromDollars(input.equipment_reconditioning_repairs_cost);
+  const fixedProgramMarkupCents = Math.round(documentedAcquisitionCostBasisCents * 0.25);
+  const cashPriceCents = documentedAcquisitionCostBasisCents + fixedProgramMarkupCents;
+  const financedBalanceCents = Math.max(0, cashPriceCents - centsFromDollars(input.equipment_financing_down_payment));
   const termWeeks = TERM_WEEKS[input.equipment_financing_term_months];
   if (!termWeeks) throw new Error('unsupported golden financing term');
   const deferralWeeks = input.equipment_financing_startup_deferral_weeks;

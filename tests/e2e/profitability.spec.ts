@@ -32,6 +32,14 @@ async function signInOwner(page: Page) {
   await page.waitForURL(/dashboard/);
 }
 
+async function expandChartGroup(page: Page, name: RegExp) {
+  const button = page.getByRole('button', { name });
+  await expect.poll(async () => {
+    if ((await button.getAttribute('aria-expanded')) !== 'true') await button.click();
+    return button.getAttribute('aria-expanded');
+  }).toBe('true');
+}
+
 test.setTimeout(75_000);
 
 test('profitability dashboard recalculates, saves scenarios, compares, and exports synthetic data', async ({ page }) => {
@@ -42,10 +50,10 @@ test('profitability dashboard recalculates, saves scenarios, compares, and expor
   await signInOwner(page);
   await page.goto('/profitability');
   await expect(page.getByRole('heading', { name: 'Profitability and financial analytics' })).toBeVisible();
-  await page.getByRole('button', { name: /Sensitivity and operating forecasts/ }).click();
-  await page.getByRole('button', { name: /Equipment Group acquisition and financing/ }).click();
+  await expandChartGroup(page, /Sensitivity and operating forecasts/);
+  await expandChartGroup(page, /Equipment Group acquisition and financing/);
   for (const title of [
-    '1. Profitability per truck by program','2. Monthly and annual profitability','3. Carrier-only versus combined economics','4. Freight and consolidated margins','5. Revenue-to-profit waterfall','6. Operating expense breakdown','7. Ancillary contribution breakdown','8. Fleet growth projections','9. Fleet mix profitability','10. Freight revenue sensitivity','11. Trailer ownership cost sensitivity','12. Tire expense sensitivity','13. Rental utilization sensitivity','14. Retained compensation sensitivity','15. Required cost savings to achieve 15%','16. Break-even analysis','17. Contractor earnings','18. Escrow interest projections','19. Working capital forecasts','20. Financial sensitivity heatmap','21. Auction acquisition versus market selling price','22. Equipment Group profit composition','23. Monthly installment collections and outstanding balances','24. Capital recovery and liquidity','25. Default-rate sensitivity','26. Reconditioning-cost sensitivity','27. Five-year financing portfolio growth','28. Combined business profitability'
+    '1. Profitability per truck by program','2. Monthly and annual profitability','3. Carrier-only versus combined economics','4. Freight and consolidated margins','5. Revenue-to-profit waterfall','6. Operating expense breakdown','7. Ancillary contribution breakdown','8. Fleet growth projections','9. Fleet mix profitability','10. Freight revenue sensitivity','11. Trailer ownership cost sensitivity','12. Tire expense sensitivity','13. Rental utilization sensitivity','14. Retained compensation sensitivity','15. Required cost savings to achieve 15%','16. Break-even analysis','17. Contractor earnings','18. Escrow interest projections','19. Working capital forecasts','20. Financial sensitivity heatmap','21. Auction acquisition, fixed markup, and cash price','22. Equipment Group profit composition','23. Monthly installment collections and outstanding balances','24. Capital recovery and liquidity','25. Default-rate sensitivity','26. Reconditioning-cost sensitivity','27. Five-year financing portfolio growth','28. Combined business profitability'
   ]) await expect(page.getByRole('heading', { name: title })).toBeVisible();
   await expect(page.locator('svg.recharts-surface').first()).toBeVisible();
   expect(chartWarnings).toEqual([]);
@@ -81,9 +89,9 @@ test('profitability dashboard recalculates, saves scenarios, compares, and expor
   expect(csvText).toContain('Equipment Group gross sale contribution before losses/overhead');
   expect(csvText).toContain('Equipment Group 60-month portfolio projection');
   expect(csvText).toContain('Installment collections');
-  expect(csvText).toContain('Equipment Group selling value,900000');
+  expect(csvText).toContain('Equipment Group selling value,806250');
   expect(csvText).toContain('Equipment Group landed capital deployed initial regression,675000');
-  expect(csvText).toContain('Equipment Group gross sale contribution before losses/overhead,225000');
+  expect(csvText).toContain('Equipment Group gross sale contribution before losses/overhead,131250');
   expect(csvText).toContain('Equipment Group stress scenarios');
   expect(csvText).toContain('Financing liquidity shortage');
   const xlsxDownload = page.waitForEvent('download');

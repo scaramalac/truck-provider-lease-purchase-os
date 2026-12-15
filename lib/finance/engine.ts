@@ -76,7 +76,6 @@ export type FinancialInputs = {
   equipment_taxes_title_cost: number;
   equipment_inventory_holding_cost: number;
   equipment_depreciation_before_placement: number;
-  equipment_contractor_selling_price: number;
   equipment_placement_delay_months: number;
   equipment_monthly_holding_cost_per_truck: number;
   equipment_financing_enabled: number;
@@ -171,16 +170,15 @@ export const DEFAULT_FINANCIAL_INPUTS: FinancialInputs = {
   equipment_taxes_title_cost: 0,
   equipment_inventory_holding_cost: 0,
   equipment_depreciation_before_placement: 0,
-  equipment_contractor_selling_price: 60000,
   equipment_placement_delay_months: 1,
   equipment_monthly_holding_cost_per_truck: 0,
   equipment_financing_enabled: 1,
   equipment_financing_down_payment: 0,
   equipment_financing_term_months: 24,
-  equipment_financing_weekly_installment: 576.92,
+  equipment_financing_weekly_installment: 516.82,
   equipment_financing_startup_deferral_weeks: 0,
   equipment_financing_interest_rate_percent: 0,
-  equipment_financing_residual_payment: 0.32,
+  equipment_financing_residual_payment: 0.72,
   equipment_financing_early_payoff_month: 0,
   equipment_financing_default_rate_percent: 5,
   equipment_financing_credit_loss_percent: 2,
