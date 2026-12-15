@@ -40,22 +40,30 @@ describe('role-derived runtime actor identity', () => {
   });
 
   it('keeps mutable actor GUC reads out of active public functions and policies', async () => {
-    const rows = await systemDb(async (db) => db.query<{ object_kind: string; object_name: string }>(
-      `select 'function' object_kind,p.proname||'('||oidvectortypes(p.proargtypes)||')' object_name
-         from pg_proc p
-         join pg_namespace n on n.oid=p.pronamespace
-        where n.nspname='public'
-          and p.prokind <> 'a'
-          and pg_get_functiondef(p.oid) ilike '%current_setting(''app.actor_type''%'
-       union all
-       select 'policy',tablename||'.'||policyname
-         from pg_policies
-        where schemaname='public'
-          and (coalesce(qual,'') ilike '%current_setting(''app.actor_type''%'
-            or coalesce(with_check,'') ilike '%current_setting(''app.actor_type''%')
-       order by 1,2`
-    ));
-    expect(rows.rows).toEqual([]);
+    await systemDb(async (db) => {
+      const scanUniverse = await db.query<{ function_count: string; policy_count: string }>(
+        `select (select count(*)::text from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.prokind <> 'a') function_count,
+                (select count(*)::text from pg_policies where schemaname='public') policy_count`
+      );
+      expect(Number(scanUniverse.rows[0]!.function_count)).toBeGreaterThan(0);
+      expect(Number(scanUniverse.rows[0]!.policy_count)).toBeGreaterThan(0);
+      const rows = await db.query<{ object_kind: string; object_name: string }>(
+        `select 'function' object_kind,p.proname||'('||oidvectortypes(p.proargtypes)||')' object_name
+           from pg_proc p
+           join pg_namespace n on n.oid=p.pronamespace
+          where n.nspname='public'
+            and p.prokind <> 'a'
+            and pg_get_functiondef(p.oid) ilike '%current_setting(''app.actor_type''%'
+         union all
+         select 'policy',tablename||'.'||policyname
+           from pg_policies
+          where schemaname='public'
+            and (coalesce(qual,'') ilike '%current_setting(''app.actor_type''%'
+              or coalesce(with_check,'') ilike '%current_setting(''app.actor_type''%')
+         order by 1,2`
+      );
+      expect(rows.rows).toEqual([]);
+    });
   });
 
   it('registers four separated runtime actor lanes in the role mapping table', async () => {
@@ -75,39 +83,58 @@ describe('role-derived runtime actor identity', () => {
   });
 
   it('keeps serving runtime roles free of privilege-escalation role attributes', async () => {
-    const result = await systemDb(async (db) => db.query<{ rolname: string }>(
-      `select rolname
-         from pg_roles
-        where rolname in (
-          select role_name from runtime_actor_role_policy where enabled and lane in ('request_runtime','controlled_system')
-        )
-          and (rolsuper or rolbypassrls or rolcreatedb or rolcreaterole or rolreplication)`
-    ));
-    expect(result.rows).toEqual([]);
+    await systemDb(async (db) => {
+      const roleUniverse = await db.query<{ count: string }>(
+        `select count(*)::text count from runtime_actor_role_policy where enabled and lane in ('request_runtime','controlled_system')`
+      );
+      expect(Number(roleUniverse.rows[0]!.count)).toBeGreaterThan(0);
+      const result = await db.query<{ rolname: string }>(
+        `select rolname
+           from pg_roles
+          where rolname in (
+            select role_name from runtime_actor_role_policy where enabled and lane in ('request_runtime','controlled_system')
+          )
+            and (rolsuper or rolbypassrls or rolcreatedb or rolcreaterole or rolreplication)`
+      );
+      expect(result.rows).toEqual([]);
+    });
   });
 
   it('expands immutable table privilege policy across all successor actor classes', async () => {
-    const result = await systemDb(async (db) => db.query<{ incomplete_tables: string }>(
-      `select count(*)::text incomplete_tables
-         from (
-           select rtp.table_name
-             from runtime_table_privilege_policy rtp
-            where exists(
-              select 1
-                from pg_trigger t
-                join pg_class c on c.oid=t.tgrelid
-                join pg_namespace n on n.oid=c.relnamespace
-                join pg_proc p on p.oid=t.tgfoid
-               where not t.tgisinternal
-                 and n.nspname='public'
-                 and c.relname=rtp.table_name
-                 and (p.proname='prevent_update_delete' or p.proname ~ '^protect_.*(immutability|delete)$')
-            )
-            group by rtp.table_name
-           having count(distinct rtp.actor_class) <> 4
-         ) incomplete`
-    ));
-    expect(result.rows[0]?.incomplete_tables).toBe('0');
+    await systemDb(async (db) => {
+      const triggerTableUniverse = await db.query<{ count: string }>(
+        `select count(distinct c.relname)::text count
+           from pg_trigger t
+           join pg_class c on c.oid=t.tgrelid
+           join pg_namespace n on n.oid=c.relnamespace
+           join pg_proc p on p.oid=t.tgfoid
+          where not t.tgisinternal
+            and n.nspname='public'
+            and (p.proname='prevent_update_delete' or p.proname ~ '^protect_.*(immutability|delete)$')`
+      );
+      expect(Number(triggerTableUniverse.rows[0]!.count)).toBeGreaterThan(0);
+      const result = await db.query<{ incomplete_tables: string }>(
+        `select count(*)::text incomplete_tables
+           from (
+             select rtp.table_name
+               from runtime_table_privilege_policy rtp
+              where exists(
+                select 1
+                  from pg_trigger t
+                  join pg_class c on c.oid=t.tgrelid
+                  join pg_namespace n on n.oid=c.relnamespace
+                  join pg_proc p on p.oid=t.tgfoid
+                 where not t.tgisinternal
+                   and n.nspname='public'
+                   and c.relname=rtp.table_name
+                   and (p.proname='prevent_update_delete' or p.proname ~ '^protect_.*(immutability|delete)$')
+              )
+              group by rtp.table_name
+             having count(distinct rtp.actor_class) <> 4
+           ) incomplete`
+      );
+      expect(result.rows[0]?.incomplete_tables).toBe('0');
+    });
   });
 
   it('documents transitional monolithic execute backfill semantics in migration 0223', () => {
