@@ -16,7 +16,7 @@ import { ancillaryTermsCanonicalJson, ancillaryTermsDisclosureHash, ancillaryTer
 import { recordApprovalEvent, recordEvidenceReference } from '../lib/evidence/approval-primitives';
 import { sha256Text } from '../lib/integrations/csv';
 import { approveDatatruckImportBatch, processDatatruckImportBatch, reviewDatatruckImportBatch, uploadDatatruckCsvImport } from '../lib/integrations/datatruck-import';
-import { allocateDirectPaymentToInstallments } from '../lib/lifecycle/purchase-payment-allocation';
+import { allocateDirectPaymentToInstallments } from '../lib/lifecycle/purchase-payment-allocation'; import { postPurchaseCreditResolution } from '../lib/lifecycle/purchase-credit';
 
 const SIM = 'synthetic-lifecycle-v1';
 const START = '2026-01-05';
@@ -36,11 +36,11 @@ type ContractorSpec = {
 };
 
 const specs: ContractorSpec[] = [
-  { index: 1, program: 'A_OWNER', outcome: 'scheduled_completion', weeklyPaymentCents: 65000, termWeeks: 78, financingChargeCents: 70000 },
-  { index: 2, program: 'B_STANDARD', outcome: 'early_payoff', weeklyPaymentCents: 70000, termWeeks: 104, financingChargeCents: 280000, paidWeeksBeforeOutcome: 20 },
-  { index: 3, program: 'C_NEWER', outcome: 'early_termination', weeklyPaymentCents: 75000, termWeeks: 78, financingChargeCents: 350000, paidWeeksBeforeOutcome: 12 },
-  { index: 4, program: 'D_INCLUSIVE', outcome: 'negative_dispute_substitution', weeklyPaymentCents: 60000, termWeeks: 78, financingChargeCents: 280000, paidWeeksBeforeOutcome: 8 },
-  { index: 5, program: 'B_STANDARD', outcome: 'post_title_retention', weeklyPaymentCents: 65000, termWeeks: 104, financingChargeCents: 280000 }
+  { index: 1, program: 'A_OWNER', outcome: 'scheduled_completion', weeklyPaymentCents: 65000, termWeeks: 78, financingChargeCents: 0 },
+  { index: 2, program: 'B_STANDARD', outcome: 'early_payoff', weeklyPaymentCents: 70000, termWeeks: 104, financingChargeCents: 0, paidWeeksBeforeOutcome: 20 },
+  { index: 3, program: 'C_NEWER', outcome: 'early_termination', weeklyPaymentCents: 75000, termWeeks: 78, financingChargeCents: 0, paidWeeksBeforeOutcome: 12 },
+  { index: 4, program: 'D_INCLUSIVE', outcome: 'negative_dispute_substitution', weeklyPaymentCents: 60000, termWeeks: 78, financingChargeCents: 0, paidWeeksBeforeOutcome: 8 },
+  { index: 5, program: 'B_STANDARD', outcome: 'post_title_retention', weeklyPaymentCents: 65000, termWeeks: 104, financingChargeCents: 0 }
 ];
 
 const programTerms: Record<ProgramCode, { contractorPercent: number; trailerRentalCents: number; tireIncluded: boolean }> = {
@@ -631,13 +631,12 @@ async function main() {
       if (!acquisitionId) {
         const marketValue = agreedValue;
         const auctionPrice = Math.round(marketValue * 0.70);
-        const landedCost = Math.round(marketValue * 0.75);
-        const acquisitionGap = landedCost - auctionPrice;
-        const scale = acquisitionGap / 300000;
-        const buyerFees = Math.round(100000 * scale);
-        const transportation = Math.round(50000 * scale);
-        const inspection = Math.round(50000 * scale);
-        const reconditioning = acquisitionGap - buyerFees - transportation - inspection;
+        const documentedAcquisitionCostBasis = Math.round(marketValue * 0.80);
+        const buyerFees = Math.round(marketValue * 0.01);
+        const transportation = Math.round(marketValue * 0.005);
+        const inspection = Math.round(marketValue * 0.005);
+        const reconditioning = documentedAcquisitionCostBasis - auctionPrice;
+        const landedCost = documentedAcquisitionCostBasis + buyerFees + transportation + inspection;
         const valuationId = (await db.query<{ id: string }>(
           `insert into equipment_market_valuations(organization_id,equipment_unit_id,valuation_date,fair_market_value_cents,comparable_equipment_description,mileage,condition_summary,specifications_summary,valuation_source,synthetic)
            values($1,$2,date '2025-12-15',$3,$4,$5,$6,$7,$8,true) returning id`,
@@ -740,8 +739,7 @@ async function main() {
             memo: `Synthetic Equipment Group installment payment contractor ${spec.index}; principal is capital recovery`,
             lines: [
               { accountCode: '1000', contractorId, debitCents: spec.weeklyPaymentCents, memo: 'Installment cash receipt' },
-              { accountCode: '1310', contractorId, creditCents: spec.weeklyPaymentCents - financing, memo: 'Financing receivable principal recovery' },
-              { accountCode: '4310', contractorId, creditCents: financing, memo: 'Equipment financing income' }
+              { accountCode: '2320', contractorId, creditCents: spec.weeklyPaymentCents - financing, memo: 'Deferred purchase-credit obligation accrual' }
             ],
             preparedBy: controller.id,
             approvedBy: owner.id,
@@ -757,8 +755,7 @@ async function main() {
           memo: `Synthetic Equipment Group installment payment contractor ${spec.index}; principal is capital recovery`,
           lines: [
             { accountCode: '1000', contractorId, debitCents: spec.weeklyPaymentCents, memo: 'Installment cash receipt' },
-            { accountCode: '1310', contractorId, creditCents: spec.weeklyPaymentCents - financing, memo: 'Financing receivable principal recovery' },
-            { accountCode: '4310', contractorId, creditCents: financing, memo: 'Equipment financing income' }
+            { accountCode: '2320', contractorId, creditCents: spec.weeklyPaymentCents - financing, memo: 'Deferred purchase-credit obligation accrual' }
           ],
           preparedBy: controller.id,
           approvedBy: owner.id,
@@ -802,33 +799,35 @@ async function main() {
             memo: `Synthetic Equipment Group early payoff contractor ${spec.index}; zero prepayment penalty`,
             lines: [
               { accountCode: '1000', contractorId, debitCents: Number(remaining.amount), memo: 'Early payoff cash receipt' },
-              { accountCode: '1310', contractorId, creditCents: Number(remaining.principal), memo: 'Financing receivable principal recovery' },
-              { accountCode: '4310', contractorId, creditCents: Number(remaining.financing), memo: 'Equipment financing income' }
+              { accountCode: '2320', contractorId, creditCents: Number(remaining.principal), memo: 'Deferred purchase-credit obligation accrual' }
             ],
             preparedBy: controller.id,
             approvedBy: owner.id,
             postedBy: poster.id
           }));
         }
-        journalEntryIds.push(await postJournal(db, {
-          organizationId,
-          legalEntityId: equipmentEntity.id,
-          date: payoffDate,
-          sourceType: 'equipment_group_in_house_financing_payment',
-          sourceReference: `${sourceReference}-journal`,
-          memo: `Synthetic Equipment Group early payoff contractor ${spec.index}; zero prepayment penalty`,
-          lines: [
-            { accountCode: '1000', contractorId, debitCents: Number(remaining.amount), memo: 'Early payoff cash receipt' },
-            { accountCode: '1310', contractorId, creditCents: Number(remaining.principal), memo: 'Financing receivable principal recovery' },
-            { accountCode: '4310', contractorId, creditCents: Number(remaining.financing), memo: 'Equipment financing income' }
-          ],
-          preparedBy: controller.id,
-          approvedBy: owner.id,
-          postedBy: poster.id
-        }));
         await db.query(`update purchase_schedule_installments set status='paid' where organization_id=$1 and purchase_schedule_id=$2 and installment_number>$3`, [organizationId, scheduleId, paidThrough]);
       } else if (spec.outcome === 'early_termination') {
         await db.query(`update purchase_schedule_installments set status='void' where organization_id=$1 and purchase_schedule_id=$2 and installment_number>$3`, [organizationId, scheduleId, paidThrough]);
+      }
+
+      if (spec.outcome === 'scheduled_completion' || spec.outcome === 'post_title_retention' || spec.outcome === 'early_payoff' || spec.outcome === 'early_termination') {
+        const resolutionType = spec.outcome === 'early_termination' ? 'forfeiture' : 'completion_application';
+        const resolutionDate = spec.outcome === 'early_termination'
+          ? '2026-07-15'
+          : spec.outcome === 'early_payoff'
+            ? payoffDate ?? maturityDate
+            : maturityDate;
+        await postPurchaseCreditResolution(db, {
+          organizationId,
+          actorUserId: owner.id,
+          sessionTokenHash: null,
+          purchaseScheduleId: scheduleId,
+          resolutionType,
+          entryDate: resolutionDate,
+          sourceReference: `${SIM}-purchase-credit-${resolutionType}-${spec.index}`,
+          explicitActors: { preparedBy: controller.id, approvedBy: owner.id, postedBy: poster.id }
+        });
       }
 
       const escrowAccountIds: Record<string, string> = {};

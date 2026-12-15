@@ -7,6 +7,7 @@ import { getSessionTokenHash } from '@/lib/auth/session';
 import { auditLog, objectHash } from '@/lib/audit';
 import { withDbContext } from '@/lib/db';
 import { requireWritableContractorStatus } from '@/lib/contractor-write-gate';
+import { postPurchaseCreditResolution } from '@/lib/lifecycle/purchase-credit';
 import { allocateLevelPayment } from '@/lib/lifecycle';
 import { financingRateEquivalentPercent } from '@/lib/finance/equipment-group';
 import { postEquipmentFinancingOriginationJournal } from '@/lib/finance/equipment-group-accounting';
@@ -219,6 +220,7 @@ export async function endEquipmentAssignmentAction(formData: FormData) {
 export async function createPurchaseScheduleAction(formData: FormData) {
   const context = await requirePermission('purchase.manage');
   const parsed = z.object({ contractInstanceId: uuid, equipmentUnitId: uuid, agreedEquipmentValueCents: z.coerce.number().int().min(0), initialPaymentCents: z.coerce.number().int().min(0).default(0), weeklyPaymentCents: z.coerce.number().int().min(0), termWeeks: z.coerce.number().int().min(1).max(260), deferredPaymentWeeks: z.coerce.number().int().min(0).default(0), financingChargeCents: z.coerce.number().int().min(0).default(0), purchaseOptionCents: z.coerce.number().int().min(0).default(0), residualObligationCents: z.coerce.number().int().min(0).default(0), transactionStructure: z.enum(['counsel_unresolved','true_lease','purchase_option_lease','secured_financing']).default('counsel_unresolved'), equipmentAcquisitionRecordId: optionalUuid, inHouseFinancing: z.preprocess((value) => value === 'on' || value === 'true' || value === true, z.boolean()).default(false) }).parse(Object.fromEntries(formData));
+  if (parsed.financingChargeCents !== 0) redirect('/ownership-progress?error=nonzero-finance-charge-legacy-only');
   try {
     allocateLevelPayment(parsed);
   } catch {
@@ -322,7 +324,26 @@ export async function recordTitleTransferEventAction(formData: FormData) {
   const context = await requirePermission('title.manage');
   const parsed = z.object({ purchaseScheduleId: uuid, eventType: z.enum(['legal_review','final_payment_confirmed','documentation_started','lien_release','title_submitted','title_transfer_completed','title_issue']), status: z.enum(['open','completed','blocked','rejected']), notes: z.string().max(1000).optional() }).parse(Object.fromEntries(formData));
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    await db.query(`insert into title_transfer_events(organization_id,purchase_schedule_id,event_type,status,actor_user_id,notes) values($1,$2,$3,$4,$5,$6)`, [context.organizationId, parsed.purchaseScheduleId, parsed.eventType, parsed.status, context.session.userId, parsed.notes || null]);
+    const titleEvent = await db.query<{ id: string }>(`insert into title_transfer_events(organization_id,purchase_schedule_id,event_type,status,actor_user_id,notes) values($1,$2,$3,$4,$5,$6) returning id`, [context.organizationId, parsed.purchaseScheduleId, parsed.eventType, parsed.status, context.session.userId, parsed.notes || null]);
+    if (parsed.eventType === 'final_payment_confirmed' && parsed.status === 'completed') {
+      const openCredit = await db.query<{ open_accrual_cents: string }>(
+        `select coalesce(open_accrual_cents,0)::text from purchase_credit_open_balances where organization_id=$1 and purchase_schedule_id=$2`,
+        [context.organizationId, parsed.purchaseScheduleId]
+      );
+      if (Number(openCredit.rows[0]?.open_accrual_cents ?? 0) > 0) {
+        const sessionTokenHash = await getSessionTokenHash();
+        if (!sessionTokenHash) throw new Error('Authenticated session token is required');
+        await postPurchaseCreditResolution(db, {
+          organizationId: context.organizationId,
+          actorUserId: context.session.userId,
+          sessionTokenHash,
+          purchaseScheduleId: parsed.purchaseScheduleId,
+          resolutionType: 'completion_application',
+          entryDate: new Date().toISOString().slice(0, 10),
+          sourceReference: `purchase-credit-completion-${titleEvent.rows[0]!.id}`
+        });
+      }
+    }
     const status = parsed.eventType === 'title_transfer_completed' && parsed.status === 'completed' ? 'transferred' : parsed.eventType === 'lien_release' ? 'lien_release_pending' : parsed.eventType === 'title_issue' ? 'title_issue' : 'documentation_pending';
     await db.query(`update purchase_schedules set title_transfer_status=$3,lien_released_at=case when $4='lien_release' and $5='completed' then now() else lien_released_at end where organization_id=$1 and id=$2`, [context.organizationId, parsed.purchaseScheduleId, status, parsed.eventType, parsed.status]);
   });

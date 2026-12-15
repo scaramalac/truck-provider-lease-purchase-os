@@ -125,11 +125,11 @@ describe('createPurchaseScheduleAction', () => {
     await expect(createPurchaseScheduleAction(form({
       contractInstanceId: seeds.contractInstanceId,
       equipmentUnitId: seeds.equipmentUnitId,
-      agreedEquipmentValueCents: '5000000',
+      agreedEquipmentValueCents: '5200000',
       initialPaymentCents: '0',
       weeklyPaymentCents: '100000',
       termWeeks: '52',
-      financingChargeCents: '200000'
+      financingChargeCents: '0'
     }))).rejects.toThrow('redirect:/ownership-progress');
     sessionState.token = null;
 
@@ -143,5 +143,34 @@ describe('createPurchaseScheduleAction', () => {
     expect(schedule.rows[0]!.status).toBe('draft');
     expect(schedule.rows[0]!.installments).toBe('52');
     expect(schedule.rows[0]!.maturity).toBeTruthy();
+  });
+
+
+  it('rejects nonzero finance charges from canonical program schedule creation', async () => {
+    const tag = suffix();
+    const organizationId = await firstOrganization();
+    const seeds = await systemDb(async (db) => {
+      const contract = await db.query<{ id: string }>(`select id from contract_instances where organization_id=$1 and synthetic=true order by created_at desc limit 1`, [organizationId]);
+      const unit = await db.query<{ id: string }>(
+        `insert into equipment_units(organization_id,unit_type,unit_number,model_year,status,synthetic)
+         values($1,'tractor',$2,2020,'available',true) returning id`,
+        [organizationId, `LTL-${tag}`]
+      );
+      return { contractInstanceId: contract.rows[0]!.id, equipmentUnitId: unit.rows[0]!.id };
+    });
+    const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId, tag, roleCode: 'company_owner' }));
+    sessionState.token = manager.token;
+    await expect(createPurchaseScheduleAction(form({
+      contractInstanceId: seeds.contractInstanceId,
+      equipmentUnitId: seeds.equipmentUnitId,
+      agreedEquipmentValueCents: '5200000',
+      initialPaymentCents: '0',
+      weeklyPaymentCents: '100000',
+      termWeeks: '52',
+      financingChargeCents: '1'
+    }))).rejects.toThrow('redirect:/ownership-progress?error=nonzero-finance-charge-legacy-only');
+    sessionState.token = null;
+    const count = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from purchase_schedules where organization_id=$1 and contract_instance_id=$2 and equipment_unit_id=$3`, [organizationId, seeds.contractInstanceId, seeds.equipmentUnitId]));
+    expect(count.rows[0]!.count).toBe('0');
   });
 });

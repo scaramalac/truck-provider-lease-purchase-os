@@ -398,7 +398,7 @@ describe('settlement tractor payment linkage', () => {
     const equipmentAccounts = await journalAmounts(fixture, equipmentBatch.rows[0]!.journal_entry_id);
     expect(equipmentAccounts.get('1200')?.debit).toBe(fixture.weeklyPaymentCents);
     expect(equipmentAccounts.get('1000')?.debit ?? 0).toBe(0);
-    expect(equipmentAccounts.get('1310')?.credit).toBe(Number(facts.payment_principal));
+    expect(equipmentAccounts.get('2320')?.credit).toBe(Number(facts.payment_principal));
     expect(equipmentAccounts.get('4310')?.credit).toBe(Number(facts.payment_interest) + Number(facts.payment_fee));
 
     const reconciliation = await systemDb(async (db) => db.query<{ count: string; status: string }>(
@@ -520,7 +520,7 @@ describe('settlement tractor payment linkage', () => {
     expect(reversalJournal.rows).toHaveLength(1);
     const reversalAccounts = await journalAmounts(fixture, reversalJournal.rows[0]!.journal_entry_id);
     expect(reversalAccounts.get('1200')?.credit).toBe(Number(payments.rows[1]!.amount_cents));
-    expect(reversalAccounts.get('1310')?.debit).toBe(Number(payments.rows[1]!.principal_cents));
+    expect(reversalAccounts.get('2320')?.debit).toBe(Number(payments.rows[1]!.principal_cents));
     expect(reversalAccounts.get('4310')?.debit).toBe(Number(payments.rows[1]!.interest_cents) + Number(payments.rows[1]!.fee_cents));
 
     setSession(actors.corrector.token);
@@ -764,6 +764,16 @@ describe('settlement tractor payment linkage', () => {
     const statement = await systemDb(async (db) => db.query<{ journal_entry_id: string }>(`select journal_entry_id::text from settlement_statements where organization_id=$1 and id=$2`, [fixture.organizationId, settlementId]));
     const carrierAccounts = await journalAmounts(fixture, statement.rows[0]!.journal_entry_id);
     expect(carrierAccounts.get('2310')?.credit).toBe(fixture.weeklyPaymentCents);
+    const accrualCount = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from purchase_credit_accruals where organization_id=$1 and purchase_schedule_id=$2`,
+      [fixture.organizationId, fixture.purchaseScheduleId]
+    ));
+    expect(accrualCount.rows[0]!.count).toBe('0');
+    const projection = await systemDb(async (db) => db.query<{ purchase_credit_accrued: string }>(
+      `select purchase_credit_accrued_cents::text purchase_credit_accrued from purchase_credit_final_settlement_projection where organization_id=$1 and purchase_schedule_id=$2`,
+      [fixture.organizationId, fixture.purchaseScheduleId]
+    ));
+    expect(projection.rows[0]!.purchase_credit_accrued).toBe('0');
   });
 
   it('fails closed when a schedule has legacy payment evidence without exact allocation lineage', async () => {

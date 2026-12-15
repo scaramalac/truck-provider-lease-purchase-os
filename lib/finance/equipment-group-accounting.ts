@@ -8,6 +8,8 @@ export async function postEquipmentGroupJournal(db: PoolClient, input: {
   sourceReference: string;
   memo: string;
   lines: { accountCode: string; contractorId?: string | null; debitCents?: number; creditCents?: number; memo: string }[];
+  reversalOfJournalEntryId?: string | null;
+  explicitActors?: { preparedBy: string; approvedBy: string; postedBy: string } | undefined;
 }) {
   const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Equipment Group LLC' limit 1`, [input.organizationId]);
   const legalEntityId = entity.rows[0]?.id;
@@ -27,9 +29,9 @@ export async function postEquipmentGroupJournal(db: PoolClient, input: {
     if (!actor.rows[0]) throw new Error(`Equipment Group ${permission} actor separation unavailable`);
     return actor.rows[0]!.user_id;
   };
-  const preparedBy = await actorFor('ledger.prepare', [input.actorUserId]);
-  const approvedBy = await actorFor('ledger.approve', [preparedBy]);
-  const postedBy = await actorFor('ledger.post', [input.actorUserId, preparedBy, approvedBy]);
+  const preparedBy = input.explicitActors?.preparedBy ?? await actorFor('ledger.prepare', [input.actorUserId]);
+  const approvedBy = input.explicitActors?.approvedBy ?? await actorFor('ledger.approve', [preparedBy]);
+  const postedBy = input.explicitActors?.postedBy ?? await actorFor('ledger.post', [input.actorUserId, preparedBy, approvedBy]);
   const batch = await db.query<{ id: string }>(
     `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic,synthetic_actor_assignment,synthetic_actor_assignment_reason)
      values($1,$2,'equipment_group_in_house_financing',$3,'approved',$4,$5,true,true,'Synthetic lifecycle simulation selected surrogate actors solely to test separation-of-duties arithmetic; this is not human preparation, approval, posting authorization, accounting approval or production authorization') returning id`,
@@ -46,7 +48,7 @@ export async function postEquipmentGroupJournal(db: PoolClient, input: {
       memo: `${line.memo}; synthetic management-model posting with system-selected surrogate actors only; not human preparation, approval, posting authorization, transaction-characterization approval or accounting approval`
     });
   }
-  const result = await db.query<{ post_journal_entry: string }>(`select post_journal_entry($1,$2,$3,$4,$5::date,$6,$7::jsonb,$8,null)`, [input.organizationId, legalEntityId, batch.rows[0]!.id, period.rows[0]!.id, input.entryDate, input.memo, JSON.stringify(lines), postedBy]);
+  const result = await db.query<{ post_journal_entry: string }>(`select post_journal_entry($1,$2,$3,$4,$5::date,$6,$7::jsonb,$8,$9)`, [input.organizationId, legalEntityId, batch.rows[0]!.id, period.rows[0]!.id, input.entryDate, input.memo, JSON.stringify(lines), postedBy, input.reversalOfJournalEntryId ?? null]);
   return result.rows[0]!.post_journal_entry;
 }
 
@@ -79,7 +81,7 @@ export async function postEquipmentFinancingPaymentJournal(db: PoolClient, input
     memo: 'Synthetic in-house equipment financing payment allocation; principal is capital recovery, not profit',
     lines: [
       { accountCode: input.receiptAccountCode ?? '1000', contractorId: input.contractorId ?? null, debitCents: input.amountCents, memo: input.receiptMemo ?? 'Financing installment cash receipt' },
-      { accountCode: '1310', contractorId: input.contractorId ?? null, creditCents: input.principalCents, memo: 'Financing receivable principal recovery' },
+      { accountCode: '2320', contractorId: input.contractorId ?? null, creditCents: input.principalCents, memo: 'Deferred purchase-credit obligation accrual' },
       { accountCode: '4310', contractorId: input.contractorId ?? null, creditCents: input.financingIncomeCents, memo: 'Equipment financing income' }
     ]
   });
@@ -94,9 +96,62 @@ export async function postEquipmentFinancingPaymentReversalJournal(db: PoolClien
     sourceReference: `payment-reversal-${input.reversalPaymentId}`,
     memo: `Synthetic exact reversal of in-house equipment financing payment ${input.originalPaymentId}`,
     lines: [
-      { accountCode: '1310', contractorId: input.contractorId ?? null, debitCents: input.principalCents, memo: 'Reverse financing receivable principal recovery' },
+      { accountCode: '2320', contractorId: input.contractorId ?? null, debitCents: input.principalCents, memo: 'Reverse deferred purchase-credit obligation accrual' },
       { accountCode: '4310', contractorId: input.contractorId ?? null, debitCents: input.financingIncomeCents, memo: 'Reverse equipment financing income' },
       { accountCode: input.receiptAccountCode ?? '1000', contractorId: input.contractorId ?? null, creditCents: input.amountCents, memo: 'Reverse financing installment receipt' }
     ]
+  });
+}
+
+
+export async function postPurchaseCreditResolutionJournal(db: PoolClient, input: {
+  organizationId: string;
+  actorUserId: string;
+  sessionTokenHash: string | null;
+  resolutionId: string;
+  resolutionType: 'completion_application' | 'forfeiture' | 'resolution_reversal';
+  entryDate: string;
+  contractorId?: string | null;
+  amountCents: number;
+  reversedResolutionId?: string | null;
+  reversedResolutionType?: 'completion_application' | 'forfeiture' | null;
+  reversalOfJournalEntryId?: string | null;
+  explicitActors?: { preparedBy: string; approvedBy: string; postedBy: string } | undefined;
+}) {
+  const reversal = input.resolutionType === 'resolution_reversal';
+  const completion = input.resolutionType === 'completion_application';
+  const lines = reversal
+    ? input.reversedResolutionType === 'completion_application'
+      ? [
+          { accountCode: '1310', contractorId: input.contractorId ?? null, debitCents: input.amountCents, memo: 'Reverse purchase-credit application against financing receivable' },
+          { accountCode: '2320', contractorId: input.contractorId ?? null, creditCents: input.amountCents, memo: 'Restore deferred purchase-credit obligation' }
+        ]
+      : [
+          { accountCode: '4320', contractorId: input.contractorId ?? null, debitCents: input.amountCents, memo: 'Reverse contractually retained purchase-credit income' },
+          { accountCode: '2320', contractorId: input.contractorId ?? null, creditCents: input.amountCents, memo: 'Restore deferred purchase-credit obligation' }
+        ]
+    : completion
+      ? [
+          { accountCode: '2320', contractorId: input.contractorId ?? null, debitCents: input.amountCents, memo: 'Apply purchase-credit obligation at completion or early payoff' },
+          { accountCode: '1310', contractorId: input.contractorId ?? null, creditCents: input.amountCents, memo: 'Apply purchase credit against financing receivable principal' }
+        ]
+      : [
+          { accountCode: '2320', contractorId: input.contractorId ?? null, debitCents: input.amountCents, memo: 'Reverse purchase-credit obligation on equipment-transaction termination' },
+          { accountCode: '4320', contractorId: input.contractorId ?? null, creditCents: input.amountCents, memo: 'Contractually retained purchase-credit income' }
+        ];
+  return postEquipmentGroupJournal(db, {
+    organizationId: input.organizationId,
+    actorUserId: input.actorUserId,
+    sessionTokenHash: input.sessionTokenHash,
+    entryDate: input.entryDate,
+    sourceReference: `purchase-credit-resolution-${input.resolutionId}`,
+    memo: reversal
+      ? `Synthetic exact reversal of purchase-credit resolution ${input.reversedResolutionId ?? 'unknown'}`
+      : input.resolutionType === 'completion_application'
+        ? 'Synthetic purchase-credit application at completion or early payoff'
+        : 'Synthetic purchase-credit forfeiture on equipment-transaction termination; loss of ownership-path credit only',
+    lines,
+    reversalOfJournalEntryId: input.reversalOfJournalEntryId ?? null,
+    explicitActors: input.explicitActors
   });
 }

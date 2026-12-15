@@ -160,11 +160,22 @@ async function insertApplication(db: PoolClient, input: {
     throw new Error('purchase payment application components must equal application amount');
   }
   const priorInstallmentStatus = installment.status;
-  await db.query(
+  const insertedApplication = await db.query<{ id: string }>(
     `insert into purchase_payment_applications(organization_id,payment_event_id,purchase_schedule_installment_id,settlement_line_id,amount_cents,principal_cents,financing_charge_cents,fee_cents,prior_installment_status)
-     values($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+     values($1,$2,$3,$4,$5,$6,$7,$8,$9) returning id`,
     [input.organizationId, input.paymentEventId, installment.id, input.settlementLineId, input.amountCents, input.principalCents, input.financingChargeCents, input.feeCents, priorInstallmentStatus]
   );
+  if (input.principalCents > 0) {
+    await db.query(
+      `insert into purchase_credit_accruals(organization_id,contractor_id,equipment_unit_id,purchase_schedule_id,purchase_schedule_installment_id,payment_event_id,payment_application_id,settlement_line_id,accrual_event_type,amount_cents)
+       select pe.organization_id,ci.contractor_id,ps.equipment_unit_id,ps.id,$2,pe.id,$3,$4,$5,$6
+         from purchase_payment_events pe
+         join purchase_schedules ps on ps.organization_id=pe.organization_id and ps.id=pe.purchase_schedule_id
+         join contract_instances ci on ci.organization_id=ps.organization_id and ci.id=ps.contract_instance_id
+        where pe.organization_id=$1 and pe.id=$7 and ps.in_house_financing=true`,
+      [input.organizationId, installment.id, insertedApplication.rows[0]!.id, input.settlementLineId, input.direction === 1 ? 'accrual' : 'accrual_reversal', input.principalCents, input.paymentEventId]
+    );
+  }
   installment.netAmountCents += signedAmount;
   installment.netPrincipalCents += input.direction * input.principalCents;
   installment.netFinancingChargeCents += input.direction * input.financingChargeCents;

@@ -11,6 +11,7 @@ import { recordApprovalEvent, recordEvidenceReference } from '@/lib/evidence/app
 import { isIsoDateString, isUuidString } from '@/lib/validation-guards';
 import { assertNoUnreconciledPurchasePaymentEvents, consumeExactScheduledInstallments, loadPurchaseInstallmentState, PurchasePaymentAllocationConflictError, reversePurchasePaymentApplications } from '@/lib/lifecycle/purchase-payment-allocation';
 import { postEquipmentFinancingPaymentJournal, postEquipmentFinancingPaymentReversalJournal } from '@/lib/finance/equipment-group-accounting';
+import { postPurchaseCreditResolution, reversePurchaseCreditResolution } from '@/lib/lifecycle/purchase-credit';
 
 function integerCents(formData: FormData, key: string, fallback = 0) {
   const raw = String(formData.get(key) ?? '').trim();
@@ -271,6 +272,50 @@ export async function createSettlementDraftAction(formData: FormData) {
             [context.organizationId, line.chargeEventId, settlementLineId]
           );
           await db.query(`update ancillary_service_charge_events set settlement_line_id=coalesce(settlement_line_id,$3),status='invoiced',updated_at=now() where id=$2 and organization_id=$1`, [context.organizationId, line.chargeEventId, settlementLineId]);
+        }
+      }
+      if (formData.get('finalSettlement') === 'on') {
+        const exitSchedules = await db.query<{ id: string; continuation_permitted: boolean; open_accrual_cents: string; continuation_election_id: string | null; continuation_election_type: string | null }>(
+          `select ps.id,ps.contractor_payment_continuation_permitted continuation_permitted,
+                  coalesce(balance.open_accrual_cents,0)::text open_accrual_cents,
+                  continuation.id continuation_election_id,continuation.election_event_type continuation_election_type
+             from purchase_schedules ps
+             left join purchase_credit_open_balances balance
+               on balance.organization_id=ps.organization_id
+              and balance.purchase_schedule_id=ps.id
+             left join lateral (
+               select election.id,election.election_event_type
+                 from purchase_payment_method_elections election
+                where election.organization_id=ps.organization_id
+                  and election.purchase_schedule_id=ps.id
+                  and election.effective_date<=$3::date
+                order by election.effective_date desc,election.election_sequence desc
+                limit 1
+             ) continuation on true
+            where ps.organization_id=$1
+              and ps.contract_instance_id=$2
+              and ps.status='active'
+            order by ps.created_at,ps.id`,
+          [context.organizationId, contractInstanceId, periodEnd]
+        );
+        for (const exitSchedule of exitSchedules.rows) {
+          const openAccrualCents = Number(exitSchedule.open_accrual_cents);
+          if (openAccrualCents <= 0) continue;
+          if (exitSchedule.continuation_permitted && exitSchedule.continuation_election_id && exitSchedule.continuation_election_type === 'direct_payment_elected') continue;
+          const forfeitureSourceReference = `purchase-credit-forfeiture-${exitSchedule.id}-${statementId}`;
+          await db.query(
+            `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,purchase_schedule_id)
+             values($1,$2,'purchase_credit_forfeiture',$3,$4,$5,$6,$7)`,
+            [
+              context.organizationId,
+              statementId,
+              `Purchase credit forfeited on final equipment-transaction termination: $${(openAccrualCents / 100).toFixed(2)}; separate contractor-visible noncash ownership-credit loss line; no cash deduction, no settlement-net reduction, and never reduces escrow or reserve refunds.`,
+              -openAccrualCents,
+              forfeitureSourceReference,
+              'Purchase-credit forfeiture on early exit is loss of ownership-path credit only; it is not liquidated damages, not a penalty, not an additional charge, and never reduces escrow or reserve refunds.',
+              exitSchedule.id
+            ]
+          );
         }
       }
       await db.query(`update freight_transactions set settlement_statement_id=$1 where organization_id=$2 and id=any($3::uuid[])`, [statementId, context.organizationId, freight.rows.map((row) => row.id)]);
@@ -620,6 +665,30 @@ export async function reverseSettlementAction(formData: FormData) {
       [context.organizationId, originalEntry.legal_entity_id, batch.rows[0]!.id, period.rows[0]!.id, statement.period_end, `Reversal of synthetic settlement ${settlementId}: ${reason}`, JSON.stringify(reversalLines), context.session.userId, statement.journal_entry_id]
     );
     await db.query(`update journal_entries set status='reversed' where id=$1 and organization_id=$2`, [statement.journal_entry_id, context.organizationId]);
+    const purchaseCreditResolutions = await db.query<{ id: string }>(
+      `select events.id
+         from purchase_credit_resolution_events events
+         join settlement_lines sl
+           on sl.organization_id=events.organization_id
+          and sl.id=events.settlement_line_id
+        where events.organization_id=$1
+          and sl.settlement_statement_id=$2
+          and events.resolution_event_type in ('completion_application','forfeiture')
+        order by events.created_at,events.id`,
+      [context.organizationId, settlementId]
+    );
+    for (const resolution of purchaseCreditResolutions.rows) {
+      const sessionTokenHash = await getSessionTokenHash();
+      if (!sessionTokenHash) throw new Error('Authenticated session token is required');
+      await reversePurchaseCreditResolution(db, {
+        organizationId: context.organizationId,
+        actorUserId: context.session.userId,
+        sessionTokenHash,
+        originalResolutionId: resolution.id,
+        entryDate: statement.period_end,
+        sourceReference: `purchase-credit-resolution-reversal-${resolution.id}`
+      });
+    }
     const paymentReversals: Array<{ originalPaymentEventId: string; reversalPaymentEventId: string }> = [];
     const settlementFundedPayments = await db.query<{ id: string; purchase_schedule_id: string; amount_cents: string; principal_cents: string; interest_cents: string; fee_cents: string; settlement_line_id: string; in_house_financing: boolean; contractor_id: string }>(
       `select pe.id,pe.purchase_schedule_id,pe.amount_cents::text,pe.principal_cents::text,pe.interest_cents::text,pe.fee_cents::text,pe.settlement_line_id,ps.in_house_financing,ci.contractor_id
@@ -946,6 +1015,25 @@ export async function postSettlementAction(formData: FormData) {
         });
       }
       tractorPayments.push({ paymentEventId, settlementLineId: tractorLine.id, purchaseScheduleId: tractorLine.purchase_schedule_id, amountCents });
+    }
+    const purchaseCreditForfeitureLines = await db.query<{ id: string; purchase_schedule_id: string | null }>(
+      `select id,purchase_schedule_id from settlement_lines where organization_id=$1 and settlement_statement_id=$2 and line_type='purchase_credit_forfeiture' order by created_at,id`,
+      [context.organizationId, settlementId]
+    );
+    for (const creditLine of purchaseCreditForfeitureLines.rows) {
+      if (!creditLine.purchase_schedule_id) throw new Error('purchase-credit forfeiture settlement line is missing machine-readable purchase schedule linkage');
+      const sessionTokenHash = await getSessionTokenHash();
+      if (!sessionTokenHash) throw new Error('Authenticated session token is required');
+      await postPurchaseCreditResolution(db, {
+        organizationId: context.organizationId,
+        actorUserId: context.session.userId,
+        sessionTokenHash,
+        purchaseScheduleId: creditLine.purchase_schedule_id,
+        resolutionType: 'forfeiture',
+        entryDate: statement.period_end,
+        settlementLineId: creditLine.id,
+        sourceReference: `purchase-credit-forfeiture-${creditLine.id}`
+      });
     }
     const reserveTotal = maintenanceReserveTotal + tireReserveTotal + escrowReserveTotal;
     const otherDeductions = Number(statement.total_deductions_cents) - reserveTotal - iftaAdministrationTotal - supplementalInsuranceTotal - ancillaryServiceTotal - tractorPaymentTotal;
