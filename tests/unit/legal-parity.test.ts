@@ -852,4 +852,40 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(n).toContain('accrued purchase credits are forfeited in full');
   });
 
+
+  it('COORD-W2 RR-048/050 make financing election operative and independence representations factual', () => {
+    // RR-048: mutually exclusive checkbox election, exactly 3 options, validation gate, hash pin.
+    const election = documents.find((entry) => entry.slug === 'contractor-equipment-financing-election-acknowledgment');
+    if (!election) throw new Error('missing election document');
+    const e = sourceText(election.sections);
+    expect(e).toContain('Exactly one box MUST be checked');
+    expect(e).toContain('No box is pre-selected');
+    expect(e).toContain('[ ] OPTION A — Contractor-owned equipment');
+    expect(e).toContain('[ ] OPTION B — Independent third-party equipment financing');
+    expect(e).toContain('[ ] OPTION C — Equipment Group LLC in-house financing');
+    expect(e).toContain('pinned by content hash');
+    expect(e).toContain('may never be conditioned on which option is elected');
+
+    // RR-050: per-item factual representation schedule, both managers, truthfully answerable.
+    const consent = documents.find((entry) => entry.slug === 'equipment-group-tri-party-lease-consent');
+    if (!consent) throw new Error('missing tri-party consent');
+    const c = sourceText(consent.sections);
+    expect(c).toContain('owner-verified facts true as of signing');
+    expect(c).toContain('not certifications by the Contractor');
+    expect(c).toContain('each acting through its own manager');
+    expect(c).toContain('(a) Equipment Group LLC ownership chain');
+    expect(c).toContain('(b) Shared members or owners');
+    expect(c).toContain('(c) Shared officers or managers');
+    expect(c).toContain('(d) Shared directors or equivalent control persons');
+    expect(c).toContain('(g) Common-control statement');
+    expect(c).toContain('(h) Arms-length pricing representation');
+    expect(c).toContain('affiliation is the expected fact pattern');
+    expect(c).not.toContain('represent that they are not owned, controlled, operated, or commonly controlled');
+
+    // TP-LP-003 requires the completed schedule attached before signing.
+    const lp = documents.find((entry) => entry.slug === 'lease-purchase-agreement');
+    if (!lp) throw new Error('missing lease-purchase agreement');
+    expect(sourceText(lp.sections)).toContain('must be attached to this lease package before signing');
+  });
+
 });
