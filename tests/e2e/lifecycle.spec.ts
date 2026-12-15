@@ -71,10 +71,18 @@ test('owner can manage synthetic contractor application, equipment history, and 
        values($1,$2,$3,'e2e-controlled-synthetic-package','counsel_unresolved','draft',false,true) returning id`,
       [organization.rows[0]!.id, contractor.rows[0]!.id, config.rows[0]!.id]
     );
-    await db.query(
+    const schedule = await db.query<{ id: string }>(
       `insert into purchase_schedules(organization_id,contract_instance_id,equipment_unit_id,agreed_equipment_value_cents,initial_payment_cents,weekly_payment_cents,term_weeks,deferred_payment_weeks,financing_charge_cents,purchase_option_cents,residual_obligation_cents,prepayment_penalty_cents,status,transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,title_transfer_status,synthetic)
-       values($1,$2,$3,5000000,0,65000,78,0,70000,0,0,0,'draft','purchase_option_lease','counsel_review_required',(current_date + interval '78 weeks')::date,(current_date + interval '78 weeks')::date,'blocked_legal_review',true)`,
+       values($1,$2,$3,5000000,0,65000,78,0,70000,0,0,0,'draft','purchase_option_lease','counsel_review_required',(current_date + interval '78 weeks')::date,(current_date + interval '78 weeks')::date,'blocked_legal_review',true) returning id`,
       [organization.rows[0]!.id, contract.rows[0]!.id, equipment.rows[0]!.id]
+    );
+    // Level-payment decomposition per allocateLevelPayment: financing 70000 over 78 weeks,
+    // base 897 remainder 34 — installments 1-34 split 64102/898, installments 35-78 split 64103/897.
+    await db.query(
+      `insert into purchase_schedule_installments(organization_id,purchase_schedule_id,installment_number,due_date,scheduled_amount_cents,principal_cents,financing_charge_cents,fee_cents,status)
+       select $1,$2,n,(current_date + (n * 7))::date,65000,case when n<=34 then 64102 else 64103 end,case when n<=34 then 898 else 897 end,0,'scheduled'
+         from generate_series(1,78) n`,
+      [organization.rows[0]!.id, schedule.rows[0]!.id]
     );
     return { label: `${legalName} — ${equipment.rows[0]!.unit_number}` };
   });
@@ -106,8 +114,8 @@ test('owner can manage synthetic contractor application, equipment history, and 
   await page.locator('select[aria-label="Purchase schedule"]').first().selectOption({ label: purchaseFixture.label });
   await page.locator('input[aria-label="Payment date"]').fill('2026-12-03');
   await page.locator('input[placeholder="Amount cents"]').fill('65000');
-  await page.locator('input[placeholder="Principal cents"]').fill('64103');
-  await page.locator('input[placeholder="Financing/interest cents"]').fill('897');
+  await page.locator('input[placeholder="Principal cents"]').fill('64102');
+  await page.locator('input[placeholder="Financing/interest cents"]').fill('898');
   await page.locator('input[placeholder="Fee cents"]').fill('0');
   const paymentSourceReference = `e2e-payment-${Date.now()}`;
   await page.locator('input[placeholder="Synthetic source reference"]').fill(paymentSourceReference);
