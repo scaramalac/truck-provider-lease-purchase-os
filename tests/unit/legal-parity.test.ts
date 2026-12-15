@@ -1030,4 +1030,28 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(s).not.toContain('Layover and other accessorial services');
   });
 
+
+  it('COORD-W2 RR-010 makes acquisition-cost disclosure mandatory with visible markup line', () => {
+    // TP-LP-005: mandatory pre-signing fill-in fields.
+    const schedule = documents.find((entry) => entry.slug === 'equipment-schedule');
+    if (!schedule) throw new Error('missing equipment schedule');
+    const s = sourceText(schedule.sections);
+    expect(s).toContain('Lessor acquisition cost: $[____]');
+    expect(s).toContain('mandatory pre-signing disclosure to Contractor');
+    expect(s).toContain('Markup or margin over acquisition cost: $[____], stated as a distinct visible line item');
+    expect(s).toContain('disclosed-profit item under the P0-7 deduction-cap framework');
+
+    // TP-LP-032/038: confidential framings deleted — disclosure mandatory.
+    for (const slug of ['equipment-purchase-financial-disclosure', 'equipment-purchase-agreement']) {
+      const document = documents.find((entry) => entry.slug === slug);
+      if (!document) throw new Error(`missing ${slug}`);
+      const full = sourceText(document.sections);
+      expect(full, `${slug} still confidential`).toContain('never confidential as against Contractor');
+      expect(full).not.toContain('confidential internal economics');
+    }
+    const disclosure = documents.find((entry) => entry.slug === 'equipment-purchase-financial-disclosure');
+    if (!disclosure) throw new Error('missing financial disclosure');
+    expect(sourceText(disclosure.sections)).not.toContain('confidential management economics');
+  });
+
 });
