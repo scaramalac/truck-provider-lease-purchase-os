@@ -735,4 +735,37 @@ describe('comprehensive substantive legal parity validation', () => {
     expect(allSource).not.toContain('subject to counsel approval and transaction characterization.');
   });
 
+
+  it('COORD-W2 RR-016 fixes escrow characterization and reserve mechanics', () => {
+    const allSource = documents.map((document) => sourceText(document.sections)).join('\n');
+
+    // Spec VERIFY: grep-zero 'not escrow' framing package-wide.
+    for (const probe of ['not an escrow', 'not a carrier security escrow', 'not a security escrow', 'non-refundable reserve']) {
+      expect(allSource, `escrow-disclaimer persists: ${probe}`).not.toContain(probe);
+    }
+
+    // Fixed characterization: contractor-funded carrier-held reserves are escrows under 376.12(d).
+    expect(sectionBody('maintenance-reserve-agreement', '1. Optional or required status')).toContain('escrow fund for purposes of 49 CFR 376.12(d) regardless of label');
+    expect(sectionBody('tire-reserve-agreement', '1. Contribution')).toContain('escrow fund for purposes of 49 CFR 376.12(d) regardless of label');
+
+    // Pinned rate basis: per total mile; tire reserve separate sub-account with no cross-use.
+    expect(sectionBody('maintenance-reserve-agreement', '2. Contribution')).toContain('per total mile');
+    expect(sectionBody('tire-reserve-agreement', '1. Contribution')).toContain('per total mile');
+    expect(sectionBody('tire-reserve-agreement', '1. Contribution')).toContain('separate ledger sub-account');
+    expect(sectionBody('tire-reserve-agreement', '1. Contribution')).toContain('no cross-use');
+
+    // No-negative-balance / no-carryforward-debt skip rule in all three reserve documents.
+    expect(sectionBody('maintenance-reserve-agreement', '2. Contribution')).toContain('never create a negative settlement balance');
+    expect(sectionBody('tire-reserve-agreement', '5. Accounting and refund')).toContain('never create a negative settlement balance');
+    expect(sectionBody('security-escrow-agreement', '3. Accounting')).toContain('never create a negative settlement balance');
+
+    // No commingling / no operating-capital use.
+    expect(sectionBody('maintenance-reserve-agreement', '3. Ownership of funds')).toContain('shall not be commingled');
+    expect(sectionBody('security-escrow-agreement', '3. Accounting')).toContain('shall not be commingled');
+
+    // Quarterly interest unconditional in maintenance reserve; tire reserve T-bill machinery present.
+    expect(sectionBody('maintenance-reserve-agreement', '9. Accounting and interest')).toContain('interest shall be paid at least quarterly.');
+    expect(sectionBody('tire-reserve-agreement', '5. Accounting and refund')).toContain('91-day/13-week Treasury bills');
+  });
+
 });

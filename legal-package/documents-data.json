@@ -368,7 +368,7 @@
         },
         {
           "heading": "5. Maintenance account",
-          "body": "Contractor contributes $[0.12] per dispatched mile to a contractor-owned maintenance account. The account is not Carrier revenue and is not a security escrow. It may be used for approved maintenance, tires, repairs, and breakdown expenses according to the Maintenance Reserve Agreement. Unused balances are refundable after final accounting."
+          "body": "Contractor contributes $[0.12] per total mile to the contractor-funded maintenance reserve, which is an escrow fund for purposes of 49 CFR 376.12(d) regardless of label or account name. The account is not Carrier revenue. It may be used only for approved maintenance, tires, repairs, and breakdown expenses according to the TP-LP-008 Maintenance Reserve Agreement. Unused balances are refundable after final accounting within the deadlines stated in that agreement."
         },
         {
           "heading": "6. Purchase-option disclosure",
@@ -656,7 +656,7 @@
         },
         {
           "heading": "4. Contractor-owned maintenance account deductions",
-          "body": "Maintenance account: $0.12 per dispatched mile under the program. No separate tire reserve is required; tires may be paid from the maintenance account. Reserve funds are Contractor funds, appear in a separate ledger, and unused amounts are refundable."
+          "body": "Maintenance account: $0.12 per total mile under the program. Where a tire reserve is elected or required, it is a separate ledger sub-account at $[0.018] per total mile and no cross-use is permitted between the tire reserve and the maintenance account. Reserve funds are Contractor funds, appear in a separate ledger, and unused amounts are refundable."
         },
         {
           "heading": "5. Protected settlement floor, insufficient settlement, and carryforward",
@@ -704,15 +704,15 @@
         },
         {
           "heading": "1. Optional or required status",
-          "body": "This maintenance account is part of the program at $0.12 per dispatched mile. It is not a carrier security escrow or profit center; it is a Contractor-owned maintenance account. If the parties make it optional instead, that election must be written here: [standard / optional / not used]."
+          "body": "This maintenance account is part of the program at $0.12 per total mile. The maintenance reserve is a contractor-funded, carrier-held reserve and is therefore an escrow fund for purposes of 49 CFR 376.12(d) regardless of label or account name; it is Contractor money, not Carrier revenue or a profit center. If the parties make it optional instead, that election must be written here: [standard / optional / not used]."
         },
         {
           "heading": "2. Contribution",
-          "body": "Contractor contributes $[0.12] per dispatched mile to the maintenance account. Contributions appear on each settlement. The reserve cap is $[10,000]. Contributions pause at the cap unless Contractor elects otherwise."
+          "body": "Contractor contributes $[0.12] per total mile to the maintenance account. Contributions appear on each settlement, individually itemized with the reserve purpose, the per-mile contribution rate, and the permissible uses. The reserve cap is $[10,000]. Contributions pause at the cap unless Contractor elects otherwise. Reserve contribution deductions may never create a negative settlement balance or any carryforward debt: if a settlement is insufficient to cover the contribution after higher-priority items in the settlement waterfall, the contribution is skipped for that period rather than deferred or accumulated as debt."
         },
         {
           "heading": "3. Ownership of funds",
-          "body": "Reserve funds are Contractor funds held for Contractor benefit. They are not Carrier or Lessor revenue and shall be recorded as a liability or restricted ledger balance."
+          "body": "Reserve funds are Contractor funds held for Contractor benefit. They are not Carrier or Lessor revenue and shall be recorded as a liability or restricted ledger balance. Reserve funds shall not be commingled with Carrier operating funds or with any other reserve or escrow account, and no portion may be used as Carrier operating capital."
         },
         {
           "heading": "4. Permitted uses",
@@ -736,7 +736,7 @@
         },
         {
           "heading": "9. Accounting and interest",
-          "body": "Reserve opening balance, contributions, disbursements, accrued interest, paid interest, rate period, rate source, and closing balance appear on every settlement or monthly ledger. While the reserve is carrier-controlled, interest shall be paid at least quarterly when required by 49 CFR 376.12(k). The interest rate is established on the date each interest period begins and shall be at least the legally applicable average yield or equivalent coupon issue yield on 91-day/13-week Treasury bills established in the weekly Treasury auction. The production ledger must preserve the official Treasury auction date, security term, applicable yield field, source record identifier/URL, retrieval timestamp, period start/end, legal minimum rate, any higher contractual rate, final applied rate, and every manual correction/approval. If official retrieval fails, Carrier shall preserve the error evidence, alert management, require documented manual verification, and may not silently use zero or a fabricated substitute rate. The exact applicable Treasury yield field, day-count, compounding/simple-interest method, leap-year treatment, and advance-adjustment treatment require counsel approval. The conservative default does not reduce the eligible balance for average advances; any advance adjustment requires documented legal approval and supporting advance records."
+          "body": "Reserve opening balance, contributions, disbursements, accrued interest, paid interest, rate period, rate source, and closing balance appear on every settlement or monthly ledger. While the reserve is carrier-controlled, interest shall be paid at least quarterly. The interest rate is established on the date each interest period begins and shall be at least the legally applicable average yield or equivalent coupon issue yield on 91-day/13-week Treasury bills established in the weekly Treasury auction. The production ledger must preserve the official Treasury auction date, security term, applicable yield field, source record identifier/URL, retrieval timestamp, period start/end, legal minimum rate, any higher contractual rate, final applied rate, and every manual correction/approval. If official retrieval fails, Carrier shall preserve the error evidence, alert management, require documented manual verification, and may not silently use zero or a fabricated substitute rate. The exact applicable Treasury yield field, day-count, compounding/simple-interest method, leap-year treatment, and advance-adjustment treatment require counsel approval. The conservative default does not reduce the eligible balance for average advances; any advance adjustment requires documented legal approval and supporting advance records."
         },
         {
           "heading": "10. Termination and refund",
@@ -780,7 +780,7 @@
         },
         {
           "heading": "1. Contribution",
-          "body": "If elected or required, Contractor contributes $[0.018] per dispatched mile to a separate tire reserve. The tire reserve is not combined with general maintenance unless the settlement ledger still shows the tire balance separately."
+          "body": "If elected or required, Contractor contributes $[0.018] per total mile to a separate tire reserve. The tire reserve is a contractor-funded, carrier-held reserve and is therefore an escrow fund for purposes of 49 CFR 376.12(d) regardless of label or account name. It is a separate ledger sub-account at all times: it is never commingled with the maintenance reserve or any other account, and no cross-use between the tire reserve and the maintenance reserve is permitted."
         },
         {
           "heading": "2. Ownership and use",
@@ -796,7 +796,7 @@
         },
         {
           "heading": "5. Accounting and refund",
-          "body": "The tire reserve ledger appears on every settlement or monthly statement. Unused funds are targeted for refund within 30 calendar days after termination and, where 49 CFR 376.12(k)(6) applies, no later than 45 days after termination; they are not forfeited on walk-away, completion, or change of carrier."
+          "body": "The tire reserve ledger appears on every settlement or monthly statement, individually itemized with the reserve purpose, the per-mile contribution rate, and the permissible uses. While the reserve is carrier-controlled, interest shall be paid at least quarterly at no less than the applicable average yield or equivalent coupon issue yield on 91-day/13-week Treasury bills established in the weekly Treasury auction, documented with the same auction-evidence ledger controls as the maintenance reserve. Tire-reserve contribution deductions may never create a negative settlement balance or any carryforward debt: if a settlement is insufficient, the contribution is skipped for that period rather than deferred or accumulated as debt. Unused funds are targeted for refund within 30 calendar days after termination and, where 49 CFR 376.12(k)(6) applies, no later than 45 days after termination; they are not forfeited on walk-away, completion, or change of carrier."
         },
         {
           "heading": "Acknowledgment and signatures",
@@ -840,11 +840,11 @@
         },
         {
           "heading": "3. Accounting",
-          "body": "Carrier shall provide escrow accounting either on each settlement or through a separate monthly accounting. Contractor may demand a complete accounting at any time, and it shall be provided within five business days."
+          "body": "Carrier shall provide escrow accounting on each settlement or through a separate monthly accounting, individually itemizing every addition and subtraction with the escrow purpose and permissible uses. Contractor may demand a complete accounting at any time, and it shall be provided within five business days. Escrow contribution deductions may never create a negative settlement balance or any carryforward debt: if a settlement is insufficient, the contribution is skipped for that period rather than deferred or accumulated as debt. Escrow funds shall not be commingled with Carrier operating funds or with any other reserve or escrow account, and no portion may be used as Carrier operating capital."
         },
         {
           "heading": "4. Interest",
-          "body": "While the escrow is under Carrier control, Carrier shall pay interest at least quarterly at the legally applicable rate required by 49 CFR 376.12(k). The rate is established when each interest period begins and shall be at least the applicable average yield or equivalent coupon issue yield on 91-day/13-week Treasury bills established in the weekly Treasury auction. The ledger must preserve official auction date, security term, applicable yield field, source record identifier/URL, retrieval timestamp, period dates, legal minimum, contractual rate if higher, final applied rate, and manual correction approvals. Retrieval failure requires documented manual verification and management alert; zero or fabricated rates are prohibited. Daily balances, partial quarters, multiple account types, changing rates, accrued/unpaid interest, corrections, final payments, and reconciliation must be supported. The conservative default does not reduce eligible balance for advances; any average-advance adjustment is prohibited unless the exact advance calculation, supporting ledger, and legally valid documentation are complete."
+          "body": "While the escrow is under Carrier control, Carrier shall pay interest at least quarterly at no less than the legally applicable rate under 49 CFR 376.12(k). The rate is established when each interest period begins and shall be at least the applicable average yield or equivalent coupon issue yield on 91-day/13-week Treasury bills established in the weekly Treasury auction. The ledger must preserve official auction date, security term, applicable yield field, source record identifier/URL, retrieval timestamp, period dates, legal minimum, contractual rate if higher, final applied rate, and manual correction approvals. Retrieval failure requires documented manual verification and management alert; zero or fabricated rates are prohibited. Daily balances, partial quarters, multiple account types, changing rates, accrued/unpaid interest, corrections, final payments, and reconciliation must be supported. The conservative default does not reduce eligible balance for advances; any average-advance adjustment is prohibited unless the exact advance calculation, supporting ledger, and legally valid documentation are complete."
         },
         {
           "heading": "5. Return conditions",
@@ -1472,7 +1472,7 @@
         },
         {
           "heading": "4. Weekly fixed-cost disclosure",
-          "body": "Truck payment: $[____]. The first two weekly truck payments are deferred to the end of the payment schedule, not waived, with no interest or penalty if approved in writing by the applicable independent equipment lessor. Trailer program selection: [A contractor-owned, no rent / B standard rental $350/week / C newer-model rental $400/week / D all-inclusive trailer program at 70% contractor share]. Under Options B and C ordinary trailer tires are your responsibility; under Option D ordinary trailer tire repair/replacement is included and no separate trailer rent or ordinary trailer tire charge applies, while tractor tires remain your responsibility. Contractor-elected insurance package: $[250 modeling baseline]. ELD: $200/month (approximately $46.15/week baseline). IRP charge: $65/week. Maintenance account: $0.12 per dispatched mile. Other fixed items: $[____]. Total fixed weekly cost before fuel and variable expenses: $[____]. Cargo and auto liability are included in Carrier margin. If you use the fuel card, the program uses a $0.22/gallon provider discount less a disclosed $0.15/gallon fuel-card administration fee retained by Truck Provider LLC, before any actual third-party card/network fee at cost; every settlement must show pump price, provider discount, retained administration fee, third-party card/network fee, and final net price. No one may advertise the $0.22 discount without also prominently disclosing the retained fee."
+          "body": "Truck payment: $[____]. The first two weekly truck payments are deferred to the end of the payment schedule, not waived, with no interest or penalty if approved in writing by the applicable independent equipment lessor. Trailer program selection: [A contractor-owned, no rent / B standard rental $350/week / C newer-model rental $400/week / D all-inclusive trailer program at 70% contractor share]. Under Options B and C ordinary trailer tires are your responsibility; under Option D ordinary trailer tire repair/replacement is included and no separate trailer rent or ordinary trailer tire charge applies, while tractor tires remain your responsibility. Contractor-elected insurance package: $[250 modeling baseline]. ELD: $200/month (approximately $46.15/week baseline). IRP charge: $65/week. Maintenance account: $0.12 per total mile. Other fixed items: $[____]. Total fixed weekly cost before fuel and variable expenses: $[____]. Cargo and auto liability are included in Carrier margin. If you use the fuel card, the program uses a $0.22/gallon provider discount less a disclosed $0.15/gallon fuel-card administration fee retained by Truck Provider LLC, before any actual third-party card/network fee at cost; every settlement must show pump price, provider discount, retained administration fee, third-party card/network fee, and final net price. No one may advertise the $0.22 discount without also prominently disclosing the retained fee."
         },
         {
           "heading": "5. Revenue scenario disclosure",
