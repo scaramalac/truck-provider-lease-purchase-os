@@ -929,7 +929,7 @@ describe('comprehensive substantive legal parity validation', () => {
     const tire = documents.find((entry) => entry.slug === 'tire-reserve-agreement');
     if (!tire) throw new Error('missing tire reserve agreement');
     const tr = sourceText(tire.sections);
-    expect(tr).toContain('$[0.018] per total mile');
+    expect(tr).toContain('$0.018 per total mile');
     expect(tr).toContain('always-on as a program structure, not elective');
     expect(tr).not.toContain('If elected or required');
 
@@ -1419,6 +1419,32 @@ describe('comprehensive substantive legal parity validation', () => {
     const f = sourceText(fin.sections);
     expect(f).toContain('Security escrow: not used');
     expect(f).not.toContain('Security escrow same.');
+  });
+
+  it('COORD-W4 C3 ratifies maintenance and tire reserve values as fixed program terms', () => {
+    // Binding P0-3 owner matrix decision 4: $0.12/total-mile, $10,000 cap, tire $0.018/total-mile ratified.
+    const maint = documents.find((entry) => entry.slug === 'maintenance-reserve-agreement');
+    if (!maint) throw new Error('missing maintenance reserve agreement');
+    const m = sourceText(maint.sections);
+    expect(m).toContain('fixed program terms, ratified as the actual program numbers');
+    expect(m).toContain('not a representation that the balance will cover catastrophic or all other repairs');
+    expect(m).not.toContain('program modeling assumptions');
+    expect(m).not.toContain('$[0.12]');
+    expect(m).toContain('Contractor contributes $0.12 per total mile');
+
+    const walk = documents.find((entry) => entry.slug === 'walk-away-lease-option-addendum');
+    if (!walk) throw new Error('missing walk-away addendum');
+    expect(sourceText(walk.sections)).not.toContain('$[0.12]');
+
+    const tire = documents.find((entry) => entry.slug === 'tire-reserve-agreement');
+    if (!tire) throw new Error('missing tire reserve agreement');
+    const t = sourceText(tire.sections);
+    expect(t).not.toContain('$[0.018]');
+    expect(t).toContain('Contractor contributes $0.018 per total mile');
+
+    const ded = documents.find((entry) => entry.slug === 'settlement-deduction-chargeback-authorization');
+    if (!ded) throw new Error('missing settlement deduction authorization');
+    expect(sourceText(ded.sections)).not.toContain('$[0.018]');
   });
 
 });
