@@ -37,3 +37,14 @@ No further non-critical product or test expansion lands until both freeze blocke
 - **OBS-V-51-4 (unbounded approved_by on non-approved inserts): REPAIR trivially in same migration** — extend the CHECK so attribution columns are only meaningful on the lawful transition path. Rides with OBS-V-51-1.
 
 Viktor's standby design work per section 1 proceeds unchanged; these two additions enter the repair packet regardless of whether Arsen or Viktor implements.
+
+## 5. Addendum 13:44 UTC — PF-RES-1 implementation shape DECIDED: Viktor's lighter split (2d08d99)
+
+Noe's staged-intent reconstruction catch (18d2f34, Pat-verified) was correct and necessary against the original b7d7f61 shape. Viktor's refinement resolves it and is the binding implementation shape:
+
+1. **Deferral facts stay inserted at draft** — full lineage (description, contractual basis, both source references, charge-event linkage) persists in the fact rows themselves, so no reconstruction is ever needed. The open-balances view gains an origin-status filter (`origin settlement status='posted'`), making draft-originated facts economically inert intent-records. Fully-deferred candidates are covered — their facts exist with complete metadata regardless of whether any line was emitted.
+2. **Recoupment events move to postSettlementAction**, reconstructed inside the posting transaction from the persisted recoupment settlement_lines (deferral id, amount, source reference, line id). A recoupment by definition only exists when cash is actually collected, so a reconstructing line always exists; trigger validates chronology/dispute/cap/balance at the moment effects activate. PF-RES-4 exact-one assertion folds into the same posting transaction.
+3. Chosen over Noe's plan-table shape because it adds zero new persistence surface and zero consume/immutability machinery. The honest cost — inert deferral fact rows persist for never-posted drafts — is accepted: they are audit-honest records of intent never activated, clearly segregated by the view filter, and they can never affect balances, capacity, or portal semantics.
+4. Explicitly rejected: heuristic re-derivation of lineage at post (recreates the PF-RES-4 evidence-integrity class) and the proof-row extension variant (more machinery for the same guarantee).
+
+This decision binds whichever lane implements (Arsen claim or Viktor activation at 14:30 UTC).
