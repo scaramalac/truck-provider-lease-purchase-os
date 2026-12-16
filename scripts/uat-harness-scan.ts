@@ -1,5 +1,5 @@
 // UAT harness static conformance scanner - enforces the v2 wiring contract
-// (pluto uat-harness-v2-wiring-blueprint UH-001..007, R7 ratchet extension UH-008..UH-017).
+// (pluto uat-harness-v2-wiring-blueprint UH-001..007, R7 ratchet extension UH-008..UH-019).
 // Fail-closed: any violation exits nonzero with the full finding list.
 //
 // R7 contract shape:
@@ -320,6 +320,27 @@ function scanHarness(dir: string): { findings: Finding[]; checksRun: string[] } 
     }
   }
 
+  // UH-018: EG workflow visibility capture must unpaginate the 49-row checklist before
+  // document-identifier visibility assertions; otherwise results depend on first-page ordering.
+  checksRun.push('UH-018');
+  {
+    const text = read('exec-eg-all-v2.mjs');
+    if (!/Contractor legal required document checklist rows per page/.test(text) || !/selectOption\(checklistPageSizeSelector,\s*'50'\)/.test(text) || !/allRowsPaginationTextVisible/.test(text)) {
+      fail('UH-018', 'exec-eg-all-v2.mjs', 'EG workflow capture does not exercise/record the 50-row checklist pagination control');
+    }
+  }
+
+  // UH-019: contractor-portal access-denial pages are negative boundary evidence. The portal
+  // access boundary is not an operational authorization surface merely because it lacks the
+  // generic blocked/unavailable wording used on management screens.
+  checksRun.push('UH-019');
+  for (const file of ['exec-eg-all-v2.mjs', 'exec-eg-contractor-probes.mjs']) {
+    const text = read(file);
+    if (!/blocked\|unavailable\|not authorized\|pending\|approval\|access boundary/.test(text)) {
+      fail('UH-019', file, 'surface classification does not recognize contractor-portal access-boundary language');
+    }
+  }
+
   return { findings, checksRun };
 }
 
@@ -429,6 +450,24 @@ function selfTest(): boolean {
       mutate: (dir) => {
         const p = path.join(dir, 'harness2.mjs');
         fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/raw\.split\(\/\\r\?\\n\/\)/g, "raw.split('\\n')"));
+      },
+    },
+    {
+      name: 'EG checklist unpagination removed',
+      expectId: 'UH-018',
+      mutate: (dir) => {
+        const p = path.join(dir, 'exec-eg-all-v2.mjs');
+        fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/await page\.selectOption\(checklistPageSizeSelector,\s*'50'\);/g, 'void 0;'));
+      },
+    },
+    {
+      name: 'portal access-boundary classification removed',
+      expectId: 'UH-019',
+      mutate: (dir) => {
+        for (const file of ['exec-eg-all-v2.mjs', 'exec-eg-contractor-probes.mjs']) {
+          const p = path.join(dir, file);
+          fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/\|access boundary/g, ''));
+        }
       },
     },
   ];

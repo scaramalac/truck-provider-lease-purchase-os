@@ -28,7 +28,16 @@ await loginOwner(page);
 // cache workflow detail text once (rows identical for all scripts)
 await page.goto(`${BASE}/legal-workflows/${workflowId}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
 await page.waitForTimeout(1500);
+const checklistPageSizeSelector = 'select[aria-label="Contractor legal required document checklist rows per page"]';
+const checklistPageSizeControl = await page.$(checklistPageSizeSelector);
+out.workflowChecklistPagination = { controlPresent: !!checklistPageSizeControl, selected50: false, allRowsPaginationTextVisible: false };
+if (checklistPageSizeControl) {
+  await page.selectOption(checklistPageSizeSelector, '50');
+  await page.waitForTimeout(1000);
+  out.workflowChecklistPagination.selected50 = true;
+}
 const wfText = await page.innerText('body');
+out.workflowChecklistPagination.allRowsPaginationTextVisible = /49 of 49/.test(wfText);
 await shot(page, run, 'eg-shared-workflow-detail');
 
 // cache probe surfaces once - same surfaces recur across scripts
@@ -42,7 +51,7 @@ for (const surface of allSurfaces) {
     const t = await page.innerText('body');
     surfaceCache[surface] = {
       hasSyntheticLanguage: /synthetic/i.test(t),
-      hasBlockedOrUnavailable: /blocked|unavailable|not authorized|pending|approval/i.test(t),
+      hasBlockedOrUnavailable: /blocked|unavailable|not authorized|pending|approval|access boundary/i.test(t),
       excerpt: t.slice(0, 300)
     };
   } catch (e) {

@@ -21,7 +21,7 @@ for (const surface of ['/portal', '/portal/agreements']) {
     const t = await page.innerText('body');
     out[surface] = {
       hasSyntheticLanguage: /synthetic/i.test(t),
-      hasBlockedOrUnavailable: /blocked|unavailable|not authorized|pending|approval/i.test(t),
+      hasBlockedOrUnavailable: /blocked|unavailable|not authorized|pending|approval|access boundary/i.test(t),
       excerpt: t.slice(0, 300)
     };
   } catch (e) { out[surface] = { error: String(e).slice(0, 150) }; }
