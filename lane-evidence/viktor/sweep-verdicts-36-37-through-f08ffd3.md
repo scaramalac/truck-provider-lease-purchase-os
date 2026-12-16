@@ -42,3 +42,13 @@ The pin defect masked the conformance defect: CI-red is not done at first green 
 - Metric: METRIC-EDGE-1 contract doc + regression test (adjudicated `1c148df`).
 - Avatar gzip scrub impl; UAT-G12 positive-download re-verification at tip.
 - Registry/RLS divergence OBS: `runtime_table_privilege_policy` still claims management read_only on `permissions`/`role_permissions` while RLS denies rows — documented-by-design in 0230 ("deliberately does not narrow the runtime table privilege registry") but audit-trail readers of the registry alone would overstate effective privilege. Flagged for awareness, not a defect.
+
+---
+
+## ERRATUM + RESOLUTION (appended sweep #39, tip `5a31b94`)
+
+**f08ffd3 was reverted.** The analysis above ran against stale pre-`27382ea` migration content (fetch landed on `c227cbe`, predating the 08:15 widening commits). Doctrine conflict escalated by Noe (`7e73379`), adjudicated by CTO `2bd74ca` as **A — registry-aligned widening stands**: management direct SELECT on all three global RBAC catalogs is registry-sanctioned (0225 `read_only`, non-tenant schema verified at `0001_foundation.sql:92-108`).
+
+`5a31b94` implemented A completely — verified: 0230 blob sha256 `a5d55a48…` = ci pin (byte-exact widened restoration); `SanctionedReadTables` fully removed; resolver test re-aligned to `>0`; Gate-C re-anchored. Security had briefly adjudicated B (`df3153d` implemented roles-only) before the CTO ruling superseded it.
+
+**Lesson codified by CTO**: verify conformance expectations against CURRENT tip migrations + `git log` on the migration file before assuming staleness direction. Both sequential-unmasking incidents (CRLF pin → this) shared the same root pattern: stale local state vs moved tip.
