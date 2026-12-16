@@ -75,3 +75,11 @@ last commit is the evidence bundle, not a stall.
   ordering operator-visible not machine-enforced). Viktor's `5ada32d` scan-009..012 re-pin landed.
   Awaiting routed fixes: 0027 prokind (arsen), export-governance systemDb->lib/audit.ts (arsen),
   datatruck fixture registrations (viktor). Pablo PID 13664 still holds per last host check.
+- 2026-12-16 ~04:1xZ: cycle — synced to `a9c563c`. VERIFIED `864741d` export-governance remediation:
+  count moved into lib/audit.ts as least-privilege countActorControlledExportEvents (org+actor+
+  entity_type+window, cardinality only), distinct registrations in both inventories — export-gov +
+  audit-evidence-read + cut-call-path suites 21/21 PASS locally. NEW FLAG (LOW): second Windows
+  portability defect — request-system-credential-inventory.test.ts fails 2/18 on Windows:
+  sourceFiles() join() emits 'lib\audit.ts' while approved lists/skip compare use 'lib/audit.ts'
+  (the skip also misses -> audit.ts's own entries pollute fallback inventory). CI-Linux green;
+  Windows lanes see false red. Fix: normalize separators in sourceFiles output.
