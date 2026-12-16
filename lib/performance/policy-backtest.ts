@@ -4,6 +4,7 @@ import {
   calculateComposite,
   calculateMetric,
   performanceCategoryWeights,
+  safetyCeilingForGateLevel,
   type ConfidenceStatus,
   type MetricObservation,
   type PerformanceCategory,
@@ -83,12 +84,6 @@ function policyWeights(config: Record<string, number>) {
     category,
     Number(config[category] ?? performanceCategoryWeights[category])
   ])) as Record<PerformanceCategory, number>;
-}
-
-function ceilingForLevel(level: string, ceilings: Record<string, number>) {
-  const fallback = { serious: 79, major: 59, critical: 39 }[level as 'serious' | 'major' | 'critical'] ?? 100;
-  const value = Number(ceilings[level] ?? fallback);
-  return Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : fallback;
 }
 
 function configuredPositiveNumber(configuration: Record<string, unknown>, key: string, fallback: number): number {
@@ -201,7 +196,7 @@ export async function backtestPerformancePolicyVersion(
     );
     const activeCeilings = gates.rows
       .filter((gate) => ['review_required', 'active', 'temporarily_restricted'].includes(gate.status))
-      .map((gate) => ceilingForLevel(gate.gate_level, version.safety_ceilings ?? {}));
+      .map((gate) => safetyCeilingForGateLevel(gate.gate_level, version.safety_ceilings));
     const ceiling = activeCeilings.length ? Math.min(...activeCeilings) : 100;
     const composite = calculateComposite({
       categories,

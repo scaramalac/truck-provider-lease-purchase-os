@@ -4,6 +4,7 @@ import {
   calculateComposite,
   calculateMetric,
   performanceCategoryWeights,
+  safetyCeilingForGateLevel,
   stableCalculationHash,
   type CategoryAssessment,
   type ConfidenceStatus,
@@ -328,11 +329,7 @@ export async function calculatePerformanceSnapshots(
       .filter((row) => first.subject_type === 'driver' ? row.driver_id === subjectGateId : row.contractor_id === subjectGateId);
     const configuredCeilings = gates
       .filter((row) => ['review_required', 'active', 'temporarily_restricted'].includes(row.status))
-      .map((row) => {
-        const fallback = { serious: 79, major: 59, critical: 39 }[row.gate_level as 'serious' | 'major' | 'critical'] ?? 100;
-        const configured = Number(policyVersion.safety_ceilings?.[row.gate_level] ?? fallback);
-        return Number.isFinite(configured) ? Math.max(0, Math.min(100, configured)) : fallback;
-      });
+      .map((row) => safetyCeilingForGateLevel(row.gate_level, policyVersion.safety_ceilings));
     const ceiling = configuredCeilings.length ? Math.min(...configuredCeilings) : 100;
     const composite = calculateComposite({
       categories,
