@@ -1,0 +1,5 @@
+file	line	text
+components/dashboard/executive-charts.tsx	15	const compactMoney = (cents: number) => `$${Math.round(cents / 100000)}k`;
+lib/settlements.ts	56	const numerator = BigInt(amountCents) * BigInt(Math.round(percent * 100));
+lib/settlements.ts	57	return Number((numerator + 5000n) / 10000n);
+tests/helpers/financial-assurance-reference.ts	24	const linehaulCompensationCents = Number((BigInt(input.grossLinehaulCents) * percentBasisPoints + 5000n) / 10000n);

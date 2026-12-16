@@ -1,0 +1,8 @@
+file	line	text
+app/(authenticated)/compliance/page.tsx	86	<Card title="Optional supplemental insurance control status"><DataTable headers={['Contractor', 'Coverage', 'Premium/charge/net', 'Rate/cost', 'Status']} rows={insurance.
+app/(authenticated)/compliance/page.tsx	90	<Card title="IFTA deadlines, allocations, pass-throughs, and reconciliation"><DataTable headers={['Contractor', 'Event', 'Period/due', 'Status', 'Government pass-through'
+app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx	156	<section className="rounded-2xl border border-border bg-panel/50 p-4"><h2 className="text-base font-bold tracking-tight">Ancillary service source elections</h2>{data.anci
+app/(authenticated)/lease-agreements/page.tsx	53	<Card title="Canonical business program options"><DataTable headers={['Code', 'Program', 'Contractor', 'Carrier/economic pool', 'Trailer rent', 'Trailer tires', 'Tractor 
+app/(authenticated)/operating-kpis/page.tsx	80	<Card title="Settlement drill-down"><DataTable headers={['Contractor', 'Period', 'Net', 'Status']} rows={data.settlementRows.rows.length ? data.settlementRows.rows.map((r
+app/(authenticated)/performance/operations/page.tsx	9	const money = (cents: number | null | undefined) => cents === null || cents === undefined ? '—' : `$${(cents / 100).toLocaleString(undefined, { maximumFractionDigits: 2 }
+components/ancillary/ancillary-calculator.tsx	6	function money(cents: number) { return `$${(cents / 100).toLocaleString(undefined, { maximumFractionDigits: 2 })}`; }
