@@ -62,3 +62,77 @@ Extend `reconciliation_records_approved_exception_disposition_ck` so `approved_b
 ## Verification obligations if I implement
 
 Heavy-green on exact tip + my own adversarial re-review + Angel corroboration + Security scan-registration adjudication for any new dynamic SQL. OBS-SW-1 RC-audit cross-check also bundled (statement floor columns vs settlement-line sums in the RC validator).
+
+## Appendix A — concrete implementation sketch (0244, not yet code)
+
+### A.1 Dispute events table (PF-RES-3)
+
+```sql
+create table settlement_floor_deferral_dispute_events (
+  id uuid primary key default gen_random_uuid(),
+  organization_id uuid not null references organizations(id),
+  settlement_floor_deferral_id uuid not null,
+  event_type text not null check (event_type in ('dispute_raised','finally_determined')),
+  reason text not null,
+  actor_user_id uuid,
+  created_at timestamptz not null default now(),
+  foreign key (settlement_floor_deferral_id, organization_id)
+    references settlement_floor_deferrals(id, organization_id),
+  unique (id, organization_id)
+);
+```
+
+- Trigger `validate_..._dispute_event` (security invoker): deferral lineage; `reason` non-blank; runtime lane requires `app_actor_type()='management'` + `actor_user_id = app_current_user_id()` (0243 idiom); migration lane may insert `actor_user_id null` for backfill. Transition rule: `finally_determined` requires derived current state `disputed_frozen` (can't resolve unraised dispute); `dispute_raised` allowed from any state (repeat raises append history — derived state unchanged).
+- Append-only via `prevent_update_delete()`.
+- Backfill: deferrals with `dispute_status='disputed_frozen'` → `dispute_raised` event (reason 'migration backfill of legacy dispute_status', actor null, migration lane); `finally_determined` → `dispute_raised` + `finally_determined` pair. Derived state then reproduces legacy values exactly.
+- Derived state expression (used in view + event trigger): latest event per deferral → `dispute_raised`⇒`disputed_frozen`, `finally_determined`⇒`finally_determined`, none⇒`not_disputed`.
+
+### A.2 View changes (PF-RES-1 + PF-RES-3)
+
+`settlement_floor_deferral_open_balances`:
+- Deferral side: `join settlement_statements origin on origin.id=d.origin_settlement_statement_id and origin.organization_id=d.organization_id and origin.status='posted'` — non-posted origins excluded entirely.
+- `dispute_status` output column becomes the derived expression above (replacing raw `d.dispute_status`).
+- Event/reduction lateral unchanged (events only exist for posted statements going forward; statement-less waiver/cancellation/reversal events always count).
+
+### A.3 Event trigger changes (`validate_settlement_floor_deferral_event`)
+
+1. After existing statement lookup: `if statement_row.status <> 'posted' then raise exception 'protected-floor recoupment events activate only at settlement posting'` — posting tx updates status first, so in-tx inserts see `'posted'`; direct-SQL against draft/approved statements rejected.
+2. Add `ss.period_start` to statement_row select; fetch origin period via `deferral_row.origin_settlement_statement_id`; for `recoupment`: `if statement_row.period_start <= origin_period_start then raise '...only from a strictly later settlement week'` (replaces identity check).
+3. Weekly cap: replace per-statement sums with canonical-week aggregation —
+   `week_recoupment = Σ events e join settlement_statements rs on rs.id=e.settlement_statement_id where e.contractor_id=NEW.contractor_id and e.event_type='recoupment' and rs.period_start = statement_row.period_start`;
+   `weekly_cap = floor( Σ_{ss: same contractor, period_start=W, status='posted'} greatest(0, cbx - floor) / 4 )` computed once — deterministic single floor-division. (Single-statement weeks ⇒ identical to current formula; overlap ban makes multi-statement weeks unreachable via app.)
+
+### A.4 Overlap prohibition (PF-RES-2)
+
+- App: `createSettlementDraftAction` period-check upgrades exact-pair to ANY overlap: `period_start <= existing.period_end and period_end >= existing.period_start` for same contractor, `existing.status in ('draft','pending_review','approved','posted')`.
+- DB: new trigger on `settlement_statements` BEFORE INSERT OR UPDATE OF `organization_id,contractor_id,period_start,period_end,status` — when `NEW.status` in active set, reject if another active-status row for same `(organization_id,contractor_id)` overlaps (exclude `NEW.id` on UPDATE). Forward-only (existing rows unaffected).
+
+### A.5 postSettlementAction insertion (PF-RES-1 events + PF-RES-4 assert)
+
+Schema prerequisite in same migration: add `reverses_event_id uuid` to `settlement_floor_deferral_events` (additive column on append-only table). Backfill existing `recoupment_reversal` rows by parsing the deterministic `source_reference` suffix `:floor-recoupment-<event-uuid>`; update `reverseSettlementAction`'s reversal insert to set `reverses_event_id=recoupment.id` directly; migration neutralizations (A.6) set it too. This gives exact event↔reversal pairing for the assert and future audits.
+
+After `update settlement_statements set status='posted'...` (:1177), same tx:
+
+```sql
+insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,settlement_statement_id,settlement_line_id,event_type,amount_cents,source_reference,synthetic)
+select sl.organization_id, $2, sl.floor_deferral_id, $3, sl.id, 'recoupment', -sl.amount_cents, sl.source_reference, true
+  from settlement_lines sl
+ where sl.organization_id=$1 and sl.settlement_statement_id=$3
+   and sl.line_type='protected_floor_recoupment' and sl.floor_deferral_id is not null;
+select assert_settlement_floor_posting_integrity($3);
+```
+
+`assert_...` (new SQL function): every recoupment line has exactly one **active** `recoupment` event (active = no `recoupment_reversal` with `reverses_event_id` pointing at it) matching `(settlement_line_id, settlement_floor_deferral_id, amount_cents=-line.amount_cents)`; no active `recoupment` event for this statement lacks a matching line; every deferral fact originated by this statement is well-formed. The active-event semantics make legacy neutralized pairs (A.6) invisible to the count while still preserved append-only. Raises → whole posting tx rolls back (journal included) → statement stays `approved`.
+
+### A.6 Migration-time neutralization of legacy draft-era events (REQUIRED)
+
+Pre-0244 drafts/approved statements already have draft-inserted `recoupment` events that would keep counting under raw event sums. Migration inserts compensating `recoupment_reversal` events (reason 'migration 0244: neutralize draft-era recoupment pending post-time activation', actor null/system lane) for every `recoupment` event whose statement `status in ('draft','pending_review','approved')` — reversal trigger permits (net recoupment ≥ amount). `posted`/`corrected` untouched. When such a statement later posts, A.5 inserts fresh events → asserts → correct effective state.
+
+### A.7 OBS-V-51-1 + OBS-V-51-4 (same migration per `fb1c686`)
+
+- `enforce_reconciliation_exception_disposition`: permit `OLD.status='open' and NEW.status='approved_exception'` as a second lawful transition carrying full attribution (reuses disposition_transition machinery — extend condition to `OLD.status in ('exception','open')`). Recommend NOT adding `open→matched` (matched should be machine-derived) and NOT `open→exception` intermediate (direct disposition is one hop). Flagged as design choice for CTO.
+- CHECK `reconciliation_records_approved_exception_disposition_ck`: add `approved_by is null` requirement for `status<>'approved_exception'` rows (kills insert-time attribution noise).
+
+### A.8 Test additions (new `tests/unit/protected-floor-lifecycle.test.ts`)
+
+Lifecycle (draft-abandon inert / draft-post activates / posted-corrected restores / legacy-draft neutralization replay); temporal (backdated, same-week, overlap app+DB negatives, week-cap aggregation); dispute (raise→freeze→resolve→recoup); completeness (orphan line, orphan event, exact-one positive); OBS-V-51-1 chain (`open→approved_exception` with attribution, forged actor reject); OBS-V-51-4 (`matched`+`approved_by` insert reject). All fixtures via migrationOwner/systemDb lanes per Gate-C rules; runtime-lane probes via `withDbContext`.
