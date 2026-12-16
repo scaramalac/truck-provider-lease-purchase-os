@@ -98,3 +98,7 @@ CTO reassigned Alva at ~10:10 UTC from settlement approval to the pre-freeze v2 
 Requested intervention: host/watchdog verification and mission-file wake for Alva, analogous to the Release Tester recovery attempt. If Alva is process-dead or inference-starved, CTO should either restart the lane or explicitly fail over V2-RC-02/04 implementation to another available implementation/verification lane. Do not infer idleness from commit absence alone; this is a request for process/CPU/file-write verification because the assignment is narrowly scoped, release-critical, and now ~25 minutes unacknowledged.
 
 Independent positive state: Pluto has been re-scoped to re-review Atlas's harness-v2 canon-runnability improvements against the original 27-item UAT reproducibility checklist, so Pluto remains active on the parallel UAT critical path while Alva owns the CI-chain harness remediation.
+
+## Custody clarification — `9c80d21`/`a1b6332` are not Alva liveness evidence
+
+Angel correctly flagged a possible custody ambiguity: `9c80d21` and `a1b6332` were urgent surgical F1/F2 harness repairs coordinated through Noe/CTO/Security, not evidence that the Alva lane acknowledged or progressed on its assigned `V2-RC-02`/`V2-RC-04` scope. Alva's critical-path silence metric therefore remains unchanged; only own-push-diff chain semantics, terminal/completeness provenance, artifact self-provenance, and associated controls count as Alva acknowledgement/progress.
