@@ -386,22 +386,6 @@ function buildPerformanceLoadFixtures(contractorIndexNumber: number, period: { s
   return loads;
 }
 
-function allocateCents(totalCents: number, weights: number[]) {
-  if (totalCents === 0) return weights.map(() => 0);
-  const weightTotal = weights.reduce((sum, weight) => sum + weight, 0);
-  const allocations = weights.map((weight) => Math.floor(totalCents * weight / weightTotal));
-  const remainderOrder = weights
-    .map((weight, index) => ({ index, fraction: totalCents * weight / weightTotal - allocations[index]! }))
-    .sort((left, right) => right.fraction - left.fraction || left.index - right.index);
-  let remaining = totalCents - allocations.reduce((sum, allocation) => sum + allocation, 0);
-  for (const entry of remainderOrder) {
-    if (remaining <= 0) break;
-    allocations[entry.index]! += 1;
-    remaining -= 1;
-  }
-  return allocations;
-}
-
 function allocatePercentageCents(amountsCents: number[], percent: number, targetCents: number) {
   const basisPoints = Math.round(percent * 100);
   const denominator = 10_000;
@@ -430,10 +414,12 @@ function buildPerformanceSettlementFixture(contractorId: string, period: { start
   const sourceReference = `SYN-P10-SETTLEMENT-${contractorIndexNumber}-${period.label}`;
   const grossLinehaulCents = loads.reduce((sum, load) => sum + load.linehaulCents, 0);
   const accessorialPassThroughCents = loads.reduce((sum, load) => sum + load.accessorialCents, 0);
-  const contractorCompensationCents = percentOfCents(grossLinehaulCents, 80) + accessorialPassThroughCents;
-  const targetDeductionsCents = Math.round(contractorCompensationCents * 0.12);
-  const deductionWeights = [32, 8, 10, 25, 7, 18].map((weight, index) => weight + deterministicInt(0, 6, `${sourceReference}|deduction-weight-${index}`));
-  const [trailerRentalCents = 0, irpChargeCents = 0, eldChargeCents = 0, insuranceChargeCents = 0, iftaAdministrationChargeCents = 0, authorizedDeductionCents = 0] = allocateCents(targetDeductionsCents, deductionWeights);
+  const trailerRentalCents = contractorIndexNumber % 7 === 0 ? 0 : deterministicInt(52_000, 96_000, `${sourceReference}|trailer-rental`);
+  const irpChargeCents = deterministicInt(9_000, 24_000, `${sourceReference}|irp`);
+  const eldChargeCents = deterministicInt(6_500, 14_000, `${sourceReference}|eld`);
+  const insuranceChargeCents = deterministicInt(28_000, 62_000, `${sourceReference}|insurance`);
+  const iftaAdministrationChargeCents = deterministicInt(4_000, 12_000, `${sourceReference}|ifta`);
+  const authorizedDeductionCents = deterministicInt(0, 99, `${sourceReference}|authorized-election`) < 45 ? deterministicInt(15_000, 85_000, `${sourceReference}|authorized-amount`) : 0;
   const calculation = calculateSettlement({
     grossLinehaulCents,
     accessorialPassThroughCents,
@@ -456,7 +442,8 @@ function buildPerformanceSettlementFixture(contractorId: string, period: { start
     adjustmentCreditCents: 0,
     adjustmentDebitCents: 0
   }, sourceReference);
-  if (calculation.totalDeductionsCents !== targetDeductionsCents) throw new Error(`synthetic performance settlement deduction allocation mismatch: ${sourceReference}`);
+  const expectedDeductionsCents = trailerRentalCents + irpChargeCents + eldChargeCents + insuranceChargeCents + iftaAdministrationChargeCents + authorizedDeductionCents;
+  if (calculation.totalDeductionsCents !== expectedDeductionsCents) throw new Error(`synthetic performance settlement deduction allocation mismatch: ${sourceReference}`);
   const targetLinehaulCompensationCents = calculation.contractorCompensationCents - accessorialPassThroughCents;
   if (targetLinehaulCompensationCents !== percentOfCents(grossLinehaulCents, 80)) throw new Error(`synthetic performance settlement compensation control mismatch: ${sourceReference}`);
   const loadLinehaulCompensationCents = allocatePercentageCents(loads.map((load) => load.linehaulCents), 80, targetLinehaulCompensationCents);

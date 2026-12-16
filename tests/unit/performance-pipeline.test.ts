@@ -360,7 +360,7 @@ describe('synthetic performance fleet and calculation pipeline', () => {
   it('uses varied plausible flatbed load economics and monthly settlement gross values', async () => {
     const organizationId = await firstOrganization();
     const result = await systemDb(async (db) => db.query<{
-      accepted_loads: string; commodities: string; nontarped_loads: string; min_miles: string; max_miles: string; min_rpm: string; max_rpm: string; variable_gross_contractors: string; positive_accessorial_statements: string;
+      accepted_loads: string; commodities: string; nontarped_loads: string; min_miles: string; max_miles: string; min_rpm: string; max_rpm: string; variable_gross_contractors: string; positive_accessorial_statements: string; distinct_deduction_ratios: string; authorized_deduction_statements: string;
     }>(
       `select
         (select count(*)::text from performance_load_offers where organization_id=$1 and response_status='accepted' and outcome_status='completed') accepted_loads,
@@ -371,7 +371,9 @@ describe('synthetic performance fleet and calculation pipeline', () => {
         (select min(freight_rate_cents / nullif(loaded_miles,0) / 100)::text from performance_load_offers where organization_id=$1 and response_status='accepted' and outcome_status='completed' and loaded_miles>0) min_rpm,
         (select max(freight_rate_cents / nullif(loaded_miles,0) / 100)::text from performance_load_offers where organization_id=$1 and response_status='accepted' and outcome_status='completed' and loaded_miles>0) max_rpm,
         (select count(*)::text from (select contractor_id from settlement_statements where organization_id=$1 and source_type='synthetic_performance_fixture' and status='posted' group by contractor_id having count(distinct gross_linehaul_cents)>1) variable) variable_gross_contractors,
-        (select count(*)::text from settlement_statements where organization_id=$1 and source_type='synthetic_performance_fixture' and status='posted' and accessorial_pass_through_cents>0) positive_accessorial_statements`,
+        (select count(*)::text from settlement_statements where organization_id=$1 and source_type='synthetic_performance_fixture' and status='posted' and accessorial_pass_through_cents>0) positive_accessorial_statements,
+        (select count(distinct round(total_deductions_cents::numeric/nullif(contractor_compensation_cents,0),4))::text from settlement_statements where organization_id=$1 and source_type='synthetic_performance_fixture' and status='posted') distinct_deduction_ratios,
+        (select count(*)::text from settlement_lines sl join settlement_statements ss on ss.organization_id=sl.organization_id and ss.id=sl.settlement_statement_id where ss.organization_id=$1 and ss.source_type='synthetic_performance_fixture' and ss.status='posted' and sl.line_type='authorized_deduction') authorized_deduction_statements`,
       [organizationId]
     ));
     const row = result.rows[0]!;
@@ -384,6 +386,9 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     expect(Number(row.max_rpm)).toBeLessThanOrEqual(4.5);
     expect(Number(row.variable_gross_contractors)).toBeGreaterThanOrEqual(20);
     expect(Number(row.positive_accessorial_statements)).toBeGreaterThan(0);
+    expect(Number(row.distinct_deduction_ratios)).toBeGreaterThanOrEqual(20);
+    expect(Number(row.authorized_deduction_statements)).toBeGreaterThan(0);
+    expect(Number(row.authorized_deduction_statements)).toBeLessThan(338);
   });
 
   it('varies previously degenerate compliance and reliability metric rates deterministically', async () => {
