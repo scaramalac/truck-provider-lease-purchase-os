@@ -44,3 +44,4 @@
 ## Boundary statement
 
 Synthetic-only. These drivers must never be pointed at any environment containing real contractor data. They mutate database state (contract creation, consent, envelope lifecycle) as their designed verification behavior - never run them outside a disposable synthetic database.
+6. **Non-deterministic binary exports**: xlsx/pdf artifacts embed generation timestamps - identical byte length, differing hash per generation. When verifying hash-bound audit evidence, match rows per-request (ordering/reference), never latest-row-per-action if multiple exports of the same action occurred in the session. The batch comparison race is documented in `../uat-g12-rerun-evidence.md` section 3.
