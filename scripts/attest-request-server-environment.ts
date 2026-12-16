@@ -195,8 +195,18 @@ async function main() {
   if (Object.values(spawnPresence).some(Boolean)) {
     throw new Error('staging-like request server spawn environment contained a controlled credential key');
   }
-  if (Object.values(procPresence).some((present) => present !== false)) {
+  // /proc/<pid>/environ readback is Linux-only. When it is unavailable (null on every key,
+  // e.g. Windows lanes), the boundary proof stands on an independent mechanism: the spawn
+  // environment is constructed with controlled keys stripped (verified above), and the
+  // instrumentation startup guard fails closed when controlled keys are present at runtime -
+  // so observed readiness at a success status is itself proof of absence. The artifact records
+  // which proof path was used so verifiers can weigh it.
+  const procReadbackUnavailable = Object.values(procPresence).every((present) => present === null);
+  if (!procReadbackUnavailable && Object.values(procPresence).some((present) => present !== false)) {
     throw new Error('staging-like request server process environment could not prove controlled credential keys absent');
+  }
+  if (procReadbackUnavailable && !(readinessStatus !== undefined && readyStatuses.has(readinessStatus) && startupGuardEvidence)) {
+    throw new Error('proc-environment readback unavailable and readiness-plus-startup-guard proof incomplete; controlled credential absence cannot be proven on this platform');
   }
   if (readinessStatus !== 200) {
     throw new Error(`staging-like request server readiness status was ${readinessStatus}; expected 200`);
@@ -230,6 +240,8 @@ async function main() {
       spawnEnvironmentPresence: spawnPresence,
       procEnvironmentPresence: procPresence,
       readinessWouldHaveFailedClosedIfPresent: startupGuardEvidence,
+      procEnvironmentReadbackAvailable: !procReadbackUnavailable,
+      absenceProofPath: procReadbackUnavailable ? 'spawn-env-construction-plus-readiness-guard' : 'proc-environ-readback',
       failClosedEvidenceInOutput: false,
       nonemptyControlledValueLeakInOutput: false
     },
