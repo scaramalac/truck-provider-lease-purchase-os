@@ -63,7 +63,7 @@ export default async function AdministrationPage() {
           <form action={revokeUserSessionsAction}><input type="hidden" name="userId" value={row.user_id} /><button className="text-sm text-primary" type="submit">Revoke sessions</button></form>
           <form action={assignUserRoleAction} className="flex flex-wrap gap-2">
             <input type="hidden" name="userId" value={row.user_id} />
-            <select name="roleCode" required>{assignableRoles.filter((role) => role.code !== 'contractor').map((role) => <option key={role.code} value={role.code}>{role.name}</option>)}</select>
+            <select name="roleCode" aria-label={`Role for ${row.full_name}`} required>{assignableRoles.filter((role) => role.code !== 'contractor').map((role) => <option key={role.code} value={role.code}>{role.name}</option>)}</select>
             <button className="text-sm text-primary" type="submit">Assign role</button>
           </form>
           {row.role_rows.filter((role) => !role.is_revoked).map((role) => (
