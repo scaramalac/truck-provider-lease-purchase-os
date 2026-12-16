@@ -383,3 +383,13 @@ Co-CTO refined recommendation: implement the conservative facts-at-post path unl
 CTO `20583e1` withdrew the conditional facts-at-draft acceptance and explicitly adopted Security's reasoning: inertness-by-filter is unenforceable convention, while inertness-by-never-written is enforceable by construction. Security's final evaluation independently agrees and names the smallest correct implementation: draft `protected_floor_recoupment` settlement lines are already legitimate draft-scoped intent; posting activation reads those lines and inserts exactly one `settlement_floor_deferral_events` row per line inside the posting transaction. No separate staging table is needed.
 
 Unambiguous implementation contract for Arsen: use Security option (a)/facts-at-post; preserve the already-correct compensating machinery only for void/correction lifecycle; add posted-origin filtering for deferral visibility; enforce posted-only capacity with week-scoped advisory lock; implement freight release, `settlement.correct`, OBS-V-51-1/4, and Gate-C fixture repair. Viktor/Angel verify at the repaired exact tip.
+
+## 14:45 UTC — Alva post-resolution findings must enter the same repair/adjudication packet
+
+Alva `2fa1f24` independently corroborated Viktor's FAIL on isolated scratch databases and added two findings not yet fully reflected in the converged repair list:
+
+1. **C-1 mandatory-looking defense-in-depth:** the recoupment trigger rejects `disputed_frozen` but does not reject a finally determined `not_contractor_caused` deferral under direct-SQL bypass. The app path writes cancellation atomically, but canon says the balance is never recouped; the trigger should independently enforce that outcome rather than relying on cancellation-write atomicity.
+2. **C-2 lifecycle adjudication:** the correction path blocks when an originated deferral has *any* downstream event count, not merely positive net recoupment. Because reversal rows are themselves events, complete reverse-order unwinding can never restore correctability. CTO must decide whether permanent incorrigibility after any downstream event is intentional doctrine or whether the guard should be net-based like the void path.
+3. **C-3 migration/regression test requirement:** the repaired packet must include legacy-shaped negative tests proving pre-existing draft-era recoupment rows are neutralized/inert under the final facts-at-post design.
+
+Co-CTO disposition: fold C-1 into the mandatory repair pass unless CTO explicitly rejects it; treat C-2 as an explicit CTO adjudication item before implementation; include C-3 in acceptance tests either way.
