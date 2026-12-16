@@ -31,6 +31,26 @@ All hard gates in sections 4–12 pass on the same exact commit and same CI run.
 6. No evidence artifact may contain credentials, tokens, real external hostnames, real personal data, or non-synthetic production references.
 7. Devin Review or human review limitations are disclosure items, never validation evidence.
 
+### 2.1 Heavy-validation forcing under documentation-only gating
+
+The integration-branch CI workflow gates the heavy `validate` job behind a `changes` pre-gate job executing `scripts/ci-heavy-gate.py`. Current gate semantics, verified against the script:
+
+- non-push events always force heavy validation;
+- the coverage baseline is the nearest first-parent ancestor with a completed **successful push-event** `ci` run (pull-request greens do not anchor baselines because their head SHA attests the merge-result tree, not the exact head tree);
+- heavy validation is skipped only when the cumulative diff from that baseline to the pushed SHA consists entirely of documentation/evidence files outside the machine-read carve-outs (`docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv`, `docs/evidence/`, `docs/PHASE13_RUNTIME_ACTOR_IDENTITY.md`, `docs/CUT_CALL_PATH_INVENTORY.md`, `docs/PHASE13_STAGING_DEPLOYMENT.md`, `docs/signature-webhook-route-cutover-contract.md`);
+- every failure or ambiguity — API failure, no baseline, empty cumulative diff, rev-list/diff failure — fails closed toward heavy validation;
+- a successful docs-only skip run itself becomes a green baseline for later commits (inductive chain).
+
+Consequence for release-candidate evidence: if the commit designated as the release candidate is classified docs-only at push time, the `validate` job never executes for that exact SHA. Re-running the workflow reproduces the same classification, and the skip run's success makes the commit its own green baseline, so no heavy run can ever be produced for that SHA afterward. Such a commit can never satisfy pinning rule 1.
+
+Therefore the RC operator must ensure heavy validation exists for the exact final commit by one of these mechanisms:
+
+1. **Commit selection (preferred):** designate as the release candidate a commit whose push was heavy-classified — i.e., a commit carrying non-documentation changes or machine-read documentation changes since its own green baseline. Verify in the workflow run logs that the `changes` job output `run_heavy=true` and the `validate` job executed.
+2. **Empty-commit forcing:** push an empty commit (`git commit --allow-empty`) on the integration branch. The empty cumulative diff fails closed to `run_heavy=true`, so the `validate` job executes on that exact SHA. The empty commit itself then becomes the RC-pinning commit; its tree is byte-identical to the content commit, and every evidence hash pins to the empty commit's SHA.
+3. **Manual dispatch (unavailable at verification time):** the gate treats every non-push event as heavy, so a `workflow_dispatch` trigger would allow forcing heavy validation on an arbitrary exact SHA. The CI workflow currently has **no** `workflow_dispatch` trigger. If neither mechanism 1 nor 2 is acceptable, adding that trigger is a release-blocking integration-lane action; do not improvise local evidence as a substitute.
+
+The reviewer checklist in section 10 must record which mechanism produced the heavy run for the exact RC commit.
+
 ## 3. Required execution order
 
 Run in this order unless CI already encodes a stricter order:
@@ -170,7 +190,7 @@ Warnings that cannot be honestly dispositioned block `RC_COMPLETE`.
 Before recording a verdict, an independent reviewer must verify:
 
 - artifact belongs to exact final commit and branch/ref intended for release;
-- the `validate` job executed rather than being skipped by documentation-only gating;
+- the `validate` job executed rather than being skipped by documentation-only gating, and the heavy-validation forcing mechanism from section 2.1 (commit selection, empty-commit forcing, or manual dispatch) is recorded;
 - request-server probe and attestation steps succeeded, and the attestation artifact is included in or hash-bound to the release evidence package;
 - CI run attempt is the same run that produced all step outcomes;
 - artifact manifest hashes match downloaded files;

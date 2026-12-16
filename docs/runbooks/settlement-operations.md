@@ -60,6 +60,16 @@ Implemented calculation behavior:
 
 Current canon caution: the settlement calculator still exposes an `escrow_contribution` line type even though current document canon says the program does not use a security escrow. Treat any nonzero security-escrow contribution as a control exception, open a corrective action, and do not proceed until the machine/document divergence is dispositioned.
 
+### 3.2a Integration-boundary reconciliation controls
+
+Where settlement-relevant data arrives through integration adapters (currently synthetic/mock contract implementations in `lib/integrations/`), these reconciliation controls apply at the adapter boundary:
+
+- **Fuel-deduction election linkage is unconditional.** Every derived fuel transaction must reconcile to exactly one signed affirmative election linkage at the exact contractor/service grain with exact amount equality. There is no opt-in flag and no way to bypass the check. Missing linkage, duplicate linkage projections, unsigned or grain-mismatched linkage, amount mismatch, malformed projection rows, and orphan linkage rows each surface as explicit reconciliation diffs. Reconciliation is read-only: it never applies, mutates, or auto-corrects a deduction line.
+- **Settlement-import control totals reconcile as explicit diffs.** TMS/settlement-import reconciliation surfaces count, hash, and projection mismatches as diffs and never mutates provider or import state. Duplicate-detection uses revision-distinguished identity keys with in-file first-wins semantics; malformed rows surface multiple errors rather than silent drops; idempotent re-import replays deterministically without re-execution.
+- **Provider neutrality.** Integration adapters are keyed by neutral capability slots (`tms_provider`, `fuel_card`, `electronic_signature`, and similar generic keys). Vendor identity belongs only in procurement records, never in integration code, schema, or settlement evidence. One named-vendor legacy key (`datatruck`) remains during transition; its retirement in favor of `tms_provider` is tracked as EXT-010 in `docs/REQUIREMENTS_TRACEABILITY.md`. Treat any new vendor-named key or vendor identifier in settlement evidence as a control exception.
+
+An unresolved reconciliation diff is a stop-work exception under section 5, not a warning to be reviewed later. Do not draft settlements from integration-sourced data whose reconciliation produced diffs until the diff cause is identified and dispositioned.
+
 ### 3.3 Validate draft before approval
 
 Before approval, compare:
@@ -144,6 +154,7 @@ Stop the cycle and open a corrective action if any of these occur:
 - legal/disclosure authorization failure;
 - negative settlement without explicit handling;
 - unauthorized ancillary election or quarantined consent evidence;
+- unresolved integration reconciliation diff, including fuel-transaction election-linkage diff or settlement-import control-total mismatch;
 - any nonzero security-escrow deduction;
 - unexplained ledger/settlement/reserve mismatch.
 
