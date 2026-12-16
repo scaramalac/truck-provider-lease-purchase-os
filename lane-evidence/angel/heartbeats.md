@@ -364,3 +364,4 @@ last commit is the evidence bundle, not a stall.
 - 2026-12-16T14:54:27Z Alva C-1/C-2 corroborated at source (trigger outcome gap + correction count-guard). Contract FROZEN incl. 0245 legacy neutralization erratum. Viktor probes ready; awaiting arsen implementation.
 - 2026-12-16T15:06:06Z Quiet cycle. R3 backstop verified robust (flag+finally+backstop :478). F2 unowned — noe escalation correct. Awaiting arsen pass / atlas R2+R4.
 - 2026-12-16T15:20:20Z 157ba88 core verified 25/25 on tip2 BUT 6 erratum items missing: legacy neutralization (double-count live), C-1, C-2, event_seq, reverses_event_id, week-lock. Still partial vs frozen contract.
+- 2026-12-16T15:30:22Z Pluto capacity-bypass CONFIRMED: events insert while status='approved' (:1223), numerator needs 'posted' — multi-line same-tx recoupments evade weekly cap. 7th item for arsen pass + Gate-C still red.

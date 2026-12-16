@@ -389,3 +389,22 @@ Standing flags unchanged.
 **Verdict: substantial progress — core facts-at-post shape is genuinely correct and verified — but this is still a partial implementation of the frozen contract.** The neutralization miss is the sharpest: it leaves the 0244-window a permanently corrupted data class (double-event activation). Viktor's 6 probes presumably catch several of these formally.
 
 Standing flags: arsen erratum-completion pass (6 items), atlas R2 probes repaired (`d419f43`, alva non-vacuity verified, run artifact pending), F2 QA-owned (`3ad5030`), SECDEF signoff, guard-order variant, `sha256Text`, Q6.
+
+## Cycle 2026-12-16 ~15:32 UTC — pluto capacity-bypass in `157ba88` CORROBORATED at source (money-path, 7th gap)
+
+**Live defect confirmed**: `postSettlementAction` inserts reconstructed recoupment events at `:1223` while `statement.status='approved'`; the status flip to `posted` doesn't happen until `:1405` (~180 lines later, after batch/JE writes). The trigger's weekly-capacity numerator filters `s.status='posted'` — so every recoupment event inserted during the posting transaction is invisible to the numerator while sibling lines in the SAME transaction insert. Two `protected_floor_recoupment` lines of 4,000 each activate 8,000 against a 4,000 weekly cap. The overlap exclusion confines the blast radius to multi-line single-statement cases, but a draft legitimately carries multiple recoupment lines — the 25% cap is per-statement-insert, not per-week. Direct consequence of frozen posted-activation/capacity semantics — freeze-blocking.
+Pluto's minimum correction is the right shape: set `status='posted'` BEFORE reconstruction in the same txn; require recouping `posted` in the trigger; deterministic reconstruction order (`order by sl.created_at, sl.id`); posting-shaped multi-line capacity controls.
+
+**Full outstanding repair list for arsen's next pass (now 7 items + Gate-C):**
+1. Legacy neutralization (double-activation hole)
+2. C-1 outcome trigger enforcement
+3. C-2 net-based correction guard
+4. event_seq deterministic ordering
+5. reverses_event_id + fail-loud backfill
+6. Week-scoped advisory lock
+7. **Pluto capacity-ordering** (new)
+8. Gate-C: `68ef73f` reproduced failure on `157ba88` — fixture surface still violates
+
+**Atlas `bcda5e6`** — viktor's preserved draft test (`pf-res-lifecycle-test-viktor-draft.test.ts`) broke typecheck fleet-wide at tip via `../../tests/` import paths; atlas corrected paths only. Draft remains evidence, not canonical suite.
+
+Standing flags: arsen completion pass (7 items + Gate-C), atlas R4 run artifact, F2 QA seed, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
