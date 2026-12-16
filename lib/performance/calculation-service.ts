@@ -245,29 +245,21 @@ export async function calculatePerformanceSnapshots(
        from performance_metric_observations o left join performance_drivers pd on pd.id=o.driver_id and pd.organization_id=o.organization_id
       where o.organization_id=$1 and o.period_type=$2`;
   const observationOrder = ' order by o.subject_type,o.contractor_id,o.driver_id,o.period_end,o.metric_code';
-  const usePeriodEnd = Boolean(options.periodEnd && !isMonthlyAggregatePeriod);
-  const observations = usePeriodEnd && options.subjectType
-    ? await db.query<PerformanceSourceObservationRow>(
-      observationSelectBase + ' and o.period_end = $3::date and o.subject_type = $4' + observationOrder,
-      [organizationId, sourcePeriodType, options.periodEnd, options.subjectType]
-    )
-    : usePeriodEnd
-      ? await db.query<PerformanceSourceObservationRow>(
-        observationSelectBase + ' and o.period_end = $3::date' + observationOrder,
-        [organizationId, sourcePeriodType, options.periodEnd]
-      )
-      : options.subjectType
-        ? await db.query<PerformanceSourceObservationRow>(
-          observationSelectBase + ' and o.subject_type = $3' + observationOrder,
-          [organizationId, sourcePeriodType, options.subjectType]
-        )
-        : await db.query<PerformanceSourceObservationRow>(
-          observationSelectBase + observationOrder,
-          [organizationId, sourcePeriodType]
-        );
+  // Aggregate period types combine earlier calendar months, so a requested periodEnd
+  // bounds the fetch to the window's history (<=) instead of a single month (=).
+  const observationPeriodClause = options.periodEnd
+    ? isMonthlyAggregatePeriod ? ' and o.period_end <= $3::date' : ' and o.period_end = $3::date'
+    : '';
+  const observationParams: (string | undefined)[] = [organizationId, sourcePeriodType];
+  if (options.periodEnd) observationParams.push(options.periodEnd);
+  if (options.subjectType) observationParams.push(options.subjectType);
+  const observations = await db.query<PerformanceSourceObservationRow>(
+    observationSelectBase + observationPeriodClause + (options.subjectType ? ` and o.subject_type = $${observationParams.length}` : '') + observationOrder,
+    observationParams
+  );
   const populationFilteredObservations = observations.rows.filter((row) => populationAllowsSubject(row, policyVersion.exposure_requirements));
   const observationRows = isMonthlyAggregatePeriod
-    ? [...new Set(populationFilteredObservations.map((row) => row.period_end))].sort().flatMap((endPeriod) => {
+    ? (options.periodEnd ? [options.periodEnd] : [...new Set(populationFilteredObservations.map((row) => row.period_end))].sort()).flatMap((endPeriod) => {
         if (isRollingPeriod) {
           const lookbackDays = periodType === 'rolling_90'
             ? configuredNumber(policyVersion.recency_weights, 'lookbackDays', 90)
@@ -276,7 +268,7 @@ export async function calculatePerformanceSnapshots(
           return combineRollingObservations(populationFilteredObservations, endPeriod, lookbackMonths, policyVersion.recency_weights);
         }
         return combineCalendarObservations(populationFilteredObservations, periodType, endPeriod);
-      }).filter((row) => !options.periodEnd || row.period_end === options.periodEnd)
+      })
     : populationFilteredObservations;
 
   const groups = new Map<string, PerformanceSourceObservationRow[]>();
@@ -288,6 +280,23 @@ export async function calculatePerformanceSnapshots(
   let snapshotsInserted = 0;
   let metricResultsInserted = 0;
   let snapshotsAlreadyExisting = 0;
+
+  // Safety-gate evidence is shared across subjects in the same window; fetch once
+  // per distinct period instead of once per snapshot group.
+  const gatesByPeriod = new Map<string, { contractor_id: string | null; driver_id: string | null; gate_level: string; status: string }[]>();
+  async function gatesForPeriod(periodStart: string, periodEnd: string) {
+    const key = `${periodStart}|${periodEnd}`;
+    const cached = gatesByPeriod.get(key);
+    if (cached) return cached;
+    const gates = await db.query<{ contractor_id: string | null; driver_id: string | null; gate_level: string; status: string }>(
+      `select contractor_id,driver_id,gate_level,status from performance_safety_gates
+        where organization_id=$1 and activated_at <= $2::date + interval '1 day'
+          and (resolved_at is null or resolved_at >= $3::date)`,
+      [organizationId, periodEnd, periodStart]
+    );
+    gatesByPeriod.set(key, gates.rows);
+    return gates.rows;
+  }
 
   for (const rows of groups.values()) {
     const first = rows[0]!;
@@ -314,23 +323,10 @@ export async function calculatePerformanceSnapshots(
       return { ...assessment, weight: Number(policyVersion.category_weights?.[category] ?? performanceCategoryWeights[category]) };
     }) satisfies CategoryAssessment[];
 
-    const gateParams = [organizationId, first.period_end, first.period_start, first.subject_type === 'driver' ? first.driver_id ?? '' : first.contractor_id ?? ''];
-    const gates = first.subject_type === 'driver'
-      ? await db.query<{ gate_level: string; status: 'review_required' | 'active' | 'temporarily_restricted' | 'resolved' | 'expired' | 'dismissed' }>(
-        `select gate_level,status from performance_safety_gates
-          where organization_id=$1 and activated_at <= $2::date + interval '1 day'
-            and (resolved_at is null or resolved_at >= $3::date)
-            and driver_id=$4`,
-        gateParams
-      )
-      : await db.query<{ gate_level: string; status: 'review_required' | 'active' | 'temporarily_restricted' | 'resolved' | 'expired' | 'dismissed' }>(
-        `select gate_level,status from performance_safety_gates
-          where organization_id=$1 and activated_at <= $2::date + interval '1 day'
-            and (resolved_at is null or resolved_at >= $3::date)
-            and contractor_id=$4`,
-        gateParams
-      );
-    const configuredCeilings = gates.rows
+    const subjectGateId = first.subject_type === 'driver' ? first.driver_id : first.contractor_id;
+    const gates = !subjectGateId ? [] : (await gatesForPeriod(first.period_start, first.period_end))
+      .filter((row) => first.subject_type === 'driver' ? row.driver_id === subjectGateId : row.contractor_id === subjectGateId);
+    const configuredCeilings = gates
       .filter((row) => ['review_required', 'active', 'temporarily_restricted'].includes(row.status))
       .map((row) => {
         const fallback = { serious: 79, major: 59, critical: 39 }[row.gate_level as 'serious' | 'major' | 'critical'] ?? 100;
@@ -398,40 +394,45 @@ export async function calculatePerformanceSnapshots(
     }
     snapshotsInserted += 1;
 
-    for (const result of metricCalculations) {
+    const metricRows = metricCalculations.flatMap((result) => {
       const definitionId = definitions.find((definition) => definition.code === result.definition.code)?.id;
-      if (!definitionId) continue;
+      if (!definitionId) return [];
       const sourceRow = byMetric.get(result.definition.code);
-      const insertedMetric = await db.query<{ id: string }>(
+      return [[
+        organizationId,
+        first.contractor_id,
+        snapshotId,
+        definitionId,
+        result.definition.category,
+        result.definition.code,
+        result.definition.maxPoints,
+        result.earnedPoints,
+        result.lostPoints,
+        numeric(sourceRow?.numerator ?? null),
+        numeric(sourceRow?.denominator ?? null),
+        result.observedValue,
+        result.definition.targetRate,
+        result.definition.zeroThreshold,
+        result.confidenceStatus,
+        result.exclusionReason,
+        result.reasonCodes,
+        JSON.stringify(Array.isArray(sourceRow?.source_references) ? sourceRow?.source_references : []),
+        result.formula,
+        result.lostPoints && result.lostPoints > 0 ? `Potential recoverable points: ${result.lostPoints}. Review verified reason codes and source evidence; do not treat unresolved or protected records as penalties.` : null
+      ]];
+    });
+    if (metricRows.length > 0) {
+      const columnCount = 20;
+      const placeholders = metricRows.map((_, rowIndex) => `(${metricRows[rowIndex]!.map((_, colIndex) => `$${rowIndex * columnCount + colIndex + 1}${colIndex === 17 ? '::jsonb' : ''}`).join(',')})`).join(',');
+      const insertedMetrics = await db.query<{ id: string }>(
         `insert into performance_metric_results(
            organization_id,contractor_id,snapshot_id,metric_definition_id,category_code,metric_code,max_points,earned_points,lost_points,
            numerator,denominator,observed_value,target_rate,zero_threshold,confidence_status,exclusion_reason,reason_codes,source_references,calculation_formula,improvement_explanation
-         ) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18::jsonb,$19,$20)
+         ) values${placeholders}
          on conflict do nothing returning id`,
-        [
-          organizationId,
-          first.contractor_id,
-          snapshotId,
-          definitionId,
-          result.definition.category,
-          result.definition.code,
-          result.definition.maxPoints,
-          result.earnedPoints,
-          result.lostPoints,
-          numeric(sourceRow?.numerator ?? null),
-          numeric(sourceRow?.denominator ?? null),
-          result.observedValue,
-          result.definition.targetRate,
-          result.definition.zeroThreshold,
-          result.confidenceStatus,
-          result.exclusionReason,
-          result.reasonCodes,
-          JSON.stringify(Array.isArray(sourceRow?.source_references) ? sourceRow?.source_references : []),
-          result.formula,
-          result.lostPoints && result.lostPoints > 0 ? `Potential recoverable points: ${result.lostPoints}. Review verified reason codes and source evidence; do not treat unresolved or protected records as penalties.` : null
-        ]
+        metricRows.flat()
       );
-      if (insertedMetric.rows[0]) metricResultsInserted += 1;
+      metricResultsInserted += insertedMetrics.rows.length;
     }
   }
 
