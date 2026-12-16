@@ -2,6 +2,7 @@ import type { PoolClient } from 'pg';
 import crypto from 'node:crypto';
 import { defaultPerformanceMetricDefinitions, stableStringify } from '@/lib/performance/scoring';
 import { calculatePerformanceSnapshots } from '@/lib/performance/calculation-service';
+import { calculateSettlement, percentOfCents } from '@/lib/settlements';
 
 const metricCodes = defaultPerformanceMetricDefinitions.map((definition) => definition.code);
 
@@ -76,6 +77,28 @@ const baseline: ScenarioProfile = {
 
 function sha256(value: unknown) {
   return crypto.createHash('sha256').update(typeof value === 'string' ? value : stableStringify(value)).digest('hex');
+}
+
+function deterministicUnitInterval(key: string) {
+  return parseInt(sha256(key).slice(0, 12), 16) / 0xffffffffffff;
+}
+
+function deterministicInt(minimum: number, maximum: number, key: string) {
+  return minimum + Math.floor(deterministicUnitInterval(key) * (maximum - minimum + 1));
+}
+
+function deterministicPick<T>(values: readonly T[], key: string) {
+  return values[Math.floor(deterministicUnitInterval(key) * values.length)]!;
+}
+
+function clamp(minimum: number, maximum: number, value: number) {
+  return Math.min(maximum, Math.max(minimum, value));
+}
+
+function addDaysIso(dateIso: string, days: number) {
+  const date = new Date(`${dateIso}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
 }
 
 function monthPeriod(monthIndex: number) {
@@ -211,10 +234,10 @@ type PerformanceSettlementLineFixture = {
   lineType: string;
   description: string;
   amountCents: number;
-  contractualBasis?: string;
-  deductionCategory?: string;
+  contractualBasis?: string | undefined;
+  deductionCategory?: string | undefined;
   sourceReference: string;
-  freightExternalRecordId?: string;
+  freightExternalRecordId?: string | undefined;
 };
 
 export type PerformanceSettlementFixtureRefresh = {
@@ -284,6 +307,174 @@ function performanceSettlementFixtureDetail(row: PerformanceSettlementFixtureRef
     };
   }
   return fallbackPerformanceSettlementFixtureDetail(row);
+}
+
+type PerformanceLoadFixture = PerformanceSettlementFreightFixture & {
+  loadSequence: number;
+  externalLoadReference: string;
+  offeredAt: string;
+  responseAt: string;
+  offerExpiresAt: string;
+  commodity: string;
+  pickupWindowStart: string;
+  pickupWindowEnd: string;
+  deliveryWindowStart: string;
+  deliveryWindowEnd: string;
+  equipmentRequirements: string;
+  tarpingRequired: boolean;
+  permitsRequired: boolean;
+};
+
+const flatbedCommodityProfiles = [
+  { commodity: 'steel coils', equipmentRequirements: 'chains, binders and edge protectors', tarpingRequired: false, permitsRequired: false },
+  { commodity: 'lumber', equipmentRequirements: 'tarps, straps and edge protectors', tarpingRequired: true, permitsRequired: false },
+  { commodity: 'aluminum sheets', equipmentRequirements: 'tarps, straps and edge protectors', tarpingRequired: true, permitsRequired: false },
+  { commodity: 'machinery', equipmentRequirements: 'chains, binders and blocking', tarpingRequired: false, permitsRequired: false },
+  { commodity: 'steel pipe', equipmentRequirements: 'pipe stakes, chains and binders', tarpingRequired: false, permitsRequired: false },
+  { commodity: 'construction materials', equipmentRequirements: 'tarps, straps and edge protectors', tarpingRequired: true, permitsRequired: false },
+  { commodity: 'agricultural equipment', equipmentRequirements: 'chains, binders and oversized-load securement', tarpingRequired: false, permitsRequired: true }
+] as const;
+
+function timestampOnDate(dateIso: string, hour: number, minute: number) {
+  return `${dateIso}T${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}:00Z`;
+}
+
+function buildPerformanceLoadFixtures(contractorIndexNumber: number, period: { start: string; end: string; label: string }, profile: ScenarioProfile, completedLoads: number, firstLoadSequence = 1): PerformanceLoadFixture[] {
+  const daysInMonth = Number(period.end.slice(8, 10));
+  const loads: PerformanceLoadFixture[] = [];
+  for (let loadSequence = firstLoadSequence; loadSequence < firstLoadSequence + completedLoads; loadSequence += 1) {
+    const key = `performance-load|${contractorIndexNumber}|${period.label}|${loadSequence}`;
+    const volumeFactor = clamp(0.82, 1.15, 0.55 + profile.revenueAttainment / 200);
+    const loadedMiles = Math.max(240, Math.round(deterministicInt(360, 840, `${key}|miles`) * volumeFactor));
+    const rpmAttainment = profile.rpmAttainment > 0 ? profile.rpmAttainment : 96;
+    const loadedRpm = clamp(1.65, 4.35, 3 * rpmAttainment / 96 + (deterministicUnitInterval(`${key}|rpm`) - 0.5) * 0.55);
+    const linehaulCents = Math.round(loadedMiles * loadedRpm * 100);
+    const accessorialCents = deterministicUnitInterval(`${key}|accessorial-present`) < 0.28 ? deterministicInt(7_500, 32_500, `${key}|accessorial-amount`) : 0;
+    const deadheadRatio = clamp(0.05, 0.22, profile.deadheadRate / 100 + (deterministicUnitInterval(`${key}|deadhead`) - 0.5) * 0.04);
+    const emptyMiles = Math.max(20, Math.round(loadedMiles * deadheadRatio));
+    const freightDay = deterministicInt(3, daysInMonth, `${key}|freight-day`);
+    const freightDate = `${period.start.slice(0, 8)}${String(freightDay).padStart(2, '0')}`;
+    const offeredDate = addDaysIso(freightDate, -3);
+    const responseDate = addDaysIso(freightDate, -2);
+    const pickupDate = addDaysIso(freightDate, -1);
+    const commodityProfile = deterministicPick(flatbedCommodityProfiles, `${key}|commodity`);
+    const permitsRequired = commodityProfile.permitsRequired || deterministicUnitInterval(`${key}|permits`) < 0.04;
+    const externalLoadReference = `SYN-P10-LOAD-${contractorIndexNumber}-${period.label}-${loadSequence}`;
+    loads.push({
+      loadSequence,
+      externalRecordId: externalLoadReference,
+      externalLoadReference,
+      freightDate,
+      linehaulCents,
+      accessorialCents,
+      loadedMiles,
+      emptyMiles,
+      deliveryDocumentsSubmittedAt: freightDate,
+      offeredAt: timestampOnDate(offeredDate, deterministicInt(6, 10, `${key}|offer-hour`), deterministicInt(0, 59, `${key}|offer-minute`)),
+      responseAt: timestampOnDate(responseDate, deterministicInt(7, 15, `${key}|response-hour`), deterministicInt(0, 59, `${key}|response-minute`)),
+      offerExpiresAt: timestampOnDate(responseDate, 18, 0),
+      commodity: commodityProfile.commodity,
+      pickupWindowStart: timestampOnDate(pickupDate, 7, 0),
+      pickupWindowEnd: timestampOnDate(pickupDate, 11, 0),
+      deliveryWindowStart: timestampOnDate(freightDate, 8, 0),
+      deliveryWindowEnd: timestampOnDate(freightDate, 17, 0),
+      equipmentRequirements: commodityProfile.equipmentRequirements,
+      tarpingRequired: commodityProfile.tarpingRequired,
+      permitsRequired
+    });
+  }
+  return loads;
+}
+
+function allocateCents(totalCents: number, weights: number[]) {
+  if (totalCents === 0) return weights.map(() => 0);
+  const weightTotal = weights.reduce((sum, weight) => sum + weight, 0);
+  const allocations = weights.map((weight) => Math.floor(totalCents * weight / weightTotal));
+  const remainderOrder = weights
+    .map((weight, index) => ({ index, fraction: totalCents * weight / weightTotal - allocations[index]! }))
+    .sort((left, right) => right.fraction - left.fraction || left.index - right.index);
+  let remaining = totalCents - allocations.reduce((sum, allocation) => sum + allocation, 0);
+  for (const entry of remainderOrder) {
+    if (remaining <= 0) break;
+    allocations[entry.index]! += 1;
+    remaining -= 1;
+  }
+  return allocations;
+}
+
+function buildPerformanceSettlementFixture(contractorId: string, period: { start: string; end: string; label: string }, contractorIndexNumber: number, loads: PerformanceLoadFixture[]): PerformanceSettlementFixtureRefresh {
+  const sourceReference = `SYN-P10-SETTLEMENT-${contractorIndexNumber}-${period.label}`;
+  const grossLinehaulCents = loads.reduce((sum, load) => sum + load.linehaulCents, 0);
+  const accessorialPassThroughCents = loads.reduce((sum, load) => sum + load.accessorialCents, 0);
+  const contractorCompensationCents = percentOfCents(grossLinehaulCents, 80) + accessorialPassThroughCents;
+  const targetDeductionsCents = Math.round(contractorCompensationCents * 0.12);
+  const deductionWeights = [32, 8, 10, 25, 7, 18].map((weight, index) => weight + deterministicInt(0, 6, `${sourceReference}|deduction-weight-${index}`));
+  const [trailerRentalCents = 0, irpChargeCents = 0, eldChargeCents = 0, insuranceChargeCents = 0, iftaAdministrationChargeCents = 0, authorizedDeductionCents = 0] = allocateCents(targetDeductionsCents, deductionWeights);
+  const calculation = calculateSettlement({
+    grossLinehaulCents,
+    accessorialPassThroughCents,
+    contractorPercent: 80,
+    tractorPaymentCents: 0,
+    trailerRentalCents,
+    irpChargeCents,
+    eldChargeCents,
+    fuelAdministrationChargeCents: 0,
+    insuranceChargeCents,
+    iftaAdministrationChargeCents,
+    supplementalInsuranceChargeCents: 0,
+    authorizedDeductionCents,
+    authorizedDeductionBasis: 'Synthetic performance fixture documented deduction authorization',
+    insuranceBasis: 'Synthetic performance fixture contractor-elected insurance authorization',
+    iftaAdministrationBasis: 'Synthetic performance fixture IFTA administration authorization',
+    maintenanceReserveContributionCents: 0,
+    tireReserveContributionCents: 0,
+    escrowContributionCents: 0,
+    adjustmentCreditCents: 0,
+    adjustmentDebitCents: 0
+  }, sourceReference);
+  if (calculation.totalDeductionsCents !== targetDeductionsCents) throw new Error(`synthetic performance settlement deduction allocation mismatch: ${sourceReference}`);
+  const settlementLines: PerformanceSettlementLineFixture[] = [];
+  for (const line of calculation.lines) {
+    if (line.lineType === 'linehaul_revenue') {
+      for (const load of loads) {
+        settlementLines.push({ lineType: line.lineType, description: `Synthetic flatbed linehaul for ${load.externalLoadReference}`, amountCents: load.linehaulCents, sourceReference: `${line.sourceReference}-L${load.loadSequence}`, freightExternalRecordId: load.externalRecordId });
+      }
+    } else if (line.lineType === 'accessorial_pass_through') {
+      for (const load of loads.filter((candidate) => candidate.accessorialCents > 0)) {
+        settlementLines.push({ lineType: line.lineType, description: `Synthetic documented accessorial pass-through for ${load.externalLoadReference}`, amountCents: load.accessorialCents, sourceReference: `${line.sourceReference}-L${load.loadSequence}`, freightExternalRecordId: load.externalRecordId });
+      }
+    } else {
+      settlementLines.push({
+        lineType: line.lineType,
+        description: line.description,
+        amountCents: line.amountCents,
+        contractualBasis: line.contractualBasis,
+        deductionCategory: line.deductionCategory,
+        sourceReference: line.sourceReference ?? `${sourceReference}:${line.lineType}`
+      });
+    }
+  }
+  return {
+    contractorId,
+    periodStart: period.start,
+    periodEnd: period.end,
+    grossLinehaulCents: calculation.grossLinehaulCents,
+    accessorialPassThroughCents: calculation.accessorialPassThroughCents,
+    contractorCompensationCents: calculation.contractorCompensationCents,
+    totalDeductionsCents: calculation.totalDeductionsCents,
+    netSettlementCents: calculation.netSettlementCents,
+    sourceReference,
+    freightRows: loads.map((load) => ({
+      externalRecordId: load.externalRecordId,
+      freightDate: load.freightDate,
+      linehaulCents: load.linehaulCents,
+      accessorialCents: load.accessorialCents,
+      loadedMiles: load.loadedMiles,
+      emptyMiles: load.emptyMiles,
+      deliveryDocumentsSubmittedAt: load.deliveryDocumentsSubmittedAt
+    })),
+    settlementLines
+  };
 }
 
 export async function assertNoPostedPerformanceFixtureStatementsWithReversedJournals(db: PoolClient, organizationId: string) {
@@ -815,7 +1006,7 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
   const availabilityRows: unknown[][] = [];
   const complianceRecordRows: unknown[][] = [];
   const complaintRows: unknown[][] = [];
-  const settlementRows: unknown[][] = [];
+  const settlementRows: PerformanceSettlementFixtureRefresh[] = [];
 
   const pushObservation = (
     subjectType: 'driver' | 'contractor',
@@ -920,17 +1111,24 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
         obligationRows.push([organizationId, contractorId, null, null, 'equipment_installment', `${period.start.slice(0, 8)}${String(dueDay).padStart(2, '0')}`, 65000, status === 'paid_on_time' ? 65000 : 0, status === 'paid_on_time' ? `${period.start}T12:00:00Z` : null, 0, status, status === 'deferred_approved' ? 'approved synthetic deferral excluded' : status === 'carrier_error' ? 'incorrect settlement deduction excluded' : null, status !== 'carrier_error', status !== 'deferred_approved' && status !== 'carrier_error' && status !== 'not_contractually_due', true]);
       }
 
-      if (!inactiveNew && !profile.companyDriver) {
-        const grossCents = Math.round(12000 * activeWeeks * (profile.revenueAttainment / 100) * 100);
-        const compensationCents = Math.round(grossCents * 0.8);
-        const deductionsCents = Math.round(compensationCents * 0.12);
-        settlementRows.push([organizationId, contractorId, null, period.start, period.end, 'posted', grossCents, 0, compensationCents, deductionsCents, compensationCents - deductionsCents, 'synthetic_performance_fixture', `SYN-P10-SETTLEMENT-${contractorIndexNumber}-${period.label}`, true]);
+      const loadFixtures = inactiveNew ? [] : buildPerformanceLoadFixtures(contractorIndexNumber, period, profile, completedLoads);
+      if (!inactiveNew && !profile.companyDriver && loadFixtures.length) {
+        settlementRows.push(buildPerformanceSettlementFixture(contractorId, period, contractorIndexNumber, loadFixtures));
       }
 
-      for (let load = 1; load <= 2; load += 1) {
-        const response = contractorIndexNumber === 6 && load === 2 ? 'declined' : contractorIndexNumber === 7 && load === 2 ? 'safety_refusal' : 'accepted';
-        const outcome = response === 'accepted' ? 'completed' : response === 'safety_refusal' ? 'excluded' : 'pending';
-        loadRows.push([organizationId, contractorId, drivers[0]?.driverId ?? null, null, `SYN-P10-LOAD-${contractorIndexNumber}-${period.label}-${load}`, `${period.start}T08:00:00Z`, `${period.start}T10:00:00Z`, null, 1200000 + load * 100000, 900 + load * 50, 80 + load * 10, 'synthetic steel', null, null, null, null, 'tarps and securement', true, false, response, outcome, response === 'accepted' ? 'contractor' : 'not_applicable', null, response === 'safety_refusal' ? 'accepting would violate synthetic HOS/cargo securement constraint' : null, true]);
+      const pushLoadOffer = (load: PerformanceLoadFixture, externalLoadReference: string, responseStatus: string, outcomeStatus: string, responsibilityType: string, protectedReason: string | null = null) => {
+        loadRows.push([organizationId, contractorId, drivers[0]?.driverId ?? null, null, externalLoadReference, load.offeredAt, load.responseAt, load.offerExpiresAt, load.linehaulCents, load.loadedMiles, load.emptyMiles, load.commodity, load.pickupWindowStart, load.pickupWindowEnd, load.deliveryWindowStart, load.deliveryWindowEnd, load.equipmentRequirements, load.tarpingRequired, load.permitsRequired, responseStatus, outcomeStatus, responsibilityType, null, protectedReason, true]);
+      };
+      for (const load of loadFixtures) {
+        pushLoadOffer(load, load.externalLoadReference, 'accepted', 'completed', 'contractor');
+      }
+      if (!inactiveNew && contractorIndexNumber === 6) {
+        const declinedLoad = buildPerformanceLoadFixtures(contractorIndexNumber, period, profile, 1, completedLoads + 1)[0];
+        if (declinedLoad) pushLoadOffer(declinedLoad, declinedLoad.externalLoadReference, 'declined', 'pending', 'not_applicable');
+      }
+      if (!inactiveNew && contractorIndexNumber === 7) {
+        const safetyRefusalLoad = buildPerformanceLoadFixtures(contractorIndexNumber, period, profile, 1, completedLoads + 1)[0];
+        if (safetyRefusalLoad) pushLoadOffer(safetyRefusalLoad, safetyRefusalLoad.externalLoadReference, 'safety_refusal', 'excluded', 'not_applicable', 'accepting would violate synthetic HOS/cargo securement constraint');
       }
 
       if (contractorIndexNumber === 5 && monthIndex === 7) {
@@ -1005,17 +1203,7 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
   await batchInsert(db, 'performance_metric_observations', ['organization_id','contractor_id','driver_id','subject_type','metric_code','period_type','period_start','period_end','numerator','denominator','confidence_status','applicable','exclusion_reason','source_references','derivation_method','derivation_hash','synthetic'], observationRows, 200);
   await batchInsert(db, 'performance_exposure_records', ['organization_id','contractor_id','driver_id','period_start','period_end','exposure_type','exposure_value','eligible_exposure_value','source_type','confidence_status','outage_or_exclusion_reason','synthetic'], exposureRows, 250);
   await batchInsert(db, 'performance_availability_records', ['organization_id','contractor_id','driver_id','availability_date','status','accepted_commitment_reference','scoring_treatment','notes','synthetic'], availabilityRows, 200);
-  const settlementJournalsLinked = await reseedPerformanceSettlementFixtures(db, organizationId, ownerId, settlementRows.map((row) => ({
-    contractorId: String(row[1]),
-    periodStart: String(row[3]),
-    periodEnd: String(row[4]),
-    grossLinehaulCents: Number(row[6]),
-    accessorialPassThroughCents: Number(row[7]),
-    contractorCompensationCents: Number(row[8]),
-    totalDeductionsCents: Number(row[9]),
-    netSettlementCents: Number(row[10]),
-    sourceReference: String(row[12])
-  })));
+  const settlementJournalsLinked = await reseedPerformanceSettlementFixtures(db, organizationId, ownerId, settlementRows);
   await batchInsert(db, 'performance_financial_obligations', ['organization_id','contractor_id','purchase_schedule_installment_id','settlement_statement_id','obligation_type','due_date','amount_due_cents','amount_paid_cents','paid_at','grace_period_days','status','exclusion_reason','attributable_to_contractor','scoring_included','synthetic'], obligationRows, 250);
   await batchInsert(db, 'performance_load_offers', ['organization_id','contractor_id','driver_id','canonical_event_id','external_load_reference','offered_at','response_at','offer_expires_at','freight_rate_cents','loaded_miles','estimated_deadhead_miles','commodity','pickup_window_start','pickup_window_end','delivery_window_start','delivery_window_end','equipment_requirements','tarping_required','permits_required','response_status','outcome_status','responsibility_type','noncompletion_reason','protected_reason','synthetic'], loadRows, 200);
   await batchInsert(db, 'performance_canonical_events', ['organization_id','contractor_id','driver_id','equipment_unit_id','canonical_key','event_type','event_category','occurred_at','generalized_location','shipment_reference','severity','severity_weight','attribution_status','attribution_percent','responsible_party_type','preventability_status','safety_gate_level','scoring_included','primary_reason_code','description','metadata','synthetic'], canonicalRows, 100);

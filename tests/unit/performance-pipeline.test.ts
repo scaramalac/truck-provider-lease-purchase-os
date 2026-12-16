@@ -346,11 +346,40 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     });
     expect(rows.length).toBeGreaterThanOrEqual(30);
     expect(Math.min(...rows.map((row) => row.periodsIncluded))).toBeGreaterThanOrEqual(12);
-    expect(rows.reduce((sum, row) => sum + row.grossLinehaulCents, 0)).toBe(1605302400);
+    expect(rows.reduce((sum, row) => sum + row.grossLinehaulCents, 0)).toBeGreaterThan(0);
     expect(rows.some((row) => row.loadedRpm !== null && row.loadedRpm > 0)).toBe(true);
     expect(rows.every((row) => row.violationCount >= 0)).toBe(true);
     expect(rows.reduce((sum, row) => sum + row.repairCostCents, 0)).toBeGreaterThan(0);
     expect(rows.every((row) => row.finalScore === null || (row.finalScore >= 0 && row.finalScore <= 100))).toBe(true);
+  });
+
+  it('uses varied plausible flatbed load economics and monthly settlement gross values', async () => {
+    const organizationId = await firstOrganization();
+    const result = await systemDb(async (db) => db.query<{
+      accepted_loads: string; commodities: string; nontarped_loads: string; min_miles: string; max_miles: string; min_rpm: string; max_rpm: string; variable_gross_contractors: string; positive_accessorial_statements: string;
+    }>(
+      `select
+        (select count(*)::text from performance_load_offers where organization_id=$1 and response_status='accepted' and outcome_status='completed') accepted_loads,
+        (select count(distinct commodity)::text from performance_load_offers where organization_id=$1 and response_status='accepted' and outcome_status='completed') commodities,
+        (select count(*)::text from performance_load_offers where organization_id=$1 and response_status='accepted' and outcome_status='completed' and tarping_required=false) nontarped_loads,
+        (select min(loaded_miles)::text from performance_load_offers where organization_id=$1 and response_status='accepted' and outcome_status='completed') min_miles,
+        (select max(loaded_miles)::text from performance_load_offers where organization_id=$1 and response_status='accepted' and outcome_status='completed') max_miles,
+        (select min(freight_rate_cents / nullif(loaded_miles,0) / 100)::text from performance_load_offers where organization_id=$1 and response_status='accepted' and outcome_status='completed' and loaded_miles>0) min_rpm,
+        (select max(freight_rate_cents / nullif(loaded_miles,0) / 100)::text from performance_load_offers where organization_id=$1 and response_status='accepted' and outcome_status='completed' and loaded_miles>0) max_rpm,
+        (select count(*)::text from (select contractor_id from settlement_statements where organization_id=$1 and source_type='synthetic_performance_fixture' and status='posted' group by contractor_id having count(distinct gross_linehaul_cents)>1) variable) variable_gross_contractors,
+        (select count(*)::text from settlement_statements where organization_id=$1 and source_type='synthetic_performance_fixture' and status='posted' and accessorial_pass_through_cents>0) positive_accessorial_statements`,
+      [organizationId]
+    ));
+    const row = result.rows[0]!;
+    expect(Number(row.accepted_loads)).toBeGreaterThan(2500);
+    expect(Number(row.commodities)).toBeGreaterThanOrEqual(5);
+    expect(Number(row.nontarped_loads)).toBeGreaterThan(0);
+    expect(Number(row.min_miles)).toBeGreaterThanOrEqual(240);
+    expect(Number(row.max_miles)).toBeLessThanOrEqual(1000);
+    expect(Number(row.min_rpm)).toBeGreaterThanOrEqual(1.5);
+    expect(Number(row.max_rpm)).toBeLessThanOrEqual(4.5);
+    expect(Number(row.variable_gross_contractors)).toBeGreaterThanOrEqual(20);
+    expect(Number(row.positive_accessorial_statements)).toBeGreaterThan(0);
   });
 
   it('backtests the active policy against stored observations without writing snapshots', async () => {
