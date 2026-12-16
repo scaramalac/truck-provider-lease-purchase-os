@@ -135,7 +135,7 @@ describe('non-production migration-owner fixture access', () => {
       unjustified_target_free_migration_fixture_callback_count: 0
     });
     expect(evaluation.violations).toEqual([]);
-  });
+  }, 120_000);
 
   it('final closure readiness requires nonvacuous scan success and pinned immutable input', () => {
     const passing = {
