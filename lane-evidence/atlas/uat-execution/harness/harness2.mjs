@@ -140,15 +140,15 @@ export function verifyMigrationManifest() {
 export function measureEnvironment(extra = {}) {
   const c = cfg();
   let commit = '';
-  try { commit = execSync('git rev-parse HEAD').toString().trim(); } catch {}
+  try { commit = execSync('git -C ' + JSON.stringify(REPO_ROOT) + ' rev-parse HEAD').toString().trim(); } catch {}
   let dirty = '';
-  try { dirty = execSync('git status --porcelain').toString().trim() ? 'dirty' : 'clean'; } catch {}
+  try { dirty = execSync('git -C ' + JSON.stringify(REPO_ROOT) + ' status --porcelain').toString().trim() ? 'dirty' : 'clean'; } catch {}
   let branch = '';
-  try { branch = execSync('git rev-parse --abbrev-ref HEAD').toString().trim(); } catch {}
+  try { branch = execSync('git -C ' + JSON.stringify(REPO_ROOT) + ' rev-parse --abbrev-ref HEAD').toString().trim(); } catch {}
   let buildId = '';
   try { buildId = fs.readFileSync(path.join(REPO_ROOT, '.next', 'BUILD_ID'), 'utf8').trim(); } catch {}
   let playwrightVersion = '';
-  try { playwrightVersion = JSON.parse(fs.readFileSync('node_modules/playwright/package.json', 'utf8')).version || ''; } catch {}
+  try { playwrightVersion = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'node_modules', 'playwright', 'package.json'), 'utf8')).version || ''; } catch {}
   return {
     commit,
     treeState: dirty,
@@ -189,13 +189,13 @@ export async function beginUatRun({ name, mutating, mode = '' }) {
       failures.push(`mutating runs require a fresh disposable database named lease_purchase_os_rc_<sha8+>; got '${c.dbName}'`);
     }
     if (c.dbName === 'lease_purchase_os_atlas') failures.push('lease_purchase_os_atlas is explicitly forbidden for mutating RC runs');
-    if (!c.outputDir) failures.push('UAT_OUTPUT_DIR is required for mutating runs');
-    else {
-      const repoRoot = REPO_ROOT;
-      const outAbs = path.resolve(c.outputDir);
-      if (outAbs === repoRoot || outAbs.startsWith(repoRoot + path.sep) || outAbs.startsWith(repoRoot + '/')) {
-        failures.push('UAT_OUTPUT_DIR must be outside the repository');
-      }
+  }
+  if (!c.outputDir) failures.push('UAT_OUTPUT_DIR is required for every canonical run, mutating or not');
+  else {
+    const repoRoot = REPO_ROOT;
+    const outAbs = path.resolve(c.outputDir);
+    if (outAbs === repoRoot || outAbs.startsWith(repoRoot + path.sep) || outAbs.startsWith(repoRoot + '/')) {
+      failures.push('UAT_OUTPUT_DIR must be outside the repository');
     }
   }
 
@@ -290,6 +290,9 @@ export async function beginUatRun({ name, mutating, mode = '' }) {
     err.facts = facts;
     throw err;
   }
+  // R1: exactly one run-scoped package directory per run; no scratch fallback anywhere.
+  const runDir = path.join(path.resolve(c.outputDir), runId);
+  fs.mkdirSync(runDir, { recursive: true });
   return {
     runId,
     name,
@@ -298,7 +301,26 @@ export async function beginUatRun({ name, mutating, mode = '' }) {
     environment: env,
     preflight: facts,
     baseUrl: c.baseUrl,
-    outputDir: c.outputDir || 'scratch/uat',
+    outputDir: path.resolve(c.outputDir),
+    runDir,
+    artifacts: [],
+  };
+}
+
+// R1: package-relative artifact identity. Every artifact reference in machine output is
+// relative to the run package root (UAT_OUTPUT_DIR), never a raw host path, and carries
+// sha256 + byteLength + kind + producing driver.
+export function packageArtifact(run, filePath, kind, extra = {}) {
+  const bytes = fs.readFileSync(filePath);
+  const rel = path.relative(run.outputDir, filePath).replace(/\\/g, '/');
+  if (rel.startsWith('..')) throw new Error('artifact escapes run package root: ' + filePath);
+  return {
+    artifactPath: rel,
+    sha256: crypto.createHash('sha256').update(bytes).digest('hex'),
+    byteLength: bytes.length,
+    kind,
+    driver: run.name,
+    ...extra,
   };
 }
 
@@ -309,7 +331,7 @@ export function artifactRecord(filePath) {
 }
 
 export function writeResult(run, obj, suffix = '') {
-  const dir = run.outputDir;
+  const dir = run.runDir;
   fs.mkdirSync(dir, { recursive: true });
   const modePart = run.mode ? `-${run.mode}` : '';
   const suffixPart = suffix ? `-${assertRunToken(suffix)}` : '';
@@ -323,13 +345,14 @@ export function writeResult(run, obj, suffix = '') {
     commitSha: run.environment.commit,
     environment: run.environment,
     preflight: run.preflight,
+    artifactInventory: run.artifacts || [],
     ...obj,
   };
   const serialized = JSON.stringify(envelope, null, 2);
   const tmpPath = filePath + '.tmp';
   fs.writeFileSync(tmpPath, serialized);
   fs.renameSync(tmpPath, filePath);
-  const rec = artifactRecord(filePath);
+  const rec = packageArtifact(run, filePath, 'result-json');
   return { ...rec, fileName };
 }
 
@@ -371,12 +394,22 @@ export async function browser() {
   return chromium.launch({ headless: true });
 }
 
-export async function shot(page, name) {
-  const c = cfg();
-  const dir = c.shotsDir || c.outputDir || 'scratch/uat';
-  fs.mkdirSync(dir, { recursive: true });
-  await page.screenshot({ path: `${dir}/${name}.png`, fullPage: true });
-  return `${dir}/${name}.png`;
+const shotCounters = new Map();
+export async function shot(page, run, name) {
+  assertRunToken(name, 'screenshot name');
+  if (!run || !run.runDir) throw new Error('shot() requires the beginUatRun run object - screenshots are run-scoped per R1');
+  // collision-unique within the run: a repeated name gets a numeric suffix rather than overwrite
+  const key = run.runId + '|' + name;
+  const n = (shotCounters.get(key) || 0) + 1;
+  shotCounters.set(key, n);
+  const finalName = n === 1 ? name : `${name}-${n}`;
+  const filePath = path.join(run.runDir, `${finalName}.png`);
+  await page.screenshot({ path: filePath, fullPage: true });
+  const rec = packageArtifact(run, filePath, 'screenshot');
+  // every screenshot is automatically registered on the run so writeResult emits a complete
+  // artifact inventory without each driver remembering to collect references (R1 item 5)
+  run.artifacts.push(rec);
+  return rec;
 }
 
 export async function waitBodyChange(page, before, timeout = 15000) {
@@ -494,7 +527,8 @@ export async function loginOwner(page) {
 // (outside-repo) output dir, reuses afterward. RC drivers must pass forceFresh=true.
 export async function ownerContext(b, forceFresh = false) {
   const c = cfg();
-  const statePath = `${c.outputDir || 'scratch/uat'}/storage-state.json`;
+  if (!c.outputDir) throw new Error('UAT_OUTPUT_DIR is required - storage state may not fall back to in-repo scratch');
+  const statePath = path.join(path.resolve(c.outputDir), 'storage-state.json');
   if (!forceFresh && fs.existsSync(statePath)) {
     try {
       const ctx = await b.newContext({ viewport: { width: 1600, height: 1000 }, storageState: statePath });

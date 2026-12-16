@@ -29,7 +29,7 @@ await loginOwner(page);
 await page.goto(`${BASE}/legal-workflows/${workflowId}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
 await page.waitForTimeout(1500);
 const wfText = await page.innerText('body');
-await shot(page, 'eg-shared-workflow-detail');
+await shot(page, run, 'eg-shared-workflow-detail');
 
 // cache probe surfaces once - same surfaces recur across scripts
 const allSurfaces = [...new Set(metas.flatMap(m => m.probe.split(',').map(s => s.trim())))];
@@ -38,7 +38,7 @@ for (const surface of allSurfaces) {
   try {
     await page.goto(`${BASE}${surface}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.waitForTimeout(800);
-    await shot(page, `eg-probe${surface.replace(/\//g, '_')}`);
+    await shot(page, run, `eg-probe${surface.replace(/\//g, '_')}`);
     const t = await page.innerText('body');
     surfaceCache[surface] = {
       hasSyntheticLanguage: /synthetic/i.test(t),

@@ -12,11 +12,11 @@ const page = await ctx.newPage();
 
 const landing = await loginOwner(page);
 out.login = { landingUrl: landing, settledUrl: page.url() };
-await shot(page, 'g00-00-post-login');
+await shot(page, run, 'g00-00-post-login');
 
 // --- UAT-G00: catalog/manifest/workflow pinning ---
 await page.goto(`${run.baseUrl}/legal-workflows`, { waitUntil: 'domcontentloaded', timeout: 30000 });
-await shot(page, 'g00-01-legal-workflows-command-center');
+await shot(page, run, 'g00-01-legal-workflows-command-center');
 const pageText = await page.innerText('body');
 
 const wfHrefs = await page.$$eval('a[href]', els => els.map(e => e.getAttribute('href')));
@@ -44,7 +44,7 @@ out.g00.pageExcerpts = {
 
 if (workflowId) {
   await page.goto(`${run.baseUrl}/legal-workflows/${workflowId}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
-  await shot(page, 'g00-02-workflow-detail');
+  await shot(page, run, 'g00-02-workflow-detail');
   out.g00.detailExcerpt = (await page.innerText('body')).slice(0, 1500);
 }
 
@@ -53,13 +53,13 @@ if (workflowId) {
   out.g01 = {};
   out.g01.instance = sysq(`select status,current_stage,activation_blocked,blocking_reason from legal_workflow_instances where organization_id=${sqlLiteral(orgId)} and id=${sqlLiteral(workflowId)};`)[0];
   out.g01.stages = sysq(`select stage_code,status from legal_workflow_stage_instances where organization_id=${sqlLiteral(orgId)} and workflow_instance_id=${sqlLiteral(workflowId)} order by stage_code;`);
-  await shot(page, 'g01-01-workflow-status');
+  await shot(page, run, 'g01-01-workflow-status');
   out.g01.stageCount = out.g01.stages.length;
 }
 
 // --- UAT-G02: missing workflow document types card ---
 await page.goto(`${run.baseUrl}/legal-workflows`, { waitUntil: 'domcontentloaded', timeout: 30000 });
-await shot(page, 'g02-01-missing-docs-card');
+await shot(page, run, 'g02-01-missing-docs-card');
 const gapsText = await page.innerText('body');
 out.g02 = {
   gaps: ['GAP-APPLICATION-001','GAP-PRIVACY-001','GAP-ECOMM-001','GAP-ESIGN-001','GAP-SCREENING-001'].map(g => ({ id: g, visible: gapsText.includes(g) })),
@@ -77,7 +77,7 @@ if (workflowId) {
     await recalcBtn.click();
     await page.waitForLoadState('domcontentloaded');
     await page.waitForTimeout(2000);
-    await shot(page, 'g03-01-after-recalculate');
+    await shot(page, run, 'g03-01-after-recalculate');
     out.g03.hashAfter = sysq(`select transaction_facts_hash from legal_workflow_instances where id=${sqlLiteral(workflowId)};`)[0];
     out.g03.resolutionEvents = sysq(`select count(*) from legal_workflow_events where organization_id=${sqlLiteral(orgId)} and workflow_instance_id=${sqlLiteral(workflowId)} and event_type like '%resolution%';`)[0];
   }

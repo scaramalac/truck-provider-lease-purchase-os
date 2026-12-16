@@ -17,7 +17,7 @@ for (const surface of ['/portal', '/portal/agreements', '/portal/settlements']) 
   try {
     await page.goto(`${run.baseUrl}${surface}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.waitForTimeout(1200);
-    await shot(page, `eg-probe_contractor${surface.replace(/\//g, '_')}`);
+    await shot(page, run, `eg-probe_contractor${surface.replace(/\//g, '_')}`);
     const t = await page.innerText('body');
     out[surface] = {
       hasSyntheticLanguage: /synthetic/i.test(t),

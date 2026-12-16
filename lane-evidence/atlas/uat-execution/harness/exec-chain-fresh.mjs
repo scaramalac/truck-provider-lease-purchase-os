@@ -84,7 +84,7 @@ writeResult(run, { ...out, partial: true }, 'partial');
 // ---- fill + save transaction inputs ----
 await page.goto(`${c.baseUrl}/lease-agreements/${CID}/prepare`, { waitUntil: 'domcontentloaded', timeout: 60000 });
 await page.waitForTimeout(1500);
-await shot(page, 'chain-01-prepare-page');
+await shot(page, run, 'chain-01-prepare-page');
 await page.fill('input[name=carrierLegalName]', 'Truck Provider LLC').catch(() => {});
 await page.evaluate(() => {
   const box = document.querySelector('input[name=lessorIndependenceConfirmed]');
@@ -168,7 +168,7 @@ await cp.goto(`${c.baseUrl}/portal/agreements`, { waitUntil: 'domcontentloaded',
 await cp.waitForTimeout(1500);
 
 if (mode === 'suspend-then-consent') {
-  await shot(cp, 'chain-g13-01-suspended-portal');
+  await shot(cp, run, 'chain-g13-01-suspended-portal');
   const pt = await cp.innerText('body');
   out.g13.portalReadable = /agreement|workflow|document/i.test(pt);
   out.g13.consentFormPresent = !!(await cp.$('input[name=typedLegalName]'));
@@ -184,7 +184,7 @@ if (mode === 'suspend-then-consent') {
     await cp.evaluate(() => { document.querySelector('input[name=typedLegalName]').closest('form').requestSubmit(); });
     await waitBodyChange(cp, before3, 60000);
     await cp.waitForTimeout(1500);
-    await shot(cp, 'chain-g13-02-write-attempt-result');
+    await shot(cp, run, 'chain-g13-02-write-attempt-result');
     out.g13.errorVisible = /contractor-not-active/.test(cp.url()) || /not active|suspended/i.test(await cp.innerText('body'));
   }
   out.g13.consentAfterSuspended = sysq(`select count(*) from electronic_consent_records where contractor_id='${subject.id}';`)[0];
@@ -255,7 +255,7 @@ writeResult(run, { ...out, partial: true }, 'partial');
 // ---- contractor intent submission ----
 await cp.goto(`${c.baseUrl}/portal/agreements`, { waitUntil: 'domcontentloaded', timeout: 60000 });
 await cp.waitForTimeout(1200);
-await shot(cp, 'chain-02-portal-with-package');
+await shot(cp, run, 'chain-02-portal-with-package');
 // resolve the contractor recipient id for THIS envelope so the correct package form is targeted
 out.contractorRecipientId = (sysq(`select id from signature_envelope_recipients where signature_envelope_id='${envId}' and recipient_role='contractor' limit 1;`)[0] || '').trim();
 console.log('contractor recipient:', out.contractorRecipientId);
@@ -291,7 +291,7 @@ if (!/\/sign\//.test(cp.url())) {
   out.contractorSessionId = cp.url().match(/sign\/([0-9a-f-]{36})/)?.[1] || '';
 }
 await cp.waitForTimeout(1500);
-await shot(cp, 'chain-03-ceremony');
+await shot(cp, run, 'chain-03-ceremony');
 writeResult(run, { ...out, partial: true }, 'partial');
 console.log('at ceremony, mode:', mode);
 
@@ -315,7 +315,7 @@ if (mode === 'complete' || mode === 'suspend-then-consent') {
     await cp.evaluate(() => { document.querySelector('input[name=signatureIntent]').closest('form').requestSubmit(); });
     await waitBodyChange(cp, beforeSign, 90000);
     await cp.waitForTimeout(2500);
-    await shot(cp, 'chain-04-signed');
+    await shot(cp, run, 'chain-04-signed');
     out.signing.afterUrl = cp.url();
   }
   out.signing.contractorStatus = sysq(`select status from signature_envelope_recipients where signature_envelope_id='${envId}' and recipient_role='contractor';`)[0];
@@ -330,7 +330,7 @@ if (mode === 'complete' || mode === 'suspend-then-consent') {
   await loginOwner(cop);
   await cop.goto(`${c.baseUrl}/legal-workflows/${WF}`, { waitUntil: 'domcontentloaded', timeout: 120000 });
   await cop.waitForTimeout(1500);
-  await shot(cop, 'chain-07-before-countersign');
+  await shot(cop, run, 'chain-07-before-countersign');
   const ownerName = (sysq(`select full_name from users where email='${c.ownerEmail}' limit 1;`)[0] || 'Owner').trim();
   const hasCountersign = await cop.$('form input[name=signatureEnvelopeRecipientId]');
   out.countersign.formPresent = !!hasCountersign;
@@ -369,7 +369,7 @@ if (mode === 'complete' || mode === 'suspend-then-consent') {
     await waitBodyChange(cop, beforeComplete, 90000);
     await cop.waitForTimeout(2500);
   }
-  await shot(cop, 'chain-08-after-countersign');
+  await shot(cop, run, 'chain-08-after-countersign');
   // final state verification
   out.signing.carrierStatus = sysq(`select status from signature_envelope_recipients where signature_envelope_id='${envId}' and recipient_role='carrier';`)[0];
   out.signing.envelopeStatusFinal = sysq(`select status from signature_envelopes where id='${envId}';`)[0];
@@ -407,7 +407,7 @@ if (mode === 'complete' || mode === 'suspend-then-consent') {
     });
     await waitBodyChange(cp, bn, 60000);
     await cp.waitForTimeout(1500);
-    await shot(cp, 'chain-05-short-decline-result');
+    await shot(cp, run, 'chain-05-short-decline-result');
     out.decline.envelopeAfterShort = sysq(`select status from signature_envelopes where id='${envId}';`)[0];
     out.decline.shortCrash = /error|500/i.test((await cp.innerText('body')).slice(0, 300));
     // navigate fresh for valid decline if the page crashed
@@ -434,7 +434,7 @@ if (mode === 'complete' || mode === 'suspend-then-consent') {
     });
     await waitBodyChange(cp, bv, 60000);
     await cp.waitForTimeout(2000);
-    await shot(cp, 'chain-06-after-valid-decline');
+    await shot(cp, run, 'chain-06-after-valid-decline');
   }
   out.decline.envelopeFinal = sysq(`select status from signature_envelopes where id='${envId}';`)[0];
   out.decline.recipientsFinal = sysq(`select recipient_role, status from signature_envelope_recipients where signature_envelope_id='${envId}';`);

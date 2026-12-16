@@ -35,7 +35,7 @@ const op = await (await b.newContext({ viewport: { width: 1600, height: 1000 } }
 await loginOwner(op);
 await op.goto(`${run.baseUrl}/legal-workflows/${wf}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
 await op.waitForTimeout(1500);
-await shot(op, 'g11-01-workflow-before');
+await shot(op, run, 'g11-01-workflow-before');
 
 // submit manual execution: first doc option, wet_signature, canon synthetic pdf
 out.formPresent = await op.evaluate(() => {
@@ -56,7 +56,7 @@ if (out.formPresent) {
   });
   await waitBodyChange(op, before, 90000);
   await op.waitForTimeout(2000);
-  await shot(op, 'g11-02-after-upload');
+  await shot(op, run, 'g11-02-after-upload');
   out.afterUploadUrl = op.url();
 }
 out.manualRow = sysq(`select mer.id, mer.verification_status, mer.execution_method from manual_execution_records mer where mer.workflow_instance_id=${sqlLiteral(wf)} order by mer.created_at desc limit 1;`)[0] || 'NONE';
@@ -85,7 +85,7 @@ if (vfPresent) {
   });
   await waitBodyChange(op, bv, 60000);
   await op.waitForTimeout(1500);
-  await shot(op, 'g11-03-self-verify-result');
+  await shot(op, run, 'g11-03-self-verify-result');
   out.selfVerify.url = op.url();
   out.selfVerify.errorVisible = /independent|different user|error/i.test(await op.innerText('body')) || /error/.test(op.url());
 }
@@ -112,7 +112,7 @@ const cp = await (await b.newContext({ viewport: { width: 1600, height: 1000 } }
 await loginOwnerAs(cp, run.config.controllerEmail, run.config.controllerPw);
 await cp.goto(`${run.baseUrl}/legal-workflows/${wf}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
 await cp.waitForTimeout(1500);
-await shot(cp, 'g11-04-controller-view');
+await shot(cp, run, 'g11-04-controller-view');
 out.controllerVerify = {};
 out.controllerVerify.formPresent = await cp.evaluate(() => {
   const forms = [...document.querySelectorAll('form')];
@@ -134,7 +134,7 @@ if (out.controllerVerify.formPresent) {
   });
   await waitBodyChange(cp, bc, 60000);
   await cp.waitForTimeout(1500);
-  await shot(cp, 'g11-05-after-verify');
+  await shot(cp, run, 'g11-05-after-verify');
 }
 out.controllerVerify.statusAfter = sysq(`select verification_status, reviewer_user_id is not null from manual_execution_records where workflow_instance_id=${sqlLiteral(wf)} order by created_at desc limit 1;`)[0];
 console.log('controller verify:', out.controllerVerify.statusAfter);
