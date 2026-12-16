@@ -114,7 +114,7 @@ if (!out.workflowId) throw new Error('no legal workflow linked to fresh contract
 // G04: artifact integrity + regeneration idempotency + non-executable state.
 // G05: approval/decision records must not silently lift execution blockers.
 out.g04 = {};
-out.g04.hashCoverage = sysq(`select count(*), count(*) filter (where sha256 is not null and length(sha256) > 0) from contract_generated_documents where contract_instance_id=${sqlLiteral(CID)};`)[0];
+out.g04.hashCoverage = sysq(`select count(*), count(*) filter (where html_sha256 is not null and length(html_sha256) > 0) from contract_generated_documents where contract_instance_id=${sqlLiteral(CID)};`)[0];
 out.g04.blockedAtGeneration = sysq(`select count(*), count(*) filter (where execution_blocked) from legal_required_document_instances where workflow_instance_id=${sqlLiteral(out.workflowId)};`)[0];
 // idempotent regeneration probe: re-submit the generation form; document count must not increase
 const countBefore = parseInt(out.generatedCount, 10);
