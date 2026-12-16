@@ -1,6 +1,6 @@
 import json, os, re
 data = json.load(open('scratch/uat/out-eg-all.json'))
-sections = json.load(open('scratch/uat/eg-sections.json'))
+sections = json.load(open('lane-evidence/atlas/uat-execution/harness/eg-sections.json'))
 hdr = ("**Commit under test:** " + data['commit'] + " (build produced from this exact tree; branch advanced afterward — see environment-baseline.md)\n"
 "**Environment:** lease_purchase_os_atlas, migrations through 0236, canonical seed, next-start production build, http://127.0.0.1:3110\n"
 "**Executor:** ATLAS lane automated harness + manual review of rendered output (synthetic/nonproduction)\n")

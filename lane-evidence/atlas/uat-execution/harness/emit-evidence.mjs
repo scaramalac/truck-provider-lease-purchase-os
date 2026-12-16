@@ -1,20 +1,26 @@
 // RC-G24 evidence emitter: consumes driver output JSON, emits per-script markdown evidence.
-// Usage: node scratch/uat/emit-evidence.mjs <out-json> <script-id> <disposition> <observed-summary-file>
+// Usage: node emit-evidence.mjs <out-json> <script-id> <disposition> <observed-summary-file>
+// Environment metadata comes from the measured environment block the harness2 drivers write
+// into the result JSON (measureEnvironment) - never hardcoded (pluto item 20).
 import fs from 'node:fs';
 
 const [,, outJson, scriptId, disposition, summaryFile] = process.argv;
 const out = JSON.parse(fs.readFileSync(outJson, 'utf8'));
 const summary = summaryFile ? fs.readFileSync(summaryFile, 'utf8') : '';
-const env = fs.readFileSync('lane-evidence/atlas/uat-execution/environment-baseline.md', 'utf8');
+const measured = out.environment;
+if (!measured || !measured.commit) {
+  throw new Error('result JSON lacks a measured environment block - re-run drivers with harness2 measureEnvironment; refusing to emit evidence with unverified environment metadata');
+}
+const envLine = `**Environment:** ${measured.dbName}, migration head ${measured.migrationHead}, ${measured.treeState} tree at ${measured.commit}, build ${measured.buildId || 'unrecorded'}, ${measured.baseUrl}, node ${measured.nodeVersion}, ${measured.platform}`;
 
 const lines = [
   `# ${scriptId} execution evidence`,
   ``,
   `**Disposition:** ${disposition}`,
-  `**Commit under test:** ${out.commit} (build produced from this exact tree; branch advanced afterward — see environment-baseline.md)`,
-  `**Environment:** lease_purchase_os_atlas, migrations through 0236, canonical seed, next-start production build, http://127.0.0.1:3110`,
+  `**Commit under test:** ${measured.commit} (measured at execution time; tree state ${measured.treeState})`,
+  envLine,
   `**Executor:** ATLAS lane automated harness + manual review of rendered output (synthetic/nonproduction)`,
-  `**Started:** ${out.started}  **Finished:** ${out.finished}`,
+  `**Started:** ${out.started}  **Finished:** ${out.finished}  **Measured at:** ${measured.measuredAt}`,
   ``,
   `## Observed vs expected`,
   ``,
