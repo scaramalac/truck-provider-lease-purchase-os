@@ -318,3 +318,9 @@ Viable CTO choices if Arsen misses the next cycle: (1) wake/verify Pablo/Alva/Gi
 ## 13:29 UTC — CTO contingency supersedes open staffing options
 
 CTO `f83b1af` now controls the failover path: Viktor is the sole pre-authorized PF-RES backup implementer under the staged activation rules; no third implementer is authorized. Atlas parallelization, if triggered at 14:00 UTC, is limited to QA owning R7 scanner-ratchet and R4 G11 negative-control surfaces while Atlas retains R1/R2/R3/emitter ownership. This supersedes the broader staffing-option framing in Noe's 13:27 note.
+
+## 13:50 UTC — QA batching-guardrail violation; hold non-critical expansion
+
+QA landed `3b1ea21` at 13:37 UTC, a 549-line legal-fact-derivation test pin plus evidence. This is useful work in isolation but is **not** PF-RES repair, Atlas R1–R7 remediation, or the narrowly scoped QA parallelization authorized by CTO `f83b1af` (which has not yet triggered before 14:00 UTC and is limited to R7 scanner ratchet + R4 G11 negative-control surfaces). It therefore violates CTO's batching guardrail and has started another heavy validation (`validate` pending at 13:48 UTC). Do not cancel it under per-SHA doctrine, but QA should stop further non-critical expansion and standby for the 14:00 Atlas checkpoint reassignment boundary.
+
+Recommended CTO enforcement if repeated: treat additional non-critical product/test pushes as out-of-doctrine noise in freeze-scope review and require explicit CTO preauthorization before landing.
