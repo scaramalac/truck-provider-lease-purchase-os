@@ -446,20 +446,6 @@ const baseCutCallPathInventory: CutCallPathEntry[] = [
     priority: 'high'
   }),
   entry({
-    id: 'controlled-export-evidence-rate-count',
-    file: 'lib/audit.ts',
-    requestPath: 'Controlled-export enforcement rate counting across governed export routes',
-    functions: ['countActorControlledExportEvents'],
-    accessClasses: ['systemdb'],
-    lanes: ['system'],
-    identityTables: [],
-    coveredDirectCalls: { systemdb: 1 },
-    currentUse: 'Counts controlled_export audit events for the requesting actor inside the organization and enforcement window through a least-privilege count-only aggregate. The read executes in the system lane because contractors are denied audit-history SELECT by policy (migration 0036) while anti-exfiltration enforcement must apply uniformly to both request lanes; it exposes cardinality only — no event content, chain material, or rows of other actors — and is machine-registered in the audit evidence read inventory under the same id.',
-    cutoverRequirement: 'Keep the read inside lib/audit.ts, the single approved systemDb module, per the adjudication that request modules never touch raw systemDb; if a future governed database function can enforce actor-scoped export-rate counting with least privilege, move this read behind it in a separately approved cutover.',
-    conformanceClass: 'external-system-lane',
-    priority: 'high'
-  }),
-  entry({
     id: 'dashboard-migration-probe',
     file: 'app/(authenticated)/dashboard/page.tsx',
     requestPath: 'GET /dashboard',
@@ -859,7 +845,8 @@ export const approvedGovernedFunctionNames = [
   'signature_webhook_consume_rate_limit',
   'signature_webhook_resolve_configuration',
   'signature_webhook_ingest',
-  'audit_insert_scoped'
+  'audit_insert_scoped',
+  'controlled_export_rate_count_scoped'
 ] as const;
 
 export const explainedNonExemptExecutableGovernedFunctions = {

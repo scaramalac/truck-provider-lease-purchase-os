@@ -24,12 +24,14 @@ describe('audit evidence read inventory', () => {
   it('machine-enumerates exactly the individually registered runtime audit_events reads', () => {
     const findings = scanRuntimeAuditEvidenceReads();
 
-    expect(findings).toHaveLength(9);
-    // lib/audit.ts carries exactly one sanctioned audit evidence read: the
-    // controlled-export enforcement count helper, machine-registered per the
-    // CTO adjudication that keeps all systemDb usage inside the single
-    // approved module. Every other audit_events read remains outside it.
-    expect(findings.filter((finding) => finding.file === 'lib/audit.ts')).toHaveLength(1);
+    expect(findings).toHaveLength(8);
+    // lib/audit.ts carries no runtime audit_events read at all: the
+    // controlled-export enforcement count executes through the governed
+    // SECURITY DEFINER function controlled_export_rate_count_scoped (migration
+    // 0237) on the actor's own request-runtime credential, so no audit_events
+    // SQL exists in runtime source for that path. Every audit_events read
+    // remains outside lib/audit.ts.
+    expect(findings.filter((finding) => finding.file === 'lib/audit.ts')).toHaveLength(0);
     expect(auditEvidenceReadRegistrations.map((entry) => entry.id)).toEqual([
       'reports-audit-event-search',
       'uat-audit-evidence-count',
@@ -38,8 +40,7 @@ describe('audit evidence read inventory', () => {
       'datatruck-process-audit-idempotency',
       'datatruck-batch-context-uploader-lineage',
       'datatruck-batch-audit-idempotency',
-      'datatruck-approval-reviewer-lineage',
-      'controlled-export-evidence-rate-count'
+      'datatruck-approval-reviewer-lineage'
     ]);
 
     for (const finding of findings) {

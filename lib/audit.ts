@@ -97,10 +97,14 @@ export async function auditLog(input: AuditInput, client?: PoolClient) {
 // by construction: a count-only aggregate over the caller-specified actor's own
 // controlled_export evidence events, pinned to that entity type, scoped by
 // organization, and windowed — no event content, chain material, or other
-// actors' rows are exposed. It executes through the system context because
-// contractors are denied audit-history SELECT by policy (migration 0036) while
-// enforcement machinery must apply uniformly to both request lanes; the system
-// database context never reaches the request modules themselves.
+// actors' rows are exposed. It executes through the governed SECURITY DEFINER
+// function controlled_export_rate_count_scoped (migration 0237) on the
+// actor's own request-runtime credential — never the system context, which
+// production-like request serving deliberately does not carry. The function
+// derives the actor class from the registered runtime role, pins the counted
+// actor to the transaction user context, validates transaction organization
+// scope, and returns cardinality only, so contractors — denied audit-history
+// SELECT by policy (migration 0036) — are enforced exactly as management is.
 export async function countActorControlledExportEvents(input: {
   organizationId: string;
   actorUserId: string;
@@ -110,12 +114,19 @@ export async function countActorControlledExportEvents(input: {
   if (!Number.isInteger(input.windowMinutes) || input.windowMinutes <= 0 || input.windowMinutes > 1440) {
     throw new Error('controlled export evidence window must be a positive integer of minutes within one day');
   }
-  const result = await systemDb(async (systemClient) => systemClient.query<{ count: string }>(
-    `select count(*)::text as count from audit_events
-      where organization_id=$1 and actor_user_id=$2 and actor_type=$3 and entity_type='controlled_export'
-        and created_at > now() - make_interval(mins => $4)`,
-    [input.organizationId, input.actorUserId, input.actorType, input.windowMinutes]
-  ));
-  const count = Number(result.rows[0]?.count ?? '0');
-  return Number.isFinite(count) ? count : 0;
+  return withDbContext(
+    {
+      actorType: input.actorType,
+      organizationId: input.organizationId,
+      userId: input.actorUserId
+    },
+    async (scopedClient) => {
+      const result = await scopedClient.query<{ count: number }>(
+        'select public.controlled_export_rate_count_scoped($1,$2,$3) as count',
+        [input.organizationId, input.actorUserId, input.windowMinutes]
+      );
+      const count = result.rows[0]?.count ?? 0;
+      return Number.isInteger(count) && count >= 0 ? count : 0;
+    }
+  );
 }

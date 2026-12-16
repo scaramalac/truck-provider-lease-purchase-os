@@ -6,12 +6,17 @@
 // a rejected export is never generated, and rejection produces no controlled
 // export evidence event (only successful exports count against rate limits).
 //
-// Rate counting reads audit_events through the system database context
-// because contractors are denied SELECT on audit history by policy
-// (0036_contractor_audit_insert.sql); enforcement machinery inherently
-// requires cross-actor visibility. Concurrency note: simultaneous requests
-// can both pass the guard before either records evidence — a documented
-// synthetic-control limitation, not a bypass.
+// Rate counting executes through the governed SECURITY DEFINER function
+// controlled_export_rate_count_scoped (migration 0237) on the actor's own
+// request-runtime credential — never the system database context, which
+// production-like request serving deliberately does not carry. The function
+// derives actor class from the registered runtime role, pins the counted
+// actor to the transaction user context, and returns cardinality only, so
+// contractors — denied SELECT on audit history by policy
+// (0036_contractor_audit_insert.sql) — are enforced exactly as management is.
+// Concurrency note: simultaneous requests can both pass the guard before
+// either records evidence — a documented synthetic-control limitation, not a
+// bypass.
 
 import crypto from 'node:crypto';
 import { countActorControlledExportEvents } from '@/lib/audit';
@@ -94,9 +99,9 @@ export async function countRecentControlledExports(input: {
   actorType: ControlledExportActorType;
 }): Promise<number> {
   const limit = controlledExportRateLimits[input.actorType];
-  // The count executes inside lib/audit.ts — the single approved systemDb
-  // module — as a governed least-privilege read. Request modules never touch
-  // the raw system database context.
+  // The count executes inside lib/audit.ts through the governed definer
+  // function on the actor request-runtime credential; no module touches the
+  // raw system database context for enforcement reads.
   return countActorControlledExportEvents({
     organizationId: input.organizationId,
     actorUserId: input.actorUserId,
