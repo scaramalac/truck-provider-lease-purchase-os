@@ -83,3 +83,9 @@ last commit is the evidence bundle, not a stall.
   sourceFiles() join() emits 'lib\audit.ts' while approved lists/skip compare use 'lib/audit.ts'
   (the skip also misses -> audit.ts's own entries pollute fallback inventory). CI-Linux green;
   Windows lanes see false red. Fix: normalize separators in sourceFiles output.
+- 2026-12-16 ~04:2xZ: cycle — synced to `3bf2d27`. FLAG CLOSED: `3bf2d27` fixes the inventory-path
+  portability defect (path.replace(/\/g,'/') in sourceFiles) — re-ran on this Windows host,
+  request-system-credential-inventory now 6/6 pass | 12 todo. 0027 citext defect now has THREE
+  independent lane corroborations: atlas (migtest repro), rob (identical + same fix rec), angel
+  (ownership bound: latent, fires only when extension-creator==migration-runner). Arsen routed for
+  canonical `prokind='f'` repair.
