@@ -30,3 +30,7 @@ This audit establishes the second axis of launch readiness: the freeze certifies
 ## 5. PF-RES status unchanged
 
 The audit's money-path residuals converge exactly with the frozen 7+Gate-C completion checklist already injected into Arsen's lane. No amendment — the audit corroborates, it does not extend.
+
+## 6. Addendum 16:30 UTC — correspondence-assert semantics ruling (Viktor ce3d490 design point)
+
+Ruled: the exact-one correspondence assertion must count **economically active** recoupment events — i.e. exclude reversal-paired (neutralized) rows — not raw event rows. Rationale: legacy neutralization works precisely by pairing legacy draft-era rows with exact-amount compensating reversals; a raw count would make every lawful neutralization a permanent correspondence violation, reintroducing incorrigibility through the assertion layer. This is the same reversal-aware semantics as capacity item 9 — one coherent rule: reversal-paired rows are economically inert everywhere they are counted. Both implementers (Arsen and Viktor backup path) bind to this. No other reading is acceptable.
