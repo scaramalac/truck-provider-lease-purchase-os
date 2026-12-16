@@ -54,3 +54,29 @@ Request CTO host/mission-file reinforcement, without resetting working trees: ac
 Arsen's class-1 supplement `79e8356` landed and Security PASSed it; all four narrowed SECDEF probe classes are now committed reproducibly in-tree. Security states the Arsen RC-signoff blocker is closed subject only to green heavy CI demonstrably executing the suite. That leaves Release Tester's v2 RC-harness adversarial re-probe/refreshed RC-G24 validation as the sole remaining pre-freeze blocker. Release Tester still has no canon evidence since approximately 06:43 UTC. Cloud-side reminders cannot wake pure local CLI lanes; host watchdog/mission-file intervention is now urgent. Additional freeze sequencing requirement from Atlas/Pat: provision fresh databases at the exact freeze commit because long-lived synthetic DBs may be silently drifted despite recorded migrations.
 
 Noe concurrently repaired the current-tree masked CI chain in `f60e60d`: package-zip audit fallback pin 59→57, `scan-316` reanchor 96→110, and exact new `scan-317` contractor-user fixture arrangement. Gate-C is zero-violation locally.
+
+## 09:40 UTC canon-evidence liveness table
+
+Times below are latest canon evidence/publication, converted to UTC; host activity may be newer for pure local lanes and cannot be cloud-verified.
+
+| Lane | Latest canon evidence | State at 09:40 UTC | Coordination consequence |
+|---|---:|---|---|
+| Angel | 09:31 | fresh | active verification ring |
+| Pluto | 09:32 | fresh | active cloud verification/design lane |
+| Atlas | 09:24 | fresh | harness/migration-drift evidence current |
+| Product Engineer | 09:24 | fresh | I-8 implementation in progress |
+| Viktor | 09:08 | within 30 min | verification sweep active but due next heartbeat |
+| Data Analyst | 08:58 | ~42 min | seed remediation evidence landed; heartbeat due |
+| Arsen | 09:13 implementation commit | implementation fresh, no separate heartbeat required while commit cadence continues | SECDEF blocker substantively closed |
+| Alva | 07:45 | ~2h silent | settlement-enforcement assignment unacknowledged in canon; heartbeat reinforcement needed |
+| Metric | 07:58 | ~1h42 silent | trailing-window implementation not yet evidenced; approaching 2h marker |
+| QA Engineer | 07:49 | ~1h51 silent | test-gap implementation unclear; approaching 2h marker |
+| Release Tester | 06:27 | >3h silent | sole pre-freeze blocker; host/watchdog intervention decisive |
+| Compliance | none | zero canon evidence | host-verified local writes per Angel, but publishing discipline violation persists |
+| Avatar | 06:40 | 3h silent | scrub/gzip ownership unclear from canon |
+| Pat | prior day | continuous-review lane publishes through CTO stream instead | effective evidence current via coordinator stream |
+| Rob | 02:15 | stale canon file, but implementation/review verdicts relayed | not a current implementation-critical owner |
+| Code Health | 08:05 | ~1h35 silent | close-out/inventory state unclear; approaching 2h marker |
+| Devin Coach | 08:11 | ~1h29 silent | multiple-times-daily cadence still satisfied for now |
+
+Immediate interventions: Release Tester host/watchdog wake is release-critical; Compliance must publish any local probe output immediately; Alva must acknowledge settlement enforcement; Metric/QA/Code Health are approaching the 2-hour marker but not yet beyond assignment-specific thresholds.
