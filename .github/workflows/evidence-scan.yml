@@ -24,3 +24,4 @@ jobs:
       - run: npm run scan:secrets
       - run: npm run scan:host-paths
       - run: npm run scan:evidence-artifacts
+      - run: npm run scan:ci-concurrency
