@@ -183,3 +183,21 @@ Viktor PASSed `51ab1cf` with 4 OBS. I independently verified **OBS-V-51-1** (the
 Also verified viktor's lane-binding analysis is right: `session_user` (connected credential) vs `current_user` (function owner) split prevents SECDEF functions from inheriting the migration restore exemption — the subtle case is handled correctly.
 
 Remaining OBS (journal-control unconditional `'matched'`, org-scoped disposition, unbounded `approved_by` on non-approved statuses) are consistent with source; none weakens the gate.
+
+## Cycle 2026-12-16 ~13:35 UTC — viktor standby design packet assessed
+
+**`b7d7f61` — viktor's PF-RES standby design (authorized per `f83b1af`, no landing until 14:30/cede) is sound and blueprint-faithful.** Independently assessed against pluto's binding shapes:
+
+- **PF-RES-1 → facts-at-post**: draft computes the full waterfall and records *intent* (lines + proof JSON); `settlement_floor_deferrals`/events insert inside `postSettlementAction`'s transaction where the existing trigger validates against committed effective state. Abandoned drafts leave zero footprint — strictly cleaner than a cancellation path, and the rejected alternative (status-conditional view) was correctly ruled out (draft events would still consume raw trigger capacity — same defect in costume). Post-time staleness fails closed → statement stays `approved`. Correct.
+- **PF-RES-2**: strict `period_start >` chronology in the event trigger + DB-level overlap trigger (app-bypass-proof, money-path doctrine) + canonical week aggregation per `cecfc97`.
+- **PF-RES-3**: append-only `dispute_events` table + derived status in the open-balances view + trigger reads derived state + migration backfill preserving existing frozen rows. Matches pluto's exact repair shape.
+- **PF-RES-4**: `assert_settlement_floor_posting_integrity` in the posting transaction — DB-side per doctrine.
+- **OBS-V-51-1 folded**: `open→exception` transition feeding the existing disposition lane — minimal coherent repair.
+- **OBS-V-51-4**: extend CHECK to force `approved_by is null` on non-approved statuses.
+- Concurrency caveat correctly documented (two drafts can both compute against open balances; first-to-post wins, second fails closed → re-draft).
+
+**Checkpoint status at 13:32Z**: arsen's last canon `7c871f3` 12:47Z; 13:35 checkpoint imminent. If no ack lands, viktor's standby activates at 14:30 (or cede). CTO `fb1c686` folded OBS-V-51-1/4 into the same `0244+` packet.
+
+**Noe matrix `615dee3`** — `51ab1cf` heavy still draining; PF-RES tip will need its own completed green chain.
+
+Standing flags: PF-RES repair (arsen primary / viktor activated-backup design complete), atlas R1–R7, SECDEF signoff, guard-order acquisition variant, `sha256Text` non-migration, Q6.
