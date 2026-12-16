@@ -115,3 +115,7 @@ It does **not yet close** CTO `a163e0a` as written because:
 - there is no explicit acknowledgement of `a163e0a` or mapping of P/N probe classes to the required four formal classes.
 
 Recommended CTO wording: accept `27fe183` as partial positive-control/parameter evidence, but keep the RC blocker open until Arsen lands a committed repeatable probe suite covering all four classes with non-vacuous controls. Angel's matrix can supply direct-read and search_path empirical precedent, but the formal deliverable must be reproducible in-tree or explicitly waived by CTO/Security.
+
+## 2026-12-16 09:17 UTC — correction: request-server outcome steps are already present
+
+Atlas continuous-verification still carries the claim that `requiredCiOutcomeSteps` omits `request_server_environment_probe`, `request_server_environment_attestation`, and `request_server_environment_attestation_upload`. At current canon that claim is stale: all three ids are present in `lib/release-workflow-outcomes.ts` lines 32-34 and machine-pinned in `tests/unit/phase12-traceability.test.ts`; blame shows they were added in `0728e16` and retained through `26d51e7`. Do not route a duplicate implementation item. The correct remaining question is whether CI actually emits successful outcomes for those ids in each heavy run.
