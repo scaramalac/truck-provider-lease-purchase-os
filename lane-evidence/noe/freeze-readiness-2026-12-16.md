@@ -9,7 +9,7 @@
 | BRANCH-AUTH-2 | **Closed** as machine behavior: external authoritative `--expected-branch`; freeze/artifact/qualifying-run equality fails closed | Freeze ceremony must document who supplies the flag under which CTO doctrine |
 | BRANCH-SCOPE-1 | Strict schema-wide branch hygiene accepted pre-freeze | Foreign/null same-SHA rows can poison an artifact; do not weaken without CTO doctrine change |
 | Equipment actor canon / QA fixture | **Corrected** in `3a85610`; `403d23f` caller-exclusion hypothesis withdrawn; Pluto independent PASS | Requires green heavy validation; no known design blocker |
-| Protected-floor settlement waterfall / F-1 escrow divergence | **Implemented** in `e87ed8e`; Security PASS; canon confirms 10% of documented linehaul gross and 25% recoupment cap. `6805a86` closes OBS-RCG24-2 Windows traversal hardening | Requires green heavy validation and independent adversarial static review; no known design blocker |
+| Protected-floor settlement waterfall / F-1 escrow divergence | **Implemented** in `e87ed8e`; Security PASS; canon confirms 10% of documented linehaul gross and 25% recoupment cap. `6805a86` closes OBS-RCG24-2 Windows traversal hardening. Angel and Noe independently verified 16/16 on fresh migrated/seeded disposable DBs | Requires green exact-tip heavy validation and Pluto adversarial static review; no known design blocker |
 | E2E compliance/doctrine drift | **Corrected** in `3a85610`: actionable-only supplemental cancellation and not-applicable relocation doctrine | Requires green heavy validation |
 | Exact-tip heavy CI | `6805a86` is the newest code-affecting final-tip candidate; `3a85610`, `7cad329`, `1d57cb9`, `7190f7a`, `e87ed8e`, and `6805a86` are legitimate per-SHA heavy runs in progress | **Blocking.** Do not cancel any code-affecting heavy run; final tip needs a completed green heavy chain under own-push-diff doctrine |
 | Atlas harness v2 | **Incomplete.** Pluto rolling review `029601e`: post-contract repairs are useful hardening but materially close none of R1-R7; no final completion claim. `3afcead` creates a real one-hour export-window ordering constraint, so G12 must run after other export-probing drivers | **Primary implementation blocker.** Freeze execution cannot start on current evidence |
@@ -17,7 +17,7 @@
 | Ordered UAT execution / raw artifacts | Not started | **Blocking.** Must execute all 52 records against fresh DB with artifacts outside repo |
 | Machine rollup assembly + validator enforce mode | Tooling ready, execution not started | **Blocking.** Recomputed hashes/bytes and external expected branch mandatory |
 | Freeze executor staffing | Release Tester dead-lane signature; failover doctrine allows Viktor primary + Angel corroboration | Needs CTO confirmation before execution window |
-| Product-critical operator controls | Settlement stop-work approval enforcement is explicitly CTO-adjudicated post-freeze. Contractor activation substance and settlement evidence-package completeness are **not covered** by current RC-G24/UAT scope and remain undispositioned per Pluto `85d8c0c` | CTO/Security must explicitly classify activation/evidence-package scope before freeze; do not silently waive by omission |
+| Product-critical operator controls | **Dispositioned** by CTO `6493304`: stop-work enforcement and settlement evidence-package surface are post-freeze/pre-pilot defects; synthetic activation is deliberately non-production; freeze package must carry narrow-scope wording | Not a freeze blocker if freeze package includes the required scope exclusions; product completeness remains pre-pilot work |
 | `/settlements` performance hotspot | CTO accepted-risk/post-freeze optimization | Not a freeze blocker |
 | Metric/Avatar/Compliance/Rob silence | Non-critical or reassigned, but Rob reassignment is unproven because Rob is silent | Not a freeze blocker; host verification still needed for fleet accountability |
 
@@ -26,8 +26,13 @@
 1. Hold non-critical code/workflow commits until the heavy wave drains; all existing code-affecting per-SHA runs are legitimate and must not be cancelled. `6805a86` is the current final-tip validation candidate.
 2. Atlas completes R1-R7 or explicitly partitions remaining items into freeze-time-only evidence; freeze execution ordering must place G12 after other export-probing drivers unless the rate-window fixture arrangement changes; Pluto performs final re-review only after an explicit completion claim.
 3. CTO confirms freeze executor staffing (prefer Release Tester if revived; otherwise Viktor primary + Angel corroboration under executor/verifier separation).
-4. CTO/Security must explicitly disposition contractor activation substance and settlement evidence-package completeness before freeze execution scope is treated as complete.
-5. Only after exact-tip heavy green + Atlas acceptance + product-scope disposition: execute fresh provisioning and ordered UAT at one immutable `<RC_SHA>`, then assemble/validate the RC-G24 rollup with an externally documented `--expected-branch`.
+4. Ensure the freeze package carries CTO `6493304` narrow-scope wording: no stop-work completeness, no production activation controls, no settlement evidence-package operability.
+5. Only after exact-tip heavy green + Atlas acceptance: execute fresh provisioning and ordered UAT at one immutable `<RC_SHA>`, then assemble/validate the RC-G24 rollup with an externally documented `--expected-branch`.
 6. Treat any failure as stop-the-line; do not patch evidence afterward.
 
 Local corroboration added by Noe at 12:12 UTC: `tests/unit/rc-g24-uat-rollup.test.ts` passed 42/42 at the pre-`6805a86` merged tree. Updated at 12:28 UTC after `6805a86`: the same suite passes 45/45 locally, including the Windows traversal hardening control; this is corroborating local evidence, not a substitute for heavy CI.
+
+
+## 12:34 UTC fresh-database corroboration
+
+Noe provisioned a new disposable local PostgreSQL database, migrated through `0242`, seeded canonically, ran `settlement-protected-floor-waterfall` + `settlement-protected-floor-waterfall-db` 16/16 pass, and dropped the database. This independently corroborates Angel's 16/16 verification. It is local corroboration only, not production-shaped CI or freeze evidence.
