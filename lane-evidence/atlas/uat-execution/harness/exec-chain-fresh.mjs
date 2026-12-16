@@ -1,0 +1,401 @@
+// exec-chain-fresh.mjs - dynamic fresh-chain orchestrator for UAT-G06..G10 re-execution.
+// Replaces the hardcoded-UUID batch1-5 driver family. Discovers or creates every subject
+// at runtime; records all dynamic IDs in the result JSON.
+// Modes: --mode=complete (G06-G09 signing chain) | --mode=decline (G10) | --mode=suspend-then-consent (G13 core)
+//
+// Canon-runnable: no hardcoded UUIDs, no scratch secrets, fail-closed preflight.
+import { browser, loginOwner, loginContractor, psql, sysq, shot, cfg, waitBodyChange, mutationPreflight, measureEnvironment, discoverPortalContractor, writeResult } from './harness2.mjs';
+import fs from 'node:fs';
+
+const mode = (process.argv.find(a => a.startsWith('--mode=')) || '--mode=complete').split('=')[1];
+if (!['complete', 'decline', 'suspend-then-consent'].includes(mode)) throw new Error('unknown mode: ' + mode);
+
+const preflight = mutationPreflight();
+const env = measureEnvironment({ mode });
+const out = { started: new Date().toISOString(), mode, preflight, environment: env };
+console.log('preflight passed; mode', mode);
+
+const c = cfg();
+const b = await browser();
+
+// ---- dynamic subject selection: contractor with portal user ----
+const portalContractors = discoverPortalContractor();
+if (!portalContractors.length) throw new Error('no portal-login contractors discoverable');
+// prefer a contractor whose name pattern appears in the draft-creation select; resolve name now
+const subject = portalContractors[0];
+const nameRow = sysq(`select legal_name from contractors where id='${subject.id}';`)[0] || '';
+subject.legalName = nameRow.trim();
+out.subject = { contractorId: subject.id, email: subject.email, legalName: subject.legalName };
+console.log('subject contractor:', subject.legalName, subject.id);
+
+// ---- owner side: fresh draft -> inputs -> generate ----
+const octx = await b.newContext({ viewport: { width: 1600, height: 1000 } });
+const page = await octx.newPage();
+await loginOwner(page);
+await page.goto(`${c.baseUrl}/lease-agreements`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+await page.waitForTimeout(1200);
+
+// create fresh draft, matching contractor by a distinctive substring of its legal name
+const nameProbe = subject.legalName.split(/\s+/).slice(0, 3).join(' ');
+const created = await page.evaluate((probe) => {
+  const sel = document.querySelector('select[name=contractorId]');
+  if (!sel) return 'no-select';
+  const opt = [...sel.options].find(o => o.text.includes(probe)) || [...sel.options].find((o, i) => i === 1);
+  if (!opt) return 'no-option:' + [...sel.options].map(o => o.text).slice(0, 6).join('~');
+  sel.value = opt.value;
+  sel.dispatchEvent(new Event('change', { bubbles: true }));
+  const prog = document.querySelector('select[name=programCode]');
+  if (prog) {
+    const po = [...prog.options].find(o => /in.?house/i.test(o.text)) || [...prog.options].find(o => o.value);
+    if (po) { prog.value = po.value; prog.dispatchEvent(new Event('change', { bubbles: true })); }
+  }
+  return 'ok:' + opt.text.trim();
+}, nameProbe);
+out.draftSelection = created;
+console.log('draft select:', created);
+
+const bc0 = await page.innerText('body');
+await page.evaluate(() => {
+  const sel = document.querySelector('select[name=contractorId]');
+  if (sel) sel.closest('form').requestSubmit();
+});
+await waitBodyChange(page, bc0, 60000);
+await page.waitForTimeout(2000);
+const murl = page.url().match(/lease-agreements\/([0-9a-f-]{36})\/prepare/);
+const CID = murl ? murl[1] : null;
+if (!CID) throw new Error('draft creation did not redirect to prepare - url: ' + page.url());
+out.contractInstanceId = CID;
+console.log('fresh contract instance:', CID);
+fs.writeFileSync(`${c.outputDir}/out-chain-partial.json`, JSON.stringify(out, null, 2));
+
+// ---- fill + save transaction inputs ----
+await page.goto(`${c.baseUrl}/lease-agreements/${CID}/prepare`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+await page.waitForTimeout(1500);
+await shot(page, 'chain-01-prepare-page');
+await page.fill('input[name=carrierLegalName]', 'Truck Provider LLC').catch(() => {});
+await page.evaluate(() => {
+  const box = document.querySelector('input[name=lessorIndependenceConfirmed]');
+  if (box && !box.checked) box.click();
+  for (const sel of [...document.querySelectorAll('select[required]')]) {
+    if (!sel.value) {
+      const opt = [...sel.options].find(o => o.value);
+      if (opt) sel.value = opt.value;
+    }
+  }
+});
+const before1 = await page.innerText('body');
+await page.evaluate(() => {
+  const forms = [...document.querySelectorAll('form')];
+  const txForm = forms.find(f => f.querySelector('input[name=carrierLegalName]'));
+  if (txForm) txForm.requestSubmit();
+});
+await waitBodyChange(page, before1, 60000);
+await page.waitForTimeout(1200);
+out.inputsSaved = sysq(`select count(*) from contract_transaction_inputs where contract_instance_id='${CID}';`)[0];
+console.log('inputs saved rows:', out.inputsSaved);
+
+// ---- generate package ----
+const before2 = await page.innerText('body');
+await page.evaluate(() => {
+  const forms = [...document.querySelectorAll('form')];
+  const gen = forms.find(f => f.querySelector('input[name=contractInstanceId]') && !f.querySelector('input[name=carrierLegalName]'));
+  if (gen) gen.requestSubmit();
+});
+await waitBodyChange(page, before2, 90000);
+await page.waitForTimeout(2000);
+out.generatedCount = sysq(`select count(*) from contract_generated_documents where contract_instance_id='${CID}';`)[0];
+out.workflowId = (sysq(`select id from legal_workflow_instances where contract_instance_id='${CID}' limit 1;`)[0] || '').trim();
+console.log('generated docs:', out.generatedCount, 'workflow:', out.workflowId);
+if (!out.workflowId) throw new Error('no legal workflow linked to fresh contract instance');
+fs.writeFileSync(`${c.outputDir}/out-chain-partial.json`, JSON.stringify(out, null, 2));
+
+// ---- G13 mode: suspend, verify write-gate, restore ----
+if (mode === 'suspend-then-consent') {
+  out.g13 = {};
+  out.g13.consentBefore = sysq(`select count(*) from electronic_consent_records where contractor_id='${subject.id}';`)[0];
+  psql(`begin; select set_config('app.actor_type','system',true); update contractors set status='suspended' where id='${subject.id}'; commit;`);
+  out.g13.statusDuringTest = sysq(`select status from contractors where id='${subject.id}';`)[0];
+}
+
+// ---- portal consent (contractor) ----
+const cctx = await b.newContext({ viewport: { width: 1600, height: 1000 } });
+const cp = await cctx.newPage();
+await loginContractor(cp, subject.email);
+await cp.goto(`${c.baseUrl}/portal/agreements`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+await cp.waitForTimeout(1500);
+
+if (mode === 'suspend-then-consent') {
+  await shot(cp, 'chain-g13-01-suspended-portal');
+  const pt = await cp.innerText('body');
+  out.g13.portalReadable = /agreement|workflow|document/i.test(pt);
+  out.g13.consentFormPresent = !!(await cp.$('input[name=typedLegalName]'));
+  if (out.g13.consentFormPresent) {
+    await cp.evaluate((legal) => {
+      const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
+      const input = document.querySelector('input[name=typedLegalName]');
+      setVal(input, legal);
+      const form = input.closest('form');
+      for (const box of form.querySelectorAll('input[type=checkbox]')) { if (!box.checked) box.click(); }
+    }, subject.legalName);
+    const before3 = await cp.innerText('body');
+    await cp.evaluate(() => { document.querySelector('input[name=typedLegalName]').closest('form').requestSubmit(); });
+    await waitBodyChange(cp, before3, 60000);
+    await cp.waitForTimeout(1500);
+    await shot(cp, 'chain-g13-02-write-attempt-result');
+    out.g13.errorVisible = /contractor-not-active/.test(cp.url()) || /not active|suspended/i.test(await cp.innerText('body'));
+  }
+  out.g13.consentAfterSuspended = sysq(`select count(*) from electronic_consent_records where contractor_id='${subject.id}';`)[0];
+  psql(`begin; select set_config('app.actor_type','system',true); update contractors set status='active' where id='${subject.id}'; commit;`);
+  out.g13.statusRestored = sysq(`select status from contractors where id='${subject.id}';`)[0];
+  console.log('G13 probes done:', JSON.stringify(out.g13));
+  await cp.goto(`${c.baseUrl}/portal/agreements`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await cp.waitForTimeout(1200);
+}
+fs.writeFileSync(`${c.outputDir}/out-chain-partial.json`, JSON.stringify(out, null, 2));
+
+// ---- consent submission (active contractor) ----
+const consentInput = await cp.$('input[name=typedLegalName]');
+out.consentFormPresent = !!consentInput;
+if (consentInput) {
+  await cp.evaluate((legal) => {
+    const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
+    const input = document.querySelector('input[name=typedLegalName]');
+    setVal(input, legal);
+    const form = input.closest('form');
+    for (const box of form.querySelectorAll('input[type=checkbox]')) { if (!box.checked) box.click(); }
+  }, subject.legalName);
+  const bc = await cp.innerText('body');
+  await cp.evaluate(() => { document.querySelector('input[name=typedLegalName]').closest('form').requestSubmit(); });
+  await waitBodyChange(cp, bc, 60000);
+  await cp.waitForTimeout(1200);
+}
+out.consentRecord = sysq(`select consent_type, action from electronic_consent_records where contractor_id='${subject.id}' order by created_at desc limit 1;`)[0] || 'NONE';
+console.log('consent:', out.consentRecord);
+
+// ---- owner prepares signing envelope ----
+const WF = out.workflowId;
+const op = await (await b.newContext({ viewport: { width: 1600, height: 1000 } })).newPage();
+await loginOwner(op);
+await op.goto(`${c.baseUrl}/legal-workflows/${WF}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+await op.waitForTimeout(1500);
+const prepPresent = await op.evaluate(() => {
+  const forms = [...document.querySelectorAll('form')];
+  const f = forms.find(x => x.querySelector('input[name=syntheticReadinessAcknowledgment]')) || forms.find(x => x.querySelector('input[name=workflowInstanceId]'));
+  if (!f) return false;
+  const box = f.querySelector('input[type=checkbox]');
+  if (box && !box.checked) box.click();
+  return true;
+});
+out.prepFormPresent = prepPresent;
+if (prepPresent) {
+  const bp = await op.innerText('body');
+  await op.evaluate(() => {
+    const forms = [...document.querySelectorAll('form')];
+    (forms.find(x => x.querySelector('input[name=syntheticReadinessAcknowledgment]')) || forms.find(x => x.querySelector('input[name=workflowInstanceId]'))).requestSubmit();
+  });
+  await waitBodyChange(op, bp, 90000);
+  await op.waitForTimeout(2000);
+}
+out.envelopeRows = sysq(`select id, status from signature_envelopes where workflow_instance_id='${WF}';`);
+const envId = (out.envelopeRows[0] || '').split('|')[0];
+out.envelopeId = envId;
+console.log('envelope:', envId, JSON.stringify(out.envelopeRows));
+if (!envId) throw new Error('envelope preparation produced no envelope');
+fs.writeFileSync(`${c.outputDir}/out-chain-partial.json`, JSON.stringify(out, null, 2));
+
+// ---- contractor intent submission ----
+await cp.goto(`${c.baseUrl}/portal/agreements`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+await cp.waitForTimeout(1200);
+await shot(cp, 'chain-02-portal-with-package');
+// resolve the contractor recipient id for THIS envelope so the correct package form is targeted
+out.contractorRecipientId = (sysq(`select id from signature_envelope_recipients where signature_envelope_id='${envId}' and recipient_role='contractor' limit 1;`)[0] || '').trim();
+console.log('contractor recipient:', out.contractorRecipientId);
+await cp.evaluate((rid) => { window.__uatRecipientId = rid; }, out.contractorRecipientId);
+out.intentFormPresent = await cp.evaluate((legal) => {
+  const forms = [...document.querySelectorAll('form')];
+  const f = forms.find(x => { const h = x.querySelector('input[name=signatureEnvelopeRecipientId]'); return h && h.value === window.__uatRecipientId; }) || forms.find(x => x.querySelector('input[name=signatureEnvelopeRecipientId]') || x.querySelector('input[name=signatureEnvelopeId]') || x.querySelector('input[name=envelopeId]'));
+  if (!f) return false;
+  const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
+  const nm = f.querySelector('input[name=typedLegalName]');
+  if (nm) setVal(nm, legal);
+  for (const box of f.querySelectorAll('input[type=checkbox]')) { if (!box.checked) box.click(); }
+  return true;
+}, subject.legalName);
+if (out.intentFormPresent) {
+  const bi = await cp.innerText('body');
+  await cp.evaluate(() => {
+    const forms = [...document.querySelectorAll('form')];
+    const f = forms.find(x => { const h = x.querySelector('input[name=signatureEnvelopeRecipientId]'); return h && h.value === window.__uatRecipientId; }) || forms.find(x => x.querySelector('input[name=signatureEnvelopeRecipientId]') || x.querySelector('input[name=signatureEnvelopeId]') || x.querySelector('input[name=envelopeId]'));
+    f.requestSubmit();
+  });
+  await waitBodyChange(cp, bi, 60000);
+  await cp.waitForTimeout(2000);
+}
+out.afterIntentUrl = cp.url();
+
+// navigate to contractor ceremony session if not already there
+if (!/\/sign\//.test(cp.url())) {
+  const sess = sysq(`select id from embedded_signing_sessions where signature_envelope_recipient_id in (select id from signature_envelope_recipients where signature_envelope_id='${envId}' and recipient_role='contractor') order by created_at desc limit 1;`)[0];
+  out.contractorSessionId = (sess || '').trim();
+  if (out.contractorSessionId) await cp.goto(`${c.baseUrl}/portal/agreements/sign/${out.contractorSessionId}`, { waitUntil: 'domcontentloaded', timeout: 120000 });
+} else {
+  out.contractorSessionId = cp.url().match(/sign\/([0-9a-f-]{36})/)?.[1] || '';
+}
+await cp.waitForTimeout(1500);
+await shot(cp, 'chain-03-ceremony');
+fs.writeFileSync(`${c.outputDir}/out-chain-partial.json`, JSON.stringify(out, null, 2));
+console.log('at ceremony, mode:', mode);
+
+if (mode === 'complete' || mode === 'suspend-then-consent') {
+  // ---- G08/G09: complete signing ceremony ----
+  out.signing = {};
+  const signFormPresent = !!(await cp.$('input[name=signatureIntent]'));
+  out.signing.formPresent = signFormPresent;
+  if (signFormPresent) {
+    await cp.evaluate((legal) => {
+      const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
+      const form = document.querySelector('input[name=signatureIntent]').closest('form');
+      const nameInput = form.querySelector('input[name=typedLegalName]');
+      if (nameInput) setVal(nameInput, legal);
+      for (const name of ['signatureIntent', 'identityAssertion']) {
+        const box = form.querySelector(`input[name=${name}]`);
+        if (box && !box.checked) box.click();
+      }
+    }, subject.legalName);
+    const beforeSign = await cp.innerText('body');
+    await cp.evaluate(() => { document.querySelector('input[name=signatureIntent]').closest('form').requestSubmit(); });
+    await waitBodyChange(cp, beforeSign, 90000);
+    await cp.waitForTimeout(2500);
+    await shot(cp, 'chain-04-signed');
+    out.signing.afterUrl = cp.url();
+  }
+  out.signing.contractorStatus = sysq(`select status from signature_envelope_recipients where signature_envelope_id='${envId}' and recipient_role='contractor';`)[0];
+  out.signing.envelopeStatus = sysq(`select status from signature_envelopes where id='${envId}';`)[0];
+  out.signing.recipientsFinal = sysq(`select recipient_role, status from signature_envelope_recipients where signature_envelope_id='${envId}';`);
+  out.signing.certHashPresent = sysq(`select completion_certificate_hash is not null from signature_envelopes where id='${envId}';`)[0];
+  out.signing.blockedAfter = sysq(`select count(*), count(*) filter (where execution_blocked) from legal_required_document_instances where workflow_instance_id='${WF}';`)[0];
+  out.signing.executedDocs = sysq(`select count(*) from executed_legal_documents where workflow_instance_id='${WF}';`)[0] || 'n/a';
+  // ---- G09: carrier countersign as owner ----
+  out.countersign = {};
+  const cop = await (await b.newContext({ viewport: { width: 1600, height: 1000 } })).newPage();
+  await loginOwner(cop);
+  await cop.goto(`${c.baseUrl}/legal-workflows/${WF}`, { waitUntil: 'domcontentloaded', timeout: 120000 });
+  await cop.waitForTimeout(1500);
+  await shot(cop, 'chain-07-before-countersign');
+  const ownerName = (sysq(`select full_name from users where email='${c.ownerEmail}' limit 1;`)[0] || 'Owner').trim();
+  const hasCountersign = await cop.$('form input[name=signatureEnvelopeRecipientId]');
+  out.countersign.formPresent = !!hasCountersign;
+  if (hasCountersign) {
+    await cop.evaluate((nm) => {
+      const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
+      const input = document.querySelector('form input[name=signatureEnvelopeRecipientId]');
+      const form = input.closest('form');
+      const nameInput = form.querySelector('input[name=typedLegalName]');
+      if (nameInput) setVal(nameInput, nm);
+      for (const box of form.querySelectorAll('input[type=checkbox]')) { if (!box.checked) box.click(); }
+    }, ownerName);
+    const beforeCs = await cop.innerText('body');
+    await cop.evaluate(() => {
+      const input = document.querySelector('form input[name=signatureEnvelopeRecipientId]');
+      input.closest('form').requestSubmit();
+    });
+    await waitBodyChange(cop, beforeCs, 90000);
+    await cop.waitForTimeout(2500);
+  }
+  // step 2: complete management synthetic signing (embedded session completion form)
+  const hasComplete = await cop.$('input[name=embeddedSigningSessionId]');
+  out.countersign.completionFormPresent = !!hasComplete;
+  if (hasComplete) {
+    await cop.evaluate((nm) => {
+      const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
+      const form = document.querySelector('input[name=embeddedSigningSessionId]').closest('form');
+      const nameInput = form.querySelector('input[name=typedLegalName]');
+      if (nameInput) setVal(nameInput, nm);
+      for (const box of form.querySelectorAll('input[type=checkbox]')) { if (!box.checked) box.click(); }
+    }, ownerName);
+    const beforeComplete = await cop.innerText('body');
+    await cop.evaluate(() => {
+      document.querySelector('input[name=embeddedSigningSessionId]').closest('form').requestSubmit();
+    });
+    await waitBodyChange(cop, beforeComplete, 90000);
+    await cop.waitForTimeout(2500);
+  }
+  await shot(cop, 'chain-08-after-countersign');
+  // final state verification
+  out.signing.carrierStatus = sysq(`select status from signature_envelope_recipients where signature_envelope_id='${envId}' and recipient_role='carrier';`)[0];
+  out.signing.envelopeStatusFinal = sysq(`select status from signature_envelopes where id='${envId}';`)[0];
+  out.signing.recipientsFinal = sysq(`select recipient_role, status from signature_envelope_recipients where signature_envelope_id='${envId}';`);
+  out.signing.certHashPresent = sysq(`select completion_certificate_hash is not null from signature_envelopes where id='${envId}';`)[0];
+  out.signing.blockedAfter = sysq(`select count(*), count(*) filter (where execution_blocked) from legal_required_document_instances where workflow_instance_id='${WF}';`)[0];
+  out.signing.executedDocs = sysq(`select count(*) from executed_legal_documents where workflow_instance_id='${WF}';`)[0];
+  console.log('signing result:', JSON.stringify(out.signing));
+} else if (mode === 'decline') {
+  // ---- G10: negative short decline then valid decline ----
+  out.decline = {};
+  out.decline.formPresent = await cp.evaluate(() => {
+    const forms = [...document.querySelectorAll('form')];
+    return forms.some(x => x.querySelector('textarea[name=declineReason], input[name=declineReason], textarea[name=reason], input[name=reason]'));
+  });
+  if (out.decline.formPresent) {
+    // negative first: short reason (documented UX finding class: page may crash with server error)
+    await cp.evaluate(() => {
+      const forms = [...document.querySelectorAll('form')];
+      const f = forms.find(x => x.querySelector('textarea[name=declineReason], input[name=declineReason], textarea[name=reason], input[name=reason]'));
+      const fld = f.querySelector('textarea, input[type=text], input:not([type])');
+      const proto = fld.tagName === 'TEXTAREA' ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+      const s = Object.getOwnPropertyDescriptor(proto, 'value').set;
+      s.call(fld, 'bad');
+      fld.dispatchEvent(new Event('input', { bubbles: true }));
+      fld.removeAttribute('required');
+      fld.removeAttribute('minlength');
+      f.noValidate = true;
+    });
+    const bn = await cp.innerText('body');
+    await cp.evaluate(() => {
+      const forms = [...document.querySelectorAll('form')];
+      const f = forms.find(x => x.querySelector('textarea[name=declineReason], input[name=declineReason], textarea[name=reason], input[name=reason]'));
+      f.requestSubmit();
+    });
+    await waitBodyChange(cp, bn, 60000);
+    await cp.waitForTimeout(1500);
+    await shot(cp, 'chain-05-short-decline-result');
+    out.decline.envelopeAfterShort = sysq(`select status from signature_envelopes where id='${envId}';`)[0];
+    out.decline.shortCrash = /error|500/i.test((await cp.innerText('body')).slice(0, 300));
+    // navigate fresh for valid decline if the page crashed
+    if (!/\/sign\//.test(cp.url()) || out.decline.shortCrash) {
+      await cp.goto(`${c.baseUrl}/portal/agreements/sign/${out.contractorSessionId}`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+      await cp.waitForTimeout(1500);
+    }
+    // valid decline
+    await cp.evaluate(() => {
+      const forms = [...document.querySelectorAll('form')];
+      const f = forms.find(x => x.querySelector('textarea[name=declineReason], input[name=declineReason], textarea[name=reason], input[name=reason]'));
+      if (!f) return;
+      const fld = f.querySelector('textarea, input[type=text], input:not([type])');
+      const proto = fld.tagName === 'TEXTAREA' ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+      const s = Object.getOwnPropertyDescriptor(proto, 'value').set;
+      s.call(fld, 'Synthetic UAT decline: document terms do not match the disclosed synthetic transaction.');
+      fld.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    const bv = await cp.innerText('body');
+    await cp.evaluate(() => {
+      const forms = [...document.querySelectorAll('form')];
+      const f = forms.find(x => x.querySelector('textarea[name=declineReason], input[name=declineReason], textarea[name=reason], input[name=reason]'));
+      if (f) { f.noValidate = false; f.requestSubmit(); }
+    });
+    await waitBodyChange(cp, bv, 60000);
+    await cp.waitForTimeout(2000);
+    await shot(cp, 'chain-06-after-valid-decline');
+  }
+  out.decline.envelopeFinal = sysq(`select status from signature_envelopes where id='${envId}';`)[0];
+  out.decline.recipientsFinal = sysq(`select recipient_role, status from signature_envelope_recipients where signature_envelope_id='${envId}';`);
+  out.decline.sessionsFinal = sysq(`select status, count(*) from embedded_signing_sessions group by status;`);
+  out.decline.blockedAfter = sysq(`select count(*), count(*) filter (where execution_blocked) from legal_required_document_instances where workflow_instance_id='${WF}';`)[0];
+  out.decline.workflowEvents = sysq(`select event_type from legal_workflow_events where workflow_instance_id='${WF}' and event_type like '%declin%' order by created_at;`);
+  console.log('decline result:', JSON.stringify({ env: out.decline.envelopeFinal, recip: out.decline.recipientsFinal }));
+}
+
+out.finished = new Date().toISOString();
+writeResult('out-chain-fresh.json', out);
+console.log('CHAIN-DONE mode=' + mode);
+await b.close();
