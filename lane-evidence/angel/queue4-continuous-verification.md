@@ -55,3 +55,15 @@ Net effect: a perfectly-valid rollup assembled for the wrong branch passes — e
 **Atlas `c712040`**: preflight honors the `18bbfe1` alternative absence-proof path (spawn-env-construction + readiness-guard) on Windows — pairs correctly with the fail-closed fallback.
 
 Standing flags: RCG24-BRANCH-AUTH-2 (new, blocks validator completeness), SECDEF formal signoff, atlas R1–R7 remainder, product-critical set (stop-work/activation/evidence-package), guard-order acquisition variant, `security_escrow` fixture, `sha256Text` non-migration, Q6. Resolved this cycle: /settlements (adjudicated), G12 arrangement (mechanism-fixed).
+
+## Cycle 2026-12-16 ~12:15 UTC — 3 commits; RCG24-BRANCH-AUTH-2 resolved
+
+**BRANCH-AUTH-2 `7cad329` — verified at source, suite 42/42.** Implementation is exactly what the binding rule requires: `--expected-branch` is a *required* CLI arg (absent → exit 2, circular validation can't even run); threads to validation state where `null` fails closed; three external comparisons — `freeze.integrationBranch` vs expected, `artifact.branch` vs expected, qualifying `run.headBranch` vs expected — all fail closed on mismatch. Control 23 proves wrong-branch and absent-ref never pass. Flag RESOLVED; RC-G24 validator is now complete against the packet + CTO addendum, pending viktor adversarial review.
+
+**`3a85610`** — CI repair restoring equipment-actor canon + compliance e2e (follow-through on the `403d23f` SoD fix; test canon needed updating for caller-exclusion).
+
+**`b1ddb15`** — atlas harness2 REPO_ROOT resolution: drivers runnable from any cwd, canon input paths absolute — part of pluto R1 output-isolation remediation.
+
+RC-G24 validator status: machine-complete (42/42, BRANCH-AUTH-2 bound). Freeze path still waits on atlas R1–R7 harness remediation.
+
+Standing flags: SECDEF formal signoff, atlas R1–R7 remainder, product-critical set (stop-work/activation/evidence-package), guard-order acquisition variant, `security_escrow` fixture, `sha256Text` non-migration, Q6, `/settlements` post-freeze optimization (tracked).
