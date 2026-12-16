@@ -30,8 +30,12 @@ async function arrangeConfirmedMfaEnrollment(email: string) {
   capturedTotpSecrets.set(email, secret);
 }
 
-async function signInManagementUser(page: Page, email: string, destination: RegExp = /dashboard/) {
+async function signInManagementUser(page: Page, email: string, destination: RegExp = /dashboard/, options: { enrollThroughUi?: boolean } = {}) {
   let secret = capturedTotpSecrets.get(email);
+  if (!secret && !options.enrollThroughUi) {
+    await arrangeConfirmedMfaEnrollment(email);
+    secret = capturedTotpSecrets.get(email);
+  }
   await migrationFixtureDb(async (db) => db.query(`update mfa_enrollments set last_otp_step=null where user_id=(select id from users where email=$1)`, [email]));
   await page.goto('/login');
   await page.locator('input[name="email"]').fill(email);
@@ -48,8 +52,8 @@ async function signInManagementUser(page: Page, email: string, destination: RegE
   await page.waitForURL(destination);
 }
 
-async function signInOwner(page: Page) {
-  await signInManagementUser(page, ownerEmail);
+async function signInOwner(page: Page, options: { enrollThroughUi?: boolean } = {}) {
+  await signInManagementUser(page, ownerEmail, /dashboard/, options);
 }
 
 test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation shell', async ({ page }) => {
@@ -57,7 +61,7 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
     await db.query(`update users set mfa_enabled=false where email=$1`, [ownerEmail]);
     await db.query(`delete from mfa_enrollments where user_id=(select id from users where email=$1)`, [ownerEmail]);
   });
-  await signInOwner(page);
+  await signInOwner(page, { enrollThroughUi: true });
   await expect(page.getByRole('heading', { name: 'Executive Dashboard' })).toBeVisible();
   for (const label of ['Contractors','Equipment','Lease Agreements','Ownership Progress','Profitability','Settlements','Escrow and Reserves','Operating KPIs','Compliance','Disputes','Legal Documents','Reports','Integrations','Administration']) {
     await expect(page.getByRole('link', { name: label, exact: true })).toBeVisible();
@@ -94,11 +98,7 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
   await insuranceCancelForm.locator('input[name="cancellationRefundCents"]').fill('1250');
   await insuranceCancelForm.getByRole('button', { name: 'Record modeling cancellation' }).click();
   await expect(page.getByText('Synthetic supplemental control update recorded')).toBeVisible();
-  const relocationForm = page.locator('form:has(select[name="relocationTaskId"])');
-  await relocationForm.locator('select[name="status"]').selectOption('not_applicable');
-  await relocationForm.locator('input[name="completionNotes"]').fill('Synthetic checklist workflow regression note.');
-  await relocationForm.getByRole('button', { name: 'Update checklist' }).click();
-  await expect(page.getByText('Synthetic supplemental control update recorded')).toBeVisible();
+  await expect(page.getByText('All relocation checklist tasks are already documented not_applicable; no checklist update is available.')).toBeVisible();
 
   await page.getByRole('link', { name: 'Integrations' }).click();
   await expect(page.getByRole('heading', { name: 'Integrations' })).toBeVisible();

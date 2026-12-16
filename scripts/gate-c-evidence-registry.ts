@@ -2901,7 +2901,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-134",
     file: "tests/e2e/auth-shell.spec.ts",
-    line: 35,
+    line: 39,
     sqlSha256: "4d83689b7eb20324e81714e0aafbf323899a985209a8991e8bf34c09b50ecfde",
     wrapper: "migrationFixtureDb",
     targetTables: ["users", "mfa_enrollments"],
@@ -2919,7 +2919,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-135",
     file: "tests/e2e/auth-shell.spec.ts",
-    line: 57,
+    line: 61,
     sqlSha256: "4058eb6a61a3e2035741f46e91e92115484d424fe4538188a38ffa169b4dfdd7",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -2937,7 +2937,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-136",
     file: "tests/e2e/auth-shell.spec.ts",
-    line: 58,
+    line: 62,
     sqlSha256: "8cc7948b84983e5f5fdbe8b7c89465475d3e0a13b96e1e29cfc7ff0cc473763e",
     wrapper: "migrationFixtureDb",
     targetTables: ["users", "mfa_enrollments"],

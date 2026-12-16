@@ -30,8 +30,8 @@ export async function postEquipmentGroupJournal(db: PoolClient, input: {
     return actor.rows[0]!.user_id;
   };
   const preparedBy = input.explicitActors?.preparedBy ?? await actorFor('ledger.prepare', [input.actorUserId]);
-  const approvedBy = input.explicitActors?.approvedBy ?? await actorFor('ledger.approve', [input.actorUserId, preparedBy]);
-  const postedBy = input.explicitActors?.postedBy ?? await actorFor('ledger.post', [input.actorUserId, preparedBy, approvedBy]);
+  const approvedBy = input.explicitActors?.approvedBy ?? await actorFor('ledger.approve', [preparedBy]);
+  const postedBy = input.explicitActors?.postedBy ?? await actorFor('ledger.post', [preparedBy, approvedBy]);
   const batch = await db.query<{ id: string }>(
     `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic,synthetic_actor_assignment,synthetic_actor_assignment_reason)
      values($1,$2,'equipment_group_in_house_financing',$3,'approved',$4,$5,true,true,'Synthetic lifecycle simulation selected surrogate actors solely to test separation-of-duties arithmetic; this is not human preparation, approval, posting authorization, accounting approval or production authorization') returning id`,

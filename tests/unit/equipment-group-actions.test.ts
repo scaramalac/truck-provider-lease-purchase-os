@@ -115,7 +115,7 @@ async function createActorFixture(tag: string): Promise<ActorFixture> {
     );
     await db.query(
       `insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id) values
-       ($1,$2,'company_owner','organization',$1),
+       ($1,$2,'equipment_management','organization',$1),
        ($1,$3,'accounting','organization',$1),
        ($1,$4,'financial_controller','organization',$1),
        ($1,$5,'company_owner','organization',$1)`,
