@@ -1,0 +1,241 @@
+{
+  "schema": "release-tester-chain-window-analysis/v2",
+  "generatedAt": "2026-12-16T05:36:38.914006+00:00",
+  "syntheticDevelopmentEvidenceOnly": true,
+  "productionAuthorization": false,
+  "analyses": [
+    {
+      "evaluatedSha": "b7bd98230f6e711c8b0fc97ad5688fb47fec6225",
+      "evaluatorArtifact": "lane-evidence/release-tester/real-ci-evaluations/b7bd98230f6e711c8b0fc97ad5688fb47fec6225.evaluator-artifact.json",
+      "artifactVerdict": "pass",
+      "artifactChainEvidenceLength": 0,
+      "artifactCig004": {
+        "id": "CIG-004",
+        "status": "pass",
+        "detail": "no heavy-skipping green runs in the verified coverage chain"
+      },
+      "firstParentDepth25SuccessfulPushIntersections": [
+        {
+          "depth": 0,
+          "sha": "b7bd98230f6e711c8b0fc97ad5688fb47fec6225",
+          "runId": 49697856966,
+          "title": "docs(atlas): add audit and litigation evidence packaging specification",
+          "runCreatedAt": "2026-12-16T02:01:44Z",
+          "jobEvidence": {
+            "file": "lane-evidence/release-tester/api-evidence/run-49697856966-jobs.json",
+            "jobs": [
+              {
+                "name": "changes",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "validate",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          "validateJob": {
+            "name": "validate",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        },
+        {
+          "depth": 7,
+          "sha": "628e378bdf5d888c3bad6e779b3780ca1037168d",
+          "runId": 49695999374,
+          "title": "lane-evidence(noe): request pablo-specific liveness verification",
+          "runCreatedAt": "2026-12-16T01:48:42Z",
+          "jobEvidence": {
+            "file": "lane-evidence/release-tester/api-evidence/run-49695999374-jobs.json",
+            "jobs": [
+              {
+                "name": "changes",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "validate",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          "validateJob": {
+            "name": "validate",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        },
+        {
+          "depth": 16,
+          "sha": "57312f613696c8a2ecca6747e4662cea36612f7c",
+          "runId": 49694036210,
+          "title": "gate-c: register avatar e2e contractor-portal fixture accesses (scan-\u2026",
+          "runCreatedAt": "2026-12-16T01:35:13Z",
+          "jobEvidence": {
+            "file": "lane-evidence/release-tester/api-evidence/run-49694036210-jobs.json",
+            "jobs": [
+              {
+                "name": "changes",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "validate",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          "validateJob": {
+            "name": "validate",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        }
+      ],
+      "omittedValidateSkippedGreenRuns": []
+    },
+    {
+      "evaluatedSha": "a5f54a9b559ac1d9cfdecfcc53bea1e4a5bd4835",
+      "evaluatorArtifact": "lane-evidence/release-tester/real-ci-evaluations/a5f54a9b559ac1d9cfdecfcc53bea1e4a5bd4835.evaluator-artifact.json",
+      "artifactVerdict": "pass",
+      "artifactChainEvidenceLength": 0,
+      "artifactCig004": {
+        "id": "CIG-004",
+        "status": "pass",
+        "detail": "no heavy-skipping green runs in the verified coverage chain"
+      },
+      "firstParentDepth25SuccessfulPushIntersections": [
+        {
+          "depth": 0,
+          "sha": "a5f54a9b559ac1d9cfdecfcc53bea1e4a5bd4835",
+          "runId": 49682134018,
+          "title": "docs(atlas): specify scrub normalization equivalence classes",
+          "runCreatedAt": "2026-12-16T00:18:37Z",
+          "jobEvidence": {
+            "file": "lane-evidence/release-tester/api-evidence/run-49682134018-jobs.json",
+            "jobs": [
+              {
+                "name": "changes",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "validate",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          "validateJob": {
+            "name": "validate",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        },
+        {
+          "depth": 11,
+          "sha": "80dc58cb88d223ce064ca815db37c345683b6144",
+          "runId": 49676963045,
+          "title": "fix(gate-c): close scanner evasion classes",
+          "runCreatedAt": "2026-12-15T23:46:04Z",
+          "jobEvidence": {
+            "file": "lane-evidence/release-tester/api-evidence/run-49676963045-jobs.json",
+            "jobs": [
+              {
+                "name": "changes",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "validate",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          "validateJob": {
+            "name": "validate",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        },
+        {
+          "depth": 15,
+          "sha": "9020c19fd01b2c0158fb765186594134d9256ba1",
+          "runId": 49676493680,
+          "title": "ci: stop push runs cancelling in-flight heavy validation \u2014 cancellati\u2026",
+          "runCreatedAt": "2026-12-15T23:43:10Z",
+          "jobEvidence": {
+            "file": "lane-evidence/release-tester/api-evidence/run-49676493680-jobs.json",
+            "jobs": [
+              {
+                "name": "changes",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "validate",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          "validateJob": {
+            "name": "validate",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        },
+        {
+          "depth": 16,
+          "sha": "433953e4ef03360d818bf70283b77860587ec107",
+          "runId": 49676407835,
+          "title": "lane-evidence(noe): flag residual CI cancellation defect",
+          "runCreatedAt": "2026-12-15T23:42:37Z",
+          "jobEvidence": {
+            "file": "lane-evidence/release-tester/api-evidence/run-49676407835-jobs.json",
+            "jobs": [
+              {
+                "name": "changes",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "name": "validate",
+                "status": "completed",
+                "conclusion": "skipped"
+              }
+            ]
+          },
+          "validateJob": {
+            "name": "validate",
+            "status": "completed",
+            "conclusion": "skipped"
+          }
+        }
+      ],
+      "omittedValidateSkippedGreenRuns": [
+        {
+          "depth": 16,
+          "sha": "433953e4ef03360d818bf70283b77860587ec107",
+          "runId": 49676407835
+        }
+      ]
+    }
+  ],
+  "collectorInputWindowEvidence": {
+    "compactFile": "lane-evidence/release-tester/api-evidence/runs-global-page1-chain-input-latest-compact.json",
+    "rawFileCapturedEarlier": "lane-evidence/release-tester/api-evidence/runs-global-page1-chain-input.json",
+    "latestRowsReturned": 100,
+    "latestTotalWorkflowRunsAvailable": 1349,
+    "latestNewestCreatedAt": "2026-12-16T05:30:52Z",
+    "latestOldestCreatedAt": "2026-12-16T02:57:38Z",
+    "note": "The collector reads only one unpaginated global /actions/runs?per_page=100 response. The evaluator artifacts themselves prove zero chain links were collected; this moving window evidence explains how high-velocity unrelated workflow activity evicts older branch-relevant green runs."
+  },
+  "conclusion": "Both positive evaluator artifacts contain empty chainEvidence while reporting CIG-004 pass. For a5f54a9b, the first-parent depth-25 chain demonstrably includes a successful push run whose validate job was skipped (433953e4/run 49676407835 at depth 16), so the claimed verified coverage chain was not actually collected or verified."
+}

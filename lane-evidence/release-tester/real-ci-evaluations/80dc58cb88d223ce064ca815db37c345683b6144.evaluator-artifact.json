@@ -1,0 +1,52 @@
+{
+  "schema": "phase12-ci-gate-evidence/v1",
+  "evaluatedAt": "2026-12-16T05:03:03.173Z",
+  "syntheticDevelopmentEvidenceOnly": true,
+  "productionAuthorization": false,
+  "repo": "scaramalac/truck-provider-lease-purchase-os",
+  "rcCommitSha": "80dc58cb88d223ce064ca815db37c345683b6144",
+  "rcCommitIsEmpty": false,
+  "verdict": "fail",
+  "mechanism": null,
+  "qualifyingRunIds": [],
+  "checks": [
+    {
+      "id": "CIG-001",
+      "status": "fail",
+      "detail": "commit 80dc58cb88d223ce064ca815db37c345683b6144 has no completed successful ci run executing the validate job — heavy-validation evidence missing or incomplete"
+    },
+    {
+      "id": "CIG-003",
+      "status": "fail",
+      "detail": "manual re-run is retracted and cannot qualify as heavy-validation forcing evidence (run(s): 49676963045#2)"
+    },
+    {
+      "id": "CIG-004",
+      "status": "pass",
+      "detail": "no heavy-skipping green runs in the verified coverage chain"
+    }
+  ],
+  "runEvidence": [
+    {
+      "runId": 49676963045,
+      "runAttempt": 1,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "validateJobExecuted": false,
+      "validateJobConclusion": null,
+      "changesGateRunHeavy": null
+    },
+    {
+      "runId": 49676963045,
+      "runAttempt": 2,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "validateJobExecuted": true,
+      "validateJobConclusion": "success",
+      "changesGateRunHeavy": true
+    }
+  ],
+  "chainEvidence": []
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "phase12-ci-gate-evidence/v1",
+  "evaluatedAt": "2026-12-16T05:00:37.265Z",
+  "syntheticDevelopmentEvidenceOnly": true,
+  "productionAuthorization": false,
+  "repo": "scaramalac/truck-provider-lease-purchase-os",
+  "rcCommitSha": "b7bd98230f6e711c8b0fc97ad5688fb47fec6225",
+  "rcCommitIsEmpty": false,
+  "verdict": "pass",
+  "mechanism": "commit_selection",
+  "qualifyingRunIds": [
+    49697856966
+  ],
+  "checks": [
+    {
+      "id": "CIG-001",
+      "status": "pass",
+      "detail": "1 ci run attempt(s) for exact commit b7bd98230f6e711c8b0fc97ad5688fb47fec6225 executed the validate job successfully"
+    },
+    {
+      "id": "CIG-002",
+      "status": "pass",
+      "detail": "heavy-validation forcing mechanism recorded: commit selection — the commit was heavy-classified at push time"
+    },
+    {
+      "id": "CIG-004",
+      "status": "pass",
+      "detail": "no heavy-skipping green runs in the verified coverage chain"
+    }
+  ],
+  "runEvidence": [
+    {
+      "runId": 49697856966,
+      "runAttempt": 1,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "validateJobExecuted": true,
+      "validateJobConclusion": "success",
+      "changesGateRunHeavy": true
+    }
+  ],
+  "chainEvidence": []
+}
