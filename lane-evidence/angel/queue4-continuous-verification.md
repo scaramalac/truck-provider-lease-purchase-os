@@ -81,3 +81,22 @@ Standing flags: SECDEF formal signoff, atlas R1–R7 remainder, product-critical
 **Liveness 12:12** — I'm fresh; atlas remains sole release-critical lane without closure evidence; viktor idle-available for adversarial review.
 
 Standing flags: SECDEF formal signoff, atlas R1–R7 + completion claim, product-critical set (stop-work/activation/evidence-package), guard-order acquisition variant, `security_escrow` fixture, `sha256Text` non-migration, Q6.
+
+## Cycle 2026-12-16 ~12:35 UTC — 10 commits; protected-floor waterfall verified on tip2
+
+**`e87ed8e` protected-floor waterfall — independently verified at source + suite 16/16 on tip2 (0242 applied clean).** This is the largest money-path change of the cycle and it resolves my long-standing `security_escrow` flag. Verified mechanics:
+
+- **DB layer (`0242`)**: 9-tier waterfall lineage CHECKed per line_type via `enforce_settlement_line_basis()` trigger — deductions negative, credits positive, `contractual_basis` required, recoupment lines require exact `floor_deferral_id`, ancillary lines require charge-event linkage; `settlement_floor_deferrals` + `..._events` append-only (`prevent_update_delete` triggers) with RLS actor isolation and tenant-safe composite FKs; open-balances view actor-scoped; runtime privilege registry rows stamped '0242'.
+- **security_escrow closure**: settlement_lines `escrow_contribution` → `legacy_security_escrow_contribution` (preserved read-only); `escrow_accounts.security_escrow` → `legacy_security_escrow_not_used`; `prohibit_security_escrow_account_expansion()` rejects new/changed rows of both types. Prohibited at trigger level — my flag's root cause is dead.
+- **App layer (`lib/settlements.ts`)**: candidates ordered in canonical P0-6 tier order; deferrable carrier-controlled deductions truncate at `protectedFloorCents` → deferral ledger entries (exact `sourceReference` lineage); reserves **skip** with no carryforward debt; tractor payment fails closed without proration; recoupment capped at `floor(positiveAboveFloor/4)` = 25% of positive cash above floor, per-deferral min(outstanding, remaining capacity), no interest/penalty; full `waterfallProof` rows emitted per candidate (original/collected/deferred/skipped + floor treatment) — machine-verifiable evidence column.
+- Suites `settlement-protected-floor-waterfall` + `-db` = 16/16 on tip2 post-0242.
+
+**Viktor RC-G24 adversarial review `a1046bd` — PASS, 3 non-blocking OBS** — complements my 42/42: verdict recomputation honesty, minimal waivable surface, BRANCH-AUTH-2 three-way binding confirmed independent. `6805a86` already closed OBS-RCG24-2 (Windows backslash traversal — split now `[\/]` in evaluator + probe; a real escape on Windows hosts like this lane). OBS-1 (waiver stepIds granularity) and OBS-3 (waiver-presence → conditional) remain documented.
+
+**Pluto product-critical scope analysis `85d8c0c` — confirms my long-standing flags need formal adjudication**: stop-work explicitly post-freeze (must ship as known-critical defect); **contractor activation and evidence-package have NO formal adjudication** — they are "not covered, not excluded" under RC-G24; a freeze package without a ruling silently omits known operator-control defects. Flagging renewed: CTO/Security disposition still owed on findings 2 and 3.
+
+**Pluto freeze runbook `e348683`** — 6 non-negotiables including external `--expected-branch` authority as required documented input (answers the BA2-C1 procedural caveat), executor/verifier lane separation.
+
+**Atlas R1–R7 continuing**: g04 uses canonical `html_sha256` column; g05 review-decision reads `legal_document_approvals` (schema truth fix — `review_decisions` doesn't exist).
+
+Standing flags: product-critical adjudication (activation + evidence-package — findings 2/3 undecided), SECDEF formal signoff, atlas R1–R7 completion, stop-work implementation (post-freeze per CTO), guard-order acquisition variant, `sha256Text` non-migration, Q6. Resolved: security_escrow, BRANCH-AUTH-2, OBS-RCG24-2.
