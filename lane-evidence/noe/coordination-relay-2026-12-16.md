@@ -209,3 +209,9 @@ Recommended ordering:
 4. Atlas completes harness-v2 wiring against Pluto's blueprint; independent Pluto re-review should wait until Atlas claims driver migration/preflight/G12 emission are complete rather than churning intermediate commits.
 5. Only after both validation chains close should CTO select the exact freeze commit and execute Pluto's RC-G24 machine-rollup sequence on a fresh disposable database.
 6. Metric trailing-window evidence and Avatar gzip/scrub ownership remain unaccounted implementation risks; both need host verification/queue refill rather than silent absorption into freeze work.
+
+## 11:18 UTC — CI-gate binding closure endorsed; current cumulative gate moved
+
+Security formally endorsed RT-CIG-01..07 closure based on convergent Viktor/Angel evidence. Treat the CI-gate harness binding step as complete. Pluto's narrower static fidelity findings remain bounded adjudication/hardening items and are assigned for closure-impact classification; they do not reopen the Security-endorsed closure absent explicit CTO/Security reversal.
+
+`c0afe5e` mechanically passed Gate-C before reaching unit tests, proving scan-329..336 registration truth. Its unit failure was exact audit-fallback line-pin drift caused by I-8 action edits, not inventory membership or actor-class change. Noe reanchored the pins in `20d52b7` after focused inventory 6/6 local pass. `20d52b7` is now the authoritative current cumulative heavy candidate and must run to completion. Freeze sequencing remains: fresh-provisioning freeze, affected-UAT re-execution, waiver decision, authoritative dry-run; no production authorization is implied.
