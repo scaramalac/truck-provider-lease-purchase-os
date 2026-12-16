@@ -402,6 +402,30 @@ function allocateCents(totalCents: number, weights: number[]) {
   return allocations;
 }
 
+function allocatePercentageCents(amountsCents: number[], percent: number, targetCents: number) {
+  const basisPoints = Math.round(percent * 100);
+  const denominator = 10_000;
+  const shares = amountsCents.map((amountCents, index) => {
+    const exactNumerator = amountCents * basisPoints;
+    return {
+      index,
+      floorCents: Math.floor(exactNumerator / denominator),
+      remainderNumerator: exactNumerator % denominator
+    };
+  });
+  const allocations = shares.map((share) => share.floorCents);
+  let remainderCents = targetCents - allocations.reduce((sum, allocation) => sum + allocation, 0);
+  if (remainderCents < 0 || remainderCents > shares.length) throw new Error('percentage allocation target is incompatible with exact per-load shares');
+  const remainderOrder = [...shares].sort((left, right) => right.remainderNumerator - left.remainderNumerator || left.index - right.index);
+  for (const share of remainderOrder) {
+    if (remainderCents <= 0) break;
+    allocations[share.index]! += 1;
+    remainderCents -= 1;
+  }
+  if (allocations.reduce((sum, allocation) => sum + allocation, 0) !== targetCents) throw new Error('percentage allocation did not reconcile to target cents');
+  return allocations;
+}
+
 function buildPerformanceSettlementFixture(contractorId: string, period: { start: string; end: string; label: string }, contractorIndexNumber: number, loads: PerformanceLoadFixture[]): PerformanceSettlementFixtureRefresh {
   const sourceReference = `SYN-P10-SETTLEMENT-${contractorIndexNumber}-${period.label}`;
   const grossLinehaulCents = loads.reduce((sum, load) => sum + load.linehaulCents, 0);
@@ -433,6 +457,9 @@ function buildPerformanceSettlementFixture(contractorId: string, period: { start
     adjustmentDebitCents: 0
   }, sourceReference);
   if (calculation.totalDeductionsCents !== targetDeductionsCents) throw new Error(`synthetic performance settlement deduction allocation mismatch: ${sourceReference}`);
+  const targetLinehaulCompensationCents = calculation.contractorCompensationCents - accessorialPassThroughCents;
+  if (targetLinehaulCompensationCents !== percentOfCents(grossLinehaulCents, 80)) throw new Error(`synthetic performance settlement compensation control mismatch: ${sourceReference}`);
+  const loadLinehaulCompensationCents = allocatePercentageCents(loads.map((load) => load.linehaulCents), 80, targetLinehaulCompensationCents);
   const settlementLines: PerformanceSettlementLineFixture[] = [];
   for (const line of calculation.lines) {
     if (line.lineType === 'linehaul_revenue') {
@@ -442,6 +469,17 @@ function buildPerformanceSettlementFixture(contractorId: string, period: { start
     } else if (line.lineType === 'accessorial_pass_through') {
       for (const load of loads.filter((candidate) => candidate.accessorialCents > 0)) {
         settlementLines.push({ lineType: line.lineType, description: `Synthetic documented accessorial pass-through for ${load.externalLoadReference}`, amountCents: load.accessorialCents, sourceReference: `${line.sourceReference}-L${load.loadSequence}`, freightExternalRecordId: load.externalRecordId });
+      }
+    } else if (line.lineType === 'contractor_compensation') {
+      for (const [loadIndex, load] of loads.entries()) {
+        settlementLines.push({
+          lineType: line.lineType,
+          description: `Synthetic per-load contractor compensation for ${load.externalLoadReference}`,
+          amountCents: loadLinehaulCompensationCents[loadIndex]! + load.accessorialCents,
+          contractualBasis: line.contractualBasis,
+          sourceReference: `${line.sourceReference}-L${load.loadSequence}`,
+          freightExternalRecordId: load.externalRecordId
+        });
       }
     } else {
       settlementLines.push({
