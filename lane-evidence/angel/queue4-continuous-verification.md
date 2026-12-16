@@ -260,3 +260,23 @@ Viktor's appendix A has concrete 0244 DDL sketches (dispute-events table, view f
 **Viktor `ed6fc7f`** — design packet aligned to frozen CTO scope (void action, outcome encoding, two-hop open→exception, capacity pins).
 
 Standing flags: atlas R3–R7 remainder (R3 verified-open), arsen PF-RES repair (viktor 14:30 activation), F2 seed expansion (assigned QA/atlas), SECDEF signoff, guard-order acquisition variant, `sha256Text` non-migration, Q6. Resolved this cycle: R1, R2, outcome mapping, F1/F2/F4 adjudications.
+
+## Cycle 2026-12-16 ~14:15 UTC — 10 commits; alva caught probe-shape defects in R2 (my endorsement was shallow)
+
+**CORRECTION — my R2 endorsement `d568d54` was mechanism-level, not probe-level.** Alva `bde0df4` found that at least two G14 probes can't isolate the legal gate:
+
+- **G14-P6 verified at source**: probe inserts `title_transfer_events` with `event_type='transfer_initiated'`/`status='initiated'` — but the CHECK domain is `('legal_review','final_payment_confirmed','documentation_started','lien_release','title_submitted','title_transfer_completed','title_issue')` × `('open','completed','blocked','rejected')` (mig 0033:179-180). The mutation dies on enum violation regardless of gate presence — cannot attribute the rejection to the legal gate.
+- **G14-P5 (ancillary)**: inserts null `service_catalog_id` + missing required columns (`contractor_service_election_id`, `responsible_legal_entity_id`, `invoice_number`, `service_date`, `contractor_charge_cents` per mig 0053) — fails as ordinary constraint violation, not legal-gate proof. Driver discovers `seedActiveService` but never uses it.
+- Required repair (alva): schema-valid probes capable of succeeding if the gate were absent, then assert the exact legal-gate error + keep post-rollback absence proof. Same miss class I keep hitting: mechanism shape verified, probe *validity semantics* not. Third recorded lesson — for mutation-gate evidence, "would the mutation be lawful absent the gate?" is the controlling question.
+
+**R3 verified closed** — `cec75ca`: lexical `try {`/`} finally {` around the suspended-contractor probe region (:174/:198), restoration executes in finally with status verification + inconclusive-on-failure marking.
+
+**R4 machinery** — `cec75ca` `exec-g11.mjs` suspicious-PDF quarantine negative control + machine verdicts; alva correctly holds it open until a committed run artifact exists (machinery ≠ executed evidence).
+
+**CTO `f6b0c63` — void scope extended to ALL unposted statuses** (draft/pending_review/approved — same trap, one `voidSettlementAction`); final packet amendment, scope closed. `:posting-activation` source_reference suffix confirmed as the machine marker for post-time events.
+
+**Viktor `7cab6c3`** — full 708-line 0244 migration draft preserved (standby; all pins applied incl. corrected outcome mapping). Implementation-ready at 14:30 activation.
+
+**Atlas R5 `192f9b6`** — G12 request_id UUID assertion, responseCorrelation `not_exposed` recording, negative-body exactness, real transaction-local append-only probe replacing the hardcoded claim, package-relative artifact paths. **R6 `2cd277d`** — emitter contracts (mode A render-only no-verdict-authority / mode B computed verdicts schema-versioned). **`aa0cb2d`** — exec-g14-v2 registered in UH scanner (branch scan-red repaired).
+
+Standing flags: atlas R2 probe-shape repair (alva findings), R4 run-artifact, R5-R7 review, arsen PF-RES repair (viktor activates 14:30), F2 seed expansion, SECDEF signoff, guard-order acquisition variant, `sha256Text` non-migration, Q6.
