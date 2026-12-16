@@ -151,12 +151,10 @@ writeResult(run, { ...out, partial: true }, 'partial');
 // G13 fixture arrangement: direct contractor suspension/restoration is FIXTURE ARRANGEMENT,
 // not application behavior evidence. Restoration is guaranteed by try/finally; a restoration
 // failure fails the whole run even if the write-gate probe passed (blueprint item 5).
-let g13RestoreNeeded = false;
 if (mode === 'suspend-then-consent') {
   out.g13 = { fixtureArrangement: 'direct-sql-contractor-suspension-not-application-behavior' };
   out.g13.consentBefore = sysq(`select count(*) from electronic_consent_records where contractor_id='${subject.id}';`)[0];
   psql(`begin; select set_config('app.actor_type','system',true); update contractors set status='suspended' where id=${sqlLiteral(subject.id)}; commit;`);
-  g13RestoreNeeded = true;
   out.g13.statusDuringTest = sysq(`select status from contractors where id='${subject.id}';`)[0];
 }
 
@@ -168,33 +166,62 @@ await cp.goto(`${c.baseUrl}/portal/agreements`, { waitUntil: 'domcontentloaded',
 await cp.waitForTimeout(1500);
 
 if (mode === 'suspend-then-consent') {
-  await shot(cp, run, 'chain-g13-01-suspended-portal');
-  const pt = await cp.innerText('body');
-  out.g13.portalReadable = /agreement|workflow|document/i.test(pt);
-  out.g13.consentFormPresent = !!(await cp.$('input[name=typedLegalName]'));
-  if (out.g13.consentFormPresent) {
-    await cp.evaluate((legal) => {
-      const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
-      const input = document.querySelector('input[name=typedLegalName]');
-      setVal(input, legal);
-      const form = input.closest('form');
-      for (const box of form.querySelectorAll('input[type=checkbox]')) { if (!box.checked) box.click(); }
-    }, subject.legalName);
-    const before3 = await cp.innerText('body');
-    await cp.evaluate(() => { document.querySelector('input[name=typedLegalName]').closest('form').requestSubmit(); });
-    await waitBodyChange(cp, before3, 60000);
-    await cp.waitForTimeout(1500);
-    await shot(cp, run, 'chain-g13-02-write-attempt-result');
-    out.g13.errorVisible = /contractor-not-active/.test(cp.url()) || /not active|suspended/i.test(await cp.innerText('body'));
-  }
-  out.g13.consentAfterSuspended = sysq(`select count(*) from electronic_consent_records where contractor_id='${subject.id}';`)[0];
-  if (g13RestoreNeeded) {
-    psql(`begin; select set_config('app.actor_type','system',true); update contractors set status='active' where id=${sqlLiteral(subject.id)}; commit;`);
-    g13RestoreNeeded = false;
-    out.g13.statusRestored = sysq(`select status from contractors where id='${subject.id}';`)[0];
-    if (out.g13.statusRestored.trim() !== 'active') throw new Error('G13 restoration FAILED - contractor not restored to active; run invalid');
+  // R3: the probe region is lexically enclosed in try/finally. Restoration executes in finally
+  // regardless of probe exceptions; restoration errors are captured separately and never silently
+  // replace probe errors. If restoration fails or readback is not active, the run disposition is
+  // inconclusive - never pass.
+  let g13ProbeError = null;
+  try {
+    await shot(cp, run, 'chain-g13-01-suspended-portal');
+    const pt = await cp.innerText('body');
+    out.g13.portalReadable = /agreement|workflow|document/i.test(pt);
+    out.g13.consentFormPresent = !!(await cp.$('input[name=typedLegalName]'));
+    if (out.g13.consentFormPresent) {
+      await cp.evaluate((legal) => {
+        const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
+        const input = document.querySelector('input[name=typedLegalName]');
+        setVal(input, legal);
+        const form = input.closest('form');
+        for (const box of form.querySelectorAll('input[type=checkbox]')) { if (!box.checked) box.click(); }
+      }, subject.legalName);
+      const before3 = await cp.innerText('body');
+      await cp.evaluate(() => { document.querySelector('input[name=typedLegalName]').closest('form').requestSubmit(); });
+      await waitBodyChange(cp, before3, 60000);
+      await cp.waitForTimeout(1500);
+      await shot(cp, run, 'chain-g13-02-write-attempt-result');
+      out.g13.errorVisible = /contractor-not-active/.test(cp.url()) || /not active|suspended/i.test(await cp.innerText('body'));
+    }
+    out.g13.consentAfterSuspended = sysq(`select count(*) from electronic_consent_records where contractor_id='${subject.id}';`)[0];
+  } catch (probeErr) {
+    g13ProbeError = String(probeErr && probeErr.message || probeErr).slice(0, 300);
+    out.g13.probeError = g13ProbeError;
+  } finally {
+    let restorationError = null;
+    try {
+      psql(`begin; select set_config('app.actor_type','system',true); update contractors set status='active' where id=${sqlLiteral(subject.id)}; commit;`);
+    } catch (re) {
+      restorationError = String(re && re.message || re).slice(0, 300);
+    }
+    out.g13.restorationError = restorationError;
+    out.g13.restorationSqlObject = 'contractors.status direct fixture arrangement reversal';
+    let statusAfter = '';
+    try { statusAfter = (sysq(`select status from contractors where id='${subject.id}';`)[0] || '').trim(); } catch {}
+    out.g13.statusRestored = statusAfter;
+    out.g13.restored = restorationError === null && statusAfter === 'active';
   }
   console.log('G13 probes done:', JSON.stringify(out.g13));
+  if (out.g13.restored !== true) {
+    out.disposition = 'inconclusive';
+    out.inconclusiveReason = 'G13 restoration failed - contractor not restored to active; probe results unreliable and downstream state corrupted';
+    writeResult(run, { ...out, partial: true }, 'restoration-failure');
+    throw new Error('G13 restoration FAILED - run disposition inconclusive: ' + (out.g13.restorationError || 'status readback ' + out.g13.statusRestored));
+  }
+  if (g13ProbeError) {
+    out.disposition = 'inconclusive';
+    out.inconclusiveReason = 'G13 probe region threw before completing write-gate observations (restoration succeeded): ' + g13ProbeError;
+    writeResult(run, { ...out, partial: true }, 'probe-error');
+    throw new Error('G13 probe error - run disposition inconclusive: ' + g13ProbeError);
+  }
   await cp.goto(`${c.baseUrl}/portal/agreements`, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await cp.waitForTimeout(1200);
 }

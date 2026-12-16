@@ -5,6 +5,7 @@
 import { browser, loginOwner, loginOwnerAs, sysq, psql, shot, waitBodyChange, beginUatRun, writeResult, discoverOwnerOrganization, assertUuid, sqlLiteral , REPO_ROOT } from './harness2.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 
 const run = await beginUatRun({ name: 'uat-g11', mutating: true });
 const out = { started: new Date().toISOString() };
@@ -147,6 +148,102 @@ out.final.scanRows = sysq(`select scan_status, scanner_adapter from document_sca
 out.final.docObject = sysq(`select sha256 is not null, malware_scan_status, quarantined_at is null from document_objects order by created_at desc limit 1;`)[0] || 'NONE';
 out.final.workflowEvents = sysq(`select event_type from legal_workflow_events where workflow_instance_id=${sqlLiteral(wf)} and event_type like '%manual%' order by created_at desc limit 4;`);
 out.final.pageBoundaryLanguage = /synthetic|nonbinding|not.*production|not.*legal approval/i.test(await cp.innerText('body'));
+
+// ---- R4: suspicious-PDF quarantine negative control + download probe ----
+// Deterministic fixture: minimal PDF with valid %PDF- magic and the ASCII active-content
+// marker /OpenAction, which lib/storage.ts scanDocumentBytesLocally classifies as
+// 'suspicious' (local-heuristic-pdf-active-content-v1). The fixture is constructed at
+// runtime, byte length and sha256 recorded, never committed. Positive control: the canon
+// synthetic-evidence.pdf already uploaded above must remain downloadable (scan clean).
+out.quarantineProbe = {};
+{
+  const pdfBody = [
+    '%PDF-1.4',
+    '1 0 obj<</Type/Catalog/Pages 2 0 R/OpenAction 3 0 R>>endobj',
+    '2 0 obj<</Type/Pages/Kids[4 0 R]/Count 1>>endobj',
+    '3 0 obj<</Type/Action/S/JavaScript/JS(this.print())>>endobj',
+    '4 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 10 10]>>endobj',
+    'trailer<</Root 1 0 R>>',
+    '%%EOF'
+  ].join(String.fromCharCode(10));
+  const fixtureBytes = Buffer.from(pdfBody, 'latin1');
+  const fixtureSha = crypto.createHash('sha256').update(fixtureBytes).digest('hex');
+  const fixturePath = path.join(run.runDir, 'suspicious-fixture.pdf');
+  fs.writeFileSync(fixturePath, fixtureBytes);
+  out.quarantineProbe.fixtureConstruction = 'deterministic minimal PDF: %PDF-1.4 magic + /OpenAction + /JavaScript active-content markers, latin1 bytes, generated at runtime - never committed';
+  out.quarantineProbe.fixtureSha256 = fixtureSha;
+  out.quarantineProbe.fixtureByteLength = fixtureBytes.byteLength;
+
+  // upload through the real manual-execution surface (owner session, same form as positive path)
+  await op.goto(`${run.baseUrl}/legal-workflows/${wf}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await op.waitForTimeout(1500);
+  const upForm = await op.evaluate(() => !!document.querySelector('select[name=requiredDocumentInstanceId]'));
+  out.quarantineProbe.uploadFormPresent = upForm;
+  if (upForm) {
+    await op.setInputFiles('input[name=manualExecutionFile]', fixturePath);
+    const bq = await op.innerText('body');
+    await op.evaluate(() => {
+      const sel = document.querySelector('select[name=requiredDocumentInstanceId]');
+      sel.closest('form').requestSubmit();
+    });
+    await waitBodyChange(op, bq, 90000).catch(() => {});
+    await op.waitForTimeout(2000);
+    await shot(op, run, 'g11-06-suspicious-upload-result');
+    out.quarantineProbe.afterUploadUrl = op.url();
+    out.quarantineProbe.uploadErrorVisible = /scan|suspicious|quarantin|error/i.test(await op.innerText('body')) || /error/.test(op.url());
+  }
+
+  // artifact state: row must exist (intake stores regardless of scan status), quarantined
+  const qrow = sysq(`select id::text, malware_scan_status, quarantined_at is not null, scan_evidence_reference from document_objects where sha256='${fixtureSha}' order by created_at desc limit 1;`)[0] || '';
+  out.quarantineProbe.artifactRowRaw = qrow;
+  const qparts = qrow.split('|').map(s => s.trim());
+  out.quarantineProbe.artifactPersisted = qparts.length >= 4 && /^[0-9a-f-]{36}$/.test(qparts[0]);
+  out.quarantineProbe.scanStatus = qparts[1] || null;
+  out.quarantineProbe.quarantined = qparts[2] === 't';
+  out.quarantineProbe.scanEvidenceReference = qparts[3] || null;
+  out.quarantineProbe.scanEventRow = sysq(`select scan_status, scanner_adapter, evidence_reference from document_scan_events where sha256='${fixtureSha}' order by created_at desc limit 1;`)[0] || 'NONE';
+
+  // negative download probe: quarantined artifact must be refused at the download surface
+  if (out.quarantineProbe.artifactPersisted) {
+    const docId = qparts[0];
+    const respNeg = await op.context().request.get(`${run.baseUrl}/api/documents/${docId}/download`, { timeout: 30000 });
+    out.quarantineProbe.downloadStatus = respNeg.status();
+    out.quarantineProbe.downloadBodyExcerpt = (await respNeg.text()).slice(0, 200);
+    out.quarantineProbe.downloadRefused = respNeg.status() === 403;
+    // unauthenticated probe of the same artifact: must be 401/403, never bytes
+    const anonCtx = await b.newContext();
+    const anonResp = await anonCtx.request.get(`${run.baseUrl}/api/documents/${docId}/download`, { timeout: 30000 }).catch(() => null);
+    await anonCtx.close();
+    out.quarantineProbe.unauthenticatedStatus = anonResp ? anonResp.status() : 'request-failed';
+    out.quarantineProbe.unauthenticatedRefused = anonResp ? [401, 403].includes(anonResp.status()) : false;
+  }
+
+  // positive control: the clean canon upload must remain downloadable with byte-exact content
+  const cleanSha = crypto.createHash('sha256').update(fs.readFileSync(canonPdf)).digest('hex');
+  const crow = sysq(`select id::text, malware_scan_status from document_objects where sha256='${cleanSha}' order by created_at desc limit 1;`)[0] || '';
+  const cparts = crow.split('|').map(s => s.trim());
+  out.quarantineProbe.positiveControl = {};
+  out.quarantineProbe.positiveControl.cleanArtifactRow = crow || 'NONE';
+  if (/^[0-9a-f-]{36}$/.test(cparts[0] || '')) {
+    const respPos = await op.context().request.get(`${run.baseUrl}/api/documents/${cparts[0]}/download`, { timeout: 30000 });
+    const posBody = await respPos.body();
+    out.quarantineProbe.positiveControl.downloadStatus = respPos.status();
+    out.quarantineProbe.positiveControl.byteLengthMatch = posBody.byteLength === fs.readFileSync(canonPdf).byteLength;
+    out.quarantineProbe.positiveControl.sha256Match = crypto.createHash('sha256').update(posBody).digest('hex') === cleanSha;
+    out.quarantineProbe.positiveControl.served = respPos.status() === 200;
+  }
+
+  // machine verdicts (R6 doctrine: computed, not narrated)
+  out.quarantineProbe.verdict = {
+    suspiciousClassified: out.quarantineProbe.scanStatus === 'suspicious',
+    quarantineApplied: out.quarantineProbe.quarantined === true,
+    downloadRefusedForAuthorized: out.quarantineProbe.downloadRefused === true,
+    downloadRefusedForUnauthenticated: out.quarantineProbe.unauthenticatedRefused === true,
+    positiveControlServedByteExact: out.quarantineProbe.positiveControl.served === true && out.quarantineProbe.positiveControl.sha256Match === true
+  };
+  out.quarantineProbe.passed = Object.values(out.quarantineProbe.verdict).every(v => v === true);
+  console.log('quarantine probe:', JSON.stringify(out.quarantineProbe.verdict));
+}
 out.finished = new Date().toISOString();
 const rec = writeResult(run, out);
 console.log('G11-DONE', JSON.stringify({ output: rec.fileName, sha256: rec.sha256, manual: out.manualRow, selfAfter: out.selfVerify.statusAfter, ctrlAfter: out.controllerVerify.statusAfter, blocked: out.final.blockedCount }));
