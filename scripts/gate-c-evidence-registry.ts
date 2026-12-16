@@ -942,7 +942,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-017",
     file: "scripts/performance-seed.ts",
-    line: 822,
+    line: 809,
     sqlSha256: "55d6a171b5a45ffa7fb005b77bde40c22c64453a925bea996c53690fe262b7f1",
     wrapper: "migrationArrangementMixed",
     targetTables: ["users"],
