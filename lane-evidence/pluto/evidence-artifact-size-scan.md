@@ -92,7 +92,7 @@ This is still a storage-shape ratchet, not a complete adversarial file-format pr
 Validated on the final rebased implementation/remediation tree (`9661410` plus `dc87cde` content), with the committed-tree scanner rechecked after this evidence file was committed:
 
 - `npx vitest run tests/unit/evidence-artifact-size-scan.test.ts` — 6/6 tests passed.
-- `npm run scan:evidence-artifacts` — passed after the gzip remediation and again on the committed evidence tree: final result 28 oversize evidence artifacts inspected, 1325 tracked files enumerated, zero findings.
+- `npm run scan:evidence-artifacts` — passed after the gzip remediation and again on the initial committed evidence tree: final result 20 oversize evidence artifacts inspected, 1,304 tracked files enumerated, zero findings.
 - `npx tsc --noEmit --pretty false` — passed.
 - `npm run test` — 121/121 files passed, 1,084 tests passed, 13 todo, 0 failed.
 - `npm run lint` — passed.
