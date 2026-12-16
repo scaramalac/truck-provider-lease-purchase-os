@@ -1,0 +1,483 @@
+{
+  "generatedAt": "2026-12-16T18:02:28.921Z",
+  "syntheticOnly": true,
+  "productionAuthorization": false,
+  "gitCommit": "ba2726a93e6a5ff60caabfe7f7d1e3e265e7901b",
+  "gitBranch": "devin/phase11-ancillary-election-consent",
+  "ci": {
+    "repository": "scaramalac/truck-provider-lease-purchase-os",
+    "checkoutSha": "ba2726a93e6a5ff60caabfe7f7d1e3e265e7901b",
+    "ref": "refs/heads/devin/phase11-ancillary-election-consent",
+    "workflow": "ci",
+    "job": "validate",
+    "runId": "49861986625",
+    "runNumber": "1793",
+    "runAttempt": "1",
+    "eventName": "push",
+    "actor": "devin-ai-integration[bot]",
+    "runUrl": "https://github.com/scaramalac/truck-provider-lease-purchase-os/actions/runs/49861986625/attempts/1",
+    "stepOutcomes": {
+      "68c64f2a02d5406595eb289f98a3fc83": "success",
+      "checkout": "success",
+      "setup_node": "success",
+      "npm_ci": "success",
+      "npm_audit": "success",
+      "secret_scan": "success",
+      "host_absolute_path_scan": "success",
+      "evidence_artifact_size_scan": "success",
+      "ci_concurrency_scan": "success",
+      "uat_harness_scan": "success",
+      "create_ci_database_roles": "success",
+      "configure_ci_environment": "success",
+      "provision_runtime_actor_roles": "success",
+      "database_migrations": "success",
+      "migration_repeatability": "success",
+      "database_seed": "success",
+      "freeze_seed_readiness": "success",
+      "backup_restore_verification": "success",
+      "backup_restore_evidence_upload": "success",
+      "align_runtime_database_access": "success",
+      "verify_runtime_role_topology": "success",
+      "verify_actor_runtime_privileges": "success",
+      "runtime_conformance_scratch": "success",
+      "gate_c_scan": "success",
+      "lint": "success",
+      "public_export": "success",
+      "typecheck": "success",
+      "legal_validation": "success",
+      "phase12_validation": "success",
+      "unit_tests": "success",
+      "cut_auth_suite": "success",
+      "build": "success",
+      "frontend_performance": "success",
+      "request_server_environment_probe": "success",
+      "request_server_environment_attestation": "success",
+      "request_server_environment_attestation_upload": "success",
+      "playwright_install": "success",
+      "e2e_tests": "success",
+      "playwright_failure_diagnostics_upload": "skipped",
+      "lifecycle_simulation": "success",
+      "synthetic_lifecycle_evidence_upload": "success",
+      "performance_smoke": "success",
+      "performance_smoke_evidence_upload": "success",
+      "audit_chain": "success",
+      "integration_contracts": "success",
+      "workflow_step_outcomes_capture": "success"
+    }
+  },
+  "migrationManifestSha256": "42725baae3b9e4032f1f82090ddbe6d0ffe780d83049abf1ed30431e80c5caae",
+  "migrationHazards": {
+    "duplicateNumericPrefixes": {
+      "0158": [
+        "0158_approval_evidence_type_relevance.sql",
+        "0158z_approval_keying_lineage_bounds.sql"
+      ],
+      "0181": [
+        "0181_legacy_nonindependent_verification_sweep.sql",
+        "0181z_legacy_quarantine_transition.sql"
+      ],
+      "0204": [
+        "0204_exact_reversal_journal_lineage.sql",
+        "0204z_financial_approval_role_bootstrap.sql"
+      ]
+    },
+    "nonstandardFilenames": [
+      "0158z_approval_keying_lineage_bounds.sql",
+      "0181z_legacy_quarantine_transition.sql",
+      "0204z_financial_approval_role_bootstrap.sql"
+    ],
+    "missingSequenceNumbers": [
+      136,
+      155,
+      210,
+      216,
+      217,
+      218,
+      219,
+      220,
+      232
+    ]
+  },
+  "routeCoverageSummary": {
+    "totalRoutes": 64,
+    "pageRoutes": 47,
+    "apiRoutes": 17,
+    "directE2eCovered": 55,
+    "responsiveCoveredPages": 23,
+    "mobileCoveredPages": 15,
+    "accessibilityCoveredPages": 22,
+    "errorPathCovered": 28,
+    "routesWithAnyGap": 49
+  },
+  "statusCounts": {
+    "pass": 37,
+    "warn": 8,
+    "fail": 0
+  },
+  "traceabilityCounts": {
+    "Implemented but not independently verified": 80,
+    "Awaiting legal or professional approval": 29,
+    "Partially implemented": 54,
+    "Missing": 9,
+    "Blocked by an external dependency": 2,
+    "Awaiting management approval": 1
+  },
+  "checks": [
+    {
+      "id": "EVID-001",
+      "area": "Evidence integrity",
+      "status": "pass",
+      "summary": "Evidence is bound to the exact CI checkout SHA",
+      "evidence": "gitHead=ba2726a93e6a5ff60caabfe7f7d1e3e265e7901b; githubSha=ba2726a93e6a5ff60caabfe7f7d1e3e265e7901b; run=https://github.com/scaramalac/truck-provider-lease-purchase-os/actions/runs/49861986625/attempts/1"
+    },
+    {
+      "id": "EVID-002",
+      "area": "Evidence integrity",
+      "status": "pass",
+      "summary": "Required workflow validation steps all report success in the same job",
+      "evidence": "checkout=success; setup_node=success; npm_ci=success; npm_audit=success; secret_scan=success; host_absolute_path_scan=success; create_ci_database_roles=success; configure_ci_environment=success; provision_runtime_actor_roles=success; database_migrations=success; migration_repeatability=success; database_seed=success; backup_restore_verification=success; backup_restore_evidence_upload=success; align_runtime_database_access=success; verify_runtime_role_topology=success; verify_actor_runtime_privileges=success; runtime_conformance_scratch=success; gate_c_scan=success; lint=success; public_export=success; typecheck=success; legal_validation=success; phase12_validation=success; unit_tests=success; cut_auth_suite=success; build=success; frontend_performance=success; request_server_environment_probe=success; request_server_environment_attestation=success; request_server_environment_attestation_upload=success; playwright_install=success; e2e_tests=success; lifecycle_simulation=success; synthetic_lifecycle_evidence_upload=success; performance_smoke=success; performance_smoke_evidence_upload=success; audit_chain=success; integration_contracts=success"
+    },
+    {
+      "id": "RTM-001",
+      "area": "Requirements reconciliation",
+      "status": "pass",
+      "summary": "Consolidated requirements matrix is structurally valid",
+      "evidence": "175 requirements classified across core, Phase 10, Phase 11 and Phase 12 sources"
+    },
+    {
+      "id": "RTM-002",
+      "area": "Requirements reconciliation",
+      "status": "warn",
+      "summary": "65 requirements are missing, partial or externally blocked",
+      "evidence": "Implemented but not independently verified: 80; Awaiting legal or professional approval: 29; Partially implemented: 54; Missing: 9; Blocked by an external dependency: 2; Awaiting management approval: 1",
+      "remediation": "Complete or explicitly disposition these rows before calling the release candidate complete."
+    },
+    {
+      "id": "MIG-001",
+      "area": "Migration governance",
+      "status": "warn",
+      "summary": "Migration numbering has governance hazards requiring normalization before authoritative release evidence",
+      "evidence": "canonical=42725baae3b9e4032f1f82090ddbe6d0ffe780d83049abf1ed30431e80c5caae; duplicates=0158(0158_approval_evidence_type_relevance.sql|0158z_approval_keying_lineage_bounds.sql);0181(0181_legacy_nonindependent_verification_sweep.sql|0181z_legacy_quarantine_transition.sql);0204(0204_exact_reversal_journal_lineage.sql|0204z_financial_approval_role_bootstrap.sql); nonstandard=0158z_approval_keying_lineage_bounds.sql;0181z_legacy_quarantine_transition.sql;0204z_financial_approval_role_bootstrap.sql; missing=136,155,210,216,217,218,219,220,232",
+      "remediation": "Normalize migration numbering before treating release-candidate migration evidence as authoritative; coordinate lower-stack ownership before renaming applied migrations."
+    },
+    {
+      "id": "MIG-002",
+      "area": "Migration governance",
+      "status": "pass",
+      "summary": "Migration execution uses a database identity separate from the runtime identity",
+      "evidence": "migrationIdentity=lpos_ci@localhost:5432/lease_purchase_os; runtimeIdentity=lpos_runtime_anonymous@localhost:5432/lease_purchase_os"
+    },
+    {
+      "id": "MIG-003",
+      "area": "Migration governance",
+      "status": "warn",
+      "summary": "Migration approval, lock-risk classification and externally anchored append-only history are not yet implemented",
+      "evidence": "tamperEvidentManifest=generated; migrationCount=241; canonical=42725baae3b9e4032f1f82090ddbe6d0ffe780d83049abf1ed30431e80c5caae",
+      "remediation": "Before production migration authorization, bind the manifest to reviewer approval events, classify destructive/long-lock/data-backfill migrations, and preserve append-only git/application evidence in external immutable storage."
+    },
+    {
+      "id": "FUNC-001",
+      "area": "Functional assurance",
+      "status": "pass",
+      "summary": "Application route inventory covers 64 discovered routes",
+      "evidence": "pages=47; api=17; dynamic=16"
+    },
+    {
+      "id": "FUNC-002",
+      "area": "Functional assurance",
+      "status": "warn",
+      "summary": "9 routes have no static E2E reference",
+      "evidence": "covered=55/64; gaps=/performance/snapshots/[snapshotId], /api/finance/general-ledger.csv, /api/legal-documents/template/[templateId]/redline, /api/legal-documents/version/[versionId]/docx, /api/legal-documents/version/[versionId]/pdf, /api/webhooks/signature/[provider]/[organizationId], /forbidden, /, /select-organization",
+      "remediation": "Prioritize uncovered user-impacting routes for regression or API-contract coverage; static references are inventory evidence, not proof of behavior."
+    },
+    {
+      "id": "FUNC-003",
+      "area": "Functional assurance",
+      "status": "warn",
+      "summary": "Responsive or mobile coverage is incomplete across the route inventory",
+      "evidence": "responsive=23/47; mobile=15/47; responsiveGaps=/contractors/[id], /lease-agreements/[contractId]/prepare, /legal-documents/[templateId], /legal-workflows/[workflowId], /legal-workflows, /legal-workflows/sign/[sessionId], /performance/analytics, /performance/design-system, /performance/operations, /performance; mobileGaps=/administration, /compliance, /contractors/[id], /help, /integrations, /lease-agreements/[contractId]/prepare, /legal-documents/[templateId], /legal-workflows/[workflowId], /legal-workflows, /legal-workflows/sign/[sessionId]",
+      "remediation": "Extend the viewport matrix to uncovered user-facing pages, prioritizing financial, legal and contractor portal workflows."
+    },
+    {
+      "id": "FUNC-004",
+      "area": "Functional assurance",
+      "status": "warn",
+      "summary": "25 pages lack an accessibility-scan reference",
+      "evidence": "covered=22/47; gaps=/administration, /compliance, /contractors/[id], /help, /integrations, /lease-agreements/[contractId]/prepare, /legal-documents/[templateId], /legal-workflows, /legal-workflows/sign/[sessionId], /operating-kpis, /operations, /performance/design-system",
+      "remediation": "Add Axe coverage for uncovered pages and include serious/critical violation assertions in route-specific regression tests."
+    },
+    {
+      "id": "FUNC-005",
+      "area": "Functional assurance",
+      "status": "warn",
+      "summary": "36 routes lack an error-path test reference",
+      "evidence": "covered=28/64; gaps=/administration/decisions, /ancillary-revenue, /compliance, /contractors/[id], /contractors, /dashboard, /equipment-financing, /help, /lease-agreements/[contractId]/prepare, /legal-documents/[templateId], /legal-workflows, /operations",
+      "remediation": "Add negative-path regression coverage for authorization, validation, not-found and malformed-input behavior on high-risk routes."
+    },
+    {
+      "id": "CMD-001",
+      "area": "Legal package",
+      "status": "pass",
+      "summary": "legal package validation passed",
+      "evidence": "5388ms; legal package validation passed with execution blockers: 49 documents, 185 decision rows"
+    },
+    {
+      "id": "CMD-002",
+      "area": "Security",
+      "status": "pass",
+      "summary": "secret scan passed",
+      "evidence": "454ms; secret scan passed: 1799 tracked files inspected"
+    },
+    {
+      "id": "CMD-003",
+      "area": "Requirements reconciliation",
+      "status": "pass",
+      "summary": "Phase 12 traceability validation passed",
+      "evidence": "286ms; phase 12 traceability validation passed: 175 requirements (Awaiting legal or professional approval: 29; Awaiting management approval: 1; Blocked by an external dependency: 2; Implemented but not independently verified: 80; Missing: 9; Partially implemented: 54)"
+    },
+    {
+      "id": "MIG-004",
+      "area": "Migration governance",
+      "status": "pass",
+      "summary": "Applied migration database state exactly matches the tamper-evident checkout manifest",
+      "evidence": "manifestCount=241; appliedCount=241; missing=none; unexpected=none; hashMismatches=none"
+    },
+    {
+      "id": "INT-executive-dashboard",
+      "area": "Application integration",
+      "status": "pass",
+      "summary": "Executive dashboard route and synthetic database coverage are present",
+      "evidence": "route app/(authenticated)/dashboard/page.tsx; tables contractors=224, equipment_units=119, settlement_statements=481"
+    },
+    {
+      "id": "INT-contractor-management",
+      "area": "Application integration",
+      "status": "pass",
+      "summary": "Contractor management route and synthetic database coverage are present",
+      "evidence": "route app/(authenticated)/contractors/page.tsx; tables contractors=224, contractor_applications=17"
+    },
+    {
+      "id": "INT-equipment-management",
+      "area": "Application integration",
+      "status": "pass",
+      "summary": "Equipment management route and synthetic database coverage are present",
+      "evidence": "route app/(authenticated)/equipment/page.tsx; tables equipment_units=119, equipment_assignments=79"
+    },
+    {
+      "id": "INT-equipment-financing",
+      "area": "Application integration",
+      "status": "pass",
+      "summary": "Equipment financing route and synthetic database coverage are present",
+      "evidence": "route app/(authenticated)/equipment-financing/page.tsx; tables purchase_schedules=54, purchase_schedule_installments=2622"
+    },
+    {
+      "id": "INT-profitability-simulator",
+      "area": "Application integration",
+      "status": "pass",
+      "summary": "Profitability simulator route and synthetic database coverage are present",
+      "evidence": "route app/(authenticated)/profitability/page.tsx; tables equipment_financing_portfolio_snapshots=1"
+    },
+    {
+      "id": "INT-ancillary-services",
+      "area": "Application integration",
+      "status": "pass",
+      "summary": "Ancillary services route and synthetic database coverage are present",
+      "evidence": "route app/(authenticated)/ancillary-revenue/page.tsx; tables ancillary_service_catalog=53, contractor_service_elections=37"
+    },
+    {
+      "id": "INT-settlements",
+      "area": "Application integration",
+      "status": "pass",
+      "summary": "Settlements route and synthetic database coverage are present",
+      "evidence": "route app/(authenticated)/settlements/page.tsx; tables settlement_statements=481, settlement_lines=11224"
+    },
+    {
+      "id": "INT-escrow-and-reserves",
+      "area": "Application integration",
+      "status": "pass",
+      "summary": "Escrow and reserves route and synthetic database coverage are present",
+      "evidence": "route app/(authenticated)/escrow-reserves/page.tsx; tables escrow_accounts=35, escrow_transactions=170"
+    },
+    {
+      "id": "INT-legal-document-management",
+      "area": "Application integration",
+      "status": "pass",
+      "summary": "Legal document management route and synthetic database coverage are present",
+      "evidence": "route app/(authenticated)/legal-documents/page.tsx; tables legal_document_templates=49, legal_document_versions=50"
+    },
+    {
+      "id": "INT-electronic-signatures-and-legal-workflows",
+      "area": "Application integration",
+      "status": "pass",
+      "summary": "Electronic signatures and legal workflows route and synthetic database coverage are present",
+      "evidence": "route app/(authenticated)/legal-workflows/page.tsx; tables legal_document_manifest_entries=49, legal_workflow_instances=42, signature_envelopes=23"
+    },
+    {
+      "id": "INT-driver-and-contractor-scorecards",
+      "area": "Application integration",
+      "status": "pass",
+      "summary": "Driver and contractor scorecards route and synthetic database coverage are present",
+      "evidence": "route app/(authenticated)/performance/page.tsx; tables performance_drivers=45, performance_score_snapshots=5633, performance_metric_results=123904"
+    },
+    {
+      "id": "INT-contractor-portal",
+      "area": "Application integration",
+      "status": "pass",
+      "summary": "Contractor portal route and synthetic database coverage are present",
+      "evidence": "route app/portal/page.tsx; tables contractor_users=55"
+    },
+    {
+      "id": "INT-integrations",
+      "area": "Application integration",
+      "status": "pass",
+      "summary": "Integrations route and synthetic database coverage are present",
+      "evidence": "route app/(authenticated)/integrations/page.tsx; tables integration_connections=15, integration_import_batches=5"
+    },
+    {
+      "id": "INT-governance-and-administration",
+      "area": "Application integration",
+      "status": "pass",
+      "summary": "Governance and administration route and synthetic database coverage are present",
+      "evidence": "route app/(authenticated)/administration/page.tsx; tables management_decisions=201, launch_gates=11"
+    },
+    {
+      "id": "INT-reporting",
+      "area": "Application integration",
+      "status": "pass",
+      "summary": "Reporting route and synthetic database coverage are present",
+      "evidence": "route app/(authenticated)/reports/page.tsx; tables kpi_snapshots=47"
+    },
+    {
+      "id": "INT-user-acceptance-testing",
+      "area": "Application integration",
+      "status": "pass",
+      "summary": "User acceptance testing route and synthetic database coverage are present",
+      "evidence": "route app/(authenticated)/uat/page.tsx; tables contractors=224"
+    },
+    {
+      "id": "SEC-001",
+      "area": "Security",
+      "status": "pass",
+      "summary": "Critical tenant-scoped tables have row-level security enabled",
+      "evidence": "required=13; missing=none; rls_disabled=none"
+    },
+    {
+      "id": "FIN-001",
+      "area": "Financial integrity",
+      "status": "pass",
+      "summary": "All posted journal entries are balanced",
+      "evidence": "unbalanced_posted_entries=0"
+    },
+    {
+      "id": "FIN-002",
+      "area": "Financial integrity",
+      "status": "pass",
+      "summary": "Negative deduction lines carry contractual-basis evidence",
+      "evidence": "unsupported_negative_deduction_lines=0"
+    },
+    {
+      "id": "FIN-003",
+      "area": "Financial integrity",
+      "status": "pass",
+      "summary": "Posted synthetic statements have journal linkage",
+      "evidence": "synthetic_performance_fixture_posted_without_journal=0"
+    },
+    {
+      "id": "FIN-004",
+      "area": "Financial integrity",
+      "status": "pass",
+      "summary": "No active security-escrow account or deduction typing remains",
+      "evidence": "prohibited_security_escrow_rows=0"
+    },
+    {
+      "id": "FIN-005",
+      "area": "Financial integrity",
+      "status": "pass",
+      "summary": "Statement protected-floor columns exactly reconcile to settlement-line sums and gross linehaul",
+      "evidence": "floor_column_defects=0"
+    },
+    {
+      "id": "LEG-001",
+      "area": "Legal workflow",
+      "status": "pass",
+      "summary": "Legal manifest, workflows and signature envelope evidence are present",
+      "evidence": "manifest_entries=49; workflow_instances=42; signature_envelopes=23"
+    },
+    {
+      "id": "SEC-002",
+      "area": "Security",
+      "status": "pass",
+      "summary": "Audit events are present in the synthetic database",
+      "evidence": "audit_events=919"
+    },
+    {
+      "id": "SCR-001",
+      "area": "Scorecard validation",
+      "status": "pass",
+      "summary": "Synthetic scorecard fleet and immutable snapshots are populated",
+      "evidence": "performance_drivers=45; score_snapshots=5633"
+    },
+    {
+      "id": "INTG-001",
+      "area": "Integration reliability",
+      "status": "pass",
+      "summary": "Integration inventory is present and production writeback remains disabled",
+      "evidence": "accounting_system/development/disabled/general_ledger_export; bank_statement/development/disabled/statement_import; datatruck/development/disabled/csv_import; eld_provider/development/disabled/telemetry_import; electronic_signature/development/disabled/envelope_api; fuel_card/development/disabled/transaction_import; insurance_provider/development/disabled/policy_data_adapter; maintenance_system/development/disabled/repair_order_import; monitoring/development/disabled/observability_exporter; object_storage/development/disabled/private_document_storage; official_treasury/development/disabled/reference_data_import; registration_service/development/disabled/filing_adapter; sms_notifications/development/disabled/notification_provider; tms_provider/development/disabled/dispatch_settlement_import; transactional_email/development/configured/notification_provider"
+    },
+    {
+      "id": "E2E-001",
+      "area": "Lifecycle testing",
+      "status": "pass",
+      "summary": "Synthetic lifecycle evidence is valid and has no reconciliation failures",
+      "evidence": "path=.simulation-evidence/synthetic-lifecycle-evidence.json; generatedAt=2026-12-16T18:01:47.172Z; failures=0",
+      "remediation": "Re-run against the final integrated commit before release-candidate approval."
+    },
+    {
+      "id": "PERF-001",
+      "area": "Performance and scalability",
+      "status": "warn",
+      "summary": "Only smoke-performance evidence is present; required fleet-scale matrix remains incomplete",
+      "evidence": "path=.performance-evidence/performance-smoke.json; generatedAt=2026-12-16T18:01:57.667Z; result_groups=8",
+      "remediation": "Run the Phase 12 15/50/100/250/500/1,000-truck performance matrix before claiming scalability."
+    },
+    {
+      "id": "PUB-001",
+      "area": "Evidence integrity",
+      "status": "pass",
+      "summary": "Public evidence artifact inputs are limited to synthetic/local references and contain no detected credential-shaped material",
+      "evidence": "scannedInputs=14; credentialFindings=0; externalHostFindings=0"
+    }
+  ],
+  "databaseEvidence": {
+    "tableCounts": {
+      "contractors": 224,
+      "equipment_units": 119,
+      "settlement_statements": 481,
+      "contractor_applications": 17,
+      "equipment_assignments": 79,
+      "purchase_schedules": 54,
+      "purchase_schedule_installments": 2622,
+      "equipment_financing_portfolio_snapshots": 1,
+      "ancillary_service_catalog": 53,
+      "contractor_service_elections": 37,
+      "settlement_lines": 11224,
+      "escrow_accounts": 35,
+      "escrow_transactions": 170,
+      "legal_document_templates": 49,
+      "legal_document_versions": 50,
+      "legal_document_manifest_entries": 49,
+      "legal_workflow_instances": 42,
+      "signature_envelopes": 23,
+      "performance_drivers": 45,
+      "performance_score_snapshots": 5633,
+      "performance_metric_results": 123904,
+      "contractor_users": 55,
+      "integration_connections": 15,
+      "integration_import_batches": 5,
+      "management_decisions": 201,
+      "launch_gates": 11,
+      "kpi_snapshots": 47
+    },
+    "integrationCount": 15
+  }
+}
