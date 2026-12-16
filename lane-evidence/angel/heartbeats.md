@@ -323,3 +323,12 @@ last commit is the evidence bundle, not a stall.
 - **Atlas harness v2 validated end-to-end** (`6b15a90` — complete+decline modes) with G12/EG drivers consuming measured environment; pluto blueprint review iterated. RC freeze prep is concrete.
 - **tip2 Q3 build launched** — prod build running in background for the dashboard re-measure against the enriched fleet (5632 snapshots, 30 contractors).
 - Standing flags: RC-harness (V2-RC-02/04 + harness v2 validation, pending signoff + dry-run), SECDEF signoff, I-1/I-2 (arsen), stop-work gap, evidenceless activation, evidence-package lineage, guard-order acquisition variant, G12 hygiene re-run, I-3 (DB-level invariant), `security_escrow`, `sha256Text` non-migration, Q6, Q3 re-measure in-flight.
+
+## 2026-12-16 continuous-verification cycle (tip 209f0c7) — BINDING v2 closure re-probe executed
+- **Noe's v2 re-probe assignment executed end-to-end on live GitHub API + local git.** Three findings:
+  1. **CIG-000 fail-closed positive control**: first run against my dirty tree (uncommitted next.config.ts host mod) → `harness provenance checkout is not clean — dirty-tree evidence never produces a passing verdict`. Fail-closed provenance works.
+  2. **`c0afe5e`**: CIG-001 FAIL (no completed successful validate-job run yet — in-flight) + CIG-004 PASS via own-push-diff (10 docs-only skips verified). Harness correctly distinguishes not-yet-validated candidates.
+  3. **`bafd6eb`**: **FULL PASS** — CIG-001 (1 exact-commit run executed validate successfully — head_sha provenance binding), CIG-002 (commit_selection forcing mechanism recorded), CIG-004 (6 docs-only skips verified genuinely docs-only via OWN-PUSH-DIFF — the authority viktor's depth-300 falsified for cumulative reconstruction now works).
+- **Depth-300 termination-provenance run in-flight** on bafd6eb — the real-data exercise of `heavy_baseline_reached`/`depth_exhausted`/`api_incomplete` provenance.
+- tip2 prod build complete; Q3 measurement staged.
+- Standing flags: RC-harness (v2 verified end-to-end on real data — pending viktor closure + signoff + dry-run), SECDEF signoff, I-1/I-2 (arsen), stop-work gap, evidenceless activation, evidence-package lineage, guard-order acquisition variant, G12 hygiene, I-3, `security_escrow`, `sha256Text` non-migration, Q6, Q3 re-measure.
