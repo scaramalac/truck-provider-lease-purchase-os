@@ -1,0 +1,143 @@
+{
+ "evidenceManifest": {
+  "ci-gate-ba2726a.json": {
+   "sha256": "59f7a5f30443c1d6fa986b775f1ebdd7505f6c99666ee93b08941908464560c1",
+   "bytes": 13883
+  },
+  "heavy-run-49861986625-steps.json": {
+   "sha256": "a4a168b8b7374b6a1b77ef5b3d50e71601bd63c632be8b8f3a2264e6b7fecf04",
+   "bytes": 9209
+  },
+  "audit-artifact/artifact-manifest.json": {
+   "sha256": "7f0d2ef17e7bec4b025b5d0f1b0b2f40f5c318b07ae44138f6add2e84c91960d",
+   "bytes": 5522
+  },
+  "audit-artifact/auth-cut-results.json": {
+   "sha256": "68ff662291f8db3af28c8ed27cde4f7ffb81fe6199e0a394dca2a67b72659e82",
+   "bytes": 4007
+  },
+  "audit-artifact/frontend-performance.json": {
+   "sha256": "2595f0b2270ab9b58309137bf36c83bf9d1cf7cb60782a91b9271b29820f2db4",
+   "bytes": 18051
+  },
+  "audit-artifact/functional-route-coverage.json": {
+   "sha256": "4047695e27bec7f42b1243f4e3adc1d56c94d5596d14817c0cb679be57cea3ad",
+   "bytes": 38452
+  },
+  "audit-artifact/gate-c-report.json": {
+   "sha256": "25856fed185bb577fa7daf881d23046603ce27357e568c2b76cbff0214ae4cbd",
+   "bytes": 5835195
+  },
+  "audit-artifact/gate-c-summary.json": {
+   "sha256": "d7759fd11d8866ae8d8bfde1f5a48d063436648c8249f47e6c45c14ced1ed8f7",
+   "bytes": 348
+  },
+  "audit-artifact/integration-contracts.json": {
+   "sha256": "d16293ce9553eb092dfd0e56d8de894823d75a4f5f456aed6cdadb5c1bda369b",
+   "bytes": 7857
+  },
+  "audit-artifact/migration-manifest.json": {
+   "sha256": "0ab9b5ef347f910ce9664869a40a2ae7e77bb82822b49599b669f5624d7af0a0",
+   "bytes": 68531
+  },
+  "audit-artifact/performance-smoke.json": {
+   "sha256": "00c26a0e24901e64d6e78812fc5e2c6f686b743dfd42ffcdd648524962c0c1c7",
+   "bytes": 4262
+  },
+  "audit-artifact/phase12-release-candidate-audit.json": {
+   "sha256": "41d9479666b5a07cf98214ca429dff2a0658fab7538c0137322d805fcb7b2c13",
+   "bytes": 24268
+  },
+  "audit-artifact/phase12-release-candidate-audit.md": {
+   "sha256": "78471ee7f1a11c806de93ed45b5aa487191086c3416be57b3b23733fa410b1fd",
+   "bytes": 15429
+  },
+  "audit-artifact/request-server-environment.json": {
+   "sha256": "fb022710e586ef7f39b4929f2df137dc87c5b7ee2bee7cdcba3f1359418b5148",
+   "bytes": 2749
+  },
+  "audit-artifact/runtime-conformance-negative-control.json": {
+   "sha256": "6327178c8b0a6095c9b19313a35b0b090098c840b2f39b0bc28da3c78554fb57",
+   "bytes": 26525
+  },
+  "audit-artifact/runtime-conformance-positive.json": {
+   "sha256": "ce4c934ef0caf60a59fc3f7de2cb7d218be481b3f85fbbe55ab2935c8a7f5a6b",
+   "bytes": 26056
+  },
+  "audit-artifact/runtime-conformance-scratch-run-summary.json": {
+   "sha256": "1fd93d9df617372e07d68b6a29744613670f308e6c362f8067dc031fa9487089",
+   "bytes": 2051
+  },
+  "audit-artifact/synthetic-lifecycle-evidence.json": {
+   "sha256": "e9652cbd57dc8a611842fa07c80a54ccef34d957b19e008e2276c59fdeaa1066",
+   "bytes": 24407
+  },
+  "audit-artifact/workflow-step-outcomes.json": {
+   "sha256": "2a6fa6fc2e3d32a3caab69ff1d37a88ed525891eb2c7d59306aa709dc15a2e7e",
+   "bytes": 6162
+  }
+ },
+ "auditSummary": {
+  "auditGeneratedAt": "2026-12-16T18:02:28.921Z",
+  "gitCommit": "ba2726a93e6a5ff60caabfe7f7d1e3e265e7901b",
+  "statusCounts": {
+   "pass": 37,
+   "warn": 8,
+   "fail": 0
+  },
+  "traceabilityCounts": {
+   "Implemented but not independently verified": 80,
+   "Awaiting legal or professional approval": 29,
+   "Partially implemented": 54,
+   "Missing": 9,
+   "Blocked by an external dependency": 2,
+   "Awaiting management approval": 1
+  },
+  "routeCoverageSummary": {
+   "totalRoutes": 64,
+   "pageRoutes": 47,
+   "apiRoutes": 17,
+   "directE2eCovered": 55,
+   "responsiveCoveredPages": 23,
+   "mobileCoveredPages": 15,
+   "accessibilityCoveredPages": 22,
+   "errorPathCovered": 28,
+   "routesWithAnyGap": 49
+  },
+  "warnChecks": [
+   {
+    "id": "RTM-002",
+    "summary": "65 requirements are missing, partial or externally blocked"
+   },
+   {
+    "id": "MIG-001",
+    "summary": "Migration numbering has governance hazards requiring normalization before authoritative release evidence"
+   },
+   {
+    "id": "MIG-003",
+    "summary": "Migration approval, lock-risk classification and externally anchored append-only history are not yet implemented"
+   },
+   {
+    "id": "FUNC-002",
+    "summary": "9 routes have no static E2E reference"
+   },
+   {
+    "id": "FUNC-003",
+    "summary": "Responsive or mobile coverage is incomplete across the route inventory"
+   },
+   {
+    "id": "FUNC-004",
+    "summary": "25 pages lack an accessibility-scan reference"
+   },
+   {
+    "id": "FUNC-005",
+    "summary": "36 routes lack an error-path test reference"
+   },
+   {
+    "id": "PERF-001",
+    "summary": "Only smoke-performance evidence is present; required fleet-scale matrix remains incomplete"
+   }
+  ],
+  "failChecks": []
+ }
+}
