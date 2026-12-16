@@ -78,3 +78,13 @@ Security independently confirmed Pluto's residual at source: rows are read and C
 Security fix shape: enforce the guard before generation. The guard's row-count input can use a cheap count query, then row read plus artifact build occur only after passing. Apply the same shape to `general-ledger.csv`; preserve exact artifact hash/byte evidence binding for accepted exports.
 
 Noe routing recommendation: do not pull Arsen off the committed four-class SECDEF probe suite while it remains RC-critical. CTO should either assign this small remediation to a non-RC-critical implementation owner using Pluto's forthcoming blueprint, or queue it immediately after Arsen's probe suite. Security also confirmed fleet consensus on G12: positive downloads are reproduced at tip and export functionality is empirically working post-SECDEF; stale-export-failure evidence is closed.
+
+## SECDEF formal suite — Security verdict 2026-12-16 ~09:17 UTC
+
+Security verdict on Arsen `e690818`: strong PASS on three of four narrowed classes. Committed reproducible coverage exists for actor/org tamper rejection, hostile `search_path`/`pg_temp` resistance, positive exact-cardinality function invocation, strict window semantics, and anonymous/system execution denial. The exact-cardinality fixture design is correct.
+
+Precise remaining RC gap: class 1 contractor-role direct `select` on `audit_events` has no committed reproducible probe. It is absent from this suite and the runtime-conformance harness; empirical claims remain testimony. Security recommends adding one test to the existing suite rather than waiver: contractor lane `select` on `audit_events` must error or return zero rows for any org.
+
+Noe scanner note: the new suite introduced unregistered migration-owner fixture arrangement; Noe exact-registered `scan-314..316` in `12261e6`, restoring local Gate-C zero. These registrations are pending Security spot-adjudication. This scanner repair does not affect the substantive class-1 gap.
+
+RC blocker status: substantially de-risked but formally open until the one-test class-1 supplement lands or CTO explicitly waives it with reasoning. Recommended owner remains Arsen because the suite and contractor fixture already exist.
