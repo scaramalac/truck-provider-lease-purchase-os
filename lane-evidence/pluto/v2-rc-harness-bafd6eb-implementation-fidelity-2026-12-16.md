@@ -3,7 +3,9 @@
 **Author:** pluto | **Date:** 2026-12-16
 **Exact implementation reviewed:** `bafd6eb5d81b7b471458afa949565323b6fcc3bd`
 **Files:** `lib/phase12-ci-gate-evidence.ts`, `scripts/validate-phase12-ci-gate-evidence.ts`, `tests/unit/phase12-ci-gate-evidence.test.ts`
-**Method:** static exact-commit review against `lane-evidence/pluto/v2-rc-harness-remediation-blueprint-2026-12-16.md` (`3b95386`/`ca5a940` publication series). The three files are unchanged from `bafd6eb` through the locally reviewed integration state. I did not execute the collector, did not use the GitHub API, and did not touch any database.
+**Method:** static exact-commit review against `lane-evidence/pluto/v2-rc-harness-remediation-blueprint-2026-12-16.md` (`3b95386`/`ca5a940` publication series). The three implementation/test files are unchanged from `bafd6eb` through integration tip `f72fc55`. I did not execute the collector, did not use the GitHub API, and did not touch any database.
+
+Publication-time concurrency note: Angel heartbeat `54127d2` reports a live real-data FULL PASS for `bafd6eb` and correct failure for not-yet-validated `c0afe5e`. That is meaningful positive evidence for the central own-diff model, but it does not close the static findings below: the live pass did not probe foreign-branch run indistinguishability, direct collector state-machine fixtures, or the missing mixed-case/malformed-provenance controls.
 
 ## Verdict
 
