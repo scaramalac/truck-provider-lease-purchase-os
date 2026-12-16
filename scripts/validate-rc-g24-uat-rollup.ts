@@ -30,23 +30,29 @@ import {
 interface Args {
   packageDir: string;
   outPath: string | null;
+  expectedBranch: string;
 }
 
 function parseArgs(argv: string[]): Args {
-  const args: { packageDir?: string; outPath?: string } = {};
+  const args: { packageDir?: string; outPath?: string; expectedBranch?: string } = {};
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     const value = argv[index + 1];
     if (arg === '--package' && value) { args.packageDir = value; index += 1; }
     else if (arg === '--out' && value) { args.outPath = value; index += 1; }
+    else if (arg === '--expected-branch' && value) { args.expectedBranch = value; index += 1; }
   }
-  if (!args.packageDir) {
-    console.error('usage: --package <freeze-package-dir> [--out <validation-output-path>]');
+  if (!args.packageDir || !args.expectedBranch) {
+    // BRANCH-AUTH-2: the authoritative release ref is a required external
+    // input — the operator-supplied branch inside the package can never
+    // prove itself, and validating without the external reference is circular.
+    console.error('usage: --package <freeze-package-dir> --expected-branch <authoritative-release-ref> [--out <validation-output-path>]');
     process.exit(2);
   }
   return {
     packageDir: args.packageDir,
-    outPath: args.outPath ?? null
+    outPath: args.outPath ?? null,
+    expectedBranch: args.expectedBranch
   };
 }
 
@@ -90,7 +96,7 @@ function main(): void {
   }
 
   const probe = filesystemProbe(args.packageDir);
-  const result = validateRcG24Rollup(rollup, probe);
+  const result = validateRcG24Rollup(rollup, probe, { expectedBranch: args.expectedBranch });
 
   // Validator self-provenance: implementation file hashes pinned in the
   // validation artifact so the validating code itself is hash-bound.

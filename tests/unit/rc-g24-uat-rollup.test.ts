@@ -444,6 +444,9 @@ function buildValidFixture(): FixturePackage {
 function validate(fixture: FixturePackage, options: Parameters<typeof validateRcG24Rollup>[2] = {}) {
   return validateRcG24Rollup(fixture.rollup, fixture.probe, {
     now: new Date('2026-12-16T12:30:00.000Z'),
+    // BRANCH-AUTH-2: passing fixtures supply the authoritative release ref
+    // externally, exactly as the production validator CLI requires.
+    expectedBranch: BRANCH,
     ...options
   });
 }
@@ -804,6 +807,28 @@ describe('rc-g24 rollup validation — non-vacuity controls', () => {
     expect(exitCodeForVerdict(result.verdict)).toBe(3);
     expect(result.conditionalReasons.length).toBeGreaterThan(0);
   });
+
+  it('control 23 (BRANCH-AUTH-2): valid-but-wrong-branch rollup fails; absent external ref fails closed', () => {
+    const fixture = buildValidFixture();
+    // Positive control: matching authoritative ref passes (covered by control 1).
+    // Wrong external ref — the authoritative doctrine ref disagrees with a
+    // perfectly-formed package — never passes.
+    const wrongRef = validate(fixture, { expectedBranch: 'release/some-other-branch' });
+    expect(wrongRef.verdict).toBe('fail');
+    expect(wrongRef.findings.some((finding) => finding.detail.includes('authoritative release ref'))).toBe(true);
+    // Absent external ref is circular provenance — fails closed even though
+    // the package is internally consistent.
+    const absent = validate(fixture, { expectedBranch: undefined });
+    expect(absent.verdict).toBe('fail');
+    expect(absent.findings.some((finding) => finding.detail.includes('expected-branch input absent'))).toBe(true);
+    // Internally consistent wrong branch: assemble-consistent but
+    // authoritative-ref-mismatched — exactly the circularity the rule kills.
+    const foreignPackage = mutate(fixture, (rollup) => {
+      (rollup.freeze as Record<string, unknown>).integrationBranch = 'release/foreign';
+    });
+    const foreign = validate(foreignPackage);
+    expect(foreign.verdict).toBe('fail');
+  });
 });
 
 // ---------- supplementary validator-behavior pins ----------
@@ -973,7 +998,7 @@ describe('rc-g24 validator CLI end-to-end', () => {
     let exitCode = 0;
     let stdout = '';
     try {
-      stdout = execFileSync(process.execPath, ['--import', 'tsx', 'scripts/validate-rc-g24-uat-rollup.ts', '--package', packageDir, '--out', outPath], {
+      stdout = execFileSync(process.execPath, ['--import', 'tsx', 'scripts/validate-rc-g24-uat-rollup.ts', '--package', packageDir, '--expected-branch', BRANCH, '--out', outPath], {
         cwd: repoRootForCli(),
         encoding: 'utf8',
         stdio: ['ignore', 'pipe', 'pipe'],

@@ -316,6 +316,10 @@ interface ValidationState {
   probe: ArtifactProbe;
   now: Date;
   g14ApplicableScriptIds: ReadonlySet<string> | null;
+  // BRANCH-AUTH-2: the authoritative release-doctrine ref, supplied externally.
+  // Null means the provenance chain is unverifiable and everything depending
+  // on it fails closed — the operator-supplied branch can never prove itself.
+  expectedBranch: string | null;
 }
 
 function addFinding(state: ValidationState, family: R24CheckFamily, detail: string, waivable = false): void {
@@ -416,6 +420,14 @@ function checkFreeze(state: ValidationState, rollup: Record<string, unknown>): s
   if (freeze.checkoutCleanAtStart !== true) addFinding(state, family, 'checkout was not clean at start');
   if (freeze.shallowRepository !== false) addFinding(state, family, 'shallow repository used for freeze execution');
   if (!nonEmptyString(freeze.integrationBranch)) addFinding(state, family, 'integrationBranch missing');
+  // BRANCH-AUTH-2 — the declared integration branch must equal the externally
+  // supplied authoritative doctrine ref; absence of the external ref fails
+  // closed because self-declared provenance is circular.
+  if (state.expectedBranch === null) {
+    addFinding(state, family, 'authoritative expected-branch input absent — release-ref provenance is circular and never produces a passing verdict');
+  } else if (nonEmptyString(freeze.integrationBranch) && freeze.integrationBranch !== state.expectedBranch) {
+    addFinding(state, family, `freeze integrationBranch '${String(freeze.integrationBranch)}' does not match the authoritative release ref '${state.expectedBranch}' — wrong-branch evidence never attests the release candidate`);
+  }
   if (!isRfc3339(freeze.executionStartedAt) || !isRfc3339(freeze.executionFinishedAt)) {
     addFinding(state, family, 'execution timestamps missing or malformed');
   } else if (Date.parse(freeze.executionStartedAt as string) > Date.parse(freeze.executionFinishedAt as string)) {
@@ -1053,6 +1065,9 @@ function checkCiGateLinkage(state: ValidationState, rollup: Record<string, unkno
     addFinding(state, family, 'ci-gate chain termination is not terminal (heavy baseline or repository root required)');
   }
   if (!isRecord(artifact.harnessProvenance)) addFinding(state, family, 'ci-gate harness self-provenance absent');
+  if (state.expectedBranch !== null && typeof artifact.branch === 'string' && artifact.branch !== state.expectedBranch) {
+    addFinding(state, family, `ci-gate artifact branch '${artifact.branch}' does not match the authoritative release ref '${state.expectedBranch}' — BRANCH-AUTH-2 fails closed`);
+  }
   // 6. recalculate the verdict from embedded run/chain evidence rather than
   // trusting the copied artifact verdict text.
   if (
@@ -1096,6 +1111,9 @@ function checkCiGateLinkage(state: ValidationState, rollup: Record<string, unkno
         }
         if (run.headBranch !== artifact.branch) {
           addFinding(state, family, `qualifying run ${run.runId} executed on a foreign branch — release-ref provenance fails closed`);
+        }
+        if (state.expectedBranch !== null && run.headBranch !== state.expectedBranch) {
+          addFinding(state, family, `qualifying run ${run.runId} head branch does not match the authoritative release ref — BRANCH-AUTH-2 fails closed`);
         }
       }
     }
@@ -1200,14 +1218,15 @@ function checkManifestCompleteness(state: ValidationState, rollup: Record<string
 export function validateRcG24Rollup(
   rollupInput: unknown,
   probe: ArtifactProbe,
-  options: { now?: Date; g14ApplicableScriptIds?: ReadonlySet<string> } = {}
+  options: { now?: Date; g14ApplicableScriptIds?: ReadonlySet<string>; expectedBranch?: string | undefined } = {}
 ): RcG24ValidationResult {
   const state: ValidationState = {
     findings: [],
     artifactsRecomputed: 0,
     probe,
     now: options.now ?? new Date(),
-    g14ApplicableScriptIds: options.g14ApplicableScriptIds ?? null
+    g14ApplicableScriptIds: options.g14ApplicableScriptIds ?? null,
+    expectedBranch: typeof options.expectedBranch === 'string' && options.expectedBranch.length > 0 ? options.expectedBranch : null
   };
   if (!isRecord(rollupInput)) {
     return {
