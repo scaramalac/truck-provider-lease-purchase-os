@@ -35,6 +35,10 @@ async function mkDeferral(org: string, cid: string, originId: string, amount = 5
     return d.rows[0]!.id;
   });
 }
+async function postStatement(org: string, sid: string) {
+  await systemDb(async (db) => db.query(
+    `update settlement_statements set status='posted' where organization_id=$1 and id=$2`, [org, sid]));
+}
 async function mkRecoupLine(org: string, sid: string, defId: string, amount: number, ref: string) {
   return systemDb(async (db) => (await db.query<{ id: string }>(
     `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,source_reference,floor_deferral_id,waterfall_tier)
@@ -67,9 +71,10 @@ async function main() {
   // Fixture A: origin stays DRAFT forever; deferral fact exists (intent record)
   const originDraft = await mkStatement(org, cid, 1, 'draft');
   const defA = await mkDeferral(org, cid, originDraft);
-  // Fixture B: origin POSTED week10; deferral B
-  const originPosted = await mkStatement(org, cid, 10, 'posted');
-  const defB = await mkDeferral(org, cid, originPosted);
+  // Fixture B: origin draft -> deferral -> posted (F-1-compatible: deferral facts only on draft origins)
+  const originB = await mkStatement(org, cid, 10, 'draft');
+  const defB = await mkDeferral(org, cid, originB);
+  await postStatement(org, originB);
 
   // P1 view inertness: draft-origin deferral must NOT appear as open balance (or outstanding must be 0/inert)
   const v1 = await systemDb(async (db) => db.query(
@@ -78,13 +83,13 @@ async function main() {
     `rows=${JSON.stringify(v1.rows)}`);
 
   // P2 draft-origin recoupment event must be REJECTED (origin not posted) — later-week POSTED recouping stmt
-  const recPosted = await mkStatement(org, cid, 11, 'posted');
+  const recPosted = await mkStatement(org, cid, 20, 'posted');
   const l2 = await mkRecoupLine(org, recPosted, defA, 1000, `${tag}-l2`);
   const e2 = await tryEvent(org, cid, defA, recPosted, l2, 1000, `${tag}-e2`);
   record('P2 origin-posted gate', e2.startsWith('REJECTED'), e2);
 
   // P3 draft recouping statement must be REJECTED (recouping not posted)
-  const recDraft = await mkStatement(org, cid, 12, 'draft');
+  const recDraft = await mkStatement(org, cid, 21, 'draft');
   const l3 = await mkRecoupLine(org, recDraft, defB, 1000, `${tag}-l3`);
   const e3 = await tryEvent(org, cid, defB, recDraft, l3, 1000, `${tag}-e3`);
   record('P3 recouping-posted gate', e3.startsWith('REJECTED'), e3);
@@ -95,10 +100,12 @@ async function main() {
   record('P4 posted/posted positive', e4 === 'INSERTED', e4);
 
   // P5 C-1: ncc determination then direct-SQL recoupment must be REJECTED at trigger
-  const defC = await mkDeferral(org, cid, originPosted);
+  const originC = await mkStatement(org, cid, 11, 'draft');
+  const defC = await mkDeferral(org, cid, originC);
+  await postStatement(org, originC);
   await disputeEvent(org, cid, defC, 'disputed_frozen', null, `${tag}-d1`);
   await disputeEvent(org, cid, defC, 'finally_determined', 'not_contractor_caused', `${tag}-d2`);
-  const recC = await mkStatement(org, cid, 13, 'posted');
+  const recC = await mkStatement(org, cid, 22, 'posted');
   const l5 = await mkRecoupLine(org, recC, defC, 1000, `${tag}-l5`);
   const e5 = await tryEvent(org, cid, defC, recC, l5, 1000, `${tag}-e5`);
   record('P5 C-1 ncc trigger rejection', e5.startsWith('REJECTED'), e5);
@@ -113,8 +120,10 @@ async function main() {
   // reconstructed while statement still 'approved' (pre-flip). Two 3000c lines vs 4000c
   // weekly cap (cash 26000 - floor 10000 = 16000 / 4). Contract: over-cap activation must
   // reject; on the broken ordering both insert because the numerator sees only 'posted'.
-  const def7 = await mkDeferral(org, cid, originPosted, 20000);
-  const rec7 = await mkStatement(org, cid, 21, 'approved');
+  const origin7 = await mkStatement(org, cid, 12, 'draft');
+  const def7 = await mkDeferral(org, cid, origin7, 20000);
+  await postStatement(org, origin7);
+  const rec7 = await mkStatement(org, cid, 23, 'approved');
   const l7a = await mkRecoupLine(org, rec7, def7, 3000, `${tag}-l7a-${randomBytes(2).toString('hex')}`);
   const l7b = await mkRecoupLine(org, rec7, def7, 3000, `${tag}-l7b-${randomBytes(2).toString('hex')}`);
   const r7 = await systemDb(async (db) => {
@@ -133,8 +142,10 @@ async function main() {
   // P8 non-vacuity control: identical over-cap pair against an already-'posted' statement —
   // the second insert MUST reject (numerator counts posted statements). Isolates the
   // ordering defect from cap logic itself.
-  const def8 = await mkDeferral(org, cid, originPosted, 20000);
-  const rec8 = await mkStatement(org, cid, 22, 'posted');
+  const origin8 = await mkStatement(org, cid, 13, 'draft');
+  const def8 = await mkDeferral(org, cid, origin8, 20000);
+  await postStatement(org, origin8);
+  const rec8 = await mkStatement(org, cid, 24, 'posted');
   const l8a = await mkRecoupLine(org, rec8, def8, 3000, `${tag}-l8a-${randomBytes(2).toString('hex')}`);
   const l8b = await mkRecoupLine(org, rec8, def8, 3000, `${tag}-l8b-${randomBytes(2).toString('hex')}`);
   const r8 = await systemDb(async (db) => {
