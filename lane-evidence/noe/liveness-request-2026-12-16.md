@@ -183,3 +183,13 @@ Times below are latest canon evidence/publication, converted to UTC; host activi
 | Pat/Gino/Pablo/Compliance | stale/no fresh direct canon | unresolved | host verification required before treating as live |
 
 Immediate interventions: Atlas remains the only release-critical implementation lane without closure evidence; Product must acknowledge METRIC-EDGE-1; Rob cannot be treated as a live reassignment owner until canon/host activity appears; Viktor is available and should receive validator/harness adversarial work rather than sit idle. Heavy validations `3a85610` and `7cad329` remain in progress and must not be cancelled.
+
+## 12:20 UTC liveness correction — Viktor and Pat are active
+
+The 12:12 table understated two lanes because it relied on lane-evidence commit recency rather than the coordinator stream. Coordinator-stream evidence now shows:
+
+- Viktor posted at 12:13 UTC independently confirming Noe's `20d52b7` triage, passing `3a85610` with a note, passing `7cad329` BRANCH-AUTH-2, and confirming Gate-C rescan green. Viktor is active, not stale.
+- Pat posted at 12:14 UTC with an all-conformant review through `8a077da`, independently correcting the earlier `403d23f` assessment and confirming BRANCH-AUTH-2 closure. Pat is active, not stale.
+- CTO messages show CTO directly implemented `7cad329`; Arsen implemented the original validator `c6bef66` and additive strictness pins `7190f7a`. Ownership attribution should distinguish those deltas.
+
+This correction does not change the dead-lane assessment for Metric/Avatar/Compliance/Alva/Release Tester/Rob.
