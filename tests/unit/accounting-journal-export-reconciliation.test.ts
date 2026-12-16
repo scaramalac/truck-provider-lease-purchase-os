@@ -214,6 +214,22 @@ describe('accounting journal-export reconciliation', () => {
     expect(extra.differences.some((diff) => diff.includes('acct-phase14-entry-absent') && diff.includes('has no provider journal entry'))).toBe(true);
   });
 
+  it('diffs provider journal entries missing batch linkage — null-key provider rows never escape the orphan check', async () => {
+    const mutated = cloneFixture();
+    const records = (mutated.providers as Record<string, { records: Array<Record<string, unknown>> }>).accounting_system!.records;
+    let stripped = 0;
+    for (const record of records) {
+      if (record.entityType === 'journal_entry' && record.externalRecordId === 'acct-phase14-entry-001') {
+        delete (record.payload as Record<string, unknown>).batchExternalRecordId;
+        stripped += 1;
+      }
+    }
+    expect(stripped).toBe(1);
+    const result = await reconcileAccounting(matchedProjection(), mutated);
+    expect(result.matched).toBe(false);
+    expect(result.differences).toContain('provider journal entry missing batch or entry external record id');
+  });
+
   it('merges projection diffs with control-total diffs when both are supplied — never silently ignoring either', async () => {
     // accounting_system is outbound — read-back happens inside reconciliation
     // itself, so expected control totals are computed exactly as the adapter

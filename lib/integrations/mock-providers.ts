@@ -756,7 +756,13 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
     }
     for (const provider of providerEntries) {
       const key = compositeKey(provider);
-      if (key && !localByComposite.has(key)) {
+      if (!key) {
+        // Mirror the projection-side missing-id diff: a provider journal entry
+        // without batch/entry linkage must never escape reconciliation silently.
+        differences.push('provider journal entry missing batch or entry external record id');
+        continue;
+      }
+      if (!localByComposite.has(key)) {
         differences.push(`provider journal entry ${key} has no projection row`);
       }
     }
