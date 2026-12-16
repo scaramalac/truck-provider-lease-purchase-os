@@ -175,3 +175,11 @@ Standing flags: arsen PF-RES repair, atlas R1–R7, SECDEF formal signoff (now o
 **Atlas `c017082`** — consent-clean subject precedence fix (explicit env pin > consent-clean > configured default > first-discoverable) + G11 legal.signature.manage arrangement note.
 
 Standing flags: arsen PF-RES-1..4 repair (checkpoint reached), atlas R1–R7, SECDEF formal signoff (on noe's matrix for classification), OBS-SW-1 bundled into PF repair, guard-order acquisition variant, `sha256Text` non-migration, Q6. Resolved: stop-work gate implementation.
+
+### Addendum — viktor `ccd46ae` review corroboration (51ab1cf)
+
+Viktor PASSed `51ab1cf` with 4 OBS. I independently verified **OBS-V-51-1** (the MEDIUM): `open` is a **literal absorbing trap state** — the 0243 trigger rejects every status transition except `exception`→`approved_exception`, and NO production/seed/fixture path inserts `status='open'` (it survives only as the column default). An `open` row on a settlement-linked reconciliation permanently deadlocks that settlement's approval with no in-product recovery. Fail-closed direction is correct (an unreconciled row SHOULD block), but the trap needs either a legal `open`→`matched`/`exception` transition (reconciliation re-run) or a tightened insert-time status domain. Correctly scoped MEDIUM, not blocking.
+
+Also verified viktor's lane-binding analysis is right: `session_user` (connected credential) vs `current_user` (function owner) split prevents SECDEF functions from inheriting the migration restore exemption — the subtle case is handled correctly.
+
+Remaining OBS (journal-control unconditional `'matched'`, org-scoped disposition, unbounded `approved_by` on non-approved statuses) are consistent with source; none weakens the gate.
