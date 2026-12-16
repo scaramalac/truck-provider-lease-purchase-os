@@ -2631,7 +2631,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-119",
     file: "scripts/seed.ts",
-    line: 969,
+    line: 994,
     sqlSha256: "0882fcfda850ee56adcf33065f77b9f424be53e62cf746f14227a8eb72e13bcf",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -6752,6 +6752,24 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     approvalSource: "Alva CI-truth registration 2026-12-16; pending security-reviewer spot-adjudication",
     presence: "required",
     adjudicationStatus: "implementation-lane registered to prevent silent fixture-callback omission; pending security-reviewer spot-adjudication",
+  },
+  {
+    id: "scan-349",
+    file: "scripts/seed.ts",
+    line: 429,
+    sqlSha256: "1c7cb1d744edae690d9fb46901f149c95666debe2933d144baf3639a8b7feb96",
+    wrapper: "migrationFixtureDb",
+    targetTables: ["users"],
+    operation: "insert",
+    classification: "scan-control",
+    disposition: "registered-fixture-arrangement-access",
+    owner: "QA Engineer freeze-seed readiness lane",
+    justification: "Exact arrangement-plane insert on users is statically pinned, physically inside the non-production migrationFixtureDb lane, and arranges only synthetic portal-login identities for seed contractors 2 through 4 so freeze execution has at least four consent-clean portal contractors. Password hashes derive only from generated or operator-supplied synthetic seed passwords; behavior evidence remains outside the fixture lane. Same approved seed arrangement shape as scan-118 and scan-119, registered occurrence-specifically pending security spot-adjudication.",
+    dataClassification: "fixture/bootstrap arrangement",
+    removalCondition: "Remove if this exact scripts/seed.ts arrangement access is remediated behind a governed interface, acquires behavior-evidence use, or security revokes the arrangement registration.",
+    approvalSource: "QA Engineer scan-control registration 2026-12-16 under CTO freeze-seed readiness assignment; pending security-reviewer spot-adjudication",
+    presence: "required",
+    adjudicationStatus: "batch-registered by QA Engineer to prevent silent fixture-arrangement omission; pending security-reviewer spot-adjudication",
   },
 ];
 

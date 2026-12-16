@@ -418,6 +418,31 @@ async function main() {
       );
     }
 
+    const additionalPortalContractors = [
+      [2, 'Two'],
+      [3, 'Three'],
+      [4, 'Four']
+    ] as const;
+    for (const [index, ordinal] of additionalPortalContractors) {
+      const contractorId = contractors[index - 1];
+      if (!contractorId) throw new Error(`synthetic contractor ${index} seed failed`);
+      const portalUser = await db.query<{ id: string }>(
+        `insert into users(email,full_name,password_hash,status,mfa_required)
+         values($1,$2,$3,'active',false)
+         on conflict(email) do update set password_hash=excluded.password_hash,status='active',mfa_required=false
+         returning id`,
+        [`synthetic.contractor${index}@example.invalid`, `Synthetic Contractor ${ordinal}`, contractorPasswordHash]
+      );
+      const portalUserId = portalUser.rows[0]!.id;
+      await db.query('insert into organization_memberships(organization_id,user_id) values($1,$2) on conflict do nothing', [organizationId, portalUserId]);
+      await db.query(`insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id)
+        values($1,$2,'contractor','organization',$1) on conflict do nothing`, [organizationId, portalUserId]);
+      await db.query(
+        `insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active') on conflict do nothing`,
+        [organizationId, contractorId, portalUserId]
+      );
+    }
+
     for (let index = 1; index <= 5; index += 1) {
       await db.query(
         `insert into equipment_units(organization_id,owner_legal_entity_id,unit_type,unit_number,vin,model_year,make,model,status,synthetic)
