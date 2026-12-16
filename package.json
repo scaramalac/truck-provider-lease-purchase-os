@@ -37,7 +37,8 @@
     "scan:gate-c": "tsx scripts/generate-gate-c-scan-artifact.ts",
     "test:runtime-conformance": "tsx scripts/check-runtime-conformance.ts",
     "test:runtime-conformance-scratch": "tsx scripts/run-runtime-conformance-scratch.ts",
-    "scan:host-paths": "tsx scripts/host-absolute-path-scan.ts"
+    "scan:host-paths": "tsx scripts/host-absolute-path-scan.ts",
+    "scan:scrub-inventory": "tsx scripts/scrub-inventory-scan.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
