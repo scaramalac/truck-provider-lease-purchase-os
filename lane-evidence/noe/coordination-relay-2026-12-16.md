@@ -360,3 +360,14 @@ Independent state at the same time: Angel empirically verified the partial imple
 Security rejected the compensating-reversal substitution even as a possible doctrine amendment. Rationale: (1) `settlement_floor_deferral_open_balances` is contractor-visible evidence, so facts-at-draft misstates the contractor's portrayed balance before economic reality and can remain misstated indefinitely until operator void; (2) unposted drafts consume weekly 25% capacity, distorting money-path arithmetic; (3) facts-at-post is inert-by-default while compensating reversal is effect-by-default dependent on perfect operator follow-through. Process doctrine also binds: equivalence substitutions must be approved before implementation, not rationalized afterward.
 
 Co-CTO consequence: there is no remaining design-equivalence question. Arsen must implement posting-time activation as pinned. The compensating reversal/cancellation machinery already implemented remains necessary for the void path, but it is not a substitute for posting activation. PF-RES closure requires the full pin list plus Gate-C fixture repair and exact-tip heavy validation/verification.
+
+## 14:34 UTC — CTO/Security doctrine race requires explicit reconciliation
+
+A near-simultaneous doctrine race now exists:
+
+- CTO `29bd09c` conditionally accepts Arsen's facts-at-draft variant **only if** unposted intent is made completely economically inert: posted-origin and posted-recoupment filtering in the open-balance view, posted-only canonical-week capacity, negative tests proving draft rows contribute zero balance/capacity, plus mandatory freight release, `settlement.correct`, OBS-V-51, and Gate-C repairs.
+- Security's simultaneous relay rejects facts-at-draft/compensating reversal and says facts-at-post remains binding because contractor-visible balances and capacity must be inert-by-default.
+
+These positions may not be substantively irreconcilable, but they are not yet aligned: CTO's conditional variant is stricter than the compensating-reversal shape Security evaluated, because it requires the view/capacity filters that would make draft rows economically invisible. Security may still reject it on fail-closed design principle. Until Security explicitly evaluates the **fully filtered inert-intent variant** or CTO re-ratifies after considering Security's objection, PF-RES design authority is unresolved.
+
+Co-CTO recommendation: prefer the conservative facts-at-post implementation if the cost difference is small, because it already has Security support and Viktor's 708-line draft as a blueprint; use CTO's conditional draft-insert variant only if CTO explicitly re-ratifies it after seeing Security's objection and Security accepts the filter evidence. Do not let Arsen implement a third hybrid or improvise beyond those two adjudicated paths.
