@@ -224,8 +224,8 @@ async function insertSettlementPassThroughEvidence(fixture: AllocationFixture, t
       [fixture.organizationId, fixture.contractorId, fixture.contractInstanceId, `qa-allocation-statement-${fixture.tag}-${label}`]
     );
     const line = await db.query<{ id: string }>(
-      `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,purchase_schedule_id,source_reference)
-       values($1,$2,'tractor_payment','Synthetic exact installment pass-through',$3,'Synthetic affirmative pass-through authorization',$4,$5) returning id`,
+      `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,purchase_schedule_id,source_reference,waterfall_tier)
+       values($1,$2,'tractor_payment','Synthetic exact installment pass-through',$3,'Synthetic affirmative pass-through authorization',$4,$5,'equipment_payment_pass_through') returning id`,
       [fixture.organizationId, statement.rows[0]!.id, -totalCents, fixture.purchaseScheduleId, `qa-allocation-line-${fixture.tag}-${label}`]
     );
     return { settlementStatementId: statement.rows[0]!.id, settlementLineId: line.rows[0]!.id };

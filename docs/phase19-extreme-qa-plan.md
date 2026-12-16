@@ -173,7 +173,7 @@ Every criterion must be independently verified with exact-commit evidence. The a
 ### 7.3 Financial-integrity gates
 
 10. Financial-invariant adversarial suite (2.3) executed clean, including forfeiture-line non-cash enforcement and double-posting resistance.
-11. Machine/canon divergences closed — including the settlement calculator `escrow_contribution` divergence flagged in the operations runbook and assurance register.
+11. Machine/canon divergences closed — including the settlement calculator security-escrow divergence: new `escrow_contribution` inputs and line typing are machine-rejected, with pre-migration rows retained only as immutable legacy evidence.
 12. Golden financial vectors pass on the exact release commit in CI.
 13. Reconciliation controls (settlement source-to-statement, fuel linkage, integration control totals) proven read-only and fail-closed under adversarial input.
 

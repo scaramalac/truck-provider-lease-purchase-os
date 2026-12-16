@@ -40,6 +40,8 @@ const triggerProtectedRegistryTables = [
   'performance_score_snapshots',
   'purchase_credit_accruals', 'purchase_credit_resolution_events', 'purchase_payment_events',
   'purchase_payment_method_elections',
+  'settlement_floor_deferral_events',
+  'settlement_floor_deferrals',
   'signature_events',
   'signature_package_intent_records',
   'workflow_events'
@@ -287,6 +289,8 @@ describe('contractor signing database write isolation', () => {
       'ancillary_charge_correction_artifacts',
       'escrow_transactions',
       'purchase_credit_accruals', 'purchase_credit_resolution_events', 'purchase_payment_events',
+      'settlement_floor_deferral_events',
+      'settlement_floor_deferrals',
       'legal_document_approvals',
       'workflow_events',
       'document_scan_events',

@@ -328,8 +328,8 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
       contractInstanceId: fixture.contractInstanceId,
       periodStart: fixture.periodStart,
       periodEnd: fixture.periodEnd,
-      escrowContributionCents: '5000',
-      escrowBasis: 'Synthetic escrow contribution authorization',
+      maintenanceReserveContributionCents: '5000',
+      maintenanceReserveBasis: 'Synthetic maintenance reserve contribution authorization',
       finalSettlement: 'on'
     }))).rejects.toThrow('redirect:/settlements?draft=created');
     sessionState.token = null;
@@ -337,7 +337,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
     const settlementId = settlement.rows[0]!.id;
     const draftLines = await systemDb(async (db) => db.query<{ line_type: string; amount_cents: string }>(`select line_type,amount_cents::text from settlement_lines where organization_id=$1 and settlement_statement_id=$2 order by line_type`, [fixture.organizationId, settlementId]));
     expect(draftLines.rows).toContainEqual({ line_type: 'purchase_credit_forfeiture', amount_cents: '-900000' });
-    expect(draftLines.rows).toContainEqual({ line_type: 'escrow_contribution', amount_cents: '-5000' });
+    expect(draftLines.rows).toContainEqual({ line_type: 'maintenance_reserve_contribution', amount_cents: '-5000' });
 
     sessionState.token = actors.approver.token;
     await expect(approveSettlementAction(form({ settlementId }))).rejects.toThrow('redirect:/settlements?approved=1');
@@ -374,9 +374,9 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
       idempotencyKey: `rr061-post-forfeiture-${tag}`
     }))).rejects.toThrow(/termination forfeiture/);
 
-    const postedLines = await systemDb(async (db) => db.query<{ line_type: string; amount_cents: string }>(`select line_type,amount_cents::text from settlement_lines where organization_id=$1 and settlement_statement_id=$2 and line_type in ('purchase_credit_forfeiture','escrow_contribution') order by line_type`, [fixture.organizationId, settlementId]));
+    const postedLines = await systemDb(async (db) => db.query<{ line_type: string; amount_cents: string }>(`select line_type,amount_cents::text from settlement_lines where organization_id=$1 and settlement_statement_id=$2 and line_type in ('purchase_credit_forfeiture','maintenance_reserve_contribution') order by line_type`, [fixture.organizationId, settlementId]));
     expect(postedLines.rows).toEqual([
-      { line_type: 'escrow_contribution', amount_cents: '-5000' },
+      { line_type: 'maintenance_reserve_contribution', amount_cents: '-5000' },
       { line_type: 'purchase_credit_forfeiture', amount_cents: '-900000' }
     ]);
     const postedStatement = await systemDb(async (db) => db.query<{ journal_entry_id: string }>(
@@ -384,7 +384,7 @@ describe('RR-061 purchase-credit deferred-application oracle', () => {
       [fixture.organizationId, settlementId]
     ));
     const carrierAccounts = await journalAccountTotals(fixture.organizationId, postedStatement.rows[0]!.journal_entry_id);
-    expect(carrierAccounts.get('2100')).toEqual({ debit: 0, credit: 5000 });
+    expect(carrierAccounts.get('2120')).toEqual({ debit: 0, credit: 5000 });
     expect(carrierAccounts.has('2320')).toBe(false);
     expect(carrierAccounts.has('4320')).toBe(false);
 

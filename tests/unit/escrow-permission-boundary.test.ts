@@ -61,7 +61,7 @@ async function createEscrowFixture(tag: string) {
       [organizationId, `Synthetic Escrow Boundary Contractor ${tag}`]
     );
     const account = await db.query<{ id: string }>(
-      `insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'security_escrow',true) returning id`,
+      `insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'maintenance_reserve',true) returning id`,
       [organizationId, contractor.rows[0]!.id]
     );
     const contribution = await db.query<{ id: string }>(

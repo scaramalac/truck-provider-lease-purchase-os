@@ -54,8 +54,8 @@ describe('ancillary accounting lifecycle validation', () => {
           [organizationId, contractorId, `settlement-${serviceKey}`]
         );
         const line = await db.query<{ id: string }>(
-          `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,supporting_document_id,authorization_document_id,contractual_basis,ancillary_service_charge_event_id)
-           values($1,$2,'ancillary_service_charge',$3,-5000,$4,$5,$5,'Synthetic service election authorization',$6) returning id`,
+          `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,supporting_document_id,authorization_document_id,contractual_basis,ancillary_service_charge_event_id,waterfall_tier)
+           values($1,$2,'ancillary_service_charge',$3,-5000,$4,$5,$5,'Synthetic service election authorization',$6,'ancillary_optional_services') returning id`,
           [organizationId, statement.rows[0]!.id, `Lifecycle ${category}`, `line-${serviceKey}`, document.rows[0]!.id, charge.rows[0]!.id]
         );
         await db.query(`update ancillary_service_charge_events set status='settled',settlement_line_id=$3 where organization_id=$1 and id=$2`, [organizationId, charge.rows[0]!.id, line.rows[0]!.id]);

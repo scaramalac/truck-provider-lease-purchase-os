@@ -67,7 +67,7 @@ async function createFixture(tag: string) {
       [organizationId, `Synthetic Interest Netting Contractor ${tag}`]
     );
     const account = await db.query<{ id: string }>(
-      `insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'security_escrow',true) returning id`,
+      `insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'maintenance_reserve',true) returning id`,
       [organizationId, contractor.rows[0]!.id]
     );
     // 365000 principal present before the period opens -> 100 principal-days x 365000 at 5.00% -> exactly 5000 cents (period end is exclusive).

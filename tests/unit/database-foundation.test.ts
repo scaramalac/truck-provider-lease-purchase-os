@@ -201,7 +201,7 @@ describe('PostgreSQL foundation controls', () => {
     const tag = suffix();
     const result = await systemDb(async (db) => {
       const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Escrow Canonical ${tag}`]);
-      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type) values($1,$2,'security_escrow') returning id`, [organizationId, contractor.rows[0]!.id]);
+      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type) values($1,$2,'maintenance_reserve') returning id`, [organizationId, contractor.rows[0]!.id]);
       const accountId = account.rows[0]!.id;
       await db.query(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents) values
         ($1,$2,date '2026-12-01',1,'deposit',1000000,1000000,0),
@@ -219,7 +219,7 @@ describe('PostgreSQL foundation controls', () => {
     const tag = suffix();
     await systemDb(async (db) => {
       const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Escrow Invalid ${tag}`]);
-      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type) values($1,$2,'security_escrow') returning id`, [organizationId, contractor.rows[0]!.id]);
+      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type) values($1,$2,'maintenance_reserve') returning id`, [organizationId, contractor.rows[0]!.id]);
       await expect(db.query(
         `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents)
          values($1,$2,current_date,1,'interest_payment',10000,-10000,-10000)`, [organizationId, account.rows[0]!.id]
@@ -333,7 +333,7 @@ describe('PostgreSQL foundation controls', () => {
     const tag = suffix();
     await systemDb(async (db) => {
       const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Escrow Period ${tag}`]);
-      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type) values($1,$2,'security_escrow') returning id`, [organizationId, contractor.rows[0]!.id]);
+      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type) values($1,$2,'maintenance_reserve') returning id`, [organizationId, contractor.rows[0]!.id]);
       await db.query(`insert into escrow_interest_periods(organization_id,escrow_account_id,period_start,period_end) values($1,$2,date '2026-01-01',date '2026-04-01')`, [organizationId, account.rows[0]!.id]);
       await expect(db.query(`insert into escrow_interest_periods(organization_id,escrow_account_id,period_start,period_end) values($1,$2,date '2026-03-15',date '2026-07-01')`, [organizationId, account.rows[0]!.id])).rejects.toThrow(/overlapping|conflicting/);
     });
@@ -505,7 +505,7 @@ describe('PostgreSQL foundation controls', () => {
 
     const accountId = await systemDb(async (db) => {
       const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Escrow Gate ${tag}`]);
-      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'security_escrow',false) returning id`, [organizationId, contractor.rows[0]!.id]);
+      const account = await db.query<{ id: string }>(`insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'maintenance_reserve',false) returning id`, [organizationId, contractor.rows[0]!.id]);
       return account.rows[0]!.id;
     });
     await expect(systemDb(async (db) => {

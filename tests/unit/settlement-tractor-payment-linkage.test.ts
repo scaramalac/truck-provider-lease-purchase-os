@@ -564,7 +564,7 @@ describe('settlement tractor payment linkage', () => {
     expect(partialStatements.rows[0]!.count).toBe('0');
 
     const insufficientTag = suffix();
-    const insufficientFixture = await createTractorFixture(insufficientTag, { linehaulCents: 100_000 });
+    const insufficientFixture = await createTractorFixture(insufficientTag, { linehaulCents: 80_000 });
     const insufficientActors = await createActors(insufficientFixture.organizationId, insufficientTag);
     await createPassThroughElection(insufficientFixture);
     setSession(insufficientActors.preparer.token);

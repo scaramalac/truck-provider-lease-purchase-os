@@ -79,7 +79,7 @@ async function insertDocument(db: PoolClient, input: { organizationId: string; c
   return document.rows[0]!.id;
 }
 
-async function createEscrowFixture(tag: string, accountType: 'maintenance_reserve' | 'security_escrow' = 'maintenance_reserve') {
+async function createEscrowFixture(tag: string, accountType: 'maintenance_reserve' | 'tire_reserve' = 'maintenance_reserve') {
   const organizationId = await firstOrganization();
   return systemDb(async (db) => {
     const contractor = await db.query<{ id: string }>(
@@ -292,10 +292,10 @@ describe('maintenance reserve disbursement action', () => {
     await expect(processMaintenanceDisbursementAction(form({ ...baseInput, amountCents: '100001' }))).rejects.toThrow('redirect:/escrow-reserves?error=insufficient-maintenance-principal');
     expect(await maintenanceSnapshot(fixture.organizationId, fixture.accountId)).toEqual(before);
 
-    const securityFixture = await createEscrowFixture(`${tag}-security`, 'security_escrow');
-    const securityBefore = await maintenanceSnapshot(securityFixture.organizationId, securityFixture.accountId);
-    await expect(processMaintenanceDisbursementAction(form({ ...baseInput, escrowAccountId: securityFixture.accountId, supportingDocumentId: securityFixture.supportingDocumentId }))).rejects.toThrow('redirect:/escrow-reserves?error=not-maintenance-reserve');
-    expect(await maintenanceSnapshot(securityFixture.organizationId, securityFixture.accountId)).toEqual(securityBefore);
+    const tireFixture = await createEscrowFixture(`${tag}-tire`, 'tire_reserve');
+    const tireBefore = await maintenanceSnapshot(tireFixture.organizationId, tireFixture.accountId);
+    await expect(processMaintenanceDisbursementAction(form({ ...baseInput, escrowAccountId: tireFixture.accountId, supportingDocumentId: tireFixture.supportingDocumentId }))).rejects.toThrow('redirect:/escrow-reserves?error=not-maintenance-reserve');
+    expect(await maintenanceSnapshot(tireFixture.organizationId, tireFixture.accountId)).toEqual(tireBefore);
   });
 
   it('serializes concurrent disbursements so combined requests cannot exceed available reserve principal', async () => {
@@ -363,7 +363,7 @@ describe('maintenance reserve disbursement action', () => {
 
 describe('escrow reversal general-ledger correction', () => {
   async function createRefundForReversal(tag: string) {
-    const fixture = await createEscrowFixture(tag, 'security_escrow');
+    const fixture = await createEscrowFixture(tag, 'tire_reserve');
     const actors = await createActors(fixture.organizationId, tag);
     setSession(actors.approver.token);
     await expect(processEscrowRefundAction(form({
@@ -396,7 +396,7 @@ describe('escrow reversal general-ledger correction', () => {
     const evidence = await inverseJournalEvidence(fixture.organizationId, refundTransactionId, reversalTransaction.rows[0]!.id);
     expect(evidence.originalLines).toEqual([
       { code: '1000', contractor_id: null, debit_cents: '0', credit_cents: '10000' },
-      { code: '2100', contractor_id: fixture.contractorId, debit_cents: '10000', credit_cents: '0' }
+      { code: '2130', contractor_id: fixture.contractorId, debit_cents: '10000', credit_cents: '0' }
     ]);
     const audit = await systemDb(async (db) => db.query<{ chain_hash: string | null }>(
       `select chain_hash from audit_events where organization_id=$1 and action='escrow.transaction_reversed' and entity_id=$2`,
@@ -407,7 +407,7 @@ describe('escrow reversal general-ledger correction', () => {
 
   it('posts an exact inverse journal when reversing an interest accrual', async () => {
     const tag = suffix();
-    const fixture = await createEscrowFixture(tag, 'security_escrow');
+    const fixture = await createEscrowFixture(tag, 'tire_reserve');
     const actors = await createActors(fixture.organizationId, tag);
     const interestTransactionId = await systemDb(async (db) => db.query<{ id: string }>(
       `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic)

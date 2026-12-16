@@ -513,7 +513,7 @@ async function main() {
     }
 
     const contractorSummaries: Array<Record<string, unknown>> = [];
-    const escrowPlans: Array<{ spec: ContractorSpec; contractorId: string; securityAccountId: string; endDate: string }> = [];
+    const escrowPlans: Array<{ spec: ContractorSpec; contractorId: string; reserveAccountId: string; endDate: string }> = [];
     const settlementIds: string[] = [];
     const skippedInterestPeriods: Array<{ contractorIndex: number; periodStart: string; periodEnd: string; reason: string }> = [];
     const documentIds: string[] = [];
@@ -831,14 +831,14 @@ async function main() {
       }
 
       const escrowAccountIds: Record<string, string> = {};
-      for (const accountType of ['security_escrow', 'maintenance_reserve', 'tire_reserve'] as const) {
+      for (const accountType of ['maintenance_reserve', 'tire_reserve'] as const) {
         escrowAccountIds[accountType] = (await db.query<{ id: string }>(
           `insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,$3,true)
            on conflict(organization_id,contractor_id,account_type) do update set contractor_id=excluded.contractor_id returning id`,
           [organizationId, contractorId, accountType]
         )).rows[0]!.id;
       }
-      escrowPlans.push({ spec, contractorId, securityAccountId: escrowAccountIds.security_escrow!, endDate: spec.outcome === 'early_termination' ? '2026-07-15' : spec.outcome === 'early_payoff' ? '2027-06-07' : spec.outcome === 'scheduled_completion' ? '2027-07-12' : spec.outcome === 'post_title_retention' ? '2028-02-01' : '2026-04-01' });
+      escrowPlans.push({ spec, contractorId, reserveAccountId: escrowAccountIds.maintenance_reserve!, endDate: spec.outcome === 'early_termination' ? '2026-07-15' : spec.outcome === 'early_payoff' ? '2027-06-07' : spec.outcome === 'scheduled_completion' ? '2027-07-12' : spec.outcome === 'post_title_retention' ? '2028-02-01' : '2026-04-01' });
 
       for (let week = 1; week <= 8; week += 1) {
         const periodStart = addWeeks(START, week - 1);
@@ -861,7 +861,8 @@ async function main() {
             grossLinehaulCents: linehaul,
             accessorialPassThroughCents: accessorial,
             contractorPercent: terms.contractorPercent,
-            tractorPaymentCents: spec.weeklyPaymentCents,
+            revenueProducingWorkAcceptedCompleted: true,
+            tractorPaymentCents: 0,
             trailerRentalCents: terms.trailerRentalCents,
             irpChargeCents: 6500,
             eldChargeCents: week % 4 === 0 ? 20000 : 0,
@@ -874,23 +875,32 @@ async function main() {
             iftaAdministrationBasis: 'Synthetic documented IFTA administration authorization; government taxes excluded',
             maintenanceReserveBasis: 'Synthetic contractor-owned maintenance reserve authorization',
             tireReserveBasis: terms.tireIncluded ? undefined : 'Synthetic contractor-owned tire reserve authorization',
-            escrowBasis: 'Synthetic security escrow deduction authorization under Truth-in-Leasing controls',
             maintenanceReserveContributionCents: 2500,
             tireReserveContributionCents: terms.tireIncluded ? 0 : 1000,
-            escrowContributionCents: 2500,
             adjustmentCreditCents: 0,
-            adjustmentDebitCents: 0
+            adjustmentDebitCents: negativeScenario ? 50_000 : 0,
+            adjustmentDebitBasis: negativeScenario ? 'Synthetic finally determined contractor-caused damage chargeback evidence' : undefined,
+            adjustmentDebitProtectionClass: negativeScenario ? 'finally_determined_contractor_caused' : undefined
           }, sourceReference);
           settlementId = (await db.query<{ id: string }>(
-            `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,prepared_by,payment_due_date,negative_handling,final_settlement,delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,synthetic)
-             values($1,$2,$3,$4::date,$5::date,'approved',$6,$7,$8,$9,$10,'synthetic_lifecycle',$11,$12,$13::date,$14,false,$5::date,$6,$7,true) returning id`,
-            [organizationId, contractorId, contractId, periodStart, periodEnd, calculation.grossLinehaulCents, calculation.accessorialPassThroughCents, calculation.contractorCompensationCents, calculation.totalDeductionsCents, calculation.netSettlementCents, sourceReference, controller.id, addDaysIso(periodEnd, 15), calculation.negativeSettlement ? 'carrier_receivable' : 'not_negative']
+            `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,prepared_by,payment_due_date,negative_handling,final_settlement,delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,protected_floor_applied,protected_floor_cents,cash_before_recoupment_cents,protected_floor_recoupment_cap_cents,protected_floor_waterfall_proof,synthetic)
+             values($1,$2,$3,$4::date,$5::date,'approved',$6,$7,$8,$9,$10,'synthetic_lifecycle',$11,$12,$13::date,$14,false,$5::date,$6,$7,$15,$16,$17,$18,$19::jsonb,true) returning id`,
+            [organizationId, contractorId, contractId, periodStart, periodEnd, calculation.grossLinehaulCents, calculation.accessorialPassThroughCents, calculation.contractorCompensationCents, calculation.totalDeductionsCents, calculation.netSettlementCents, sourceReference, controller.id, addDaysIso(periodEnd, 15), calculation.negativeSettlement ? 'carrier_receivable' : 'not_negative', calculation.protectedFloorApplies, calculation.protectedFloorCents, calculation.cashBeforeRecoupmentCents, calculation.recoupmentCapCents, JSON.stringify(calculation.waterfallProof)]
           )).rows[0]!.id;
+          const insertedLineIdBySourceReference = new Map<string, string>();
           for (const line of calculation.lines) {
+            const insertedLine = await db.query<{ id: string }>(
+              `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,deduction_category,freight_transaction_id,floor_deferral_id,waterfall_tier)
+               values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) returning id`,
+              [organizationId, settlementId, line.lineType, line.description, line.amountCents, line.sourceReference ?? null, line.contractualBasis ?? null, line.deductionCategory ?? null, ['linehaul_revenue', 'accessorial_pass_through', 'contractor_compensation'].includes(line.lineType) ? freightId : null, line.floorDeferralId ?? null, line.waterfallTier ?? null]
+            );
+            if (line.sourceReference) insertedLineIdBySourceReference.set(line.sourceReference, insertedLine.rows[0]!.id);
+          }
+          for (const deferral of calculation.deferralsCreated) {
             await db.query(
-              `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,deduction_category,freight_transaction_id)
-               values($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
-              [organizationId, settlementId, line.lineType, line.description, line.amountCents, line.sourceReference ?? null, line.contractualBasis ?? null, line.deductionCategory ?? null, ['linehaul_revenue', 'accessorial_pass_through', 'contractor_compensation'].includes(line.lineType) ? freightId : null]
+              `insert into settlement_floor_deferrals(organization_id,contractor_id,origin_settlement_statement_id,origin_settlement_line_id,source_line_type,waterfall_tier,description,contractual_basis,amount_cents,source_reference,synthetic)
+               values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,true)`,
+              [organizationId, contractorId, settlementId, deferral.originSourceReference ? insertedLineIdBySourceReference.get(deferral.originSourceReference) ?? null : null, deferral.lineType, deferral.waterfallTier, deferral.description, deferral.contractualBasis, deferral.amountCents, deferral.sourceReference]
             );
           }
 
@@ -898,9 +908,8 @@ async function main() {
           const deductionTotal = (lineType: string) => lines.filter((line) => line.lineType === lineType).reduce((sum, line) => sum + -line.amountCents, 0);
           const maintenance = deductionTotal('maintenance_reserve_contribution');
           const tire = deductionTotal('tire_reserve_contribution');
-          const escrow = deductionTotal('escrow_contribution');
           const ifta = deductionTotal('ifta_administration_charge');
-          const reserveTotal = maintenance + tire + escrow;
+          const reserveTotal = maintenance + tire;
           const otherDeductions = calculation.totalDeductionsCents - reserveTotal - ifta;
           const net = calculation.netSettlementCents;
           const journalEntryId = await postJournal(db, {
@@ -917,7 +926,6 @@ async function main() {
               { accountCode: '5000', contractorId, debitCents: calculation.contractorCompensationCents, memo: 'Contractor compensation expense' },
               { accountCode: '2000', contractorId, creditCents: Math.max(0, net), memo: 'Net contractor settlement payable' },
               { accountCode: '1100', contractorId, debitCents: Math.max(0, -net), memo: 'Negative settlement contractor receivable' },
-              { accountCode: '2100', contractorId, creditCents: escrow, memo: 'Contractor-owned security escrow liability' },
               { accountCode: '2120', contractorId, creditCents: maintenance, memo: 'Contractor-owned maintenance reserve liability' },
               { accountCode: '2130', contractorId, creditCents: tire, memo: 'Contractor-owned tire reserve liability' },
               { accountCode: '4100', contractorId, creditCents: ifta, memo: 'IFTA commercial administration revenue; pass-through taxes excluded' },
@@ -929,11 +937,11 @@ async function main() {
           await db.query(`update freight_transactions set status='settled',settlement_statement_id=$3 where organization_id=$1 and contractor_id=$2 and external_record_id=$4`, [organizationId, contractorId, settlementId, freightExternalId]);
 
           const reserveLines = await db.query<{ id: string; line_type: string; amount_cents: string; source_reference: string }>(
-            `select id,line_type,amount_cents::text,source_reference from settlement_lines where organization_id=$1 and settlement_statement_id=$2 and line_type in ('maintenance_reserve_contribution','tire_reserve_contribution','escrow_contribution')`,
+            `select id,line_type,amount_cents::text,source_reference from settlement_lines where organization_id=$1 and settlement_statement_id=$2 and line_type in ('maintenance_reserve_contribution','tire_reserve_contribution')`,
             [organizationId, settlementId]
           );
           for (const reserveLine of reserveLines.rows) {
-            const accountType = reserveLine.line_type === 'escrow_contribution' ? 'security_escrow' : reserveLine.line_type === 'maintenance_reserve_contribution' ? 'maintenance_reserve' : 'tire_reserve';
+            const accountType = reserveLine.line_type === 'maintenance_reserve_contribution' ? 'maintenance_reserve' : 'tire_reserve';
             const accountId = escrowAccountIds[accountType]!;
             const contributionSource = `${reserveLine.source_reference}:reserve-transaction`;
             const exists = await existingId(db, `select id from escrow_transactions where organization_id=$1 and source_reference=$2`, [organizationId, contributionSource]);
@@ -1361,12 +1369,12 @@ async function main() {
     }
     await ensureLifecycleEvent(db, organizationId, contractor4, owner.id, 'settlement_dispute_resolved', '2026-02-23', { settlementId: negativeSettlement, automaticPunitiveAction: false });
 
-    const security4 = (await one<{ id: string }>(db, `select id from escrow_accounts where organization_id=$1 and contractor_id=$2 and account_type='security_escrow'`, [organizationId, contractor4])).id;
+    const reserve4 = (await one<{ id: string }>(db, `select id from escrow_accounts where organization_id=$1 and contractor_id=$2 and account_type='maintenance_reserve'`, [organizationId, contractor4])).id;
     const partialRefundDocId = await ensureDocument(db, {
       organizationId,
       contractorId: contractor4,
       ownerType: 'escrow',
-      ownerId: security4,
+      ownerId: reserve4,
       filename: `${SIM}-partial-escrow-refund-4.txt`,
       text: 'Synthetic partial escrow refund evidence. This intentionally remains incomplete and overdue for KPI control testing.',
       immutableGenerated: true,
@@ -1375,11 +1383,11 @@ async function main() {
     documentIds.push(partialRefundDocId);
     const partialRefundSource = `${SIM}-partial-refund-4`;
     if (!(await existingId(db, `select id from escrow_transactions where organization_id=$1 and source_reference=$2`, [organizationId, partialRefundSource]))) {
-      const seq = Number((await one<{ next: string }>(db, `select coalesce(max(sequence_number),0)+1 next from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, security4])).next);
+      const seq = Number((await one<{ next: string }>(db, `select coalesce(max(sequence_number),0)+1 next from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, reserve4])).next);
       await db.query(
         `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,supporting_document_id,authorized_by,approved_by,source_reference,synthetic)
          values($1,$2,date '2026-04-05',$3,'refund',5000,-5000,0,'Synthetic partial escrow refund; account intentionally remains open',$4,$5,$6,$7,true)`,
-        [organizationId, security4, seq, partialRefundDocId, controller.id, owner.id, partialRefundSource]
+        [organizationId, reserve4, seq, partialRefundDocId, controller.id, owner.id, partialRefundSource]
       );
       journalEntryIds.push(await postJournal(db, {
         organizationId,
@@ -1392,12 +1400,12 @@ async function main() {
         approvedBy: owner.id,
         postedBy: poster.id,
         lines: [
-          { accountCode: '2100', contractorId: contractor4, debitCents: 5000, memo: 'Reduce contractor-owned escrow principal liability' },
+          { accountCode: '2120', contractorId: contractor4, debitCents: 5000, memo: 'Reduce contractor-owned reserve principal liability' },
           { accountCode: '1000', contractorId: contractor4, creditCents: 5000, memo: 'Synthetic partial refund cash evidence only' }
         ]
       }));
     }
-    await db.query(`update escrow_accounts set status='closing',termination_date=date '2026-04-01',internal_refund_due_date=date '2026-04-10',legal_refund_due_date=date '2026-04-16',refund_status='pending',final_accounting_document_id=$3 where organization_id=$1 and id=$2`, [organizationId, security4, partialRefundDocId]);
+    await db.query(`update escrow_accounts set status='closing',termination_date=date '2026-04-01',internal_refund_due_date=date '2026-04-10',legal_refund_due_date=date '2026-04-16',refund_status='pending',final_accounting_document_id=$3 where organization_id=$1 and id=$2`, [organizationId, reserve4, partialRefundDocId]);
 
     const maintenanceAccount4 = (await one<{ id: string }>(db, `select id from escrow_accounts where organization_id=$1 and contractor_id=$2 and account_type='maintenance_reserve'`, [organizationId, contractor4])).id;
     const maintenanceDocId = await ensureDocument(db, {
@@ -1455,16 +1463,16 @@ async function main() {
         const nextQuarter = quarterStarts[quarterIndex + 1]!;
         const periodEnd = nextQuarter < plan.endDate ? nextQuarter : plan.endDate;
         if (periodEnd <= periodStart) continue;
-        const existingPeriod = await existingId(db, `select id from escrow_interest_periods where organization_id=$1 and escrow_account_id=$2 and period_start=$3::date and period_end=$4::date`, [organizationId, plan.securityAccountId, periodStart, periodEnd]);
+        const existingPeriod = await existingId(db, `select id from escrow_interest_periods where organization_id=$1 and escrow_account_id=$2 and period_start=$3::date and period_end=$4::date`, [organizationId, plan.reserveAccountId, periodStart, periodEnd]);
         if (existingPeriod) continue;
-        const overlappingPeriod = await existingId(db, `select id from escrow_interest_periods where organization_id=$1 and escrow_account_id=$2 and period_range && daterange($3::date,$4::date,'[)') limit 1`, [organizationId, plan.securityAccountId, periodStart, periodEnd]);
+        const overlappingPeriod = await existingId(db, `select id from escrow_interest_periods where organization_id=$1 and escrow_account_id=$2 and period_range && daterange($3::date,$4::date,'[)') limit 1`, [organizationId, plan.reserveAccountId, periodStart, periodEnd]);
         if (overlappingPeriod) {
           skippedInterestPeriods.push({ contractorIndex: plan.spec.index, periodStart, periodEnd, reason: 'pre-existing escrow interest period in synthetic database' });
           continue;
         }
         const transactions = await db.query<{ transaction_date: string; principal_effect_cents: string }>(
           `select transaction_date::text,principal_effect_cents::text from escrow_transactions where organization_id=$1 and escrow_account_id=$2 and transaction_date<$3::date order by transaction_date,sequence_number`,
-          [organizationId, plan.securityAccountId, periodEnd]
+          [organizationId, plan.reserveAccountId, periodEnd]
         );
         const daily = calculateDailyPrincipalBalances(transactions.rows, periodStart, periodEnd);
         const interest = calculateExactSimpleInterestCents(daily, RATE);
@@ -1472,16 +1480,16 @@ async function main() {
         const interestPeriodId = (await db.query<{ id: string }>(
           `insert into escrow_interest_periods(organization_id,escrow_account_id,period_start,period_end,treasury_rate_record_id,treasury_rate_percent,applicable_rate_percent,day_count_convention,interest_convention,methodology_status,interest_cents,principal_day_cents,calculation_evidence,verified_by,verified_at)
            values($1,$2,$3::date,$4::date,$5,$6,$6,'actual/actual leap-year aware, end-exclusive','simple','provisional',$7,$8,$9::jsonb,$10,now()) returning id`,
-          [organizationId, plan.securityAccountId, periodStart, periodEnd, treasuryRecordId, RATE, interest.interestCents.toString(), interest.principalDayCents.toString(), JSON.stringify({ simulation: SIM, roundingRule: interest.roundingRule, dailyRows: daily.length, syntheticOnly: true }), owner.id]
+          [organizationId, plan.reserveAccountId, periodStart, periodEnd, treasuryRecordId, RATE, interest.interestCents.toString(), interest.principalDayCents.toString(), JSON.stringify({ simulation: SIM, roundingRule: interest.roundingRule, dailyRows: daily.length, syntheticOnly: true }), owner.id]
         )).rows[0]!.id;
         if (interest.interestCents > 0n) {
           const sourceReference = `${SIM}-interest-${plan.spec.index}-${periodStart}-${periodEnd}`;
-          const seq = Number((await one<{ next: string }>(db, `select coalesce(max(sequence_number),0)+1 next from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, plan.securityAccountId])).next);
+          const seq = Number((await one<{ next: string }>(db, `select coalesce(max(sequence_number),0)+1 next from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, plan.reserveAccountId])).next);
           const amount = Number(interest.interestCents);
           const transactionId = (await db.query<{ id: string }>(
             `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,authorized_by,approved_by,source_reference,synthetic)
              values($1,$2,$3::date,$4,'interest_accrual',$5,0,$5,'Synthetic exact daily-principal Treasury-based interest accrual',$6,$7,$8,true) returning id`,
-            [organizationId, plan.securityAccountId, periodEnd, seq, amount, controller.id, owner.id, sourceReference]
+            [organizationId, plan.reserveAccountId, periodEnd, seq, amount, controller.id, owner.id, sourceReference]
           )).rows[0]!.id;
           await db.query(`insert into escrow_interest_postings(organization_id,escrow_interest_period_id,escrow_transaction_id,posting_type,amount_cents) values($1,$2,$3,'accrual',$4) on conflict do nothing`, [organizationId, interestPeriodId, transactionId, amount]);
           journalEntryIds.push(await postJournal(db, {
@@ -1503,12 +1511,12 @@ async function main() {
       }
     }
 
-    const security3 = (await one<{ id: string }>(db, `select id from escrow_accounts where organization_id=$1 and contractor_id=$2 and account_type='security_escrow'`, [organizationId, contractor3])).id;
+    const reserve3 = (await one<{ id: string }>(db, `select id from escrow_accounts where organization_id=$1 and contractor_id=$2 and account_type='maintenance_reserve'`, [organizationId, contractor3])).id;
     const finalAccountingDocId = await ensureDocument(db, {
       organizationId,
       contractorId: contractor3,
       ownerType: 'escrow',
-      ownerId: security3,
+      ownerId: reserve3,
       filename: `${SIM}-final-escrow-accounting-3.txt`,
       text: 'Synthetic final escrow accounting and refund evidence. No real escrow funds moved.',
       immutableGenerated: true,
@@ -1517,14 +1525,14 @@ async function main() {
     documentIds.push(finalAccountingDocId);
     const refundSource = `${SIM}-final-refund-3`;
     if (!(await existingId(db, `select id from escrow_transactions where organization_id=$1 and source_reference=$2`, [organizationId, refundSource]))) {
-      const balances = await one<{ principal: string; interest: string }>(db, `select coalesce(sum(principal_effect_cents),0)::text principal,coalesce(sum(interest_effect_cents),0)::text interest from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, security3]);
-      let seq = Number((await one<{ next: string }>(db, `select coalesce(max(sequence_number),0)+1 next from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, security3])).next);
+      const balances = await one<{ principal: string; interest: string }>(db, `select coalesce(sum(principal_effect_cents),0)::text principal,coalesce(sum(interest_effect_cents),0)::text interest from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, reserve3]);
+      let seq = Number((await one<{ next: string }>(db, `select coalesce(max(sequence_number),0)+1 next from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, reserve3])).next);
       const interestBalance = Number(balances.interest);
       if (interestBalance > 0) {
         await db.query(
           `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,approved_by,source_reference,synthetic)
            values($1,$2,date '2026-07-15',$3,'interest_payment',$4,0,$5,'Synthetic final interest payment before principal refund',$6,$7,true)`,
-          [organizationId, security3, seq, interestBalance, -interestBalance, owner.id, `${refundSource}-interest-payment`]
+          [organizationId, reserve3, seq, interestBalance, -interestBalance, owner.id, `${refundSource}-interest-payment`]
         );
         journalEntryIds.push(await postJournal(db, {
           organizationId,
@@ -1548,7 +1556,7 @@ async function main() {
       await db.query(
         `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,supporting_document_id,authorized_by,approved_by,source_reference,synthetic)
          values($1,$2,date '2026-07-15',$3,'refund',$4,$5,0,'Synthetic final escrow principal refund within 15 days',$6,$7,$8,$9,true)`,
-        [organizationId, security3, seq, principalBalance, -principalBalance, finalAccountingDocId, controller.id, owner.id, refundSource]
+        [organizationId, reserve3, seq, principalBalance, -principalBalance, finalAccountingDocId, controller.id, owner.id, refundSource]
       );
       journalEntryIds.push(await postJournal(db, {
         organizationId,
@@ -1561,13 +1569,13 @@ async function main() {
         approvedBy: owner.id,
         postedBy: poster.id,
         lines: [
-          { accountCode: '2100', contractorId: contractor3, debitCents: principalBalance, memo: 'Reduce contractor-owned escrow principal liability' },
+          { accountCode: '2120', contractorId: contractor3, debitCents: principalBalance, memo: 'Reduce contractor-owned reserve principal liability' },
           { accountCode: '1000', contractorId: contractor3, creditCents: principalBalance, memo: 'Synthetic refund cash evidence only' }
         ]
       }));
       await db.query(
         `update escrow_accounts set status='closed',closed_at=now(),termination_date=date '2026-07-06',internal_refund_due_date=date '2026-07-13',legal_refund_due_date=date '2026-07-21',refund_status='paid',final_accounting_document_id=$3 where organization_id=$1 and id=$2`,
-        [organizationId, security3, finalAccountingDocId]
+        [organizationId, reserve3, finalAccountingDocId]
       );
       await ensureLifecycleEvent(db, organizationId, contractor3, owner.id, 'final_escrow_refund_completed', '2026-07-15', { principalCents: principalBalance, interestCents: interestBalance, refundWithinDays: 9 });
     }
@@ -1648,7 +1656,7 @@ async function main() {
          select sl.id from settlement_lines sl
          join settlement_statements ss on ss.id=sl.settlement_statement_id and ss.organization_id=sl.organization_id
          left join escrow_transactions et on et.settlement_line_id=sl.id and et.organization_id=sl.organization_id
-         where sl.organization_id=$1 and ss.source_reference like $2 and sl.line_type in ('maintenance_reserve_contribution','tire_reserve_contribution','escrow_contribution')
+         where sl.organization_id=$1 and ss.source_reference like $2 and sl.line_type in ('maintenance_reserve_contribution','tire_reserve_contribution')
          group by sl.id,sl.amount_cents having coalesce(sum(et.amount_cents),0) <> -sl.amount_cents
        ) x`,
       [organizationId, `${SIM}-settlement-%`]

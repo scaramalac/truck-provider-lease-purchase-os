@@ -47,11 +47,11 @@ async function createPostedSettlementFixture(tag: string, contractorLegalNameOve
     );
     const statementId = statement.rows[0]!.id;
     await db.query(
-      `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis)
+      `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,waterfall_tier)
        values
-        ($1,$2,'linehaul_revenue','Linehaul settlement compensation',725000,$3,'approved freight control total'),
-        ($1,$2,'accessorial_pass_through','Accessorial pass-through compensation',125000,$3,'approved freight control total'),
-        ($1,$2,'maintenance_reserve_contribution','Maintenance reserve contribution',-50000,$3,'signed maintenance reserve election')`,
+        ($1,$2,'linehaul_revenue','Linehaul settlement compensation',725000,$3,'approved freight control total',null),
+        ($1,$2,'accessorial_pass_through','Accessorial pass-through compensation',125000,$3,'approved freight control total',null),
+        ($1,$2,'maintenance_reserve_contribution','Maintenance reserve contribution',-50000,$3,'signed maintenance reserve election','mileage_based_reserves')`,
       [organizationId, statementId, `portal-view-${tag}`]
     );
     await db.query(

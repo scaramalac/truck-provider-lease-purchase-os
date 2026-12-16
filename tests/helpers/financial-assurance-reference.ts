@@ -2,6 +2,7 @@ type SettlementReferenceInput = {
   grossLinehaulCents: number;
   accessorialPassThroughCents: number;
   contractorPercent: number;
+  revenueProducingWorkAcceptedCompleted: boolean;
   tractorPaymentCents: number;
   trailerRentalCents: number;
   irpChargeCents: number;
@@ -13,9 +14,9 @@ type SettlementReferenceInput = {
   authorizedDeductionCents: number;
   maintenanceReserveContributionCents: number;
   tireReserveContributionCents: number;
-  escrowContributionCents: number;
   adjustmentCreditCents: number;
   adjustmentDebitCents: number;
+  adjustmentDebitProtectionClass?: string;
   ancillaryServiceCharges?: Array<{ amountCents: number }>;
 };
 
@@ -23,23 +24,42 @@ export function referenceSettlement(input: SettlementReferenceInput) {
   const percentBasisPoints = BigInt(Math.round(input.contractorPercent * 100));
   const linehaulCompensationCents = Number((BigInt(input.grossLinehaulCents) * percentBasisPoints + 5000n) / 10000n);
   const contractorCompensationCents = linehaulCompensationCents + input.accessorialPassThroughCents;
-  const fixedDeductions = [
-    input.tractorPaymentCents,
-    input.trailerRentalCents,
-    input.irpChargeCents,
-    input.eldChargeCents,
-    input.fuelAdministrationChargeCents,
-    input.insuranceChargeCents,
-    input.iftaAdministrationChargeCents,
-    input.supplementalInsuranceChargeCents,
-    input.authorizedDeductionCents,
-    input.maintenanceReserveContributionCents,
-    input.tireReserveContributionCents,
-    input.escrowContributionCents,
-    input.adjustmentDebitCents
-  ];
-  const ancillaryDeductionCents = (input.ancillaryServiceCharges ?? []).reduce((sum, charge) => sum + charge.amountCents, 0);
-  const totalDeductionsCents = fixedDeductions.reduce((sum, amount) => sum + amount, 0) + ancillaryDeductionCents;
+  const protectedFloorApplies = input.revenueProducingWorkAcceptedCompleted && input.grossLinehaulCents > 0;
+  const floorBasisPoints = 1000n;
+  const protectedFloorCents = protectedFloorApplies ? Number((BigInt(input.grossLinehaulCents) * floorBasisPoints + 5000n) / 10000n) : 0;
+  let cashBeforeRecoupmentCents = contractorCompensationCents;
+  let totalDeductionsCents = 0;
+  let tractorPaymentLineCents = 0;
+  let adjustmentDebitLineCents = 0;
+
+  const collect = (amountCents: number, treatment: 'nondeferrable' | 'deferrable' | 'reserve') => {
+    if (amountCents <= 0) return 0;
+    let collectedCents = amountCents;
+    if (treatment === 'reserve') {
+      const thresholdCents = protectedFloorApplies ? protectedFloorCents : 0;
+      collectedCents = cashBeforeRecoupmentCents - amountCents < thresholdCents ? 0 : amountCents;
+    } else if (treatment === 'deferrable' && protectedFloorApplies && cashBeforeRecoupmentCents - amountCents < protectedFloorCents) {
+      collectedCents = Math.max(0, cashBeforeRecoupmentCents - protectedFloorCents);
+    }
+    cashBeforeRecoupmentCents -= collectedCents;
+    totalDeductionsCents += collectedCents;
+    return collectedCents;
+  };
+
+  collect(input.fuelAdministrationChargeCents, 'deferrable');
+  tractorPaymentLineCents = collect(input.tractorPaymentCents, 'nondeferrable');
+  collect(input.trailerRentalCents, 'deferrable');
+  collect(input.eldChargeCents, 'deferrable');
+  collect(input.insuranceChargeCents, 'deferrable');
+  collect(input.supplementalInsuranceChargeCents, 'deferrable');
+  const ancillaryDeductionCents = (input.ancillaryServiceCharges ?? []).reduce((sum, charge) => sum + collect(charge.amountCents, 'deferrable'), 0);
+  collect(input.irpChargeCents, 'deferrable');
+  collect(input.iftaAdministrationChargeCents, 'deferrable');
+  collect(input.maintenanceReserveContributionCents, 'reserve');
+  collect(input.tireReserveContributionCents, 'reserve');
+  collect(input.authorizedDeductionCents, 'deferrable');
+  adjustmentDebitLineCents = collect(input.adjustmentDebitCents, input.adjustmentDebitProtectionClass === 'carrier_controlled_market_driven' ? 'deferrable' : 'nondeferrable');
+
   const netSettlementCents = contractorCompensationCents - totalDeductionsCents + input.adjustmentCreditCents;
   return {
     linehaulCompensationCents,
@@ -49,7 +69,9 @@ export function referenceSettlement(input: SettlementReferenceInput) {
     ancillaryDeductionCents,
     netSettlementCents,
     negativeSettlement: netSettlementCents < 0,
-    negativeHandling: netSettlementCents < 0 ? 'requires_review' : 'not_negative'
+    negativeHandling: netSettlementCents < 0 ? 'requires_review' : 'not_negative',
+    tractorPaymentLineCents: -tractorPaymentLineCents,
+    adjustmentDebitLineCents: -adjustmentDebitLineCents
   };
 }
 

@@ -80,14 +80,14 @@ async function createFixture(tag: string) {
       [organizationId, `Synthetic Interest Concurrency Contractor ${tag}`]
     );
     const account = await db.query<{ id: string }>(
-      `insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'security_escrow',true) returning id`,
+      `insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'maintenance_reserve',true) returning id`,
       [organizationId, contractor.rows[0]!.id]
     );
     // 365000 principal before the period opens — 100 principal-days at 5.00%
     // yields exactly 5000 cents of accrual for a 2026-01-01..2026-04-11 period.
     await db.query(
       `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic)
-       values($1,$2,date '2025-12-01',1,'contribution',365000,365000,0,'Synthetic security escrow principal',true)`,
+       values($1,$2,date '2025-12-01',1,'contribution',365000,365000,0,'Synthetic maintenance reserve principal',true)`,
       [organizationId, account.rows[0]!.id]
     );
     const rate = await db.query<{ id: string }>(

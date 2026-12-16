@@ -53,6 +53,8 @@ const rlsRequiredTables = [
   'contract_instances',
   'settlement_statements',
   'settlement_lines',
+  'settlement_floor_deferrals',
+  'settlement_floor_deferral_events',
   'escrow_accounts',
   'escrow_transactions',
   'legal_workflow_instances',
@@ -529,7 +531,7 @@ async function main() {
 
     const settlementLinesMissing = tableCounts.get('settlement_lines') === -1;
     const unsupportedDeductionLines = settlementLinesMissing ? null : await scalar(db, `select count(*)::text as count from settlement_lines
-      where line_type in ('tractor_payment','trailer_rental','irp_charge','eld_charge','fuel_administration_charge','insurance_charge','ifta_administration_charge','supplemental_insurance_charge','ancillary_service_charge','authorized_deduction','maintenance_reserve_contribution','tire_reserve_contribution','escrow_contribution')
+      where line_type in ('tractor_payment','trailer_rental','irp_charge','eld_charge','fuel_administration_charge','insurance_charge','ifta_administration_charge','supplemental_insurance_charge','ancillary_service_charge','authorized_deduction','maintenance_reserve_contribution','tire_reserve_contribution','legacy_security_escrow_contribution','protected_floor_recoupment')
         and amount_cents < 0
         and nullif(btrim(coalesce(contractual_basis,'')), '') is null`);
     checks.push(check(
@@ -553,6 +555,20 @@ async function main() {
       fixtureStatementsWithoutJournal ? `${fixtureStatementsWithoutJournal} synthetic performance fixture statements are marked posted without journal linkage` : 'Posted synthetic statements have journal linkage',
       `synthetic_performance_fixture_posted_without_journal=${fixtureStatementsWithoutJournal}`,
       fixtureStatementsWithoutJournal ? 'Either generate fixture accounting entries or relabel fixtures so posted operational settlements are not confused with unposted performance data.' : undefined
+    ));
+
+    const prohibitedSecurityEscrowRows = await scalar(db, `select count(*)::text as count from (
+      select 1 from settlement_lines where line_type='escrow_contribution'
+      union all
+      select 1 from escrow_accounts where account_type='security_escrow'
+    ) prohibited_security_escrow_rows`);
+    checks.push(check(
+      'FIN-004',
+      'Financial integrity',
+      prohibitedSecurityEscrowRows ? 'fail' : 'pass',
+      prohibitedSecurityEscrowRows ? `${prohibitedSecurityEscrowRows} prohibited security-escrow account/deduction rows remain` : 'No active security-escrow account or deduction typing remains',
+      `prohibited_security_escrow_rows=${prohibitedSecurityEscrowRows}`,
+      prohibitedSecurityEscrowRows ? 'Apply the protected-floor waterfall migration and investigate any security-escrow rows before financial signoff; do not delete historical evidence.' : undefined
     ));
 
     const expectedManifestEntries = (JSON.parse(readFileSync(path.join(process.cwd(), 'legal-package/phase11-legal-document-manifest.json'), 'utf8')) as { documents: unknown[] }).documents.length;

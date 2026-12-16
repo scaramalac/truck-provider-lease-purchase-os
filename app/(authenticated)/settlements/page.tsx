@@ -23,11 +23,11 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     );
     const freight = await db.query(`select f.id,c.legal_name,f.external_record_id,f.freight_date::text,f.linehaul_cents::text,f.accessorial_cents::text,f.loaded_miles::text,f.empty_miles::text,f.status,f.settlement_statement_id from freight_transactions f join contractors c on c.id=f.contractor_id and c.organization_id=f.organization_id where f.organization_id=$1 order by f.created_at desc limit 100`, [context.organizationId]);
     const settlements = await db.query(
-      `select ss.id,c.legal_name,ss.period_start::text,ss.period_end::text,ss.status,ss.gross_linehaul_cents::text,ss.accessorial_pass_through_cents::text,ss.contractor_compensation_cents::text,ss.total_deductions_cents::text,ss.net_settlement_cents::text,ss.payment_due_date::text,ss.negative_handling,ss.journal_entry_id,ss.synthetic
+      `select ss.id,c.legal_name,ss.period_start::text,ss.period_end::text,ss.status,ss.gross_linehaul_cents::text,ss.accessorial_pass_through_cents::text,ss.contractor_compensation_cents::text,ss.total_deductions_cents::text,ss.net_settlement_cents::text,ss.payment_due_date::text,ss.negative_handling,ss.journal_entry_id,ss.synthetic,ss.protected_floor_applied,ss.protected_floor_cents::text,ss.cash_before_recoupment_cents::text,ss.protected_floor_recoupment_cap_cents::text
          from settlement_statements ss join contractors c on c.id=ss.contractor_id and c.organization_id=ss.organization_id
         where ss.organization_id=$1 order by ss.created_at desc limit 100`, [context.organizationId]
     );
-    const lines = await db.query(`select sl.line_type,sl.description,sl.amount_cents::text,sl.contractual_basis,ss.id statement_id from settlement_lines sl join settlement_statements ss on ss.id=sl.settlement_statement_id and ss.organization_id=sl.organization_id where sl.organization_id=$1 order by sl.created_at desc limit 150`, [context.organizationId]);
+    const lines = await db.query(`select sl.line_type,sl.description,sl.amount_cents::text,sl.contractual_basis,sl.waterfall_tier,sl.floor_deferral_id,ss.id statement_id from settlement_lines sl join settlement_statements ss on ss.id=sl.settlement_statement_id and ss.organization_id=sl.organization_id where sl.organization_id=$1 order by sl.created_at desc limit 150`, [context.organizationId]);
     const reconciliations = await db.query(`select reconciliation_type,period_start::text,period_end::text,source_control_total_cents::text,ledger_control_total_cents::text,variance_cents::text,status from reconciliation_records where organization_id=$1 order by created_at desc limit 50`, [context.organizationId]);
     const correctionCandidates = await db.query(
       `select ce.id charge_event_id,link.cycle_number,ss.id settlement_statement_id,sl.id settlement_line_id,c.legal_name,ce.invoice_number,ce.revenue_classification,ce.classification_provenance,sl.amount_cents::text,
@@ -56,6 +56,9 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     'duplicate-settlement': 'Settlement rejected: a statement or deduction source reference already exists.',
     'no-approved-freight': 'No approved unallocated freight transactions exist for that contractor, contract, and period.',
     'deduction-basis-required': 'Deduction rejected: documented contractual or legal basis is required.',
+    'invalid-chargeback-protection-class': 'Chargeback-like debit rejected: the submitted protection classification is not recognized.',
+    'chargeback-protection-class-required': 'Chargeback-like debit rejected: choose the explicit protection classification before settlement.',
+    'disputed-chargeback-frozen': 'Disputed chargeback rejected: collection remains frozen while the good-faith dispute is pending.',
     'not-approvable': 'Only draft or pending-review settlements can be approved.',
     'separation-of-duties': 'The preparer cannot approve the same settlement.',
     'negative-handling-required': 'Negative settlements require an approved handling method before approval.',
@@ -69,9 +72,9 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
   const settlementTableRows = data.settlements.rows.map((row) => ({
     id: row.id,
     searchText: [row.legal_name, row.period_start, row.period_end, row.status, row.negative_handling, row.synthetic ? 'synthetic' : 'production'].filter(Boolean).join(' '),
-    sortValues: [row.legal_name, row.period_start, row.status, Number(row.gross_linehaul_cents), Number(row.accessorial_pass_through_cents), Number(row.contractor_compensation_cents), Number(row.total_deductions_cents), Number(row.net_settlement_cents), row.payment_due_date ?? '', row.negative_handling ?? '', row.journal_entry_id ? 'posted balanced entry' : '', ''],
+    sortValues: [row.legal_name, row.period_start, row.status, Number(row.gross_linehaul_cents), Number(row.accessorial_pass_through_cents), Number(row.contractor_compensation_cents), row.protected_floor_applied ? Number(row.protected_floor_cents) : -1, Number(row.total_deductions_cents), Number(row.net_settlement_cents), row.payment_due_date ?? '', row.negative_handling ?? '', row.journal_entry_id ? 'posted balanced entry' : '', ''],
     cells: [
-      row.legal_name, `${row.period_start} – ${row.period_end}`, <span key={row.id}><Pill tone={row.status === 'posted' ? 'green' : row.status === 'approved' ? 'blue' : 'amber'}>{row.status}</Pill>{row.synthetic ? <><br /><Pill tone="amber">synthetic</Pill></> : null}</span>, money(row.gross_linehaul_cents), money(row.accessorial_pass_through_cents), money(row.contractor_compensation_cents), money(row.total_deductions_cents), money(row.net_settlement_cents), row.payment_due_date ?? '—', row.negative_handling ?? '—', row.journal_entry_id ? 'posted balanced entry' : '—',
+      row.legal_name, `${row.period_start} – ${row.period_end}`, <span key={row.id}><Pill tone={row.status === 'posted' ? 'green' : row.status === 'approved' ? 'blue' : 'amber'}>{row.status}</Pill>{row.synthetic ? <><br /><Pill tone="amber">synthetic</Pill></> : null}</span>, money(row.gross_linehaul_cents), money(row.accessorial_pass_through_cents), money(row.contractor_compensation_cents), row.protected_floor_applied ? money(row.protected_floor_cents) : 'not applicable', money(row.total_deductions_cents), money(row.net_settlement_cents), row.payment_due_date ?? '—', row.negative_handling ?? '—', row.journal_entry_id ? 'posted balanced entry' : '—',
       <span key={`${row.id}-actions`} className="space-y-2"><a className="block font-semibold text-primary" href={`/settlements/${row.id}`}>View statement</a>
         {row.status === 'draft' && context.permissions.has('settlement.approve') ? <form action={approveSettlementAction} className="flex gap-2"><input type="hidden" name="settlementId" value={row.id} /><select aria-label="Negative settlement handling" className="input-compact" name="negativeHandling"><option value="">negative handling</option><option value="carrier_receivable">carrier receivable</option><option value="deduct_future_settlement">deduct future settlement</option></select><button className="text-primary" type="submit">Approve</button></form> : null}
         {row.status === 'approved' && context.permissions.has('settlement.post') ? <form action={postSettlementAction}><input type="hidden" name="settlementId" value={row.id} /><button className="text-primary" type="submit">Post ledger</button></form> : null}
@@ -99,7 +102,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
       </Card> : null}
 
       {context.permissions.has('settlement.draft') ? <Card title="Create synthetic weekly settlement draft">
-        <p className="mb-3 text-xs text-muted">Program compensation, trailer rent, tractor payment, IRP, and ELD are calculated from the exact contract/program configuration. Accessorials pass through at 100%. Other deductions require cent amounts and documented authorization.</p>
+        <p className="mb-3 text-xs text-muted">Program compensation, trailer rent, tractor payment, IRP, and ELD are calculated from the exact contract/program configuration. Accessorials pass through at 100%. Other deductions require cent amounts, documented authorization, and explicit chargeback protection classification. The protected 10% floor is machine-enforced; reserves are skipped rather than deferred. Security-escrow deductions are prohibited and no input is accepted.</p>
         <form action={createSettlementDraftAction} className="grid gap-3 md:grid-cols-2">
           <Field label="Contractor"><select className={inputClass} name="contractorId" required>{data.contractors.rows.map((row) => <option key={row.id} value={row.id}>{row.legal_name}</option>)}</select></Field>
           <Field label="Contract"><select className={inputClass} name="contractInstanceId" required>{data.contracts.rows.map((row) => <option key={row.id} value={row.id}>{row.legal_name} — {row.label}</option>)}</select></Field>
@@ -115,23 +118,23 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
           <Field label="Supplemental insurance basis"><input className={inputClass} name="supplementalInsuranceBasis" placeholder="Voluntary enrollment required when nonzero" /></Field>
           <Field label="Other authorized deduction cents"><input className={inputClass} name="authorizedDeductionCents" inputMode="numeric" defaultValue="0" /></Field>
           <Field label="Other deduction contractual/legal basis"><input className={inputClass} name="authorizedDeductionBasis" placeholder="Required when other deduction is nonzero" /></Field>
+          <Field label="Other deduction protection class"><select className={inputClass} name="authorizedDeductionProtectionClass"><option value="">Select explicit class</option><option value="carrier_controlled_market_driven">Carrier-controlled market-driven</option><option value="independent_lessor_obligation">Independent lessor obligation</option><option value="fraud_or_intentional_damage">Fraud or intentional damage</option><option value="finally_determined_contractor_caused">Finally determined contractor-caused</option><option value="disputed_chargeback">Disputed chargeback - collection frozen</option></select></Field>
           <Field label="Maintenance reserve cents"><input className={inputClass} name="maintenanceReserveContributionCents" inputMode="numeric" defaultValue="0" /></Field>
           <Field label="Maintenance reserve basis"><input className={inputClass} name="maintenanceReserveBasis" placeholder="Required when amount is nonzero" /></Field>
           <Field label="Tire reserve cents"><input className={inputClass} name="tireReserveContributionCents" inputMode="numeric" defaultValue="0" /></Field>
           <Field label="Tire reserve basis"><input className={inputClass} name="tireReserveBasis" placeholder="Required when amount is nonzero" /></Field>
-          <Field label="Security escrow cents"><input className={inputClass} name="escrowContributionCents" inputMode="numeric" defaultValue="0" /></Field>
-          <Field label="Security escrow basis"><input className={inputClass} name="escrowBasis" placeholder="Required when amount is nonzero" /></Field>
           <Field label="Adjustment credit cents"><input className={inputClass} name="adjustmentCreditCents" inputMode="numeric" defaultValue="0" /></Field>
           <Field label="Adjustment credit basis"><input className={inputClass} name="adjustmentCreditBasis" placeholder="Required when amount is nonzero" /></Field>
           <Field label="Adjustment debit cents"><input className={inputClass} name="adjustmentDebitCents" inputMode="numeric" defaultValue="0" /></Field>
           <Field label="Adjustment debit basis"><input className={inputClass} name="adjustmentDebitBasis" placeholder="Required when amount is nonzero" /></Field>
+          <Field label="Adjustment debit protection class"><select className={inputClass} name="adjustmentDebitProtectionClass"><option value="">Select explicit class</option><option value="carrier_controlled_market_driven">Carrier-controlled market-driven</option><option value="independent_lessor_obligation">Independent lessor obligation</option><option value="fraud_or_intentional_damage">Fraud or intentional damage</option><option value="finally_determined_contractor_caused">Finally determined contractor-caused</option><option value="disputed_chargeback">Disputed chargeback - collection frozen</option></select></Field>
           <label className="flex items-center gap-2 text-sm"><input name="finalSettlement" type="checkbox" /> Final termination settlement</label>
           <div className="flex items-end"><button className={buttonClass} type="submit">Create draft</button></div>
         </form>
       </Card> : null}
     </div>
 
-    <Card title="Settlement statements" subtitle="Search, filter, sort, paginate, tune columns and preserve row-level lifecycle actions"><InteractiveTable tableKey="settlement-statements" caption="Settlement statements" headers={['Contractor', 'Period', 'Status', 'Linehaul', 'Accessorial', 'Compensation', 'Deductions', 'Net', 'Payment due', 'Negative handling', 'Journal', 'Actions']} rows={settlementTableRows} emptyMessage="No settlement records match the current view" /></Card>
+    <Card title="Settlement statements" subtitle="Search, filter, sort, paginate, tune columns and preserve row-level lifecycle actions"><InteractiveTable tableKey="settlement-statements" caption="Settlement statements" headers={['Contractor', 'Period', 'Status', 'Linehaul', 'Accessorial', 'Compensation', 'Protected floor', 'Deductions', 'Net', 'Payment due', 'Negative handling', 'Journal', 'Actions']} rows={settlementTableRows} emptyMessage="No settlement records match the current view" /></Card>
 
     {(context.permissions.has('financial.approval.prepare') || context.permissions.has('financial.approval.review') || context.permissions.has('financial.approval.approve')) ? <div className="grid gap-5 xl:grid-cols-2">
       <Card title="Pass-through correction approvals" subtitle="Prepared, reviewed, and approved events must be recorded by distinct management actors before a zero-recognition pass-through charge can be reopened. The approval is bound to the exact charge, cycle, settlement line, and machine-verified reconciliation evidence.">
@@ -173,6 +176,6 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
       <Card title="Reconciliation control totals"><DataTable headers={['Type', 'Period', 'Source', 'Ledger/statement', 'Variance', 'Status']} rows={data.reconciliations.rows.length ? data.reconciliations.rows.map((row, index) => [row.reconciliation_type, `${row.period_start} – ${row.period_end}`, money(row.source_control_total_cents), money(row.ledger_control_total_cents), money(row.variance_cents), row.status]) : [['—', 'No reconciliation records yet', '—', '—', '—', '—']]} /></Card>
     </div>
 
-    <Card title="Recent statement lines and deduction basis"><DataTable headers={['Type', 'Description', 'Amount', 'Documented basis']} rows={data.lines.rows.length ? data.lines.rows.map((row, index) => [row.line_type, row.description, money(row.amount_cents), row.contractual_basis ?? '—']) : [['—', 'No statement lines yet', '—', '—']]} /></Card>
+    <Card title="Recent statement lines and deduction basis"><DataTable headers={['Type', 'Waterfall tier', 'Description', 'Amount', 'Documented basis/lineage']} rows={data.lines.rows.length ? data.lines.rows.map((row, index) => [row.line_type, row.waterfall_tier ?? '—', row.description, money(row.amount_cents), row.contractual_basis ?? '—']) : [['—', '—', 'No statement lines yet', '—', '—']]} /></Card>
   </div>;
 }

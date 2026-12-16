@@ -53,12 +53,12 @@ Implemented calculation behavior:
 
 - contractor compensation derives from linehaul and configured contractor percentage;
 - accessorial pass-through is not percentage-reduced;
-- manual fuel administration, insurance, IFTA administration, supplemental insurance, authorized deduction, maintenance reserve, tire reserve, escrow contribution, adjustment credit, and adjustment debit entries require documented basis where applicable;
+- manual fuel administration, insurance, IFTA administration, supplemental insurance, authorized deduction, maintenance reserve, tire reserve, adjustment credit, and adjustment debit entries require documented basis where applicable;
 - tractor payments are exact whole-week amounts and fail closed without proration if the net would be insufficient;
 - direct-payment activity on the earliest unpaid installment creates a funding-channel conflict requiring reconciliation before settlement pass-through;
 - `payment_due_date` is computed as latest delivery-document date plus 15 days.
 
-Current canon caution: the settlement calculator still exposes an `escrow_contribution` line type even though current document canon says the program does not use a security escrow. Treat any nonzero security-escrow contribution as a control exception, open a corrective action, and do not proceed until the machine/document divergence is dispositioned.
+Current canon control: the program does not use a security escrow, and the machine/document divergence is closed. The settlement calculator rejects security-escrow contribution inputs and the database trigger rejects new security-escrow deduction typing. Historical pre-migration rows are retained only as immutable `legacy_security_escrow_contribution` evidence. Treat any attempted new security-escrow deduction or unexplained legacy row as a control exception, open a corrective action, and do not proceed until dispositioned.
 
 ### 3.2a Integration-boundary reconciliation controls
 

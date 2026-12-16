@@ -911,15 +911,15 @@ async function main() {
           [organizationId, contractors[0], settlementContract.rows[0]!.id, externalId, freightDate, linehaul, accessorial, loaded, empty]
         );
       }
-      const securityAccount = await db.query<{ id: string }>(
-        `insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'security_escrow',true)
+      const reserveAccount = await db.query<{ id: string }>(
+        `insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'maintenance_reserve',true)
          on conflict(organization_id,contractor_id,account_type) do update set contractor_id=excluded.contractor_id returning id`,
         [organizationId, contractors[0]]
       );
-      const accountId = securityAccount.rows[0]!.id;
+      const accountId = reserveAccount.rows[0]!.id;
       const existingEscrow = await db.query<{ count: string }>(`select count(*)::text count from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [organizationId, accountId]);
       if (existingEscrow.rows[0]!.count === '0') {
-        await db.query(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2026-01-01',1,'deposit',1000000,1000000,0,'Canonical synthetic opening escrow principal',true)`, [organizationId, accountId]);
+        await db.query(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2026-01-01',1,'deposit',1000000,1000000,0,'Canonical synthetic opening reserve principal',true)`, [organizationId, accountId]);
         await db.query(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2026-03-31',2,'interest_accrual',10000,0,10000,'Canonical synthetic accrued interest payable',true)`, [organizationId, accountId]);
         await db.query(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2026-04-05',3,'interest_payment',10000,0,-10000,'Canonical synthetic interest payment leaving zero interest payable',true)`, [organizationId, accountId]);
       }
@@ -939,12 +939,12 @@ async function main() {
       };
       if (legalEntityId) {
         const cash = await accountFor('1000');
-        const escrowPrincipal = await accountFor('2100');
+        const reservePrincipal = await accountFor('2120');
         const interestPayable = await accountFor('2110');
         const interestExpense = await accountFor('6000');
-        await postOpeningEntry('2026-01-01', 'canonical-escrow-opening-principal', 'Canonical synthetic escrow opening principal', [
+        await postOpeningEntry('2026-01-01', 'canonical-reserve-opening-principal', 'Canonical synthetic reserve opening principal', [
           { ledger_account_id: cash, debit_cents: 1000000, credit_cents: 0, memo: 'Synthetic cash funding of contractor escrow principal' },
-          { ledger_account_id: escrowPrincipal, contractor_id: contractors[0], debit_cents: 0, credit_cents: 1000000, memo: 'Contractor-owned escrow principal liability' }
+          { ledger_account_id: reservePrincipal, contractor_id: contractors[0], debit_cents: 0, credit_cents: 1000000, memo: 'Contractor-owned maintenance-reserve principal liability' }
         ]);
         await postOpeningEntry('2026-03-31', 'canonical-escrow-interest-accrual', 'Canonical synthetic escrow interest accrual', [
           { ledger_account_id: interestExpense, debit_cents: 10000, credit_cents: 0, memo: 'Synthetic escrow interest expense' },

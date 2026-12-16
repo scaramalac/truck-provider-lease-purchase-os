@@ -238,6 +238,7 @@ type PerformanceSettlementLineFixture = {
   deductionCategory?: string | undefined;
   sourceReference: string;
   freightExternalRecordId?: string | undefined;
+  waterfallTier?: string | undefined;
 };
 
 export type PerformanceSettlementFixtureRefresh = {
@@ -249,6 +250,11 @@ export type PerformanceSettlementFixtureRefresh = {
   contractorCompensationCents: number;
   totalDeductionsCents: number;
   netSettlementCents: number;
+  protectedFloorApplies: boolean;
+  protectedFloorCents: number;
+  cashBeforeRecoupmentCents: number;
+  protectedFloorRecoupmentCapCents: number;
+  protectedFloorWaterfallProof: unknown[];
   sourceReference: string;
   freightRows?: PerformanceSettlementFreightFixture[];
   settlementLines?: PerformanceSettlementLineFixture[];
@@ -284,7 +290,8 @@ function fallbackPerformanceSettlementFixtureDetail(row: PerformanceSettlementFi
       amountCents: -row.totalDeductionsCents,
       contractualBasis: 'Synthetic performance fixture deduction authorization',
       deductionCategory: 'authorized_deduction',
-      sourceReference: `${row.sourceReference}:authorized-deduction`
+      sourceReference: `${row.sourceReference}:authorized-deduction`,
+      waterfallTier: 'chargebacks_and_other_debits'
     });
   }
   return {
@@ -424,6 +431,7 @@ function buildPerformanceSettlementFixture(contractorId: string, period: { start
     grossLinehaulCents,
     accessorialPassThroughCents,
     contractorPercent: 80,
+    revenueProducingWorkAcceptedCompleted: true,
     tractorPaymentCents: 0,
     trailerRentalCents,
     irpChargeCents,
@@ -434,11 +442,11 @@ function buildPerformanceSettlementFixture(contractorId: string, period: { start
     supplementalInsuranceChargeCents: 0,
     authorizedDeductionCents,
     authorizedDeductionBasis: 'Synthetic performance fixture documented deduction authorization',
+    authorizedDeductionProtectionClass: 'carrier_controlled_market_driven',
     insuranceBasis: 'Synthetic performance fixture contractor-elected insurance authorization',
     iftaAdministrationBasis: 'Synthetic performance fixture IFTA administration authorization',
     maintenanceReserveContributionCents: 0,
     tireReserveContributionCents: 0,
-    escrowContributionCents: 0,
     adjustmentCreditCents: 0,
     adjustmentDebitCents: 0
   }, sourceReference);
@@ -475,7 +483,8 @@ function buildPerformanceSettlementFixture(contractorId: string, period: { start
         amountCents: line.amountCents,
         contractualBasis: line.contractualBasis,
         deductionCategory: line.deductionCategory,
-        sourceReference: line.sourceReference ?? `${sourceReference}:${line.lineType}`
+        sourceReference: line.sourceReference ?? `${sourceReference}:${line.lineType}`,
+        waterfallTier: line.waterfallTier
       });
     }
   }
@@ -488,6 +497,11 @@ function buildPerformanceSettlementFixture(contractorId: string, period: { start
     contractorCompensationCents: calculation.contractorCompensationCents,
     totalDeductionsCents: calculation.totalDeductionsCents,
     netSettlementCents: calculation.netSettlementCents,
+    protectedFloorApplies: calculation.protectedFloorApplies,
+    protectedFloorCents: calculation.protectedFloorCents,
+    cashBeforeRecoupmentCents: calculation.cashBeforeRecoupmentCents,
+    protectedFloorRecoupmentCapCents: calculation.recoupmentCapCents,
+    protectedFloorWaterfallProof: calculation.waterfallProof,
     sourceReference,
     freightRows: loads.map((load) => ({
       externalRecordId: load.externalRecordId,
@@ -602,7 +616,8 @@ export async function assertCorrectedPerformanceFixtureReversalsExact(db: PoolCl
 export async function refreshPerformanceSettlementFixtureStatement(db: PoolClient, organizationId: string, row: PerformanceSettlementFixtureDetail) {
   await db.query(
     `update settlement_statements ss
-       set status='posted',gross_linehaul_cents=$4,accessorial_pass_through_cents=$5,contractor_compensation_cents=$6,total_deductions_cents=$7,net_settlement_cents=$8,source_linehaul_control_cents=$10,source_accessorial_control_cents=$11,delivery_documents_submitted_at=$12::date
+       set status='posted',gross_linehaul_cents=$4,accessorial_pass_through_cents=$5,contractor_compensation_cents=$6,total_deductions_cents=$7,net_settlement_cents=$8,source_linehaul_control_cents=$10,source_accessorial_control_cents=$11,delivery_documents_submitted_at=$12::date,
+           protected_floor_applied=$13,protected_floor_cents=$14,cash_before_recoupment_cents=$15,protected_floor_recoupment_cap_cents=$16,protected_floor_waterfall_proof=$17::jsonb
        where ss.organization_id=$1 and ss.contractor_id=$2 and ss.period_start=$3::date and ss.source_type='synthetic_performance_fixture' and ss.source_reference=$9 and ss.synthetic=true
          and ss.status <> 'corrected'
          and not exists (
@@ -611,7 +626,7 @@ export async function refreshPerformanceSettlementFixtureStatement(db: PoolClien
               and je.id=ss.journal_entry_id
               and je.status='reversed'
          )`,
-    [organizationId, row.contractorId, row.periodStart, row.grossLinehaulCents, row.accessorialPassThroughCents, row.contractorCompensationCents, row.totalDeductionsCents, row.netSettlementCents, row.sourceReference, row.sourceLinehaulControlCents, row.sourceAccessorialControlCents, row.periodEnd]
+    [organizationId, row.contractorId, row.periodStart, row.grossLinehaulCents, row.accessorialPassThroughCents, row.contractorCompensationCents, row.totalDeductionsCents, row.netSettlementCents, row.sourceReference, row.sourceLinehaulControlCents, row.sourceAccessorialControlCents, row.periodEnd, row.protectedFloorApplies, row.protectedFloorCents, row.cashBeforeRecoupmentCents, row.protectedFloorRecoupmentCapCents, JSON.stringify(row.protectedFloorWaterfallProof)]
   );
 }
 
@@ -728,7 +743,8 @@ async function upsertPerformanceSettlementFixtureDetail(db: PoolClient, organiza
         line.sourceReference,
         line.contractualBasis ?? null,
         line.deductionCategory ?? null,
-        freightTransactionId
+        freightTransactionId,
+        line.waterfallTier ?? null
       ]);
       lineUpdateRows.push({
         line_type: line.lineType,
@@ -737,20 +753,22 @@ async function upsertPerformanceSettlementFixtureDetail(db: PoolClient, organiza
         amount_cents: line.amountCents,
         contractual_basis: line.contractualBasis ?? null,
         deduction_category: line.deductionCategory ?? null,
-        freight_transaction_id: freightTransactionId
+        freight_transaction_id: freightTransactionId,
+        waterfall_tier: line.waterfallTier ?? null
       });
     }
   }
 
   if (lineInsertRows.length) {
-    await batchInsert(db, 'settlement_lines', ['organization_id','settlement_statement_id','line_type','description','amount_cents','source_reference','contractual_basis','deduction_category','freight_transaction_id'], lineInsertRows, 200);
+    await batchInsert(db, 'settlement_lines', ['organization_id','settlement_statement_id','line_type','description','amount_cents','source_reference','contractual_basis','deduction_category','freight_transaction_id','waterfall_tier'], lineInsertRows, 200);
     await db.query(
       `update settlement_lines sl
           set description=v.description,
               amount_cents=v.amount_cents,
               contractual_basis=v.contractual_basis,
               deduction_category=v.deduction_category,
-              freight_transaction_id=v.freight_transaction_id
+              freight_transaction_id=v.freight_transaction_id,
+              waterfall_tier=v.waterfall_tier
          from jsonb_to_recordset($1::jsonb) as v(
            line_type text,
            source_reference text,
@@ -758,7 +776,8 @@ async function upsertPerformanceSettlementFixtureDetail(db: PoolClient, organiza
            amount_cents bigint,
            contractual_basis text,
            deduction_category text,
-           freight_transaction_id uuid
+           freight_transaction_id uuid,
+           waterfall_tier text
          )
         where sl.organization_id=$2
           and sl.line_type=v.line_type
@@ -777,8 +796,8 @@ export async function reseedPerformanceSettlementFixtures(db: PoolClient, organi
      where organization_id=$1 and synthetic=true and source_type='synthetic_performance_fixture' and source_reference like 'SYN-P10-SETTLEMENT-CORRECTED-%' and status='posted'`
   , [organizationId]);
   const detailRows = rows.map(performanceSettlementFixtureDetail);
-  await batchInsert(db, 'settlement_statements', ['organization_id','contractor_id','contract_instance_id','period_start','period_end','status','gross_linehaul_cents','accessorial_pass_through_cents','contractor_compensation_cents','total_deductions_cents','net_settlement_cents','source_type','source_reference','source_linehaul_control_cents','source_accessorial_control_cents','delivery_documents_submitted_at','synthetic'],
-    detailRows.map((row) => [organizationId,row.contractorId,null,row.periodStart,row.periodEnd, 'posted',row.grossLinehaulCents,row.accessorialPassThroughCents,row.contractorCompensationCents,row.totalDeductionsCents,row.netSettlementCents,'synthetic_performance_fixture',row.sourceReference,row.sourceLinehaulControlCents,row.sourceAccessorialControlCents,row.periodEnd,true]), 200);
+  await batchInsert(db, 'settlement_statements', ['organization_id','contractor_id','contract_instance_id','period_start','period_end','status','gross_linehaul_cents','accessorial_pass_through_cents','contractor_compensation_cents','total_deductions_cents','net_settlement_cents','source_type','source_reference','source_linehaul_control_cents','source_accessorial_control_cents','delivery_documents_submitted_at','protected_floor_applied','protected_floor_cents','cash_before_recoupment_cents','protected_floor_recoupment_cap_cents','protected_floor_waterfall_proof','synthetic'],
+    detailRows.map((row) => [organizationId,row.contractorId,null,row.periodStart,row.periodEnd, 'posted',row.grossLinehaulCents,row.accessorialPassThroughCents,row.contractorCompensationCents,row.totalDeductionsCents,row.netSettlementCents,'synthetic_performance_fixture',row.sourceReference,row.sourceLinehaulControlCents,row.sourceAccessorialControlCents,row.periodEnd,row.protectedFloorApplies,row.protectedFloorCents,row.cashBeforeRecoupmentCents,row.protectedFloorRecoupmentCapCents,JSON.stringify(row.protectedFloorWaterfallProof),true]), 200);
   for (const row of detailRows) {
     await refreshPerformanceSettlementFixtureStatement(db, organizationId, row);
   }

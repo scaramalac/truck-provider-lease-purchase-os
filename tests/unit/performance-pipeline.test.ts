@@ -32,7 +32,7 @@ describe('synthetic performance fleet and calculation pipeline', () => {
           select coalesce(sum(sl.amount_cents) filter (where sl.line_type='linehaul_revenue'),0) linehaul,
                  coalesce(sum(sl.amount_cents) filter (where sl.line_type='accessorial_pass_through'),0) accessorial,
                  coalesce(sum(sl.amount_cents) filter (where sl.line_type='contractor_compensation'),0) compensation,
-                 coalesce(sum(sl.amount_cents) filter (where sl.line_type in ('tractor_payment','trailer_rental','irp_charge','eld_charge','fuel_administration_charge','insurance_charge','ifta_administration_charge','supplemental_insurance_charge','ancillary_service_charge','authorized_deduction','maintenance_reserve_contribution','tire_reserve_contribution','escrow_contribution','adjustment_debit')),0) deduction_signed
+                 coalesce(sum(sl.amount_cents) filter (where sl.line_type in ('tractor_payment','trailer_rental','irp_charge','eld_charge','fuel_administration_charge','insurance_charge','ifta_administration_charge','supplemental_insurance_charge','ancillary_service_charge','authorized_deduction','maintenance_reserve_contribution','tire_reserve_contribution','legacy_security_escrow_contribution','protected_floor_recoupment','adjustment_debit')),0) deduction_signed
             from settlement_lines sl
            where sl.organization_id=ss.organization_id and sl.settlement_statement_id=ss.id
         ) line_totals on true
@@ -84,6 +84,11 @@ describe('synthetic performance fleet and calculation pipeline', () => {
           contractorCompensationCents: 80000,
           totalDeductionsCents: 10000,
           netSettlementCents: 70000,
+          protectedFloorApplies: true,
+          protectedFloorCents: 10000,
+          cashBeforeRecoupmentCents: 70000,
+          protectedFloorRecoupmentCapCents: 15000,
+          protectedFloorWaterfallProof: [{ lineType: 'authorized_deduction', waterfallTier: 'chargebacks_and_other_debits', originalAmountCents: 10000, collectedAmountCents: 10000, deferredAmountCents: 0, skippedAmountCents: 0, floorTreatment: 'deferrable_carrier_controlled' }],
           sourceReference: 'SYN-P10-SETTLEMENT-SCALE-PERIOD-VALIDATION'
         }]);
         const period = await client.query<{ count: string }>(
@@ -115,9 +120,9 @@ describe('synthetic performance fleet and calculation pipeline', () => {
         await client.query('select set_config($1,$2,true)', ['app.user_id', ownerId]);
 
         const targetResult = await client.query<{
-          id: string; contractor_id: string; period_start: string; period_end: string; gross_linehaul_cents: string; accessorial_pass_through_cents: string; contractor_compensation_cents: string; total_deductions_cents: string; net_settlement_cents: string; source_reference: string; journal_entry_id: string; legal_entity_id: string; accounting_period_id: string;
+          id: string; contractor_id: string; period_start: string; period_end: string; gross_linehaul_cents: string; accessorial_pass_through_cents: string; contractor_compensation_cents: string; total_deductions_cents: string; net_settlement_cents: string; protected_floor_applied: boolean; protected_floor_cents: string; cash_before_recoupment_cents: string; protected_floor_recoupment_cap_cents: string; protected_floor_waterfall_proof: unknown[]; source_reference: string; journal_entry_id: string; legal_entity_id: string; accounting_period_id: string;
         }>(
-          `select ss.id,ss.contractor_id,ss.period_start::text,ss.period_end::text,ss.gross_linehaul_cents::text,ss.accessorial_pass_through_cents::text,ss.contractor_compensation_cents::text,ss.total_deductions_cents::text,ss.net_settlement_cents::text,ss.source_reference,ss.journal_entry_id,je.legal_entity_id,je.accounting_period_id
+          `select ss.id,ss.contractor_id,ss.period_start::text,ss.period_end::text,ss.gross_linehaul_cents::text,ss.accessorial_pass_through_cents::text,ss.contractor_compensation_cents::text,ss.total_deductions_cents::text,ss.net_settlement_cents::text,ss.protected_floor_applied,ss.protected_floor_cents::text,ss.cash_before_recoupment_cents::text,ss.protected_floor_recoupment_cap_cents::text,ss.protected_floor_waterfall_proof,ss.source_reference,ss.journal_entry_id,je.legal_entity_id,je.accounting_period_id
              from settlement_statements ss join journal_entries je on je.id=ss.journal_entry_id and je.organization_id=ss.organization_id
             where ss.organization_id=$1 and ss.source_type='synthetic_performance_fixture' and ss.status='posted' and ss.journal_entry_id is not null and je.status='posted'
             order by ss.period_end,ss.source_reference limit 1`,
@@ -160,6 +165,11 @@ describe('synthetic performance fleet and calculation pipeline', () => {
           contractorCompensationCents: Number(target.contractor_compensation_cents),
           totalDeductionsCents: Number(target.total_deductions_cents),
           netSettlementCents: Number(target.net_settlement_cents),
+          protectedFloorApplies: target.protected_floor_applied,
+          protectedFloorCents: Number(target.protected_floor_cents),
+          cashBeforeRecoupmentCents: Number(target.cash_before_recoupment_cents),
+          protectedFloorRecoupmentCapCents: Number(target.protected_floor_recoupment_cap_cents),
+          protectedFloorWaterfallProof: target.protected_floor_waterfall_proof,
           sourceReference: target.source_reference
         };
         const fixtureJournalMemo = `Synthetic performance fixture settlement ${target.source_reference}`;

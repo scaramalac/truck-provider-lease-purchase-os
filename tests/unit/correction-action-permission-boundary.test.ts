@@ -120,8 +120,8 @@ async function createPassThroughFixture(tag: string, input: { inferredLegacy?: b
       );
       settlementStatementId = statement.rows[0]!.id;
       const line = await db.query<{ id: string }>(
-        `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,ancillary_service_charge_event_id)
-         values($1,$2,'ancillary_service_charge','Synthetic correction boundary pass-through charge',-700,'Synthetic correction boundary authorization',$3) returning id`,
+        `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,ancillary_service_charge_event_id,waterfall_tier)
+         values($1,$2,'ancillary_service_charge','Synthetic correction boundary pass-through charge',-700,'Synthetic correction boundary authorization',$3,'ancillary_optional_services') returning id`,
         [organizationId, settlementStatementId, charge.rows[0]!.id]
       );
       settlementLineId = line.rows[0]!.id;

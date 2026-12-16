@@ -5,7 +5,7 @@ import { requirePermission } from '@/lib/auth/guard';
 import { getSessionTokenHash } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
-import { addDaysIso, calculateSettlement, inclusiveUtcDayCount, monthProratedCents, weekProratedCents } from '@/lib/settlements';
+import { addDaysIso, calculateSettlement, inclusiveUtcDayCount, monthProratedCents, weekProratedCents, type SettlementChargebackProtectionClass } from '@/lib/settlements';
 import { sha256Canonical } from '@/lib/canonical-json';
 import { recordApprovalEvent, recordEvidenceReference } from '@/lib/evidence/approval-primitives';
 import { isIsoDateString, isUuidString } from '@/lib/validation-guards';
@@ -28,6 +28,13 @@ function settlementDate(formData: FormData, key: string, options: { required?: b
   const value = options.required ? requiredString(formData, key) : optionalString(formData, key);
   if (value && !isIsoDateString(value)) redirect(`/settlements?error=invalid-${key.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}`);
   return value;
+}
+
+function chargebackProtectionClass(formData: FormData, key: string) {
+  const value = optionalString(formData, key);
+  if (!value) return undefined;
+  if (!['carrier_controlled_market_driven','independent_lessor_obligation','fraud_or_intentional_damage','finally_determined_contractor_caused','disputed_chargeback'].includes(value)) redirect('/settlements?error=invalid-chargeback-protection-class');
+  return value as SettlementChargebackProtectionClass;
 }
 
 export async function createFreightTransactionAction(formData: FormData) {
@@ -169,10 +176,23 @@ export async function createSettlementDraftAction(formData: FormData) {
           for update of ce`,
         [context.organizationId, contractorId, periodStart, periodEnd]
       );
+      await db.query(
+        `select pg_advisory_xact_lock(hashtextextended($1, 241))`,
+        [`settlement-floor-deferral-contractor:${context.organizationId}:${contractorId}`]
+      );
+      const openFloorDeferrals = await db.query<{ deferral_id: string; amount_outstanding_cents: string }>(
+        `select settlement_floor_deferral_id deferral_id,amount_outstanding_cents::text
+           from settlement_floor_deferral_open_balances
+          where organization_id=$1 and contractor_id=$2 and amount_outstanding_cents>0
+            and dispute_status<>'disputed_frozen'
+          order by created_at,settlement_floor_deferral_id`,
+        [context.organizationId, contractorId]
+      );
       const calculated = calculateSettlement({
         grossLinehaulCents: grossLinehaul,
         accessorialPassThroughCents: accessorial,
         contractorPercent: Number(program.contractor_percent),
+        revenueProducingWorkAcceptedCompleted: freight.rows.length > 0,
         tractorPaymentCents,
         trailerRentalCents: weekProratedCents(program.weekly_trailer_rent_cents, periodStart, periodEnd),
         irpChargeCents: weekProratedCents(6500, periodStart, periodEnd),
@@ -187,39 +207,54 @@ export async function createSettlementDraftAction(formData: FormData) {
         supplementalInsuranceBasis: optionalString(formData, 'supplementalInsuranceBasis') ?? undefined,
         authorizedDeductionCents: optionalNonnegativeIntegerCents(formData, 'authorizedDeductionCents'),
         authorizedDeductionBasis: optionalString(formData, 'authorizedDeductionBasis') ?? undefined,
+        authorizedDeductionProtectionClass: chargebackProtectionClass(formData, 'authorizedDeductionProtectionClass'),
         maintenanceReserveContributionCents: optionalNonnegativeIntegerCents(formData, 'maintenanceReserveContributionCents'),
         maintenanceReserveBasis: optionalString(formData, 'maintenanceReserveBasis') ?? undefined,
         tireReserveContributionCents: optionalNonnegativeIntegerCents(formData, 'tireReserveContributionCents'),
         tireReserveBasis: optionalString(formData, 'tireReserveBasis') ?? undefined,
-        escrowContributionCents: optionalNonnegativeIntegerCents(formData, 'escrowContributionCents'),
-        escrowBasis: optionalString(formData, 'escrowBasis') ?? undefined,
         adjustmentCreditCents: optionalNonnegativeIntegerCents(formData, 'adjustmentCreditCents'),
         adjustmentCreditBasis: optionalString(formData, 'adjustmentCreditBasis') ?? undefined,
         adjustmentDebitCents: optionalNonnegativeIntegerCents(formData, 'adjustmentDebitCents'),
         adjustmentDebitBasis: optionalString(formData, 'adjustmentDebitBasis') ?? undefined,
+        adjustmentDebitProtectionClass: chargebackProtectionClass(formData, 'adjustmentDebitProtectionClass'),
         ancillaryServiceCharges: ancillaryCharges.rows.map((charge) => ({
           chargeEventId: charge.id,
           description: `${charge.service_name} — invoice ${charge.invoice_number}`,
           amountCents: Number(charge.contractor_charge_cents),
           contractualBasis: charge.contractual_basis ?? '',
           sourceReference: `ancillary-charge-${charge.id}${Number(charge.next_cycle_number) > 1 ? `-cycle-${charge.next_cycle_number}` : ''}`
-        }))
+        })),
+        priorFloorDeferrals: openFloorDeferrals.rows.map((row) => ({ deferralId: row.deferral_id, amountOutstandingCents: Number(row.amount_outstanding_cents) }))
       }, sourceReference);
       if (tractorPaymentCents > 0 && calculated.netSettlementCents < 0) {
         throw new Error('insufficient settlement for exact whole-week tractor payment; settlement pass-through fails closed without proration');
       }
+      if (calculated.deferralsCreated.some((deferral) => deferral.lineType === 'ancillary_service_charge')) {
+        throw new Error('ancillary pass-through charges cannot be partially or fully deferred inside settlement waterfall accounting; resolve or explicitly defer the charge event before issuing the settlement');
+      }
       const statement = await db.query<{ id: string }>(
-        `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,prepared_by,payment_due_date,negative_handling,final_settlement,delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,synthetic)
-         values($1,$2,$3,$4,$5,'draft',$6,$7,$8,$9,$10,'synthetic_freight',$11,$12,$13,$14,$15,$16,$17,$18,true) returning id`,
-        [context.organizationId, contractorId, contractInstanceId, periodStart, periodEnd, calculated.grossLinehaulCents, calculated.accessorialPassThroughCents, calculated.contractorCompensationCents, calculated.totalDeductionsCents, calculated.netSettlementCents, sourceReference, context.session.userId, addDaysIso(latestDocs, 15), calculated.negativeHandling, formData.get('finalSettlement') === 'on', latestDocs, grossLinehaul, accessorial]
+        `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,prepared_by,payment_due_date,negative_handling,final_settlement,delivery_documents_submitted_at,source_linehaul_control_cents,source_accessorial_control_cents,protected_floor_applied,protected_floor_cents,cash_before_recoupment_cents,protected_floor_recoupment_cap_cents,protected_floor_waterfall_proof,synthetic)
+         values($1,$2,$3,$4,$5,'draft',$6,$7,$8,$9,$10,'synthetic_freight',$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23::jsonb,true) returning id`,
+        [context.organizationId, contractorId, contractInstanceId, periodStart, periodEnd, calculated.grossLinehaulCents, calculated.accessorialPassThroughCents, calculated.contractorCompensationCents, calculated.totalDeductionsCents, calculated.netSettlementCents, sourceReference, context.session.userId, addDaysIso(latestDocs, 15), calculated.negativeHandling, formData.get('finalSettlement') === 'on', latestDocs, grossLinehaul, accessorial, calculated.protectedFloorApplies, calculated.protectedFloorCents, calculated.cashBeforeRecoupmentCents, calculated.recoupmentCapCents, JSON.stringify(calculated.waterfallProof)]
       );
       const statementId = statement.rows[0]!.id;
+      const insertedLineIdBySourceReference = new Map<string, string>();
       for (const line of calculated.lines) {
         const insertedLine = await db.query<{ id: string }>(
-          `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,deduction_category,ancillary_service_charge_event_id,purchase_schedule_id)
-           values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) returning id`,
-          [context.organizationId, statementId, line.lineType, line.description, line.amountCents, line.sourceReference ?? null, line.contractualBasis ?? null, line.deductionCategory ?? null, line.chargeEventId ?? null, line.lineType === 'tractor_payment' ? schedule?.id ?? null : null]
+          `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,contractual_basis,deduction_category,ancillary_service_charge_event_id,purchase_schedule_id,floor_deferral_id,waterfall_tier)
+           values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) returning id`,
+          [context.organizationId, statementId, line.lineType, line.description, line.amountCents, line.sourceReference ?? null, line.contractualBasis ?? null, line.deductionCategory ?? null, line.chargeEventId ?? null, line.lineType === 'tractor_payment' ? schedule?.id ?? null : null, line.floorDeferralId ?? null, line.waterfallTier ?? null]
         );
+        const insertedSettlementLineId = insertedLine.rows[0]!.id;
+        if (line.sourceReference) insertedLineIdBySourceReference.set(line.sourceReference, insertedSettlementLineId);
+        if (line.lineType === 'protected_floor_recoupment') {
+          if (!line.floorDeferralId || !line.sourceReference) throw new Error('protected-floor recoupment line requires exact deferral and source lineage');
+          await db.query(
+            `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,settlement_statement_id,settlement_line_id,event_type,amount_cents,source_reference,synthetic)
+             values($1,$2,$3,$4,$5,'recoupment',$6,$7,true)`,
+            [context.organizationId, contractorId, line.floorDeferralId, statementId, insertedSettlementLineId, -line.amountCents, line.sourceReference]
+          );
+        }
         if (line.lineType === 'tractor_payment') {
           if (!schedule || !tractorInstallments.length) throw new Error('tractor settlement line requires exact purchase schedule allocation intent');
           const settlementLineId = insertedLine.rows[0]!.id;
@@ -250,6 +285,24 @@ export async function createSettlementDraftAction(formData: FormData) {
           );
           await db.query(`update ancillary_service_charge_events set settlement_line_id=coalesce(settlement_line_id,$3),status='invoiced',updated_at=now() where id=$2 and organization_id=$1`, [context.organizationId, line.chargeEventId, settlementLineId]);
         }
+      }
+      for (const deferral of calculated.deferralsCreated) {
+        await db.query(
+          `insert into settlement_floor_deferrals(organization_id,contractor_id,origin_settlement_statement_id,origin_settlement_line_id,source_line_type,waterfall_tier,description,contractual_basis,amount_cents,source_reference,synthetic)
+           values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,true)`,
+          [
+            context.organizationId,
+            contractorId,
+            statementId,
+            deferral.originSourceReference ? insertedLineIdBySourceReference.get(deferral.originSourceReference) ?? null : null,
+            deferral.lineType,
+            deferral.waterfallTier,
+            deferral.description,
+            deferral.contractualBasis,
+            deferral.amountCents,
+            deferral.sourceReference
+          ]
+        );
       }
       if (formData.get('finalSettlement') === 'on') {
         const exitSchedules = await db.query<{ id: string; continuation_permitted: boolean; open_accrual_cents: string; continuation_election_id: string | null; continuation_election_type: string | null }>(
@@ -311,6 +364,8 @@ export async function createSettlementDraftAction(formData: FormData) {
     if (message.includes('duplicate key')) redirect('/settlements?error=duplicate-settlement');
     if (message.includes('requires documented contractual or legal basis')) redirect('/settlements?error=deduction-basis-required');
     if (message.includes('requires documented contractual')) redirect('/settlements?error=deduction-basis-required');
+    if (message.includes('protection classification')) redirect('/settlements?error=chargeback-protection-class-required');
+    if (message.includes('disputed charge-backs remain frozen')) redirect('/settlements?error=disputed-chargeback-frozen');
     throw error;
   }
   redirect('/settlements?draft=created');
@@ -853,6 +908,39 @@ export async function reverseSettlementAction(formData: FormData) {
           )`,
       [context.organizationId, settlementId]
     );
+    const floorRecoupments = await db.query<{ id: string; settlement_floor_deferral_id: string; amount_cents: string }>(
+      `select id,settlement_floor_deferral_id,amount_cents::text
+         from settlement_floor_deferral_events
+        where organization_id=$1 and settlement_statement_id=$2 and event_type='recoupment'
+        order by created_at,id`,
+      [context.organizationId, settlementId]
+    );
+    for (const recoupment of floorRecoupments.rows) {
+      await db.query(
+        `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,event_type,amount_cents,reason,source_reference,synthetic)
+         values($1,$2,$3,'recoupment_reversal',$4,$5,$6,true)`,
+        [context.organizationId, statement.contractor_id, recoupment.settlement_floor_deferral_id, Number(recoupment.amount_cents), `Settlement correction reversal restores the prior deferral balance: ${reason}`, `settlement-reversal-${settlementId}:floor-recoupment-${recoupment.id}`]
+      );
+    }
+    const originatedFloorDeferrals = await db.query<{ id: string; amount_cents: string; event_count: string }>(
+      `select d.id,d.amount_cents::text,count(events.id)::text event_count
+         from settlement_floor_deferrals d
+         left join settlement_floor_deferral_events events
+           on events.organization_id=d.organization_id
+          and events.settlement_floor_deferral_id=d.id
+        where d.organization_id=$1 and d.origin_settlement_statement_id=$2
+        group by d.id,d.amount_cents
+        order by d.created_at,d.id`,
+      [context.organizationId, settlementId]
+    );
+    for (const deferral of originatedFloorDeferrals.rows) {
+      if (Number(deferral.event_count) > 0) throw new Error('settlement reversal blocked: a protected-floor deferral originated by this settlement already has downstream ledger events');
+      await db.query(
+        `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,event_type,amount_cents,reason,source_reference,synthetic)
+         values($1,$2,$3,'deferral_cancellation',$4,$5,$6,true)`,
+        [context.organizationId, statement.contractor_id, deferral.id, Number(deferral.amount_cents), `Origin settlement correction cancels the unrecouped protected-floor deferral: ${reason}`, `settlement-reversal-${settlementId}:floor-deferral-cancellation-${deferral.id}`]
+      );
+    }
     const reserveContributions = await db.query<{ id: string; escrow_account_id: string; amount_cents: string; principal_effect_cents: string; interest_effect_cents: string; settlement_line_id: string | null; source_reference: string | null }>(
       `select et.id,et.escrow_account_id,et.amount_cents::text,et.principal_effect_cents::text,et.interest_effect_cents::text,et.settlement_line_id,et.source_reference
          from escrow_transactions et join settlement_lines sl on sl.id=et.settlement_line_id and sl.organization_id=et.organization_id
@@ -901,7 +989,7 @@ export async function postSettlementAction(formData: FormData) {
     const reserveAmount = (lineType: string) => lines.rows.filter((row) => row.line_type === lineType).reduce((sum, row) => sum + -Number(row.amount_cents), 0);
     const maintenanceReserveTotal = reserveAmount('maintenance_reserve_contribution');
     const tireReserveTotal = reserveAmount('tire_reserve_contribution');
-    const escrowReserveTotal = reserveAmount('escrow_contribution');
+    const escrowReserveTotal = reserveAmount('legacy_security_escrow_contribution');
     const iftaAdministrationTotal = reserveAmount('ifta_administration_charge');
     const supplementalInsuranceTotal = reserveAmount('supplemental_insurance_charge');
     const ancillaryServiceTotal = reserveAmount('ancillary_service_charge');
@@ -1105,18 +1193,29 @@ export async function postSettlementAction(formData: FormData) {
       );
       await db.query(`update ancillary_service_charge_events set journal_entry_id=coalesce(journal_entry_id,$3),updated_at=now() where organization_id=$1 and id=any($2::uuid[])`, [context.organizationId, group.charge_ids, recognitionPosted.rows[0]!.post_journal_entry]);
     }
-    for (const row of lines.rows.filter((line) => ['maintenance_reserve_contribution','tire_reserve_contribution','escrow_contribution'].includes(line.line_type))) {
-      const accountType = row.line_type === 'escrow_contribution' ? 'security_escrow' : row.line_type === 'maintenance_reserve_contribution' ? 'maintenance_reserve' : 'tire_reserve';
-      const account = await db.query<{ id: string }>(
-        `insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,$3,true)
-         on conflict(organization_id,contractor_id,account_type) do update set contractor_id=excluded.contractor_id returning id`,
-        [context.organizationId, statement.contractor_id, accountType]
-      );
-      const seq = await db.query<{ next: string }>(`select coalesce(max(sequence_number),0)+1 next from escrow_transactions where escrow_account_id=$1 and organization_id=$2`, [account.rows[0]!.id, context.organizationId]);
+    for (const row of lines.rows.filter((line) => ['maintenance_reserve_contribution','tire_reserve_contribution','legacy_security_escrow_contribution'].includes(line.line_type))) {
+      const accountType = row.line_type === 'legacy_security_escrow_contribution' ? 'legacy_security_escrow_not_used' : row.line_type === 'maintenance_reserve_contribution' ? 'maintenance_reserve' : 'tire_reserve';
+      let escrowAccountId: string;
+      if (accountType === 'legacy_security_escrow_not_used') {
+        const legacyAccount = await db.query<{ id: string }>(
+          `select id from escrow_accounts where organization_id=$1 and contractor_id=$2 and account_type=$3`,
+          [context.organizationId, statement.contractor_id, accountType]
+        );
+        if (!legacyAccount.rows[0]) throw new Error('legacy security-escrow settlement line cannot post: compatibility account evidence is missing and account expansion is prohibited');
+        escrowAccountId = legacyAccount.rows[0].id;
+      } else {
+        const account = await db.query<{ id: string }>(
+          `insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,$3,true)
+           on conflict(organization_id,contractor_id,account_type) do update set contractor_id=excluded.contractor_id returning id`,
+          [context.organizationId, statement.contractor_id, accountType]
+        );
+        escrowAccountId = account.rows[0]!.id;
+      }
+      const seq = await db.query<{ next: string }>(`select coalesce(max(sequence_number),0)+1 next from escrow_transactions where escrow_account_id=$1 and organization_id=$2`, [escrowAccountId, context.organizationId]);
       await db.query(
         `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,authorized_by,approved_by,settlement_line_id,source_reference,synthetic)
          values($1,$2,current_date,$3,'contribution',$4,$4,0,$5,$6,$7,$8,$9,true)`,
-        [context.organizationId, account.rows[0]!.id, seq.rows[0]!.next, -Number(row.amount_cents), `Reserve contribution from settlement ${settlementId}`, context.session.userId, statement.approved_by, row.id, row.source_reference]
+        [context.organizationId, escrowAccountId, seq.rows[0]!.next, -Number(row.amount_cents), `Reserve contribution from settlement ${settlementId}`, context.session.userId, statement.approved_by, row.id, row.source_reference]
       );
     }
     const passThroughControl = await db.query<{ total: string }>(

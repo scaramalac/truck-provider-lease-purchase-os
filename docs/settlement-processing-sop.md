@@ -60,7 +60,7 @@ Stop-work: any reconciliation row in `open` or `exception` that has not been dis
 
 **B4. Check reserve and escrow lines.**
 Control: maintenance/tire reserve contributions post to contractor-owned liability accounts (never carrier revenue — taxonomy §2.2).
-Stop-work — special canon caution: any nonzero `escrow_contribution` (security escrow) line. Current canon says the program does not use a security escrow even though the calculator exposes the line type. Any nonzero security-escrow amount is a control exception requiring corrective-action disposition before proceeding (runbook §3.2 caution).
+Stop-work — security-escrow canon control: the program does not use a security escrow. The settlement calculator and database now fail closed against new security-escrow deduction typing; historical pre-migration rows are retained only as immutable `legacy_security_escrow_contribution` evidence and must never be treated as an operational deduction authority. Any attempted new security-escrow deduction or unexplained legacy row is a control exception requiring corrective-action disposition before proceeding (runbook §3.2).
 
 **B5. Ancillary charge verification. [COUNSEL]**
 Control: ancillary charges must tie to active affirmative elections; the machine links every `ancillary_service_charge` line to a charge event.

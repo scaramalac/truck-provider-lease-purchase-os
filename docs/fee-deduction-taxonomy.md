@@ -2,20 +2,20 @@
 
 Status: ATLAS specification/docs draft — finance-team-facing companion to the counsel matrix
 Date: 2026-12-16
-Verification basis: extracted directly from `db/migrations/0040`, `0047`, `0053`, `0235` (settlement_lines type-check evolution), `lib/settlements.ts` (`SETTLEMENT_DEDUCTION_TYPES`), `lib/actions/settlements.ts` (posting codes), and the `enforce_settlement_line_basis()` trigger text. **Zero invention: any entry not traceable to code or migration truth is marked as such.**
+Verification basis: extracted directly from `db/migrations/0040`, `0047`, `0053`, `0235` and `0242` (settlement_lines type-check evolution), `lib/settlements.ts` (`SETTLEMENT_DEDUCTION_TYPES`), `lib/actions/settlements.ts` (posting codes), and the `enforce_settlement_line_basis()` trigger text. **Zero invention: any entry not traceable to code or migration truth is marked as such.**
 Boundary: synthetic/pre-production. This catalog describes what the machine implements. It does not establish that any charge is lawful, contractually authorized, or counsel-approved — all 49 catalog documents remain execution-blocked per `docs/counsel-decision-matrix-rr026.md`. This document authorizes nothing.
 
 ## 1. How to read this catalog
 
 - **Ledger accounts** are the chart-of-accounts codes actually posted in `lib/actions/settlements.ts` — verified, not designed.
 - **Waterfall position** is the computation order in `lib/settlements.ts` — revenue first, compensation, then deductions, then adjustments.
-- **Machine-enforcement status** cites the exact trigger/constraint behavior of `enforce_settlement_line_basis()` as of migration `0235` (the latest amendment of the type-check and trigger).
+- **Machine-enforcement status** cites the exact trigger/constraint behavior of `enforce_settlement_line_basis()` as of migration `0242` (the latest amendment of the type-check and trigger).
 - **Contractual authority** cites the TP-LP document that would supply the legal basis *if counsel-approved* — currently all execution-blocked, so every authority is provisional.
 - **CDM linkage** cites the counsel-decision item whose resolution governs the charge type's legality.
 
 ## 2. Settlement line types — the complete machine truth
 
-The type-check constraint as of migration `0235` admits exactly these 24 line types. Nothing else can exist in `settlement_lines`.
+The type-check constraint as of migration `0242` admits exactly these 25 line types. Nothing else can exist in `settlement_lines`. The protected-floor waterfall computation orders deduction candidates as variable usage/fuel, equipment pass-through, trailer rent, fixed ELD/insurance, ancillary optional services, taxes/filings, contractor-owned mileage reserves, chargebacks/other debits, and protected-floor recoupment last; post-waterfall adjustment credits do not create deduction or recoupment capacity.
 
 ### 2.1 Revenue and compensation lines (never negative — trigger-enforced)
 
@@ -45,7 +45,8 @@ The trigger text is exact: `deduction, reserve contribution, and purchase-credit
 | `authorized_deduction` | documented miscellaneous authorized deduction | 3 | `2200` | TP-LP-007 (deduction/charge-back authorization) | CDM-009 | negative + basis — the basis text is the control; runbook requires defensibility review |
 | `maintenance_reserve_contribution` | contractor-owned maintenance reserve funding | 3 | `2120` contractor-owned maintenance reserve liability | TP-LP-008 (maintenance reserve agreement) | CDM-006 (reserve characterization/refunds) | negative + basis; posts to contractor-owned liability, never carrier revenue — reserve is contractor property |
 | `tire_reserve_contribution` | contractor-owned tire reserve funding | 3 | `2130` contractor-owned tire reserve liability | TP-LP-009 (tire reserve agreement) | CDM-006 | negative + basis; contractor-owned liability |
-| `escrow_contribution` | security escrow funding | 3 | `2100` contractor-owned security escrow principal liability | TP-LP-010 (security escrow agreement) — **canon caution: current canon says the program does not use a security escrow** | CDM-006; canon divergence | negative + basis machine-allowed, **but operations doctrine treats any nonzero use as a control exception** — machine/canon divergence documented in assurance register; implementation-lane fix outstanding (cross-spec audit F-1) |
+| `legacy_security_escrow_contribution` | pre-migration historical security-escrow evidence only | not usable in new settlements | `2100` only when posting already-migrated historical evidence | TP-LP-010 is a not-used controlled form; canon prohibits security escrow collection | CDM-006 | new insertion is trigger-rejected absolutely as prohibited security-escrow deduction typing; existing rows were rewritten to this legacy type rather than deleted |
+| `protected_floor_recoupment` | capped recovery of an earlier protected-floor deferral | 3 — final deduction tier, after chargebacks/other debits | `2200` other authorized deductions clearing | protected-floor deferral ledger and TP-LP-006/TP-LP-029 floor canon | CDM-006/CDM-009 interaction | negative + basis + exact `floor_deferral_id` lineage required; append-only recoupment events must match the settlement line exactly, may occur only in a future protected-floor settlement, remain frozen when disputed, and are database-capped at 25% of positive cash above the weekly floor |
 
 ### 2.3 Purchase-credit lines (RR-061 deferred-application accounting)
 
@@ -67,13 +68,13 @@ Migration `0235` header states the doctrine verbatim: receipts create a liabilit
 
 ### 2.5 Net settlement posting lines (verified in posting code)
 
-`lib/actions/settlements.ts` lines 1058–1068 post: net contractor payable to `2000`; negative-settlement contractor receivable to `1100`; escrow principal liability `2100`; maintenance reserve `2120`; tire reserve `2130`; other authorized deductions clearing `2200`. Verified verbatim.
+`lib/actions/settlements.ts` lines 1058–1068 post: net contractor payable to `2000`; negative-settlement contractor receivable to `1100`; pre-migration legacy security-escrow principal liability `2100` only when historical evidence is being posted; maintenance reserve `2120`; tire reserve `2130`; other authorized deductions clearing `2200`. Verified verbatim.
 
 ## 3. Reserve/escrow account doctrine
 
 | Account | Code | Character | Authority | CDM |
 |---|---|---|---|---|
-| Security escrow principal | `2100` | contractor-owned liability | TP-LP-010 — canon: not currently used | CDM-006 + divergence flag |
+| Security escrow principal | `2100` | contractor-owned liability for pre-migration legacy evidence only; new security-escrow accounts are database-prohibited | TP-LP-010 — canon: not used | CDM-006 |
 | Maintenance reserve | `2120` | contractor-owned liability — never carrier revenue | TP-LP-008 | CDM-006 |
 | Tire reserve | `2130` | contractor-owned liability | TP-LP-009 | CDM-006 |
 
@@ -96,7 +97,7 @@ Verified in migrations: `1300` equipment inventory, `1310` equipment financing r
 |---|---|
 | CDM-001 (FMCSA equity capture) | purchase_credit_forfeiture enforcement; tractor_payment application doctrine; accrual/application framing |
 | CDM-003 (recharacterization/licensing) | tractor_payment, purchase-credit family, financing income (`4310`) |
-| CDM-006 (reserve/escrow characterization) | both reserve contributions, escrow_contribution, interest methodology |
+| CDM-006 (reserve/escrow characterization) | both reserve contributions, prohibited legacy security-escrow evidence handling, interest methodology |
 | CDM-007 (anti-preselection/consent) | all optional service charges: eld, fuel administration, insurance, ifta administration, supplemental insurance, ancillary_service_charge |
 | CDM-009 (transaction facts/consistency) | every line — exact disclosure completion is a universal precondition |
 

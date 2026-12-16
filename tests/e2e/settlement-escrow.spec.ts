@@ -90,7 +90,7 @@ async function createSyntheticContract(contractorName: string) {
        values($1,$2,$3,$4,'synthetic_development_contract','draft','B_STANDARD',true) returning id`,
       [organizationId, contractor.rows[0]!.id, source.rows[0]!.config_version_id, source.rows[0]!.contract_package_version]
     );
-    await db.query(`insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'security_escrow',true)`, [organizationId, contractor.rows[0]!.id]);
+    await db.query(`insert into escrow_accounts(organization_id,contractor_id,account_type,synthetic) values($1,$2,'maintenance_reserve',true)`, [organizationId, contractor.rows[0]!.id]);
     const account = await db.query<{ id: string }>(`select id from escrow_accounts where organization_id=$1 and contractor_id=$2`, [organizationId, contractor.rows[0]!.id]);
     const deposit = await db.query<{ id: string }>(`insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,synthetic) values($1,$2,date '2026-01-01',1,'deposit',100000,100000,0,'Synthetic opening principal for workflow test',true) returning id`, [organizationId, account.rows[0]!.id]);
     const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [organizationId]);
@@ -102,10 +102,10 @@ async function createSyntheticContract(contractorName: string) {
     const period = await db.query<{ id: string }>(`select id from accounting_periods where organization_id=$1 and legal_entity_id=$2 and period_start<=date '2026-01-01' and period_end>=date '2026-01-01' and status='open' limit 1`, [organizationId, entity.rows[0]!.id]);
     const batch = await db.query<{ id: string }>(`insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic) values($1,$2,'escrow_opening_balance',$3,'approved',$4,$5,true) returning id`, [organizationId, entity.rows[0]!.id, `workflow-opening-${deposit.rows[0]!.id}`, controller, owner]);
     const cash = await accountFor('1000');
-    const escrowPrincipal = await accountFor('2100');
-    await db.query(`select post_journal_entry($1,$2,$3,$4,date '2026-01-01',$5,$6::jsonb,$7,null)`, [organizationId, entity.rows[0]!.id, batch.rows[0]!.id, period.rows[0]!.id, 'Synthetic workflow escrow opening principal', JSON.stringify([
+    const escrowPrincipal = await accountFor('2120');
+    await db.query(`select post_journal_entry($1,$2,$3,$4,date '2026-01-01',$5,$6::jsonb,$7,null)`, [organizationId, entity.rows[0]!.id, batch.rows[0]!.id, period.rows[0]!.id, 'Synthetic workflow reserve opening principal', JSON.stringify([
       { ledger_account_id: cash, debit_cents: 100000, credit_cents: 0, memo: 'Synthetic cash funding of contractor escrow principal' },
-      { ledger_account_id: escrowPrincipal, contractor_id: contractor.rows[0]!.id, debit_cents: 0, credit_cents: 100000, memo: 'Contractor-owned escrow principal liability' }
+      { ledger_account_id: escrowPrincipal, contractor_id: contractor.rows[0]!.id, debit_cents: 0, credit_cents: 100000, memo: 'Contractor-owned maintenance-reserve principal liability' }
     ]), accounting]);
     return { contractorId: contractor.rows[0]!.id, contractId: contract.rows[0]!.id, portalEmail };
   });
@@ -187,12 +187,12 @@ test('synthetic settlement posts through three-person separation and escrow work
   await draftForm.locator('input[name="periodEnd"]').fill('2026-12-16');
   await draftForm.locator('input[name="maintenanceReserveContributionCents"]').fill('10000');
   await draftForm.locator('input[name="maintenanceReserveBasis"]').fill('Synthetic maintenance reserve authorization');
-  await draftForm.locator('input[name="escrowContributionCents"]').fill('5000');
-  await draftForm.locator('input[name="escrowBasis"]').fill('Synthetic security escrow authorization');
   await draftForm.locator('input[name="iftaAdministrationChargeCents"]').fill('923');
   await draftForm.locator('input[name="iftaAdministrationBasis"]').fill('Synthetic IFTA enrollment/version disclosure');
   await draftForm.locator('input[name="supplementalInsuranceChargeCents"]').fill('7958');
   await draftForm.locator('input[name="supplementalInsuranceBasis"]').fill('Synthetic voluntary physical damage enrollment pending activation');
+  await draftForm.locator('select[name="authorizedDeductionProtectionClass"]').selectOption('carrier_controlled_market_driven');
+  await draftForm.locator('select[name="adjustmentDebitProtectionClass"]').selectOption('carrier_controlled_market_driven');
   await draftForm.getByRole('button', { name: 'Create draft' }).click();
   await expect(page.getByText('Synthetic settlement draft created and reconciled to source freight.')).toBeVisible();
   await expect(page.locator('tr', { hasText: contractorName }).first()).toContainText('draft');
@@ -263,9 +263,12 @@ test('synthetic settlement posts through three-person separation and escrow work
   await expect(contractorPortalPage.locator('table caption')).toHaveText([
     'Compensation lines',
     'Deduction and contractor-owned reserve lines',
+    'Protected floor waterfall proof rows',
+    'Originated protected floor deferrals',
+    'Protected floor recoupments',
     'Freight control totals'
   ]);
-  await expect(contractorPortalPage.locator('thead th[scope="col"]')).toHaveCount(9);
+  await expect(contractorPortalPage.locator('thead th[scope="col"]')).toHaveCount(26);
   await expect(freightTable.locator('thead th').first()).toHaveAttribute('scope', 'col');
   await contractorPortalPage.setViewportSize({ width: 390, height: 844 });
   await contractorPortalPage.reload();
@@ -290,13 +293,13 @@ test('synthetic settlement posts through three-person separation and escrow work
   await expect(correctorPage.getByText('Settlement correction reversal posted; original history preserved.')).toBeVisible();
   await expect(correctorPage.locator('tr', { hasText: contractorName }).first()).toContainText('corrected');
   await correctorContext.close();
-  const correctedEscrow = await systemDb(async (db) => db.query<{ principal: string }>(`select coalesce(sum(et.principal_effect_cents),0)::text principal from escrow_transactions et join escrow_accounts ea on ea.id=et.escrow_account_id and ea.organization_id=et.organization_id where ea.contractor_id=$1 and ea.account_type='security_escrow'`, [contract.contractorId]));
+  const correctedEscrow = await systemDb(async (db) => db.query<{ principal: string }>(`select coalesce(sum(et.principal_effect_cents),0)::text principal from escrow_transactions et join escrow_accounts ea on ea.id=et.escrow_account_id and ea.organization_id=et.organization_id where ea.contractor_id=$1 and ea.account_type='maintenance_reserve'`, [contract.contractorId]));
   expect(correctedEscrow.rows[0]!.principal).toBe('100000');
 
   await page.goto('/escrow-reserves');
   await expect(page.getByRole('heading', { name: 'Escrow and Reserves' })).toBeVisible();
   const calculationForm = page.locator('form:has(input[name="periodEnd"])').first();
-  await calculationForm.locator('select[name="escrowAccountId"]').selectOption({ label: `${contractorName} — security_escrow` });
+  await calculationForm.locator('select[name="escrowAccountId"]').selectOption({ label: `${contractorName} — maintenance_reserve` });
   await calculationForm.locator('select[name="treasuryRateRecordId"]').selectOption({ index: 0 });
   await calculationForm.locator('select[name="preparedByUserId"]').selectOption({ label: `Synthetic privileged ${approverEmail}` });
   await calculationForm.locator('select[name="postingUserId"]').selectOption({ label: `Synthetic privileged ${posterEmail}` });
@@ -304,7 +307,7 @@ test('synthetic settlement posts through three-person separation and escrow work
   await calculationForm.locator('input[name="periodEnd"]').fill('2026-04-01');
   await calculationForm.getByRole('button', { name: 'Calculate interest' }).click();
   await page.waitForURL(/interest=calculated/);
-  await expect(page.locator('tr', { hasText: contractorName }).filter({ hasText: 'security_escrow' }).first()).toBeVisible();
+  await expect(page.locator('tr', { hasText: contractorName }).filter({ hasText: 'maintenance_reserve' }).first()).toBeVisible();
   await expect(page.getByText('provisional').first()).toBeVisible();
   await page.waitForLoadState('networkidle');
   const reconciliationForm = page.locator('form:has-text("Reconcile principal")');
@@ -317,13 +320,13 @@ test('synthetic settlement posts through three-person separation and escrow work
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(1000);
 
-  const securityRow = page.locator('tr', { hasText: contractorName }).filter({ hasText: 'security_escrow' }).first();
-  const closeForm = page.locator(`form[data-action="close"][data-account-type="security_escrow"][data-account-name="${contractorName}"]`);
+  const reserveRow = page.locator('tr', { hasText: contractorName }).filter({ hasText: 'maintenance_reserve' }).first();
+  const closeForm = page.locator(`form[data-action="close"][data-account-type="maintenance_reserve"][data-account-name="${contractorName}"]`);
   await closeForm.locator('input[aria-label="Termination date"]').fill('2026-01-15');
   await closeForm.getByRole('button', { name: 'Start termination refund' }).click();
   await page.waitForURL(/closing=started/);
-  await expect(securityRow).toContainText('closing');
-  const interestForm = page.locator(`form[data-action="pay-interest"][data-account-type="security_escrow"][data-account-name="${contractorName}"]`);
+  await expect(reserveRow).toContainText('closing');
+  const interestForm = page.locator(`form[data-action="pay-interest"][data-account-type="maintenance_reserve"][data-account-name="${contractorName}"]`);
   await interestForm.locator('select[aria-label="Preparer user"]').selectOption({ label: `Synthetic privileged ${approverEmail}` });
   await interestForm.locator('select[aria-label="Posting user"]').selectOption({ label: `Synthetic privileged ${posterEmail}` });
   await interestForm.locator('input[aria-label="Interest payment cents"]').fill('1233');
@@ -331,7 +334,7 @@ test('synthetic settlement posts through three-person separation and escrow work
   await interestForm.getByRole('button', { name: 'Pay interest' }).click();
   await page.waitForURL(/interest=paid/);
   await expect(page.getByText('Synthetic interest payment recorded; no real funds moved.')).toBeVisible();
-  const refundForm = page.locator(`form[data-action="refund"][data-account-type="security_escrow"][data-account-name="${contractorName}"]`);
+  const refundForm = page.locator(`form[data-action="refund"][data-account-type="maintenance_reserve"][data-account-name="${contractorName}"]`);
   await refundForm.locator('select[aria-label="Preparer user"]').selectOption({ label: `Synthetic privileged ${approverEmail}` });
   await refundForm.locator('select[aria-label="Posting user"]').selectOption({ label: `Synthetic privileged ${posterEmail}` });
   await refundForm.locator('input[aria-label="Refund cents"]').fill('100000');
@@ -339,15 +342,15 @@ test('synthetic settlement posts through three-person separation and escrow work
   await refundForm.getByRole('button', { name: 'Record refund' }).click();
   await page.waitForURL(/refund=recorded/);
   await expect(page.getByText('Synthetic escrow refund recorded; no real funds moved.')).toBeVisible();
-  await expect(securityRow).toContainText('closed');
+  await expect(reserveRow).toContainText('closed');
   await page.waitForLoadState('networkidle');
-  await reconciliationForm.locator('select[name="escrowAccountId"]').selectOption({ label: `${contractorName} — security_escrow` });
+  await reconciliationForm.locator('select[name="escrowAccountId"]').selectOption({ label: `${contractorName} — maintenance_reserve` });
   await reconciliationForm.locator('input[name="periodStart"]').fill('2026-01-01');
   await reconciliationForm.locator('input[name="periodEnd"]').fill('2026-12-31');
   await reconciliationForm.getByRole('button', { name: 'Reconcile principal and interest' }).click();
   await page.waitForURL(/reconciliation=recorded/);
   await expect(page.locator('tr', { hasText: 'escrow_account_principal_control' }).first()).toContainText('matched');
   await expect(page.locator('tr', { hasText: 'escrow_account_interest_control' }).first()).toContainText('matched');
-  const finalDocument = await systemDb(async (db) => db.query<{ final_accounting_document_id: string | null }>(`select final_accounting_document_id from escrow_accounts where contractor_id=$1 and account_type='security_escrow'`, [contract.contractorId]));
+  const finalDocument = await systemDb(async (db) => db.query<{ final_accounting_document_id: string | null }>(`select final_accounting_document_id from escrow_accounts where contractor_id=$1 and account_type='maintenance_reserve'`, [contract.contractorId]));
   expect(finalDocument.rows[0]!.final_accounting_document_id).toBeTruthy();
 });

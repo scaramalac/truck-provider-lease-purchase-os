@@ -26,7 +26,7 @@ describe('golden financial assurance vectors', () => {
         expect(reference.negativeSettlement).toBe(fixture.expected.negativeSettlement);
         expect(reference.negativeHandling).toBe(fixture.expected.negativeHandling);
 
-        const actual = calculateSettlement(fixture.input as Parameters<typeof calculateSettlement>[0], `golden-${fixture.name}`);
+        const actual = calculateSettlement(fixture.input as unknown as Parameters<typeof calculateSettlement>[0], `golden-${fixture.name}`);
         expect(actual.contractorCompensationCents).toBe(fixture.expected.contractorCompensationCents);
         expect(actual.totalDeductionsCents).toBe(fixture.expected.totalDeductionsCents);
         expect(actual.adjustmentCreditsCents).toBe(fixture.expected.adjustmentCreditsCents);
