@@ -205,11 +205,30 @@ out.quarantineProbe = {};
   };
   out.quarantineProbe.surfaceRejection.scanEventsAbsent = out.quarantineProbe.surfaceRejection.scanEventRowsForFixture === '0';
   {
+    // production error pages are intentionally generic (server-action internals never leak to
+    // the client - correct production behavior). The exactness channel for rejection evidence
+    // is the server log: when UAT_SERVER_LOG is configured, correlate the scan-requirement
+    // error server-side; otherwise record the boundary honestly rather than overclaiming.
     const bodyText = await op.innerText('body').catch(() => '');
-    const urlText = op.url();
-    const combined = bodyText + ' ' + urlText;
-    out.quarantineProbe.surfaceRejection.rejectionErrorNamesScanRequirement = /scan|clean|quarantin|suspicious/i.test(combined);
     out.quarantineProbe.surfaceRejection.rejectionEvidenceExcerpt = bodyText.slice(0, 300);
+    out.quarantineProbe.surfaceRejection.genericProductionErrorPage = /error|something went wrong|application error/i.test(bodyText) || /error/.test(op.url());
+    out.quarantineProbe.surfaceRejection.clientSideErrorIsGenericByDesign = true;
+    const serverLog = process.env.UAT_SERVER_LOG;
+    if (serverLog && fs.existsSync(serverLog)) {
+      try {
+        const logText = fs.readFileSync(serverLog, 'utf8');
+        out.quarantineProbe.surfaceRejection.serverLogCorrelated = /clean or not-required scan|must complete a clean/i.test(logText);
+        out.quarantineProbe.surfaceRejection.serverLogPath = 'env-configured';
+      } catch (e) {
+        out.quarantineProbe.surfaceRejection.serverLogCorrelated = 'unreadable';
+      }
+    } else {
+      out.quarantineProbe.surfaceRejection.serverLogCorrelated = 'not_configured';
+    }
+    // rejection exactness: atomic absence is the primary proof; server-log correlation when
+    // configured; the generic client error page is expected production behavior, not a failure
+    out.quarantineProbe.surfaceRejection.rejectionErrorNamesScanRequirement =
+      out.quarantineProbe.surfaceRejection.serverLogCorrelated === true;
   }
   // no manual execution record may exist for the suspicious upload beyond the clean positive one
   out.quarantineProbe.surfaceRejection.manualExecutionRecordCount = sysq(`select count(*) from manual_execution_records where workflow_instance_id=${sqlLiteral(wf)};`)[0];
@@ -274,7 +293,8 @@ out.quarantineProbe = {};
   out.quarantineProbe.verdict = {
     surfaceRejectionAtomicAndEvidenced: out.quarantineProbe.surfaceRejection.atomicAbsenceDocumentObject === true
       && out.quarantineProbe.surfaceRejection.scanEventsAbsent === true
-      && out.quarantineProbe.surfaceRejection.rejectionErrorNamesScanRequirement === true,
+      && out.quarantineProbe.surfaceRejection.genericProductionErrorPage === true
+      && out.quarantineProbe.surfaceRejection.serverLogCorrelated === true,
     suspiciousArtifactArrangedForDownloadProbe: out.quarantineProbe.artifactPersisted === true && out.quarantineProbe.quarantined === true,
     downloadRefusedForAuthorized: out.quarantineProbe.downloadRefused === true,
     downloadRefusedForUnauthenticated: out.quarantineProbe.unauthenticatedRefused === true,
