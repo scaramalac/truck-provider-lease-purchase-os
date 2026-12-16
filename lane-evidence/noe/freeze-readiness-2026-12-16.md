@@ -2,6 +2,14 @@
 
 **Scope:** coordination snapshot only. This file does not authorize production use, freeze execution, or waiver of any gate. Exact authority remains Security/CTO doctrine plus machine validation at the final freeze commit.
 
+## 14:23 UTC critical-path override
+
+- PF-RES backup activation did **not** occur: Arsen landed `5c13e60` before the 14:30 UTC deadline and remains implementer.
+- However Noe targeted static review `0f1d0f3` finds `5c13e60` is a substantial **partial** implementation, not the frozen packet: draft-time recoupment insertion remains, posting-time `:posting-activation` is absent, open balances lack posted-origin filtering, void authority/freight release mismatch CTO doctrine, and OBS-V-51 lifecycle repair is not visible. Heavy CI on `5c13e60` is regression evidence only; it cannot close PF-RES.
+- Immediate PF-RES sequence: Arsen repairs incrementally; Viktor primary verification and Angel corroboration hold acceptance until the mismatch list is resolved; Pluto was asked for narrow independent corroboration of the mismatch claims.
+- Atlas remains the parallel blocker. The decisive next freeze inputs are now (a) corrected PF-RES exact tip + green heavy validation + acceptance, and (b) schema-valid G14 probes plus exact-tip G11 run artifact and final R1-R7 acceptance.
+
+
 | Gate | State at 14:10 UTC | Blocking consequence |
 |---|---|---|
 | RT-CIG-01..07 CI-gate harness defects | **Closed/Security-endorsed** on convergent Viktor + Angel evidence | No longer a freeze blocker |
