@@ -1,0 +1,341 @@
+### Q1 calculatePerformanceSnapshots observation fetch (rolling period types load ALL calendar_month rows; periodEnd ignored for aggregate types)
+                                                                                                   QUERY PLAN                                                                                                    
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Incremental Sort  (cost=8.17..6534.58 rows=16896 width=426) (actual time=28.309..1372.494 rows=16896 loops=1)
+   Sort Key: o.subject_type, o.contractor_id, o.driver_id, o.period_end, o.metric_code
+   Presorted Key: o.subject_type, o.contractor_id, o.driver_id, o.period_end
+   Full-sort Groups: 384  Sort Method: quicksort  Average Memory: 37kB  Peak Memory: 37kB
+   Buffers: shared hit=805 read=939
+   ->  Nested Loop Left Join  (cost=4.45..6008.97 rows=16896 width=426) (actual time=0.658..965.254 rows=16896 loops=1)
+         Join Filter: (pd.id = o.driver_id)
+         Rows Removed by Join Filter: 417384
+         Buffers: shared hit=793 read=939
+         ->  Index Scan using performance_metric_observations_subject_period_idx on performance_metric_observations o  (cost=0.29..5154.90 rows=16896 width=296) (actual time=0.324..229.202 rows=16896 loops=1)
+               Index Cond: ((organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid) AND (period_type = 'calendar_month'::text))
+               Buffers: shared hit=793 read=936
+         ->  Materialize  (cost=4.16..9.51 rows=2 width=64) (actual time=0.002..0.015 rows=25 loops=16896)
+               Buffers: shared read=3
+               ->  Bitmap Heap Scan on performance_drivers pd  (cost=4.16..9.50 rows=2 width=64) (actual time=0.174..0.243 rows=34 loops=1)
+                     Recheck Cond: (organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid)
+                     Heap Blocks: exact=2
+                     Buffers: shared read=3
+                     ->  Bitmap Index Scan on performance_drivers_org_contractor_name_nullsafe_key  (cost=0.00..4.16 rows=2 width=0) (actual time=0.092..0.092 rows=34 loops=1)
+                           Index Cond: (organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid)
+                           Buffers: shared read=1
+ Planning:
+   Buffers: shared hit=381 read=15 dirtied=4
+ Planning Time: 266.608 ms
+ Execution Time: 1384.801 ms
+
+### Q2 getPerformanceProfitabilityRows mega-CTE (reports csv/xlsx/pdf + analytics page)
+                                                                                                                           QUERY PLAN                                                                                                                            
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=992.64..992.64 rows=1 width=384) (actual time=436.679..436.700 rows=30 loops=1)
+   Sort Key: (avg(ranked_snapshots_1.final_score)) DESC NULLS LAST, c.legal_name
+   Sort Method: quicksort  Memory: 30kB
+   Buffers: shared hit=401 read=167 dirtied=1
+   CTE latest
+     ->  Aggregate  (cost=325.91..325.92 rows=1 width=4) (actual time=146.654..146.656 rows=1 loops=1)
+           Buffers: shared read=47
+           ->  Index Only Scan using performance_score_snapshots_organization_id_subject_type_co_key on performance_score_snapshots  (cost=0.41..325.01 rows=360 width=4) (actual time=123.069..146.523 rows=360 loops=1)
+                 Index Cond: ((organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid) AND (subject_type = 'contractor'::text) AND (period_type = 'rolling_90'::text))
+                 Heap Fetches: 0
+                 Buffers: shared read=47
+   CTE ranked_snapshots
+     ->  WindowAgg  (cost=556.14..558.54 rows=120 width=1782) (actual time=263.340..291.527 rows=360 loops=1)
+           Buffers: shared hit=310 read=143
+           ->  Sort  (cost=556.14..556.44 rows=120 width=1774) (actual time=263.295..263.554 rows=360 loops=1)
+                 Sort Key: ss.contractor_id, ss.period_end DESC
+                 Sort Method: quicksort  Memory: 649kB
+                 Buffers: shared hit=310 read=143
+                 ->  Nested Loop  (cost=0.41..552.00 rows=120 width=1774) (actual time=146.867..260.438 rows=360 loops=1)
+                       Buffers: shared hit=310 read=143
+                       ->  CTE Scan on latest latest_1  (cost=0.00..0.02 rows=1 width=4) (actual time=146.662..146.665 rows=1 loops=1)
+                             Buffers: shared read=47
+                       ->  Index Scan using performance_score_snapshots_organization_id_subject_type_co_key on performance_score_snapshots ss  (cost=0.41..550.78 rows=120 width=1774) (actual time=0.189..113.033 rows=360 loops=1)
+                             Index Cond: ((organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid) AND (subject_type = 'contractor'::text) AND (period_type = 'rolling_90'::text) AND (period_end > ((latest_1.period_end - '1 year'::interval))::date))
+                             Buffers: shared hit=310 read=96
+   ->  Nested Loop  (cost=99.07..108.17 rows=1 width=384) (actual time=374.869..436.409 rows=30 loops=1)
+         Join Filter: (c.organization_id = ranked_snapshots.organization_id)
+         Buffers: shared hit=398 read=167 dirtied=1
+         ->  Nested Loop  (cost=98.93..107.56 rows=1 width=324) (actual time=344.914..382.918 rows=30 loops=1)
+               Join Filter: (ranked_snapshots.contractor_id = ranked_snapshots_1.contractor_id)
+               Rows Removed by Join Filter: 435
+               Buffers: shared hit=341 read=164 dirtied=1
+               ->  Nested Loop Left Join  (cost=95.33..99.16 rows=1 width=212) (actual time=292.780..328.901 rows=30 loops=1)
+                     Join Filter: (ci.contractor_id = ranked_snapshots.contractor_id)
+                     Buffers: shared hit=341 read=164 dirtied=1
+                     ->  Nested Loop Left Join  (cost=61.98..65.77 rows=1 width=180) (actual time=292.249..328.267 rows=30 loops=1)
+                           Join Filter: (st.contractor_id = ranked_snapshots.contractor_id)
+                           Rows Removed by Join Filter: 435
+                           Buffers: shared hit=340 read=162
+                           ->  CTE Scan on ranked_snapshots  (cost=0.00..2.70 rows=1 width=116) (actual time=263.365..297.621 rows=30 loops=1)
+                                 Filter: (snapshot_rank = 1)
+                                 Rows Removed by Filter: 330
+                                 Buffers: shared hit=310 read=143
+                           ->  HashAggregate  (cost=61.98..62.41 rows=29 width=80) (actual time=0.965..1.015 rows=15 loops=30)
+                                 Group Key: st.contractor_id
+                                 Batches: 1  Memory Usage: 48kB
+                                 Buffers: shared hit=30 read=19
+                                 ->  Nested Loop  (cost=0.00..61.70 rows=38 width=32) (actual time=0.082..28.212 rows=338 loops=1)
+                                       Join Filter: ((st.period_end <= latest.period_end) AND (st.period_end > ((latest.period_end - '1 year'::interval))::date))
+                                       Buffers: shared hit=30 read=19
+                                       ->  CTE Scan on latest  (cost=0.00..0.02 rows=1 width=4) (actual time=0.001..0.006 rows=1 loops=1)
+                                       ->  Seq Scan on settlement_statements st  (cost=0.00..54.91 rows=338 width=36) (actual time=0.075..27.846 rows=338 loops=1)
+                                             Filter: (synthetic AND (organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid) AND (status = 'posted'::text) AND (source_type = 'synthetic_performance_fixture'::text))
+                                             Buffers: shared hit=30 read=19
+                     ->  GroupAggregate  (cost=33.35..33.37 rows=1 width=48) (actual time=0.019..0.019 rows=0 loops=30)
+                           Group Key: ci.contractor_id
+                           Buffers: shared hit=1 read=2 dirtied=1
+                           ->  Sort  (cost=33.35..33.35 rows=1 width=16) (actual time=0.018..0.018 rows=0 loops=30)
+                                 Sort Key: ci.contractor_id
+                                 Sort Method: quicksort  Memory: 25kB
+                                 Buffers: shared hit=1 read=2 dirtied=1
+                                 ->  Nested Loop  (cost=7.07..33.34 rows=1 width=16) (actual time=0.318..0.321 rows=0 loops=1)
+                                       Join Filter: (ps.contract_instance_id = ci.id)
+                                       Buffers: shared hit=1 read=2 dirtied=1
+                                       ->  Nested Loop  (cost=7.07..20.45 rows=1 width=32) (actual time=0.316..0.318 rows=0 loops=1)
+                                             Join Filter: (ps.id = tt.purchase_schedule_id)
+                                             Buffers: shared hit=1 read=2 dirtied=1
+                                             ->  Index Scan using purchase_schedules_organization_id_contract_instance_id_equ_key on purchase_schedules ps  (cost=0.14..8.16 rows=1 width=48) (actual time=0.269..0.271 rows=1 loops=1)
+                                                   Index Cond: (organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid)
+                                                   Buffers: shared read=2 dirtied=1
+                                             ->  Bitmap Heap Scan on title_transfer_events tt  (cost=6.92..12.27 rows=1 width=32) (actual time=0.010..0.011 rows=0 loops=1)
+                                                   Recheck Cond: (organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid)
+                                                   Filter: ((event_type = 'title_transfer_completed'::text) AND (status = 'completed'::text))
+                                                   Buffers: shared hit=1
+                                                   ->  Bitmap Index Scan on title_transfer_events_id_organization_id_key  (cost=0.00..6.92 rows=2 width=0) (actual time=0.007..0.008 rows=0 loops=1)
+                                                         Index Cond: (organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid)
+                                                         Buffers: shared hit=1
+                                       ->  Seq Scan on contract_instances ci  (cost=0.00..12.88 rows=1 width=48) (never executed)
+                                             Filter: (organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid)
+               ->  HashAggregate  (cost=3.60..5.70 rows=120 width=112) (actual time=1.744..1.790 rows=16 loops=30)
+                     Group Key: ranked_snapshots_1.contractor_id
+                     Batches: 1  Memory Usage: 64kB
+                     ->  CTE Scan on ranked_snapshots ranked_snapshots_1  (cost=0.00..2.40 rows=120 width=46) (actual time=0.013..51.087 rows=360 loops=1)
+         ->  Index Scan using contractors_id_organization_id_key on contractors c  (cost=0.15..0.56 rows=1 width=64) (actual time=1.012..1.012 rows=1 loops=30)
+               Index Cond: (id = ranked_snapshots_1.contractor_id)
+               Buffers: shared hit=57 read=3
+ Planning:
+   Buffers: shared hit=752 read=34 dirtied=10
+ Planning Time: 685.308 ms
+ Execution Time: 438.379 ms
+
+### Q3 median_weekly_contractor_net scalar (percentile over complete weekly records)
+                                                                                                                                                                                                                                     QUERY PLAN                                                                                                                                                                                                                                      
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=8.21..8.23 rows=1 width=64) (actual time=0.528..0.529 rows=1 loops=1)
+   Buffers: shared hit=2
+   ->  Index Scan using contractor_weekly_operating_r_organization_id_contractor_id_key on contractor_weekly_operating_records  (cost=0.15..8.19 rows=1 width=32) (actual time=0.022..0.022 rows=0 loops=1)
+         Index Cond: ((organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid) AND (week_start >= '2000-01-01'::date) AND (week_start <= '2026-12-31'::date))
+         Filter: (active AND expense_record_complete AND (settlement_cash_cents IS NOT NULL) AND (outside_business_expense_cents IS NOT NULL) AND (financing_principal_cents IS NOT NULL) AND (financing_expense_cents IS NOT NULL) AND (refundable_reserve_contribution_cents IS NOT NULL) AND (depreciation_expense_cents IS NOT NULL) AND (other_current_payment_obligation_cents IS NOT NULL) AND (qualified_miles >= '2400'::numeric) AND (qualified_miles <= '2700'::numeric))
+         Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=106 read=4
+ Planning Time: 134.635 ms
+ Execution Time: 0.628 ms
+
+### Q4 maintenance_reserve_sufficiency CTE (escrow balance aggregate joins)
+                                                                                           QUERY PLAN                                                                                           
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=25.98..26.01 rows=1 width=96) (actual time=0.050..0.053 rows=1 loops=1)
+   Buffers: shared hit=2
+   ->  Nested Loop  (cost=9.82..25.96 rows=1 width=64) (actual time=0.041..0.043 rows=0 loops=1)
+         Join Filter: (maintenance_projected_obligations.contractor_id = a.contractor_id)
+         Buffers: shared hit=2
+         ->  GroupAggregate  (cost=9.53..9.55 rows=1 width=48) (actual time=0.040..0.041 rows=0 loops=1)
+               Group Key: maintenance_projected_obligations.contractor_id
+               Buffers: shared hit=2
+               ->  Sort  (cost=9.53..9.53 rows=1 width=24) (actual time=0.039..0.040 rows=0 loops=1)
+                     Sort Key: maintenance_projected_obligations.contractor_id
+                     Sort Method: quicksort  Memory: 25kB
+                     Buffers: shared hit=2
+                     ->  Bitmap Heap Scan on maintenance_projected_obligations  (cost=4.16..9.52 rows=1 width=24) (actual time=0.016..0.016 rows=0 loops=1)
+                           Recheck Cond: (organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid)
+                           Filter: ((projected_date >= '2000-01-01'::date) AND (projected_date <= '2026-12-31'::date) AND (status = 'projected'::text))
+                           Buffers: shared hit=2
+                           ->  Bitmap Index Scan on maintenance_projected_obligat_organization_id_contractor_id_key  (cost=0.00..4.16 rows=2 width=0) (actual time=0.012..0.012 rows=0 loops=1)
+                                 Index Cond: (organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid)
+                                 Buffers: shared hit=2
+         ->  GroupAggregate  (cost=0.29..16.38 rows=1 width=48) (never executed)
+               Group Key: a.contractor_id
+               ->  Nested Loop Left Join  (cost=0.29..16.36 rows=1 width=32) (never executed)
+                     Join Filter: (t.escrow_account_id = a.id)
+                     ->  Index Scan using escrow_accounts_organization_id_contractor_id_account_type_key on escrow_accounts a  (cost=0.15..8.18 rows=1 width=48) (never executed)
+                           Index Cond: ((organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid) AND (account_type = 'maintenance_reserve'::text))
+                     ->  Index Scan using escrow_transactions_account_date_idx on escrow_transactions t  (cost=0.15..8.17 rows=1 width=48) (never executed)
+                           Index Cond: ((organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid) AND (transaction_date <= '2026-12-31'::date))
+ Planning:
+   Buffers: shared hit=344 read=15
+ Planning Time: 547.342 ms
+ Execution Time: 0.356 ms
+
+### Q5 negative_settlement_frequency authoritative distinct-on
+                                                                                                                                 QUERY PLAN                                                                                                                                 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=73.93..73.95 rows=1 width=64) (actual time=1.536..1.539 rows=1 loops=1)
+   Buffers: shared hit=57
+   ->  Unique  (cost=69.96..73.34 rows=34 width=57) (actual time=1.205..1.420 rows=338 loops=1)
+         Buffers: shared hit=57
+         ->  Sort  (cost=69.96..70.80 rows=338 width=57) (actual time=1.202..1.249 rows=338 loops=1)
+               Sort Key: settlement_statements.contractor_id, settlement_statements.period_start, settlement_statements.period_end, ((settlement_statements.corrected_statement_id IS NOT NULL)) DESC, settlement_statements.created_at DESC, settlement_statements.id DESC
+               Sort Method: quicksort  Memory: 54kB
+               Buffers: shared hit=57
+               ->  Seq Scan on settlement_statements  (cost=0.00..55.76 rows=338 width=57) (actual time=0.044..0.504 rows=338 loops=1)
+                     Filter: ((period_end >= '2000-01-01'::date) AND (period_end <= '2026-12-31'::date) AND (organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid) AND (status = 'posted'::text))
+                     Buffers: shared hit=49
+ Planning:
+   Buffers: shared hit=38 read=1 dirtied=3
+ Planning Time: 23.403 ms
+ Execution Time: 1.654 ms
+
+### Q6 command-center operational summary (7 correlated subqueries, inclusive >= lower bound)
+                                                                                                        QUERY PLAN                                                                                                         
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Result  (cost=923.55..923.56 rows=1 width=128) (actual time=424.984..424.994 rows=1 loops=1)
+   Buffers: shared hit=39 read=16 dirtied=2
+   InitPlan 1 (returns $0)
+     ->  Aggregate  (cost=8.17..8.19 rows=1 width=32) (actual time=40.779..40.780 rows=1 loops=1)
+           Buffers: shared read=3 dirtied=2
+           ->  Index Scan using performance_events_subject_time_idx on performance_canonical_events  (cost=0.14..8.17 rows=1 width=0) (actual time=40.769..40.770 rows=0 loops=1)
+                 Index Cond: ((organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid) AND (occurred_at >= '2025-11-30 00:00:00'::timestamp without time zone))
+                 Filter: (attribution_status = ANY ('{pending_investigation,disputed,unresolved}'::text[]))
+                 Rows Removed by Filter: 10
+                 Buffers: shared read=3 dirtied=2
+   InitPlan 2 (returns $1)
+     ->  Aggregate  (cost=16.07..16.08 rows=1 width=32) (actual time=7.276..7.277 rows=1 loops=1)
+           Buffers: shared hit=2 read=8
+           ->  Seq Scan on performance_roadside_inspections  (cost=0.00..15.25 rows=326 width=0) (actual time=0.071..6.662 rows=326 loops=1)
+                 Filter: (clean_inspection AND (inspection_date >= '2025-11-30'::date) AND (organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid))
+                 Rows Removed by Filter: 24
+                 Buffers: shared hit=2 read=8
+   InitPlan 3 (returns $2)
+     ->  Aggregate  (cost=24.50..24.52 rows=1 width=32) (actual time=34.506..34.510 rows=1 loops=1)
+           Buffers: shared hit=10 read=4
+           ->  Hash Join  (cost=6.62..24.24 rows=105 width=0) (actual time=34.147..34.480 rows=105 loops=1)
+                 Hash Cond: (i.id = v.inspection_id)
+                 Buffers: shared hit=10 read=4
+                 ->  Seq Scan on performance_roadside_inspections i  (cost=0.00..15.25 rows=350 width=32) (actual time=0.049..0.249 rows=350 loops=1)
+                       Filter: ((inspection_date >= '2025-11-30'::date) AND (organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid))
+                       Buffers: shared hit=10
+                 ->  Hash  (cost=5.31..5.31 rows=105 width=32) (actual time=34.024..34.026 rows=105 loops=1)
+                       Buckets: 1024  Batches: 1  Memory Usage: 15kB
+                       Buffers: shared read=4
+                       ->  Seq Scan on performance_violations v  (cost=0.00..5.31 rows=105 width=32) (actual time=0.164..33.855 rows=105 loops=1)
+                             Filter: (organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid)
+                             Buffers: shared read=4
+   InitPlan 4 (returns $3)
+     ->  Aggregate  (cost=874.76..874.77 rows=1 width=32) (actual time=342.396..342.397 rows=1 loops=1)
+           Buffers: shared hit=27 read=1
+           ->  Sort  (cost=835.16..854.96 rows=7920 width=20) (actual time=205.903..229.533 rows=7920 loops=1)
+                 Sort Key: (ROW(performance_metric_observations.contractor_id, performance_metric_observations.period_end))
+                 Sort Method: quicksort  Memory: 873kB
+                 Buffers: shared hit=27 read=1
+                 ->  Index Only Scan using performance_metric_observations_subject_period_idx on performance_metric_observations  (cost=0.29..322.29 rows=7920 width=20) (actual time=85.345..122.483 rows=7920 loops=1)
+                       Index Cond: ((organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid) AND (subject_type = 'contractor'::text) AND (period_end <= '2026-11-30'::date) AND (period_end > '2025-11-30'::date))
+                       Heap Fetches: 0
+                       Buffers: shared hit=16 read=1
+ Planning:
+   Buffers: shared hit=298 read=17 dirtied=2
+ Planning Time: 594.477 ms
+ Execution Time: 437.491 ms
+
+### Q7 per-group safety-gate lookup (executed once per snapshot group in calculation loop + per contractor in backtest)
+                                                                                  QUERY PLAN                                                                                  
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using performance_safety_gates_id_organization_id_key on performance_safety_gates  (cost=0.41..14.30 rows=1 width=64) (actual time=25.206..25.207 rows=0 loops=1)
+   Index Cond: (organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid)
+   Filter: ((activated_at <= '2026-12-01 00:00:00'::timestamp without time zone) AND ((resolved_at IS NULL) OR (resolved_at >= '2026-09-01'::date)) AND (contractor_id = $0))
+   Rows Removed by Filter: 4
+   Buffers: shared read=3 dirtied=1
+   InitPlan 1 (returns $0)
+     ->  Limit  (cost=0.00..0.26 rows=1 width=16) (actual time=0.212..0.213 rows=1 loops=1)
+           Buffers: shared read=1
+           ->  Seq Scan on performance_score_snapshots  (cost=0.00..1477.40 rows=5632 width=16) (actual time=0.208..0.209 rows=1 loops=1)
+                 Filter: (organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid)
+                 Buffers: shared read=1
+ Planning:
+   Buffers: shared hit=68 read=2
+ Planning Time: 101.461 ms
+ Execution Time: 25.268 ms
+
+### Q8 portal history query (unbounded, all rolling_90 snapshots per contractor)
+                                                                                              QUERY PLAN                                                                                               
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=38.88..38.91 rows=12 width=96) (actual time=0.206..0.209 rows=12 loops=1)
+   Sort Key: ((performance_score_snapshots.period_end)::text)
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=17
+   InitPlan 1 (returns $0)
+     ->  Limit  (cost=0.00..0.26 rows=1 width=16) (actual time=0.034..0.035 rows=1 loops=1)
+           Buffers: shared hit=1
+           ->  Seq Scan on performance_score_snapshots performance_score_snapshots_1  (cost=0.00..1477.40 rows=5632 width=16) (actual time=0.032..0.032 rows=1 loops=1)
+                 Filter: (organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid)
+                 Buffers: shared hit=1
+   ->  Index Scan using performance_score_snapshots_organization_id_subject_type_co_key on performance_score_snapshots  (cost=0.41..38.40 rows=12 width=96) (actual time=0.145..0.183 rows=12 loops=1)
+         Index Cond: ((organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid) AND (subject_type = 'contractor'::text) AND (contractor_id = $0) AND (period_type = 'rolling_90'::text))
+         Buffers: shared hit=17
+ Planning Time: 0.631 ms
+ Execution Time: 0.270 ms
+
+### Q9 command-center snapshot list with 3 correlated subqueries per row
+                                                                                                                  QUERY PLAN                                                                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1076.39..1076.48 rows=37 width=232) (actual time=128.557..128.567 rows=30 loops=1)
+   Sort Key: ss.final_score, c.legal_name
+   Sort Method: quicksort  Memory: 29kB
+   Buffers: shared hit=558 read=9
+   ->  Nested Loop  (cost=4.57..1075.43 rows=37 width=232) (actual time=1.831..127.826 rows=30 loops=1)
+         Buffers: shared hit=558 read=9
+         ->  Bitmap Heap Scan on contractors c  (cost=4.16..9.50 rows=2 width=64) (actual time=0.144..0.198 rows=35 loops=1)
+               Recheck Cond: (organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid)
+               Heap Blocks: exact=2
+               Buffers: shared hit=2 read=1
+               ->  Bitmap Index Scan on contractors_org_id_idx  (cost=0.00..4.16 rows=2 width=0) (actual time=0.128..0.128 rows=35 loops=1)
+                     Index Cond: (organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid)
+                     Buffers: shared read=1
+         ->  Index Scan using performance_score_snapshots_organization_id_subject_type_co_key on performance_score_snapshots ss  (cost=0.41..17.96 rows=1 width=60) (actual time=0.070..0.072 rows=1 loops=35)
+               Index Cond: ((organization_id = '5a59bf9d-a4aa-4eec-a8ba-4ab24ea9183a'::uuid) AND (subject_type = 'contractor'::text) AND (contractor_id = c.id) AND (period_type = 'rolling_90'::text) AND (period_end = '2026-11-30'::date))
+               Buffers: shared hit=174
+         SubPlan 1
+           ->  Aggregate  (cost=8.17..8.19 rows=1 width=32) (actual time=0.043..0.043 rows=1 loops=30)
+                 Buffers: shared hit=59 read=1
+                 ->  Index Only Scan using performance_drivers_org_contractor_idx on performance_drivers d  (cost=0.15..8.17 rows=1 width=0) (actual time=0.026..0.027 rows=1 loops=30)
+                       Index Cond: ((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))
+                       Heap Fetches: 34
+                       Buffers: shared hit=59 read=1
+         SubPlan 2
+           ->  Aggregate  (cost=8.19..8.20 rows=1 width=32) (actual time=1.562..1.562 rows=1 loops=30)
+                 Buffers: shared hit=60
+                 ->  Sort  (cost=8.18..8.19 rows=1 width=32) (actual time=1.541..1.542 rows=1 loops=30)
+                       Sort Key: d_1.driver_type
+                       Sort Method: quicksort  Memory: 25kB
+                       Buffers: shared hit=60
+                       ->  Index Scan using performance_drivers_org_contractor_idx on performance_drivers d_1  (cost=0.15..8.17 rows=1 width=32) (actual time=0.724..0.725 rows=1 loops=30)
+                             Index Cond: ((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))
+                             Buffers: shared hit=60
+         SubPlan 3
+           ->  Aggregate  (cost=11.43..11.44 rows=1 width=32) (actual time=2.529..2.529 rows=1 loops=30)
+                 Buffers: shared hit=263 read=7
+                 ->  Sort  (cost=11.42..11.42 rows=2 width=8) (actual time=2.512..2.513 rows=2 loops=30)
+                       Sort Key: eu.unit_type
+                       Sort Method: quicksort  Memory: 25kB
+                       Buffers: shared hit=263 read=7
+                       ->  Hash Join  (cost=5.25..11.41 rows=2 width=8) (actual time=1.869..2.487 rows=2 loops=30)
+                             Hash Cond: (eu.id = ea.equipment_unit_id)
+                             Buffers: shared hit=263 read=7
+                             ->  Seq Scan on equipment_units eu  (cost=0.00..5.88 rows=70 width=40) (actual time=0.022..1.557 rows=70 loops=30)
+                                   Filter: (organization_id = ss.organization_id)
+                                   Buffers: shared hit=146 read=4
+                             ->  Hash  (cost=5.22..5.22 rows=2 width=32) (actual time=0.811..0.811 rows=2 loops=30)
+                                   Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                   Buffers: shared hit=117 read=3
+                                   ->  Seq Scan on equipment_assignments ea  (cost=0.00..5.22 rows=2 width=32) (actual time=0.691..0.713 rows=2 loops=30)
+                                         Filter: ((organization_id = ss.organization_id) AND (contractor_id = ss.contractor_id) AND (status = 'active'::text))
+                                         Rows Removed by Filter: 68
+                                         Buffers: shared hit=117 read=3
+ Planning:
+   Buffers: shared hit=212 read=16 dirtied=4
+ Planning Time: 426.644 ms
+ Execution Time: 129.693 ms
+

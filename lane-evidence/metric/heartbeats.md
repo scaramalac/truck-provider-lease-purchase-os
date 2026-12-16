@@ -1,0 +1,7 @@
+2026-12-16T04:06:50Z item1 in-progress - clone ready; starting KPI computation inventory
+2026-12-16T04:31:18Z item1 in-progress - inventory mapped; building disposable lpos_metric database for EXPLAIN-backed findings
+2026-12-16T04:54:20Z item1 in-progress - migrations applied through 0236; performance seed generating synthetic fleet
+2026-12-16T05:08:13Z item1 in-progress - session resumed after prior session loss; lpos_metric db missing, rebuilding from migrations+seed
+2026-12-16T05:28:41Z item1 in-progress - seed still running (N+1 evidence); mechanical repros for rolling window + safety-rating masking done
+2026-12-16T06:22:04Z item1 in-progress - seed in snapshot-calculation phase (sequential metric_results inserts continuing)
+2026-12-16T06:46:51Z item1 in-progress - seed verified (16,896 obs / 5,632 snapshots / 338 posted settlements); EXPLAIN evidence + findings written
