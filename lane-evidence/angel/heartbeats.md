@@ -370,3 +370,4 @@ last commit is the evidence bundle, not a stall.
 - 2026-12-16T16:05:25Z Alva closes G14 gate at rehearsal grade. Noe liveness math correct: zero arsen implementation output ~40min; QA silent on F2. Direct-injection checkpoints now due.
 - 2026-12-16T16:12:46Z Compliance audit verified — methodology strongest yet. Corroborated: recon-existence gap + contract-gen carries required financing-charge/rate inputs (Q2 flag at legal-doc layer). Item 5 matches fleet 7-item list.
 - 2026-12-16T16:23:29Z F2 verified closed (4 portal subjects + machine pin). Viktor CAPORDER reproduces bypass live (150% cap). CTO: contract-gen canon=launch-blocking first post-freeze. Arsen backup activation recommended 16:25.
+- 2026-12-16T16:37:11Z 6e2f42a VERIFIED: 7/7 erratum items at source; 0246 fail-loud live-proven on tip2 dirty state (2 unpairable, repaired, applied); 29/29 tests. Contract-complete pending adversarial+heavy.

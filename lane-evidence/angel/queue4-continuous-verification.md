@@ -468,3 +468,22 @@ Standing flags: arsen completion pass (7+Gate-C), F2 QA (silent, injection recom
 **Noe `ded7778`** — recommends viktor backup activation at **16:25 UTC** (2 min out): arsen zero-output ~65min, stale-mission lock suspected, PF-RES is sole freeze-critical implementation lane again. Verification separation preserved: alva/security/viktor-probes + angel corroboration.
 
 Standing flags: PF-RES implementer (arsen or viktor-failover), atlas final-RC re-run + 52-set, canon-compliance track (post-freeze launch gate), SECDEF signoff, guard-order variant, `sha256Text`, Q6.
+
+## Cycle 2026-12-16 ~16:40 UTC — `6e2f42a` erratum-completion VERIFIED: all 7 items at source + 29/29 on tip2 over REAL dirty state incl. live fail-loud
+
+**Frozen contract — 7/7 implemented and verified:**
+1. ✅ **Legacy neutralization** — compensating exact reversals for unposted-recouping recoupment events, `migration-0246-neutralize:` lineage, paired via `reverses_event_id`.
+2. ✅ **C-1** — `finally_determined` + `not_contractor_caused` outcome rejects recoupment at trigger (:325).
+3. ✅ **C-2** — `reverseSettlementAction` now `net_recouped_cents`/`net_reduction_cents`; corrections populate `reverses_event_id`, selections skip already-paired.
+4. ✅ **event_seq** — identity column; all derivation `order by event_seq`.
+5. ✅ **reverses_event_id** — composite FK + reversal-only CHECK + partial index + fail-loud backfill — **LIVE-VERIFIED**: 0246 refused on tip2 with exact message (2 `:correction-reversal` rows no derivable pairing); I repaired lineage (stripped-ref + amount match), re-applied clean; migration's own backfill paired the 6 `:void-reversal` rows. Dirty-state upgrade path proven on a real populated DB, not just fresh schema.
+6. ✅ **Week lock** — `pg_advisory_xact_lock('settlement-floor-week:'+org+contractor+period_start, 242)`.
+7. ✅ **CAPORDER** — `status='posted'` at :1427 BEFORE reconstruction at :1437 (pluto's mandated ordering); trigger posting-gate `statement_row.status<>'posted'` reject; `assert_settlement_floor_posting_integrity` exact-one ACTIVE event per line; correction/void selections skip paired originals.
+
+**Tests: 29/29 on tip2** (repair-db 11, actions 15, waterfall 3). Registry +198 lines = Gate-C fixture-surface repair attempted (heavy CI adjudicates).
+
+**Verdict: frozen contract now fully implemented** pending viktor probe suite + alva adversarial + Gate-C/heavy green on exact tip. Third pass converged: 5c13e60 partial → 157ba88 core → 6e2f42a contract-complete.
+
+Also: `fd11384` CTO correspondence-assert ruling (unreversed-only semantics — matches implementation), `152071d` atlas chain-subject rotation documented, `9d7c039` Gate-C grandfathered artifact restored, `20fbfd7` QA F2 CI validation.
+
+Standing flags: PF-RES final verification (probes + heavy green), atlas final-RC re-run + 52-set, canon-compliance post-freeze, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
