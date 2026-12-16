@@ -474,6 +474,8 @@ Start audit-only and grandfather existing history. Enforce only new commits afte
 - Exact RC-commit freeze/designation record.
 - Verdict rollup, waiver records, and re-execution records.
 - Environment baseline and evidence-artifact inventory under the UAT evidence root.
+- Database provisioning/migration lineage and mutation-preflight/canary evidence sufficient to distinguish a fresh migration+seed database from a long-lived or manually reconciled database.
+- Raw structured automation outputs, or immutable hash references to externalized raw outputs, sufficient to reproduce table-level claims in the markdown evidence.
 - Evidence-file introduction commit metadata (`git log --diff-filter=A`) for chronology linting.
 - Optional heartbeat/claim text for consistency linting.
 
@@ -481,10 +483,10 @@ Start audit-only and grandfather existing history. Enforce only new commits afte
 
 1. Required-script inventory is machine-derived, not copied into prose. Current inventory is 15 global scripts (`UAT-G00..G14`) plus 37 execution-gate scripts (`EG-01..EG-37`), but the checker must fail if the docs inventory changes.
 2. Every required script has exactly one current machine-readable state: `PASS`, `FAIL`, `BLOCKED`, `NOT_RUN`, or `WAIVED`; lowercase or prose-only dispositions are nonconforming.
-3. Every counted execution record pins the exact frozen RC commit and records script id, operator role, start/end timestamp, environment, object ids, exact screenshot/export filenames where applicable, and synthetic/nonproduction boundary wording. Operator roles may be defined once in a referenced baseline, but each mutating or role-sensitive step must still identify the acting role in a machine-readable way.
-4. Every cross-referenced consolidation/negative-probe file exists and itself conforms; references to missing files are violations. Every artifact file under the evidence root is either referenced by a script record/index or explicitly labeled as an unreferenced raw capture; silent orphan artifacts are violations.
+3. Every counted execution record pins the exact frozen RC commit and records script id, operator role, start/end timestamp, environment, object ids, exact screenshot/export filenames where applicable, and synthetic/nonproduction boundary wording. Environment evidence must include database provisioning lineage: fresh migration+seed at the pinned commit, or an explicit non-authoritative/waived classification for long-lived, upgraded, or manually reconciled databases. Operator roles may be defined once in a referenced baseline, but each mutating or role-sensitive step must still identify the acting role in a machine-readable way.
+4. Every cross-referenced consolidation/negative-probe file exists and itself conforms; references to missing files are violations. Every artifact file under the evidence root is either referenced by a script record/index or explicitly labeled as an unreferenced raw capture; silent orphan artifacts are violations. Raw structured automation output must be committed or immutable-hash referenced; prose tables summarizing uncommitted scratch output are not independently reproducible machine evidence.
 5. A verdict rollup exists, matches per-script counts and dispositions exactly, and carries the required synthetic-only non-authorization wording. An index of evidence links is useful but is not a verdict rollup unless it carries those machine-checked dispositions and required wording.
-6. `FAIL` states are closed only by same-commit re-execution to `PASS` or named-authority waiver with scope, rationale, and expiry.
+6. `FAIL` states are closed only by same-commit re-execution to `PASS` or named-authority waiver with scope, rationale, and expiry. Positive-path reruns do not implicitly inherit negative-path verification from a different commit or environment; inherited negative evidence must be labeled historical/non-authoritative or covered by the same explicit waiver rule.
 7. Pre-freeze or moving-branch UAT evidence may exist as rehearsal/development evidence, but must be labeled non-authoritative for RC-G24. A heartbeat or rollup may claim RC-G24 complete only when this machine rollup says complete.
 8. Batch execution is allowed only when batch identity is explicit and per-script object/step evidence is still independently present; shared timestamps alone do not prove per-script execution.
 9. Time evidence uses one schema: timezone-aware ISO-8601 `started_at` and `finished_at` plus capture time source. Legacy aliases may be normalized by the checker, but new evidence must not mix `Executed`, `Execution window`, and separate `Started`/`Finished` prose shapes. Evidence whose recorded finish time postdates its introduction commit by more than a small declared clock-skew tolerance is chronology-anomalous and non-authoritative unless the record carries a machine-generated clock/provenance explanation.
@@ -495,7 +497,7 @@ Start audit-only and grandfather existing history. Enforce only new commits afte
 **Fail-closed behavior**
 
 - Missing required-script inventory or malformed evidence front matter: violation.
-- Missing script record, missing verdict rollup, missing cross-referenced file, wrong-commit pin, lowercase/prose disposition, missing operator role, missing start/end time, heterogeneous unnormalized time schema, unexplained future-dated evidence, unqualified moving-tip claim, orphan artifact, harness-contaminated structured capture, or unexplained shared batch interval: violation or explicit non-authoritative rehearsal classification, never counted as RC pass.
+- Missing script record, missing verdict rollup, missing cross-referenced file, wrong-commit pin, lowercase/prose disposition, missing operator role, missing start/end time, missing database provisioning lineage, missing raw-output artifact/hash, unwaived cross-commit negative-control inheritance, heterogeneous unnormalized time schema, unexplained future-dated evidence, unqualified moving-tip claim, orphan artifact, harness-contaminated structured capture, or unexplained shared batch interval: violation or explicit non-authoritative rehearsal classification, never counted as RC pass.
 - Any waiver missing named authority/scope/rationale/expiry: violation.
 - Claimed completion inconsistent with machine rollup: evidence-format violation.
 - In enforce mode the checker exits nonzero on violations. In report mode process success means only that the report was written; the machine-readable verdict field is authoritative.
@@ -509,6 +511,7 @@ Start audit-only and grandfather existing history. Enforce only new commits afte
 
 - Fixture shaped like the `023dbca` state fails RC-G24: 47 records present but `UAT-G10..G14` missing, zero rollup files, 37 records referencing missing `lane-evidence/atlas/uat-execution/uat-g14-evidence.md`, lowercase `pass` dispositions, and no explicit operator-role tokens.
 - Fixture shaped like the `4153ef6` state also fails RC-G24 authority even though 52/52 records and an index exist: 51 lowercase/prose `pass` dispositions including an explicitly partial G03 record, one `fail-open`, zero explicit operator-role fields, three different time-field shapes, zero files named as a verdict rollup, and multiple chronology anomalies. This must not be miscounted as a pass merely because substantive rehearsal evidence is detailed.
+- Fixture shaped like Atlas's `71d9154` G12 rerun also fails RC-G24 authority even though its positive export evidence is substantively strong: execution pin `037276a` was not a declared RC freeze commit, the database was a long-lived manually reconciled instance rather than fresh migration+seed, the record used lowercase `pass` and approximate local time, explicit operator-role/start-end fields and committed raw result JSON were absent, and no same-commit guard-rejection negative probe was executed. This must be classified as targeted rehearsal/tip verification unless re-executed or explicitly waived under the freeze rule.
 - A record pinned to a non-RC commit fails even if substantively detailed.
 - A missing negative-probe consolidation reference fails rather than being treated as satisfied.
 - A synthetic record whose finish time postdates its evidence commit without clock provenance fails chronology conformance.
@@ -516,7 +519,7 @@ Start audit-only and grandfather existing history. Enforce only new commits afte
 
 **Output**
 
-Schema-versioned RC-G24 state JSON: inventory hash, input commit, validator version/hash, generation timestamp, exact RC commit, per-script state, evidence path, commit pin, operator role, normalized start/end timestamps, chronology anomalies, referenced/orphan artifacts, waiver/re-execution links, nonconformities, authoritative-vs-rehearsal classification, rollup hash. Human summary distinguishes substantive pass evidence from RC-authoritative evidence.
+Schema-versioned RC-G24 state JSON: inventory hash, input commit, validator version/hash, generation timestamp, exact RC commit, per-script state, evidence path, commit pin, operator role, normalized start/end timestamps, database provisioning lineage, raw-output artifact/hash coverage, positive/negative control coverage by commit, chronology anomalies, referenced/orphan artifacts, waiver/re-execution links, nonconformities, authoritative-vs-rehearsal classification, rollup hash. Human summary distinguishes substantive pass evidence from RC-authoritative evidence.
 
 **Rollout note**
 

@@ -374,6 +374,6 @@ Ordered by release risk and mechanizability:
 
 ## 12. Mechanical reproduction appendix
 
-Exact complete commands and verbatim outputs are preserved in `lane-evidence/devin-coach/fleet-analysis-3-reproduction.md`. That artifact includes the full window/classification probe, UAT inventory/schema probe, pin-distance probe, chronology probe, committed-blob capture scan, registry-state scan, subject/path coherence scan, orphan-reference probe, and RBAC timing sequence. No secrets were used.
+Exact complete commands and verbatim outputs are preserved in `lane-evidence/devin-coach/fleet-analysis-3-reproduction.md`. That artifact includes the full window/classification probe, UAT inventory/schema probe, pin-distance probe, chronology probe, committed-blob capture scan, registry-state scan, subject/path coherence scan, orphan-reference probe, RBAC timing sequence, and post-window G12 rerun authority scan. No secrets were used.
 
 Important reproduction note: reading working-tree files on this Windows clone with `core.autocrlf=true` shows CRLF line endings even though committed blobs are LF. The canon-byte scans intentionally use `git ls-tree` size metadata or pinned `git show 4153ef6:<path>` blob reads rather than incidental working-tree bytes.
