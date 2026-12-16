@@ -201,3 +201,23 @@ Remaining OBS (journal-control unconditional `'matched'`, org-scoped disposition
 **Noe matrix `615dee3`** — `51ab1cf` heavy still draining; PF-RES tip will need its own completed green chain.
 
 Standing flags: PF-RES repair (arsen primary / viktor activated-backup design complete), atlas R1–R7, SECDEF signoff, guard-order acquisition variant, `sha256Text` non-migration, Q6.
+
+## Cycle 2026-12-16 ~13:45 UTC — atlas rehearsal audited; R1-R7 residual assessment
+
+**Atlas `bf9d422` RC validation execution record — credible rehearsal, honest residuals.** Fresh disposable DBs (237/237 manifest match), attestation passed per pin, append-only immutability positively confirmed (delete rejected by `prevent_update_delete`), preflight fail-closed empirically triggered 3x, split-pin composition disclosed (not single-pin doctrine), findings faithfully recorded (F4 decline crash reproduced; G13 + 5 EG fail-open disclosed, not laundered). The harness *capability* claim (can execute end-to-end at a pin on fresh-provisioned DB) is substantiated.
+
+**But R1–R7 contract items remain materially open — verified at source:**
+
+- **R1 partial**: `writeResult` now emits run-unique JSON names + sha256/byteLength ✓ — but **`shot()` still writes `${dir}/${name}.png` fixed-name, no runId, no hash binding** (harness2.mjs:374-380); screenshots overwrite across runs. `scratch/uat` fallbacks persist in both `shot()` and `cfg()`.
+- **R2 absent**: no `exec-g14-v2.mjs` exists (atlas admits F5) — binding contract item + CTO `b7a3289` ruling unmet.
+- **R3 absent**: `exec-chain-fresh.mjs:152` comment claims "Restoration is guaranteed by try/finally" but **no lexical try/finally exists** — restore runs at :191-197 on the normal path plus a :447 "backstop" that only executes on throw-free early paths. A throw between suspend (:158) and restore leaves the contractor fixture suspended. Same docstring-asserts-what-code-violates pattern as the earlier package-zip guard comment.
+- **R4/G11**: self-verification rejection + independent-verification positive ran as evidence — partially addressed behaviorally, mechanization status for pluto's review.
+- **R5–R7**: emitter/scanner ratchet items not assessable from this drop; pluto's final re-review gated on explicit completion claim anyway.
+
+Atlas's own disclosure matches this: they claim "freeze-capable" (capability), not R1–R7 completion. The distinction matters for readiness counting.
+
+**New product finding surfaced honestly (F4)**: short-decline-reason submission crashes the envelope page instead of rendering validation — pre-existing, reproduced at tip `c017082c`. Real defect; tracked in atlas's findings inventory.
+
+**Seed gaps needing pre-freeze resolution**: F1 (no seeded user holds `legal.signature.manage` for independent G11 verification — role-design question escalated), F2 (only 2/35 contractors have portal logins; 3 chain modes need ≥3 consent-clean subjects → seed expansion or fixture arrangement required before freeze).
+
+Standing flags: atlas R1–R7 (concrete residuals above), arsen PF-RES repair (viktor standby activates 14:30 absent ack), F2 portal-contractor seed gap (freeze-blocking per atlas F3), F4 decline crash, SECDEF signoff, guard-order acquisition variant, `sha256Text` non-migration, Q6.
