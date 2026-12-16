@@ -779,7 +779,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-028, TP-LP-048  
 **Catalog rows:** TP-LP-028 — Equipment Financing Election, Related-Party Disclosure and Carrier Consent; TP-LP-048 — Related-Party Disclosure Attachment  
-**Operational probe surface:** /equipment-financing, contract preparation
+**Operational probe surface:** /equipment-financing, /lease-agreements
 
 **Operator steps**
 
@@ -1367,7 +1367,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-025, TP-LP-045  
 **Catalog rows:** TP-LP-025 — Same-Day Launch Readiness Checklist; TP-LP-045 — GFS Service Documentation  
-**Operational probe surface:** /administration, /legal-workflows, release evidence
+**Operational probe surface:** /administration, /legal-workflows
 
 **Operator steps**
 
@@ -1423,7 +1423,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-023  
 **Catalog rows:** TP-LP-023 — Settlement Dispute Form  
-**Operational probe surface:** /disputes, contractor portal
+**Operational probe surface:** /disputes, /portal
 
 **Operator steps**
 

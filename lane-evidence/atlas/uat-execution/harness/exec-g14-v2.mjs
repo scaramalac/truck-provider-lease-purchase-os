@@ -93,7 +93,7 @@ function runProbe(probe) {
     pass: rejected && exactErrorCaptured && absenceProofPass && absentGateControlAccepted,
   };
 }
-const run = await beginUatRun({ name: 'exec-g14-v2', mutating: true });
+const run = await beginUatRun({ name: 'uat-g14', mutating: true });
 const ownerOrganization = discoverOwnerOrganization();
 const orgId = ownerOrganization.id;
 assertUuid(orgId, 'owner organization id');
