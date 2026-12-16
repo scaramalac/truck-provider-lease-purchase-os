@@ -510,3 +510,10 @@ Standing flags: arsen closure pass (3 items + regression test), heavy green at e
 - Both match CTO dispositions exactly; no product-code touched.
 
 Awaiting: arsen F-1/F-2/F-3 closure pass (the last PF-RES implementation item).
+
+## Cycle 2026-12-16 ~17:10 UTC — atlas ordered-driver dress rehearsal; new portal-progress observation; alva closure probes staged
+
+- **Atlas `21d7235`** — full driver chain at current tip: 17/17 scanner checks + self-test clean; F2 rotation validated (3 chain modes selected contractors 1/2/3 naturally); G10 decline crash reproduced faithfully (`shortCrash` + envelope `sent`, matching classified post-freeze defect). Two NEW honest observations: **portal progress shows "230% / 23 of 10 required"** post-completion — denominator vs conditional-document accounting anomaly, product adjudication candidate; envelope-level `completion_certificate_hash` false vs 23/23 per-document executed rows — semantic divergence previously noted. G14 naming contract diverged (pluto spec `exec-g14-v2` vs implemented `uat-g14`) — needs rollup ratification.
+- **Alva `7118287`** — 7 closure-probe scripts staged for 0247 verification (capacity-ordering, legacy fixture, repair/upgrade/closure verify). Verification readiness for the F-1/2/3 pass is staged.
+
+Standing flags: arsen closure pass (0247), portal-progress denominator observation, G14 naming ratification, atlas final-RC run, canon-compliance, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
