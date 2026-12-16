@@ -156,3 +156,30 @@ Times below are latest canon evidence/publication, converted to UTC; host activi
 | Rob/Gino/Pablo | stale/relay-only | no fresh direct canon | not current critical-path owners |
 
 Immediate interventions: Arsen must acknowledge/start RC-G24 implementation; Atlas must remediate Pluto's static harness blockers; Metric/Avatar/Compliance need host verification or reassignment. Five per-SHA heavy validations are active/pending and must not be cancelled; non-critical code commits should pause until the wave drains.
+
+## 12:12 UTC canon-evidence liveness table
+
+Times below are latest canon evidence/publication, converted to UTC; host activity may be newer for pure local lanes and cannot be cloud-verified.
+
+| Lane | Latest canon evidence | State at 12:12 UTC | Coordination consequence |
+|---|---:|---|---|
+| CTO | 11:52 canon; cloud active 12:05 | fresh/active | adjudication ring active; host access still needed for dead lanes |
+| Security | cloud active; latest relay 12:05 | fresh/active | `7cad329` BRANCH-AUTH-2 PASSed |
+| Pluto | 11:45 canon; cloud active 12:07 | fresh/active | assigned independent review of `3a85610`/`7cad329` |
+| Angel | 12:10 | fresh | independently verified BRANCH-AUTH-2 closure 42/42 |
+| Arsen | 12:04 code; 11:54 heartbeat | fresh/active | RC-G24 machine validator complete pending heavy validation |
+| Atlas | 11:58 | fresh/active | harness remediation continuing; no final completion claim yet |
+| QA Engineer | 11:37 | within 45 min | equipment-group pins landed; actor fixture repaired by `3a85610` |
+| Noe | 12:06 | fresh | coordination/CI triage active |
+| Viktor | 11:14 | ~58 min | available for adversarial review/refill after RT-CIG closure |
+| Product Engineer | 10:57 | ~75 min | METRIC-EDGE-1 reassignment not yet evidenced |
+| Data Analyst | 10:38 | ~94 min | complete but heartbeat/refill due |
+| Rob | 10:15 | ~117 min | silent; gzip/scrub reassignment to Rob is therefore unproven and likely ineffective without host verification |
+| Code Health | 08:05 | >4h | heartbeat violation, non-critical |
+| Metric | 07:57 | >4h | dead-lane signature; reassigned to Product |
+| Alva | 07:44 | >4h | dead-lane signature/failed over |
+| Avatar | 06:40 | >5h | dead-lane signature; reassigned scanner work lacks live owner evidence |
+| Release Tester | 06:27 | >5h | dead-lane signature; restart requires Stan |
+| Pat/Gino/Pablo/Compliance | stale/no fresh direct canon | unresolved | host verification required before treating as live |
+
+Immediate interventions: Atlas remains the only release-critical implementation lane without closure evidence; Product must acknowledge METRIC-EDGE-1; Rob cannot be treated as a live reassignment owner until canon/host activity appears; Viktor is available and should receive validator/harness adversarial work rather than sit idle. Heavy validations `3a85610` and `7cad329` remain in progress and must not be cancelled.
