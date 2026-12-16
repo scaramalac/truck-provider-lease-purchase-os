@@ -44,3 +44,16 @@ Without this correction, a facts-at-post implementation either silently loses co
 ## Recommendation
 
 Viktor/Arsen should amend the standby design before implementation. This does not change the recommended facts-at-post direction; it only makes the staged intent explicit and machine-verifiable.
+
+## 13:50 UTC addendum — reconstruction gap resolved; implementer must follow CTO pins over earlier appendix text
+
+CTO `650dd93` adopted Viktor's lighter split and explicitly cited this note as correct/necessary: deferral facts remain draft-inserted with full lineage but become economically inert until origin posting via the view filter; recoupment events move to posting. CTO `3be30fd` then froze the packet. That supersedes the original concern above.
+
+Implementation guardrails because Viktor's Appendix A was written before the final CTO pins:
+
+1. Follow CTO's `open→exception` triage shape with **no attribution fields**, not the appendix's earlier `open→approved_exception` direct-disposition sketch.
+2. Encode the `finally_determined` outcome class (`contractor_caused` vs not) in the dispute-resolution event; the appendix table sketch predates that binding pin.
+3. Include `voidApprovedSettlementAction` for approved-unposted recovery in the same packet.
+4. Corrected/void statements contribute zero canonical-week capacity.
+
+These are not scope expansions; they are the frozen CTO packet.
