@@ -1,0 +1,214 @@
+// Phase-12 release-candidate CI-gate evidence evaluation.
+//
+// Implements the heavy-validation forcing evidence requirements of
+// docs/phase12-rc-validation-plan.md section 2.1: a release candidate is only
+// authoritative when heavy validation (the `validate` job) demonstrably
+// executed for the exact commit, and the forcing mechanism that produced it
+// (commit selection, empty-commit forcing, manual dispatch, or manual re-run)
+// is recorded. A push whose only completed runs skipped heavy validation
+// through documentation-only gating is never release-candidate evidence.
+//
+// The evaluator is pure: callers inject structured CI and git evidence so the
+// decision logic is testable without network access. Fail-closed throughout —
+// missing or ambiguous provenance never produces a passing verdict.
+
+export type HeavyValidationMechanism =
+  | 'commit_selection'
+  | 'empty_commit_forcing'
+  | 'workflow_dispatch'
+  | 'manual_rerun';
+
+export interface RcCiRun {
+  runId: number;
+  runAttempt: number;
+  event: string;
+  status: string;
+  conclusion: string | null;
+  validateJobExecuted: boolean;
+  validateJobConclusion: string | null;
+  changesGateRunHeavy: boolean | null;
+}
+
+export interface ChainLink {
+  sha: string;
+  greenPushRunSkippedHeavy: boolean;
+  cumulativeDiffFiles: string[] | null;
+}
+
+export interface CiGateEvidenceInput {
+  rcCommitSha: string;
+  runs: RcCiRun[];
+  rcCommitIsEmpty: boolean | null;
+  chain: ChainLink[];
+}
+
+export interface CiGateEvidenceCheck {
+  id: string;
+  status: 'pass' | 'warn' | 'fail';
+  detail: string;
+}
+
+export interface CiGateEvidenceVerdict {
+  verdict: 'pass' | 'fail';
+  mechanism: HeavyValidationMechanism | null;
+  qualifyingRunIds: number[];
+  checks: CiGateEvidenceCheck[];
+}
+
+// Machine-read documentation carve-outs mirrored from scripts/ci-heavy-gate.py.
+// A green skip-run whose cumulative diff touches any of these is a gate
+// misclassification: the chain evidence is compromised fail-closed.
+const machineReadDocPrefixes = [
+  'docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv',
+  'docs/evidence/',
+  'docs/PHASE13_RUNTIME_ACTOR_IDENTITY.md',
+  'docs/CUT_CALL_PATH_INVENTORY.md',
+  'docs/PHASE13_STAGING_DEPLOYMENT.md',
+  'docs/signature-webhook-route-cutover-contract.md'
+];
+
+function isDocsish(file: string): boolean {
+  return file.startsWith('lane-evidence/') || file.startsWith('docs/') || file.endsWith('.md');
+}
+
+function isMachineRead(file: string): boolean {
+  return machineReadDocPrefixes.some((prefix) => file.startsWith(prefix));
+}
+
+function isQualifyingHeavyRun(run: RcCiRun): boolean {
+  // Only push and workflow_dispatch runs attest the exact head tree.
+  // pull_request runs check out the ephemeral merge commit while head_sha
+  // records the PR head, so their validation never attests the exact release
+  // candidate tree (same merge-tree distinction as the baseline-anchoring
+  // doctrine); every other event fails closed for the same reason.
+  const treeExactEvent = run.event === 'push' || run.event === 'workflow_dispatch';
+  return treeExactEvent
+    && run.status === 'completed'
+    && run.conclusion === 'success'
+    && run.validateJobExecuted
+    && run.validateJobConclusion === 'success';
+}
+
+export function evaluatePhase12CiGateEvidence(input: CiGateEvidenceInput): CiGateEvidenceVerdict {
+  const checks: CiGateEvidenceCheck[] = [];
+  const sha = input.rcCommitSha;
+  const qualifying = input.runs.filter(isQualifyingHeavyRun);
+
+  // CIG-001 — exact-commit heavy validation must exist. The positive-control
+  // rejection: completed-successful runs that all skipped heavy validation are
+  // documentation-gated skips, never release-candidate evidence.
+  if (qualifying.length === 0) {
+    const completedSuccessful = input.runs.filter((run) => run.status === 'completed' && run.conclusion === 'success');
+    const skippedHeavy = completedSuccessful.filter((run) => !run.validateJobExecuted);
+    const detail = input.runs.length === 0
+      ? `no ci runs found for exact commit ${sha} — no heavy-validation evidence exists`
+      : skippedHeavy.length > 0 && skippedHeavy.length === completedSuccessful.length
+        ? `commit ${sha} has ${skippedHeavy.length} completed-successful ci run(s) but every one skipped the validate job through documentation-only gating — a docs-only-skipped CI run is not release-candidate evidence`
+        : `commit ${sha} has no completed successful ci run executing the validate job — heavy-validation evidence missing or incomplete`;
+    checks.push({ id: 'CIG-001', status: 'fail', detail });
+  } else {
+    checks.push({
+      id: 'CIG-001',
+      status: 'pass',
+      detail: `${qualifying.length} ci run attempt(s) for exact commit ${sha} executed the validate job successfully`
+    });
+  }
+
+  // CIG-002 — the forcing mechanism must be identifiable and recordable.
+  let mechanism: HeavyValidationMechanism | null = null;
+  if (qualifying.length > 0) {
+    const dispatch = qualifying.find((run) => run.event === 'workflow_dispatch');
+    const rerun = qualifying.find((run) => run.runAttempt > 1);
+    const pushHeavy = qualifying.find((run) => run.event === 'push');
+    if (dispatch) {
+      mechanism = 'workflow_dispatch';
+    } else if (rerun) {
+      mechanism = 'manual_rerun';
+    } else if (pushHeavy && input.rcCommitIsEmpty === true) {
+      mechanism = 'empty_commit_forcing';
+    } else if (pushHeavy) {
+      mechanism = 'commit_selection';
+    }
+    if (mechanism) {
+      const label = {
+        commit_selection: 'commit selection — the commit was heavy-classified at push time',
+        empty_commit_forcing: 'empty-commit forcing — the tree-identical empty commit failed closed to heavy validation',
+        workflow_dispatch: 'manual dispatch — workflow_dispatch forced heavy validation on the exact commit',
+        manual_rerun: 'manual re-run — a re-run attempt failed closed to heavy validation on the exact commit'
+      }[mechanism];
+      checks.push({ id: 'CIG-002', status: 'pass', detail: `heavy-validation forcing mechanism recorded: ${label}` });
+    } else {
+      checks.push({
+        id: 'CIG-002',
+        status: 'fail',
+        detail: `heavy validation executed for ${sha} but no forcing mechanism from plan section 2.1 explains it — evidence provenance is not recordable`
+      });
+    }
+  }
+
+  // CIG-003 — manual re-run acceptance requires both the original push attempt
+  // and the heavy re-run attempt in evidence for the same run id.
+  if (mechanism === 'manual_rerun') {
+    const rerunEntry = qualifying.find((run) => run.runAttempt > 1);
+    const originalPresent = rerunEntry
+      ? input.runs.some((run) => run.runId === rerunEntry.runId && run.runAttempt === 1)
+      : false;
+    if (originalPresent) {
+      checks.push({ id: 'CIG-003', status: 'pass', detail: `original push attempt and heavy re-run attempt both recorded for run ${rerunEntry!.runId}` });
+    } else {
+      checks.push({
+        id: 'CIG-003',
+        status: 'fail',
+        detail: 'manual re-run mechanism requires evidence of both the original push attempt and the heavy re-run attempt; the original attempt is missing'
+      });
+    }
+  }
+
+  // CIG-004 — coverage-chain integrity. Every green push run in the chain that
+  // skipped heavy validation must have been genuinely docs-only against its own
+  // green baseline; any non-documentation content in its cumulative diff is a
+  // gate misclassification propagating inductively forward.
+  let chainFailures = 0;
+  let chainWarnings = 0;
+  for (const link of input.chain) {
+    if (!link.greenPushRunSkippedHeavy) continue;
+    if (link.cumulativeDiffFiles === null) {
+      chainWarnings += 1;
+      continue;
+    }
+    const files = link.cumulativeDiffFiles.filter((file) => file.trim().length > 0);
+    const nonDocs = files.filter((file) => !isDocsish(file));
+    const machineRead = files.filter((file) => isMachineRead(file));
+    if (files.length === 0 || nonDocs.length > 0 || machineRead.length > 0) {
+      chainFailures += 1;
+      const reason = files.length === 0
+        ? 'empty cumulative diff — the gate fails closed to heavy on empty diffs, so this skip is impossible under correct classification'
+        : `cumulative diff includes non-documentation or machine-read files: ${[...machineRead, ...nonDocs].slice(0, 5).join(', ')}`;
+      checks.push({
+        id: 'CIG-004',
+        status: 'fail',
+        detail: `chain link ${link.sha} skipped heavy validation despite ${reason} — gate misclassification compromises the inductive coverage chain`
+      });
+    }
+  }
+  if (chainFailures === 0) {
+    const skippedLinks = input.chain.filter((link) => link.greenPushRunSkippedHeavy).length;
+    checks.push({
+      id: 'CIG-004',
+      status: chainWarnings > 0 ? 'warn' : 'pass',
+      detail: chainWarnings > 0
+        ? `${chainWarnings} skip-run chain link(s) lack cumulative-diff evidence — chain verification non-authoritative for those links`
+        : skippedLinks > 0
+          ? `${skippedLinks} documentation-only skip-run(s) in the coverage chain verified genuinely docs-only`
+          : 'no heavy-skipping green runs in the verified coverage chain'
+    });
+  }
+
+  const verdict = checks.some((check) => check.status === 'fail') ? 'fail' as const : 'pass' as const;
+  return {
+    verdict,
+    mechanism,
+    qualifyingRunIds: qualifying.map((run) => run.runId),
+    checks
+  };
+}
