@@ -5,8 +5,9 @@ import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { buttonClass, Card, DataTable, MetricCard, PageHeader, Pill, secondaryButtonClass } from '@/components/ui/primitives';
 import { updatePerformanceComplaintAction, updatePerformanceComplianceRecordAction, updatePerformanceEquipmentIncidentAction, updatePerformanceLoadOutcomeAction, updatePerformanceViolationAction } from '@/lib/actions/performance-operations';
+import { formatCents } from '@/lib/lifecycle';
 
-const money = (cents: number | null | undefined) => cents === null || cents === undefined ? '—' : `$${(cents / 100).toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+const money = (cents: number | null | undefined) => cents === null || cents === undefined ? '—' : formatCents(cents);
 const percent = (value: number | null | undefined) => value === null || value === undefined ? '—' : `${value.toFixed(1)}%`;
 const inputCompact = 'input-compact min-w-32';
 
