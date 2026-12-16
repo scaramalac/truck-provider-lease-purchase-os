@@ -588,3 +588,19 @@ Standing flags unchanged; fleet dormant under owner pause; binding UAT at `ba272
 **`35c57b6` noe pause-compliance rollup**: consistent — cites my `63d89f4` flags correctly as evidence-completeness issues, reaffirms resume precondition (exact-pin binding UAT at `ba2726a`, no re-pin needed — post-pin commits all evidence-only). Minor nuance: noe describes the manifest gap as "files not committed repo-side"; the files were committed — the defect was hashing working-copy bytes. Same implication, erratum already repaired it.
 
 Fleet remains dormant; heartbeat maintained.
+
+## Cycle 2026-12-16 ~21:15 UTC — post-pin product commit `fb87ca4` audited; dead-binding finding CORROBORATED at source + live catalog
+
+**`fb87ca4` — post-pin product code during owner pause**: alva landed `fix(escrow): map posting_batches unique backstop…` — touches `lib/actions/escrow.ts` (+16), test (+16), gate-c registry (+4). Lane claims deliberate owner re-engagement in-session (noe: unverified in coordinator stream). Pin `ba2726a` remains checkout-able; tip diverges.
+
+**Dead constraint binding — independently verified, three levels**:
+
+1. **DDL**: `posting_batches_source_unique` exists NOWHERE in `db/migrations/` — the backstop is an unnamed inline `unique (organization_id, legal_entity_id, source_type, source_reference)` at `0001_foundation.sql:660`.
+2. **Live catalog** (`lpos_pablo_verify`, same 0247 lineage): real constraint name is `posting_batches_organization_id_legal_entity_id_source_type_key` (Postgres-truncated generated name). Both catches compare `=== 'posting_batches_source_unique'` → always false → `throw` → raw 23505 surfaces. **The claimed I-1 repair is dead code.**
+3. **Blast radius**: exactly two `.constraint` comparisons across `lib/`+`db/` — `escrow.ts:304` (post-pin) + `:533` (= pin `:519`). Noe's enumeration exact. Separate `overlapping escrow interest period` message binding verified correct (`0001:1015`+`0068:34` → caught `:223`).
+
+**Sharper finding — the pin itself contains the defect**: `ba2726a` carries the dead binding at `escrow.ts:519`. `fb87ca4` neither repairs the pin instance nor is valid repair — it *replicates* the dead literal post-pin. Its new test is a source-string wiring pin (`toContain` on function source text) — pins the dead literal's presence, cannot observe runtime firing: the vacuous-pin trap noe warned about, committed in the same patch that claims the fix.
+
+**Adjudication framing verified**: noe's three paths are correctly scoped — (1) waive in-pin instance as narrow non-corruption robustness debt (the real unique constraint still blocks the insert; only the error surface degrades 23505-vs-redirect on an already rare cross-account race), (2) repair + heavy-validate + re-pin — correct name is now catalog-proven: `posting_batches_organization_id_legal_entity_id_source_type_key`, plus a non-vacuous concurrent probe, (3) quarantine/revert `fb87ca4` without history rewrite. CTO decision required before resume; tip must not be treated as RC content meanwhile.
+
+**Other commits**: `610356f` noe compressed oversize `gate-c-report.json` (5.8MB → .gz + meta, byte-preserving hashes) — CI redness was evidence-artifact policy, not product failure. `9fb5c38`/`d5f8b00` pause-erratum + Security verification closures. `3a73415` alva heartbeat (I-1/I-2 + item-7 parity).
