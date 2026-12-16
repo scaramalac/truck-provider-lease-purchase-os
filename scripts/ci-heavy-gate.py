@@ -68,9 +68,14 @@ def decide():
     # collect head_shas of completed successful ci runs (newest first)
     try:
         data = api("per_page=30")
+        # event filter: only push runs anchor baselines. pull_request runs
+        # checkout the merge commit while head_sha records the PR head, so their
+        # green attests the merge-result tree, not the exact head tree (Viktor
+        # sweep-9 refinement).
         runs = [
             r for r in data.get("workflow_runs", [])
             if r.get("name") == "ci"
+            and r.get("event") == "push"
             and r.get("status") == "completed"
             and r.get("conclusion") == "success"
         ]
