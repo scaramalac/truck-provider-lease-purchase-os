@@ -35,3 +35,9 @@ contractor-signing-isolation fixture insert (line 86) + 2 unresolved_sql interpo
 7 violations at 8440361 needing registration or rewrite.
 
 Lane: ROB | refs: tests/unit/freeze-seed-readiness.test.ts:15-36, lib/db.ts:28-44
+
+## RESOLVED upstream — f91a5ad "test(ci): preserve Gate-C pins in hygiene repair"
+Dropped the direct `users` join (distinct-on legal_name; c.email carries the synthetic
+address; no users-table access at all). Re-verified live at f91a5ad: spec 1/1 PASS under
+separated roles, signing-isolation 7/7, Gate-C scan 0-viol ready=true — the unregistered
+systemDb select disappeared with the join.
