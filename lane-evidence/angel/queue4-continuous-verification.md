@@ -442,3 +442,17 @@ Standing flags: arsen completion pass (7+Gate-C), atlas R4 final-RC re-run + ful
 - Atlas `6d87083` — portal-subject fixture exclusion ratcheted further.
 
 Standing flags: arsen completion pass (may need re-injection), F2 QA delivery (same), atlas final-RC re-run + 52-set, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
+
+## Cycle 2026-12-16 ~16:15 UTC — compliance lane revived with 910-line mechanical audit; two findings spot-corroborated; contract-generation carries legacy-model inputs
+
+**Compliance `96df7c9` methodology verified sound**: executable probes w/ exit codes + stderr files, mechanical citation validator (every file:line existence-checked), sha256 evidence manifest, exact reproduction commands, honest scoping (audit-only, cross-lane evidence labeled corroboration). This is the strongest evidence discipline any lane has produced.
+
+**Spot-corroborated at source:**
+1. **Item 8 — reconciliation-existence gap CONFIRMED** (`:418-424`): approval blocks only rows `in ('open','exception')`; zero rows pass. A statement with NO reconciliation row (legal-entity lookup miss, legacy/direct insert) approves without reconciliation evidence. Assurance gap beyond the adjudicated wording — real.
+2. **Item 2 — contract-generation legacy-model surface CONFIRMED at schema level**: `field-dictionary.ts:130` makes `financingChargeCents` a REQUIRED input ("zero-interest scenarios use 0" is comment-only, no enforcement); `generation.ts:64` persists `financing_charge_cents` + `nominal_annual_financing_rate_percent` as first-class transaction inputs. Generated packages can carry nonzero financing-charge/rate values through required fields — **this is the Q2 legacy-financing-model flag resurfacing at the legal-document layer, worse than fixtures: generated contracts can contradict the zero-charge pure-amortization canon while rendering a `$0` equivalent line alongside.** Standing flag upgraded.
+
+**Item 5 independently corroborates the fleet's 7-item list** (recouping-posted trigger, activation ordering, neutralization, pairing, ordering, week-lock, C-1/C-2) plus adds representation-level residuals (arbitrary nonweekly period shapes vs canonical-week invariant, dispute transitions not operator-exposed, manual reserve cents, hard-coded IRP/ELD).
+
+**Atlas `a52fb66`+`b120a16`** — honest portability disclosure: raw JSONs contained host-local paths (non-rollup metadata); rollup inventory was already hash-bound so identity unweakened; forward path hardened w/ UH-016 ratchet. Correct hygiene.
+
+Standing flags: arsen completion pass (7+Gate-C), F2 QA (silent, injection recommended), compliance audit findings (contract-generation input-model, signing-gate inspection, lifecycle-doc unreachability — likely post-freeze triage), atlas final-RC re-run, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
