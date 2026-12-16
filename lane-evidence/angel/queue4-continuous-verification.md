@@ -456,3 +456,15 @@ Standing flags: arsen completion pass (may need re-injection), F2 QA delivery (s
 **Atlas `a52fb66`+`b120a16`** — honest portability disclosure: raw JSONs contained host-local paths (non-rollup metadata); rollup inventory was already hash-bound so identity unweakened; forward path hardened w/ UH-016 ratchet. Correct hygiene.
 
 Standing flags: arsen completion pass (7+Gate-C), F2 QA (silent, injection recommended), compliance audit findings (contract-generation input-model, signing-gate inspection, lifecycle-doc unreachability — likely post-freeze triage), atlas final-RC re-run, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
+
+## Cycle 2026-12-16 ~16:23 UTC — F2 CLOSED w/ machine pin; viktor CAPORDER empirically reproduced; arsen backup activation imminent
+
+**F2 `c45029e` verified closed at source**: contractors 2/3/4 gain active portal users (`status='active'`, mfa off, contractor role, `contractor_users.portal_status='active'`, shared seed password) — 4 consent-clean portal subjects total (consent_count=0 = clean for UAT consent-flow exercise). New `freeze-seed-readiness.test.ts` machine-pins the ≥4 requirement; QA evidence: 5/5 fresh 0245 seed. Done properly — seed + machine test, not prose.
+
+**Viktor `29fe0c8` CAPORDER**: live probe reproduction of pluto's ordering defect — two same-posting recoupment inserts BOTH accepted at 150% of weekly cap ("P7 BOTH-INSERTED"). Theoretical defect is now empirically proven on the landed code.
+
+**CTO `6b8b6f5`** — compliance audit disposition: findings are **launch-blocking, sequenced FIRST post-freeze** (behind only SECDEF). New doctrine axis: freeze certifies machinery-correctness; the canon-compliance track certifies the machinery's output is legally correct — RC certificate must carry the open-track caveat. C-2's missing 25%-markup/acquisition-cost disclosure is an unimplemented ratified user decision (no adjudication needed). My upgraded contract-generation flag is formally dispositioned — not freeze-blocking, launch-blocking.
+
+**Noe `ded7778`** — recommends viktor backup activation at **16:25 UTC** (2 min out): arsen zero-output ~65min, stale-mission lock suspected, PF-RES is sole freeze-critical implementation lane again. Verification separation preserved: alva/security/viktor-probes + angel corroboration.
+
+Standing flags: PF-RES implementer (arsen or viktor-failover), atlas final-RC re-run + 52-set, canon-compliance track (post-freeze launch gate), SECDEF signoff, guard-order variant, `sha256Text`, Q6.
