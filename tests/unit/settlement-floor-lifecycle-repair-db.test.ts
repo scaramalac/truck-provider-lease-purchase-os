@@ -30,7 +30,7 @@ async function insertStatement(db: PoolClient, input: {
   const statement = await db.query<{ id: string }>(
     `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,protected_floor_applied,protected_floor_cents,cash_before_recoupment_cents,protected_floor_recoupment_cap_cents,protected_floor_waterfall_proof,synthetic)
      values($1,$2,${startExpr},${endExpr},$7,100000,0,77000,0,77000,'synthetic_test',$4,true,10000,$5,$6,'[]'::jsonb,true) returning id`,
-    [input.organizationId, input.contractorId, input.week, `${input.tag}-statement-${input.week}${input.referenceSuffix ?? ''}`, input.cashBeforeRecoupmentCents, input.recoupmentCapCents, input.status ?? 'draft']
+    [input.organizationId, input.contractorId, input.week, `${input.tag}-statement-${input.week}${input.referenceSuffix ?? ''}`, input.cashBeforeRecoupmentCents, input.recoupmentCapCents, input.status ?? 'posted']
   );
   return statement.rows[0]!.id;
 }
@@ -445,5 +445,36 @@ describe('PF-RES-1 cancellation compensation machinery', () => {
        values($1,$2,$3,'waiver',1,'over-reduction probe',$4,true)`,
       [fixture.organizationId, fixture.contractorId, fixture.deferralId, `${tag}-over-reduction`]
     ))).rejects.toThrow(/exceed the documented deferral balance/);
+  });
+});
+
+
+describe('PF-RES-1 activation validation (posting-actived economic effects)', () => {
+  it('rejects recoupment against a deferral whose origin settlement has not posted', async () => {
+    const tag = suffix();
+    const fixture = await createDeferralFixture(tag);
+    // arrange the pre-activation state: the deferral fact exists as an intent record
+    // but its origin settlement has not posted — recoupment must be impossible.
+    await systemDb(async (db) => db.query(
+      `update settlement_statements set status='draft' where organization_id=$1 and id=$2`,
+      [fixture.organizationId, fixture.originStatementId]
+    ));
+    const week2 = await systemDb(async (db) => insertStatement(db, {
+      organizationId: fixture.organizationId,
+      contractorId: fixture.contractorId,
+      tag,
+      week: 2,
+      cashBeforeRecoupmentCents: 26_000,
+      recoupmentCapCents: 4_000
+    }));
+    await expect(systemDb(async (db) => insertRecoupment(db, {
+      organizationId: fixture.organizationId,
+      contractorId: fixture.contractorId,
+      deferralId: fixture.deferralId,
+      statementId: week2,
+      tag,
+      amountCents: 1_000,
+      referenceSuffix: 'activation-probe'
+    }))).rejects.toThrow(/not economically active/);
   });
 });

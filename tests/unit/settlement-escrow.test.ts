@@ -5,6 +5,12 @@ import { calculateDailyPrincipalBalances, calculateExactSimpleInterestCents } fr
 import { systemDb } from '@/lib/db';
 import { firstContractor, firstOrganization, suffix } from './helpers';
 
+function addDays(dateIso: string, days: number) {
+  const date = new Date(`${dateIso}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
 const baseInput = {
   grossLinehaulCents: 1_000_000,
   accessorialPassThroughCents: 100_000,
@@ -96,8 +102,8 @@ describe('settlement and escrow database controls', () => {
     let firstStatementId = '';
     await systemDb(async (db) => {
       const statement = await db.query<{ id: string }>(
-        `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,source_reference,synthetic) values($1,$2,date '2026-12-01',date '2026-12-07','draft',$3,true) returning id`,
-        [organizationId, contractorId, `basis-test-${tag}`]
+        `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,source_reference,synthetic) values($1,$2,$4::date,$5::date,'draft',$3,true) returning id`,
+        [organizationId, contractorId, `basis-test-${tag}`, addDays('1950-01-02', parseInt(tag, 16) % 20000), addDays('1950-01-08', parseInt(tag, 16) % 20000)]
       );
       firstStatementId = statement.rows[0]!.id;
       await db.query(
@@ -113,8 +119,8 @@ describe('settlement and escrow database controls', () => {
     });
     await systemDb(async (db) => {
       const second = await db.query<{ id: string }>(
-        `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,source_reference,synthetic) values($1,$2,date '2026-12-08',date '2026-12-14','draft',$3,true) returning id`,
-        [organizationId, contractorId, `basis-test-2-${tag}`]
+        `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,source_reference,synthetic) values($1,$2,$4::date,$5::date,'draft',$3,true) returning id`,
+        [organizationId, contractorId, `basis-test-2-${tag}`, addDays('1950-01-09', parseInt(tag, 16) % 20000), addDays('1950-01-15', parseInt(tag, 16) % 20000)]
       );
       await expect(db.query(
         `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,source_reference,waterfall_tier) values($1,$2,'authorized_deduction','duplicate deduction',-100,'written authorization',$3,'chargebacks_and_other_debits')`,

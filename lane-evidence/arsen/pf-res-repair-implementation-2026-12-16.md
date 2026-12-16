@@ -68,3 +68,44 @@ fixtures bypass the engine by design). Arithmetic verified against `lib/settleme
 - Scratch-database chain verification (`pg-validation/chain-verify-scratch.mts`) proves migration 0244 as-written produces the
   final schema cleanly end-to-end (the seeded harness was converged manually mid-development before the outcome-mapping edits;
   the scratch chain is the definitive proof).
+
+## Frozen-packet repair cycle (post-`5c13e60`, Noe targeted review findings)
+
+Noe's `pf-res-implementation-targeted-review-2026-12-16.md` correctly identified that the CTO frozen-packet
+addenda (`freeze-critical-staffing-contingency-2026-12-16.md` sections 4/5/6/9, timestamped 13:27-14:05 UTC)
+landed during the first implementation pass and were missing from it. Repair implemented incrementally on top
+of `5c13e60` per the review's required shape:
+
+### Migration `0245_pf_res_posting_activation_lifecycle_repair.sql`
+- **Origin-posted view filter**: `settlement_floor_deferral_open_balances` now joins the origin settlement and
+  admits only `status='posted'` origins — draft/pending/approved-originated facts are inert intent records
+  (section 5.1); void/corrected never activate or stop collecting.
+- **OBS-V-51-1**: `enforce_reconciliation_exception_disposition` admits the triage transition `open -> exception`
+  with all attribution fields required NULL (section 6 pin 4); every other transition shape remains immutable.
+- **OBS-V-51-4**: CHECK extended — `approved_by` (with reason/at) must be NULL on all non-approved rows.
+
+### Application layer
+- `createSettlementDraftAction` no longer inserts recoupment events; the persisted lines are the reconstruction
+  record (lineage input validation retained).
+- `postSettlementAction` reconstructs exact event rows from persisted recoupment lines inside the posting
+  transaction with `:posting-activation` source-reference suffixes (section 5.2 + Viktor flag 2); the PF-RES-4
+  exact-one assertion folds into the same transaction after insertion.
+- `approveSettlementAction` no longer asserts correspondence — impossible by design pre-posting.
+- `voidSettlementDraftAction` renamed `voidSettlementAction` (section 9 shape): authority corrected to
+  `settlement.correct`; freight rows released to pre-settlement selectable state with linkage nulled and the
+  revision-supersession guard mirrored from the correction path; journal-linked/posted statements rejected.
+- `triageReconciliationOpenAction` — governed `open -> exception` triage with actor binding + audit, no
+  attribution; wired into the settlements UI next to the disposition lane.
+
+### Test evidence
+- actions suite 14/14: draft facts inert until origin posts; recoupment activates exactly at posting with
+  `:posting-activation` lineage and exact balance reduction; unposted void cancels intent exactly with zero
+  recoupment/reversal events, releases freight, frees the period, rejects double-void; posted statements refused;
+  orphan-line insert rejected at the 0242 boundary; posting fails closed when the recouped deferral
+  dispute-freezes between draft and posting (nothing activates, statement stays approved); dispute outcome
+  branches; OBS-V-51 triage lifecycle incl. no-attribution pin and 51-4 CHECK rejection probe.
+- Sibling collision fallout additionally repaired: escrow + ancillary linkage fixtures rebased to far-past
+  tag-derived windows (seed occupancy 2026-12-01..2027-01-06 plus accumulated harness state).
+- Capacity aggregation posted-requirement: satisfied structurally by insertion-at-post per the review's own
+  alternative ("or make insertion-at-post structurally guarantee it"); the void/corrected current-status filter
+  remains as defense-in-depth for post-hoc correction.

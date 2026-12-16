@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
-import { advanceAncillaryClassificationConfirmationAction, advancePassThroughCorrectionApprovalAction, approveReconciliationExceptionAction, approveSettlementAction, createFreightTransactionAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction, voidSettlementDraftAction } from '@/lib/actions/settlements';
+import { advanceAncillaryClassificationConfirmationAction, advancePassThroughCorrectionApprovalAction, approveReconciliationExceptionAction, approveSettlementAction, createFreightTransactionAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction, triageReconciliationOpenAction, voidSettlementAction } from '@/lib/actions/settlements';
 import { buttonClass, Card, DataTable, Field, Pill, inputClass } from '@/components/ui/primitives';
 import { InteractiveTable } from '@/components/ui/interactive-table';
 import { ConfirmSubmitButton } from '@/components/ui/confirm-submit-button';
@@ -82,7 +82,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
         {row.status === 'draft' && context.permissions.has('settlement.approve') ? <form action={approveSettlementAction} className="flex gap-2"><input type="hidden" name="settlementId" value={row.id} /><select aria-label="Negative settlement handling" className="input-compact" name="negativeHandling"><option value="">negative handling</option><option value="carrier_receivable">carrier receivable</option><option value="deduct_future_settlement">deduct future settlement</option></select><button className="text-primary" type="submit">Approve</button></form> : null}
         {row.status === 'approved' && context.permissions.has('settlement.post') ? <form action={postSettlementAction}><input type="hidden" name="settlementId" value={row.id} /><button className="text-primary" type="submit">Post ledger</button></form> : null}
         {row.status === 'posted' && context.permissions.has('settlement.correct') ? <form action={reverseSettlementAction} className="flex gap-1"><input type="hidden" name="settlementId" value={row.id} /><input aria-label="Reversal reason" className="w-32 input-compact" name="reversalReason" placeholder="reason" required /><ConfirmSubmitButton className="text-primary" confirmLabel="Confirm reversal" message="Reverse this posted settlement? The original ledger history remains immutable and a reversal entry will be posted.">Reverse</ConfirmSubmitButton></form> : null}
-        {['draft', 'pending_review', 'approved'].includes(row.status) && context.permissions.has('settlement.draft') ? <form action={voidSettlementDraftAction} className="flex gap-1"><input type="hidden" name="settlementId" value={row.id} /><input aria-label="Void reason" className="w-32 input-compact" name="voidReason" placeholder="reason" required /><ConfirmSubmitButton className="text-primary" confirmLabel="Confirm void" message="Void this pre-posting settlement? Protected-floor recoupments and deferrals it created are cancelled exactly and the period becomes reusable.">Void</ConfirmSubmitButton></form> : null}
+        {['draft', 'pending_review', 'approved'].includes(row.status) && context.permissions.has('settlement.correct') ? <form action={voidSettlementAction} className="flex gap-1"><input type="hidden" name="settlementId" value={row.id} /><input aria-label="Void reason" className="w-32 input-compact" name="voidReason" placeholder="reason" required /><ConfirmSubmitButton className="text-primary" confirmLabel="Confirm void" message="Void this pre-posting settlement? Protected-floor recoupments and deferrals it created are cancelled exactly and the period becomes reusable.">Void</ConfirmSubmitButton></form> : null}
       </span>
     ]
   }));
@@ -189,7 +189,10 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
           <input type="hidden" name="reconciliationId" value={row.id} />
           <input aria-label="Approved exception reason" className="input-compact" name="dispositionReason" placeholder="required human disposition reason" required />
           <button className="rounded bg-slate-800 px-2 py-1 text-white" type="submit">Approve exception</button>
-        </form> : row.status === 'approved_exception' ? <span key={`${row.id}-disposition`} className="text-xs text-emerald-800">approved exception: {row.approved_exception_reason}<br />{row.approved_exception_at ?? 'timestamp recorded'}</span> : '—'
+        </form> : row.status === 'approved_exception' ? <span key={`${row.id}-disposition`} className="text-xs text-emerald-800">approved exception: {row.approved_exception_reason}<br />{row.approved_exception_at ?? 'timestamp recorded'}</span> : row.status === 'open' && context.permissions.has('settlement.approve') ? <form key={`${row.id}-triage`} action={triageReconciliationOpenAction} className="text-xs">
+          <input type="hidden" name="reconciliationId" value={row.id} />
+          <button className="rounded border border-amber-700 px-2 py-1 text-amber-800" type="submit">Triage to exception</button>
+        </form> : '—'
       ]) : [['—', '—', 'No reconciliation records yet', '—', '—', '—', '—', '—']]} /></Card>
     </div>
 

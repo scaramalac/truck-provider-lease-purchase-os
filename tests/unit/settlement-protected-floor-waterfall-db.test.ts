@@ -24,7 +24,7 @@ async function insertStatement(db: PoolClient, input: {
 }) {
   const statement = await db.query<{ id: string }>(
     `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,protected_floor_applied,protected_floor_cents,cash_before_recoupment_cents,protected_floor_recoupment_cap_cents,protected_floor_waterfall_proof,synthetic)
-     values($1,$2,date '2026-03-01' + ($3::int * interval '7 days'),date '2026-03-07' + ($3::int * interval '7 days'),'draft',100000,0,77000,0,77000,'synthetic_test',$4,true,10000,$5,$6,'[]'::jsonb,true) returning id`,
+     values($1,$2,date '2026-03-01' + ($3::int * interval '7 days'),date '2026-03-07' + ($3::int * interval '7 days'),'posted',100000,0,77000,0,77000,'synthetic_test',$4,true,10000,$5,$6,'[]'::jsonb,true) returning id`,
     [input.organizationId, input.contractorId, input.week, `${input.tag}-statement-${input.week}`, input.cashBeforeRecoupmentCents, input.recoupmentCapCents]
   );
   return statement.rows[0]!.id;

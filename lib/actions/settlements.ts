@@ -263,13 +263,10 @@ export async function createSettlementDraftAction(formData: FormData) {
         );
         const insertedSettlementLineId = insertedLine.rows[0]!.id;
         if (line.sourceReference) insertedLineIdBySourceReference.set(line.sourceReference, insertedSettlementLineId);
-        if (line.lineType === 'protected_floor_recoupment') {
-          if (!line.floorDeferralId || !line.sourceReference) throw new Error('protected-floor recoupment line requires exact deferral and source lineage');
-          await db.query(
-            `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,settlement_statement_id,settlement_line_id,event_type,amount_cents,source_reference,synthetic)
-             values($1,$2,$3,$4,$5,'recoupment',$6,$7,true)`,
-            [context.organizationId, contractorId, line.floorDeferralId, statementId, insertedSettlementLineId, -line.amountCents, line.sourceReference]
-          );
+        if (line.lineType === 'protected_floor_recoupment' && (!line.floorDeferralId || !line.sourceReference)) {
+          // PF-RES-1 lighter split: the recoupment LINE is the durable reconstruction
+          // record; the economic EVENT activates only inside the posting transaction.
+          throw new Error('protected-floor recoupment line requires exact deferral and source lineage');
         }
         if (line.lineType === 'tractor_payment') {
           if (!schedule || !tractorInstallments.length) throw new Error('tractor settlement line requires exact purchase schedule allocation intent');
@@ -414,7 +411,8 @@ export async function approveSettlementAction(formData: FormData) {
     const existing = await db.query<{ status: string; net_settlement_cents: string; prepared_by: string | null }>(`select status,net_settlement_cents::text,prepared_by from settlement_statements where id=$1 and organization_id=$2 for update`, [settlementId, context.organizationId]);
     const row = existing.rows[0];
     if (!row || !['draft', 'pending_review'].includes(row.status)) redirect('/settlements?error=not-approvable');
-    await assertRecoupmentLineEventCorrespondence(db, context.organizationId, settlementId);
+    // PF-RES-1 lighter split: no recoupment events exist before posting by design;
+    // the exact-one line/event assertion lives in the posting transaction.
     if (row.prepared_by === context.session.userId) redirect('/settlements?error=separation-of-duties');
     if (Number(row.net_settlement_cents) < 0 && !['carrier_receivable', 'deduct_future_settlement'].includes(negativeHandling ?? '')) redirect('/settlements?error=negative-handling-required');
     const unresolvedReconciliations = await db.query<{ count: string }>(
@@ -451,6 +449,27 @@ export async function approveReconciliationExceptionAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.reconciliation_exception_approved', entityType: 'reconciliation_record', entityId: reconciliationId, afterHash: objectHash({ reconciliationId, dispositionReason }) }, db);
   });
   redirect('/settlements?reconciliationException=approved');
+}
+
+export async function triageReconciliationOpenAction(formData: FormData) {
+  const context = await requirePermission('settlement.approve');
+  const reconciliationId = requiredString(formData, 'reconciliationId');
+  if (!isUuidString(reconciliationId)) redirect('/settlements?error=reconciliation-not-triagable');
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+    // OBS-V-51-1 triage transition: open -> exception carries NO attribution
+    // fields — it is a triage act, not a disposition. Attribution is written only
+    // by the lawful exception -> approved_exception disposition path.
+    const updated = await db.query<{ id: string }>(
+      `update reconciliation_records
+          set status='exception'
+        where id=$1 and organization_id=$2 and status='open'
+        returning id`,
+      [reconciliationId, context.organizationId]
+    );
+    if (!updated.rows[0]) redirect('/settlements?error=reconciliation-not-triagable');
+    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.reconciliation_open_triaged', entityType: 'reconciliation_record', entityId: reconciliationId, afterHash: objectHash({ reconciliationId }) }, db);
+  });
+  redirect('/settlements?reconciliationOpen=triaged');
 }
 
 async function ledgerAccountId(db: { query: (text: string, params?: unknown[]) => Promise<{ rows: { id: string }[] }> }, organizationId: string, legalEntityId: string, code: string) {
@@ -1025,8 +1044,8 @@ export async function reverseSettlementAction(formData: FormData) {
   redirect('/settlements?reversed=1');
 }
 
-export async function voidSettlementDraftAction(formData: FormData) {
-  const context = await requirePermission('settlement.draft');
+export async function voidSettlementAction(formData: FormData) {
+  const context = await requirePermission('settlement.correct');
   const settlementId = requiredString(formData, 'settlementId');
   const reason = requiredString(formData, 'voidReason');
   if (!isUuidString(settlementId)) redirect('/settlements?error=not-voidable');
@@ -1094,8 +1113,29 @@ export async function voidSettlementDraftAction(formData: FormData) {
         returning charge.id`,
       [context.organizationId, settlementId]
     );
+    // Freight release: rows linked into this unposted statement return to their
+    // pre-settlement selectable state with linkage nulled. The revision-supersession
+    // guard mirrors the correction-reversal path — a stale revision never re-enters
+    // selection when a newer revision of the same freight record exists.
+    await db.query(
+      `update freight_transactions freight
+          set settlement_statement_id=null
+        where freight.organization_id=$1 and freight.settlement_statement_id=$2 and freight.status='approved_for_settlement'
+          and not exists (
+            select 1
+              from freight_transactions replacement
+             where replacement.organization_id=freight.organization_id
+               and replacement.provider=freight.provider
+               and replacement.contractor_id=freight.contractor_id
+               and replacement.external_record_id=freight.external_record_id
+               and replacement.revision_identifier<>freight.revision_identifier
+               and replacement.revision_application_sequence>freight.revision_application_sequence
+               and replacement.status<>'void'
+          )`,
+      [context.organizationId, settlementId]
+    );
     await db.query(`update settlement_statements set status='void' where id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
-    await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.draft_voided', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ reversedRecoupments: recoupments.rows.length, cancelledDeferrals: originatedDeferrals.rows.length, restoredAncillaryCharges: ancillaryRestorations.rows.length, reason }) }, db);
+    await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.voided', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ reversedRecoupments: recoupments.rows.length, cancelledDeferrals: originatedDeferrals.rows.length, restoredAncillaryCharges: ancillaryRestorations.rows.length, reason }) }, db);
   });
   redirect('/settlements?voided=1');
 }
@@ -1171,6 +1211,23 @@ export async function postSettlementAction(formData: FormData) {
     );
     const statement = statementResult.rows[0];
     if (!statement || statement.status !== 'approved' || statement.journal_entry_id) redirect('/settlements?error=not-postable');
+    // PF-RES-1 lighter split: recoupment economic effects activate exactly here,
+    // inside the posting transaction, reconstructed from the persisted recoupment
+    // settlement lines (deferral id, amount, line id). A recoupment by definition
+    // only exists when cash is actually collected, so a reconstructing line always
+    // exists. The ':posting-activation' source-reference suffix is the machine-
+    // distinguishable marker separating draft-era intent records from activated
+    // economic facts; the append-only trigger validates chronology, dispute state,
+    // weekly capacity and balance at the moment effects activate.
+    await db.query(
+      `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,settlement_statement_id,settlement_line_id,event_type,amount_cents,source_reference,synthetic)
+       select sl.organization_id,$3,sl.floor_deferral_id,sl.settlement_statement_id,sl.id,'recoupment',-sl.amount_cents,sl.source_reference || ':posting-activation',true
+         from settlement_lines sl
+        where sl.organization_id=$1
+          and sl.settlement_statement_id=$2
+          and sl.line_type='protected_floor_recoupment'`,
+      [context.organizationId, settlementId, statement.contractor_id]
+    );
     await assertRecoupmentLineEventCorrespondence(db, context.organizationId, settlementId);
     const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [context.organizationId]);
     const legalEntityId = entity.rows[0]?.id;
