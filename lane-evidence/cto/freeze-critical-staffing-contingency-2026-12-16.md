@@ -28,3 +28,12 @@ Atlas is active (`a1ab141`, `c017082`) but R1-R7 remains materially open: no exe
 ## 3. Batching guardrail reaffirmed
 
 No further non-critical product or test expansion lands until both freeze blockers clear. `51ab1cf` heavy validation must drain before further code-affecting pushes where possible. This is the third reinforcement of the same guardrail; lanes continuing to land non-critical work after this notice will have their commits treated as out-of-doctrine in freeze-scope review.
+
+## 4. Addendum 13:27 UTC — OBS-V-51-1..4 dispositions (Viktor reconciliation-gate review)
+
+- **OBS-V-51-1 (open absorbing state): REPAIR, folded into the PF-RES unit.** Same miss-class as PF-RES-3 (enforced-control-exists-but-transition-unreachable). A settlement-linked `open` row deadlocks approval with no lane able to transition it. Latent today only because all app inserts specify status — that is luck, not design. Required repair shape: either a lawful `open -> exception` or `open -> matched` transition path with actor binding and audit, or explicit doctrine that `open` is insert-never and the CHECK rejects it. Small enough to ride the same migration (`0244+`) as PF-RES; if it materially expands scope, separate migration but same owner. Not independently freeze-blocking, but leaving a known money-path deadlock-by-default in a system whose entire doctrine is lifecycle coherence would be incoherent.
+- **OBS-V-51-2 (journal-control 'matched' mislabel): REPAIR as post-freeze hardening, not freeze-blocking.** Evidence-integrity defect in pre-existing lines: variance is nonzero by construction for adjustment/negative-net settlements yet labeled 'matched', immutable post-approval. Does not weaken the gate (post-approval artifact); fix is recompute-or-relabel plus honest variance classification. Routed to the post-freeze settlement hardening queue.
+- **OBS-V-51-3 (org-scoped disposition): ACCEPTED as designed-scope with documentation.** Dispositioning escrow/org-period exceptions from the settlements UI is breadth, not a bypass — actor binding and audit are intact. Document the audit action naming honestly; no code change pre-freeze.
+- **OBS-V-51-4 (unbounded approved_by on non-approved inserts): REPAIR trivially in same migration** — extend the CHECK so attribution columns are only meaningful on the lawful transition path. Rides with OBS-V-51-1.
+
+Viktor's standby design work per section 1 proceeds unchanged; these two additions enter the repair packet regardless of whether Arsen or Viktor implements.
