@@ -56,19 +56,31 @@ test('management surfaces axe audit — uncovered static routes at desktop width
   }
 });
 
-for (const [label, sql] of [
-  ['contractor detail', `select id from contractors order by legal_name limit 1`],
-  ['settlement detail', `select id from settlement_statements order by period_end desc limit 1`],
-  ['legal document detail', `select id from legal_document_templates order by slug limit 1`]
+async function firstSeededRowId(label: 'contractor detail' | 'settlement detail' | 'legal document detail') {
+  if (label === 'contractor detail') {
+    const row = await systemDb(async (db) => db.query<{ id: string }>(`select id from contractors order by legal_name limit 1`));
+    return row.rows[0]?.id;
+  }
+  if (label === 'settlement detail') {
+    const row = await systemDb(async (db) => db.query<{ id: string }>(`select id from settlement_statements order by period_end desc limit 1`));
+    return row.rows[0]?.id;
+  }
+  const row = await systemDb(async (db) => db.query<{ id: string }>(`select id from legal_document_templates order by slug limit 1`));
+  return row.rows[0]?.id;
+}
+
+for (const [label, base] of [
+  ['contractor detail', '/contractors'],
+  ['settlement detail', '/settlements'],
+  ['legal document detail', '/legal-documents']
 ] as const) {
   test(`management surfaces axe audit — ${label} route`, async ({ page }) => {
     if (label === 'legal document detail') {
       await page.route('**/api/legal-documents/version/**/html', (route) => route.abort());
     }
-    const row = await systemDb(async (db) => db.query<{ id: string }>(sql));
-    expect(row.rows[0], `${label} requires a seeded row`).toBeTruthy();
-    const base = label === 'contractor detail' ? '/contractors' : label === 'settlement detail' ? '/settlements' : '/legal-documents';
-    const path = `${base}/${row.rows[0]!.id}`;
+    const id = await firstSeededRowId(label);
+    expect(id, `${label} requires a seeded row`).toBeTruthy();
+    const path = `${base}/${id}`;
     await signInOwner(page);
     const response = await page.goto(path);
     expect(response?.status(), `${path} should render`).toBeLessThan(500);
