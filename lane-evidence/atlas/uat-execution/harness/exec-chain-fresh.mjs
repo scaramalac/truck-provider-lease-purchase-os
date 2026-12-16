@@ -29,8 +29,11 @@ function consentCount(cid) {
   return parseInt((sysq(`select count(*) from electronic_consent_records where contractor_id=${sqlLiteral(cid)};`)[0] || '0').trim(), 10);
 }
 const clean = portalContractors.filter(pc => consentCount(pc.id) === 0);
-const subject = configured || clean[0] || portalContractors[0];
-out.subjectSelectionBasis = configured ? 'configured-contractor-email' : (clean.length ? 'consent-clean-first-discoverable' : 'FALLBACK-contaminated-no-consent-clean-contractor-available');
+// precedence: an EXPLICIT env pin wins; otherwise consent-clean beats the configured default,
+// because the configured email carries a config-file default value rather than an operator choice.
+const explicitlyPinned = !!process.env.UAT_CONTRACTOR_EMAIL;
+const subject = (explicitlyPinned && configured) || clean[0] || configured || portalContractors[0];
+out.subjectSelectionBasis = (explicitlyPinned && configured) ? 'explicitly-env-pinned-contractor' : (clean.length && subject === clean[0] ? 'consent-clean-first-discoverable' : 'FALLBACK-configured-or-first-discoverable-consent-contaminated');
 out.subjectConsentCleanAtSelection = consentCount(subject.id) === 0;
 const nameRow = sysq(`select legal_name from contractors where id='${subject.id}';`)[0] || '';
 subject.legalName = nameRow.trim();

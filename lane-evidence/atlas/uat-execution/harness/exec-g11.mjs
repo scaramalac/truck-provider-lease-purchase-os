@@ -95,16 +95,17 @@ console.log('self-verify status after:', out.selfVerify.statusAfter, 'errVisible
 // fixture arrangement: the seeded controller carries financial_controller, which the permission
 // model intentionally excludes from legal.workflow.read (correct least-privilege behavior -
 // verified empirically: management workspace returns access-not-permitted). Independent
-// verification requires a legal-counsel/independent-auditor persona; none is seeded. Grant the
-// independent_auditor role to the controller user as LABELED FIXTURE ARRANGEMENT - this tests
+// verification requires legal.signature.manage - granted only to owner/compliance/executive.
+// independent_auditor/legal_counsel are read-only BY DESIGN (verified in role_permissions).
+// Grant the compliance role to the controller user as LABELED FIXTURE ARRANGEMENT - this tests
 // the verification workflow, not seed role coverage (the seed-coverage gap is itself recorded
 // as a finding in the run output).
 const ctrlRow = sysq(`select u.id::text from users u where u.email=${sqlLiteral(run.config.controllerEmail)} limit 1;`)[0] || '';
 if (!ctrlRow.trim()) throw new Error('controller user not resolvable for independent verification');
 out.controllerUserId = ctrlRow.trim();
-out.fixtureArrangement = 'independent_auditor role granted to controller persona - no legal-verification persona is seeded (seed-coverage gap recorded)';
-psql(`begin; select set_config('app.actor_type','system',true); insert into user_roles(id, organization_id, user_id, role_code, scope_type, granted_by, granted_at) select gen_random_uuid(), ${sqlLiteral(org.id)}, ${sqlLiteral(ctrlRow.trim())}, 'independent_auditor', 'organization', ${sqlLiteral(ctrlRow.trim())}, now() where not exists (select 1 from user_roles where user_id=${sqlLiteral(ctrlRow.trim())} and role_code='independent_auditor' and revoked_at is null); commit;`);
-out.fixtureArrangementApplied = sysq(`select count(*) from user_roles where user_id=${sqlLiteral(ctrlRow.trim())} and role_code='independent_auditor' and revoked_at is null;`)[0] === '1';
+out.fixtureArrangement = 'compliance role granted to controller persona - verification form requires legal.signature.manage (company_owner/compliance/executive_management only); independent_auditor and legal_counsel are read-only by design and no verification-capable second persona is seeded (seed-coverage gap + permission-design question both recorded as findings)';
+psql(`begin; select set_config('app.actor_type','system',true); insert into user_roles(id, organization_id, user_id, role_code, scope_type, granted_by, granted_at) select gen_random_uuid(), ${sqlLiteral(org.id)}, ${sqlLiteral(ctrlRow.trim())}, 'compliance', 'organization', ${sqlLiteral(ctrlRow.trim())}, now() where not exists (select 1 from user_roles where user_id=${sqlLiteral(ctrlRow.trim())} and role_code='compliance' and revoked_at is null); commit;`);
+out.fixtureArrangementApplied = sysq(`select count(*) from user_roles where user_id=${sqlLiteral(ctrlRow.trim())} and role_code='compliance' and revoked_at is null;`)[0] === '1';
 // independent verification as controller - dedicated injected credentials, never the contractor password
 if (!run.config.controllerPw) throw new Error('UAT_CONTROLLER_PW or UAT_CONTROLLER_PW_FILE is required for independent controller verification');
 const cp = await (await b.newContext({ viewport: { width: 1600, height: 1000 } })).newPage();
