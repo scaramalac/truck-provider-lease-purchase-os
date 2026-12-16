@@ -19,17 +19,15 @@ describe('freeze seed readiness', () => {
       user_id: string;
       consent_count: string;
     }>(
-      `select distinct on (u.email)
+      `select distinct on (c.legal_name)
               c.legal_name,c.email contractor_email,cu.portal_status,cu.user_id::text,count(ecr.id)::text consent_count
          from contractors c
          join contractor_users cu on cu.contractor_id=c.id and cu.organization_id=c.organization_id
-         join users u on u.id=cu.user_id
          left join electronic_consent_records ecr on ecr.contractor_id=c.id and ecr.organization_id=c.organization_id
         where c.organization_id=$1
           and c.legal_name in ('Synthetic Contractor 1 LLC','Synthetic Contractor 2 LLC','Synthetic Contractor 3 LLC','Synthetic Contractor 4 LLC')
-          and u.email in ('synthetic.contractor1@example.invalid','synthetic.contractor2@example.invalid','synthetic.contractor3@example.invalid','synthetic.contractor4@example.invalid')
-        group by c.id,c.legal_name,c.email,cu.portal_status,cu.user_id,u.email
-        order by u.email,c.legal_name`,
+        group by c.id,c.legal_name,c.email,cu.portal_status,cu.user_id,cu.created_at
+        order by c.legal_name,cu.created_at`,
       [organizationId]
     ));
 
