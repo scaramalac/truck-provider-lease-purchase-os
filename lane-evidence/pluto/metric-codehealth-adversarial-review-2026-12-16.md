@@ -20,6 +20,12 @@ Test Files 2 failed (2); Tests 2 failed | 21 passed | 12 todo
 
 This is not masked or owned here because the assignment was explicitly read-only except evidence.
 
+## Publication-time addendum
+
+After the `f559d30` review snapshot and before this evidence was published, upstream `023dbca` registered the two Metric dynamic-SQL constructions as `scan-304`/`scan-305` and reanchored the escrow `scan-002`/`scan-003` line drift. At post-review tip `2ef9e6f`, Gate-C `unresolved_sql_count` and `stale_or_unmatched_exemption_count` are therefore back to zero. Those registrations are explicitly pending Security spot-adjudication and do not close the semantic/test findings in this review.
+
+The tree is still not green at that post-review tip. The legal-workflow audit-fallback exact line pins remain stale (+1), and Gate-C additionally reports three `unjustified_target_free_migration_fixture_callback` findings in `tests/unit/purchase-payment-allocation.test.ts` lines 51, 169, and 220. The latter comes from later QA commit `0db8bd4`, outside this assigned review scope; it is noted only to prevent the integration signal from being misread as already closed.
+
 ## Independent checks performed
 
 - Read the full diffs for `076cc7d` and the inclusive Code Health series.
