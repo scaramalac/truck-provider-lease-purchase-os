@@ -19,6 +19,8 @@ export const runtimeConformanceTargetTables = [
 
 export const runtimeConformanceManagementReferenceTables = ['roles', 'permissions', 'role_permissions'] as const;
 
+export const runtimeConformanceManagementSanctionedReadTables = ['roles'] as const;
+
 export const runtimeConformanceLanes = ['anonymous', 'contractor', 'management', 'system'] as const;
 
 export type RuntimeConformanceTable = (typeof runtimeConformanceTargetTables)[number];
@@ -701,7 +703,7 @@ export async function runRuntimeConformance(config: RuntimeConformanceConfig) {
         directVisibility.push(outcome);
         if (outcome.mechanism === 'connection_failed') continue;
         const table = outcome.table as RuntimeConformanceTable;
-        const sanctioned = lane === 'management' && (runtimeConformanceManagementReferenceTables as readonly string[]).includes(table);
+        const sanctioned = lane === 'management' && (runtimeConformanceManagementSanctionedReadTables as readonly string[]).includes(table);
         if (sanctioned) {
           if (!(outcome.outcome === 'success' && Number(outcome.visibleRowCount) > 0)) failures.push(`directVisibility:${lane}:${table}:sanctioned-read-not-nonzero`);
         } else if (!(outcome.outcome === 'success' && outcome.visibleRowCount === 0)) {

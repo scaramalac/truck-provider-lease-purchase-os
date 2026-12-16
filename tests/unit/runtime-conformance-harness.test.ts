@@ -7,6 +7,7 @@ import {
   classifyRuntimeConformanceWriteError,
   runtimeConformanceLanes,
   runtimeConformanceManagementReferenceTables,
+  runtimeConformanceManagementSanctionedReadTables,
   runtimeConformanceTargetTables,
   validateRuntimeConformanceScratchUrls
 } from '../../scripts/runtime-conformance-harness';
@@ -39,6 +40,7 @@ describe('external runtime conformance harness machine contract', () => {
     ]);
     expect([...runtimeConformanceLanes]).toEqual(['anonymous', 'contractor', 'management', 'system']);
     expect([...runtimeConformanceManagementReferenceTables]).toEqual(['roles', 'permissions', 'role_permissions']);
+    expect([...runtimeConformanceManagementSanctionedReadTables]).toEqual(['roles']);
   });
 
   it('refuses integration-like database names before opening any connection', () => {
