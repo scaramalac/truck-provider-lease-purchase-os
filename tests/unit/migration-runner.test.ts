@@ -207,6 +207,42 @@ describe('migration execution governance', () => {
     expect(rows.map((row) => row.filename)).toEqual(['0001_first.sql', '0003_third.sql']);
   });
 
+  it('preserves owner-created aggregates while pinning application function search paths', async () => {
+    const database = await createFreshDatabase();
+    const migrationSql = fs.readFileSync(path.join(process.cwd(), 'db/migrations/0027_backup_search_path_hardening.sql'), 'utf8');
+    const pinningStart = migrationSql.indexOf('-- Pin search_path');
+    expect(pinningStart).toBeGreaterThan(-1);
+    const pinningSql = migrationSql.slice(pinningStart);
+
+    await databaseRows(database.connectionString, `create function migration_0027_search_path_fixture()
+      returns integer language sql as 'select 1'`);
+    await databaseRows(database.connectionString, `create function migration_0027_aggregate_step(state integer, value integer)
+      returns integer language sql immutable as 'select coalesce(state, 0) + value'`);
+    await databaseRows(database.connectionString, `create aggregate migration_0027_aggregate_fixture(integer) (
+      sfunc = migration_0027_aggregate_step,
+      stype = integer
+    )`);
+    await databaseRows(database.connectionString, pinningSql);
+
+    const aggregateRows = await databaseRows<{ aggregate_count: string }>(database.connectionString, `
+      select count(*)::text as aggregate_count
+      from pg_catalog.pg_proc p
+      join pg_catalog.pg_namespace n on n.oid = p.pronamespace
+      where n.nspname = 'public'
+        and p.proname = 'migration_0027_aggregate_fixture'
+        and p.prokind = 'a'
+    `);
+    expect(Number(aggregateRows[0]?.aggregate_count)).toBe(1);
+
+    const functionRows = await databaseRows<{ proconfig: string[] | null }>(database.connectionString, `
+      select proconfig
+      from pg_catalog.pg_proc
+      where proname = 'migration_0027_search_path_fixture'
+    `);
+    expect(functionRows).toHaveLength(1);
+    expect(functionRows[0]?.proconfig).toContain('search_path=public');
+  }, 60_000);
+
   it('permits the documented 0204z legacy bootstrap only after the same-numbered base migration', async () => {
     const database = await createFreshDatabase();
     const dir = fixtureDirectory({
