@@ -225,3 +225,7 @@ Noe recommendation: after `20d52b7`/`d0e70b7` heavy validation settles, CTO shou
 ## 11:27 UTC — CI-cost batching guardrail
 
 Four per-SHA heavy validations are now legitimately concurrent: `20d52b7` (inventory reanchor), `d0e70b7` (heavy UAT scanner wiring), `4bef501` (FID-1 branch provenance), and `92f2ea2` (evidence-scan harness scanner wiring). None should be cancelled. However, the rapid sequence demonstrates CI-cost amplification from one-line workflow/code fixes. Until `92f2ea2` settles, non-critical hardening should be batched or held; only release-critical correctness/scanner-truth repairs should land. Evidence-only commits remain cheap and may continue.
+
+## 11:30 UTC — FID-1/scanner closure caveats routed without new code churn
+
+Pluto verified `06b463d`+`4bef501` and `92f2ea2` as correct/non-bypassing. Two caveats require doctrine rather than immediate patching: BRANCH-SCOPE-1 means any same-SHA foreign/null row can poison an otherwise valid artifact because branch validation is schema-wide before event filtering; CTO should decide whether strict branch hygiene is intentional or authoritative rows should be partitioned from foreign diagnostics. BRANCH-AUTH-2 means the artifact cannot prove the declared `--branch` is the fleet-authoritative integration branch; the RC-G24 rollup must compare artifact branch to canon doctrine. Noe recommendation: do not patch BRANCH-SCOPE-1 pre-freeze unless a real foreign-row artifact failure occurs; record it as strict fail-closed behavior and encode BRANCH-AUTH-2 in the rollup validator requirements.
