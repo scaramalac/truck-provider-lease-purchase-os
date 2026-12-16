@@ -178,3 +178,13 @@ last commit is the evidence bundle, not a stall.
   audit_events read: both request roles CAN select (0 rows returned, org-RLS empty) — inconclusive
   vs Security's 'direct read must fail' expectation; SELECT granted but org-scoped RLS limits
   visibility — flag for Security adjudication whether read-privilege-with-RLS-void satisfies (h).
+- 2026-12-16 ~08:3xZ: cycle — synced to `eaf5d22`. TWO FLAGS CLOSED: `e4cce1f` lands exact
+  `p.prokind='f'` fix for 0027 (atlas/rob/angel triple-corroboration resolved; already-migrated DBs
+  unaffected — lpos_angel_tip at 0237 verified). `42fe9e0` CI dedupe for evidence-only pushes
+  (CI-cost amplification resolved — heartbeat pushes no longer trigger heavy runs). CLASS-1
+  DIRECT-READ CONCLUSIVE per CTO narrowed ruling: lpos_runtime_management + org GUC sees 64/64
+  audit_events rows (registered reads work — org-scoped capability as designed); contractor + org
+  GUC sees 0/64 (RLS-excluded entirely — narrowed class-1 satisfied); both see 0 without GUC.
+  My earlier 'inconclusive' result adjudicated as EXPECTED BEHAVIOR for mgmt. Arsen routed to
+  formalize the probe suite (direct-read + param-tamper + search_path classes with positive
+  controls — my empirical runs pre-fill most of the matrix).
