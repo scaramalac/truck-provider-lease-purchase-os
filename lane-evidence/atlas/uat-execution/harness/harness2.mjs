@@ -497,7 +497,10 @@ export function discoverOwnerOrganization() {
 
 export function discoverPortalContractor() {
   // contractors with a portal user login; semantic selection is the driver's responsibility
-  const rows = sysq(`select c.id::text, c.email, c.legal_name from contractors c join contractor_users cu on cu.contractor_id=c.id join users u on u.id=cu.user_id where u.status='active' order by c.created_at asc limit 10;`);
+  // harness-fixture contractors (legal_name in the reserved 'UAT-' namespace, e.g. G14 probe
+  // fixtures) are excluded: they are bare arrangements without seed realism, and selecting one
+  // as a semantic subject produces structurally meaningless evidence (zero generated documents).
+  const rows = sysq(`select c.id::text, c.email, c.legal_name from contractors c join contractor_users cu on cu.contractor_id=c.id join users u on u.id=cu.user_id where u.status='active' and c.legal_name not like 'UAT-%' order by c.created_at asc limit 10;`);
   if (!rows.length) throw new Error('no portal contractors discoverable - check seed');
   return rows.map(r => { const [id, email, legalName] = r.split('|'); return { id, email, legalName }; });
 }
