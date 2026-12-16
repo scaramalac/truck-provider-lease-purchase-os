@@ -6,15 +6,8 @@ import { requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
 import { documentObjectExists, isIsoDateString, isUuidString } from '@/lib/validation-guards';
-import { optionalString, requiredString } from '@/lib/form-data-validation';
+import { optionalNonnegativeIntegerCents, optionalString, requiredString } from '@/lib/form-data-validation';
 import type { PoolClient } from 'pg';
-
-function nonnegativeCents(formData: FormData, key: string) {
-  const raw = String(formData.get(key) ?? '0').trim() || '0';
-  const value = Number(raw);
-  if (!Number.isSafeInteger(value) || value < 0) throw new Error(`${key} must be nonnegative integer cents`);
-  return value;
-}
 
 function supplementalDate(formData: FormData, key: string, options: { required?: boolean } = {}) {
   const value = options.required ? requiredString(formData, key) : optionalString(formData, key);
@@ -48,7 +41,7 @@ export async function recordIftaComplianceEventAction(formData: FormData) {
       const result = await db.query<{ id: string }>(
         `insert into ifta_compliance_events(organization_id,ifta_service_enrollment_id,contractor_id,event_type,event_subtype,period_year,period_quarter,due_date,status,government_pass_through_cents,administration_revenue_cents,servicing_cost_cents,reconciliation_notes,synthetic)
          values($1,$2,$3,$4,$5,$6,$7,$8::date,'not_started',$9,$10,$11,$12,true) returning id`,
-        [context.organizationId, enrollmentId, enrollment.rows[0]!.contractor_id, eventType, eventSubtype, periodYear, periodQuarter, dueDate, nonnegativeCents(formData, 'governmentPassThroughCents'), nonnegativeCents(formData, 'administrationRevenueCents'), nonnegativeCents(formData, 'servicingCostCents'), optionalString(formData, 'reconciliationNotes')]
+        [context.organizationId, enrollmentId, enrollment.rows[0]!.contractor_id, eventType, eventSubtype, periodYear, periodQuarter, dueDate, optionalNonnegativeIntegerCents(formData, 'governmentPassThroughCents'), optionalNonnegativeIntegerCents(formData, 'administrationRevenueCents'), optionalNonnegativeIntegerCents(formData, 'servicingCostCents'), optionalString(formData, 'reconciliationNotes')]
       );
       await auditLog({ organizationId: context.organizationId, contractorId: enrollment.rows[0]!.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ifta.compliance_event_recorded', entityType: 'ifta_compliance_event', entityId: result.rows[0]!.id, afterHash: objectHash({ eventType, periodYear, periodQuarter }) }, db);
     });
@@ -65,7 +58,7 @@ export async function cancelSupplementalInsuranceAction(formData: FormData) {
   const enrollmentId = requiredString(formData, 'insuranceEnrollmentId');
   if (!isUuidString(enrollmentId)) redirect('/compliance?supplemental_error=insurance-not-found');
   const cancellationDate = supplementalDate(formData, 'cancellationDate', { required: true });
-  const refundCents = nonnegativeCents(formData, 'cancellationRefundCents');
+  const refundCents = optionalNonnegativeIntegerCents(formData, 'cancellationRefundCents');
   const method = requiredString(formData, 'proratedRefundMethod');
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const existing = await db.query<{ contractor_id: string; status: string }>(`select contractor_id,status from supplemental_insurance_enrollments where id=$1 and organization_id=$2`, [enrollmentId, context.organizationId]);
