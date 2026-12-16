@@ -83,3 +83,9 @@ R4 quarantine/download surface verdict: **pass**:
 3. Ordered execution of the full 52-record UAT set remains outstanding; only G14 and G11 were executed in this rehearsal.
 4. The final run must preserve the corrected order with G12 last unless its rate-window saturation fixture changes.
 5. The decline negative-path UX defect remains a classified post-freeze repair per CTO disposition; it is not waived by this record.
+
+## Post-record portability hardening (commit `a52fb66`)
+
+After the rehearsal record was emitted, Atlas identified one portability residual in the raw machine JSONs referenced above: non-rollup metadata fields contained execution-local absolute paths for the request-server attestation input and the G11 canon PDF input. The rollup-consumed `artifactInventory` references were already package-relative/hash-bound, so this did not weaken artifact identity, but it did not meet the stricter no-real-host-path portability doctrine for final evidence packages.
+
+Commit `a52fb66` repairs the forward path: attestation/canon input references are now repository-relative or redacted host-local references, the canon PDF is hash/byte-bound, rendered evidence extracts sanitize host paths, and scanner rule UH-016 ratchets the boundary with mutation coverage. The artifact hashes recorded above remain accurate for the already-executed rehearsal and are retained unchanged for provenance; the final-RC re-run must use the hardened harness so its raw machine JSONs are portable clean at source.
