@@ -1,14 +1,24 @@
-// Batch EG driver: all 37 EG scripts in one browser session.
-import { browser, loginOwner, sysq, shot, cfg, mutationPreflight, measureEnvironment, writeResult } from './harness2.mjs';
-const BASE = cfg().baseUrl;
+// Batch EG driver: all 37 EG scripts in one browser session - harness2 canonical port.
+// Read-only navigation probes and select queries only; no submissions, therefore mutating:false.
+import { browser, loginOwner, sysq, shot, beginUatRun, writeResult, discoverOwnerOrganization, assertUuid, sqlLiteral } from './harness2.mjs';
 import fs from 'node:fs';
 
 const metas = JSON.parse(fs.readFileSync('lane-evidence/atlas/uat-execution/harness/eg-meta.json', 'utf8'));
-const preflight = mutationPreflight();
-const out = { environment: measureEnvironment(), preflight, started: new Date().toISOString(), scripts: {} };
-const orgId = sysq('select id from organizations limit 1;')[0].trim();
-const workflowId = sysq(`select id from legal_workflow_instances where organization_id='${orgId}' order by created_at limit 1;`)[0].trim();
+const run = await beginUatRun({ name: 'uat-eg-all', mutating: false });
+const BASE = run.baseUrl;
+const out = { started: new Date().toISOString(), scripts: {} };
+const org = discoverOwnerOrganization();
+const orgId = org.id;
+assertUuid(orgId, 'orgId');
+// semantic workflow binding: the EG scripts verify catalog-level execution-gate rows, so bind
+// to the workflow carrying the most complete required-document checklist (ties broken by
+// creation order). First-row ordering is NOT used - the basis is recorded for evidence.
+const wfRows = sysq(`select w.id::text, count(rdi.id) as doc_rows from legal_workflow_instances w left join legal_required_document_instances rdi on rdi.workflow_instance_id=w.id where w.organization_id=${sqlLiteral(orgId)} group by w.id, w.created_at order by doc_rows desc, w.created_at asc limit 1;`);
+if (!wfRows.length) throw new Error('no workflow instances discoverable for EG batch');
+const workflowId = wfRows[0].split('|')[0].trim();
+assertUuid(workflowId, 'workflowId');
 out.orgId = orgId; out.workflowId = workflowId;
+out.workflowSelectionBasis = 'most-complete-required-document-checklist';
 
 const b = await browser();
 const page = await (await b.newContext({ viewport: { width: 1600, height: 1000 } })).newPage();
@@ -39,7 +49,7 @@ for (const surface of allSurfaces) {
   }
   console.log('probed', surface);
 }
-fs.writeFileSync('scratch/uat/eg-surface-cache.json', JSON.stringify(surfaceCache, null, 2));
+out.surfaceCache = surfaceCache;
 out.wfCaptured = true;
 for (const meta of metas) {
   const r = { docs: meta.docs.map(d => ({ doc: d, visibleInWorkflow: wfText.includes(d) })), executionBlockedBanner: /execution blocked/i.test(wfText) };
@@ -51,6 +61,6 @@ for (const meta of metas) {
   out.scripts[meta.id] = r;
 }
 out.finished = new Date().toISOString();
-writeResult('out-eg-all.json', out);
-console.log('EG-ALL-DONE scripts=' + Object.keys(out.scripts).length);
+const rec = writeResult(run, out);
+console.log('EG-ALL-DONE scripts=' + Object.keys(out.scripts).length + ' output=' + rec.fileName);
 await b.close();

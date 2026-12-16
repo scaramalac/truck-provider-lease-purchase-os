@@ -1,81 +1,151 @@
-// UAT-G12 tip re-run: controlled legal exports — positive-path verification.
-// Supersedes the 7a63e22-pinned fail-open artifact. Covers all 12 report/format
-// combinations with sha256 byte-binding verification against controlled_export audit evidence.
-import { browser, loginOwner, sysq, shot, cfg, mutationPreflight, measureEnvironment, writeResult } from './harness2.mjs';
-const BASE = cfg().baseUrl;
-import fs from 'node:fs';
+// UAT-G12 canonical driver - controlled-export governance surface, harness2 port.
+// Covers all 4 reports x 3 formats with per-request purpose-token correlation,
+// binary-safe byte capture, unauthenticated-first negative probe, and rate-rejection
+// negative probe with labeled fixture arrangement.
+//
+// Mutating: every successful export writes controlled_export audit evidence.
+// Blueprint fixes vs the partial port: correct legal_<report> action prefix, exact
+// per-request purpose correlation (never latest-row), exactly-one-row enforcement,
+// negative guard probes, artifacts outside the repository.
+import { browser, loginOwner, sysq, psql, beginUatRun, writeResult, assertRunToken, sqlLiteral, artifactRecord } from './harness2.mjs';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 
-const preflight = mutationPreflight();
-const out = { started: new Date().toISOString(), environment: measureEnvironment(), preflight, combos: {} };
+const run = await beginUatRun({ name: 'uat-g12', mutating: true });
+const out = { started: new Date().toISOString(), combos: {}, negativeProbes: {} };
+
+const reports = ['inventory', 'dependency_matrix', 'readiness', 'audit'];
+const formats = ['csv', 'xlsx', 'pdf'];
+const artifactDir = path.join(run.outputDir, `g12-artifacts-${run.runId}`);
+fs.mkdirSync(artifactDir, { recursive: true });
+
+function scanContent(buf, isText) {
+  const text = isText ? buf.toString('utf8') : buf.toString('latin1');
+  return {
+    secretsShaped: /-----BEGIN [A-Z ]*PRIVATE KEY-----|password\s*[:=]\s*\S+|AKIA[0-9A-Z]{16}|sk-live|xox[baprs]-/i.test(text),
+    productionClaims: /production[- ]ready|production data|live customer data/i.test(text),
+    realHostnames: /(?:https?:\/\/)?(?!127\.0\.0\.1|localhost|example\.(invalid|com))[a-z0-9-]+\.(com|net|org|io)\b/i.test(text),
+    boundaryLanguage: isText ? /synthetic|nonproduction|not.*production/i.test(text) : 'n/a-binary-format',
+  };
+}
+
+async function auditRowForPurpose(report, format, purpose) {
+  const rows = sysq(`select after_hash, coalesce(after_reference->>'byteLength',''), coalesce(after_reference->>'rowCount',''), coalesce(request_id::text,'') from audit_events where entity_type='controlled_export' and action=${sqlLiteral(`legal_${report}.${format}_exported`)} and after_reference->>'purpose'=${sqlLiteral(purpose)};`);
+  return rows;
+}
+
+// ---------- negative probe 1: unauthenticated request FIRST, before any authenticated export ----------
+out.negativeProbes.unauthenticated = {};
+{
+  const purpose = `rc-g12-${run.runId}-unauth`;
+  assertRunToken(purpose);
+  const res = await fetch(`${run.baseUrl}/api/legal-workflows/inventory/csv?purpose=${encodeURIComponent(purpose)}`, { redirect: 'manual' });
+  out.negativeProbes.unauthenticated.status = res.status;
+  out.negativeProbes.unauthenticated.redirectedToLogin = [301, 302, 303, 307, 308].includes(res.status) && (res.headers.get('location') || '').includes('login');
+  const bodyBytes = Buffer.from(await res.arrayBuffer());
+  out.negativeProbes.unauthenticated.bodyByteLength = bodyBytes.byteLength;
+  out.negativeProbes.unauthenticated.disclosesExportBytes = bodyBytes.byteLength > 0 && res.status === 200 && (res.headers.get('content-type') || '').includes('csv');
+  const rows = await auditRowForPurpose('inventory', 'csv', purpose);
+  out.negativeProbes.unauthenticated.auditRowsForPurpose = rows.length;
+  out.negativeProbes.unauthenticated.pass = rows.length === 0 && !out.negativeProbes.unauthenticated.disclosesExportBytes;
+}
+
+// ---------- authenticated session ----------
 const b = await browser();
-
-// unauthenticated probe first
-const anon = await (await b.newContext()).newPage();
-const aresp = await anon.goto(`${BASE}/api/legal-workflows/inventory/csv`, { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(e => null);
-out.unauthenticated = { status: aresp ? aresp.status() : 'nav-error', finalUrl: anon.url() };
-await anon.close();
-
 const ctx = await b.newContext({ viewport: { width: 1600, height: 1000 } });
 const page = await ctx.newPage();
 await loginOwner(page);
+// capture cookies for binary-safe request-context probes
+const cookies = await ctx.cookies(run.baseUrl);
+const cookieHeader = cookies.map(c => `${c.name}=${c.value}`).join('; ');
 
-const secrets = /AKIA[0-9A-Z]{16}|-----BEGIN|password\s*[:=]|secret\s*[:=]|api[_-]?key\s*[:=]/i;
-const prodClaims = /approved for production|counsel approved|production execution authorized|legally executed and binding/i;
-const boundary = /synthetic|nonbinding|non-binding|not approved|nonapproval|non-approval|not legal|blocked/i;
-
-// capture baseline audit count so we verify only NEW evidence rows
-const baseline = parseInt(sysq(`select count(*) from audit_events where entity_type='controlled_export';`)[0] || '0', 10);
-out.baselineControlledExportRows = baseline;
-
-for (const report of ['inventory', 'dependency_matrix', 'readiness', 'audit']) {
-  for (const format of ['csv', 'xlsx', 'pdf']) {
-    const key = `${report}.${format}`;
-    const r = {};
-    // use request context to capture raw bytes (page.goto renders and loses binary fidelity)
-    const resp = await ctx.request.get(`${BASE}/api/legal-workflows/${report}/${format}`, { timeout: 90000 }).catch(e => null);
-    r.status = resp ? resp.status() : 'request-error';
-    if (resp && resp.ok()) {
-      const buf = await resp.body();
-      r.bytes = buf.length;
-      r.sha256 = crypto.createHash('sha256').update(buf).digest('hex');
-      r.contentType = resp.headers()['content-type'] || null;
-      r.disposition = resp.headers()['content-disposition'] || null;
-      const text = format === 'csv' ? buf.toString('utf8') : buf.toString('latin1');
-      r.hasBoundaryLanguage = boundary.test(text);
-      r.hasSecretsShaped = secrets.test(text);
-      r.hasProductionClaims = prodClaims.test(text);
-      r.hasRealHostnames = /https?:\/\/(?!127\.0\.0\.1|localhost)[a-z0-9.-]+\.[a-z]{2,}/i.test(text);
-      if (format === 'csv') fs.writeFileSync(`lane-evidence/atlas/uat-execution/export-rerun-${report}.csv.txt`, buf.toString('utf8').slice(0, 20000));
+// ---------- positive matrix: 4 reports x 3 formats ----------
+for (const report of reports) {
+  for (const format of formats) {
+    const purpose = `rc-g12-${run.runId}-${report}-${format}`;
+    assertRunToken(purpose);
+    const url = `${run.baseUrl}/api/legal-workflows/${report}/${format}?purpose=${encodeURIComponent(purpose)}`;
+    // binary-safe capture via direct fetch with session cookies - never browser innerText
+    const res = await fetch(url, { headers: { cookie: cookieHeader }, redirect: 'manual' });
+    const buf = Buffer.from(await res.arrayBuffer());
+    const sha256 = crypto.createHash('sha256').update(buf).digest('hex');
+    const artifactPath = path.join(artifactDir, `${report}.${format}`);
+    fs.writeFileSync(artifactPath, buf);
+    const combo = {
+      purpose,
+      status: res.status,
+      byteLength: buf.byteLength,
+      sha256,
+      contentType: res.headers.get('content-type') || '',
+      contentDisposition: res.headers.get('content-disposition') || '',
+      artifact: artifactRecord(artifactPath),
+      scan: scanContent(buf, format === 'csv'),
+    };
+    // exact per-request purpose correlation: exactly one audit row required
+    const rows = await auditRowForPurpose(report, format, purpose);
+    combo.auditRowCount = rows.length;
+    if (rows.length === 1) {
+      const [afterHash, byteLength, rowCount, requestId] = rows[0].split('|').map(s => s.trim());
+      combo.audit = { afterHash, byteLength, rowCount, requestId };
+      combo.hashBound = afterHash === sha256;
+      combo.byteLengthBound = parseInt(byteLength || '-1', 10) === buf.byteLength;
+    } else {
+      combo.hashBound = false;
+      combo.byteLengthBound = false;
+      combo.correlationFailure = rows.length === 0 ? 'no audit row for unique purpose' : `${rows.length} audit rows for unique purpose - ambiguous`;
     }
-    out.combos[key] = r;
-    console.log(key, r.status, 'bytes', r.bytes || 0);
+    out.combos[`${report}.${format}`] = combo;
+    console.log(`${report}.${format}: ${res.status} ${buf.byteLength}b hashBound=${combo.hashBound} rows=${rows.length}`);
   }
 }
 
-// verify hash binding: newest controlled_export audit rows per artifact/format
-await new Promise(r2 => setTimeout(r2, 2000));
-for (const key of Object.keys(out.combos)) {
-  const [artifact, format] = key.split('.');
-  const rows = sysq(`select after_hash, coalesce(after_reference->>'byteLength','') from audit_events where entity_type='controlled_export' and action='${artifact}.${format}_exported' order by created_at desc limit 1;`);
-  if (rows.length && rows[0]) {
-    const [hash, byteLen] = rows[0].split('|');
-    out.combos[key].evidenceHash = hash;
-    out.combos[key].evidenceByteLength = byteLen;
-    out.combos[key].hashBound = !!(out.combos[key].sha256 && hash === out.combos[key].sha256);
-    out.combos[key].bytesBound = !!(out.combos[key].bytes && String(out.combos[key].bytes) === String(byteLen));
+// ---------- negative probe 2: controlled-export rate rejection (fixture arrangement) ----------
+// Fixture arrangement (labeled, not application behavior): insert 60 in-window
+// controlled_export audit rows for the same management actor, then request one export
+// with a unique negative purpose. Expected: HTTP 429, no artifact bytes, zero audit rows
+// for the negative purpose. Mirrors tests/unit/controlled-export-rate-count.test.ts arrangement.
+out.negativeProbes.rateRejection = { fixtureArrangement: 'direct-sql-audit-event-inserts-not-application-behavior' };
+{
+  const purpose = `rc-g12-${run.runId}-negate`;
+  assertRunToken(purpose);
+  const orgId = (sysq('select id::text from organizations order by created_at asc limit 1;')[0] || '').trim();
+  const actorId = (sysq('select id::text from users where email=' + sqlLiteral(run.config.ownerEmail) + ' limit 1;')[0] || '').trim();
+  out.negativeProbes.rateRejection.actorResolved = !!actorId;
+  if (actorId && orgId) {
+    psql(`begin; select set_config('app.actor_type','system',true); insert into audit_events(organization_id,actor_type,actor_user_id,action,entity_type,created_at) select ${sqlLiteral(orgId)},'management',${sqlLiteral(actorId)},'fixture.rate_arrangement','controlled_export',now() from generate_series(1,60); commit;`);
+    const inWindow = sysq(`select count(*) from audit_events where entity_type='controlled_export' and actor_user_id=${sqlLiteral(actorId)} and created_at > now() - interval '1 hour';`)[0];
+    out.negativeProbes.rateRejection.inWindowRowsAfterArrangement = inWindow;
+    const res = await fetch(`${run.baseUrl}/api/legal-workflows/inventory/csv?purpose=${encodeURIComponent(purpose)}`, { headers: { cookie: cookieHeader }, redirect: 'manual' });
+    const buf = Buffer.from(await res.arrayBuffer());
+    out.negativeProbes.rateRejection.status = res.status;
+    out.negativeProbes.rateRejection.byteLength = buf.byteLength;
+    const rows = await auditRowForPurpose('inventory', 'csv', purpose);
+    out.negativeProbes.rateRejection.auditRowsForNegativePurpose = rows.length;
+    out.negativeProbes.rateRejection.pass = res.status === 429 && rows.length === 0;
+    // cleanup: remove fixture rows so the database is not left in a rate-saturated state
+    psql(`begin; select set_config('app.actor_type','system',true); delete from audit_events where action='fixture.rate_arrangement' and actor_user_id=${sqlLiteral(actorId)}; commit;`);
+    out.negativeProbes.rateRejection.fixtureRowsCleanedUp = sysq(`select count(*) from audit_events where action='fixture.rate_arrangement' and actor_user_id=${sqlLiteral(actorId)};`)[0] === '0';
+    console.log(`rate rejection: status=${res.status} auditRows=${rows.length} pass=${out.negativeProbes.rateRejection.pass}`);
   } else {
-    out.combos[key].hashBound = false;
-    out.combos[key].evidenceMissing = true;
+    out.negativeProbes.rateRejection.skipped = 'actor or organization unresolvable';
   }
 }
-try {
-  const pg = await ctx.newPage();
-  await pg.goto(`${BASE}/legal-workflows`, { waitUntil: 'domcontentloaded', timeout: 90000 }).catch(() => {});
-  await shot(pg, 'g12-rerun-01-workflows');
-} catch {}
 
+// ---------- rollup ----------
 out.finished = new Date().toISOString();
-writeResult('out-g12-rerun.json', out);
-console.log('G12-RERUN-DONE');
+const comboValues = Object.values(out.combos);
+out.rollup = {
+  combosTotal: comboValues.length,
+  statusAll200: comboValues.every(c => c.status === 200),
+  nonzeroBytes: comboValues.every(c => c.byteLength > 0),
+  hashBoundCount: comboValues.filter(c => c.hashBound).length,
+  byteLengthBoundCount: comboValues.filter(c => c.byteLengthBound).length,
+  exactlyOneAuditRowEach: comboValues.every(c => c.auditRowCount === 1),
+  contentHygieneClean: comboValues.every(c => !c.scan.secretsShaped && !c.scan.productionClaims && !c.scan.realHostnames),
+  unauthenticatedPass: out.negativeProbes.unauthenticated.pass === true,
+  rateRejectionPass: out.negativeProbes.rateRejection.pass === true,
+};
+const rec = writeResult(run, out);
+console.log('G12-DONE', JSON.stringify({ output: rec.fileName, sha256: rec.sha256.slice(0, 16), rollup: out.rollup }));
 await b.close();

@@ -4,28 +4,30 @@
 // Modes: --mode=complete (G06-G09 signing chain) | --mode=decline (G10) | --mode=suspend-then-consent (G13 core)
 //
 // Canon-runnable: no hardcoded UUIDs, no scratch secrets, fail-closed preflight.
-import { browser, loginOwner, loginContractor, psql, sysq, shot, cfg, waitBodyChange, mutationPreflight, measureEnvironment, discoverPortalContractor, writeResult } from './harness2.mjs';
-import fs from 'node:fs';
+import { browser, loginOwner, loginContractor, psql, sysq, shot, waitBodyChange, beginUatRun, writeResult, discoverPortalContractor, assertUuid, sqlLiteral } from './harness2.mjs';
 
 const mode = (process.argv.find(a => a.startsWith('--mode=')) || '--mode=complete').split('=')[1];
 if (!['complete', 'decline', 'suspend-then-consent'].includes(mode)) throw new Error('unknown mode: ' + mode);
 
-const preflight = mutationPreflight();
-const env = measureEnvironment({ mode });
-const out = { started: new Date().toISOString(), mode, preflight, environment: env };
-console.log('preflight passed; mode', mode);
+const run = await beginUatRun({ name: 'uat-chain-fresh', mutating: true, mode });
+const out = { started: new Date().toISOString() };
+console.log('beginUatRun preflight passed; mode', mode);
 
-const c = cfg();
+const c = run.config;
 const b = await browser();
 
 // ---- dynamic subject selection: contractor with portal user ----
 const portalContractors = discoverPortalContractor();
 if (!portalContractors.length) throw new Error('no portal-login contractors discoverable');
-// prefer a contractor whose name pattern appears in the draft-creation select; resolve name now
-const subject = portalContractors[0];
+// semantic binding: prefer the configured contractor email; verify portal-login linkage (already
+// implied by discovery join). Fall back to first discoverable only with explicit recorded basis.
+const configured = portalContractors.find(x => x.email.trim() === c.contractorEmail);
+const subject = configured || portalContractors[0];
+out.subjectSelectionBasis = configured ? 'configured-contractor-email' : 'first-discoverable-fallback';
 const nameRow = sysq(`select legal_name from contractors where id='${subject.id}';`)[0] || '';
 subject.legalName = nameRow.trim();
-out.subject = { contractorId: subject.id, email: subject.email, legalName: subject.legalName };
+assertUuid(subject.id, 'subject contractorId');
+out.subject = { contractorId: subject.id, email: subject.email, legalName: subject.legalName, selectionBasis: out.subjectSelectionBasis };
 console.log('subject contractor:', subject.legalName, subject.id);
 
 // ---- owner side: fresh draft -> inputs -> generate ----
@@ -66,7 +68,7 @@ const CID = murl ? murl[1] : null;
 if (!CID) throw new Error('draft creation did not redirect to prepare - url: ' + page.url());
 out.contractInstanceId = CID;
 console.log('fresh contract instance:', CID);
-fs.writeFileSync(`${c.outputDir}/out-chain-partial.json`, JSON.stringify(out, null, 2));
+writeResult(run, { ...out, partial: true }, 'partial');
 
 // ---- fill + save transaction inputs ----
 await page.goto(`${c.baseUrl}/lease-agreements/${CID}/prepare`, { waitUntil: 'domcontentloaded', timeout: 60000 });
@@ -107,13 +109,43 @@ out.generatedCount = sysq(`select count(*) from contract_generated_documents whe
 out.workflowId = (sysq(`select id from legal_workflow_instances where contract_instance_id='${CID}' limit 1;`)[0] || '').trim();
 console.log('generated docs:', out.generatedCount, 'workflow:', out.workflowId);
 if (!out.workflowId) throw new Error('no legal workflow linked to fresh contract instance');
-fs.writeFileSync(`${c.outputDir}/out-chain-partial.json`, JSON.stringify(out, null, 2));
+
+// ---- G04/G05 assertions against the SAME freshly generated package (blueprint item 7) ----
+// G04: artifact integrity + regeneration idempotency + non-executable state.
+// G05: approval/decision records must not silently lift execution blockers.
+out.g04 = {};
+out.g04.hashCoverage = sysq(`select count(*), count(*) filter (where sha256 is not null and length(sha256) > 0) from contract_generated_documents where contract_instance_id=${sqlLiteral(CID)};`)[0];
+out.g04.blockedAtGeneration = sysq(`select count(*), count(*) filter (where execution_blocked) from legal_required_document_instances where workflow_instance_id=${sqlLiteral(out.workflowId)};`)[0];
+// idempotent regeneration probe: re-submit the generation form; document count must not increase
+const countBefore = parseInt(out.generatedCount, 10);
+const before4 = await page.innerText('body');
+await page.evaluate(() => {
+  const forms = [...document.querySelectorAll('form')];
+  const gen = forms.find(f => f.querySelector('input[name=contractInstanceId]') && !f.querySelector('input[name=carrierLegalName]'));
+  if (gen) gen.requestSubmit();
+});
+await waitBodyChange(page, before4, 60000);
+await page.waitForTimeout(1500);
+const countAfter = parseInt(sysq(`select count(*) from contract_generated_documents where contract_instance_id=${sqlLiteral(CID)};`)[0] || '0', 10);
+out.g04.regenerationIdempotent = countAfter === countBefore;
+out.g04.regenerationCounts = { before: countBefore, after: countAfter };
+out.g04.regenerationResponseExcerpt = (await page.innerText('body')).slice(0, 400);
+out.g05 = {};
+out.g05.reviewDecisionRows = sysq(`select count(*) from legal_document_review_decisions where organization_id=${sqlLiteral((sysq('select organization_id::text from legal_workflow_instances where id=' + sqlLiteral(out.workflowId) + ' limit 1;')[0] || '').trim())};`)[0] || 'QUERY-UNSUPPORTED';
+out.g05.blockedAfterGeneration = sysq(`select count(*), count(*) filter (where execution_blocked) from legal_required_document_instances where workflow_instance_id=${sqlLiteral(out.workflowId)};`)[0];
+out.g05.blockersIntactPostGeneration = out.g04.blockedAtGeneration === out.g05.blockedAfterGeneration;
+writeResult(run, { ...out, partial: true }, 'partial');
 
 // ---- G13 mode: suspend, verify write-gate, restore ----
+// G13 fixture arrangement: direct contractor suspension/restoration is FIXTURE ARRANGEMENT,
+// not application behavior evidence. Restoration is guaranteed by try/finally; a restoration
+// failure fails the whole run even if the write-gate probe passed (blueprint item 5).
+let g13RestoreNeeded = false;
 if (mode === 'suspend-then-consent') {
-  out.g13 = {};
+  out.g13 = { fixtureArrangement: 'direct-sql-contractor-suspension-not-application-behavior' };
   out.g13.consentBefore = sysq(`select count(*) from electronic_consent_records where contractor_id='${subject.id}';`)[0];
-  psql(`begin; select set_config('app.actor_type','system',true); update contractors set status='suspended' where id='${subject.id}'; commit;`);
+  psql(`begin; select set_config('app.actor_type','system',true); update contractors set status='suspended' where id=${sqlLiteral(subject.id)}; commit;`);
+  g13RestoreNeeded = true;
   out.g13.statusDuringTest = sysq(`select status from contractors where id='${subject.id}';`)[0];
 }
 
@@ -145,13 +177,17 @@ if (mode === 'suspend-then-consent') {
     out.g13.errorVisible = /contractor-not-active/.test(cp.url()) || /not active|suspended/i.test(await cp.innerText('body'));
   }
   out.g13.consentAfterSuspended = sysq(`select count(*) from electronic_consent_records where contractor_id='${subject.id}';`)[0];
-  psql(`begin; select set_config('app.actor_type','system',true); update contractors set status='active' where id='${subject.id}'; commit;`);
-  out.g13.statusRestored = sysq(`select status from contractors where id='${subject.id}';`)[0];
+  if (g13RestoreNeeded) {
+    psql(`begin; select set_config('app.actor_type','system',true); update contractors set status='active' where id=${sqlLiteral(subject.id)}; commit;`);
+    g13RestoreNeeded = false;
+    out.g13.statusRestored = sysq(`select status from contractors where id='${subject.id}';`)[0];
+    if (out.g13.statusRestored.trim() !== 'active') throw new Error('G13 restoration FAILED - contractor not restored to active; run invalid');
+  }
   console.log('G13 probes done:', JSON.stringify(out.g13));
   await cp.goto(`${c.baseUrl}/portal/agreements`, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await cp.waitForTimeout(1200);
 }
-fs.writeFileSync(`${c.outputDir}/out-chain-partial.json`, JSON.stringify(out, null, 2));
+writeResult(run, { ...out, partial: true }, 'partial');
 
 // ---- consent submission (active contractor) ----
 const consentInput = await cp.$('input[name=typedLegalName]');
@@ -196,12 +232,14 @@ if (prepPresent) {
   await waitBodyChange(op, bp, 90000);
   await op.waitForTimeout(2000);
 }
-out.envelopeRows = sysq(`select id, status from signature_envelopes where workflow_instance_id='${WF}';`);
+out.envelopeRows = sysq(`select id, status from signature_envelopes where workflow_instance_id='${WF}' order by created_at asc;`);
+if (out.envelopeRows.length !== 1) throw new Error(`expected exactly one envelope for fresh workflow, got ${out.envelopeRows.length} - ambiguous selection refused`);
 const envId = (out.envelopeRows[0] || '').split('|')[0];
+assertUuid(envId, 'envelopeId');
 out.envelopeId = envId;
 console.log('envelope:', envId, JSON.stringify(out.envelopeRows));
 if (!envId) throw new Error('envelope preparation produced no envelope');
-fs.writeFileSync(`${c.outputDir}/out-chain-partial.json`, JSON.stringify(out, null, 2));
+writeResult(run, { ...out, partial: true }, 'partial');
 
 // ---- contractor intent submission ----
 await cp.goto(`${c.baseUrl}/portal/agreements`, { waitUntil: 'domcontentloaded', timeout: 60000 });
@@ -243,7 +281,7 @@ if (!/\/sign\//.test(cp.url())) {
 }
 await cp.waitForTimeout(1500);
 await shot(cp, 'chain-03-ceremony');
-fs.writeFileSync(`${c.outputDir}/out-chain-partial.json`, JSON.stringify(out, null, 2));
+writeResult(run, { ...out, partial: true }, 'partial');
 console.log('at ceremony, mode:', mode);
 
 if (mode === 'complete' || mode === 'suspend-then-consent') {
@@ -395,7 +433,13 @@ if (mode === 'complete' || mode === 'suspend-then-consent') {
   console.log('decline result:', JSON.stringify({ env: out.decline.envelopeFinal, recip: out.decline.recipientsFinal }));
 }
 
+// final restoration backstop: never leave a suspended fixture behind on throw-free early paths
+if (g13RestoreNeeded) {
+  psql(`begin; select set_config('app.actor_type','system',true); update contractors set status='active' where id=${sqlLiteral(subject.id)}; commit;`);
+  out.g13 = out.g13 || {};
+  out.g13.statusRestoredLate = sysq(`select status from contractors where id='${subject.id}';`)[0];
+}
 out.finished = new Date().toISOString();
-writeResult('out-chain-fresh.json', out);
-console.log('CHAIN-DONE mode=' + mode);
+const rec = writeResult(run, out);
+console.log('CHAIN-DONE mode=' + mode + ' output=' + rec.fileName + ' sha256=' + rec.sha256.slice(0, 16));
 await b.close();
