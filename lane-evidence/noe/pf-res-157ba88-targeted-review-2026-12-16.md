@@ -49,3 +49,7 @@ Therefore `157ba88` remains a substantial partial implementation. Security's pos
 - two unjustified target-free migration-fixture callbacks in the same file at lines 378/382.
 
 This is still test-fixture governance debt, not yet a production-runtime unit/E2E failure, but it blocks the required exact-tip heavy-validation chain and was part of the frozen repair scope.
+
+## Verification-coverage note
+
+Viktor's pre-staged six probes remain useful and should already catch the missing recouping-statement posted gate, C-1 bypass, and capacity static-scan failures. They do not by themselves cover the full erratum surface. Final acceptance needs additional machine evidence for: legacy-row neutralization/no double activation, exact-one/exact-amount reversal pairing and backfill behavior, deterministic dispute ordering under same-timestamp inserts, net-not-count correction unblock/re-block behavior, week-lock serialization or an equivalent machine-enforced invariant, and Gate-C zero-violation closure. Arsen's unit tests should cover most of this at implementation time; Viktor/Angel probe corroboration should target the money-path boundary cases rather than relying on prose claims.
