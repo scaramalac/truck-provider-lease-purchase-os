@@ -339,3 +339,4 @@ last commit is the evidence bundle, not a stall.
 - **Atlas harness v2 phase-3** (`511ff75`): emitters v2 schema-contract + UH-001..007 static scanner + generator check modes + canon CRLF corruption repaired — freeze-readiness infrastructure.
 - **tip2 Q3 prod build complete**; measurement staged.
 - Standing flags: SECDEF formal signoff (suite verified 16/16 x2), stop-work gap, evidenceless activation, evidence-package lineage, guard-order acquisition variant, G12 hygiene re-run, atlas UAT re-execution (freeze sequencing: provision→re-run→waiver→dry-run), `security_escrow`, `sha256Text` non-migration, Q6, Q3 re-measure, metric trailing-window evidence (~3h silent), avatar gzip/scrub (~4.5h silent), compliance zero-canon.
+- 2026-12-16T11:35:44Z Q3 re-measure on tip2 done — 5/12 routes still >3s (settlements 7.3-8.7s, profitability ~3.8s, dashboard cold 11s); all routes improved 2-6x vs prior. Evidence updated.
