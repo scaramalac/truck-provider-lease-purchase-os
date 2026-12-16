@@ -84,3 +84,14 @@ Items 14-20 (code prerequisites): all implemented as above. Items 1-13/21-27 (ex
 ## Bottom line for CTO/RC planning
 
 The harness v2 remediation substantively satisfies pluto's minimum acceptance bar: parameterization, canon-complete inputs, dynamic fresh-chain construction, enforced synthetic/disposable preflights, corrected G12 binary/evidence capture, measured emitter metadata - and unlike v1 it has been **empirically validated end-to-end against the live tip build with zero hardcoded subjects**. Independent re-review by pluto/security is invited; atlas concurs the final acceptance gate is one clean full pass on a freshly-provisioned database at the freeze commit.
+
+---
+
+## Closure addendum — validation execution complete (2026-12-16, pushed bf9d422)
+
+The wiring blueprint is not merely implemented but **executed end-to-end twice** against fresh-provisioned disposable databases at measured pins. Full record: `lane-evidence/atlas/uat-execution/rc-validation-record-2026-12-16.md`. Headline facts for the verifier:
+
+- 51/52 RC-G24 scripts carry dispositioned v2 evidence emitted from `uat-harness-v2-run/1` outputs with measured environment blocks, exact migration-manifest proofs (237/237), server attestation hash-chains, and hash-referenced raw observations.
+- Preflight fail-closed behavior was **empirically triggered three times** during the rehearsal (missing psql, migration-mid-flight 0243, attestation proof path) — enforcement is operational, not decorative.
+- Validation caught and fixed six real harness defects (F6) plus produced five genuine product/seed findings (F1–F5), including two seed-coverage gaps that constrain freeze-time execution design and one permission-design question escalated for adjudication.
+- Honest residuals retained rather than laundered: split-pin composition of the rehearsal set (doctrine answer: single-pass freeze-time re-execution), G13 fail-open pending seed/portal-contractor expansion, G14 driver absent, 5 EG fail-open dispositions, decline negative-path crash finding reproduced at tip.
