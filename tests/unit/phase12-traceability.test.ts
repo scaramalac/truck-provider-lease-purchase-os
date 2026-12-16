@@ -31,6 +31,16 @@ describe('Phase 12 consolidated requirements traceability', () => {
     expect(source).toContain("nullif(btrim(coalesce(contractual_basis,'')), '') is null");
   });
 
+  it('pins the FIN-005 protected-floor column cross-check structure (OBS-SW-1)', () => {
+    const source = readFileSync('scripts/release-candidate-audit.ts', 'utf8');
+    expect(source).toContain("'FIN-005'");
+    expect(source).toContain('(ss.gross_linehaul_cents * 1000 + 5000) / 10000');
+    expect(source).toContain("sl.line_type <> 'protected_floor_recoupment'");
+    expect(source).toContain('ss.protected_floor_recoupment_cap_cents <> greatest(0, ss.cash_before_recoupment_cents - ss.protected_floor_cents) / 4');
+    expect(source).toContain('and not ss.synthetic');
+    expect(source).toContain("ss.status not in ('void','corrected')");
+  });
+
   it('captures workflow outcomes, always audits them, and always uploads failure evidence', () => {
     const ci = readFileSync('.github/workflows/ci.yml', 'utf8');
     const source = readFileSync('scripts/release-candidate-audit.ts', 'utf8');
