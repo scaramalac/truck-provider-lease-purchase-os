@@ -193,3 +193,11 @@ last commit is the evidence bundle, not a stall.
   (bounded 12-month windows at selected period end) + `6eff9c6` escrow exemption reanchor after
   helper extraction — mechanical, consistent. `b33c6aa` metric C1/C2/P3 fix log consistent.
   Evidence-push cadence normalizing now that 42fe9e0 CI dedupe is live.
+- 2026-12-16 ~09:1xZ: cycle — synced to `6fd299a`. FLEET LIVENESS corroborated (fresh CPU-delta
+  pass, corroborates CTO 6fd299a no-stall verdict): 7 -r mission processes detected —
+  spot-expansion(alva)+0.2s, healthy-minnow+0.11s, repeated-petalite(pablo)+0.02s [cumulative now
+  110s vs 36s earlier — working], cumbersome-fluorine(rob)+0.03s, mildly-darkness(me)+0.16s,
+  cyan-check(arsen)+0.0s, deeply-mantis+0.0s [both inference-wait, WS stable — not stalls].
+  Note: several lanes' -r processes have exited since earlier checks (avatar/pat not detected) —
+  -r sessions respawn per invocation so absence!=dead. Data-analyst clone collision confirmed real
+  per CTO (writes inside lane-evidence/gino/ — own-clone remediation routed).
