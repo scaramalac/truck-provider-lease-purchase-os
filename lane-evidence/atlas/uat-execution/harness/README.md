@@ -59,6 +59,7 @@ Non-mutating drivers (`mutating:false`, read-only probes) record the same facts 
    - `UAT_OWNER_PW`/`UAT_CONTRACTOR_PW`/`UAT_CONTROLLER_PW` or `*_FILE` paths outside the repository
    - `AUTH_SECRET` (in-process MFA decryption only; never printed, never in evidence)
    - `PRIVATE_STORAGE_ROOT` inside `UAT_OUTPUT_DIR` but outside the repository, exported identically to the attestation/server processes so uploaded bytes do not accumulate in `.storage`
+   - `UAT_SERVER_LOG` outside the repository when running G11; start the server with stdout/stderr appended there. Production client error pages are intentionally generic, so the harness correlates only the new log window for the exact scan-rejection error and records its hash/byte length, never the log content
 7. run canonical drivers in order: `exec-chain-fresh --mode=complete` -> `--mode=decline` -> `--mode=suspend-then-consent` -> `exec-g00-g03` -> `exec-g11` -> `exec-g14-v2` -> `exec-eg-all-v2` -> `exec-eg-contractor-probes` -> `exec-g12-v2` last (its rate-rejection fixture intentionally saturates the owner actor export window)
    - complete and decline MUST be separate invocations: one invocation cannot both complete and decline the same terminal envelope
 8. emit evidence via the emitters; verify `scan:uat-harness` clean

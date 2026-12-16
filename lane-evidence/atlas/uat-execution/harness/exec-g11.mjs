@@ -175,6 +175,9 @@ out.quarantineProbe = {};
   out.quarantineProbe.fixtureByteLength = fixtureBytes.byteLength;
 
   // upload through the real manual-execution surface (owner session, same form as positive path)
+  const serverLog = process.env.UAT_SERVER_LOG;
+  let serverLogBaseline = 0;
+  if (serverLog && fs.existsSync(serverLog)) serverLogBaseline = fs.statSync(serverLog).size;
   await op.goto(`${run.baseUrl}/legal-workflows/${wf}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await op.waitForTimeout(1500);
   const upForm = await op.evaluate(() => !!document.querySelector('select[name=requiredDocumentInstanceId]'));
@@ -213,12 +216,19 @@ out.quarantineProbe = {};
     out.quarantineProbe.surfaceRejection.rejectionEvidenceExcerpt = bodyText.slice(0, 300);
     out.quarantineProbe.surfaceRejection.genericProductionErrorPage = /error|something went wrong|application error/i.test(bodyText) || /error/.test(op.url());
     out.quarantineProbe.surfaceRejection.clientSideErrorIsGenericByDesign = true;
-    const serverLog = process.env.UAT_SERVER_LOG;
     if (serverLog && fs.existsSync(serverLog)) {
       try {
-        const logText = fs.readFileSync(serverLog, 'utf8');
+        const logBytes = fs.readFileSync(serverLog);
+        const offset = Math.min(serverLogBaseline, logBytes.byteLength);
+        const logWindow = logBytes.subarray(offset);
+        const logText = logWindow.toString('utf8');
         out.quarantineProbe.surfaceRejection.serverLogCorrelated = /clean or not-required scan|must complete a clean/i.test(logText);
         out.quarantineProbe.surfaceRejection.serverLogPath = 'env-configured';
+        out.quarantineProbe.surfaceRejection.serverLogWindow = {
+          baselineByteOffset: offset,
+          byteLength: logWindow.byteLength,
+          sha256: crypto.createHash('sha256').update(logWindow).digest('hex'),
+        };
       } catch (e) {
         out.quarantineProbe.surfaceRejection.serverLogCorrelated = 'unreadable';
       }
@@ -238,7 +248,13 @@ out.quarantineProbe = {};
   // per R4 item 5). Arrange one directly as LABELED FIXTURE ARRANGEMENT to probe the second
   // independent control layer: authorizeDocumentAccess quarantine enforcement at download.
   const arrOrg = org.id;
-  const storageDir = path.join(REPO_ROOT, '.storage', 'documents', arrOrg);
+  const configuredStorageRoot = process.env.PRIVATE_STORAGE_ROOT;
+  if (!configuredStorageRoot) throw new Error('PRIVATE_STORAGE_ROOT is required for the G11 download-surface fixture and must match the request server storage root');
+  const storageRoot = path.resolve(configuredStorageRoot);
+  if (storageRoot === REPO_ROOT || storageRoot.startsWith(REPO_ROOT + path.sep) || storageRoot.startsWith(REPO_ROOT + '/')) {
+    throw new Error('PRIVATE_STORAGE_ROOT must be outside the repository for canonical G11 evidence');
+  }
+  const storageDir = path.join(storageRoot, arrOrg);
   fs.mkdirSync(storageDir, { recursive: true });
   const storageName = crypto.randomUUID() + '.bin';
   fs.writeFileSync(path.join(storageDir, storageName), fixtureBytes);

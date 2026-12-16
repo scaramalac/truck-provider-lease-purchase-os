@@ -209,6 +209,8 @@ function scanHarness(dir: string): { findings: Finding[]; checksRun: string[] } 
     if (!/OpenAction/.test(text)) fail('UH-010', 'exec-g11.mjs', 'no active-content fixture construction');
     if (!/downloadRefused/.test(text)) fail('UH-010', 'exec-g11.mjs', 'no download refusal probe');
     if (!/positiveControl/.test(text)) fail('UH-010', 'exec-g11.mjs', 'no positive control');
+    if (!/serverLogBaseline/.test(text) || !/serverLogWindow/.test(text)) fail('UH-010', 'exec-g11.mjs', 'server-log rejection correlation is not limited to a run-specific new log window');
+    if (!/PRIVATE_STORAGE_ROOT/.test(text)) fail('UH-010', 'exec-g11.mjs', 'download-surface fixture does not require outside-repository private storage');
   }
 
   // UH-011: artifact uniqueness/hash binding - shot() collision-unique, packageArtifact emits
@@ -321,6 +323,14 @@ function selfTest(): boolean {
       mutate: (dir) => {
         const p = path.join(dir, 'exec-g11.mjs');
         fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/quarantineProbe/g, 'removedProbe'));
+      },
+    },
+    {
+      name: 'G11 log-window/storage isolation removed',
+      expectId: 'UH-010',
+      mutate: (dir) => {
+        const p = path.join(dir, 'exec-g11.mjs');
+        fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/serverLogBaseline/g, 'removedBaseline').replace(/serverLogWindow/g, 'removedWindow').replace(/PRIVATE_STORAGE_ROOT/g, 'REMOVED_STORAGE_ROOT'));
       },
     },
     {
