@@ -221,7 +221,7 @@ function scanHarness(dir: string): { findings: Finding[]; checksRun: string[] } 
     if (!/render_only/.test(mjs)) fail('UH-012', 'emit-evidence.mjs', 'missing render_only authority marker');
     // caller-controlled disposition authority: the positional argv must not include a disposition slot
     const argvMatch = mjs.match(/const \[,,\s*([^\]]+)\] = process\.argv/);
-    if (argvMatch && /disposition/i.test(argvMatch[1])) {
+    if (argvMatch && argvMatch[1] && /disposition/i.test(argvMatch[1])) {
       fail('UH-012', 'emit-evidence.mjs', 'caller-controlled disposition positional present');
     }
     const py = read('emit-eg-evidence.py');
