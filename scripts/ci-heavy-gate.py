@@ -8,6 +8,13 @@ ci run is documentation/evidence outside the machine-read carve-outs.
 
 Fail-closed everywhere: API failure, no baseline, ambiguity -> run heavy.
 
+INDUCTIVE-CHAIN CAVEAT (Security/Noe, Pat review 2026-12-15): a single
+misclassification propagates forward inductively because skip-runs themselves
+become later baselines — the chain is only as strong as its weakest
+classification. Accepted risk: the RC validation spine re-runs all gates on the
+exact final commit regardless, closing the residual window at release time.
+Do not weaken the docsish classifier or carve-out list without RC-spine review.
+
 Inputs via environment:
   GATE_EVENT_NAME     - github.event_name
   GATE_BEFORE         - github.event.before (push only)
