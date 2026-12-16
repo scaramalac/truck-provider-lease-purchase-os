@@ -153,6 +153,37 @@ describe('ELD hours-of-service projection reconciliation', () => {
     expect(result.value.differences).toEqual([]);
   });
 
+  it('null-normalizes revision/occurred-at identically on both sides — undefined or empty provider values never false-positive', async () => {
+    const mutable = cloneFixture();
+    for (const providerKey of ['eld_provider', 'gps_provider'] as const) {
+      const records = (mutable.providers as Record<string, { records: Array<Record<string, unknown>> }>)[providerKey]!.records;
+      for (const record of records) {
+        if (providerKey === 'eld_provider' && record.entityType === 'eld_status') {
+          delete record.revisionIdentifier;
+          record.occurredAt = '';
+        }
+        if (providerKey === 'gps_provider' && record.entityType === 'location_event') {
+          delete record.revisionIdentifier;
+          record.occurredAt = '';
+        }
+      }
+    }
+    const eldResult = await reconcileEld([matchedEldProjection({ occurredAt: undefined })], mutable);
+    expect(eldResult.differences.filter((diff) => diff.includes('revision') || diff.includes('occurred'))).toEqual([]);
+    const gpsResult = await reconcileGps([matchedGpsProjection({ occurredAt: undefined })], mutable);
+    expect(gpsResult.differences.filter((diff) => diff.includes('revision') || diff.includes('occurred'))).toEqual([]);
+  });
+
+  it('still diffs genuine one-sided revision presence — normalization introduces no false negatives', async () => {
+    const mutable = cloneFixture();
+    const records = (mutable.providers as Record<string, { records: Array<Record<string, unknown>> }>).eld_provider!.records;
+    for (const record of records) {
+      if (record.entityType === 'eld_status') record.revisionIdentifier = 'rev-present-only-provider';
+    }
+    const result = await reconcileEld([matchedEldProjection()], mutable);
+    expect(result.differences.some((diff) => diff.includes('revision differs'))).toBe(true);
+  });
+
   it('never mutates provider fixture state — reconciliation is read-only even when diffs exist', async () => {
     const mutated = cloneFixture();
     const before = JSON.stringify(mutated.providers.eld_provider!.records);

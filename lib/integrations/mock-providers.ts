@@ -133,6 +133,14 @@ function stringField(row: Record<string, unknown>, key: string) {
   return typeof value === 'string' && value.length > 0 ? value : null;
 }
 
+// nullableString is the single normalization predicate for nullable event
+// metadata on BOTH sides of projection reconciliation: missing keys, non-string
+// values, and empty strings all canonicalize to null, so undefined/empty-string
+// never yield false-positive diffs against a null projection side.
+function nullableString(value: unknown) {
+  return typeof value === 'string' && value.length > 0 ? value : null;
+}
+
 function totals(rows: Record<string, unknown>[]) {
   return { recordCount: rows.length, payloadSha256: sha256Canonical(rows) };
 }
@@ -464,8 +472,8 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
       externalRecordId: stringField(row, input.identityField),
       equipmentExternalRecordId: stringField(row, 'equipmentExternalRecordId'),
       content: stringField(row, input.contentField),
-      occurredAt: stringField(row, 'occurredAt'),
-      revisionIdentifier: typeof row.revisionIdentifier === 'string' ? row.revisionIdentifier : null
+      occurredAt: nullableString(row.occurredAt),
+      revisionIdentifier: nullableString(row.revisionIdentifier)
     });
     const localRows = objectRows(projectionSource).map(projectRow);
     const providerRows = this.records
@@ -474,8 +482,8 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
         externalRecordId: record.externalRecordId,
         equipmentExternalRecordId: stringField(record.payload, 'equipmentExternalRecordId'),
         content: stringField(record.payload, input.contentField),
-        occurredAt: typeof record.occurredAt === 'string' ? record.occurredAt : null,
-        revisionIdentifier: record.revisionIdentifier
+        occurredAt: nullableString(record.occurredAt),
+        revisionIdentifier: nullableString(record.revisionIdentifier)
       }));
 
     type EventRow = typeof localRows[number];
