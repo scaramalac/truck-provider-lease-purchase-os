@@ -5,3 +5,4 @@
 2026-12-16T05:28:41Z item1 in-progress - seed still running (N+1 evidence); mechanical repros for rolling window + safety-rating masking done
 2026-12-16T06:22:04Z item1 in-progress - seed in snapshot-calculation phase (sequential metric_results inserts continuing)
 2026-12-16T06:46:51Z item1 in-progress - seed verified (16,896 obs / 5,632 snapshots / 338 posted settlements); EXPLAIN evidence + findings written
+2026-12-16T07:11:08Z item2 landed - C1 safety-status precedence + C2 migration 0027 prokind + P3 two-sided 12mo windows; all pushed; P1/P2 perf fixes queued

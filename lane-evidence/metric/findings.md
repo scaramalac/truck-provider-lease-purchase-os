@@ -6,6 +6,20 @@ reproduction (script output or query plan) — no claim is inference-only.
 Repro artifacts: `repro/*.ts` run via `node tsx` against the lane clone;
 SQL evidence in `explain-evidence.md`.
 
+## Item 2 status — fixes landed (one commit each, pushed to integration branch)
+
+- **C1** `b675618` — `calculateComposite` now evaluates `safety_review_required`
+  before coverage thresholds; regression test pins 80% and 35% coverage with an
+  active critical ceiling (`tests/unit/performance-scoring.test.ts`).
+- **C2** `99fa73a` — migration 0027 `prokind='f'`; verified on a scratch PG16 db
+  (citext `min`/`max` are `prokind='a'` and are skipped).
+- **P3** `631e71b` — command-center 12-month windows bounded both sides
+  (`> periodEnd−12mo` AND `<= periodEnd`/`+1 day`); source-contract test
+  `tests/unit/performance-window-bounds.test.ts` pins every window predicate.
+
+Remaining findings P1/P2 (snapshot-pipeline sequential cost), P4, H1/H2 are
+performance/hygiene — queued for the coordinator's next item.
+
 ---
 
 ## C1. Safety-gate status masked by data coverage — `ratingStatus` order bug (correctness, high)
