@@ -321,7 +321,7 @@ export async function computeAndStoreKpis(db: PoolClient, organizationId: string
       await db.query(
         `insert into notifications(organization_id,recipient_user_id,kpi_alert_event_id,severity,title,body,action_url)
          select $1,r.recipient_user_id,$3,'warning',$4,$5,'/operating-kpis'
-         from unnest($2::uuid[]) r(recipient_user_id)
+         from (select distinct recipient_user_id from unnest($2::uuid[]) u(recipient_user_id)) r
          where not exists(select 1 from notifications n where n.organization_id=$1 and n.recipient_user_id=r.recipient_user_id and n.kpi_alert_event_id=$3)`,
         [organizationId, alertRecipientIds, alert.rows[0]!.id, `${definitionRow.name} alert`, `${computation.valueText}. Review data quality and operational causes. Never use this alert for automatic contractor punishment.`]
       );
