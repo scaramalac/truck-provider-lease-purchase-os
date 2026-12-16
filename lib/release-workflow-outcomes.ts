@@ -6,6 +6,7 @@ export const requiredCiOutcomeSteps = [
   'npm_ci',
   'npm_audit',
   'secret_scan',
+  'host_absolute_path_scan',
   'create_ci_database_roles',
   'configure_ci_environment',
   'provision_runtime_actor_roles',
@@ -23,14 +24,19 @@ export const requiredCiOutcomeSteps = [
   'legal_validation',
   'phase12_validation',
   'unit_tests',
+  'cut_auth_suite',
   'build',
+  'request_server_environment_probe',
+  'request_server_environment_attestation',
+  'request_server_environment_attestation_upload',
   'playwright_install',
   'e2e_tests',
   'lifecycle_simulation',
   'synthetic_lifecycle_evidence_upload',
   'performance_smoke',
   'performance_smoke_evidence_upload',
-  'audit_chain'
+  'audit_chain',
+  'integration_contracts'
 ] as const;
 
 export function evaluateRequiredCiOutcomeSteps(stepOutcomes: Record<string, string>, ciRun: boolean) {

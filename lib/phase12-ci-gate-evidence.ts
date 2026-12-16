@@ -4,8 +4,9 @@
 // docs/phase12-rc-validation-plan.md section 2.1: a release candidate is only
 // authoritative when heavy validation (the `validate` job) demonstrably
 // executed for the exact commit, and the forcing mechanism that produced it
-// (commit selection, empty-commit forcing, manual dispatch, or manual re-run)
-// is recorded. A push whose only completed runs skipped heavy validation
+// (commit selection, empty-commit forcing, or manual workflow_dispatch) is
+// recorded. Manual re-run is retracted by the plan and never counts as a
+// forcing mechanism. A push whose only completed runs skipped heavy validation
 // through documentation-only gating is never release-candidate evidence.
 //
 // The evaluator is pure: callers inject structured CI and git evidence so the
@@ -15,8 +16,7 @@
 export type HeavyValidationMechanism =
   | 'commit_selection'
   | 'empty_commit_forcing'
-  | 'workflow_dispatch'
-  | 'manual_rerun';
+  | 'workflow_dispatch';
 
 export interface RcCiRun {
   runId: number;
@@ -92,7 +92,15 @@ function isQualifyingHeavyRun(run: RcCiRun): boolean {
 export function evaluatePhase12CiGateEvidence(input: CiGateEvidenceInput): CiGateEvidenceVerdict {
   const checks: CiGateEvidenceCheck[] = [];
   const sha = input.rcCommitSha;
-  const qualifying = input.runs.filter(isQualifyingHeavyRun);
+  const originalAttemptExecutedHeavy = (run: RcCiRun) => input.runs.some((candidate) => candidate.runId === run.runId
+    && candidate.runAttempt === 1
+    && candidate.event === 'push'
+    && candidate.changesGateRunHeavy
+    && candidate.validateJobExecuted);
+  const isUsableHeavyRun = (run: RcCiRun) => isQualifyingHeavyRun(run)
+    && !(run.event === 'push' && run.runAttempt > 1 && !originalAttemptExecutedHeavy(run));
+  const retractedManualReruns = input.runs.filter((run) => run.event === 'push' && run.runAttempt > 1 && isQualifyingHeavyRun(run) && !originalAttemptExecutedHeavy(run));
+  const qualifying = input.runs.filter(isUsableHeavyRun);
 
   // CIG-001 — exact-commit heavy validation must exist. The positive-control
   // rejection: completed-successful runs that all skipped heavy validation are
@@ -118,12 +126,9 @@ export function evaluatePhase12CiGateEvidence(input: CiGateEvidenceInput): CiGat
   let mechanism: HeavyValidationMechanism | null = null;
   if (qualifying.length > 0) {
     const dispatch = qualifying.find((run) => run.event === 'workflow_dispatch');
-    const rerun = qualifying.find((run) => run.runAttempt > 1);
     const pushHeavy = qualifying.find((run) => run.event === 'push');
     if (dispatch) {
       mechanism = 'workflow_dispatch';
-    } else if (rerun) {
-      mechanism = 'manual_rerun';
     } else if (pushHeavy && input.rcCommitIsEmpty === true) {
       mechanism = 'empty_commit_forcing';
     } else if (pushHeavy) {
@@ -133,8 +138,7 @@ export function evaluatePhase12CiGateEvidence(input: CiGateEvidenceInput): CiGat
       const label = {
         commit_selection: 'commit selection — the commit was heavy-classified at push time',
         empty_commit_forcing: 'empty-commit forcing — the tree-identical empty commit failed closed to heavy validation',
-        workflow_dispatch: 'manual dispatch — workflow_dispatch forced heavy validation on the exact commit',
-        manual_rerun: 'manual re-run — a re-run attempt failed closed to heavy validation on the exact commit'
+        workflow_dispatch: 'manual dispatch — workflow_dispatch forced heavy validation on the exact commit'
       }[mechanism];
       checks.push({ id: 'CIG-002', status: 'pass', detail: `heavy-validation forcing mechanism recorded: ${label}` });
     } else {
@@ -146,22 +150,17 @@ export function evaluatePhase12CiGateEvidence(input: CiGateEvidenceInput): CiGat
     }
   }
 
-  // CIG-003 — manual re-run acceptance requires both the original push attempt
-  // and the heavy re-run attempt in evidence for the same run id.
-  if (mechanism === 'manual_rerun') {
-    const rerunEntry = qualifying.find((run) => run.runAttempt > 1);
-    const originalPresent = rerunEntry
-      ? input.runs.some((run) => run.runId === rerunEntry.runId && run.runAttempt === 1)
-      : false;
-    if (originalPresent) {
-      checks.push({ id: 'CIG-003', status: 'pass', detail: `original push attempt and heavy re-run attempt both recorded for run ${rerunEntry!.runId}` });
-    } else {
-      checks.push({
-        id: 'CIG-003',
-        status: 'fail',
-        detail: 'manual re-run mechanism requires evidence of both the original push attempt and the heavy re-run attempt; the original attempt is missing'
-      });
-    }
+  // CIG-003 — manual re-run is a retracted mechanism. A heavy-looking later
+  // attempt of a push run cannot rescue a docs-only original push because the
+  // re-run does not force heavy validation under the gate semantics documented
+  // in plan section 2.1. It is recorded as explicit invalid provenance, while
+  // an independently qualifying first-run or workflow_dispatch remains valid.
+  if (retractedManualReruns.length > 0 && qualifying.length === 0) {
+    checks.push({
+      id: 'CIG-003',
+      status: 'fail',
+      detail: `manual re-run is retracted and cannot qualify as heavy-validation forcing evidence (run(s): ${retractedManualReruns.map((run) => `${run.runId}#${run.runAttempt}`).join(', ')})`
+    });
   }
 
   // CIG-004 — coverage-chain integrity. Every green push run in the chain that

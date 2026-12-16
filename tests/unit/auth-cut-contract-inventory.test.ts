@@ -117,9 +117,9 @@ describe('AUTH CUT contract-first consumer inventory', () => {
     }
   });
 
-  it('keeps the executable harness separate from mandatory pre-AUTH-A CI while wiring every contract function', () => {
+  it('wires the executable harness through a sanitized evidence-producing runner for every contract function', () => {
     const packageJson = JSON.parse(fs.readFileSync('package.json', 'utf8')) as { scripts?: Record<string, string> };
-    expect(packageJson.scripts?.['test:cut-auth']).toBe('vitest run --config vitest.cut.config.mts');
+    expect(packageJson.scripts?.['test:cut-auth']).toBe('tsx scripts/run-cut-auth-suite.ts');
     const config = fs.readFileSync('vitest.cut.config.mts', 'utf8');
     expect(config).toContain('tests/contracts/**/*.test.ts');
     expect(fs.readFileSync('vitest.config.mts', 'utf8')).not.toContain('tests/contracts/**/*.test.ts');

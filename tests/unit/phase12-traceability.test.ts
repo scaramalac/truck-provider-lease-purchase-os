@@ -34,6 +34,7 @@ describe('Phase 12 consolidated requirements traceability', () => {
   it('captures workflow outcomes, always audits them, and always uploads failure evidence', () => {
     const ci = readFileSync('.github/workflows/ci.yml', 'utf8');
     const source = readFileSync('scripts/release-candidate-audit.ts', 'utf8');
+    const integrationContractSource = readFileSync('scripts/validate-integration-contracts.ts', 'utf8');
     expect(ci.indexOf('npm run test:performance')).toBeGreaterThan(-1);
     expect(ci.indexOf('id: workflow_step_outcomes_capture')).toBeGreaterThan(ci.indexOf('npm run test:performance'));
     expect(ci.indexOf('id: release_candidate_audit')).toBeGreaterThan(ci.indexOf('id: workflow_step_outcomes_capture'));
@@ -48,6 +49,22 @@ describe('Phase 12 consolidated requirements traceability', () => {
     expect(ci).toContain('bash deploy/scripts/grant-runtime-access.sh');
     expect(ci).toContain('for variable in DATABASE_URL DATABASE_URL_MANAGEMENT DATABASE_URL_CONTRACTOR DATABASE_URL_SYSTEM; do');
     expect(ci).toContain('bash deploy/scripts/check-runtime-privileges.sh');
+    expect(requiredCiOutcomeSteps).toEqual(expect.arrayContaining([
+      'host_absolute_path_scan',
+      'cut_auth_suite',
+      'integration_contracts',
+      'request_server_environment_probe',
+      'request_server_environment_attestation',
+      'request_server_environment_attestation_upload'
+    ]));
+    const plan = readFileSync('docs/phase12-rc-validation-plan.md', 'utf8');
+    const planStepListLine = plan.split(/\r?\n/).find((line) => line.startsWith('`checkout`'));
+    const planStepIds = [...(planStepListLine ?? '').matchAll(/`([^`]+)`/g)].map((match) => match[1]);
+    expect([...requiredCiOutcomeSteps]).toEqual(planStepIds);
+    expect(ci).toContain('group: ci-${{ github.event.pull_request.head.ref || github.sha }}');
+    expect(integrationContractSource).toContain(".release-evidence");
+    expect(integrationContractSource).toContain("integration-contracts.json");
+    expect(source).toContain("'integration-contracts.json'");
     expect(ci).toContain('phase12-release-candidate-audit-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}');
     expect(ci).toContain('path: .release-evidence');
     expect(ci).toContain('include-hidden-files: true');
@@ -76,6 +93,12 @@ describe('Phase 12 consolidated requirements traceability', () => {
     const failedAlignment = evaluateRequiredCiOutcomeSteps({ ...successfulOutcomes, align_runtime_database_access: 'failure' }, true);
     expect(failedAlignment.status).toBe('fail');
     expect(failedAlignment.unsuccessfulOutcomes).toContain('align_runtime_database_access=failure');
+
+    const missingAttestation = { ...successfulOutcomes };
+    delete missingAttestation.request_server_environment_attestation;
+    const missingAttestationResult = evaluateRequiredCiOutcomeSteps(missingAttestation, true);
+    expect(missingAttestationResult.status).toBe('fail');
+    expect(missingAttestationResult.unsuccessfulOutcomes).toContain('request_server_environment_attestation=not_reported');
   });
 
   it('detects credential-shaped material in public artifact inputs without repeating it', () => {

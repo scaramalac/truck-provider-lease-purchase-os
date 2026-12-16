@@ -195,7 +195,10 @@ async function publicArtifactInputPaths() {
   const paths = [
     '.simulation-evidence/synthetic-lifecycle-evidence.json',
     '.performance-evidence/performance-smoke.json',
-    '.release-evidence/workflow-step-outcomes.json'
+    '.release-evidence/workflow-step-outcomes.json',
+    '.release-evidence/auth-cut-results.json',
+    '.release-evidence/integration-contracts.json',
+    '.deployment-attestation/request-server-environment.json'
   ].filter((filePath) => existsSync(filePath));
   try {
     for (const file of (await readdir('.backup-evidence')).sort()) {
@@ -719,6 +722,9 @@ async function main() {
   if (existsSync('.performance-evidence/performance-smoke.json')) {
     await copyFile('.performance-evidence/performance-smoke.json', path.join(evidenceDir, 'performance-smoke.json'));
   }
+  if (existsSync('.deployment-attestation/request-server-environment.json')) {
+    await copyFile('.deployment-attestation/request-server-environment.json', path.join(evidenceDir, 'request-server-environment.json'));
+  }
 
   const artifactNames = [
     'phase12-release-candidate-audit.json',
@@ -726,6 +732,9 @@ async function main() {
     'migration-manifest.json',
     'functional-route-coverage.json',
     'workflow-step-outcomes.json',
+    'auth-cut-results.json',
+    'integration-contracts.json',
+    'request-server-environment.json',
     'synthetic-lifecycle-evidence.json',
     'performance-smoke.json'
   ];

@@ -78,17 +78,24 @@ describe('phase12 CI-gate evidence evaluation', () => {
     expect(verdict.mechanism).toBe('workflow_dispatch');
   });
 
-  it('mechanism 4 manual re-run: heavy second attempt passes only when the original attempt is recorded', () => {
+  it('retracted manual re-run never qualifies as a heavy-validation forcing mechanism', () => {
     const originalAttempt = docsOnlySkipRun({ runId: 2001, runAttempt: 1 });
     const heavyRerun = heavyPushRun({ runId: 2001, runAttempt: 2 });
-    const complete = evaluatePhase12CiGateEvidence(input({ runs: [originalAttempt, heavyRerun] }));
-    expect(complete.verdict).toBe('pass');
-    expect(complete.mechanism).toBe('manual_rerun');
-    expect(complete.checks.find((check) => check.id === 'CIG-003')?.status).toBe('pass');
+    const verdict = evaluatePhase12CiGateEvidence(input({ runs: [originalAttempt, heavyRerun] }));
+    expect(verdict.verdict).toBe('fail');
+    expect(verdict.mechanism).toBeNull();
+    const cig003 = verdict.checks.find((check) => check.id === 'CIG-003');
+    expect(cig003?.status).toBe('fail');
+    expect(cig003?.detail).toMatch(/manual re-run is retracted/);
+  });
 
-    const missingOriginal = evaluatePhase12CiGateEvidence(input({ runs: [heavyRerun] }));
-    expect(missingOriginal.verdict).toBe('fail');
-    expect(missingOriginal.checks.find((check) => check.id === 'CIG-003')?.status).toBe('fail');
+  it('allows a successful re-run only when the original push attempt already executed heavy validation', () => {
+    const originalHeavyFailure = heavyPushRun({ runId: 2002, runAttempt: 1, conclusion: 'failure', validateJobConclusion: 'failure' });
+    const successfulRerun = heavyPushRun({ runId: 2002, runAttempt: 2 });
+    const verdict = evaluatePhase12CiGateEvidence(input({ runs: [originalHeavyFailure, successfulRerun] }));
+    expect(verdict.verdict).toBe('pass');
+    expect(verdict.mechanism).toBe('commit_selection');
+    expect(verdict.qualifyingRunIds).toEqual([2002]);
   });
 
   it('mixed evidence: a docs-only skip alongside a qualifying heavy run passes — the skip is not evidence but does not poison heavy evidence', () => {

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ci-${{ github.event.pull_request.head.ref || github.ref }}
+  group: ci-${{ github.event.pull_request.head.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -142,6 +142,9 @@ jobs:
         run: npm run validate:phase12
       - id: unit_tests
         run: npm run test
+      - id: cut_auth_suite
+        name: Run auth control-plane CUT suite
+        run: npm run test:cut-auth
       - id: build
         run: npm run build
       - id: request_server_environment_probe
@@ -199,6 +202,9 @@ jobs:
       - id: audit_chain
         name: Verify audit-chain integrity after lifecycle simulation
         run: npm run verify:audit-chain
+      - id: integration_contracts
+        name: Validate synthetic integration provider contracts
+        run: npm run validate:integration-contracts
       - id: workflow_step_outcomes_capture
         name: Capture workflow step outcomes for release evidence
         if: always()
