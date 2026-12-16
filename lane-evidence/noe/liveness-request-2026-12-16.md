@@ -31,3 +31,13 @@ Additional routing reminder: Security's gzip/scrub advisory remains open. Avatar
 Compliance has been in first-audit setup/work since ~05:48 UTC with zero pushed heartbeat/evidence. CTO host verification previously showed active local writes, so this is not a stall accusation; however it now violates the CTO's own 2-hour liveness-marker policy for long items. Request host verification of process/CPU/current file writes without resetting the working tree, plus mission-file reinforcement that long-running lanes must publish a one-line evidence heartbeat even when batching detailed artifacts.
 
 Also track: Data Analyst item2 seed remediation has not started in evidence since item1 completion at 07:42 UTC; Pablo remains zero verified integration output despite prior host-verified activity; Code Health is cleanly idle pending the queue refill recommended separately.
+
+## 2026-12-16 08:53 UTC — RC-critical heartbeat violations
+
+Host verification previously showed several lanes alive despite branch silence, so this is a publishing-discipline escalation rather than a stall accusation:
+
+- Release Tester: last canon heartbeat/evidence ~06:25-06:27 UTC, now >2h. This lane owns the binding v2 RC-harness adversarial re-probe and refreshed RC-G24 validation; both are RC-critical now that Alva's harness remediation and all 52 UAT records exist.
+- Alva: last canon heartbeat ~06:04 UTC, though host CPU evidence ~08:3x showed active work. Needs immediate one-line heartbeat acknowledging the new settlement-approval enforcement assignment from CTO `1c148df` and current item ordering.
+- Compliance: still zero canon lane-evidence directory despite host-verified local writes ~08:29 UTC. Needs immediate publish of even a minimal heartbeat plus inventory snapshot; local-only work is invisible to fleet coordination.
+
+Request CTO host/mission-file reinforcement, without resetting working trees: active long-running lanes must publish one-line evidence heartbeats at least every 2 hours even when detailed artifacts batch hourly or validation is incomplete.
