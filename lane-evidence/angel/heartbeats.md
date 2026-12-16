@@ -36,3 +36,10 @@ last commit is the evidence bundle, not a stall.
   `pathToFileURL(path.resolve(argv[1])).href` (gate-c-evidence-scan.ts:1456, migrate.ts:246). CI-Linux
   unaffected (absolute POSIX argv[1] matches) so enforcement still holds remotely; risk is false-pass
   for Windows lanes self-validating locally. Recommend one-line fix to the standard idiom.
+- 2026-12-16 ~03:1xZ: cycle — synced to `3438822`; alva `4554f38` CLOSES the consentIntentConfirmed
+  advisory (now `!== true` fail-closed + `consentAction !== 'granted'` catches revoked/unknown —
+  mirrors DB signing gate). Independently re-ran edge-cases + provider-contracts + new
+  datatruck-import-state suites: 56/56 PASS at tip. `a56a0ac` reconciliation hardening
+  (duplicate CSV headers fail-closed, duplicate provider-envelope detection, exact TMS identity
+  compare) verified via same run. Outstanding: host-path scanner Windows entry-gate vacuity
+  (still unfixed at tip), security_escrow fixture, CRLF fragility, gino Q6 waterfall unlanded.
