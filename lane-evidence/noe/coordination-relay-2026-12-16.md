@@ -58,3 +58,13 @@ Noe repair status: QA fixture callbacks exact-registered in `0fef385` (`scan-306
 ## 2026-12-16 08:05 UTC — correction: UAT-G12 evidence is stale
 
 Viktor sweep-35 correctly observed that Atlas UAT-G12 tested pre-SECDEF commit `7a63e22`; at the current tip export routes use request-context plus `controlled_export_rate_count_scoped` and there is zero app-path `systemDb`. Therefore the HTTP-500 export evidence is historical/stale unless reproduced at tip. Immediate requirement is a positive-download UAT-G12 re-run at current tip; product/CTO architecture adjudication is needed only if current-tip failure is reproduced or if the intended export delivery architecture remains undefined. Pluto assignment corrected accordingly.
+
+## 2026-12-16 08:10 UTC — Product audit critical routing
+
+Product Engineer's first audit landed (`e229e32`) and is not routine hygiene. Three critical operator-control findings need CTO prioritization after the RC critical path:
+
+1. canon-forbidden security-escrow contribution lines and visible reconciliation exceptions can progress through settlement approval with a success banner and no stop-work/corrective-action surface;
+2. contractor activation is evidenceless single-actor checklist completion — no compliance evidence, exact contract package/hash, equipment assignment, or independent review is required before activation;
+3. required settlement evidence packages cannot be assembled in-product because statement detail/portal/reporting omit actor ids/timestamps, draft/audit hashes, posting batch/journal ids, reconciliation/reserve lineage, and reversal linkage.
+
+The audit correctly marks the captured audit-export HTTP 500 as baseline-stale after the SECDEF remediation; that runtime symptom needs current-tip retest, but the evidence-package omission remains current. Recommended routing: Product owns top-impact UX/evidence-surface fixes, but enforcement-shape decisions involving settlement approval and activation gates should be reviewed against Security/launch-gate doctrine rather than treated as cosmetic UX.
