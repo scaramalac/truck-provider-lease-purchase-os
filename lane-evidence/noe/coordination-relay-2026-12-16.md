@@ -160,3 +160,14 @@ it('contractor lane direct audit_events read is denied or zero-rows under org-sc
 Non-vacuity rationale: the same fixture provably writes multiple management controlled-export audit rows before this probe; if contractor visibility is accidentally broadened, the direct select returns nonzero rows and fails. The migration policy shape currently expects zero rows rather than permission denial (`audit_events_select_internal` excludes contractor). Either zero rows or denial satisfies the narrowed doctrine.
 
 Noe has not implemented this because CTO/Security assigned the formal suite to Arsen and Security explicitly recommended Arsen add the one-test supplement. This is a routing blueprint, not evidence of completion.
+
+## 2026-12-16 09:30 UTC — export ordering minimum closed; stronger architecture requires adjudication
+
+Security passed `0a1bb85` and now treats EXPORT-GUARD-ORDER-1 as structurally closed under the minimum doctrine: bounded row reads may precede the guard because exact `rowCount` input requires them, but all byte materialization must follow guard admission. This closes the immediate moderate-severity class.
+
+Pluto's blueprint `lane-evidence/pluto/export-guard-order-remediation-blueprint-2026-12-16.md` is broader than that minimum. It recommends exact cardinality planning before row retrieval, preflight admission, completion verification, and eventually a canonical controlled-export wrapper, plus a static scanner ratchet. CTO should explicitly choose between:
+
+1. minimum closure + scanner/static ordering ratchet only; or
+2. full two-phase preflight/completion architecture now.
+
+Do not treat the larger architecture as silently approved merely because the blueprint exists. The scanner/static regression ratchet is non-controversial under Security's standing recommendation, but its exact strength (E1 byte ordering vs E2 full planning strictness) depends on the CTO decision.
