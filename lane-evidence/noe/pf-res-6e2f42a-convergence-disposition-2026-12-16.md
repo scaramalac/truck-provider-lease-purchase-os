@@ -30,3 +30,12 @@ I restored the grandfathered Gate-C artifact byte-for-byte in `9d7c039`; lightwe
 2. Arsen implements any accepted PF-RES delta plus the migration-owner probe-lane repair in one small follow-up.
 3. Security authorizes scan-349..360 registry statuses at the final exact shape.
 4. Viktor/Angel/Alva rerun only the delta-focused probes plus exact-tip heavy validation; do not discard the already strong `6e2f42a` corroboration.
+
+## Addendum 16:53 UTC — `9d7c039` heavy-validation exact failure surface
+
+Gate-C release scan validation itself **passed** (`failures=0`) after the grandfathered artifact restore. The heavy run then reached the unit suite and failed only two tests:
+
+1. `tests/unit/contractor-signing-isolation.test.ts` expected a 39-table trigger-protected list but the real list has 40, adding `settlement_floor_deferral_dispute_events` before the other protected-floor tables. This looks like a stale security regression expectation rather than a PF-RES runtime defect; the dispute-event table should be append-only/trigger-protected.
+2. `tests/unit/freeze-seed-readiness.test.ts` asserts exactly 4 rows while the requirement is at least four. Current seed returns 10. The test should assert minimum population/order semantics rather than exact total count, or explicitly justify why extra portal contractors invalidate freeze seeding.
+
+No evidence yet that either failure invalidates Arsen's PF-RES machine repair. They are exact-tip CI hygiene/semantic mismatches that must still be repaired before freeze because final heavy validation must be green at the immutable RC SHA. QA owns the seed-readiness semantics; Security/CTO should confirm the contractor-signing expectation update is the correct security posture rather than an unintended privilege/trigger expansion.
