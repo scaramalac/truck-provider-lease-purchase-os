@@ -261,3 +261,9 @@ Release Tester/Alva/Avatar/Metric/Compliance: host verification still required; 
 Angel's standing flags expose a scope mismatch in the freeze-readiness picture: Product's audit found three critical operator-control gaps (settlement stop-work enforcement, evidenceless contractor activation, and inability to produce the required settlement evidence package), but only settlement-approval enforcement has an explicit CTO adjudication. CTO has separately called settlement-approval enforcement post-freeze work relative to the RC harness critical path; it is not yet clear whether that timing ruling also covers evidenceless activation or the evidence-package omission. Those two must not be silently waived by omission.
 
 Pluto has been assigned a static release-scope analysis (`product-critical-release-scope-analysis-2026-12-16.md`) to determine what current RC-G24/UAT doctrine already covers, what is explicitly post-freeze, and what requires CTO/Security decision before freeze. Until that adjudication exists, treat Atlas+CI as necessary but not sufficient proof of overall release readiness.
+
+## 12:40 UTC — Atlas G14 doctrine conflict requires explicit CTO closure
+
+Atlas may be operating under an obsolete assumption: `lane-evidence/atlas/harness-v2-pluto-response.md` says G14 “remains pure SQL … invariant tier, no driver needed.” Pluto's binding remediation contract `199b481` R2 says the opposite: an executable `exec-g14-v2.mjs` harness2 driver is mandatory, markdown-only evidence is insufficient, scanner coverage must recognize exactly one canonical driver, and the README must no longer say `n/a`/`no browser driver`.
+
+CTO stream has repeatedly called Atlas R1-R7 the sole freeze blocker without excluding R2, so Co-CTO interpretation is that R2 remains mandatory unless CTO explicitly reverses the contract. Recommend CTO issue one line closing the conflict so Atlas does not silently implement the older “no driver needed” doctrine.
