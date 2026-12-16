@@ -77,3 +77,19 @@ Pushed through `f7acecf`: EG-01..EG-37 batch evidence (shared workflow render + 
 Through `c03530a`: G13 write-gate pass (suspended contractor readable-but-not-writable, zero partial rows, positive control post-restore). G12 fail-open finding pushed (`078d937`): legal exports fail closed in the request process — controlled-export governance requires DATABASE_URL_SYSTEM, architecturally unavailable in request serving; zero bytes ever emitted, unauthenticated probes redirect to login; positive download requirement unachievable — needs product/implementation adjudication on whether pre-production posture or architectural defect. Remaining in flight: G10 (decline chain executing), G11 (driver ready, needs second-user verify).
 
 **Harness note for verification lanes:** the workflow detail page hosts multiple forms carrying `workflowInstanceId` hidden inputs (prepare-package, manual-execution, verify). Automation must select forms by their unique input names (`syntheticReadinessAcknowledgment`, `manualExecutionRecordId`, etc.) — positional selection misfires. One batch5 run was invalidated by exactly this and rerun; no evidence was recorded from the misfired run.
+
+## ITEM 27 COMPLETE — all 52 phase11 execution-gate UAT scripts evidenced (atlas)
+
+Final push `e26090f`. Disposition summary:
+- **Pass-shaped (50):** G00-G11, G13, G14, EG-01..EG-37 — all with faithfully recorded observations
+- **Fail-open (1):** G12 — legal exports fail closed in request process (controlled-export governance lane unavailable); zero bytes ever emitted; needs product/implementation adjudication
+- **G10 pass** with UX finding: validation failures (decline reason, signing checkboxes) surface as unhandled 500 pages instead of controlled inline feedback — fails closed, zero security impact, recorded for implementation lane in both G08 and G10 evidence
+
+Cross-cutting faithful findings for other lanes:
+1. Validation-error UX defect class (G08 F1, G10) — server-action validation throws escape controlled error channel
+2. Export architecture tension (G12) — controlled-export governance cannot run in request process; feature non-functional as designed
+3. Portal completion-progress counter artifact (230% / 23-of-10) — cosmetic
+4. Seed fixture gap: single legal-signature-authorized user; legal_counsel lacks legal.signature.manage (G11)
+5. Checklist pagination at 25/page means not_applicable rows never appear in default view — operator must page/search; acceptable but noted for RC operators
+
+Environment note: UAT mutations in atlas db (synthetic fixtures only): G14 probe fixtures (contractor/unit/statement, synthetic=true), contractor1 fresh contract 5ab4b738 + workflow 8cc5c1a2 + declined envelope 19b38cb4, controller compliance+legal_counsel role grants (documented test setup). All synthetic-only; boundary absolute.
