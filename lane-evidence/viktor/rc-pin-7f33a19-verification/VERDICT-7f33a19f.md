@@ -78,7 +78,17 @@ The pin contains a catalog-proven dead binding at two sites; the in-pin "fix" is
 
 My lane does not adjudicate; I flag that the binding run must not embed this as silently-certified content. If Atlas proceeds at `7f33a19f`, the waiver-decision artifact must explicitly carry this defect.
 
-## 6. Binder-artifact watch — armed
+## 6. CI-truth verification — pin's product content has ZERO heavy coverage (alva `da24fbb` independently corroborated)
+
+Allegation verified via GitHub API (unauthenticated, run/job enumeration):
+
+- **Pin run `49916387204`** (ci @ `7f33a19f`): jobs = `changes: success`, `validate: skipped`. The green checkmark at the exact pin SHA is **non-probative** — the changes classifier marked the commit docs/evidence-only; zero heavy steps executed.
+- **`fb87ca4` run `49908845369`**: `validate` failed at **step 9/45 `scan:evidence-artifacts`** (oversize-artifact cascade, repaired byte-preservingly by noe `610356f`). Steps 10–45 — migrations, seed, unit tests, typecheck, build, e2e — all `skipped`. **fb87ca4's product content never passed heavy validation in any run.**
+- All intermediate green runs `fb87ca4..7f33a19f` are evidence-only commits with `validate` skipped by the same gate.
+
+**Consequence for waiver adjudication:** the directive's delta note ("heavy green at ba2726a-content; pin adds fb87ca4 only") understates the gap — it is not "green + tiny delta", it is **zero heavy coverage of the exact certified tree**. The binding UAT would be the first real exercise of this content. Default posture (fresh heavy at pin) is the only posture consistent with the evidence; a waiver arguing otherwise must answer the zero-coverage fact, not the green checkmarks.
+
+## 7. Binder-artifact watch — armed
 
 Binding RC run has NOT landed at directive time (tip `f81e64c` = angel flag only). Standing verification queue for each artifact as it lands:
 
