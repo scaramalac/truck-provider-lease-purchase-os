@@ -95,3 +95,7 @@ last commit is the evidence bundle, not a stall.
   missing-watchlist medium). Confirms extractBuffer binary-classification silently skips all
   content lanes. Concur with fail-closed coverage_gap fix. Also `9cefd71` pins CI-gate carve-outs
   to canonical tuple; `6e4e069` redacts evasion fixture literal (self-clean doctrine holding).
+- 2026-12-16 ~05:0xZ: cycle — synced to `65b8752`. `aa5f50c` ELD/GPS adapter reconciliation
+  (arsen): read-only diff surfaces for HOS events + position pings, duplicate-ambiguity exclusion,
+  doctrine consistent with e-sign/TMS adapters — edge suite re-run: 26/26 PASS. `65b8752` gate-c
+  ratchet timeout bump ok. 0027 prokind fix ainda pendente (arsen). Scanner S-1 NUL-evasion open.
