@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import path from 'node:path';
+import os from 'node:os';
 
 const [,, outJson, scriptId, summaryFile] = process.argv;
 if (!outJson || !scriptId) {
@@ -56,7 +57,27 @@ function compactExtract(obj, depth = 0) {
   }
   return result;
 }
-const extract = compactExtract(out);
+function sanitizeHostPaths(value) {
+  if (typeof value === 'string') {
+    let sanitized = value;
+    for (const prefix of [process.cwd(), os.homedir()]) {
+      if (!prefix) continue;
+      for (const variant of [prefix, prefix.replace(/\\/g, '/'), prefix.replace(/\//g, '\\')]) {
+        if (sanitized === variant || sanitized.startsWith(variant + path.sep) || sanitized.startsWith(variant + '/')) {
+          return '[host-path-redacted]/' + path.basename(sanitized);
+        }
+        sanitized = sanitized.split(variant).join('[host-path-redacted]');
+      }
+    }
+    return sanitized;
+  }
+  if (Array.isArray(value)) return value.map(sanitizeHostPaths);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, entry]) => [key, sanitizeHostPaths(entry)]));
+  }
+  return value;
+}
+const extract = sanitizeHostPaths(compactExtract(out));
 
 const lines = [
   `# ${scriptId} execution evidence`,

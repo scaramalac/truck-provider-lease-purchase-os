@@ -1,5 +1,5 @@
 // UAT harness static conformance scanner - enforces the v2 wiring contract
-// (pluto uat-harness-v2-wiring-blueprint UH-001..007, R7 ratchet extension UH-008..UH-015).
+// (pluto uat-harness-v2-wiring-blueprint UH-001..007, R7 ratchet extension UH-008..UH-016).
 // Fail-closed: any violation exits nonzero with the full finding list.
 //
 // R7 contract shape:
@@ -141,7 +141,7 @@ function scanHarness(dir: string): { findings: Finding[]; checksRun: string[] } 
     }
   }
 
-  // ---- R7 ratchet extension UH-008..UH-015 ----
+  // ---- R7 ratchet extension UH-008..UH-016 ----
 
   // UH-008: no scratch/uat fallback in ANY canonical runtime file including harness2.mjs;
   // harness2 requires UAT_OUTPUT_DIR unconditionally and creates a run-scoped directory
@@ -293,6 +293,22 @@ function scanHarness(dir: string): { findings: Finding[]; checksRun: string[] } 
     }
   }
 
+  checksRun.push('UH-016');
+  {
+    const core = read('harness2.mjs');
+    const g11 = read('exec-g11.mjs');
+    const emitter = read('emit-evidence.mjs');
+    if (!/portableEvidencePath/.test(core) || !/path:\s*portableEvidencePath\(c\.attestationPath\)/.test(core)) {
+      fail('UH-016', 'harness2.mjs', 'attestation evidence path is not normalized to a portable/non-host reference');
+    }
+    if (!/path:\s*portableEvidencePath\(canonPdf\)/.test(g11)) {
+      fail('UH-016', 'exec-g11.mjs', 'canon evidence PDF reference is not portable/non-host');
+    }
+    if (!/sanitizeHostPaths/.test(emitter) || !/sanitizeHostPaths\(compactExtract\(out\)\)/.test(emitter)) {
+      fail('UH-016', 'emit-evidence.mjs', 'rendered evidence extract lacks host-path sanitization');
+    }
+  }
+
   return { findings, checksRun };
 }
 
@@ -370,6 +386,14 @@ function selfTest(): boolean {
       mutate: (dir) => {
         const p = path.join(dir, 'exec-g12-v2.mjs');
         fs.writeFileSync(p, fs.readFileSync(p, 'utf8') + '\nout.x = {}; out.x.appendOnlyEnforcementConfirmed = true;\n');
+      },
+    },
+    {
+      name: 'portable evidence path normalization removed',
+      expectId: 'UH-016',
+      mutate: (dir) => {
+        const p = path.join(dir, 'harness2.mjs');
+        fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/portableEvidencePath/g, 'removedPortableEvidencePath'));
       },
     },
     {

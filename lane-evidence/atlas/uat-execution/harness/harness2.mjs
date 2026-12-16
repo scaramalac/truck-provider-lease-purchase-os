@@ -52,6 +52,15 @@ export function sqlLiteral(value) {
   return "'" + String(value).replace(/'/g, "''") + "'";
 }
 
+export function portableEvidencePath(filePath) {
+  const resolved = path.resolve(filePath);
+  const rel = path.relative(REPO_ROOT, resolved);
+  if (rel && rel !== '..' && !rel.startsWith('..' + path.sep) && !path.isAbsolute(rel)) {
+    return rel.split(path.sep).join('/');
+  }
+  return '[host-local-file:' + path.basename(resolved) + ']';
+}
+
 // ---------- configuration (blueprint item 14: parameterize everything) ----------
 export function config() {
   const e = process.env;
@@ -300,7 +309,7 @@ export async function beginUatRun({ name, mutating, mode = '' }) {
     try {
       const artifactText = fs.readFileSync(c.attestationPath, 'utf8');
       const artifact = JSON.parse(artifactText);
-      facts.attestation = { path: c.attestationPath, sha256: sha256Utf8(artifactText) };
+      facts.attestation = { path: portableEvidencePath(c.attestationPath), sha256: sha256Utf8(artifactText) };
       if (artifact.artifactType !== 'request-server-environment-attestation') failures.push('attestation artifactType mismatch');
       if (artifact.schemaVersion !== 1) failures.push('attestation schemaVersion mismatch');
       if (artifact.commitSha !== env.commit) failures.push(`attestation commit ${artifact.commitSha} != HEAD ${env.commit}`);
