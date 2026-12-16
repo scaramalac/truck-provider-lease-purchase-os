@@ -148,6 +148,22 @@ describe('escrow interest concurrency wiring pins', () => {
     expect(body, 'key reuse with different parameters must conflict').toContain('error=interest-payment-idempotency-conflict');
   });
 
+  it('payEscrowInterestAction maps the posting_batches unique backstop to the idempotency-conflict redirect like the disbursement sibling', () => {
+    const source = actionSource();
+    const actionStart = source.indexOf('export async function payEscrowInterestAction');
+    const actionEnd = source.indexOf('export async function', actionStart + 10);
+    const body = source.slice(actionStart, actionEnd);
+    // Cross-account concurrent reuse of one key is the single reachable path to
+    // the posting_batches (organization_id, legal_entity_id, source_type,
+    // source_reference) unique backstop: both writers pass the application dedup
+    // under different account locks before either commits. The disbursement
+    // sibling maps exactly this constraint violation to the conflict redirect;
+    // the payment must not surface a raw 23505 either.
+    expect(body, 'payment must catch the posting_batches unique violation').toContain('posting_batches_source_unique');
+    expect(body, 'the backstop violation must map to the idempotency-conflict redirect').toContain('error=interest-payment-idempotency-conflict');
+    expect(body.indexOf('catch'), 'the catch must exist').toBeGreaterThan(-1);
+  });
+
   it('calculateEscrowInterestAction locks the account row FOR UPDATE before calculation writes', () => {
     const source = actionSource();
     const actionStart = source.indexOf('export async function calculateEscrowInterestAction');

@@ -242,7 +242,8 @@ export async function payEscrowInterestAction(formData: FormData) {
   if (!/^[A-Za-z0-9_-]{16,128}$/.test(idempotencyKey)) throw new Error('A valid interest payment idempotency key is required');
   const sessionTokenHash = await requiredSessionTokenHash();
   const sourceReference = `interest-payment:${idempotencyKey}`;
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+  try {
+    await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     // ROB I-1 remediation: the account row lock (same shape as the
     // disbursement/refund siblings) makes the accrued-interest and per-period
     // paid-sum checks atomic — two concurrent payments can no longer both
@@ -290,6 +291,19 @@ export async function payEscrowInterestAction(formData: FormData) {
     await postEscrowJournal(db, context, { accountId, transactionId: result.rows[0]!.id, transactionDate: paymentDate, transactionType: 'interest_payment', amountCents, preparedByUserId, postingUserId, sessionTokenHash, postingSourceReference: sourceReference });
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'escrow.interest_paid_synthetic', entityType: 'escrow_transaction', entityId: result.rows[0]!.id }, db);
   });
+  } catch (error) {
+    // The posting_batches (organization_id, legal_entity_id, source_type,
+    // source_reference) unique constraint is the ledger-layer idempotency
+    // backstop. It is reachable only when one key is reused concurrently across
+    // different accounts: both writers pass the application dedup under their
+    // own account locks before either commits. Same-account reuse can never
+    // reach it because the account lock serializes the dedup decision. Map the
+    // violation to the same conflict redirect the disbursement sibling uses —
+    // a raw 23505 must never surface.
+    const pgError = error as { code?: string; constraint?: string };
+    if (pgError.code === '23505' && pgError.constraint === 'posting_batches_source_unique') redirect('/escrow-reserves?error=interest-payment-idempotency-conflict');
+    throw error;
+  }
   revalidatePath('/escrow-reserves');
   redirect('/escrow-reserves?interest=paid');
 }
