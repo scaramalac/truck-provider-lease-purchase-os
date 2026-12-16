@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const artifactDir = __dirname;
-const files = ['atlas-audit-output.json', 'rob-audit-output.json', 'alva-audit-output.json'];
+const files = process.argv.length > 2 ? process.argv.slice(2) : ['atlas-audit-output.json', 'rob-audit-output.json', 'alva-audit-output.json'];
 const sectionNames = [
   'identity',
   'journal_batch_balance',
@@ -37,8 +37,9 @@ const sectionNames = [
 ];
 
 for (const file of files) {
-  const output = JSON.parse(fs.readFileSync(path.join(artifactDir, file), 'utf8'));
-  console.log(`\n${file} ${output.database}`);
+  const artifactPath = path.isAbsolute(file) ? file : path.join(artifactDir, file);
+  const output = JSON.parse(fs.readFileSync(artifactPath, 'utf8'));
+  console.log(`\n${path.basename(artifactPath)} ${output.database}`);
   for (const name of sectionNames) {
     const section = output.sections.find((candidate) => candidate.name === name);
     console.log(`${name}: ${JSON.stringify(section ? section.rows : null)}`);

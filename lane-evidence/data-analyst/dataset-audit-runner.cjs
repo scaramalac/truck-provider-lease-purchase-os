@@ -284,13 +284,19 @@ async function main() {
   `, params));
 
   sections.push(await query('settlement_source_breakdown', `
-    select ss.source_type,ss.status,count(distinct ss.id)::text statements,count(sl.id)::text settlement_lines,
+    with line_counts as (
+      select organization_id,settlement_statement_id,count(*)::numeric line_count
+        from settlement_lines
+       where organization_id=$1
+       group by organization_id,settlement_statement_id
+    )
+    select ss.source_type,ss.status,count(ss.id)::text statements,coalesce(sum(line_counts.line_count),0)::text settlement_lines,
       coalesce(sum(ss.gross_linehaul_cents),0)::text gross_linehaul_cents,
       coalesce(sum(ss.contractor_compensation_cents),0)::text contractor_compensation_cents,
       coalesce(sum(ss.total_deductions_cents),0)::text total_deductions_cents,
       coalesce(sum(ss.net_settlement_cents),0)::text net_settlement_cents
     from settlement_statements ss
-    left join settlement_lines sl on sl.settlement_statement_id=ss.id and sl.organization_id=ss.organization_id
+    left join line_counts on line_counts.settlement_statement_id=ss.id and line_counts.organization_id=ss.organization_id
     where ss.organization_id=$1
     group by ss.source_type,ss.status order by ss.source_type,ss.status
   `, params));
@@ -331,13 +337,19 @@ async function main() {
     `, contractorParams));
 
     sections.push(await query('contractor_statement_line_control', `
-      select count(distinct ss.id)::text statements,count(sl.id)::text settlement_lines,
+      with line_counts as (
+        select organization_id,settlement_statement_id,count(*)::numeric line_count
+          from settlement_lines
+         where organization_id=$2
+         group by organization_id,settlement_statement_id
+      )
+      select count(ss.id)::text statements,coalesce(sum(line_counts.line_count),0)::text settlement_lines,
         coalesce(sum(ss.gross_linehaul_cents),0)::text gross_linehaul_cents,
         coalesce(sum(ss.contractor_compensation_cents),0)::text contractor_compensation_cents,
         coalesce(sum(ss.total_deductions_cents),0)::text total_deductions_cents,
         coalesce(sum(ss.net_settlement_cents),0)::text net_settlement_cents
       from settlement_statements ss
-      left join settlement_lines sl on sl.settlement_statement_id=ss.id and sl.organization_id=ss.organization_id
+      left join line_counts on line_counts.settlement_statement_id=ss.id and line_counts.organization_id=ss.organization_id
       where ss.contractor_id=$1 and ss.organization_id=$2
     `, contractorParams));
 
