@@ -159,3 +159,12 @@ last commit is the evidence bundle, not a stall.
   export-governance-guarded but never behaviorally tested — pairs with the runtime failure I
   flagged: a guarded-but-unexercised surface). data-analyst lane onboarded; CTO routing broadcast
   (RC harness mechanization + artifact policy) consistent with release-tester FAIL verdict.
+- 2026-12-16 ~07:5xZ: cycle — synced to `7091965`. SECDEF remediation `411e31b` FUNCTIONALLY VERIFIED
+  end-to-end on lpos_angel_tip (applied 0236+0237 clean): invoked controlled_export_rate_count_scoped
+  AS lpos_runtime_management with transaction GUCs — exact request-lane shape that 500'd in CI:
+  positive count=0 returned WITHOUT DATABASE_URL_SYSTEM; negative actor-mismatch + org-mismatch both
+  raise fail-closed. Function derives actor from session_user via runtime_actor_role_policy, org via
+  app.organization_id GUC, user via app_current_user_id() — matches Security adjudication exactly.
+  NOTE: audit-evidence-read-inventory tests pass at 180s timeout (all 5); the 2 red in my earlier run
+  were Windows scanner slowness vs 20s default — needs same timeout bump as 65b8752 gave gate-c.
+  `7230d55` extends regime to attachment surfaces (wiring pins landed).
