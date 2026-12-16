@@ -82,6 +82,19 @@ V1 empty-chain vacuous (**DIFF — finding F2**) · V2 docs-only chain pass · V
 
 Embedded 18-probe regression suite: present at `tests/unit/phase12-ci-gate-evidence.test.ts:183` and consistent with v2 schema (modernizes RT's original inputs with headSha + gate evidence + complete=true).
 
+## Round-2 addendum (post-remediation, ~10:45 UTC)
+
+Fixes verified at tip `0e3b780`: `9c80d21` (case-insensitive extraction + non-empty chain), `a1b6332` (case-insensitive corroboration + integer depth validation), `0e3b780` (self-link excluded from ancestor coverage — closes my V24 residual). Unit suite 22/22.
+
+Probe re-run: **27 probes, 1 residual diff** — V16 (runId/attempt uniqueness unchecked; minor, collector-trust boundary, F4).
+
+Real end-to-end on `f60e60d`:
+- depth-40: run evidence fully clean (historical `run_heavy=True` extracted AND corroborated); only `chainEvidenceComplete=false` fails — F1c confirmed closed on real data.
+- **depth-300: chain collection complete=true — 114 real links (95 skip + 19 heavy), mechanism=commit_selection — but verdict=fail on 7+ CIG-004 flags proven FALSE POSITIVES**: flagged links `38afb54`/`85842bf`/`f559d30` are pure lane-evidence commits (own diff 100% docs; `f559d30` is this lane's own sweep-verdicts commit) whose cumulative-vs-baseline diffs absorbed code files from intermediate non-green commits. Empirical proof that cumulative-diff authority cannot work on this repo's real history — V2-RC-02 ownDiff remediation is required, not optional.
+- Post-`bbce932` run `49773616272` confirmed emitting lowercase `run_heavy=true` — emitter fix verified live.
+
+Residual notes for round-2 closure: F3 depth/termination is being addressed by Pluto blueprint 1E (`heavy_baseline_reached`/`depth_exhausted`/`api_incomplete` provenance) inside CTO's V2-RC-02/04 implementation; V16 uniqueness remains a minor hardening item.
+
 ## Routing recommendation
 
 1. **F1 → collector/evaluator owner (Arsen)**: one-line regex case fix (+ optional gate-print lowercase). Until landed, NO positive ci-gate artifact can be produced — this blocks the freeze sequence's step-2 evidence requirement.
