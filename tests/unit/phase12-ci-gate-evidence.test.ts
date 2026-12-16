@@ -51,7 +51,9 @@ function input(overrides: Partial<Parameters<typeof evaluatePhase12CiGateEvidenc
     rcCommitSha: rcSha,
     runs: [] as RcCiRun[],
     rcCommitIsEmpty: false,
-    chain: [] as ChainLink[],
+    // Non-empty by default: an empty chain fails closed post-F2, so passing
+    // fixtures carry one benign heavy-validated link needing no diff scrutiny.
+    chain: [{ sha: 'a'.repeat(40), greenPushRunSkippedHeavy: false, cumulativeDiffFiles: null }] as ChainLink[],
     chainEvidenceComplete: true,
     ...overrides
   };
@@ -197,7 +199,12 @@ describe('phase12 CI-gate evidence evaluation', () => {
           headSha: run.headSha ?? probe.input.rcCommitSha,
           changesGateEvidence: run.changesGateEvidence ?? workflowLogEvidence(run.changesGateRunHeavy === true)
         })),
-        chainEvidenceComplete: true
+        chainEvidenceComplete: true,
+        // The probe artifact predates the F2 empty-chain invariant; its empty
+        // chains are incidental to the probed mechanism, so modernization
+        // supplies a benign heavy-validated link. Probes targeting chain
+        // semantics carry their own non-empty chains already.
+        chain: probe.input.chain.length > 0 ? probe.input.chain : [{ sha: 'b'.repeat(40), greenPushRunSkippedHeavy: false, cumulativeDiffFiles: null }]
       } as Parameters<typeof evaluatePhase12CiGateEvidence>[0];
       const verdict = evaluatePhase12CiGateEvidence(modernizedInput);
       if (verdict.verdict !== probe.expectedVerdict) mismatches.push(`${probe.id}: expected ${probe.expectedVerdict}, got ${verdict.verdict}`);

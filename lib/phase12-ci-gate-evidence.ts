@@ -149,8 +149,10 @@ export function extractRunHeavyOutput(text: string): {
   conflicting: boolean;
   firstMatchedLine: string | null;
 } {
-  const matchedLines = text.split(/\r?\n/).filter((line) => /run_heavy=(true|false)(?=\s|:|$)/.test(line));
-  const values = matchedLines.map((line) => /run_heavy=(true|false)(?=\s|:|$)/.exec(line)?.[1] === 'true');
+  // Case-insensitive: historical gate logs carry Python-capitalized
+  // run_heavy=True/False (pre-bbce932 output), current output is lowercase.
+  const matchedLines = text.split(/\r?\n/).filter((line) => /run_heavy=(true|false)(?=\s|:|$)/i.test(line));
+  const values = matchedLines.map((line) => /run_heavy=(true|false)(?=\s|:|$)/i.exec(line)?.[1]?.toLowerCase() === 'true');
   const conflicting = values.some((value) => value !== values[0]);
   return {
     value: values.length > 0 && !conflicting ? values[0]! : null,
@@ -262,6 +264,17 @@ export function evaluatePhase12CiGateEvidence(input: CiGateEvidenceInput): CiGat
   // green baseline; any non-documentation content in its cumulative diff is a
   // gate misclassification propagating inductively forward.
   let chainFailures = 0;
+  // An empty chain cannot verify anything: vacuous coverage verification is a
+  // failure, never a pass, regardless of the completeness flag (Viktor probe
+  // V1 — depth-0/NaN collection can produce a zero-link chain marked complete).
+  if (input.chain.length === 0) {
+    chainFailures += 1;
+    checks.push({
+      id: 'CIG-004',
+      status: 'fail',
+      detail: 'coverage chain is empty — zero links verify zero coverage, which never produces a passing verdict'
+    });
+  }
   for (const link of input.chain) {
     if (!link.greenPushRunSkippedHeavy) continue;
     if (link.cumulativeDiffFiles === null) {
