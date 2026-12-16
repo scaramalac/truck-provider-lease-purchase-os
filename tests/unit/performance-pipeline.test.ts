@@ -382,6 +382,29 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     expect(Number(row.positive_accessorial_statements)).toBeGreaterThan(0);
   });
 
+  it('varies previously degenerate compliance and reliability metric rates deterministically', async () => {
+    const organizationId = await firstOrganization();
+    const result = await systemDb(async (db) => db.query<{ metric_code: string; distinct_rates: string }>(
+      `select metric_code,count(distinct round(numerator / nullif(denominator,0),4))::text distinct_rates
+         from performance_metric_observations
+        where organization_id=$1
+          and subject_type='contractor'
+          and applicable=true
+          and denominator>0
+          and metric_code in ('accepted_commitment_fulfillment_rate','logs_document_completion_rate','qualification_training_completion_rate','maintenance_defect_reporting_rate','cargo_securement_compliance_rate')
+        group by metric_code`,
+      [organizationId]
+    ));
+    expect(result.rows.map((row) => row.metric_code).sort()).toEqual([
+      'accepted_commitment_fulfillment_rate',
+      'cargo_securement_compliance_rate',
+      'logs_document_completion_rate',
+      'maintenance_defect_reporting_rate',
+      'qualification_training_completion_rate'
+    ]);
+    for (const row of result.rows) expect(Number(row.distinct_rates)).toBeGreaterThanOrEqual(5);
+  });
+
   it('backtests the active policy against stored observations without writing snapshots', async () => {
     const organizationId = await firstOrganization();
     const result = await systemDb(async (db) => {

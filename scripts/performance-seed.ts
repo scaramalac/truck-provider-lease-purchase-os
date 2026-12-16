@@ -1051,6 +1051,10 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
         const driverVariation = driverSequence === 1 ? 0 : driverSequence === 2 ? 0.4 : -0.2;
         const suffix = `${subjectType}-${driverId ?? contractorId}`;
         const applicableBusinessMetrics = !(subjectType === 'driver' && profile.companyDriver);
+        const variedPercentageRate = (baseRate: number, metricCode: string, amplitude: number) => {
+          const noise = (deterministicUnitInterval(`metric-rate|${contractorIndexNumber}|${period.label}|${subjectType}|${driverSequence}|${metricCode}`) - 0.5) * 2 * amplitude;
+          return clamp(0, 100, baseRate + noise);
+        };
         const metricValues: Record<string, { numerator: number | null; denominator: number | null; confidence?: string; applicable?: boolean; exclusion?: string | null }> = {
           roadside_violations_weighted: { numerator: (profile.roadsideRate + driverVariation) * monitoredMiles / 1000, denominator: monitoredMiles },
           preventable_accidents_weighted: { numerator: profile.accidentRate * monitoredMiles / 1000, denominator: monitoredMiles },
@@ -1058,15 +1062,15 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
           hos_unsafe_operation_weighted: { numerator: profile.hosRate * drivingHours / 100, denominator: drivingHours },
           telematics_behavior_weighted: { numerator: Math.max(0, profile.telematicsRate + driverVariation) * monitoredMiles / 1000, denominator: monitoredMiles, confidence: missingTelematics ? 'missing_source_data' : 'complete', exclusion: missingTelematics ? 'synthetic GPS provider outage; no penalty inferred' : null },
           inspection_compliance_rate: { numerator: profile.inspectionRate * 8 / 100, denominator: inactiveNew ? 0 : 8 },
-          cargo_securement_compliance_rate: { numerator: profile.cargoRate * 16 / 100, denominator: inactiveNew ? 0 : 16 },
-          logs_document_completion_rate: { numerator: profile.logsRate * 40 / 100, denominator: inactiveNew ? 0 : 40 },
-          qualification_training_completion_rate: { numerator: profile.qualificationRate * 2 / 100, denominator: inactiveNew ? 0 : 2 },
+          cargo_securement_compliance_rate: { numerator: variedPercentageRate(profile.cargoRate, 'cargo_securement_compliance_rate', 2.5) * 16 / 100, denominator: inactiveNew ? 0 : 16 },
+          logs_document_completion_rate: { numerator: variedPercentageRate(profile.logsRate, 'logs_document_completion_rate', 2.5) * 40 / 100, denominator: inactiveNew ? 0 : 40 },
+          qualification_training_completion_rate: { numerator: variedPercentageRate(profile.qualificationRate, 'qualification_training_completion_rate', 4) * 2 / 100, denominator: inactiveNew ? 0 : 2 },
           on_time_pickup_delivery_rate: { numerator: profile.onTimeRate * completedLoads / 100, denominator: completedLoads },
-          accepted_commitment_fulfillment_rate: { numerator: profile.fulfillmentRate * completedLoads / 100, denominator: completedLoads },
+          accepted_commitment_fulfillment_rate: { numerator: variedPercentageRate(profile.fulfillmentRate, 'accepted_commitment_fulfillment_rate', 2.5) * completedLoads / 100, denominator: completedLoads },
           substantiated_complaints_weighted: { numerator: profile.complaintsRate * completedLoads / 100, denominator: completedLoads },
           trailer_damage_weighted: { numerator: profile.trailerDamageRate * equipmentDays / 1000, denominator: equipmentDays },
           tractor_damage_weighted: { numerator: profile.tractorDamageRate * equipmentDays / 1000, denominator: equipmentDays },
-          maintenance_defect_reporting_rate: { numerator: profile.defectReportRate * 2 / 100, denominator: inactiveNew ? 0 : 2 },
+          maintenance_defect_reporting_rate: { numerator: variedPercentageRate(profile.defectReportRate, 'maintenance_defect_reporting_rate', 6) * 2 / 100, denominator: inactiveNew ? 0 : 2 },
           weekly_gross_revenue_attainment: { numerator: profile.revenueAttainment * activeWeeks / 100, denominator: activeWeeks, applicable: applicableBusinessMetrics },
           loaded_rpm_attainment: { numerator: profile.rpmAttainment * activeWeeks / 100, denominator: activeWeeks, applicable: applicableBusinessMetrics },
           controllable_deadhead_rate: { numerator: profile.deadheadRate * monitoredMiles / 100, denominator: monitoredMiles, applicable: applicableBusinessMetrics },
