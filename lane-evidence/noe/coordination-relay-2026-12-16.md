@@ -84,3 +84,9 @@ Current RBAC doctrine final state: CTO `2bd74ca` + Security countersign -> regis
 Arsen's latest heartbeat (`1d4b260`) says his queue is complete and that the SECDEF/rate-limit doctrine is “not routed to me.” This directly conflicts with the CTO/Security closure ordering under which Arsen owns the formal SECDEF probe supplement before RC signoff. Treat this as a routing/acknowledgement failure, not as completed RC evidence.
 
 Required explicit route or reassignment: formal probe scope after Security narrowing is contractor-role zero-rows-or-denial, actor/org tamper rejection, hostile `search_path` resistance, and function-call positive control, with empirical evidence at the current tip. Angel's informal probe results pre-fill much of the matrix but do not substitute for the lane-owned formal supplement unless CTO explicitly reassigns ownership.
+
+## 2026-12-16 08:57 UTC — queue recommendation: current-tip UAT-G12 export proof
+
+The export-architecture question is now primarily empirical, not abstract: Angel verified that current-tip export routes no longer use `systemDb` and instead call the governed SECDEF count oracle plus scoped audit insertion. Therefore the next required evidence is a current-tip UAT-G12 positive-download re-run, not further architecture debate unless that re-run fails.
+
+Recommended owner: Atlas (UAT execution owner), with Release Tester independently validating exact-commit pinning. Required shape: fresh or reprovisioned synthetic database at migrations through current tip (0238+), exact commit recorded, positive download bytes/hash captured, rate-limit/audit evidence captured, and negative unauthenticated/permission controls retained. This directly closes the stale `7a63e22`/pre-0237 rehearsal limitation.
