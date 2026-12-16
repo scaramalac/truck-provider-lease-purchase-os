@@ -1,23 +1,35 @@
 // RC-G24 evidence emitter: consumes harness2 v2 driver output JSON, emits per-script markdown evidence.
-// Usage: node emit-evidence.mjs <out-json> <script-id> <disposition> [observed-summary-file]
+// Usage: node emit-evidence.mjs <out-json> <script-id> [observed-summary-file]
 //
-// v2 contract (pluto wiring blueprint emitter section):
-//  - requires schemaVersion 'uat-harness-v2-run/1' output - refuses anything else
-//  - all environment metadata comes from the measured run/preflight blocks, never hardcoded
-//  - raw observations are hash-referenced (output JSON sha256 + byte length), not silently
-//    truncated as the only canonical record; a compact structured extract is embedded
+// R6 mode A — RENDER-ONLY authority model:
+//  - this emitter renders facts from the machine output JSON; it does NOT compute verdicts
+//    and caller-supplied disposition text is never emitted as authority. The authoritative
+//    record for RC-G24 rollup is the schema-versioned machine output JSON, hash-referenced below.
+//  - the optional third-party adjudication overlay may be recorded in the run index by the
+//    operator, but never inside this rendered artifact as a verdict.
+//  - executor/lane metadata is parameterized via UAT_EXECUTOR_LANE (required) - no lane
+//    identity is hardcoded in this emitter.
+//  - all environment metadata comes from the measured run/preflight blocks, never hardcoded.
+//  - raw observations are hash-referenced (output JSON sha256 + byte length); a compact
+//    structured extract is embedded for readability.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import path from 'node:path';
 
-const [,, outJson, scriptId, disposition, summaryFile] = process.argv;
-if (!outJson || !scriptId || !disposition) {
-  console.error('usage: node emit-evidence.mjs <out-json> <script-id> <disposition> [observed-summary-file]');
+const [,, outJson, scriptId, summaryFile] = process.argv;
+if (!outJson || !scriptId) {
+  console.error('usage: node emit-evidence.mjs <out-json> <script-id> [observed-summary-file]');
+  console.error('environment: UAT_EXECUTOR_LANE must name the executing lane (no default - parameterization per R6)');
+  process.exit(1);
+}
+const lane = process.env.UAT_EXECUTOR_LANE;
+if (!lane || !/^[a-z0-9-]{2,32}$/i.test(lane)) {
+  console.error('UAT_EXECUTOR_LANE is required and must be a simple lane identifier - emitter carries no hardcoded lane identity (R6)');
   process.exit(1);
 }
 const rawText = fs.readFileSync(outJson, 'utf8');
 const out = JSON.parse(rawText);
-const summary = summaryFile ? fs.readFileSync(summaryFile, 'utf8') : '';
+const summary = summaryFile && fs.existsSync(summaryFile) ? fs.readFileSync(summaryFile, 'utf8') : '';
 
 if (out.schemaVersion !== 'uat-harness-v2-run/1') {
   throw new Error(`output schema version '${out.schemaVersion}' is not 'uat-harness-v2-run/1' - refusing to emit evidence from unversioned or legacy driver output`);
@@ -49,12 +61,12 @@ const extract = compactExtract(out);
 const lines = [
   `# ${scriptId} execution evidence`,
   ``,
-  `**Disposition:** ${disposition}`,
+  `**Authority:** render_only — this markdown is a rendering of the machine output JSON and carries no verdict authority. The authoritative RC-G24 record is the schema-versioned machine output JSON referenced below (sha256 \`${outputHash}\`). Disposition adjudication is the rollup consumer's function, computed from structured machine fields — never from this document.`,
   `**Commit under test:** ${measured.commit} (measured at execution time; tree state ${measured.treeState})`,
   envLine,
   `**Run:** driver \`${out.driver}\`${out.mode ? ' mode `' + out.mode + '`' : ''}, runId \`${out.runId}\``,
   `**Preflight:** passed=${preflight.passed ?? 'unrecorded'}, mutating=${preflight.mutating ?? 'unrecorded'}, synthetic canary=${preflight.syntheticCanary || 'unrecorded'}, server attestation sha256 ${preflight.attestation?.sha256?.slice(0, 16) || 'unrecorded'}…`,
-  `**Executor:** ATLAS lane automated harness + manual review of rendered output (synthetic/nonproduction)`,
+  `**Executor:** ${lane} lane automated harness + manual review of rendered output (synthetic/nonproduction)`,
   `**Started:** ${out.started}  **Finished:** ${out.finished}  **Measured at:** ${measured.measuredAt}`,
   ``,
   `## Observed vs expected`,
@@ -72,12 +84,14 @@ const lines = [
   ``,
   `## Screenshots / artifacts`,
   ``,
-  `(artifact paths and sha256 values are recorded in the output JSON artifacts block where produced)`,
+  `(package-relative artifact paths with sha256/byteLength bindings are recorded in the output JSON artifactInventory and per-probe artifact blocks)`,
   ``,
   `## Boundary`,
   ``,
   `Synthetic/nonproduction evidence only. No real contractor data, no production authorization, no legal approval implied.`,
 ];
-const dest = `lane-evidence/atlas/uat-execution/${scriptId.toLowerCase()}-evidence.md`;
+const evidenceDir = `lane-evidence/${lane.toLowerCase()}/uat-execution`;
+fs.mkdirSync(evidenceDir, { recursive: true });
+const dest = `${evidenceDir}/${scriptId.toLowerCase()}-evidence.md`;
 fs.writeFileSync(dest, lines.join('\n'));
-console.log('wrote', dest, '- output hash', outputHash.slice(0, 16));
+console.log('wrote', dest, '- output hash', outputHash.slice(0, 16), '- authority render_only');

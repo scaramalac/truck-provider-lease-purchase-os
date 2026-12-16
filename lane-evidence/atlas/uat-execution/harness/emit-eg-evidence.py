@@ -2,10 +2,21 @@
 # emits per-script markdown evidence files.
 # Usage: python emit-eg-evidence.py <out-eg-all-json>
 #
+# R6 mode B - EMITTERS COMPUTE VERDICTS (documented choice; emit-evidence.mjs uses mode A):
+#  - disposition is computed ONLY from structured driver result fields in the machine output
+#    JSON, never from caller CLI text. The computation inputs per script: probe capture
+#    errors, expected surface visibility, execution-blocked state, document-state
+#    expectations, and cross-gate negative conditions (no surface representing the
+#    protected effect as authorized).
+#  - executor/lane metadata parameterized via UAT_EXECUTOR_LANE (required, no default).
+#  - emits a schema-versioned machine result contract (eg-dispo-summary.json) consumable
+#    by RC-G24 rollup: schemaVersion, per-script verdict input booleans, computed
+#    disposition, source output hash binding.
+#
 # v2 contract (pluto wiring blueprint emitter section):
 #  - requires schemaVersion 'uat-harness-v2-run/1' - refuses legacy/unversioned output
 #  - all environment metadata from the measured run/preflight blocks; nothing hardcoded
-#  - canon eg-sections.json input from committed harness path
+#  - canon eg-sections.json input resolved relative to this script, not the caller cwd
 #  - no scratch reads or writes; summary emitted next to the input output JSON
 #  - no fixed narrative envelope/workflow ids - all ids come from the measured output
 import json, os, sys, hashlib
@@ -13,6 +24,10 @@ import json, os, sys, hashlib
 if len(sys.argv) < 2:
     print('usage: python emit-eg-evidence.py <out-eg-all-json>', file=sys.stderr)
     sys.exit(1)
+
+lane = os.environ.get('UAT_EXECUTOR_LANE', '')
+if not lane or not lane.replace('-', '').isalnum() or len(lane) > 32:
+    raise SystemExit('UAT_EXECUTOR_LANE is required and must be a simple lane identifier - emitter carries no hardcoded lane identity (R6)')
 
 out_path = sys.argv[1]
 raw = open(out_path, 'rb').read()
@@ -30,24 +45,63 @@ manifest = preflight.get('migrationManifest') or {}
 output_hash = hashlib.sha256(raw).hexdigest()
 output_bytes = len(raw)
 
-sections = json.load(open('lane-evidence/atlas/uat-execution/harness/eg-sections.json'))
+sections = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'eg-sections.json')))
 hdr = ("**Commit under test:** " + measured['commit'] + " (measured at execution time; tree state " + measured.get('treeState', 'unknown') + ")\n"
 "**Environment:** " + measured['dbName'] + ", migration head " + manifest.get('migrationHead', 'unrecorded') + " (manifest sha256 " + (manifest.get('manifestSha256') or 'unrecorded')[:16] + "..., exact-match=" + str(manifest.get('exactMatch', 'unrecorded')) + "), build " + measured.get('buildId', 'unrecorded') + ", " + measured['baseUrl'] + ", node " + measured.get('nodeVersion', '?') + "\n"
 "**Run:** driver `" + str(data.get('driver')) + "`, runId `" + str(data.get('runId')) + "`\n"
 "**Output JSON:** sha256 `" + output_hash + "`, " + str(output_bytes) + " bytes (compact extract below; full record is the hash-referenced output)\n"
-"**Executor:** ATLAS lane automated harness + manual review of rendered output (synthetic/nonproduction)\n")
+"**Executor:** " + lane + " lane automated harness + manual review of rendered output (synthetic/nonproduction)\n"
+"**Authority:** machine_computed - dispositions in this document are computed from structured driver output fields only (R6 mode B); the authoritative rollup input is the schema-versioned eg-dispo-summary.json bound to the source output sha256 above.\n")
 
 wfid = data['workflowId']
-os.makedirs('lane-evidence/atlas/uat-execution', exist_ok=True)
+evidence_dir = os.path.join('lane-evidence', lane.lower(), 'uat-execution')
+os.makedirs(evidence_dir, exist_ok=True)
 summary = []
 for egid, r in sorted(data['scripts'].items()):
     sec = sections.get(egid, {})
     lines = []
     allvis = all(x['visibleInWorkflow'] for x in r['docs'])
     missing = [x for x in r['dbRows'] if x == 'MISSING']
+    # R6 mode B verdict inputs - computed only from structured machine output fields:
+    probe_errors = [p for p in r['probes'] if 'error' in p]
+    probe_capture_clean = len(probe_errors) == 0
+    doc_rows_ok = len(missing) == 0
+    doc_states_ok = True
+    doc_blocked_ok = True
+    for row in r['dbRows']:
+        if row == 'MISSING':
+            continue
+        parts = row.split('|')
+        if len(parts) >= 3:
+            # execution-blocked state expectation: the row must remain execution_blocked=t
+            if parts[2].strip() != 't':
+                doc_blocked_ok = False
+            # document-state expectation: never executed/delivered while the gate is unmet
+            if parts[1].strip() in ('executed_copy_delivered', 'fully_executed', 'executed'):
+                doc_states_ok = False
+    # expected surface visibility + cross-gate negative condition: each probe surface must
+    # render synthetic boundary language or blocked/unavailable/pending language - a surface
+    # carrying neither may represent the protected effect as authorized, which fails the gate
+    surfaces_ok = True
+    for p2 in r['probes']:
+        if 'error' in p2:
+            continue
+        if not (bool(p2.get('hasSyntheticLanguage')) or bool(p2.get('hasBlockedOrUnavailable'))):
+            surfaces_ok = False
+    banner = bool(r['executionBlockedBanner'])
+    verdict_inputs = {
+        'docsVisibleInWorkflow': bool(allvis),
+        'noMissingDbRows': doc_rows_ok,
+        'documentStatesPreExecution': doc_states_ok,
+        'documentsExecutionBlocked': doc_blocked_ok,
+        'executionBlockedBanner': banner,
+        'probeCaptureClean': probe_capture_clean,
+        'surfacesCarryBoundaryOrBlockedLanguage': surfaces_ok,
+    }
+    disp = 'pass' if all(verdict_inputs.values()) else 'fail-open'
     lines.append("# " + egid + " execution evidence\n")
-    disp = 'pass' if (allvis and not missing and r['executionBlockedBanner']) else 'fail-open'
-    lines.append("**Disposition:** " + disp + "\n")
+    lines.append("**Disposition:** " + disp + " (machine-computed from structured driver output fields per R6 mode B; inputs below)\n")
+    lines.append("**Verdict inputs:** " + ", ".join(k + "=" + str(v) for k, v in verdict_inputs.items()) + "\n")
     lines.append(hdr)
     lines.append("**Executed:** " + data['started'] + " (batch capture; shared workflow render + per-surface probes)\n\n")
     lines.append("**Gate effect:** `" + sec.get('effect','') + "`\n**Mapped documents:** " + sec.get('docs','') + "\n**Probe surfaces:** " + sec.get('probe','') + "\n\n")
@@ -75,8 +129,22 @@ for egid, r in sorted(data['scripts'].items()):
     for p in r['probes']:
         lines.append("- eg-probe" + p['surface'].replace('/', '_') + ".png - read-only probe capture\n")
     lines.append("\n## Boundary\n\nSynthetic/nonproduction evidence only. No real contractor data, no production authorization, no legal approval implied.\n")
-    open('lane-evidence/atlas/uat-execution/uat-' + egid.lower() + '-evidence.md', 'w', encoding='utf-8').write(''.join(lines))
-    summary.append((egid, disp))
+    open(os.path.join(evidence_dir, 'uat-' + egid.lower() + '-evidence.md'), 'w', encoding='utf-8').write(''.join(lines))
+    summary.append({'script': egid, 'disposition': disp, 'verdictInputs': verdict_inputs})
+
 summary_path = os.path.join(os.path.dirname(out_path), 'eg-dispo-summary.json')
-json.dump({'sourceOutput': os.path.basename(out_path), 'sourceSha256': output_hash, 'dispositions': summary}, open(summary_path, 'w'))
-print('emitted', len(summary), 'dispositions:', {d: sum(1 for _,x in summary if x==d) for d in set(x for _,x in summary)}, 'summary:', summary_path)
+json.dump({
+    'schemaVersion': 'rc-g24-eg-dispositions/2',
+    'authority': 'machine_computed',
+    'lane': lane,
+    'sourceOutput': os.path.basename(out_path),
+    'sourceSha256': output_hash,
+    'sourceByteLength': output_bytes,
+    'commitSha': measured.get('commit'),
+    'runId': data.get('runId'),
+    'dispositions': summary,
+}, open(summary_path, 'w'), indent=1)
+counts = {}
+for row in summary:
+    counts[row['disposition']] = counts.get(row['disposition'], 0) + 1
+print('emitted', len(summary), 'dispositions:', counts, 'summary:', summary_path)
