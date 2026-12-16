@@ -1,17 +1,38 @@
 // UAT harness v2 - canon-runnable reproduction infrastructure for RC-freeze re-execution.
-// Addresses pluto uat-harness-rc-reproducibility-review findings HARNESS-REPRO-1/2/3, HARNESS-ISO-1.
+// Hardened per pluto uat-harness-v2-wiring-blueprint (shared-file patch plan section 2/3).
 //
 // Synthetic/nonproduction use only. Hard requirements enforced at runtime:
 //  - no credentials in source: all secrets injected via environment variables
-//  - database host must be loopback; database name must match disposable naming pattern
-//  - mutation preflight must pass before any write path executes
+//  - database host must be loopback; mutating runs require a fresh rc-named disposable database
+//  - beginUatRun() is the ONLY canonical entrypoint: it hard-requires commit/build/migration/
+//    server-boundary proofs before any browser mutation, export probe, or committed SQL write
 //  - MFA ciphertext never appears on a command line; TOTP is computed in-process
+//  - no import-time configuration: utility imports never require browser-login secrets
 import { chromium } from 'playwright';
-import { execSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import path from 'node:path';
 
-// ---------- configuration (pluto item 14: parameterize everything) ----------
+// ---------- strict input helpers (blueprint section 2 item 4) ----------
+export function assertUuid(value, label = 'value') {
+  if (typeof value !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)) {
+    throw new Error(`${label} is not a uuid: ${String(value).slice(0, 64)}`);
+  }
+  return value;
+}
+export function assertRunToken(value, label = 'token') {
+  if (typeof value !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(value)) {
+    throw new Error(`${label} is not a safe run token: ${String(value).slice(0, 64)}`);
+  }
+  return value;
+}
+// single-quote escaping for unavoidable SQL string literals
+export function sqlLiteral(value) {
+  return "'" + String(value).replace(/'/g, "''") + "'";
+}
+
+// ---------- configuration (blueprint item 14: parameterize everything) ----------
 export function config() {
   const e = process.env;
   const errors = [];
@@ -23,37 +44,36 @@ export function config() {
     psqlBin: e.UAT_PSQL_BIN || 'psql',
     pgPassword: e.PGPASSWORD || '',
     authSecret: e.AUTH_SECRET || '',
-    outputDir: e.UAT_OUTPUT_DIR || 'scratch/uat',
-    shotsDir: e.UAT_SHOTS_DIR || 'lane-evidence/atlas/uat-execution/screenshots',
+    outputDir: e.UAT_OUTPUT_DIR || '',
+    shotsDir: e.UAT_SHOTS_DIR || '',
     ownerEmail: e.UAT_OWNER_EMAIL || 'info@truckprovider.com',
     contractorEmail: e.UAT_CONTRACTOR_EMAIL || 'synthetic.contractor1@example.invalid',
+    controllerEmail: e.UAT_CONTROLLER_EMAIL || 'synthetic.controller@example.invalid',
+    rcSha: e.UAT_RC_SHA || '',
+    attestationPath: e.REQUEST_ENV_ATTESTATION_OUTPUT || '.deployment-attestation/request-server-environment.json',
   };
-  // password injection: direct env or operator file outside the repository
   cfg.ownerPw = e.UAT_OWNER_PW || (e.UAT_OWNER_PW_FILE ? fs.readFileSync(e.UAT_OWNER_PW_FILE, 'utf8').trim() : '');
   cfg.contractorPw = e.UAT_CONTRACTOR_PW || (e.UAT_CONTRACTOR_PW_FILE ? fs.readFileSync(e.UAT_CONTRACTOR_PW_FILE, 'utf8').trim() : '');
+  cfg.controllerPw = e.UAT_CONTROLLER_PW || (e.UAT_CONTROLLER_PW_FILE ? fs.readFileSync(e.UAT_CONTROLLER_PW_FILE, 'utf8').trim() : '');
   if (!cfg.dbName) errors.push('UAT_DB_NAME is required (no default - forces explicit target selection)');
   if (!cfg.pgPassword) errors.push('PGPASSWORD environment variable is required');
-  if (!cfg.ownerPw) errors.push('UAT_OWNER_PW or UAT_OWNER_PW_FILE is required');
-  if (!cfg.contractorPw) errors.push('UAT_CONTRACTOR_PW or UAT_CONTRACTOR_PW_FILE is required');
   if (!/^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?/.test(cfg.baseUrl)) errors.push('UAT_BASE_URL must be loopback');
   if (!/^(localhost|127\.0\.0\.1)$/.test(cfg.dbHost)) errors.push('UAT_DB_HOST must be loopback');
-  if (errors.length) throw new Error(`UAT harness configuration invalid:
- - ` + errors.join(`
- - `));
+  if (errors.length) throw new Error('UAT harness configuration invalid:\n - ' + errors.join('\n - '));
   return cfg;
 }
 
 let CFG = null;
 export function cfg() { if (!CFG) CFG = config(); return CFG; }
 
-// ---------- db helpers ----------
+// ---------- db helpers (blueprint: execFileSync, no shell interpolation) ----------
 export function psql(sql, db) {
   const c = cfg();
   const target = db || c.dbName;
-  const out = execSync(
-    `"${c.psqlBin}" -h ${c.dbHost} -U ${c.dbUser} -d ${target} -At -c "${sql.replace(/"/g, '\\"')}"`,
-    { env: { ...process.env, PGPASSWORD: c.pgPassword }, maxBuffer: 32 * 1024 * 1024 }
-  );
+  const out = execFileSync(c.psqlBin, ['-h', c.dbHost, '-U', c.dbUser, '-d', target, '-At', '-c', sql], {
+    env: { ...process.env, PGPASSWORD: c.pgPassword },
+    maxBuffer: 32 * 1024 * 1024,
+  });
   return out.toString().trim();
 }
 
@@ -66,71 +86,246 @@ export function sysq(sql) {
   });
 }
 
-// ---------- fail-closed mutation preflight (pluto item 18 / HARNESS-ISO-1) ----------
-// Must pass before ANY browser form submission or committed SQL write.
-// Returns measured facts for evidence metadata.
-export function mutationPreflight(opts = {}) {
-  const c = cfg();
-  const failures = [];
-  // 1. loopback targets already enforced in config(); re-assert explicitly
-  if (!/^(localhost|127\.0\.0\.1)$/.test(c.dbHost)) failures.push('db host not loopback');
-  // 2. database name must carry a disposable marker
-  if (!/lease_purchase_os_(atlas|rc_|synth|uat|test|disposable)/.test(c.dbName)) {
-    failures.push(`database name '${c.dbName}' lacks a disposable-marker segment (atlas/rc_/synth/uat/test/disposable)`);
+function sha256Utf8(text) {
+  return crypto.createHash('sha256').update(text, 'utf8').digest('hex');
+}
+function sha256File(filePath) {
+  return sha256Utf8(fs.readFileSync(filePath, 'utf8'));
+}
+
+// ---------- migration manifest verification (blueprint section 3) ----------
+// Exact one-to-one filename + sha256 comparison using the same UTF-8 semantics as scripts/migrate.ts.
+export function verifyMigrationManifest() {
+  const migrationDir = 'db/migrations';
+  const files = fs.readdirSync(migrationDir).filter(f => f.endsWith('.sql')).sort();
+  const planned = files.map(f => ({ filename: f, sha256: sha256File(path.join(migrationDir, f)) }));
+  const appliedRows = sysq('select filename, sha256 from schema_migrations order by filename;')
+    .map(r => r.split('|')).filter(parts => parts.length === 2)
+    .map(([filename, sha256]) => ({ filename: filename.trim(), sha256: sha256.trim() }));
+  const mismatches = [];
+  const plannedByName = new Map(planned.map(m => [m.filename, m.sha256]));
+  const appliedByName = new Map();
+  for (const row of appliedRows) {
+    if (appliedByName.has(row.filename)) mismatches.push(`duplicate applied filename ${row.filename}`);
+    appliedByName.set(row.filename, row.sha256);
   }
-  // 3. synthetic canary: zero non-synthetic contractors
+  for (const p of planned) {
+    if (!appliedByName.has(p.filename)) mismatches.push(`planned migration not applied: ${p.filename}`);
+    else if (appliedByName.get(p.filename) !== p.sha256) mismatches.push(`hash mismatch: ${p.filename}`);
+  }
+  for (const a of appliedRows) {
+    if (!plannedByName.has(a.filename)) mismatches.push(`applied migration missing from canon: ${a.filename}`);
+  }
+  const manifestSha256 = sha256Utf8(planned.map(m => `${m.filename}:${m.sha256}`).join('\n'));
+  return {
+    plannedCount: planned.length,
+    appliedCount: appliedRows.length,
+    exactMatch: mismatches.length === 0,
+    mismatches,
+    migrationHead: planned.length ? planned[planned.length - 1].filename : '',
+    manifestSha256,
+  };
+}
+
+// ---------- measured environment metadata ----------
+export function measureEnvironment(extra = {}) {
+  const c = cfg();
+  let commit = '';
+  try { commit = execSync('git rev-parse HEAD').toString().trim(); } catch {}
+  let dirty = '';
+  try { dirty = execSync('git status --porcelain').toString().trim() ? 'dirty' : 'clean'; } catch {}
+  let branch = '';
+  try { branch = execSync('git rev-parse --abbrev-ref HEAD').toString().trim(); } catch {}
+  let buildId = '';
+  try { buildId = fs.readFileSync('.next/BUILD_ID', 'utf8').trim(); } catch {}
+  let playwrightVersion = '';
+  try { playwrightVersion = JSON.parse(fs.readFileSync('node_modules/playwright/package.json', 'utf8')).version || ''; } catch {}
+  return {
+    commit,
+    treeState: dirty,
+    branch,
+    nodeVersion: process.version,
+    platform: process.platform + '/' + process.arch,
+    baseUrl: c.baseUrl,
+    dbName: c.dbName,
+    buildId,
+    playwrightVersion,
+    measuredAt: new Date().toISOString(),
+    ...extra,
+  };
+}
+
+// ---------- beginUatRun: the ONLY canonical driver entrypoint (blueprint section 2 item 5 / section 3) ----------
+// mutating:true hard-requires exact commit match, clean tree, fresh rc-named database, exact
+// migration-manifest hash equality, synthetic canaries, build provenance, server-environment
+// attestation, loopback readiness, and an outside-repository output directory.
+// mutating:false records the same facts for evidence without enforcing freshness proofs.
+export async function beginUatRun({ name, mutating, mode = '' }) {
+  assertRunToken(name, 'driver name');
+  if (mode) assertRunToken(mode, 'mode');
+  const c = cfg();
+  const runId = new Date().toISOString().replace(/[:.]/g, '').replace('T', '-').slice(0, 15) + '-' + crypto.randomBytes(4).toString('hex');
+  const failures = [];
+  const facts = { mutating, checkedAt: new Date().toISOString() };
+
+  // --- commit/build freshness ---
+  const env = measureEnvironment();
+  facts.commit = env.commit; facts.treeState = env.treeState; facts.buildId = env.buildId;
+  if (mutating) {
+    if (!c.rcSha) failures.push('UAT_RC_SHA is required for mutating runs');
+    else if (c.rcSha !== env.commit) failures.push(`UAT_RC_SHA ${c.rcSha} != HEAD ${env.commit}`);
+    if (env.treeState !== 'clean') failures.push('working tree is not clean - RC evidence requires exact committed state');
+    if (!env.buildId) failures.push('.next/BUILD_ID missing - no build provenance');
+    if (!/^lease_purchase_os_rc_[0-9a-f]{8,40}$/.test(c.dbName)) {
+      failures.push(`mutating runs require a fresh disposable database named lease_purchase_os_rc_<sha8+>; got '${c.dbName}'`);
+    }
+    if (c.dbName === 'lease_purchase_os_atlas') failures.push('lease_purchase_os_atlas is explicitly forbidden for mutating RC runs');
+    if (!c.outputDir) failures.push('UAT_OUTPUT_DIR is required for mutating runs');
+    else {
+      const repoRoot = path.resolve('.');
+      const outAbs = path.resolve(c.outputDir);
+      if (outAbs === repoRoot || outAbs.startsWith(repoRoot + path.sep) || outAbs.startsWith(repoRoot + '/')) {
+        failures.push('UAT_OUTPUT_DIR must be outside the repository');
+      }
+    }
+  }
+
+  // --- synthetic boundary canaries (always enforced, both modes) ---
+  if (!/^(localhost|127\.0\.0\.1)$/.test(c.dbHost)) failures.push('db host not loopback');
   try {
-    const nonSynthetic = psql("select count(*) from contractors where coalesce(synthetic,false) is not true;");
+    const nonSynthetic = psql('select count(*) from contractors where coalesce(synthetic,false) is not true;');
     if (nonSynthetic !== '0') failures.push(`non-synthetic contractor rows present: ${nonSynthetic}`);
+    facts.syntheticCanary = 'pass';
   } catch (e) {
-    // contractors table may lack a synthetic column in older schemas; fall back to email-domain canary
     try {
       const realDomains = psql("select count(*) from contractors where email not like '%example.invalid' and email not like '%example.com';");
       if (realDomains !== '0') failures.push(`contractor rows with non-synthetic email domains: ${realDomains}`);
+      else facts.syntheticCanary = 'pass-email-fallback';
     } catch (e2) {
       failures.push('synthetic canary query failed: ' + e2.message.slice(0, 120));
     }
   }
-  // 4. expected seed organization exists
   try {
-    const orgs = psql("select count(*) from organizations;");
+    const orgs = psql('select count(*) from organizations;');
     if (orgs === '0' || orgs === '') failures.push('no organizations present - database not seeded');
+    else facts.organizationCanary = 'pass';
   } catch (e) { failures.push('organization canary failed: ' + e.message.slice(0, 120)); }
-  // 5. migration head freshness: record actual head; optionally assert expected
-  let migrationHead = '';
-  try {
-    migrationHead = psql("select filename from schema_migrations order by applied_at desc, filename desc limit 1;");
-  } catch { failures.push('schema_migrations unreadable'); }
-  if (opts.expectedMigrationHead && migrationHead !== opts.expectedMigrationHead) {
-    failures.push(`migration head '${migrationHead}' != expected '${opts.expectedMigrationHead}'`);
-  }
-  // 6. APP_ENV nonproduction if the server exposes it via a settings table probe is not portable; rely on env of harness
   if (process.env.APP_ENV === 'production') failures.push('APP_ENV=production in harness environment');
-  const facts = {
-    dbName: c.dbName, dbHost: c.dbHost, migrationHead,
-    checkedAt: new Date().toISOString(),
-  };
-  if (failures.length) {
-    const err = new Error(`MUTATION PREFLIGHT FAILED - refusing to run mutating UAT drivers:
- - ` + failures.join(`
- - `));
+
+  // --- migration manifest truth ---
+  try {
+    const manifest = verifyMigrationManifest();
+    facts.migrationManifest = manifest;
+    if (mutating && !manifest.exactMatch) {
+      failures.push(`migration manifest mismatch (${manifest.mismatches.length}): ${manifest.mismatches.slice(0, 4).join('; ')}`);
+    }
+  } catch (e) {
+    failures.push('migration manifest verification failed: ' + e.message.slice(0, 160));
+  }
+
+  // --- request-server environment attestation (mutating only) ---
+  if (mutating) {
+    try {
+      const artifactText = fs.readFileSync(c.attestationPath, 'utf8');
+      const artifact = JSON.parse(artifactText);
+      facts.attestation = { path: c.attestationPath, sha256: sha256Utf8(artifactText) };
+      if (artifact.artifactType !== 'request-server-environment-attestation') failures.push('attestation artifactType mismatch');
+      if (artifact.schemaVersion !== 1) failures.push('attestation schemaVersion mismatch');
+      if (artifact.commitSha !== env.commit) failures.push(`attestation commit ${artifact.commitSha} != HEAD ${env.commit}`);
+      if (artifact.buildId !== env.buildId) failures.push('attestation buildId != .next/BUILD_ID');
+      if (!artifact.server || !artifact.server.readiness || artifact.server.readiness.observed !== true || artifact.server.readiness.status !== 200) {
+        failures.push('attestation readiness not observed at 200');
+      }
+      const cce = artifact.controlledCredentialEvidence || {};
+      for (const group of ['parentEnvironmentPresence', 'spawnEnvironmentPresence', 'procEnvironmentPresence']) {
+        const presence = cce[group] || {};
+        for (const [k, v] of Object.entries(presence)) {
+          if (v !== false) failures.push(`attestation ${group}.${k} is not false`);
+        }
+      }
+      if (cce.nonemptyControlledValueLeakInOutput !== false) failures.push('attestation reports controlled-value leak');
+      // source evidence hashes must match the live files - proves the attestation ran against current sources
+      const se = artifact.sourceEvidenceSha256 || {};
+      const live = {
+        instrumentation: sha256File('instrumentation.ts'),
+        requestServerEnvironmentGuard: sha256File('lib/request-server-environment.ts'),
+        negativeProbeScript: sha256File('scripts/check-request-server-env.ts'),
+        attestationScript: sha256File('scripts/attest-request-server-environment.ts'),
+      };
+      for (const [k, v] of Object.entries(live)) {
+        if (se[k] !== v) failures.push(`attestation source hash mismatch: ${k}`);
+      }
+    } catch (e) {
+      failures.push('request-server attestation unreadable/invalid: ' + e.message.slice(0, 140));
+    }
+    // --- server loopback readiness ---
+    try {
+      const res = await fetch(`${c.baseUrl}/login`, { redirect: 'manual' });
+      facts.serverLoginStatus = res.status;
+      if (![200, 307, 308].includes(res.status)) failures.push(`/login readiness status ${res.status}`);
+    } catch (e) {
+      failures.push('server not reachable at loopback base URL: ' + e.message.slice(0, 100));
+    }
+  }
+
+  facts.failures = failures;
+  facts.passed = failures.length === 0;
+  if (!facts.passed) {
+    const err = new Error('beginUatRun preflight FAILED - refusing to proceed:\n - ' + failures.join('\n - '));
     err.facts = facts;
     throw err;
   }
-  return facts;
+  return {
+    runId,
+    name,
+    mode,
+    config: c,
+    environment: env,
+    preflight: facts,
+    baseUrl: c.baseUrl,
+    outputDir: c.outputDir || 'scratch/uat',
+  };
 }
 
-// ---------- in-process TOTP (pluto item 19: no ciphertext on command lines) ----------
-function base32Decode(s) {
+// ---------- output/evidence contract (blueprint section 4) ----------
+export function artifactRecord(filePath) {
+  const bytes = fs.readFileSync(filePath);
+  return { path: filePath, sha256: crypto.createHash('sha256').update(bytes).digest('hex'), byteLength: bytes.length };
+}
+
+export function writeResult(run, obj, suffix = '') {
+  const dir = run.outputDir;
+  fs.mkdirSync(dir, { recursive: true });
+  const modePart = run.mode ? `-${run.mode}` : '';
+  const suffixPart = suffix ? `-${assertRunToken(suffix)}` : '';
+  const fileName = `out-${run.name}${modePart}${suffixPart}-${run.runId}.json`;
+  const filePath = path.join(dir, fileName);
+  const envelope = {
+    schemaVersion: 'uat-harness-v2-run/1',
+    runId: run.runId,
+    driver: run.name,
+    mode: run.mode || null,
+    commitSha: run.environment.commit,
+    environment: run.environment,
+    preflight: run.preflight,
+    ...obj,
+  };
+  const serialized = JSON.stringify(envelope, null, 2);
+  const tmpPath = filePath + '.tmp';
+  fs.writeFileSync(tmpPath, serialized);
+  fs.renameSync(tmpPath, filePath);
+  const rec = artifactRecord(filePath);
+  return { ...rec, fileName };
+}
+
+// ---------- in-process TOTP (no ciphertext on command lines) ----------
+function base32Decode(str) {
   const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
-  let bits = 0, value = 0; const out = [];
-  for (const ch of s.replace(/=+$/, '').toUpperCase()) {
-    const idx = alphabet.indexOf(ch);
-    if (idx === -1) continue;
-    value = (value << 5) | idx; bits += 5;
-    if (bits >= 8) { out.push((value >>> (bits - 8)) & 0xff); bits -= 8; }
-  }
-  return Buffer.from(out);
+  let bits = '';
+  for (const ch of str.toUpperCase().replace(/=+$/, '')) bits += alphabet.indexOf(ch).toString(2).padStart(5, '0');
+  const bytes = [];
+  for (let i = 0; i + 8 <= bits.length; i += 8) bytes.push(parseInt(bits.slice(i, i + 8), 2));
+  return Buffer.from(bytes);
 }
 
 export function totpFromBase32(secret) {
@@ -163,9 +358,10 @@ export async function browser() {
 
 export async function shot(page, name) {
   const c = cfg();
-  fs.mkdirSync(c.shotsDir, { recursive: true });
-  await page.screenshot({ path: `${c.shotsDir}/${name}.png`, fullPage: true });
-  return `${c.shotsDir}/${name}.png`;
+  const dir = c.shotsDir || c.outputDir || 'scratch/uat';
+  fs.mkdirSync(dir, { recursive: true });
+  await page.screenshot({ path: `${dir}/${name}.png`, fullPage: true });
+  return `${dir}/${name}.png`;
 }
 
 export async function waitBodyChange(page, before, timeout = 15000) {
@@ -178,132 +374,84 @@ export async function waitBodyChange(page, before, timeout = 15000) {
   return page.innerText('body').catch(() => '');
 }
 
-// ---------- dynamic subject discovery (pluto item 17 / HARNESS-REPRO-3) ----------
-// No hardcoded UUIDs: discover or create fresh subjects per run.
+// ---------- dynamic subject discovery (no hardcoded UUIDs) ----------
 export function discoverOwnerOrganization() {
-  const rows = sysq("select id::text, legal_name from organizations order by created_at asc limit 5;");
+  const rows = sysq('select id::text, legal_name from organizations order by created_at asc limit 5;');
   if (!rows.length) throw new Error('no organizations discoverable');
   const [id, name] = rows[0].split('|');
   return { id, name };
 }
 
 export function discoverPortalContractor() {
-  // a contractor with a portal user login, no completed/terminal envelope required
-  const rows = sysq(`select c.id::text, c.email from contractors c join contractor_users cu on cu.contractor_id=c.id join users u on u.id=cu.user_id where u.status='active' order by c.created_at asc limit 10;`);
+  // contractors with a portal user login; semantic selection is the driver's responsibility
+  const rows = sysq(`select c.id::text, c.email, c.legal_name from contractors c join contractor_users cu on cu.contractor_id=c.id join users u on u.id=cu.user_id where u.status='active' order by c.created_at asc limit 10;`);
   if (!rows.length) throw new Error('no portal contractors discoverable - check seed');
-  return rows.map(r => { const [id, email] = r.split('|'); return { id, email }; });
+  return rows.map(r => { const [id, email, legalName] = r.split('|'); return { id, email, legalName }; });
 }
 
 export function findReusableContractChain(contractorId) {
-  const rows = sysq(`select ci.id::text, ci.status from contract_instances ci where ci.contractor_id='${contractorId}' order by ci.created_at desc limit 5;`);
+  assertUuid(contractorId, 'contractorId');
+  const rows = sysq(`select ci.id::text, ci.status from contract_instances ci where ci.contractor_id=${sqlLiteral(contractorId)} order by ci.created_at desc limit 5;`);
   return rows.map(r => { const [id, status] = r.split('|'); return { id, status }; });
 }
 
-// ---------- measured environment metadata (pluto item 20 / emitters) ----------
-export function measureEnvironment(extra = {}) {
-  const c = cfg();
-  let commit = '';
-  try { commit = execSync('git rev-parse HEAD').toString().trim(); } catch {}
-  let dirty = '';
-  try { dirty = execSync('git status --porcelain').toString().trim() ? 'dirty' : 'clean'; } catch {}
-  let migrationHead = '';
-  try { migrationHead = psql('select filename from schema_migrations order by applied_at desc, filename desc limit 1;'); } catch {}
-  let buildId = '';
-  try { buildId = fs.readFileSync('.next/BUILD_ID', 'utf8').trim(); } catch {}
-  return {
-    commit,
-    treeState: dirty,
-    nodeVersion: process.version,
-    platform: process.platform + '/' + process.arch,
-    baseUrl: c.baseUrl,
-    dbName: c.dbName,
-    migrationHead,
-    buildId,
-    measuredAt: new Date().toISOString(),
-    ...extra,
-  };
-}
-
-// output helpers
-export function writeResult(name, obj) {
-  const c = cfg();
-  fs.mkdirSync(c.outputDir, { recursive: true });
-  fs.writeFileSync(`${c.outputDir}/${name}`, JSON.stringify(obj, null, 2));
-}
-
-// ---------- login flows (ported from v1 iterated implementation; config-driven) ----------
-const OWNER_EMAIL = cfg().ownerEmail;
-const CONTRACTOR_EMAIL_DEFAULT = cfg().contractorEmail;
-// login as owner; handles first-time MFA enrollment. Content-based detection throughout.
-export async function loginOwner(page) {
-  page.setDefaultTimeout(90000);
-  page.setDefaultNavigationTimeout(120000);
-  await page.goto(`${cfg().baseUrl}/login`, { waitUntil: 'domcontentloaded', timeout: 30000 });
-  for (let attempt = 0; attempt < 14; attempt++) {
-    await page.waitForTimeout(700);
-    const body = await page.innerText('body').catch(() => '');
-    const emailField = await page.$('input[name=email]');
-    const uriArea = await page.$('textarea[aria-label="Authenticator setup URI"]');
-    const codeField = await page.$('input[name=code]');
-
-    if (uriArea && codeField) {
-      const uri = await uriArea.inputValue();
-      const secret = uri.match(/secret=([A-Z2-7]+)/i)[1];
-      const before = body;
-      await codeField.fill(totpFromBase32(secret));
-      await page.click('button[type=submit]:has-text("Confirm MFA")');
-      await waitBodyChange(page, before);
-      continue;
-    }
-    if (/Multifactor authentication setup/.test(body)) {
-      if (/No authenticator secret has been created yet/.test(body) || /cannot be read/.test(body)) {
-        const pwf = await page.$('input[name=password]');
-        if (pwf) {
-          const before = body;
-          await pwf.fill(cfg().ownerPw);
-          const genBtn = await page.$('button[type=submit]:has-text("Generate setup secret")');
-          const altBtn = await page.$('button[type=submit]:has-text("Generate a different setup secret")');
-          const btn = genBtn || altBtn;
-          if (btn) { await btn.click(); await waitBodyChange(page, before); continue; }
-        }
-      }
-      // enrolled, session verification pending
-      if (codeField) {
-        const ct = psql(`select secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email='${OWNER_EMAIL}' order by me.created_at desc limit 1`) || '';
-        if (ct) {
-          const before = body;
-          await codeField.fill(totpFromCiphertext(ct));
-          await page.click('button[type=submit]:has-text("Verify this session")');
-          await waitBodyChange(page, before);
-          continue;
-        }
+// ---------- login flows (config read inside functions; nothing at import time) ----------
+async function mfaEnrollOrVerify(page, body, email, pw) {
+  const uriArea = await page.$('textarea[aria-label="Authenticator setup URI"]');
+  const codeField = await page.$('input[name=code]');
+  if (uriArea && codeField) {
+    const uri = await uriArea.inputValue();
+    const secret = uri.match(/secret=([A-Z2-7]+)/i)[1];
+    const before = body;
+    await codeField.fill(totpFromBase32(secret));
+    await page.click('button[type=submit]:has-text("Confirm MFA")');
+    await waitBodyChange(page, before);
+    return true;
+  }
+  if (/Multifactor authentication setup/.test(body)) {
+    if (/No authenticator secret has been created yet/.test(body) || /cannot be read/.test(body)) {
+      const pwf = await page.$('input[name=password]');
+      if (pwf) {
+        const before = body;
+        await pwf.fill(pw);
+        const genBtn = await page.$('button[type=submit]:has-text("Generate setup secret")');
+        const altBtn = await page.$('button[type=submit]:has-text("Generate a different setup secret")');
+        const btn = genBtn || altBtn;
+        if (btn) { await btn.click(); await waitBodyChange(page, before); return true; }
       }
     }
-    if (emailField) {
-      const ct = psql(`select secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email='${OWNER_EMAIL}' and me.confirmed_at is not null order by me.created_at desc limit 1`) || '';
-      let otp = '';
-      if (ct) { try { otp = totpFromCiphertext(ct); } catch { otp = ''; } }
-      const before = body;
-      await page.waitForSelector('input[name=email]', { state: 'attached', timeout: 90000 });
-      await page.evaluate(({ email, pw, otp }) => {
-        const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
-        setVal(document.querySelector('input[name=email]'), email);
-        setVal(document.querySelector('input[name=password]'), pw);
-        const otpEl = document.querySelector('input[name=otp]');
-        if (otpEl && otp) setVal(otpEl, otp);
-        const form = document.querySelector('input[name=email]').closest('form');
-        form.requestSubmit();
-      }, { email: OWNER_EMAIL, pw: cfg().ownerPw, otp });
-      await waitBodyChange(page, before);
-      continue;
-    }
-    // neither login nor mfa content: authenticated
-    if (!/Multifactor authentication setup/.test(body)) {
-      return body.slice(0, 100).split(String.fromCharCode(10)).join(' ');
+    if (codeField) {
+      const ct = psql(`select secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=${sqlLiteral(email)} order by me.created_at desc limit 1`) || '';
+      if (ct) {
+        const before = body;
+        await codeField.fill(totpFromCiphertext(ct));
+        await page.click('button[type=submit]:has-text("Verify this session")');
+        await waitBodyChange(page, before);
+        return true;
+      }
     }
   }
-  throw new Error('loginOwner exhausted attempts');
+  return false;
 }
+
+async function submitLoginForm(page, email, pw) {
+  const ct = psql(`select secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email=${sqlLiteral(email)} and me.confirmed_at is not null order by me.created_at desc limit 1`) || '';
+  let otp = '';
+  if (ct) { try { otp = totpFromCiphertext(ct); } catch { otp = ''; } }
+  await page.waitForSelector('input[name=email]', { state: 'attached', timeout: 90000 });
+  const before = await page.innerText('body').catch(() => '');
+  await page.evaluate(({ email, pw, otp }) => {
+    const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
+    setVal(document.querySelector('input[name=email]'), email);
+    setVal(document.querySelector('input[name=password]'), pw);
+    const otpEl = document.querySelector('input[name=otp]');
+    if (otpEl && otp) setVal(otpEl, otp);
+    document.querySelector('input[name=email]').closest('form').requestSubmit();
+  }, { email, pw, otp });
+  await waitBodyChange(page, before);
+}
+
+// login as a management user with MFA; email/password explicit (no import-time constants)
 export async function loginOwnerAs(page, email, pw) {
   page.setDefaultTimeout(90000);
   page.setDefaultNavigationTimeout(120000);
@@ -312,70 +460,26 @@ export async function loginOwnerAs(page, email, pw) {
     await page.waitForTimeout(700);
     const body = await page.innerText('body').catch(() => '');
     const emailField = await page.$('input[name=email]');
-    const uriArea = await page.$('textarea[aria-label="Authenticator setup URI"]');
-    const codeField = await page.$('input[name=code]');
-
-    if (uriArea && codeField) {
-      const uri = await uriArea.inputValue();
-      const secret = uri.match(/secret=([A-Z2-7]+)/i)[1];
-      const before = body;
-      await codeField.fill(totpFromBase32(secret));
-      await page.click('button[type=submit]:has-text("Confirm MFA")');
-      await waitBodyChange(page, before);
-      continue;
-    }
-    if (/Multifactor authentication setup/.test(body)) {
-      if (/No authenticator secret has been created yet/.test(body) || /cannot be read/.test(body)) {
-        const pwf = await page.$('input[name=password]');
-        if (pwf) {
-          const before = body;
-          await pwf.fill(pw);
-          const genBtn = await page.$('button[type=submit]:has-text("Generate setup secret")');
-          const altBtn = await page.$('button[type=submit]:has-text("Generate a different setup secret")');
-          const btn = genBtn || altBtn;
-          if (btn) { await btn.click(); await waitBodyChange(page, before); continue; }
-        }
-      }
-      // enrolled, session verification pending
-      if (codeField) {
-        const ct = psql(`select secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email='${email}' order by me.created_at desc limit 1`) || '';
-        if (ct) {
-          const before = body;
-          await codeField.fill(totpFromCiphertext(ct));
-          await page.click('button[type=submit]:has-text("Verify this session")');
-          await waitBodyChange(page, before);
-          continue;
-        }
-      }
-    }
-    if (emailField) {
-      const ct = psql(`select secret_ciphertext from mfa_enrollments me join users u on u.id=me.user_id where u.email='${email}' and me.confirmed_at is not null order by me.created_at desc limit 1`) || '';
-      let otp = '';
-      if (ct) { try { otp = totpFromCiphertext(ct); } catch { otp = ''; } }
-      const before = body;
-      await page.waitForSelector('input[name=email]', { state: 'attached', timeout: 90000 });
-      await page.evaluate(({ email, pw, otp }) => {
-        const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
-        setVal(document.querySelector('input[name=email]'), email);
-        setVal(document.querySelector('input[name=password]'), pw);
-        const otpEl = document.querySelector('input[name=otp]');
-        if (otpEl && otp) setVal(otpEl, otp);
-        const form = document.querySelector('input[name=email]').closest('form');
-        form.requestSubmit();
-      }, { email: email, pw: pw, otp });
-      await waitBodyChange(page, before);
-      continue;
-    }
-    // neither login nor mfa content: authenticated
+    if (await mfaEnrollOrVerify(page, body, email, pw)) continue;
+    if (emailField) { await submitLoginForm(page, email, pw); continue; }
     if (!/Multifactor authentication setup/.test(body)) {
       return body.slice(0, 100).split(String.fromCharCode(10)).join(' ');
     }
   }
-  throw new Error('loginOwner exhausted attempts');
+  throw new Error('loginOwnerAs exhausted attempts');
 }
-// authenticated-context helper: performs owner login once, persists storage state, reuses afterward.
+
+export async function loginOwner(page) {
+  const c = cfg();
+  if (!c.ownerPw) throw new Error('UAT_OWNER_PW or UAT_OWNER_PW_FILE is required for owner login');
+  return loginOwnerAs(page, c.ownerEmail, c.ownerPw);
+}
+
+// authenticated-context helper: performs owner login once, persists storage state in the
+// (outside-repo) output dir, reuses afterward. RC drivers must pass forceFresh=true.
 export async function ownerContext(b, forceFresh = false) {
-  const statePath = `${cfg().outputDir}/storage-state.json`;
+  const c = cfg();
+  const statePath = `${c.outputDir || 'scratch/uat'}/storage-state.json`;
   if (!forceFresh && fs.existsSync(statePath)) {
     try {
       const ctx = await b.newContext({ viewport: { width: 1600, height: 1000 }, storageState: statePath });
@@ -385,7 +489,6 @@ export async function ownerContext(b, forceFresh = false) {
       await probe.goto(`${cfg().baseUrl}/dashboard`, { waitUntil: 'domcontentloaded', timeout: 120000 });
       const emailInput = await probe.$('input[name=email]');
       if (!emailInput) return { ctx, firstPage: probe, fresh: false };
-      // session invalid: fall through to fresh login
       await ctx.close();
     } catch { /* fall through */ }
   }
@@ -397,10 +500,13 @@ export async function ownerContext(b, forceFresh = false) {
 }
 
 // login as contractor portal user (no MFA) — DOM-level to survive starved hydration
-export async function loginContractor(page, email = CONTRACTOR_EMAIL_DEFAULT) {
+export async function loginContractor(page, email) {
+  const c = cfg();
+  const targetEmail = email || c.contractorEmail;
+  if (!c.contractorPw) throw new Error('UAT_CONTRACTOR_PW or UAT_CONTRACTOR_PW_FILE is required for contractor login');
   page.setDefaultTimeout(90000);
   page.setDefaultNavigationTimeout(120000);
-  await page.goto(`${cfg().baseUrl}/login`, { waitUntil: 'domcontentloaded', timeout: 120000 });
+  await page.goto(`${c.baseUrl}/login`, { waitUntil: 'domcontentloaded', timeout: 120000 });
   await page.waitForSelector('input[name=email]', { state: 'attached', timeout: 90000 });
   const before = await page.innerText('body').catch(() => '');
   await page.evaluate(({ email, pw }) => {
@@ -408,13 +514,13 @@ export async function loginContractor(page, email = CONTRACTOR_EMAIL_DEFAULT) {
     setVal(document.querySelector('input[name=email]'), email);
     setVal(document.querySelector('input[name=password]'), pw);
     document.querySelector('input[name=email]').closest('form').requestSubmit();
-  }, { email, pw: cfg().contractorPw });
+  }, { email: targetEmail, pw: c.contractorPw });
   await waitBodyChange(page, before, 60000);
   for (let i = 0; i < 20; i++) {
     await page.waitForTimeout(1500);
     const stillLogin = await page.$('input[name=email]');
     if (!stillLogin) return page.url();
   }
-  if (await page.$('input[name=email]')) throw new Error('contractor login failed — still on login page');
+  if (await page.$('input[name=email]')) throw new Error('contractor login failed - still on login page');
   return page.url();
 }
