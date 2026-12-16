@@ -168,6 +168,23 @@ export async function backtestPerformancePolicyVersion(
     groups.set(row.contractor_id, [...(groups.get(row.contractor_id) ?? []), row]);
   }
 
+  // One gate scan per distinct period window; the combined rolling rows share
+  // window bounds, so this replaces the previous per-contractor query (N+1).
+  const gatesByPeriod = new Map<string, { contractor_id: string | null; gate_level: string; status: string }[]>();
+  async function gatesForPeriod(periodStart: string, periodEndDate: string) {
+    const key = `${periodStart}|${periodEndDate}`;
+    const cached = gatesByPeriod.get(key);
+    if (cached) return cached;
+    const gates = await db.query<{ contractor_id: string | null; gate_level: string; status: string }>(
+      `select contractor_id,gate_level,status from performance_safety_gates
+        where organization_id=$1 and activated_at <= $2::date + interval '1 day'
+          and (resolved_at is null or resolved_at >= $3::date)`,
+      [organizationId, periodEndDate, periodStart]
+    );
+    gatesByPeriod.set(key, gates.rows);
+    return gates.rows;
+  }
+
   const rows: PolicyBacktestRow[] = [];
   for (const [contractorId, contractorRows] of groups.entries()) {
     const first = contractorRows[0]!;
@@ -188,13 +205,9 @@ export async function backtestPerformancePolicyVersion(
       const assessment = calculateCategoryScore(category, calculations);
       return { ...assessment, weight: weights[category] };
     });
-    const gates = await db.query<{ gate_level: string; status: string }>(
-      `select gate_level,status from performance_safety_gates
-        where organization_id=$1 and contractor_id=$2 and activated_at <= $3::date + interval '1 day'
-          and (resolved_at is null or resolved_at >= $4::date)`,
-      [organizationId, contractorId, first.period_end, first.period_start]
-    );
-    const activeCeilings = gates.rows
+    const gates = (await gatesForPeriod(first.period_start, first.period_end))
+      .filter((row) => row.contractor_id === contractorId);
+    const activeCeilings = gates
       .filter((gate) => ['review_required', 'active', 'temporarily_restricted'].includes(gate.status))
       .map((gate) => safetyCeilingForGateLevel(gate.gate_level, version.safety_ceilings));
     const ceiling = activeCeilings.length ? Math.min(...activeCeilings) : 100;
