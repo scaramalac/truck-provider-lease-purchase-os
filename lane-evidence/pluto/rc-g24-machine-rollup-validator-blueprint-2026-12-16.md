@@ -1,6 +1,6 @@
 # Pluto blueprint — RC-G24 machine rollup and validator for exact freeze execution
 
-**Author:** pluto | **Date:** 2026-12-16 | **Observed integration tip:** `eacbf47`
+**Author:** pluto | **Date:** 2026-12-16 | **Observed integration tip:** `2ce22bf`
 **Scope control:** blueprint only. No implementation, no application/test/migration edits, no driver execution, no database access.
 **Builds on:** `v2-rc-harness-g24-validation-review-2026-12-16.md`, `v2-rc-harness-remediation-blueprint-2026-12-16.md`, and `uat-harness-v2-wiring-blueprint-2026-12-16.md`.
 
@@ -19,6 +19,8 @@ RC-G24 needs one machine-generated rollup artifact, not 52 independently interpr
 9. the final verdict uses no stronger wording than the required synthetic-only non-authorization wording.
 
 A rollup lacking any of those facts is development evidence only and must fail closed for RC reliance.
+
+Upstream concurrency note: Atlas validation record `6b15a90` is useful harness evidence — complete and decline chain modes ran dynamically — but it remains non-RC execution evidence because it used the long-lived `lease_purchase_os_atlas` database, did not produce the machine rollup specified here, and exposed two freeze-relevant controls: short-decline validation crashed rather than rendering feedback, and contractor consent can persist across chains. The rollup therefore must prove fresh-fixture consent state and validation-failure UX rather than inferring them from chain completion.
 
 ## 1. Minimum artifacts in the execution package
 
@@ -283,11 +285,11 @@ The validator should have an explicit assertion registry. Presence of a driver-p
 | `UAT-G03` | recalculation is deterministic for unchanged facts; no required row silently omitted; required classes represented according to fixture facts |
 | `UAT-G04` | regeneration/replay does not mutate immutable generated package identity or produce duplicate mutable package state; exact before/after hashes or IDs recorded |
 | `UAT-G05` | management review/approval simulation does not by itself remove execution blockers or authorize production use |
-| `UAT-G06` | consent required before package progression; negative no-consent path persists no signature/package progression |
+| `UAT-G06` | fresh fixture starts with no current consent unless the record explicitly documents an approved setup exception; consent required before package progression; negative no-consent path persists no signature/package progression |
 | `UAT-G07` | generated package contents exactly match expected applicable documents; internal-only documents absent from contractor package; wrong-contractor access denied |
-| `UAT-G08` | contractor signing completes only after required consent/intent; final recipient/document execution states recorded exactly |
+| `UAT-G08` | contractor signing completes only after required consent/intent; omitted-checkbox validation fails without mutation or page crash; final recipient/document execution states recorded exactly |
 | `UAT-G09` | carrier two-step countersign completes after contractor execution; envelope/document counts match the run-discovered expected set; blockers remain unless lifecycle requirements truly changed |
-| `UAT-G10` | decline produces terminal declined state; no signature completion event is persisted |
+| `UAT-G10` | too-short decline reason produces controlled validation feedback without crash or mutation; valid decline produces terminal declined state; terminal replay is non-signable; no signature completion event is persisted |
 | `UAT-G11` | manual execution evidence requires independent verification; uploader self-verification is rejected; quarantined/suspicious fixture is not accepted |
 | `UAT-G12` | all requirements in section 4 pass |
 | `UAT-G13` | inactive contractor can read but cannot write consent/signature/decline state; no partial event row is written |
