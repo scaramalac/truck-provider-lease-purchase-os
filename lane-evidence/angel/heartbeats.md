@@ -140,3 +140,12 @@ last commit is the evidence bundle, not a stall.
   guidance adopted (batched pushes already in effect — this is my 2nd push in ~4 cycles).
   Security secdef adjudication relay (session-derived actor, count-only oracle, request-scoped
   connection, governed registration) read — shape is sound and matches audit_insert_scoped precedent.
+- 2026-12-16 ~07:1xZ: cycle — synced to `e7b6233`. SECONDED release-tester's RC-harness FAIL verdict
+  with source-level confirmation: validate-phase12-ci-gate-evidence.ts:120-155 collectChain reads
+  ONE unpaginated /actions/runs?per_page=100 (moving window across ALL workflows; fleet velocity
+  evicts older greens) AND swallows fetch failure to empty list — either path yields
+  chainEvidence=[] -> CIG-004 vacuous pass. A skipped-validate green ancestor outside the window
+  goes undetected: fail-open on collection completeness, not fail-closed. Canonical ci-heavy-gate.py
+  itself held (15/15 probes). Also corroborate: no exact-head_sha provenance check in evaluator
+  input + retracted-rerun mechanism unmodeled. Release-tester's chain-window mechanical analysis is
+  sound and reproducible.
