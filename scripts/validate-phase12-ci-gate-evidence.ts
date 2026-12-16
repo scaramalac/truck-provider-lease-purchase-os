@@ -16,26 +16,32 @@
 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { evaluatePhase12CiGateEvidence, extractRunHeavyOutput, type ChainLink, type RcCiRun } from '@/lib/phase12-ci-gate-evidence';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { evaluatePhase12CiGateEvidence, extractRunHeavyOutput, nearestPushBoundary, type ChainLink, type ChainTermination, type HarnessProvenance, type RcCiRun } from '@/lib/phase12-ci-gate-evidence';
 
 interface Args {
   sha: string;
   repo: string;
   chainDepth: number;
+  branch: string;
 }
 
 function parseArgs(argv: string[]): Args {
-  const args: { sha?: string; repo?: string; chainDepth: number } = { chainDepth: 25 };
+  const args: { sha?: string; repo?: string; chainDepth: number; branch?: string } = { chainDepth: 25 };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
     const value = argv[index + 1];
     if (arg === '--sha' && value) { args.sha = value; index += 1; }
     else if (arg === '--repo' && value) { args.repo = value; index += 1; }
+    else if (arg === '--branch' && value) { args.branch = value; index += 1; }
     else if (arg === '--chain-depth' && value) { args.chainDepth = Number(value); index += 1; }
   }
   if (!args.sha || !/^[0-9a-f]{40}$/.test(args.sha)) {
-    console.error('usage: --sha <full 40-hex commit> [--repo owner/name] [--chain-depth n]');
+    console.error('usage: --sha <full 40-hex commit> --branch <ref-label> [--repo owner/name] [--chain-depth n]');
+    process.exit(2);
+  }
+  if (!args.branch) {
+    console.error('usage: --branch <ref-label> is required — final RC evidence must not infer branch ambiguously from detached HEAD');
     process.exit(2);
   }
   if (!Number.isInteger(args.chainDepth) || args.chainDepth < 1) {
@@ -89,6 +95,7 @@ interface RunRow {
   status: string;
   conclusion: string | null;
   head_sha: string;
+  head_branch: string | null;
   name: string;
 }
 
@@ -175,56 +182,134 @@ async function collectRunsForSha(repo: string, token: string, sha: string): Prom
   return collected;
 }
 
-async function collectChain(repo: string, token: string, sha: string, depth: number): Promise<{ chain: ChainLink[]; complete: boolean }> {
-  const ancestors = git(['rev-list', '--first-parent', sha]).split('\n').filter(Boolean).slice(0, depth + 1);
+async function collectChain(repo: string, token: string, sha: string, depth: number, branch: string): Promise<{ chain: ChainLink[]; complete: boolean; termination: ChainTermination }> {
+  // Compute the full first-parent list before slicing so root-versus-depth
+  // truncation is known exactly.
+  const allAncestors = git(['rev-list', '--first-parent', sha]).split('\n').filter(Boolean);
+  const truncatedByDepth = allAncestors.length > depth + 1;
+  const ancestors = allAncestors.slice(0, depth + 1);
+
+  // Walk bounded ancestors newest-to-oldest. A boundary only counts when the
+  // run is a push run on the declared integration branch whose head matches
+  // the ancestor exactly — non-matching runs never reconstruct chain content.
+  const pushRunShas = new Set<string>();
   const greenPushShas = new Map<string, RunRow>();
   const greenPushHeavyShas = new Set<string>();
   const unknownHeavyShas = new Set<string>();
   let complete = true;
-  for (const ancestor of ancestors) {
+  let apiIncomplete = false;
+  let terminalIndex = -1;
+  for (const [ancestorIndex, ancestor] of ancestors.entries()) {
     try {
       const runs = await collectWorkflowRunsForSha(repo, token, ancestor);
-      const greenPush = runs.find((run) => run.name === 'ci'
+      const matchingPushRuns = runs.filter((run) => run.name === 'ci'
         && run.event === 'push'
-        && run.status === 'completed'
-        && run.conclusion === 'success'
-        && run.head_sha === ancestor);
+        && run.head_sha === ancestor
+        && run.head_branch === branch);
+      if (matchingPushRuns.length > 0) pushRunShas.add(ancestor);
+      const greenPush = matchingPushRuns.find((run) => run.status === 'completed' && run.conclusion === 'success');
       if (!greenPush) continue;
       greenPushShas.set(ancestor, greenPush);
       try {
         const jobsData = await apiJson<JobsRow>(repo, token, `/actions/runs/${greenPush.id}/jobs?per_page=100`);
-        if ((jobsData.jobs ?? []).some((job) => job.name === 'validate' && job.conclusion === 'success')) greenPushHeavyShas.add(ancestor);
+        if ((jobsData.jobs ?? []).some((job) => job.name === 'validate' && job.conclusion === 'success')) {
+          greenPushHeavyShas.add(ancestor);
+          // Terminal heavy baseline reached; stop spending API calls beyond it.
+          if (ancestorIndex > 0 && terminalIndex < 0) terminalIndex = ancestorIndex;
+        }
       } catch {
         unknownHeavyShas.add(ancestor);
         complete = false;
+        apiIncomplete = true;
       }
     } catch {
       complete = false;
+      apiIncomplete = true;
     }
+    if (terminalIndex >= 0) break;
   }
+
+  // Determine termination status.
+  const inspected = terminalIndex >= 0 ? terminalIndex + 1 : ancestors.length;
+  let termination: ChainTermination;
+  if (terminalIndex > 0) {
+    termination = {
+      status: 'heavy_baseline_reached',
+      complete: complete && !apiIncomplete,
+      terminalSha: ancestors[terminalIndex]!,
+      ancestorsInspected: inspected,
+      depthRequested: depth,
+      detail: `nearest older first-parent green push run with successful validate job reached at depth ${terminalIndex}`
+    };
+  } else if (apiIncomplete) {
+    termination = {
+      status: 'api_incomplete_before_heavy_baseline',
+      complete: false,
+      terminalSha: null,
+      ancestorsInspected: inspected,
+      depthRequested: depth,
+      detail: 'github api evidence collection failed before a terminal heavy baseline was reached — never complete'
+    };
+  } else if (!truncatedByDepth) {
+    termination = {
+      status: 'repository_root_reached',
+      complete,
+      terminalSha: ancestors[ancestors.length - 1] ?? null,
+      ancestorsInspected: inspected,
+      depthRequested: depth,
+      detail: 'untruncated first-parent walk reached the repository root without an intervening heavy baseline'
+    };
+  } else {
+    termination = {
+      status: 'depth_exhausted_before_heavy_baseline',
+      complete: false,
+      terminalSha: null,
+      ancestorsInspected: inspected,
+      depthRequested: depth,
+      detail: `depth ${depth} exhausted before a terminal heavy baseline — increase --chain-depth; never a silent pass`
+    };
+  }
+
+  // Build links. For every green push run in the inspected window compute two
+  // independent diffs: legacy cumulative diagnostic against the nearest older
+  // green baseline, and the authoritative own-push diff against the nearest
+  // older first-parent ancestor carrying any integration-branch push run.
   const chain: ChainLink[] = [];
-  const greenInWalk = ancestors.filter((ancestor) => greenPushShas.has(ancestor));
-  for (const [ancestorIndex, ancestor] of ancestors.entries()) {
+  const windowAncestors = ancestors.slice(0, inspected);
+  const greenInWalk = windowAncestors.filter((ancestor) => greenPushShas.has(ancestor));
+  for (const [ancestorIndex, ancestor] of windowAncestors.entries()) {
     if (!greenPushShas.has(ancestor)) continue;
     const heavyUnknown = unknownHeavyShas.has(ancestor);
     const skippedHeavy = heavyUnknown || !greenPushHeavyShas.has(ancestor);
     let cumulativeDiffFiles: string[] | null = null;
+    let ownDiffBaseSha: string | null = null;
+    let ownDiffFiles: string[] | null = null;
     if (skippedHeavy && !heavyUnknown) {
-      const baseline = greenInWalk.find((candidate) => candidate !== ancestor && ancestors.indexOf(candidate) > ancestorIndex);
+      const baseline = greenInWalk.find((candidate) => candidate !== ancestor && windowAncestors.indexOf(candidate) > ancestorIndex);
       if (baseline) {
         try {
           cumulativeDiffFiles = git(['diff', '--name-only', baseline, ancestor]).split('\n').filter((line) => line.trim().length > 0);
         } catch {
           cumulativeDiffFiles = null;
-          complete = false;
         }
-      } else {
-        complete = false;
       }
+      ownDiffBaseSha = nearestPushBoundary(ancestors, pushRunShas, ancestor);
+      if (ownDiffBaseSha !== null) {
+        try {
+          ownDiffFiles = git(['diff', '--name-only', ownDiffBaseSha, ancestor]).split('\n').filter((line) => line.trim().length > 0);
+        } catch {
+          ownDiffFiles = null;
+        }
+      }
+      // Missing boundary reconstruction or diff failure never substitutes
+      // cumulative evidence as authority — it marks collection incomplete.
+      if (ownDiffBaseSha === null || ownDiffFiles === null) complete = false;
     }
-    chain.push({ sha: ancestor, greenPushRunSkippedHeavy: skippedHeavy, cumulativeDiffFiles });
+    chain.push({ sha: ancestor, greenPushRunSkippedHeavy: skippedHeavy, cumulativeDiffFiles, ownDiffBaseSha, ownDiffFiles });
   }
-  return { chain, complete };
+  if (!complete && termination.status === 'heavy_baseline_reached') termination.complete = false;
+  if (!complete && termination.status === 'repository_root_reached') termination.complete = false;
+  return { chain, complete, termination };
 }
 
 function commitIsEmpty(sha: string): boolean | null {
@@ -238,6 +323,39 @@ function commitIsEmpty(sha: string): boolean | null {
   }
 }
 
+function fileSha256(path: string): string {
+  return createHash('sha256').update(readFileSync(path)).digest('hex');
+}
+
+function collectHarnessProvenance(rcSha: string, branch: string): HarnessProvenance {
+  const checkoutSha = git(['rev-parse', 'HEAD']);
+  const clean = git(['status', '--porcelain']).length === 0;
+  const shallow = git(['rev-parse', '--is-shallow-repository']) === 'true';
+  let candidateAncestorOfCheckout = checkoutSha === rcSha;
+  if (!candidateAncestorOfCheckout) {
+    try {
+      execFileSync('git', ['merge-base', '--is-ancestor', rcSha, 'HEAD']);
+      candidateAncestorOfCheckout = true;
+    } catch {
+      candidateAncestorOfCheckout = false;
+    }
+  }
+  return {
+    schemaVersion: 'phase12-ci-gate-evidence/v2.1',
+    evaluator: { path: 'lib/phase12-ci-gate-evidence.ts', sha256: fileSha256('lib/phase12-ci-gate-evidence.ts') },
+    collector: { path: 'scripts/validate-phase12-ci-gate-evidence.ts', sha256: fileSha256('scripts/validate-phase12-ci-gate-evidence.ts') },
+    gate: { path: 'scripts/ci-heavy-gate.py', sha256: fileSha256('scripts/ci-heavy-gate.py') },
+    workflow: { path: '.github/workflows/ci.yml', sha256: fileSha256('.github/workflows/ci.yml') },
+    checkout: {
+      sha: checkoutSha,
+      clean,
+      shallowRepository: shallow,
+      branch,
+      candidateAncestorOfCheckout
+    }
+  };
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const token = process.env.GITHUB_TOKEN ?? process.env.GH_TOKEN ?? '';
@@ -247,22 +365,26 @@ async function main() {
   }
   const [runs, chainCollection] = await Promise.all([
     collectRunsForSha(args.repo, token, args.sha),
-    collectChain(args.repo, token, args.sha, args.chainDepth ?? 25)
+    collectChain(args.repo, token, args.sha, args.chainDepth ?? 25, args.branch)
   ]);
   const rcCommitIsEmpty = commitIsEmpty(args.sha);
+  const harnessProvenance = collectHarnessProvenance(args.sha, args.branch);
   const verdict = evaluatePhase12CiGateEvidence({
     rcCommitSha: args.sha,
     runs,
     rcCommitIsEmpty,
     chain: chainCollection.chain,
-    chainEvidenceComplete: chainCollection.complete
+    chainEvidenceComplete: chainCollection.complete,
+    chainTermination: chainCollection.termination,
+    harnessProvenance
   });
   const artifact = {
-    schema: 'phase12-ci-gate-evidence/v2',
+    schema: 'phase12-ci-gate-evidence/v2.1',
     evaluatedAt: new Date().toISOString(),
     syntheticDevelopmentEvidenceOnly: true,
     productionAuthorization: false,
     repo: args.repo,
+    branch: args.branch,
     rcCommitSha: args.sha,
     rcCommitIsEmpty,
     verdict: verdict.verdict,
@@ -272,6 +394,8 @@ async function main() {
     runEvidence: runs,
     chainEvidence: chainCollection.chain,
     chainEvidenceComplete: chainCollection.complete,
+    chainTermination: chainCollection.termination,
+    harnessProvenance,
     chainDepth: args.chainDepth
   };
   mkdirSync('.release-evidence', { recursive: true });

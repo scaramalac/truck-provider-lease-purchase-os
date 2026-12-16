@@ -39,7 +39,43 @@ export interface RcCiRun {
 export interface ChainLink {
   sha: string;
   greenPushRunSkippedHeavy: boolean;
+  // Diagnostic nearest-green cumulative reconstruction only. Not authority for CIG-004.
   cumulativeDiffFiles: string[] | null;
+  // Authority for the evidence-only fast path: reconstructed push boundary and diff.
+  ownDiffBaseSha: string | null;
+  ownDiffFiles: string[] | null;
+}
+
+// 1E — explicit chain termination provenance.
+export type ChainTerminationStatus =
+  | 'heavy_baseline_reached'
+  | 'repository_root_reached'
+  | 'depth_exhausted_before_heavy_baseline'
+  | 'api_incomplete_before_heavy_baseline';
+
+export interface ChainTermination {
+  status: ChainTerminationStatus;
+  complete: boolean;
+  terminalSha: string | null;
+  ancestorsInspected: number;
+  depthRequested: number;
+  detail: string;
+}
+
+// 1F — harness self-provenance.
+export interface HarnessProvenance {
+  schemaVersion: 'phase12-ci-gate-evidence/v2.1';
+  evaluator: { path: 'lib/phase12-ci-gate-evidence.ts'; sha256: string };
+  collector: { path: 'scripts/validate-phase12-ci-gate-evidence.ts'; sha256: string };
+  gate: { path: 'scripts/ci-heavy-gate.py'; sha256: string };
+  workflow: { path: '.github/workflows/ci.yml'; sha256: string };
+  checkout: {
+    sha: string;
+    clean: boolean;
+    shallowRepository: boolean;
+    branch: string;
+    candidateAncestorOfCheckout: boolean;
+  };
 }
 
 export interface CiGateEvidenceInput {
@@ -48,6 +84,8 @@ export interface CiGateEvidenceInput {
   rcCommitIsEmpty: boolean | null;
   chain: ChainLink[];
   chainEvidenceComplete: boolean | null;
+  chainTermination: ChainTermination | null;
+  harnessProvenance: HarnessProvenance | null;
 }
 
 export interface CiGateEvidenceCheck {
@@ -142,6 +180,58 @@ function evidenceSchemaProblems(input: CiGateEvidenceInput): string[] {
     if (link.cumulativeDiffFiles !== null && (!Array.isArray(link.cumulativeDiffFiles) || link.cumulativeDiffFiles.some((file) => typeof file !== 'string'))) {
       problems.push(`${label} has malformed cumulative-diff evidence`);
     }
+    if (link.ownDiffFiles !== null && (!Array.isArray(link.ownDiffFiles) || link.ownDiffFiles.some((file) => typeof file !== 'string'))) {
+      problems.push(`${label} has malformed own-push-diff evidence`);
+    }
+    if (link.ownDiffBaseSha !== null && !isFullCommitSha(link.ownDiffBaseSha)) {
+      problems.push(`${label} has malformed own-push-diff base sha`);
+    }
+  }
+
+  // 1E — chain termination provenance is required and fail-closed.
+  const termination = input.chainTermination;
+  if (!termination || typeof termination !== 'object') {
+    problems.push('chain termination provenance is missing — the walk endpoint is undeclared, never a pass');
+  } else {
+    const terminalStatuses: ChainTerminationStatus[] = ['heavy_baseline_reached', 'repository_root_reached'];
+    const allStatuses: ChainTerminationStatus[] = [...terminalStatuses, 'depth_exhausted_before_heavy_baseline', 'api_incomplete_before_heavy_baseline'];
+    if (!allStatuses.includes(termination.status)) problems.push('chain termination status is malformed');
+    if (termination.complete !== true) problems.push('chain termination is not complete — depth or api incompleteness never produces a passing verdict');
+    if (!terminalStatuses.includes(termination.status)) problems.push(`chain termination status ${termination.status} is non-terminal — the walk never reached a declared endpoint`);
+    if (termination.terminalSha !== null && !isFullCommitSha(termination.terminalSha)) problems.push('chain termination terminal sha is malformed');
+    if (!Number.isInteger(termination.ancestorsInspected) || termination.ancestorsInspected < 0) problems.push('chain termination inspected count is malformed');
+    if (!Number.isInteger(termination.depthRequested) || termination.depthRequested < 1) problems.push('chain termination requested depth is malformed');
+    if (typeof termination.detail !== 'string') problems.push('chain termination detail is malformed');
+  }
+
+  // 1F — harness self-provenance is required and fail-closed.
+  const provenance = input.harnessProvenance;
+  const isFileHash = (value: unknown): boolean => typeof value === 'string' && /^[0-9a-f]{64}$/.test(value);
+  if (!provenance || typeof provenance !== 'object') {
+    problems.push('harness self-provenance is missing — the artifact cannot bind the evaluator/collector/gate/workflow that produced it');
+  } else {
+    if (provenance.schemaVersion !== 'phase12-ci-gate-evidence/v2.1') problems.push('harness provenance schema version is not phase12-ci-gate-evidence/v2.1');
+    const files: [keyof HarnessProvenance, string][] = [
+      ['evaluator', 'lib/phase12-ci-gate-evidence.ts'],
+      ['collector', 'scripts/validate-phase12-ci-gate-evidence.ts'],
+      ['gate', 'scripts/ci-heavy-gate.py'],
+      ['workflow', '.github/workflows/ci.yml']
+    ];
+    for (const [key, expectedPath] of files) {
+      const entry = provenance[key] as { path?: unknown; sha256?: unknown } | undefined;
+      if (!entry || entry.path !== expectedPath) problems.push(`harness provenance ${key} path does not match ${expectedPath}`);
+      if (!entry || !isFileHash(entry.sha256)) problems.push(`harness provenance ${key} lacks a lowercase sha256 binding`);
+    }
+    const checkout = provenance.checkout;
+    if (!checkout || typeof checkout !== 'object') {
+      problems.push('harness provenance checkout evidence is missing');
+    } else {
+      if (!isFullCommitSha(checkout.sha)) problems.push('harness provenance checkout sha is malformed');
+      if (checkout.clean !== true) problems.push('harness provenance checkout is not clean — dirty-tree evidence never produces a passing verdict');
+      if (checkout.shallowRepository !== false) problems.push('harness provenance checkout is shallow — truncated-history evidence never produces a passing verdict');
+      if (typeof checkout.branch !== 'string' || checkout.branch.length === 0) problems.push('harness provenance branch label is missing');
+      if (checkout.candidateAncestorOfCheckout !== true) problems.push('harness provenance candidate is not an ancestor of the checkout — the harness must run on a tree containing the release candidate');
+    }
   }
   return problems;
 }
@@ -163,6 +253,25 @@ export function extractRunHeavyOutput(text: string): {
     conflicting,
     firstMatchedLine: matchedLines[0]?.trim() ?? null
   };
+}
+
+// 1G — pure push-boundary helper. For linear direct-push history, the nearest
+// older first-parent ancestor with any CI push run is the previous push
+// boundary; intermediate commits that arrived in the same push have no run,
+// so the boundary-to-candidate diff exactly reconstructs the multi-commit
+// push diff. Missing boundaries return null and fail closed downstream.
+export function nearestPushBoundary(
+  ancestors: string[],
+  pushRunShas: ReadonlySet<string>,
+  sha: string
+): string | null {
+  const start = ancestors.indexOf(sha);
+  if (start < 0) return null;
+  for (let index = start + 1; index < ancestors.length; index += 1) {
+    const candidate = ancestors[index]!;
+    if (pushRunShas.has(candidate)) return candidate;
+  }
+  return null;
 }
 
 function isQualifyingHeavyRun(run: RcCiRun): boolean {
@@ -284,25 +393,31 @@ export function evaluatePhase12CiGateEvidence(input: CiGateEvidenceInput): CiGat
         : 'coverage chain contains only the release-candidate self-link — zero ancestor coverage verified, which never produces a passing verdict'
     });
   }
+  // 1D — skip-validity authority is the own-push diff (the exact diff of the
+  // push that produced the skip run), not the nearest-green cumulative
+  // reconstruction. The cumulative diff is retained as a diagnostic only:
+  // intermediate non-green commits in the walk can carry code into a
+  // cumulative reconstruction for a genuinely docs-only push, so cumulative
+  // content must never invalidate a skip whose own-push diff is evidence-only.
   for (const link of input.chain) {
     if (!link.greenPushRunSkippedHeavy) continue;
-    if (link.cumulativeDiffFiles === null) {
+    if (link.ownDiffFiles === null || link.ownDiffBaseSha === null) {
       chainFailures += 1;
       checks.push({
         id: 'CIG-004',
         status: 'fail',
-        detail: `chain link ${link.sha} skipped heavy validation but cumulative-diff evidence is missing — unknown chain content never produces a passing verdict`
+        detail: `chain link ${link.sha} skipped heavy validation but own-push-diff evidence is missing — unknown chain content never produces a passing verdict`
       });
       continue;
     }
-    const files = link.cumulativeDiffFiles.filter((file) => file.trim().length > 0);
+    const files = link.ownDiffFiles.filter((file) => file.trim().length > 0);
     const nonDocs = files.filter((file) => !isDocsish(file));
     const machineRead = files.filter((file) => isMachineRead(file));
     if (files.length === 0 || nonDocs.length > 0 || machineRead.length > 0) {
       chainFailures += 1;
       const reason = files.length === 0
-        ? 'empty cumulative diff — the gate fails closed to heavy on empty diffs, so this skip is impossible under correct classification'
-        : `cumulative diff includes non-documentation or machine-read files: ${[...machineRead, ...nonDocs].slice(0, 5).join(', ')}`;
+        ? 'empty own-push diff — the gate fails closed to heavy on empty diffs, so this skip is impossible under correct classification'
+        : `own-push diff includes non-documentation or machine-read files: ${[...machineRead, ...nonDocs].slice(0, 5).join(', ')}`;
       checks.push({
         id: 'CIG-004',
         status: 'fail',
