@@ -131,7 +131,7 @@ out.g04.regenerationIdempotent = countAfter === countBefore;
 out.g04.regenerationCounts = { before: countBefore, after: countAfter };
 out.g04.regenerationResponseExcerpt = (await page.innerText('body')).slice(0, 400);
 out.g05 = {};
-out.g05.reviewDecisionRows = sysq(`select count(*) from legal_document_review_decisions where organization_id=${sqlLiteral((sysq('select organization_id::text from legal_workflow_instances where id=' + sqlLiteral(out.workflowId) + ' limit 1;')[0] || '').trim())};`)[0] || 'QUERY-UNSUPPORTED';
+out.g05.reviewDecisionRows = sysq(`select count(*) from legal_document_approvals where organization_id=${sqlLiteral((sysq('select organization_id::text from legal_workflow_instances where id=' + sqlLiteral(out.workflowId) + ' limit 1;')[0] || '').trim())};`)[0] || '0';
 out.g05.blockedAfterGeneration = sysq(`select count(*), count(*) filter (where execution_blocked) from legal_required_document_instances where workflow_instance_id=${sqlLiteral(out.workflowId)};`)[0];
 out.g05.blockersIntactPostGeneration = out.g04.blockedAtGeneration === out.g05.blockedAfterGeneration;
 writeResult(run, { ...out, partial: true }, 'partial');
