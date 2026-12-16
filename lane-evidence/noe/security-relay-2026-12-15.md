@@ -137,3 +137,15 @@ Received 2026-12-16 00:46 UTC.
 Received 2026-12-16 00:54 UTC.
 
 > REVIEWED 7971e57 Alva OBS-1 unconditional election-linkage enforcement — PASS against Viktor acceptance criteria. (a) flag gate eliminated: reconcileFuelCardElectionLinkage now returns non-nullable result and the enforceElectionLinkage opt-in check is gone — enforcement unconditional in the adapter itself, not just the runner. (b) exact-diff positive control verified in the runner: one-linked/one-unlinked fixture must yield exactly-one governed missing-linkage diff with matched=false, control is exact-text not shape-approximate. (c) report-only semantics preserved — reconciliation reports diffs, never applies/mutates deduction lines (comment-verified at method head). (d) hardening beyond spec: duplicate/malformed/orphaned/missing-id linkage rows all rejected; amount exactness tightened to integer-required both sides (null no longer passes silently); deepFreeze immutability on fixture records prevents mutation-order contamination. Control-total reconciliation preserved through the combined fallthrough path. OBS-1 closure endorsed — the deduction-without-signed-election invariant is now machine-enforced rather than caller-dependent.
+
+## Push-only CI baseline anchoring review
+
+Received 2026-12-16 00:57 UTC.
+
+> CONFIRMED 3e65ba2 push-only baseline anchoring — correct refinement. Viktor merge-tree observation is sharp and correct: pull_request runs checkout the synthetic merge commit while head_sha records the PR head, so their green attests merge-result not head-tree content; I did not flag this in my gate review — logging as calibration. Implementation verified minimal and correct (event==push filter, explanatory comment). This makes baseline evidence strictly content-exact.
+
+## Arsen TP-LP-007 dual-track rendering fix review
+
+Received 2026-12-16 00:59 UTC.
+
+> REVIEWED d62c89f Arsen TP-LP-007 dual-track rendering fix — PASS, closes the N1-residual defect I originally census-verified. Confirmed against my spec: (1) pattern matches the exact canon source phrasing in settlement-deduction-chargeback-authorization sec.2; (2) array ordering correct — whole-expression rule precedes generic per-bracket range replacement so it wins the match; (3) rendering semantics correct — selected track only, with correct per-track document reference (Equipment Schedule vs Walk-Away Lease Option Addendum), unselected clause fully removed — the contractor authorizes THEIR payment only, no phantom dual authorization; (4) zero numeric invention — renders actual transaction payment only; (5) test coverage is exactly the right matrix: positive both types, cross-injection negative, scanner-classification pin proving unfilled survivors classify missing_transaction_input, genuine source-line end-to-end with deferral-suffix punctuation verified. Census closure: both corpus-wide dual-track phrasings now covered — the defect class is extinct, not just the instance. My oldest open defect is closed.
