@@ -1,8 +1,10 @@
 import crypto from 'node:crypto';
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
+import { pathToFileURL } from 'node:url';
 import { Client } from 'pg';
 import { loadOperationsEnv } from './env-files';
 import { runRuntimeConformance, writeRuntimeConformanceArtifact, type RuntimeConformanceLane } from './runtime-conformance-harness';
@@ -51,6 +53,21 @@ function scratchUrls(base: LaneUrls, databaseName: string) {
   };
 }
 
+export function createMigrationDirectoryWithoutFile(sourceDirectory: string, excludedFilename: string) {
+  const filenames = fs.readdirSync(sourceDirectory).filter((file) => file.endsWith('.sql')).sort();
+  if (!filenames.includes(excludedFilename)) {
+    throw new Error(`externally applied migration ${excludedFilename} is not present in ${sourceDirectory}`);
+  }
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'lpos-runtime-conformance-migrations-'));
+  let copiedCount = 0;
+  for (const filename of filenames) {
+    if (filename === excludedFilename) continue;
+    fs.copyFileSync(path.join(sourceDirectory, filename), path.join(directory, filename));
+    copiedCount += 1;
+  }
+  return { directory, excludedFilename, copiedCount };
+}
+
 function sanitize(text: string, sensitiveValues: string[]) {
   let output = text;
   for (const value of sensitiveValues) {
@@ -65,7 +82,7 @@ async function connect(connectionString: string) {
   return client;
 }
 
-async function runMigrationAndSeed(databaseName: string, urls: ReturnType<typeof scratchUrls>, sensitiveValues: string[]) {
+async function runMigrationAndSeed(databaseName: string, urls: ReturnType<typeof scratchUrls>, sensitiveValues: string[], migrationDirectory: string) {
   const childEnv = {
     ...process.env,
     DATABASE_URL: urls.lanes.anonymous,
@@ -78,15 +95,16 @@ async function runMigrationAndSeed(databaseName: string, urls: ReturnType<typeof
     SEED_CONTRACTOR_PASSWORD: crypto.randomBytes(24).toString('base64url')
   };
   sensitiveValues.push(childEnv.SEED_OWNER_PASSWORD, childEnv.SEED_CONTRACTOR_PASSWORD);
-  for (const [command, args] of [
-    ['npm', ['run', 'db:migrate']],
-    ['npm', ['run', 'db:seed']]
+  const tsxEntrypoint = path.join(process.cwd(), 'node_modules', 'tsx', 'dist', 'cli.mjs');
+  for (const [label, args] of [
+    ['db:migrate', ['scripts/migrate.ts', '--migration-dir', migrationDirectory]],
+    ['db:seed', ['scripts/seed.ts']]
   ] as const) {
     try {
-      await execFileAsync(command, args, { cwd: process.cwd(), env: childEnv, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 });
+      await execFileAsync(process.execPath, [tsxEntrypoint, ...args], { cwd: process.cwd(), env: childEnv, encoding: 'utf8', maxBuffer: 4 * 1024 * 1024 });
     } catch (error) {
       const typed = error as { stdout?: string; stderr?: string; message?: string };
-      throw new Error(`scratch ${command} ${args.join(' ')} failed for ${databaseName}: ${sanitize(`${typed.stderr ?? ''}\n${typed.stdout ?? ''}\n${typed.message ?? ''}`, sensitiveValues).slice(-2000)}`);
+      throw new Error(`scratch ${label} failed for ${databaseName}: ${sanitize(`${typed.stderr ?? ''}\n${typed.stdout ?? ''}\n${typed.message ?? ''}`, sensitiveValues).slice(-2000)}`);
     }
   }
 }
@@ -197,6 +215,8 @@ async function main() {
   let negativeCreated = false;
   let executionEvidence: ExecutionEvidence | null = null;
   let cleanupProof: CleanupProof | null = null;
+  let preForcedRlsMigrationDirectory: string | null = null;
+  let preForcedRlsMigrationCopiedCount: number | null = null;
 
   try {
     await dropDatabase(admin, positiveDatabase);
@@ -205,7 +225,10 @@ async function main() {
     positiveCreated = true;
 
     const positiveUrls = scratchUrls(base, positiveDatabase);
-    await runMigrationAndSeed(positiveDatabase, positiveUrls, sensitiveValues);
+    const migrationDirectory = createMigrationDirectoryWithoutFile(path.resolve(process.cwd(), 'db/migrations'), path.basename(resolvedMigrationPath));
+    preForcedRlsMigrationDirectory = migrationDirectory.directory;
+    preForcedRlsMigrationCopiedCount = migrationDirectory.copiedCount;
+    await runMigrationAndSeed(positiveDatabase, positiveUrls, sensitiveValues, migrationDirectory.directory);
 
     await admin.query(`create database ${quoteIdentifier(negativeDatabase)} template ${quoteIdentifier(positiveDatabase)}`);
     negativeCreated = true;
@@ -269,6 +292,9 @@ async function main() {
         allCreatedDatabasesAbsent: false
       };
     }
+    if (preForcedRlsMigrationDirectory) {
+      fs.rmSync(preForcedRlsMigrationDirectory, { recursive: true, force: true });
+    }
     await admin.end().catch(() => undefined);
   }
 
@@ -292,7 +318,9 @@ async function main() {
       migration0230: {
         pathBasename: path.basename(resolvedMigrationPath),
         sha256: migration0230Sha256,
-        appliedOnlyToPositiveScratch: true
+        appliedOnlyToPositiveScratch: true,
+        excludedFromBaseMigrationRun: true,
+        baseMigrationFileCount: preForcedRlsMigrationCopiedCount
       },
       positive: {
         verdict: executionEvidence.positiveVerdict,
@@ -314,7 +342,10 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  console.error(error instanceof Error ? error.message.replace(/postgresql?:\/\/[^\s]+/gi, '<redacted-database-url>') : String(error));
-  process.exitCode = 1;
-});
+const entrypoint = process.argv[1] ? pathToFileURL(path.resolve(process.argv[1])).href : undefined;
+if (entrypoint === import.meta.url) {
+  main().catch((error) => {
+    console.error(error instanceof Error ? error.message.replace(/postgresql?:\/\/[^\s]+/gi, '<redacted-database-url>') : String(error));
+    process.exitCode = 1;
+  });
+}

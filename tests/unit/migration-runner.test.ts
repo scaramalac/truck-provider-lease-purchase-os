@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { Pool, type QueryResultRow } from 'pg';
 import { afterEach, describe, expect, it } from 'vitest';
-import { planMigrationFilenames, requireMigrationDatabaseUrl, runMigrations } from '@/scripts/migrate';
+import { migrationDirectoryFromArgv, planMigrationFilenames, requireMigrationDatabaseUrl, runMigrations } from '@/scripts/migrate';
 
 const tempDirs: string[] = [];
 const tempDatabases: string[] = [];
@@ -70,6 +70,20 @@ afterEach(async () => {
   for (const database of tempDatabases.splice(0)) {
     await dropDatabase(database);
   }
+});
+
+describe('migration CLI directory selection', () => {
+  it('defaults to the canonical migration directory unless exactly one explicit directory is supplied', () => {
+    expect(migrationDirectoryFromArgv([])).toBeUndefined();
+    expect(migrationDirectoryFromArgv(['--migration-dir', 'scratch/migrations'])).toBe('scratch/migrations');
+    expect(migrationDirectoryFromArgv(['--migration-dir=scratch/migrations'])).toBe('scratch/migrations');
+  });
+
+  it('fail-closes on missing, empty, or repeated migration directory arguments', () => {
+    expect(() => migrationDirectoryFromArgv(['--migration-dir'])).toThrow(/requires a path/);
+    expect(() => migrationDirectoryFromArgv(['--migration-dir='])).toThrow(/requires a path/);
+    expect(() => migrationDirectoryFromArgv(['--migration-dir', 'one', '--migration-dir', 'two'])).toThrow(/exactly once/);
+  });
 });
 
 describe('migration filename planning', () => {

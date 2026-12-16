@@ -134,6 +134,21 @@ jobs:
             test -n "$url"
             DATABASE_URL="$url" bash deploy/scripts/check-runtime-privileges.sh
           done
+      - id: runtime_conformance_scratch
+        name: Prove runtime conformance in isolated positive/negative scratch databases
+        run: npm run test:runtime-conformance-scratch
+        env:
+          RUNTIME_CONFORMANCE_0230_MIGRATION_PATH: db/migrations/0230_auth_control_plane_forced_rls.sql
+          RUNTIME_CONFORMANCE_0230_SHA256: 5676fb0f2b6ea73be88d50576dd4faafd5671bc17161cc18d4b9b5164d5b018d
+          RUNTIME_CONFORMANCE_ARTIFACT_DIR: .runtime-conformance/current
+          RUNTIME_CONFORMANCE_HEAD_SHA: ${{ github.sha }}
+      - id: gate_c_scan
+        name: Verify pinned Gate-C zero-count scan and positive controls
+        run: |
+          npm run scan:gate-c -- --implementation-commit "$GATE_C_IMPLEMENTATION_COMMIT" --out .gate-c-evidence/gate-c-report.json
+          npm run validate:gate-c-scan
+        env:
+          GATE_C_IMPLEMENTATION_COMMIT: ${{ github.sha }}
       - id: lint
         run: npm run lint
       - id: public_export
@@ -151,6 +166,19 @@ jobs:
         run: npm run test:cut-auth
       - id: build
         run: npm run build
+      - id: frontend_performance
+        name: Collect authenticated frontend performance evidence from the production build
+        run: |
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100 &
+          server_pid=$!
+          trap 'kill $server_pid 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3100/login >/dev/null 2>&1; then break; fi
+            if ! kill -0 $server_pid 2>/dev/null; then echo 'production server exited before readiness'; exit 1; fi
+            sleep 1
+            if [ "$attempt" -eq 60 ]; then echo 'production server readiness timed out'; exit 1; fi
+          done
+          npm run test:frontend-performance
       - id: request_server_environment_probe
         name: Verify request server refuses controlled operations credentials
         run: npm run test:request-server-env

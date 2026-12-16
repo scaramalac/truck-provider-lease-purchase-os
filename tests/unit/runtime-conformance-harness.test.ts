@@ -1,5 +1,8 @@
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { createMigrationDirectoryWithoutFile } from '../../scripts/run-runtime-conformance-scratch';
 import {
   classifyRuntimeConformanceWriteError,
   runtimeConformanceLanes,
@@ -82,6 +85,37 @@ describe('external runtime conformance harness machine contract', () => {
     expect(source).toContain("privilege_acl_denial");
   });
 
+  it('constructs a pre-0230 migration directory that preserves later migrations without the externally applied migration', () => {
+    const sourceDir = fs.mkdtempSync(path.join(os.tmpdir(), 'runtime-conformance-migration-source-'));
+    for (const [filename, sql] of Object.entries({
+      '0001_foundation.sql': 'select 1;',
+      '0230_auth_control_plane_forced_rls.sql': 'select 2;',
+      '0231_enforcement_permission_resolvers_definer.sql': 'select 3;'
+    })) {
+      fs.writeFileSync(path.join(sourceDir, filename), sql);
+    }
+    const created = createMigrationDirectoryWithoutFile(sourceDir, '0230_auth_control_plane_forced_rls.sql');
+    try {
+      expect(created.excludedFilename).toBe('0230_auth_control_plane_forced_rls.sql');
+      expect(created.copiedCount).toBe(2);
+      expect(fs.readdirSync(created.directory).sort()).toEqual(['0001_foundation.sql', '0231_enforcement_permission_resolvers_definer.sql']);
+      expect(fs.readFileSync(path.join(created.directory, '0231_enforcement_permission_resolvers_definer.sql'), 'utf8')).toBe('select 3;');
+    } finally {
+      fs.rmSync(created.directory, { recursive: true, force: true });
+      fs.rmSync(sourceDir, { recursive: true, force: true });
+    }
+  });
+
+  it('fail-closes when the externally applied migration is absent from the source migration directory', () => {
+    const sourceDir = fs.mkdtempSync(path.join(os.tmpdir(), 'runtime-conformance-migration-source-'));
+    fs.writeFileSync(path.join(sourceDir, '0001_foundation.sql'), 'select 1;');
+    try {
+      expect(() => createMigrationDirectoryWithoutFile(sourceDir, '0230_auth_control_plane_forced_rls.sql')).toThrow(/not present/);
+    } finally {
+      fs.rmSync(sourceDir, { recursive: true, force: true });
+    }
+  });
+
   it('machine-pins scratch orchestration positive/negative isolation', () => {
     const source = fs.readFileSync('scripts/run-runtime-conformance-scratch.ts', 'utf8');
     expect(source).toContain('templateCopyBefore0230: true');
@@ -94,6 +128,10 @@ describe('external runtime conformance harness machine contract', () => {
     expect(source).toContain('presentAfterCleanup');
     expect(source).toContain('absentAfterCleanup');
     expect(source).toContain('allCreatedDatabasesAbsent');
+    expect(source).toContain('createMigrationDirectoryWithoutFile');
+    expect(source).toContain('--migration-dir');
+    expect(source).toContain('node_modules');
+    expect(source).toContain('tsx');
     expect(source).not.toContain('dropped = true');
     expect(source.indexOf('template ${quoteIdentifier(positiveDatabase)}')).toBeLessThan(source.indexOf('await applyExternal0230'));
   });

@@ -239,8 +239,27 @@ export async function runMigrations(options: { migrationDir?: string; connection
   }
 }
 
+export function migrationDirectoryFromArgv(argv: string[]) {
+  const values: string[] = [];
+  for (let index = 0; index < argv.length; index += 1) {
+    const arg = argv[index]!;
+    if (arg === '--migration-dir') {
+      const value = argv[index + 1];
+      if (!value || value.startsWith('--')) throw new Error('--migration-dir requires a path');
+      values.push(value);
+      index += 1;
+    } else if (arg.startsWith('--migration-dir=')) {
+      const value = arg.slice('--migration-dir='.length);
+      if (!value) throw new Error('--migration-dir requires a path');
+      values.push(value);
+    }
+  }
+  if (values.length > 1) throw new Error('--migration-dir must be supplied exactly once');
+  return values[0];
+}
+
 export async function main() {
-  await runMigrations();
+  await runMigrations({ migrationDir: migrationDirectoryFromArgv(process.argv.slice(2)) });
 }
 
 const entrypoint = process.argv[1] ? pathToFileURL(path.resolve(process.argv[1])).href : undefined;

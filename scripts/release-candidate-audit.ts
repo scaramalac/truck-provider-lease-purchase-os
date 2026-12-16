@@ -198,6 +198,12 @@ async function publicArtifactInputPaths() {
     '.release-evidence/workflow-step-outcomes.json',
     '.release-evidence/auth-cut-results.json',
     '.release-evidence/integration-contracts.json',
+    '.runtime-conformance/current/scratch-run-summary.json',
+    '.runtime-conformance/current/positive-runtime-conformance.json',
+    '.runtime-conformance/current/negative-control-no-forced-rls.json',
+    '.gate-c-evidence/gate-c-report.json',
+    '.gate-c-evidence/gate-c-summary.json',
+    '.frontend-performance/frontend-performance.json',
     '.deployment-attestation/request-server-environment.json'
   ].filter((filePath) => existsSync(filePath));
   try {
@@ -725,6 +731,24 @@ async function main() {
   if (existsSync('.deployment-attestation/request-server-environment.json')) {
     await copyFile('.deployment-attestation/request-server-environment.json', path.join(evidenceDir, 'request-server-environment.json'));
   }
+  if (existsSync('.runtime-conformance/current/scratch-run-summary.json')) {
+    await copyFile('.runtime-conformance/current/scratch-run-summary.json', path.join(evidenceDir, 'runtime-conformance-scratch-run-summary.json'));
+  }
+  if (existsSync('.runtime-conformance/current/positive-runtime-conformance.json')) {
+    await copyFile('.runtime-conformance/current/positive-runtime-conformance.json', path.join(evidenceDir, 'runtime-conformance-positive.json'));
+  }
+  if (existsSync('.runtime-conformance/current/negative-control-no-forced-rls.json')) {
+    await copyFile('.runtime-conformance/current/negative-control-no-forced-rls.json', path.join(evidenceDir, 'runtime-conformance-negative-control.json'));
+  }
+  if (existsSync('.gate-c-evidence/gate-c-report.json')) {
+    await copyFile('.gate-c-evidence/gate-c-report.json', path.join(evidenceDir, 'gate-c-report.json'));
+  }
+  if (existsSync('.gate-c-evidence/gate-c-summary.json')) {
+    await copyFile('.gate-c-evidence/gate-c-summary.json', path.join(evidenceDir, 'gate-c-summary.json'));
+  }
+  if (existsSync('.frontend-performance/frontend-performance.json')) {
+    await copyFile('.frontend-performance/frontend-performance.json', path.join(evidenceDir, 'frontend-performance.json'));
+  }
 
   const artifactNames = [
     'phase12-release-candidate-audit.json',
@@ -736,7 +760,13 @@ async function main() {
     'integration-contracts.json',
     'request-server-environment.json',
     'synthetic-lifecycle-evidence.json',
-    'performance-smoke.json'
+    'performance-smoke.json',
+    'runtime-conformance-scratch-run-summary.json',
+    'runtime-conformance-positive.json',
+    'runtime-conformance-negative-control.json',
+    'gate-c-report.json',
+    'gate-c-summary.json',
+    'frontend-performance.json'
   ];
   const artifacts = [];
   for (const artifactName of artifactNames) {

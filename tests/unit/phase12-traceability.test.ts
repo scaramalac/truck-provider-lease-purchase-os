@@ -51,12 +51,23 @@ describe('Phase 12 consolidated requirements traceability', () => {
     expect(ci).toContain('bash deploy/scripts/check-runtime-privileges.sh');
     expect(requiredCiOutcomeSteps).toEqual(expect.arrayContaining([
       'host_absolute_path_scan',
+      'runtime_conformance_scratch',
+      'gate_c_scan',
       'cut_auth_suite',
+      'frontend_performance',
       'integration_contracts',
       'request_server_environment_probe',
       'request_server_environment_attestation',
       'request_server_environment_attestation_upload'
     ]));
+    expect(ci).toContain('RUNTIME_CONFORMANCE_0230_MIGRATION_PATH: db/migrations/0230_auth_control_plane_forced_rls.sql');
+    expect(ci).toContain('RUNTIME_CONFORMANCE_0230_SHA256: 5676fb0f2b6ea73be88d50576dd4faafd5671bc17161cc18d4b9b5164d5b018d');
+    expect(ci).toContain('RUNTIME_CONFORMANCE_ARTIFACT_DIR: .runtime-conformance/current');
+    expect(ci).toContain('npm run test:runtime-conformance-scratch');
+    expect(ci).toContain('npm run scan:gate-c -- --implementation-commit "$GATE_C_IMPLEMENTATION_COMMIT" --out .gate-c-evidence/gate-c-report.json');
+    expect(ci).toContain('npm run validate:gate-c-scan');
+    expect(ci).toContain('node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100');
+    expect(ci).toContain('npm run test:frontend-performance');
     const plan = readFileSync('docs/phase12-rc-validation-plan.md', 'utf8');
     const planStepListLine = plan.split(/\r?\n/).find((line) => line.startsWith('`checkout`'));
     const planStepIds = [...(planStepListLine ?? '').matchAll(/`([^`]+)`/g)].map((match) => match[1]);
@@ -65,6 +76,19 @@ describe('Phase 12 consolidated requirements traceability', () => {
     expect(integrationContractSource).toContain(".release-evidence");
     expect(integrationContractSource).toContain("integration-contracts.json");
     expect(source).toContain("'integration-contracts.json'");
+    for (const artifactName of [
+      'runtime-conformance-scratch-run-summary.json',
+      'runtime-conformance-positive.json',
+      'runtime-conformance-negative-control.json',
+      'gate-c-report.json',
+      'gate-c-summary.json',
+      'frontend-performance.json'
+    ]) {
+      expect(source).toContain(`'${artifactName}'`);
+    }
+    expect(source).toContain('.runtime-conformance/current/scratch-run-summary.json');
+    expect(source).toContain('.gate-c-evidence/gate-c-report.json');
+    expect(source).toContain('.frontend-performance/frontend-performance.json');
     expect(ci).toContain('phase12-release-candidate-audit-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}');
     expect(ci).toContain('path: .release-evidence');
     expect(ci).toContain('include-hidden-files: true');

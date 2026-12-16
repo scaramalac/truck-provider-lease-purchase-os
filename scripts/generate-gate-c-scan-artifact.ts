@@ -177,8 +177,7 @@ function coreArtifact(rootInput: string, integrationBaselineSha: string, impleme
 }
 
 function copyScannerOutside(root: string, dependencyRoot = root) {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'gate-c-scanner-'));
-  fs.symlinkSync(path.join(dependencyRoot, 'node_modules'), path.join(directory, 'node_modules'), 'dir');
+  const directory = fs.mkdtempSync(path.join(dependencyRoot, '.gate-c-scanner-'));
   for (const file of scannerFiles) {
     const destination = path.join(directory, file);
     fs.mkdirSync(path.dirname(destination), { recursive: true });
@@ -187,9 +186,9 @@ function copyScannerOutside(root: string, dependencyRoot = root) {
   return directory;
 }
 
-function runOutsideScan(root: string, baseline: string, implementationCommit: string, copiedRoot: string) {
+function runOutsideScan(root: string, baseline: string, implementationCommit: string, copiedRoot: string, tsxCliPath: string) {
   const script = path.join(copiedRoot, 'scripts/generate-gate-c-scan-artifact.ts');
-  return execFileSync('npx', ['tsx', script, '--scan-core', '--root', root, '--baseline', baseline, '--implementation-commit', implementationCommit], {
+  return execFileSync(process.execPath, [tsxCliPath, script, '--scan-core', '--root', root, '--baseline', baseline, '--implementation-commit', implementationCommit], {
     cwd: root,
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
@@ -226,8 +225,9 @@ if (parsed.get('scan-core')) {
     scanRoot = temporaryWorktree;
   }
   const copiedRoot = copyScannerOutside(scanRoot, root);
-  const first = runOutsideScan(scanRoot, baseline, implementationCommit, copiedRoot);
-  const second = runOutsideScan(scanRoot, baseline, implementationCommit, copiedRoot);
+  const tsxCliPath = path.join(root, 'node_modules', 'tsx', 'dist', 'cli.mjs');
+  const first = runOutsideScan(scanRoot, baseline, implementationCommit, copiedRoot, tsxCliPath);
+  const second = runOutsideScan(scanRoot, baseline, implementationCommit, copiedRoot, tsxCliPath);
   const byteIdentical = first === second;
   const core = JSON.parse(first) as Record<string, unknown>;
   const artifact: Record<string, unknown> = {
@@ -245,10 +245,11 @@ if (parsed.get('scan-core')) {
   const outPath = String(parsed.get('out') ?? 'docs/evidence/gate-c-final-zero-count-scan.json');
   fs.mkdirSync(path.dirname(path.resolve(root, outPath)), { recursive: true });
   fs.writeFileSync(path.resolve(root, outPath), output);
+  fs.rmSync(copiedRoot, { recursive: true, force: true });
+  if (temporaryWorktree) execFileSync('git', ['-C', root, 'worktree', 'remove', '--force', temporaryWorktree], { stdio: ['ignore', 'ignore', 'pipe'] });
   if (!byteIdentical) {
     console.error('Gate-C scan reproducibility failure: independent canonical JSON runs differ');
     process.exit(1);
   }
-  if (temporaryWorktree) execFileSync('git', ['-C', root, 'worktree', 'remove', '--force', temporaryWorktree], { stdio: ['ignore', 'ignore', 'pipe'] });
   console.log(JSON.stringify({ out: outPath, artifact_payload_sha256: artifact.artifact_payload_sha256, byte_identical: byteIdentical }, null, 2));
 }
