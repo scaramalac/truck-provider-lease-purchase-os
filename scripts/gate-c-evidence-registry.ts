@@ -2320,7 +2320,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-101",
     file: "scripts/run-runtime-conformance-scratch.ts",
-    line: 104,
+    line: 122,
     sqlSha256: "c58a52922fa19e6528f5271d78e67b5591b7066680be0c8d4491cb67585b65d4",
     wrapper: "unwrapped",
     targetTables: [],
@@ -2337,7 +2337,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-102",
     file: "scripts/run-runtime-conformance-scratch.ts",
-    line: 115,
+    line: 133,
     sqlSha256: "126b8508fd22399ee89b81750da2f2c292485fd835b8dd050a69370b3cd50bab",
     wrapper: "unwrapped",
     targetTables: [],
@@ -2354,7 +2354,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-103",
     file: "scripts/run-runtime-conformance-scratch.ts",
-    line: 204,
+    line: 224,
     sqlSha256: "1b302add829456a54de6093a0f4c0bda7ed6ab58623dcf6444c46a0ca6ac0343",
     wrapper: "unwrapped",
     targetTables: [],
@@ -2371,7 +2371,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-104",
     file: "scripts/run-runtime-conformance-scratch.ts",
-    line: 210,
+    line: 233,
     sqlSha256: "5edddb1e7c4aef35ec46d9bd91b34d4d78114ece4d46814f3a604b9986388713",
     wrapper: "unwrapped",
     targetTables: [],

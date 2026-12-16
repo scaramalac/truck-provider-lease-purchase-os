@@ -252,6 +252,8 @@ export function migrationDirectoryFromArgv(argv: string[]) {
       const value = arg.slice('--migration-dir='.length);
       if (!value) throw new Error('--migration-dir requires a path');
       values.push(value);
+    } else {
+      throw new Error(`unknown migration argument: ${arg}`);
     }
   }
   if (values.length > 1) throw new Error('--migration-dir must be supplied exactly once');

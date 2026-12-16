@@ -83,6 +83,8 @@ describe('migration CLI directory selection', () => {
     expect(() => migrationDirectoryFromArgv(['--migration-dir'])).toThrow(/requires a path/);
     expect(() => migrationDirectoryFromArgv(['--migration-dir='])).toThrow(/requires a path/);
     expect(() => migrationDirectoryFromArgv(['--migration-dir', 'one', '--migration-dir', 'two'])).toThrow(/exactly once/);
+    expect(() => migrationDirectoryFromArgv(['--migrationdir', 'scratch/migrations'])).toThrow(/unknown migration argument/);
+    expect(() => migrationDirectoryFromArgv(['scratch/migrations'])).toThrow(/unknown migration argument/);
   });
 });
 
