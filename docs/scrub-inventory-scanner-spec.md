@@ -44,6 +44,7 @@ Every run records mode, commit/tree/blob identifiers where available, scanner ve
    - unknown/large/binary files by metadata and hash unless extraction is approved.
 4. Preserve original bytes for hashing. Matching may use Unicode-normalised/case-folded copies, but findings cite original path, line, column, and byte range.
 5. Extraction failures and truncation limits are emitted as coverage findings with severity at least `medium`.
+6. Binary classification is itself a scan decision, never a silent skip. Every file classified binary/not-extracted MUST be emitted as an explicit coverage record (path, size, hash, classification rationale) in the scan output, and the scan summary MUST reconcile: files enumerated = files text-scanned + files coverage-recorded. Any file absent from both counts is a scanner defect. Rationale: the Viktor S-1 red-team evasion (lane-evidence/viktor/scrub-inventory-nul-evasion-a9c563c.md) proved a single NUL byte could classify a buffer as binary with no coverage record, making embedded secrets invisible; positive control `pc.nul-binary-coverage` — a text file containing a planted sensitive-control string plus one NUL byte — must still produce a coverage record referencing the file, and the reconciliation count must remain exact.
 
 ## 4A. Encoding and obfuscation equivalence classes
 
