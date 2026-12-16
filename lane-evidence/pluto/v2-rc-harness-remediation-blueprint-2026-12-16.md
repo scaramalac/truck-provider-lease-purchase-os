@@ -4,6 +4,18 @@
 **Scope:** exact minimal remediation design for `lib/phase12-ci-gate-evidence.ts`, `scripts/validate-phase12-ci-gate-evidence.ts`, and `tests/unit/phase12-ci-gate-evidence.test.ts` only. This is a blueprint, not implementation. No application/test/migration files were edited.
 **Routing context:** CTO `13ffdfc` assigns implementation to Alva; Viktor primary and Angel corroboration re-probe only after heavy validation.
 
+## Publication-time implementation-state refresh
+
+This blueprint was drafted against `96e1add839120ed00ceb6fdab15a9c7d96c13cb4`; before publication the integration branch advanced through `cc411c52d5d6edc3bcf20c04265b714bd67c4849`. Relevant landed changes:
+
+- Viktor's failover re-probe `5f91ecd` independently confirmed the capitalization blocker as F1, found the empty-chain/depth vacuity F2, and left broader chain semantics/provenance open.
+- `bbce932` lowercases future gate log output; heavy validation was still in progress at publication time.
+- `9c80d21` implements case-insensitive extraction and the non-empty-chain fail-closed invariant.
+- `a1b6332` implements normalized workflow-log corroboration for historical capitalized lines and positive-integer `--chain-depth` validation. Its focused suite is reported 22/22, but heavy CI was still in progress at publication time.
+- `f881eee` records Noe's live collector confirmation against green heavy run `49765830058`/`f60e60d`: historical capitalized extraction is now empirically closed (`changesGateRunHeavy=true`, workflow-log source, one matched line, hash binding present). The remaining live failure is chain completeness/semantics, exactly the open scope below.
+
+Therefore sections 1A/1B and the parser/log controls below are now **verification targets for already-landed code**, not new implementation work. The remaining pre-freeze blueprint scope is principally V2-RC-02 own-push-diff chain semantics plus full termination provenance, and V2-RC-04 artifact self-provenance. Nothing in the landed F1/F2 fixes closes those broader items.
+
 ## Current-state correction
 
 CTO direct commit `bbce932c6afd698e827ac2ba69e77cb06f76e903` already changed `scripts/ci-heavy-gate.py` to print lowercase `run_heavy=true/false`. At the observed commit, heavy CI for `bbce932` was still in progress, so closure is implementation-only until that run completes. That gate-side fix is necessary, but the collector should still normalize case because historical production logs contain Python-capitalized `run_heavy=True/False`, and the normalization cost is two lines with no semantic widening.
@@ -14,11 +26,11 @@ The minimal pre-freeze patch below therefore treats V2-RC-01 as **closeout harde
 
 Required now:
 
-1. production-faithful `run_heavy` parsing and evaluator corroboration;
-2. own-push-diff evidence-only fast-path chain semantics;
-3. explicit chain termination/completeness provenance sufficient to make depth exhaustion fail closed and non-vacuous;
-4. collector/evaluator self-provenance in the generated artifact;
-5. test fixtures and controls proving all four.
+1. production-faithful `run_heavy` parsing and evaluator corroboration — **implemented by `9c80d21`/`a1b6332`, pending heavy validation and re-probe**;
+2. own-push-diff evidence-only fast-path chain semantics — **open**;
+3. explicit chain termination/completeness provenance sufficient to make depth exhaustion fail closed and non-vacuous — **partially implemented for empty/invalid depth; full terminal semantics open**;
+4. collector/evaluator self-provenance in the generated artifact — **open**;
+5. test fixtures and controls proving all four — **parser/depth controls partly landed; chain/provenance controls open**.
 
 Explicitly deferred as nice-to-have:
 
@@ -28,6 +40,8 @@ Explicitly deferred as nice-to-have:
 Do not expand the pre-freeze implementation into those deferred items.
 
 ## 1. `lib/phase12-ci-gate-evidence.ts` — exact minimal changes
+
+**Freshness note:** the parser/corroboration changes in 1A/1B have already landed in substantively equivalent form in `9c80d21`/`a1b6332`. Treat those subsections as the acceptance oracle and do not churn the landed implementation merely to match this wording. The remaining new implementation in this file is 1C/1D/1E/1F/1G.
 
 ### 1A. Normalize real `run_heavy` capitalization
 
