@@ -230,19 +230,28 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
         status: stringField(record.payload, 'envelopeStatus') ?? stringField(record.payload, 'status'),
         documentSha256: stringField(record.payload, 'documentHash') ?? stringField(record.payload, 'documentSha256')
       }));
-    const matches = (left: typeof localRows[number], right: typeof providerRows[number]) =>
-      Boolean(
-        (left.providerEnvelopeId && left.providerEnvelopeId === right.providerEnvelopeId) ||
-        (left.signatureEnvelopeId && left.signatureEnvelopeId === right.signatureEnvelopeId) ||
-        (left.documentInstanceId && left.documentInstanceId === right.documentInstanceId)
-      );
+    const identityKeys = ['providerEnvelopeId', 'signatureEnvelopeId', 'documentInstanceId'] as const;
+    const sharesIdentity = (left: typeof localRows[number], right: typeof providerRows[number]) =>
+      identityKeys.some((key) => left[key] && right[key] && left[key] === right[key]);
+    const compatibleIdentity = (left: typeof localRows[number], right: typeof providerRows[number]) =>
+      identityKeys.every((key) => !left[key] || !right[key] || left[key] === right[key]);
+    const matches = (left: typeof localRows[number], right: typeof providerRows[number]) => sharesIdentity(left, right) && compatibleIdentity(left, right);
     const differences: string[] = [];
     for (const local of localRows) {
-      const provider = providerRows.find((row) => matches(local, row));
-      if (!provider) {
-        differences.push(`legal document instance ${local.documentInstanceId ?? local.providerEnvelopeId ?? 'unknown'} has no provider envelope`);
+      const providers = providerRows.filter((row) => matches(local, row));
+      const contradictory = providerRows.filter((row) => sharesIdentity(local, row) && !compatibleIdentity(local, row));
+      for (const row of contradictory) {
+        differences.push(`envelope ${row.providerEnvelopeId} composite identity conflicts with legal required-document state`);
+      }
+      if (providers.length === 0) {
+        if (!contradictory.length) differences.push(`legal document instance ${local.documentInstanceId ?? local.providerEnvelopeId ?? 'unknown'} has no provider envelope`);
         continue;
       }
+      if (providers.length > 1) {
+        differences.push(`legal document instance ${local.documentInstanceId ?? local.providerEnvelopeId ?? 'unknown'} has duplicate provider envelope states`);
+        continue;
+      }
+      const provider = providers[0]!;
       if (local.status && provider.status && local.status !== provider.status) differences.push(`envelope ${provider.providerEnvelopeId} status differs: legal=${local.status} provider=${provider.status}`);
       if (local.documentSha256 && provider.documentSha256 && local.documentSha256 !== provider.documentSha256) differences.push(`envelope ${provider.providerEnvelopeId} document hash differs`);
       // B-1 consent-state reconciliation: signature evidence must rest on current
@@ -262,7 +271,7 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
       }
     }
     for (const provider of providerRows) {
-      if (!localRows.some((row) => matches(row, provider))) differences.push(`provider envelope ${provider.providerEnvelopeId} has no legal required-document state`);
+      if (!localRows.some((row) => sharesIdentity(row, provider))) differences.push(`provider envelope ${provider.providerEnvelopeId} has no legal required-document state`);
     }
     return { matched: differences.length === 0, expected: totals(localRows), actual: totals(providerRows), differences };
   }
@@ -346,8 +355,10 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
     // settlement-export rows as read-only diffs; it never applies or mutates
     // settlement state. Control totals mismatches surface as differences and are
     // never auto-applied in either direction.
-    if (!request.payload || !Array.isArray(request.payload.settlementImportProjection)) return null;
-    const localRows = objectRows(request.payload.settlementImportProjection).map((row) => ({
+    if (!request.payload || !Object.prototype.hasOwnProperty.call(request.payload, 'settlementImportProjection')) return null;
+    const projectionSource = request.payload.settlementImportProjection;
+    const malformedProjection = !Array.isArray(projectionSource) || projectionSource.some((row) => typeof row !== 'object' || row === null || Array.isArray(row));
+    const localRows = objectRows(projectionSource).map((row) => ({
       settlementExportExternalRecordId: stringField(row, 'settlementExportExternalRecordId'),
       loadExternalRecordId: stringField(row, 'loadExternalRecordId'),
       dispatchExternalRecordId: stringField(row, 'dispatchExternalRecordId'),
@@ -365,21 +376,53 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
         amountCents: typeof record.payload.amountCents === 'number' ? record.payload.amountCents : null,
         revisionIdentifier: record.revisionIdentifier
       }));
+
+    type SettlementRow = typeof localRows[number];
+    const groupBySettlementId = (rows: SettlementRow[]) => {
+      const grouped = new Map<string, SettlementRow[]>();
+      for (const row of rows) {
+        if (!row.settlementExportExternalRecordId) continue;
+        const matches = grouped.get(row.settlementExportExternalRecordId) ?? [];
+        matches.push(row);
+        grouped.set(row.settlementExportExternalRecordId, matches);
+      }
+      return grouped;
+    };
+    const localBySettlementId = groupBySettlementId(localRows);
+    const providerBySettlementId = groupBySettlementId(providerRows);
+    const duplicateLocalIds = [...localBySettlementId.entries()].filter(([, rows]) => rows.length > 1).map(([id]) => id);
+    const duplicateProviderIds = [...providerBySettlementId.entries()].filter(([, rows]) => rows.length > 1).map(([id]) => id);
+    const ambiguousIds = new Set([...duplicateLocalIds, ...duplicateProviderIds]);
     const differences: string[] = [];
+    if (malformedProjection) differences.push('settlement import projection contains malformed rows');
+    for (const id of duplicateLocalIds) differences.push(`settlement export ${id} has duplicate settlement import projection rows`);
+    for (const id of duplicateProviderIds) differences.push(`settlement export ${id} has duplicate provider settlement export states`);
+
     for (const local of localRows) {
-      const provider = providerRows.find((row) => row.settlementExportExternalRecordId === local.settlementExportExternalRecordId);
-      if (!provider) {
-        differences.push(`settlement import row ${local.settlementExportExternalRecordId ?? 'unknown'} has no provider settlement export`);
+      if (!local.settlementExportExternalRecordId) {
+        differences.push('settlement import projection row missing settlement export external record id');
         continue;
       }
-      if (local.revisionIdentifier && provider.revisionIdentifier && local.revisionIdentifier !== provider.revisionIdentifier) {
-        differences.push(`settlement export ${provider.settlementExportExternalRecordId} revision differs: import=${local.revisionIdentifier} provider=${provider.revisionIdentifier}`);
+      if (ambiguousIds.has(local.settlementExportExternalRecordId)) continue;
+      const provider = providerBySettlementId.get(local.settlementExportExternalRecordId)?.[0];
+      if (!provider) {
+        differences.push(`settlement import row ${local.settlementExportExternalRecordId} has no provider settlement export`);
+        continue;
+      }
+      if (local.revisionIdentifier !== provider.revisionIdentifier) {
+        differences.push(`settlement export ${provider.settlementExportExternalRecordId} revision differs: import=${local.revisionIdentifier ?? 'missing'} provider=${provider.revisionIdentifier ?? 'missing'}`);
       }
       if (!Number.isInteger(local.amountCents) || !Number.isInteger(provider.amountCents) || local.amountCents !== provider.amountCents) {
-        differences.push(`settlement export ${provider.settlementExportExternalRecordId} amount differs: import=${local.amountCents} provider=${provider.amountCents}`);
+        differences.push(`settlement export ${provider.settlementExportExternalRecordId} amount differs: import=${local.amountCents ?? 'missing'} provider=${provider.amountCents ?? 'missing'}`);
       }
-      if (local.loadExternalRecordId && provider.loadExternalRecordId && local.loadExternalRecordId !== provider.loadExternalRecordId) {
+      if (local.loadExternalRecordId !== provider.loadExternalRecordId) {
         differences.push(`settlement export ${provider.settlementExportExternalRecordId} load linkage differs`);
+      }
+      if (local.dispatchExternalRecordId !== provider.dispatchExternalRecordId) {
+        differences.push(`settlement export ${provider.settlementExportExternalRecordId} dispatch linkage differs`);
+      }
+      if (local.contractorExternalRecordId !== provider.contractorExternalRecordId) {
+        differences.push(`settlement export ${provider.settlementExportExternalRecordId} contractor linkage differs`);
       }
     }
     for (const provider of providerRows) {

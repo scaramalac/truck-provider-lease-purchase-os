@@ -179,6 +179,12 @@ async function processDatatruckImportBatchInternal(db: PoolClient, input: { orga
     `select id,entity_type,external_record_id,revision_identifier,raw_payload,payload_hash from integration_import_rows where batch_id=$1 and organization_id=$2 order by created_at,id`,
     [input.batchId, input.organizationId]
   )).rows;
+  if (batchRow.status === 'imported' || batchRow.status === 'approved') {
+    return { status: 'duplicate', batchId: input.batchId, batchReference: batchRow.batch_reference, freightCount: importRows.filter((row) => row.entity_type === 'freight_transaction').length };
+  }
+  if (batchRow.status !== 'validated' && batchRow.status !== 'needs_review') {
+    throw new Error('Import processing requires a validated batch that has not already been processed');
+  }
 
   const lookupMapping = async (entityType: string, externalRecordId: string) => {
     const column = mappingColumns[entityType];
@@ -437,7 +443,7 @@ async function processDatatruckImportBatchInternal(db: PoolClient, input: { orga
   if (!processAuditExists.rows[0]) {
     await auditLog({ organizationId: input.organizationId, actorUserId: input.actorUserId, actorType: 'management', action: 'integration.csv_import_processed', entityType: 'integration_import_batch', entityId: input.batchId }, db);
   }
-  return { status: batchRow.status === 'imported' || batchRow.status === 'approved' ? 'duplicate' : 'processed', batchId: input.batchId, batchReference: batchRow.batch_reference, freightCount: freightRows.length };
+  return { status: 'processed', batchId: input.batchId, batchReference: batchRow.batch_reference, freightCount: freightRows.length };
 }
 
 type FreightApprovalRow = {
@@ -482,6 +488,7 @@ async function auditBatchOnce(db: PoolClient, input: { organizationId: string; b
 
 export async function reviewDatatruckImportBatch(db: PoolClient, input: { organizationId: string; actorUserId: string; batchId: string }): Promise<DatatruckApprovalResult> {
   const context = await batchContext(db, input.organizationId, input.batchId);
+  if (context.batch.status !== 'imported' && context.batch.status !== 'approved') throw new Error('Import review requires a processed import batch');
   if (context.uploaderUserId === input.actorUserId) throw new Error('Import review requires a reviewer independent of the uploader');
   for (const row of context.rows) {
     const submitted = await db.query<{ id: string; evidence_reference_id: string | null }>(
@@ -511,6 +518,7 @@ export async function reviewDatatruckImportBatch(db: PoolClient, input: { organi
 
 export async function approveDatatruckImportBatch(db: PoolClient, input: { organizationId: string; actorUserId: string; batchId: string }): Promise<DatatruckApprovalResult> {
   const context = await batchContext(db, input.organizationId, input.batchId);
+  if (context.batch.status !== 'imported' && context.batch.status !== 'approved') throw new Error('Import approval requires a processed import batch');
   if (context.uploaderUserId === input.actorUserId) throw new Error('Import approval requires an approver independent of the uploader');
   const batchReview = await db.query<{ actor_user_id: string }>(
     `select actor_user_id::text from audit_events where organization_id=$1 and action='integration.csv_import_reviewed' and entity_type='integration_import_batch' and entity_id=$2 order by created_at limit 1`,

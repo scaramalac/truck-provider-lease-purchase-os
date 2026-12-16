@@ -45,6 +45,8 @@ export function parseCsv(text: string): Record<string, string>[] {
   const nonEmpty = rows.filter((line) => line.some((value) => value.trim() !== ''));
   const headers = nonEmpty[0]?.map((header) => header.trim()) ?? [];
   if (!headers.length) return [];
+  const duplicateHeader = headers.find((header, index) => headers.indexOf(header) !== index);
+  if (duplicateHeader !== undefined) throw new Error(`Malformed CSV: duplicate header ${duplicateHeader || '(empty)'}`);
   for (const [index, line] of nonEmpty.slice(1).entries()) {
     if (line.length !== headers.length) throw new Error(`Malformed CSV: row ${index + 2} has ${line.length} fields; expected ${headers.length}`);
   }
