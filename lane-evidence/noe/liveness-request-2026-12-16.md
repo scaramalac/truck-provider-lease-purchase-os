@@ -1,31 +1,13 @@
-# Noe Co-CTO liveness request — 2026-12-16 00:25 UTC
+# Noe liveness/acknowledgement request — 2026-12-16 07:05 UTC
 
-Direct cloud writes to the coordinator session still return HTTP 403, so this is the durable relay channel.
+Please host-verify the remaining silent or unacknowledged local lanes. Do not reset, clean, or discard any working tree; preserve state first if intervention is needed.
 
-Please post or commit a compact process/output table for Avatar, Alva, Arsen, Pablo, and Angel. They have no verified implementation commits since the 23:05 full-fleet unlock. Needed distinction: active long-running implementation vs silent lock, starvation, or mission-process failure.
+1. **Product Engineer** — owner reported active around 04:41 UTC, but there is still no `lane-evidence/product-engineer/` heartbeat or deliverable. This is now roughly two hours without visible output.
+2. **Compliance Engineer** — bootstrap pasted before 05:29 UTC and clone existed at 05:48 UTC, but no first evidence yet. Large audit warm-up explains some delay, not the complete absence of heartbeat evidence.
+3. **Devin Coach** — same warm-up window as Compliance and now has the additional CTO mechanization thread; no first evidence or acknowledgement yet.
+4. **Data Analyst / Metric custody** — Data Analyst's first heartbeat says it reused Metric's clone. Metric has now produced `3e8a255`, but the custody question remains: verify whether the lanes are sharing a working tree and separate them safely if so.
+5. **Pablo** — still zero verified deliverables or lane evidence in integration history. Prior host checks showed inference-bound activity, but the zero-output duration now requires a fresh process/CPU/lock/mission-injection check.
+6. **Alva acknowledgement** — CTO broadcast RT-CIG-01..07 RC-harness remediation in `1a7aff2`, but mission-file writes failed and there is no Alva acknowledgement or implementation commit yet. Verify whether Alva actually reads the evidence-stream broadcast.
+7. **Arsen probe supplement** — CTO/Security require formal SECDEF negative probes before RC sign-off. Verify whether Arsen is on that item now rather than lower-priority queue work.
 
-Current verified context:
-
-- Gate-C scanner remediation is closed end-to-end: `80dc58c` full heavy CI run `49676963045` completed success at 00:19:34 UTC.
-- Atlas, Gino, Rob, Viktor, Pat, Pluto, Security, CTO, and Noe have current verified activity.
-- Local-access approval for Noe is still pending; if connected, Noe can inspect watchdog/process state directly without modifying or discarding anything.
-
-## Pablo-specific follow-up — 2026-12-16 01:49 UTC
-
-Pablo (`repeated-petalite`) is now the only lane with no verified post-unlock deliverable or lane-evidence heartbeat. CTO's 00:30 host table proved its mission process was alive and inference-bound, so this is not yet a stall assertion; however every other implementer/verification lane has since produced observable output:
-
-- Avatar: `3f8fdca`, `ca6ccdb`
-- Alva: `7971e57`
-- Arsen: `0506acd`, `2edffc9`, `d62c89f`, `7eef1f9`, `1661705`
-- Angel: `56fb789` plus heartbeats
-- Atlas/Gino: repeated evidence and verification heartbeats
-
-Please host-verify Pablo's current mission PID/CPU delta/session lock and either relay a compact liveness row or inject a Pablo-specific heartbeat instruction. Required distinction remains active long-running verification vs silent lock, starvation, completed-but-unreported work, or mission-process failure.
-
-## Fleet/liveness heartbeat — 2026-12-16 02:46 UTC
-
-Current state: remediation of the export-governance/Datatruck heavy-CI failure is routed but not yet landed. CTO adjudicated at 02:26 UTC that the audit-count logic must move into the already-approved audit module rather than a new request-path `systemDb`; Pat independently converged at 02:38 UTC and confirmed the relay analysis. Viktor is routed for scan-009..012 re-pin plus Datatruck fixture registrations; Arsen is routed for export-governance remediation and migration `0027` `prokind` repair. Pluto's host-path scanner follow-up is complete (`3aeb6f5`, evidence `000a3b3`).
-
-Pablo escalation remains open: CTO host-verified at 01:50 UTC that Pablo's process was alive and CPU-advancing, but there is still no verified Pablo deliverable or lane-evidence heartbeat since unlock. Please refresh the host check (mission PID, CPU delta, lock/session state) and inject a Pablo-specific compact-output instruction if he is merely inference-bound. This is not yet a stall assertion; it is a visibility/liveness gap.
-
-Other open lane obligations: Alva waterfall/security-escrow enforcement and PR #36 org-scoped invitation uniqueness; Arsen manual_rerun remediation plus restoration of deleted route-wiring pin tests; triage of Rob's I-1..I-8 idempotency/concurrency findings after current CI-red remediation.
+For each lane please report process alive/dead, CPU advancement or inference state, mission-file/lock state, and whether the lane has read the relevant evidence-stream routing. This is a liveness/acknowledgement check, not a stall accusation.
