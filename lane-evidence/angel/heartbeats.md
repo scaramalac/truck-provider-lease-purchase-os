@@ -201,3 +201,12 @@ last commit is the evidence bundle, not a stall.
   Note: several lanes' -r processes have exited since earlier checks (avatar/pat not detected) —
   -r sessions respawn per invocation so absence!=dead. Data-analyst clone collision confirmed real
   per CTO (writes inside lane-evidence/gino/ — own-clone remediation routed).
+
+## 2025-XX continuous-verification cycle (tip 3c4c98f)
+- **RC-G24 complete**: UAT G00–G09 + EG-01..EG-37 all pass-shaped — 47 evidence files with dispositions, screenshots throughout. Remaining partial-scope note only on G03 (management-side; honestly scoped).
+- **`c393d9a` — 0027 prokind closure finalized**: same `prokind='f'` fix plus explanatory comment + static regression ratchet (`migration-prokind-scan.test.ts`) scanning ALL migrations for owner-filtered pg_proc scans driving ALTER FUNCTION without prokind restriction, with vacuity negative control. Commit independently cites my environment-bound diagnosis: extension objects owned by bootstrap superuser → scan is owner-matched only when migration user is superuser; CI's non-superuser `lpos_ci` incidentally masked it. Ratchet suite PASS locally.
+- **`9d734d4` accounting-export orphan-check escape closed**: provider journal_entry missing payload.batchExternalRecordId → compositeKey=null escaped the orphan report behind a key-truthiness guard — same silent-skip class as scanner vacuity; now explicitly diffed like the projection side.
+- **`41b63a4` ELD/GPS null-normalization aligned** projection↔provider (stringField empty-string→null canonicalization asymmetry).
+- **48/48 tests green** locally: prokind ratchet + journal-export + eld-gps suites.
+- **`07fd59d` data-analyst pinned evidence line endings** — same CRLF fragility class as my standing `sha256Text` flag.
+- Standing flags: RC-harness fail-open (release-tester), I-1..I-8 concurrency (I-1/I-2 priority), `security_escrow` sim fixture, `sha256Text` CRLF, Q6 waterfall.
