@@ -350,7 +350,7 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
       if (local.revisionIdentifier && provider.revisionIdentifier && local.revisionIdentifier !== provider.revisionIdentifier) {
         differences.push(`settlement export ${provider.settlementExportExternalRecordId} revision differs: import=${local.revisionIdentifier} provider=${provider.revisionIdentifier}`);
       }
-      if (local.amountCents !== null && provider.amountCents !== null && local.amountCents !== provider.amountCents) {
+      if (!Number.isInteger(local.amountCents) || !Number.isInteger(provider.amountCents) || local.amountCents !== provider.amountCents) {
         differences.push(`settlement export ${provider.settlementExportExternalRecordId} amount differs: import=${local.amountCents} provider=${provider.amountCents}`);
       }
       if (local.loadExternalRecordId && provider.loadExternalRecordId && local.loadExternalRecordId !== provider.loadExternalRecordId) {
@@ -426,7 +426,7 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
         : this.capabilities.provider === 'tms_provider'
           ? this.reconcileTmsSettlementExport(request)
           : null;
-    if (specialized && !(this.capabilities.provider === 'fuel_card' && request.expectedControlTotals)) {
+    if (specialized && !((this.capabilities.provider === 'fuel_card' || this.capabilities.provider === 'tms_provider') && request.expectedControlTotals)) {
       return { outcome: 'success', synthetic: true, production: false, value: specialized };
     }
     if (!request.expectedControlTotals) return failure('control_totals_required', 'reconciliation requires expected control totals');
@@ -440,7 +440,7 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
     const differences = [
       ...(actual.recordCount === request.expectedControlTotals.recordCount ? [] : [`recordCount expected ${request.expectedControlTotals.recordCount} but provider fixture has ${actual.recordCount}`]),
       ...(actual.payloadSha256 === request.expectedControlTotals.payloadSha256 ? [] : ['payload hash mismatch']),
-      ...(this.capabilities.provider === 'fuel_card' && specialized ? specialized.differences : [])
+      ...((this.capabilities.provider === 'fuel_card' || this.capabilities.provider === 'tms_provider') && specialized ? specialized.differences : [])
     ];
     return {
       outcome: 'success',

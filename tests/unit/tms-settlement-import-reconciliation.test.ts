@@ -203,6 +203,46 @@ describe('TMS settlement-import reconciliation edge cases', () => {
       expect(after.value.records).toEqual(before.value.records);
     });
 
+    it('merges projection and control-total verification when both are supplied instead of silently ignoring totals', async () => {
+      const adapter = createMockIntegrationProviderAdapter('tms_provider', fixture);
+      const pull = await adapter.pull(tmsRequest('pull'));
+      if (pull.outcome !== 'success') throw new Error('expected success');
+      const bothClean = await adapter.reconcile({
+        ...tmsRequest('reconcile'),
+        expectedControlTotals: pull.value.controlTotals,
+        payload: { settlementImportProjection: [{ settlementExportExternalRecordId: 'tms-phase14-settlement-001', loadExternalRecordId: 'tms-phase14-load-001', dispatchExternalRecordId: 'tms-phase14-dispatch-001', contractorExternalRecordId: 'dt-phase14-contractor-001', amountCents: 125000, revisionIdentifier: 'rev-1' }] }
+      });
+      if (bothClean.outcome !== 'success') throw new Error('expected success');
+      expect(bothClean.value.matched).toBe(true);
+      const bothDirty = await adapter.reconcile({
+        ...tmsRequest('reconcile'),
+        expectedControlTotals: { recordCount: 999, payloadSha256: pull.value.controlTotals.payloadSha256 },
+        payload: { settlementImportProjection: [{ settlementExportExternalRecordId: 'tms-phase14-settlement-001', amountCents: 999999, revisionIdentifier: 'rev-1' }] }
+      });
+      if (bothDirty.outcome !== 'success') throw new Error('expected success');
+      expect(bothDirty.value.matched).toBe(false);
+      expect(bothDirty.value.differences.join(' ')).toMatch(/recordCount/);
+      expect(bothDirty.value.differences.join(' ')).toMatch(/amount differs/);
+    });
+
+    it('fails closed on absent or non-integer settlement amounts instead of skipping comparison', async () => {
+      const adapter = createMockIntegrationProviderAdapter('tms_provider', fixture);
+      const absentAmount = await adapter.reconcile({
+        ...tmsRequest('reconcile'),
+        payload: { settlementImportProjection: [{ settlementExportExternalRecordId: 'tms-phase14-settlement-001', revisionIdentifier: 'rev-1' }] }
+      });
+      if (absentAmount.outcome !== 'success') throw new Error('expected success');
+      expect(absentAmount.value.matched).toBe(false);
+      expect(absentAmount.value.differences.join(' ')).toMatch(/amount differs/);
+      const fractionalAmount = await adapter.reconcile({
+        ...tmsRequest('reconcile'),
+        payload: { settlementImportProjection: [{ settlementExportExternalRecordId: 'tms-phase14-settlement-001', amountCents: 125000.5, revisionIdentifier: 'rev-1' }] }
+      });
+      if (fractionalAmount.outcome !== 'success') throw new Error('expected success');
+      expect(fractionalAmount.value.matched).toBe(false);
+      expect(fractionalAmount.value.differences.join(' ')).toMatch(/amount differs/);
+    });
+
     it('treats an exact control-totals match as the only matched outcome', async () => {
       const adapter = createMockIntegrationProviderAdapter('tms_provider', fixture);
       const pull = await adapter.pull(tmsRequest('pull'));
