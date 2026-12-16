@@ -104,3 +104,10 @@ Environment note: UAT mutations in atlas db (synthetic fixtures only): G14 probe
 5. **Pluto artifact-chunk-correlation scan spec (`3da4961`):** different scanner domain (metric/code-health); no interaction with scrub-inventory-scanner-spec canon. No action.
 
 **Open watches:** export architecture adjudication outcome (G12 re-verification trigger); Alva settlement enforcement fix landing (SOP currency note says in-flight — remove note when landed); RBAC doctrine final shape vs phase13 spec access-boundary language (currently consistent).
+
+## UAT staleness-impact analysis authored (tip 1d4b260)
+- Angel heartbeat flagged item-27 batch pinned at `7a63e22` (190+ commits stale vs tip) as a closure-ordering open question. Produced `lane-evidence/atlas/uat-staleness-impact-analysis.md` - mechanical per-script transferability analysis from `git diff 7a63e22..tip` surface exposure.
+- Tiers: G12 MANDATORY re-run (export surface reworked incl. migration 0237; fail-open may have evolved); G06-G10 + EG-01..37 RECOMMENDED (package-zip/download/webhook surfaces touched; batch drivers exist); G00-G05/G11/G13 OPTIONAL; G14 INVARIANT (zero diff in gate-trigger migrations - verdict transfers mechanically).
+- Non-findings verified at source: settlement-approval reconciliation hard-block STILL not landed at tip (approveSettlementAction has no reconciliation-status read - corroborates angel independently); validation-500 UX findings unaddressed (form-data-validation.ts is extraction refactor, no error-handling change); legal-workflow.ts diff is trustedForwardedFor extraction only.
+- RBAC doctrine final state verified: doctrine-A registry-aligned widening stands (CTO `2bd74ca`, restored `5a31b94`, viktor erratum `1b59fec`); no atlas spec references direct catalog reads - zero amendment needed.
+- INDEX.md cross-linked to the analysis.

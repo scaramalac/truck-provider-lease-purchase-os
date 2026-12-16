@@ -56,3 +56,5 @@ All 52 phase11 execution-gate UAT scripts executed against the synthetic applica
 | G12 | [uat-g12-evidence.md](uat-g12-evidence.md) |
 | G13 | [uat-g13-evidence.md](uat-g13-evidence.md) |
 | G14 | [uat-g14-evidence.md](uat-g14-evidence.md) |
+
+**Staleness transferability:** `lane-evidence/atlas/uat-staleness-impact-analysis.md` analyzes which verdicts transfer to integration tip vs require re-execution (G12 mandatory; G06-G10 + EG batch recommended; G14 invariant).
