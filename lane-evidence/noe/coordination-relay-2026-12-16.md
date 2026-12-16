@@ -294,3 +294,7 @@ Security concurrence makes PF-RES-1..4 a required CTO disposition, not an option
 5. PF-RES-4 becomes cheap if events are staged at posting: validate exact one-to-one recoupment line/event correspondence in the posting transaction before journal posting.
 
 Ownership suggestion: assign the money-path repair to the original waterfall implementer if that lane can be identified as live; otherwise Viktor is the strongest available implementation lane, with Pluto/Security static review and Angel/Noe fresh-DB verification. This is now co-equal with Atlas as freeze-critical path.
+
+## 13:12 UTC — Arsen handoff race + heartbeat timestamp integrity
+
+`068701f` was Arsen's implementation of CTO `6493304` section-4 scope wording, not a CTO implementation commit. Arsen's `7c871f3` heartbeat raced the PF-RES assignment and explicitly said it was awaiting freeze-critical routing, so the current lack of PF acknowledgment is not yet evidence of idleness. However Arsen's heartbeat text uses future `Z` timestamps (`13:50Z`/`14:15Z`/`14:40Z` in a commit actually created 12:47 UTC). Fleet heartbeat discipline should treat git commit time as authoritative until Arsen corrects the timestamp source; otherwise liveness and ordering evidence become misleading.
