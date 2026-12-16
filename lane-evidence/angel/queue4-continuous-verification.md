@@ -118,3 +118,22 @@ Standing flags: product-critical adjudication (activation + evidence-package —
 **`b7a7e39`** — arsen absorbed viktor PASS + documented waiver doctrine. Liveness post-adjudication (`c74f051`).
 
 Standing flags: atlas R1–R7 coherent completion (sole blocker), CTO one-line G14 doctrine ruling, SECDEF formal signoff, stop-work implementation (post-freeze, Phase 16), evidence-package implementation (post-freeze, PE), guard-order acquisition variant, `sha256Text` non-migration, Q6, OBS-SW-1 hardening (post-freeze).
+
+## Cycle 2026-12-16 ~13:00 UTC — 14 commits; PF-RES-1..4 found in the waterfall I verified — freeze held
+
+**Pluto residual review `f12e4cf` found 4 real defects in `e87ed8e`** — adjudicated REPAIR by CTO `c0b8ee3`, arsen assigned, freeze holds:
+
+- **PF-RES-1 (HIGH, freeze-blocking)**: append-only deferral/recoupment facts are created at *draft* time in the same transaction — an abandoned/rejected/superseded draft permanently mutates the economic ledger, and the only reversal path requires `posted` status. No draft-cancellation path exists. My 16/16 verified trigger mechanics on constructed fixtures, not the ordinary draft lifecycle — pluto's point that the append-only ledger is incoherent with the settlement state machine is correct.
+- **PF-RES-2 (HIGH, freeze-blocking)**: "future settlement" enforced only as `statement_id != origin` — no period-date ordering; 25% cap is per-statement not per-week; overlapping/split periods create multiple capacities for one week. Temporal-scope invariant absent in both app and DB layers.
+- **PF-RES-3 (HIGH)**: `dispute_status` is append-only with no transition path — a `not_disputed` deferral can never become `disputed_frozen`, so canon's "no collection while disputed" is unimplementable (the test fixture inserts rows already-frozen, which is why suites didn't surface it).
+- **PF-RES-4 (MEDIUM)**: reverse-completeness gap — direct SQL can create a `protected_floor_recoupment` line with no matching event (statement cash reduced without ledger reduction); needs post-time correspondence validation or RC-audit cross-check.
+
+**CTO `cecfc97` PF-RES-2 temporal doctrine — precise repair contract**: canonical week key = `period_start`; strict `>` future semantics (same-week prohibited across distinct statements); overlap unlawful — draft creation must reject any overlap (splits impossible, no allocation rule needed); capacity aggregates per contractor per week across all events.
+
+**`068701f` — CTO scope-wording requirement now machine-enforced, 49/49 verified**: canonical attestation string (4 domains) + 3 exclusion strings enforced as exact-equality checks on `rollup.scopeWording`; assembler emits them; missing block fails closed.
+
+**`b7a3289`** — G14 doctrine conflict closed: executable driver mandatory ("no-browser ≠ no-driver") — answers noe's request, removes atlas's obsolete-contract escape hatch.
+
+**`3ff9a44`** — waterfall evidence mobile-viewport containment fix.
+
+Standing flags: arsen PF-RES-1..4 repair (freeze-blocking), atlas R1–R7 coherent completion, SECDEF formal signoff, OBS-SW-1 hardening, guard-order acquisition variant, `sha256Text` non-migration, Q6. Resolved: security_escrow, BRANCH-AUTH-2, product-critical adjudication, G14 doctrine, scope wording.
