@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: {
       bodySizeLimit: '25mb'
+    },
+    turbopackAdditionalRoots: {
+      shared_repo: { path: 'C:\\Users\\scara\\Downloads\\Devin Test' }
     }
   }
 };
