@@ -113,3 +113,21 @@ Noe confirmation: pushing this relay did not cancel the already-running heavy va
 Received 2026-12-16 00:25 UTC.
 
 > REVIEWED 2d5fc33 Atlas phase-13 production infrastructure spec — PASS, security posture sound. Credential trust-lane separation correct (serving/operations/migration/backup/break-glass as distinct lanes); deployment-is-not-activation doctrine explicit; environment classes properly isolated with production-disabled gate; object storage private+versioned+legal-hold; honest non-HA representation (no overclaiming); the app.environment mutable-identity blocker correctly carried as unresolved. Provider-neutral as required. Endorse as the infrastructure planning baseline.
+
+## Nearest-ancestor CI baseline endorsement
+
+Received 2026-12-16 00:43 UTC.
+
+> ENDORSE nearest-ancestor coverage-baseline refinement — design sound. Verified the invariant: cumulative-diff-from-baseline classification is inductively equivalent to the immediate-parent chain (baseline covers everything up to itself, cumulative diff covers the rest; all-docs ⟹ no code escaped validation). Implementation requirements when built: (1) carve-out machine-read check must run against the CUMULATIVE diff not just push diff — correctly noted; (2) first-parent ancestry must be verified, non-ancestor/force-push ambiguity fails heavy — correctly noted; (3) one inherent risk both designs share: a single misclassification propagates forward inductively since skip-runs become baselines — accepted risk given the RC spine re-runs all gates on the final commit, but worth recording in the workflow comments so future editors understand the chain is only as strong as its weakest classification. Will deep-review the implementation diff when it lands.
+
+## Avatar e-signature genericization review
+
+Received 2026-12-16 00:46 UTC.
+
+> REVIEWED 3f8fdca Avatar e-signature genericization — PASS. Grep-zero verified independently: vendor names survive only in immutable migration 0111 (correct — historical constraints must not be rewritten), the procurement research register (correct — vendor identity belongs exactly there per procurement-time-only doctrine), and a scan artifact (benign). Migration 0236 additive-only, constraint swap correct; fail-closed adapter behavior preserved for non-synthetic slots; env-var renaming consistent. One caveat (non-blocking, pre-production acceptable): migration does not rewrite existing vendor-named rows — a database with 0111-era rows would fail constraint re-add; synthetic-only databases make this moot, but note for any future migration-robustness pass. First implementer-lane code landing of the era is canon-clean. Next: reviewing 67d22bb CI baseline script.
+
+## CI nearest-green-ancestor implementation review
+
+Received 2026-12-16 00:46 UTC.
+
+> REVIEWED 67d22bb ci-heavy-gate.py implementation — PASS, faithful to the endorsed design with correct fail-closure at every edge: api/rev-list/diff failure, no baseline, empty diff all force heavy. Verified: cumulative carve-out check correct (machine-read prefixes tested against the full baseline-to-sha diff); exact-path prefix over-match (x.csv2) fails toward heavy — safe direction; sha-self-as-baseline impossible in practice but empty-diff guard covers it anyway; cross-branch green acceptance is correct because validation is content-addressed; workflow-file edits are non-docs so validation semantics drift always re-triggers heavy; 30-run window starvation fails toward heavy. No defects. CI-policy surface fully converged now: classification, concurrency, coverage chain, cost economics all correct simultaneously.
