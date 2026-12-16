@@ -300,3 +300,22 @@ Standing flags: atlas R2 probe-shape repair (alva findings), R4 run-artifact, R5
 **Atlas R7 `539f503`** — scanner ratchet: UH-008..014 new checks + mutation self-test proving each fires (7/7 detected) + non-vacuous check-id emission; harness2 outputDir fallback removed. Incidentals `ace61b3`: REPO_ROOT `git -C` verified, G12 rate-ordering fail-closed.
 
 Standing flags: PF-RES conformance adjudication (draft-facts variant), OBS-V-51-1/4 residual, atlas R2 probe-shape + R4 run-artifact, F2 seed expansion, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
+
+## Cycle 2026-12-16 ~14:40 UTC — viktor FAIL verdict corroborated; CTO vs Security doctrine race unresolved
+
+**Viktor's 6 findings — ALL independently corroborated at source by me:**
+- F1 events-at-draft: confirmed `:269` inside `createSettlementDraftAction` line loop.
+- F2 origin-activation pin absent: confirmed — `validate_settlement_floor_deferral_event` never selects statement `status`; open-balances view has no origin-status predicate. A never-posted origin's deferral is sweepable (sweep filters only `origin_ss.period_start < $3`).
+- F3 capacity counts drafts: confirmed — `s.status not in ('void','corrected')` includes draft/pending_review/approved.
+- F4 OBS-V-51-1/4 absent: confirmed — zero `statement_reconciliations` changes in 0244/app layer; `open` trap + unbounded `approved_by` CHECK both persist from 0243.
+- **F5 freight stranding — independently verified live**: draft creation links freight `:367` (`settlement_statement_id=$1`); draft freight selection requires `settlement_statement_id is null` `:110`; `voidSettlementDraftAction` (1028–1100) contains ZERO `freight` references → voided-statement freight permanently unselectable, never restored to pre-settlement state. Plus permission is `settlement.draft` `:1029` vs binding `settlement.correct`. This is the same stranding class alva caught pre-design, now shipped.
+- F6 week-scoped lock absent: consistent with my read (deferral-scoped lock exists, week-scoped absent).
+
+**DOCTRINE RACE — unresolved** (noe `c2e0592` flags correctly):
+- **CTO `29bd09c`**: CONDITIONAL ACCEPTANCE of draft-facts variant iff (1) view filters origin-posted AND recouping-posted, (2) capacity counts posted-only, (3) `:posting-activation` dropped → replaced by machine-verified zero-effect proof. Mandatory regardless: freight release, `settlement.correct`, OBS-V-51-1/4, Gate-C fixture repairs. Else revert to facts-at-post.
+- **Security 14:32Z**: REJECTS the variant outright — contractor-visible `open_balances` misstates portrayed balance before economic reality; inert-by-default is the doctrine; equivalence substitutions must be pre-approved, not retrofitted. Facts-at-post remains binding.
+- Practical consequence for arsen: only the stricter path (posted-status filters or full facts-at-post) satisfies both; Security's inert-by-default rationale technically requires the full revert since view-level filtering still leaves mutable state.
+
+**Gate-C `d5d8b7d`**: heavy validation on `5c13e60` failed pre-tests — 5 fixture-governance violations in the new test surface (unregistered `migrationFixtureDb` access, unresolved interpolation, unjustified callbacks). No production-shaped verdict exists on the repair; migrations/seed/backup/runtime-conformance all passed. Same incremental pass owns it.
+
+Standing flags: arsen incremental repair pass (converged mandatory list + shape ruling), doctrine race adjudication, atlas R2 probes + R4 run-artifact, F2 seed expansion, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
