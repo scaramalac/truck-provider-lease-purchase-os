@@ -26,6 +26,19 @@ if (meta.length !== 37) {
   process.exit(1);
 }
 const dir = 'lane-evidence/atlas/uat-execution/harness';
+if (process.argv.includes('--check')) {
+  // check mode: verify committed canon matches regeneration exactly; never overwrite
+  const metaNow = fs.readFileSync(`${dir}/eg-meta.json`, 'utf8');
+  const sectionsNow = fs.readFileSync(`${dir}/eg-sections.json`, 'utf8');
+  const metaFresh = JSON.stringify(meta, null, 2);
+  const sectionsFresh = JSON.stringify(sections, null, 2);
+  if (metaNow === metaFresh && sectionsNow === sectionsFresh) {
+    console.log('CHECK PASS: eg-meta.json + eg-sections.json match regeneration of docs/phase11-execution-gate-uat-scripts.md');
+    process.exit(0);
+  }
+  console.error('CHECK FAIL: canon EG inputs drifted from the UAT scripts document - regenerate or reconcile the doc');
+  process.exit(1);
+}
 fs.writeFileSync(`${dir}/eg-meta.json`, JSON.stringify(meta, null, 2));
 fs.writeFileSync(`${dir}/eg-sections.json`, JSON.stringify(sections, null, 2));
 console.log('generated eg-meta.json + eg-sections.json:', meta.length, 'sections');

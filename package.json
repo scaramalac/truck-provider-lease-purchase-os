@@ -42,7 +42,8 @@
     "scan:host-paths": "tsx scripts/host-absolute-path-scan.ts",
     "scan:evidence-artifacts": "tsx scripts/evidence-artifact-size-scan.ts",
     "scan:ci-concurrency": "tsx scripts/ci-concurrency-scan.ts",
-    "scan:scrub-inventory": "tsx scripts/scrub-inventory-scan.ts"
+    "scan:scrub-inventory": "tsx scripts/scrub-inventory-scan.ts",
+    "scan:uat-harness": "tsx scripts/uat-harness-scan.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
