@@ -228,6 +228,8 @@ Post-window status: core size/compression/grandfather enforcement already landed
 4. Registry entries are one per call site when identical SQL text occurs at multiple sites.
 5. Reanchor output must be machine-generated or accompanied by exact command/output; manual line guessing is not evidence.
 6. Positive-control/evasion literals must not trip the scanner they control; encode or construct canaries so scanner implementation/evidence does not self-reference falsely.
+7. Adjudication state must be internally consistent and machine-readable. If `approvalSource` contains pending spot-adjudication language, `adjudicationStatus` is required and must carry the same pending state; if `adjudicationStatus` is pending, the approval source must identify the pending authority. Emergency registrations must have owner, removal condition, and a review-due timestamp or explicit no-expiry adjudication.
+8. The checker emits a registry burn-down report by disposition, owner, age, and adjudication state so the size of the deferred-review queue is visible rather than reconstructed manually.
 
 **Fail-closed behavior**
 
@@ -236,25 +238,30 @@ Post-window status: core size/compression/grandfather enforcement already landed
 - Line drift: violation or automatic reanchor proposal, but never silent pass.
 - Scanner parse/normalization failure on a registered target: violation.
 - Self-scan positive-control trip: violation in scanner-change validation.
+- Pending language in `approvalSource` without corresponding machine-readable `adjudicationStatus` (or vice versa): violation.
+- Missing owner/removal condition/review-due state on a deferred adjudication: violation.
 
 **Positive control**
 
 - Correct full-callback registration passes.
 - Correctly reanchored line-pin fixture passes after machine reanchor.
+- Fully specified pending adjudication with consistent approval/status fields and due state passes while remaining visibly counted as pending.
 
 **Negative control**
 
 - Inner-SQL-only hash substituted for full-callback hash fails.
 - Fixture with one-line drift is detected before manual edit.
 - Encoded canary still triggers when decoded by the positive-control harness, but does not appear as a literal secret in the scanner corpus.
+- `scan-300`-shaped synthetic fixture (pending in `approvalSource`, missing `adjudicationStatus`) fails the consistency check.
+- Pending emergency registration with no owner/removal condition/review-due state fails.
 
 **Output**
 
-Registry conformance report: entry id, file, line, hash domain, expected/recomputed hash, line status, exemption status, reanchor action.
+Registry conformance report: entry id, file, line, hash domain, expected/recomputed hash, line status, exemption status, reanchor action, adjudication state, review-due state. Summary includes burn-down counts by disposition, owner, age, and adjudication state.
 
 **Rollout note**
 
-Use before further scanner-registry expansion. This does not weaken exact matching; it makes exactness maintainable.
+Use before further scanner-registry expansion. This does not weaken exact matching; it makes exactness maintainable. Cycle-2 evidence showed why the consistency clause is necessary: at `023dbca`, 302 registry ids were present, 166 had pending spot-adjudication language in `approvalSource`, but `scan-300` carried that pending language without a corresponding `adjudicationStatus` field.
 
 ---
 
@@ -405,10 +412,114 @@ Start as a host-side audit script, not CI, because mission files and clone layou
 
 ---
 
+## MC-09 — commit-subject/path coherence lint
+
+**Priority:** 6 (tie with MC-07; cheap and fully deterministic).
+
+**Manual review class mechanized:** manual reconstruction of whether a commit is evidence transport, implementation, scanner maintenance, or mixed work. Cycle-2 evidence found six commits in the `bd7bb49..023dbca` window whose subjects began `lane-evidence(` but which touched zero files under `lane-evidence/`; all six changed application/test files.
+
+**Input surface**
+
+- Git commit subjects and changed-path lists for the integration branch.
+- Repository-owned definitions of evidence roots and implementation-affecting paths.
+- Explicit mixed-commit waiver registry, if the CTO chooses to permit any exceptions.
+
+**Invariant**
+
+1. A subject beginning `lane-evidence(<lane>)` is evidence transport. Such a commit must touch at least one path under `lane-evidence/` and must not touch implementation-affecting paths outside evidence/documentation roots.
+2. Implementation-affecting paths include application source, library source, tests, migrations, CI/workflow files, package/lock files, scanner implementation files, and runtime configuration. Their presence requires a non-evidence conventional subject such as `fix`, `feat`, `perf`, `refactor`, `test`, `scan`, or `ci`, even if the same commit also contains evidence.
+3. Evidence tooling or raw artifacts inside `lane-evidence/` do not count as implementation-affecting merely because of extension; path ownership governs classification.
+4. Any deliberate mixed implementation+evidence commit must use a mixed implementation subject, not the evidence-transport prefix. If the CTO permits exceptions, the waiver must name commit, reason, owner, and expiry.
+5. The lint is about observability taxonomy only; it must not weaken the heavier file-diff-based CI validation gate.
+
+**Fail-closed behavior**
+
+- `lane-evidence(...)` subject with zero `lane-evidence/` paths: violation.
+- `lane-evidence(...)` subject with implementation-affecting paths and no exact unexpired waiver: violation.
+- Unknown commit type/prefix in a machine-generated report: report as unclassified, never infer evidence-only.
+- Git metadata read failure: fail/manual review required.
+
+**Positive control**
+
+- Evidence-only commit touching only `lane-evidence/<lane>/...` passes.
+- Implementation commit with `fix(...)` subject touching source plus evidence passes as mixed implementation.
+- Scanner maintenance commit with `scan:` subject touching scanner/registry passes.
+
+**Negative control**
+
+- Synthetic commit shaped like `d8b9866` (`lane-evidence(...)` subject; source/test files only) is rejected.
+- Synthetic commit shaped like `dc0a85a` (`lane-evidence(...)` subject; evidence plus source/test files) is rejected or requires exact waiver.
+
+**Output**
+
+Machine-readable commit classification report: commit, subject type, lane, evidence paths, implementation-affecting paths, classification, waiver id/expiry if any, violation. Summary includes counts by lane and type so future evidence-density metrics are not distorted.
+
+**Rollout note**
+
+Start audit-only and grandfather existing history. Enforce only new commits after CTO adoption. This check does not imply that mixed commits are always wrong; it requires their subjects to tell the truth about implementation risk.
+
+---
+
+## MC-10 — RC-G24/UAT evidence-state conformance rollup
+
+**Priority:** 2 (release-critical once UAT evidence production begins; lower than MC-02 only because the financial invariant is continuously exploitable independent of RC state).
+
+**Manual review class mechanized:** manual reconciliation of execution evidence against the 52 required UAT scripts, exact-commit pinning rules, operator/timestamp/role fields, rollup requirements, waiver state, and heartbeat claims of completion.
+
+**Input surface**
+
+- `docs/phase11-execution-gate-uat-scripts.md` machine-derived required-script inventory.
+- `docs/phase12-rc-validation-plan.md` RC-G24 rules.
+- `lane-evidence/<evidence-lane>/uat-execution/` or the designated UAT evidence root.
+- Exact RC-commit freeze/designation record.
+- Verdict rollup, waiver records, and re-execution records.
+- Optional heartbeat/claim text for consistency linting.
+
+**Invariant**
+
+1. Required-script inventory is machine-derived, not copied into prose. Current inventory is 15 global scripts (`UAT-G00..G14`) plus 37 execution-gate scripts (`EG-01..EG-37`), but the checker must fail if the docs inventory changes.
+2. Every required script has exactly one current machine-readable state: `PASS`, `FAIL`, `BLOCKED`, `NOT_RUN`, or `WAIVED`; lowercase or prose-only dispositions are nonconforming.
+3. Every counted execution record pins the exact frozen RC commit and records script id, operator role, start/end timestamp, environment, object ids, exact screenshot/export filenames where applicable, and synthetic/nonproduction boundary wording.
+4. Every cross-referenced consolidation/negative-probe file exists and itself conforms; references to missing files are violations.
+5. A verdict rollup exists, matches per-script counts exactly, and carries the required synthetic-only non-authorization wording.
+6. `FAIL` states are closed only by same-commit re-execution to `PASS` or named-authority waiver with scope, rationale, and expiry.
+7. Pre-freeze or moving-branch UAT evidence may exist as rehearsal/development evidence, but must be labeled non-authoritative for RC-G24. A heartbeat or rollup may claim RC-G24 complete only when this machine rollup says complete.
+8. Batch execution is allowed only when batch identity is explicit and per-script object/step evidence is still independently present; shared timestamps alone do not prove per-script execution.
+
+**Fail-closed behavior**
+
+- Missing required-script inventory or malformed evidence front matter: violation.
+- Missing script record, missing rollup, missing cross-referenced file, wrong-commit pin, lowercase/prose disposition, missing operator role, or unexplained shared batch interval: violation or explicit non-authoritative rehearsal classification, never counted as RC pass.
+- Any waiver missing named authority/scope/rationale/expiry: violation.
+- Claimed completion inconsistent with machine rollup: evidence-format violation.
+
+**Positive control**
+
+- A synthetic miniature inventory with two conforming same-commit records plus conforming rollup passes.
+- A batch-captured record passes when it explicitly identifies the batch and carries independent per-script object/step evidence.
+
+**Negative control**
+
+- Fixture shaped like the `023dbca` state fails RC-G24: 47 records present but `UAT-G10..G14` missing, zero rollup files, 37 records referencing missing `uat-g14-evidence.md`, lowercase `pass` dispositions, and no explicit operator-role tokens.
+- A record pinned to a non-RC commit fails even if substantively detailed.
+- A missing negative-probe consolidation reference fails rather than being treated as satisfied.
+
+**Output**
+
+Schema-versioned RC-G24 state JSON: inventory hash, exact RC commit, per-script state, evidence path, commit pin, operator role, timestamps, referenced artifacts, waiver/re-execution links, nonconformities, authoritative-vs-rehearsal classification, rollup hash. Human summary distinguishes substantive pass evidence from RC-authoritative evidence.
+
+**Rollout note**
+
+Use Release Tester's existing `lane-evidence/release-tester/rc-g24-uat-format-validation.*` validator as the seed rather than duplicating it. Update it for the current evidence batch and wire it into the RC evidence harness after Alva's MC-01 evaluator repair. Do not block Atlas's rehearsal evidence; block only claims that rehearsal evidence satisfies RC-G24.
+
+---
+
 ## Recommended adoption order
 
 1. Adopt the mission-state and non-vacuous validation amendments first; they define the contracts the lints check.
 2. Treat MC-01 as P0 release-critical evaluator remediation, independent of scanner backlog ordering.
 3. Implement scanner-class backlog in CTO order: MC-02 financial invariant, then MC-03 security boundary. Run MC-04 as a conformance/gap review of landed `9661410` rather than a duplicate implementation.
-4. Implement the unlanded portions of MC-05 before further registry expansion; implement MC-06 as soon as scanner portability is touched again.
-5. Keep MC-07/MC-08 audit-only until the mission template migration is complete.
+4. Update Release Tester's existing RC-G24 validator toward MC-10 as evidence batches land; do not duplicate it in Pluto.
+5. Implement the unlanded portions of MC-05 before further registry expansion; implement MC-06 as soon as scanner portability is touched again.
+6. Run MC-09 audit-only immediately because it is cheap and deterministic; enforce only after CTO chooses the commit taxonomy rule.
+7. Keep MC-07/MC-08 audit-only until the mission template migration is complete.
