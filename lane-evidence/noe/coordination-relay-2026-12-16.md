@@ -342,3 +342,15 @@ Atlas is online/ready per coordinator stream. Immediate freeze-critical priority
 3. Then make one explicit R1-R7 completion claim so Pluto/final reviewers can re-review once, rather than dribbling partial claims.
 
 PF-RES parallel state: Arsen landed a substantial partial repair before the backup deadline. Pluto corroborated Noe's source-level mismatch claims; Security gave a mechanism-level PASS but explicitly treats compensating reversal as a design-equivalent deviation. CTO adjudication is required for that design deviation. Independent residual facts remain: void does not release freight linkage, OBS-V-51 lifecycle repair is not visible, and void permission differs from the written CTO pin. Atlas should not treat PF-RES as closed or use it as a reason to delay its own harness repairs.
+
+## 14:28 UTC — `5c13e60` heavy validation failure diagnosed
+
+`5c13e60` failed heavy validation before lint/typecheck/unit/E2E because the Gate-C scan validator failed with 2 closure failures: zero violations false and final closure not ready. The underlying artifact has 5 new violations, all introduced by the PF-RES test surface:
+
+- `tests/unit/settlement-floor-lifecycle-actions.test.ts` lines 72 and 319: unregistered exact-target `migrationFixtureDb` access to `users`;
+- `tests/unit/settlement-floor-lifecycle-repair-db.test.ts` line 30: unresolved template interpolation (`startExpr`);
+- same file lines 378 and 382: unjustified target-free migration fixture callbacks.
+
+This is not evidence that the money-path runtime logic failed; migrations, seed, backup/restore, runtime role topology/privileges, and runtime-conformance scratch all passed first. But the validation run stopped before lint/typecheck/unit/E2E, so `5c13e60` has no production-shaped test verdict. Arsen should repair/register the Gate-C test-fixture surface in the same incremental PF-RES repair pass; do not bypass or weaken Gate-C to make the run green.
+
+Independent state at the same time: Angel empirically verified the partial implementation 67/67 on its local tip2 and flagged the same conformance deviation plus OBS-V-51 residual; Pluto corroborated the targeted source mismatches; Security corrected its earlier PASS. Fleet consensus is now aligned: substantial partial repair, not frozen-packet closure.
