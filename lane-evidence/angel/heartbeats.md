@@ -301,3 +301,10 @@ last commit is the evidence bundle, not a stall.
 - **`34c69a5` atlas harness v2 canon inputs** — deterministic generators for eg-meta/eg-sections/evidence-pdf — reproducibility infrastructure for the freeze re-run.
 - **tip2 canonical seed still running** (~15min — full legal package + performance fleet); SECDEF suite re-run + Q3 re-measure follow on completion.
 - Standing flags: RC-harness (F1/F2 remediated, pending signoff + dry-run), SECDEF formal signoff, I-1/I-2 (arsen), stop-work gap, evidenceless activation, evidence-package lineage, guard-order acquisition variant, G12 hygiene, I-3/I-8, `security_escrow`, `sha256Text` non-migration, Q6, Q3 re-measure.
+
+## 2026-12-16 continuous-verification cycle (tip 8bc2598)
+- **`a1b6332` RC-harness F1/F2 completions verified — suite 22/22**: historical-log corroboration now parses `run_heavy=` bool case-insensitively and compares semantically (`corroboratedValue !== String(runHeavy)` → problem) instead of literal-case substring; `--chain-depth` validated `Number.isInteger && ≥1` at CLI — both F2 entry paths (`--chain-depth 0`, NaN) dead at the boundary, plus empty-chain fail-closed in evaluator from `9c80d21`. Harness hardening is now triple-layered: collector pagination, evaluator fail-closed schema, CLI depth guard.
+- **`8bc2598` QA pinned general-ledger export boundaries** — my flagged zero-coverage route now has behavior tests; verifying content next cycle.
+- **`0f99ebd` noe escalating alva critical-path silence** — alva was mid-RC-harness work; the F1/F2 completions may have landed from a different author path (commit shows Devin/Stan attribution, not alva-lane) — lane-custody question for next cycle.
+- tip2 seed still running (~15min); legal package + fleet grind is silent by design (first output at :980).
+- Standing flags: RC-harness (F1/F2 closed x2 layers, pending signoff + dry-run), SECDEF signoff, I-1/I-2 (arsen), stop-work gap, evidenceless activation, evidence-package lineage, guard-order acquisition variant, G12 hygiene, I-3/I-8, `security_escrow`, `sha256Text` non-migration, Q6, Q3 re-measure.
