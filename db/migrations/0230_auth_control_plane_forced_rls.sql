@@ -80,7 +80,7 @@ begin
     );
   end loop;
 
-  foreach v_table_name in array array['roles','permissions','role_permissions'] loop
+  foreach v_table_name in array array['roles','permissions','role_permissions']::text[] loop
     execute format('drop policy if exists %I on public.%I', v_table_name||'_management_reference_read', v_table_name);
     execute format(
       'create policy %I on public.%I for select to %I using (true)',
@@ -119,7 +119,7 @@ begin
     end if;
   end loop;
 
-  foreach v_table_name in array array['roles','permissions','role_permissions'] loop
+  foreach v_table_name in array array['roles','permissions','role_permissions']::text[] loop
     if not exists(
       select 1
         from pg_policies policy
@@ -143,8 +143,8 @@ begin
        and not (
          policy.policyname='migration_owner_control_plane'
          or (
-           policy.tablename=any(array['roles','permissions','role_permissions'])
-           and policy.policyname=policy.tablename||'_management_reference_read'
+           policy.tablename::text=any(array['roles','permissions','role_permissions']::text[])
+           and policy.policyname::text=policy.tablename::text||'_management_reference_read'
            and policy.cmd='SELECT'
          )
        )
@@ -156,8 +156,8 @@ begin
     select 1
       from pg_policies policy
      where policy.schemaname='public'
-       and policy.tablename=any(array['roles','permissions','role_permissions'])
-       and policy.policyname=policy.tablename||'_management_reference_read'
+       and policy.tablename::text=any(array['roles','permissions','role_permissions']::text[])
+       and policy.policyname::text=policy.tablename::text||'_management_reference_read'
        and policy.roles<>array[v_management_role]::name[]
   ) then
     raise exception 'management reference-read policy is not exclusive to the registered runtime management role';
