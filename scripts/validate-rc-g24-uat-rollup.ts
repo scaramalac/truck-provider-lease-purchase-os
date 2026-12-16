@@ -67,7 +67,7 @@ function filesystemProbe(packageDir: string): ArtifactProbe {
   return {
     readArtifact(packageRelativePath: string): Buffer | null {
       if (/^([a-zA-Z]:[\\/]|\\\\|\/)/.test(packageRelativePath)) return null;
-      if (packageRelativePath.split('/').includes('..')) return null;
+      if (packageRelativePath.split(/[\\/]/).includes('..')) return null;
       const resolved = path.resolve(root, ...packageRelativePath.split('/'));
       if (!resolved.startsWith(root + path.sep) && resolved !== root) return null;
       if (!existsSync(resolved)) return null;

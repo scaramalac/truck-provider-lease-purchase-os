@@ -361,7 +361,7 @@ function verifyArtifactRef(
   if (!nonEmptyString(ref.contentType)) { addFinding(state, family, `${label}: contentType missing`); shapeOk = false; }
   if (!shapeOk) return false;
   const typedRef = ref as unknown as ArtifactRef;
-  if (/^([a-zA-Z]:[\\/]|\\\\|\/)/.test(typedRef.path) || typedRef.path.split('/').includes('..')) {
+  if (/^([a-zA-Z]:[\\/]|\\\\|\/)/.test(typedRef.path) || typedRef.path.split(/[\\/]/).includes('..')) {
     addFinding(state, family, `${label}: artifact path escapes the package (absolute or traversal)`);
     return false;
   }

@@ -954,6 +954,21 @@ describe('rc-g24 rollup validation — artifact integrity', () => {
     expect(result.findings.some((finding) => finding.detail.includes('escapes the package'))).toBe(true);
   });
 
+  it('OBS-RCG24-2: Windows-style backslash traversal segments fail closed', () => {
+    // The POSIX-only split missed '..\\..\\evil' style paths; on Windows
+    // hosts backslash is a real separator so the escape was live. Both the
+    // evaluator schema check and the filesystem probe must reject them.
+    const fixture = buildValidFixture();
+    const mutated = mutate(fixture, (rollup) => {
+      const manifest = rollup.artifactManifest as Array<Record<string, unknown>>;
+      manifest.push({ path: '..\\..\\etc\\passwd', sha256: shaHex('0'), byteLength: 10, contentType: 'text/plain' });
+    });
+    const result = validate(mutated);
+    expect(result.verdict).toBe('fail');
+    expect(result.findings.some((finding) => finding.detail.includes('escapes the package'))).toBe(true);
+    // Positive control: forward-slash package-relative paths still pass (control 1 covers).
+  });
+
   it('controlled credentials in request serving fail closed', () => {
     const fixture = buildValidFixture();
     const mutated = mutate(fixture, (rollup) => {
