@@ -9,6 +9,7 @@ The new controls were run against the pre-fix implementation and failed for the 
 - `tests/unit/integration-reconciliation-edge-cases.test.ts`: exit `1`; duplicate CSV headers were silently accepted, contradictory e-signature composite identifiers produced only a hash diff rather than an identity conflict, and duplicate provider envelopes were not detected (`item3-failing-before.log`).
 - TMS projection controls: exit `1`; missing revision/amount/load/dispatch/contractor linkage reconciled as `matched=true`, wrong dispatch/contractor grain reconciled as `matched=true`, duplicate local/provider settlement identities were first-match ambiguous or silent, and malformed rows were silently dropped (`item3-tms-failing-before.log`).
 - Datatruck state-machine control against the pre-fix `lib/integrations/datatruck-import.ts`: exit `1`; review before processing resolved as `{ status: 'reviewed' }` instead of rejecting (`item3-state-failing-before.log`).
+- Post-rebase consent-state controls against upstream `1661705`: exit `1`; signed evidence with `consentAction='granted'` but missing intent evidence reconciled `matched=true`, and signed evidence with unrecognized non-granted `consentAction='revoked'` also reconciled `matched=true` (`item3-consent-null-before.log`, `item3-consent-edge-before.log`).
 
 The validation-failed `needs_review` probe initially used the wrong expected error; the actual pre-existing machine behavior already threw `Import cannot be approved until validation and duplicate exceptions are resolved`. The final test now pins that fail-closed behavior rather than claiming a new implementation gap.
 
@@ -23,7 +24,8 @@ The validation-failed `needs_review` probe initially used the wrong expected err
 - Electronic-signature reconciliation:
   - matching requires compatible composite identity across provider envelope id, signature envelope id, and document instance id;
   - shared but contradictory identity produces an explicit conflict diff;
-  - duplicate provider envelope states competing for one legal document state produce an explicit diff.
+  - duplicate provider envelope states competing for one legal document state produce an explicit diff;
+  - signed evidence additionally requires exact `granted` consent and boolean-true affirmative intent, matching the migration `0224` signing gate; null intent and every non-`granted` action fail closed as read-only differences.
 - TMS settlement reconciliation:
   - revision, integer-cent amount, load, dispatch, and contractor identity are compared exactly;
   - missing linkage fields fail closed as differences rather than null-skipping;
@@ -39,7 +41,7 @@ Exact local development validation after the fix:
 ```text
 npm test -- tests/unit/integration-reconciliation-edge-cases.test.ts tests/unit/datatruck-import-state.test.ts tests/unit/tms-settlement-import-reconciliation.test.ts tests/unit/integration-provider-contracts.test.ts tests/unit/integration-contract-runner.test.ts tests/unit/datatruck-csv.test.ts
 Test Files  6 passed (6)
-Tests  84 passed (84)
+Tests  89 passed (89)
 EXIT:0
 ```
 
@@ -47,7 +49,7 @@ EXIT:0
 eslint changed files: ESLINT_EXIT:0
 npm run typecheck: TYPECHECK_EXIT:0
 npm run validate:integration-contracts: INTEGRATION_EXIT:0; report "passed": true
-npm run scan:secrets: EXIT:0; secret scan passed: 1100 tracked files inspected
+npm run scan:secrets: EXIT:0; secret scan passed: 1118 tracked files inspected
 npm run build: EXIT:0
 npm run lint: EXIT:0
 ```
