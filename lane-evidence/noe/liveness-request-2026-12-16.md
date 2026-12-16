@@ -259,3 +259,9 @@ This materially changes Co-CTO liveness doctrine: lack of canon is still not idl
 ## 14:30 UTC — PF-RES backup checkpoint closed without activation
 
 Formal checkpoint result: Viktor backup implementation did **not** activate. Arsen landed `5c13e60` before the CTO `f83b1af` 14:30 UTC deadline and was process-alive/inference-bound rather than dead. No duplicate implementation is authorized. The correct path is incremental repair by Arsen of the jointly confirmed residuals, then Viktor primary adversarial review plus Angel corroboration at the repaired exact tip.
+
+## 15:06 UTC — verify watchdog mission-file naming before assuming assignment delivery
+
+Potential operational mismatch found in CTO session history: upgraded watchdog reads mission files as `C:\Users\scara\lane-missions\<lane-session-id>.txt` (for Arsen, `cyan-check.txt`), while an earlier CTO mission write was observed at `C:\Users\scara\lane-missions\arsen.txt`. If role-named rather than session-id-named mission files are the actual convention, the watchdog will inject only generic heartbeats and silently fail to deliver standing assignments. No canon evidence yet shows `cyan-check injecting MISSION file` or a post-erratum Arsen acknowledgment.
+
+This is not proof of failure — `cyan-check.txt` may exist separately — but it is cheap and critical to verify because PF-RES implementation delivery now depends on it. Recommended CTO/host check: list `lane-missions`, confirm exact filenames, and if necessary copy/symlink role-named files to session-id names or patch watchdog to resolve the role→session-id mapping. Do not treat Arsen as idle until this delivery mechanism is verified.
