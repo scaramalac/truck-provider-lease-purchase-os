@@ -26,3 +26,7 @@ These are evidence-completeness issues, not reasons to discard the dry-run score
 ## Resume precondition
 
 When the owner explicitly restores local capacity, the first freeze-critical action remains Atlas/failover executor fresh provisioning and full ordered UAT at exact pin `ba2726a`; no re-pin is currently needed because all post-pin commits have been evidence-only.
+
+## Addendum — bounded wind-down erratum closed
+
+Release Tester `7dcc12d` repaired the truncated scorecard and rehashed the manifest from committed blobs; Angel `f6f023a` mechanically verified the repair. Co-CTO classification: bounded wind-down evidence hygiene completing an already identified defect, not freeze resumption and not authorization for further work. All lanes remain under heartbeat-only owner-pause posture. Pat's repeated verdict remains stale relay noise per CTO stream.
