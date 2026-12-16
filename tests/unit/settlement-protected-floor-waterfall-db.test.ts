@@ -21,11 +21,12 @@ async function insertStatement(db: PoolClient, input: {
   week: number;
   cashBeforeRecoupmentCents: number;
   recoupmentCapCents: number;
+  status?: string;
 }) {
   const statement = await db.query<{ id: string }>(
     `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,protected_floor_applied,protected_floor_cents,cash_before_recoupment_cents,protected_floor_recoupment_cap_cents,protected_floor_waterfall_proof,synthetic)
-     values($1,$2,date '2026-03-01' + ($3::int * interval '7 days'),date '2026-03-07' + ($3::int * interval '7 days'),'posted',100000,0,77000,0,77000,'synthetic_test',$4,true,10000,$5,$6,'[]'::jsonb,true) returning id`,
-    [input.organizationId, input.contractorId, input.week, `${input.tag}-statement-${input.week}`, input.cashBeforeRecoupmentCents, input.recoupmentCapCents]
+     values($1,$2,date '2026-03-01' + ($3::int * interval '7 days'),date '2026-03-07' + ($3::int * interval '7 days'),$7,100000,0,77000,0,77000,'synthetic_test',$4,true,10000,$5,$6,'[]'::jsonb,true) returning id`,
+    [input.organizationId, input.contractorId, input.week, `${input.tag}-statement-${input.week}`, input.cashBeforeRecoupmentCents, input.recoupmentCapCents, input.status ?? 'posted']
   );
   return statement.rows[0]!.id;
 }
@@ -34,7 +35,7 @@ async function createDeferralFixture(tag: string) {
   const organizationId = await firstOrganization();
   return systemDb(async (db) => {
     const contractorId = await insertContractor(db, organizationId, tag);
-    const originStatementId = await insertStatement(db, { organizationId, contractorId, tag, week: 1, cashBeforeRecoupmentCents: 10_000, recoupmentCapCents: 0 });
+    const originStatementId = await insertStatement(db, { organizationId, contractorId, tag, week: 1, cashBeforeRecoupmentCents: 10_000, recoupmentCapCents: 0, status: 'draft' });
     const originLine = await db.query<{ id: string }>(
       `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,source_reference,waterfall_tier)
        values($1,$2,'trailer_rental','Trailer rental partial collection before protected-floor deferral',-2000,'synthetic trailer rental authorization',$3,'trailer_program_rent') returning id`,
@@ -45,6 +46,7 @@ async function createDeferralFixture(tag: string) {
        values($1,$2,$3,$4,'trailer_rental','trailer_program_rent','Trailer rental protected-floor deferral','synthetic trailer rental authorization',5000,$5,true) returning id`,
       [organizationId, contractorId, originStatementId, originLine.rows[0]!.id, `${tag}-deferral`]
     );
+    await db.query(`update settlement_statements set status='posted' where organization_id=$1 and id=$2`, [organizationId, originStatementId]);
     return { organizationId, contractorId, originStatementId, originLineId: originLine.rows[0]!.id, deferralId: deferral.rows[0]!.id };
   });
 }
@@ -163,7 +165,7 @@ describe('protected-floor waterfall database controls', () => {
       `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,event_type,amount_cents,reason,source_reference,synthetic)
        values($1,$2,$3,'recoupment_reversal',4001,'excess reversal probe',$4,true)`,
       [fixture.organizationId, fixture.contractorId, fixture.deferralId, `${tag}-excess-reversal`]
-    ))).rejects.toThrow(/exceeds net recoupment evidence/);
+    ))).rejects.toThrow(/structured reverses_event_id lineage/);
 
     await expect(systemDb(async (db) => db.query(
       `insert into settlement_floor_deferrals(organization_id,contractor_id,origin_settlement_statement_id,source_line_type,waterfall_tier,description,contractual_basis,amount_cents,source_reference,synthetic)
@@ -177,11 +179,23 @@ describe('protected-floor waterfall database controls', () => {
       [fixture.organizationId, fixture.contractorId, fixture.originStatementId, `${tag}-misordered-deferral`]
     ))).rejects.toThrow(/deferral waterfall tier does not match canonical P0-6 deduction ordering/);
 
+    // F-1 closure ordering: deferral facts attach while the origin is still a draft;
+    // the disputed-deferral probe uses its own non-overlapping earlier-week origin.
+    const disputedOriginId = await systemDb(async (db) => insertStatement(db, {
+      organizationId: fixture.organizationId,
+      contractorId: fixture.contractorId,
+      tag,
+      week: 0,
+      cashBeforeRecoupmentCents: 10_000,
+      recoupmentCapCents: 0,
+      status: 'draft'
+    }));
     const disputedDeferralId = await systemDb(async (db) => db.query<{ id: string }>(
       `insert into settlement_floor_deferrals(organization_id,contractor_id,origin_settlement_statement_id,source_line_type,waterfall_tier,dispute_status,description,contractual_basis,amount_cents,source_reference,synthetic)
        values($1,$2,$3,'trailer_rental','trailer_program_rent','disputed_frozen','disputed trailer rental deferral','synthetic trailer rental authorization',1000,$4,true) returning id`,
-      [fixture.organizationId, fixture.contractorId, fixture.originStatementId, `${tag}-disputed-deferral`]
+      [fixture.organizationId, fixture.contractorId, disputedOriginId, `${tag}-disputed-deferral`]
     )).then((result) => result.rows[0]!.id);
+    await systemDb(async (db) => db.query(`update settlement_statements set status='posted' where organization_id=$1 and id=$2`, [fixture.organizationId, disputedOriginId]));
     await expect(systemDb(async (db) => {
       const disputedLine = await db.query<{ id: string }>(
         `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,source_reference,floor_deferral_id,waterfall_tier)

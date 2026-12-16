@@ -1588,7 +1588,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-058",
     file: "tests/unit/contractor-signing-isolation.test.ts",
-    line: 300,
+    line: 301,
     sqlSha256: "78d24fa307d8f6827a57ac5611eb8ff55ceae792a7a10925ab8e105e0ab72beb",
     wrapper: "unwrapped",
     targetTables: [],
@@ -1605,7 +1605,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-059",
     file: "tests/unit/contractor-signing-isolation.test.ts",
-    line: 308,
+    line: 309,
     sqlSha256: "4e33e2beeddc88c599c82f19fb95439f7b3c106b4a67d912afd6c7eabc69cb9a",
     wrapper: "unwrapped",
     targetTables: [],
@@ -4485,7 +4485,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-222",
     file: "tests/unit/contractor-signing-isolation.test.ts",
-    line: 85,
+    line: 86,
     sqlSha256: "01710593c2ff1e274caf1742c496a104e709f7415b8cd9f894041812e8210345",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -6720,7 +6720,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-347",
     file: "tests/unit/settlement-protected-floor-waterfall-db.test.ts",
-    line: 215,
+    line: 229,
     sqlSha256: "0b52ed39e752e7041702491c25681b35d9c845327bdd1044254e2f63a44ad6d1",
     wrapper: "migrationFixtureDb",
     targetTables: [],
@@ -6738,7 +6738,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-348",
     file: "tests/unit/settlement-protected-floor-waterfall-db.test.ts",
-    line: 219,
+    line: 233,
     sqlSha256: "b262a6d1b8ca175806f4352accc2e3b7d930997856474aa21ea4c80f0af89d27",
     wrapper: "migrationFixtureDb",
     targetTables: [],
@@ -6792,7 +6792,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-351",
     file: "tests/unit/settlement-floor-lifecycle-actions.test.ts",
-    line: 541,
+    line: 607,
     sqlSha256: "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -6810,7 +6810,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-352",
     file: "tests/unit/settlement-floor-lifecycle-actions.test.ts",
-    line: 684,
+    line: 751,
     sqlSha256: "68b7500f0d0391131658c225d37346c6466e3469fae082c61d03bed8818b2179",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -6828,7 +6828,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-353",
     file: "tests/unit/settlement-floor-lifecycle-actions.test.ts",
-    line: 715,
+    line: 782,
     sqlSha256: "68b7500f0d0391131658c225d37346c6466e3469fae082c61d03bed8818b2179",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -6846,7 +6846,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-354",
     file: "tests/unit/settlement-floor-lifecycle-actions.test.ts",
-    line: 727,
+    line: 793,
     sqlSha256: "ba0e61c7a22d384296bf75b14be8e1c5b709746868cae7898f03fee830f1c503",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -6864,7 +6864,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-355",
     file: "tests/unit/settlement-floor-lifecycle-repair-db.test.ts",
-    line: 385,
+    line: 389,
     sqlSha256: "c144ff216b5c7c9bdd20bf8b0be49d06930a0767fe72a8b251770f251e3b0777",
     wrapper: "migrationFixtureDb",
     targetTables: [],
@@ -6882,7 +6882,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-356",
     file: "tests/unit/settlement-floor-lifecycle-repair-db.test.ts",
-    line: 389,
+    line: 393,
     sqlSha256: "ac7167264044b5c5f0657226b6a3da17dc2a3f624566f581b0ad946f96109c3e",
     wrapper: "migrationFixtureDb",
     targetTables: [],
@@ -6900,7 +6900,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-357",
     file: "tests/unit/settlement-floor-lifecycle-repair-db.test.ts",
-    line: 517,
+    line: 521,
     sqlSha256: "630d8058932643dbc70ab22df2489906d4f9d7957744223bc18d7688cd9aa6cf",
     wrapper: "migrationFixtureDb",
     targetTables: [],
@@ -6918,7 +6918,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-358",
     file: "tests/unit/settlement-floor-lifecycle-repair-db.test.ts",
-    line: 569,
+    line: 573,
     sqlSha256: "002f9f7d90bc288abdf24631879528e400bd1a54ca252cce527c633ced084034",
     wrapper: "migrationFixtureDb",
     targetTables: [],
@@ -6936,7 +6936,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-359",
     file: "tests/unit/settlement-floor-lifecycle-repair-db.test.ts",
-    line: 575,
+    line: 579,
     sqlSha256: "cb95669e04caf0687b4609f790b5602656b5b27d0d754924a50bd3f5a49e877f",
     wrapper: "migrationFixtureDb",
     targetTables: [],
@@ -6954,7 +6954,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-360",
     file: "tests/unit/settlement-floor-lifecycle-repair-db.test.ts",
-    line: 581,
+    line: 585,
     sqlSha256: "c8e2d10aae20cad97b764bb5bb09e062583f58599bcdaa41398d429dd2b71279",
     wrapper: "migrationFixtureDb",
     targetTables: [],
@@ -6969,6 +6969,25 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     presence: "required",
     adjudicationStatus: "implementation-lane registered to prevent silent fixture-arrangement omission; pending security-reviewer spot-adjudication",
   },
+  {
+    id: "scan-361",
+    file: "tests/unit/freeze-seed-readiness.test.ts",
+    line: 15,
+    sqlSha256: "dd2f7046cbfaabb07cefa54743ef21c005cc070160c4e7d9d2a2880931a1639f",
+    wrapper: "systemDb",
+    targetTables: ["users"],
+    operation: "select",
+    classification: "scan-control",
+    disposition: "registered-fixture-arrangement-access",
+    owner: "QA freeze seed-readiness lane",
+    justification: "Exact arrangement-plane select on users joined to contractor portal/consent rows is statically pinned and read-only; it asserts the seeded synthetic portal-contractor subjects exist for freeze rehearsal readiness and reads no credential or production evidence material. Registered occurrence-specifically for this test file pending security spot-adjudication.",
+    dataClassification: "fixture/bootstrap arrangement",
+    removalCondition: "Remove if this exact seed-readiness access is remediated behind a governed interface, acquires behavior-evidence use, or security revokes the arrangement registration.",
+    approvalSource: "Arsen PF-RES final-closure registration 2026-12-16; pending security-reviewer spot-adjudication",
+    presence: "required",
+    adjudicationStatus: "implementation-lane registered to prevent silent fixture-arrangement omission; pending security-reviewer spot-adjudication",
+  },
+
 ];
 
 export function validateGateCRegistry(registry: GateCRegistryEntry[] = gateCScanRegistry): void {

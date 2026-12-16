@@ -387,6 +387,69 @@ describe('PF-RES erratum correction pairing (C-2 net-based, exact-one reversal l
     ));
     expect(Number(netRecouped.rows[0]?.total)).toBe(0);
   });
+  it('CAPORDER regression: same-transaction multi-line recoupment insertion enforces the weekly cap atomically at posting', async () => {
+    const tag = suffix();
+    const { week1Start, week1End, week2Start, week2End } = lifecycleWeeks(tag);
+    const fixture = await createContractFreightFixture(tag, week1Start, 60_000);
+    currentOrganizationId = fixture.organizationId;
+    const [preparer, approver, corrector] = fixture.actorIds;
+
+    const week1Id = await draftWeek(fixture, week1Start, week1End, preparer!, {
+      authorizedDeductionCents: '500000',
+      authorizedDeductionBasis: 'synthetic lifecycle deduction authorization',
+      authorizedDeductionProtectionClass: 'carrier_controlled_market_driven'
+    });
+    await approveAndPost(week1Id, approver!, corrector!);
+
+    await systemDb(async (db) => db.query(
+      `insert into freight_transactions(organization_id,contractor_id,contract_instance_id,provider,external_record_id,freight_date,linehaul_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,status,synthetic)
+       values($1,$2,$3,'synthetic',$4,$5::date,$6,0,2200,100,$5::date,'approved_for_settlement',true)`,
+      [fixture.organizationId, fixture.contractorId, fixture.contractInstanceId, `CAPORDER-FREIGHT-W2-${tag}`, week2Start, 600_000]
+    ));
+    const week2Id = await draftWeek(fixture, week2Start, week2End, preparer!);
+    await expectActionRedirect(approveSettlementAction, settlementForm({ settlementId: week2Id }), approver!, '/settlements?approved=1');
+
+    // inflate the draft's recoupment lines beyond the weekly cap through the
+    // bypass lane the trigger exists to close: duplicate the generated lines.
+    const capRow = await systemDb(async (db) => db.query<{ cap: string }>(
+      `select protected_floor_recoupment_cap_cents::text cap from settlement_statements where organization_id=$1 and id=$2`,
+      [fixture.organizationId, week2Id]
+    ));
+    const cap = Number(capRow.rows[0]?.cap ?? 0);
+    expect(cap).toBeGreaterThan(0);
+    const lines = await systemDb(async (db) => db.query<{ id: string; amount: string; deferral: string }>(
+      `select id, amount_cents::text amount, floor_deferral_id::text deferral from settlement_lines
+        where organization_id=$1 and settlement_statement_id=$2 and line_type='protected_floor_recoupment' order by amount_cents`,
+      [fixture.organizationId, week2Id]
+    ));
+    expect(lines.rows.length).toBeGreaterThan(0);
+    const smallest = Math.min(...lines.rows.map((row) => Math.abs(Number(row.amount))));
+    const existing = lines.rows.reduce((sum, row) => sum + Math.abs(Number(row.amount)), 0);
+    const copies = Math.max(1, Math.ceil((cap + smallest - existing) / smallest));
+    for (let index = 0; index < copies; index += 1) {
+      const src2 = lines.rows[0]!;
+      await systemDb(async (db) => db.query(
+        `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,source_reference,floor_deferral_id,waterfall_tier)
+         values($1,$2,'protected_floor_recoupment','caporder inflation copy',$3,'protected-floor deferral ledger',$4,$5,'protected_floor_recoupment')`,
+        [fixture.organizationId, week2Id, Number(src2.amount), `${tag}-caporder-copy-${index}`, src2.deferral]
+      ));
+    }
+
+    // posting must reject: row two of the reconstruction sees row one's
+    // capacity consumption inside the same transaction and the whole posting
+    // rolls back — the statement stays unposted and no events persist.
+    actorUserId = corrector!;
+    await expect(postSettlementAction(settlementForm({ settlementId: week2Id }))).rejects.toThrow(/exceeds 25 percent|recoupment cap|capacity/i);
+    const after = await systemDb(async (db) => db.query<{ status: string; events: string }>(
+      `select ss.status,
+              (select count(*)::text from settlement_floor_deferral_events e
+                where e.organization_id=ss.organization_id and e.settlement_statement_id=ss.id and e.event_type='recoupment') events
+         from settlement_statements ss where ss.organization_id=$1 and ss.id=$2`,
+      [fixture.organizationId, week2Id]
+    ));
+    expect(after.rows[0]?.events).toBe('0');
+    expect(after.rows[0]?.status).not.toBe('posted');
+  });
 });
 });
 
@@ -403,6 +466,8 @@ describe('PF-RES-4 posting-time line/event correspondence', () => {
   });
 
   let currentOrganizationId = '';
+
+
 
   it('orphan recoupment lines are rejected at the database insert boundary', async () => {
     const tag = suffix();
@@ -525,7 +590,7 @@ describe('PF-RES-3 dispute transition action', () => {
       );
       const statement = await db.query<{ id: string }>(
         `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,protected_floor_applied,protected_floor_cents,cash_before_recoupment_cents,protected_floor_recoupment_cap_cents,protected_floor_waterfall_proof,synthetic)
-         values($1,$2,date '2026-05-04',date '2026-05-10','posted',100000,0,77000,0,77000,'synthetic_test',$3,true,10000,77000,16750,'[]'::jsonb,true) returning id`,
+         values($1,$2,date '2026-05-04',date '2026-05-10','draft',100000,0,77000,0,77000,'synthetic_test',$3,true,10000,77000,16750,'[]'::jsonb,true) returning id`,
         [organizationId, contractor.rows[0]!.id, `${tag}-statement`]
       );
       const line = await db.query<{ id: string }>(
@@ -538,6 +603,7 @@ describe('PF-RES-3 dispute transition action', () => {
          values($1,$2,$3,$4,'trailer_rental','trailer_program_rent','trailer deferral','trailer authorization',5000,$5,true) returning id`,
         [organizationId, contractor.rows[0]!.id, statement.rows[0]!.id, line.rows[0]!.id, `${tag}-deferral`]
       );
+      await db.query(`update settlement_statements set status='posted' where organization_id=$1 and id=$2`, [organizationId, statement.rows[0]!.id]);
       const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',false) returning id`, [`dispute-${tag}@example.com`, `Dispute ${tag}`]);
       await db.query(`insert into organization_memberships(organization_id,user_id) values($1,$2)`, [organizationId, user.rows[0]!.id]);
       return { organizationId, contractorId: contractor.rows[0]!.id, deferralId: deferral.rows[0]!.id, correctorId: user.rows[0]!.id };
