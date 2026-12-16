@@ -40,14 +40,14 @@ Non-mutating drivers (`mutating:false`, read-only probes) record the same facts 
 | UAT-G11 | `exec-g11.mjs` | yes |
 | UAT-G12 | `exec-g12-v2.mjs` | yes (export evidence writes) |
 | EG-01..EG-37 | `exec-eg-all-v2.mjs` + `exec-eg-contractor-probes.mjs` | no (read-only) |
-| UAT-G14 | `exec-g14-v2.mjs` - executable transaction-local SQL mutation-gate probes with rollback, absence proofs, positive control, machine verdict | yes |
-| Evidence emission | `emit-evidence.mjs <out-json> <script-id> <disposition>`, `emit-eg-evidence.py <out-eg-all-json>` | n/a |
+| UAT-G14 | `exec-g14-v2.mjs` - executable transaction-local SQL mutation-gate probes with rollback, absence proofs, identical rolled-back absent-gate positive controls, nonwaivable-credit/exemption controls, machine verdict | yes |
+| Evidence emission | `emit-evidence.mjs <out-json> <script-id> [observed-summary-file]`, `emit-eg-evidence.py <out-eg-all-json>` | n/a |
 
 ## RC execution runbook (freeze-time sequence)
 
 1. clean exact-SHA checkout of the freeze commit; `git status` empty
 2. `npm ci && npm run build`
-3. fresh database `lease_purchase_os_rc_<sha8>`; controlled reset/migrate/seed using migration credentials outside the request server trust lane
+3. fresh database `lease_purchase_os_rc_<sha8>`; controlled reset/migrate/seed using migration credentials outside the request server trust lane. If a persona password is not deterministically seed-configured (currently the synthetic controller), provision only that test credential hash through the controlled migration lane immediately after seeding; record it as credential provisioning, not application behavior or role-model fixture arrangement
 4. `npm run attest:request-server-env` (produces `.deployment-attestation/request-server-environment.json`)
 5. start the request server with controlled credentials absent (`npm start`)
 6. export harness configuration (operator shell only, never committed):
@@ -58,6 +58,7 @@ Non-mutating drivers (`mutating:false`, read-only probes) record the same facts 
    - `UAT_OUTPUT_DIR` **outside the repository** (raw artifacts, storage state, result JSON)
    - `UAT_OWNER_PW`/`UAT_CONTRACTOR_PW`/`UAT_CONTROLLER_PW` or `*_FILE` paths outside the repository
    - `AUTH_SECRET` (in-process MFA decryption only; never printed, never in evidence)
+   - `PRIVATE_STORAGE_ROOT` inside `UAT_OUTPUT_DIR` but outside the repository, exported identically to the attestation/server processes so uploaded bytes do not accumulate in `.storage`
 7. run canonical drivers in order: `exec-chain-fresh --mode=complete` -> `--mode=decline` -> `--mode=suspend-then-consent` -> `exec-g00-g03` -> `exec-g11` -> `exec-g14-v2` -> `exec-eg-all-v2` -> `exec-eg-contractor-probes` -> `exec-g12-v2` last (its rate-rejection fixture intentionally saturates the owner actor export window)
    - complete and decline MUST be separate invocations: one invocation cannot both complete and decline the same terminal envelope
 8. emit evidence via the emitters; verify `scan:uat-harness` clean
@@ -65,7 +66,7 @@ Non-mutating drivers (`mutating:false`, read-only probes) record the same facts 
 
 ## Static conformance
 
-`scripts/uat-harness-scan.ts` (wired as `npm run scan:uat-harness`) enforces UH-001..UH-007: no v1 imports, tombstone integrity, no scratch references in canonical drivers, no generated UUID literals, no host/db hardcodings, `beginUatRun` before mutations, canon input paths.
+`scripts/uat-harness-scan.ts` (wired as `npm run scan:uat-harness`) enforces UH-001..UH-014: no v1 imports, tombstone integrity, no scratch references/fallbacks in canonical runtime files, no generated UUID literals, no host/db hardcodings, `beginUatRun` before mutations, canon input paths, executable/non-vacuous G14 probes, G11 quarantine/download controls, artifact identity binding, emitter authority contracts, G12 request/negative exactness, and lexical G13 restoration. `--self-test` mutates a copied harness and must detect every ratcheted rule.
 
 ## Boundary (absolute)
 
