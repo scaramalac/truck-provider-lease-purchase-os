@@ -1,0 +1,234 @@
+// VIKTOR independent adversarial re-probe ROUND 2 — v2.1 harness (bafd6eb, V2-RC-02/04).
+// Probes ownDiff authority, termination provenance, harness self-provenance,
+// plus regression re-run of round-1 defect classes under the new schema.
+// Scratch verification only — not for commit to integration.
+import { evaluatePhase12CiGateEvidence, extractRunHeavyOutput, type ChainLink, type ChainTermination, type HarnessProvenance, type RcCiRun } from '../lib/phase12-ci-gate-evidence';
+
+const rcSha = 'a'.repeat(40);
+const otherSha = 'b'.repeat(40);
+const termSha = 'c'.repeat(40);
+const baseSha = 'd'.repeat(40);
+
+function gateEv(runHeavy: boolean | null, source: 'workflow_log' | 'unavailable' | 'conflicting' | 'fetch_failed' = 'workflow_log') {
+  return {
+    source,
+    matchedLineCount: source === 'workflow_log' ? 1 : 0,
+    firstMatchedLine: source === 'workflow_log' ? `run_heavy=${String(runHeavy)}: probe` : null,
+    logSha256: source === 'workflow_log' ? '0'.repeat(64) : null
+  };
+}
+
+function run(overrides: Partial<RcCiRun> = {}): RcCiRun {
+  return {
+    runId: 5001, runAttempt: 1, event: 'push', status: 'completed', conclusion: 'success',
+    headSha: rcSha, validateJobExecuted: true, validateJobConclusion: 'success',
+    changesGateRunHeavy: true, changesGateEvidence: gateEv(true), ...overrides
+  };
+}
+
+function heavyLink(sha = otherSha): ChainLink {
+  return { sha, greenPushRunSkippedHeavy: false, cumulativeDiffFiles: null, ownDiffBaseSha: null, ownDiffFiles: null };
+}
+function skipLink(overrides: Partial<ChainLink> = {}): ChainLink {
+  return { sha: otherSha, greenPushRunSkippedHeavy: true, cumulativeDiffFiles: ['docs/x.md'], ownDiffBaseSha: baseSha, ownDiffFiles: ['docs/x.md'], ...overrides };
+}
+function termination(overrides: Partial<ChainTermination> = {}): ChainTermination {
+  return { status: 'heavy_baseline_reached', complete: true, terminalSha: termSha, ancestorsInspected: 12, depthRequested: 25, detail: 'probe', ...overrides };
+}
+function provenance(overrides: Record<string, unknown> = {}): HarnessProvenance {
+  const f = { path: '', sha256: '0'.repeat(64) };
+  return {
+    schemaVersion: 'phase12-ci-gate-evidence/v2.1',
+    evaluator: { path: 'lib/phase12-ci-gate-evidence.ts', sha256: '1'.repeat(64) },
+    collector: { path: 'scripts/validate-phase12-ci-gate-evidence.ts', sha256: '2'.repeat(64) },
+    gate: { path: 'scripts/ci-heavy-gate.py', sha256: '3'.repeat(64) },
+    workflow: { path: '.github/workflows/ci.yml', sha256: '4'.repeat(64) },
+    checkout: { sha: 'e'.repeat(40), clean: true, shallowRepository: false, branch: 'devin/phase11-ancillary-election-consent', candidateAncestorOfCheckout: true },
+    ...overrides
+  } as HarnessProvenance;
+}
+
+function input(overrides: Record<string, unknown> = {}) {
+  return {
+    rcCommitSha: rcSha, runs: [] as RcCiRun[], rcCommitIsEmpty: false,
+    chain: [heavyLink()] as ChainLink[],
+    chainEvidenceComplete: true,
+    chainTermination: termination(),
+    harnessProvenance: provenance(),
+    ...overrides
+  } as Parameters<typeof evaluatePhase12CiGateEvidence>[0];
+}
+
+const results: { id: string; expected: string; actual: string; detail: string }[] = [];
+function probe(id: string, expected: 'pass' | 'fail' | 'info', actual: 'pass' | 'fail' | 'info', detail: string) {
+  results.push({ id, expected, actual, detail });
+  console.log(`${actual === expected ? 'OK  ' : 'DIFF'} ${id}: expected=${expected} actual=${actual} — ${detail}`);
+}
+
+// ===== N-series: ownDiff authority (V2-RC-02) =====
+// N1 — THE d60ef76 case: cumulative has code, own-diff docs-only → PASS
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chain: [skipLink({ cumulativeDiffFiles: ['lib/code.ts', 'db/migrations/001.sql', 'docs/x.md'] })] }));
+  probe('N1-cumulative-code-own-docs', 'pass', v.verdict, `cumulative=code, own=docs → ${v.verdict} (false-positive fix verification)`);
+}
+// N2 — inverse: own-diff has code, cumulative docs-only → FAIL
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chain: [skipLink({ ownDiffFiles: ['lib/evil.ts'], cumulativeDiffFiles: ['docs/x.md'] })] }));
+  probe('N2-own-code-cumulative-docs', 'fail', v.verdict, `own=code, cumulative=docs → ${v.verdict}`);
+}
+// N3a — ownDiffFiles null → FAIL
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chain: [skipLink({ ownDiffFiles: null })] }));
+  probe('N3a-ownfiles-null', 'fail', v.verdict, `ownDiffFiles=null → ${v.verdict}`);
+}
+// N3b — ownDiffBaseSha null → FAIL
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chain: [skipLink({ ownDiffBaseSha: null })] }));
+  probe('N3b-ownbase-null', 'fail', v.verdict, `ownDiffBaseSha=null → ${v.verdict}`);
+}
+// N4 — empty ownDiffFiles → FAIL
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chain: [skipLink({ ownDiffFiles: [] })] }));
+  probe('N4-ownfiles-empty', 'fail', v.verdict, `ownDiffFiles=[] → ${v.verdict} (baseline-path empty-own-diff edge — adjudication note)`);
+}
+// N5 — machine-read in ownDiff → FAIL
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chain: [skipLink({ ownDiffFiles: ['docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv'] })] }));
+  probe('N5-ownfiles-machineread', 'fail', v.verdict, `ownDiff machine-read → ${v.verdict}`);
+}
+// N12 — cumulativeDiffFiles=null + valid ownDiff → should PASS now (diagnostic-only)
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chain: [skipLink({ cumulativeDiffFiles: null })] }));
+  probe('N12-cumulative-null-own-valid', 'pass', v.verdict, `cumulative=null, own=docs → ${v.verdict} (cumulative demoted to diagnostic)`);
+}
+// N13 — ownDiff non-docsish variants
+{
+  const v1 = evaluatePhase12CiGateEvidence(input({ runs: [run()], chain: [skipLink({ ownDiffFiles: ['README'] })] }));
+  const v2 = evaluatePhase12CiGateEvidence(input({ runs: [run()], chain: [skipLink({ ownDiffFiles: ['docs/image.png', 'lane-evidence/x.md'] })] }));
+  probe('N13-ownfiles-edge', 'info', 'info', `ownDiff=['README'] → ${v1.verdict}; ownDiff=[docs/png+lane-md] → ${v2.verdict}`);
+}
+
+// ===== N-series: termination provenance (1E) =====
+// T1 — missing termination → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chainTermination: null }));
+  probe('T1-term-missing', 'fail', v.verdict, `termination=null → ${v.verdict} first=${v.checks[0]?.id}`);
+}
+// T2 — depth_exhausted status → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chainTermination: termination({ status: 'depth_exhausted_before_heavy_baseline', complete: false, terminalSha: null }) }));
+  probe('T2-term-depth-exhausted', 'fail', v.verdict, `depth_exhausted → ${v.verdict}`);
+}
+// T3 — api_incomplete → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chainTermination: termination({ status: 'api_incomplete_before_heavy_baseline', complete: false, terminalSha: null }) }));
+  probe('T3-term-api-incomplete', 'fail', v.verdict, `api_incomplete → ${v.verdict}`);
+}
+// T4 — complete=false on terminal status → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chainTermination: termination({ complete: false }) }));
+  probe('T4-term-complete-false', 'fail', v.verdict, `heavy_baseline_reached but complete=false → ${v.verdict}`);
+}
+// T5 — repository_root_reached terminal → allowed
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chainTermination: termination({ status: 'repository_root_reached', terminalSha: termSha }) }));
+  probe('T5-term-root-reached', 'pass', v.verdict, `repository_root_reached complete → ${v.verdict}`);
+}
+// T6 — terminalSha null on heavy_baseline_reached → schema allows? (note)
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chainTermination: termination({ terminalSha: null }) }));
+  probe('T6-term-null-terminalsha', 'info', 'info', `heavy_baseline_reached + terminalSha=null → ${v.verdict} (schema permits — minor note)`);
+}
+// T7 — malformed status → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chainTermination: termination({ status: 'bogus' as ChainTermination['status'] }) }));
+  probe('T7-term-bad-status', 'fail', v.verdict, `status='bogus' → ${v.verdict}`);
+}
+// T8 — depthRequested=0 → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chainTermination: termination({ depthRequested: 0 }) }));
+  probe('T8-term-depth0', 'fail', v.verdict, `depthRequested=0 → ${v.verdict}`);
+}
+
+// ===== N-series: harness self-provenance (1F) =====
+// P1 — missing provenance → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], harnessProvenance: null }));
+  probe('P1-prov-missing', 'fail', v.verdict, `provenance=null → ${v.verdict} first=${v.checks[0]?.id}`);
+}
+// P2 — dirty checkout → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], harnessProvenance: provenance({ checkout: { sha: 'e'.repeat(40), clean: false, shallowRepository: false, branch: 'b', candidateAncestorOfCheckout: true } }) }));
+  probe('P2-prov-dirty', 'fail', v.verdict, `clean=false → ${v.verdict}`);
+}
+// P3 — shallow repo → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], harnessProvenance: provenance({ checkout: { sha: 'e'.repeat(40), clean: true, shallowRepository: true, branch: 'b', candidateAncestorOfCheckout: true } }) }));
+  probe('P3-prov-shallow', 'fail', v.verdict, `shallow=true → ${v.verdict}`);
+}
+// P4 — candidate not ancestor → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], harnessProvenance: provenance({ checkout: { sha: 'e'.repeat(40), clean: true, shallowRepository: false, branch: 'b', candidateAncestorOfCheckout: false } }) }));
+  probe('P4-prov-not-ancestor', 'fail', v.verdict, `candidateAncestor=false → ${v.verdict}`);
+}
+// P5 — wrong schemaVersion → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], harnessProvenance: provenance({ schemaVersion: 'phase12-ci-gate-evidence/v2' }) }));
+  probe('P5-prov-wrong-version', 'fail', v.verdict, `schemaVersion=v2 → ${v.verdict}`);
+}
+// P6 — evaluator path wrong → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], harnessProvenance: provenance({ evaluator: { path: 'lib/other.ts', sha256: '1'.repeat(64) } }) }));
+  probe('P6-prov-wrong-path', 'fail', v.verdict, `evaluator.path wrong → ${v.verdict}`);
+}
+// P7 — uppercase file sha256 → CIG-000
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], harnessProvenance: provenance({ gate: { path: 'scripts/ci-heavy-gate.py', sha256: 'A'.repeat(64) } }) }));
+  probe('P7-prov-uppercase-hash', 'fail', v.verdict, `uppercase sha256 → ${v.verdict}`);
+}
+// P8 — checkout.sha !== rcCommitSha but ancestor → PASS (re-probe historical allowed)
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], harnessProvenance: provenance() }));
+  probe('P8-prov-checkout-differs', 'pass', v.verdict, `checkout.sha=e*40 ≠ rc=a*40, ancestor=true → ${v.verdict} (historical re-probe allowed by design)`);
+}
+
+// ===== Regression: round-1 classes under v2.1 =====
+// R1 — empty chain → fail
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chain: [] }));
+  probe('R1-empty-chain', 'fail', v.verdict, `chain=[] → ${v.verdict}`);
+}
+// R2 — self-only chain → fail
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chain: [{ sha: rcSha, greenPushRunSkippedHeavy: false, cumulativeDiffFiles: null, ownDiffBaseSha: null, ownDiffFiles: null }] }));
+  probe('R2-self-only-chain', 'fail', v.verdict, `chain=[self] → ${v.verdict}`);
+}
+// R3 — foreign headSha → fail
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run({ headSha: otherSha })] }));
+  probe('R3-foreign-headsha', 'fail', v.verdict, `headSha mismatch → ${v.verdict}`);
+}
+// R4 — skipped validate inconsistency → fail
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run({ validateJobExecuted: true, validateJobConclusion: 'skipped' })] }));
+  probe('R4-executed-skipped', 'fail', v.verdict, `executed+skipped → ${v.verdict}`);
+}
+// R5 — real capitalized log line extraction
+{
+  const e = extractRunHeavyOutput('2026-12-16T09:37:34Z run_heavy=True: non-documentation changes');
+  probe('R5-real-capitalized', 'info', 'info', `run_heavy=True → value=${e.value} matches=${e.matchCount}`);
+}
+// R6 — chainEvidenceComplete=false → fail even with valid termination
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chainEvidenceComplete: false }));
+  probe('R6-incomplete-evidence', 'fail', v.verdict, `chainEvidenceComplete=false + valid termination → ${v.verdict}`);
+}
+// R7 — docs-only skip chain full-valid → PASS (positive control)
+{
+  const v = evaluatePhase12CiGateEvidence(input({ runs: [run()], chain: [heavyLink(), skipLink()] }));
+  probe('R7-full-valid-pass', 'pass', v.verdict, `heavy link + docs-only skip link + valid term/prov → ${v.verdict}`);
+}
+
+const diffs = results.filter((r) => r.expected !== 'info' && r.actual !== r.expected);
+console.log(`\n=== ${results.length} probes, ${diffs.length} expectation diffs ===`);
+for (const d of diffs) console.log(`DIFF ${d.id}: ${d.detail}`);
