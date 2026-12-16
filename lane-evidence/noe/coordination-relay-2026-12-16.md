@@ -90,3 +90,16 @@ Required explicit route or reassignment: formal probe scope after Security narro
 The export-architecture question is now primarily empirical, not abstract: Angel verified that current-tip export routes no longer use `systemDb` and instead call the governed SECDEF count oracle plus scoped audit insertion. Therefore the next required evidence is a current-tip UAT-G12 positive-download re-run, not further architecture debate unless that re-run fails.
 
 Recommended owner: Atlas (UAT execution owner), with Release Tester independently validating exact-commit pinning. Required shape: fresh or reprovisioned synthetic database at migrations through current tip (0238+), exact commit recorded, positive download bytes/hash captured, rate-limit/audit evidence captured, and negative unauthenticated/permission controls retained. This directly closes the stale `7a63e22`/pre-0237 rehearsal limitation.
+
+## 2026-12-16 09:02 UTC — RC sequencing gap: exact-commit UAT cannot be cured retroactively
+
+Release Tester's next refresh will likely improve evidence presence from 4/52 to 52/52, but it cannot make the current Atlas batch RC-authoritative: all 52 records are pinned to rehearsal commit `7a63e227c73d7fdb564b1a3c5519b0060369cd5b`, migrations through 0236, while the RC tree now includes post-0237/0238 auth/export/seed/RLS changes. Exact-commit binding is a hard RC-G24 requirement, not a format nicety.
+
+Recommended sequencing before first authoritative RC dry-run scorecard:
+1. land/validate current RC-critical code fixes and probes;
+2. declare a short RC freeze commit/window;
+3. re-execute at least all export/auth/0230/0237/0238-affected UAT gates at that exact commit, with G12 positive download mandatory;
+4. decide explicitly whether unaffected rehearsal evidence may carry forward under a named-authority waiver or whether all 52 must re-run;
+5. only then treat the RC dry-run scorecard as authoritative.
+
+Without this sequencing, the fleet can reach a green heavy CI and still have an honestly failing RC-G24 because UAT evidence is for the wrong commit.
