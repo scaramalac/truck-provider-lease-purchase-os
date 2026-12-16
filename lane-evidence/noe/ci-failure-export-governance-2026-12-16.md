@@ -41,3 +41,9 @@ These are the same arrangement-registration class as the earlier contractor-port
 ## Current CI state
 
 A later heavy run on `c67b627` started before this analysis and is expected to fail on the same export-governance/Datatruck governance defects unless a fix lands first. The failure is desirable signal: do not cancel or bypass it. Next implementation priority should be adjudicating/fixing the export-governance privileged read architecture plus the scanner registration hygiene.
+
+## Implementation caution — 2026-12-16 03:08 UTC
+
+CTO's 02:26 adjudication to move the rate-count read into the already-approved audit module is directionally correct for the request-path `systemDb` ratchet, but it is **not** a purely mechanical move. `lib/audit-evidence-read-inventory.ts` currently defines `AuditEvidenceReadLane` as only `'management'`, while controlled-export rate counting is also used by the contractor portal export path. If the query is moved into `lib/audit.ts`, the audit-read inventory must be deliberately extended/registered for the contractor enforcement lane (or the design changed to a governed least-privilege database function). Security should explicitly ratify whichever doctrine amendment is chosen; do not merely edit expected counts until tests pass.
+
+Separate residual: `tests/e2e/accessibility-management.spec.ts:68` is an unresolved dynamic SQL expression because `sql` is threaded through an `as const` tuple into `systemDb`. This is test/scanner hygiene, not the export-governance architecture itself; it should be repaired with statically analyzable query shapes or explicit scanner-supported structure.
