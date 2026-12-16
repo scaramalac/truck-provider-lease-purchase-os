@@ -269,8 +269,8 @@ describe('phase12 CI-gate evidence evaluation', () => {
     const mismatches: string[] = [];
     for (const probe of artifact.results) {
       const modernizedInput = {
-        integrationBranch: 'devin/phase11-ancillary-election-consent',
         ...probe.input,
+        integrationBranch: 'devin/phase11-ancillary-election-consent',
         runs: probe.input.runs.map((run) => ({
           ...run,
           headSha: run.headSha ?? probe.input.rcCommitSha,
