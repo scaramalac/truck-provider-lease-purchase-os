@@ -1,0 +1,55 @@
+# ALVA — continuous verification review: Viktor PF-RES standby design packet
+
+**Date:** 2026-12-16 · **Reviewer:** Alva · **Reviewed artifact:** `b7d7f61` / `lane-evidence/viktor/pf-res-repair-standby-design-2026-12-16.md`, including refinement `2d08d99` · **Mode:** static design verification; no implementation performed.
+
+## Verdict: material implementation-blocking design gap — approved-state exit is assumed but does not exist
+
+Viktor's packet is substantially blueprint-faithful on lifecycle-effective facts, temporal ordering, dispute events, reverse completeness, and the OBS-V-51-1/51-4 fold-in. The `2d08d99` refinement improves the original all-facts-at-post sketch by keeping draft deferral rows as economically inert intent and moving only reconstructible recoupment events to post. Angel's assessment (`219bd88`) accurately identifies those strengths. However, the facts-at-post shape is **not implementation-ready as written** because it deliberately uses post-time failure as a normal concurrency/staleness control while assuming an operator can correct or re-draft the approved settlement. Current code provides no such lifecycle exit.
+
+## Blocking evidence: the design's recovery assumption is false at current source
+
+The design states:
+
+- first-to-post wins and the loser “fails trigger validation at post → re-draft” (`pf-res-repair-standby-design-2026-12-16.md:23` in refined packet `2d08d99`);
+- a dispute arising between draft and post makes the “settlement stuck approved → operator resolves dispute or corrects settlement” (`:38`).
+
+Current runtime code contradicts the correction/re-draft premise:
+
+- `reverseSettlementAction` requires `statement.status === 'posted'` **and** a journal entry (`lib/actions/settlements.ts:646-652`). An approved-but-unposted statement cannot enter the correction path.
+- The only runtime `settlement_statements` status writes in `lib/actions/settlements.ts` are draft/pending → `approved` (`:393`), posted → `corrected` inside reversal (`:987`), and approved → `posted` (`:1177`). There is no runtime transition from `approved` back to `draft`, to `void`, or to `corrected`.
+- `postSettlementAction` itself accepts only `status='approved'` (`:1003`), so the failed post cannot be retried as a different lifecycle operation; it remains in the same state.
+- Existing post-time failures already include closed/missing accounting period redirects (`:1007-1009`) and purchase-payment allocation conflict handling; the PF-RES design adds dispute/capacity/chronology/completeness failures as additional **expected** post-time failure modes.
+- Freight rows are linked to the draft at creation (`lib/actions/settlements.ts:351`) and draft selection requires `settlement_statement_id is null` (`:97-101`). They are marked settled only at post (`:1178`) and released only in the posted reversal path (`:921-924`). A never-posted approved statement therefore also strands the linked freight rows from any replacement draft. Ancillary charge events are likewise moved to `invoiced` and linked at draft time (`:286`), so the same trap can strand ancillary billing state before any ledger posting exists.
+- The proposed overlap rule treats `approved` as active, so the stuck approved row would also block an overlapping replacement period even if a user tried to re-draft manually.
+
+This is not merely a theoretical exception path. The packet explicitly relies on it for ordinary races: concurrent drafts consuming the same deferral capacity and disputes arising during the draft→approval→post window.
+
+## Why this matters under the binding doctrine
+
+PF-RES-1 is fundamentally a lifecycle-coherence defect: append-only economic facts must not outlive or contradict the settlement state machine. Moving fact insertion to post fixes abandoned-draft footprint, but if the post-time validation failure has no lawful exit, the repair exchanges one lifecycle incoherence for another. The failure is fail-closed in direction, yet not operationally recoverable without direct SQL/DDL intervention — the same absorbing-state miss class CTO already rejected for reconciliation `open` rows.
+
+The approved-unposted trap is partially pre-existing (closed accounting periods can already produce it), but the PF-RES design makes it an intended control outcome rather than an exceptional operational failure. That expansion must be designed explicitly, not inherited silently.
+
+## Minimum repair-design addition before implementation
+
+One of the following must be added to the packet and tested before PF-RES implementation lands:
+
+1. **Preferred narrow shape:** a controlled `voidApprovedSettlementAction` / approval-cancellation path available only when `status='approved'` and `journal_entry_id is null`. Because facts-at-post means no ledger or deferral facts exist before a successful post, the void path can be narrow and evidence-preserving: require reason + `settlement.correct` or equivalent permission, audit the transition, mark the statement `void`, release linked freight rows back to `approved_for_settlement` with `settlement_statement_id=null`, and apply the correct pre-ledger unwind for linked ancillary charge events. Settlement lines/reconciliation rows remain immutable evidence attached to the void statement. Add positive and negative tests, including release of freight for a replacement draft and refusal once a journal entry exists.
+2. **Alternative:** prove and enforce that post-time floor validation cannot fail after approval (for example by reserving capacity/state at approval). This is materially harder because it reintroduces pre-post economic reservations and must define cancellation/expiry semantics; it should not be chosen without CTO doctrine.
+3. **Explicit waiver only if CTO chooses it:** document that approved-post-validation failure requires privileged migration-lane operational remediation. That would be inconsistent with the lifecycle-coherence rationale for repairing PF-RES-1 and should not be silently assumed.
+
+## Coordination note — complementary independent gap
+
+Noe's `18d2f34` design note (`lane-evidence/noe/pf-res-standby-design-gap-note-2026-12-16.md`) independently found a separate blocker in the original all-facts-at-post sketch: current draft-persisted proof rows are insufficient to reconstruct exact deferral facts at post because source references, descriptions, contractual basis, charge-event linkage, and origin lineage are not fully persisted. Viktor's refinement `2d08d99` responds by keeping deferral inserts at draft as economically inert intent and moving only line-reconstructible recoupment events to post. That refinement addresses much of the reconstruction concern, but it does **not** affect this lifecycle-recovery finding: the refined packet still deliberately relies on post-time failure and re-draft/correction paths that current runtime code does not provide.
+
+## Additional doctrine clarifications needed before final implementation
+
+These do not invalidate the packet's overall direction but should be pinned before coding:
+
+- **Corrected/replacement week capacity:** the canonical-week cap sum must state whether `corrected` and `void` statements contribute `cash_before_recoupment/protected_floor` capacity. Replacement-after-correction can recreate the same week even though overlapping active periods are banned, so “single-statement weeks dominate” is not a complete specification.
+- **`finally_determined` outcome semantics:** the dispute design treats every `finally_determined` transition as restoring recoupment eligibility. Canon language distinguishes finally determined contractor-caused amounts; a contractor-favorable determination may require cancellation/non-collection rather than recoupment. Either encode outcome in the append-only dispute event or document that `finally_determined` in this table means only carrier-favorable/collectible resolution, with a separate cancellation path for contractor-favorable outcomes.
+- **OBS-V-51-1 metadata semantics:** if `open→exception` is chosen, specify exactly which attribution fields are written on the intermediate `exception` row without weakening the `approved_exception` CHECK. Viktor already notices the tension; implementation should resolve it explicitly rather than improvising.
+
+## Lane conclusion
+
+Do not treat the standby packet as implementation-ready until the approved-unposted recovery path is added or explicitly adjudicated. The rest of the design is a strong starting point, and the facts-at-post direction remains viable if paired with a narrow pre-ledger void/correction lifecycle. This review is submitted as continuous verification only; Alva has not implemented or modified the PF-RES repair ownership lane.
