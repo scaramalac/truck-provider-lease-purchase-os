@@ -1588,7 +1588,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-058",
     file: "tests/unit/contractor-signing-isolation.test.ts",
-    line: 301,
+    line: 300,
     sqlSha256: "78d24fa307d8f6827a57ac5611eb8ff55ceae792a7a10925ab8e105e0ab72beb",
     wrapper: "unwrapped",
     targetTables: [],
@@ -1605,7 +1605,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-059",
     file: "tests/unit/contractor-signing-isolation.test.ts",
-    line: 309,
+    line: 308,
     sqlSha256: "4e33e2beeddc88c599c82f19fb95439f7b3c106b4a67d912afd6c7eabc69cb9a",
     wrapper: "unwrapped",
     targetTables: [],
@@ -4485,7 +4485,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-222",
     file: "tests/unit/contractor-signing-isolation.test.ts",
-    line: 86,
+    line: 85,
     sqlSha256: "01710593c2ff1e274caf1742c496a104e709f7415b8cd9f894041812e8210345",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -6971,7 +6971,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   },
   {
     id: "scan-361",
-    file: "tests/unit/freeze-seed-readiness.test.ts",
+    file: "tests/seed/freeze-seed-readiness.test.ts",
     line: 15,
     sqlSha256: "dd2f7046cbfaabb07cefa54743ef21c005cc070160c4e7d9d2a2880931a1639f",
     wrapper: "systemDb",
