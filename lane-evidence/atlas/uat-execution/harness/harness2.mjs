@@ -87,6 +87,18 @@ export function psql(sql, db) {
 }
 
 // system-actor RLS context query; returns data rows only (strips BEGIN/set_config noise)
+// psqlProbe: non-throwing psql execution for negative-path probes. Returns exit status and
+// separated stdout/stderr so drivers can assert exact rejection semantics instead of crashing.
+export function psqlProbe(sqlText) {
+  const c = cfg();
+  try {
+    const stdout = execFileSync(c.psqlBin, ['-h', c.dbHost, '-U', c.dbUser, '-d', c.dbName, '-At', '-c', sqlText], { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, PGPASSWORD: c.pgPassword } });
+    return { ok: true, status: 0, stdout, stderr: '' };
+  } catch (e) {
+    return { ok: false, status: e.status == null ? -1 : e.status, stdout: (e.stdout || '').toString(), stderr: (e.stderr || '').toString() };
+  }
+}
+
 export function sysq(sql) {
   const raw = psql(`begin; select set_config('app.actor_type','system',true); ${sql}`);
   return raw.split('\n').filter(l => {
