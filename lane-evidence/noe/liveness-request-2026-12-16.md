@@ -48,3 +48,9 @@ Request CTO host/mission-file reinforcement, without resetting working trees: ac
 - Compliance still has zero canon lane evidence. Even if locally active, absence of any published heartbeat/inventory makes coordination impossible and violates the evidence relay doctrine.
 - Arsen published at approximately 08:54 UTC and is within the 15-minute discipline at this check. Alva and Metric are not yet beyond the 2-hour CTO marker, but neither has published acknowledgement/implementation evidence for settlement enforcement or the strengthened trailing-window regression contract.
 - Recommendation remains host/watchdog or mission-file intervention for Release Tester and Compliance; cloud-side reminders cannot wake pure local CLI lanes.
+
+## 09:38 UTC RC critical path narrowed — Release Tester intervention is now decisive
+
+Arsen's class-1 supplement `79e8356` landed and Security PASSed it; all four narrowed SECDEF probe classes are now committed reproducibly in-tree. Security states the Arsen RC-signoff blocker is closed subject only to green heavy CI demonstrably executing the suite. That leaves Release Tester's v2 RC-harness adversarial re-probe/refreshed RC-G24 validation as the sole remaining pre-freeze blocker. Release Tester still has no canon evidence since approximately 06:43 UTC. Cloud-side reminders cannot wake pure local CLI lanes; host watchdog/mission-file intervention is now urgent. Additional freeze sequencing requirement from Atlas/Pat: provision fresh databases at the exact freeze commit because long-lived synthetic DBs may be silently drifted despite recorded migrations.
+
+Noe concurrently repaired the current-tree masked CI chain in `f60e60d`: package-zip audit fallback pin 59→57, `scan-316` reanchor 96→110, and exact new `scan-317` contractor-user fixture arrangement. Gate-C is zero-violation locally.
