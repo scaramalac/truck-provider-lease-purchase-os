@@ -149,6 +149,28 @@ describe('extraction', () => {
     extractBuffer('logo.png', Buffer.from([0x89, 0x50, 0x4e, 0x47]), 'binary', gaps);
     expect(gaps.some((g) => g.kind === 'coverage_gap' && g.path === 'logo.png')).toBe(true);
   });
+
+  // Spec clause 6: binary/not-extracted coverage records carry size + hash + rationale.
+  it('binary coverage records carry path, size, hash, and rationale', () => {
+    const gaps: CoverageGap[] = [];
+    const buf = Buffer.from('%PDF-1.4 fake');
+    extractBuffer('doc.pdf', buf, 'binary', gaps);
+    const g = gaps.find((x) => x.path === 'doc.pdf')!;
+    expect(g.size).toBe(buf.length);
+    expect(g.hash).toMatch(/^[0-9a-f]{64}$/);
+    expect(g.rationale).toBe('pdf-extraction-unavailable');
+    for (const [path, b, cls] of [
+      ['logo.png', Buffer.from([0x89, 0x50]), 'binary'],
+      ['bin.dat', Buffer.alloc(4096).fill(0), 'unknown'],
+    ] as const) {
+      const gs: CoverageGap[] = [];
+      extractBuffer(path, b, cls as 'binary', gs);
+      const rec = gs.find((x) => x.path === path)!;
+      expect(rec.size).toBe(b.length);
+      expect(rec.hash).toMatch(/^[0-9a-f]{64}$/);
+      expect(rec.rationale).toBeTruthy();
+    }
+  });
 });
 
 describe('suppresssion registry', () => {
@@ -170,6 +192,12 @@ describe('run() output contract', () => {
     const res = run({ mode: 'export', root: process.cwd(), paths: ['package.json'], watchlistPath: 'nonexistent-watchlist.json' });
     expect(res.controls.total).toBeGreaterThan(15);
     expect(res.controls.failed).toEqual([]);
+    // Spec clause 6: reconciliation invariant — every enumerated file accounted for.
+    const r = res.reconciliation;
+    expect(r.files_enumerated).toBe(res.file_count);
+    expect(r.files_unaccounted).toEqual([]);
+    // pc.nul-binary-coverage is registered and exercised in the verdict path.
+    expect(res.controls.total).toBeGreaterThanOrEqual(34);
     // Missing watchlist in export mode must fail closed.
     expect(res.export_verdict).toBe('FAIL');
   });

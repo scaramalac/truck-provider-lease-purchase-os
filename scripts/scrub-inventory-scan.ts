@@ -59,6 +59,12 @@ export type CoverageGap = {
   path: string;
   detail: string;
   severity: Severity;
+  // Spec clause 6: coverage records for binary/not-extracted classification
+  // MUST carry path + size + hash + classification rationale. Optional because
+  // file-unattached records (e.g. watchlist errors) have no buffer.
+  size?: number;
+  hash?: string;
+  rationale?: string;
 };
 
 const sha256 = (data: string | Buffer) => createHash('sha256').update(data).digest('hex');
@@ -420,16 +426,20 @@ export type ExtractedFile = {
   classification: PathClass;
 };
 
+function coverageRecord(path: string, buf: Buffer, rationale: string, detail: string, severity: Severity): CoverageGap {
+  return { kind: 'coverage_gap', path, detail, severity, size: buf.length, hash: sha256(buf), rationale };
+}
+
 export function extractBuffer(p: string, buf: Buffer, classification: PathClass, gaps: CoverageGap[]): ExtractedFile[] {
   const lower = p.toLowerCase();
   if (buf.length > MAX_FILE_BYTES) {
-    gaps.push({ kind: 'coverage_gap', path: p, detail: `file exceeds ${MAX_FILE_BYTES}-byte cap`, severity: 'medium' });
+    gaps.push(coverageRecord(p, buf, 'file-exceeds-size-cap', `file exceeds ${MAX_FILE_BYTES}-byte cap`, 'medium'));
     return [{ path: p, buffer: buf, layer: 'metadata', classification }];
   }
   if (lower.endsWith('.docx') || lower.endsWith('.zip') || lower.endsWith('.jar') || lower.endsWith('.xlsx') || lower.endsWith('.pptx')) {
     const members = readZipMembers(buf);
     if (!members) {
-      gaps.push({ kind: 'coverage_gap', path: p, detail: 'zip member enumeration failed', severity: 'medium' });
+      gaps.push(coverageRecord(p, buf, 'archive-enumeration-failed', 'zip member enumeration failed', 'medium'));
       return [{ path: p, buffer: buf, layer: 'metadata', classification }];
     }
     const results: ExtractedFile[] = [];
@@ -438,18 +448,18 @@ export function extractBuffer(p: string, buf: Buffer, classification: PathClass,
       const isTextMember = ZIP_MEMBER_TEXT.test(member.name);
       if (!isDocxTarget && !isTextMember) continue;
       const charsetResult = laneCharset(member.data, `${p}!${member.name}`);
-      if ('kind' in charsetResult) { gaps.push({ ...charsetResult, path: `${p}!${member.name}` }); continue; }
+      if ('kind' in charsetResult) { gaps.push({ ...charsetResult, path: `${p}!${member.name}`, size: member.data.length, hash: sha256(member.data), rationale: 'archive-member-decode-failed' }); continue; }
       results.push({ path: `${p}!${member.name}`, buffer: member.data, text: charsetResult.text, charset: charsetResult.charset, layer: `zip:${member.name}`, classification });
     }
-    if (!results.length) gaps.push({ kind: 'coverage_gap', path: p, detail: 'no extractable text members in archive', severity: 'medium' });
+    if (!results.length) gaps.push(coverageRecord(p, buf, 'archive-no-extractable-members', 'no extractable text members in archive', 'medium'));
     return results;
   }
   if (lower.endsWith('.pdf')) {
-    gaps.push({ kind: 'coverage_gap', path: p, detail: 'PDF text extraction not available; scanned metadata/hash only', severity: 'medium' });
+    gaps.push(coverageRecord(p, buf, 'pdf-extraction-unavailable', 'PDF text extraction not available; scanned metadata/hash only', 'medium'));
     return [{ path: p, buffer: buf, layer: 'metadata', classification }];
   }
   if (/\.(png|jpe?g|gif|ico|woff2?|ttf|eot|exe|dll|so)$/.test(lower)) {
-    gaps.push({ kind: 'coverage_gap', path: p, detail: 'known-binary extension; scanned metadata/hash only', severity: 'low' });
+    gaps.push(coverageRecord(p, buf, 'known-binary-extension', 'known-binary extension; scanned metadata/hash only', 'low'));
     return [{ path: p, buffer: buf, layer: 'metadata', classification }];
   }
   // NUL-density binary heuristic (Viktor S-1): presence of any NUL used to classify
@@ -466,7 +476,7 @@ export function extractBuffer(p: string, buf: Buffer, classification: PathClass,
   const nulDense = nul.count > NUL_COUNT_FLOOR && nul.count / nul.sampled > NUL_DENSITY_THRESHOLD;
   const charset = laneCharset(buf, p);
   if ('kind' in charset) {
-    gaps.push({ ...charset, path: p });
+    gaps.push({ ...charset, path: p, size: buf.length, hash: sha256(buf), rationale: 'charset-decode-failed' });
     return [{ path: p, buffer: buf, layer: 'metadata', classification }];
   }
   // UTF-16 (BOM'd) buffers legitimately interleave NUL bytes — text path only.
@@ -474,11 +484,11 @@ export function extractBuffer(p: string, buf: Buffer, classification: PathClass,
     return [{ path: p, buffer: buf, text: charset.text, charset: charset.charset, layer: 'text', classification }];
   }
   if (nulDense) {
-    gaps.push({ kind: 'coverage_gap', path: p, detail: `NUL density ${(100 * nul.count / nul.sampled).toFixed(2)}% over ${nul.sampled} sampled bytes; classified binary, scanned metadata/hash only`, severity: 'medium' });
+    gaps.push(coverageRecord(p, buf, 'nul-dense-binary', `NUL density ${(100 * nul.count / nul.sampled).toFixed(2)}% over ${nul.sampled} sampled bytes; classified binary, scanned metadata/hash only`, 'medium'));
     return [{ path: p, buffer: buf, layer: 'metadata', classification }];
   }
   if (nul.count > 0) {
-    gaps.push({ kind: 'coverage_gap', path: p, detail: `${nul.count} NUL byte(s) in sampled window decoded as U+FFFD during text scan`, severity: 'low' });
+    gaps.push(coverageRecord(p, buf, 'sparse-nul-decoded', `${nul.count} NUL byte(s) in sampled window decoded as U+FFFD during text scan`, 'low'));
   }
   return [{ path: p, buffer: buf, text: charset.text, charset: charset.charset, layer: 'text', classification }];
 }
@@ -628,7 +638,7 @@ export function loadSuppressions(p: string, now: Date): { entries: Suppression[]
 
 // ---------------- Positive controls ----------------
 
-type Control = { id: string; path: string; buffer: Buffer; expect: { rule?: string; lane?: string; min?: number } | 'clean' | 'unresolved' };
+type Control = { id: string; path: string; buffer: Buffer; expect: { rule?: string; lane?: string; min?: number; coverage?: boolean } | 'clean' | 'unresolved' };
 
 function canary(base: string) { return `QCTRL-${base}-7f3a9`; }
 
@@ -681,6 +691,9 @@ function makeControls(): Control[] {
     { id: 'pc.internal', path: 'ctrl/im.md', buffer: Buffer.from('lane-evidence push-assist wave-3 adjudication', 'utf8'), expect: { rule: 'internal.process-metadata' } },
     // watchlist control
     { id: 'pc.watchlist', path: 'ctrl/wl.txt', buffer: Buffer.from('the value QCTRL-WATCHED-VALUE-7f3a9 appears here', 'utf8'), expect: { rule: 'watchlist:ctrl-watch-1' } },
+    // Spec clause 6 / Viktor S-1: sensitive string plus one planted NUL byte —
+    // the file must still be text-scanned AND produce a coverage record.
+    { id: 'pc.nul-binary-coverage', path: 'ctrl/nul.txt', buffer: Buffer.concat([Buffer.from(`key = AKIA${'0'.repeat(12)}CTRL`, 'utf8'), Buffer.from([0])]), expect: { rule: 'secrets.aws-access-key', coverage: true } },
   ];
   // DOCX control: minimal zip with word/document.xml
   const docx = buildStoreZip({ 'word/document.xml': `<?xml version="1.0"?><w:document><w:body><w:p><w:t>canary AKIA${'0'.repeat(12)}CTRL inside docx</w:t></w:p></w:body></w:document>` });
@@ -741,7 +754,10 @@ export function buildStoreZip(files: Record<string, string>): Buffer | null {
 export type ScanResult = {
   scanner_version: string; rule_pack_version: string; normalization_pipeline_version: string;
   watchlist_version_hash?: string | undefined; mode: ScanMode; started_at: string; finished_at: string;
-  file_count: number; byte_count: number; skipped_files: string[];
+  file_count: number; byte_count: number;
+  // Spec clause 6 reconciliation: every enumerated file must appear in at least
+  // one of the two counts; a file absent from both is a scanner defect.
+  reconciliation: { files_enumerated: number; files_text_scanned: number; files_coverage_recorded: number; files_unaccounted: string[] };
   lanes_evaluated: string[]; findings: Finding[]; coverage_gaps: CoverageGap[];
   controls: { total: number; passed: number; failed: string[] };
   suppression_errors: string[]; export_verdict?: 'PASS' | 'FAIL' | 'SCANNER_UNRELIABLE';
@@ -782,7 +798,7 @@ export function scanFile(file: ExtractedFile, opts: {
       noSpace.push(ws.text[k]!); noSpaceMap.push(ws.map[k]!);
     }
     laneTexts.push({ lane: 'ws-comments.nospace', text: noSpace.join(''), map: noSpaceMap });
-  } else if (file.layer === 'text') opts.gaps.push({ kind: 'coverage_gap', path: file.path, detail: `no comment grammar for .${ext}; ws-comments lane skipped`, severity: 'low' });
+  } else if (file.layer === 'text') opts.gaps.push({ kind: 'coverage_gap', path: file.path, detail: `no comment grammar for .${ext}; ws-comments lane skipped`, severity: 'low', size: file.buffer.length, hash: sha256(file.buffer), rationale: 'comment-grammar-unsupported' });
   const concat = laneConcatStatic(file.text);
   if (file.layer === 'text' && /^(ts|tsx|js|jsx|mjs|cjs)$/.test(ext)) {
     laneTexts.push(concat.laneText);
@@ -795,7 +811,7 @@ export function scanFile(file: ExtractedFile, opts: {
     }
     for (const idx of concat.unresolved) {
       const pos = lineCol(file.text, idx);
-      opts.gaps.push({ kind: 'unresolved_normalization', path: file.path, detail: `dynamic template/concat at ${pos.line}:${pos.column} not statically resolvable`, severity: 'medium' });
+      opts.gaps.push({ kind: 'unresolved_normalization', path: file.path, detail: `dynamic template/concat at ${pos.line}:${pos.column} not statically resolvable`, severity: 'medium', size: file.buffer.length, hash: sha256(file.buffer), rationale: 'dynamic-concat-unresolvable' });
     }
   }
   const seen = new Set<string>();
@@ -833,7 +849,8 @@ function runControls(): { total: number; passed: number; failed: string[]; lanes
     }
     const want = control.expect;
     const ok = findings.some((f) =>
-      (want.rule ? f.rule_id === want.rule : true) && (want.lane ? f.lane === want.lane : true));
+      (want.rule ? f.rule_id === want.rule : true) && (want.lane ? f.lane === want.lane : true))
+      && (!want.coverage || gaps.some((g) => g.path === control.path || g.path.startsWith(`${control.path}!`)));
     if (!ok) failed.push(`${control.id}: expected ${JSON.stringify(want)} not found`);
   }
   return { total: controls.length, passed: controls.length - failed.length, failed, lanes: [...lanesUsed] };
@@ -894,6 +911,7 @@ function toMarkdown(result: ScanResult): string {
     '',
     `Scanner ${result.scanner_version} · rules ${result.rule_pack_version} · pipeline ${result.normalization_pipeline_version}`,
     `Files: ${result.file_count} · bytes: ${result.byte_count} · findings: ${result.findings.length} · coverage gaps: ${result.coverage_gaps.length}`,
+    `Reconciliation: ${result.reconciliation.files_enumerated} enumerated = ${result.reconciliation.files_text_scanned} text-scanned ∪ ${result.reconciliation.files_coverage_recorded} coverage-recorded${result.reconciliation.files_unaccounted.length ? ` · UNACCOUNTED: ${result.reconciliation.files_unaccounted.join(', ')}` : ' · exact'}`,
     `Controls: ${result.controls.passed}/${result.controls.total} passed`,
     result.export_verdict ? `**export_verdict: ${result.export_verdict}**` : '',
     '',
@@ -919,7 +937,9 @@ export function run(opts: {
     scanner_version: SCANNER_VERSION, rule_pack_version: RULE_PACK_VERSION,
     normalization_pipeline_version: NORMALIZATION_PIPELINE_VERSION,
     mode: opts.mode, started_at: now.toISOString(), finished_at: '',
-    file_count: 0, byte_count: 0, skipped_files: [], lanes_evaluated: [],
+    file_count: 0, byte_count: 0,
+    reconciliation: { files_enumerated: 0, files_text_scanned: 0, files_coverage_recorded: 0, files_unaccounted: [] },
+    lanes_evaluated: [],
     findings: [], coverage_gaps: [], controls: { total: 0, passed: 0, failed: [] },
     suppression_errors: [],
   };
@@ -944,12 +964,16 @@ export function run(opts: {
   }
 
   const lanesUsed = new Set<string>();
+  const textScanned = new Set<string>();
+  const coverageRecorded = new Set<string>();
   for (const input of inputs) {
     result.file_count++;
     result.byte_count += input.buffer.length;
     const classification = classifyPath(input.path);
+    const gapBase = result.coverage_gaps.length;
     const files = extractBuffer(input.path, input.buffer, classification, result.coverage_gaps);
     for (const f of files) {
+      if (f.text !== undefined) textScanned.add(input.path);
       const res = scanFile(f, { watchlist: wl.entries, suppressions: sup.entries, gaps: result.coverage_gaps, source: { ...(opts.commit ?? opts.ref ? { commit: (opts.commit ?? opts.ref)! } : {}), ...(input.blob ? { blob: input.blob } : {}) } });
       res.lanes.forEach((l) => lanesUsed.add(l));
       for (const finding of res.findings) {
@@ -957,12 +981,23 @@ export function run(opts: {
         result.findings.push(finding);
       }
     }
+    if (result.coverage_gaps.slice(gapBase).some((g) => g.path === input.path || g.path.startsWith(`${input.path}!`))) coverageRecorded.add(input.path);
+  }
+  const unaccounted = inputs.filter((i) => !textScanned.has(i.path) && !coverageRecorded.has(i.path)).map((i) => i.path);
+  result.reconciliation = {
+    files_enumerated: inputs.length,
+    files_text_scanned: textScanned.size,
+    files_coverage_recorded: coverageRecorded.size,
+    files_unaccounted: unaccounted,
+  };
+  if (unaccounted.length) {
+    result.coverage_gaps.push({ kind: 'coverage_gap', path: unaccounted.join(', '), detail: 'RECONCILIATION DEFECT: enumerated file(s) absent from both text-scanned and coverage-recorded counts', severity: 'critical', rationale: 'scanner-defect-unaccounted-file' });
   }
   result.lanes_evaluated = [...lanesUsed].sort();
 
   const controls = runControls();
   result.controls = { total: controls.total, passed: controls.passed, failed: controls.failed };
-  if (controls.failed.length) result.export_verdict = 'SCANNER_UNRELIABLE';
+  if (controls.failed.length || unaccounted.length) result.export_verdict = 'SCANNER_UNRELIABLE';
   else if (opts.mode === 'export') {
     const blocking = result.findings.filter((f) => !f.suppressed && f.export_effect === 'blocks-export' && ['critical', 'high'].includes(f.severity));
     const watchErr = result.coverage_gaps.some((g) => g.detail.startsWith('WATCHLIST_REQUIRED'));
