@@ -58,3 +58,11 @@ A. Registry-aligned direct reference reads: management may SELECT global `roles`
 B. Least-privilege resolver-only reads: management may direct-read only `roles(code,name)`; `permissions`/`role_permissions` remain zero-row under RLS despite ACL grants. Then revert `27382ea`/`74ffdff` policy widening and `1a0b4e3`, and reconcile the 0225 registry semantics so read_only ACL does not misleadingly imply direct row visibility.
 
 Security's immediately prior verdict favored A, but `f08ffd3` was landed after that verdict with a least-privilege rationale. No further scanner/test patching should proceed until this is adjudicated.
+
+## 2026-12-16 08:38 UTC — final RBAC doctrine consistency state
+
+Security revised relay55 and countersigned CTO adjudication `2bd74ca`: doctrine A (registry-aligned widening) is final. Implementation `5a31b94` now restores byte-exact `74ffdff` widened 0230 content, restores the matching canonical LF hash pin `a5d55a48e67d2bb30af5d80975d0c1c6a7362725465a6c38a57e52269e01e6f2`, reverts `f08ffd3` harness narrowing, aligns Rob visibility expectations lane-specifically, and re-anchors exact Gate-C registrations after the harness restoration. Focused ratchets, typecheck, secret/host scans, and Gate-C are clean locally.
+
+Correction for readers of Atlas continuous verification: the statement that the conflict resolved toward least-privilege `df3153d` was true only transiently. It is superseded by Security's revised ruling/countersign and `5a31b94`; do not treat `df3153d` as final doctrine.
+
+Systemic lesson retained: expectation-vs-current-tip verification before conformance edits, and single-owner serialization for same-file incident remediation. The hash pin is not hand-waved: it follows exact canonical migration bytes and CI remains the fail-closed arbiter.
