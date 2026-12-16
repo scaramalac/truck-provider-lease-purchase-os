@@ -10,3 +10,4 @@
 2026-12-16T10:34:56Z item-2 area-2 status=complete general-ledger export boundary suite pushed in 8bc2598; evidence=general-ledger-export-validation.md; next=equipment-group-orchestration
 2026-12-16T11:17:46Z item-2 area-3 status=in-progress equipment-group orchestration suite drafted at bb3f115; 7/8 focused tests passing with exact enum assertion corrected; final confirmation running; Gate-C registrations scan-337..342 prepared
 2026-12-16T11:24:18Z item-2 area-3 status=validation-pass equipment-group orchestration suite exact 8/8 pass at bb3f115; typecheck/eslint/Gate-C/secrets/host-path/CI scans exit 0; preparing direct evidence commit then rebase
+2026-12-16T11:37:20Z item-2 area-3 status=complete equipment-group action boundary suite pushed in 4a4e81f; evidence=equipment-group-actions-validation.md; next=financial-scenario-lifecycle
