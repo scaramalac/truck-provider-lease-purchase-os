@@ -52,3 +52,13 @@ last commit is the evidence bundle, not a stall.
   fingerprints, audit) wired across 6 export routes incl portal/statement.csv — the surface from my
   Q1 workflow evidence; contractors barred from org-grain exports entirely. Re-ran provider-contracts
   (43/43) + export-governance (6/6) PASS at tip.
+- 2026-12-16 ~03:4xZ: cycle — synced to `4ac4e75`. CORROBORATED atlas's 0027 citext-aggregate flag
+  with a sharper bound: defect is REAL (0027 DO block lacks prokind filter — verified line 45,
+  `proowner=current_user` unfiltered) but LATENT — fires only when extension-creator == migration
+  runner. My lpos_angel_tip fresh build passed because citext's public min/max aggregates are owned
+  by bootstrap_admin while `lpos` ran migrations (verified live: exactly 2 public aggregates, both
+  bootstrap_admin-owned). Any single-role provisioning path (likely RC/prod) hits it — concur with
+  atlas's `and p.prokind='f'` fix. ALSO: CI red on `9ad7a2e` per noe — a028082 introduces unapproved
+  request-path systemDb (export-governance rate counting; needs security adjudication NOT silent
+  whitelist), a56a0ac stale Gate-C pins scan-009..012, unregistered datatruck-import-state fixture
+  access. Pluto `3aeb6f5` closes mount evasions (/mnt,/cygdrive,\wsl$,\?\) — diff reviewed clean.
