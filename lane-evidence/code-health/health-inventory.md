@@ -145,6 +145,18 @@ Method: `scan-health.ts` inventories 964 exported symbols; a symbol is dead-cert
 
 Caveat documented for reviewers: static textual reference counting cannot rule out dynamic/indirect consumption (string dispatch, reflection). All 13 truly-dead entries were additionally spot-verified by direct grep (R2.1/R2.4 verbatim above).
 
+### R3.1b Orphaned modules and unreachable-code posture [VERIFIED with documented corrections]
+
+Method: `scan-orphans.mjs` resolves every static/dynamic/side-effect import specifier across all 181 non-framework modules and counts consumers per module (`raw/module-consumers.tsv`). Scanner precision corrections applied during the audit — documented here because they changed verdicts: (i) side-effect imports (`import './load-env'`) initially unmatched; (ii) multi-line imports and dynamic `await import()` initially unmatched; (iii) npm/CI entry-point invocations initially uncounted for `scripts/`. Residual limitation: barrel re-export chains counted as consumption one hop deep only.
+
+**Zero true orphaned production modules exist.** Verdicts after correction:
+
+- `scripts/generate-legal-package-documents.ts` and `scripts/generate-phase11-legal-manifest.ts` — zero automated consumers, **but both are documented canonical generators**: `docs/PHASE11_REQUIREMENTS_TRACEABILITY.md:8` names the latter "deterministic generator"; `docs/FINAL_ACCEPTANCE_AUDIT_CORRECTIONS.md:12` (ACCEPT-002 row) names the former as the regeneration tool for the 37-document legal package. Verdict: manually-invoked tooling, **not dead**.
+- Test-only consumption cluster (production modules whose only consumers are test files): `lib/operations/pilot-rollout.ts` + `lib/operations/pilot-operations.ts` (last touched 2026-12-13), `lib/performance/ingestion.ts` (2026-12-12), `lib/integrations/eld-gps-reference-mapping.ts` + `lib/integrations/tms-reference-mapping.ts` (both 2026-12-15, day of scan — verified by `git log` per file), `lib/audit-evidence-read-inventory.ts` (2026-12-15). [INFERENCE]: the integration mappings and audit inventory are same-day runway implementations with verification lanes actively landing adjacent work; the 2–3-day-old pilot/ingestion modules are likely ahead-of-wiring runway given the active controlled-pilot build-out — classification as "unwired runway, re-review if still unwired at next audit cycle" rather than dead code. Mechanical fact stands independent of classification: zero production consumers for all six.
+- Unreachable branches: honest scoping — no reliable mechanical detector exists in-repo: `tsc` reports unreachable statements at compile time only in trivial cases (and `npm run typecheck` status was not re-run in this audit window — see open items), and the lint ruleset has no reachability/coverage instrumentation. No unreachable-branch instances were mechanically confirmed; not the same as none existing.
+
+
+
 ### R3.2 Oversized modules (>800 lines) mixing concerns [VERIFIED inventory; mixing classification INFERENCE]
 
 Verbatim `raw/oversized-modules.tsv` — 15 files. Production-code offenders with concern analysis:
@@ -184,6 +196,7 @@ Verbatim `raw/oversized-modules.tsv` — 15 files. Production-code offenders wit
 - eslint-disable suppressions: only 4 repo-wide (`raw/pattern-eslint-disable.tsv`) — low suppression debt.
 - console.log/debug in production paths: 0 (`raw/pattern-console-in-prod.tsv` empty) — clean.
 - TODO/FIXME/HACK/XXX: 0 repo-wide (`raw/todo-inventory.tsv` empty).
+- Whitespace/line-ending posture [VERIFIED]: zero files with tab indentation or trailing whitespace across the 405-file tree (scanner count, working-tree measurement is whitespace-identical to blobs); repo blobs are pure LF — `git cat-file blob HEAD:lib/kpi.ts | tr -cd '\r' | wc -c` → `0`, same for `lib/settlements.ts` and `app/(authenticated)/dashboard/page.tsx` — so no mixed-ending debt in-repo (CRLF observed in Windows working trees is a checkout artifact, not repo state). `.gitattributes` pins only one CSV fixture; enforcement is by convention, not tooling.
 
 ### R3.5 Copy-paste clone pressure (mechanical baseline) [VERIFIED]
 
