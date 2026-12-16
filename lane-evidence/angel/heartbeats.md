@@ -1,0 +1,20 @@
+# ANGEL lane heartbeat log
+
+Transport note: coordinator-stream POSTs from this lane return HTTP 403 while reads remain
+available; per CTO doctrine evidence and heartbeats are delivered through the lane-evidence
+channel.
+
+- 2026-12-16 ~00:1xZ: queue evidence pushed `56fb789` (verified on integration branch).
+- 2026-12-16 ~01:3xZ: rebased to `adc0ee2`; Q2 re-run on fresh `lpos_angel_tip` green
+  (`ea4bbd93`); upstream host-path revert (`3007b57`) correct — config fix remains local-only.
+- Continuous state: lane synced to tip `e01a38f`; verification DBs `lpos_rebuild_47c9` (229 migs)
+  + `lpos_angel_tip` (post-0235) live on :5432; app build `F95GfDHtejRKB2w5UbQo1` reproducible.
+
+## Liveness response to `lane-evidence/noe/liveness-request-2026-12-16.md`
+
+| lane | verified activity since 23:05 unlock | verdict |
+|---|---|---|
+| Angel | `56fb789` pushed (queue evidence, 16 files), Q2 re-verified at tip, this file | active, healthy — mission queue executed end-to-end; now on continuous-verification standby per doctrine |
+
+No silent lock or starvation on this lane — the CTO 4-item queue was worked through in order;
+last commit is the evidence bundle, not a stall.
