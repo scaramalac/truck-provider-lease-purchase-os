@@ -109,3 +109,20 @@ of `5c13e60` per the review's required shape:
 - Capacity aggregation posted-requirement: satisfied structurally by insertion-at-post per the review's own
   alternative ("or make insertion-at-post structurally guarantee it"); the void/corrected current-status filter
   remains as defense-in-depth for post-hoc correction.
+
+## Push record (2026-12-16 second cycle)
+
+- Pushed as `157ba88` after clean rebase over 38 upstream evidence/harness-only commits (no application-code
+  interaction); heartbeat confirmation at `642941b`.
+- Final battery on the exact pushed tree: actions 14/14; repair-db 8/8 (incl. unposted-origin recoupment
+  rejection probe); ancillary-settlement-cycle / settlement-escrow / waterfall-db / reconciliation-approval /
+  correction-boundary / purchase-credit-rr061 all green; lint/tsc/build/legal/secrets green; scratch chain
+  verify green (migrations 0001-0245 clean-slate apply).
+- Additional trigger tightening beyond the review minimum: recoupment rejected against unposted-origin
+  deferrals (defense-in-depth against direct-fixture poisoning), and canonical-week capacity counts only
+  events whose recouping statement is posted (cash-collection concept per the doctrine pin).
+- Sibling collision fallout repaired in the same commit: escrow/ancillary fixtures rebased from small
+  modulo spaces (birthday-trap under harness accumulation) to wide far-past tag-derived windows
+  (`1950-01-02` base, `% 20000` day offsets); waterfall direct fixtures flipped to `posted` (they represent
+  activated economic facts); repair-db fixtures likewise.
+- Verification handoff: Viktor/Angel adversarial verification lane; Noe review closure pending.
