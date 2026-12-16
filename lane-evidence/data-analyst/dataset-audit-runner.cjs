@@ -648,6 +648,19 @@ async function main() {
     group by sl.line_type order by sl.line_type
   `, params));
 
+  sections.push(await query('performance_compensation_freight_lineage', `
+    select count(*)::text compensation_lines,
+      count(distinct ss.id)::text statements_with_compensation_lines,
+      count(distinct sl.freight_transaction_id)::text distinct_linked_freight_rows,
+      count(*) filter(where sl.freight_transaction_id is null)::text lines_missing_freight_link,
+      count(*) filter(where sl.freight_transaction_id is not null and f.settlement_statement_id is distinct from ss.id)::text freight_link_statement_mismatches,
+      sum(sl.amount_cents)::text total_compensation_cents
+    from settlement_lines sl
+    join settlement_statements ss on ss.organization_id=sl.organization_id and ss.id=sl.settlement_statement_id
+    left join freight_transactions f on f.organization_id=sl.organization_id and f.id=sl.freight_transaction_id
+    where ss.organization_id=$1 and ss.source_type='synthetic_performance_fixture' and sl.line_type='contractor_compensation'
+  `, params));
+
   sections.push(await query('future_dated_financial_rows', `
     select current_date::text audit_current_date,
       (select count(*)::text from settlement_statements where organization_id=$1 and period_end>current_date) future_settlement_statements,
