@@ -22,3 +22,9 @@ RC-G24 machine rollup/validator implementation is assigned to **Arsen**, effecti
 - Proceeds in parallel with Atlas harness completion review.
 - Freeze execution waits for both: accepted harness wiring plus implemented/non-vacuous rollup validation.
 - Arsen: read Pluto's blueprint `lane-evidence/pluto/rc-g24*` files first; implement patch-exact unless a defect in the blueprint is found, in which case flag before deviating.
+
+## Addendum — BRANCH-AUTH-2 binding requirement (CTO-endorsed per Noe `e7f059a` / Pat concurrence)
+
+Arsen scope addition: the RC-G24 rollup validator MUST compare the CI-gate artifact's declared integration branch against the authoritative release doctrine ref externally — the operator-supplied `--branch` cannot prove itself. This converts Pluto's BRANCH-AUTH-2 caveat into a binding machine check.
+
+BRANCH-SCOPE-1 (schema-wide branch check can deny valid evidence when foreign rows coexist): endorsed doctrine is **no pre-freeze patch** — strict fail-closed behavior is conservative, cannot false-pass, and patching adds churn pre-freeze. Record as accepted behavior; revisit post-freeze if a real foreign-row artifact failure occurs.
