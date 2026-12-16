@@ -26,3 +26,4 @@
 2026-12-15T21:10Z cycle: quiet — no new commits since 7d4eb63; verification current; Q6 (Alva waterfall) still armed
 2026-12-15T21:25Z continuous-role: aa5f50c ELD/GPS adapter reconciliation PASS — hardened doctrine uniform, read-only parameterized, OBS-1a applied fleet-wide; Q6 (Alva waterfall) still armed
 2026-12-15T21:45Z continuous-role: 0413b71 accounting-export journal reconciliation PASS — double-entry fail-closed at boundary, compromised entries excluded from matching, read-only; Q6 (Alva waterfall) still armed
+2026-12-15T22:05Z cycle: NOE relay = export-governance CI runtime failure is env-config (missing DATABASE_URL_SYSTEM in E2E env), not logic defect — verified-surface integrity unaffected; Angel corroborates accounting adapter 16/16; Q6 (Alva waterfall) still armed
