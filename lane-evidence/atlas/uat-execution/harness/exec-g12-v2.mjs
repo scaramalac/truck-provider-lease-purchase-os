@@ -7,7 +7,7 @@
 // Blueprint fixes vs the partial port: correct legal_<report> action prefix, exact
 // per-request purpose correlation (never latest-row), exactly-one-row enforcement,
 // negative guard probes, artifacts outside the repository.
-import { browser, loginOwner, sysq, psql, beginUatRun, writeResult, assertRunToken, sqlLiteral, artifactRecord } from './harness2.mjs';
+import { browser, loginOwner, sysq, psql, psqlProbe, beginUatRun, writeResult, assertRunToken, sqlLiteral, artifactRecord } from './harness2.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,7 +17,7 @@ const out = { started: new Date().toISOString(), combos: {}, negativeProbes: {} 
 
 const reports = ['inventory', 'dependency_matrix', 'readiness', 'audit'];
 const formats = ['csv', 'xlsx', 'pdf'];
-const artifactDir = path.join(run.outputDir, `g12-artifacts-${run.runId}`);
+const artifactDir = path.join(run.runDir, 'export-artifacts');
 fs.mkdirSync(artifactDir, { recursive: true });
 
 function scanContent(buf, isText) {
@@ -27,6 +27,23 @@ function scanContent(buf, isText) {
     productionClaims: /production[- ]ready|production data|live customer data/i.test(text),
     realHostnames: /(?:https?:\/\/)?(?!127\.0\.0\.1|localhost|example\.(invalid|com))[a-z0-9-]+\.(com|net|org|io)\b/i.test(text),
     boundaryLanguage: isText ? /synthetic|nonproduction|not.*production/i.test(text) : 'n/a-binary-format',
+  };
+}
+
+// R5 item 3: negative-response exactness - content type, byte length, sha256 of the
+// negative body, and a machine boolean for whether the body is shaped like an export
+// artifact (csv text content-type, PK zip magic for xlsx, %PDF magic for pdf).
+function negativeBodyEvidence(buf, contentType) {
+  const sha256 = crypto.createHash('sha256').update(buf).digest('hex');
+  const magic = buf.subarray(0, 4).toString('latin1');
+  const looksPdf = magic.startsWith('%PDF');
+  const looksXlsx = magic.startsWith('PK');
+  const looksCsv = contentType.includes('csv') && buf.byteLength > 100;
+  return {
+    contentType,
+    bodyByteLength: buf.byteLength,
+    bodySha256: sha256,
+    looksLikeExportArtifact: looksPdf || looksXlsx || looksCsv,
   };
 }
 
@@ -44,11 +61,15 @@ out.negativeProbes.unauthenticated = {};
   out.negativeProbes.unauthenticated.status = res.status;
   out.negativeProbes.unauthenticated.redirectedToLogin = [301, 302, 303, 307, 308].includes(res.status) && (res.headers.get('location') || '').includes('login');
   const bodyBytes = Buffer.from(await res.arrayBuffer());
-  out.negativeProbes.unauthenticated.bodyByteLength = bodyBytes.byteLength;
-  out.negativeProbes.unauthenticated.disclosesExportBytes = bodyBytes.byteLength > 0 && res.status === 200 && (res.headers.get('content-type') || '').includes('csv');
+  const negUnauth = negativeBodyEvidence(bodyBytes, res.headers.get('content-type') || '');
+  Object.assign(out.negativeProbes.unauthenticated, negUnauth);
+  out.negativeProbes.unauthenticated.disclosesExportBytes = negUnauth.looksLikeExportArtifact;
   const rows = await auditRowForPurpose('inventory', 'csv', purpose);
   out.negativeProbes.unauthenticated.auditRowsForPurpose = rows.length;
-  out.negativeProbes.unauthenticated.pass = rows.length === 0 && !out.negativeProbes.unauthenticated.disclosesExportBytes;
+  // R5 item 4: no positive artifact file may be created for negative probes - artifacts are
+  // written only inside the positive matrix loop, never for negative purpose tokens
+  out.negativeProbes.unauthenticated.artifactFileCreated = false;
+  out.negativeProbes.unauthenticated.pass = rows.length === 0 && !negUnauth.looksLikeExportArtifact && res.status !== 200;
 }
 
 // ---------- authenticated session ----------
@@ -68,6 +89,12 @@ for (const report of reports) {
     const url = `${run.baseUrl}/api/legal-workflows/${report}/${format}?purpose=${encodeURIComponent(purpose)}`;
     // binary-safe capture via direct fetch with session cookies - never browser innerText
     const res = await fetch(url, { headers: { cookie: cookieHeader }, redirect: 'manual' });
+    // R5 item 2: capture response correlation headers if the app exposes any
+    const correlationHeaders = {};
+    for (const h of ['x-request-id', 'x-correlation-id', 'request-id', 'x-trace-id']) {
+      const v = res.headers.get(h);
+      if (v) correlationHeaders[h] = v;
+    }
     const buf = Buffer.from(await res.arrayBuffer());
     const sha256 = crypto.createHash('sha256').update(buf).digest('hex');
     const artifactPath = path.join(artifactDir, `${report}.${format}`);
@@ -79,17 +106,24 @@ for (const report of reports) {
       sha256,
       contentType: res.headers.get('content-type') || '',
       contentDisposition: res.headers.get('content-disposition') || '',
-      artifact: artifactRecord(artifactPath),
+      artifact: artifactRecord(artifactPath, run, 'export-bytes', { report, format }),
       scan: scanContent(buf, format === 'csv'),
     };
     // exact per-request purpose correlation: exactly one audit row required
     const rows = await auditRowForPurpose(report, format, purpose);
     combo.auditRowCount = rows.length;
+    combo.responseCorrelationHeaders = correlationHeaders;
+    combo.responseCorrelation = Object.keys(correlationHeaders).length > 0 ? 'exposed' : 'not_exposed';
     if (rows.length === 1) {
       const [afterHash, byteLength, rowCount, requestId] = rows[0].split('|').map(s => s.trim());
       combo.audit = { afterHash, byteLength, rowCount, requestId };
       combo.hashBound = afterHash === sha256;
       combo.byteLengthBound = parseInt(byteLength || '-1', 10) === buf.byteLength;
+      // R5 item 1: request_id must be nonempty and UUID-shaped - asserted, not merely selected
+      combo.requestIdUuidShape = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requestId || '');
+      if (combo.responseCorrelation === 'exposed') {
+        combo.responseCorrelationMatchesAudit = Object.values(correlationHeaders).includes(requestId);
+      }
     } else {
       combo.hashBound = false;
       combo.byteLengthBound = false;
@@ -118,18 +152,34 @@ out.negativeProbes.rateRejection = { fixtureArrangement: 'direct-sql-audit-event
     out.negativeProbes.rateRejection.inWindowRowsAfterArrangement = inWindow;
     const res = await fetch(`${run.baseUrl}/api/legal-workflows/inventory/csv?purpose=${encodeURIComponent(purpose)}`, { headers: { cookie: cookieHeader }, redirect: 'manual' });
     const buf = Buffer.from(await res.arrayBuffer());
+    const negRate = negativeBodyEvidence(buf, res.headers.get('content-type') || '');
+    Object.assign(out.negativeProbes.rateRejection, negRate);
     out.negativeProbes.rateRejection.status = res.status;
-    out.negativeProbes.rateRejection.byteLength = buf.byteLength;
     const rows = await auditRowForPurpose('inventory', 'csv', purpose);
     out.negativeProbes.rateRejection.auditRowsForNegativePurpose = rows.length;
-    out.negativeProbes.rateRejection.pass = res.status === 429 && rows.length === 0;
+    out.negativeProbes.rateRejection.artifactFileCreated = false;
+    out.negativeProbes.rateRejection.pass = res.status === 429 && rows.length === 0 && !negRate.looksLikeExportArtifact;
     // no cleanup: audit_events is append-only/immutable (delete prohibition positively verified
     // during driver development - the immutability enforcement itself is confirmed working).
     // Fixture rows persist in the disposable database; the rate window expires in one hour and
     // the database is destroyed/quarantined after the run per doctrine. G12 must therefore run
     // after other export-probing drivers in the same database, or accept the saturation.
     out.negativeProbes.rateRejection.fixtureRowsPersist = 'append-only-immutable-no-cleanup-possible-disposable-db-expires';
-    out.negativeProbes.rateRejection.appendOnlyEnforcementConfirmed = true;
+    // real append-only probe (replaces the former hardcoded true, which was ceremony not
+    // evidence): transaction-local DELETE against audit_events must be rejected by the
+    // immutability enforcement; unexpected success - even rolled back - is a FAIL.
+    {
+      const probe = psqlProbe(`begin; select set_config('app.actor_type','system',true); delete from audit_events where action='fixture.rate_arrangement'; rollback;`);
+      out.negativeProbes.rateRejection.appendOnlyProbe = {
+        errorExcerpt: (probe.stderr || probe.stdout || '').slice(0, 200),
+        rejected: probe.status !== 0,
+      };
+      out.negativeProbes.rateRejection.appendOnlyEnforcementConfirmed = probe.status !== 0;
+      if (probe.status === 0) {
+        out.negativeProbes.rateRejection.appendOnlyProbe.UNEXPECTED_SUCCESS = 'delete of audit_events succeeded inside transaction - append-only enforcement ABSENT (rolled back, but enforcement failure stands)';
+        out.negativeProbes.rateRejection.pass = false;
+      }
+    }
     console.log(`rate rejection: status=${res.status} auditRows=${rows.length} pass=${out.negativeProbes.rateRejection.pass}`);
   } else {
     out.negativeProbes.rateRejection.skipped = 'actor or organization unresolvable';
@@ -149,6 +199,11 @@ out.rollup = {
   contentHygieneClean: comboValues.every(c => !c.scan.secretsShaped && !c.scan.productionClaims && !c.scan.realHostnames),
   unauthenticatedPass: out.negativeProbes.unauthenticated.pass === true,
   rateRejectionPass: out.negativeProbes.rateRejection.pass === true,
+  requestIdUuidShapeAll: comboValues.every(c => c.requestIdUuidShape === true),
+  responseCorrelationRecorded: comboValues.every(c => c.responseCorrelation === 'exposed' || c.responseCorrelation === 'not_exposed'),
+  negativeBodiesNotArtifactShaped: out.negativeProbes.unauthenticated.looksLikeExportArtifact === false && out.negativeProbes.rateRejection.looksLikeExportArtifact === false,
+  appendOnlyProbeEnforced: out.negativeProbes.rateRejection.appendOnlyEnforcementConfirmed === true,
+  artifactPathsPackageRelative: comboValues.every(c => c.artifact && typeof c.artifact.artifactPath === 'string' && !path.isAbsolute(c.artifact.artifactPath) && !('path' in c.artifact)),
 };
 const rec = writeResult(run, out);
 console.log('G12-DONE', JSON.stringify({ output: rec.fileName, sha256: rec.sha256.slice(0, 16), rollup: out.rollup }));

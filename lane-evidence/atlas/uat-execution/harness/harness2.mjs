@@ -337,9 +337,11 @@ export function packageArtifact(run, filePath, kind, extra = {}) {
 }
 
 // ---------- output/evidence contract (blueprint section 4) ----------
-export function artifactRecord(filePath) {
-  const bytes = fs.readFileSync(filePath);
-  return { path: filePath, sha256: crypto.createHash('sha256').update(bytes).digest('hex'), byteLength: bytes.length };
+// artifactRecord delegates to packageArtifact: rollup-consumed references are package-relative
+// with sha256/byteLength binding and NEVER raw host paths (R5 item 5 negative control).
+export function artifactRecord(filePath, run, kind = 'artifact', extra = {}) {
+  if (!run || !run.outputDir) throw new Error('artifactRecord requires the beginUatRun run object for package-relative normalization');
+  return packageArtifact(run, filePath, kind, extra);
 }
 
 export function writeResult(run, obj, suffix = '') {
