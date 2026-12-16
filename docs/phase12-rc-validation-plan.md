@@ -73,6 +73,8 @@ Run in this order unless CI already encodes a stricter order:
 13. `npm run audit:release-candidate` in CI with workflow step outcomes;
 14. artifact review and verdict recording.
 
+RC-G24 is manual evidence and therefore cannot be produced inside the CI run. The correct sequence is: freeze the exact RC commit; execute the manual UAT scripts against that exact commit while CI heavy validation runs or after it completes; collect dispositions; then perform the final artifact review with both evidence families pinned to the same commit. UAT execution against any other commit invalidates RC-G24 for the RC commit — re-execution is required if the commit changes.
+
 A later failure invalidates subsequent evidence only where the artifact depends on mutated database/application state. A rerun must use the same exact commit; if the commit changes, all gates restart.
 
 ## 4. Hard command gates
@@ -102,6 +104,7 @@ A later failure invalidates subsequent evidence only where the artifact depends 
 | RC-G21 Gate-C scan | `npm run scan:gate-c` or equivalent pinned invocation | artifact reproducibility byte-identical; zero violations; externally pending registry ids empty; positive controls pass; implementation commit/tree pinned; clean scan root | any violation, unresolved required scanner target, stale/failed positive control, non-reproducible artifact, dirty/unpinned scan root, or nonzero exit |
 | RC-G22 frontend performance evidence | `npm run test:frontend-performance` after production build/server setup | exits 0 and writes parseable `.frontend-performance/frontend-performance.json` for required routes/viewports/themes | nonzero exit or malformed/missing evidence. No absolute latency claim may be made without a separately approved performance budget |
 | RC-G23 combined validation convenience target | `npm run validate` | exits 0 as shorthand for lint, typecheck, test, build | nonzero exit. This does not replace the individual CI step evidence |
+| RC-G24 manual execution-gate UAT evidence | recorded execution evidence of `docs/phase11-execution-gate-uat-scripts.md` (15 global scripts UAT-G00..G14 + 37 execution-gate scripts EG-01..EG-37) — evidence-presence plus disposition-validity review, not re-execution | every script carries a recorded execution result pinned to the exact RC commit (script id, executor, timestamp, environment, object ids, pass/fail verdict); every failure is either (a) fixed and re-executed to pass on the same exact commit, or (b) formally waived with a named-authority written decision record stating scope, rationale, and expiry; the UAT verdict rollup carries the required non-authorization wording | any script missing execution evidence, evidence pinned to a different commit than the RC commit, undocumented failures, failures waived without named-authority decision records, missing verdict rollup, or verdict wording stronger than the required synthetic-only non-authorization form. Owner standing directive: no phase completes on builds/automated tests alone — rendered-interface and complete-workflow verification is mandatory, and these scripts are exactly that verification |
 
 ## 5. Database, migration, and runtime isolation gates
 
@@ -203,6 +206,7 @@ Before recording a verdict, an independent reviewer must verify:
 - no credential-shaped material or real external host references appear;
 - migration manifest hash matches the exact commit;
 - public export allowlist/manifest is unchanged or separately reviewed;
+- RC-G24 manual UAT evidence package is present: all 52 scripts (UAT-G00..G14, EG-01..EG-37) carry execution records pinned to the exact RC commit, every failure is fixed-and-re-executed on the same commit or formally waived with a named-authority decision record, and the verdict rollup uses the required non-authorization wording;
 - final verdict wording states synthetic-only scope and remaining professional/production gates.
 
 ## 11. Required final verdict wording
