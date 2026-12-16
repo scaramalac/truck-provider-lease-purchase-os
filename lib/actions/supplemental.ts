@@ -6,18 +6,8 @@ import { requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
 import { documentObjectExists, isIsoDateString, isUuidString } from '@/lib/validation-guards';
+import { optionalString, requiredString } from '@/lib/form-data-validation';
 import type { PoolClient } from 'pg';
-
-function requiredString(formData: FormData, key: string) {
-  const value = String(formData.get(key) ?? '').trim();
-  if (!value) throw new Error(`${key} is required`);
-  return value;
-}
-
-function optionalString(formData: FormData, key: string) {
-  const value = String(formData.get(key) ?? '').trim();
-  return value || null;
-}
 
 function nonnegativeCents(formData: FormData, key: string) {
   const raw = String(formData.get(key) ?? '0').trim() || '0';

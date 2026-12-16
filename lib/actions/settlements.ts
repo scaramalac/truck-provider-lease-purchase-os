@@ -9,21 +9,10 @@ import { addDaysIso, calculateSettlement, inclusiveUtcDayCount, monthProratedCen
 import { sha256Canonical } from '@/lib/canonical-json';
 import { recordApprovalEvent, recordEvidenceReference } from '@/lib/evidence/approval-primitives';
 import { isIsoDateString, isUuidString } from '@/lib/validation-guards';
-import { optionalNonnegativeIntegerCents } from '@/lib/form-data-validation';
+import { optionalNonnegativeIntegerCents, optionalString, requiredString } from '@/lib/form-data-validation';
 import { assertNoUnreconciledPurchasePaymentEvents, consumeExactScheduledInstallments, loadPurchaseInstallmentState, PurchasePaymentAllocationConflictError, reversePurchasePaymentApplications } from '@/lib/lifecycle/purchase-payment-allocation';
 import { postEquipmentFinancingPaymentJournal, postEquipmentFinancingPaymentReversalJournal } from '@/lib/finance/equipment-group-accounting';
 import { postPurchaseCreditResolution, reversePurchaseCreditResolution } from '@/lib/lifecycle/purchase-credit';
-
-function requiredString(formData: FormData, key: string) {
-  const value = String(formData.get(key) ?? '').trim();
-  if (!value) throw new Error(`${key} is required`);
-  return value;
-}
-
-function optionalString(formData: FormData, key: string) {
-  const value = String(formData.get(key) ?? '').trim();
-  return value || null;
-}
 
 function numericField(formData: FormData, key: string) {
   const raw = String(formData.get(key) ?? '').trim();

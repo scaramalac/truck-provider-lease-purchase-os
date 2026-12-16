@@ -10,19 +10,8 @@ import { addDaysIso } from '@/lib/settlements';
 import { storeDocumentBytes } from '@/lib/storage';
 import { calculateDailyPrincipalBalances, calculateExactSimpleInterestCents } from '@/lib/escrow';
 import { isFiniteNumericString, isIsoDateString, isUuidString } from '@/lib/validation-guards';
-import { requiredPositiveIntegerCents } from '@/lib/form-data-validation';
+import { optionalString, requiredPositiveIntegerCents, requiredString } from '@/lib/form-data-validation';
 import type { PoolClient } from 'pg';
-
-function requiredString(formData: FormData, key: string) {
-  const value = String(formData.get(key) ?? '').trim();
-  if (!value) throw new Error(`${key} is required`);
-  return value;
-}
-
-function optionalString(formData: FormData, key: string) {
-  const value = String(formData.get(key) ?? '').trim();
-  return value || null;
-}
 
 function escrowDateField(formData: FormData, key: string) {
   const value = requiredString(formData, key);

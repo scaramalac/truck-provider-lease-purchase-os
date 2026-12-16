@@ -1,5 +1,42 @@
 import { describe, expect, it } from 'vitest';
-import { optionalNonnegativeIntegerCents, requiredPositiveIntegerCents } from '@/lib/form-data-validation';
+import { optionalNonnegativeIntegerCents, optionalString, requiredPositiveIntegerCents, requiredString } from '@/lib/form-data-validation';
+
+describe('requiredString', () => {
+  it('returns the trimmed value for present input', () => {
+    expect(requiredString(form({ contractorId: '  abc-123  ' }), 'contractorId')).toBe('abc-123');
+  });
+
+  it('throws the keyed required error for empty input', () => {
+    expect(() => requiredString(form({ contractorId: '' }), 'contractorId')).toThrow('contractorId is required');
+  });
+
+  it('throws for whitespace-only input', () => {
+    expect(() => requiredString(form({ contractorId: '   ' }), 'contractorId')).toThrow('contractorId is required');
+  });
+
+  it('throws for a missing key', () => {
+    expect(() => requiredString(form({}), 'contractorId')).toThrow('contractorId is required');
+  });
+});
+
+describe('optionalString', () => {
+  it('returns the trimmed value for present input', () => {
+    expect(optionalString(form({ memo: '  note  ' }), 'memo')).toBe('note');
+  });
+
+  it('returns null for empty input', () => {
+    expect(optionalString(form({ memo: '' }), 'memo')).toBeNull();
+  });
+
+  it('returns null for whitespace-only input', () => {
+    expect(optionalString(form({ memo: '  ' }), 'memo')).toBeNull();
+  });
+
+  it('returns null for a missing key', () => {
+    expect(optionalString(form({}), 'memo')).toBeNull();
+  });
+});
+
 
 function form(entries: Record<string, string>) {
   const formData = new FormData();

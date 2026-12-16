@@ -8,18 +8,8 @@ import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
 import { computeAndStoreKpis, validateKpiReportingPeriod, type KpiReportingMode } from '@/lib/kpi';
 import { documentObjectExists, isIsoDateString, isIsoTimestampString, isUuidString } from '@/lib/validation-guards';
+import { optionalString, requiredString } from '@/lib/form-data-validation';
 import type { PoolClient } from 'pg';
-
-function requiredString(formData: FormData, key: string) {
-  const value = String(formData.get(key) ?? '').trim();
-  if (!value) throw new Error(`${key} is required`);
-  return value;
-}
-
-function optionalString(formData: FormData, key: string) {
-  const value = String(formData.get(key) ?? '').trim();
-  return value || null;
-}
 
 function validDate(value: string) {
   return isIsoDateString(value);

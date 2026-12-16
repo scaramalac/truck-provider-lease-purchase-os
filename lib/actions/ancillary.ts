@@ -14,16 +14,8 @@ import { ancillaryTermsCanonicalJson, ancillaryTermsDisclosureHash, ancillaryTer
 import { createTaxDeadlineNotification } from '@/lib/ancillary/tax-deadline-notifications';
 import { recordApprovalEvent, recordEvidenceReference } from '@/lib/evidence/approval-primitives';
 import { documentObjectExists, isIsoDateString, isUuidString } from '@/lib/validation-guards';
+import { optionalString, requiredString } from '@/lib/form-data-validation';
 
-function requiredString(formData: FormData, key: string) {
-  const value = String(formData.get(key) ?? '').trim();
-  if (!value) throw new Error(`${key} is required`);
-  return value;
-}
-function optionalString(formData: FormData, key: string) {
-  const value = String(formData.get(key) ?? '').trim();
-  return value || null;
-}
 function cents(formData: FormData, key: string, fallback = 0) {
   const raw = String(formData.get(key) ?? '').trim();
   if (!raw) return fallback;

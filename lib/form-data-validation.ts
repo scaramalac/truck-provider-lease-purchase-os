@@ -14,6 +14,17 @@
  *   integer (settlement charge inputs, where zero is a legitimate amount).
  */
 
+export function requiredString(formData: FormData, key: string) {
+  const value = String(formData.get(key) ?? '').trim();
+  if (!value) throw new Error(`${key} is required`);
+  return value;
+}
+
+export function optionalString(formData: FormData, key: string) {
+  const value = String(formData.get(key) ?? '').trim();
+  return value || null;
+}
+
 export function requiredPositiveIntegerCents(formData: FormData, key: string) {
   const value = Number(String(formData.get(key) ?? '').trim());
   if (!Number.isSafeInteger(value) || value <= 0) throw new Error(`${key} must be positive integer cents`);
