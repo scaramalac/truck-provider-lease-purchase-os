@@ -1,5 +1,6 @@
 {
- "hashBasis": "sha256 of committed git blobs (LF-normalized) \u2014 verifiable via git show HEAD:<path>; upstream authority: CI artifact 17031067504 of run 49861986625",
+ "hashBasis": "sha256 of committed git blobs (LF-normalized) - verifiable via git show HEAD:<path>; upstream authority: CI artifact 17031067504 of run 49861986625",
+ "supersessionNote": "regenerated after noe 610356f byte-preserving gzip repair of oversize gate-c-report.json (release-tester artifact-policy violation, erratum 2); gate-c-report.json.gz + artifact-meta replace the raw file; uncompressed hash recorded in artifact-meta",
  "evidenceManifest": {
   "audit-artifact/artifact-manifest.json": {
    "sha256": "07151aaa54f41771746bc06a22823cbec5e8577aed08bab9394ca27912cf08c3",
@@ -17,9 +18,13 @@
    "sha256": "de47686afeb8526afa1ce7b2a8a6eb2981da8989f93223a60fa8c321ef8b2795",
    "bytes": 37038
   },
-  "audit-artifact/gate-c-report.json": {
-   "sha256": "72cf84dcc4bb2d0396b2b09ac5400cc45e2abee80985c95180c5c9eb1d6126de",
-   "bytes": 5783194
+  "audit-artifact/gate-c-report.json.artifact-meta.json": {
+   "sha256": "85a708828def42c0b5fc235c0fbefaac12316e5eeeb3afe51c393b70d805fbf7",
+   "bytes": 508
+  },
+  "audit-artifact/gate-c-report.json.gz": {
+   "sha256": "12fee9fe5737e8716fd1472e2e7c6246c4d50a7f3c22abd9d06315a0889a62b8",
+   "bytes": 343529
   },
   "audit-artifact/gate-c-summary.json": {
    "sha256": "ab184b38ade12f7e343ce416c3dc4f2951f191bbc12a35ef45ad6e1e90d14154",
@@ -78,8 +83,8 @@
    "bytes": 8896
   },
   "scorecard-input-summary.json": {
-   "sha256": "125ace9edb21fa8dc1e5ef36033ab2081fcb04ab08c72bf9853f64b6924be97b",
-   "bytes": 4681
+   "sha256": "a1ee85913352ed1dfb668c815796a4d3514505ea9e8ccc780f4564d3f104c247",
+   "bytes": 4990
   }
  },
  "auditSummary": {
