@@ -63,6 +63,7 @@ export function config() {
     dbUser: e.UAT_DB_USER || 'lpos',
     psqlBin: e.UAT_PSQL_BIN || 'psql',
     pgPassword: e.PGPASSWORD || '',
+    contractorDatabaseUrl: e.UAT_CONTRACTOR_DATABASE_URL || e.DATABASE_URL_CONTRACTOR || '',
     authSecret: e.AUTH_SECRET || '',
     outputDir: e.UAT_OUTPUT_DIR,
     shotsDir: e.UAT_SHOTS_DIR || '',
@@ -104,6 +105,45 @@ export function psqlProbe(sqlText) {
   const c = cfg();
   try {
     const stdout = execFileSync(c.psqlBin, ['-h', c.dbHost, '-U', c.dbUser, '-d', c.dbName, '-At', '-c', sqlText], { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, PGPASSWORD: c.pgPassword } });
+    return { ok: true, status: 0, stdout, stderr: '' };
+  } catch (e) {
+    return { ok: false, status: e.status == null ? -1 : e.status, stdout: (e.stdout || '').toString(), stderr: (e.stderr || '').toString() };
+  }
+}
+
+// Lane-specific connection helpers for fixture arrangement that must execute under a
+// registered runtime actor role after migration 0223. The database name is always rebound
+// to the disposable UAT database; credentials stay in the child-process environment and
+// are never printed or written to evidence.
+export function databaseUrlForTarget(databaseUrl, dbName) {
+  const url = new URL(databaseUrl);
+  url.pathname = '/' + dbName;
+  return url.toString();
+}
+function laneConnection(databaseUrl, db) {
+  const c = cfg();
+  const url = new URL(databaseUrl);
+  if (!/^(localhost|127\.0\.0\.1)$/.test(url.hostname)) throw new Error('lane database URL host must be loopback');
+  const target = db || c.dbName;
+  const args = ['-h', url.hostname, '-U', decodeURIComponent(url.username), '-d', target];
+  if (url.port) args.push('-p', url.port);
+  args.push('-At');
+  return { args, password: decodeURIComponent(url.password || '') };
+}
+export function psqlAs(sql, databaseUrl, db) {
+  const c = cfg();
+  const conn = laneConnection(databaseUrl, db);
+  const out = execFileSync(c.psqlBin, [...conn.args, '-c', sql], {
+    env: { ...process.env, PGPASSWORD: conn.password },
+    maxBuffer: 32 * 1024 * 1024,
+  });
+  return out.toString().trim();
+}
+export function psqlProbeAs(sqlText, databaseUrl, db) {
+  const c = cfg();
+  const conn = laneConnection(databaseUrl, db);
+  try {
+    const stdout = execFileSync(c.psqlBin, [...conn.args, '-c', sqlText], { encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, PGPASSWORD: conn.password } });
     return { ok: true, status: 0, stdout, stderr: '' };
   } catch (e) {
     return { ok: false, status: e.status == null ? -1 : e.status, stdout: (e.stdout || '').toString(), stderr: (e.stderr || '').toString() };

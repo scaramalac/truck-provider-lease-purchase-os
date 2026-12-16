@@ -175,6 +175,21 @@ function scanHarness(dir: string): { findings: Finding[]; checksRun: string[] } 
       if (!/from\s+['"]\.\/harness2\.mjs['"]/.test(text)) fail('UH-009', 'exec-g14-v2.mjs', 'not harness2-based');
       if (!/rollback/i.test(text)) fail('UH-009', 'exec-g14-v2.mjs', 'no transaction-local rollback semantics');
       if (!/pass|inconclusive/.test(text)) fail('UH-009', 'exec-g14-v2.mjs', 'no machine verdict computation');
+      for (const probeId of ['G14-P1-contractor-activation','G14-P2-equipment-assignment-activation','G14-P3-negative-settlement-deduction','G14-P4-settlement-posting-block','G14-P5-ancillary-charge-authorization','G14-P6-title-transfer-event','G14-P7-contract-execution']) {
+        if (!text.includes(probeId)) fail('UH-009', 'exec-g14-v2.mjs', `canonical UAT-G14 probe missing: ${probeId}`);
+      }
+      if (!/linehaul_revenue/.test(text)) fail('UH-009', 'exec-g14-v2.mjs', 'no positive nonwaivable linehaul_revenue credit control');
+      if (!/contractor_ancillary_price_options/.test(text) || !/consentEvidenceId|consent_evidence_reference_id/.test(text)) {
+        fail('UH-009', 'exec-g14-v2.mjs', 'ancillary probe lacks schema-valid active service/election fixture lineage');
+      }
+      if (!/psqlAs\(consentFixtureSql/.test(text) || !/contractorDatabaseUrl/.test(text)) {
+        fail('UH-009', 'exec-g14-v2.mjs', 'direct contractor-consent fixture does not execute through the contractor runtime lane');
+      }
+      if (!/absentGateControl/.test(text) || !/enforce_synthetic_legal_gates','false/.test(text)) {
+        fail('UH-009', 'exec-g14-v2.mjs', 'negative probes lack identical rolled-back absent-gate positive controls');
+      }
+      if (!/final_payment_confirmed/.test(text)) fail('UH-009', 'exec-g14-v2.mjs', 'title probe does not use a lawful schema-valid progression event');
+      if (/transfer_initiated|['"]initiated['"]/.test(text)) fail('UH-009', 'exec-g14-v2.mjs', 'impossible title event enum reintroduced');
     }
     const readme = read('README.md');
     const g14Lines = readme.split('\n').filter(l => /G14/.test(l));
@@ -283,6 +298,22 @@ function selfTest(): boolean {
       name: 'G14 driver removed',
       expectId: 'UH-009',
       mutate: (dir) => { fs.rmSync(path.join(dir, 'exec-g14-v2.mjs')); },
+    },
+    {
+      name: 'G14 absent-gate positive controls removed',
+      expectId: 'UH-009',
+      mutate: (dir) => {
+        const p = path.join(dir, 'exec-g14-v2.mjs');
+        fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/absentGateControl/g, 'removedControl').replace(/enforce_synthetic_legal_gates','false/g, "enforce_synthetic_legal_gates','true"));
+      },
+    },
+    {
+      name: 'G14 contractor runtime lane removed',
+      expectId: 'UH-009',
+      mutate: (dir) => {
+        const p = path.join(dir, 'exec-g14-v2.mjs');
+        fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/psqlAs\(consentFixtureSql/g, 'psql(consentFixtureSql'));
+      },
     },
     {
       name: 'G11 quarantine probe removed',

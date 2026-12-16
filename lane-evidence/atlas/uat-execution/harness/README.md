@@ -53,11 +53,12 @@ Non-mutating drivers (`mutating:false`, read-only probes) record the same facts 
 6. export harness configuration (operator shell only, never committed):
    - `UAT_RC_SHA` = freeze commit SHA
    - `UAT_DB_NAME=lease_purchase_os_rc_<sha8>`, `UAT_DB_HOST=localhost`, `UAT_DB_USER`, `UAT_PSQL_BIN`, `PGPASSWORD`
+   - `UAT_CONTRACTOR_DATABASE_URL` (or existing `DATABASE_URL_CONTRACTOR`) for the registered contractor runtime role; drivers rebind its database name to the disposable UAT database and never print the credential
    - `UAT_BASE_URL` loopback (e.g. `http://127.0.0.1:3110`)
    - `UAT_OUTPUT_DIR` **outside the repository** (raw artifacts, storage state, result JSON)
    - `UAT_OWNER_PW`/`UAT_CONTRACTOR_PW`/`UAT_CONTROLLER_PW` or `*_FILE` paths outside the repository
    - `AUTH_SECRET` (in-process MFA decryption only; never printed, never in evidence)
-7. run canonical drivers in order: `exec-g12-v2` -> `exec-chain-fresh --mode=complete` -> `--mode=decline` -> `--mode=suspend-then-consent` -> `exec-g00-g03` -> `exec-g11` -> `exec-eg-all-v2` -> `exec-eg-contractor-probes`
+7. run canonical drivers in order: `exec-chain-fresh --mode=complete` -> `--mode=decline` -> `--mode=suspend-then-consent` -> `exec-g00-g03` -> `exec-g11` -> `exec-g14-v2` -> `exec-eg-all-v2` -> `exec-eg-contractor-probes` -> `exec-g12-v2` last (its rate-rejection fixture intentionally saturates the owner actor export window)
    - complete and decline MUST be separate invocations: one invocation cannot both complete and decline the same terminal envelope
 8. emit evidence via the emitters; verify `scan:uat-harness` clean
 9. destroy or quarantine the disposable database and the outside-repo output directory per the incident/evidence doctrine
