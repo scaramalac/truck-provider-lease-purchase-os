@@ -2,7 +2,7 @@
 
 **Author:** pluto lane
 **Date:** 2026-12-16
-**Base reviewed:** integration tip `948ca38`, including Atlas commits `d585320`, `bb3f115`, and `948ca38`
+**Base reviewed:** integration tip `ca6a76e`, including Atlas harness commits `d585320`, `bb3f115`, `948ca38`, and Atlas response evidence `3ee1eef`
 **Scope control:** patch-level blueprint only. No implementation, no driver execution, no database access.
 
 ## Current state after Atlas's newest harness commits
@@ -18,6 +18,8 @@ Atlas has already landed part of the wiring while this blueprint was being prepa
 Those are real improvements, but they are **not yet RC wiring**. The critical remaining fact is that the old v1 surface is still fully executable: 25 legacy `exec-*.mjs` files still import `harness.mjs`, while `harness.mjs` still contains the fixed host/database/credential-shaped implementation. The new v2 drivers are additive rather than a migration boundary.
 
 A second decisive defect: current `exec-g12-v2.mjs` still queries audit actions such as `inventory.csv_exported`, while the current application records `legal_inventory.csv_exported`. On a fresh current-tip database the hash-binding query is therefore expected to miss every row even before considering the latest-row race. G12 remains non-RC-authoritative as committed.
+
+Concurrent context: Atlas response `3ee1eef` claims the remediation is substantively complete. This blueprint deliberately does not accept that self-assessment because the response conflicts with current committed files in four load-bearing places: v1 remains executable beside v2; `exec-g12-v2.mjs` uses the wrong current audit-action prefix and latest-row correlation; `emit-eg-evidence.py` still requires scratch output/top-level commit and hardcodes Atlas/0236 metadata; and current preflight accepts `lease_purchase_os_atlas` without full migration-manifest or server-attestation proof.
 
 ## Required end state
 
