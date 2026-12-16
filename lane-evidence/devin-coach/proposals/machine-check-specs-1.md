@@ -105,7 +105,7 @@ Machine-readable inventory: action, file, line, mutation type, lock evidence, id
 
 **Rollout note**
 
-Start audit-only for one cycle, but require exact baseline registration for every finding. After CTO adjudication, make new/changed violations blocking. The first implementation target should include the escrow interest-payment shape identified in `fleet-analysis-1.md` section 7.
+Start audit-only for one cycle, but require exact baseline registration for every finding. After CTO adjudication, make new/changed violations blocking. The first implementation target should include the escrow interest-payment shape identified in `lane-evidence/devin-coach/fleet-analysis-1.md` section 7.
 
 ---
 
@@ -473,25 +473,32 @@ Start audit-only and grandfather existing history. Enforce only new commits afte
 - `lane-evidence/<evidence-lane>/uat-execution/` or the designated UAT evidence root.
 - Exact RC-commit freeze/designation record.
 - Verdict rollup, waiver records, and re-execution records.
+- Environment baseline and evidence-artifact inventory under the UAT evidence root.
+- Evidence-file introduction commit metadata (`git log --diff-filter=A`) for chronology linting.
 - Optional heartbeat/claim text for consistency linting.
 
 **Invariant**
 
 1. Required-script inventory is machine-derived, not copied into prose. Current inventory is 15 global scripts (`UAT-G00..G14`) plus 37 execution-gate scripts (`EG-01..EG-37`), but the checker must fail if the docs inventory changes.
 2. Every required script has exactly one current machine-readable state: `PASS`, `FAIL`, `BLOCKED`, `NOT_RUN`, or `WAIVED`; lowercase or prose-only dispositions are nonconforming.
-3. Every counted execution record pins the exact frozen RC commit and records script id, operator role, start/end timestamp, environment, object ids, exact screenshot/export filenames where applicable, and synthetic/nonproduction boundary wording.
-4. Every cross-referenced consolidation/negative-probe file exists and itself conforms; references to missing files are violations.
-5. A verdict rollup exists, matches per-script counts exactly, and carries the required synthetic-only non-authorization wording.
+3. Every counted execution record pins the exact frozen RC commit and records script id, operator role, start/end timestamp, environment, object ids, exact screenshot/export filenames where applicable, and synthetic/nonproduction boundary wording. Operator roles may be defined once in a referenced baseline, but each mutating or role-sensitive step must still identify the acting role in a machine-readable way.
+4. Every cross-referenced consolidation/negative-probe file exists and itself conforms; references to missing files are violations. Every artifact file under the evidence root is either referenced by a script record/index or explicitly labeled as an unreferenced raw capture; silent orphan artifacts are violations.
+5. A verdict rollup exists, matches per-script counts and dispositions exactly, and carries the required synthetic-only non-authorization wording. An index of evidence links is useful but is not a verdict rollup unless it carries those machine-checked dispositions and required wording.
 6. `FAIL` states are closed only by same-commit re-execution to `PASS` or named-authority waiver with scope, rationale, and expiry.
 7. Pre-freeze or moving-branch UAT evidence may exist as rehearsal/development evidence, but must be labeled non-authoritative for RC-G24. A heartbeat or rollup may claim RC-G24 complete only when this machine rollup says complete.
 8. Batch execution is allowed only when batch identity is explicit and per-script object/step evidence is still independently present; shared timestamps alone do not prove per-script execution.
+9. Time evidence uses one schema: timezone-aware ISO-8601 `started_at` and `finished_at` plus capture time source. Legacy aliases may be normalized by the checker, but new evidence must not mix `Executed`, `Execution window`, and separate `Started`/`Finished` prose shapes. Evidence whose recorded finish time postdates its introduction commit by more than a small declared clock-skew tolerance is chronology-anomalous and non-authoritative unless the record carries a machine-generated clock/provenance explanation.
+10. Immutable evidence must not use unqualified moving references such as `current tip`, `latest`, or `afterward` for branch state. Every time-relative claim must include an explicit observed-through commit and observation timestamp.
+11. Captured command output must normalize transport line endings before values are embedded as evidence. Escaped `\\r` fragments inside structured row values are permitted only when the underlying data intentionally contains a carriage return and the record explicitly says so; otherwise they are harness-contamination findings.
+12. The validator itself is versioned, committed, and reproducible. A point-in-time output without the validator source/hash and input inventory hash is historical report evidence, not current machine conformance.
 
 **Fail-closed behavior**
 
 - Missing required-script inventory or malformed evidence front matter: violation.
-- Missing script record, missing rollup, missing cross-referenced file, wrong-commit pin, lowercase/prose disposition, missing operator role, or unexplained shared batch interval: violation or explicit non-authoritative rehearsal classification, never counted as RC pass.
+- Missing script record, missing verdict rollup, missing cross-referenced file, wrong-commit pin, lowercase/prose disposition, missing operator role, missing start/end time, heterogeneous unnormalized time schema, unexplained future-dated evidence, unqualified moving-tip claim, orphan artifact, harness-contaminated structured capture, or unexplained shared batch interval: violation or explicit non-authoritative rehearsal classification, never counted as RC pass.
 - Any waiver missing named authority/scope/rationale/expiry: violation.
 - Claimed completion inconsistent with machine rollup: evidence-format violation.
+- In enforce mode the checker exits nonzero on violations. In report mode process success means only that the report was written; the machine-readable verdict field is authoritative.
 
 **Positive control**
 
@@ -500,26 +507,83 @@ Start audit-only and grandfather existing history. Enforce only new commits afte
 
 **Negative control**
 
-- Fixture shaped like the `023dbca` state fails RC-G24: 47 records present but `UAT-G10..G14` missing, zero rollup files, 37 records referencing missing `uat-g14-evidence.md`, lowercase `pass` dispositions, and no explicit operator-role tokens.
+- Fixture shaped like the `023dbca` state fails RC-G24: 47 records present but `UAT-G10..G14` missing, zero rollup files, 37 records referencing missing `lane-evidence/atlas/uat-execution/uat-g14-evidence.md`, lowercase `pass` dispositions, and no explicit operator-role tokens.
+- Fixture shaped like the `4153ef6` state also fails RC-G24 authority even though 52/52 records and an index exist: 51 lowercase/prose `pass` dispositions including an explicitly partial G03 record, one `fail-open`, zero explicit operator-role fields, three different time-field shapes, zero files named as a verdict rollup, and multiple chronology anomalies. This must not be miscounted as a pass merely because substantive rehearsal evidence is detailed.
 - A record pinned to a non-RC commit fails even if substantively detailed.
 - A missing negative-probe consolidation reference fails rather than being treated as satisfied.
+- A synthetic record whose finish time postdates its evidence commit without clock provenance fails chronology conformance.
+- A fixture with an unreferenced screenshot artifact fails artifact-index conformance.
 
 **Output**
 
-Schema-versioned RC-G24 state JSON: inventory hash, exact RC commit, per-script state, evidence path, commit pin, operator role, timestamps, referenced artifacts, waiver/re-execution links, nonconformities, authoritative-vs-rehearsal classification, rollup hash. Human summary distinguishes substantive pass evidence from RC-authoritative evidence.
+Schema-versioned RC-G24 state JSON: inventory hash, input commit, validator version/hash, generation timestamp, exact RC commit, per-script state, evidence path, commit pin, operator role, normalized start/end timestamps, chronology anomalies, referenced/orphan artifacts, waiver/re-execution links, nonconformities, authoritative-vs-rehearsal classification, rollup hash. Human summary distinguishes substantive pass evidence from RC-authoritative evidence.
 
 **Rollout note**
 
-Use Release Tester's existing `lane-evidence/release-tester/rc-g24-uat-format-validation.*` validator as the seed rather than duplicating it. Update it for the current evidence batch and wire it into the RC evidence harness after Alva's MC-01 evaluator repair. Do not block Atlas's rehearsal evidence; block only claims that rehearsal evidence satisfies RC-G24.
+Use Release Tester's existing `lane-evidence/release-tester/rc-g24-uat-format-validation.*` output as the semantic seed rather than duplicating its review logic. First commit the missing validator implementation or a clean-room equivalent with positive/negative controls; the current output artifacts alone are not reproducible machine validation. Then rerun it against the completed 52-record batch and wire enforce mode into the RC evidence harness after Alva's MC-01 evaluator repair. Do not block Atlas's rehearsal evidence; block only claims that rehearsal evidence satisfies RC-G24.
+
+---
+
+## MC-11 — evidence-artifact aggregate volume and orphan governance
+
+**Priority:** 3 (audit-first; not a claim that current visual evidence is invalid. The landed per-file scanner intentionally exempts proven binary visual evidence, so aggregate visual volume is currently a policy gap rather than a violation).
+
+**Manual review class mechanized:** manual reconstruction of how much permanent canon evidence a lane adds per commit/day, whether binary visual exemptions are becoming repository-growth bypasses, and whether screenshot/raw artifacts are actually referenced by the evidence they support.
+
+**Input surface**
+
+- Committed `HEAD` blobs under `lane-evidence/` and `docs/evidence/`; never incidental working-tree files.
+- Commit/path metadata for evidence introduction commits.
+- Existing artifact-scanner content classifications and exact-hash grandfather registry.
+- Evidence indexes/records that reference screenshots, exports, raw captures, or external object storage.
+- Optional CTO artifact-volume policy registry once adjudicated.
+
+**Invariant**
+
+1. Every committed evidence artifact is either referenced exactly by a script record, evidence index, or machine report, or explicitly labeled `unreferenced-raw-capture` with a reason. Silent orphan artifacts are nonconforming.
+2. The checker always emits deterministic aggregate metrics even in audit-only mode: counts and bytes by content class, extension, lane, introducing commit, and UTC day; largest artifacts; per-script visual-evidence totals where a script id is derivable.
+3. Binary visual evidence remains governed by the adjudicated per-file exemption, but the checker must not treat that exemption as proof that aggregate volume is acceptable. Aggregate acceptability requires an explicit CTO policy decision.
+4. Until the CTO adopts numeric aggregate thresholds, the checker is audit-only for volume and enforce-only for orphaned/unreferenced artifacts, spoofed content classes, malformed references, and missing index metadata.
+5. Once numeric thresholds are adopted, they must be machine-readable explicit values (for example per-file visual bytes, per-script visual bytes, per-lane UTC-day bytes) with waiver id/scope/expiry. The checker fails closed if enforcement is enabled without a policy registry; it must not invent implicit thresholds.
+6. Externalized artifacts must carry immutable object hash, byte count, storage location class, retention expectation, redaction statement, and reproduction/access recipe. A bare link is not evidence.
+7. Compression or downscaling is a storage-shape decision, not permission to discard evidentiary content. The original capture hash and transformation chain must be preserved when lossy compression is used.
+
+**Fail-closed behavior**
+
+- Unreadable blob, malformed image magic, spoofed extension, or ambiguous content class: violation under the existing artifact scanner; this checker aggregates but does not weaken that result.
+- Artifact present with no exact inbound reference and no explicit orphan label: violation.
+- Evidence references an artifact path that does not exist or whose hash does not match a recorded artifact manifest: violation.
+- Enforcement mode enabled without a machine-readable CTO volume policy: violation.
+- External object reference missing hash/byte count/redaction/retention fields: violation.
+
+**Positive control**
+
+- A miniature evidence tree with two referenced screenshots and one indexed raw capture passes orphan/reference checks and emits exact aggregate counts/bytes.
+- A miniature policy registry with explicit thresholds is enforced exactly, including boundary equality (bytes equal to the cap pass if the policy says `>` is the violation).
+
+**Negative control**
+
+- A commit shaped like `2a7007b`, which introduced `lane-evidence/atlas/uat-execution/screenshots/g12-01-exports.png` while no Atlas UAT script record, evidence index, or machine report references that exact filename, fails orphan-artifact conformance unless the file is explicitly labeled as an unreferenced raw capture. References in unrelated scanner proposals must not count merely because they mention the path as an example.
+- Two independently valid screenshots with similar numeric names are not treated as chunks or duplicates merely because of naming; they are evaluated only for references and aggregate volume.
+- An external artifact URL with no immutable hash fails even if the linked object currently exists.
+
+**Output**
+
+Schema-versioned artifact-governance JSON: input commit, checker version, policy mode, per-lane/per-commit/per-day counts and bytes, content-class breakdown, largest artifacts, orphan artifacts, dangling references, external artifact completeness, threshold waivers, violations. Human output separates “current policy violation” from “unadjudicated aggregate-volume risk.”
+
+**Rollout note**
+
+Implement audit-only aggregation first and publish one baseline report before choosing numeric thresholds. Do not retroactively rewrite or delete existing visual evidence. Coordinate with Pluto's chunk-correlation proposal rather than duplicating it: MC-11 measures volume/reference hygiene across all evidence artifacts; Pluto's spec detects explicit logical chunk families that evade the per-file size policy.
 
 ---
 
 ## Recommended adoption order
 
-1. Adopt the mission-state and non-vacuous validation amendments first; they define the contracts the lints check.
-2. Treat MC-01 as P0 release-critical evaluator remediation, independent of scanner backlog ordering.
+1. Adopt the mission-state and non-vacuous validation amendments first; they define the contracts the lints check. Cycle-3 additions make validator freshness, committed reproducibility, and report-vs-enforce exit semantics explicit.
+2. Treat MC-01 as P0 release-critical evaluator remediation, independent of scanner backlog ordering. `33208c4` is a promising structural remediation, but RC reliance remains blocked until the binding adversarial re-probe closes.
 3. Implement scanner-class backlog in CTO order: MC-02 financial invariant, then MC-03 security boundary. Run MC-04 as a conformance/gap review of landed `9661410` rather than a duplicate implementation.
-4. Update Release Tester's existing RC-G24 validator toward MC-10 as evidence batches land; do not duplicate it in Pluto.
-5. Implement the unlanded portions of MC-05 before further registry expansion; implement MC-06 as soon as scanner portability is touched again.
-6. Run MC-09 audit-only immediately because it is cheap and deterministic; enforce only after CTO chooses the commit taxonomy rule.
-7. Keep MC-07/MC-08 audit-only until the mission template migration is complete.
+4. Make MC-10 the immediate evidence-state item now that Atlas has 52/52 substantive rehearsal records: commit or clean-room the validator, rerun it against the completed batch, and use it to distinguish rehearsal evidence from RC-authoritative evidence before RC freeze. Do not duplicate it in Pluto.
+5. Implement the unlanded portions of MC-05 before further registry expansion; implement MC-06 as soon as scanner portability is touched again. The RBAC flip-flop shows why conformance edits need current-tip freshness checks before implementation, not merely post-hoc correction.
+6. Run MC-11 audit-only now to establish artifact-volume/reference baselines and decide whether visual-evidence aggregate caps are needed; do not retroactively invalidate current screenshots.
+7. Run MC-09 audit-only immediately because it is cheap and deterministic; enforce only after CTO chooses the commit taxonomy rule.
+8. Keep MC-07/MC-08 audit-only until the mission template migration is complete.

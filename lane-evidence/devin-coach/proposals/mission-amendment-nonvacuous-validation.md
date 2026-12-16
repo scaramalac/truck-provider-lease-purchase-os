@@ -1,6 +1,6 @@
 # Proposal — mission amendment: non-vacuous validation evidence standard
 
-Proposed by: Devin Coach, analysis `fleet-analysis-1.md`.
+Proposed by: Devin Coach, analysis `lane-evidence/devin-coach/fleet-analysis-1.md`.
 Status: exact text candidate for CTO adoption; not yet adopted.
 
 ## Exact amendment text
@@ -25,8 +25,14 @@ NON-VACUOUS VALIDATION EVIDENCE STANDARD (binding fleet amendment)
 8. Evidence must separate raw capture from interpretation. Raw captures may be large or compressed/externalized under the artifact policy, but the canon evidence must carry deterministic hashes, compact structured extracts, the reproduction recipe, and the exact commit/environment needed to interpret them.
 
 9. If a validator is found fail-open, positive results from it are non-authoritative until independently revalidated. The correct interim posture is conservative direct probing or full validation, not continued reliance on the suspect validator because it sometimes fails correctly.
+
+10. Every machine validation artifact must carry its input identity: input commit SHA, relevant input-file or inventory hashes, validator version/hash, generation timestamp, and mode (`report` or `enforce`). If any input changes, the artifact is historical evidence only unless explicitly revalidated; it must not be cited as current machine state.
+
+11. A validation artifact without its validator implementation, exact reproduction command, or immutable validator hash is a report, not independently reproducible machine validation. Commit scanner/validator implementations and positive controls rather than only their outputs.
+
+12. Report mode and enforce mode must be explicit. Enforce mode must exit nonzero or emit a machine-consumed failing verdict when the subject fails. A zero exit may mean “report written” only when the output artifact itself carries an unambiguous machine-readable verdict and no automation treats process success as subject success.
 ```
 
 ## Why this amendment
 
-Mechanical evidence in `../fleet-analysis-1.md` sections 4-7: the RC harness produced positive artifacts with empty chain evidence and mislabeled skipped jobs; a Windows entrypoint guard exited zero without scanning; static export-governance registration did not prove runtime compatibility; hash-pinned fixtures changed bytes under CRLF; denial-test non-vacuity was strong only because positive/granted witnesses were paired.
+Mechanical evidence in `lane-evidence/devin-coach/fleet-analysis-1.md` sections 4-7: the RC harness produced positive artifacts with empty chain evidence and mislabeled skipped jobs; a Windows entrypoint guard exited zero without scanning; static export-governance registration did not prove runtime compatibility; hash-pinned fixtures changed bytes under CRLF; denial-test non-vacuity was strong only because positive/granted witnesses were paired.
