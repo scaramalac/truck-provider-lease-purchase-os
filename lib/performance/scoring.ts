@@ -282,9 +282,9 @@ export function calculateComposite(input: CompositeInput): CompositeResult {
   let ratingStatus: CompositeResult['ratingStatus'] = 'standard';
   if (input.disputed) ratingStatus = 'disputed';
   else if (totalWeight === 0) ratingStatus = 'not_applicable';
+  else if ((input.activeSafetyCeiling ?? 100) < 100) ratingStatus = 'safety_review_required';
   else if (coveragePercent < provisionalCoveragePercent) ratingStatus = 'insufficient_data';
   else if (coveragePercent < standardCoveragePercent) ratingStatus = 'provisional';
-  else if ((input.activeSafetyCeiling ?? 100) < 100) ratingStatus = 'safety_review_required';
   else if (input.categories.some((category) => ['provisional', 'insufficient_exposure', 'missing_source_data', 'under_investigation', 'disputed'].includes(category.confidenceStatus))) ratingStatus = 'provisional';
 
   const classification: CompositeResult['classification'] = input.disputed
