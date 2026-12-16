@@ -99,3 +99,10 @@ last commit is the evidence bundle, not a stall.
   (arsen): read-only diff surfaces for HOS events + position pings, duplicate-ambiguity exclusion,
   doctrine consistent with e-sign/TMS adapters — edge suite re-run: 26/26 PASS. `65b8752` gate-c
   ratchet timeout bump ok. 0027 prokind fix ainda pendente (arsen). Scanner S-1 NUL-evasion open.
+- 2026-12-16 ~05:0xZ: cycle — synced to `0413b71`. FLAG CLOSED (verified): `9b2255c` fixes viktor
+  S-1 NUL-evasion — my exact repro re-run: evil.ts went 0 findings/0 gaps -> 3 findings/2 gaps
+  (sub-threshold NUL decodes U+FFFD so content lanes still evaluate; secondary filename-hole also
+  closed). Unit suites re-run: scrub-inventory 19/19 + accounting-export 16/16 PASS at tip.
+  `0413b71` accounting-export adapter (arsen): journal-batch reconciliation, read-only diffs —
+  doctrine consistent. `401b43e` UNC-shape FP fix in gate-c reanchor noted. Outstanding: 0027
+  prokind (arsen, routed), security_escrow fixture, CRLF, Q6 waterfall.
