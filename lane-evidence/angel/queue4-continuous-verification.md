@@ -337,3 +337,23 @@ Viktor's 706-line 0244 draft + 274-line test draft are in-tree as reference (`43
 **Freeze state**: PF-RES repair pass + atlas R2 probes/R4 artifact remain the two blocking tracks; then fresh-DB provision → ordered UAT → rollup.
 
 Standing flags: arsen incremental pass (facts-at-post + 6 mandatory items), atlas R2/R4, F2 seed expansion, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
+
+## Cycle 2026-12-16 ~14:55 UTC — alva C-1/C-2 corroborated; implementation contract FROZEN w/ erratum
+
+**Alva's new findings — independently corroborated:**
+- **C-1 (trigger outcome gap) — corroborated at source**: recoupment trigger `0244:184-187` rejects only `derived_status='disputed_frozen'`; never reads `determination_outcome`. A `not_contractor_caused` determination via bypass-lane inserts (no app-side cancellation) leaves the deferral recoupable — doctrine's exact bypass scenario. One-line trigger fix (`latest outcome='not_contractor_caused' → reject`).
+- **C-2 (correction incorrigibility) — corroborated at source `:987-998`**: `reverseSettlementAction` guard is `count(events.id) > 0` — counts reversal rows themselves, which the correction path itself writes. Once any recoupment occurs, `event_count` never returns to zero → origin permanently incorrigible even after lawful reverse-order unwinding. `voidSettlementDraftAction` correctly uses `net_recouped_cents > 0`. CTO `707599d` ruled net-based guard binding.
+- Alva also re-proved viktor's F1-F3 on isolated scratch DBs (independent harness-free corroboration), verified upgrade-path dirty-data guard, corrected-capacity positive control, terminal finality, legacy fallback — and self-corrected a vacuous probe honestly.
+
+**Frozen implementation contract (pluto blueprint `c66a637` + CTO erratum `99b0b68`, C-3 corrected):**
+1. Recoupment events inside `postSettlementAction` from persisted lines (facts-at-post binding)
+2. Deferrals at draft OK ONLY with view origin-status='posted' filter
+3. Capacity numerator posted-only current status
+4. Trigger outcome enforcement (C-1)
+5. Net-based correction guard (C-2)
+6. **Migration 0245: compensating-reversal neutralization of legacy unposted-draft recoupment events — MANDATORY** (CTO corrected own C-3; prevents double-count when legacy drafts post; deterministic marker lineage; posting-time dedupe explicitly rejected as facts-at-draft through the back door)
+7. Exact-amount/exactly-one-reversal pairing; `event_seq` deterministic ordering; `reverses_event_id` + fail-loud backfill
+8. Freight release + `settlement.correct` void; OBS-V-51-1/4; week-scoped lock; Gate-C fixtures
+Viktor's 6 binding-requirement probes (`ec0d6fc`) ready. Contract frozen — next defect class goes to post-freeze unless independently freeze-blocking.
+
+Standing flags: arsen frozen-contract implementation, atlas R2/R4, F2 seed, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
