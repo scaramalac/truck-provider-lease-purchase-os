@@ -16,9 +16,17 @@ SQL evidence in `explain-evidence.md`.
 - **P3** `631e71b` — command-center 12-month windows bounded both sides
   (`> periodEnd−12mo` AND `<= periodEnd`/`+1 day`); source-contract test
   `tests/unit/performance-window-bounds.test.ts` pins every window predicate.
+- **P1** `8958662` — snapshot pipeline batched: safety gates prefetched once
+  per distinct period (was 1 query per group), metric rows inserted as one
+  multi-row INSERT per snapshot (was ~24 single-row inserts), and a requested
+  `periodEnd` now bounds the observation scan (`<=`) and combines only that
+  end period (was: fetch all history → combine every end period → discard).
+  Verified on the seeded fixture via scratch-clone recompute: identical output
+  (768 rolling_365 snapshots / 16,896 results, md5 `225d8950…` unchanged)
+  in **42.9s vs 107.2s** old code (~2.5×).
 
-Remaining findings P1/P2 (snapshot-pipeline sequential cost), P4, H1/H2 are
-performance/hygiene — queued for the coordinator's next item.
+Remaining findings P2 (backtest N+1), P4, H1/H2 are performance/hygiene —
+queued for the coordinator's next item.
 
 ---
 
