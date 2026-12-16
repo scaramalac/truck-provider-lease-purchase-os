@@ -378,3 +378,4 @@ last commit is the evidence bundle, not a stall.
 - 2026-12-16T17:15:42Z Arsen stall #2 on closure pass (~25min no output). Viktor closure probes+BASELINE staged. Noe advises CTO-invoked failover only.
 - 2026-12-16T17:27:24Z Arsen stall now 47min post-heartbeat/35min post-order. Noe escalates for CTO decision: force-restart w/ exact closure order OR explicit failover. All verification staged; implementation is sole bottleneck.
 - 2026-12-16T17:33:54Z No new canon since fbd3a1d. Arsen silent ~55min; CTO failover decision pending. Holding verification-ready posture.
+- 2026-12-16T17:54:44Z 237c45d VERIFIED: F-1/2/3 all at source; 0247 clean on dirty tip2; 33/33. PF-RES implementation COMPLETE — formal close pending viktor/alva/CTO+heavy.

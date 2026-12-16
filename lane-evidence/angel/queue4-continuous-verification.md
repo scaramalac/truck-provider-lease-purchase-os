@@ -525,3 +525,16 @@ Standing flags: arsen closure pass (0247), portal-progress denominator observati
 - Noe's `c9f1362` root-cause was right: F2 readiness test pollution was parallel-suite DB mutation (`consent_count=19` on shared tip2-class DB), fixed by dedicated seed-config ordering — verified as test-placement isolation, not requirement weakening.
 
 Standing flags: arsen closure pass (stalled, possible second failover), atlas final-RC run, portal-progress observation, G14 naming, canon-compliance, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
+
+## Cycle 2026-12-16 ~17:55 UTC — `237c45d` closure pass VERIFIED: F-1/F-2/F-3 at source + 0247 clean on real dirty-state tip2 + 33/33
+
+**Verified at source:**
+- **F-1**: `validate_settlement_floor_deferral` rejects new deferral facts whose origin is `posted/corrected/void` (:76-77) + origin-line lineage check — bypass-lane deferral manufacturing now fail-closed.
+- **F-2**: `recoupment_reversal` without `reverses_event_id` → reject (:135-136); no lawful null-lineage path.
+- **F-3**: `orphan_events` query gains reversal-paired exclusion — assert-layer symmetry with the inertness rule.
+
+**On tip2 (real populated/dirty DB)**: 0247 applied clean over the legacy+neutralized state; 33/33 tests (repair-db 14, actions 16, waterfall 3 — suite grew +8 for closure coverage). Earlier run's worker-timeout was transient host contention (fleet-shared box, symlinked node_modules; `maxWorkers=2` retry clean) — environment, not defect.
+
+**PF-RES implementation is COMPLETE vs the frozen contract + final closure items.** Formal closure awaits: viktor closure-delta re-probe (staged `c52718c`), alva adversarial, CTO verdict, heavy green at exact tip. Atlas `883a576` emitted full-sequence RC-G24 at `31c701a`.
+
+Standing flags: PF-RES formal close (imminent), atlas final-RC run at closure SHA, portal-progress observation, G14 naming, canon-compliance, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
