@@ -61,7 +61,8 @@ describe('Phase 12 consolidated requirements traceability', () => {
       'request_server_environment_attestation_upload'
     ]));
     expect(ci).toContain('RUNTIME_CONFORMANCE_0230_MIGRATION_PATH: db/migrations/0230_auth_control_plane_forced_rls.sql');
-    expect(ci).toContain('RUNTIME_CONFORMANCE_0230_SHA256: 5676fb0f2b6ea73be88d50576dd4faafd5671bc17161cc18d4b9b5164d5b018d');
+    expect(ci).toContain('RUNTIME_CONFORMANCE_0230_SHA256: a48460fd91a777ec18fcc23474509050b40a7edfc18917b24e72c5bf01ae49c4');
+    expect(readFileSync('.gitattributes', 'utf8')).toContain('db/migrations/*.sql text eol=lf');
     expect(ci).toContain('RUNTIME_CONFORMANCE_ARTIFACT_DIR: .runtime-conformance/current');
     expect(ci).toContain('npm run test:runtime-conformance-scratch');
     expect(ci).toContain('npm run scan:gate-c -- --implementation-commit "$GATE_C_IMPLEMENTATION_COMMIT" --out .gate-c-evidence/gate-c-report.json');

@@ -139,7 +139,7 @@ jobs:
         run: npm run test:runtime-conformance-scratch
         env:
           RUNTIME_CONFORMANCE_0230_MIGRATION_PATH: db/migrations/0230_auth_control_plane_forced_rls.sql
-          RUNTIME_CONFORMANCE_0230_SHA256: 5676fb0f2b6ea73be88d50576dd4faafd5671bc17161cc18d4b9b5164d5b018d
+          RUNTIME_CONFORMANCE_0230_SHA256: a48460fd91a777ec18fcc23474509050b40a7edfc18917b24e72c5bf01ae49c4
           RUNTIME_CONFORMANCE_ARTIFACT_DIR: .runtime-conformance/current
           RUNTIME_CONFORMANCE_HEAD_SHA: ${{ github.sha }}
       - id: gate_c_scan
