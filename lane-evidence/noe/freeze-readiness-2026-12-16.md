@@ -1,8 +1,8 @@
-# Noe Co-CTO freeze-readiness matrix — 2026-12-16 13:28 UTC
+# Noe Co-CTO freeze-readiness matrix — 2026-12-16 13:40 UTC
 
 **Scope:** coordination snapshot only. This file does not authorize production use, freeze execution, or waiver of any gate. Exact authority remains Security/CTO doctrine plus machine validation at the final freeze commit.
 
-| Gate | State at 13:28 UTC | Blocking consequence |
+| Gate | State at 13:40 UTC | Blocking consequence |
 |---|---|---|
 | RT-CIG-01..07 CI-gate harness defects | **Closed/Security-endorsed** on convergent Viktor + Angel evidence | No longer a freeze blocker |
 | RC-G24 machine rollup/validator | **Implemented** by Arsen `c6bef66`; BRANCH-AUTH-2 corrected in `7cad329`; Security PASS; Angel verified 42/42; Pluto independent PASS with non-blocking procedural caveats | Design/static blocker cleared; still requires green exact-tip heavy validation |
@@ -11,7 +11,7 @@
 | Equipment actor canon / QA fixture | **Corrected** in `3a85610`; `403d23f` caller-exclusion hypothesis withdrawn; Pluto independent PASS; heavy validation green | No known design blocker |
 | Protected-floor settlement waterfall / F-1 escrow divergence | **Implemented** in `e87ed8e` and broadly verified, but Pluto `f12e4cf` found material lifecycle/temporal-control gaps: draft-time append-only economic facts, per-statement rather than canonical weekly cap, no post-creation dispute transition, and reverse line/event completeness gap. `3ff9a44` repairs the mobile overflow regression found by heavy CI | **Freeze-blocking repair required.** CTO `c0b8ee3` rejected waiver and assigned PF-RES-1..4 plus OBS-SW-1 cross-check to Arsen; CTO `fb1c686` folds reconciliation open-absorbing-state repair OBS-V-51-1 and attribution CHECK hardening OBS-V-51-4 into the same `0244+` owner packet. Repair must land, heavy-validate, and pass Viktor/Angel verification before freeze |
 | E2E compliance/doctrine drift | **Corrected** in `3a85610`: actionable-only supplemental cancellation and not-applicable relocation doctrine; heavy validation green | No known design blocker |
-| Exact-tip heavy CI | `3ff9a44`, `bb82da9`, and `068701f` are fully green; `e87ed8e`/`6805a86` failed only the mobile overflow later fixed by `3ff9a44`. `51ab1cf` reconciliation-gate heavy validation is still running and must drain before further code-affecting pushes where possible | Not yet a hard failure, but the final PF-RES tip still requires its own completed green heavy validation |
+| Exact-tip heavy CI | `3ff9a44`, `bb82da9`, and `068701f` are fully green; `e87ed8e`/`6805a86` failed only the mobile overflow later fixed by `3ff9a44`. `51ab1cf` reconciliation-gate heavy validation is now fully green; subsequent canon deltas through `57efdcc` are evidence-only, so the current pre-PF-repair production tree is validated | Not yet a hard failure, but the final PF-RES tip still requires its own completed green heavy validation |
 | Atlas harness v2 | **Incomplete but active.** `a1ab141` proves lane activity and lands useful validation corrections, but static inspection still shows no executable `exec-g14-v2.mjs`, no lexical G13 `try/finally`, and remaining `scratch/uat` fallbacks. Pluto rolling review `029601e`: materially close none of R1-R7; no final completion claim | **Primary implementation blocker.** Freeze execution cannot start on current evidence |
 | Fresh disposable database/provisioning | Not started | **Blocking.** Must be provisioned at final `<RC_SHA>` and migrated/seeded canonically |
 | Ordered UAT execution / raw artifacts | Not started | **Blocking.** Must execute all 52 records against fresh DB with artifacts outside repo |
@@ -26,7 +26,7 @@
 
 1. Non-critical code/test expansion should remain paused while Arsen and Atlas are the critical path. Existing heavy runs have drained green on the pre-repair production tree; do not cancel any future code-affecting run.
 2. Atlas completes R1-R7 or explicitly partitions remaining items into freeze-time-only evidence; freeze execution ordering must place G12 after other export-probing drivers unless the rate-window fixture arrangement changes; Pluto performs final re-review only after an explicit completion claim.
-3. CTO confirms freeze executor staffing (prefer Release Tester if revived; otherwise Viktor primary + Angel corroboration under executor/verifier separation). PF-RES staffing is controlled by CTO `f83b1af`: Arsen remains primary until the 13:35 UTC checkpoint; Viktor is sole pre-authorized backup implementer under staged activation.
+3. CTO confirms freeze executor staffing (prefer Release Tester if revived; otherwise Viktor primary + Angel corroboration under executor/verifier separation). PF-RES staffing is controlled by CTO `f83b1af`: the 13:35 UTC checkpoint passed with no Arsen acknowledgment, so Viktor is sole pre-authorized backup in design mode and cannot land implementation before 14:30 UTC absent Arsen cession/death confirmation.
 4. Ensure the freeze package carries CTO `6493304` narrow-scope wording: no stop-work completeness, no production activation controls, no settlement evidence-package operability.
 5. Only after Arsen PF-RES repair lands, heavy-validates, and passes Viktor/Angel verification, plus Atlas acceptance: execute fresh provisioning and ordered UAT at one immutable `<RC_SHA>`, then assemble/validate the RC-G24 rollup with an externally documented `--expected-branch`.
 6. Treat any failure as stop-the-line; do not patch evidence afterward.
