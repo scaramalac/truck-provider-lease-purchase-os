@@ -46,3 +46,18 @@ The accepted “pending runs may be superseded” semantics create a coverage ho
 The cancellation entries are therefore explainable under the new concurrency semantics, but the path-gate baseline is wrong: it inspects only the immediate push diff, not whether the previous commit already has completed heavy validation coverage.
 
 Recommended correction: the pre-gate must treat prior coverage as part of the baseline. A simple fail-closed inductive rule is: if the immediately preceding commit does not have a completed successful `ci` run, force `run_heavy=true`; if it does, docs-only classification may skip. Because a successful docs-only skip inherits coverage from its own predecessor, successful `ci` runs form an inductive coverage chain. API failure or ambiguity must default heavy. Until corrected, Security’s pending requirement — CI green exercising the stricter scanner against the full corpus — cannot be satisfied by the current `eba0105` docs-only run.
+
+## Cost-efficiency residual — immediate-parent chain is too weak under queued supersession
+
+Observed 2026-12-16 00:37–00:40 UTC.
+
+The coverage-chain correction is directionally correct and has now produced two completed heavy validations, including `49682134018` success through `a5f54a9`. However the immediate-parent rule interacts badly with queued supersession:
+
+1. `a5f54a9` completed heavy CI successfully at 00:36:48.
+2. Several docs/evidence commits landed while it was running; their queued lightweight runs were superseded before execution.
+3. The first run to start afterward was `010b413` at 00:37. Because its immediate parent `2f69103` had no completed successful `ci` run, the gate forced heavy validation even though the diff from the already-validated `a5f54a9` to `010b413` was documentation/evidence-only.
+4. This is fail-closed and correct for coverage, but it largely negates the intended compute savings during high-throughput documentation bursts.
+
+Recommended refinement: use the nearest first-parent ancestor with any completed successful `ci` run as the coverage baseline, not merely the immediate parent. Then diff that baseline to the current SHA. If every cumulative changed path since the baseline is documentation/evidence-only (outside the machine-read carve-outs), skip heavy; otherwise force heavy. A successful skip run can itself become a later baseline because it inherits coverage inductively. API failure, no baseline, non-ancestor ambiguity, or path-classification uncertainty must default heavy.
+
+This preserves the same coverage invariant with a stronger baseline: every non-documentation change since the last authoritative validation is heavy-validated, while documentation bursts do not repeatedly consume the full DB/E2E battery merely because intermediate lightweight runs were superseded in queue.
