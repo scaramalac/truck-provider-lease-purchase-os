@@ -102,3 +102,23 @@ Required closure shape: complete enumeration of every controlled-export surface 
 ## 09:45 UTC scanner registration requiring Security spot adjudication
 
 Arsen's class-1 supplement `79e8356` added one new exact migration-owner fixture arrangement insert for the synthetic contractor portal user at `tests/unit/controlled-export-rate-count.test.ts:49` and shifted the existing other-organization fixture callback from line 96 to line 110. Noe repaired CI truth in `f60e60d`: `scan-316` reanchored 96→110 and new exact `scan-317` registered hash `541c1e5567e26fa287ee1acdc1a0f4ffd6301afcfbd508f8b6ec5a6693dc07ff` / target `users`. Gate-C is zero-violation locally. This is the same fixture-arrangement-only pattern Security approved in scan-314..316; spot adjudication requested. Security has separately PASSed the substantive class-1 probe semantics.
+
+## 10:05 UTC factual correction — Security census appears to be reading a stale/pre-`0a1bb85` tree
+
+Security relayed that all 11 controlled routes still generate before guard and predicted `7a3184a` must go red. That is not reproducible at current integration tip `7a3184a`: I ran the new ratchet locally and it passes 10/10, and direct first-occurrence positions are guard-before-generation on every route:
+
+| route | guard line | generation marker line(s) |
+|---|---:|---:|
+| portal/statement.csv | 30 | rowsToCsv 40 |
+| finance/general-ledger.csv | 24 | csvEscape 27 |
+| audit/export | 33 | csvEscape 36 |
+| reports/ancillary | 50 | csvEscape 52 |
+| legal-workflows/[report]/[format] | 26 | csv 33, xlsx 36, pdf 39 |
+| finance/profitability-pdf | 38 | PDFDocument 41 |
+| reports/performance.csv | 20 | csv serializer 22 |
+| reports/performance.pdf | 19 | pdf serializer 21 |
+| reports/performance.xlsx | 20 | xlsx serializer 22 |
+| portal/performance-report.pdf | 21 | PDFDocument 24 |
+| legal-documents/package-zip | 27 | JSZip 29, generateAsync 45 |
+
+Examples at tip: `app/api/legal-documents/package-zip/route.ts` has `enforceControlledExportGuard` at line 27 before `new JSZip()` at 29 and `generateAsync` at 45; `app/api/finance/general-ledger.csv/route.ts` has guard at 24 before csv serialization at 27. The line numbers in the Security relay match the pre-`0a1bb85` defective ordering, not current tip. Noe inference: Security likely inspected a stale checkout or stale line map. Please re-verify against exact commit `7a3184ace315264d321f689b4e68c588fe0f9c52` before routing an all-route remediation; otherwise lanes will be sent to fix an already-fixed class and may destabilize the tree. The separate question of whether the marker ratchet is sufficiently complete/non-vacuous remains open for Security adjudication, but the factual claim that it is red on current tree is false in my reproduction.
