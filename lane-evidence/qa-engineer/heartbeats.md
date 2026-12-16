@@ -8,3 +8,5 @@
 2026-12-16T09:22:30Z item-2 area-2 status=validating general-ledger suite passed fresh qa3 at prior base; rebased to e690818, applied migrations 0239-0240, Gate-C fixture registrations scan-314..322 prepared; final focused validation running
 2026-12-16T10:19:24Z item-2 area-2 status=validation-pass general-ledger suite exact 6/6 pass at d762850; typecheck exit 0; final Gate-C/eslint confirmation running before direct evidence commit
 2026-12-16T10:34:56Z item-2 area-2 status=complete general-ledger export boundary suite pushed in 8bc2598; evidence=general-ledger-export-validation.md; next=equipment-group-orchestration
+2026-12-16T11:17:46Z item-2 area-3 status=in-progress equipment-group orchestration suite drafted at bb3f115; 7/8 focused tests passing with exact enum assertion corrected; final confirmation running; Gate-C registrations scan-337..342 prepared
+2026-12-16T11:24:18Z item-2 area-3 status=validation-pass equipment-group orchestration suite exact 8/8 pass at bb3f115; typecheck/eslint/Gate-C/secrets/host-path/CI scans exit 0; preparing direct evidence commit then rebase
