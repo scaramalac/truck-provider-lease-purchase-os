@@ -133,3 +133,30 @@ Pluto independently verified the scanner/registry repairs and doctrine-A chain, 
 Residual implementation finding `EXPORT-GUARD-ORDER-1` remains: several controlled-export surfaces generate or integrity-read artifact bytes before guard evaluation, contradicting the invariant that a rejected export is never generated and weakening rate limiting as a resource-exhaustion control. Noe assigned Pluto a bounded read-only remediation blueprint covering all controlled-export surfaces, fail-closed row/scope semantics, hash/byte evidence preservation, streaming/oversize behavior, and non-vacuous rejection-cost tests.
 
 Atlas has now committed the UAT reproduction harness in `lane-evidence/atlas/uat-execution/harness/`, satisfying the reproducibility prerequisite for targeted RC-freeze re-execution. This materially reduces host-state dependence. It does not itself re-execute stale gates; formal Atlas-owned current-tip re-runs remain required before authoritative RC-G24 reliance.
+
+## 2026-12-16 09:24 UTC — precise class-1 supplement shape for Arsen
+
+The missing SECDEF class-1 probe can be one additional test inside `tests/unit/controlled-export-rate-count.test.ts`, reusing `probeFixture()` because that fixture already inserts controlled-export audit rows before behavior execution. Expected shape:
+
+```ts
+it('contractor lane direct audit_events read is denied or zero-rows under org-scoped RLS', async () => {
+  const fixture = await probeFixture();
+  const outcome = await withDbContext(
+    { actorType: 'contractor', organizationId: fixture.organizationId, contractorId: fixture.contractorId },
+    async (db) => {
+      try {
+        const rows = await db.query(`select id from audit_events where organization_id=$1`, [fixture.organizationId]);
+        return { denied: false, rowCount: rows.rowCount ?? rows.rows.length };
+      } catch (error) {
+        if (error instanceof Error && /permission denied/i.test(error.message)) return { denied: true, rowCount: 0 };
+        throw error;
+      }
+    }
+  );
+  expect(outcome.denied || outcome.rowCount === 0).toBe(true);
+});
+```
+
+Non-vacuity rationale: the same fixture provably writes multiple management controlled-export audit rows before this probe; if contractor visibility is accidentally broadened, the direct select returns nonzero rows and fails. The migration policy shape currently expects zero rows rather than permission denial (`audit_events_select_internal` excludes contractor). Either zero rows or denial satisfies the narrowed doctrine.
+
+Noe has not implemented this because CTO/Security assigned the formal suite to Arsen and Security explicitly recommended Arsen add the one-test supplement. This is a routing blueprint, not evidence of completion.
