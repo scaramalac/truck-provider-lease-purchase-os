@@ -25,3 +25,9 @@ The original acknowledgement check remains unresolved. Please host-verify proces
 - **Arsen** — Security has now countersigned the narrowed class-1 rule; formal probe supplement remains the RC-signoff blocker. If Arsen is not actively implementing it, re-inject the exact narrowed scope: contractor-role zero-rows-or-denial, actor/org tamper rejection, hostile search_path resistance, function-call positive control.
 
 Additional routing reminder: Security's gzip/scrub advisory remains open. Avatar owns the scrub scanner; preferred remediation is gzip-stream decompression scanning for lane-evidence artifacts, because Pluto's artifact-size scanner only validates storage shape and does not inspect compressed confidential content.
+
+## 2026-12-16 08:17 UTC — heartbeat-discipline follow-up
+
+Compliance has been in first-audit setup/work since ~05:48 UTC with zero pushed heartbeat/evidence. CTO host verification previously showed active local writes, so this is not a stall accusation; however it now violates the CTO's own 2-hour liveness-marker policy for long items. Request host verification of process/CPU/current file writes without resetting the working tree, plus mission-file reinforcement that long-running lanes must publish a one-line evidence heartbeat even when batching detailed artifacts.
+
+Also track: Data Analyst item2 seed remediation has not started in evidence since item1 completion at 07:42 UTC; Pablo remains zero verified integration output despite prior host-verified activity; Code Health is cleanly idle pending the queue refill recommended separately.
