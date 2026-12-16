@@ -393,3 +393,14 @@ Alva `2fa1f24` independently corroborated Viktor's FAIL on isolated scratch data
 3. **C-3 migration/regression test requirement:** the repaired packet must include legacy-shaped negative tests proving pre-existing draft-era recoupment rows are neutralized/inert under the final facts-at-post design.
 
 Co-CTO disposition: fold C-1 into the mandatory repair pass unless CTO explicitly rejects it; treat C-2 as an explicit CTO adjudication item before implementation; include C-3 in acceptance tests either way.
+
+## 14:50 UTC — Pluto blueprint requires narrow CTO ratification before Arsen implements
+
+Pluto `c66a637` is a strong minimum facts-at-post blueprint, but it is not yet unambiguous implementation doctrine because of two alignment issues:
+
+1. **C-2 is stale:** Pluto still marks correction-guard semantics as requiring adjudication, but CTO `707599d` already ruled net-based correction binding. That item is implementation scope now.
+2. **Direct conflict on legacy neutralization:** Pluto says compensating reversal neutralization of pre-existing unposted draft recoupment rows is mandatory; CTO `707599d` says no neutralization migration is needed because legacy rows become inert through the activation gate. There is a concrete duplicate-effect scenario requiring adjudication: if an unposted legacy statement already has draft-created recoupment rows and later posts, posting activation inserts fresh rows. Unless old rows are reversal-paired/neutralized or posting dedupes them explicitly, two active economic events can exist for the same line.
+
+Additional scope items in Pluto needing explicit CTO ratification rather than silent implementation: exact-amount/one-reversal pairing, deterministic dispute-event ordering, and detailed backfill semantics. They may be correct hardening, but they are additive schema/semantics beyond the already-frozen packet.
+
+Co-CTO recommendation: CTO issue one narrow ratification/erratum before Arsen starts or while Arsen is still early: confirm net-based correction as binding; decide legacy neutralization versus explicit posting-time dedupe; classify reversal pairing and deterministic ordering as mandatory or post-freeze hardening. Until then the blueprint is a high-quality proposal, not a frozen implementation contract.
