@@ -227,8 +227,29 @@ describe('phase12 CI-gate evidence evaluation', () => {
   it('run_heavy log extraction accepts a consistent output and rejects absence or conflict', () => {
     expect(extractRunHeavyOutput('2026-12-16T00:00:00Z run_heavy=true: non-push event always heavy')).toMatchObject({ value: true, matchCount: 1, conflicting: false });
     expect(extractRunHeavyOutput('run_heavy=false: evidence-only push diff')).toMatchObject({ value: false, matchCount: 1, conflicting: false });
+    expect(extractRunHeavyOutput('run_heavy=True: historical Python bool output')).toMatchObject({ value: true, matchCount: 1, conflicting: false });
+    expect(extractRunHeavyOutput('run_heavy=False: historical Python bool output')).toMatchObject({ value: false, matchCount: 1, conflicting: false });
     expect(extractRunHeavyOutput('run_heavy=true: one\nrun_heavy=false: conflict')).toMatchObject({ value: null, matchCount: 2, conflicting: true });
     expect(extractRunHeavyOutput('no gate output')).toMatchObject({ value: null, matchCount: 0, conflicting: false });
+  });
+
+  it('historical Python-capitalized workflow-log evidence corroborates the parsed run_heavy value', () => {
+    const historicalEvidence = {
+      ...workflowLogEvidence(true),
+      firstMatchedLine: 'run_heavy=True: non-documentation changes since baseline eed060d0: scripts/ci-heavy-gate.py'
+    };
+    const verdict = evaluatePhase12CiGateEvidence(input({ runs: [heavyPushRun({ changesGateEvidence: historicalEvidence })] }));
+    expect(verdict.verdict).toBe('pass');
+  });
+
+  it('Python-capitalized workflow-log evidence with the wrong boolean still fails corroboration', () => {
+    const contradictoryEvidence = {
+      ...workflowLogEvidence(true),
+      firstMatchedLine: 'run_heavy=False: evidence-only push diff'
+    };
+    const verdict = evaluatePhase12CiGateEvidence(input({ runs: [heavyPushRun({ changesGateEvidence: contradictoryEvidence })] }));
+    expect(verdict.verdict).toBe('fail');
+    expect(verdict.checks[0]?.id).toBe('CIG-000');
   });
 
   it('pull_request runs never qualify — their green attests the ephemeral merge tree, not the exact head tree', () => {

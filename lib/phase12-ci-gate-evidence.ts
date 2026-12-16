@@ -126,7 +126,10 @@ function evidenceSchemaProblems(input: CiGateEvidenceInput): string[] {
         problems.push(`${label} lacks workflow-log evidence for the changes-gate output`);
       } else {
         if (!Number.isInteger(gateEvidence.matchedLineCount) || gateEvidence.matchedLineCount < 1) problems.push(`${label} changes-gate log evidence has no matched output line`);
-        if (typeof gateEvidence.firstMatchedLine !== 'string' || !gateEvidence.firstMatchedLine.includes(`run_heavy=${run.changesGateRunHeavy === null ? 'null' : String(run.changesGateRunHeavy)}`)) problems.push(`${label} changes-gate log evidence does not corroborate the recorded output`);
+        const corroboratedValue = typeof gateEvidence.firstMatchedLine === 'string'
+          ? /run_heavy=(true|false)(?=\s|:|$)/i.exec(gateEvidence.firstMatchedLine)?.[1]?.toLowerCase()
+          : undefined;
+        if (corroboratedValue !== (run.changesGateRunHeavy === null ? 'null' : String(run.changesGateRunHeavy))) problems.push(`${label} changes-gate log evidence does not corroborate the recorded output`);
         if (typeof gateEvidence.logSha256 !== 'string' || !/^[0-9a-f]{64}$/.test(gateEvidence.logSha256)) problems.push(`${label} changes-gate log evidence lacks a lowercase sha256 binding`);
       }
     }

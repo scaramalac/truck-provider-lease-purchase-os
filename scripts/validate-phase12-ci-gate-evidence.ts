@@ -38,6 +38,10 @@ function parseArgs(argv: string[]): Args {
     console.error('usage: --sha <full 40-hex commit> [--repo owner/name] [--chain-depth n]');
     process.exit(2);
   }
+  if (!Number.isInteger(args.chainDepth) || args.chainDepth < 1) {
+    console.error('usage: --chain-depth must be a positive integer; empty or nonnumeric chains fail closed');
+    process.exit(2);
+  }
   if (!args.repo) {
     const remote = execFileSync('git', ['remote', 'get-url', 'origin'], { encoding: 'utf8' }).trim();
     const match = remote.match(/github\.com[/:]([\w.-]+\/[\w.-]+?)(?:\.git)?$/);
