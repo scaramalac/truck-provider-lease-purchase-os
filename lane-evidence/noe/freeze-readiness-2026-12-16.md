@@ -5,7 +5,7 @@
 ## 14:23 UTC critical-path override
 
 - PF-RES backup activation did **not** occur: Arsen landed `5c13e60` before the 14:30 UTC deadline and remains implementer.
-- However Noe targeted static review `0f1d0f3` finds `5c13e60` is a substantial **partial** implementation, not the frozen packet: draft-time recoupment insertion remains, posting-time `:posting-activation` is absent, open balances lack posted-origin filtering, void authority/freight release mismatch CTO doctrine, and OBS-V-51 lifecycle repair is not visible. Heavy CI on `5c13e60` is regression evidence only; it cannot close PF-RES.
+- However Noe targeted static review `0f1d0f3` finds `5c13e60` is a substantial **partial** implementation, not the frozen packet: draft-time recoupment insertion remains, posting-time `:posting-activation` is absent, open balances lack posted-origin filtering, void authority/freight release mismatch CTO doctrine, and OBS-V-51 lifecycle repair is not visible. Heavy CI on `5c13e60` failed before tests at Gate-C fixture-governance validation and cannot close PF-RES. Security has since rejected the compensating-reversal design substitution: posting-time activation remains binding because contractor-visible balances/capacity must be inert-by-default before posting.
 - Immediate PF-RES sequence: Arsen repairs incrementally; Viktor primary verification and Angel corroboration hold acceptance until the mismatch list is resolved; Pluto was asked for narrow independent corroboration of the mismatch claims.
 - Atlas remains the parallel blocker. The decisive next freeze inputs are now (a) corrected PF-RES exact tip + green heavy validation + acceptance, and (b) schema-valid G14 probes plus exact-tip G11 run artifact and final R1-R7 acceptance.
 
