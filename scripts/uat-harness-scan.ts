@@ -1,5 +1,5 @@
 // UAT harness static conformance scanner - enforces the v2 wiring contract
-// (pluto uat-harness-v2-wiring-blueprint UH-001..007, R7 ratchet extension UH-008..UH-016).
+// (pluto uat-harness-v2-wiring-blueprint UH-001..007, R7 ratchet extension UH-008..UH-017).
 // Fail-closed: any violation exits nonzero with the full finding list.
 //
 // R7 contract shape:
@@ -309,6 +309,17 @@ function scanHarness(dir: string): { findings: Finding[]; checksRun: string[] } 
     }
   }
 
+  // UH-017: SQL row output must be portable across Windows/Unix psql line endings.
+  // Without CRLF normalization, machine fields carry stray carriage-return terminators and
+  // exact downstream comparisons become platform-dependent.
+  checksRun.push('UH-017');
+  {
+    const text = read('harness2.mjs');
+    if (!/raw\.split\(\/\\r\?\\n\/\)/.test(text)) {
+      fail('UH-017', 'harness2.mjs', 'sysq does not normalize CRLF/LF row output portably');
+    }
+  }
+
   return { findings, checksRun };
 }
 
@@ -410,6 +421,14 @@ function selfTest(): boolean {
       mutate: (dir) => {
         const p = path.join(dir, 'exec-chain-fresh.mjs');
         fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/finally\s*\{/g, 'if (true) {'));
+      },
+    },
+    {
+      name: 'sysq CRLF normalization removed',
+      expectId: 'UH-017',
+      mutate: (dir) => {
+        const p = path.join(dir, 'harness2.mjs');
+        fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/raw\.split\(\/\\r\?\\n\/\)/g, "raw.split('\\n')"));
       },
     },
   ];

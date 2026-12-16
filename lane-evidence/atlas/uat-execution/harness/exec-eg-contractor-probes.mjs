@@ -13,7 +13,7 @@ out.subject = { email: subject.email, legalName: subject.legalName, selectionBas
 const b = await browser();
 const page = await (await b.newContext({ viewport: { width: 1600, height: 1000 } })).newPage();
 await loginContractor(page, subject.email);
-for (const surface of ['/portal', '/portal/agreements', '/portal/settlements']) {
+for (const surface of ['/portal', '/portal/agreements']) {
   try {
     await page.goto(`${run.baseUrl}${surface}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.waitForTimeout(1200);

@@ -161,7 +161,7 @@ export function psqlProbeAs(sqlText, databaseUrl, db) {
 
 export function sysq(sql) {
   const raw = psql(`begin; select set_config('app.actor_type','system',true); ${sql}`);
-  return raw.split('\n').filter(l => {
+  return raw.split(/\r?\n/).filter(l => {
     const t = l.trim();
     return t && t !== 'BEGIN' && t !== 'system' && !t.startsWith('set_config');
   });
