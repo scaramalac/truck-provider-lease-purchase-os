@@ -57,6 +57,7 @@ Non-mutating drivers (`mutating:false`, read-only probes) record the same facts 
    - `UAT_BASE_URL` loopback on that allocated port (for example `http://127.0.0.1:3110` only when it is verifiably the intended server)
    - `UAT_OUTPUT_DIR` **outside the repository** (raw artifacts, storage state, result JSON)
    - `UAT_OWNER_PW`/`UAT_CONTRACTOR_PW`/`UAT_CONTROLLER_PW` or `*_FILE` paths outside the repository
+   - do **not** set `UAT_CONTRACTOR_EMAIL` for ordered multi-mode chain execution unless intentionally pinning one subject; an explicit pin defeats the driver's consent-clean subject rotation across complete/decline/suspend modes. `UAT_CONTRACTOR_PW` remains shared seed credential material for the synthetic portal subjects
    - `AUTH_SECRET` (in-process MFA decryption only; never printed, never in evidence)
    - `PRIVATE_STORAGE_ROOT` inside `UAT_OUTPUT_DIR` but outside the repository, exported identically to the attestation/server processes so uploaded bytes do not accumulate in `.storage`
    - `UAT_SERVER_LOG` outside the repository when running G11; start the server with stdout/stderr appended there. Production client error pages are intentionally generic, so the harness correlates only the new log window for the exact scan-rejection error and records its hash/byte length, never the log content
