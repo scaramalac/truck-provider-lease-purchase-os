@@ -23,3 +23,7 @@ CTO/Security should explicitly choose one machine-readable path before RC eviden
 3. require a narrow test-structure repair so positive/negative enforcement evidence moves out of `migrationFixtureDb` arrangement callbacks.
 
 Do not weaken Gate-C and do not mutate the immutable scan artifact. This decision can be evidence-registry hygiene rather than product-code scope unless CTO rules otherwise.
+
+## Addendum — Pluto post-send narrowing
+
+Pluto subsequently clarified that CTO's broad class approval stands and the addendum is taxonomy precision/input only, not a request to reopen PF-RES. The unresolved precision is therefore narrower than a conflict: `scan-363` has no downstream consumer and is strictly a positive invariant probe at current shape; `scan-364` remains arrangement-shaped. Co-CTO disposition: carry as post-closure registry/taxonomy hygiene unless Security independently makes it freeze-blocking.
