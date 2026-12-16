@@ -20,3 +20,4 @@
 2026-12-15T19:10Z cycle: 7a63e22 evidence-only — migration 0027 citext-aggregate defect correctly diagnosed (missing prokind='f' filter breaks fresh-db provisioning); affects verification-reproducibility infrastructure not settlement semantics; will verify fix when it lands; Q6 still armed
 2026-12-15T19:30Z cycle: relay/heartbeat-only commits — no new verification surface; Q6 (Alva waterfall) still armed
 2026-12-15T19:50Z continuous-role: 25ce936 settlement-processing SOP docs-only PASS — correct interim compensating controls (escrow nonzero=stop-work, forfeiture informational/never-cash, waterfall fixed revenue-comp-ded-adj, COUNSEL flags correctly placed); SOP itself confirms ordering operator-visible not machine-enforced — Q6 still armed
+2026-12-15T20:10Z cycle: scrub-inventory scanner + fixture registration — no settlement/deduction surface; Q6 (Alva waterfall) still armed
