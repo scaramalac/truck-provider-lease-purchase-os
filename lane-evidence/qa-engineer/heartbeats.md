@@ -11,3 +11,5 @@
 2026-12-16T11:17:46Z item-2 area-3 status=in-progress equipment-group orchestration suite drafted at bb3f115; 7/8 focused tests passing with exact enum assertion corrected; final confirmation running; Gate-C registrations scan-337..342 prepared
 2026-12-16T11:24:18Z item-2 area-3 status=validation-pass equipment-group orchestration suite exact 8/8 pass at bb3f115; typecheck/eslint/Gate-C/secrets/host-path/CI scans exit 0; preparing direct evidence commit then rebase
 2026-12-16T11:37:20Z item-2 area-3 status=complete equipment-group action boundary suite pushed in 4a4e81f; evidence=equipment-group-actions-validation.md; next=financial-scenario-lifecycle
+2026-12-16T11:42:22Z item-2 area-4 status=in-progress financial-scenario lifecycle coverage started; current implementation includes row_version optimistic concurrency; designing exact save/approve/archive/delete boundary matrix
+2026-12-16T12:03:42Z item-2 area-4 status=validation-pass financial-scenario lifecycle suite exact 8/8 pass plus 20/20 domain pair; typecheck/eslint/Gate-C/secrets/host-path/CI scans exit 0; preparing direct evidence commit then rebase
