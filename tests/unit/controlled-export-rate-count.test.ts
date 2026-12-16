@@ -13,7 +13,7 @@ import { firstOrganization, suffix } from './helpers';
 // window bounds, lane privileges, cardinality-only output, and the pg_temp
 // shadow-hijack class.
 
-type Fixture = { organizationId: string; managementUserId: string; otherUserId: string; contractorId: string };
+type Fixture = { organizationId: string; managementUserId: string; otherUserId: string; contractorId: string; contractorUserId: string };
 
 async function probeFixture(): Promise<Fixture> {
   const organizationId = await firstOrganization();
@@ -46,7 +46,21 @@ async function probeFixture(): Promise<Fixture> {
         [organizationId, otherUserId]
       );
     }
-    return { organizationId, managementUserId, otherUserId, contractorId: contractor.rows[0]!.id };
+    const contractorUser = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,$2,'active',true) returning id`, [`secdef-contractor-${tag}@example.invalid`, `SECDEF Probe Contractor User ${tag}`]);
+    const contractorUserId = contractorUser.rows[0]!.id;
+    await db.query(
+      `insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active')`,
+      [organizationId, contractor.rows[0]!.id, contractorUserId]
+    );
+    // contractor-lane controlled_export evidence: exactly 2 in-window events
+    // owned by the contractor user — the class-1 cardinality probe target.
+    for (let index = 0; index < 2; index += 1) {
+      await db.query(
+        `insert into audit_events(organization_id,contractor_id,actor_type,actor_user_id,action,entity_type) values($1,$2,'contractor',$3,'export.controlled','controlled_export')`,
+        [organizationId, contractor.rows[0]!.id, contractorUserId]
+      );
+    }
+    return { organizationId, managementUserId, otherUserId, contractorId: contractor.rows[0]!.id, contractorUserId };
   });
 }
 
@@ -145,6 +159,35 @@ describe('controlled_export_rate_count_scoped live probes (request-runtime lanes
         await db.query(`select public.controlled_export_rate_count_scoped($1,$2,$3) count`, [fixture.organizationId, fixture.managementUserId, 60]);
       })
     ).rejects.toThrow(/permission denied|requires a registered/);
+  });
+
+  it('contractor lane counts exactly own controlled_export cardinality — class-1 enforcement parity', async () => {
+    const fixture = await probeFixture();
+    const count = await withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, userId: fixture.contractorUserId, contractorId: fixture.contractorId }, async (db) => {
+      const result = await db.query<{ count: number }>(`select public.controlled_export_rate_count_scoped($1,$2,$3) count`, [fixture.organizationId, fixture.contractorUserId, 60]);
+      return result.rows[0]!.count;
+    });
+    expect(count).toBe(2);
+  });
+
+  it('contractor lane is denied direct audit_events visibility — count oracle is the only cardinality channel', async () => {
+    const fixture = await probeFixture();
+    const visible = await withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, userId: fixture.contractorUserId, contractorId: fixture.contractorId }, async (db) => {
+      const result = await db.query<{ count: string }>(`select count(*)::text count from audit_events where organization_id=$1`, [fixture.organizationId]);
+      return result.rows[0]!.count;
+    });
+    // narrowed class-1 ruling (CTO 109368e): contractors see zero rows — the
+    // SECDEF oracle is the sole controlled-export rate signal for the lane.
+    expect(visible).toBe('0');
+  });
+
+  it('contractor lane cannot count foreign-user cardinality — actor pinning binds the contractor lane identically', async () => {
+    const fixture = await probeFixture();
+    await expect(
+      withDbContext({ actorType: 'contractor', organizationId: fixture.organizationId, userId: fixture.contractorUserId, contractorId: fixture.contractorId }, async (db) => {
+        await db.query(`select public.controlled_export_rate_count_scoped($1,$2,$3) count`, [fixture.organizationId, fixture.managementUserId, 60]);
+      })
+    ).rejects.toThrow(/actor scope does not match/);
   });
 
   it('pg_temp shadow with identical signature cannot affect the public-qualified production call', async () => {
