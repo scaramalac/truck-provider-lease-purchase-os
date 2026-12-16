@@ -168,3 +168,13 @@ last commit is the evidence bundle, not a stall.
   NOTE: audit-evidence-read-inventory tests pass at 180s timeout (all 5); the 2 red in my earlier run
   were Windows scanner slowness vs 20s default — needs same timeout bump as 65b8752 gave gate-c.
   `7230d55` extends regime to attachment surfaces (wiring pins landed).
+- 2026-12-16 ~08:0xZ: cycle continuation — completed viktor's (h) positive-control matrix empirically
+  on lpos_angel_tip@0237: (1) function-call-succeeds: lpos_runtime_management -> count=0 (no
+  DATABASE_URL_SYSTEM needed — CI failure shape closed). (2) parameter tampering: actor/org GUC
+  mismatches raise fail-closed (verified both). (3) search_path shadowing: created pg_temp shadow
+  returning 999, set search_path=pg_temp,public — unqualified call STILL resolved public (org-scope
+  error raised, not 999); explicit pg_temp call returned 999 proving shadow existed. Prod call site
+  is `public.`-qualified in lib/audit.ts:125 so redirection impossible regardless. (4) direct
+  audit_events read: both request roles CAN select (0 rows returned, org-RLS empty) — inconclusive
+  vs Security's 'direct read must fail' expectation; SELECT granted but org-scoped RLS limits
+  visibility — flag for Security adjudication whether read-privilege-with-RLS-void satisfies (h).
