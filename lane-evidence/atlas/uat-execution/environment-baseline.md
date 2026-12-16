@@ -6,7 +6,7 @@ Boundary: synthetic/nonproduction only. All data in this environment is seed-gen
 
 ## Pinned commit
 
-- Commit under test: 6ac7279361f7e7c38a09c4fc2f30297fb6999682 (integration branch devin/phase11-ancillary-election-consent tip as of execution start)
+- Commit under test: 7a63e227c73d7fdb564b1a3c5519b0060369cd5b — the production build (.next BUILD_ID I5izLE71DY4xQuawJRnsl, built 2026-12-15 18:41 PST) was produced from a clean working tree at exactly this commit. The integration branch advanced afterward (evidence-only commits); build and database are deliberately frozen as a consistent pair for the duration of the execution pass.
 - Clone: C:\Users\scara\lane-work\atlas (isolated lane clone — never the shared working copy)
 
 ## Environment
