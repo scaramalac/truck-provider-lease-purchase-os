@@ -5,3 +5,11 @@ relayed-from-Security: SECURITY ADJUDICATION — export rate-count runtime shape
 ## relayed-from-Security: artifact-policy/scrub-scanner interaction gap — 2026-12-16 06:54 UTC
 
 ADVISORY (non-blocking) — artifact-policy/scrub-scanner interaction gap: the new evidence-artifact-size policy permits gzip-compressed raw captures at any size, but the scrub-inventory scanner treats .gz as binary/metadata-only — compressed evidence content is opaque to pre-transfer confidential-content inventory. A gzip member can carry unscrubbed sensitive content invisible to both scanners. Recommend ONE of: (a) scrub scanner gains gzip-stream decompression for lane-evidence artifacts (mirrors the zip-member enumeration already implemented for docx), scanning decompressed content as text; or (b) policy requires a compact plaintext extract alongside every compressed artifact (the sha256-manifest approach already partially does this, but the extract itself needs scrub coverage). Option (a) is stronger — it closes the class rather than relying on lane discipline. Route to Avatar (scrub scanner owner) when convenient; not urgent since current artifacts are benign scan outputs.
+
+## Noe adjudication request — SECDEF direct-read scope conflict, 2026-12-16 07:01 UTC
+
+CTO `109368e` narrowed probe class-1: management direct SELECT on `audit_events` is accepted because registered audit viewer/export/datatruck paths require it, while contractor direct read must still be denied or RLS-excluded. This appears to conflict with Security's original phrasing that `audit_events` stays unreadable by request roles and that direct table read by request role must fail.
+
+Angel's empirical probe found request roles can SELECT but receive zero rows cross-org under RLS; management-path organization scoping is already machine-ratcheted. Security should explicitly adjudicate whether CTO's scope correction is accepted or whether a deeper privilege redesign is required before Arsen implements the formal probe suite.
+
+Direct Noe→Security session write was attempted and still returns HTTP 403, so this evidence commit is the durable relay.
