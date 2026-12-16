@@ -270,12 +270,18 @@ export function evaluatePhase12CiGateEvidence(input: CiGateEvidenceInput): CiGat
   // An empty chain cannot verify anything: vacuous coverage verification is a
   // failure, never a pass, regardless of the completeness flag (Viktor probe
   // V1 — depth-0/NaN collection can produce a zero-link chain marked complete).
-  if (input.chain.length === 0) {
+  // An empty chain — or one containing only the release candidate's own
+  // self-link, which attests no ancestor coverage (Viktor round-2 residual:
+  // depth-0 collection shape) — verifies nothing and never passes.
+  const ancestorLinks = input.chain.filter((link) => link.sha !== input.rcCommitSha);
+  if (ancestorLinks.length === 0) {
     chainFailures += 1;
     checks.push({
       id: 'CIG-004',
       status: 'fail',
-      detail: 'coverage chain is empty — zero links verify zero coverage, which never produces a passing verdict'
+      detail: input.chain.length === 0
+        ? 'coverage chain is empty — zero links verify zero coverage, which never produces a passing verdict'
+        : 'coverage chain contains only the release-candidate self-link — zero ancestor coverage verified, which never produces a passing verdict'
     });
   }
   for (const link of input.chain) {

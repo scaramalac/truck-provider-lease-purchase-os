@@ -53,7 +53,7 @@ function input(overrides: Partial<Parameters<typeof evaluatePhase12CiGateEvidenc
     rcCommitIsEmpty: false,
     // Non-empty by default: an empty chain fails closed post-F2, so passing
     // fixtures carry one benign heavy-validated link needing no diff scrutiny.
-    chain: [{ sha: 'a'.repeat(40), greenPushRunSkippedHeavy: false, cumulativeDiffFiles: null }] as ChainLink[],
+    chain: [{ sha: 'c'.repeat(40), greenPushRunSkippedHeavy: false, cumulativeDiffFiles: null }] as ChainLink[],
     chainEvidenceComplete: true,
     ...overrides
   };
