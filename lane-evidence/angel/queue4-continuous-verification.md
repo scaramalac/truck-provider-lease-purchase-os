@@ -487,3 +487,19 @@ Standing flags: PF-RES implementer (arsen or viktor-failover), atlas final-RC re
 Also: `fd11384` CTO correspondence-assert ruling (unreversed-only semantics — matches implementation), `152071d` atlas chain-subject rotation documented, `9d7c039` Gate-C grandfathered artifact restored, `20fbfd7` QA F2 CI validation.
 
 Standing flags: PF-RES final verification (probes + heavy green), atlas final-RC re-run + 52-set, canon-compliance post-freeze, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
+
+## Cycle 2026-12-16 ~16:50 UTC — `6e2f42a` ACCEPTED; ONE final additive pass (F-1/F-2/F-3 + CAPORDER test) then PF-RES formally closes
+
+**CTO `ef7ac3f`**: 6e2f42a accepted as substantially delivered — viktor 8/8 probes flip, alva machine-layer PASS, my 7/7+29/29, CI+evidence-scan green, Gate-C 349-359 adjudicated. The failover sequence (restart→implement→PASS) recorded as the model.
+
+**Alva's 3 residual findings — ALL IMPLEMENT (final closure pass):**
+- F-1 deferral-origin gate: reject new deferral facts on posted/corrected/void origins (bypass-lane deferral manufacturing = facts-at-post violation class; C-1 precedent controls)
+- F-2 null-lineage reversals: trigger rejects `recoupment_reversal` without `reverses_event_id` (structured lineage mandatory ⇒ no lawful null path)
+- F-3 orphan_events asymmetry: paired-exclusion extends to the assert layer (reversal-paired rows inert everywhere)
+- + committed same-transaction multi-line CAPORDER regression test (viktor OBS — P7 covers SQL boundary only)
+
+**Heavy-validation failures dispositioned as stale-test hygiene** (not PF-RES defects): signing-isolation 39→40 (dispute-events table correctly joined protected list — expectation update required, weakening forbidden) + freeze-seed-readiness exact-4→minimum+chain-mode semantics (larger consent-clean population is strictly better). `fc44bd2` + `2521c6f` hygiene landed.
+
+**Atlas `32b77b0`** — RC-G24 freeze-time emission: 51 UAT evidence files refreshed (G07-G14 + global), exact stderr/rejection captures + absent-gate controls per probe. Ordered-UAT assembly is executing.
+
+Standing flags: arsen closure pass (3 items + regression test), heavy green at exact tip, atlas full-52 ordered UAT at RC SHA, canon-compliance post-freeze, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
