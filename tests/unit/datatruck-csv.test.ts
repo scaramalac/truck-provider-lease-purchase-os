@@ -52,7 +52,7 @@ describe('Datatruck CSV adapter foundation', () => {
     const manifest = JSON.parse(fs.readFileSync(path.join(directory, 'synthetic-datatruck-lifecycle.manifest.json'), 'utf8')) as { sha256: string; syntheticOnly: boolean };
     const fixture = fs.readFileSync(path.join(directory, 'synthetic-datatruck-lifecycle.csv'), 'utf8');
     expect(manifest.syntheticOnly).toBe(true);
-    expect(sha256Text(fixture)).toBe(manifest.sha256);
+    expect(sha256Text(fixture.replace(/\r\n/g, '\n'))).toBe(manifest.sha256);
     expect(fs.existsSync(path.resolve('public/uat/synthetic-datatruck-lifecycle.csv'))).toBe(false);
     const rows = validateDatatruckCsvRows(parseCsv(fixture));
     expect(rows.every((row) => row.errors.length === 0)).toBe(true);

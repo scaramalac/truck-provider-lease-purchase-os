@@ -18,7 +18,10 @@ describe('synthetic integration contract runner', () => {
     expect(report.checks.some((check) => check.provider === 'accounting_system' && check.operation === 'push' && check.status === 'passed')).toBe(true);
     expect(report.checks.some((check) => check.provider === 'electronic_signature' && check.operation === 'push' && check.status === 'passed')).toBe(true);
     expect(report.checks.some((check) => check.provider === 'fuel_card' && check.operation === 'pull' && check.status === 'passed')).toBe(true);
-    expect(report.checks.some((check) => check.provider === 'fuel_card' && check.operation === 'reconcile' && check.status === 'passed')).toBe(true);
+    const fuelReconcile = report.checks.find((check) => check.provider === 'fuel_card' && check.operation === 'reconcile');
+    expect(fuelReconcile?.status).toBe('passed');
+    expect(fuelReconcile?.detail).toBe('positive control exact diff: fuel transaction fuel-phase14-transaction-unlinked-001 missing signed affirmative election linkage');
+    expect(fuelReconcile?.controlTotals?.recordCount).toBe(5);
   });
 
   it('retries retryable operation results with capped application-owned delays', async () => {

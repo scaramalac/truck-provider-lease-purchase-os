@@ -121,6 +121,26 @@ function totals(rows: Record<string, unknown>[]) {
   return { recordCount: rows.length, payloadSha256: sha256Canonical(rows) };
 }
 
+function cloneValue<T>(value: T): T {
+  if (Array.isArray(value)) return value.map((entry) => cloneValue(entry)) as T;
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value as Record<string, unknown>).map(([key, entry]) => [key, cloneValue(entry)])) as T;
+  }
+  return value;
+}
+
+function deepFreezeValue<T>(value: T): T {
+  if (value && typeof value === 'object') {
+    for (const entry of Object.values(value as Record<string, unknown>)) deepFreezeValue(entry);
+    Object.freeze(value);
+  }
+  return value;
+}
+
+function immutableIntegrationRecord(input: Omit<IntegrationRecordEnvelope, 'payloadHash'>) {
+  return deepFreezeValue(createIntegrationRecord({ ...input, payload: cloneValue(input.payload) }));
+}
+
 export function validateSyntheticIntegrationWebhookFixture(input: { rawBody: string; secret: string; signature: string }): ProviderWebhookEvent {
   return createSignatureProviderAdapter('synthetic').validateWebhook({
     headers: { 'x-synthetic-signature': input.signature },
@@ -135,9 +155,9 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
 
   constructor(provider: IntegrationProviderKey, fixture: MockProviderFixture) {
     if (!fixture.syntheticOnly) throw new Error('mock integration fixtures must be explicitly synthetic-only');
-    this.capabilities = Object.freeze({ provider, ...providerCapabilities[provider] });
+    this.capabilities = deepFreezeValue({ provider, ...providerCapabilities[provider] });
     this.records.push(...(fixture.providers[provider]?.records ?? []).map((record) => {
-      const normalized = createIntegrationRecord({
+      const normalized = immutableIntegrationRecord({
         entityType: record.entityType,
         externalRecordId: record.externalRecordId,
         revisionIdentifier: record.revisionIdentifier,
@@ -211,15 +231,19 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
     return { matched: differences.length === 0, expected: totals(localRows), actual: totals(providerRows), differences };
   }
 
-  private reconcileFuelCardElectionLinkage(request: IntegrationRequest): IntegrationReconciliationResult | null {
+  private reconcileFuelCardElectionLinkage(request: IntegrationRequest): IntegrationReconciliationResult {
     // settlementDeductionLinkages is the synthetic caller-supplied settlement-ledger
     // deduction projection. Reconciliation only reports missing/invalid election
     // linkage as diffs; it never applies or mutates a deduction line.
-    if (!request.payload || request.payload.enforceElectionLinkage !== true) return null;
+    const requestPayload = request.payload ?? {};
     const transactions = this.records.filter((record) => record.entityType === 'fuel_transaction');
     const requiredTransactions = transactions.filter((record) => record.payload.deriveSettlementDeduction === true);
-    const hasSuppliedLinkages = Object.prototype.hasOwnProperty.call(request.payload, 'settlementDeductionLinkages');
-    const linkageRows = (hasSuppliedLinkages ? objectRows(request.payload.settlementDeductionLinkages) : this.records.filter((record) => record.entityType === 'settlement_deduction_linkage').map((record) => record.payload))
+    const hasSuppliedLinkages = Object.prototype.hasOwnProperty.call(requestPayload, 'settlementDeductionLinkages');
+    const linkageSourceRows: unknown = hasSuppliedLinkages
+      ? requestPayload.settlementDeductionLinkages
+      : this.records.filter((record) => record.entityType === 'settlement_deduction_linkage').map((record) => record.payload);
+    const hasMalformedLinkageRows = hasSuppliedLinkages && (!Array.isArray(linkageSourceRows) || linkageSourceRows.some((row) => typeof row !== 'object' || row === null || Array.isArray(row)));
+    const linkageRows = objectRows(linkageSourceRows)
       .map((row) => ({
         fuelTransactionExternalRecordId: stringField(row, 'fuelTransactionExternalRecordId') ?? stringField(row, 'transactionExternalRecordId'),
         contractorExternalRecordId: stringField(row, 'contractorExternalRecordId') ?? stringField(row, 'cardholderExternalRecordId'),
@@ -229,13 +253,26 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
         amountCents: typeof row.amountCents === 'number' ? row.amountCents : null
       }));
     const differences: string[] = [];
+    if (hasMalformedLinkageRows) differences.push('settlement deduction linkage projection contains malformed rows');
     const validRows: typeof linkageRows = [];
+    const linkagesByTransaction = new Map<string, typeof linkageRows>();
+    for (const linkage of linkageRows) {
+      if (!linkage.fuelTransactionExternalRecordId) continue;
+      const rows = linkagesByTransaction.get(linkage.fuelTransactionExternalRecordId) ?? [];
+      rows.push(linkage);
+      linkagesByTransaction.set(linkage.fuelTransactionExternalRecordId, rows);
+    }
     for (const transaction of requiredTransactions) {
-      const linkage = linkageRows.find((row) => row.fuelTransactionExternalRecordId === transaction.externalRecordId);
-      if (!linkage) {
+      const matches = linkagesByTransaction.get(transaction.externalRecordId) ?? [];
+      if (matches.length === 0) {
         differences.push(`fuel transaction ${transaction.externalRecordId} missing signed affirmative election linkage`);
         continue;
       }
+      if (matches.length > 1) {
+        differences.push(`fuel transaction ${transaction.externalRecordId} has duplicate election linkage projections`);
+        continue;
+      }
+      const linkage = matches[0]!;
       if (!linkage.electionExternalRecordId || !linkage.electionSignedAffirmatively) {
         differences.push(`fuel transaction ${transaction.externalRecordId} deduction lacks signed affirmative election linkage`);
         continue;
@@ -247,14 +284,16 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
         continue;
       }
       const transactionAmount = typeof transaction.payload.amountCents === 'number' ? transaction.payload.amountCents : null;
-      if (transactionAmount !== null && linkage.amountCents !== null && transactionAmount !== linkage.amountCents) {
+      if (!Number.isInteger(transactionAmount) || !Number.isInteger(linkage.amountCents) || transactionAmount !== linkage.amountCents) {
         differences.push(`fuel transaction ${transaction.externalRecordId} deduction amount differs from settlement linkage`);
         continue;
       }
       validRows.push(linkage);
     }
     for (const linkage of linkageRows) {
-      if (linkage.fuelTransactionExternalRecordId && !requiredTransactions.some((record) => record.externalRecordId === linkage.fuelTransactionExternalRecordId)) {
+      if (!linkage.fuelTransactionExternalRecordId) {
+        differences.push('settlement deduction linkage row missing fuel transaction external record id');
+      } else if (!requiredTransactions.some((record) => record.externalRecordId === linkage.fuelTransactionExternalRecordId)) {
         differences.push(`settlement deduction linkage ${linkage.fuelTransactionExternalRecordId} has no derived fuel transaction`);
       }
     }
@@ -291,7 +330,7 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
     if (this.capabilities.provider === 'electronic_signature') {
       const documentInstanceId = typeof request.payload.requiredDocumentInstanceId === 'string' ? request.payload.requiredDocumentInstanceId : typeof request.payload.documentInstanceId === 'string' ? request.payload.documentInstanceId : `synthetic-document-${payloadSha256.slice(0, 16)}`;
       const documentSha256 = typeof request.payload.documentHash === 'string' ? request.payload.documentHash : typeof request.payload.documentSha256 === 'string' ? request.payload.documentSha256 : null;
-      this.upsertRecord(createIntegrationRecord({
+      this.upsertRecord(immutableIntegrationRecord({
         entityType: 'contract_envelope',
         externalRecordId: providerReference,
         revisionIdentifier: 'rev-1',
@@ -324,15 +363,21 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
       : this.capabilities.provider === 'fuel_card'
         ? this.reconcileFuelCardElectionLinkage(request)
         : null;
-    if (specialized) {
+    if (specialized && !(this.capabilities.provider === 'fuel_card' && request.expectedControlTotals)) {
       return { outcome: 'success', synthetic: true, production: false, value: specialized };
     }
     if (!request.expectedControlTotals) return failure('control_totals_required', 'reconciliation requires expected control totals');
-    const records = this.selectedRecords(request);
+    let records: IntegrationRecordEnvelope[];
+    try {
+      records = this.selectedRecords(request);
+    } catch (error) {
+      return failure('invalid_cursor', error instanceof Error ? error.message : 'invalid synthetic integration cursor');
+    }
     const actual = integrationControlTotals(records);
     const differences = [
       ...(actual.recordCount === request.expectedControlTotals.recordCount ? [] : [`recordCount expected ${request.expectedControlTotals.recordCount} but provider fixture has ${actual.recordCount}`]),
-      ...(actual.payloadSha256 === request.expectedControlTotals.payloadSha256 ? [] : ['payload hash mismatch'])
+      ...(actual.payloadSha256 === request.expectedControlTotals.payloadSha256 ? [] : ['payload hash mismatch']),
+      ...(this.capabilities.provider === 'fuel_card' && specialized ? specialized.differences : [])
     ];
     return {
       outcome: 'success',

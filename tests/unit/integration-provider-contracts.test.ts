@@ -12,6 +12,34 @@ function request(provider: IntegrationProviderKey, operation: 'pull' | 'push' | 
   return { provider, operation, environment: 'development' as const, idempotencyKey: `phase14-${provider}-${operation}` };
 }
 
+function validFuelLinkage(overrides: Record<string, unknown> = {}) {
+  return {
+    fuelTransactionExternalRecordId: 'fuel-phase14-transaction-linked-001',
+    contractorExternalRecordId: 'cardholder-phase14-001',
+    serviceExternalRecordId: 'fuel_card',
+    electionExternalRecordId: 'synthetic-election-affirmative-001',
+    electionSignedAffirmatively: true,
+    amountCents: 12550,
+    ...overrides
+  };
+}
+
+function secondaryFuelLinkage(overrides: Record<string, unknown> = {}) {
+  return validFuelLinkage({
+    fuelTransactionExternalRecordId: 'fuel-phase14-transaction-unlinked-001',
+    electionExternalRecordId: 'synthetic-election-affirmative-002',
+    amountCents: 8425,
+    ...overrides
+  });
+}
+
+function fuelReconcileRequest(settlementDeductionLinkages: unknown[]) {
+  return {
+    ...request('fuel_card', 'reconcile'),
+    payload: { settlementDeductionLinkages }
+  };
+}
+
 describe('Phase 14 synthetic integration provider contracts', () => {
   it('declares mock-only capabilities without production activation or writeback', () => {
     for (const provider of ['datatruck','eld_provider','gps_provider','accounting_system','electronic_signature','fuel_card'] as const) {
@@ -164,27 +192,25 @@ describe('Phase 14 synthetic integration provider contracts', () => {
     expect(() => validateSyntheticIntegrationWebhookFixture({ rawBody: tamperedBody, secret, signature })).toThrow(/signature validation failed/);
   });
 
-  it('fuel-card positive control: one election-linked and one unlinked deduction produces exactly one diff', async () => {
+  it('fuel-card positive control: one election-linked and one unlinked deduction produces exactly one diff without opt-in', async () => {
     const adapter = createMockIntegrationProviderAdapter('fuel_card', fixture);
-    const reconcile = await adapter.reconcile({
-      ...request('fuel_card', 'reconcile'),
-      payload: {
-        enforceElectionLinkage: true,
-        settlementDeductionLinkages: [{
-          fuelTransactionExternalRecordId: 'fuel-phase14-transaction-linked-001',
-          contractorExternalRecordId: 'cardholder-phase14-001',
-          serviceExternalRecordId: 'fuel_card',
-          electionExternalRecordId: 'synthetic-election-affirmative-001',
-          electionSignedAffirmatively: true,
-          amountCents: 12550
-        }]
-      }
-    });
+    const reconcile = await adapter.reconcile(request('fuel_card', 'reconcile'));
     if (reconcile.outcome !== 'success') throw new Error('expected success');
     expect(reconcile.value.differences).toEqual(['fuel transaction fuel-phase14-transaction-unlinked-001 missing signed affirmative election linkage']);
     expect(reconcile.value.matched).toBe(false);
     expect(reconcile.value.expected.recordCount).toBe(2);
     expect(reconcile.value.actual.recordCount).toBe(1);
+  });
+
+  it('does not allow a request payload flag to disable fuel election reconciliation', async () => {
+    const adapter = createMockIntegrationProviderAdapter('fuel_card', fixture);
+    const reconcile = await adapter.reconcile({
+      ...request('fuel_card', 'reconcile'),
+      payload: { enforceElectionLinkage: false }
+    });
+    if (reconcile.outcome !== 'success') throw new Error('expected success');
+    expect(reconcile.value.matched).toBe(false);
+    expect(reconcile.value.differences).toEqual(['fuel transaction fuel-phase14-transaction-unlinked-001 missing signed affirmative election linkage']);
   });
 
   it('rejects fuel-card election linkage at the wrong contractor or service grain', async () => {
@@ -197,7 +223,6 @@ describe('Phase 14 synthetic integration provider contracts', () => {
     const reconcile = await adapter.reconcile({
       ...request('fuel_card', 'reconcile'),
       payload: {
-        enforceElectionLinkage: true,
         settlementDeductionLinkages: [
           { ...linkageBase, fuelTransactionExternalRecordId: 'fuel-phase14-transaction-linked-001', electionExternalRecordId: 'synthetic-election-affirmative-001', amountCents: 12550 },
           { ...linkageBase, fuelTransactionExternalRecordId: 'fuel-phase14-transaction-unlinked-001', contractorExternalRecordId: 'different-cardholder', electionExternalRecordId: 'synthetic-election-affirmative-002', amountCents: 8425 }
@@ -207,6 +232,150 @@ describe('Phase 14 synthetic integration provider contracts', () => {
     if (reconcile.outcome !== 'success') throw new Error('expected success');
     expect(reconcile.value.differences).toEqual(['fuel transaction fuel-phase14-transaction-unlinked-001 election linkage grain mismatch']);
     expect(reconcile.value.matched).toBe(false);
+  });
+
+  it('accepts a complete exact fuel election-linkage projection as reconciled evidence only', async () => {
+    const adapter = createMockIntegrationProviderAdapter('fuel_card', fixture);
+    const reconcile = await adapter.reconcile(fuelReconcileRequest([validFuelLinkage(), secondaryFuelLinkage()]));
+    if (reconcile.outcome !== 'success') throw new Error('expected success');
+    expect(reconcile.value.matched).toBe(true);
+    expect(reconcile.value.differences).toEqual([]);
+    expect(reconcile.value.expected.recordCount).toBe(2);
+    expect(reconcile.value.actual.recordCount).toBe(2);
+  });
+
+  it('rejects fuel deduction linkage without signed affirmative election evidence', async () => {
+    const adapter = createMockIntegrationProviderAdapter('fuel_card', fixture);
+    const reconcile = await adapter.reconcile(fuelReconcileRequest([
+      validFuelLinkage(),
+      secondaryFuelLinkage({ electionSignedAffirmatively: false })
+    ]));
+    if (reconcile.outcome !== 'success') throw new Error('expected success');
+    expect(reconcile.value.matched).toBe(false);
+    expect(reconcile.value.differences).toEqual(['fuel transaction fuel-phase14-transaction-unlinked-001 deduction lacks signed affirmative election linkage']);
+  });
+
+  it('rejects fuel deduction linkage when settlement and provider amounts differ', async () => {
+    const adapter = createMockIntegrationProviderAdapter('fuel_card', fixture);
+    const reconcile = await adapter.reconcile(fuelReconcileRequest([
+      validFuelLinkage(),
+      secondaryFuelLinkage({ amountCents: 8424 })
+    ]));
+    if (reconcile.outcome !== 'success') throw new Error('expected success');
+    expect(reconcile.value.matched).toBe(false);
+    expect(reconcile.value.differences).toEqual(['fuel transaction fuel-phase14-transaction-unlinked-001 deduction amount differs from settlement linkage']);
+  });
+
+  it('rejects fuel deduction linkage when the settlement amount is absent', async () => {
+    const adapter = createMockIntegrationProviderAdapter('fuel_card', fixture);
+    const reconcile = await adapter.reconcile(fuelReconcileRequest([
+      validFuelLinkage(),
+      secondaryFuelLinkage({ amountCents: null })
+    ]));
+    if (reconcile.outcome !== 'success') throw new Error('expected success');
+    expect(reconcile.value.matched).toBe(false);
+    expect(reconcile.value.differences).toEqual(['fuel transaction fuel-phase14-transaction-unlinked-001 deduction amount differs from settlement linkage']);
+  });
+
+  it('rejects malformed rows inside a fuel linkage projection instead of silently dropping them', async () => {
+    const adapter = createMockIntegrationProviderAdapter('fuel_card', fixture);
+    const reconcile = await adapter.reconcile(fuelReconcileRequest([
+      validFuelLinkage(),
+      secondaryFuelLinkage(),
+      null,
+      'not-a-linkage-row'
+    ]));
+    if (reconcile.outcome !== 'success') throw new Error('expected success');
+    expect(reconcile.value.matched).toBe(false);
+    expect(reconcile.value.differences).toEqual(['settlement deduction linkage projection contains malformed rows']);
+  });
+
+  it('rejects orphan fuel settlement linkage rows that have no derived provider transaction', async () => {
+    const adapter = createMockIntegrationProviderAdapter('fuel_card', fixture);
+    const reconcile = await adapter.reconcile(fuelReconcileRequest([
+      validFuelLinkage(),
+      secondaryFuelLinkage(),
+      validFuelLinkage({ fuelTransactionExternalRecordId: 'fuel-phase14-transaction-orphan-001' })
+    ]));
+    if (reconcile.outcome !== 'success') throw new Error('expected success');
+    expect(reconcile.value.matched).toBe(false);
+    expect(reconcile.value.differences).toEqual(['settlement deduction linkage fuel-phase14-transaction-orphan-001 has no derived fuel transaction']);
+  });
+
+  it('rejects fuel settlement linkage rows missing their provider transaction identity', async () => {
+    const adapter = createMockIntegrationProviderAdapter('fuel_card', fixture);
+    const reconcile = await adapter.reconcile(fuelReconcileRequest([
+      validFuelLinkage(),
+      secondaryFuelLinkage(),
+      validFuelLinkage({ fuelTransactionExternalRecordId: null })
+    ]));
+    if (reconcile.outcome !== 'success') throw new Error('expected success');
+    expect(reconcile.value.matched).toBe(false);
+    expect(reconcile.value.differences).toEqual(['settlement deduction linkage row missing fuel transaction external record id']);
+  });
+
+  it('rejects duplicate fuel election-linkage projections as ambiguous instead of selecting one silently', async () => {
+    const adapter = createMockIntegrationProviderAdapter('fuel_card', fixture);
+    const reconcile = await adapter.reconcile(fuelReconcileRequest([
+      validFuelLinkage(),
+      secondaryFuelLinkage(),
+      secondaryFuelLinkage({ electionExternalRecordId: 'synthetic-election-duplicate-002' })
+    ]));
+    if (reconcile.outcome !== 'success') throw new Error('expected success');
+    expect(reconcile.value.matched).toBe(false);
+    expect(reconcile.value.differences).toEqual(['fuel transaction fuel-phase14-transaction-unlinked-001 has duplicate election linkage projections']);
+  });
+
+  it('freezes Datatruck fixture records so pull consumers cannot tamper reconciliation evidence', async () => {
+    const adapter = createMockIntegrationProviderAdapter('datatruck', fixture);
+    const pull = await adapter.pull({ ...request('datatruck', 'pull'), entityType: 'freight_transaction' });
+    if (pull.outcome !== 'success') throw new Error('expected success');
+    const record = pull.value.records[0];
+    expect(record).toBeDefined();
+    expect(Object.isFrozen(record)).toBe(true);
+    expect(Object.isFrozen(record?.payload)).toBe(true);
+  });
+
+  it('detaches Datatruck reconciliation evidence from later fixture object mutation', async () => {
+    const mutableFixture = structuredClone(fixture) as MockProviderFixture;
+    const adapter = createMockIntegrationProviderAdapter('datatruck', mutableFixture);
+    const fixtureRecord = mutableFixture.providers.datatruck?.records[0];
+    if (!fixtureRecord) throw new Error('missing datatruck fixture record');
+    fixtureRecord.payload.amountCents = 1;
+    const pull = await adapter.pull({ ...request('datatruck', 'pull'), entityType: 'freight_transaction' });
+    if (pull.outcome !== 'success') throw new Error('expected success');
+    expect(pull.value.records[0]?.payload.amountCents).toBe(125000);
+  });
+
+  it('fails Datatruck reconciliation closed on malformed cursors instead of throwing outside the adapter result', async () => {
+    const adapter = createMockIntegrationProviderAdapter('datatruck', fixture);
+    const reconcile = await adapter.reconcile({
+      ...request('datatruck', 'reconcile'),
+      entityType: 'freight_transaction',
+      cursor: 'not-a synthetic cursor',
+      expectedControlTotals: { recordCount: 0, payloadSha256: '0'.repeat(64) }
+    });
+    expect(reconcile.outcome).toBe('permanent_failure');
+    if (reconcile.outcome !== 'success') expect(reconcile.failure.code).toBe('invalid_cursor');
+  });
+
+  it('keeps Datatruck control totals scoped to the exact selected entity window', async () => {
+    const adapter = createMockIntegrationProviderAdapter('datatruck', fixture);
+    const allPull = await adapter.pull(request('datatruck', 'pull'));
+    const freightPull = await adapter.pull({ ...request('datatruck', 'pull'), entityType: 'freight_transaction' });
+    if (allPull.outcome !== 'success' || freightPull.outcome !== 'success') throw new Error('expected success');
+    expect(allPull.value.controlTotals.recordCount).toBe(2);
+    expect(freightPull.value.controlTotals.recordCount).toBe(1);
+    expect(freightPull.value.controlTotals.payloadSha256).not.toBe(allPull.value.controlTotals.payloadSha256);
+    const wrongWindow = await adapter.reconcile({
+      ...request('datatruck', 'reconcile'),
+      entityType: 'freight_transaction',
+      expectedControlTotals: allPull.value.controlTotals
+    });
+    if (wrongWindow.outcome !== 'success') throw new Error('expected success');
+    expect(wrongWindow.value.matched).toBe(false);
+    expect(wrongWindow.value.differences.join(' ')).toMatch(/recordCount/);
+    expect(wrongWindow.value.differences).toContain('payload hash mismatch');
   });
 
   it('detects control-total tampering during reconciliation', async () => {
@@ -246,7 +415,7 @@ describe('Phase 14 synthetic integration provider contracts', () => {
     if (firstPull.result.outcome !== 'success' || secondPull.result.outcome !== 'success') throw new Error('expected success');
     expect(secondPull.result.value.controlTotals).toEqual(firstPull.result.value.controlTotals);
 
-    const reconcileRequest = { ...request('fuel_card', 'reconcile'), payload: { enforceElectionLinkage: true } };
+    const reconcileRequest = request('fuel_card', 'reconcile');
     let reconcileCalls = 0;
     const reconcileInput = {
       store,

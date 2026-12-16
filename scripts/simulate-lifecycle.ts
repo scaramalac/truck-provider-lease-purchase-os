@@ -295,7 +295,7 @@ async function ensureSyntheticDatatruckImportLifecycle(db: PoolClient, input: { 
   const fixtureDirectory = path.resolve('scripts/fixtures');
   const manifest = JSON.parse(await fs.readFile(path.join(fixtureDirectory, 'synthetic-datatruck-lifecycle.manifest.json'), 'utf8')) as { sha256: string; syntheticOnly: boolean };
   if (!manifest.syntheticOnly) throw new Error('Datatruck lifecycle fixture manifest must declare syntheticOnly');
-  const csvText = await fs.readFile(path.join(fixtureDirectory, 'synthetic-datatruck-lifecycle.csv'), 'utf8');
+  const csvText = (await fs.readFile(path.join(fixtureDirectory, 'synthetic-datatruck-lifecycle.csv'), 'utf8')).replace(/\r\n/g, '\n');
   if (sha256Text(csvText) !== manifest.sha256) throw new Error('Datatruck lifecycle fixture hash does not match its governed non-public manifest');
 
   const ensureControlUser = async (email: string, fullName: string, roleCode: string) => migrationFixtureDb(async (fixtureDb) => {
