@@ -383,3 +383,4 @@ last commit is the evidence bundle, not a stall.
 - 2026-12-16T19:19:00Z PF-RES FORMALLY CLOSED (acceptance matrix complete). RC pin ba2726a cut, heavy green. Q6 closed by gino. Owner-directed pause before atlas binding run; pin discipline binding.
 - 2026-12-16T20:05:00Z Session-resume: stranded commit recovered w/o history rewrite; pushed 344f61b. Pause-compliance wave audited; RT dry-run scorecard 679a47a substantive — sole blocker RC-G24 binding UAT; flagged: scorecard md committed truncated, manifest hashes uncommitted files.
 - 2026-12-16T21:07:53Z No new canon since 63d89f4 — fleet fully dormant under owner pause. Standing by for capacity restoration; binding UAT at ba2726a remains sole material blocker.
+- 2026-12-16T21:12:00Z Erratum 7dcc12d VERIFIED — truncation restored, manifest rehashed from blobs (2/2 spot-checks exact match). Noe rollup 35c57b6 consistent. Fleet dormant.

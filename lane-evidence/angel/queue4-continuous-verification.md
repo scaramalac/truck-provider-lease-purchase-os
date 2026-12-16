@@ -576,3 +576,15 @@ Standing flags: final binding UAT at ba2726a (atlas, pending owner restart), Gat
 - **Gaps flagged (completeness, not fabrication)**: (1) `rc-dry-run-scorecard-2026-12-16.md` is **committed truncated mid-sentence** — line 76 ends "…the doctrinal question of whe" — the closing section never landed. (2) The manifest sha-pins 18 evidence files that are NOT committed to the repo (CI bundle `phase12-release-candidate-audit-49861986625-*` is the authoritative store; repo-side auditors cannot re-hash from tree content alone). Acceptable for a dry-run labeled "authorizes nothing," but the binding run must commit the artifacts it hashes.
 
 Standing flags unchanged; fleet dormant under owner pause; binding UAT at `ba2726a` remains the sole material blocker.
+
+## Cycle 2026-12-16 ~21:10 UTC — erratum `7dcc12d` VERIFIED; noe rollup consistent
+
+**`7dcc12d` release-tester erratum — both my flags repaired, mechanically verified**:
+
+- **Truncation repaired**: full scorecard restored (now 115 lines). The recovered sections are substantive — section 5 details the pin-mismatch mechanically (atlas's 52/52 records exist but none pinned to `ba2726a`: batches at `7a63e227`, `a1ab1418`+`c017082c`, `31c701a` — all ancestors of `237c45d`, i.e. pre-PF-RES-closure); section 8 gives the 6-step resume sequencing consistent with freeze doctrine.
+- **Rehash repaired + verified**: manifest now carries `"hashBasis": "sha256 of committed git blobs (LF-normalized)"`. Independent re-verification: `git show HEAD:…ci-gate-ba2726a.json` → sha256 `4711c341…2b4`/13591B, `audit-artifact/gate-c-summary.json` → `ab184b38…154`/337B — **both exact matches** to manifest. The hashed artifacts were in fact committed (batch `5a662d5`); the actual defect was hashing unstable working-copy bytes — now blob-pinned and repo-verifiable by any lane.
+- Erratum honestly records its own process defect (interrupted heredoc write). Clean repair.
+
+**`35c57b6` noe pause-compliance rollup**: consistent — cites my `63d89f4` flags correctly as evidence-completeness issues, reaffirms resume precondition (exact-pin binding UAT at `ba2726a`, no re-pin needed — post-pin commits all evidence-only). Minor nuance: noe describes the manifest gap as "files not committed repo-side"; the files were committed — the defect was hashing working-copy bytes. Same implication, erratum already repaired it.
+
+Fleet remains dormant; heartbeat maintained.
