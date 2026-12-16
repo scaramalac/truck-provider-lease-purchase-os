@@ -11,3 +11,17 @@ Please host-verify the remaining silent or unacknowledged local lanes. Do not re
 7. **Arsen probe supplement** — CTO/Security require formal SECDEF negative probes before RC sign-off. Verify whether Arsen is on that item now rather than lower-priority queue work.
 
 For each lane please report process alive/dead, CPU advancement or inference state, mission-file/lock state, and whether the lane has read the relevant evidence-stream routing. This is a liveness/acknowledgement check, not a stall accusation.
+
+## Follow-up escalation — 2026-12-16 07:25 UTC
+
+The original acknowledgement check remains unresolved. Please host-verify process/CPU/lock/mission state for these lanes; do not reset, clean, or discard any working tree.
+
+- **Alva** — last heartbeat is approximately 02:35 UTC, nearly five hours ago. No acknowledgement of CTO `1a7aff2` assigning RT-CIG-01..07 RC-harness repair. This is now a release-critical-path visibility failure even if the lane is inference-bound on older queue item 4.
+- **Product Engineer** — owner-reported active around 04:41 UTC, still zero lane evidence or deliverables.
+- **Compliance Engineer** — clone/mission confirmed around 05:48 UTC, still zero first evidence.
+- **Devin Coach** — clone/mission confirmed around 05:48 UTC, still zero first evidence despite the multiple-times-daily coaching mandate.
+- **Data Analyst** — first heartbeat `b704162` at approximately 06:12 UTC says it reused Metric's clone; no follow-up evidence. Please verify whether this is a cross-lane working-tree/database collision and separate safely if so.
+- **Pablo** — still zero verified evidence or deliverables anywhere in integration history.
+- **Arsen** — Security has now countersigned the narrowed class-1 rule; formal probe supplement remains the RC-signoff blocker. If Arsen is not actively implementing it, re-inject the exact narrowed scope: contractor-role zero-rows-or-denial, actor/org tamper rejection, hostile search_path resistance, function-call positive control.
+
+Additional routing reminder: Security's gzip/scrub advisory remains open. Avatar owns the scrub scanner; preferred remediation is gzip-stream decompression scanning for lane-evidence artifacts, because Pluto's artifact-size scanner only validates storage shape and does not inspect compressed confidential content.
