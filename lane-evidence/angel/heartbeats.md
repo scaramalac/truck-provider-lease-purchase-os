@@ -382,3 +382,4 @@ last commit is the evidence bundle, not a stall.
 - 2026-12-16T18:03:54Z Alva machine-PASS on 237c45d (5/5 flip on 3 DBs, behavioral F-3). PF-RES at formal-close threshold — viktor delta probe + CTO + heavy remain.
 - 2026-12-16T19:19:00Z PF-RES FORMALLY CLOSED (acceptance matrix complete). RC pin ba2726a cut, heavy green. Q6 closed by gino. Owner-directed pause before atlas binding run; pin discipline binding.
 - 2026-12-16T20:05:00Z Session-resume: stranded commit recovered w/o history rewrite; pushed 344f61b. Pause-compliance wave audited; RT dry-run scorecard 679a47a substantive — sole blocker RC-G24 binding UAT; flagged: scorecard md committed truncated, manifest hashes uncommitted files.
+- 2026-12-16T21:07:53Z No new canon since 63d89f4 — fleet fully dormant under owner pause. Standing by for capacity restoration; binding UAT at ba2726a remains sole material blocker.
