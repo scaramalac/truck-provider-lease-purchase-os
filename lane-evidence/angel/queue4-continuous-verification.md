@@ -159,3 +159,19 @@ Standing flags: arsen PF-RES-1..4 repair (in-flight), atlas R1–R7, SECDEF form
 Freeze chain unchanged: arsen PF-RES-1..4 repair + atlas R1–R7 remain the two co-equal critical paths.
 
 Standing flags: arsen PF-RES repair, atlas R1–R7, SECDEF formal signoff (now on noe's matrix for classification), guard-order acquisition variant, `sha256Text` non-migration, Q6.
+
+## Cycle 2026-12-16 ~13:25 UTC — 6 commits; STOP-WORK GATE landed and verified
+
+**`51ab1cf` settlement reconciliation approval gate — verified at source + 5/5 on tip2 (0243 applied clean).** PE finding #1 implemented ahead of its post-freeze schedule:
+
+- `approveSettlementAction` now takes the statement `for update` and queries `reconciliation_records` for `status in ('open','exception')` — unresolved reconciliation **blocks approval** (redirect `reconciliation-unresolved`). The unconditional-approval hole is dead.
+- New `approveReconciliationExceptionAction` — CTO's "approved exception" lane: `settlement.approve` permission, mandatory disposition reason, status-gated update (`exception`→`approved_exception` only — can't dispose `open` or resolved rows), audit event with actor+reason hash.
+- **Migration 0243 is airtight**: reconciliation records append-only (DELETE rejected), all substantive fields immutable, the *only* legal transition is `exception`→`approved_exception` requiring reason+actor+timestamp, and `approved_by` must equal `app_current_user_id()` under management actor context (migration-lane restore exempt via `session_user` lane check — runtime callers can't inherit it). Existing unattributed rows make the migration fail closed rather than silently repair.
+- Note: `open` rows have no disposition path — they block until genuinely reconciled. Correct strict reading: only `exception` gets a human override.
+- Suites `settlement-reconciliation-approval` 5/5 on tip2 post-0243. **Stop-work flag resolved at implementation level**; remains tracked for freeze-scope wording (the RC package still disclaims completeness until post-freeze lifecycle is exercised).
+
+**CTO `f83b1af` staffing contingency — pre-authorized checkpoints**: arsen 13:35 (viktor pre-authorized backup implementer, strict file ownership, standby design only until 14:30/cede); atlas 14:00 (if no coherent R1+R2 claim, R7 scanner-ratchet + R4 G11 parallelize to QA). Correctly avoids both premature death-declaration and idle-wait.
+
+**Atlas `c017082`** — consent-clean subject precedence fix (explicit env pin > consent-clean > configured default > first-discoverable) + G11 legal.signature.manage arrangement note.
+
+Standing flags: arsen PF-RES-1..4 repair (checkpoint reached), atlas R1–R7, SECDEF formal signoff (on noe's matrix for classification), OBS-SW-1 bundled into PF repair, guard-order acquisition variant, `sha256Text` non-migration, Q6. Resolved: stop-work gate implementation.
