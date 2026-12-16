@@ -319,3 +319,21 @@ Standing flags: PF-RES conformance adjudication (draft-facts variant), OBS-V-51-
 **Gate-C `d5d8b7d`**: heavy validation on `5c13e60` failed pre-tests — 5 fixture-governance violations in the new test surface (unregistered `migrationFixtureDb` access, unresolved interpolation, unjustified callbacks). No production-shaped verdict exists on the repair; migrations/seed/backup/runtime-conformance all passed. Same incremental pass owns it.
 
 Standing flags: arsen incremental repair pass (converged mandatory list + shape ruling), doctrine race adjudication, atlas R2 probes + R4 run-artifact, F2 seed expansion, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
+
+## Cycle 2026-12-16 ~14:45 UTC — doctrine race RESOLVED: facts-at-post binding
+
+**CTO `20583e1` withdrew conditional acceptance — Security governs.** Reasoning is sound, not deference: inertness-by-filter requires every current+future consumer to filter correctly forever (unenforceable); inertness-by-never-written is enforceable by construction. Noe's `d8d246c` schema fact was decisive: 0242 grants contractor-read RLS on the BASE tables `settlement_floor_deferrals`/`settlement_floor_deferral_events` — so even a perfectly filtered view leaves draft rows contractor-readable as raw ledger facts. Fixing that would require a base-table authorization redesign, strictly riskier than post-time reconstruction.
+
+**Arsen's converged repair list (one incremental pass):**
+1. Recoupment events → inside `postSettlementAction` (posting transaction), reconstructed from persisted recoupment settlement lines; trigger validates chronology/dispute/capacity/lineage at activation
+2. Deferral facts may stay at draft ONLY IF open-balances view filters unposted origins (packet's explicit asymmetry preserved)
+3. Freight release in void (null linkage + restore selectable state)
+4. `settlement.correct` permission on void
+5. OBS-V-51-1/4 fold-in (open→exception triage + attribution CHECK)
+6. Week-scoped advisory lock (seed 242-equiv) in capacity enforcement — CTO restored it, had fallen out of the enumeration
+7. Gate-C fixture-surface repairs (5 violations)
+Viktor's 706-line 0244 draft + 274-line test draft are in-tree as reference (`43f5848`). Verified-sound machinery carries over unchanged. Process ratified: frozen-packet deviations require pre-approval.
+
+**Freeze state**: PF-RES repair pass + atlas R2 probes/R4 artifact remain the two blocking tracks; then fresh-DB provision → ordered UAT → rollup.
+
+Standing flags: arsen incremental pass (facts-at-post + 6 mandatory items), atlas R2/R4, F2 seed expansion, SECDEF signoff, guard-order variant, `sha256Text`, Q6.

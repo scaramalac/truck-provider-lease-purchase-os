@@ -360,3 +360,4 @@ last commit is the evidence bundle, not a stall.
 - 2026-12-16T14:08:30Z CORRECTION: my R2 endorsement shallow — alva verified G14-P5/P6 probes can't isolate the legal gate (enum-violating/null mutations). R3 try/finally verified closed. CTO extended void to all unposted statuses; viktor 0244 draft ready.
 - 2026-12-16T14:25:13Z PF-RES repair 5c13e60 verified: 0244 clean on tip2, 67/67 tests, all pins machine-exact. FLAG: draft-facts+void-reversal variant vs frozen facts-at-post; OBS-V-51-1/4 not included. Atlas R7 landed.
 - 2026-12-16T14:37:10Z Viktor FAIL 6/6 corroborated incl. freight stranding live at source. CTO conditional-accept vs Security binding-reject race unresolved. Arsen owns incremental pass + Gate-C fixtures.
+- 2026-12-16T14:43:16Z Doctrine race closed: Security governs, facts-at-post binding, CTO withdrew conditional accept (contractor RLS on base tables decisive). Arsen pass = post-time reconstruction + 6 mandatory items.
