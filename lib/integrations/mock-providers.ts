@@ -109,6 +109,11 @@ const providerCapabilities: Record<IntegrationProviderKey, Omit<IntegrationProvi
   }
 };
 
+// Providers whose projection-based specialized reconcilers merge control-total
+// diffs with projection diffs when a request carries both — a request supplying
+// expectedControlTotals never silently ignores the projection, and vice versa.
+const projectionControlTotalMergeProviders: readonly IntegrationProviderKey[] = ['fuel_card', 'tms_provider', 'eld_provider', 'gps_provider'];
+
 function cursorOffset(cursor: string | undefined) {
   if (!cursor) return 0;
   if (!/^cursor:[0-9]+$/.test(cursor)) throw new Error('invalid synthetic integration cursor');
@@ -439,6 +444,115 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
     return { matched: differences.length === 0, expected: totals(localRows), actual: totals(providerRows), differences };
   }
 
+  private reconcileProjectionEvents(input: {
+    request: IntegrationRequest;
+    projectionKey: 'hoursOfServiceProjection' | 'positionProjection';
+    providerEntityType: 'eld_status' | 'location_event';
+    identityField: 'eldStatusExternalRecordId' | 'locationEventExternalRecordId';
+    contentField: 'operationalStatus' | 'generalizedLocation';
+    noun: string;
+  }): IntegrationReconciliationResult | null {
+    // The projection is the synthetic caller-supplied local-event projection
+    // (hours-of-service events for ELD, position/ping events for GPS).
+    // Reconciliation only reports missing, mismatched, duplicated, or orphaned
+    // event rows as read-only diffs; it never applies or mutates hours-of-service
+    // or location state in either direction.
+    if (!input.request.payload || !Object.prototype.hasOwnProperty.call(input.request.payload, input.projectionKey)) return null;
+    const projectionSource = input.request.payload[input.projectionKey];
+    const malformedProjection = !Array.isArray(projectionSource) || projectionSource.some((row) => typeof row !== 'object' || row === null || Array.isArray(row));
+    const projectRow = (row: Record<string, unknown>) => ({
+      externalRecordId: stringField(row, input.identityField),
+      equipmentExternalRecordId: stringField(row, 'equipmentExternalRecordId'),
+      content: stringField(row, input.contentField),
+      occurredAt: stringField(row, 'occurredAt'),
+      revisionIdentifier: typeof row.revisionIdentifier === 'string' ? row.revisionIdentifier : null
+    });
+    const localRows = objectRows(projectionSource).map(projectRow);
+    const providerRows = this.records
+      .filter((record) => record.entityType === input.providerEntityType)
+      .map((record) => ({
+        externalRecordId: record.externalRecordId,
+        equipmentExternalRecordId: stringField(record.payload, 'equipmentExternalRecordId'),
+        content: stringField(record.payload, input.contentField),
+        occurredAt: typeof record.occurredAt === 'string' ? record.occurredAt : null,
+        revisionIdentifier: record.revisionIdentifier
+      }));
+
+    type EventRow = typeof localRows[number];
+    const groupById = (rows: EventRow[]) => {
+      const grouped = new Map<string, EventRow[]>();
+      for (const row of rows) {
+        if (!row.externalRecordId) continue;
+        const matches = grouped.get(row.externalRecordId) ?? [];
+        matches.push(row);
+        grouped.set(row.externalRecordId, matches);
+      }
+      return grouped;
+    };
+    const localById = groupById(localRows);
+    const providerById = groupById(providerRows);
+    const duplicateLocalIds = [...localById.entries()].filter(([, rows]) => rows.length > 1).map(([id]) => id);
+    const duplicateProviderIds = [...providerById.entries()].filter(([, rows]) => rows.length > 1).map(([id]) => id);
+    const ambiguousIds = new Set([...duplicateLocalIds, ...duplicateProviderIds]);
+    const differences: string[] = [];
+    if (malformedProjection) differences.push(`${input.noun} projection contains malformed rows`);
+    for (const id of duplicateLocalIds) differences.push(`${input.noun} event ${id} has duplicate projection rows`);
+    for (const id of duplicateProviderIds) differences.push(`${input.noun} event ${id} has duplicate provider states`);
+
+    for (const local of localRows) {
+      if (!local.externalRecordId) {
+        differences.push(`${input.noun} projection row missing external record id`);
+        continue;
+      }
+      if (ambiguousIds.has(local.externalRecordId)) continue;
+      const provider = providerById.get(local.externalRecordId)?.[0];
+      if (!provider) {
+        differences.push(`${input.noun} projection row ${local.externalRecordId} has no provider event`);
+        continue;
+      }
+      if (local.revisionIdentifier !== provider.revisionIdentifier) {
+        differences.push(`${input.noun} event ${provider.externalRecordId} revision differs: projection=${local.revisionIdentifier ?? 'missing'} provider=${provider.revisionIdentifier ?? 'missing'}`);
+      }
+      if (local.equipmentExternalRecordId !== provider.equipmentExternalRecordId) {
+        differences.push(`${input.noun} event ${provider.externalRecordId} equipment linkage differs`);
+      }
+      if (local.content !== provider.content) {
+        differences.push(`${input.noun} event ${provider.externalRecordId} ${input.contentField === 'operationalStatus' ? 'operational status' : 'generalized location'} differs`);
+      }
+      if (local.occurredAt !== provider.occurredAt) {
+        differences.push(`${input.noun} event ${provider.externalRecordId} occurred-at differs`);
+      }
+    }
+    for (const provider of providerRows) {
+      if (!localRows.some((row) => row.externalRecordId === provider.externalRecordId)) {
+        differences.push(`provider ${input.noun} event ${provider.externalRecordId} has no projection row`);
+      }
+    }
+    return { matched: differences.length === 0, expected: totals(localRows), actual: totals(providerRows), differences };
+  }
+
+  private reconcileEldHoursOfService(request: IntegrationRequest): IntegrationReconciliationResult | null {
+    return this.reconcileProjectionEvents({
+      request,
+      projectionKey: 'hoursOfServiceProjection',
+      providerEntityType: 'eld_status',
+      identityField: 'eldStatusExternalRecordId',
+      contentField: 'operationalStatus',
+      noun: 'hours-of-service'
+    });
+  }
+
+  private reconcileGpsPositionEvents(request: IntegrationRequest): IntegrationReconciliationResult | null {
+    return this.reconcileProjectionEvents({
+      request,
+      projectionKey: 'positionProjection',
+      providerEntityType: 'location_event',
+      identityField: 'locationEventExternalRecordId',
+      contentField: 'generalizedLocation',
+      noun: 'position'
+    });
+  }
+
   async pull(request: IntegrationRequest): Promise<IntegrationOperationResult<IntegrationPullResult>> {
     const invalid = this.validate(request, 'pull');
     if (invalid) return invalid;
@@ -499,8 +613,12 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
         ? this.reconcileFuelCardElectionLinkage(request)
         : this.capabilities.provider === 'tms_provider'
           ? this.reconcileTmsSettlementExport(request)
-          : null;
-    if (specialized && !((this.capabilities.provider === 'fuel_card' || this.capabilities.provider === 'tms_provider') && request.expectedControlTotals)) {
+          : this.capabilities.provider === 'eld_provider'
+            ? this.reconcileEldHoursOfService(request)
+            : this.capabilities.provider === 'gps_provider'
+              ? this.reconcileGpsPositionEvents(request)
+              : null;
+    if (specialized && !(projectionControlTotalMergeProviders.includes(this.capabilities.provider) && request.expectedControlTotals)) {
       return { outcome: 'success', synthetic: true, production: false, value: specialized };
     }
     if (!request.expectedControlTotals) return failure('control_totals_required', 'reconciliation requires expected control totals');
@@ -514,7 +632,7 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
     const differences = [
       ...(actual.recordCount === request.expectedControlTotals.recordCount ? [] : [`recordCount expected ${request.expectedControlTotals.recordCount} but provider fixture has ${actual.recordCount}`]),
       ...(actual.payloadSha256 === request.expectedControlTotals.payloadSha256 ? [] : ['payload hash mismatch']),
-      ...((this.capabilities.provider === 'fuel_card' || this.capabilities.provider === 'tms_provider') && specialized ? specialized.differences : [])
+      ...(projectionControlTotalMergeProviders.includes(this.capabilities.provider) && specialized ? specialized.differences : [])
     ];
     return {
       outcome: 'success',

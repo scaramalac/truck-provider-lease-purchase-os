@@ -117,6 +117,24 @@ export type TmsSettlementImportProjection = {
   revisionIdentifier?: string | null;
 };
 
+/** Synthetic ELD hours-of-service event projection used only for reconciliation diffs, never hours-of-service application. */
+export type EldHoursOfServiceEventProjection = {
+  eldStatusExternalRecordId?: string;
+  equipmentExternalRecordId?: string;
+  operationalStatus?: string;
+  occurredAt?: string;
+  revisionIdentifier?: string | null;
+};
+
+/** Synthetic GPS position/ping projection used only for reconciliation diffs, never location-state application. */
+export type GpsPositionEventProjection = {
+  locationEventExternalRecordId?: string;
+  equipmentExternalRecordId?: string;
+  generalizedLocation?: string;
+  occurredAt?: string;
+  revisionIdentifier?: string | null;
+};
+
 export type IntegrationHealthResult = {
   status: 'mock_ready' | 'disabled';
   productionConnectivity: 'not_configured';
