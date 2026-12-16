@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
 
-export type AuditEvidenceReadLane = 'management';
+export type AuditEvidenceReadLane = 'management' | 'controlled-system-enforcement';
 export type AuditEvidenceReadClassification = 'sensitive evidence-metadata, non-credential';
 
 export type AuditEvidenceReadRegistration = {
@@ -123,6 +123,19 @@ export const auditEvidenceReadRegistrations: AuditEvidenceReadRegistration[] = [
     organizationScopingPredicateEvidence: ['organization_id=$1'],
     organizationParameterEvidence: '$1 is input.organizationId supplied by approveDatatruckImportAction from the management context.',
     laneEvidence: 'approveDatatruckImportAction executes inside withDbContext actorType management organizationId context.organizationId.'
+  },
+  {
+    id: 'controlled-export-evidence-rate-count',
+    file: 'lib/audit.ts',
+    functionName: 'countActorControlledExportEvents',
+    requestPaths: ['GET /portal/statement.csv', 'GET /api/finance/general-ledger.csv', 'GET /api/audit/export', 'GET /api/reports/ancillary', 'GET /api/legal-workflows/[report]/[format]', 'POST /api/finance/profitability-pdf'],
+    lane: 'controlled-system-enforcement',
+    classification: 'sensitive evidence-metadata, non-credential',
+    selectedColumnsOrAggregateShape: 'count(*)::text aggregate cardinality only; no event content, chain material, or row data',
+    sqlShapeEvidence: ["audit_events where organization_id=$1 and actor_user_id=$2 and actor_type=$3 and entity_type='controlled_export'"],
+    organizationScopingPredicateEvidence: ['organization_id=$1'],
+    organizationParameterEvidence: '$1 is input.organizationId supplied by enforceControlledExportGuard in lib/export-governance.ts from the requesting lane context; the count is further pinned to the requesting actor_user_id and actor_type.',
+    laneEvidence: 'controlled-system-enforcement helper inside lib/audit.ts, the single approved systemDb module; serves management and contractor export-governance guards uniformly because contractors are denied audit-history SELECT by migration 0036 policy.'
   }
 ];
 

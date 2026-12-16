@@ -24,8 +24,12 @@ describe('audit evidence read inventory', () => {
   it('machine-enumerates exactly the individually registered runtime audit_events reads', () => {
     const findings = scanRuntimeAuditEvidenceReads();
 
-    expect(findings).toHaveLength(8);
-    expect(findings.some((finding) => finding.file === 'lib/audit.ts')).toBe(false);
+    expect(findings).toHaveLength(9);
+    // lib/audit.ts carries exactly one sanctioned audit evidence read: the
+    // controlled-export enforcement count helper, machine-registered per the
+    // CTO adjudication that keeps all systemDb usage inside the single
+    // approved module. Every other audit_events read remains outside it.
+    expect(findings.filter((finding) => finding.file === 'lib/audit.ts')).toHaveLength(1);
     expect(auditEvidenceReadRegistrations.map((entry) => entry.id)).toEqual([
       'reports-audit-event-search',
       'uat-audit-evidence-count',
@@ -34,7 +38,8 @@ describe('audit evidence read inventory', () => {
       'datatruck-process-audit-idempotency',
       'datatruck-batch-context-uploader-lineage',
       'datatruck-batch-audit-idempotency',
-      'datatruck-approval-reviewer-lineage'
+      'datatruck-approval-reviewer-lineage',
+      'controlled-export-evidence-rate-count'
     ]);
 
     for (const finding of findings) {
@@ -56,7 +61,6 @@ describe('audit evidence read inventory', () => {
   it('registers every read as sensitive non-credential management evidence metadata with exact shape and lane evidence', () => {
     for (const entry of auditEvidenceReadRegistrations) {
       expect(entry.classification).toBe('sensitive evidence-metadata, non-credential');
-      expect(entry.lane).toBe('management');
       expect(entry.file).toMatch(/^(app|lib)\//);
       expect(entry.functionName).not.toBe('<module>');
       expect(entry.requestPaths.length).toBeGreaterThan(0);
@@ -64,7 +68,13 @@ describe('audit evidence read inventory', () => {
       expect(entry.sqlShapeEvidence.length).toBeGreaterThan(0);
       expect(entry.organizationScopingPredicateEvidence.length).toBeGreaterThan(0);
       expect(entry.organizationParameterEvidence).toContain('organizationId');
-      expect(entry.laneEvidence).toContain('management');
+      if (entry.lane === 'management') {
+        expect(entry.laneEvidence).toContain('management');
+      } else {
+        expect(entry.lane).toBe('controlled-system-enforcement');
+        expect(entry.laneEvidence).toContain('controlled-system-enforcement');
+        expect(entry.laneEvidence).toContain('lib/audit.ts');
+      }
     }
   });
 

@@ -14,7 +14,7 @@
 // synthetic-control limitation, not a bypass.
 
 import crypto from 'node:crypto';
-import { systemDb } from '@/lib/db';
+import { countActorControlledExportEvents } from '@/lib/audit';
 
 export type ControlledExportGrain = 'organization' | 'contractor' | 'record';
 export type ControlledExportActorType = 'management' | 'contractor';
@@ -94,14 +94,15 @@ export async function countRecentControlledExports(input: {
   actorType: ControlledExportActorType;
 }): Promise<number> {
   const limit = controlledExportRateLimits[input.actorType];
-  const result = await systemDb(async (db) => db.query<{ count: string }>(
-    `select count(*)::text as count from audit_events
-      where organization_id=$1 and actor_user_id=$2 and actor_type=$3 and entity_type='controlled_export'
-        and created_at > now() - make_interval(mins => $4)`,
-    [input.organizationId, input.actorUserId, input.actorType, limit.windowMinutes]
-  ));
-  const count = Number(result.rows[0]?.count ?? '0');
-  return Number.isFinite(count) ? count : 0;
+  // The count executes inside lib/audit.ts — the single approved systemDb
+  // module — as a governed least-privilege read. Request modules never touch
+  // the raw system database context.
+  return countActorControlledExportEvents({
+    organizationId: input.organizationId,
+    actorUserId: input.actorUserId,
+    actorType: input.actorType,
+    windowMinutes: limit.windowMinutes
+  });
 }
 
 export async function enforceControlledExportGuard(input: {
