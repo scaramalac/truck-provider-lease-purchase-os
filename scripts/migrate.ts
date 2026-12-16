@@ -261,7 +261,8 @@ export function migrationDirectoryFromArgv(argv: string[]) {
 }
 
 export async function main() {
-  await runMigrations({ migrationDir: migrationDirectoryFromArgv(process.argv.slice(2)) });
+  const migrationDir = migrationDirectoryFromArgv(process.argv.slice(2));
+  await runMigrations(migrationDir ? { migrationDir } : {});
 }
 
 const entrypoint = process.argv[1] ? pathToFileURL(path.resolve(process.argv[1])).href : undefined;
