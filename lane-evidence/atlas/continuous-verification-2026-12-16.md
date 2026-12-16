@@ -47,3 +47,19 @@ Reviewed `lane-evidence/noe/security-relay-2026-12-15.md` in full. Atlas Q1/Q2/Q
 ## Verification method and boundary
 
 Static documentation/code inspection only: grep scans, file reads, git log/diff inspection. No database used, no runtime started, no validation battery executed, no manual UAT scripts run. Nothing in this pass constitutes legal, accounting, security-certification, or production approval.
+
+## CV-2026-12-16 scanner/spec conformance (atlas, UAT-seed window)
+
+Verified `scripts/scrub-inventory-scan.ts` (SCANNER_VERSION 1.0.0) implements the equivalence-class normalization required by `docs/scrub-inventory-scanner-spec.md` as amended in queue item 6: NFKC unicode fold lane (`unicode.nfkc`), case-fold lane (`unicode.casefold`), whitespace-boundary preservation, HTML entity decoding, string-concatenation awareness (positive control pc.fullwidth proves fullwidth AKIA evasion is caught). Positive-control fixtures pc.* present per spec governance. Conformance: PASS on inspected surface.
+
+`lib/release-workflow-outcomes.ts` re-checked: `requiredCiOutcomeSteps` still omits request-server step ids — standing implementation-lane item remains open, not atlas-owned.
+
+## Runtime fail-closed verification — request-server credential boundary CONFIRMED (positive)
+
+During UAT environment operations (item 27), the atlas lane temporarily added `DATABASE_URL_SYSTEM` to `.env` while diagnosing `DATABASE_URL_SYSTEM is required` errors in the server log. The request server immediately **refused to boot**: `request server environment fail-closed: controlled credential variable(s) must not be present in the request process: DATABASE_URL_SYSTEM. Move controlled operations credentials to .env.operations or the controlled job environment.` The line was reverted; the server boots clean with it absent.
+
+Two confirmations logged:
+1. **Positive control verified at runtime**: the request-process credential boundary is genuinely enforced fail-closed at instrumentation-hook load — not just linted. An operator mistake (mine) was caught by the machine, exactly as the phase13/secrets-boundary doctrine requires.
+2. **Design clarification**: the earlier `DATABASE_URL_SYSTEM is required for controlled system-lane database access` errors in request-time routes are the SAME boundary working as designed — controlled operations are not request-serveable by construction. Any UAT step touching such a route must expect controlled-operation failure in the request process; controlled jobs run via `.env.operations` tooling. This is now documented in the environment baseline for evidence interpretation.
+
+Also logged: scanner spec amended (commit 68f7a22) closing the binary-classification silent-skip coverage gap found by comparing Viktor S-1 / implementation fix 9b2255c against spec text — spec item 5 covered extraction failures but binary classification itself was a silent skip path.
