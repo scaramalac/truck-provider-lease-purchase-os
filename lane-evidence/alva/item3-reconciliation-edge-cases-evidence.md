@@ -57,3 +57,17 @@ npm run lint: EXIT:0
 The integration contract runner continues to prove the queue-item-1 fuel positive control exactly: `fuel transaction fuel-phase14-transaction-unlinked-001 missing signed affirmative election linkage`.
 
 A full local `npm test` attempt was not used as evidence because this lane's long-lived Windows development database is not a fresh CI-equivalent database and the run was already showing unrelated state-dependent failures in other lanes' suites. The authoritative full battery must be the exact-commit CI `validate` job after push; do not treat this local evidence file as a substitute for that CI run.
+
+## Authoritative CI closeout added after push monitoring
+
+The exact-push CI run `49698948287` for item-3 tip `5d11696` did **not** execute the validation jobs. GitHub marked the run `completed/cancelled`; the jobs API returned no validate-job census because the branch advanced before job startup. That cancellation is not evidence of a green validation run and is not treated as such here.
+
+The item-3 commits are ancestors of later integrated tip `7230d55` (`git merge-base --is-ancestor 5d11696 7230d55` exits `0`). Authoritative heavy validation for the integrated tree containing them is CI run `49734392939`:
+
+- run `49734392939`, SHA `7230d55`, conclusion `success`;
+- `changes` job success, 5/5 steps;
+- `validate` job success, 46 steps total — 45 success, 1 skipped, 0 failure;
+- the only skipped step was the expected conditional `Upload Playwright failure diagnostics` artifact step because the Playwright suite did not fail;
+- validate duration `2026-12-16T06:23:28Z` through `2026-12-16T06:40:42Z`.
+
+Thus the exact item-3 push's own CI run is accurately recorded as cancelled-before-validation, while the complete integrated descendant tree containing the item-3 implementation passed the authoritative heavy CI battery. Raw API job/step census artifacts were captured locally at `.tmp-validation/ci-run-49698948287-jobs.json` and `.tmp-validation/ci-run-49734392939-jobs.json`.
