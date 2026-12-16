@@ -1,78 +1,135 @@
 # Settlement Processing SOP — Weekly Cycle
 
-**Status:** operator procedure — Phase-15 draft
-**Audience:** settlement preparer, settlement approver, ledger poster (three different people)
-**Boundary:** synthetic/pre-production only. This SOP authorizes nothing: no production settlement issuance, no contractor charging, no equipment-payment pass-through, no forfeiture enforcement. Those remain blocked by legal, accounting, security, and launch gates (see `docs/counsel-decision-matrix-rr026.md` and `docs/phase17-launch-spec.md`).
-**Sources:** `docs/runbooks/settlement-operations.md` (control truth), `docs/operator-handbook.md` (operator doctrine), `lib/actions/settlements.ts` + `app/(authenticated)/settlements/` (machine behavior), `docs/fee-deduction-taxonomy.md` (line-type catalog).
+Status: operator-facing standard operating procedure, synthetic/pre-production only
+Sources: `docs/runbooks/settlement-operations.md` (authoritative control detail), `docs/operator-handbook.md` §3 (plain-language rhythm), `lib/actions/settlements.ts` + `lib/settlements.ts` (verified machine behavior), `docs/fee-deduction-taxonomy.md` (line-type catalog)
+Boundary: this SOP documents the implemented synthetic system. Nothing in it authorizes production settlement issuance, real contractor charging, real funds movement, equipment-payment pass-through enforcement, or forfeiture enforcement. Those remain blocked pending the counsel decisions and launch gates referenced below.
 
-## 0. Before you start — standing rules that outrank every step
+## How to use this document
 
-1. **Three-person rule.** Preparer, approver, and poster must be three distinct people. If you cannot staff three, stop — settlement operations pause automatically. This is not a judgment call.
-2. **A reconciliation difference stops the work.** Any unexplained difference is a stop-work exception under runbook §5. Never "figure it out later."
-3. **Corrections reverse — never edit.** Posted financial history is immutable. The fix path is reversal-and-correction (step 9), never mutation.
-4. **`[COUNSEL]` flags.** Steps touching deduction authority are marked `[COUNSEL]`. The documented-basis field you enter is not a formality: whether that deduction may ever be enforced against a real contractor depends on open counsel decisions in the counsel matrix. Operators never improvise basis text and never treat a machine-accepted basis as legal sufficiency.
+Each numbered step is one operator action. For every step: the exact screen or action, the control that gates it, and the stop-work conditions that forbid proceeding. If a stop-work condition is hit, the cycle stops — there is no operator discretion to continue. Escalation roles are in `docs/operator-handbook.md` §8.
 
-## 1. Weekly cycle steps
+The three-person rule outranks every step below: the preparer, approver, and poster must be three distinct people. If you cannot staff three distinct people, settlement operations stop automatically (operator handbook rule 1).
 
-### Step 1 — Confirm scope and cast
+---
 
-- **Screen/action:** none (roster check). Confirm you know who is preparer, approver, and poster this cycle, and that they are three different people with the implemented permissions (`settlement.draft` / `settlement.approve` / `settlement.post` — runbook §2).
-- **Gate:** three-person rule. **Stop-work:** one person would hold two roles.
+## Phase A — source data preparation (early week)
 
-### Step 2 — Import or enter freight (preparer)
+**A1. Open the settlement workspace.**
+Screen: `/settlements`.
+Control: access requires an active management session; write actions require the per-operation permissions in runbook §2.
+Stop-work: you are asked to use another person's session or shared credentials — never proceed; shared sessions destroy the three-person control.
 
-- **Screen/action:** `/settlements` → "create freight transaction" form (`createFreightTransactionAction`): contractor, optional contract instance, external record id, freight date, linehaul cents, accessorial cents, mileage, delivery-document date.
-- **Control gating the step:** duplicate external record ids are rejected (`duplicate-freight` redirect); freight must reach `approved_for_settlement` before it can enter a draft.
-- **Stop-work:** duplicate detection fires; any freight row arrives through an integration adapter with an unresolved reconciliation diff (runbook §3.2a — fuel-transaction election-linkage diff or settlement-import control-total mismatch); source control totals do not tie to the source system.
+**A2. Confirm the contractor, contract instance, settlement period, and equipment/program election for this cycle.**
+Screen: `/settlements` creation form (contractor/contract selects).
+Control: contractor and contract instance must be correct UUIDs; period end must not be before period start (machine-validated in `createSettlementDraftAction`).
+Stop-work: any uncertainty about contractor identity or period — resolve before any entry, not after.
 
-### Step 3 — Record source control totals (preparer)
+**A3. Enter the week's freight records.**
+Screen/action: `createFreightTransactionAction` on `/settlements` — contractor, optional contract instance, external record id, freight date, linehaul cents, accessorial cents, mileage, delivery-document date. All fields required as marked.
+Control: duplicate external record ids are rejected by the machine (`duplicate-freight` redirect).
+Stop-work: a duplicate rejection occurs. Do not force the record in or alter the external id to bypass the rejection — investigate why the duplicate exists first.
 
-- **Screen/action:** none in-system — record linehaul and accessorial control totals in the cycle evidence package.
-- **Gate:** totals exist before drafting. **Stop-work:** you cannot state what the source totals are.
+**A4. Confirm freight rows reach `approved_for_settlement` before drafting.**
+Control: the draft path validates freight status; unapproved freight cannot enter a draft.
+Stop-work: freight stuck in a non-approved state with no explanation.
 
-### Step 4 — Create the settlement draft (preparer)
+**A5. Record source control totals.**
+Write down total linehaul and total accessorials before drafting. These are compared against statement totals at step B3 — the comparison is mandatory, not optional.
 
-- **Screen/action:** `/settlements` → "Create synthetic weekly settlement draft" form (`createSettlementDraftAction`): contractor, contract, period start/end, cent amounts + basis fields for any variable deduction, final-settlement checkbox if applicable.
-- **Controls gating the step (machine-enforced):**
-  - contractor compensation derives from linehaul × configured contractor percentage; accessorials pass through at 100% outside the percentage split — neither is operator-editable;
-  - tractor-payment pass-through is exact whole-week amounts only; the machine fails closed without proration on insufficient unconsumed installments or funding-channel conflict;
-  - every nonzero variable amount requires its basis field — the machine rejects missing basis (`deduction-basis-required`);
-  - `payment_due_date` computes as latest delivery-document date + 15 days.
-- **`[COUNSEL]` deduction-authority fields:** fuel administration, insurance, IFTA administration, supplemental insurance, other authorized deduction, maintenance reserve, tire reserve, adjustment credit/debit — each requires documented contractual/legal basis whose sufficiency is a counsel-matrix question, not an operator question. `[COUNSEL]` security escrow: the program canon says no security escrow is used; **any nonzero escrow contribution is a control exception** (machine/canon divergence) — stop, open corrective action, do not proceed.
-- **Stop-work:** missing/implausible basis; freight not approved; whole-week installment failure; funding-channel conflict; unresolved legal/disclosure authorization state; negative settlement expected without explicit handling classification ready.
+**A6. Integration check — only if freight, fuel, or settlement data arrived through an integration adapter.**
+Control: fuel-deduction election linkage is checked unconditionally — every derived fuel transaction must reconcile to exactly one signed affirmative election at the exact contractor/service grain with exact amount equality. Settlement-import control totals reconcile as explicit diffs. Reconciliation is read-only; it never auto-corrects.
+Stop-work: ANY unresolved reconciliation diff — missing linkage, amount mismatch, control-total mismatch, malformed rows. This is a stop-work exception under runbook §5, not a warning. Do not draft from diff-producing data until the diff cause is identified and dispositioned.
 
-### Step 5 — Verify draft against sources (preparer, before approval request)
+## Phase B — draft creation and validation (mid week)
 
-- **Screen/action:** `/settlements/[id]` draft detail — compare source control totals to statement totals; every line to its basis; ancillary charge links/cycle numbers; reserve accounts/amounts; tractor allocation intents to exact purchase-schedule installments.
-- **Control:** the draft writes a `settlement_source_to_statement` reconciliation record — status must be `matched`; `exception` blocks normal processing.
-- **Stop-work:** reconciliation `exception`; any line without defensible basis; waterfall order unexpected (computation order is fixed: revenue → compensation → deductions → adjustments — see `docs/fee-deduction-taxonomy.md`; operators never reorder).
+**B1. Create the settlement draft.**
+Screen/action: `createSettlementDraftAction` on `/settlements`.
+Controls verified before drafting (runbook §3.2): correct UUIDs; valid period; freight approved; exact whole-week purchase installments available if tractor-payment pass-through is requested; ancillary charges authorized and tied to active elections; every deduction basis field complete.
+Machine behavior you will see: contractor compensation derives from linehaul × configured percentage; accessorials pass through at 100% outside the percentage split; tractor payments are exact whole-week amounts with no proration; `payment_due_date` computes as latest delivery-document date + 15 days.
+Stop-work: insufficient unconsumed whole-week installments; a funding-channel conflict on the earliest unpaid installment (direct-payment activity requiring reconciliation first).
 
-### Step 6 — Approve (approver — a different person)
+**B2. [COUNSEL] Verify every deduction line has documented contractual or legal basis.**
+Screen: draft line review on `/settlements` detail.
+Control: the machine trigger enforces negative amounts and documented-basis presence on deduction/reserve/forfeiture lines, but the *defensibility* of the basis text is an operational review, not a machine check. The contractual authority for each line type is cataloged in `docs/fee-deduction-taxonomy.md` (TP-LP citations per line).
+[COUNSEL] flag: deduction authority is a counsel-decision area (CDM linkage per line in the taxonomy). If any line's authority is uncertain — including whether a charge type is permitted at all under open counsel questions — stop and escalate; do not treat machine acceptance as legal approval.
+Stop-work: any deduction without documented basis; any deduction whose basis you cannot defend line-by-line.
 
-- **Screen/action:** `/settlements` row action **Approve** (`approveSettlementAction`), selecting negative-handling classification when the net is negative (`carrier_receivable` or `deduct_future_settlement`).
-- **Controls:** independent review required; machine transitions to `approved`, records `approved_by`/`approved_at`, audit-logs `settlement.approved`.
-- **Stop-work:** purchase-credit forfeiture line present in a non-final settlement; any missing deduction basis; unresolved pass-through legal/disclosure state; negative settlement without explicit handling. `[COUNSEL]` forfeiture lines are information, never money — they never reduce cash, escrow, or reserve refunds, and whether forfeiture is ever enforceable is open counsel question CDM-001.
+**B3. Compare the draft against source control totals.**
+Control: the draft path writes a `settlement_source_to_statement` reconciliation record; status must be `matched`.
+Stop-work: reconciliation status `exception`. Also stop on any discrepancy versus your handwritten control totals from step A5 even if the machine record says matched — investigate before proceeding.
 
-### Step 7 — Post to ledger (poster — a third person)
+**B4. Check reserve and escrow lines.**
+Control: maintenance/tire reserve contributions post to contractor-owned liability accounts (never carrier revenue — taxonomy §2.2).
+Stop-work — special canon caution: any nonzero `escrow_contribution` (security escrow) line. Current canon says the program does not use a security escrow even though the calculator exposes the line type. Any nonzero security-escrow amount is a control exception requiring corrective-action disposition before proceeding (runbook §3.2 caution).
 
-- **Screen/action:** `/settlements` row action **Post ledger** (`postSettlementAction`) — only for `approved` statements with no existing journal entry.
-- **Machine fail-closed requirements:** Truck Provider legal entity exists; period end in open accounting period; at most one tractor line with machine-readable schedule linkage; schedule active; legal characterization `purchase_option_lease_approved`/`secured_financing_approved`; financing disclosure counsel-approved; payment continuation permitted; pass-through election continuously effective for the period; no unreconciled purchase-payment events.
-- **Stop-work:** any fail-closed rejection — do not retry with modified inputs to route around it; escalate as a control exception.
+**B5. Ancillary charge verification. [COUNSEL]**
+Control: ancillary charges must tie to active affirmative elections; the machine links every `ancillary_service_charge` line to a charge event.
+[COUNSEL] flag: elective-service deduction authority ties to CDM-007 (anti-preselection). Never elect on a contractor's behalf or backfill election evidence.
+Stop-work: ancillary charge without active election; quarantined consent evidence.
 
-### Step 8 — File the evidence package (preparer)
+**B6. Negative settlement classification.**
+Control: if net settlement is negative, approval requires explicit `negativeHandling` classification — `carrier_receivable` or `deduct_future_settlement` (machine-enforced at approval: `negative-handling-required` redirect otherwise).
+Stop-work: negative settlement with no defensible classification rationale.
 
-- **Content:** freight source records + external ids; control totals + reconciliation record id; draft calculation audit hash; approval actor/timestamp; posting batch + journal ids; line ids + contractual bases; purchase installment allocation intents/payment events; reserve transaction ids; exception references. Full list: runbook §6.
+**B7. Final-settlement forfeiture line — information only. [COUNSEL]**
+Control: when `finalSettlement` is selected, a contractor-visible `purchase_credit_forfeiture` line may appear. It is informational/noncash: it must never reduce cash settlement, escrow, or reserve refunds, and its amount must reconcile exactly to the purchase-credit projection.
+[COUNSEL] flag: forfeiture enforceability is CDM-001 — the top open counsel question in the program (FMCSA equity capture). Operators never act on forfeiture lines as money.
+Stop-work: forfeiture line that reduces any cash amount; forfeiture amount that does not reconcile exactly.
 
-### Step 9 — Corrections (any cycle, when needed)
+## Phase C — approval (late week, second person)
 
-- **Screen/action:** `/settlements` row action **Reverse** (`reverseSettlementAction`) with reason — then create a corrected draft through the normal sequence (steps 4–8), linked to the original.
-- **Controls:** reversal journals in open period; ancillary charges return to `authorized`/cancelled/quarantined; freight returns to `approved_for_settlement`; original becomes `corrected`; audit `settlement.reversed_corrected`.
-- **Stop-work:** never edit or delete posted lines; never reverse without a written reason.
+**C1. Independent review then approve.**
+Screen/action: `approveSettlementAction` on `/settlements` — approve button with negative-handling select where applicable.
+Control: the approver must be a different person than the preparer; machine records `approved_by`/`approved_at` and audit-logs `settlement.approved`.
+The approver personally verifies: every line has a basis; no unresolved legal/disclosure state; negative settlements carry explicit classification; reconciliation record is `matched`.
+Stop-work: purchase-credit forfeiture line present in a non-final settlement; any missing deduction basis; unresolved pass-through legal/disclosure state.
 
-## 2. Final settlements — additional rules
+## Phase D — posting (third person)
 
-Final termination settlements may display a noncash `purchase_credit_forfeiture` line. Verify it reconciles exactly to the purchase-credit projection/open accrual; verify it does not reduce settlement net, escrow, or reserve refunds. Final settlement execution itself remains blocked pending CDM-001 `[COUNSEL]`.
+**D1. Post the approved settlement.**
+Screen/action: `postSettlementAction` on `/settlements` — "Post ledger" button, visible only for `approved` statements with no existing journal entry.
+Control — the machine fails closed on every one of these (verified in posting code, runbook §3.5):
+- Truck Provider legal entity must exist;
+- settlement period end must fall in an open accounting period;
+- at most one tractor-payment line, with machine-readable purchase-schedule linkage;
+- purchase schedule active;
+- legal characterization `purchase_option_lease_approved` or `secured_financing_approved`;
+- financing disclosure status `management_counsel_approved` or `independent_counsel_approved`;
+- contractor payment continuation permitted;
+- settlement pass-through election continuously effective for the period;
+- no unreconciled purchase-payment events.
+Machine effects: posting batches/journal entries created; freight marked `settled`; ancillary events marked `settled`; audit log written.
+Stop-work: any posting failure. These failures are protections — never look for a workaround, never edit data to make a failure disappear.
 
-## 3. Escalation
+## Phase E — corrections (any time, as needed)
 
-Stop-work exceptions escalate per `docs/operator-handbook.md` escalation contacts-as-roles and `docs/incident-response-runbook.md` where the exception indicates a system integrity or evidence-preservation concern. If the corrective role is unstaffed, operations pause — that is the designed outcome.
+**E1. Reverse, never edit.**
+Screen/action: `reverseSettlementAction` on `/settlements` — reversal reason required, confirm-submit.
+Control: reversal creates reversal journal entries in an open accounting period; original ledger history remains immutable; ancillary charges return to `authorized` or are cancelled/quarantined when consent evidence is deficient; freight returns to `approved_for_settlement`; original statement becomes `corrected`; audit event `settlement.reversed_corrected` records lineage and reason.
+Prohibition: editing or deleting posted financial records is prohibited absolutely (operator handbook rule 3).
+After reversal: create the corrected settlement through the normal draft/approve/post sequence (phases B–D), linking reason/evidence to the original.
+
+## Phase F — evidence filing (every cycle)
+
+**F1. File the cycle evidence package.**
+Required contents (runbook §6): freight source records and external ids; source control totals and reconciliation record id; draft calculation audit hash; approval actor/timestamp; posting batch and journal entry ids; settlement line ids and contractual bases; purchase installment allocation intents/payment events; reserve transaction ids; reversal/correction lineage where applicable; dispute or exception references.
+
+## Master stop-work list (any step, any time)
+
+Stop the cycle and open a corrective action if any of these occur (runbook §5, verbatim):
+
+- reconciliation status `exception`
+- duplicate freight or settlement source reference
+- missing deduction basis
+- funding-channel conflict on a purchase installment
+- insufficient unconsumed whole-week installments
+- legal/disclosure authorization failure
+- negative settlement without explicit handling
+- unauthorized ancillary election or quarantined consent evidence
+- unresolved integration reconciliation diff (fuel linkage or import control totals)
+- any nonzero security-escrow deduction
+- unexplained ledger/settlement/reserve mismatch
+
+## Production prohibition
+
+This workflow is synthetic. Do not use it for real contractors or real funds until launch-gate approvals exist for legal characterization, classification, Equipment Group independence, escrow/reserve accounting, security, infrastructure, integrations, contractor communications, and management go/no-go (runbook §7).
