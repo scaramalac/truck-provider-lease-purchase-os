@@ -22,8 +22,10 @@ npm run assemble:rc-g24-rollup -- \
   --package <freeze-package-dir> --freeze-sha <40-hex> \
   --branch <ref> --executor-lane <lane> --operator-roles MGMT-LEGAL,EVIDENCE
 
-# validate fail-closed
-npm run validate:rc-g24-rollup -- --package <freeze-package-dir>
+# validate fail-closed — the canonical integration branch is required
+# external doctrine input (BRANCH-AUTH-2); validation without it fails closed
+npm run validate:rc-g24-rollup -- \
+  --package <freeze-package-dir> --expected-branch devin/phase11-ancillary-election-consent
 ```
 
 ## Exit-code semantics (machine contract)
@@ -38,6 +40,28 @@ npm run validate:rc-g24-rollup -- --package <freeze-package-dir>
 The historical defect class "output text says FAIL but the process exits
 zero" is explicitly foreclosed by `exitCodeForVerdict` and pinned in the
 non-vacuity suite.
+
+## Branch authority doctrine (BRANCH-AUTH-2 / BRANCH-SCOPE-1)
+
+**BRANCH-AUTH-2:** the validator compares the CI-gate artifact's declared
+branch — and the freeze block's integration branch, and every qualifying
+run's head branch — against the canonical integration branch supplied
+externally by freeze doctrine/configuration (`--expected-branch`), never
+merely against internally self-consistent claims. A perfectly valid rollup
+assembled for the wrong branch fails: branch authority cannot be
+self-declared by the evidence package, because that circularity is exactly
+what the rule exists to kill. Validation invoked without the external branch
+input fails closed regardless of package quality (CTO `221b48d` binding;
+pluto implementation packet M4; angel flag cycle on `c6bef66` closed by
+`7cad329`).
+
+**BRANCH-SCOPE-1:** the CI-gate evaluator treats any same-SHA foreign or
+null-provenance run row as artifact-poisoning before event filtering. The
+rollup validator preserves that strict semantics exactly — it re-runs the
+pure evaluator unchanged rather than reimplementing or relaxing it locally.
+If partitioned authoritative/foreign-row semantics are ever adopted, that
+requires an explicit evaluator/schema revision and revalidation, not a
+local interpretation change.
 
 ## Validator trust model
 

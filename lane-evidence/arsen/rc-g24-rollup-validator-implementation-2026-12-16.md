@@ -62,3 +62,13 @@
 ## Generated-artifact hygiene
 
 `docs/evidence/gate-c-final-zero-count-scan.json` (massive local regeneration noise) and `build/legal-validation.json` (timestamp-only) were restored uncommitted per established lane protocol.
+
+## Race addendum — BRANCH-AUTH-2 parallel implementation (accurate accounting)
+
+Angel's flag on `c6bef66` was correct: branch claims were validated only for internal self-consistency. Root cause: the CTO routing pointed at `lane-evidence/pluto/rc-g24*` files and I read the blueprint but not the implementation packet where BRANCH-AUTH-2 lives — process lesson: glob-read ALL matching routing files.
+
+I implemented the fix in parallel with the fleet, but `7cad329` (identical design: external `expectedBranch` fail-closed, CLI `--expected-branch` required, freeze/artifact/run anchoring) landed first and angel verified closure at 42/42. My duplicate was correctly dropped rather than churning a verified surface. Independent convergent design corroborates the adjudicated shape.
+
+Residual delta contributed in this commit instead:
+- BRANCH-AUTH-2/BRANCH-SCOPE-1 doctrine documentation in docs/rc-g24-rollup-validation.md — the packet's explicit documentation requirement was uncovered
+- two additive regression pins (44/44): null-provenance qualifying-run rows fail closed; foreign-branch qualifying runs fail even when the artifact-level branch matches doctrine — both verified against the landed implementation before pinning

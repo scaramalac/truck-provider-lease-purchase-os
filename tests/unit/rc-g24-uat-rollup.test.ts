@@ -878,6 +878,53 @@ describe('rc-g24 rollup validation — comparator machine evaluation', () => {
   });
 });
 
+describe('rc-g24 rollup validation — BRANCH-SCOPE-1 provenance pins', () => {
+  it('a null-provenance qualifying run row fails closed as artifact-poisoning', () => {
+    const fixture = buildValidFixture();
+    const artifact = passingCiGateArtifact(FREEZE_SHA);
+    (artifact.runEvidence as Array<Record<string, unknown>>)[0]!.headBranch = null as never;
+    const poisonedBytes = Buffer.from(JSON.stringify(artifact, null, 2), 'utf8');
+    fixture.files.set('ci-gate-evidence.json', poisonedBytes);
+    const mutated = mutate(fixture, (rollup) => {
+      const linkage = rollup.ciGateLinkage as Record<string, unknown>;
+      linkage.artifactRef = {
+        path: 'ci-gate-evidence.json',
+        sha256: sha256Hex(poisonedBytes),
+        byteLength: poisonedBytes.length,
+        contentType: 'application/json'
+      };
+    });
+    const result = validate(mutated);
+    expect(result.verdict).toBe('fail');
+    // strict semantics: a null-provenance row never attests the release ref,
+    // whether flagged as foreign-branch mismatch or evaluator poisoning
+    expect(result.findings.some((finding) => finding.family === 'R24-CI-GATE')).toBe(true);
+  });
+
+  it('a foreign-branch qualifying run row fails even when the artifact branch field matches doctrine', () => {
+    const fixture = buildValidFixture();
+    const artifact = passingCiGateArtifact(FREEZE_SHA);
+    // artifact.branch remains the doctrine branch, but the qualifying run
+    // executed on a foreign ref — the run-level check must catch what the
+    // artifact-level comparison cannot
+    (artifact.runEvidence as Array<Record<string, unknown>>)[0]!.headBranch = 'devin/foreign-topic';
+    const foreignBytes = Buffer.from(JSON.stringify(artifact, null, 2), 'utf8');
+    fixture.files.set('ci-gate-evidence.json', foreignBytes);
+    const mutated = mutate(fixture, (rollup) => {
+      const linkage = rollup.ciGateLinkage as Record<string, unknown>;
+      linkage.artifactRef = {
+        path: 'ci-gate-evidence.json',
+        sha256: sha256Hex(foreignBytes),
+        byteLength: foreignBytes.length,
+        contentType: 'application/json'
+      };
+    });
+    const result = validate(mutated);
+    expect(result.verdict).toBe('fail');
+    expect(result.findings.some((finding) => finding.family === 'R24-CI-GATE' && finding.detail.includes('run'))).toBe(true);
+  });
+});
+
 describe('rc-g24 rollup validation — artifact integrity', () => {
   it('a tampered artifact byte stream fails hash recomputation even when the ref is unchanged', () => {
     const fixture = buildValidFixture();
