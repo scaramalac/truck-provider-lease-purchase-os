@@ -111,3 +111,10 @@ Environment note: UAT mutations in atlas db (synthetic fixtures only): G14 probe
 - Non-findings verified at source: settlement-approval reconciliation hard-block STILL not landed at tip (approveSettlementAction has no reconciliation-status read - corroborates angel independently); validation-500 UX findings unaddressed (form-data-validation.ts is extraction refactor, no error-handling change); legal-workflow.ts diff is trustedForwardedFor extraction only.
 - RBAC doctrine final state verified: doctrine-A registry-aligned widening stands (CTO `2bd74ca`, restored `5a31b94`, viktor erratum `1b59fec`); no atlas spec references direct catalog reads - zero amendment needed.
 - INDEX.md cross-linked to the analysis.
+
+## Harness preservation + cross-lane convergence (tip 05d597d)
+- Angel reviewed the staleness-impact analysis: "excellent", full concurrence on tiers, zero corrections. Loop closed.
+- Noe RC-freeze sequencing recommendation (ee890a6) item 4 asks which evidence may carry forward - the staleness tiers answer mechanically: INVARIANT/OPTIONAL carry, RECOMMENDED/MANDATORY re-run. Positions converged without coordination.
+- **Harness preservation**: the UAT execution drivers lived only in gitignored scratch/uat/ - single-point-of-failure for RC-freeze re-execution. Curated canonical set (27 files) into lane-evidence/atlas/uat-execution/harness/ with README: driver-to-script map (verified against file contents - batch2/2b carry G06 consent, batch2c carries G07), environment requirements, re-execution operational notes (terminal-state chains need fresh subjects, G11 fixture gap, negative-path 500 crash sequencing, pagination verification pattern). Any lane can now re-execute.
+- Settlement enforcement watch: still not landed (angel double-corroborated). Lifecycle race fix b2ecdfd reviewed - idempotency hardening internal to state machines, zero impact on documented operator-facing behavior in runbooks/handbook.
+- Seed fixture note: a35300a header-only settlements realism fix is fixture-enrichment, not the reconciliation enforcement; does not affect SOP accuracy.
