@@ -1,12 +1,12 @@
 # UAT-G12 execution evidence
 
-**Authority:** render_only — this markdown is a rendering of the machine output JSON and carries no verdict authority. The authoritative RC-G24 record is the schema-versioned machine output JSON referenced below (sha256 `00782c2e1c6f2dcd32e7ff19391c41ecca438b1165b8d304a6ba550af5742366`). Disposition adjudication is the rollup consumer's function, computed from structured machine fields — never from this document.
-**Commit under test:** e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250 (measured at execution time; tree state clean)
-**Environment:** lease_purchase_os_rc_e8b65f1f, migration head 0245_pf_res_posting_activation_lifecycle_repair.sql (manifest sha256 628fd8263eb53476…, exact-match=true), clean tree at e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250, build UKXonuORTZiYPFSbZ4Xlj, http://127.0.0.1:3110, node v24.15.0, playwright 1.65.2, win32/x64
-**Run:** driver `uat-g12`, runId `2026-12-16-1600-e798c5dc`
-**Preflight:** passed=true, mutating=true, synthetic canary=pass, server attestation sha256 eb7c1d7e876f17b3…
+**Authority:** render_only — this markdown is a rendering of the machine output JSON and carries no verdict authority. The authoritative RC-G24 record is the schema-versioned machine output JSON referenced below (sha256 `6f7f8eab1b978f978c3f0cad54e0e07676a0015bd1968177cc6688eec06fcf53`). Disposition adjudication is the rollup consumer's function, computed from structured machine fields — never from this document.
+**Commit under test:** 31c701a12a2a420d342cf4871f8e5a91a838a88a (measured at execution time; tree state clean)
+**Environment:** lease_purchase_os_rc_31c701a1, migration head 0246_pfres_erratum_pairing_ordering_activation.sql (manifest sha256 d17151c177305691…, exact-match=true), clean tree at 31c701a12a2a420d342cf4871f8e5a91a838a88a, build PLSR79JGDLPA8_DDbuJ_7, http://127.0.0.1:3110, node v24.15.0, playwright 1.65.2, win32/x64
+**Run:** driver `uat-g12`, runId `2026-12-16-1652-d78c4fe0`
+**Preflight:** passed=true, mutating=true, synthetic canary=pass, server attestation sha256 c94c4b4e3272803a…
 **Executor:** atlas lane automated harness + manual review of rendered output (synthetic/nonproduction)
-**Started:** 2026-12-16T16:00:13.229Z  **Finished:** 2026-12-16T16:00:27.621Z  **Measured at:** 2026-12-16T16:00:11.980Z
+**Started:** 2026-12-16T16:52:36.437Z  **Finished:** 2026-12-16T16:52:47.277Z  **Measured at:** 2026-12-16T16:52:35.789Z
 
 ## Observed vs expected
 
@@ -14,47 +14,47 @@
 
 ## Raw observations
 
-Full driver output JSON: `out-uat-g12-2026-12-16-1600-e798c5dc.json` — sha256 `00782c2e1c6f2dcd32e7ff19391c41ecca438b1165b8d304a6ba550af5742366`, 19398 bytes.
+Full driver output JSON: `out-uat-g12-2026-12-16-1652-d78c4fe0.json` — sha256 `6f7f8eab1b978f978c3f0cad54e0e07676a0015bd1968177cc6688eec06fcf53`, 19360 bytes.
 The complete untruncated observation record is the hash-referenced output JSON retained in the run output directory; below is a compact structured extract.
 
 ```json
 {
   "schemaVersion": "uat-harness-v2-run/1",
-  "runId": "2026-12-16-1600-e798c5dc",
+  "runId": "2026-12-16-1652-d78c4fe0",
   "driver": "uat-g12",
   "mode": null,
-  "commitSha": "e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250",
+  "commitSha": "31c701a12a2a420d342cf4871f8e5a91a838a88a",
   "environment": {
-    "commit": "e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250",
+    "commit": "31c701a12a2a420d342cf4871f8e5a91a838a88a",
     "treeState": "clean",
     "branch": "devin/phase11-ancillary-election-consent",
     "nodeVersion": "v24.15.0",
     "platform": "win32/x64",
     "baseUrl": "http://127.0.0.1:3110",
-    "dbName": "lease_purchase_os_rc_e8b65f1f",
-    "buildId": "UKXonuORTZiYPFSbZ4Xlj",
+    "dbName": "lease_purchase_os_rc_31c701a1",
+    "buildId": "PLSR79JGDLPA8_DDbuJ_7",
     "playwrightVersion": "1.65.2",
-    "measuredAt": "2026-12-16T16:00:11.980Z"
+    "measuredAt": "2026-12-16T16:52:35.789Z"
   },
   "preflight": {
     "mutating": true,
-    "checkedAt": "2026-12-16T16:00:10.406Z",
-    "commit": "e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250",
+    "checkedAt": "2026-12-16T16:52:35.235Z",
+    "commit": "31c701a12a2a420d342cf4871f8e5a91a838a88a",
     "treeState": "clean",
-    "buildId": "UKXonuORTZiYPFSbZ4Xlj",
+    "buildId": "PLSR79JGDLPA8_DDbuJ_7",
     "syntheticCanary": "pass",
     "organizationCanary": "pass",
     "migrationManifest": {
-      "plannedCount": 239,
-      "appliedCount": 239,
+      "plannedCount": 240,
+      "appliedCount": 240,
       "exactMatch": true,
       "mismatches": [],
-      "migrationHead": "0245_pf_res_posting_activation_lifecycle_repair.sql",
-      "manifestSha256": "628fd8263eb53476e7ac432d1c3ab0507e83a336184a40610cbb9216802bd536"
+      "migrationHead": "0246_pfres_erratum_pairing_ordering_activation.sql",
+      "manifestSha256": "d17151c1773056916998d9b3354b8fa36ae7bf178251d341f4455a9561143558"
     },
     "attestation": {
-      "path": "C:\\Users\\scara\\lane-work\\atlas\\.deployment-attestation\\request-server-environment.json",
-      "sha256": "eb7c1d7e876f17b3742d89ae4b224eea549aebe78f8b5f1b94597400931cb43d"
+      "path": ".deployment-attestation/request-server-environment.json",
+      "sha256": "c94c4b4e3272803a18d770c921f1a5917cfa18e00d386d6e3ceb7bc1a4aa626a"
     },
     "attestationProofPath": "spawn-env-construction-plus-readiness-guard",
     "serverLoginStatus": 200,
@@ -62,17 +62,17 @@ The complete untruncated observation record is the hash-referenced output JSON r
     "passed": true
   },
   "artifactInventory": [],
-  "started": "2026-12-16T16:00:13.229Z",
+  "started": "2026-12-16T16:52:36.437Z",
   "combos": {
     "inventory.csv": {
-      "purpose": "rc-g12-2026-12-16-1600-e798c5dc-inventory-csv",
+      "purpose": "rc-g12-2026-12-16-1652-d78c4fe0-inventory-csv",
       "status": 200,
       "byteLength": 54739,
       "sha256": "c0efa16928fdec58abccaa4022a264ddbfef0459e364f2f94d84584c8d60be4d",
       "contentType": "text/csv",
       "contentDisposition": "attachment; filename=\"synthetic-legal-inventory.csv\"",
       "artifact": {
-        "artifactPath": "2026-12-16-1600-e798c5dc/export-artifacts/inventory.csv",
+        "artifactPath": "2026-12-16-1652-d78c4fe0/export-artifacts/inventory.csv",
         "sha256": "c0efa16928fdec58abccaa4022a264ddbfef0459e364f2f94d84584c8d60be4d",
         "byteLength": 54739,
         "kind": "export-bytes",
@@ -93,22 +93,22 @@ The complete untruncated observation record is the hash-referenced output JSON r
         "afterHash": "c0efa16928fdec58abccaa4022a264ddbfef0459e364f2f94d84584c8d60be4d",
         "byteLength": "54739",
         "rowCount": "49",
-        "requestId": "003d6275-8981-40b9-8dbf-9d618a312312"
+        "requestId": "7f211083-7cdc-49eb-b10d-9c34c26a82a1"
       },
       "hashBound": true,
       "byteLengthBound": true,
       "requestIdUuidShape": true
     },
     "inventory.xlsx": {
-      "purpose": "rc-g12-2026-12-16-1600-e798c5dc-inventory-xlsx",
+      "purpose": "rc-g12-2026-12-16-1652-d78c4fe0-inventory-xlsx",
       "status": 200,
       "byteLength": 8296,
-      "sha256": "0d637671b80fa497eabc64a7cd499486ac384a762a2070b16f3d24066d3fab32",
+      "sha256": "0678f649808d8e3aad14ac8965295afad424c87238bbd0be5f1e2cdba13887ce",
       "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       "contentDisposition": "attachment; filename=\"synthetic-legal-inventory.xlsx\"",
       "artifact": {
-        "artifactPath": "2026-12-16-1600-e798c5dc/export-artifacts/inventory.xlsx",
-        "sha256": "0d637671b80fa497eabc64a7cd499486ac384a762a2070b16f3d24066d3fab32",
+        "artifactPath": "2026-12-16-1652-d78c4fe0/export-artifacts/inventory.xlsx",
+        "sha256": "0678f649808d8e3aad14ac8965295afad424c87238bbd0be5f1e2cdba13887ce",
         "byteLength": 8296,
         "kind": "export-bytes",
         "driver": "uat-g12",
@@ -125,25 +125,25 @@ The complete untruncated observation record is the hash-referenced output JSON r
       "responseCorrelationHeaders": {},
       "responseCorrelation": "not_exposed",
       "audit": {
-        "afterHash": "0d637671b80fa497eabc64a7cd499486ac384a762a2070b16f3d24066d3fab32",
+        "afterHash": "0678f649808d8e3aad14ac8965295afad424c87238bbd0be5f1e2cdba13887ce",
         "byteLength": "8296",
         "rowCount": "49",
-        "requestId": "8ddf04bc-28af-4154-9e6d-5caff3644246"
+        "requestId": "4fd0c2e4-b109-4300-8a0b-bc16742fa0bd"
       },
       "hashBound": true,
       "byteLengthBound": true,
       "requestIdUuidShape": true
     },
     "inventory.pdf": {
-      "purpose": "rc-g12-2026-12-16-1600-e798c5dc-inventory-pdf",
+      "purpose": "rc-g12-2026-12-16-1652-d78c4fe0-inventory-pdf",
       "status": 200,
       "byteLength": 25810,
-      "sha256": "97341196e5bee73ea95e2196cb318a5a997408a423fff8c28799a30485353267",
+      "sha256": "92ce6cc4443b2f4f7e1ef62a2a724c160a54cff9b4750a73a0d68f540ea29f66",
       "contentType": "application/pdf",
       "contentDisposition": "attachment; filename=\"synthetic-legal-inventory.pdf\"",
       "artifact": {
-        "artifactPath": "2026-12-16-1600-e798c5dc/export-artifacts/inventory.pdf",
-        "sha256": "97341196e5bee73ea95e2196cb318a5a997408a423fff8c28799a30485353267",
+        "artifactPath": "2026-12-16-1652-d78c4fe0/export-artifacts/inventory.pdf",
+        "sha256": "92ce6cc4443b2f4f7e1ef62a2a724c160a54cff9b4750a73a0d68f540ea29f66",
         "byteLength": 25810,
         "kind": "export-bytes",
         "driver": "uat-g12",
@@ -160,24 +160,24 @@ The complete untruncated observation record is the hash-referenced output JSON r
       "responseCorrelationHeaders": {},
       "responseCorrelation": "not_exposed",
       "audit": {
-        "afterHash": "97341196e5bee73ea95e2196cb318a5a997408a423fff8c28799a30485353267",
+        "afterHash": "92ce6cc4443b2f4f7e1ef62a2a724c160a54cff9b4750a73a0d68f540ea29f66",
         "byteLength": "25810",
         "rowCount": "49",
-        "requestId": "bb696ed5-0169-4d5c-beaf-48f52832cb13"
+        "requestId": "e1e320c2-89df-4c0b-9b53-7ff682b930a9"
       },
       "hashBound": true,
       "byteLengthBound": true,
       "requestIdUuidShape": true
     },
     "dependency_matrix.csv": {
-      "purpose": "rc-g12-2026-12-16-1600-e798c5dc-dependency_matrix-csv",
+      "purpose": "rc-g12-2026-12-16-1652-d78c4fe0-dependency_matrix-csv",
       "status": 200,
       "byteLength": 10682,
       "sha256": "7c5f97315def75441c7d3d62ab378c241ce72f39a40443a2808f92132efe6c7b",
       "contentType": "text/csv",
       "contentDisposition": "attachment; filename=\"synthetic-legal-dependency_matrix.csv\"",
       "artifact": {
-        "artifactPath": "2026-12-16-1600-e798c5dc/export-artifacts/dependency_matrix.csv",
+        "artifactPath": "2026-12-16-1652-d78c4fe0/export-artifacts/dependency_matrix.csv",
         "sha256": "7c5f97315def75441c7d3d62ab378c241ce72f39a40443a2808f92132efe6c7b",
         "byteLength": 10682,
         "kind": "export-bytes",
@@ -198,22 +198,22 @@ The complete untruncated observation record is the hash-referenced output JSON r
         "afterHash": "7c5f97315def75441c7d3d62ab378c241ce72f39a40443a2808f92132efe6c7b",
         "byteLength": "10682",
         "rowCount": "82",
-        "requestId": "2b7e149d-e0c5-446a-baa5-19271a89f779"
+        "requestId": "0ccc4f59-7daa-44c9-ba9d-6f31ce4448b8"
       },
       "hashBound": true,
       "byteLengthBound": true,
       "requestIdUuidShape": true
     },
     "dependency_matrix.xlsx": {
-      "purpose": "rc-g12-2026-12-16-1600-e798c5dc-dependency_matrix-xlsx",
+      "purpose": "rc-g12-2026-12-16-1652-d78c4fe0-dependency_matrix-xlsx",
       "status": 200,
       "byteLength": 4220,
-      "sha256": "21075ad975f8270d851ad255a10871608070b6ce346a2d5f11b49a01895fa053",
+      "sha256": "9f8bc7f93cc94bccb4b64ddab4047693b38db0f37581f1dbf9a4439801839dd5",
       "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       "contentDisposition": "attachment; filename=\"synthetic-legal-dependency_matrix.xlsx\"",
       "artifact": {
-        "artifactPath": "2026-12-16-1600-e798c5dc/export-artifacts/dependency_matrix.xlsx",
-        "sha256": "21075ad975f8270d851ad255a10871608070b6ce346a2d5f11b49a01895fa053",
+        "artifactPath": "2026-12-16-1652-d78c4fe0/export-artifacts/dependency_matrix.xlsx",
+        "sha256": "9f8bc7f93cc94bccb4b64ddab4047693b38db0f37581f1dbf9a4439801839dd5",
         "byteLength": 4220,
         "kind": "export-bytes",
         "driver": "uat-g12",
@@ -230,25 +230,25 @@ The complete untruncated observation record is the hash-referenced output JSON r
       "responseCorrelationHeaders": {},
       "responseCorrelation": "not_exposed",
       "audit": {
-        "afterHash": "21075ad975f8270d851ad255a10871608070b6ce346a2d5f11b49a01895fa053",
+        "afterHash": "9f8bc7f93cc94bccb4b64ddab4047693b38db0f37581f1dbf9a4439801839dd5",
         "byteLength": "4220",
         "rowCount": "82",
-        "requestId": "4173913a-2c94-4550-9174-546f10f201af"
+        "requestId": "42c5e8db-5cda-4790-84bc-f811af98e527"
       },
       "hashBound": true,
       "byteLengthBound": true,
       "requestIdUuidShape": true
     },
     "dependency_matrix.pdf": {
-      "purpose": "rc-g12-2026-12-16-1600-e798c5dc-dependency_matrix-pdf",
+      "purpose": "rc-g12-2026-12-16-1652-d78c4fe0-dependency_matrix-pdf",
       "status": 200,
       "byteLength": 22655,
-      "sha256": "3d6c88c3b026b6b5a1c8fb7a8f0c5bcd3b75d953be758a4a578640fbd479059c",
+      "sha256": "26caf4f460e9c7ae4bf6738db23075461d7abdb4b80ee31b616568fd478d0198",
       "contentType": "application/pdf",
       "contentDisposition": "attachment; filename=\"synthetic-legal-dependency_matrix.pdf\"",
       "artifact": {
-        "artifactPath": "2026-12-16-1600-e798c5dc/export-artifacts/dependency_matrix.pdf",
-        "sha256": "3d6c88c3b026b6b5a1c8fb7a8f0c5bcd3b75d953be758a4a578640fbd479059c",
+        "artifactPath": "2026-12-16-1652-d78c4fe0/export-artifacts/dependency_matrix.pdf",
+        "sha256": "26caf4f460e9c7ae4bf6738db23075461d7abdb4b80ee31b616568fd478d0198",
         "byteLength": 22655,
         "kind": "export-bytes",
         "driver": "uat-g12",
@@ -265,26 +265,26 @@ The complete untruncated observation record is the hash-referenced output JSON r
       "responseCorrelationHeaders": {},
       "responseCorrelation": "not_exposed",
       "audit": {
-        "afterHash": "3d6c88c3b026b6b5a1c8fb7a8f0c5bcd3b75d953be758a4a578640fbd479059c",
+        "afterHash": "26caf4f460e9c7ae4bf6738db23075461d7abdb4b80ee31b616568fd478d0198",
         "byteLength": "22655",
         "rowCount": "82",
-        "requestId": "55926c78-8d42-4f4b-bd44-2bea66944e1c"
+        "requestId": "caba2038-41c6-47a2-b992-0e6f0aa989a3"
       },
       "hashBound": true,
       "byteLengthBound": true,
       "requestIdUuidShape": true
     },
     "readiness.csv": {
-      "purpose": "rc-g12-2026-12-16-1600-e798c5dc-readiness-csv",
+      "purpose": "rc-g12-2026-12-16-1652-d78c4fe0-readiness-csv",
       "status": 200,
-      "byteLength": 237828,
-      "sha256": "c35fa5d882960cbf4ce1c1fa4e0c988900069aaeb854942f83fd32c58b170b0d",
+      "byteLength": 237437,
+      "sha256": "70185216529ddfc339aae2f00e0f6366db7fecb1fd1a86f0e70ee6a1f8435048",
       "contentType": "text/csv",
       "contentDisposition": "attachment; filename=\"synthetic-legal-readiness.csv\"",
       "artifact": {
-        "artifactPath": "2026-12-16-1600-e798c5dc/export-artifacts/readiness.csv",
-        "sha256": "c35fa5d882960cbf4ce1c1fa4e0c988900069aaeb854942f83fd32c58b170b0d",
-        "byteLength": 237828,
+        "artifactPath": "2026-12-16-1652-d78c4fe0/export-artifacts/readiness.csv",
+        "sha256": "70185216529ddfc339aae2f00e0f6366db7fecb1fd1a86f0e70ee6a1f8435048",
+        "byteLength": 237437,
         "kind": "export-bytes",
         "driver": "uat-g12",
         "report": "readiness",
@@ -300,26 +300,26 @@ The complete untruncated observation record is the hash-referenced output JSON r
       "responseCorrelationHeaders": {},
       "responseCorrelation": "not_exposed",
       "audit": {
-        "afterHash": "c35fa5d882960cbf4ce1c1fa4e0c988900069aaeb854942f83fd32c58b170b0d",
-        "byteLength": "237828",
+        "afterHash": "70185216529ddfc339aae2f00e0f6366db7fecb1fd1a86f0e70ee6a1f8435048",
+        "byteLength": "237437",
         "rowCount": "392",
-        "requestId": "201a2639-108c-4f9a-8b8a-9f4fecdf0cca"
+        "requestId": "96a2cabd-3c84-44ec-a633-ca872d25c617"
       },
       "hashBound": true,
       "byteLengthBound": true,
       "requestIdUuidShape": true
     },
     "readiness.xlsx": {
-      "purpose": "rc-g12-2026-12-16-1600-e798c5dc-readiness-xlsx",
+      "purpose": "rc-g12-2026-12-16-1652-d78c4fe0-readiness-xlsx",
       "status": 200,
-      "byteLength": 34408,
-      "sha256": "c4bba3eebb06cd33431ea82ce9b582d0b21ccf308502cbc9ca3b59217f317448",
+      "byteLength": 34455,
+      "sha256": "fba24efe888ed640c3c7aa19168131ff05a635a000eb93df1a214d259969d3ca",
       "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       "contentDisposition": "attachment; filename=\"synthetic-legal-readiness.xlsx\"",
       "artifact": {
-        "artifactPath": "2026-12-16-1600-e798c5dc/export-artifacts/readiness.xlsx",
-        "sha256": "c4bba3eebb06cd33431ea82ce9b582d0b21ccf308502cbc9ca3b59217f317448",
-        "byteLength": 34408,
+        "artifactPath": "2026-12-16-1652-d78c4fe0/export-artifacts/readiness.xlsx",
+        "sha256": "fba24efe888ed640c3c7aa19168131ff05a635a000eb93df1a214d259969d3ca",
+        "byteLength": 34455,
         "kind": "export-bytes",
         "driver": "uat-g12",
         "report": "readiness",
@@ -335,7 +335,7 @@ The complete untruncated observation record is the hash-referenced output JSON r
       "responseCorrelationHeaders": {},
       "responseCorrelation": "not_exposed",
       "audit": {
-        "afterHash": "c4bba3eebb06cd33431ea82ce
+        "afterHash": "fba24efe888ed640c3c7aa19168131ff05a635a000eb93df1a214d259969d3c
 ```
 
 ## Screenshots / artifacts

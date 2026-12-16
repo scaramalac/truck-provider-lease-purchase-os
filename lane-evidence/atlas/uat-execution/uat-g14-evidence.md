@@ -1,12 +1,12 @@
 # UAT-G14 execution evidence
 
-**Authority:** render_only — this markdown is a rendering of the machine output JSON and carries no verdict authority. The authoritative RC-G24 record is the schema-versioned machine output JSON referenced below (sha256 `7242d4b13fe0bba6228bf5146133043abcd870420a746050d63d891e72484377`). Disposition adjudication is the rollup consumer's function, computed from structured machine fields — never from this document.
-**Commit under test:** e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250 (measured at execution time; tree state clean)
-**Environment:** lease_purchase_os_rc_e8b65f1f, migration head 0245_pf_res_posting_activation_lifecycle_repair.sql (manifest sha256 628fd8263eb53476…, exact-match=true), clean tree at e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250, build UKXonuORTZiYPFSbZ4Xlj, http://127.0.0.1:3110, node v24.15.0, playwright 1.65.2, win32/x64
-**Run:** driver `exec-g14-v2`, runId `2026-12-16-1620-211afd5c`
-**Preflight:** passed=true, mutating=true, synthetic canary=pass, server attestation sha256 68a3fb5ba43e6307…
+**Authority:** render_only — this markdown is a rendering of the machine output JSON and carries no verdict authority. The authoritative RC-G24 record is the schema-versioned machine output JSON referenced below (sha256 `7ce1bf5110c777fe575165c598e7c3fb8b1d395a2ac6710f1f249316842f3b6e`). Disposition adjudication is the rollup consumer's function, computed from structured machine fields — never from this document.
+**Commit under test:** 31c701a12a2a420d342cf4871f8e5a91a838a88a (measured at execution time; tree state clean)
+**Environment:** lease_purchase_os_rc_31c701a1, migration head 0246_pfres_erratum_pairing_ordering_activation.sql (manifest sha256 d17151c177305691…, exact-match=true), clean tree at 31c701a12a2a420d342cf4871f8e5a91a838a88a, build PLSR79JGDLPA8_DDbuJ_7, http://127.0.0.1:3110, node v24.15.0, playwright 1.65.2, win32/x64
+**Run:** driver `uat-g14`, runId `2026-12-16-1703-ec914024`
+**Preflight:** passed=true, mutating=true, synthetic canary=pass, server attestation sha256 c94c4b4e3272803a…
 **Executor:** atlas lane automated harness + manual review of rendered output (synthetic/nonproduction)
-**Started:** undefined  **Finished:** undefined  **Measured at:** 2026-12-16T16:20:20.919Z
+**Started:** undefined  **Finished:** undefined  **Measured at:** 2026-12-16T17:03:38.848Z
 
 ## Observed vs expected
 
@@ -14,47 +14,47 @@
 
 ## Raw observations
 
-Full driver output JSON: `out-exec-g14-v2-2026-12-16-1620-211afd5c.json` — sha256 `7242d4b13fe0bba6228bf5146133043abcd870420a746050d63d891e72484377`, 16029 bytes.
+Full driver output JSON: `out-uat-g14-2026-12-16-1703-ec914024.json` — sha256 `7ce1bf5110c777fe575165c598e7c3fb8b1d395a2ac6710f1f249316842f3b6e`, 15987 bytes.
 The complete untruncated observation record is the hash-referenced output JSON retained in the run output directory; below is a compact structured extract.
 
 ```json
 {
   "schemaVersion": "uat-harness-v2-run/1",
-  "runId": "2026-12-16-1620-211afd5c",
-  "driver": "exec-g14-v2",
+  "runId": "2026-12-16-1703-ec914024",
+  "driver": "uat-g14",
   "mode": null,
-  "commitSha": "e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250",
+  "commitSha": "31c701a12a2a420d342cf4871f8e5a91a838a88a",
   "environment": {
-    "commit": "e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250",
+    "commit": "31c701a12a2a420d342cf4871f8e5a91a838a88a",
     "treeState": "clean",
     "branch": "devin/phase11-ancillary-election-consent",
     "nodeVersion": "v24.15.0",
     "platform": "win32/x64",
     "baseUrl": "http://127.0.0.1:3110",
-    "dbName": "lease_purchase_os_rc_e8b65f1f",
-    "buildId": "UKXonuORTZiYPFSbZ4Xlj",
+    "dbName": "lease_purchase_os_rc_31c701a1",
+    "buildId": "PLSR79JGDLPA8_DDbuJ_7",
     "playwrightVersion": "1.65.2",
-    "measuredAt": "2026-12-16T16:20:20.919Z"
+    "measuredAt": "2026-12-16T17:03:38.848Z"
   },
   "preflight": {
     "mutating": true,
-    "checkedAt": "2026-12-16T16:20:20.303Z",
-    "commit": "e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250",
+    "checkedAt": "2026-12-16T17:03:37.916Z",
+    "commit": "31c701a12a2a420d342cf4871f8e5a91a838a88a",
     "treeState": "clean",
-    "buildId": "UKXonuORTZiYPFSbZ4Xlj",
+    "buildId": "PLSR79JGDLPA8_DDbuJ_7",
     "syntheticCanary": "pass",
     "organizationCanary": "pass",
     "migrationManifest": {
-      "plannedCount": 239,
-      "appliedCount": 239,
+      "plannedCount": 240,
+      "appliedCount": 240,
       "exactMatch": true,
       "mismatches": [],
-      "migrationHead": "0245_pf_res_posting_activation_lifecycle_repair.sql",
-      "manifestSha256": "628fd8263eb53476e7ac432d1c3ab0507e83a336184a40610cbb9216802bd536"
+      "migrationHead": "0246_pfres_erratum_pairing_ordering_activation.sql",
+      "manifestSha256": "d17151c1773056916998d9b3354b8fa36ae7bf178251d341f4455a9561143558"
     },
     "attestation": {
-      "path": "C:\\Users\\scara\\lane-work\\atlas\\.deployment-attestation\\request-server-environment.json",
-      "sha256": "68a3fb5ba43e630764702fb7dbab7faf72e1f3e6e0e1f04c4b0016ae3603fbbf"
+      "path": ".deployment-attestation/request-server-environment.json",
+      "sha256": "c94c4b4e3272803a18d770c921f1a5917cfa18e00d386d6e3ceb7bc1a4aa626a"
     },
     "attestationProofPath": "spawn-env-construction-plus-readiness-guard",
     "serverLoginStatus": 200,
@@ -272,7 +272,8 @@ The complete untruncated observation record is the hash-referenced output JSON r
         "sqlExitStatus": 0,
         "accepted": true,
         "stderrSha256": "aa80804ae0ddee3d6e2d2d0fbd4204fcc3222a5ffab3af5cde913f81749ee651",
-        "stderrFirstLine":
+        "stderrFirstLine": "BEGIN\r",
+        "transactionStateProof
 ```
 
 ## Screenshots / artifacts

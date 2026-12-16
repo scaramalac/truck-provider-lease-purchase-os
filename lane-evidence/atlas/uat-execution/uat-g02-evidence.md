@@ -1,12 +1,12 @@
 # UAT-G02 execution evidence
 
-**Authority:** render_only — this markdown is a rendering of the machine output JSON and carries no verdict authority. The authoritative RC-G24 record is the schema-versioned machine output JSON referenced below (sha256 `25b518f3851fee84268b0d01b46815ef5c460f712fca0b905547ff72241a301f`). Disposition adjudication is the rollup consumer's function, computed from structured machine fields — never from this document.
-**Commit under test:** e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250 (measured at execution time; tree state clean)
-**Environment:** lease_purchase_os_rc_e8b65f1f, migration head 0245_pf_res_posting_activation_lifecycle_repair.sql (manifest sha256 628fd8263eb53476…, exact-match=true), clean tree at e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250, build UKXonuORTZiYPFSbZ4Xlj, http://127.0.0.1:3110, node v24.15.0, playwright 1.65.2, win32/x64
-**Run:** driver `uat-g00-g03`, runId `2026-12-16-1609-f0e5bc7a`
-**Preflight:** passed=true, mutating=true, synthetic canary=pass, server attestation sha256 eb7c1d7e876f17b3…
+**Authority:** render_only — this markdown is a rendering of the machine output JSON and carries no verdict authority. The authoritative RC-G24 record is the schema-versioned machine output JSON referenced below (sha256 `655fb9bad9a586fa67aa692e50ce9ed4bc9c25607e16decc9403a85b1c4ef278`). Disposition adjudication is the rollup consumer's function, computed from structured machine fields — never from this document.
+**Commit under test:** 31c701a12a2a420d342cf4871f8e5a91a838a88a (measured at execution time; tree state clean)
+**Environment:** lease_purchase_os_rc_31c701a1, migration head 0246_pfres_erratum_pairing_ordering_activation.sql (manifest sha256 d17151c177305691…, exact-match=true), clean tree at 31c701a12a2a420d342cf4871f8e5a91a838a88a, build PLSR79JGDLPA8_DDbuJ_7, http://127.0.0.1:3110, node v24.15.0, playwright 1.65.2, win32/x64
+**Run:** driver `uat-g00-g03`, runId `2026-12-16-1700-0bf8bd42`
+**Preflight:** passed=true, mutating=true, synthetic canary=pass, server attestation sha256 c94c4b4e3272803a…
 **Executor:** atlas lane automated harness + manual review of rendered output (synthetic/nonproduction)
-**Started:** 2026-12-16T16:09:51.674Z  **Finished:** 2026-12-16T16:10:38.185Z  **Measured at:** 2026-12-16T16:09:49.929Z
+**Started:** 2026-12-16T17:00:36.911Z  **Finished:** 2026-12-16T17:01:06.618Z  **Measured at:** 2026-12-16T17:00:36.156Z
 
 ## Observed vs expected
 
@@ -14,47 +14,47 @@
 
 ## Raw observations
 
-Full driver output JSON: `out-uat-g00-g03-2026-12-16-1609-f0e5bc7a.json` — sha256 `25b518f3851fee84268b0d01b46815ef5c460f712fca0b905547ff72241a301f`, 7302 bytes.
+Full driver output JSON: `out-uat-g00-g03-2026-12-16-1700-0bf8bd42.json` — sha256 `655fb9bad9a586fa67aa692e50ce9ed4bc9c25607e16decc9403a85b1c4ef278`, 7264 bytes.
 The complete untruncated observation record is the hash-referenced output JSON retained in the run output directory; below is a compact structured extract.
 
 ```json
 {
   "schemaVersion": "uat-harness-v2-run/1",
-  "runId": "2026-12-16-1609-f0e5bc7a",
+  "runId": "2026-12-16-1700-0bf8bd42",
   "driver": "uat-g00-g03",
   "mode": null,
-  "commitSha": "e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250",
+  "commitSha": "31c701a12a2a420d342cf4871f8e5a91a838a88a",
   "environment": {
-    "commit": "e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250",
+    "commit": "31c701a12a2a420d342cf4871f8e5a91a838a88a",
     "treeState": "clean",
     "branch": "devin/phase11-ancillary-election-consent",
     "nodeVersion": "v24.15.0",
     "platform": "win32/x64",
     "baseUrl": "http://127.0.0.1:3110",
-    "dbName": "lease_purchase_os_rc_e8b65f1f",
-    "buildId": "UKXonuORTZiYPFSbZ4Xlj",
+    "dbName": "lease_purchase_os_rc_31c701a1",
+    "buildId": "PLSR79JGDLPA8_DDbuJ_7",
     "playwrightVersion": "1.65.2",
-    "measuredAt": "2026-12-16T16:09:49.929Z"
+    "measuredAt": "2026-12-16T17:00:36.156Z"
   },
   "preflight": {
     "mutating": true,
-    "checkedAt": "2026-12-16T16:09:48.407Z",
-    "commit": "e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250",
+    "checkedAt": "2026-12-16T17:00:35.543Z",
+    "commit": "31c701a12a2a420d342cf4871f8e5a91a838a88a",
     "treeState": "clean",
-    "buildId": "UKXonuORTZiYPFSbZ4Xlj",
+    "buildId": "PLSR79JGDLPA8_DDbuJ_7",
     "syntheticCanary": "pass",
     "organizationCanary": "pass",
     "migrationManifest": {
-      "plannedCount": 239,
-      "appliedCount": 239,
+      "plannedCount": 240,
+      "appliedCount": 240,
       "exactMatch": true,
       "mismatches": [],
-      "migrationHead": "0245_pf_res_posting_activation_lifecycle_repair.sql",
-      "manifestSha256": "628fd8263eb53476e7ac432d1c3ab0507e83a336184a40610cbb9216802bd536"
+      "migrationHead": "0246_pfres_erratum_pairing_ordering_activation.sql",
+      "manifestSha256": "d17151c1773056916998d9b3354b8fa36ae7bf178251d341f4455a9561143558"
     },
     "attestation": {
-      "path": "C:\\Users\\scara\\lane-work\\atlas\\.deployment-attestation\\request-server-environment.json",
-      "sha256": "eb7c1d7e876f17b3742d89ae4b224eea549aebe78f8b5f1b94597400931cb43d"
+      "path": ".deployment-attestation/request-server-environment.json",
+      "sha256": "c94c4b4e3272803a18d770c921f1a5917cfa18e00d386d6e3ceb7bc1a4aa626a"
     },
     "attestationProofPath": "spawn-env-construction-plus-readiness-guard",
     "serverLoginStatus": 200,
@@ -63,57 +63,57 @@ The complete untruncated observation record is the hash-referenced output JSON r
   },
   "artifactInventory": [
     {
-      "artifactPath": "2026-12-16-1609-f0e5bc7a/g00-00-post-login.png",
+      "artifactPath": "2026-12-16-1700-0bf8bd42/g00-00-post-login.png",
       "sha256": "8935f1a7bec70d9f8bcdf3d85f09f0e83d79324bb80bd08ad2763e5c59337d9a",
       "byteLength": 146700,
       "kind": "screenshot",
       "driver": "uat-g00-g03"
     },
     {
-      "artifactPath": "2026-12-16-1609-f0e5bc7a/g00-01-legal-workflows-command-center.png",
-      "sha256": "967acdfb5417b9a7af5e42ff2c3cfdf0b9e787edc7a02e89d81f11358d35f130",
-      "byteLength": 746965,
+      "artifactPath": "2026-12-16-1700-0bf8bd42/g00-01-legal-workflows-command-center.png",
+      "sha256": "0c41a4e42e8874d97d662c6e3728fc0f50930e61df4d7e91d0549af00d863659",
+      "byteLength": 744120,
       "kind": "screenshot",
       "driver": "uat-g00-g03"
     },
     {
-      "artifactPath": "2026-12-16-1609-f0e5bc7a/g00-02-workflow-detail.png",
-      "sha256": "218840006476aa55a746e007d401c032b82fdf2b0065e98be8fd5cb4f00dab24",
-      "byteLength": 2800049,
+      "artifactPath": "2026-12-16-1700-0bf8bd42/g00-02-workflow-detail.png",
+      "sha256": "65005ddafb61d5c75ab24f0496cc3f2d6caf93c9992c4f8e5afaac319e8bddb8",
+      "byteLength": 2795668,
       "kind": "screenshot",
       "driver": "uat-g00-g03"
     },
     {
-      "artifactPath": "2026-12-16-1609-f0e5bc7a/g01-01-workflow-status.png",
-      "sha256": "218840006476aa55a746e007d401c032b82fdf2b0065e98be8fd5cb4f00dab24",
-      "byteLength": 2800049,
+      "artifactPath": "2026-12-16-1700-0bf8bd42/g01-01-workflow-status.png",
+      "sha256": "65005ddafb61d5c75ab24f0496cc3f2d6caf93c9992c4f8e5afaac319e8bddb8",
+      "byteLength": 2795668,
       "kind": "screenshot",
       "driver": "uat-g00-g03"
     },
     {
-      "artifactPath": "2026-12-16-1609-f0e5bc7a/g02-01-missing-docs-card.png",
-      "sha256": "ebbdde13a5e6ff30d0bef1eb9014d8ea73459e1d2733333031752ce96cd5225d",
-      "byteLength": 747448,
+      "artifactPath": "2026-12-16-1700-0bf8bd42/g02-01-missing-docs-card.png",
+      "sha256": "225a3dce7a21b92b597437ceef7914eb10fcf073043ca1502b176b7cf8fa381d",
+      "byteLength": 744616,
       "kind": "screenshot",
       "driver": "uat-g00-g03"
     },
     {
-      "artifactPath": "2026-12-16-1609-f0e5bc7a/g03-01-after-recalculate.png",
-      "sha256": "3da4b95d3dbaf28d5fa1691572508b388089d98acb27c352e4d8dca1bc8498c4",
-      "byteLength": 2800136,
+      "artifactPath": "2026-12-16-1700-0bf8bd42/g03-01-after-recalculate.png",
+      "sha256": "939b2e19812be8a5a406872893af69893e4a89ee2417339e4abc091c461764ab",
+      "byteLength": 2793172,
       "kind": "screenshot",
       "driver": "uat-g00-g03"
     }
   ],
-  "started": "2026-12-16T16:09:51.674Z",
+  "started": "2026-12-16T17:00:36.911Z",
   "scripts": {},
   "login": {
     "landingUrl": "Skip to main content Truck Provider OS Truck Provider LLC development synthetic data EXECUTIVE INTEL",
     "settledUrl": "http://127.0.0.1:3110/dashboard"
   },
   "g00": {
-    "orgId": "ea340fa3-024c-4108-882e-beb84c9f9a4e",
-    "workflowId": "07b90414-837c-4248-b912-7db79d5026c4",
+    "orgId": "4161d1fd-67be-4253-87ff-625436c46df8",
+    "workflowId": "d498f04a-26f0-4903-acb9-dfce0e80c0e1",
     "organizationName": "Truck Provider LLC",
     "manifestEntries": "49",
     "checklistRowCounts": "49|49",
@@ -178,7 +178,7 @@ The complete untruncated observation record is the hash-referenced output JSON r
     "hashAfter": "ba70435d6dbcda305a68621d7962a6747af540db7695244c0f33b61b6789c9d2",
     "resolutionEvents": "0"
   },
-  "finished": "2026-12-16T16:10:38.185Z"
+  "finished": "2026-12-16T17:01:06.618Z"
 }
 ```
 
