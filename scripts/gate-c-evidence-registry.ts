@@ -806,7 +806,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-009",
     file: "lib/integrations/datatruck-import.ts",
-    line: 186,
+    line: 192,
     sqlSha256: "5a3e2acb8191a9167197f9ca44c21248703f196a7c22f819148d9c6d2d369258",
     wrapper: "mixed",
     targetTables: [],
@@ -823,7 +823,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-010",
     file: "lib/integrations/datatruck-import.ts",
-    line: 197,
+    line: 203,
     sqlSha256: "2c081d06e926c62be94ea1c1227d96c3c5aa91c8d6c4ac45a6f323c3ad0c8364",
     wrapper: "mixed",
     targetTables: [],
@@ -840,7 +840,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-011",
     file: "lib/integrations/datatruck-import.ts",
-    line: 213,
+    line: 219,
     sqlSha256: "a0949c6d3fa3a2250965d1252d667f515b6760f84acbd212cff75c15c47ee4cd",
     wrapper: "mixed",
     targetTables: [],
@@ -857,7 +857,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-012",
     file: "lib/integrations/datatruck-import.ts",
-    line: 220,
+    line: 226,
     sqlSha256: "2c081d06e926c62be94ea1c1227d96c3c5aa91c8d6c4ac45a6f323c3ad0c8364",
     wrapper: "mixed",
     targetTables: [],
