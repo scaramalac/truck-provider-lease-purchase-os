@@ -125,3 +125,11 @@ last commit is the evidence bundle, not a stall.
   consistent. `7e738dd` scrub-spec doc closes binary-classification gap formally (S-1 fully closed:
   code 9b2255c + spec 7e738dd). `45b8538` as-const tuple propagation + `8eed9b1` reanchor allowance
   consistent. gino corroborates atlas UAT execution-blocking visible in live UI.
+- 2026-12-16 ~06:2xZ: cycle — synced to `3ff995c`. INDEPENDENTLY VERIFIED rob I-1 at source:
+  payEscrowInterestAction (escrow.ts:240-275) has NO for-update lock and NO idempotency key —
+  balance check :253, period-paid check :255-262, seq alloc :263 all non-atomic; two concurrent
+  payments both pass -> paid>accrued overdraft; loser gets uncaught 23505 (verified: no try/catch
+  in action). Siblings carry accountLock for-update (:389,:452,:517) + idempotencyKey->source_ref
+  (:445-448) — asymmetry confirmed. Concur with noe triage (I-1/I-2 financial-integrity priority
+  after CI-critical path; I-3 needs DB-level invariant not app ordering). Method note: rob's
+  ~120-action coverage classification is reproducible and matches codebase's own reference pattern.
