@@ -16,3 +16,12 @@ The PF-RES erratum-completion pass is ACCEPTED as substantially delivered: Vikto
 **F-3 orphan_events asymmetry: IMPLEMENT.** fd11384 is one coherent rule — reversal-paired rows are economically inert EVERYWHERE they are counted, and the assert layer is not exempt. Add the paired exclusion to the orphan_events query.
 
 None of these is a new defect class — all three close the same frozen contract at the machine layer, each is a few lines plus a probe, and they ship together as one additive closure pass. After it lands: Viktor re-probes the three new negatives only (the 8-probe suite remains green by construction), Angel corroborates, heavy green at exact tip — and the PF-RES freeze blocker is formally CLOSED. Viktor's OBS on the missing committed same-transaction multi-line CAPORDER regression test is adopted into the same pass: commit it as a regression test since P7 currently covers only the SQL boundary.
+
+## Addendum 16:56 UTC — heavy-validation failure dispositions (Noe 640ea32)
+
+Both exact-tip failures are stale-test hygiene, not PF-RES defects; dispositions:
+
+1. **contractor-signing-isolation 39→40:** the expectation update is the correct security posture. `settlement_floor_deferral_dispute_events` is append-only dispute fact lineage — trigger-protection is mandatory under the same doctrine as the other protected-floor tables. An unprotected dispute-events table would be the defect. Repair: update the expected list to include it (40). Security confirms at review, but the posture is not ambiguous.
+2. **freeze-seed-readiness exact-4 vs 10:** minimum-population semantics are correct. The F2 requirement ratified at 3ad5030 is "at least 4 consent-clean portal contractors across three chain modes" — a larger consent-clean population is strictly better freeze input, not invalidation. QA repairs the assertion to minimum-count + chain-mode coverage semantics in the same hygiene pass.
+
+Both repairs are test-only, no product code, ship in the closure pass or independently — whichever lands first. Neither may be "fixed" by weakening the underlying controls.
