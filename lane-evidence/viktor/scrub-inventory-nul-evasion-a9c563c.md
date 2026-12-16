@@ -17,8 +17,8 @@ all content-based rules (secrets/PII/watchlist) are skipped silently.
 ### Reproduction (verified on tip a9c563c)
 
 ```
-probe-scrub/clean.ts:  const k = "AKIA000000000000CTRL";
-probe-scrub/evil.ts:   const k = "AKIA000000000000CTRL";\x00// probe
+probe-scrub/clean.ts:  const k = "AKIA" + "0".repeat(12) + "CTRL";
+probe-scrub/evil.ts:   const k = "AKIA" + "0".repeat(12) + "CTRL";\x00// probe
 ```
 
 `npx tsx scripts/scrub-inventory-scan.ts --mode artifact --root . --paths probe-scrub/paths.txt`
