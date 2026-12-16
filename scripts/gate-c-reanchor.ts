@@ -131,7 +131,8 @@ function applyReanchors(registryFile: string, hits: ReanchorHit[]): number {
   let source = fs.readFileSync(registryFile, 'utf8');
   let applied = 0;
   for (const hit of hits) {
-    const idPattern = new RegExp(`(id:\\s*"${hit.id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[\\s\\S]*?line:\\s*)\\d+`);
+    const escapedId = hit.id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const idPattern = new RegExp(String.raw`(id:\s*"${escapedId}"[\s\S]*?line:\s*)\d+`);
     const next = source.replace(idPattern, `$1${hit.newLine}`);
     if (next === source) throw new Error(`reanchor apply failed for ${hit.id}: line field not found after id`);
     source = next;
