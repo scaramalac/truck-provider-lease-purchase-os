@@ -15,3 +15,4 @@
 2026-12-16T12:03:42Z item-2 area-4 status=validation-pass financial-scenario lifecycle suite exact 8/8 pass plus 20/20 domain pair; typecheck/eslint/Gate-C/secrets/host-path/CI scans exit 0; preparing direct evidence commit then rebase
 2026-12-16T12:17:27Z item-2 area-4 status=complete financial-scenario lifecycle boundary suite pushed in 1d57cb9; evidence=financial-scenario-lifecycle-validation.md; next=ancillary-catalog-transformation
 2026-12-16T12:20:27Z item-2 area-5 status=in-progress ancillary catalog scenario transformation pure boundary suite started; pinning exact normalization/default/precedence matrices
+2026-12-16T12:47:19Z item-2 area-5 status=complete ancillary-catalog transformation pure boundary suite pushed in bb82da9; evidence=ancillary-catalog-scenario-validation.md; final-tip validation 9/9 typecheck/scans exit 0; next=legal-fact-derivation
