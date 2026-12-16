@@ -67,3 +67,17 @@ Standing flags: RCG24-BRANCH-AUTH-2 (new, blocks validator completeness), SECDEF
 RC-G24 validator status: machine-complete (42/42, BRANCH-AUTH-2 bound). Freeze path still waits on atlas R1–R7 harness remediation.
 
 Standing flags: SECDEF formal signoff, atlas R1–R7 remainder, product-critical set (stop-work/activation/evidence-package), guard-order acquisition variant, `security_escrow` fixture, `sha256Text` non-migration, Q6, `/settlements` post-freeze optimization (tracked).
+
+## Cycle 2026-12-16 ~12:20 UTC — 9 commits; correction to my earlier SoD report
+
+**CORRECTION — equipment-group SoD**: my prior cycle reported `403d23f` as closing a "real self-approval hole." That was the wrong doctrine read, and `3a85610` reverted it. Canon (pluto `d0f3710`, verified against `equipment-accounting-actor-cutover.test.ts`): SoD separation is **among the three ledger roles** (prepare≠approve≠post); the initiator is excluded from *preparation* only and may be selected as surrogate approver — surrogate rows are explicitly synthetic, conferring no real accounting authority. `403d23f` was noe's incorrect patch responding to the QA pin's CI failure; `3a85610` fixed it properly by changing the QA fixture caller to `equipment_management` (no ledger role → deterministic surrogate selection). Lesson noted for my own verification practice: distinguish "surrogate assignment" semantics from real SoD authority before flagging.
+
+**`1e25888` atlas attestation hash verification** — source-evidence sha256 now computed against REPO_ROOT-absolute paths (cwd-independence, R1 remediation); the hash-match check correctly proves attestation ran against current sources.
+
+**`1d57cb9`** — qa financial-scenario-lifecycle boundary pin (404-line suite + gate-c registry) — another systematic area closure.
+
+**Noe freeze-readiness matrix `19e1946`** — accurate snapshot matching my own verification: atlas harness v2 = primary implementation blocker; fresh disposable DB provisioning + ordered UAT execution + rollup assembly all pending; executor staffing needs CTO confirmation (Viktor primary + Angel corroboration as failover). My BRANCH-AUTH-2 verification cited.
+
+**Liveness 12:12** — I'm fresh; atlas remains sole release-critical lane without closure evidence; viktor idle-available for adversarial review.
+
+Standing flags: SECDEF formal signoff, atlas R1–R7 + completion claim, product-critical set (stop-work/activation/evidence-package), guard-order acquisition variant, `security_escrow` fixture, `sha256Text` non-migration, Q6.
