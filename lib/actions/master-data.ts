@@ -71,26 +71,33 @@ export async function assignEquipmentAction(formData: FormData) {
   const equipmentId = String(formData.get('equipmentId') ?? '');
   const contractorId = String(formData.get('contractorId') ?? '');
   if (!equipmentId || !contractorId) redirect('/equipment?error=missing-assignment');
-  let contractorBlocked = false;
+  let rejection: 'contractor' | 'equipment' | null = null;
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
       const result = await db.query<{ id: string }>(
         `insert into equipment_assignments(organization_id,equipment_unit_id,contractor_id,status,assignment_reason)
          select $1,$2,$3,'active','manual synthetic assignment'
          where exists(select 1 from contractors where organization_id=$1 and id=$3 and status not in ('terminated','suspended','completed','post_title_retention'))
+           and exists(select 1 from equipment_units where organization_id=$1 and id=$2 and status='available')
          returning id`,
         [context.organizationId, equipmentId, contractorId]
       );
       if (!result.rows[0]) {
-        contractorBlocked = true;
+        const diagnosis = await db.query<{ contractor_active: boolean }>(
+          `select exists(select 1 from contractors where organization_id=$1 and id=$3 and status not in ('terminated','suspended','completed','post_title_retention')) contractor_active`,
+          [context.organizationId, equipmentId, contractorId]
+        );
+        rejection = diagnosis.rows[0] && !diagnosis.rows[0].contractor_active ? 'contractor' : 'equipment';
         return;
       }
-      await db.query(`update equipment_units set status='assigned',updated_at=now() where id=$1 and organization_id=$2`, [equipmentId, context.organizationId]);
+      const flip = await db.query(`update equipment_units set status='assigned',updated_at=now() where id=$1 and organization_id=$2 and status='available'`, [equipmentId, context.organizationId]);
+      if (flip.rowCount !== 1) throw new Error('equipment unit availability transitioned concurrently with assignment');
       await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'equipment.assigned', entityType: 'equipment_assignment', entityId: result.rows[0]!.id }, db);
     });
   } catch {
     redirect('/equipment?error=assignment-conflict');
   }
-  if (contractorBlocked) redirect('/equipment?error=contractor-not-active');
+  if (rejection === 'contractor') redirect('/equipment?error=contractor-not-active');
+  if (rejection === 'equipment') redirect('/equipment?error=equipment-not-available');
   redirect('/equipment');
 }

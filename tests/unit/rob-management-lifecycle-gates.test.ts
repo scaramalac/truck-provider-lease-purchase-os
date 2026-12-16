@@ -56,13 +56,13 @@ function form(input: Record<string, string>) {
   return data;
 }
 
-function fakeDb(handlers: Array<[match: RegExp, rows: Record<string, unknown>[]]>) {
+function fakeDb(handlers: Array<[match: RegExp, rows: Record<string, unknown>[], extra?: Record<string, unknown>]>) {
   const calls: string[] = [];
   const db = {
     calls,
     query: vi.fn(async (sql: string) => {
       calls.push(sql);
-      for (const [match, rows] of handlers) if (match.test(sql)) return { rows };
+      for (const [match, rows, extra] of handlers) if (match.test(sql)) return { rows, ...extra };
       return { rows: [] };
     })
   };
@@ -100,7 +100,10 @@ describe('DEFECT-E: assignEquipmentAction blocks new assignments on non-writable
     ['post_title_retention'],
     ['missing']
   ])('denies a new equipment assignment for %s contractor', async () => {
-    const db = fakeDb([[/insert into equipment_assignments/i, []]]);
+    const db = fakeDb([
+      [/insert into equipment_assignments/i, []],
+      [/select exists\(select 1 from contractors/i, [{ contractor_active: false }]]
+    ]);
     mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
     await expect(assignEquipmentAction(form({ equipmentId: uuid1, contractorId: uuid2 })))
       .rejects.toThrow('redirect:/equipment?error=contractor-not-active');
@@ -108,7 +111,10 @@ describe('DEFECT-E: assignEquipmentAction blocks new assignments on non-writable
   });
 
   it('gates the assignment insert atomically on contractor writability', async () => {
-    const db = fakeDb([[/insert into equipment_assignments/i, [{ id: 'assign-1' }]]]);
+    const db = fakeDb([
+      [/insert into equipment_assignments/i, [{ id: 'assign-1' }]],
+      [/update equipment_units set status='assigned'/i, [], { rowCount: 1 }]
+    ]);
     mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
     await expect(assignEquipmentAction(form({ equipmentId: uuid1, contractorId: uuid2 })))
       .rejects.toThrow('redirect:/equipment');
@@ -116,6 +122,27 @@ describe('DEFECT-E: assignEquipmentAction blocks new assignments on non-writable
     expect(insert).toMatch(/select \$1,\$2,\$3/i);
     expect(insert).toMatch(/where exists\(select 1 from contractors/i);
     expect(insert).toMatch(/status not in \('terminated','suspended','completed','post_title_retention'\)/i);
+  });
+
+  it('distinguishes unit-unavailability from contractor-ineligibility with the equipment-not-available redirect', async () => {
+    const db = fakeDb([
+      [/insert into equipment_assignments/i, []],
+      [/select exists\(select 1 from contractors/i, [{ contractor_active: true }]]
+    ]);
+    mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
+    await expect(assignEquipmentAction(form({ equipmentId: uuid1, contractorId: uuid2 })))
+      .rejects.toThrow('redirect:/equipment?error=equipment-not-available');
+    expect(db.calls.some((sql) => /update equipment_units set status='assigned'/i.test(sql))).toBe(false);
+  });
+
+  it('rolls the assignment back when the conditional unit flip loses a concurrent availability transition', async () => {
+    const db = fakeDb([
+      [/insert into equipment_assignments/i, [{ id: 'assign-1' }]],
+      [/update equipment_units set status='assigned'/i, [], { rowCount: 0 }]
+    ]);
+    mocks.withDbContext.mockImplementation(async (_ctx: unknown, fn: (d: typeof db) => Promise<unknown>) => fn(db));
+    await expect(assignEquipmentAction(form({ equipmentId: uuid1, contractorId: uuid2 })))
+      .rejects.toThrow('redirect:/equipment?error=assignment-conflict');
   });
 });
 
