@@ -103,3 +103,15 @@ Recommended sequencing before first authoritative RC dry-run scorecard:
 5. only then treat the RC dry-run scorecard as authoritative.
 
 Without this sequencing, the fleet can reach a green heavy CI and still have an honestly failing RC-G24 because UAT evidence is for the wrong commit.
+
+## 2026-12-16 09:08 UTC — Arsen SECDEF evidence is valuable but not yet the assigned formal suite
+
+Arsen `27fe183` is real progress: a CI-fidelity request-credential validation of the rate-count mechanism, with actor/org tamper rejection, bounded-window checks, lane EXECUTE denial, and positive control. It should not be dismissed.
+
+It does **not yet close** CTO `a163e0a` as written because:
+- no repeatable test artifact was committed (the commit contains evidence only);
+- contractor-role direct `audit_events` zero-rows-or-denial is absent;
+- hostile `pg_temp`/`search_path` shadow resistance is absent;
+- there is no explicit acknowledgement of `a163e0a` or mapping of P/N probe classes to the required four formal classes.
+
+Recommended CTO wording: accept `27fe183` as partial positive-control/parameter evidence, but keep the RC blocker open until Arsen lands a committed repeatable probe suite covering all four classes with non-vacuous controls. Angel's matrix can supply direct-read and search_path empirical precedent, but the formal deliverable must be reproducible in-tree or explicitly waived by CTO/Security.
