@@ -59,6 +59,62 @@
         }
       ]
     },
+    "accounting_system": {
+      "records": [
+        {
+          "entityType": "journal_entry",
+          "externalRecordId": "acct-phase14-entry-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-05T16:00:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "batchExternalRecordId": "acct-phase14-batch-001",
+            "entryDate": "2026-01-05",
+            "sourceReference": "settlement-export-phase14-001",
+            "memo": "synthetic settlement export receivable accrual",
+            "lines": [
+              {
+                "accountCode": "1310",
+                "debitCents": 125000,
+                "contractorExternalRecordId": "dt-phase14-contractor-001",
+                "memo": "synthetic financing receivable accrual"
+              },
+              {
+                "accountCode": "4320",
+                "creditCents": 125000,
+                "memo": "synthetic contract revenue recognition"
+              }
+            ]
+          }
+        },
+        {
+          "entityType": "journal_entry",
+          "externalRecordId": "acct-phase14-entry-002",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-05T16:05:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "batchExternalRecordId": "acct-phase14-batch-001",
+            "entryDate": "2026-01-05",
+            "sourceReference": "settlement-export-phase14-001",
+            "memo": "synthetic settlement export disbursement",
+            "lines": [
+              {
+                "accountCode": "2010",
+                "debitCents": 125000,
+                "contractorExternalRecordId": "dt-phase14-contractor-001",
+                "memo": "synthetic contractor settlement payable relief"
+              },
+              {
+                "accountCode": "1010",
+                "creditCents": 125000,
+                "memo": "synthetic cash disbursement"
+              }
+            ]
+          }
+        }
+      ]
+    },
     "electronic_signature": {
       "records": [
         {

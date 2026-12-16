@@ -112,7 +112,7 @@ const providerCapabilities: Record<IntegrationProviderKey, Omit<IntegrationProvi
 // Providers whose projection-based specialized reconcilers merge control-total
 // diffs with projection diffs when a request carries both — a request supplying
 // expectedControlTotals never silently ignores the projection, and vice versa.
-const projectionControlTotalMergeProviders: readonly IntegrationProviderKey[] = ['fuel_card', 'tms_provider', 'eld_provider', 'gps_provider'];
+const projectionControlTotalMergeProviders: readonly IntegrationProviderKey[] = ['fuel_card', 'tms_provider', 'eld_provider', 'gps_provider', 'accounting_system'];
 
 function cursorOffset(cursor: string | undefined) {
   if (!cursor) return 0;
@@ -553,6 +553,208 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
     });
   }
 
+  private reconcileAccountingJournalExport(request: IntegrationRequest): IntegrationReconciliationResult | null {
+    // journalExportProjection is the synthetic caller-supplied settlement-export
+    // projection: journal-entry-shaped batches that must be double-entry
+    // consistent per the ledger doctrine. Reconciliation reports read-only
+    // diffs over exported journal batches — batch entry counts, batch amount
+    // hashes, entry line composition, and projection-side integrity — and never
+    // applies or mutates journal state in either direction.
+    if (!request.payload || !Object.prototype.hasOwnProperty.call(request.payload, 'journalExportProjection')) return null;
+    const projectionSource = request.payload.journalExportProjection;
+    const malformedProjection = !Array.isArray(projectionSource) || projectionSource.some((row) => typeof row !== 'object' || row === null || Array.isArray(row));
+
+    type LineShape = { accountCode: string | null; debitCents: number | null; creditCents: number | null; contractorExternalRecordId: string | null; memo: string | null };
+    type EntryShape = { batchExternalRecordId: string | null; entryExternalRecordId: string | null; entryDate: string | null; sourceReference: string | null; memo: string | null; lines: LineShape[]; revisionIdentifier: string | null };
+    const projectLine = (row: Record<string, unknown>): LineShape => ({
+      accountCode: stringField(row, 'accountCode'),
+      debitCents: typeof row.debitCents === 'number' ? row.debitCents : null,
+      creditCents: typeof row.creditCents === 'number' ? row.creditCents : null,
+      contractorExternalRecordId: stringField(row, 'contractorExternalRecordId'),
+      memo: stringField(row, 'memo')
+    });
+    const projectEntry = (batchExternalRecordId: string | null, row: Record<string, unknown>): EntryShape => ({
+      batchExternalRecordId,
+      entryExternalRecordId: stringField(row, 'entryExternalRecordId'),
+      entryDate: stringField(row, 'entryDate'),
+      sourceReference: stringField(row, 'sourceReference'),
+      memo: stringField(row, 'memo'),
+      lines: objectRows(row.lines).map(projectLine),
+      revisionIdentifier: typeof row.revisionIdentifier === 'string' ? row.revisionIdentifier : null
+    });
+
+    const differences: string[] = [];
+    if (malformedProjection) differences.push('journal export projection contains malformed rows');
+
+    // Projection flattening with batch linkage; malformed batch/entry structure
+    // is itself a diff because an unexportable projection must never reconcile clean.
+    const localEntries: EntryShape[] = [];
+    const batchMalformed = new Set<string>();
+    for (const batchRow of objectRows(projectionSource)) {
+      const batchId = stringField(batchRow, 'batchExternalRecordId');
+      if (!batchId) {
+        differences.push('journal export projection batch missing batch external record id');
+      }
+      if (!Array.isArray(batchRow.entries) || batchRow.entries.some((row) => typeof row !== 'object' || row === null || Array.isArray(row))) {
+        differences.push(`journal batch ${batchId ?? 'unknown'} projection contains malformed entries`);
+        if (batchId) batchMalformed.add(batchId);
+      }
+      for (const entryRow of objectRows(batchRow.entries)) {
+        localEntries.push(projectEntry(batchId, entryRow));
+      }
+    }
+    const providerEntries: EntryShape[] = this.records
+      .filter((record) => record.entityType === 'journal_entry')
+      .map((record) => ({
+        batchExternalRecordId: stringField(record.payload, 'batchExternalRecordId'),
+        entryExternalRecordId: record.externalRecordId,
+        entryDate: stringField(record.payload, 'entryDate'),
+        sourceReference: stringField(record.payload, 'sourceReference'),
+        memo: stringField(record.payload, 'memo'),
+        lines: objectRows(record.payload.lines).map(projectLine),
+        revisionIdentifier: record.revisionIdentifier
+      }));
+
+    // Projection-side double-entry integrity, fail-closed on amounts: a line
+    // must be single-sided with a non-negative integer amount, and every entry
+    // must balance debits to credits exactly. Unbalanced or non-integer exports
+    // violate the ledger doctrine and can never be validly exported.
+    const integrityCompromisedEntries = new Set<string>();
+    for (const entry of localEntries) {
+      const key = `${entry.batchExternalRecordId ?? 'missing'}/${entry.entryExternalRecordId ?? 'missing'}`;
+      let debitTotal = 0;
+      let creditTotal = 0;
+      let compromised = false;
+      for (const line of entry.lines) {
+        const debit = line.debitCents ?? 0;
+        const credit = line.creditCents ?? 0;
+        if ((line.debitCents !== null && !Number.isInteger(line.debitCents)) || (line.creditCents !== null && !Number.isInteger(line.creditCents)) || debit < 0 || credit < 0) {
+          differences.push(`journal entry ${key} line amount is not a non-negative integer`);
+          compromised = true;
+          continue;
+        }
+        if ((debit > 0 && credit > 0) || (debit === 0 && credit === 0)) {
+          differences.push(`journal entry ${key} line violates single-sided debit/credit doctrine`);
+          compromised = true;
+          continue;
+        }
+        debitTotal += debit;
+        creditTotal += credit;
+      }
+      if (!compromised && debitTotal !== creditTotal) {
+        differences.push(`journal entry ${key} is not double-entry balanced: debits ${debitTotal} != credits ${creditTotal}`);
+        compromised = true;
+      }
+      if (compromised) integrityCompromisedEntries.add(key);
+    }
+
+    const compositeKey = (entry: EntryShape) => entry.batchExternalRecordId && entry.entryExternalRecordId ? `${entry.batchExternalRecordId}/${entry.entryExternalRecordId}` : null;
+    const groupByComposite = (rows: EntryShape[]) => {
+      const grouped = new Map<string, EntryShape[]>();
+      for (const row of rows) {
+        const key = compositeKey(row);
+        if (!key) continue;
+        const matches = grouped.get(key) ?? [];
+        matches.push(row);
+        grouped.set(key, matches);
+      }
+      return grouped;
+    };
+    const localByComposite = groupByComposite(localEntries);
+    const providerByComposite = groupByComposite(providerEntries);
+    const duplicateLocalKeys = [...localByComposite.entries()].filter(([, rows]) => rows.length > 1).map(([key]) => key);
+    const duplicateProviderKeys = [...providerByComposite.entries()].filter(([, rows]) => rows.length > 1).map(([key]) => key);
+    const ambiguousKeys = new Set([...duplicateLocalKeys, ...duplicateProviderKeys]);
+    for (const key of duplicateLocalKeys) differences.push(`journal entry ${key} has duplicate projection rows`);
+    for (const key of duplicateProviderKeys) differences.push(`journal entry ${key} has duplicate provider states`);
+
+    // Batch-level control totals: entry counts and canonical amount hashes per
+    // batch, compared fail-closed. The hash covers exactly the amount-bearing
+    // line composition — entry id, account, integer debit/credit, contractor —
+    // so any drift in exported amounts surfaces even when counts match.
+    // Amounts render with absent-as-zero normalization — the ledger doctrine
+    // zero-fills the missing side (line.debitCents ?? 0 at posting), so absent
+    // and explicit zero are semantically identical. Non-integer or negative
+    // forms still render distinctly and therefore never compare equal silently.
+    const amountHashLines = (entries: EntryShape[]) => entries
+      .flatMap((entry) => entry.lines.map((line) => [entry.entryExternalRecordId ?? '', line.accountCode ?? '', String(line.debitCents ?? 0), String(line.creditCents ?? 0), line.contractorExternalRecordId ?? '']))
+      .sort();
+    const batchIds = new Set([...localEntries.map((entry) => entry.batchExternalRecordId), ...providerEntries.map((entry) => entry.batchExternalRecordId)].filter((id): id is string => typeof id === 'string'));
+    for (const batchId of batchIds) {
+      if (batchMalformed.has(batchId)) continue;
+      const localBatch = localEntries.filter((entry) => entry.batchExternalRecordId === batchId && !ambiguousKeys.has(compositeKey(entry) ?? ''));
+      const providerBatch = providerEntries.filter((entry) => entry.batchExternalRecordId === batchId && !ambiguousKeys.has(compositeKey(entry) ?? ''));
+      if (localBatch.length !== providerBatch.length) {
+        differences.push(`journal batch ${batchId} entry count differs: projection=${localBatch.length} provider=${providerBatch.length}`);
+      }
+      const localHash = sha256Canonical(amountHashLines(localBatch));
+      const providerHash = sha256Canonical(amountHashLines(providerBatch));
+      if (localHash !== providerHash) {
+        differences.push(`journal batch ${batchId} amount hash differs`);
+      }
+    }
+
+    // Entry-level composition comparison for unambiguous matched pairs.
+    const canonicalLines = (entry: EntryShape) => entry.lines
+      .map((line) => [line.accountCode ?? '', String(line.debitCents ?? 0), String(line.creditCents ?? 0), line.contractorExternalRecordId ?? '', line.memo ?? ''])
+      .sort();
+    for (const local of localEntries) {
+      const key = compositeKey(local);
+      if (!key) {
+        differences.push('journal export projection entry missing batch or entry external record id');
+        continue;
+      }
+      if (ambiguousKeys.has(key) || integrityCompromisedEntries.has(key)) continue;
+      const provider = providerByComposite.get(key)?.[0];
+      if (!provider) {
+        differences.push(`journal export projection entry ${key} has no provider journal entry`);
+        continue;
+      }
+      if (local.revisionIdentifier !== provider.revisionIdentifier) {
+        differences.push(`journal entry ${key} revision differs: projection=${local.revisionIdentifier ?? 'missing'} provider=${provider.revisionIdentifier ?? 'missing'}`);
+      }
+      if (local.entryDate !== provider.entryDate) {
+        differences.push(`journal entry ${key} entry date differs`);
+      }
+      if (local.sourceReference !== provider.sourceReference) {
+        differences.push(`journal entry ${key} source reference differs`);
+      }
+      const localLines = canonicalLines(local);
+      const providerLines = canonicalLines(provider);
+      if (localLines.length !== providerLines.length) {
+        differences.push(`journal entry ${key} line count differs: projection=${localLines.length} provider=${providerLines.length}`);
+      } else if (JSON.stringify(localLines) !== JSON.stringify(providerLines)) {
+        // Canonical tuple comparison is fail-closed by construction: amounts
+        // compare as exact string forms, so non-integer, missing, or drifted
+        // amounts always produce a diff and are never skipped. Projection-side
+        // integer validity is separately diffed in the integrity pass above.
+        let amountDiff = false;
+        let accountDiff = false;
+        let contractorDiff = false;
+        let memoDiff = false;
+        for (let index = 0; index < localLines.length; index += 1) {
+          const localLine = localLines[index]!;
+          const providerLine = providerLines[index]!;
+          if (localLine[0] !== providerLine[0]) accountDiff = true;
+          else if (localLine[1] !== providerLine[1] || localLine[2] !== providerLine[2]) amountDiff = true;
+          else if (localLine[3] !== providerLine[3]) contractorDiff = true;
+          else if (localLine[4] !== providerLine[4]) memoDiff = true;
+        }
+        if (accountDiff) differences.push(`journal entry ${key} line account code differs`);
+        if (amountDiff) differences.push(`journal entry ${key} line amount differs`);
+        if (contractorDiff) differences.push(`journal entry ${key} line contractor linkage differs`);
+        if (memoDiff) differences.push(`journal entry ${key} line memo differs`);
+      }
+    }
+    for (const provider of providerEntries) {
+      const key = compositeKey(provider);
+      if (key && !localByComposite.has(key)) {
+        differences.push(`provider journal entry ${key} has no projection row`);
+      }
+    }
+    return { matched: differences.length === 0, expected: totals(localEntries), actual: totals(providerEntries), differences };
+  }
+
   async pull(request: IntegrationRequest): Promise<IntegrationOperationResult<IntegrationPullResult>> {
     const invalid = this.validate(request, 'pull');
     if (invalid) return invalid;
@@ -617,7 +819,9 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
             ? this.reconcileEldHoursOfService(request)
             : this.capabilities.provider === 'gps_provider'
               ? this.reconcileGpsPositionEvents(request)
-              : null;
+              : this.capabilities.provider === 'accounting_system'
+                ? this.reconcileAccountingJournalExport(request)
+                : null;
     if (specialized && !(projectionControlTotalMergeProviders.includes(this.capabilities.provider) && request.expectedControlTotals)) {
       return { outcome: 'success', synthetic: true, production: false, value: specialized };
     }

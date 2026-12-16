@@ -135,6 +135,41 @@ export type GpsPositionEventProjection = {
   revisionIdentifier?: string | null;
 };
 
+/**
+ * Synthetic accounting-export journal-line projection. Lines are single-sided
+ * per the ledger doctrine: exactly one of debitCents/creditCents is a
+ * non-negative integer and the other is absent or zero. Used only for
+ * reconciliation diffs, never journal application.
+ */
+export type AccountingJournalLineProjection = {
+  accountCode?: string;
+  debitCents?: number;
+  creditCents?: number;
+  contractorExternalRecordId?: string;
+  memo?: string;
+};
+
+/** Synthetic accounting-export journal-entry projection used only for reconciliation diffs, never journal application. */
+export type AccountingJournalEntryProjection = {
+  entryExternalRecordId?: string;
+  entryDate?: string;
+  sourceReference?: string;
+  memo?: string;
+  lines?: AccountingJournalLineProjection[];
+};
+
+/**
+ * Synthetic accounting-export journal-batch projection. Settlement exports
+ * toward the accounting provider are journal-entry-shaped batches that must be
+ * double-entry consistent per the ledger doctrine — every entry balances
+ * debits to credits exactly in integer cents. Used only for reconciliation
+ * diffs, never export application.
+ */
+export type AccountingJournalBatchProjection = {
+  batchExternalRecordId?: string;
+  entries?: AccountingJournalEntryProjection[];
+};
+
 export type IntegrationHealthResult = {
   status: 'mock_ready' | 'disabled';
   productionConnectivity: 'not_configured';
