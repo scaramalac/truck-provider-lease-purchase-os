@@ -4,7 +4,7 @@ Lane: code-health. Mission: `C:\Users\scara\lane-missions\code-health.txt` ITEM 
 Scanned tree: `devin/phase11-ancillary-election-consent` @ `42e90b2b0ae546b4c1dbd3eaef87a84f59a9588d` (+ lane-evidence-only commits; zero source-tree delta — verified: all scan inputs come from `git ls-files` of the integration branch content at that SHA).
 Scan window: 2026-12-16T05:55Z–07:00Z. Host: shared Windows lane box under heavy multi-lane load (scan times are wall-clock irrelevant; all evidence is content-based).
 
-Reproduction: every artifact cited below is committed under `lane-evidence/code-health/raw/` and regenerable with:
+Reproduction: every artifact cited below is committed under `lane-evidence/code-health/raw/` and regenerable with the commands below. The oversize jscpd JSON capture is committed in gzip form as `raw/jscpd/jscpd-report.json.gz` under the CTO artifact-size policy; its exact uncompressed SHA-256 is `b8f0515e444c256ed96f5f334700e4371c12c33f5430ca3a59f81e95ce95c8ad`.
 
 ```
 node node_modules/tsx/dist/cli.mjs lane-evidence/code-health/tools/scan-health.ts   # writes raw/file-metrics, oversized, type-leaks, dependency-usage, duplicate-dep-versions, export-refcounts, scan-summary
@@ -202,7 +202,7 @@ Verbatim `raw/oversized-modules.tsv` — 15 files. Production-code offenders wit
 
 Two independent detectors committed:
 - Custom exact-block scanner (`raw/clone-blocks.tsv`): 150 merged clone clusters repo-wide; 45 production-only (tests excluded); longest production cluster 32 lines (R1.6).
-- jscpd@3.5.10 (`raw/jscpd/jscpd-report.json`): 452 clones over 685 sources; 10,709 duplicated lines ≈ **11.76%** of scanned lines — but note the numerator is dominated by `db/migrations` SQL (migrations are immutable append-only artifacts; their boilerplate duplication is structural, not defect — top jscpd rows 180L/178L/164L are migration policy-scaffolding repeats). Migration-adjusted hotspot concentration [VERIFIED by tsv inspection]: test-suite scaffolding (rob-*, ancillary, purchase-credit test families clone test harness arrangement blocks — tests tier, lowest risk), performance calculation/backtest (R1.1), actions form-helpers (R1.3).
+- jscpd@3.5.10 (`raw/jscpd/jscpd-report.json.gz`, uncompressed SHA-256 `b8f0515e444c256ed96f5f334700e4371c12c33f5430ca3a59f81e95ce95c8ad`): 452 clones over 685 sources; 10,709 duplicated lines ≈ **11.76%** of scanned lines — but note the numerator is dominated by `db/migrations` SQL (migrations are immutable append-only artifacts; their boilerplate duplication is structural, not defect — top jscpd rows 180L/178L/164L are migration policy-scaffolding repeats). Migration-adjusted hotspot concentration [VERIFIED by tsv inspection]: test-suite scaffolding (rob-*, ancillary, purchase-credit test families clone test harness arrangement blocks — tests tier, lowest risk), performance calculation/backtest (R1.1), actions form-helpers (R1.3).
 
 ---
 
