@@ -6969,24 +6969,6 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     presence: "required",
     adjudicationStatus: "implementation-lane registered to prevent silent fixture-arrangement omission; pending security-reviewer spot-adjudication",
   },
-  {
-    id: "scan-361",
-    file: "tests/seed/freeze-seed-readiness.test.ts",
-    line: 15,
-    sqlSha256: "dd2f7046cbfaabb07cefa54743ef21c005cc070160c4e7d9d2a2880931a1639f",
-    wrapper: "systemDb",
-    targetTables: ["users"],
-    operation: "select",
-    classification: "scan-control",
-    disposition: "registered-fixture-arrangement-access",
-    owner: "QA freeze seed-readiness lane",
-    justification: "Exact arrangement-plane select on users joined to contractor portal/consent rows is statically pinned and read-only; it asserts the seeded synthetic portal-contractor subjects exist for freeze rehearsal readiness and reads no credential or production evidence material. Registered occurrence-specifically for this test file pending security spot-adjudication.",
-    dataClassification: "fixture/bootstrap arrangement",
-    removalCondition: "Remove if this exact seed-readiness access is remediated behind a governed interface, acquires behavior-evidence use, or security revokes the arrangement registration.",
-    approvalSource: "Arsen PF-RES final-closure registration 2026-12-16; pending security-reviewer spot-adjudication",
-    presence: "required",
-    adjudicationStatus: "implementation-lane registered to prevent silent fixture-arrangement omission; pending security-reviewer spot-adjudication",
-  },
 
 
 
