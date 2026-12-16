@@ -63,6 +63,31 @@ If partitioned authoritative/foreign-row semantics are ever adopted, that
 requires an explicit evaluator/schema revision and revalidation, not a
 local interpretation change.
 
+## Freeze-verdict scope wording (CTO binding requirement)
+
+Per the CTO product-critical release-scope adjudication (2026-12-16,
+section 4), every rollup package must carry the canonical scope wording
+exactly, and the validator machine-enforces it fail-closed under
+R24-BOUNDARY:
+
+- `scopeWording.attested` — the exact attestation sentence covering
+  execution-gate lifecycle controls, synthetic boundary preservation,
+  controlled legal exports, and database-enforced consequential mutation
+  gates;
+- `scopeWording.notAttested` — the three canonical exclusions: settlement
+  reconciliation stop-work completeness, production contractor activation
+  controls, settlement evidence-package operability;
+- `scopeWording.passConsumptionBoundary` — the exact narrow-doctrine
+  consumption boundary: a clean pass is not broad product-completeness
+  proof and must never be consumed as production authorization, legal
+  approval, or evidence of the excluded surfaces.
+
+Exact-equality machine binding makes omission or softening of the scope
+wording mechanically impossible to present as RC-G24 success. The assembler
+emits the canonical block by default; a drift-guard test proves the
+assembler mirror exactly matches the lib constants (`REQUIRED_SCOPE_ATTESTED`,
+`REQUIRED_SCOPE_EXCLUSIONS`, `REQUIRED_SCOPE_PASS_BOUNDARY`).
+
 ## Waiver doctrine (binding granularity and presence semantics)
 
 Documents the deliberate semantics flagged for explicit documentation in

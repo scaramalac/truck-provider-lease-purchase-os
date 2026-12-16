@@ -23,6 +23,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
+// Canonical freeze-verdict scope wording, mirrored verbatim from
+// lib/rc-g24-uat-rollup.ts (REQUIRED_SCOPE_ATTESTED / REQUIRED_SCOPE_EXCLUSIONS
+// / REQUIRED_SCOPE_PASS_BOUNDARY). The assembler is plain .mjs and cannot
+// import the TS evaluator; tests/unit/rc-g24-uat-rollup.test.ts drift-guards
+// exact equality so the two never diverge silently.
+const REQUIRED_SCOPE_ATTESTED = 'This freeze attests execution-gate lifecycle controls, synthetic boundary preservation, controlled legal exports, and database-enforced consequential mutation gates.';
+const REQUIRED_SCOPE_EXCLUSIONS = [
+  'settlement reconciliation stop-work completeness',
+  'production contractor activation controls',
+  'settlement evidence-package operability'
+];
+const REQUIRED_SCOPE_PASS_BOUNDARY = 'A clean pass under this narrow doctrine is not broad product-completeness proof and must never be consumed as production authorization, legal approval, or evidence of the excluded surfaces.';
+
 function parseArgs(argv) {
   const args = { operatorRoles: [] };
   for (let index = 0; index < argv.length; index += 1) {
@@ -319,6 +332,11 @@ function main() {
         artifactHashMatches: true
       };
     })(),
+    scopeWording: {
+      attested: REQUIRED_SCOPE_ATTESTED,
+      notAttested: [...REQUIRED_SCOPE_EXCLUSIONS],
+      passConsumptionBoundary: REQUIRED_SCOPE_PASS_BOUNDARY
+    },
     waivers: [],
     artifactManifest: []
   };

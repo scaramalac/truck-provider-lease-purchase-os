@@ -19,6 +19,9 @@ import {
   EXPECTED_SCRIPT_IDS,
   GLOBAL_REQUIRED_ASSERTION_KEYS,
   GLOBAL_SCRIPT_IDS,
+  REQUIRED_SCOPE_ATTESTED,
+  REQUIRED_SCOPE_EXCLUSIONS,
+  REQUIRED_SCOPE_PASS_BOUNDARY,
   RETIRED_ATLAS_REHEARSAL_IDS,
   evaluateAssertionComparator,
   exitCodeForVerdict,
@@ -430,6 +433,11 @@ function buildValidFixture(): FixturePackage {
       evaluatorRecalculatedVerdict: 'pass',
       artifactHashMatches: true
     },
+    scopeWording: {
+      attested: REQUIRED_SCOPE_ATTESTED,
+      notAttested: [...REQUIRED_SCOPE_EXCLUSIONS],
+      passConsumptionBoundary: REQUIRED_SCOPE_PASS_BOUNDARY
+    },
     waivers: [],
     artifactManifest: [
       transcriptRef, rowsRef, seedRef, provenanceRef, attestationRef, scanRef, boundaryScanRef,
@@ -773,6 +781,38 @@ describe('rc-g24 rollup validation — non-vacuity controls', () => {
     const result = validate(mutated);
     expect(result.verdict).toBe('fail');
     expect(result.findings.some((finding) => finding.detail.includes('re-evaluates to FAIL'))).toBe(true);
+  });
+
+  it('control 24 (CTO scope wording): missing scopeWording block fails closed', () => {
+    const fixture = buildValidFixture();
+    const mutated = mutate(fixture, (rollup) => {
+      delete rollup.scopeWording;
+    });
+    const result = validate(mutated);
+    expect(result.verdict).toBe('fail');
+    expect(result.findings.some((finding) => finding.detail.includes('scopeWording'))).toBe(true);
+  });
+
+  it('control 24b: omission of one canonical exclusion fails even with otherwise exact wording', () => {
+    const fixture = buildValidFixture();
+    const mutated = mutate(fixture, (rollup) => {
+      const scope = rollup.scopeWording as Record<string, unknown>;
+      scope.notAttested = (scope.notAttested as string[]).filter((entry) => entry !== 'production contractor activation controls');
+    });
+    const result = validate(mutated);
+    expect(result.verdict).toBe('fail');
+    expect(result.findings.some((finding) => finding.detail.includes('production contractor activation controls'))).toBe(true);
+  });
+
+  it('control 24c: softened pass-consumption boundary wording fails — a clean pass must never read as product-completeness proof', () => {
+    const fixture = buildValidFixture();
+    const mutated = mutate(fixture, (rollup) => {
+      const scope = rollup.scopeWording as Record<string, unknown>;
+      scope.passConsumptionBoundary = 'A clean pass certifies broad product completeness.';
+    });
+    const result = validate(mutated);
+    expect(result.verdict).toBe('fail');
+    expect(result.findings.some((finding) => finding.detail.includes('passConsumptionBoundary'))).toBe(true);
   });
 
   it('control 21: malformed rollup input fails and never emits a pass verdict', () => {
@@ -1141,6 +1181,13 @@ describe('rc-g24 inventory-drift guard', () => {
     expect(RETIRED_ATLAS_REHEARSAL_IDS.length).toBeGreaterThan(0);
     for (const id of RETIRED_ATLAS_REHEARSAL_IDS) {
       expect(id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
+    }
+  });
+
+  it('drift guard: assembler scope-wording mirror exactly matches the lib canonical constants', () => {
+    const assemblerSource = readFileSync(path.join(repoRoot, 'scripts', 'assemble-rc-g24-uat-rollup.mjs'), 'utf8');
+    for (const canonical of [REQUIRED_SCOPE_ATTESTED, REQUIRED_SCOPE_PASS_BOUNDARY, ...REQUIRED_SCOPE_EXCLUSIONS]) {
+      expect(assemblerSource.includes(canonical)).toBe(true);
     }
   });
 

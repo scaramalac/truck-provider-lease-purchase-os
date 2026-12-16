@@ -144,6 +144,23 @@ export const CI_GATE_SCHEMA_V21 = 'phase12-ci-gate-evidence/v2.1' as const;
 
 export const LAWFUL_CI_MECHANISMS = Object.freeze(['commit_selection', 'empty_commit_forcing', 'workflow_dispatch'] as const);
 
+// CTO product-critical release-scope adjudication 2026-12-16 section 4 —
+// binding freeze-verdict scope wording. The rollup package must carry these
+// canonical strings exactly: the freeze attests the four narrow domains and
+// explicitly does not attest the three excluded surfaces, and a clean pass
+// under narrow doctrine must never be consumed as broad product-completeness
+// proof. Exact-equality machine binding makes omission or softening
+// mechanically impossible to present as RC-G24 success.
+export const REQUIRED_SCOPE_ATTESTED =
+  'This freeze attests execution-gate lifecycle controls, synthetic boundary preservation, controlled legal exports, and database-enforced consequential mutation gates.' as const;
+export const REQUIRED_SCOPE_EXCLUSIONS: readonly string[] = Object.freeze([
+  'settlement reconciliation stop-work completeness',
+  'production contractor activation controls',
+  'settlement evidence-package operability'
+]);
+export const REQUIRED_SCOPE_PASS_BOUNDARY =
+  'A clean pass under this narrow doctrine is not broad product-completeness proof and must never be consumed as production authorization, legal approval, or evidence of the excluded surfaces.' as const;
+
 export const G12_REPORTS = Object.freeze(['inventory', 'dependency_matrix', 'readiness', 'audit'] as const);
 export const G12_FORMATS = Object.freeze(['csv', 'xlsx', 'pdf'] as const);
 
@@ -404,6 +421,7 @@ function checkSchema(state: ValidationState, rollup: Record<string, unknown>): v
   if (!isRecord(rollup.boundary)) addFinding(state, family, 'boundary block missing');
   if (!isRecord(rollup.ciGateLinkage)) addFinding(state, family, 'ciGateLinkage block missing');
   if (!Array.isArray(rollup.waivers)) addFinding(state, family, 'waivers is not an array');
+  if (!isRecord(rollup.scopeWording)) addFinding(state, family, 'scopeWording block missing — CTO binding freeze-verdict scope wording is required');
 }
 
 function checkFreeze(state: ValidationState, rollup: Record<string, unknown>): string | null {
@@ -1020,6 +1038,27 @@ function checkBoundary(state: ValidationState, rollup: Record<string, unknown>):
   } else {
     for (const [index, ref] of (boundary.scanRefs as unknown[]).entries()) {
       verifyArtifactRef(state, family, ref, `boundary scanRefs[${index}]`);
+    }
+  }
+  // CTO adjudicated freeze-verdict scope wording — exact canonical strings,
+  // fail-closed. Omission or softening can never validate.
+  const scope = rollup.scopeWording;
+  if (isRecord(scope)) {
+    if (scope.attested !== REQUIRED_SCOPE_ATTESTED) {
+      addFinding(state, family, 'scopeWording.attested does not exactly match the canonical freeze-attestation wording');
+    }
+    if (scope.passConsumptionBoundary !== REQUIRED_SCOPE_PASS_BOUNDARY) {
+      addFinding(state, family, 'scopeWording.passConsumptionBoundary does not exactly match the canonical narrow-doctrine consumption boundary');
+    }
+    if (!Array.isArray(scope.notAttested)) {
+      addFinding(state, family, 'scopeWording.notAttested is not an array — the three canonical exclusions are required');
+    } else {
+      const exclusions = new Set((scope.notAttested as unknown[]).filter((entry): entry is string => typeof entry === 'string'));
+      for (const required of REQUIRED_SCOPE_EXCLUSIONS) {
+        if (!exclusions.has(required)) {
+          addFinding(state, family, `scopeWording.notAttested omits the canonical exclusion '${required}'`);
+        }
+      }
     }
   }
 }
