@@ -49,12 +49,12 @@ Non-mutating drivers (`mutating:false`, read-only probes) record the same facts 
 2. `npm ci && npm run build`
 3. fresh database `lease_purchase_os_rc_<sha8>`; controlled reset/migrate/seed using migration credentials outside the request server trust lane. If a persona password is not deterministically seed-configured (currently the synthetic controller), provision only that test credential hash through the controlled migration lane immediately after seeding; record it as credential provisioning, not application behavior or role-model fixture arrangement
 4. `npm run attest:request-server-env` (produces `.deployment-attestation/request-server-environment.json`)
-5. start the request server with controlled credentials absent (`npm start`)
+5. start the request server with controlled credentials absent (`npm start` or equivalent `next start`) on an operator-allocated free loopback high port; do not reuse a shared lane port blindly, and confirm the captured server log is emitted by the intended checkout before executing drivers
 6. export harness configuration (operator shell only, never committed):
    - `UAT_RC_SHA` = freeze commit SHA
    - `UAT_DB_NAME=lease_purchase_os_rc_<sha8>`, `UAT_DB_HOST=localhost`, `UAT_DB_USER`, `UAT_PSQL_BIN`, `PGPASSWORD`
    - `UAT_CONTRACTOR_DATABASE_URL` (or existing `DATABASE_URL_CONTRACTOR`) for the registered contractor runtime role; drivers rebind its database name to the disposable UAT database and never print the credential
-   - `UAT_BASE_URL` loopback (e.g. `http://127.0.0.1:3110`)
+   - `UAT_BASE_URL` loopback on that allocated port (for example `http://127.0.0.1:3110` only when it is verifiably the intended server)
    - `UAT_OUTPUT_DIR` **outside the repository** (raw artifacts, storage state, result JSON)
    - `UAT_OWNER_PW`/`UAT_CONTRACTOR_PW`/`UAT_CONTROLLER_PW` or `*_FILE` paths outside the repository
    - `AUTH_SECRET` (in-process MFA decryption only; never printed, never in evidence)
