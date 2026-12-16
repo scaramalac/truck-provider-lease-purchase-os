@@ -109,6 +109,47 @@ async function main() {
   const hasPostedFilter = /status\s*=\s*'posted'|status\s+in\s*\([^)]*posted/s.test(src.rows[0]!.def);
   record('P6 capacity posted-only (static)', hasPostedFilter, 'function source scan');
 
+  // P7 CAPORDER (alva V-4 / pluto / angel item 7): posting-shaped tx — recoupment events
+  // reconstructed while statement still 'approved' (pre-flip). Two 3000c lines vs 4000c
+  // weekly cap (cash 26000 - floor 10000 = 16000 / 4). Contract: over-cap activation must
+  // reject; on the broken ordering both insert because the numerator sees only 'posted'.
+  const def7 = await mkDeferral(org, cid, originPosted, 20000);
+  const rec7 = await mkStatement(org, cid, 21, 'approved');
+  const l7a = await mkRecoupLine(org, rec7, def7, 3000, `${tag}-l7a-${randomBytes(2).toString('hex')}`);
+  const l7b = await mkRecoupLine(org, rec7, def7, 3000, `${tag}-l7b-${randomBytes(2).toString('hex')}`);
+  const r7 = await systemDb(async (db) => {
+    await db.query(
+      `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,settlement_statement_id,settlement_line_id,event_type,amount_cents,source_reference,synthetic)
+       values($1,$2,$3,$4,$5,'recoupment',3000,$6,true)`,
+      [org, cid, def7, rec7, l7a, `${tag}-e7a`]);
+    await db.query(
+      `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,settlement_statement_id,settlement_line_id,event_type,amount_cents,source_reference,synthetic)
+       values($1,$2,$3,$4,$5,'recoupment',3000,$6,true)`,
+      [org, cid, def7, rec7, l7b, `${tag}-e7b`]);
+    return 'BOTH-INSERTED';
+  }).catch((e) => `REJECTED: ${(e as Error).message.slice(0, 140)}`);
+  record('P7 CAPORDER over-cap posting rejection', r7.startsWith('REJECTED'), r7);
+
+  // P8 non-vacuity control: identical over-cap pair against an already-'posted' statement —
+  // the second insert MUST reject (numerator counts posted statements). Isolates the
+  // ordering defect from cap logic itself.
+  const def8 = await mkDeferral(org, cid, originPosted, 20000);
+  const rec8 = await mkStatement(org, cid, 22, 'posted');
+  const l8a = await mkRecoupLine(org, rec8, def8, 3000, `${tag}-l8a-${randomBytes(2).toString('hex')}`);
+  const l8b = await mkRecoupLine(org, rec8, def8, 3000, `${tag}-l8b-${randomBytes(2).toString('hex')}`);
+  const r8 = await systemDb(async (db) => {
+    await db.query(
+      `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,settlement_statement_id,settlement_line_id,event_type,amount_cents,source_reference,synthetic)
+       values($1,$2,$3,$4,$5,'recoupment',3000,$6,true)`,
+      [org, cid, def8, rec8, l8a, `${tag}-e8a`]);
+    await db.query(
+      `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,settlement_statement_id,settlement_line_id,event_type,amount_cents,source_reference,synthetic)
+       values($1,$2,$3,$4,$5,'recoupment',3000,$6,true)`,
+      [org, cid, def8, rec8, l8b, `${tag}-e8b`]);
+    return 'BOTH-INSERTED';
+  }).catch((e) => `REJECTED: ${(e as Error).message.slice(0, 140)}`);
+  record('P8 posted-statement cap control', r8.startsWith('REJECTED'), r8);
+
   const fails = results.filter((r) => !r.pass);
   console.log(`\n=== ${results.length - fails.length}/${results.length} probes passed ===`);
   process.exit(fails.length ? 1 : 0);
