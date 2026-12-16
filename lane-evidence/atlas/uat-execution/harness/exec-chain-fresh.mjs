@@ -151,10 +151,12 @@ writeResult(run, { ...out, partial: true }, 'partial');
 // G13 fixture arrangement: direct contractor suspension/restoration is FIXTURE ARRANGEMENT,
 // not application behavior evidence. Restoration is guaranteed by try/finally; a restoration
 // failure fails the whole run even if the write-gate probe passed (blueprint item 5).
+let g13RestoreNeeded = false;
 if (mode === 'suspend-then-consent') {
   out.g13 = { fixtureArrangement: 'direct-sql-contractor-suspension-not-application-behavior' };
   out.g13.consentBefore = sysq(`select count(*) from electronic_consent_records where contractor_id='${subject.id}';`)[0];
   psql(`begin; select set_config('app.actor_type','system',true); update contractors set status='suspended' where id=${sqlLiteral(subject.id)}; commit;`);
+  g13RestoreNeeded = true;
   out.g13.statusDuringTest = sysq(`select status from contractors where id='${subject.id}';`)[0];
 }
 
@@ -208,6 +210,7 @@ if (mode === 'suspend-then-consent') {
     try { statusAfter = (sysq(`select status from contractors where id='${subject.id}';`)[0] || '').trim(); } catch {}
     out.g13.statusRestored = statusAfter;
     out.g13.restored = restorationError === null && statusAfter === 'active';
+    if (out.g13.restored) g13RestoreNeeded = false;
   }
   console.log('G13 probes done:', JSON.stringify(out.g13));
   if (out.g13.restored !== true) {

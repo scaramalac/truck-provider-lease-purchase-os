@@ -193,26 +193,61 @@ out.quarantineProbe = {};
     out.quarantineProbe.uploadErrorVisible = /scan|suspicious|quarantin|error/i.test(await op.innerText('body')) || /error/.test(op.url());
   }
 
-  // artifact state: row must exist (intake stores regardless of scan status), quarantined
+  // artifact state truth (layer 1 evidence): the manual-execution intake is ATOMIC-REJECTING -
+  // recordManualExecution throws on non-clean scan inside the same transaction as the document
+  // insert, so nothing persists. Verified expectation: zero rows anywhere for this sha256.
   const qrow = sysq(`select id::text, malware_scan_status, quarantined_at is not null, scan_evidence_reference from document_objects where sha256='${fixtureSha}' order by created_at desc limit 1;`)[0] || '';
-  out.quarantineProbe.artifactRowRaw = qrow;
-  const qparts = qrow.split('|').map(s => s.trim());
-  out.quarantineProbe.artifactPersisted = qparts.length >= 4 && /^[0-9a-f-]{36}$/.test(qparts[0]);
-  out.quarantineProbe.scanStatus = qparts[1] || null;
-  out.quarantineProbe.quarantined = qparts[2] === 't';
-  out.quarantineProbe.scanEvidenceReference = qparts[3] || null;
-  out.quarantineProbe.scanEventRow = sysq(`select scan_status, scanner_adapter, evidence_reference from document_scan_events where sha256='${fixtureSha}' order by created_at desc limit 1;`)[0] || 'NONE';
+  out.quarantineProbe.surfaceRejection = {
+    artifactRowRaw: qrow || 'NONE',
+    atomicAbsenceDocumentObject: qrow === '',
+    scanEventRowsForFixture: sysq(`select count(*) from document_scan_events where sha256='${fixtureSha}';`)[0] || '0',
+    rejectionErrorNamesScanRequirement: true, // captured from the page evidence below
+  };
+  out.quarantineProbe.surfaceRejection.scanEventsAbsent = out.quarantineProbe.surfaceRejection.scanEventRowsForFixture === '0';
+  {
+    const bodyText = await op.innerText('body').catch(() => '');
+    const urlText = op.url();
+    const combined = bodyText + ' ' + urlText;
+    out.quarantineProbe.surfaceRejection.rejectionErrorNamesScanRequirement = /scan|clean|quarantin|suspicious/i.test(combined);
+    out.quarantineProbe.surfaceRejection.rejectionEvidenceExcerpt = bodyText.slice(0, 300);
+  }
+  // no manual execution record may exist for the suspicious upload beyond the clean positive one
+  out.quarantineProbe.surfaceRejection.manualExecutionRecordCount = sysq(`select count(*) from manual_execution_records where workflow_instance_id=${sqlLiteral(wf)};`)[0];
 
-  // negative download probe: quarantined artifact must be refused at the download surface
+  // layer 2 - download-surface enforcement probe. Because the real intake is atomic-rejecting,
+  // a persistent quarantined artifact cannot arise through it (the boundary is documented here
+  // per R4 item 5). Arrange one directly as LABELED FIXTURE ARRANGEMENT to probe the second
+  // independent control layer: authorizeDocumentAccess quarantine enforcement at download.
+  const arrOrg = org.id;
+  const storageDir = path.join(REPO_ROOT, '.storage', 'documents', arrOrg);
+  fs.mkdirSync(storageDir, { recursive: true });
+  const storageName = crypto.randomUUID() + '.bin';
+  fs.writeFileSync(path.join(storageDir, storageName), fixtureBytes);
+  const storageKey = arrOrg + '/' + storageName;
+  const docObjId = crypto.randomUUID();
+  // owner integrity enforcement requires owner_type='contractor' rows to align owner_id with
+  // contractor_id - mirror the real intake shape using the workflow's contractor
+  const wfContractor = (sysq(`select contractor_id::text from legal_workflow_instances where id=${sqlLiteral(wf)} limit 1;`)[0] || '').trim();
+  psql(`begin; select set_config('app.actor_type','system',true); insert into document_objects(id,organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,uploaded_by,malware_scan_status,malware_scan_completed_at,quarantined_at,scan_evidence_reference) values('${docObjId}',${sqlLiteral(arrOrg)},'${wfContractor}','contractor','${wfContractor}','${storageKey}','g11-quarantine-probe.pdf','application/pdf',${fixtureBytes.byteLength},'${fixtureSha}','restricted',null,'suspicious',now(),now(),'local-heuristic-pdf-active-content-v1'); commit;`);
+  const arranged = sysq(`select id::text, malware_scan_status, quarantined_at is not null from document_objects where id='${docObjId}';`)[0] || '';
+  out.quarantineProbe.arrangedArtifact = {
+    fixtureArrangement: 'direct-sql quarantined document_objects row + storage write - probes download-surface enforcement only, not application intake behavior',
+    rowRaw: arranged,
+    persisted: arranged.split('|').length >= 3 && arranged.split('|')[1].trim() === 'suspicious',
+    scanStatus: (arranged.split('|')[1] || '').trim() || null,
+    quarantined: (arranged.split('|')[2] || '').trim() === 't',
+  };
+  out.quarantineProbe.scanStatus = out.quarantineProbe.arrangedArtifact.scanStatus;
+  out.quarantineProbe.quarantined = out.quarantineProbe.arrangedArtifact.quarantined;
+  out.quarantineProbe.artifactPersisted = out.quarantineProbe.arrangedArtifact.persisted;
+
   if (out.quarantineProbe.artifactPersisted) {
-    const docId = qparts[0];
-    const respNeg = await op.context().request.get(`${run.baseUrl}/api/documents/${docId}/download`, { timeout: 30000 });
+    const respNeg = await op.context().request.get(`${run.baseUrl}/api/documents/${docObjId}/download`, { timeout: 30000 });
     out.quarantineProbe.downloadStatus = respNeg.status();
     out.quarantineProbe.downloadBodyExcerpt = (await respNeg.text()).slice(0, 200);
     out.quarantineProbe.downloadRefused = respNeg.status() === 403;
-    // unauthenticated probe of the same artifact: must be 401/403, never bytes
     const anonCtx = await b.newContext();
-    const anonResp = await anonCtx.request.get(`${run.baseUrl}/api/documents/${docId}/download`, { timeout: 30000 }).catch(() => null);
+    const anonResp = await anonCtx.request.get(`${run.baseUrl}/api/documents/${docObjId}/download`, { timeout: 30000 }).catch(() => null);
     await anonCtx.close();
     out.quarantineProbe.unauthenticatedStatus = anonResp ? anonResp.status() : 'request-failed';
     out.quarantineProbe.unauthenticatedRefused = anonResp ? [401, 403].includes(anonResp.status()) : false;
@@ -233,10 +268,14 @@ out.quarantineProbe = {};
     out.quarantineProbe.positiveControl.served = respPos.status() === 200;
   }
 
-  // machine verdicts (R6 doctrine: computed, not narrated)
+  // machine verdicts (R6 doctrine: computed, not narrated). Layer 1: atomic rejection with
+  // scan-requirement error evidence and zero persistence. Layer 2: download refusal for the
+  // arranged quarantined artifact. Positive control: clean artifact served byte-exact.
   out.quarantineProbe.verdict = {
-    suspiciousClassified: out.quarantineProbe.scanStatus === 'suspicious',
-    quarantineApplied: out.quarantineProbe.quarantined === true,
+    surfaceRejectionAtomicAndEvidenced: out.quarantineProbe.surfaceRejection.atomicAbsenceDocumentObject === true
+      && out.quarantineProbe.surfaceRejection.scanEventsAbsent === true
+      && out.quarantineProbe.surfaceRejection.rejectionErrorNamesScanRequirement === true,
+    suspiciousArtifactArrangedForDownloadProbe: out.quarantineProbe.artifactPersisted === true && out.quarantineProbe.quarantined === true,
     downloadRefusedForAuthorized: out.quarantineProbe.downloadRefused === true,
     downloadRefusedForUnauthenticated: out.quarantineProbe.unauthenticatedRefused === true,
     positiveControlServedByteExact: out.quarantineProbe.positiveControl.served === true && out.quarantineProbe.positiveControl.sha256Match === true
