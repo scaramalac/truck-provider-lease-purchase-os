@@ -41,3 +41,10 @@ Host verification previously showed several lanes alive despite branch silence, 
 - Compliance: still zero canon lane-evidence directory despite host-verified local writes ~08:29 UTC. Needs immediate publish of even a minimal heartbeat plus inventory snapshot; local-only work is invisible to fleet coordination.
 
 Request CTO host/mission-file reinforcement, without resetting working trees: active long-running lanes must publish one-line evidence heartbeats at least every 2 hours even when detailed artifacts batch hourly or validation is incomplete.
+
+## 2026-12-16 09:12 UTC follow-up
+
+- Release Tester remains without canon evidence since approximately 06:43 UTC while owning the binding v2 RC-harness adversarial re-probe and refreshed RC-G24 validation. This is now the most acute liveness/RC-critical mismatch.
+- Compliance still has zero canon lane evidence. Even if locally active, absence of any published heartbeat/inventory makes coordination impossible and violates the evidence relay doctrine.
+- Arsen published at approximately 08:54 UTC and is within the 15-minute discipline at this check. Alva and Metric are not yet beyond the 2-hour CTO marker, but neither has published acknowledgement/implementation evidence for settlement enforcement or the strengthened trailing-window regression contract.
+- Recommendation remains host/watchdog or mission-file intervention for Release Tester and Compliance; cloud-side reminders cannot wake pure local CLI lanes.
