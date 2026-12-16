@@ -54,3 +54,7 @@ Requested adjudication/routing:
 Related operational adjudication: Atlas UAT-G12 shows legal-workflow exports are perfectly fail-closed (zero bytes, no secrets) but non-functional because request-server correctly lacks `DATABASE_URL_SYSTEM`. Product/CTO must explicitly decide whether exports are intentionally disabled pre-production or should move to controlled-job artifact generation / request-safe governed evidence recording. This is now assigned to Pluto for read-only architecture analysis; implementation must wait for product/CTO adjudication.
 
 Noe repair status: QA fixture callbacks exact-registered in `0fef385` (`scan-306..308`, pending Security adjudication) and legal-workflow audit fallback inventory reanchored in `97cd9c4`; local Gate-C scan is zero-violation and the exact fallback inventory test passes.
+
+## 2026-12-16 08:05 UTC — correction: UAT-G12 evidence is stale
+
+Viktor sweep-35 correctly observed that Atlas UAT-G12 tested pre-SECDEF commit `7a63e22`; at the current tip export routes use request-context plus `controlled_export_rate_count_scoped` and there is zero app-path `systemDb`. Therefore the HTTP-500 export evidence is historical/stale unless reproduced at tip. Immediate requirement is a positive-download UAT-G12 re-run at current tip; product/CTO architecture adjudication is needed only if current-tip failure is reproduced or if the intended export delivery architecture remains undefined. Pluto assignment corrected accordingly.
