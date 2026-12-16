@@ -58,3 +58,18 @@ Output: `.frontend-performance/frontend-performance.json` (generated 2026-12-16T
 - Delta vs Dec 15 run is large (~2–6x faster on most routes) at comparable data scale; plausibly attributable to landed index/query work and fixture differences (rebuild_47c9 also carried simulate-lifecycle output: +5 contractors, 40 settlements). Same caveats as before: local Windows box, no CDN, junctioned node_modules — relative ordering is the signal; re-measure on deployed infra before blocker adjudication.
 - `/settlements` and `/profitability` are the sustained hot spots; `/dashboard` needs a warm-cache repeat to separate cold-start from steady-state.
 - Fixture note: owner/contractor `password_hash` on tip2 reset to a known local value to run the audit (synthetic; noted).
+
+### Warm-repeat distribution 2026-12-16 (~12:00 UTC) — per pluto triage
+
+Method: 5 repeated navigations per route after 1 explicit warm-up, fresh prod server on tip2 (same build `ffe489a`, warm second session). Metrics: `responseEnd` (server SSR completion) + wall-clock-to-load. Output: `.frontend-performance/warm-repeat.json`.
+
+| route | median responseEnd | median wall | p95 responseEnd | p95 wall | >3s? |
+|---|---|---|---|---|---|
+| /settlements | **3364ms** | 3422ms | 3407ms | 3555ms | YES |
+| /dashboard | 1015ms | 1085ms | 1302ms | 1330ms | no |
+| /profitability | 509ms | 572ms | 784ms | 946ms | no |
+
+- **`/settlements` confirmed as the sole sustained hotspot** — median `responseEnd` 3.36s ≈ wall 3.42s → ~3.3s is pure server-side time before the first byte lands client-side. Not cold-start (warm server), not networkidle artifact (responseEnd itself exceeds). Consistent with pluto's static signal: serial page queries + correction/classification candidates with correlated `approval_events` subqueries keyed by formatted `source_reference`. **This is the only route where a real optimization/ adjudication decision is owed.**
+- `/dashboard` 11.0s cold first-hit confirmed as pollution: warm median 1.0s, p95 1.3s.
+- `/profitability` 3.8s wall-clock confirmed as `networkidle` tail: document-ready ~0.5s warm. Pluto's metric-definition-artifact classification borne out empirically.
+- Remaining caveat per pluto: no approved performance budget names a metric/threshold, so `>3s` is a flag not a binding gate (RC-G22 is evidence-only). This warm-repeat data is the required-evidence shape (median/p95, warm server, exact commit + fixture manifest) minus the budget itself.
