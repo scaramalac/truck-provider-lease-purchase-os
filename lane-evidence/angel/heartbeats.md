@@ -366,3 +366,4 @@ last commit is the evidence bundle, not a stall.
 - 2026-12-16T15:20:20Z 157ba88 core verified 25/25 on tip2 BUT 6 erratum items missing: legacy neutralization (double-count live), C-1, C-2, event_seq, reverses_event_id, week-lock. Still partial vs frozen contract.
 - 2026-12-16T15:30:22Z Pluto capacity-bypass CONFIRMED: events insert while status='approved' (:1223), numerator needs 'posted' — multi-line same-tx recoupments evade weekly cap. 7th item for arsen pass + Gate-C still red.
 - 2026-12-16T15:41:52Z Fleet converged FAIL/PARTIAL 7+Gate-C; viktor's V-1<->V-4 entanglement verified (trigger-check + status-ordering must ship together). Awaiting arsen pass.
+- 2026-12-16T15:54:07Z Atlas R4 rehearsal verified substantive+honest (G14 non-vacuity per-probe, G11 full surface). Gate-C adjudication covers other surfaces; PF-RES Gate-C still open. QA claimed F2.

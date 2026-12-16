@@ -417,3 +417,19 @@ Standing flags: arsen completion pass (7 items + Gate-C), atlas R4 run artifact,
 - **Noe `eb9096c`** — F2 QA checkpoint; QA owns, no visible output yet.
 
 Standing flags unchanged: arsen completion pass (7 + Gate-C, V-1↔V-4 coupled), atlas R4 artifact, F2 seed, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
+
+## Cycle 2026-12-16 ~15:55 UTC — atlas R4 rehearsal artifact verified substantive; Gate-C adjudication (other surfaces); QA claims F2
+
+**Atlas `22e3a65` rehearsal record — verified honest + complete:**
+- Fresh disposable DB, 239/239 manifest exact w/ sha256, canonical seed (35 contractors), prod build `a9eaa81e`, real mutating runs
+- **G14: all 7 probes non-vacuous** — each exact rejection captured + post-rollback absence + identical mutation ACCEPTED with `enforce_synthetic_legal_gates=false` (alva's demanded positive control — the distinction between legal-gate rejection and fixture invalidity is now proven per-probe)
+- **G11/R4**: atomic intake rejection (no document_objects/scan-event rows), 403/401 download gating on quarantined fixture, byte/hash-exact positive control, manual independent-review path to `executed_copy_delivered`
+- Correct honesty boundary: rehearsal-grade not acceptance — final gate = re-run at PF-RES-repaired RC + F2 seed + full 52-set
+- Scanner clean UH-001..014 + self-test mutation detection green
+
+**Pluto `550323e` Gate-C adjudication** — 19 registrations (scan-318..336) adjudicated: 17 approvals + 2 qualified (scan-324 trigger-disable bulk-arrangement compensated exactly; scan-326 synthetic audit-row fabrication narrowly scoped). **Note: this covers general-ledger/optimistic-concurrency surfaces, NOT the PF-RES test-surface violations from `68ef73f`** — arsen's Gate-C items remain open.
+
+**`e8b65f1`** — portal-subject discovery now excludes UAT-fixture contractors (prevents fixture subjects polluting consent-clean selection; interacts with F2 seed count).
+**`58798cc`** — QA formally claimed F2 seed expansion.
+
+Standing flags: arsen completion pass (7+Gate-C), atlas R4 final-RC re-run + full 52-set, F2 QA delivery, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
