@@ -149,3 +149,13 @@ last commit is the evidence bundle, not a stall.
   itself held (15/15 probes). Also corroborate: no exact-head_sha provenance check in evaluator
   input + retracted-rerun mechanism unmodeled. Release-tester's chain-window mechanical analysis is
   sound and reproducible.
+- 2026-12-16 ~07:3xZ: cycle — synced to `c1ffe30`. qa-engineer baseline coverage-gap audit:
+  high-quality static inventory with honest caveats (static!=behavioral, no v8 denominator, e2e
+  false-negatives manually adjudicated). Key consistent finding: canonical engines
+  (financial-engine/settlement-escrow/golden-vectors) ARE well-pinned; financial risk concentrates
+  in workflow orchestration, allocation branch matrices, export evidence, transformation glue —
+  corroborates my independent reads (payEscrowInterestAction was one of exactly these uncovered
+  action paths). Confirmed zero-coverage route: /api/finance/general-ledger.csv (now
+  export-governance-guarded but never behaviorally tested — pairs with the runtime failure I
+  flagged: a guarded-but-unexercised surface). data-analyst lane onboarded; CTO routing broadcast
+  (RC harness mechanization + artifact policy) consistent with release-tester FAIL verdict.
