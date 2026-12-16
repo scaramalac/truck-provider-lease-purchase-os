@@ -190,6 +190,50 @@ describe('integration reconciliation edge-case suite', () => {
     expect(reconcile.value.matched).toBe(false);
     expect(reconcile.value.differences).toEqual(['legal document instance synthetic-required-document-001 has duplicate provider envelope states']);
   });
+
+  it('requires explicitly granted affirmative consent and confirmed intent on signed evidence', async () => {
+    const emptyFixture: MockProviderFixture = { syntheticOnly: true, providers: { electronic_signature: { records: [] } } };
+    const adapter = createMockIntegrationProviderAdapter('electronic_signature', emptyFixture);
+    const push = await adapter.push({
+      provider: 'electronic_signature',
+      operation: 'push',
+      environment: 'development',
+      idempotencyKey: 'edge-consent-intent-0001',
+      payload: { synthetic: true, requiredDocumentInstanceId: 'synthetic-required-document-consent-unconfirmed-null', envelopeStatus: 'completed' }
+    });
+    if (push.outcome !== 'success') throw new Error('expected success');
+    const reconcile = await adapter.reconcile({
+      ...request('electronic_signature', 'reconcile'),
+      payload: {
+        localEnvelopeStates: [{
+          providerEnvelopeId: push.value.providerReference,
+          requiredDocumentInstanceId: 'synthetic-required-document-consent-unconfirmed-null',
+          status: 'completed',
+          consentAction: 'granted'
+        }]
+      }
+    });
+    if (reconcile.outcome !== 'success') throw new Error('expected success');
+    expect(reconcile.value.matched).toBe(false);
+    expect(reconcile.value.differences).toEqual([`envelope ${push.value.providerReference} signature evidence consent lacks confirmed affirmative intent`]);
+
+    const revoked = await adapter.reconcile({
+      ...request('electronic_signature', 'reconcile'),
+      payload: {
+        localEnvelopeStates: [{
+          providerEnvelopeId: push.value.providerReference,
+          requiredDocumentInstanceId: 'synthetic-required-document-consent-unconfirmed-null',
+          status: 'completed',
+          consentAction: 'revoked',
+          consentIntentConfirmed: true
+        }]
+      }
+    });
+    if (revoked.outcome !== 'success') throw new Error('expected success');
+    expect(revoked.value.matched).toBe(false);
+    expect(revoked.value.differences).toEqual([`envelope ${push.value.providerReference} signature evidence rests on revoked electronic consent`]);
+  });
+
   it('requires exact TMS revision, amount, load, dispatch, and contractor identity rather than silently accepting missing linkage fields', async () => {
     const result = await reconcileTmsProjection([matchedTmsSettlementProjection({
       revisionIdentifier: null,

@@ -263,9 +263,9 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
       if (envelopeHasSignatureEvidence(local.status) || envelopeHasSignatureEvidence(provider.status)) {
         if (!local.consentAction) {
           differences.push(`envelope ${envelopeLabel} signature evidence has no projected affirmative consent state`);
-        } else if (local.consentAction === 'withdrawn' || local.consentAction === 'expired') {
+        } else if (local.consentAction !== 'granted') {
           differences.push(`envelope ${envelopeLabel} signature evidence rests on ${local.consentAction} electronic consent`);
-        } else if (local.consentAction === 'granted' && local.consentIntentConfirmed === false) {
+        } else if (local.consentIntentConfirmed !== true) {
           differences.push(`envelope ${envelopeLabel} signature evidence consent lacks confirmed affirmative intent`);
         }
       }
