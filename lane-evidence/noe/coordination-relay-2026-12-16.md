@@ -404,3 +404,9 @@ Pluto `c66a637` is a strong minimum facts-at-post blueprint, but it is not yet u
 Additional scope items in Pluto needing explicit CTO ratification rather than silent implementation: exact-amount/one-reversal pairing, deterministic dispute-event ordering, and detailed backfill semantics. They may be correct hardening, but they are additive schema/semantics beyond the already-frozen packet.
 
 Co-CTO recommendation: CTO issue one narrow ratification/erratum before Arsen starts or while Arsen is still early: confirm net-based correction as binding; decide legacy neutralization versus explicit posting-time dedupe; classify reversal pairing and deterministic ordering as mandatory or post-freeze hardening. Until then the blueprint is a high-quality proposal, not a frozen implementation contract.
+
+## 15:02 UTC — F2 seed expansion is now the quiet third freeze-preparation track
+
+PF-RES design is frozen and Atlas is active on harness repair, but the CTO-mandated F2 seed expansion still has no visible owner output. CTO ruled expansion to at least four consent-clean portal contractors is pre-freeze mandatory and assigned it to whichever of QA/Atlas reaches it first. QA's last canon activity was `aace868`/`8aa12ad` around 13:51 UTC, after which it stopped non-critical test expansion but has not claimed F2. Atlas is correctly occupied with R2/R4.
+
+Co-CTO recommendation: CTO explicitly queue F2 to QA rather than leaving it as a race, unless QA is already inference-bound on it. This is not non-critical expansion; it is freeze-seed readiness and can proceed in parallel without colliding with Arsen or Atlas.
