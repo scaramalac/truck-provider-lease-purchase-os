@@ -10,6 +10,7 @@ import { addDaysIso } from '@/lib/settlements';
 import { storeDocumentBytes } from '@/lib/storage';
 import { calculateDailyPrincipalBalances, calculateExactSimpleInterestCents } from '@/lib/escrow';
 import { isFiniteNumericString, isIsoDateString, isUuidString } from '@/lib/validation-guards';
+import { requiredPositiveIntegerCents } from '@/lib/form-data-validation';
 import type { PoolClient } from 'pg';
 
 function requiredString(formData: FormData, key: string) {
@@ -21,12 +22,6 @@ function requiredString(formData: FormData, key: string) {
 function optionalString(formData: FormData, key: string) {
   const value = String(formData.get(key) ?? '').trim();
   return value || null;
-}
-
-function integerCents(formData: FormData, key: string) {
-  const value = Number(String(formData.get(key) ?? '').trim());
-  if (!Number.isSafeInteger(value) || value <= 0) throw new Error(`${key} must be positive integer cents`);
-  return value;
 }
 
 function escrowDateField(formData: FormData, key: string) {
@@ -240,7 +235,7 @@ export async function calculateEscrowInterestAction(formData: FormData) {
 export async function payEscrowInterestAction(formData: FormData) {
   const context = await requirePermission('escrow.approve_disbursement');
   const accountId = requiredString(formData, 'escrowAccountId');
-  const amountCents = integerCents(formData, 'amountCents');
+  const amountCents = requiredPositiveIntegerCents(formData, 'amountCents');
   const paymentDate = escrowDateField(formData, 'paymentDate');
   const interestPeriodId = requiredString(formData, 'escrowInterestPeriodId');
   if (!isUuidString(accountId)) redirect('/escrow-reserves?error=account-not-found');
@@ -378,7 +373,7 @@ export async function processEscrowRefundAction(formData: FormData) {
   const context = await requirePermission('escrow.approve_disbursement');
   const accountId = requiredString(formData, 'escrowAccountId');
   if (!isUuidString(accountId)) redirect('/escrow-reserves?error=account-not-found');
-  const amountCents = integerCents(formData, 'amountCents');
+  const amountCents = requiredPositiveIntegerCents(formData, 'amountCents');
   const refundDate = escrowDateField(formData, 'refundDate');
   const description = optionalString(formData, 'description') ?? 'Synthetic escrow refund; no real funds moved';
   const preparedByUserId = requiredString(formData, 'preparedByUserId');
@@ -436,7 +431,7 @@ export async function processEscrowRefundAction(formData: FormData) {
 export async function processMaintenanceDisbursementAction(formData: FormData) {
   const context = await requirePermission('escrow.approve_disbursement');
   const accountId = requiredString(formData, 'escrowAccountId');
-  const amountCents = integerCents(formData, 'amountCents');
+  const amountCents = requiredPositiveIntegerCents(formData, 'amountCents');
   const disbursementDate = requiredString(formData, 'disbursementDate');
   const supportingDocumentId = requiredString(formData, 'supportingDocumentId');
   const description = optionalString(formData, 'description') ?? 'Synthetic maintenance reserve disbursement; no real funds moved';

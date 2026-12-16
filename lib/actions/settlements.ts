@@ -9,17 +9,10 @@ import { addDaysIso, calculateSettlement } from '@/lib/settlements';
 import { sha256Canonical } from '@/lib/canonical-json';
 import { recordApprovalEvent, recordEvidenceReference } from '@/lib/evidence/approval-primitives';
 import { isIsoDateString, isUuidString } from '@/lib/validation-guards';
+import { optionalNonnegativeIntegerCents } from '@/lib/form-data-validation';
 import { assertNoUnreconciledPurchasePaymentEvents, consumeExactScheduledInstallments, loadPurchaseInstallmentState, PurchasePaymentAllocationConflictError, reversePurchasePaymentApplications } from '@/lib/lifecycle/purchase-payment-allocation';
 import { postEquipmentFinancingPaymentJournal, postEquipmentFinancingPaymentReversalJournal } from '@/lib/finance/equipment-group-accounting';
 import { postPurchaseCreditResolution, reversePurchaseCreditResolution } from '@/lib/lifecycle/purchase-credit';
-
-function integerCents(formData: FormData, key: string, fallback = 0) {
-  const raw = String(formData.get(key) ?? '').trim();
-  if (!raw) return fallback;
-  const value = Number(raw);
-  if (!Number.isSafeInteger(value) || value < 0) throw new Error(`${key} must be nonnegative integer cents`);
-  return value;
-}
 
 function requiredString(formData: FormData, key: string) {
   const value = String(formData.get(key) ?? '').trim();
@@ -60,8 +53,8 @@ export async function createFreightTransactionAction(formData: FormData) {
   if (!isUuidString(contractorId) || (contractInstanceId && !isUuidString(contractInstanceId))) redirect('/settlements?error=invalid-freight-input');
   const externalRecordId = requiredString(formData, 'externalRecordId');
   const freightDate = settlementDate(formData, 'freightDate', { required: true });
-  const linehaulCents = integerCents(formData, 'linehaulCents');
-  const accessorialCents = integerCents(formData, 'accessorialCents');
+  const linehaulCents = optionalNonnegativeIntegerCents(formData, 'linehaulCents');
+  const accessorialCents = optionalNonnegativeIntegerCents(formData, 'accessorialCents');
   const loadedMiles = numericField(formData, 'loadedMiles');
   const emptyMiles = numericField(formData, 'emptyMiles');
   const docsDate = settlementDate(formData, 'deliveryDocumentsSubmittedAt') ?? freightDate;
@@ -200,25 +193,25 @@ export async function createSettlementDraftAction(formData: FormData) {
         trailerRentalCents: weekProratedCents(program.weekly_trailer_rent_cents, periodStart, periodEnd),
         irpChargeCents: weekProratedCents(6500, periodStart, periodEnd),
         eldChargeCents: Math.round(20000 * (Math.round((new Date(`${periodEnd}T00:00:00Z`).getTime() - new Date(`${periodStart}T00:00:00Z`).getTime()) / 86400000) + 1) * 12 / 365),
-        fuelAdministrationChargeCents: integerCents(formData, 'fuelAdministrationChargeCents'),
+        fuelAdministrationChargeCents: optionalNonnegativeIntegerCents(formData, 'fuelAdministrationChargeCents'),
         fuelAdministrationBasis: optionalString(formData, 'fuelAdministrationBasis') ?? undefined,
-        insuranceChargeCents: integerCents(formData, 'insuranceChargeCents'),
+        insuranceChargeCents: optionalNonnegativeIntegerCents(formData, 'insuranceChargeCents'),
         insuranceBasis: optionalString(formData, 'insuranceBasis') ?? undefined,
-        iftaAdministrationChargeCents: integerCents(formData, 'iftaAdministrationChargeCents'),
+        iftaAdministrationChargeCents: optionalNonnegativeIntegerCents(formData, 'iftaAdministrationChargeCents'),
         iftaAdministrationBasis: optionalString(formData, 'iftaAdministrationBasis') ?? undefined,
-        supplementalInsuranceChargeCents: integerCents(formData, 'supplementalInsuranceChargeCents'),
+        supplementalInsuranceChargeCents: optionalNonnegativeIntegerCents(formData, 'supplementalInsuranceChargeCents'),
         supplementalInsuranceBasis: optionalString(formData, 'supplementalInsuranceBasis') ?? undefined,
-        authorizedDeductionCents: integerCents(formData, 'authorizedDeductionCents'),
+        authorizedDeductionCents: optionalNonnegativeIntegerCents(formData, 'authorizedDeductionCents'),
         authorizedDeductionBasis: optionalString(formData, 'authorizedDeductionBasis') ?? undefined,
-        maintenanceReserveContributionCents: integerCents(formData, 'maintenanceReserveContributionCents'),
+        maintenanceReserveContributionCents: optionalNonnegativeIntegerCents(formData, 'maintenanceReserveContributionCents'),
         maintenanceReserveBasis: optionalString(formData, 'maintenanceReserveBasis') ?? undefined,
-        tireReserveContributionCents: integerCents(formData, 'tireReserveContributionCents'),
+        tireReserveContributionCents: optionalNonnegativeIntegerCents(formData, 'tireReserveContributionCents'),
         tireReserveBasis: optionalString(formData, 'tireReserveBasis') ?? undefined,
-        escrowContributionCents: integerCents(formData, 'escrowContributionCents'),
+        escrowContributionCents: optionalNonnegativeIntegerCents(formData, 'escrowContributionCents'),
         escrowBasis: optionalString(formData, 'escrowBasis') ?? undefined,
-        adjustmentCreditCents: integerCents(formData, 'adjustmentCreditCents'),
+        adjustmentCreditCents: optionalNonnegativeIntegerCents(formData, 'adjustmentCreditCents'),
         adjustmentCreditBasis: optionalString(formData, 'adjustmentCreditBasis') ?? undefined,
-        adjustmentDebitCents: integerCents(formData, 'adjustmentDebitCents'),
+        adjustmentDebitCents: optionalNonnegativeIntegerCents(formData, 'adjustmentDebitCents'),
         adjustmentDebitBasis: optionalString(formData, 'adjustmentDebitBasis') ?? undefined,
         ancillaryServiceCharges: ancillaryCharges.rows.map((charge) => ({
           chargeEventId: charge.id,
