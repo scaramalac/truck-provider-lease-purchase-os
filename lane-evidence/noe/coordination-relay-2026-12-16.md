@@ -282,3 +282,15 @@ This is why tiny schema/path corrections cannot be treated as R1-R7 completion. 
 ## 12:49 UTC — CI-cost guardrail reinforced
 
 QA `bb82da9` is useful systematic coverage but non-critical relative to the freeze-critical path. It adds another heavy validation while `3ff9a44` must settle and Pluto PF-RES money-path findings require adjudication. Do not cancel it under per-SHA doctrine, but all non-critical test expansion should pause until the current heavy wave drains and CTO explicitly refills coverage work.
+
+## 12:54 UTC — protected-floor repair routing recommendation
+
+Security concurrence makes PF-RES-1..4 a required CTO disposition, not an optional hardening list. Co-CTO recommendation:
+
+1. Treat PF-RES-1..3 as pre-freeze repair scope unless CTO explicitly accepts a documented money-ledger trust-boundary waiver. A silent or prose-only waiver is unacceptable.
+2. Preferred PF-RES-1 shape: stage economic facts until posting. Keep calculation/proof visible in draft, but insert canonical `settlement_floor_deferrals` and `settlement_floor_deferral_events` only in the posting transaction (or otherwise make them ineffective before posting by machine rule). This is cleaner than adding a compensating-event void workflow because no draft-void lifecycle currently exists.
+3. PF-RES-2 needs doctrine before implementation: define whether “future week” means `recoupment.period_start > origin.period_end`, whether overlapping settlement periods are ever lawful, and how capacity aggregates if split periods are allowed.
+4. PF-RES-3 needs an append-only dispute-status event/transition model derived into the open-balance view; simply allowing mutable status would violate append-only doctrine.
+5. PF-RES-4 becomes cheap if events are staged at posting: validate exact one-to-one recoupment line/event correspondence in the posting transaction before journal posting.
+
+Ownership suggestion: assign the money-path repair to the original waterfall implementer if that lane can be identified as live; otherwise Viktor is the strongest available implementation lane, with Pluto/Security static review and Angel/Noe fresh-DB verification. This is now co-equal with Atlas as freeze-critical path.
