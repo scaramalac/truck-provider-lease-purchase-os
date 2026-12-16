@@ -70,3 +70,11 @@ Systemic lesson retained: expectation-vs-current-tip verification before conform
 ## 2026-12-16 09:10 UTC — Security concurs Arsen `27fe183` is partial, formal suite still binding
 
 Security concurs with the partial classification. Formal classes remain: (1) contractor-role `audit_events` zero-rows-or-denial, (2) actor/org tamper rejection, (3) hostile `search_path`/`pg_temp` shadow resistance, (4) function-call positive control. `27fe183` covers parts of (2)+(4) but omits (1) and (3), and is not a committed repeatable artifact. RC signoff requires the probe suite to be reproducible in-tree and non-vacuous; empirical evidence-file claims are testimony, not proof. No waiver recommended because the suite is small and Angel's matrix already supplies the scaffold.
+
+## EXPORT-GUARD-ORDER-1 — Security confirmation 2026-12-16 ~09:10 UTC
+
+Security independently confirmed Pluto's residual at source: rows are read and CSV bytes built before `enforceControlledExportGuard`, so generation precedes guard evaluation. Verdict: not exfiltration — release remains correctly gated and rejections emit zero bytes — but the written invariant `rejected export is never generated` is structurally violated. It is a doctrine violation plus resource-control bypass, moderate severity, because the rejection path still pays full row-read/CSV-build cost and therefore defeats the rate guard's resource-protection purpose.
+
+Security fix shape: enforce the guard before generation. The guard's row-count input can use a cheap count query, then row read plus artifact build occur only after passing. Apply the same shape to `general-ledger.csv`; preserve exact artifact hash/byte evidence binding for accepted exports.
+
+Noe routing recommendation: do not pull Arsen off the committed four-class SECDEF probe suite while it remains RC-critical. CTO should either assign this small remediation to a non-RC-critical implementation owner using Pluto's forthcoming blueprint, or queue it immediately after Arsen's probe suite. Security also confirmed fleet consensus on G12: positive downloads are reproduced at tip and export functionality is empirically working post-SECDEF; stale-export-failure evidence is closed.
