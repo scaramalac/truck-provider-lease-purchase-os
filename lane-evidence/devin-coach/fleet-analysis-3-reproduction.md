@@ -106,14 +106,19 @@ added_bytes 30446327
 
 ```bash
 python - <<'PY'
-from pathlib import Path
-import re,collections
-root=Path('lane-evidence/atlas/uat-execution')
-records=sorted(root.glob('uat-*-evidence.md'))
-ids=[]; disp=collections.Counter(); pins=collections.Counter(); shapes=collections.defaultdict(int)
-for p in records:
- t=p.read_text(encoding='utf-8',errors='replace')
- m=re.match(r'uat-(g\d+|eg-\d+)-evidence\.md',p.name,re.I); ids.append(m.group(1).upper() if m else p.name)
+import subprocess,re,collections
+commit='4153ef6'
+root='lane-evidence/atlas/uat-execution'
+raw=subprocess.check_output(['git','ls-tree','-r','--name-only',commit,'--',root],text=True)
+paths=sorted(p for p in raw.splitlines() if re.search(r'/uat-[^/]+-evidence\.md$',p))
+def show(path):
+ return subprocess.check_output(['git','show',commit+':'+path]).decode('utf-8','replace')
+def exists(path):
+ return subprocess.run(['git','cat-file','-e',commit+':'+path],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
+ids=[]; disp=collections.Counter(); pins=collections.Counter(); shapes=collections.defaultdict(int); operator_count=0
+for path in paths:
+ t=show(path); name=path.rsplit('/',1)[-1]
+ m=re.match(r'uat-(g\d+|eg-\d+)-evidence\.md',name,re.I); ids.append(m.group(1).upper() if m else name)
  d=re.search(r'^\*\*Disposition:\*\*\s*(.+)$',t,re.M); disp[d.group(1).strip().split()[0] if d else '<missing>']+=1
  cm=re.search(r'^\*\*Commit under test:\*\*\s*([0-9a-f]{40})',t,re.M); pins[cm.group(1) if cm else '<missing>']+=1
  labs=[]
@@ -121,17 +126,20 @@ for p in records:
   for lab in ['Executed','Execution window','Started','Finished']:
    if ('**'+lab+':**') in line: labs.append(lab)
  shapes['+'.join(labs) or '<none>']+=1
+ operator_count += bool(re.search(r'^\*\*Operator role:\*\*',t,re.M))
 required=[f'G{i:02d}' for i in range(0,15)]+[f'EG-{i:02d}' for i in range(1,38)]
+index_path=root+'/INDEX.md'
+index_text=show(index_path).lower() if exists(index_path) else ''
 print('required_scripts',len(required))
-print('records_present',len(records))
+print('records_present',len(paths))
 print('missing_ids',','.join(x for x in required if x not in ids) or '<none>')
 print('disposition_first_token_counts',dict(disp))
 print('pin_counts',dict(pins))
-print('explicit_operator_role_field_count',sum(bool(re.search(r'^\*\*Operator role:\*\*',p.read_text(encoding="utf-8",errors="replace"),re.M)) for p in records))
+print('explicit_operator_role_field_count',operator_count)
 print('time_field_shape_counts',dict(shapes))
-print('index_exists',(root/'INDEX.md').exists())
-print('rollup_files',len(list(root.glob('*rollup*'))))
-print('verbatim_nonauthorization_in_index','does not authorize production use' in (root/'INDEX.md').read_text(encoding='utf-8',errors='replace').lower() if (root/'INDEX.md').exists() else False)
+print('index_exists',exists(index_path))
+print('rollup_files',len([p for p in raw.splitlines() if 'rollup' in p.rsplit('/',1)[-1].lower()]))
+print('verbatim_nonauthorization_in_index','does not authorize production use' in index_text)
 PY
 ```
 
@@ -154,9 +162,10 @@ Required-wording probe:
 
 ```bash
 python - <<'PY'
-from pathlib import Path
-p=Path('lane-evidence/atlas/uat-execution/INDEX.md')
-t=p.read_text(encoding='utf-8',errors='replace').lower()
+import subprocess
+commit='4153ef6'
+path='lane-evidence/atlas/uat-execution/INDEX.md'
+t=subprocess.check_output(['git','show',commit+':'+path]).decode('utf-8','replace').lower()
 for phrase in ['not production authorization','does not constitute legal','synthetic-development evidence only','synthetic-only boundary absolute']:
  print(phrase,phrase in t)
 PY
@@ -211,13 +220,14 @@ first_nondocsish_after_pin ['5ada32d', '5281789', '6fc920b', 'a13fdd2', '0728e16
 ```bash
 python - <<'PY'
 import subprocess,re,datetime
+head='4153ef6'
 for rel in ['lane-evidence/atlas/uat-execution/uat-g10-evidence.md','lane-evidence/atlas/uat-execution/uat-g11-evidence.md','lane-evidence/atlas/uat-execution/uat-g14-evidence.md']:
- h=subprocess.check_output(['git','log','--diff-filter=A','--format=%H','--',rel],text=True).strip().splitlines()[-1]
+ h=subprocess.check_output(['git','log','--diff-filter=A','--format=%H',head,'--',rel],text=True).strip().splitlines()[-1]
  ci=subprocess.check_output(['git','show','-s','--format=%cI',h],text=True).strip()
  cd=datetime.datetime.fromisoformat(ci.replace('Z','+00:00')).astimezone(datetime.timezone.utc)
- t=subprocess.check_output(['git','show','HEAD:'+rel],text=True)
- head='\n'.join(t.splitlines()[:12])
- times=[datetime.datetime.fromisoformat(x.replace('Z','+00:00')).astimezone(datetime.timezone.utc) for x in re.findall(r'20\d\d-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?Z',head)]
+ t=subprocess.check_output(['git','show',head+':'+rel]).decode('utf-8','replace')
+ head_lines='\n'.join(t.splitlines()[:12])
+ times=[datetime.datetime.fromisoformat(x.replace('Z','+00:00')).astimezone(datetime.timezone.utc) for x in re.findall(r'20\d\d-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?Z',head_lines)]
  fmt=lambda d:d.strftime('%Y-%m-%dT%H:%M:%SZ')
  print(rel.split('/')[-1],h[:7],'committer_utc',fmt(cd),'evidence_first_utc',fmt(min(times)),'evidence_last_utc',fmt(max(times)),'commit_minus_evidence_end_minutes',round((cd-max(times)).total_seconds()/60,1))
 PY
@@ -235,12 +245,14 @@ uat-g14-evidence.md f7acecf committer_utc 2026-12-16T07:47:23Z evidence_first_ut
 
 ```bash
 python - <<'PY'
-import subprocess
+import subprocess,re
+commit='4153ef6'
 needle=(chr(92)+'r').encode()
-files=subprocess.check_output(['git','ls-files','lane-evidence/atlas/uat-execution/uat-*-evidence.md'],text=True).splitlines()
+raw=subprocess.check_output(['git','ls-tree','-r','--name-only',commit,'--','lane-evidence/atlas/uat-execution'],text=True)
+files=[p for p in raw.splitlines() if re.search(r'/uat-[^/]+-evidence\.md$',p)]
 rows=[]; total=0; crlf=0
 for p in files:
- b=subprocess.check_output(['git','show','HEAD:'+p])
+ b=subprocess.check_output(['git','show',commit+':'+p])
  n=b.count(needle); c=b.count(b'\r\n')
  if n: rows.append((p.split('/')[-1],n)); total+=n
  crlf+=c
@@ -268,9 +280,10 @@ Reproduction caution verified separately:
 git config --get core.autocrlf || echo unset
 python - <<'PY'
 import subprocess
+commit='4153ef6'
 p='lane-evidence/atlas/uat-execution/uat-g10-evidence.md'
 wb=open(p,'rb').read()
-bb=subprocess.check_output(['git','show','HEAD:'+p])
+bb=subprocess.check_output(['git','show',commit+':'+p])
 print('working_crlf',wb.count(b'\r\n'),'blob_crlf',bb.count(b'\r\n'))
 PY
 ```
@@ -286,8 +299,9 @@ working_crlf 66 blob_crlf 0
 
 ```bash
 python - <<'PY'
-import re,collections
-s=open('scripts/gate-c-evidence-registry.ts',encoding='utf-8').read()
+import subprocess,re,collections
+commit='4153ef6'
+s=subprocess.check_output(['git','show',commit+':scripts/gate-c-evidence-registry.ts']).decode('utf-8','replace')
 positions=[(m.start(),m.group(1)) for m in re.finditer(r'^    id: "(scan-\d+)",$',s,re.M)]
 counts=collections.Counter(); mism=[]
 for idx,(pos,eid) in enumerate(positions):
@@ -359,7 +373,7 @@ mixed_lane_and_non_lane_files 0 []
 Scoped orphan-reference probe:
 
 ```bash
-grep -RIn 'g12-01-exports' lane-evidence/atlas docs/phase11-execution-gate-uat-scripts.md docs/phase12-rc-validation-plan.md 2>/dev/null || echo 'no exact reference in atlas evidence or UAT/RC docs'
+git grep -n 'g12-01-exports' 4153ef6 -- lane-evidence/atlas docs/phase11-execution-gate-uat-scripts.md docs/phase12-rc-validation-plan.md 2>/dev/null || echo 'no exact reference in atlas evidence or UAT/RC docs'
 git show --name-status --format='%h %s' 2a7007b | grep 'g12-01-exports\|^2a7007b'
 ```
 
