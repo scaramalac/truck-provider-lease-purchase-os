@@ -119,3 +119,9 @@ Recommended CTO wording: accept `27fe183` as partial positive-control/parameter 
 ## 2026-12-16 09:17 UTC — correction: request-server outcome steps are already present
 
 Atlas continuous-verification still carries the claim that `requiredCiOutcomeSteps` omits `request_server_environment_probe`, `request_server_environment_attestation`, and `request_server_environment_attestation_upload`. At current canon that claim is stale: all three ids are present in `lib/release-workflow-outcomes.ts` lines 32-34 and machine-pinned in `tests/unit/phase12-traceability.test.ts`; blame shows they were added in `0728e16` and retained through `26d51e7`. Do not route a duplicate implementation item. The correct remaining question is whether CI actually emits successful outcomes for those ids in each heavy run.
+
+## 2026-12-16 09:24 UTC — heavy CI green baseline, but not latest tree
+
+Heavy CI passed fully on `2a99a52` (validate job `153277116501`). This validates the doctrine-A/RBAC restoration and org-scoped invitation CUT repair. Binding closure sequence can start for that tree: Release Tester adversarial v2 re-probe and refreshed RC-G24 validation.
+
+However `2a99a52` is already behind current code: Data Analyst seed-realism commits `34f7340`, `f30b835`, `a8195dc` plus scanner re-anchor `869f7f0` landed afterward. Treat `869f7f0` heavy validation as the current cumulative-tree gate before any RC freeze. Do not freeze RC on `2a99a52` unless CTO intentionally excludes the seed remediation series.
