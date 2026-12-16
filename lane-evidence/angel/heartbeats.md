@@ -120,3 +120,8 @@ last commit is the evidence bundle, not a stall.
   continuation pending supplement) + screenshots per gate — RC-G24 evidence chain forming.
   Schema note: migrations now through 0236_signature_provider_neutral_slots. `a0fab3d` scan-300
   callback-hash correction consistent (hash covers full normalized callback text not inner SQL).
+- 2026-12-16 ~06:0xZ: cycle — synced to `64b48d3`. Two new lanes onboarded: release-tester (RC
+  harness verification, pinned 8eed9b1) + qa-engineer (coverage-gap analysis) — startup heartbeats
+  consistent. `7e738dd` scrub-spec doc closes binary-classification gap formally (S-1 fully closed:
+  code 9b2255c + spec 7e738dd). `45b8538` as-const tuple propagation + `8eed9b1` reanchor allowance
+  consistent. gino corroborates atlas UAT execution-blocking visible in live UI.
