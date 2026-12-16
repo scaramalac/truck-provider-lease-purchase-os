@@ -73,6 +73,7 @@ create table settlement_floor_deferral_dispute_events (
   organization_id uuid not null references organizations(id),
   settlement_floor_deferral_id uuid not null,
   event_type text not null check (event_type in ('dispute_raised','finally_determined')),
+  resolution_outcome text check (resolution_outcome in ('carrier_favorable','contractor_caused')),
   reason text not null,
   actor_user_id uuid,
   created_at timestamptz not null default now(),
@@ -82,9 +83,9 @@ create table settlement_floor_deferral_dispute_events (
 );
 ```
 
-- Trigger `validate_..._dispute_event` (security invoker): deferral lineage; `reason` non-blank; runtime lane requires `app_actor_type()='management'` + `actor_user_id = app_current_user_id()` (0243 idiom); migration lane may insert `actor_user_id null` for backfill. Transition rule: `finally_determined` requires derived current state `disputed_frozen` (can't resolve unraised dispute); `dispute_raised` allowed from any state (repeat raises append history — derived state unchanged).
+- Trigger `validate_..._dispute_event` (security invoker): deferral lineage; `reason` non-blank; `resolution_outcome` required iff `finally_determined` (check constraint + trigger assert); runtime lane requires `app_actor_type()='management'` + `actor_user_id = app_current_user_id()` (0243 idiom); migration lane may insert `actor_user_id null` for backfill. Transition rule: `finally_determined` requires derived current state `disputed_frozen` (can't resolve unraised dispute); `dispute_raised` allowed from any state (repeat raises append history — derived state unchanged).
 - Append-only via `prevent_update_delete()`.
-- Backfill: deferrals with `dispute_status='disputed_frozen'` → `dispute_raised` event (reason 'migration backfill of legacy dispute_status', actor null, migration lane); `finally_determined` → `dispute_raised` + `finally_determined` pair. Derived state then reproduces legacy values exactly.
+- Backfill: deferrals with `dispute_status='disputed_frozen'` → `dispute_raised` event (reason 'migration backfill of legacy dispute_status', actor null, migration lane); `finally_determined` → `dispute_raised` + `finally_determined` pair with `resolution_outcome='carrier_favorable'` — reproduces legacy semantics exactly (old model allowed recoupment after finally_determined since only `disputed_frozen` blocked; carrier_favorable is the collectible outcome). Documented assumption, flagged for CTO confirmation.
 - Derived state expression (used in view + event trigger): latest event per deferral → `dispute_raised`⇒`disputed_frozen`, `finally_determined`⇒`finally_determined`, none⇒`not_disputed`.
 
 ### A.2 View changes (PF-RES-1 + PF-RES-3)
@@ -128,11 +129,27 @@ select assert_settlement_floor_posting_integrity($3);
 
 Pre-0244 drafts/approved statements already have draft-inserted `recoupment` events that would keep counting under raw event sums. Migration inserts compensating `recoupment_reversal` events (reason 'migration 0244: neutralize draft-era recoupment pending post-time activation', actor null/system lane) for every `recoupment` event whose statement `status in ('draft','pending_review','approved')` — reversal trigger permits (net recoupment ≥ amount). `posted`/`corrected` untouched. When such a statement later posts, A.5 inserts fresh events → asserts → correct effective state.
 
-### A.7 OBS-V-51-1 + OBS-V-51-4 (same migration per `fb1c686`)
+### A.7 OBS-V-51-1 + OBS-V-51-4 (same migration per `fb1c686`) — SUPERSEDED by Appendix B pins
 
-- `enforce_reconciliation_exception_disposition`: permit `OLD.status='open' and NEW.status='approved_exception'` as a second lawful transition carrying full attribution (reuses disposition_transition machinery — extend condition to `OLD.status in ('exception','open')`). Recommend NOT adding `open→matched` (matched should be machine-derived) and NOT `open→exception` intermediate (direct disposition is one hop). Flagged as design choice for CTO.
-- CHECK `reconciliation_records_approved_exception_disposition_ck`: add `approved_by is null` requirement for `status<>'approved_exception'` rows (kills insert-time attribution noise).
+- `enforce_reconciliation_exception_disposition`: ~~permit `OLD.status='open' and NEW.status='approved_exception'`~~ **WITHDRAWN** — binding shape per `3be30fd` §6.4 is two-hop `open→exception` (triage, no attribution) then `exception→approved_exception` (attributed). See Appendix B.
+- CHECK `reconciliation_records_approved_exception_disposition_ck`: add `approved_by is null` requirement for `status<>'approved_exception'` rows (kills insert-time attribution noise). Still binding.
 
 ### A.8 Test additions (new `tests/unit/protected-floor-lifecycle.test.ts`)
 
 Lifecycle (draft-abandon inert / draft-post activates / posted-corrected restores / legacy-draft neutralization replay); temporal (backdated, same-week, overlap app+DB negatives, week-cap aggregation); dispute (raise→freeze→resolve→recoup); completeness (orphan line, orphan event, exact-one positive); OBS-V-51-1 chain (`open→approved_exception` with attribution, forged actor reject); OBS-V-51-4 (`matched`+`approved_by` insert reject). All fixtures via migrationOwner/systemDb lanes per Gate-C rules; runtime-lane probes via `withDbContext`.
+
+## Appendix B — FROZEN PACKET amendments (CTO `650dd93`/`3be30fd`, binding — supersedes conflicting sketches above)
+
+**Shape decision (`650dd93` §5):** the lighter split in §"Design decision" is BINDING — deferrals at draft + view origin-status filter; recoupment events reconstructed at post from lines. Chosen over Noe's plan-table (zero new persistence surface). Inert deferral fact rows for never-posted drafts explicitly accepted.
+
+**Alva lifecycle catch (`7015587`, ratified `3be30fd` §6.1):** post-time failure is now an INTENDED control outcome, so the packet adds `voidApprovedSettlementAction` — lawful only for `status='approved' AND journal_entry_id IS NULL`; requires reason + `settlement.correct` permission + audit event; marks statement `void`; releases freight rows (`settlement_statement_id=null` — draft only linked them, `:351`, status stays `approved_for_settlement`); unwinds ancillary charge events to pre-draft state (`status='authorized'`, `settlement_line_id=null` — draft set `status='invoiced'` at `:286`); settlement lines/reconciliation rows/deferral facts stay immutable evidence. Tests: refusal when journal exists, refusal on wrong status, wrong-permission refusal, positive proof freight/ancillary rows selectable again for a replacement draft.
+- **OPEN FLAG for CTO (not scope-added):** the pin scopes void to `approved` only. `draft`/`pending_review` statements have the same no-exit property and the duplicate-settlement check (`status not in ('corrected','void')` counts them open, `:82`) blocks same-period re-draft. They don't hit post-validation so PF-RES doesn't require their exit, but the absorbing-state class technically persists for them — flagging, not expanding.
+- ancillary_charge_ledger_links `settlement_line` rows: verify append-only status; if append-only they remain as immutable link evidence (new draft inserts fresh links with incremented cycle_number — selection is driven by charge-event status, not link absence — VERIFY at implementation).
+
+**Doctrine pin — corrected/void week capacity (`3be30fd` §6.2):** canonical-week capacity sums only statements that are posted and not subsequently corrected/void. My A.3 formula already filters `status='posted'` for the capacity base — CORRECT as sketched (corrected/void excluded by status). Recoupment-event sum side likewise only sees posted-statement events by construction.
+
+**Doctrine pin — dispute outcome encoding (`3be30fd` §6.3):** `finally_determined` must carry outcome. Amends A.1: add `resolution_outcome text` to dispute events — required iff `event_type='finally_determined'`, `check (resolution_outcome in ('carrier_favorable','contractor_caused'))`, null otherwise. Semantics: carrier_favorable → derived state `finally_determined` → recoupment eligibility restored (existing trigger only blocks `disputed_frozen`); contractor_caused → resolve action ALSO writes `deferral_cancellation` for the remaining balance (bounded by trigger) — debt written off rather than recouped. Derived-state expression unchanged (latest event wins); the cancellation does the economic work.
+
+**Doctrine pin — OBS-V-51-1 two-hop (`3be30fd` §6.4):** `open→exception` is a TRIAGE transition carrying NO attribution fields (`approved_by`/reason/at stay NULL — CHECK already requires that for non-approved statuses; OBS-V-51-4's `approved_by is null` extension reinforces it). Attribution remains meaningful only on `exception→approved_exception`. Amends A.7: permitted transitions become `exception→approved_exception` (full attribution, existing) + `open→exception` (management actor context required via `app_actor_type()`, no disposition metadata). The `open→matched` and `open→approved_exception` one-hops I sketched are WITHDRAWN — two-hop is binding. An `open` row path: triage→exception→disposition, or stays blocked if truly unclassified (fail-closed correct).
+
+**Packet freeze:** "No further scope additions without explicit CTO amendment — the implementing lane builds exactly this." If activated at 14:30Z I implement PF-RES-1..4 + OBS-V-51-1/51-4 + void path + these pins, nothing more.
