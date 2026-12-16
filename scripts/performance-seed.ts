@@ -80,7 +80,7 @@ function sha256(value: unknown) {
 }
 
 function deterministicUnitInterval(key: string) {
-  return parseInt(sha256(key).slice(0, 12), 16) / 0xffffffffffff;
+  return parseInt(sha256(key).slice(0, 12), 16) / 0x1000000000000;
 }
 
 function deterministicInt(minimum: number, maximum: number, key: string) {
@@ -1039,9 +1039,9 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
       const inactiveNew = profile.insufficient && monthIndex < 10;
       const monitoredMiles = inactiveNew ? 0 : profile.insufficient ? 300 : 8200 + (contractorIndexNumber % 5) * 350 + (monthIndex % 3) * 120;
       const drivingHours = inactiveNew ? 0 : Math.round(monitoredMiles / 38);
-      const completedLoads = inactiveNew ? 0 : profile.insufficient ? 3 : 10 + (contractorIndexNumber % 4);
-      const equipmentDays = inactiveNew ? 0 : 28 + (monthIndex % 3);
       const activeWeeks = inactiveNew ? 0 : contractorIndexNumber === 5 && monthIndex === 7 ? 2.2 : 4.2;
+      const completedLoads = inactiveNew ? 0 : profile.insufficient ? 3 : Math.max(5, Math.round((10 + (contractorIndexNumber % 4)) * activeWeeks / 4.2));
+      const equipmentDays = inactiveNew ? 0 : 28 + (monthIndex % 3);
       const paymentObligations = inactiveNew ? 0 : 4;
       const missingTelematics = Boolean(profile.telematicsOutage);
       const verifiedMaterialBreachCount = contractorIndexNumber === 21 && [2,7].includes(monthIndex) ? 1 : 0;
