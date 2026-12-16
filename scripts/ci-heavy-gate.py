@@ -158,7 +158,7 @@ def decide():
 
 def main():
     heavy, reason = decide()
-    print(f"run_heavy={heavy}: {reason}")
+    print(f"run_heavy={str(heavy).lower()}: {reason}")
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
         with open(out, "a") as fh:
