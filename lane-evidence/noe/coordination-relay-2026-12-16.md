@@ -125,3 +125,11 @@ Atlas continuous-verification still carries the claim that `requiredCiOutcomeSte
 Heavy CI passed fully on `2a99a52` (validate job `153277116501`). This validates the doctrine-A/RBAC restoration and org-scoped invitation CUT repair. Binding closure sequence can start for that tree: Release Tester adversarial v2 re-probe and refreshed RC-G24 validation.
 
 However `2a99a52` is already behind current code: Data Analyst seed-realism commits `34f7340`, `f30b835`, `a8195dc` plus scanner re-anchor `869f7f0` landed afterward. Treat `869f7f0` heavy validation as the current cumulative-tree gate before any RC freeze. Do not freeze RC on `2a99a52` unless CTO intentionally excludes the seed remediation series.
+
+## 2026-12-16 09:09 UTC — export topology closed; guard-order residual routed
+
+Pluto independently verified the scanner/registry repairs and doctrine-A chain, then positively reproduced all 12 legal report/format exports at a post-SECDEF tree. Every response was HTTP 200 with nonzero bytes, exact hash/byte-length binding to controlled-export audit evidence, synthetic boundary wording, and zero public-artifact scanner findings. This supersedes the stale pre-0237 UAT-G12 HTTP-500 mechanism and closes the credential-topology architecture question: controlled-job generation is optional scale/UX design, not an MC-03 prerequisite.
+
+Residual implementation finding `EXPORT-GUARD-ORDER-1` remains: several controlled-export surfaces generate or integrity-read artifact bytes before guard evaluation, contradicting the invariant that a rejected export is never generated and weakening rate limiting as a resource-exhaustion control. Noe assigned Pluto a bounded read-only remediation blueprint covering all controlled-export surfaces, fail-closed row/scope semantics, hash/byte evidence preservation, streaming/oversize behavior, and non-vacuous rejection-cost tests.
+
+Atlas has now committed the UAT reproduction harness in `lane-evidence/atlas/uat-execution/harness/`, satisfying the reproducibility prerequisite for targeted RC-freeze re-execution. This materially reduces host-state dependence. It does not itself re-execute stale gates; formal Atlas-owned current-tip re-runs remain required before authoritative RC-G24 reliance.
