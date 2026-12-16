@@ -65,6 +65,31 @@ def decide():
         with urllib.request.urlopen(req, timeout=20) as resp:
             return json.loads(resp.read().decode())
 
+    # per-push evidence-only fast path (CTO adjudication 2026-12-16, post-green
+    # cost amplification): when the push's own diff is entirely documentation/
+    # evidence, the push introduces no product-code delta. Every code-affecting
+    # commit still triggers its own heavy run per-SHA, so skipping here loses no
+    # coverage — the newest heavy run validates the cumulative tree transitively.
+    # Machine-read carve-outs still force heavy even in an otherwise docs-only
+    # push. Fail closed on any diff-computation failure.
+    def is_docsish(f):
+        return f.startswith("lane-evidence/") or f.startswith("docs/") or f.endswith(".md")
+
+    try:
+        own_diff = subprocess.run(
+            ["git", "diff", "--name-only", before, sha],
+            capture_output=True, text=True, check=True,
+        ).stdout.splitlines()
+    except Exception as exc:
+        return True, f"own-diff failure ({exc}) - fail closed"
+    own_diff = [d for d in own_diff if d.strip()]
+    if own_diff and all(is_docsish(f) for f in own_diff):
+        for f in own_diff:
+            for prefix in MACHINE_READ_DOC_PREFIXES:
+                if f.startswith(prefix):
+                    return True, f"machine-read input changed in push: {f}"
+        return False, f"evidence-only push diff ({len(own_diff)} files) - no product-code delta"
+
     # collect head_shas of completed successful ci runs (newest first)
     try:
         data = api("per_page=30")
@@ -123,9 +148,6 @@ def decide():
         for prefix in MACHINE_READ_DOC_PREFIXES:
             if f.startswith(prefix):
                 return True, f"machine-read input changed: {f} (baseline {baseline[:8]})"
-
-    def is_docsish(f):
-        return f.startswith("lane-evidence/") or f.startswith("docs/") or f.endswith(".md")
 
     non_docs = [f for f in diff if not is_docsish(f)]
     if non_docs:
