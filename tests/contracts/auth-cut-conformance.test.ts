@@ -445,7 +445,7 @@ describe('AUTH-A contract-first CUT consumer conformance', () => {
     });
 
     const uniqueness = await systemDb(async (db) => db.query<{ indexdef: string }>(
-      `select indexdef from pg_indexes where schemaname='public' and tablename='auth_invitations' and indexname='auth_invitations_one_unresolved_per_email_idx'`
+      `select indexdef from pg_indexes where schemaname='public' and tablename='auth_invitations' and indexname='auth_invitations_one_unresolved_per_org_email_idx'`
     ));
     expect(uniqueness.rows[0]?.indexdef).toMatch(/accepted_at IS NULL.*revoked_at IS NULL/);
 
