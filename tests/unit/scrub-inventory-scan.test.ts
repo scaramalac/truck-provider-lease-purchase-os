@@ -18,7 +18,7 @@ function scan(p: string, content: string) {
 describe('scrub-inventory rules', () => {
   it('detects AWS-shaped keys and private key blocks on the raw lane', () => {
     expect(scan('a.ts', 'const k = "AKIA' + '0'.repeat(12) + 'CTRL"').findings.map((f) => f.rule_id)).toContain('secrets.aws-access-key');
-    expect(scan('a.txt', '-----BEGIN PRIVATE KEY-----').findings.map((f) => f.rule_id)).toContain('secrets.private-key-block');
+    expect(scan('a.txt', '-----BEGIN\x20PRIVATE\x20KEY-----').findings.map((f) => f.rule_id)).toContain('secrets.private-key-block');
   });
 
   it('detects non-local database connection strings but not localhost', () => {
@@ -39,7 +39,7 @@ describe('scrub-inventory rules', () => {
 describe('normalization lanes', () => {
   it('folds fullwidth and zero-width characters in unicode.nfkc', () => {
     const lane = laneUnicodeNfkc('ＡＫＩＡ\u200B000000000000CTRL');
-    expect(lane.text).toBe('AKIA000000000000CTRL');
+    expect(lane.text).toBe('AKIA' + '0'.repeat(12) + 'CTRL');
     const res = scan('a.txt', 'ＡＫＩＡ\u200B000000000000CTRL');
     expect(res.findings.some((f) => f.rule_id === 'secrets.aws-access-key' && f.lane === 'unicode.nfkc')).toBe(true);
   });

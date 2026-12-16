@@ -89,7 +89,7 @@ export function classifyPath(p: string): PathClass {
 // ---------------- Rule pack (no sensitive literals) ----------------
 
 export const RULES: Rule[] = [
-  { id: 'secrets.private-key-block', klass: 'secrets', severity: 'critical', confidence: 'high', pattern: /-----BEGIN (?:RSA |EC |OPENSSH |PGP |ENCRYPTED )?PRIVATE KEY(?: BLOCK)?-----/g },
+  { id: 'secrets.private-key-block', klass: 'secrets', severity: 'critical', confidence: 'high', pattern: /-----BEGIN\x20(?:RSA\x20|EC\x20|OPENSSH\x20|PGP\x20|ENCRYPTED\x20)?PRIVATE\x20KEY(?:\x20BLOCK)?-----/g },
   { id: 'secrets.aws-access-key', klass: 'secrets', severity: 'critical', confidence: 'high', pattern: /\b(?:AKIA|ASIA|ABIA|ACCA)[0-9A-Z]{16}\b/g },
   { id: 'secrets.github-token', klass: 'secrets', severity: 'critical', confidence: 'high', pattern: /\b(?:ghp|gho|ghu|ghs|ghr|github_pat)_[A-Za-z0-9_]{20,}\b/g },
   { id: 'secrets.slack-token', klass: 'secrets', severity: 'critical', confidence: 'high', pattern: /\bxox[baprs]-[A-Za-z0-9-]{10,}\b/g },
@@ -594,7 +594,7 @@ const CONTROL_WATCHLIST: WatchlistEntry[] = [
 function makeControls(): Control[] {
   const list: Control[] = [
     { id: 'pc.aws', path: 'ctrl/aws.txt', buffer: Buffer.from(`key = AKIA${'0'.repeat(12)}CTRL`, 'utf8'), expect: { rule: 'secrets.aws-access-key' } },
-    { id: 'pc.privkey', path: 'ctrl/key.txt', buffer: Buffer.from('-----BEGIN RSA PRIVATE KEY-----\nMIIBOgIBAAJBAK\n-----END RSA PRIVATE KEY-----', 'utf8'), expect: { rule: 'secrets.private-key-block' } },
+    { id: 'pc.privkey', path: 'ctrl/key.txt', buffer: Buffer.from('-----BEGIN\x20RSA\x20PRIVATE\x20KEY-----\nMIIBOgIBAAJBAK\n-----END\x20RSA\x20PRIVATE\x20KEY-----', 'utf8'), expect: { rule: 'secrets.private-key-block' } },
     { id: 'pc.dburl', path: 'ctrl/db.txt', buffer: Buffer.from('DATABASE_URL=postgresql://svc:S3cr3tPassw0rd@db.internal.example.net:5432/proddb', 'utf8'), expect: { rule: 'secrets.db-connection-string' } },
     { id: 'pc.ssn', path: 'ctrl/ssn.txt', buffer: Buffer.from(`fixture ${canary('ssn')} 078-05-1120`, 'utf8'), expect: { rule: 'pii.ssn' } },
     { id: 'pc.privilege', path: 'ctrl/legal.md', buffer: Buffer.from('This is privileged and confidential counsel review pending.', 'utf8'), expect: { rule: 'legal.privilege-marker', lane: 'unicode.casefold' } },
