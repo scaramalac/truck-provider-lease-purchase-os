@@ -358,7 +358,7 @@ describe('signature webhook control-plane functions', () => {
     expect(wrongEndpoint.rows).toHaveLength(0);
 
     const otherProvider = await anonymousDb(async (db) => db.query(
-      `select * from signature_webhook_resolve_configuration($1,'docusign',$2)`,
+      `select * from signature_webhook_resolve_configuration($1,'esign_provider_a',$2)`,
       [organizationId, configuration.webhook_endpoint_identifier]
     ));
     expect(otherProvider.rows).toHaveLength(0);

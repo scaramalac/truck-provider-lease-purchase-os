@@ -43,7 +43,7 @@ describe('provider-neutral synthetic signature adapter', () => {
   });
 
   it('fails closed for real providers until authorized scoped sandbox credentials and review exist', () => {
-    expect(() => createSignatureProviderAdapter('boldsign')).toThrow(/not activated/);
-    expect(() => createSignatureProviderAdapter('docusign')).toThrow(/not activated/);
+    expect(() => createSignatureProviderAdapter('esign_provider_a')).toThrow(/not activated/);
+    expect(() => createSignatureProviderAdapter('esign_provider_f')).toThrow(/not activated/);
   });
 });

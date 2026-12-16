@@ -1,6 +1,6 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
-export type SignatureProviderName = 'synthetic' | 'boldsign' | 'dropbox_sign' | 'signnow' | 'pandadoc' | 'docusign' | 'adobe_acrobat_sign';
+export type SignatureProviderName = 'synthetic' | 'esign_provider_a' | 'esign_provider_b' | 'esign_provider_c' | 'esign_provider_d' | 'esign_provider_e' | 'esign_provider_f';
 
 export type SignatureFieldPlacement = {
   documentKey: string;

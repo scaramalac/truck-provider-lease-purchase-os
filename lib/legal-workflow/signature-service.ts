@@ -555,12 +555,12 @@ export async function getSignatureWebhookConfiguration(db: Db, input: { organiza
 
 const allowedWebhookSecretEnvironmentVariables: Record<SignatureProviderName, string> = {
   synthetic: 'SYNTHETIC_SIGNATURE_WEBHOOK_MASTER_SECRET',
-  boldsign: 'BOLDSIGN_WEBHOOK_MASTER_SECRET',
-  dropbox_sign: 'DROPBOX_SIGN_WEBHOOK_MASTER_SECRET',
-  signnow: 'SIGNNOW_WEBHOOK_MASTER_SECRET',
-  pandadoc: 'PANDADOC_WEBHOOK_MASTER_SECRET',
-  docusign: 'DOCUSIGN_WEBHOOK_MASTER_SECRET',
-  adobe_acrobat_sign: 'ADOBE_ACROBAT_SIGN_WEBHOOK_MASTER_SECRET'
+  esign_provider_a: 'ESIGN_PROVIDER_A_WEBHOOK_MASTER_SECRET',
+  esign_provider_b: 'ESIGN_PROVIDER_B_WEBHOOK_MASTER_SECRET',
+  esign_provider_c: 'ESIGN_PROVIDER_C_WEBHOOK_MASTER_SECRET',
+  esign_provider_d: 'ESIGN_PROVIDER_D_WEBHOOK_MASTER_SECRET',
+  esign_provider_e: 'ESIGN_PROVIDER_E_WEBHOOK_MASTER_SECRET',
+  esign_provider_f: 'ESIGN_PROVIDER_F_WEBHOOK_MASTER_SECRET'
 };
 
 function deriveWebhookSecret(masterSecret: string, context: { organizationId: string; provider: SignatureProviderName; endpointIdentifier: string }) {

@@ -100,7 +100,7 @@ interface ElectronicSignatureProvider {
 }
 ```
 
-A reputable existing provider is preferred over proprietary signature cryptography. DocuSign is the initial candidate, not a mandatory vendor. Dropbox Sign, Adobe Acrobat Sign, PandaDoc, SignNow and suitable enterprise alternatives must be compared using verified current capabilities/pricing before recommendation.
+A reputable existing provider is preferred over proprietary signature cryptography. Provider selection remains provider-neutral: candidate providers are compared only as capability slots (`esign_provider_a`–`esign_provider_f`) against verified current capabilities/pricing before any recommendation, and no vendor name may appear in application code, configuration or integration surfaces.
 
 No mock test is evidence of real provider integration. If credentials are unavailable, the adapter exists but the provider integration remains explicitly credential-blocked.
 

@@ -189,7 +189,7 @@ describe('signature webhook intake hardening', () => {
     const { POST } = await import('@/app/api/webhooks/signature/[provider]/[organizationId]/route');
     const request = () => new Request('https://synthetic.local/api/webhooks/signature/test', { method: 'POST', body: '{}' });
 
-    const inactive = await POST(request(), { params: Promise.resolve({ provider: 'boldsign', organizationId }) });
+    const inactive = await POST(request(), { params: Promise.resolve({ provider: 'esign_provider_a', organizationId }) });
     expect(inactive.status).toBe(403);
     await expect(inactive.json()).resolves.toMatchObject({ accepted: false });
     const malformed = await POST(request(), { params: Promise.resolve({ provider: 'not-a-provider', organizationId }) });
