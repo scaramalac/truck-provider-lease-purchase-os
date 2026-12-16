@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { gunzipSync, gzipSync } from 'node:zlib';
 
 export const evidenceArtifactSizeLimitBytes = 500_000;
 
@@ -85,8 +86,10 @@ export function runEvidenceArtifactSizePositiveControls() {
     return actual === expected ? [] : [`${description}: expected ${expected}, got ${actual}`];
   });
   const classificationCases: Array<[Buffer, EvidenceArtifactContentClass, string]> = [
-    [Buffer.from([0x1f, 0x8b, 0x08, 0x00]), 'compressed', 'gzip magic is classified as compressed'],
+    [gzipSync(Buffer.from('raw scan output')), 'compressed', 'valid gzip content is classified as compressed'],
+    [Buffer.concat([Buffer.from([0x1f, 0x8b, 0x08, 0x00]), Buffer.from('not actually gzip')]), 'text', 'gzip magic prepended to raw text does not spoof compression'],
     [Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), 'binary', 'png magic is classified as binary'],
+    [Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.from('{"rawScanOutput":true}\n'.repeat(400))]), 'text', 'png magic prepended to raw json does not spoof binary classification'],
     [Buffer.from('{"rawScanOutput":true}\n'), 'text', 'raw json text is not extension-trusted'],
     [Buffer.from([0x00, 0x00, 0x00, 0x00, 0x00]), 'text', 'unrecognized binary-looking content fails closed as text']
   ];
@@ -140,9 +143,38 @@ function hasProvenBinaryMagic(content: Buffer) {
   return false;
 }
 
+export function looksTextLike(content: Buffer) {
+  const sample = content.subarray(0, 8192);
+  if (sample.length === 0 || sample.includes(0)) return false;
+  let controlBytes = 0;
+  for (const byte of sample) {
+    if ((byte < 9) || (byte > 13 && byte < 32)) controlBytes += 1;
+  }
+  if (controlBytes / sample.length > 0.02) return false;
+  const decoded = sample.toString('utf8');
+  let replacementCharacters = 0;
+  for (const character of decoded) {
+    if (character === '\ufffd') replacementCharacters += 1;
+  }
+  return replacementCharacters / Math.max(decoded.length, 1) < 0.01;
+}
+
+function isProvenGzip(content: Buffer) {
+  if (content.length < 2 || content[0] !== 0x1f || content[1] !== 0x8b) return false;
+  try {
+    gunzipSync(content, { maxOutputLength: 64 * 1024 * 1024 });
+    return true;
+  } catch (error) {
+    return typeof error === 'object' && error !== null && 'code' in error && error.code === 'ERR_BUFFER_TOO_LARGE';
+  }
+}
+
 export function classifyEvidenceArtifactContent(content: Buffer): Exclude<EvidenceArtifactContentClass, 'unknown'> {
-  if (content.length >= 2 && content[0] === 0x1f && content[1] === 0x8b) return 'compressed';
-  return hasProvenBinaryMagic(content) ? 'binary' : 'text';
+  if (isProvenGzip(content)) return 'compressed';
+  // Magic bytes prove format only when the surrounding payload does not look
+  // like text scan output. This closes the trivial evasion of prepending PNG
+  // or PDF magic to a large raw JSON/text artifact and renaming it.
+  return hasProvenBinaryMagic(content) && !looksTextLike(content) ? 'binary' : 'text';
 }
 
 function main() {

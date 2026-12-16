@@ -1,7 +1,8 @@
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { evidenceArtifactSizeFindings, evidenceArtifactSizeLimitBytes, evidenceArtifactSizeScanEntrypoint, isScannedEvidenceArtifact, runEvidenceArtifactSizePositiveControls } from '@/scripts/evidence-artifact-size-scan';
+import { gzipSync } from 'node:zlib';
+import { classifyEvidenceArtifactContent, evidenceArtifactSizeFindings, evidenceArtifactSizeLimitBytes, evidenceArtifactSizeScanEntrypoint, isScannedEvidenceArtifact, runEvidenceArtifactSizePositiveControls } from '@/scripts/evidence-artifact-size-scan';
 
 const oversized = evidenceArtifactSizeLimitBytes + 1;
 
@@ -45,6 +46,16 @@ describe('evidence artifact size scanner', () => {
     const script = 'scripts/evidence-artifact-size-scan.ts';
     expect(evidenceArtifactSizeScanEntrypoint(script)).toBe(pathToFileURL(path.resolve(script)).href);
     expect(evidenceArtifactSizeScanEntrypoint(undefined)).toBeUndefined();
+  });
+
+
+  it('rejects magic-byte spoofing while accepting valid compression and binary magic', () => {
+    const pngMagic = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    const rawText = Buffer.from('{"rawScanOutput":true}\n'.repeat(400));
+    expect(classifyEvidenceArtifactContent(Buffer.concat([pngMagic, rawText]))).toBe('text');
+    expect(classifyEvidenceArtifactContent(Buffer.concat([Buffer.from([0x1f, 0x8b, 0x08, 0x00]), rawText]))).toBe('text');
+    expect(classifyEvidenceArtifactContent(gzipSync(rawText))).toBe('compressed');
+    expect(classifyEvidenceArtifactContent(pngMagic)).toBe('binary');
   });
 
   it('passes committed non-vacuity positive controls', () => {
