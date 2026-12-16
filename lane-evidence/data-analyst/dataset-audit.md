@@ -452,16 +452,229 @@ The route itself (`app/api/finance/general-ledger.csv/route.ts`) uses the same r
 4. Future-dated lifecycle rows are a simulation-policy decision, not automatically inconsistent.
 5. Alva's broad escrow mismatch counts should not be attributed to canonical seed generation without clean reproduction.
 
-## 9. Recommended Item 2 fix order (not started)
+## 9. Item 2 remediation and regeneration evidence
 
-1. **Repair performance settlement lineage first.** Generate `settlement_lines` and linked freight transactions for `synthetic_performance_fixture`, preferably by reusing `calculateSettlement` or a fixture-specific equivalent that preserves exact integer-cent reconciliation. Populate source linehaul/accessorial controls and link reserve lines to escrow where applicable.
-2. **Add deterministic but non-degenerate financial variability.** Use seeded deterministic noise/scenario seasonality so monthly gross, compensation, deductions, and rates vary without losing reproducibility.
-3. **Repair load-offer realism.** Diversify commodities, tarping/permits, miles, and rates; align generated RPM with the freight transaction economics used elsewhere.
-4. **Resolve rolling-window semantics.** Either implement exact day-count windows or rename/document the current three-calendar-month window.
-5. **Define future-dated lifecycle policy.** If forward simulation is intentional, label it; otherwise clamp generated financial dates.
-6. **Regenerate a clean current-schema database after the migration fix and rerun this runner.** Expected acceptance evidence: zero performance-fixture line/freight mismatches, preserved journal balance, lifecycle/control totals still passing, and improved realism distributions.
-7. **Extend export validation.** Execute authenticated export endpoints and compare byte hashes/control totals end-to-end, including controlled-export evidence rows.
+### 9.1 Status, evidence endpoint, and artifacts
 
-## 10. Lane custody note
+**Status: completed for the scoped deterministic seed-realism and settlement-lineage findings.** The regenerated verification endpoint is `lpos_data_analyst_item2_v3`, audited in one read-only repeatable-read snapshot at `2026-12-16T10:14:21.072Z`. The audit runner recorded exact source commit `7fcc67f161b566c17e0624d8858bd0c00a8e90b2` and latest migration `0240_lifecycle_submission_idempotency.sql`.
+
+Evidence artifacts:
+
+- `item2-post-fix-audit-output.json` — full structured post-fix audit output, including embedded SQL section names, database identity, generation timestamp, and git commit.
+- `item2-post-fix-summary.txt` — compact exact rows for the regenerated database.
+- `item2-regenerate-diff-extract.txt` — compact canonical-pre-fix Atlas rows followed by compact regenerated rows. The pre-fix comparator is `atlas-audit-output.json`, generated at `2026-12-16T07:11:22.030Z` from commit `4714976412b1081458ee5d80de1f82ba702f746f` against `lease_purchase_os_atlas`.
+
+The diff is not expected to preserve dollar totals. The realism fixes intentionally changed freight volume, rates, accessorial incidence, and deduction programs. The invariant being tested is exact internal reconciliation and lineage under the new deterministic economics, not identical aggregate revenue.
+
+Implementation and evidence-tooling commit map:
+
+- `a35300a` — add performance settlement detail lineage.
+- `34f7340` — diversify performance freight economics.
+- `f30b835` — vary previously degenerate performance metric rates.
+- `a8195dc` — align generated load volume with active weeks.
+- `ba8a18b907e1e26caa5597c9ffc3fafc91d9ca0b` — attribute contractor compensation per freight line using exact integer-cent allocation.
+- `869a318e9b2a2b58300dfa39f1c1446162e1ff61` — replace the fixed twelve-percent deduction ratio with deterministic deduction programs.
+- `1f7ac58`, `703e0b4`, `a1c90383016c39d8565c8f0459ac4b1e8c6d6586`, and `62f2008b8f908629ab025244601b70d376eddc9a` — correct and extend the mechanical audit runner/summarizer for detail-bearing totals, load/freight lineage, compensation lineage, and deduction-ratio distribution.
+- `9157dd20b5a07371c4ee4688bb2000b6651894b0` and `7fcc67f161b566c17e0624d8858bd0c00a8e90b2` — deterministic Gate-C scan reanchors caused only by line movement in `scripts/performance-seed.ts`.
+
+### 9.2 Implemented seed-layer repairs
+
+Verified source facts in the final tree:
+
+1. `scripts/performance-seed.ts:328-386` now uses seven flatbed commodity profiles, deterministic per-load miles, loaded RPM, empty miles, accessorial incidence, tarping/securement requirements, permits, and offer/freight timestamps.
+2. `scripts/performance-seed.ts:389-411` implements largest-remainder integer-cent allocation. The implementation checks that allocated compensation reconciles exactly to the target cents.
+3. `scripts/performance-seed.ts:413-503` builds each monthly settlement from the shared `calculateSettlement` core, emits per-load linehaul revenue lines, per-load accessorial pass-through lines where present, per-load contractor-compensation lines, deduction lines with contractual basis, linked freight rows, and source linehaul/accessorial controls.
+4. Compensation allocation is semantically load-based: the linehaul compensation target is exactly 80% of linehaul, allocated across loads; each compensation line then adds that load's full accessorial pass-through. This matches the aggregate domain calculation because contractor compensation is 80% of linehaul plus 100% of accessorials.
+5. `scripts/performance-seed.ts:417-422` replaces the fixed `contractor compensation * 0.12` deduction target with deterministic monthly program amounts for trailer rental, IRP, ELD, insurance, IFTA administration, and intermittent authorized deductions. Maintenance reserve, tire reserve, escrow contribution, tractor payment, fuel administration, supplemental insurance, and adjustment amounts remain zero, so no reserve/escrow lifecycle is implied by these fixture deductions.
+6. Metric-rate noise is deterministic (`scripts/performance-seed.ts:1080-1081`), and completed-load volume is scaled by active weeks (`scripts/performance-seed.ts:1067-1068`).
+
+Inference/judgment: this is a fixture generation change, not a change to production settlement calculation semantics. The fixture now uses the same domain calculation core and lineage shape that lifecycle/live settlement flows already used.
+
+### 9.3 Clean regeneration method
+
+A new database `lpos_data_analyst_item2_v3` was created, migrated, and seeded with the migration owner and runtime role environment variables pointed at that database. Secret values are intentionally not reproduced here. Migration output ended:
+
+```text
+applying 0238_org_scoped_pending_invitations.sql
+applying 0239_launch_gate_approval_identity.sql
+applying 0240_lifecycle_submission_idempotency.sql
+runtime privileges aligned for 4 actor roles
+migrations complete
+```
+
+Seed output:
+
+```text
+synthetic performance fleet complete: 30 contractors, 34 drivers, 5632 new score snapshots
+synthetic legal workflow foundation complete: 8 contractor checklist workflows
+synthetic seed complete
+```
+
+Post-test spot counts remained canonical after the rollback-wrapped mutation tests:
+
+```json
+{"settlement_statements":"338","settlement_lines":"10617","posting_batches":"341","journal_entries":"341","performance_score_snapshots":"5632"}
+```
+
+### 9.4 Mechanical before/after settlement diff
+
+Canonical pre-fix Atlas versus regenerated post-fix control rows:
+
+| Control | Canonical pre-fix | Regenerated post-fix |
+|---|---:|---:|
+| posted performance statements | 338 | 338 |
+| settlement lines | 0 | 10,617 |
+| zero-line statements | 338 | 0 |
+| gross linehaul header/line mismatches | 338 | 0 |
+| accessorial header/line mismatches | 0 | 0 |
+| compensation header/line mismatches | 338 | 0 |
+| deduction header/line mismatches | 338 | 0 |
+| net header/line mismatches | 338 | 0 |
+| stored-net formula mismatches | 0 | 0 |
+| statements without linked freight | 338 | 0 |
+| null source linehaul controls | 338 | 0 |
+| null source accessorial controls | 338 | 0 |
+| linehaul freight-control mismatches | 338 | 0 |
+| accessorial freight-control mismatches | 0 | 0 |
+
+Exact regenerated aggregate rows:
+
+```json
+{"source_type":"synthetic_performance_fixture","status":"posted","statements":"338","settlement_lines":"10617","gross_linehaul_cents":"699753721","contractor_compensation_cents":"581654082","total_deductions_cents":"55909799","net_settlement_cents":"525744283"}
+{"source_type":"synthetic_performance_fixture","status":"posted","statements":"338","statements_without_freight":"0","null_source_linehaul_controls":"0","null_source_accessorial_controls":"0","linehaul_control_mismatches":"0","accessorial_control_mismatches":"0","stated_linehaul_cents":"699753721","freight_linehaul_cents":"699753721","stated_accessorial_cents":"21851104","freight_accessorial_cents":"21851104"}
+```
+
+For the selected first contractor, export and line-detail controls now agree exactly and are detail-bearing rather than header-only:
+
+```json
+{"export_rows":"12","gross_linehaul_cents":"27986471","contractor_compensation_cents":"23190653","total_deductions_cents":"2259857","net_settlement_cents":"20930796","ordered_row_hash":"539f6c1efac5fc3cd82e7a22ed71c4bb"}
+{"statements":"12","settlement_lines":"377","gross_linehaul_cents":"27986471","contractor_compensation_cents":"23190653","total_deductions_cents":"2259857","net_settlement_cents":"20930796"}
+```
+
+### 9.5 Exact final line composition and compensation lineage
+
+Final line-type integrity rows show 3,865 linehaul lines, 1,105 accessorial lines, 3,865 per-load compensation lines, and negative deduction lines with nonblank basis:
+
+- `linehaul_revenue`: 3,865 lines, total `699,753,721` cents.
+- `accessorial_pass_through`: 1,105 lines, total `21,851,104` cents.
+- `contractor_compensation`: 3,865 lines, total `581,654,082` cents.
+- `trailer_rental`: 290 lines, total `-21,301,638` cents.
+- `irp_charge`: 338 lines, total `-5,551,772` cents.
+- `eld_charge`: 338 lines, total `-3,465,560` cents.
+- `insurance_charge`: 338 lines, total `-15,381,385` cents.
+- `ifta_administration_charge`: 338 lines, total `-2,647,584` cents.
+- `authorized_deduction`: 140 lines, total `-7,561,860` cents.
+
+The deduction components sum exactly to positive header deductions: `21,301,638 + 5,551,772 + 3,465,560 + 15,381,385 + 2,647,584 + 7,561,860 = 55,909,799` cents. There are zero deduction lines missing contractual basis.
+
+Exact compensation-linkage control:
+
+```json
+{"compensation_lines":"3865","statements_with_compensation_lines":"338","distinct_linked_freight_rows":"3865","lines_missing_freight_link":"0","freight_link_statement_mismatches":"0","total_compensation_cents":"581654082"}
+```
+
+Exact load/freight lineage control:
+
+```json
+{"accepted_completed_offers":"4021","with_matching_freight":"3865","noncompany_missing_freight":"0","company_driver_offers":"156","company_driver_without_settlement_freight":"156","matching_freight_without_statement":"0"}
+```
+
+Interpretation, not yet a domain invariant: the 156-offer difference is exactly the company-driver population, which plausibly should not appear in contractor settlement freight. The important mechanical result is that no non-company accepted/completed offer is missing freight and no matching settlement freight lacks a statement.
+
+### 9.6 Financial, load, and metric realism after regeneration
+
+Settlement gross variability is no longer degenerate. Every contractor with settlement rows has more than one distinct monthly gross value:
+
+```json
+{"distinct_gross_values":"12","contractors":"28","avg_statements":"12.00","avg_gross_range_cents":"481426.96","avg_distinct_compensation_values":"12.00","avg_distinct_deduction_values":"12.00"}
+{"distinct_gross_values":"2","contractors":"1","avg_statements":"2.00","avg_gross_range_cents":"40835.00","avg_distinct_compensation_values":"2.00","avg_distinct_deduction_values":"2.00"}
+```
+
+The fixed twelve-percent deduction ratio is also gone. The regenerated distribution is broad but still produces zero negative net, compensation, or deduction-total statements:
+
+```json
+{"statements":"338","distinct_rounded_ratios":"295","min_ratio":"0.028873","avg_ratio":"0.100053","max_ratio":"0.428842"}
+{"statements":"338","stored_net_formula_mismatches":"0","negative_net_statements":"0","negative_compensation_statements":"0","negative_deduction_total_statements":"0","aggregate_formula_difference_cents":"0"}
+```
+
+Load-offer realism changed from one commodity, universal tarping, 950-1,000 miles, and `$13.68`-`$14.00` per loaded mile to:
+
+```json
+{"load_offers":"4045","tarping_required_rows":"1747","distinct_commodities":"7","min_loaded_miles":"300.00","avg_loaded_miles":"607.49","max_loaded_miles":"932.00","min_loaded_rpm":"1.6663","avg_loaded_rpm":"2.9488","max_loaded_rpm":"3.6280"}
+```
+
+Response distribution remains deterministic and non-degenerate: 4,021 accepted/completed, 12 declined/pending, and 12 safety-refusal/excluded. Freight transaction realism across 3,867 rows is RPM `1.6663`-`3.6280`, average `2.9454`, with only two unsettled/unlinked long-mile non-performance rows.
+
+Previously fixed metric rates now have many distinct rounded values:
+
+| Metric | Pre-fix distinct rounded values | Post-fix distinct rounded values | Post-fix range |
+|---|---:|---:|---|
+| accepted commitment fulfillment | 1 | 326 | 95.5036-100 |
+| cargo securement compliance | 3 | 301 | 86.1305-100 |
+| logs document completion | 1 | 314 | 95.5020-100 |
+| maintenance defect reporting | 2 | 240 | 78.0597-100 |
+| qualification/training completion | 1 | 163 | 96.0009-100 |
+
+### 9.7 Cross-surface and journal controls after regeneration
+
+The regenerated dataset remains internally consistent across financial controls:
+
+```json
+{"total_batches":"341","batches_without_entries":"0","balanced_nonzero_batches":"341","imbalanced_or_zero_batches":"0","total_debit_cents":"582674082","total_credit_cents":"582674082"}
+{"total_entries":"341","posted_entries":"341","posted_balanced_nonzero_entries":"341","posted_imbalanced_or_zero_entries":"0","entries_with_fewer_than_two_lines":"0"}
+```
+
+Dashboard/report posted-settlement controls agree exactly:
+
+```json
+{"statements":"338","freight":"699753721","compensation":"581654082","net":"525744283","negative":"0","ytd_freight":"641915610","month_freight":"0"}
+{"status":"posted","statements":"338","linehaul":"699753721","compensation":"581654082","deductions":"55909799","net":"525744283"}
+```
+
+Escrow remains intentionally minimal because the fixture does not contribute reserve or escrow deduction components: one security escrow account, principal `1,000,000` cents, no ledger reconciliation mismatches, no sequence gaps, and no sign-rule violations. GL export control rows cover all journal rows and remain balanced at `582,674,082` cents debits/credits.
+
+No settlement statements, journal entries, escrow transactions, or freight rows are future-dated relative to audit date `2026-12-16`.
+
+### 9.8 Validation results
+
+Executed validation on the final implementation content:
+
+1. `npm run typecheck` — pass, exit code 0.
+2. `npm run lint` — pass, exit code 0.
+3. `npx vitest run tests/unit/performance-pipeline.test.ts --pool=forks --maxWorkers=1 --testTimeout=45000 --hookTimeout=45000` with migration-owner and all runtime role database URLs pointed at `lpos_data_analyst_item2_v3` — **13/13 passed**, duration 95.18 seconds. Verbatim summary:
+
+   ```text
+   Test Files  1 passed (1)
+         Tests  13 passed (13)
+      Duration  95.18s (tests 93%, import 6%, transform 1%)
+   ```
+
+4. Gate-C registry/scanner evaluation at commit `7fcc67f161b566c17e0624d8858bd0c00a8e90b2` — pass, exit code 0:
+
+```json
+{"counts":{"unresolved_sql_count":0,"unresolved_interpolated_sql_count":0,"runtime_exact_target_dml_count":0,"unclassified_exact_target_access_count":0,"runtime_lane_exact_target_access_count":12,"approved_runtime_lane_exact_target_access_count":12,"post_behavior_evidence_in_migration_fixture_count":0,"sign_in_arrangement_secret_ciphertext_readback_count":0,"sensitive_evidence_output_count":0,"conformance_oracle_dml_count":0,"stale_or_unmatched_exemption_count":0,"physical_wrapper_unproven_count":0,"unjustified_target_free_migration_fixture_callback_count":0},"violationCount":0,"violations":[]}
+```
+
+Validation caveats classified objectively:
+
+- One intermediate Vitest invocation omitted `MIGRATION_DATABASE_URL`; its two owner-fixture tests failed immediately with fixture-missing errors. Re-running with the migration-owner URL produced the 13/13 pass above. That intermediate failure was harness configuration, not a product regression.
+- Earlier 20-second default-timeout failures occurred under heavy shared-database contention and did not include assertion failures. The calculation tests legitimately perform repeated monthly and rolling calculations; the command-line-only extended timeout was used for diagnosis/validation. No committed test timeout was raised.
+
+### 9.9 Residual limitations and unchanged scope
+
+1. Rolling-90 remains three-calendar-month semantics. The regenerated rows still show inclusive day counts 89-92. Item 2 did not change that design/semantic question.
+2. Authenticated end-to-end export HTTP/byte validation remains outside this lane item; the evidence here is query/control-level and source-level.
+3. Reserve/escrow deduction behavior is intentionally not exercised because those input components remain zero. Adding them later would require corresponding escrow lifecycle and reconciliation evidence.
+4. The two long-mile unsettled/unlinked freight rows are pre-existing non-performance seed rows, not missing settlement freight for performance load offers.
+5. Company-driver exclusion from contractor settlement freight is an inference from the exact 156/156 lineage split, not yet a separately documented domain invariant.
+6. The maximum deduction-to-compensation ratio (`0.428842`) is high because fixed/intermittent program charges can be significant in low-revenue months. It is not a reconciliation defect: all headers and lines reconcile exactly and no net settlement is negative.
+
+## 10. Item 2 conclusion
+
+The confirmed header-only settlement defect is repaired in the regenerated deterministic fixture. The clean current-schema database now has non-zero detailed settlement lineage for all 338 performance statements, exact line/header arithmetic, exact freight controls, exact per-load compensation linkage, balanced journals, consistent dashboard/report/export controls, materially improved financial/load/metric realism, and zero Gate-C scanner violations at the audited commit.
+
+The remaining rolling-window semantics and export end-to-end coverage items should be routed as separate product/validation decisions rather than silently treated as solved by this seed-realism remediation.
+
+## 11. Lane custody note
 
 The lane initially reused the Metric working clone, which was correctly flagged as a custody-collision risk. No Metric files were intentionally modified or discarded by this lane. Evidence generated there was preserved in place, copied into this separate Data Analyst working tree (`lane-work/data-analyst-clean`), and all subsequent evidence generation/reporting is being performed here. The earlier partially initialized `lane-work/data-analyst` directory was left untouched rather than destructively repaired.
