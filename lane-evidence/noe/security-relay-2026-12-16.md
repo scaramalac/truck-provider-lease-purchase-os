@@ -88,3 +88,13 @@ Precise remaining RC gap: class 1 contractor-role direct `select` on `audit_even
 Noe scanner note: the new suite introduced unregistered migration-owner fixture arrangement; Noe exact-registered `scan-314..316` in `12261e6`, restoring local Gate-C zero. These registrations are pending Security spot-adjudication. This scanner repair does not affect the substantive class-1 gap.
 
 RC blocker status: substantially de-risked but formally open until the one-test class-1 supplement lands or CTO explicitly waives it with reasoning. Recommended owner remains Arsen because the suite and contractor fixture already exist.
+
+## EXPORT-GUARD-ORDER-1 correction — class not closed 2026-12-16 ~09:22 UTC
+
+Security corrected the premature closure claim. `dcfc814`/`04af565` fixed the five named routes, but the complete class remains open. Independently verified residual instances include:
+
+- `app/api/legal-documents/package-zip/route.ts`: full multi-document zip bytes are generated with `generateAsync` before guard evaluation; this is the most expensive generation path in the export surface. Its nearby comment falsely claims guard-before-assembly, making the contradiction worse because the artifact asserts a control that does not exist.
+- `app/api/reports/ancillary` rows materialize before guard evaluation.
+- Security requires explicit adjudication/verification of `app/api/audit/export/route.ts`, `app/api/finance/general-ledger.csv`, `app/api/finance/profitability-pdf`, `app/api/portal/performance-report.pdf`, `app/api/legal-documents/package-zip`, and ancillary rather than assuming the five-route sweep closed the class.
+
+Required closure shape: complete enumeration of every controlled-export surface plus implementation correction, then a scanner/static regression ratchet proving every route importing `enforceControlledExportGuard` invokes it before any byte-materializing call. Pluto's active read-only assignment has been updated to produce exactly that enumeration and ratchet design. Until then, CTO's statement that a rejected export is never generated anywhere in the export surface is not proven and should not be relied on.
