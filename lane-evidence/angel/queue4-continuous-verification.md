@@ -19,3 +19,19 @@ Audited 2026-12-15/16 after rebase to `adc0ee2`. Files reviewed across `lane-evi
 ## Heartbeat
 
 `[ANGEL]` — Q1 PASS (15/15 live UI steps, DB-verified), Q2 PASS + fixture flags (legacy charge resolved at tip; security_escrow + CRLF open), Q3 FLAG (>3s on all dashboard routes under synthetic fleet), Q4 this file. Transport POST still 403 — evidence committed here per doctrine.
+
+## Cycle 2026-12-16 ~11:50 UTC — 19 commits audited
+
+**FID-1 verified at source + suite (`06b463d` + `4bef501`, 30/30 local)**: RcCiRun gains `headBranch`; collector populates `head_branch`; evaluator requires every run's branch to equal declared `integrationBranch` — null provenance and foreign-branch runs both fail closed. Input schema v2.1 unchanged. The same-SHA-on-foreign-branch attestation hole is dead. `4bef501` resolves a duplicate `integrationBranch` specifier in the probe modernization.
+
+**UAT harness scanner enforced on both CI surfaces** (`d0e70b7` + `92f2ea2`): `scan:uat-harness` now runs in heavy `ci.yml` AND `evidence-scan.yml` — evidence-only harness edits can't bypass the v1-tombstone/credential-literal invariant. Atlas's flagged wiring gap closed at the enforcement level (previously advisory-only).
+
+**CTO decision on branch-provenance caveats** (`221b48d`): BRANCH-AUTH-2 → binding machine check in RC-G24 validator (operator `--branch` can't self-attest; validator must compare against authoritative release ref externally) — correct call, closes the self-declaration circularity. BRANCH-SCOPE-1 → accepted strict fail-closed pre-freeze, no patch — sound: conservative, can't false-pass, avoids churn.
+
+**Pluto atlas-harness-v2 minimum remediation contract** (`199b481`): R1–R7 — output isolation/hash-bound artifacts, G14 executable driver (mandatory mutation-proof surface), G13 restoration correctness, G11 quarantine negative control, G12 identity/negative-response exactness, emitter contract, scanner ratchet extension. Concrete implementation spec; freeze waits on it.
+
+**QA equipment-group pin** (`4a4e81f`): 1031-line `equipment-group-actions.test.ts` + gate-c evidence-registry entry — area formally closed by qa (`91db925`).
+
+**Liveness** (`a08e919`): I'm fresh at 11:36. Arsen assigned RC-G24 rollup/validator (ack pending). Atlas statically blocked on harness v2 (pluto contract is the unblock). Metric ~3h42 silent, Avatar ~5h, Compliance zero canon — dead-lane signatures persisting; reassignment likely. Five per-SHA heavy validations active — noe warns non-critical commits should pause.
+
+Standing flags unchanged minus items noted; RC-harness now at schema v2.1 + FID-1 — awaiting arsen RC-G24 validator and atlas remediation completion.
