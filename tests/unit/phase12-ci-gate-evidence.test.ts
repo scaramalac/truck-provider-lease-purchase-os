@@ -1,9 +1,18 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { evaluatePhase12CiGateEvidence, machineReadDocPrefixes, type RcCiRun, type ChainLink } from '@/lib/phase12-ci-gate-evidence';
+import { evaluatePhase12CiGateEvidence, extractRunHeavyOutput, machineReadDocPrefixes, type RcCiRun, type ChainLink } from '@/lib/phase12-ci-gate-evidence';
 
 const rcSha = 'a'.repeat(40);
+
+function workflowLogEvidence(runHeavy: boolean): NonNullable<RcCiRun['changesGateEvidence']> {
+  return {
+    source: 'workflow_log',
+    matchedLineCount: 1,
+    firstMatchedLine: `run_heavy=${String(runHeavy)}: synthetic fixture`,
+    logSha256: '0'.repeat(64)
+  };
+}
 
 function heavyPushRun(overrides: Partial<RcCiRun> = {}): RcCiRun {
   return {
@@ -12,9 +21,11 @@ function heavyPushRun(overrides: Partial<RcCiRun> = {}): RcCiRun {
     event: 'push',
     status: 'completed',
     conclusion: 'success',
+    headSha: rcSha,
     validateJobExecuted: true,
     validateJobConclusion: 'success',
     changesGateRunHeavy: true,
+    changesGateEvidence: workflowLogEvidence(true),
     ...overrides
   };
 }
@@ -26,9 +37,11 @@ function docsOnlySkipRun(overrides: Partial<RcCiRun> = {}): RcCiRun {
     event: 'push',
     status: 'completed',
     conclusion: 'success',
+    headSha: rcSha,
     validateJobExecuted: false,
     validateJobConclusion: null,
     changesGateRunHeavy: false,
+    changesGateEvidence: workflowLogEvidence(false),
     ...overrides
   };
 }
@@ -39,6 +52,7 @@ function input(overrides: Partial<Parameters<typeof evaluatePhase12CiGateEvidenc
     runs: [] as RcCiRun[],
     rcCommitIsEmpty: false,
     chain: [] as ChainLink[],
+    chainEvidenceComplete: true,
     ...overrides
   };
 }
@@ -157,13 +171,57 @@ describe('phase12 CI-gate evidence evaluation', () => {
     expect(verdict.checks.find((check) => check.id === 'CIG-004')?.status).toBe('pass');
   });
 
-  it('coverage-chain integrity: missing diff evidence downgrades to non-authoritative warning, never silent pass', () => {
+  it('coverage-chain integrity: missing diff evidence fails closed, never silent pass', () => {
     const chain: ChainLink[] = [{ sha: '0'.repeat(40), greenPushRunSkippedHeavy: true, cumulativeDiffFiles: null }];
     const verdict = evaluatePhase12CiGateEvidence(input({ runs: [heavyPushRun()], chain }));
-    expect(verdict.verdict).toBe('pass');
+    expect(verdict.verdict).toBe('fail');
     const cig004 = verdict.checks.find((check) => check.id === 'CIG-004');
-    expect(cig004?.status).toBe('warn');
-    expect(cig004?.detail).toMatch(/non-authoritative/);
+    expect(cig004?.status).toBe('fail');
+    expect(cig004?.detail).toMatch(/cumulative-diff evidence is missing/);
+  });
+
+  it('release-tester adversarial probe suite matches doctrine under the v2 provenance schema', () => {
+    const artifact = JSON.parse(readFileSync(path.join(process.cwd(), 'lane-evidence/release-tester/adversarial-probes.json'), 'utf8')) as {
+      results: {
+        id: string;
+        expectedVerdict: 'pass' | 'fail';
+        input: Omit<Parameters<typeof evaluatePhase12CiGateEvidence>[0], 'chainEvidenceComplete'> & { runs: (Omit<RcCiRun, 'headSha'> & { headSha?: string })[] };
+      }[];
+    };
+    const mismatches: string[] = [];
+    for (const probe of artifact.results) {
+      const modernizedInput = {
+        ...probe.input,
+        runs: probe.input.runs.map((run) => ({
+          ...run,
+          headSha: run.headSha ?? probe.input.rcCommitSha,
+          changesGateEvidence: run.changesGateEvidence ?? workflowLogEvidence(run.changesGateRunHeavy === true)
+        })),
+        chainEvidenceComplete: true
+      } as Parameters<typeof evaluatePhase12CiGateEvidence>[0];
+      const verdict = evaluatePhase12CiGateEvidence(modernizedInput);
+      if (verdict.verdict !== probe.expectedVerdict) mismatches.push(`${probe.id}: expected ${probe.expectedVerdict}, got ${verdict.verdict}`);
+    }
+    expect(mismatches).toEqual([]);
+  });
+
+  it('missing exact head-sha or incomplete chain provenance fails closed even when a run otherwise looks heavy', () => {
+    const missingHead = heavyPushRun();
+    delete (missingHead as Partial<RcCiRun>).headSha;
+    expect(evaluatePhase12CiGateEvidence(input({ runs: [missingHead] })).verdict).toBe('fail');
+    const missingGateEvidence = heavyPushRun();
+    delete (missingGateEvidence as Partial<RcCiRun>).changesGateEvidence;
+    expect(evaluatePhase12CiGateEvidence(input({ runs: [missingGateEvidence] })).verdict).toBe('fail');
+    expect(evaluatePhase12CiGateEvidence(input({ runs: [heavyPushRun({ changesGateEvidence: workflowLogEvidence(false) })] })).verdict).toBe('fail');
+    expect(evaluatePhase12CiGateEvidence(input({ runs: [heavyPushRun()], chainEvidenceComplete: null })).checks[0]?.id).toBe('CIG-000');
+    expect(evaluatePhase12CiGateEvidence(input({ runs: [heavyPushRun()], chainEvidenceComplete: false })).verdict).toBe('fail');
+  });
+
+  it('run_heavy log extraction accepts a consistent output and rejects absence or conflict', () => {
+    expect(extractRunHeavyOutput('2026-12-16T00:00:00Z run_heavy=true: non-push event always heavy')).toMatchObject({ value: true, matchCount: 1, conflicting: false });
+    expect(extractRunHeavyOutput('run_heavy=false: evidence-only push diff')).toMatchObject({ value: false, matchCount: 1, conflicting: false });
+    expect(extractRunHeavyOutput('run_heavy=true: one\nrun_heavy=false: conflict')).toMatchObject({ value: null, matchCount: 2, conflicting: true });
+    expect(extractRunHeavyOutput('no gate output')).toMatchObject({ value: null, matchCount: 0, conflicting: false });
   });
 
   it('pull_request runs never qualify — their green attests the ephemeral merge tree, not the exact head tree', () => {

@@ -24,9 +24,16 @@ export interface RcCiRun {
   event: string;
   status: string;
   conclusion: string | null;
+  headSha: string;
   validateJobExecuted: boolean;
   validateJobConclusion: string | null;
   changesGateRunHeavy: boolean | null;
+  changesGateEvidence?: {
+    source: 'workflow_log' | 'unavailable' | 'conflicting' | 'fetch_failed';
+    matchedLineCount: number;
+    firstMatchedLine: string | null;
+    logSha256: string | null;
+  };
 }
 
 export interface ChainLink {
@@ -40,6 +47,7 @@ export interface CiGateEvidenceInput {
   runs: RcCiRun[];
   rcCommitIsEmpty: boolean | null;
   chain: ChainLink[];
+  chainEvidenceComplete: boolean | null;
 }
 
 export interface CiGateEvidenceCheck {
@@ -78,6 +86,80 @@ function isMachineRead(file: string): boolean {
   return machineReadDocPrefixes.some((prefix) => file.startsWith(prefix));
 }
 
+function isFullCommitSha(value: unknown): value is string {
+  return typeof value === 'string' && /^[0-9a-f]{40}$/.test(value);
+}
+
+function evidenceSchemaProblems(input: CiGateEvidenceInput): string[] {
+  const problems: string[] = [];
+  if (!isFullCommitSha(input.rcCommitSha)) problems.push('rcCommitSha is not a lowercase 40-hex commit sha');
+  if (input.rcCommitIsEmpty !== true && input.rcCommitIsEmpty !== false) problems.push('rcCommitIsEmpty provenance is missing or malformed');
+  if (input.chainEvidenceComplete !== true) problems.push('coverage-chain evidence is incomplete or its completeness is unknown');
+  if (!Array.isArray(input.runs)) problems.push('runs evidence is not an array');
+  if (!Array.isArray(input.chain)) problems.push('coverage-chain evidence is not an array');
+
+  for (const [index, run] of (Array.isArray(input.runs) ? input.runs : []).entries()) {
+    const label = `run[${index}]`;
+    if (!Number.isInteger(run.runId) || run.runId <= 0) problems.push(`${label} has malformed runId`);
+    if (!Number.isInteger(run.runAttempt) || run.runAttempt < 1) problems.push(`${label} has malformed runAttempt`);
+    if (typeof run.event !== 'string' || run.event.length === 0) problems.push(`${label} has malformed event`);
+    if (typeof run.status !== 'string' || run.status.length === 0) problems.push(`${label} has malformed status`);
+    if (run.conclusion !== null && typeof run.conclusion !== 'string') problems.push(`${label} has malformed conclusion`);
+    if (!isFullCommitSha(run.headSha)) problems.push(`${label} lacks lowercase 40-hex head-sha provenance`);
+    else if (isFullCommitSha(input.rcCommitSha) && run.headSha !== input.rcCommitSha) problems.push(`${label} head sha ${run.headSha} does not match release candidate ${input.rcCommitSha}`);
+    if (typeof run.validateJobExecuted !== 'boolean') problems.push(`${label} has malformed validateJobExecuted`);
+    if (run.validateJobConclusion !== null && typeof run.validateJobConclusion !== 'string') problems.push(`${label} has malformed validateJobConclusion`);
+    if (run.changesGateRunHeavy !== null && typeof run.changesGateRunHeavy !== 'boolean') problems.push(`${label} has malformed changesGateRunHeavy`);
+
+    const terminalValidateConclusion = typeof run.validateJobConclusion === 'string'
+      && run.validateJobConclusion.length > 0
+      && run.validateJobConclusion !== 'skipped';
+    if (run.validateJobExecuted !== terminalValidateConclusion) {
+      problems.push(`${label} validate execution provenance is internally inconsistent`);
+    }
+    if (run.event === 'push') {
+      if (run.changesGateRunHeavy === null) problems.push(`${label} lacks changes-gate heavy/light provenance`);
+      if (run.validateJobConclusion === 'skipped' && run.changesGateRunHeavy === true) problems.push(`${label} claims heavy gating while the validate job was skipped`);
+      if (run.validateJobConclusion === 'success' && run.changesGateRunHeavy !== true) problems.push(`${label} claims successful validation without heavy-gate provenance`);
+      const gateEvidence = run.changesGateEvidence;
+      if (!gateEvidence || gateEvidence.source !== 'workflow_log') {
+        problems.push(`${label} lacks workflow-log evidence for the changes-gate output`);
+      } else {
+        if (!Number.isInteger(gateEvidence.matchedLineCount) || gateEvidence.matchedLineCount < 1) problems.push(`${label} changes-gate log evidence has no matched output line`);
+        if (typeof gateEvidence.firstMatchedLine !== 'string' || !gateEvidence.firstMatchedLine.includes(`run_heavy=${run.changesGateRunHeavy === null ? 'null' : String(run.changesGateRunHeavy)}`)) problems.push(`${label} changes-gate log evidence does not corroborate the recorded output`);
+        if (typeof gateEvidence.logSha256 !== 'string' || !/^[0-9a-f]{64}$/.test(gateEvidence.logSha256)) problems.push(`${label} changes-gate log evidence lacks a lowercase sha256 binding`);
+      }
+    }
+  }
+
+  for (const [index, link] of (Array.isArray(input.chain) ? input.chain : []).entries()) {
+    const label = `chain[${index}]`;
+    if (!isFullCommitSha(link.sha)) problems.push(`${label} lacks lowercase 40-hex sha provenance`);
+    if (typeof link.greenPushRunSkippedHeavy !== 'boolean') problems.push(`${label} has malformed skip provenance`);
+    if (link.cumulativeDiffFiles !== null && (!Array.isArray(link.cumulativeDiffFiles) || link.cumulativeDiffFiles.some((file) => typeof file !== 'string'))) {
+      problems.push(`${label} has malformed cumulative-diff evidence`);
+    }
+  }
+  return problems;
+}
+
+export function extractRunHeavyOutput(text: string): {
+  value: boolean | null;
+  matchCount: number;
+  conflicting: boolean;
+  firstMatchedLine: string | null;
+} {
+  const matchedLines = text.split(/\r?\n/).filter((line) => /run_heavy=(true|false)(?=\s|:|$)/.test(line));
+  const values = matchedLines.map((line) => /run_heavy=(true|false)(?=\s|:|$)/.exec(line)?.[1] === 'true');
+  const conflicting = values.some((value) => value !== values[0]);
+  return {
+    value: values.length > 0 && !conflicting ? values[0]! : null,
+    matchCount: matchedLines.length,
+    conflicting,
+    firstMatchedLine: matchedLines[0]?.trim() ?? null
+  };
+}
+
 function isQualifyingHeavyRun(run: RcCiRun): boolean {
   // Only push and workflow_dispatch runs attest the exact head tree.
   // pull_request runs check out the ephemeral merge commit while head_sha
@@ -94,11 +176,20 @@ function isQualifyingHeavyRun(run: RcCiRun): boolean {
 
 export function evaluatePhase12CiGateEvidence(input: CiGateEvidenceInput): CiGateEvidenceVerdict {
   const checks: CiGateEvidenceCheck[] = [];
+  const schemaProblems = evidenceSchemaProblems(input);
+  if (schemaProblems.length > 0) {
+    checks.push({
+      id: 'CIG-000',
+      status: 'fail',
+      detail: `ci evidence provenance is malformed, incomplete, or contradictory — fail closed (${schemaProblems.slice(0, 5).join('; ')}${schemaProblems.length > 5 ? `; +${schemaProblems.length - 5} more` : ''})`
+    });
+    return { verdict: 'fail', mechanism: null, qualifyingRunIds: [], checks };
+  }
   const sha = input.rcCommitSha;
   const originalAttemptExecutedHeavy = (run: RcCiRun) => input.runs.some((candidate) => candidate.runId === run.runId
     && candidate.runAttempt === 1
     && candidate.event === 'push'
-    && candidate.changesGateRunHeavy
+    && candidate.changesGateRunHeavy === true
     && candidate.validateJobExecuted);
   const isUsableHeavyRun = (run: RcCiRun) => isQualifyingHeavyRun(run)
     && !(run.event === 'push' && run.runAttempt > 1 && !originalAttemptExecutedHeavy(run));
@@ -171,11 +262,15 @@ export function evaluatePhase12CiGateEvidence(input: CiGateEvidenceInput): CiGat
   // green baseline; any non-documentation content in its cumulative diff is a
   // gate misclassification propagating inductively forward.
   let chainFailures = 0;
-  let chainWarnings = 0;
   for (const link of input.chain) {
     if (!link.greenPushRunSkippedHeavy) continue;
     if (link.cumulativeDiffFiles === null) {
-      chainWarnings += 1;
+      chainFailures += 1;
+      checks.push({
+        id: 'CIG-004',
+        status: 'fail',
+        detail: `chain link ${link.sha} skipped heavy validation but cumulative-diff evidence is missing — unknown chain content never produces a passing verdict`
+      });
       continue;
     }
     const files = link.cumulativeDiffFiles.filter((file) => file.trim().length > 0);
@@ -197,12 +292,10 @@ export function evaluatePhase12CiGateEvidence(input: CiGateEvidenceInput): CiGat
     const skippedLinks = input.chain.filter((link) => link.greenPushRunSkippedHeavy).length;
     checks.push({
       id: 'CIG-004',
-      status: chainWarnings > 0 ? 'warn' : 'pass',
-      detail: chainWarnings > 0
-        ? `${chainWarnings} skip-run chain link(s) lack cumulative-diff evidence — chain verification non-authoritative for those links`
-        : skippedLinks > 0
-          ? `${skippedLinks} documentation-only skip-run(s) in the coverage chain verified genuinely docs-only`
-          : 'no heavy-skipping green runs in the verified coverage chain'
+      status: 'pass',
+      detail: skippedLinks > 0
+        ? `${skippedLinks} documentation-only skip-run(s) in the coverage chain verified genuinely docs-only`
+        : 'no heavy-skipping green runs in the verified coverage chain'
     });
   }
 

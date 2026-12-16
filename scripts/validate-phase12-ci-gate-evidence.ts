@@ -15,8 +15,9 @@
 // synthetic-development release evidence only and authorizes nothing.
 
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { evaluatePhase12CiGateEvidence, type ChainLink, type RcCiRun } from '@/lib/phase12-ci-gate-evidence';
+import { evaluatePhase12CiGateEvidence, extractRunHeavyOutput, type ChainLink, type RcCiRun } from '@/lib/phase12-ci-gate-evidence';
 
 interface Args {
   sha: string;
@@ -65,6 +66,18 @@ async function apiJson<T>(repo: string, token: string, path: string): Promise<T>
   return await response.json() as T;
 }
 
+async function apiBuffer(repo: string, token: string, path: string): Promise<Buffer> {
+  const response = await fetch(`https://api.github.com/repos/${repo}${path}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'phase12-ci-gate-evidence'
+    }
+  });
+  if (!response.ok) throw new Error(`github api ${path} -> ${response.status}`);
+  return Buffer.from(await response.arrayBuffer());
+}
+
 interface RunRow {
   id: number;
   run_attempt: number;
@@ -76,83 +89,138 @@ interface RunRow {
 }
 
 interface JobsRow {
-  jobs: { name: string; status: string; conclusion: string | null }[];
+  jobs: { id: number; name: string; status: string; conclusion: string | null }[];
+}
+
+type ChangesGateEvidence = NonNullable<RcCiRun['changesGateEvidence']>;
+
+async function collectWorkflowRunsForSha(repo: string, token: string, sha: string): Promise<RunRow[]> {
+  const runs: RunRow[] = [];
+  for (let page = 1; page <= 10; page += 1) {
+    const data = await apiJson<{ total_count?: number; workflow_runs: RunRow[] }>(repo, token, `/actions/runs?head_sha=${sha}&per_page=100&page=${page}`);
+    const rows = data.workflow_runs ?? [];
+    runs.push(...rows);
+    if (rows.length < 100 || runs.length >= (data.total_count ?? runs.length)) return runs;
+  }
+  throw new Error(`more than 1000 workflow runs found for exact sha ${sha}; evidence collection bounded fail-closed`);
+}
+
+async function collectChangesGateEvidence(repo: string, token: string, changesJobId: number | null): Promise<{ value: boolean | null; evidence: ChangesGateEvidence }> {
+  if (changesJobId === null) {
+    return {
+      value: null,
+      evidence: { source: 'unavailable', matchedLineCount: 0, firstMatchedLine: null, logSha256: null }
+    };
+  }
+  try {
+    const logBytes = await apiBuffer(repo, token, `/actions/jobs/${changesJobId}/logs`);
+    const logSha256 = createHash('sha256').update(logBytes).digest('hex');
+    const extracted = extractRunHeavyOutput(logBytes.toString('utf8'));
+    return {
+      value: extracted.value,
+      evidence: {
+        source: extracted.conflicting ? 'conflicting' : extracted.value === null ? 'unavailable' : 'workflow_log',
+        matchedLineCount: extracted.matchCount,
+        firstMatchedLine: extracted.firstMatchedLine,
+        logSha256: logSha256
+      }
+    };
+  } catch {
+    return {
+      value: null,
+      evidence: {
+        source: 'fetch_failed',
+        matchedLineCount: 0,
+        firstMatchedLine: null,
+        logSha256: null
+      }
+    };
+  }
 }
 
 async function collectRunsForSha(repo: string, token: string, sha: string): Promise<RcCiRun[]> {
-  const data = await apiJson<{ workflow_runs: RunRow[] }>(repo, token, `/actions/runs?head_sha=${sha}&per_page=50`);
-  const ciRuns = (data.workflow_runs ?? []).filter((run) => run.name === 'ci');
+  const ciRuns = (await collectWorkflowRunsForSha(repo, token, sha)).filter((run) => run.name === 'ci');
   const collected: RcCiRun[] = [];
   for (const run of ciRuns) {
     const attempts = Math.max(1, run.run_attempt ?? 1);
     for (let attempt = 1; attempt <= attempts; attempt += 1) {
-      let jobs: JobsRow['jobs'] = [];
-      try {
-        const jobsData = await apiJson<JobsRow>(repo, token, `/actions/runs/${run.id}/attempts/${attempt}/jobs?per_page=100`);
-        jobs = jobsData.jobs ?? [];
-      } catch {
-        if (attempt === attempts) {
-          try {
-            const jobsData = await apiJson<JobsRow>(repo, token, `/actions/runs/${run.id}/jobs?per_page=100`);
-            jobs = jobsData.jobs ?? [];
-          } catch {
-            jobs = [];
-          }
-        }
-      }
+      const attemptMeta = await apiJson<RunRow>(repo, token, `/actions/runs/${run.id}/attempts/${attempt}`);
+      const jobsData = await apiJson<JobsRow>(repo, token, `/actions/runs/${run.id}/attempts/${attempt}/jobs?per_page=100`);
+      const jobs = jobsData.jobs ?? [];
       const validateJob = jobs.find((job) => job.name === 'validate');
-      const validateJobExecuted = Boolean(validateJob && validateJob.status === 'completed');
+      const validateJobExecuted = Boolean(validateJob
+        && validateJob.status === 'completed'
+        && validateJob.conclusion !== null
+        && validateJob.conclusion !== 'skipped');
+      const changesJob = jobs.find((job) => job.name === 'changes');
+      const gateEvidence = await collectChangesGateEvidence(repo, token, changesJob?.id ?? null);
       collected.push({
         runId: run.id,
         runAttempt: attempt,
-        event: run.event,
-        status: attempt === attempts ? run.status : 'completed',
-        conclusion: attempt === attempts ? run.conclusion : (validateJobExecuted ? 'success' : run.conclusion),
+        event: attemptMeta.event,
+        status: attemptMeta.status,
+        conclusion: attemptMeta.conclusion,
+        headSha: run.head_sha,
         validateJobExecuted,
         validateJobConclusion: validateJob?.conclusion ?? null,
-        changesGateRunHeavy: validateJob ? true : null
+        changesGateRunHeavy: gateEvidence.value,
+        changesGateEvidence: gateEvidence.evidence
       });
     }
   }
   return collected;
 }
 
-async function collectChain(repo: string, token: string, sha: string, depth: number): Promise<ChainLink[]> {
+async function collectChain(repo: string, token: string, sha: string, depth: number): Promise<{ chain: ChainLink[]; complete: boolean }> {
   const ancestors = git(['rev-list', '--first-parent', sha]).split('\n').filter(Boolean).slice(0, depth + 1);
-  const data = await apiJson<{ workflow_runs: RunRow[] }>(repo, token, '/actions/runs?per_page=100').catch(() => ({ workflow_runs: [] as RunRow[] }));
   const greenPushShas = new Map<string, RunRow>();
   const greenPushHeavyShas = new Set<string>();
-  for (const run of data.workflow_runs ?? []) {
-    if (run.name !== 'ci' || run.event !== 'push' || run.status !== 'completed' || run.conclusion !== 'success') continue;
-    if (!greenPushShas.has(run.head_sha)) greenPushShas.set(run.head_sha, run);
-  }
-  for (const [runSha, run] of greenPushShas) {
+  const unknownHeavyShas = new Set<string>();
+  let complete = true;
+  for (const ancestor of ancestors) {
     try {
-      const jobsData = await apiJson<JobsRow>(repo, token, `/actions/runs/${run.id}/jobs?per_page=100`);
-      if ((jobsData.jobs ?? []).some((job) => job.name === 'validate' && job.conclusion === 'success')) greenPushHeavyShas.add(runSha);
+      const runs = await collectWorkflowRunsForSha(repo, token, ancestor);
+      const greenPush = runs.find((run) => run.name === 'ci'
+        && run.event === 'push'
+        && run.status === 'completed'
+        && run.conclusion === 'success'
+        && run.head_sha === ancestor);
+      if (!greenPush) continue;
+      greenPushShas.set(ancestor, greenPush);
+      try {
+        const jobsData = await apiJson<JobsRow>(repo, token, `/actions/runs/${greenPush.id}/jobs?per_page=100`);
+        if ((jobsData.jobs ?? []).some((job) => job.name === 'validate' && job.conclusion === 'success')) greenPushHeavyShas.add(ancestor);
+      } catch {
+        unknownHeavyShas.add(ancestor);
+        complete = false;
+      }
     } catch {
-      // jobs unavailable — treat as unknown, the link degrades to null diff evidence
+      complete = false;
     }
   }
   const chain: ChainLink[] = [];
   const greenInWalk = ancestors.filter((ancestor) => greenPushShas.has(ancestor));
-  for (const ancestor of ancestors) {
+  for (const [ancestorIndex, ancestor] of ancestors.entries()) {
     if (!greenPushShas.has(ancestor)) continue;
-    const skippedHeavy = !greenPushHeavyShas.has(ancestor);
+    const heavyUnknown = unknownHeavyShas.has(ancestor);
+    const skippedHeavy = heavyUnknown || !greenPushHeavyShas.has(ancestor);
     let cumulativeDiffFiles: string[] | null = null;
-    if (skippedHeavy) {
-      const baseline = greenInWalk.find((candidate) => candidate !== ancestor && ancestors.indexOf(candidate) > ancestors.indexOf(ancestor));
-      if (baseline && baseline !== ancestor) {
+    if (skippedHeavy && !heavyUnknown) {
+      const baseline = greenInWalk.find((candidate) => candidate !== ancestor && ancestors.indexOf(candidate) > ancestorIndex);
+      if (baseline) {
         try {
           cumulativeDiffFiles = git(['diff', '--name-only', baseline, ancestor]).split('\n').filter((line) => line.trim().length > 0);
         } catch {
           cumulativeDiffFiles = null;
+          complete = false;
         }
+      } else {
+        complete = false;
       }
     }
     chain.push({ sha: ancestor, greenPushRunSkippedHeavy: skippedHeavy, cumulativeDiffFiles });
   }
-  return chain;
+  return { chain, complete };
 }
 
 function commitIsEmpty(sha: string): boolean | null {
@@ -173,7 +241,7 @@ async function main() {
     console.error('GITHUB_TOKEN or GH_TOKEN is required to gather authoritative ci evidence');
     process.exit(2);
   }
-  const [runs, chain] = await Promise.all([
+  const [runs, chainCollection] = await Promise.all([
     collectRunsForSha(args.repo, token, args.sha),
     collectChain(args.repo, token, args.sha, args.chainDepth ?? 25)
   ]);
@@ -182,10 +250,11 @@ async function main() {
     rcCommitSha: args.sha,
     runs,
     rcCommitIsEmpty,
-    chain
+    chain: chainCollection.chain,
+    chainEvidenceComplete: chainCollection.complete
   });
   const artifact = {
-    schema: 'phase12-ci-gate-evidence/v1',
+    schema: 'phase12-ci-gate-evidence/v2',
     evaluatedAt: new Date().toISOString(),
     syntheticDevelopmentEvidenceOnly: true,
     productionAuthorization: false,
@@ -197,7 +266,9 @@ async function main() {
     qualifyingRunIds: verdict.qualifyingRunIds,
     checks: verdict.checks,
     runEvidence: runs,
-    chainEvidence: chain
+    chainEvidence: chainCollection.chain,
+    chainEvidenceComplete: chainCollection.complete,
+    chainDepth: args.chainDepth
   };
   mkdirSync('.release-evidence', { recursive: true });
   writeFileSync('.release-evidence/phase12-ci-gate-evidence.json', `${JSON.stringify(artifact, null, 2)}\n`, 'utf8');
