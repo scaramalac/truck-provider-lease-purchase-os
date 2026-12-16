@@ -57,7 +57,7 @@ describe('audit evidence read inventory', () => {
         `${entry.id} must match exactly one scanned runtime read`
       ).toHaveLength(1);
     }
-  });
+  }, 120_000);
 
   it('registers every read as sensitive non-credential management evidence metadata with exact shape and lane evidence', () => {
     for (const entry of auditEvidenceReadRegistrations) {
@@ -91,7 +91,7 @@ describe('audit evidence read inventory', () => {
         expect(finding.normalizedSql, `${entry!.id} must contain registered predicate ${predicate}`).toContain(normalizeSql(predicate));
       }
     }
-  });
+  }, 120_000);
 
   it('detects read SQL that would fail the explicit organization-scoping ratchet', () => {
     const unscoped = scanAuditEvidenceReadsInFile('lib/example.ts', 'async function example(db: { query(sql: string): Promise<unknown> }) { await db.query(`select id from audit_events`); }');

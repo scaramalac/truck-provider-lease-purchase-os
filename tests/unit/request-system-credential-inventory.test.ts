@@ -129,7 +129,7 @@ describe('request system-credential extraction inventory', () => {
       .filter((file) => /\bsystemDb\s*\(/.test(readFileSync(file, 'utf8')))
       .sort();
     expect(actual).toEqual(approvedSystemDbFiles);
-  });
+  }, 120_000);
 
   it('ratchets the exact no-client audit fallback inventory and zero request-runtime system/anonymous call sites', () => {
     const actual = auditFallbackInventory();

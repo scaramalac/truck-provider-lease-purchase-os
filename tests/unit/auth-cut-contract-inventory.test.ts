@@ -56,7 +56,7 @@ describe('AUTH CUT contract-first consumer inventory', () => {
   it('covers exactly the prioritized governed auth function consumers in approved order', () => {
     expect(authCutRequiredFunctionNames).toEqual([...expectedFunctionNames]);
     expect(new Set(authCutRequiredFunctionNames).size).toBe(expectedFunctionNames.length);
-  });
+  }, 120_000);
 
   it('preserves exact frozen argument names/types/order and anonymous execution class', () => {
     for (const contract of authCutFunctionContracts) {

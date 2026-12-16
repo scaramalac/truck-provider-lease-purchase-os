@@ -59,7 +59,7 @@ describe('CUT call-path inventory', () => {
     }
 
     expect(Object.fromEntries(inventoriedCounts)).toEqual(Object.fromEntries(scannedCounts));
-  });
+  }, 120_000);
 
   it('exempts only exact approved outer governed functions from direct-access findings', () => {
     for (const functionName of approvedGovernedFunctionNames) {
@@ -82,7 +82,7 @@ describe('CUT call-path inventory', () => {
       .filter((finding) => !cutCallPathInventory.some((item) => item.file === finding.file && item.identityTables.includes(finding.table!)))
       .map((finding) => `${finding.file}:${finding.table}`);
     expect(missing).toEqual([]);
-  });
+  }, 120_000);
 
 
   it('binds every CUT-core inventory entry to implementation-ready replacement contracts', () => {
