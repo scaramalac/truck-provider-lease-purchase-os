@@ -1,0 +1,209 @@
+{
+  "methodology": "TypeScript AST scan of it/test callback bodies. Lexical weakness is a triage signal only: helper-contained assertions are not visible, so rows require manual review before being treated as defects.",
+  "rows": [
+    {
+      "file": "tests/unit/auth-production-isolation.test.ts",
+      "line": 44,
+      "test": "does not block development synthetic preview authentication",
+      "expectCount": 1,
+      "weakAssertionCount": 1,
+      "exactAssertionCount": 0,
+      "negativeEvidence": false,
+      "positiveControlNamed": false,
+      "noLexicalExpect": false,
+      "weakOnlyLexicalAssertions": true,
+      "weakAssertions": [
+        "await expect(assertProductionAuthenticationIsolation()).resolves.toBeUndefined();"
+      ]
+    },
+    {
+      "file": "tests/unit/document-storage.test.ts",
+      "line": 20,
+      "test": "accepts .jpeg as a valid JPEG extension",
+      "expectCount": 1,
+      "weakAssertionCount": 1,
+      "exactAssertionCount": 0,
+      "negativeEvidence": true,
+      "positiveControlNamed": false,
+      "noLexicalExpect": false,
+      "weakOnlyLexicalAssertions": true,
+      "weakAssertions": [
+        "expect(() => validateDocumentFile('image/jpeg', 10, 'scan.jpeg', Buffer.from([0xff, 0xd8, 0xff, 0x00, 0x00]))).not.toThrow();"
+      ]
+    },
+    {
+      "file": "tests/unit/financial-scenarios.test.ts",
+      "line": 23,
+      "test": "accepts complete ancillary catalog, entity allocation, and dormant Indiana assumptions",
+      "expectCount": 1,
+      "weakAssertionCount": 1,
+      "exactAssertionCount": 0,
+      "negativeEvidence": true,
+      "positiveControlNamed": false,
+      "noLexicalExpect": false,
+      "weakOnlyLexicalAssertions": true,
+      "weakAssertions": [
+        "expect(() => validateFinancialScenarioPayload(validPayload)).not.toThrow();"
+      ]
+    },
+    {
+      "file": "tests/unit/host-absolute-path-scan.test.ts",
+      "line": 81,
+      "test": "passes committed non-vacuity positive controls",
+      "expectCount": 1,
+      "weakAssertionCount": 0,
+      "exactAssertionCount": 1,
+      "negativeEvidence": false,
+      "positiveControlNamed": true,
+      "noLexicalExpect": false,
+      "weakOnlyLexicalAssertions": false,
+      "weakAssertions": []
+    },
+    {
+      "file": "tests/unit/integration-provider-contracts.test.ts",
+      "line": 223,
+      "test": "B-1 positive control: signed with current affirmative consent reconciles clean",
+      "expectCount": 2,
+      "weakAssertionCount": 0,
+      "exactAssertionCount": 2,
+      "negativeEvidence": false,
+      "positiveControlNamed": true,
+      "noLexicalExpect": false,
+      "weakOnlyLexicalAssertions": false,
+      "weakAssertions": []
+    },
+    {
+      "file": "tests/unit/legal-execution-gates.test.ts",
+      "line": 66,
+      "test": "keeps synthetic fixtures unblocked unless synthetic legal-gate enforcement is explicitly enabled",
+      "expectCount": 1,
+      "weakAssertionCount": 1,
+      "exactAssertionCount": 0,
+      "negativeEvidence": false,
+      "positiveControlNamed": false,
+      "noLexicalExpect": false,
+      "weakOnlyLexicalAssertions": true,
+      "weakAssertions": [
+        "expect(contractor.rows[0]!.id).toBeTruthy();"
+      ]
+    },
+    {
+      "file": "tests/unit/legal-workflow-persistence.test.ts",
+      "line": 108,
+      "test": "derives transaction facts with provenance instead of trusting caller-supplied facts",
+      "expectCount": 3,
+      "weakAssertionCount": 1,
+      "exactAssertionCount": 0,
+      "negativeEvidence": false,
+      "positiveControlNamed": false,
+      "noLexicalExpect": false,
+      "weakOnlyLexicalAssertions": true,
+      "weakAssertions": [
+        "expect(Number(persisted.rows[0]!.missing_count)).toBeGreaterThanOrEqual(0);"
+      ]
+    },
+    {
+      "file": "tests/unit/performance-rolling.test.ts",
+      "line": 74,
+      "test": "accepts the default rolling 90-day configuration",
+      "expectCount": 1,
+      "weakAssertionCount": 1,
+      "exactAssertionCount": 0,
+      "negativeEvidence": true,
+      "positiveControlNamed": false,
+      "noLexicalExpect": false,
+      "weakOnlyLexicalAssertions": true,
+      "weakAssertions": [
+        "expect(() => validatePerformancePolicyConfiguration(valid)).not.toThrow();"
+      ]
+    },
+    {
+      "file": "tests/unit/request-server-environment.test.ts",
+      "line": 86,
+      "test": "registers the fail-closed guard in server instrumentation before runtime-specific hooks",
+      "expectCount": 2,
+      "weakAssertionCount": 1,
+      "exactAssertionCount": 0,
+      "negativeEvidence": false,
+      "positiveControlNamed": false,
+      "noLexicalExpect": false,
+      "weakOnlyLexicalAssertions": true,
+      "weakAssertions": [
+        "expect(source.indexOf('assertRequestServerEnvironmentIsolated')).toBeGreaterThanOrEqual(0);"
+      ]
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "line": 74,
+      "test": "fixture setup",
+      "expectCount": 1,
+      "weakAssertionCount": 1,
+      "exactAssertionCount": 0,
+      "negativeEvidence": false,
+      "positiveControlNamed": false,
+      "noLexicalExpect": false,
+      "weakOnlyLexicalAssertions": true,
+      "weakAssertions": [
+        "expect(sessionToken).toBeTruthy();"
+      ]
+    },
+    {
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "line": 96,
+      "test": "fixture setup",
+      "expectCount": 1,
+      "weakAssertionCount": 1,
+      "exactAssertionCount": 0,
+      "negativeEvidence": false,
+      "positiveControlNamed": false,
+      "noLexicalExpect": false,
+      "weakOnlyLexicalAssertions": true,
+      "weakAssertions": [
+        "expect(legalEntityId && documentObjectId && governanceControlId && escrowAccountId && contractorId).toBeTruthy();"
+      ]
+    },
+    {
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "line": 73,
+      "test": "fixture setup",
+      "expectCount": 1,
+      "weakAssertionCount": 1,
+      "exactAssertionCount": 0,
+      "negativeEvidence": false,
+      "positiveControlNamed": false,
+      "noLexicalExpect": false,
+      "weakOnlyLexicalAssertions": true,
+      "weakAssertions": [
+        "expect(filingId && documentObjectId && serviceCatalogId && rentalItemId && escrowAccountId).toBeTruthy();"
+      ]
+    },
+    {
+      "file": "tests/unit/runtime-conformance-harness.test.ts",
+      "line": 49,
+      "test": "accepts only matching explicit scratch URLs for migration and all runtime lanes",
+      "expectCount": 1,
+      "weakAssertionCount": 1,
+      "exactAssertionCount": 0,
+      "negativeEvidence": true,
+      "positiveControlNamed": false,
+      "noLexicalExpect": false,
+      "weakOnlyLexicalAssertions": true,
+      "weakAssertions": [
+        "expect(() => validateRuntimeConformanceScratchUrls(config())).not.toThrow();"
+      ]
+    },
+    {
+      "file": "tests/unit/scrub-inventory-scan.test.ts",
+      "line": 169,
+      "test": "runs same-run positive controls and emits a verdict in export mode",
+      "expectCount": 3,
+      "weakAssertionCount": 0,
+      "exactAssertionCount": 2,
+      "negativeEvidence": false,
+      "positiveControlNamed": true,
+      "noLexicalExpect": false,
+      "weakOnlyLexicalAssertions": false,
+      "weakAssertions": []
+    }
+  ]
+}
