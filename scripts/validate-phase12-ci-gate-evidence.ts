@@ -172,6 +172,7 @@ async function collectRunsForSha(repo: string, token: string, sha: string): Prom
         status: attemptMeta.status,
         conclusion: attemptMeta.conclusion,
         headSha: run.head_sha,
+        headBranch: run.head_branch ?? null,
         validateJobExecuted,
         validateJobConclusion: validateJob?.conclusion ?? null,
         changesGateRunHeavy: gateEvidence.value,
@@ -371,6 +372,7 @@ async function main() {
   const harnessProvenance = collectHarnessProvenance(args.sha, args.branch);
   const verdict = evaluatePhase12CiGateEvidence({
     rcCommitSha: args.sha,
+    integrationBranch: args.branch,
     runs,
     rcCommitIsEmpty,
     chain: chainCollection.chain,

@@ -25,6 +25,10 @@ export interface RcCiRun {
   status: string;
   conclusion: string | null;
   headSha: string;
+  // Release-ref provenance: the branch the run executed on. A same-SHA run on
+  // a foreign branch never attests the integration-branch release candidate
+  // (FID-1); null means the provenance was not collected and fails closed.
+  headBranch: string | null;
   validateJobExecuted: boolean;
   validateJobConclusion: string | null;
   changesGateRunHeavy: boolean | null;
@@ -80,6 +84,7 @@ export interface HarnessProvenance {
 
 export interface CiGateEvidenceInput {
   rcCommitSha: string;
+  integrationBranch: string;
   runs: RcCiRun[];
   rcCommitIsEmpty: boolean | null;
   chain: ChainLink[];
@@ -131,6 +136,7 @@ function isFullCommitSha(value: unknown): value is string {
 function evidenceSchemaProblems(input: CiGateEvidenceInput): string[] {
   const problems: string[] = [];
   if (!isFullCommitSha(input.rcCommitSha)) problems.push('rcCommitSha is not a lowercase 40-hex commit sha');
+  if (typeof input.integrationBranch !== 'string' || input.integrationBranch.length === 0) problems.push('integrationBranch release-ref provenance is missing');
   if (input.rcCommitIsEmpty !== true && input.rcCommitIsEmpty !== false) problems.push('rcCommitIsEmpty provenance is missing or malformed');
   if (input.chainEvidenceComplete !== true) problems.push('coverage-chain evidence is incomplete or its completeness is unknown');
   if (!Array.isArray(input.runs)) problems.push('runs evidence is not an array');
@@ -145,6 +151,12 @@ function evidenceSchemaProblems(input: CiGateEvidenceInput): string[] {
     if (run.conclusion !== null && typeof run.conclusion !== 'string') problems.push(`${label} has malformed conclusion`);
     if (!isFullCommitSha(run.headSha)) problems.push(`${label} lacks lowercase 40-hex head-sha provenance`);
     else if (isFullCommitSha(input.rcCommitSha) && run.headSha !== input.rcCommitSha) problems.push(`${label} head sha ${run.headSha} does not match release candidate ${input.rcCommitSha}`);
+    // FID-1 — release-ref binding: push runs must provably execute on the
+    // declared integration branch; a same-sha run on a foreign branch attests
+    // a different release ref. workflow_dispatch runs are ref-selected at
+    // dispatch time and equally bound. Null provenance fails closed.
+    if (run.headBranch === null || run.headBranch === undefined) problems.push(`${label} lacks head-branch release-ref provenance`);
+    else if (typeof input.integrationBranch === 'string' && input.integrationBranch.length > 0 && run.headBranch !== input.integrationBranch) problems.push(`${label} head branch ${run.headBranch} does not match integration branch ${input.integrationBranch} — foreign-branch runs never attest the release candidate`);
     if (typeof run.validateJobExecuted !== 'boolean') problems.push(`${label} has malformed validateJobExecuted`);
     if (run.validateJobConclusion !== null && typeof run.validateJobConclusion !== 'string') problems.push(`${label} has malformed validateJobConclusion`);
     if (run.changesGateRunHeavy !== null && typeof run.changesGateRunHeavy !== 'boolean') problems.push(`${label} has malformed changesGateRunHeavy`);

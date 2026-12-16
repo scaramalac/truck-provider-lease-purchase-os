@@ -76,6 +76,7 @@ function heavyPushRun(overrides: Partial<RcCiRun> = {}): RcCiRun {
     status: 'completed',
     conclusion: 'success',
     headSha: rcSha,
+    headBranch: 'devin/phase11-ancillary-election-consent',
     validateJobExecuted: true,
     validateJobConclusion: 'success',
     changesGateRunHeavy: true,
@@ -92,6 +93,7 @@ function docsOnlySkipRun(overrides: Partial<RcCiRun> = {}): RcCiRun {
     status: 'completed',
     conclusion: 'success',
     headSha: rcSha,
+    headBranch: 'devin/phase11-ancillary-election-consent',
     validateJobExecuted: false,
     validateJobConclusion: null,
     changesGateRunHeavy: false,
@@ -103,6 +105,7 @@ function docsOnlySkipRun(overrides: Partial<RcCiRun> = {}): RcCiRun {
 function input(overrides: Partial<Parameters<typeof evaluatePhase12CiGateEvidence>[0]> = {}) {
   return {
     rcCommitSha: rcSha,
+    integrationBranch: 'devin/phase11-ancillary-election-consent',
     runs: [] as RcCiRun[],
     rcCommitIsEmpty: false,
     // Non-empty by default: an empty chain fails closed post-F2, so passing
@@ -266,10 +269,12 @@ describe('phase12 CI-gate evidence evaluation', () => {
     const mismatches: string[] = [];
     for (const probe of artifact.results) {
       const modernizedInput = {
+        integrationBranch: 'devin/phase11-ancillary-election-consent',
         ...probe.input,
         runs: probe.input.runs.map((run) => ({
           ...run,
           headSha: run.headSha ?? probe.input.rcCommitSha,
+          headBranch: run.headBranch ?? 'devin/phase11-ancillary-election-consent',
           changesGateEvidence: run.changesGateEvidence ?? workflowLogEvidence(run.changesGateRunHeavy === true)
         })),
         chainEvidenceComplete: true,
@@ -422,6 +427,20 @@ describe('phase12 CI-gate evidence evaluation', () => {
   it('P-LOG-3: post-bbce932 lowercase production-forward output is accepted', () => {
     const verdict = evaluatePhase12CiGateEvidence(input({ runs: [heavyPushRun({ changesGateEvidence: workflowLogEvidence(true, 'lower') })] }));
     expect(verdict.verdict).toBe('pass');
+  });
+
+  it('FID-1: foreign-branch or missing-branch run provenance never attests the release candidate', () => {
+    // Positive control: integration-branch run passes.
+    expect(evaluatePhase12CiGateEvidence(input({ runs: [heavyPushRun()] })).verdict).toBe('pass');
+    // Foreign-branch same-sha run fails closed.
+    const foreign = evaluatePhase12CiGateEvidence(input({ runs: [heavyPushRun({ headBranch: 'some-foreign-branch' })] }));
+    expect(foreign.verdict).toBe('fail');
+    expect(foreign.checks[0]?.id).toBe('CIG-000');
+    expect(foreign.checks[0]?.detail).toMatch(/foreign-branch runs never attest/);
+    // Null branch provenance fails closed.
+    expect(evaluatePhase12CiGateEvidence(input({ runs: [heavyPushRun({ headBranch: null })] })).verdict).toBe('fail');
+    // Missing integration-branch declaration fails closed.
+    expect(evaluatePhase12CiGateEvidence(input({ runs: [heavyPushRun()], integrationBranch: '' })).verdict).toBe('fail');
   });
 
   it('drift guard: machineReadDocPrefixes exactly matches the canonical tuple parsed from scripts/ci-heavy-gate.py', () => {
