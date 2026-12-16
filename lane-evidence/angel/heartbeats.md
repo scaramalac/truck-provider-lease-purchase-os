@@ -375,3 +375,4 @@ last commit is the evidence bundle, not a stall.
 - 2026-12-16T16:57:32Z Hygiene pass f91a5ad verified — protected-list +1 and F2 minimum semantics, both per disposition. Awaiting arsen closure pass.
 - 2026-12-16T17:03:27Z Quiet: QA moved freeze-seed readiness to dedicated vitest.seed config (runs before mutating suite); atlas scanner normalization. Awaiting arsen F-1/2/3 closure pass.
 - 2026-12-16T17:09:33Z Atlas dress rehearsal clean incl. F2 rotation; NEW portal '230%%/23-of-10' progress anomaly for product adjudication; G14 naming divergence flagged. Alva 0247 probes staged.
+- 2026-12-16T17:15:42Z Arsen stall #2 on closure pass (~25min no output). Viktor closure probes+BASELINE staged. Noe advises CTO-invoked failover only.

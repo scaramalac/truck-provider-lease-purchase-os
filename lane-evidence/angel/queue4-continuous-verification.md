@@ -517,3 +517,11 @@ Awaiting: arsen F-1/F-2/F-3 closure pass (the last PF-RES implementation item).
 - **Alva `7118287`** — 7 closure-probe scripts staged for 0247 verification (capacity-ordering, legacy fixture, repair/upgrade/closure verify). Verification readiness for the F-1/2/3 pass is staged.
 
 Standing flags: arsen closure pass (0247), portal-progress denominator observation, G14 naming ratification, atlas final-RC run, canon-compliance, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
+
+## Cycle 2026-12-16 ~17:16 UTC — arsen stalled again on closure pass; viktor probes + baseline staged
+
+- **Noe `acb9f9d` — arsen heartbeat stall #2**: closure order dispatched ~16:50, zero output through 17:15. Same stale-mission/wedge pattern as the earlier stall (which required force-restart). Noe correctly warns against spontaneous competing implementation — CTO must invoke failover explicitly to avoid schema/commit collision. Exact closure order restated for reinjection: F-1 deferral-origin gate, F-2 null-lineage reversal rejection, F-3 orphan-exclusion in assert layer, CAPORDER regression test.
+- **Viktor `c52718c`** — closure-probe suite + pre-fix BASELINE committed; delta-only re-probe ready (correct staging per CTO sequencing).
+- Noe's `c9f1362` root-cause was right: F2 readiness test pollution was parallel-suite DB mutation (`consent_count=19` on shared tip2-class DB), fixed by dedicated seed-config ordering — verified as test-placement isolation, not requirement weakening.
+
+Standing flags: arsen closure pass (stalled, possible second failover), atlas final-RC run, portal-progress observation, G14 naming, canon-compliance, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
