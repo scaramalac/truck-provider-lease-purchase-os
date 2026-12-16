@@ -13,3 +13,4 @@
 2026-12-15T17:25Z cycle: ca6ccdb e2e settlement-viewing coverage test-only no-logic-change PASS-surface; CI workflow_dispatch + Atlas docs no verification surface; Q6 (Alva waterfall) still armed
 2026-12-15T17:40Z cycle: Atlas docs-only (legal amendment governance, phase18 BI, consistency audit) — no settlement/deduction surface; Q6 (Alva waterfall) still armed
 2026-12-15T17:45Z continuous-role: 1661705 B-1 consent-state reconciliation CLOSED PASS (fail-closed design correct; minor advisory on null-intent); Q6 (Alva waterfall) still armed
+2026-12-15T18:00Z continuous-role: 3eb12f9 fee/deduction taxonomy docs-only PASS — matches machine truth, self-confirms F-1/Q6 outstanding (waterfall descriptive not enforced, escrow divergence acknowledged); Q6 still armed
