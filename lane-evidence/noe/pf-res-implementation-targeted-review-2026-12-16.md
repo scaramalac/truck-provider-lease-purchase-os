@@ -51,3 +51,26 @@ Arsen should implement the missing pieces incrementally on top of `5c13e60` rath
 - implement/cite the OBS-V-51 open-to-exception lifecycle repair with attribution remaining null on triage.
 
 Heavy CI on `5c13e60` may still be useful for regression evidence, but a green run cannot close PF-RES while these doctrine mismatches remain. Exact-final-tip validation will be required after the repair commit.
+
+## 14:27 UTC addendum after Security mechanism-level PASS
+
+Security reviewed `5c13e60` and reached a different conclusion on the central design question: it treats the implemented compensating-reversal/void lifecycle as equivalent or stronger than the CTO-pinned view-activation/posting-time-event shape. That is a plausible control-equivalence argument, but it is still a **deviation from the exact frozen CTO implementation shape**, so it requires explicit CTO adjudication rather than silent acceptance or silent rejection.
+
+Accordingly, the mismatch list is narrowed:
+
+### Design-equivalence questions for CTO/Security, not unilateral Noe defects
+
+- draft-time recoupment event insertion plus compensating reversal versus posting-time insertion;
+- absence of `:posting-activation` markers;
+- absence of posted-origin filtering in the balance view;
+- whether unposted events may consume capacity before void/correction if the compensating lifecycle is accepted.
+
+If CTO explicitly accepts compensating-reversal as the final design, those items can be closed by doctrine amendment. Until then they remain deviations from the written frozen packet.
+
+### Objective issues independent of that design-equivalence question
+
+1. **Freight release still appears missing.** Draft creation links selected `freight_transactions` by setting `settlement_statement_id`; new draft selection requires `settlement_statement_id is null`. `voidSettlementDraftAction` neither nulls that linkage nor restores selectable state. A voided unposted settlement can therefore strand its freight rows even though the overlap constraint allows a replacement settlement. This is directly testable and is not resolved by the compensating-reversal design.
+2. **OBS-V-51 lifecycle repair still appears absent.** Security's PASS covers PF-RES-1..4 + OBS-SW-1, but the commit does not visibly implement the folded OBS-V-51-1/4 `open -> exception` reachability/attribution repair. If that was deliberately deferred or already covered elsewhere, exact file/commit evidence is needed.
+3. **Void permission remains a written-doctrine mismatch.** CTO required `settlement.correct`; implementation uses `settlement.draft`. This may be doctrinally reasonable, but it needs explicit acceptance or correction.
+
+Noe's earlier wording “not yet the frozen packet” remains accurate under the written packet, but it should not be read as a full rejection of the implementation's control value. Security correctly verified substantial machinery: dispute state machine, corrected outcome mapping, temporal ordering, overlap exclusion, compensating reversal arithmetic, exact line/event assertion, and OBS-SW-1 audit recomputation.
