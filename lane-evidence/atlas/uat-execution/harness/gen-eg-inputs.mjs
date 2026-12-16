@@ -12,7 +12,7 @@ let m;
 while ((m = re.exec(doc)) !== null) {
   const [, id, effect, docsRaw, catalogRaw, probeRaw] = m;
   const docs = docsRaw.trim().replace(/\s+/g, ' ').split(/,\s*/).map(s => s.trim()).filter(Boolean);
-  const probe = probeRaw.trim().replace(/\s+/g, ' ');
+  const probe = probeRaw.trim().replace(/`/g, '').replace(/\s+/g, ' ');
   meta.push({ id, effect, docs, probe });
   sections[id] = {
     effect,

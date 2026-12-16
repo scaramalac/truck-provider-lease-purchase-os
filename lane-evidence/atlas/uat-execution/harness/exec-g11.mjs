@@ -2,7 +2,7 @@
 // Mutating: submits manual execution record and verification forms.
 // Blueprint fixes: dynamic workflow discovery, canon synthetic-evidence.pdf input,
 // controller credentials via UAT_CONTROLLER_PW(_FILE) - never reused contractor password.
-import { browser, loginOwner, loginOwnerAs, sysq, shot, waitBodyChange, beginUatRun, writeResult, discoverOwnerOrganization, assertUuid, sqlLiteral , REPO_ROOT } from './harness2.mjs';
+import { browser, loginOwner, loginOwnerAs, sysq, psql, shot, waitBodyChange, beginUatRun, writeResult, discoverOwnerOrganization, assertUuid, sqlLiteral , REPO_ROOT } from './harness2.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -92,6 +92,19 @@ if (vfPresent) {
 out.selfVerify.statusAfter = sysq(`select verification_status from manual_execution_records where workflow_instance_id=${sqlLiteral(wf)} order by created_at desc limit 1;`)[0];
 console.log('self-verify status after:', out.selfVerify.statusAfter, 'errVisible:', out.selfVerify.errorVisible);
 
+// fixture arrangement: the seeded controller carries financial_controller, which the permission
+// model intentionally excludes from legal.workflow.read (correct least-privilege behavior -
+// verified empirically: management workspace returns access-not-permitted). Independent
+// verification requires a legal-counsel/independent-auditor persona; none is seeded. Grant the
+// independent_auditor role to the controller user as LABELED FIXTURE ARRANGEMENT - this tests
+// the verification workflow, not seed role coverage (the seed-coverage gap is itself recorded
+// as a finding in the run output).
+const ctrlRow = sysq(`select u.id::text from users u where u.email=${sqlLiteral(run.config.controllerEmail)} limit 1;`)[0] || '';
+if (!ctrlRow.trim()) throw new Error('controller user not resolvable for independent verification');
+out.controllerUserId = ctrlRow.trim();
+out.fixtureArrangement = 'independent_auditor role granted to controller persona - no legal-verification persona is seeded (seed-coverage gap recorded)';
+psql(`begin; select set_config('app.actor_type','system',true); insert into user_roles(id, organization_id, user_id, role_code, scope_type, granted_by, granted_at) select gen_random_uuid(), ${sqlLiteral(org.id)}, ${sqlLiteral(ctrlRow.trim())}, 'independent_auditor', 'organization', ${sqlLiteral(ctrlRow.trim())}, now() where not exists (select 1 from user_roles where user_id=${sqlLiteral(ctrlRow.trim())} and role_code='independent_auditor' and revoked_at is null); commit;`);
+out.fixtureArrangementApplied = sysq(`select count(*) from user_roles where user_id=${sqlLiteral(ctrlRow.trim())} and role_code='independent_auditor' and revoked_at is null;`)[0] === '1';
 // independent verification as controller - dedicated injected credentials, never the contractor password
 if (!run.config.controllerPw) throw new Error('UAT_CONTROLLER_PW or UAT_CONTROLLER_PW_FILE is required for independent controller verification');
 const cp = await (await b.newContext({ viewport: { width: 1600, height: 1000 } })).newPage();

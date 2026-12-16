@@ -443,7 +443,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-001  
 **Catalog rows:** TP-LP-001 — Independent Contractor Operating Agreement  
-**Operational probe surface:** `/lease-agreements, /contractors, /equipment`
+**Operational probe surface:** /lease-agreements, /contractors, /equipment
 
 **Operator steps**
 
@@ -471,7 +471,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-006  
 **Catalog rows:** TP-LP-006 — Compensation and Accessorial Addendum  
-**Operational probe surface:** `/lease-agreements, /settlements`
+**Operational probe surface:** /lease-agreements, /settlements
 
 **Operator steps**
 
@@ -499,7 +499,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-021, TP-LP-022  
 **Catalog rows:** TP-LP-021 — Driver-Facing Total Cost Disclosure; TP-LP-022 — Business Training Acknowledgment  
-**Operational probe surface:** `/lease-agreements, /legal-workflows`
+**Operational probe surface:** /lease-agreements, /legal-workflows
 
 **Operator steps**
 
@@ -527,7 +527,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-030  
 **Catalog rows:** TP-LP-030 — Part 376 Schedule A — Operating Cost and Revenue Allocation  
-**Operational probe surface:** `/lease-agreements, /settlements`
+**Operational probe surface:** /lease-agreements, /settlements
 
 **Operator steps**
 
@@ -555,7 +555,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-027  
 **Catalog rows:** TP-LP-027 — Independent Contractor and 1099 Onboarding Certification  
-**Operational probe surface:** `/contractors, /legal-workflows`
+**Operational probe surface:** /contractors, /legal-workflows
 
 **Operator steps**
 
@@ -583,7 +583,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-031  
 **Catalog rows:** TP-LP-031 — Trailer Program Selection and Cost Disclosure  
-**Operational probe surface:** `/lease-agreements, /legal-workflows`
+**Operational probe surface:** /lease-agreements, /legal-workflows
 
 **Operator steps**
 
@@ -611,7 +611,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-002  
 **Catalog rows:** TP-LP-002 — Equipment Lease and 49 CFR Part 376 Addendum  
-**Operational probe surface:** `/equipment, /lease-agreements`
+**Operational probe surface:** /equipment, /lease-agreements
 
 **Operator steps**
 
@@ -639,7 +639,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-003, TP-LP-005, TP-LP-042  
 **Catalog rows:** TP-LP-003 — Accelerated Lease-Purchase Agreement; TP-LP-005 — Equipment Schedule; TP-LP-042 — Startup-Deferral Confirmation  
-**Operational probe surface:** `/equipment-financing, /equipment, /lease-agreements`
+**Operational probe surface:** /equipment-financing, /equipment, /lease-agreements
 
 **Operator steps**
 
@@ -667,7 +667,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-032, TP-LP-039, TP-LP-040  
 **Catalog rows:** TP-LP-032 — Equipment Purchase and Financial Disclosure; TP-LP-039 — Equipment Financing Cost and Payment Schedule Disclosure; TP-LP-040 — Contractor Equipment Financing Election and Related-Party Acknowledgment  
-**Operational probe surface:** `/lease-agreements, /equipment-financing`
+**Operational probe surface:** /lease-agreements, /equipment-financing
 
 **Operator steps**
 
@@ -695,7 +695,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-041  
 **Catalog rows:** TP-LP-041 — Equipment Default, Cure, Repossession and Disposition Procedure  
-**Operational probe surface:** `/equipment-financing, /ownership-progress`
+**Operational probe surface:** /equipment-financing, /ownership-progress
 
 **Operator steps**
 
@@ -723,7 +723,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-038  
 **Catalog rows:** TP-LP-038 — Equipment Purchase Agreement  
-**Operational probe surface:** `/equipment-financing, /ownership-progress, /lease-agreements`
+**Operational probe surface:** /equipment-financing, /ownership-progress, /lease-agreements
 
 **Operator steps**
 
@@ -751,7 +751,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-024  
 **Catalog rows:** TP-LP-024 — Security Interest and UCC Filing Authorization  
-**Operational probe surface:** `/equipment-financing, /legal-workflows`
+**Operational probe surface:** /equipment-financing, /legal-workflows
 
 **Operator steps**
 
@@ -779,7 +779,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-028, TP-LP-048  
 **Catalog rows:** TP-LP-028 — Equipment Financing Election, Related-Party Disclosure and Carrier Consent; TP-LP-048 — Related-Party Disclosure Attachment  
-**Operational probe surface:** `/equipment-financing, contract preparation`
+**Operational probe surface:** /equipment-financing, contract preparation
 
 **Operator steps**
 
@@ -807,7 +807,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-004  
 **Catalog rows:** TP-LP-004 — Walk-Away Lease Option Addendum  
-**Operational probe surface:** `/lease-agreements, /ownership-progress`
+**Operational probe surface:** /lease-agreements, /ownership-progress
 
 **Operator steps**
 
@@ -835,7 +835,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-026  
 **Catalog rows:** TP-LP-026 — Illinois Compliance and Structural Addendum  
-**Operational probe surface:** `/lease-agreements, /legal-workflows`
+**Operational probe surface:** /lease-agreements, /legal-workflows
 
 **Operator steps**
 
@@ -863,7 +863,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-007  
 **Catalog rows:** TP-LP-007 — Settlement Deduction and Charge-Back Authorization  
-**Operational probe surface:** `/settlements, /legal-workflows`
+**Operational probe surface:** /settlements, /legal-workflows
 
 **Operator steps**
 
@@ -891,7 +891,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-008, TP-LP-043  
 **Catalog rows:** TP-LP-008 — Maintenance Reserve Agreement; TP-LP-043 — Preventive-Maintenance Schedule  
-**Operational probe surface:** `/escrow-reserves, /settlements`
+**Operational probe surface:** /escrow-reserves, /settlements
 
 **Operator steps**
 
@@ -919,7 +919,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-009  
 **Catalog rows:** TP-LP-009 — Tire Reserve Agreement  
-**Operational probe surface:** `/escrow-reserves, /settlements`
+**Operational probe surface:** /escrow-reserves, /settlements
 
 **Operator steps**
 
@@ -947,7 +947,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-010  
 **Catalog rows:** TP-LP-010 — Security Escrow Agreement  
-**Operational probe surface:** `/escrow-reserves, /settlements`
+**Operational probe surface:** /escrow-reserves, /settlements
 
 **Operator steps**
 
@@ -975,7 +975,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-011  
 **Catalog rows:** TP-LP-011 — Insurance Elections and Certificates  
-**Operational probe surface:** `/compliance, /contractors, /legal-workflows`
+**Operational probe surface:** /compliance, /contractors, /legal-workflows
 
 **Operator steps**
 
@@ -1003,7 +1003,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-012  
 **Catalog rows:** TP-LP-012 — Fuel Card, Toll, and Cash Advance Agreement  
-**Operational probe surface:** `/ancillary-revenue, /settlements`
+**Operational probe surface:** /ancillary-revenue, /settlements
 
 **Operator steps**
 
@@ -1031,7 +1031,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-036  
 **Catalog rows:** TP-LP-036 — Optional Services Election, Pricing and Cancellation Disclosure  
-**Operational probe surface:** `/ancillary-revenue, /lease-agreements`
+**Operational probe surface:** /ancillary-revenue, /lease-agreements
 
 **Operator steps**
 
@@ -1059,7 +1059,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-037  
 **Catalog rows:** TP-LP-037 — Ancillary Tax, Permit, Maintenance and Equipment Rental Terms Schedule  
-**Operational probe surface:** `/ancillary-revenue, /legal-workflows`
+**Operational probe surface:** /ancillary-revenue, /legal-workflows
 
 **Operator steps**
 
@@ -1087,7 +1087,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-033  
 **Catalog rows:** TP-LP-033 — IFTA Administration Service Addendum  
-**Operational probe surface:** `/ancillary-revenue, /legal-workflows`
+**Operational probe surface:** /ancillary-revenue, /legal-workflows
 
 **Operator steps**
 
@@ -1115,7 +1115,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-034  
 **Catalog rows:** TP-LP-034 — Supplemental Insurance Participation and Cost Disclosure  
-**Operational probe surface:** `/ancillary-revenue, /compliance`
+**Operational probe surface:** /ancillary-revenue, /compliance
 
 **Operator steps**
 
@@ -1143,7 +1143,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-013, TP-LP-046  
 **Catalog rows:** TP-LP-013 — Trailer Interchange or Trailer Rental Addendum; TP-LP-046 — Trailer Inspection Report  
-**Operational probe surface:** `/equipment, /lease-agreements`
+**Operational probe surface:** /equipment, /lease-agreements
 
 **Operator steps**
 
@@ -1171,7 +1171,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-014, TP-LP-015  
 **Catalog rows:** TP-LP-014 — Equipment Delivery and Condition Report; TP-LP-015 — Flatbed Equipment Inventory  
-**Operational probe surface:** `/equipment, /legal-workflows`
+**Operational probe surface:** /equipment, /legal-workflows
 
 **Operator steps**
 
@@ -1199,7 +1199,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-044  
 **Catalog rows:** TP-LP-044 — 30-Day Inspection Form  
-**Operational probe surface:** `/equipment, /compliance`
+**Operational probe surface:** /equipment, /compliance
 
 **Operator steps**
 
@@ -1227,7 +1227,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-016  
 **Catalog rows:** TP-LP-016 — Cargo or Property Damage Charge-Back Packet  
-**Operational probe surface:** `/settlements, /disputes`
+**Operational probe surface:** /settlements, /disputes
 
 **Operator steps**
 
@@ -1255,7 +1255,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-017  
 **Catalog rows:** TP-LP-017 — Walk-Away / Voluntary Termination Notice  
-**Operational probe surface:** `/contractors, /ownership-progress`
+**Operational probe surface:** /contractors, /ownership-progress
 
 **Operator steps**
 
@@ -1283,7 +1283,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-018  
 **Catalog rows:** TP-LP-018 — Equipment Return Checklist  
-**Operational probe surface:** `/equipment, /ownership-progress`
+**Operational probe surface:** /equipment, /ownership-progress
 
 **Operator steps**
 
@@ -1311,7 +1311,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-019  
 **Catalog rows:** TP-LP-019 — Final Settlement Statement  
-**Operational probe surface:** `/settlements, /ownership-progress`
+**Operational probe surface:** /settlements, /ownership-progress
 
 **Operator steps**
 
@@ -1339,7 +1339,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-020  
 **Catalog rows:** TP-LP-020 — Title Transfer, Bill of Sale, and Lien Release  
-**Operational probe surface:** `/ownership-progress, /legal-workflows`
+**Operational probe surface:** /ownership-progress, /legal-workflows
 
 **Operator steps**
 
@@ -1367,7 +1367,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-025, TP-LP-045  
 **Catalog rows:** TP-LP-025 — Same-Day Launch Readiness Checklist; TP-LP-045 — GFS Service Documentation  
-**Operational probe surface:** `/administration, /legal-workflows, release evidence`
+**Operational probe surface:** /administration, /legal-workflows, release evidence
 
 **Operator steps**
 
@@ -1395,7 +1395,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-029, TP-LP-049  
 **Catalog rows:** TP-LP-029 — Downtime, Repair, and Market-Hardship Policy; TP-LP-049 — Internal Control Inventory  
-**Operational probe surface:** `/legal-workflows, /legal-documents`
+**Operational probe surface:** /legal-workflows, /legal-documents
 
 **Operator steps**
 
@@ -1423,7 +1423,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-023  
 **Catalog rows:** TP-LP-023 — Settlement Dispute Form  
-**Operational probe surface:** `/disputes, contractor portal`
+**Operational probe surface:** /disputes, contractor portal
 
 **Operator steps**
 
@@ -1451,7 +1451,7 @@ When a gate corresponds to a consequential mutation covered by UAT-G14 — contr
 
 **Mapped documents:** TP-LP-035, TP-LP-047  
 **Catalog rows:** TP-LP-035 — Indiana Relocation Governance and Compliance Checklist; TP-LP-047 — Indiana Relocation Evidence Artifact Set  
-**Operational probe surface:** `/legal-workflows, /legal-documents`
+**Operational probe surface:** /legal-workflows, /legal-documents
 
 **Operator steps**
 

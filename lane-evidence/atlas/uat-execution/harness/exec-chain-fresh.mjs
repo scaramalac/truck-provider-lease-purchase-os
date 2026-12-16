@@ -22,8 +22,16 @@ if (!portalContractors.length) throw new Error('no portal-login contractors disc
 // semantic binding: prefer the configured contractor email; verify portal-login linkage (already
 // implied by discovery join). Fall back to first discoverable only with explicit recorded basis.
 const configured = portalContractors.find(x => x.email.trim() === c.contractorEmail);
-const subject = configured || portalContractors[0];
-out.subjectSelectionBasis = configured ? 'configured-contractor-email' : 'first-discoverable-fallback';
+// consent-clean selection: chain-mode evidence requires the contractor to carry NO prior
+// electronic_consent_records - otherwise consent-form absence cannot distinguish suspension
+// write-gating from already-consented state (G13 semantics would be indistinguishable).
+function consentCount(cid) {
+  return parseInt((sysq(`select count(*) from electronic_consent_records where contractor_id=${sqlLiteral(cid)};`)[0] || '0').trim(), 10);
+}
+const clean = portalContractors.filter(pc => consentCount(pc.id) === 0);
+const subject = configured || clean[0] || portalContractors[0];
+out.subjectSelectionBasis = configured ? 'configured-contractor-email' : (clean.length ? 'consent-clean-first-discoverable' : 'FALLBACK-contaminated-no-consent-clean-contractor-available');
+out.subjectConsentCleanAtSelection = consentCount(subject.id) === 0;
 const nameRow = sysq(`select legal_name from contractors where id='${subject.id}';`)[0] || '';
 subject.legalName = nameRow.trim();
 assertUuid(subject.id, 'subject contractorId');
