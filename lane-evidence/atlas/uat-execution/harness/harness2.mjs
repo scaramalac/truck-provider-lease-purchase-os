@@ -262,10 +262,10 @@ export async function beginUatRun({ name, mutating, mode = '' }) {
       // source evidence hashes must match the live files - proves the attestation ran against current sources
       const se = artifact.sourceEvidenceSha256 || {};
       const live = {
-        instrumentation: sha256File('instrumentation.ts'),
-        requestServerEnvironmentGuard: sha256File('lib/request-server-environment.ts'),
-        negativeProbeScript: sha256File('scripts/check-request-server-env.ts'),
-        attestationScript: sha256File('scripts/attest-request-server-environment.ts'),
+        instrumentation: sha256File(path.join(REPO_ROOT, 'instrumentation.ts')),
+        requestServerEnvironmentGuard: sha256File(path.join(REPO_ROOT, 'lib/request-server-environment.ts')),
+        negativeProbeScript: sha256File(path.join(REPO_ROOT, 'scripts/check-request-server-env.ts')),
+        attestationScript: sha256File(path.join(REPO_ROOT, 'scripts/attest-request-server-environment.ts')),
       };
       for (const [k, v] of Object.entries(live)) {
         if (se[k] !== v) failures.push(`attestation source hash mismatch: ${k}`);
