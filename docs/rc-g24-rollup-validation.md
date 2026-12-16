@@ -63,6 +63,33 @@ If partitioned authoritative/foreign-row semantics are ever adopted, that
 requires an explicit evaluator/schema revision and revalidation, not a
 local interpretation change.
 
+## Waiver doctrine (binding granularity and presence semantics)
+
+Documents the deliberate semantics flagged for explicit documentation in
+viktor's adversarial review (OBS-RCG24-1, OBS-RCG24-3 — non-blocking).
+
+**Binding granularity is script-level, not step-level.** A lawful waiver
+binds exactly: one script id, a non-empty step-id list, a named authority
+and role, a decision artifact, an exact scope string, rationale,
+compensating controls, an unexpired expiry, and the exact freeze commit.
+The validator does not cross-check `stepIds` against per-step failure detail
+because script records do not carry machine-comparable per-step failure
+structure for it to bind against — so a waiver for script X effectively
+covers any failure within X. Script-level plus authority plus expiry plus
+commit binding is the deliberate pre-freeze minimum; step-level binding
+would require a record-schema revision carrying per-step failure identity
+and is documented here as deferrable hardening, not a gap.
+
+**Any waiver presence forces human disposition.** A structurally valid
+waiver object — even one applied to nothing (no WAIVED records, no waivable
+findings) — yields `conditional_disposition`, never `pass`. This is
+intended doctrine, not a defect: `pass` certifies a zero-waiver,
+zero-fixture-gap, zero-finding execution, and the mere presence of a waiver
+in the evidence package means a human authority accepted a deviation that
+machine validation cannot certify away. Disposition of a `conditional`
+outcome requires explicit CTO/management acceptance wording; the validator
+never renders it as pass.
+
 ## Validator trust model
 
 - Artifact bytes on disk are authority. Every `sha256`/`byteLength` in the
