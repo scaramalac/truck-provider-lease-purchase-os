@@ -126,3 +126,47 @@ of `5c13e60` per the review's required shape:
   (`1950-01-02` base, `% 20000` day offsets); waterfall direct fixtures flipped to `posted` (they represent
   activated economic facts); repair-db fixtures likewise.
 - Verification handoff: Viktor/Angel adversarial verification lane; Noe review closure pending.
+
+## Erratum pass (2026-12-16 third cycle — CTO 99b0b68 + Pluto c66a637/604dd14 frozen contract)
+
+Noe's review of `157ba88` found the frozen-contract erratum items missing. This pass implements exactly the
+ratified contract as additive migration `0246_pfres_erratum_pairing_ordering_activation.sql` (0242-0245 immutable).
+
+### Migration 0246
+- `reverses_event_id` structured lineage: composite FK, reversal-only CHECK, partial index.
+- Fail-loud backfill: correction rows pair via `:floor-recoupment-<uuid>` suffix; void rows pair by exact
+  source_reference after stripping terminal `:void-reversal`; any unpairable or mismatching row fails the
+  migration loudly (harness application required curating 7 synthetic non-canonical test-fixture rows first —
+  the fail-loud correctly caught fixture-invented lineage).
+- Legacy neutralization: every recoupment event whose recouping statement is unposted at migration time
+  receives an exact compensating reversal with `migration-0246-neutralize:` marker lineage and no statement
+  linkage. Harness evidence: 20/20 neutralized rows paired exact-amount; zero unpaired legacy unposted
+  recoupments remain.
+- `event_seq bigint generated always as identity` on dispute events; all derivation sites (helper function,
+  open-balances view, recoupment trigger) order by machine sequence — created_at ties eliminated.
+- Trigger replacement: recouping-statement `status='posted'` posting gate; C-1 `not_contractor_caused`
+  rejection independent of cancellation rows; week-scoped advisory lock (seed 242) on
+  (org, contractor, period_start) before capacity evaluation; canonical-week cap aggregated across posted
+  floor-applied statements; consumed capacity counts only active events (posted recouping statement, no paired
+  reversal); exact-one/no-prior-reversal/exact-amount pairing enforcement.
+- `assert_settlement_floor_posting_integrity` DB function: exact-one ACTIVE event per recoupment line.
+
+### Application layer
+- `postSettlementAction`: reconstruction insertion moved AFTER the status flip inside the same transaction —
+  the only ordering under which the posting gate is machine-enforceable; DB-side integrity assertion replaces
+  the TS correspondence check.
+- `approveSettlementAction`: staging-line completeness/inertness validation (deferral lineage, negative
+  amount, source reference, no premature active events) — distinct from posting-time exact-one.
+- Correction + void reversal writes populate `reverses_event_id`; selections skip already-paired events.
+- C-2 net-based correction guard: reversal rows alone never cause permanent incorrigibility; outstanding-
+  balance cancellation mirrors the void path.
+
+### Test evidence
+- repair-db 11/11: unposted-recouping gate probe; C-1 direct-SQL probe; reversal amount-mismatch/double/
+  exact-pairing probes; fixture reversal writes canonicalized to paired shape; Gate-C interpolation violation
+  repaired (concrete ISO date params).
+- actions 15/15: correction-pairing integration — correction writes exactly paired reversals, reverse-order
+  unwinding keeps the origin corrigible, net recoupment zero after full unwind.
+- scratch chain verify green 0001-0246; harness incremental apply clean.
+- Gate-C scan: zero violations after scan-349..359 occurrence-specific registrations (fixture-arrangement and
+  append-only/pairing negative-control callbacks; pending security spot-adjudication per registry doctrine).

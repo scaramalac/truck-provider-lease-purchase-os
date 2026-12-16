@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { systemDb } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { firstOrganization, firstUser, suffix } from './helpers';
-import { approveReconciliationExceptionAction, approveSettlementAction, createSettlementDraftAction, postSettlementAction, transitionFloorDeferralDisputeAction, triageReconciliationOpenAction, voidSettlementAction } from '@/lib/actions/settlements';
+import { approveReconciliationExceptionAction, approveSettlementAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction, transitionFloorDeferralDisputeAction, triageReconciliationOpenAction, voidSettlementAction } from '@/lib/actions/settlements';
 
 const mocks = vi.hoisted(() => ({
   requirePermission: vi.fn()
@@ -321,6 +321,73 @@ describe('PF-RES-1 lifecycle-aware ledger effects (posting activation)', () => {
       periodEnd: addDays(week1End, 3)
     }), preparer!, '/settlements?error=overlapping-settlement-period');
   });
+
+describe('PF-RES erratum correction pairing (C-2 net-based, exact-one reversal lineage)', () => {
+  it('correction writes exactly paired reversals and reverse-order unwinding keeps the origin corrigible', async () => {
+    const tag = suffix();
+    const { week1Start, week1End, week2Start, week2End } = lifecycleWeeks(tag);
+    const fixture = await createContractFreightFixture(tag, week1Start, 60_000);
+    currentOrganizationId = fixture.organizationId;
+    const [preparer, approver, corrector] = fixture.actorIds;
+
+    const week1Id = await draftWeek(fixture, week1Start, week1End, preparer!, {
+      authorizedDeductionCents: '500000',
+      authorizedDeductionBasis: 'synthetic lifecycle deduction authorization',
+      authorizedDeductionProtectionClass: 'carrier_controlled_market_driven'
+    });
+    await approveAndPost(week1Id, approver!, corrector!);
+
+    await systemDb(async (db) => db.query(
+      `insert into freight_transactions(organization_id,contractor_id,contract_instance_id,provider,external_record_id,freight_date,linehaul_cents,accessorial_cents,loaded_miles,empty_miles,delivery_documents_submitted_at,status,synthetic)
+       values($1,$2,$3,'synthetic',$4,$5::date,$6,0,2200,100,$5::date,'approved_for_settlement',true)`,
+      [fixture.organizationId, fixture.contractorId, fixture.contractInstanceId, `LIFECYCLE-FREIGHT-C2W2-${tag}`, week2Start, 600_000]
+    ));
+    const week2Id = await draftWeek(fixture, week2Start, week2End, preparer!);
+    await approveAndPost(week2Id, approver!, corrector!);
+
+    const activeBefore = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from settlement_floor_deferral_events
+        where organization_id=$1 and settlement_statement_id=$2 and event_type='recoupment'`,
+      [fixture.organizationId, week2Id]
+    ));
+    expect(Number(activeBefore.rows[0]?.count)).toBeGreaterThan(0);
+
+    // correct the week-2 recouping statement: compensating reversals must carry exact
+    // structured pairing lineage back to their original recoupment events.
+    await expectActionRedirect(reverseSettlementAction, settlementForm({
+      settlementId: week2Id,
+      reversalReason: 'synthetic correction pairing probe'
+    }), corrector!, '/settlements?reversed=1');
+
+    // every reversal written for this correction pairs exactly back to a week-2 recoupment
+    const correctionReversals = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count
+         from settlement_floor_deferral_events e
+        where e.organization_id=$1 and e.event_type='recoupment_reversal'
+          and e.reverses_event_id in (
+            select original.id from settlement_floor_deferral_events original
+             where original.organization_id=$1 and original.settlement_statement_id=$2
+               and original.event_type='recoupment')`,
+      [fixture.organizationId, week2Id]
+    ));
+    expect(Number(correctionReversals.rows[0]?.count)).toBe(Number(activeBefore.rows[0]?.count));
+
+    // after the full reverse-order unwind the origin must remain corrigible (C-2):
+    // reversal rows alone never cause permanent incorrigibility.
+    await expectActionRedirect(reverseSettlementAction, settlementForm({
+      settlementId: week1Id,
+      reversalReason: 'synthetic origin correction after unwind'
+    }), corrector!, '/settlements?reversed=1');
+
+    const netRecouped = await systemDb(async (db) => db.query<{ total: string }>(
+      `select coalesce(sum(case when e.event_type='recoupment' then e.amount_cents when e.event_type='recoupment_reversal' then -e.amount_cents else 0 end),0)::text total
+         from settlement_floor_deferral_events e
+        where e.organization_id=$1 and e.contractor_id=$2`,
+      [fixture.organizationId, fixture.contractorId]
+    ));
+    expect(Number(netRecouped.rows[0]?.total)).toBe(0);
+  });
+});
 });
 
 describe('PF-RES-4 posting-time line/event correspondence', () => {

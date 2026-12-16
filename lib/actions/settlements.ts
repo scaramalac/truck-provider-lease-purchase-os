@@ -384,24 +384,6 @@ export async function createSettlementDraftAction(formData: FormData) {
   redirect('/settlements?draft=created');
 }
 
-async function assertRecoupmentLineEventCorrespondence(db: { query: (text: string, params?: unknown[]) => Promise<{ rows: { id: string }[] }> }, organizationId: string, settlementId: string) {
-  const orphans = await db.query(
-    `select sl.id
-       from settlement_lines sl
-       left join settlement_floor_deferral_events events
-         on events.organization_id=sl.organization_id
-        and events.settlement_line_id=sl.id
-        and events.event_type='recoupment'
-      where sl.organization_id=$1
-        and sl.settlement_statement_id=$2
-        and sl.line_type='protected_floor_recoupment'
-      group by sl.id
-      having count(events.id) <> 1`,
-    [organizationId, settlementId]
-  );
-  if (orphans.rows.length) throw new Error('every protected-floor recoupment settlement line requires exactly one matching recoupment ledger event');
-}
-
 export async function approveSettlementAction(formData: FormData) {
   const context = await requirePermission('settlement.approve');
   const settlementId = requiredString(formData, 'settlementId');
@@ -412,7 +394,44 @@ export async function approveSettlementAction(formData: FormData) {
     const row = existing.rows[0];
     if (!row || !['draft', 'pending_review'].includes(row.status)) redirect('/settlements?error=not-approvable');
     // PF-RES-1 lighter split: no recoupment events exist before posting by design;
-    // the exact-one line/event assertion lives in the posting transaction.
+    // the exact-one line/event assertion lives in the posting transaction. Approval
+    // instead validates staging-line completeness and inertness: every recoupment
+    // line carries deferral lineage, a negative amount and a source reference, and
+    // no active recoupment event already exists for the statement.
+    const stagingLines = await db.query<{ id: string }>(
+      `select sl.id
+         from settlement_lines sl
+         left join settlement_floor_deferrals d
+           on d.organization_id=sl.organization_id
+          and d.id=sl.floor_deferral_id
+         join settlement_statements ss
+           on ss.organization_id=sl.organization_id
+          and ss.id=sl.settlement_statement_id
+        where sl.organization_id=$1
+          and sl.settlement_statement_id=$2
+          and sl.line_type='protected_floor_recoupment'
+          and (sl.floor_deferral_id is null
+            or sl.amount_cents >= 0
+            or sl.source_reference is null
+            or d.contractor_id is distinct from ss.contractor_id)`,
+      [context.organizationId, settlementId]
+    );
+    if (stagingLines.rows.length) throw new Error('protected-floor recoupment staging lines lack deferral lineage, negative amount, or documented source reference');
+    const prematureEvents = await db.query<{ id: string }>(
+      `select e.id
+         from settlement_floor_deferral_events e
+        where e.organization_id=$1
+          and e.settlement_statement_id=$2
+          and e.event_type='recoupment'
+          and not exists (
+            select 1 from settlement_floor_deferral_events reversal
+             where reversal.organization_id=e.organization_id
+               and reversal.reverses_event_id=e.id
+          )
+        limit 1`,
+      [context.organizationId, settlementId]
+    );
+    if (prematureEvents.rows.length) throw new Error('protected-floor recoupment events must not exist before settlement posting');
     if (row.prepared_by === context.session.userId) redirect('/settlements?error=separation-of-duties');
     if (Number(row.net_settlement_cents) < 0 && !['carrier_receivable', 'deduct_future_settlement'].includes(negativeHandling ?? '')) redirect('/settlements?error=negative-handling-required');
     const unresolvedReconciliations = await db.query<{ count: string }>(
@@ -991,20 +1010,31 @@ export async function reverseSettlementAction(formData: FormData) {
     );
     const floorRecoupments = await db.query<{ id: string; settlement_floor_deferral_id: string; amount_cents: string }>(
       `select id,settlement_floor_deferral_id,amount_cents::text
-         from settlement_floor_deferral_events
+         from settlement_floor_deferral_events e
         where organization_id=$1 and settlement_statement_id=$2 and event_type='recoupment'
+          and not exists (
+            select 1 from settlement_floor_deferral_events reversal
+             where reversal.organization_id=e.organization_id
+               and reversal.reverses_event_id=e.id
+          )
         order by created_at,id`,
       [context.organizationId, settlementId]
     );
     for (const recoupment of floorRecoupments.rows) {
       await db.query(
-        `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,event_type,amount_cents,reason,source_reference,synthetic)
-         values($1,$2,$3,'recoupment_reversal',$4,$5,$6,true)`,
-        [context.organizationId, statement.contractor_id, recoupment.settlement_floor_deferral_id, Number(recoupment.amount_cents), `Settlement correction reversal restores the prior deferral balance: ${reason}`, `settlement-reversal-${settlementId}:floor-recoupment-${recoupment.id}`]
+        `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,event_type,amount_cents,reason,source_reference,reverses_event_id,synthetic)
+         values($1,$2,$3,'recoupment_reversal',$4,$5,$6,$7,true)`,
+        [context.organizationId, statement.contractor_id, recoupment.settlement_floor_deferral_id, Number(recoupment.amount_cents), `Settlement correction reversal restores the prior deferral balance: ${reason}`, `settlement-reversal-${settlementId}:floor-recoupment-${recoupment.id}`, recoupment.id]
       );
     }
-    const originatedFloorDeferrals = await db.query<{ id: string; amount_cents: string; event_count: string }>(
-      `select d.id,d.amount_cents::text,count(events.id)::text event_count
+    const originatedFloorDeferrals = await db.query<{ id: string; amount_cents: string; net_recouped_cents: string; net_reduction_cents: string }>(
+      `select d.id,d.amount_cents::text,
+              coalesce(sum(case when events.event_type='recoupment' then events.amount_cents
+                                when events.event_type='recoupment_reversal' then -events.amount_cents
+                                else 0 end),0)::text net_recouped_cents,
+              coalesce(sum(case when events.event_type in ('recoupment','waiver','deferral_cancellation') then events.amount_cents
+                                when events.event_type='recoupment_reversal' then -events.amount_cents
+                                else 0 end),0)::text net_reduction_cents
          from settlement_floor_deferrals d
          left join settlement_floor_deferral_events events
            on events.organization_id=d.organization_id
@@ -1015,11 +1045,16 @@ export async function reverseSettlementAction(formData: FormData) {
       [context.organizationId, settlementId]
     );
     for (const deferral of originatedFloorDeferrals.rows) {
-      if (Number(deferral.event_count) > 0) throw new Error('settlement reversal blocked: a protected-floor deferral originated by this settlement already has downstream ledger events');
+      // C-2 net-based correction guard (binding): reversal rows themselves are events, so a
+      // count-based guard would make a fully unwound posted origin permanently incorrigible.
+      // Only positive net recoupment blocks correction after reverse-order unwinding.
+      if (Number(deferral.net_recouped_cents) > 0) throw new Error('settlement reversal blocked: a protected-floor deferral originated by this settlement has unreversed recoupment events from later settlements; reverse or correct those settlements first');
+      const outstandingCents = Number(deferral.amount_cents) - Number(deferral.net_reduction_cents);
+      if (outstandingCents <= 0) continue;
       await db.query(
         `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,event_type,amount_cents,reason,source_reference,synthetic)
          values($1,$2,$3,'deferral_cancellation',$4,$5,$6,true)`,
-        [context.organizationId, statement.contractor_id, deferral.id, Number(deferral.amount_cents), `Origin settlement correction cancels the unrecouped protected-floor deferral: ${reason}`, `settlement-reversal-${settlementId}:floor-deferral-cancellation-${deferral.id}`]
+        [context.organizationId, statement.contractor_id, deferral.id, outstandingCents, `Origin settlement correction cancels the unrecouped protected-floor deferral: ${reason}`, `settlement-reversal-${settlementId}:floor-deferral-cancellation-${deferral.id}`]
       );
     }
     const reserveContributions = await db.query<{ id: string; escrow_account_id: string; amount_cents: string; principal_effect_cents: string; interest_effect_cents: string; settlement_line_id: string | null; source_reference: string | null }>(
@@ -1058,16 +1093,21 @@ export async function voidSettlementAction(formData: FormData) {
     if (!statement || !['draft', 'pending_review', 'approved'].includes(statement.status) || statement.journal_entry_id) redirect('/settlements?error=not-voidable');
     const recoupments = await db.query<{ id: string; settlement_floor_deferral_id: string; amount_cents: string; source_reference: string }>(
       `select id,settlement_floor_deferral_id,amount_cents::text,source_reference
-         from settlement_floor_deferral_events
+         from settlement_floor_deferral_events e
         where organization_id=$1 and settlement_statement_id=$2 and event_type='recoupment'
+          and not exists (
+            select 1 from settlement_floor_deferral_events reversal
+             where reversal.organization_id=e.organization_id
+               and reversal.reverses_event_id=e.id
+          )
         order by created_at,id`,
       [context.organizationId, settlementId]
     );
     for (const recoupment of recoupments.rows) {
       await db.query(
-        `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,event_type,amount_cents,reason,source_reference,synthetic)
-         values($1,$2,$3,'recoupment_reversal',$4,$5,$6,true)`,
-        [context.organizationId, statement.contractor_id, recoupment.settlement_floor_deferral_id, Number(recoupment.amount_cents), `Draft settlement voided — recoupment never became economically effective: ${reason}`, `${recoupment.source_reference}:void-reversal`]
+        `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,event_type,amount_cents,reason,source_reference,reverses_event_id,synthetic)
+         values($1,$2,$3,'recoupment_reversal',$4,$5,$6,$7,true)`,
+        [context.organizationId, statement.contractor_id, recoupment.settlement_floor_deferral_id, Number(recoupment.amount_cents), `Draft settlement voided — recoupment never became economically effective: ${reason}`, `${recoupment.source_reference}:void-reversal`, recoupment.id]
       );
     }
     const originatedDeferrals = await db.query<{ id: string; amount_cents: string; net_recouped_cents: string; net_reduction_cents: string }>(
@@ -1211,24 +1251,6 @@ export async function postSettlementAction(formData: FormData) {
     );
     const statement = statementResult.rows[0];
     if (!statement || statement.status !== 'approved' || statement.journal_entry_id) redirect('/settlements?error=not-postable');
-    // PF-RES-1 lighter split: recoupment economic effects activate exactly here,
-    // inside the posting transaction, reconstructed from the persisted recoupment
-    // settlement lines (deferral id, amount, line id). A recoupment by definition
-    // only exists when cash is actually collected, so a reconstructing line always
-    // exists. The ':posting-activation' source-reference suffix is the machine-
-    // distinguishable marker separating draft-era intent records from activated
-    // economic facts; the append-only trigger validates chronology, dispute state,
-    // weekly capacity and balance at the moment effects activate.
-    await db.query(
-      `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,settlement_statement_id,settlement_line_id,event_type,amount_cents,source_reference,synthetic)
-       select sl.organization_id,$3,sl.floor_deferral_id,sl.settlement_statement_id,sl.id,'recoupment',-sl.amount_cents,sl.source_reference || ':posting-activation',true
-         from settlement_lines sl
-        where sl.organization_id=$1
-          and sl.settlement_statement_id=$2
-          and sl.line_type='protected_floor_recoupment'`,
-      [context.organizationId, settlementId, statement.contractor_id]
-    );
-    await assertRecoupmentLineEventCorrespondence(db, context.organizationId, settlementId);
     const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [context.organizationId]);
     const legalEntityId = entity.rows[0]?.id;
     if (!legalEntityId) throw new Error('Truck Provider legal entity missing');
@@ -1403,6 +1425,25 @@ export async function postSettlementAction(formData: FormData) {
     );
     const journalEntryId = posted.rows[0]!.post_journal_entry;
     await db.query(`update settlement_statements set status='posted',posted_by=$1,posted_at=now(),journal_entry_id=$2 where id=$3 and organization_id=$4`, [context.session.userId, journalEntryId, settlementId, context.organizationId]);
+    // PF-RES-1 lighter split (frozen contract): recoupment economic effects activate
+    // exactly here — AFTER the statement row becomes posted, inside the same transaction —
+    // reconstructed from the persisted recoupment settlement lines. The trigger posting
+    // gate requires the recouping statement to be posted at insert time, so this ordering
+    // is the only lawful activation shape. The ':posting-activation' suffix is the
+    // machine-distinguishable lineage marker separating activated economic facts from
+    // neutralized legacy draft-era rows. Any trigger or assertion failure rolls back the
+    // entire posting transaction including journal and status mutation.
+    await db.query(
+      `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,settlement_statement_id,settlement_line_id,event_type,amount_cents,source_reference,synthetic)
+       select sl.organization_id,$3,sl.floor_deferral_id,sl.settlement_statement_id,sl.id,'recoupment',-sl.amount_cents,sl.source_reference || ':posting-activation',true
+         from settlement_lines sl
+        where sl.organization_id=$1
+          and sl.settlement_statement_id=$2
+          and sl.line_type='protected_floor_recoupment'
+        order by sl.created_at, sl.id`,
+      [context.organizationId, settlementId, statement.contractor_id]
+    );
+    await db.query(`select assert_settlement_floor_posting_integrity($1)`, [settlementId]);
     await db.query(`update freight_transactions set status='settled' where settlement_statement_id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
     await db.query(`update ancillary_service_charge_events ce set status='settled',updated_at=now() from settlement_lines sl where sl.ancillary_service_charge_event_id=ce.id and sl.settlement_statement_id=$1 and ce.organization_id=$2`, [settlementId, context.organizationId]);
     for (const group of ancillaryGroups.rows) {
