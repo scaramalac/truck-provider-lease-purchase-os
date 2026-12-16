@@ -23,6 +23,7 @@ const sectionNames = [
   'performance_rolling90_day_count_distribution',
   'performance_rolling90_latest_source_month_population',
   'performance_settlement_gross_variability',
+  'performance_deduction_ratio_distribution',
   'performance_exposure_distribution',
   'performance_metric_rate_distribution',
   'freight_transaction_realism',

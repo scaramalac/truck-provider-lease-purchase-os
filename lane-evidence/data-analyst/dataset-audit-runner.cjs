@@ -565,6 +565,17 @@ async function main() {
     from per_contractor group by distinct_gross_values order by distinct_gross_values
   `, params));
 
+  sections.push(await query('performance_deduction_ratio_distribution', `
+    with ratios as (
+      select total_deductions_cents::numeric/nullif(contractor_compensation_cents,0) deduction_ratio
+        from settlement_statements
+       where organization_id=$1 and source_type='synthetic_performance_fixture' and contractor_compensation_cents>0
+    )
+    select count(*)::text statements,count(distinct round(deduction_ratio,4))::text distinct_rounded_ratios,
+      round(min(deduction_ratio),6)::text min_ratio,round(avg(deduction_ratio),6)::text avg_ratio,round(max(deduction_ratio),6)::text max_ratio
+    from ratios
+  `, params));
+
   sections.push(await query('performance_exposure_distribution', `
     select exposure_type,count(*)::text rows,count(distinct exposure_value)::text distinct_values,
       min(exposure_value)::text min_value,round(avg(exposure_value),4)::text avg_value,max(exposure_value)::text max_value
