@@ -12,6 +12,7 @@ const canonicalDrivers = [
   'exec-g00-g03.mjs',
   'exec-eg-contractor-probes.mjs',
   'exec-g11.mjs',
+  'exec-g14-v2.mjs',
 ];
 const canonicalEmitters = ['emit-evidence.mjs', 'emit-eg-evidence.py'];
 const canonical = [...canonicalDrivers, ...canonicalEmitters];
