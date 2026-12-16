@@ -93,3 +93,14 @@ Cross-cutting faithful findings for other lanes:
 5. Checklist pagination at 25/page means not_applicable rows never appear in default view — operator must page/search; acceptable but noted for RC operators
 
 Environment note: UAT mutations in atlas db (synthetic fixtures only): G14 probe fixtures (contractor/unit/statement, synthetic=true), contractor1 fresh contract 5ab4b738 + workflow 8cc5c1a2 + declined envelope 19b38cb4, controller compliance+legal_counsel role grants (documented test setup). All synthetic-only; boundary absolute.
+
+## CV cycle — post-queue continuous verification (atlas, 2026-12-16 ~09:45Z)
+
+**Actions this cycle:**
+1. **Settlement doctrine reconciliation (pushed `1d46517`):** CTO adjudication `1c148df` established reconciliation hard-block semantics (`open`/`exception` block approval; `approved_exception` with mandatory reason+attribution is the only override lane). Amended `docs/settlement-processing-sop.md` B3/C1 and `docs/runbooks/settlement-operations.md` §3.x to match adjudicated canon, noting enforcement implementation in flight (assigned Alva). Pre-amendment docs required `matched`-only and would have contradicted the disposition lane once it lands.
+2. **Scanner spec clause-6 conformance — PASS:** Viktor's three implementation gaps (filed against `7e738dd` amendment) are verifiably closed in `d4ffc1b`: coverage records carry size+sha256 (line 430), summary reconciliation invariant `enumerated = text-scanned ∪ coverage-recorded` implemented with exactness reporting (lines 758-1012), positive control `pc.nul-binary-coverage` registered and test-exercised (line 696 / test line 199). Spec-implementation conformance confirmed on inspected surface.
+3. **RBAC doctrine conflict (noe escalation 7e73379):** monitored, not atlas-owned — resolved toward least-privilege (`df3153d`); no atlas spec references direct RBAC catalog reads, verified no doc amendment needed.
+4. **Viktor sweep-36/37 confirms** item-27 completion consistent; standing re-verification trigger noted: UAT-G12 positive-download re-verification required at tip IF the export architecture changes (controlled-job generation per SECDEF count-oracle precedent). Watching for export-lane implementation commits.
+5. **Pluto artifact-chunk-correlation scan spec (`3da4961`):** different scanner domain (metric/code-health); no interaction with scrub-inventory-scanner-spec canon. No action.
+
+**Open watches:** export architecture adjudication outcome (G12 re-verification trigger); Alva settlement enforcement fix landing (SOP currency note says in-flight — remove note when landed); RBAC doctrine final shape vs phase13 spec access-boundary language (currently consistent).
