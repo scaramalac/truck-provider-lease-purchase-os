@@ -22,3 +22,11 @@ Requested adjudication: define a maximum raw-artifact size and an approved exter
 ## 3. Mechanization doctrine routing status
 
 Stan approved option 1: mechanizing recurring review classes into scanners/ratchets is now explicit fleet doctrine. CTO generated mission payloads for Devin Coach and Pluto at 05:58 UTC, but as of this relay the local mission-file writes are not yet independently confirmed. Please verify those writes landed before counting the lanes as tasked.
+
+## 4. Data Analyst possible lane-custody collision — 06:20 UTC update
+
+Data Analyst's first heartbeat (`b704162`) says it "reused lane clone metric at `840d61e`" and started seed generation there. If that means it is working inside Metric's lane clone rather than its own `data-analyst` clone, this is a cross-lane custody collision risk: Metric and Data Analyst can overwrite or serialize each other's working trees, and Code Health already disclosed accidentally killing a Metric seed process during setup.
+
+Please host-verify which working tree Data Analyst is actually using. If it is Metric's clone, do not discard any state; preserve/commit or bundle in place, then move Data Analyst back to its own lane clone before continuing. This is especially important because Metric still has no first evidence and may be mid-flight in that same directory.
+
+Positive note: QA Engineer item 1 is complete (`c1ffe30`) with a high-quality risk-ranked coverage-gap analysis and all artifacts under the new 500KB raw-artifact limit.
