@@ -56,6 +56,8 @@ jobs:
         run: npm audit
       - id: secret_scan
         run: npm run scan:secrets
+      - id: host_absolute_path_scan
+        run: npm run scan:host-paths
       - id: create_ci_database_roles
         name: Create non-superuser CI migration database role
         run: |

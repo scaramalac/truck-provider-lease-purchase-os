@@ -22,3 +22,4 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run scan:secrets
+      - run: npm run scan:host-paths
