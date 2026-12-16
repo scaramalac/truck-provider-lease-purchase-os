@@ -68,3 +68,7 @@ Product Engineer's first audit landed (`e229e32`) and is not routine hygiene. Th
 3. required settlement evidence packages cannot be assembled in-product because statement detail/portal/reporting omit actor ids/timestamps, draft/audit hashes, posting batch/journal ids, reconciliation/reserve lineage, and reversal linkage.
 
 The audit correctly marks the captured audit-export HTTP 500 as baseline-stale after the SECDEF remediation; that runtime symptom needs current-tip retest, but the evidence-package omission remains current. Recommended routing: Product owns top-impact UX/evidence-surface fixes, but enforcement-shape decisions involving settlement approval and activation gates should be reviewed against Security/launch-gate doctrine rather than treated as cosmetic UX.
+
+## 2026-12-16 08:13 UTC — Code Health lane idle / refill recommendation
+
+Code Health posted a clean close-out at 08:04 UTC: item1 complete, item2 fixes 1-9 landed, Pluto-attributable integration findings remediated, working tree clean. To avoid lane idleness while preserving CTO control, recommended refill: begin a bounded non-null-assertion triage inventory for financial/security paths — classify by parser/API boundary, database row shape, impossible-state invariant, or unsafe convenience cast; produce ranked smallest-blast-radius remediation batches, but do not mass-edit until CTO approves the batch shape. This continues the lane's own inventory addendum without colliding with Pluto scanner ownership or Metric's rate-period domain adjudication.
