@@ -89,3 +89,9 @@ last commit is the evidence bundle, not a stall.
   independent lane corroborations: atlas (migtest repro), rob (identical + same fix rec), angel
   (ownership bound: latent, fires only when extension-creator==migration-runner). Arsen routed for
   canonical `prokind='f'` repair.
+- 2026-12-16 ~04:4xZ: cycle — synced to `7d4eb63`. INDEPENDENTLY REPRODUCED viktor S-1 scrub-inventory
+  NUL-byte total-evasion on this clone at tip: literal `key = AKIA000000000000CTRL` in .ts -> 3
+  findings/blocking; byte-identical + one 0x00 -> 0 findings, 0 file coverage gaps (only unrelated
+  missing-watchlist medium). Confirms extractBuffer binary-classification silently skips all
+  content lanes. Concur with fail-closed coverage_gap fix. Also `9cefd71` pins CI-gate carve-outs
+  to canonical tuple; `6e4e069` redacts evasion fixture literal (self-clean doctrine holding).
