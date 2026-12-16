@@ -272,6 +272,70 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
         });
       }
     `,
+    'tests/generated/local-const-sql-resolution.ts': `
+      import { systemDb } from '@/lib/db';
+      export async function localConstSql() {
+        const localUserSql = 'select id from users';
+        await systemDb(async (db) => db.query(localUserSql));
+      }
+    `,
+    'tests/generated/const-tuple-sql-resolution.ts': `
+      import { systemDb } from '@/lib/db';
+      export async function constTupleSql() {
+        for (const [label, sql] of [
+          ['users probe', \`select id from users\`],
+          ['sessions probe', 'select id from auth_sessions']
+        ] as const) {
+          await systemDb(async (db) => db.query(sql));
+        }
+      }
+    `,
+    'tests/generated/named-const-tuple-sql-resolution.ts': `
+      import { systemDb } from '@/lib/db';
+      const namedTupleCases = [
+        ['users probe', 'select id from users'],
+        ['sessions probe', 'select id from auth_sessions']
+      ] as const;
+      export async function namedConstTupleSql() {
+        for (const [label, sql] of namedTupleCases) {
+          await systemDb(async (db) => db.query(sql));
+        }
+      }
+    `,
+    'tests/generated/mutated-named-tuple-fail-closed.ts': `
+      import { systemDb } from '@/lib/db';
+      const mutatedTupleCases = [
+        ['users probe', 'select id from users']
+      ] as const;
+      mutatedTupleCases[0][1] = 'select id from auth_sessions';
+      export async function mutatedNamedTupleSql() {
+        for (const [label, sql] of mutatedTupleCases) {
+          await systemDb(async (db) => db.query(sql));
+        }
+      }
+    `,
+    'tests/generated/non-const-tuple-fail-closed.ts': `
+      import { systemDb } from '@/lib/db';
+      export async function nonConstTupleSql() {
+        for (const [label, sql] of [
+          ['users probe', 'select id from users']
+        ]) {
+          await systemDb(async (db) => db.query(sql));
+        }
+      }
+    `,
+    'tests/generated/const-tuple-mixed-dynamic.ts': `
+      import { systemDb } from '@/lib/db';
+      declare const dynamicSql: string;
+      export async function mixedConstTupleSql() {
+        for (const [label, sql] of [
+          ['users probe', 'select id from users'],
+          ['dynamic probe', dynamicSql]
+        ] as const) {
+          await systemDb(async (db) => db.query(sql));
+        }
+      }
+    `,
     'tests/generated/query-callee-shape-static.ts': `
       import { systemDb } from '@/lib/db';
       export async function staticCalleeShapes() {
@@ -695,6 +759,50 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
       detected: evaluation.rows.some((row) => row.file === 'tests/generated/mutable-binding-derived.ts' && row.resolution === 'unresolved')
         && evaluation.violations.some((violation) => violation.file === 'tests/generated/mutable-binding-derived.ts' && violation.kind === 'unresolved_sql'),
       detail: 'derived const SQL must not trust a reassigned mutable dependency'
+    },
+    {
+      id: 'local-const-sql-resolution',
+      description: 'local const string SQL identifier resolves statically',
+      detected: evaluation.rows.some((row) => row.file === 'tests/generated/local-const-sql-resolution.ts' && row.resolution === 'static' && row.targetTables.includes('users')),
+      detail: 'const x = literal SQL must resolve'
+    },
+    {
+      id: 'const-tuple-static-variants',
+      description: 'as-const tuple destructuring emits one static scan row per SQL literal variant',
+      detected: evaluation.rows.filter((row) => row.file === 'tests/generated/const-tuple-sql-resolution.ts' && row.resolution === 'static').length === 2
+        && evaluation.rows.some((row) => row.file === 'tests/generated/const-tuple-sql-resolution.ts' && row.targetTables.includes('users'))
+        && evaluation.rows.some((row) => row.file === 'tests/generated/const-tuple-sql-resolution.ts' && row.targetTables.includes('auth_sessions')),
+      detail: 'users and auth_sessions tuple variants must both resolve statically'
+    },
+    {
+      id: 'named-const-tuple-static-variants',
+      description: 'named as-const tuple arrays propagate SQL literals through for-of destructuring',
+      detected: evaluation.rows.filter((row) => row.file === 'tests/generated/named-const-tuple-sql-resolution.ts' && row.resolution === 'static').length === 2
+        && evaluation.rows.some((row) => row.file === 'tests/generated/named-const-tuple-sql-resolution.ts' && row.targetTables.includes('users'))
+        && evaluation.rows.some((row) => row.file === 'tests/generated/named-const-tuple-sql-resolution.ts' && row.targetTables.includes('auth_sessions')),
+      detail: 'named tuple array users and auth_sessions variants must both resolve statically'
+    },
+    {
+      id: 'mutated-named-tuple-fail-closed',
+      description: 'mutated named as-const tuple arrays stay fail-closed',
+      detected: evaluation.rows.some((row) => row.file === 'tests/generated/mutated-named-tuple-fail-closed.ts' && row.resolution === 'unresolved')
+        && evaluation.violations.some((violation) => violation.file === 'tests/generated/mutated-named-tuple-fail-closed.ts' && violation.kind === 'unresolved_sql'),
+      detail: 'element mutation must invalidate static tuple propagation even when TypeScript readonly enforcement is bypassed'
+    },
+    {
+      id: 'non-const-tuple-fail-closed',
+      description: 'tuple destructuring without as const stays fail-closed',
+      detected: evaluation.rows.some((row) => row.file === 'tests/generated/non-const-tuple-fail-closed.ts' && row.resolution === 'unresolved')
+        && evaluation.violations.some((violation) => violation.file === 'tests/generated/non-const-tuple-fail-closed.ts' && violation.kind === 'unresolved_sql'),
+      detail: 'plain mutable tuple arrays must not be treated as static SQL variants'
+    },
+    {
+      id: 'const-tuple-mixed-dynamic-fail-closed',
+      description: 'mixed literal/dynamic as-const tuple keeps the dynamic variant unresolved',
+      detected: evaluation.rows.some((row) => row.file === 'tests/generated/const-tuple-mixed-dynamic.ts' && row.resolution === 'static' && row.targetTables.includes('users'))
+        && evaluation.rows.some((row) => row.file === 'tests/generated/const-tuple-mixed-dynamic.ts' && row.resolution === 'unresolved')
+        && evaluation.violations.some((violation) => violation.file === 'tests/generated/const-tuple-mixed-dynamic.ts' && violation.kind === 'unresolved_sql'),
+      detail: 'literal tuple variant resolves while dynamic tuple variant fails closed'
     },
     {
       id: 'query-callee-shape-static-indirections',

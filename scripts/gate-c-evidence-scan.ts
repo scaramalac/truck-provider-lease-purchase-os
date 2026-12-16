@@ -369,13 +369,22 @@ export function analyzeQueryText(file: string, text: string): FileAnalysis {
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   const lineOf = (pos: number) => source.getLineAndCharacterOfPosition(pos).line + 1;
   const declarations = new Map<string, ts.Expression>();
+  const declarationNodes = new Map<string, ts.VariableDeclaration>();
   const ambiguous = new Set<string>();
   const declaredBindings = new Set<string>();
   const reassignedBindings = new Set<string>();
+  const mutatedBindings = new Set<string>();
   const queryReferenceBindings = new Set<string>();
   const functionDefs = new Map<string, { exported: boolean }>();
   const exportedConstants = new Map<string, ts.Expression>();
   const imports = new Map<string, { moduleSpecifier: string; importedName: string }>();
+  type TupleElementBinding = {
+    expressions: Array<ts.Expression | null>;
+    start: number;
+    end: number;
+    boundary: ts.ForOfStatement;
+  };
+  const tupleElementBindings = new Map<string, TupleElementBinding[]>();
 
   const unwrapExpression = (expression: ts.Expression): ts.Expression => {
     let current = expression;
@@ -441,10 +450,28 @@ export function analyzeQueryText(file: string, text: string): FileAnalysis {
     }
   };
 
+  const memberAccessRootIdentifier = (expression: ts.Expression): string | null => {
+    let current = unwrapExpression(expression);
+    for (;;) {
+      if (ts.isPropertyAccessExpression(current) || ts.isElementAccessExpression(current)) {
+        current = unwrapExpression(current.expression);
+        continue;
+      }
+      return ts.isIdentifier(current) ? current.text : null;
+    }
+  };
+
+  const mutatingArrayMethods = new Set(['copyWithin', 'fill', 'pop', 'push', 'reverse', 'shift', 'sort', 'splice', 'unshift']);
+
   const markAssignmentTarget = (target: ts.Expression) => {
     const unwrapped = unwrapExpression(target);
     if (ts.isIdentifier(unwrapped)) {
       reassignedBindings.add(unwrapped.text);
+      return;
+    }
+    if (ts.isPropertyAccessExpression(unwrapped) || ts.isElementAccessExpression(unwrapped)) {
+      const rootIdentifier = memberAccessRootIdentifier(unwrapped);
+      if (rootIdentifier) mutatedBindings.add(rootIdentifier);
       return;
     }
     if (ts.isArrayLiteralExpression(unwrapped)) {
@@ -486,8 +513,10 @@ export function analyzeQueryText(file: string, text: string): FileAnalysis {
         if (declarations.has(name)) {
           ambiguous.add(name);
           declarations.delete(name);
+          declarationNodes.delete(name);
         } else if (!ambiguous.has(name)) {
           declarations.set(name, node.initializer);
+          declarationNodes.set(name, node);
         }
         if ((ts.isArrowFunction(node.initializer) || ts.isFunctionExpression(node.initializer)) && ts.isVariableDeclarationList(node.parent) && ts.isVariableStatement(node.parent.parent)) {
           functionDefs.set(name, { exported: hasExportModifier(node.parent.parent) });
@@ -499,6 +528,13 @@ export function analyzeQueryText(file: string, text: string): FileAnalysis {
       }
     }
     if (ts.isVariableDeclaration(node) && node.initializer) collectDestructuredQueryBindings(node.name);
+    if (ts.isCallExpression(node)) {
+      const callee = unwrapExpression(node.expression);
+      if (ts.isPropertyAccessExpression(callee) && mutatingArrayMethods.has(callee.name.text)) {
+        const rootIdentifier = memberAccessRootIdentifier(callee);
+        if (rootIdentifier) mutatedBindings.add(rootIdentifier);
+      }
+    }
     if (ts.isBinaryExpression(node) && node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment && node.operatorToken.kind <= ts.SyntaxKind.LastAssignment) {
       markAssignmentTarget(node.left);
     }
@@ -515,8 +551,109 @@ export function analyzeQueryText(file: string, text: string): FileAnalysis {
     if (!declaredBindings.has(name)) continue;
     ambiguous.add(name);
     declarations.delete(name);
+    declarationNodes.delete(name);
     exportedConstants.delete(name);
   }
+
+  const declarationIsLexicallyVisible = (use: ts.Expression, declaration: ts.VariableDeclaration): boolean => {
+    if (declaration.getEnd() >= use.getStart(source)) return false;
+    let scope: ts.Node | undefined;
+    for (let current: ts.Node | undefined = declaration.parent; current; current = current.parent) {
+      if (ts.isBlock(current) || ts.isSourceFile(current) || ts.isModuleBlock(current) || ts.isCaseBlock(current)) {
+        scope = current;
+        break;
+      }
+    }
+    if (!scope) return false;
+    for (let current: ts.Node | undefined = use; current; current = current.parent) {
+      if (current === scope) return true;
+    }
+    return false;
+  };
+
+  const hasAsConstAssertion = (expression: ts.Expression): boolean => {
+    let current = expression;
+    for (;;) {
+      if (ts.isAsExpression(current)) {
+        if (current.type.getText(source) === 'const') return true;
+        current = current.expression;
+        continue;
+      }
+      if (ts.isParenthesizedExpression(current) || ts.isSatisfiesExpression(current) || ts.isTypeAssertionExpression(current)) {
+        current = current.expression;
+        continue;
+      }
+      return false;
+    }
+  };
+
+  const collectTupleBindings = (node: ts.Node) => {
+    if (ts.isForOfStatement(node) && ts.isVariableDeclarationList(node.initializer)) {
+      const declaration = node.initializer.declarations[0];
+      let iterableExpression = declaration ? node.expression : null;
+      const unwrappedIterable = iterableExpression ? unwrapExpression(iterableExpression) : null;
+      if (unwrappedIterable && ts.isIdentifier(unwrappedIterable)) {
+        const declarationNode = declarationNodes.get(unwrappedIterable.text);
+        iterableExpression = declarationNode && !mutatedBindings.has(unwrappedIterable.text) && declarationIsLexicallyVisible(unwrappedIterable, declarationNode)
+          ? declarations.get(unwrappedIterable.text) ?? null
+          : null;
+      }
+      const iterable = iterableExpression && hasAsConstAssertion(iterableExpression)
+        ? unwrapExpression(iterableExpression)
+        : null;
+      if (declaration && ts.isArrayBindingPattern(declaration.name) && iterable && ts.isArrayLiteralExpression(iterable)) {
+        declaration.name.elements.forEach((bindingElement, elementIndex) => {
+          if (ts.isOmittedExpression(bindingElement) || !ts.isIdentifier(bindingElement.name)) return;
+          const expressions = iterable.elements.map((tupleElement) => {
+            if (ts.isSpreadElement(tupleElement)) return null;
+            const unwrappedTuple = unwrapExpression(tupleElement);
+            if (!ts.isArrayLiteralExpression(unwrappedTuple)) return null;
+            const element = unwrappedTuple.elements[elementIndex];
+            if (!element || ts.isOmittedExpression(element) || ts.isSpreadElement(element)) return null;
+            return element;
+          });
+          const existing = tupleElementBindings.get(bindingElement.name.text) ?? [];
+          existing.push({ expressions, start: node.getStart(source), end: node.getEnd(), boundary: node });
+          tupleElementBindings.set(bindingElement.name.text, existing);
+        });
+      }
+    }
+    ts.forEachChild(node, collectTupleBindings);
+  };
+  collectTupleBindings(source);
+
+  const tupleBindingIsShadowed = (identifier: ts.Identifier, binding: TupleElementBinding) => {
+    for (let current = identifier.parent; current && current !== binding.boundary; current = current.parent) {
+      if (ts.isFunctionLike(current)) {
+        if ((current as ts.FunctionLikeDeclaration).name?.getText() === identifier.text) return true;
+        for (const parameter of current.parameters) {
+          if (bindingNameContains(parameter.name, identifier.text)) return true;
+        }
+      }
+      if (ts.isBlock(current) || ts.isSourceFile(current) || ts.isModuleBlock(current)) {
+        if (scopeHasLocalWrapperBinding(current, identifier.text)) return true;
+      }
+      if (ts.isCatchClause(current) && current.variableDeclaration && bindingNameContains(current.variableDeclaration.name, identifier.text)) return true;
+      if ((ts.isForStatement(current) || ts.isForInStatement(current) || ts.isForOfStatement(current)) && current.initializer && ts.isVariableDeclarationList(current.initializer)) {
+        if (current.initializer.declarations.some((declaration) => bindingNameContains(declaration.name, identifier.text))) return true;
+      }
+    }
+    return false;
+  };
+
+  const tupleBindingForIdentifier = (identifier: ts.Identifier) => {
+    const position = identifier.getStart(source);
+    return [...(tupleElementBindings.get(identifier.text) ?? [])]
+      .reverse()
+      .find((binding) => position >= binding.start && position <= binding.end && !tupleBindingIsShadowed(identifier, binding));
+  };
+
+  const unresolvedTupleResolution = (identifier: ts.Identifier, reason: string): ScanResolution => ({
+    kind: 'unresolved',
+    partialText: identifier.text,
+    reason,
+    interpolated: false
+  });
 
   const wrapperProofs: Record<GateCWrapper, boolean> = {
     migrationDb: false,
@@ -577,6 +714,22 @@ export function analyzeQueryText(file: string, text: string): FileAnalysis {
       }
     }
     return { kind: 'unresolved', partialText: node.getText(source), reason: `unsupported dynamic expression: ${node.getText(source).slice(0, 120)}`, interpolated: false };
+  };
+
+  const resolveArgumentVariants = (argument: ts.Expression): ScanResolution[] => {
+    const unwrapped = unwrapExpression(argument);
+    if (!ts.isIdentifier(unwrapped)) return [resolve(argument)];
+    const binding = tupleBindingForIdentifier(unwrapped);
+    if (!binding) return [resolve(argument)];
+    if (ambiguous.has(unwrapped.text)) {
+      return [unresolvedTupleResolution(unwrapped, `destructured tuple binding ${unwrapped.text} is reassigned or redeclared`)];
+    }
+    if (!binding.expressions.length) {
+      return [unresolvedTupleResolution(unwrapped, `destructured tuple binding ${unwrapped.text} has no static tuple variants`)];
+    }
+    return binding.expressions.map((expression, index) => expression
+      ? resolve(expression, new Set([unwrapped.text]))
+      : unresolvedTupleResolution(unwrapped, `destructured tuple element ${index + 1} for ${unwrapped.text} is not a static tuple element`));
   };
 
   type RawQueryRow = Omit<QueryScanRow, 'effectiveWrapper' | 'wrapperProof' | 'callerAttribution'>;
@@ -756,43 +909,44 @@ export function analyzeQueryText(file: string, text: string): FileAnalysis {
       return;
     }
 
-    const resolved = resolve(argument);
-    const scanText = resolved.kind === 'static' ? resolved.text : resolved.partialText;
-    const analysisText = stripSqlComments(scanText);
-    const normalized = normalizeSql(scanText);
-    if (failClosedReason) {
+    for (const resolved of resolveArgumentVariants(argument)) {
+      const scanText = resolved.kind === 'static' ? resolved.text : resolved.partialText;
+      const analysisText = stripSqlComments(scanText);
+      const normalized = normalizeSql(scanText);
+      if (failClosedReason) {
+        rawRows.push({
+          ...base,
+          resolution: 'unresolved',
+          unresolvedReason: `${failClosedReason}; SQL operand resolution: ${resolved.kind === 'unresolved' ? resolved.reason : 'static'}`,
+          interpolated: resolved.interpolated,
+          partialText: normalized,
+          sql: null,
+          sqlSha256: sha256Text(normalized),
+          statementType: 'unresolved',
+          targetTables: [],
+          normalizedSql: null
+        });
+        continue;
+      }
+
+      const statementType: QueryScanRow['statementType'] = resolved.kind === 'unresolved'
+        ? 'unresolved'
+        : classifySqlStatement(analysisText);
+      const extractedTargetTables = targetTablesInSql(analysisText);
+      const rawMentionedTargetTables = targetTablesMentionedInRawSql(scanText);
       rawRows.push({
         ...base,
-        resolution: 'unresolved',
-        unresolvedReason: `${failClosedReason}; SQL operand resolution: ${resolved.kind === 'unresolved' ? resolved.reason : 'static'}`,
+        resolution: resolved.kind,
+        unresolvedReason: resolved.kind === 'unresolved' ? resolved.reason : null,
         interpolated: resolved.interpolated,
         partialText: normalized,
-        sql: null,
+        sql: resolved.kind === 'static' ? resolved.text : null,
         sqlSha256: sha256Text(normalized),
-        statementType: 'unresolved',
-        targetTables: [],
-        normalizedSql: null
+        statementType,
+        targetTables: [...new Set([...extractedTargetTables, ...(statementType === 'other' ? rawMentionedTargetTables : [])])],
+        normalizedSql: resolved.kind === 'static' ? normalized : null
       });
-      return;
     }
-
-    const statementType: QueryScanRow['statementType'] = resolved.kind === 'unresolved'
-      ? 'unresolved'
-      : classifySqlStatement(analysisText);
-    const extractedTargetTables = targetTablesInSql(analysisText);
-    const rawMentionedTargetTables = targetTablesMentionedInRawSql(scanText);
-    rawRows.push({
-      ...base,
-      resolution: resolved.kind,
-      unresolvedReason: resolved.kind === 'unresolved' ? resolved.reason : null,
-      interpolated: resolved.interpolated,
-      partialText: normalized,
-      sql: resolved.kind === 'static' ? resolved.text : null,
-      sqlSha256: sha256Text(normalized),
-      statementType,
-      targetTables: [...new Set([...extractedTargetTables, ...(statementType === 'other' ? rawMentionedTargetTables : [])])],
-      normalizedSql: resolved.kind === 'static' ? normalized : null
-    });
   };
 
   const visit = (node: ts.Node) => {
