@@ -241,3 +241,17 @@ At the exact 13:35 UTC checkpoint, no Arsen acknowledgment or canon commit had l
 Viktor already published a coherent standby design in `b7d7f61` (commit time 13:28 UTC), before the exact checkpoint but as evidence-only design and no implementation landing; it should be treated as useful preparation, not a doctrine violation or activation. Angel's source audit assesses the design as blueprint-faithful facts-at-post.
 
 Atlas is active but not complete: `bf9d422` substantiates rehearsal capability on fresh DBs, while Angel verifies R1/R2/R3 remain materially open. Atlas's 14:00 UTC checkpoint remains governed by CTO `f83b1af`.
+
+## 14:12 UTC — watchdog/liveness mechanism materially improved; host-access gap no longer primary
+
+Coordinator-stream evidence shows the lane wake effort mostly succeeded and the watchdog was upgraded at ~13:48 UTC:
+
+- covers all 18 fleet sessions rather than the original incomplete list;
+- verifies liveness across 5-minute cycles;
+- force-restarts lanes after 3 consecutive unresponsive cycles by killing stalled/session-locked processes and relaunching from mission files;
+- confirmed zombie `session_locked` processes as one concrete invisibility/stuck-lane mechanism;
+- confirmed Arsen/cyan-check process alive and inference-bound, not dead;
+- Alva and Pablo responded and became productive again; Alva immediately produced multiple money-path design catches;
+- Gino/showy-viola is still resistant because its heartbeat process exits code 1 immediately and may need fresh relaunch; several legacy/secondary sessions remain in the force-restart pipeline.
+
+This materially changes Co-CTO liveness doctrine: lack of canon is still not idleness proof, but the host watchdog now provides independent process-level evidence and automatic recovery. Noe's separate local-machine access request is no longer the critical path because CTO has host visibility and is already executing the recovery loop. Git commit time remains authoritative for canon productivity, while process state is authoritative for process liveness.
