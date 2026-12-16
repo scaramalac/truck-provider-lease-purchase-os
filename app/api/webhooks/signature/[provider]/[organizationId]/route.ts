@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { withDbContext } from '@/lib/db';
 import { sha256Hex } from '@/lib/legal-workflow/signature-provider';
+import { trustedForwardedFor } from '@/lib/trusted-forwarded-for';
 import {
   resolveWebhookSecretReferences,
   SIGNATURE_WEBHOOK_MAX_BODY_BYTES
@@ -53,7 +54,7 @@ async function readBoundedBody(request: Request) {
 }
 
 export function signatureWebhookRateLimitKey(request: Request) {
-  const forwarded = process.env.TRUST_X_FORWARDED_FOR === 'true' ? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() : null;
+  const forwarded = trustedForwardedFor(request.headers);
   return `signature-webhook:${forwarded || 'untrusted-client'}`;
 }
 

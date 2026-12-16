@@ -5,6 +5,7 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { requireContractorContext, requirePermission } from '@/lib/auth/guard';
+import { trustedForwardedFor } from '@/lib/trusted-forwarded-for';
 import { auditLog, objectHash } from '@/lib/audit';
 import { withDbContext } from '@/lib/db';
 import { requireWritableContractorStatus } from '@/lib/contractor-write-gate';
@@ -58,7 +59,7 @@ function affirmative(value: FormDataEntryValue | null) {
 
 async function requestCaptureEvidence() {
   const headerList = await headers();
-  const forwardedFor = process.env.TRUST_X_FORWARDED_FOR === 'true' ? headerList.get('x-forwarded-for')?.split(',')[0]?.trim() || null : null;
+  const forwardedFor = trustedForwardedFor(headerList);
   return { ipAddress: forwardedFor, userAgent: headerList.get('user-agent') };
 }
 
