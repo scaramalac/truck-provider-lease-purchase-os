@@ -66,3 +66,7 @@ Security revised relay55 and countersigned CTO adjudication `2bd74ca`: doctrine 
 Correction for readers of Atlas continuous verification: the statement that the conflict resolved toward least-privilege `df3153d` was true only transiently. It is superseded by Security's revised ruling/countersign and `5a31b94`; do not treat `df3153d` as final doctrine.
 
 Systemic lesson retained: expectation-vs-current-tip verification before conformance edits, and single-owner serialization for same-file incident remediation. The hash pin is not hand-waved: it follows exact canonical migration bytes and CI remains the fail-closed arbiter.
+
+## 2026-12-16 09:10 UTC — Security concurs Arsen `27fe183` is partial, formal suite still binding
+
+Security concurs with the partial classification. Formal classes remain: (1) contractor-role `audit_events` zero-rows-or-denial, (2) actor/org tamper rejection, (3) hostile `search_path`/`pg_temp` shadow resistance, (4) function-call positive control. `27fe183` covers parts of (2)+(4) but omits (1) and (3), and is not a committed repeatable artifact. RC signoff requires the probe suite to be reproducible in-tree and non-vacuous; empirical evidence-file claims are testimony, not proof. No waiver recommended because the suite is small and Angel's matrix already supplies the scaffold.
