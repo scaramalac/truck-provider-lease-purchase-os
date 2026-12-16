@@ -129,3 +129,30 @@ Times below are latest canon evidence/publication, converted to UTC; host activi
 | Rob/Gino/Pablo | stale/relay-only | no fresh direct canon | not current critical-path owners; heartbeat refill needed after freeze path |
 
 Immediate interventions: Viktor/Angel should now start the binding v2 closure re-probe because `bafd6eb` is heavy-green. Metric is the most important still-unaccounted implementation lane because trailing-window proof remains routed and unevidenced. Avatar/Compliance require host verification rather than commit-absence inference. `c0afe5e` is the current authoritative cumulative heavy candidate and must not be cancelled.
+
+## 11:40 UTC canon-evidence liveness table
+
+Times below are latest canon evidence/publication, converted to UTC; host activity may be newer for pure local lanes and cannot be cloud-verified.
+
+| Lane | Latest canon evidence | State at 11:40 UTC | Coordination consequence |
+|---|---:|---|---|
+| CTO/Security/Pat | 11:31/11:38/11:31 stream | fresh | adjudication/review ring active |
+| Pluto | 11:37 | fresh | Atlas static blockers delivered; available for final review |
+| QA Engineer | 11:38 | fresh | equipment-group pins landed; heavy validation pending |
+| Angel | 11:36 | fresh | Q3 performance re-measure published |
+| Arsen | 11:22 heartbeat; 11:28 CTO assignment | fresh but acknowledgement pending | owns RC-G24 rollup/validator; first implementation evidence due |
+| Atlas | 11:18 | within 30 min | harness v2 implementation active but statically blocked |
+| Noe | 11:38 | fresh | coordination/CI/scanner routing active |
+| Viktor | 11:14 | within 30 min | RT-CIG closure evidence complete; available for validator adversarial review |
+| Product Engineer | 10:57 | ~43 min | I-8 complete; available for noncritical queue refill |
+| Data Analyst | 10:38 | ~62 min | item2 audit complete; heartbeat due |
+| Metric | 07:58 | ~3h42 silent | dead-lane signature; non-critical but reassignment likely |
+| Avatar | 06:40 | ~5h silent | dead-lane signature; gzip/scrub ownership needs reassignment |
+| Code Health | 08:05 | ~3h35 silent | heartbeat discipline violated; no critical assignment |
+| Compliance | none | zero canon evidence | persistent publication violation; host verification required |
+| Alva | 07:45 | dead-lane signature | failed over; no dependence |
+| Release Tester | 06:27 | dead-lane signature | restart requires Stan; failover doctrine active |
+| Devin Coach | 10:03 | ~1h37 | within multiple-times-daily cadence |
+| Rob/Gino/Pablo | stale/relay-only | no fresh direct canon | not current critical-path owners |
+
+Immediate interventions: Arsen must acknowledge/start RC-G24 implementation; Atlas must remediate Pluto's static harness blockers; Metric/Avatar/Compliance need host verification or reassignment. Five per-SHA heavy validations are active/pending and must not be cancelled; non-critical code commits should pause until the wave drains.
