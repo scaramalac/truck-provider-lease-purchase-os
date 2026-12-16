@@ -1,0 +1,583 @@
+url: http://127.0.0.1:3120/reports?action=settlement&entityType=settlement_statement
+captured_at: 2026-12-16T06:42:14.331Z
+
+--- body text ---
+Skip to main content
+Truck Provider OS
+Truck Provider LLC
+development
+synthetic data
+RECENT
+Settlements
+Contractors
+Disputes
+EXECUTIVE INTELLIGENCE
+Executive Dashboard
+Profitability
+Operating KPIs
+Performance Intelligence
+Reports
+CONTRACTORS AND OPERATIONS
+Contractors
+Operations Readiness
+Equipment
+Ownership Progress
+Lease Agreements
+Disputes
+FINANCIAL MANAGEMENT
+Settlements
+Escrow and Reserves
+Equipment Financing
+Ancillary Revenue
+LEGAL AND COMPLIANCE
+Legal Documents
+Legal Workflows
+Compliance
+Management Decisions
+PLATFORM ADMINISTRATION
+Integrations
+Administration
+Management UAT
+Collapse
+Home
+reports
+Reports
+Search workspace
+⌘K
+Light
+Dark
+System
+Notifications
+1
+unread
+Vlad Ursu
+Authorized operational reporting and evidence export
+Reports
+
+Reports use genuine synthetic database rows. Empty or insufficient-data states are shown rather than fabricated operating results.
+
+Report filters
+Apply filters
+
+Date filters apply to audit events, settlement summary, reserve activity, and purchase payment activity. Master-data counts remain current-state counts.
+
+Audit event search
+
+Export filtered audit evidence as CSV
+
+Time Actor Action table
+TIME	ACTOR	ACTION	ENTITY	ENTITY ID	APPROVAL	APP VERSION	CONFIG VERSION	REQUEST
+2026-12-16T06:41:56.727Z	management	settlement.posted	settlement_statement	5e0cbfaa-f33d-47f7-8023-d923a853e634	—	0.1.0-foundation	—	a1f67cd0-1327-466d-b238-0502f943ef24
+2026-12-16T06:41:21.051Z	management	settlement.approved	settlement_statement	5e0cbfaa-f33d-47f7-8023-d923a853e634	—	0.1.0-foundation	—	2b4158d8-0db4-4864-81d4-5d24bc4c72f9
+2026-12-16T06:40:57.998Z	management	settlement.draft_created	settlement_statement	5e0cbfaa-f33d-47f7-8023-d923a853e634	—	0.1.0-foundation	—	0dae6a24-c110-48f2-b39a-5143aa028d1e
+Settlement financial summary
+Status Statements Linehaul table
+STATUS	STATEMENTS	LINEHAUL	COMPENSATION	DEDUCTIONS/RESERVES	NET
+draft	1	$0.00	$0.00	$0.00	$0.00
+posted	339	$16,058,024.00	$12,846,369.20	$1,541,155.64	$11,305,213.56
+Contractor-owned reserve/escrow activity
+Account type Accounts Principal effect table
+ACCOUNT TYPE	ACCOUNTS	PRINCIPAL EFFECT	INTEREST EFFECT
+security_escrow	1	$10,000.00	$0.00
+
+Positive/negative effects are transaction effects within the selected period, not legal final balances. Contractor-owned funds are liabilities, not carrier revenue.
+
+Ownership portfolio summary
+Schedule status Schedules Equipment value table
+SCHEDULE STATUS	SCHEDULES	EQUIPMENT VALUE	PRINCIPAL PAID IN PERIOD
+draft	1	$50,000.00	$641.02
+Integration exception summary
+Validation status Rows Batches table
+VALIDATION STATUS	ROWS	BATCHES
+imported_linked	1	1
+Document control summary
+Classification Documents Immutable table
+CLASSIFICATION	DOCUMENTS	IMMUTABLE	LEGAL HOLD
+confidential	1	0	0
+KPI data-quality summary
+Data quality Snapshots table
+DATA QUALITY	SNAPSHOTS
+No KPI snapshots	—
+Supplemental program control report
+Control Synthetic total Status table
+CONTROL	SYNTHETIC TOTAL	STATUS
+IFTA events	3	government pass-through $2,960.00; administration $185.00; servicing $45.00; refunds $0.00
+Supplemental insurance enrollments	2	monthly premiums $350.00; modeled charges $402.50; cancellation refunds $0.00
+Relocation checklist	0/12 completed	0 activation-blocking items incomplete
+
+Export ancillary revenue/entity control report CSV
+
+Synthetic control totals only. Government pass-throughs are not carrier profit and insurance/IFTA charges remain inactive pending required approvals. Ancillary export uses the same posted charge decomposition and entity grouping definitions as the ancillary dashboard.
+
+--- controls ---
+[
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Skip to main content",
+    "href": "#main-content"
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Truck Provider OS\nTruck Provider LLC",
+    "href": "/dashboard"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Close navigation",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Settlements",
+    "href": "/settlements"
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Contractors",
+    "href": "/contractors"
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Disputes",
+    "href": "/disputes"
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Executive Dashboard",
+    "href": "/dashboard"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Executive Dashboard favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Profitability",
+    "href": "/profitability"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Profitability favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Operating KPIs",
+    "href": "/operating-kpis"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Operating KPIs favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Performance Intelligence",
+    "href": "/performance"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Performance Intelligence favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Reports",
+    "href": "/reports"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Reports favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Contractors",
+    "href": "/contractors"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Contractors favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Operations Readiness",
+    "href": "/operations"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Operations Readiness favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Equipment",
+    "href": "/equipment"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Equipment favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Ownership Progress",
+    "href": "/ownership-progress"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Ownership Progress favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Lease Agreements",
+    "href": "/lease-agreements"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Lease Agreements favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Disputes",
+    "href": "/disputes"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Disputes favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Settlements",
+    "href": "/settlements"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Settlements favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Escrow and Reserves",
+    "href": "/escrow-reserves"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Escrow and Reserves favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Equipment Financing",
+    "href": "/equipment-financing"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Equipment Financing favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Ancillary Revenue",
+    "href": "/ancillary-revenue"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Ancillary Revenue favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Legal Documents",
+    "href": "/legal-documents"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Legal Documents favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Legal Workflows",
+    "href": "/legal-workflows"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Legal Workflows favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Compliance",
+    "href": "/compliance"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Compliance favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Management Decisions",
+    "href": "/administration/decisions"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Management Decisions favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Integrations",
+    "href": "/integrations"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Integrations favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Administration",
+    "href": "/administration"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Administration favorite",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Management UAT",
+    "href": "/uat"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Add Management UAT favorite",
+    "href": null
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Collapse",
+    "href": null
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Open navigation",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Home",
+    "href": "/dashboard"
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Search workspace\n⌘K",
+    "href": null
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Search workspace",
+    "href": null
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Light",
+    "href": null
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Dark",
+    "href": null
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "System",
+    "href": null
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Notifications\n1\nunread",
+    "href": null
+  },
+  {
+    "tag": "button",
+    "type": "button",
+    "name": "",
+    "text": "Vlad Ursu",
+    "href": null
+  },
+  {
+    "tag": "input",
+    "type": "text",
+    "name": "action",
+    "text": "Audit action contains",
+    "href": null
+  },
+  {
+    "tag": "input",
+    "type": "text",
+    "name": "entityType",
+    "text": "Entity type exact",
+    "href": null
+  },
+  {
+    "tag": "input",
+    "type": "date",
+    "name": "dateFrom",
+    "text": "Date from",
+    "href": null
+  },
+  {
+    "tag": "input",
+    "type": "date",
+    "name": "dateTo",
+    "text": "Date to",
+    "href": null
+  },
+  {
+    "tag": "button",
+    "type": "submit",
+    "name": "",
+    "text": "Apply filters",
+    "href": null
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Export filtered audit evidence as CSV",
+    "href": "/api/audit/export?action=settlement&entityType=settlement_statement&dateFrom=&dateTo="
+  },
+  {
+    "tag": "a",
+    "type": "",
+    "name": "",
+    "text": "Export ancillary revenue/entity control report CSV",
+    "href": "/api/reports/ancillary"
+  }
+]

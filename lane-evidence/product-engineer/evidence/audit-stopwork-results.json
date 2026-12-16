@@ -1,0 +1,53 @@
+{
+  "run": "1797404197598",
+  "base": "http://127.0.0.1:3120",
+  "startedAt": "2026-12-16T06:56:37.598Z",
+  "assertions": {
+    "stopwork-settlement-form-before-draft": {
+      "url": "http://127.0.0.1:3120/settlements",
+      "bodyTextLength": 12779
+    },
+    "securityEscrowFormSurface": {
+      "securityEscrowAmountFieldVisible": true,
+      "securityEscrowBasisFieldVisible": true,
+      "canonExceptionWarningVisibleNearInput": false
+    },
+    "stopwork-draft-created-with-security-escrow": {
+      "url": "http://127.0.0.1:3120/settlements?draft=created",
+      "bodyTextLength": 13393
+    },
+    "securityEscrowDraftAcceptance": {
+      "draftSuccessVisible": false,
+      "stopWorkOrCorrectiveActionVisible": false
+    },
+    "stopwork-probe-failure-state": {
+      "url": "http://127.0.0.1:3120/settlements?draft=created",
+      "bodyTextLength": 14247
+    }
+  },
+  "steps": {
+    "arrange-access-and-control-input": {
+      "ok": true,
+      "detail": {
+        "contract": {
+          "contract_id": "a04d9c84-7748-438a-a95f-ca3ffed9b8c0",
+          "contractor_id": "fc9c6747-0abe-4243-be7e-b77805569500",
+          "legal_name": "Synthetic Contractor 1 LLC",
+          "status": "draft",
+          "active_schedules": "0"
+        },
+        "period": {
+          "start": "2026-12-17",
+          "end": "2026-12-17"
+        }
+      },
+      "at": "2026-12-16T06:56:41.974Z"
+    },
+    "combined-stopwork-probe": {
+      "ok": false,
+      "error": "security-escrow probe draft was not created",
+      "at": "2026-12-16T06:57:33.880Z"
+    }
+  },
+  "finishedAt": "2026-12-16T06:57:48.571Z"
+}

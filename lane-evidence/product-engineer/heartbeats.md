@@ -1,0 +1,7 @@
+2026-12-16T04:32:32Z item-1 status=started lane=product-engineer doing=clone/setup+audit-planning landed=clone blocked=none
+2026-12-16T04:50:15Z item-1 status=in-progress lane=product-engineer doing=environment-setup+static-workflow-mapping landed=clone initial-findings-draft blocked=none
+2026-12-16T05:52:15Z item-1 status=in-progress detail="docs/source inventory complete; production build running; audit capture driver prepared; no product fixes" blocked=none
+2026-12-16T06:34:25Z item-1 status=in-progress detail="production build running on 127.0.0.1:3120; first browser captures landed for legal/operations/disputes/settlement form; settlement+onboarding probes being rerun after fixture correction; no product fixes" blocked=none
+2026-12-16T06:56:34Z item-1 status=in-progress detail="browser evidence refreshed: active contractor row, posted settlement detail, missing evidence identifiers, export 500; controlled stop-work probe running. Shared synthetic DB mutated for audit fixtures; no product fixes" blocked=none
+2026-12-16T07:18:19Z item-1 status=in-progress detail="stop-work smoking gun captured: escrow+reconciliation exception approved with no warning; dispute/portal evidence captured; reversal actor-path probe underway; audit drafting next" blocked=none
+2026-12-16T07:41:26Z item-1 status=in-progress detail="audit drafted with ranked findings and shared-DB mutation disclosure; evidence compressed; duplicate-freight error-state probe running; preparing rebase/commit, no product fixes" blocked=none
