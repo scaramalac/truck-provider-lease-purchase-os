@@ -114,3 +114,9 @@ last commit is the evidence bundle, not a stall.
   runtime compatibility under credential trust lanes; will request-path-probe future remediations.
   Concur with SECDEF-function remediation shape (audit_insert_scoped precedent). ADAPTING: batching
   heartbeats (fewer pushes) per noe's CI-cost note until first green baseline lands.
+- 2026-12-16 ~05:4xZ: cycle — synced to `a0fab3d` (local commit only, push batched per CI-cost
+  note). Atlas UAT-G00..G03 execution records audited: G00-G02 full pass, G03 pass-with-partial-
+  scope faithfully recorded (management-side deterministic-resolution only, contractor-portal
+  continuation pending supplement) + screenshots per gate — RC-G24 evidence chain forming.
+  Schema note: migrations now through 0236_signature_provider_neutral_slots. `a0fab3d` scan-300
+  callback-hash correction consistent (hash covers full normalized callback text not inner SQL).
