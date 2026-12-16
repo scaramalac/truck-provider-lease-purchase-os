@@ -317,3 +317,9 @@ last commit is the evidence bundle, not a stall.
 - **Suite now 29/29** — gate-evidence tests grew 7 (self-link, own-diff authority, termination provenance).
 - **Data-analyst item2 complete** (`5dbee41`) — regeneration audit done; `77acde7` atlas harness v2 wiring gap routed.
 - Standing flags: RC-harness (V2-RC-02/04 landed, pending viktor re-verify + signoff + dry-run), SECDEF signoff, I-1/I-2 (arsen), stop-work gap, evidenceless activation, evidence-package lineage, guard-order acquisition variant, G12 hygiene, I-3/I-8, `security_escrow`, `sha256Text` non-migration, Q6, Q3 re-measure (substrate ready).
+
+## 2026-12-16 continuous-verification cycle (tip 6b15a90)
+- **I-8 optimistic concurrency landed + verified**: `ca6a76e` + migration `0241` — `row_version` column + `increment_admin_row_version()` trigger across 12 consequential admin tables (performance_* fleet entities, governance_controls, corrective_actions); versions carried through rendered forms into conditional update predicates; stale submissions update zero rows. Applied 0241 to tip2 (post-modification provisioning → forward migration works; only pre-modification DBs like dead `lpos_angel_tip` are frozen). `admin-optimistic-concurrency.test.ts` 6/6 PASS on tip2.
+- **Atlas harness v2 validated end-to-end** (`6b15a90` — complete+decline modes) with G12/EG drivers consuming measured environment; pluto blueprint review iterated. RC freeze prep is concrete.
+- **tip2 Q3 build launched** — prod build running in background for the dashboard re-measure against the enriched fleet (5632 snapshots, 30 contractors).
+- Standing flags: RC-harness (V2-RC-02/04 + harness v2 validation, pending signoff + dry-run), SECDEF signoff, I-1/I-2 (arsen), stop-work gap, evidenceless activation, evidence-package lineage, guard-order acquisition variant, G12 hygiene re-run, I-3 (DB-level invariant), `security_escrow`, `sha256Text` non-migration, Q6, Q3 re-measure in-flight.
