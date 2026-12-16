@@ -26,3 +26,16 @@ The commit is a real step toward the correct architecture: draft lines are now t
 ## Required next action
 
 Arsen implements a narrow second pass against Pluto blueprint + CTO erratum: move posting insertion after the status update; enforce recouping `status='posted'` in the trigger; add neutralization/pairing/backfill/event_seq/week-lock/C-1/net-based correction/active-event capacity semantics; extend tests and Viktor probes accordingly. Verification lanes should hold acceptance until those exact items are present and probed at the repaired tip.
+
+## 15:20 UTC addendum — reconciliation with Security's mechanism PASS
+
+Security's review correctly verifies several large positives, but it does not yet falsify the mismatch list above. Pin-by-pin reconciliation:
+
+1. **Facts-at-post machine boundary:** the app now reconstructs events inside the posting transaction, but the DB trigger still does not require the recouping statement itself to be `posted`. A direct-SQL insert can pair with existing draft staging lines and activate economic effect before posting. This is exactly the bypass lane the frozen packet is meant to close, so the machine-layer facts-at-post pin remains unmet even if the app path is correct.
+2. **Activation ordering:** the blueprint explicitly requires insertion after the statement row is updated to `posted` in the same transaction. `157ba88` inserts before journal posting/status update. Once the trigger gate is correctly added, this ordering must change or posting will fail closed.
+3. **C-1:** app-level outcome mapping exists, but Alva's finding was always about direct-SQL bypass. The trigger still rejects only `disputed_frozen` and does not inspect final `not_contractor_caused`; that mandatory defense-in-depth item remains absent.
+4. **C-2:** the event trigger's net arithmetic is not the correction-guard repair. The application correction path still uses `event_count > 0`, so fully unwound reversal history still makes the origin permanently incorrigible. CTO explicitly ruled net-based correction binding.
+5. **Erratum schema items absent:** no `reverses_event_id`, exact pairing/backfill, neutralization migration, `event_seq`, or week-scoped advisory lock. These were all ratified mandatory in CTO `99b0b68`; absence is not a probe-level watch item.
+6. **Fresh-provisioning argument:** even if a fresh RC database would not contain legacy rows, CTO explicitly ratified neutralization as mandatory migration correctness. Treating it as optional because freeze uses fresh provisioning is a scope/design amendment requiring CTO reversal, not silent acceptance.
+
+Therefore `157ba88` remains a substantial partial implementation. Security's positives should reduce rework, but acceptance must wait for the narrower erratum completion list above plus Viktor/Angel probes.
