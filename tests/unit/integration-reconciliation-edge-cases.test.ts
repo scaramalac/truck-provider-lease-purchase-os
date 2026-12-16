@@ -231,7 +231,7 @@ describe('integration reconciliation edge-case suite', () => {
     });
     if (revoked.outcome !== 'success') throw new Error('expected success');
     expect(revoked.value.matched).toBe(false);
-    expect(revoked.value.differences).toEqual([`envelope ${push.value.providerReference} signature evidence rests on revoked electronic consent`]);
+    expect(revoked.value.differences).toEqual([`envelope ${push.value.providerReference} signature evidence consent action 'revoked' is not a recognized consent state`]);
   });
 
   it('requires exact TMS revision, amount, load, dispatch, and contractor identity rather than silently accepting missing linkage fields', async () => {
