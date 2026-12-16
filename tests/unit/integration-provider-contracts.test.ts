@@ -2,6 +2,7 @@ import { createHmac } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { integrationControlTotals, type IntegrationProviderKey } from '@/lib/integrations/contracts';
+import { tmsGenericEntityReferenceMapping, tmsReferenceRealizationsFor, validateTmsReferenceConformance } from '@/lib/integrations/tms-reference-mapping';
 import { executeIdempotentIntegrationOperation, InMemoryIntegrationIdempotencyStore } from '@/lib/integrations/idempotency';
 import { createMockIntegrationProviderAdapter, validateSyntheticIntegrationWebhookFixture, type MockProviderFixture } from '@/lib/integrations/mock-providers';
 import { integrationRetryDelayMs, shouldRetryIntegrationResult, syntheticIntegrationRetryPolicy } from '@/lib/integrations/retry';
@@ -42,7 +43,7 @@ function fuelReconcileRequest(settlementDeductionLinkages: unknown[]) {
 
 describe('Phase 14 synthetic integration provider contracts', () => {
   it('declares mock-only capabilities without production activation or writeback', () => {
-    for (const provider of ['datatruck','eld_provider','gps_provider','accounting_system','electronic_signature','fuel_card'] as const) {
+    for (const provider of ['datatruck','eld_provider','gps_provider','accounting_system','electronic_signature','fuel_card','tms_provider'] as const) {
       const adapter = createMockIntegrationProviderAdapter(provider, fixture);
       expect(adapter.capabilities.mockOnly).toBe(true);
       expect(adapter.capabilities.productionActivated).toBe(false);
@@ -497,4 +498,112 @@ describe('Phase 14 synthetic integration provider contracts', () => {
     expect(shouldRetryIntegrationResult({ outcome: 'retryable_failure', synthetic: true, production: false, failure: { category: 'retryable', code: 'temporary', message: 'temporary' } }, 2)).toBe(true);
     expect(shouldRetryIntegrationResult({ outcome: 'permanent_failure', synthetic: true, production: false, failure: { category: 'permanent', code: 'invalid', message: 'invalid' } }, 1)).toBe(false);
   });
+  it('declares the exact provider-neutral TMS capability contract', () => {
+    const adapter = createMockIntegrationProviderAdapter('tms_provider', fixture);
+    expect(adapter.capabilities).toEqual({
+      provider: 'tms_provider',
+      direction: 'inbound',
+      supportedOperations: ['pull', 'reconcile', 'health'],
+      supportedEntityTypes: ['dispatch_order', 'load_tender', 'settlement_export'],
+      mockOnly: true,
+      productionActivated: false,
+      productionWritebackEnabled: false,
+      idempotencyRequired: true,
+      retryOwnership: 'application',
+      webhookAuthentication: 'not_applicable'
+    });
+  });
+
+  it('pulls generic TMS dispatch, load, and settlement fixture records with control totals', async () => {
+    const adapter = createMockIntegrationProviderAdapter('tms_provider', fixture);
+    for (const entityType of ['dispatch_order', 'load_tender', 'settlement_export'] as const) {
+      const result = await adapter.pull({ ...request('tms_provider', 'pull'), entityType });
+      if (result.outcome !== 'success') throw new Error('expected success');
+      expect(result.value.records).toHaveLength(1);
+      expect(result.value.records[0]?.entityType).toBe(entityType);
+      expect(result.value.controlTotals.recordCount).toBe(1);
+    }
+  });
+
+  it('reconciles TMS settlement-import projections as read-only diffs that are never auto-applied', async () => {
+    const adapter = createMockIntegrationProviderAdapter('tms_provider', fixture);
+    const matchedProjection = [{
+      settlementExportExternalRecordId: 'tms-phase14-settlement-001',
+      loadExternalRecordId: 'tms-phase14-load-001',
+      dispatchExternalRecordId: 'tms-phase14-dispatch-001',
+      contractorExternalRecordId: 'dt-phase14-contractor-001',
+      amountCents: 125000,
+      revisionIdentifier: 'rev-1'
+    }];
+    const matched = await adapter.reconcile({ ...request('tms_provider', 'reconcile'), payload: { settlementImportProjection: matchedProjection } });
+    if (matched.outcome !== 'success') throw new Error('expected success');
+    expect(matched.value.matched).toBe(true);
+    expect(matched.value.differences).toHaveLength(0);
+
+    const amountMismatch = await adapter.reconcile({ ...request('tms_provider', 'reconcile'), payload: { settlementImportProjection: [{ ...matchedProjection[0]!, amountCents: 125001 }] } });
+    if (amountMismatch.outcome !== 'success') throw new Error('expected success');
+    expect(amountMismatch.value.matched).toBe(false);
+    expect(amountMismatch.value.differences.join(' ')).toMatch(/amount differs/);
+
+    const missingRow = await adapter.reconcile({ ...request('tms_provider', 'reconcile'), payload: { settlementImportProjection: [{ ...matchedProjection[0]!, settlementExportExternalRecordId: 'tms-phase14-settlement-absent' }] } });
+    if (missingRow.outcome !== 'success') throw new Error('expected success');
+    expect(missingRow.value.matched).toBe(false);
+    expect(missingRow.value.differences.join(' ')).toMatch(/has no provider settlement export/);
+    expect(missingRow.value.differences.join(' ')).toMatch(/has no settlement import row/);
+
+    const emptyProjection = await adapter.reconcile({ ...request('tms_provider', 'reconcile'), payload: { settlementImportProjection: [] } });
+    if (emptyProjection.outcome !== 'success') throw new Error('expected success');
+    expect(emptyProjection.value.matched).toBe(false);
+    expect(emptyProjection.value.differences.join(' ')).toMatch(/has no settlement import row/);
+  });
+
+  it('surfaces settlement control-totals mismatch as a diff and never auto-applies it', async () => {
+    const adapter = createMockIntegrationProviderAdapter('tms_provider', fixture);
+    const pull = await adapter.pull({ ...request('tms_provider', 'pull'), entityType: 'settlement_export' });
+    if (pull.outcome !== 'success') throw new Error('expected success');
+    const mismatched = await adapter.reconcile({ ...request('tms_provider', 'reconcile'), entityType: 'settlement_export', expectedControlTotals: { recordCount: pull.value.controlTotals.recordCount + 1, payloadSha256: pull.value.controlTotals.payloadSha256 } });
+    if (mismatched.outcome !== 'success') throw new Error('expected success');
+    expect(mismatched.value.matched).toBe(false);
+    expect(mismatched.value.differences.join(' ')).toMatch(/recordCount/);
+  });
+
+  it('reference implementation mapping covers every generic TMS entity type and conforms to declared vendor capabilities', () => {
+    for (const genericEntityType of ['dispatch_order', 'load_tender', 'settlement_export'] as const) {
+      expect(tmsReferenceRealizationsFor(genericEntityType).length).toBeGreaterThan(0);
+    }
+    const providerCapabilities = {
+      datatruck: createMockIntegrationProviderAdapter('datatruck', fixture).capabilities.supportedEntityTypes
+    };
+    expect(validateTmsReferenceConformance({ providerCapabilities })).toEqual([]);
+    expect(Object.keys(tmsGenericEntityReferenceMapping).sort()).toEqual(['dispatch_order', 'load_tender', 'settlement_export']);
+  });
+
+  it('reference implementation conformance fails closed when a vendor capability is missing', () => {
+    const violations = validateTmsReferenceConformance({ providerCapabilities: { datatruck: ['freight_transaction'] } });
+    expect(violations.length).toBeGreaterThan(0);
+    expect(violations.join(' ')).toMatch(/equipment_assignment/);
+  });
+
+  it('replays TMS pulls idempotently without duplicating settlement evidence', async () => {
+    const adapter = createMockIntegrationProviderAdapter('tms_provider', fixture);
+    const store = new InMemoryIntegrationIdempotencyStore();
+    const first = await executeIdempotentIntegrationOperation({
+      store,
+      scope: 'tms-test',
+      idempotencyKey: 'tms-phase14-idempotency-probe-001',
+      request: request('tms_provider', 'pull'),
+      operation: () => adapter.pull(request('tms_provider', 'pull'))
+    });
+    const second = await executeIdempotentIntegrationOperation({
+      store,
+      scope: 'tms-test',
+      idempotencyKey: 'tms-phase14-idempotency-probe-001',
+      request: request('tms_provider', 'pull'),
+      operation: () => adapter.pull(request('tms_provider', 'pull'))
+    });
+    expect(first.replayed).toBe(false);
+    expect(second.replayed).toBe(true);
+    expect(second.result).toEqual(first.result);
+  });
+
 });

@@ -10,9 +10,9 @@ describe('synthetic integration contract runner', () => {
   it('runs health, supported transfer, and reconciliation checks for every Phase 14 provider', async () => {
     const report = await runSyntheticIntegrationContractChecks(fixture);
     expect(report.production).toBe(false);
-    expect(report.providers).toEqual(['datatruck','eld_provider','gps_provider','accounting_system','electronic_signature','fuel_card']);
+    expect(report.providers).toEqual(['datatruck','eld_provider','gps_provider','accounting_system','electronic_signature','fuel_card','tms_provider']);
     expect(report.passed).toBe(true);
-    expect(report.checks.filter((check) => check.operation === 'health')).toHaveLength(6);
+    expect(report.checks.filter((check) => check.operation === 'health')).toHaveLength(7);
     expect(report.checks.some((check) => check.provider === 'datatruck' && check.operation === 'pull' && check.status === 'passed')).toBe(true);
     expect(report.checks.some((check) => check.provider === 'gps_provider' && check.operation === 'reconcile' && check.status === 'passed')).toBe(true);
     expect(report.checks.some((check) => check.provider === 'accounting_system' && check.operation === 'push' && check.status === 'passed')).toBe(true);
@@ -22,6 +22,8 @@ describe('synthetic integration contract runner', () => {
     expect(fuelReconcile?.status).toBe('passed');
     expect(fuelReconcile?.detail).toBe('positive control exact diff: fuel transaction fuel-phase14-transaction-unlinked-001 missing signed affirmative election linkage');
     expect(fuelReconcile?.controlTotals?.recordCount).toBe(5);
+    expect(report.checks.some((check) => check.provider === 'tms_provider' && check.operation === 'pull' && check.status === 'passed')).toBe(true);
+    expect(report.checks.some((check) => check.provider === 'tms_provider' && check.operation === 'reconcile' && check.status === 'passed')).toBe(true);
   });
 
   it('retries retryable operation results with capped application-owned delays', async () => {

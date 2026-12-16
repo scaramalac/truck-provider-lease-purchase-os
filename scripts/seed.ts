@@ -1029,6 +1029,7 @@ async function main() {
       ['accounting_system', 'general_ledger_export', 'outbound', ['journal_entry','account_mapping','reconciliation'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],
       ['bank_statement', 'statement_import', 'inbound', ['bank_transaction','reconciliation'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],
       ['fuel_card', 'transaction_import', 'inbound', ['fuel_transaction','fuel_tax_allocation'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],
+      ['tms_provider', 'dispatch_settlement_import', 'inbound', ['dispatch_order','load_tender','settlement_export'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],
       ['eld_provider', 'telemetry_import', 'inbound', ['eld_status','mileage','location_event'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],
       ['maintenance_system', 'repair_order_import', 'inbound', ['maintenance_order','parts_labor_cost'], { mode: 'adapter_interface_only', liveConnectionConfigured: false }],
       ['electronic_signature', 'envelope_api', 'bidirectional', ['contract_envelope','signature_evidence'], { mode: 'adapter_interface_only', sendingDisabled: true, liveConnectionConfigured: false }],

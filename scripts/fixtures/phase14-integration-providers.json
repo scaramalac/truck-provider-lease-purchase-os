@@ -173,6 +173,48 @@
           }
         }
       ]
+    },
+    "tms_provider": {
+      "records": [
+        {
+          "entityType": "dispatch_order",
+          "externalRecordId": "tms-phase14-dispatch-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-05T08:00:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "contractorExternalRecordId": "dt-phase14-contractor-001",
+            "equipmentExternalRecordId": "dt-phase14-truck-001",
+            "dispatchStatus": "assigned"
+          }
+        },
+        {
+          "entityType": "load_tender",
+          "externalRecordId": "tms-phase14-load-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-06T08:00:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "dispatchExternalRecordId": "tms-phase14-dispatch-001",
+            "contractorExternalRecordId": "dt-phase14-contractor-001",
+            "amountCents": 125000,
+            "loadStatus": "delivered"
+          }
+        },
+        {
+          "entityType": "settlement_export",
+          "externalRecordId": "tms-phase14-settlement-001",
+          "revisionIdentifier": "rev-1",
+          "occurredAt": "2026-01-12T08:00:00.000Z",
+          "payload": {
+            "synthetic": true,
+            "loadExternalRecordId": "tms-phase14-load-001",
+            "dispatchExternalRecordId": "tms-phase14-dispatch-001",
+            "contractorExternalRecordId": "dt-phase14-contractor-001",
+            "amountCents": 125000
+          }
+        }
+      ]
     }
   }
 }

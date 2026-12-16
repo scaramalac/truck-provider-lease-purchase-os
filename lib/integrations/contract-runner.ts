@@ -21,7 +21,7 @@ export type IntegrationContractRunReport = {
   passed: boolean;
 };
 
-export const phase14IntegrationProviders = ['datatruck', 'eld_provider', 'gps_provider', 'accounting_system', 'electronic_signature', 'fuel_card'] as const;
+export const phase14IntegrationProviders = ['datatruck', 'eld_provider', 'gps_provider', 'accounting_system', 'electronic_signature', 'fuel_card', 'tms_provider'] as const;
 
 function request(provider: IntegrationProviderKey, operation: IntegrationRequest['operation'], suffix: string): IntegrationRequest {
   return {

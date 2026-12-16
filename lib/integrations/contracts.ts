@@ -1,6 +1,6 @@
 import { sha256Canonical } from '@/lib/canonical-json';
 
-export type IntegrationProviderKey = 'datatruck' | 'eld_provider' | 'gps_provider' | 'accounting_system' | 'electronic_signature' | 'fuel_card';
+export type IntegrationProviderKey = 'datatruck' | 'eld_provider' | 'gps_provider' | 'accounting_system' | 'electronic_signature' | 'fuel_card' | 'tms_provider';
 export type IntegrationEnvironment = 'development' | 'staging' | 'production';
 export type IntegrationOperationKind = 'pull' | 'push' | 'reconcile' | 'health';
 export type IntegrationDirection = 'inbound' | 'outbound' | 'bidirectional';
@@ -105,6 +105,16 @@ export type FuelCardSettlementDeductionLinkageProjection = {
   electionId?: string;
   electionSignedAffirmatively?: boolean;
   amountCents?: number;
+};
+
+/** Synthetic TMS settlement-import projection used only for reconciliation diffs, never settlement application. */
+export type TmsSettlementImportProjection = {
+  settlementExportExternalRecordId?: string;
+  loadExternalRecordId?: string;
+  dispatchExternalRecordId?: string;
+  contractorExternalRecordId?: string;
+  amountCents?: number;
+  revisionIdentifier?: string | null;
 };
 
 export type IntegrationHealthResult = {

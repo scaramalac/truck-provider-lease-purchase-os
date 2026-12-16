@@ -95,6 +95,17 @@ const providerCapabilities: Record<IntegrationProviderKey, Omit<IntegrationProvi
     idempotencyRequired: true,
     retryOwnership: 'application',
     webhookAuthentication: 'not_applicable'
+  },
+  tms_provider: {
+    direction: 'inbound',
+    supportedOperations: ['pull', 'reconcile', 'health'],
+    supportedEntityTypes: ['dispatch_order', 'load_tender', 'settlement_export'],
+    mockOnly: true,
+    productionActivated: false,
+    productionWritebackEnabled: false,
+    idempotencyRequired: true,
+    retryOwnership: 'application',
+    webhookAuthentication: 'not_applicable'
   }
 };
 
@@ -304,6 +315,56 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
     return { matched: differences.length === 0, expected: totals(expectedRows), actual: totals(validRows), differences };
   }
 
+  private reconcileTmsSettlementExport(request: IntegrationRequest): IntegrationReconciliationResult | null {
+    // settlementImportProjection is the synthetic caller-supplied settlement-import
+    // projection. Reconciliation only reports missing, mismatched, or unmapped
+    // settlement-export rows as read-only diffs; it never applies or mutates
+    // settlement state. Control totals mismatches surface as differences and are
+    // never auto-applied in either direction.
+    if (!request.payload || !Array.isArray(request.payload.settlementImportProjection)) return null;
+    const localRows = objectRows(request.payload.settlementImportProjection).map((row) => ({
+      settlementExportExternalRecordId: stringField(row, 'settlementExportExternalRecordId'),
+      loadExternalRecordId: stringField(row, 'loadExternalRecordId'),
+      dispatchExternalRecordId: stringField(row, 'dispatchExternalRecordId'),
+      contractorExternalRecordId: stringField(row, 'contractorExternalRecordId'),
+      amountCents: typeof row.amountCents === 'number' ? row.amountCents : null,
+      revisionIdentifier: typeof row.revisionIdentifier === 'string' ? row.revisionIdentifier : null
+    }));
+    const providerRows = this.records
+      .filter((record) => record.entityType === 'settlement_export')
+      .map((record) => ({
+        settlementExportExternalRecordId: record.externalRecordId,
+        loadExternalRecordId: stringField(record.payload, 'loadExternalRecordId'),
+        dispatchExternalRecordId: stringField(record.payload, 'dispatchExternalRecordId'),
+        contractorExternalRecordId: stringField(record.payload, 'contractorExternalRecordId'),
+        amountCents: typeof record.payload.amountCents === 'number' ? record.payload.amountCents : null,
+        revisionIdentifier: record.revisionIdentifier
+      }));
+    const differences: string[] = [];
+    for (const local of localRows) {
+      const provider = providerRows.find((row) => row.settlementExportExternalRecordId === local.settlementExportExternalRecordId);
+      if (!provider) {
+        differences.push(`settlement import row ${local.settlementExportExternalRecordId ?? 'unknown'} has no provider settlement export`);
+        continue;
+      }
+      if (local.revisionIdentifier && provider.revisionIdentifier && local.revisionIdentifier !== provider.revisionIdentifier) {
+        differences.push(`settlement export ${provider.settlementExportExternalRecordId} revision differs: import=${local.revisionIdentifier} provider=${provider.revisionIdentifier}`);
+      }
+      if (local.amountCents !== null && provider.amountCents !== null && local.amountCents !== provider.amountCents) {
+        differences.push(`settlement export ${provider.settlementExportExternalRecordId} amount differs: import=${local.amountCents} provider=${provider.amountCents}`);
+      }
+      if (local.loadExternalRecordId && provider.loadExternalRecordId && local.loadExternalRecordId !== provider.loadExternalRecordId) {
+        differences.push(`settlement export ${provider.settlementExportExternalRecordId} load linkage differs`);
+      }
+    }
+    for (const provider of providerRows) {
+      if (!localRows.some((row) => row.settlementExportExternalRecordId === provider.settlementExportExternalRecordId)) {
+        differences.push(`provider settlement export ${provider.settlementExportExternalRecordId} has no settlement import row`);
+      }
+    }
+    return { matched: differences.length === 0, expected: totals(localRows), actual: totals(providerRows), differences };
+  }
+
   async pull(request: IntegrationRequest): Promise<IntegrationOperationResult<IntegrationPullResult>> {
     const invalid = this.validate(request, 'pull');
     if (invalid) return invalid;
@@ -362,7 +423,9 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
       ? this.reconcileElectronicSignature(request)
       : this.capabilities.provider === 'fuel_card'
         ? this.reconcileFuelCardElectionLinkage(request)
-        : null;
+        : this.capabilities.provider === 'tms_provider'
+          ? this.reconcileTmsSettlementExport(request)
+          : null;
     if (specialized && !(this.capabilities.provider === 'fuel_card' && request.expectedControlTotals)) {
       return { outcome: 'success', synthetic: true, production: false, value: specialized };
     }
