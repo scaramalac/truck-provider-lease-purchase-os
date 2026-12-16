@@ -79,9 +79,24 @@ isolates `orphan_events` and proves the exclusion live, and Alva's `session_repl
 probe independently covers the same semantics. Suggest (optional) amending the committed
 test to a discriminating shape in a follow-up; not a blocker since empirical coverage exists.
 
-## Fleet convergence
+## Post-verification developments (18:05Z)
 
-Alva `67415a4` machine-layer PASS; Angel `06f4a11` source+33/33 corroboration; Security
-mechanism review PASS per Noe `8e41fff`; exact-tip heavy validation running as job
-`153649199348`. PF-RES freeze blocker is substantively closed pending heavy green + CTO
-formal verdict.
+- **Heavy green**: run `49861986625` at content-tip `ba2726a` — completed/success
+  (changes + validate). `ba2726a` is the last non-evidence commit; all later landings
+  are lane-evidence/heartbeats.
+- **Pluto `33e6c75` residuals reviewed**: Residual-1 converges with OBS-2 (committed
+  F-3 test non-discriminating; empirical coverage carried by my F3a probe + Alva's
+  `session_replication_role` probe). Residual-2 verified accurate and WIDER than
+  stated: `scan-362` is a denial-probe under `fixture-callback` disposition, and the
+  same pending class spans `scan-355/356/358/360` (0246) — every entry honestly marked
+  "pending security-reviewer spot-adjudication". The `c-intentional-denial-probe` /
+  `registered-runtime-denial-probe` taxonomy precedent exists (scan-083). This is a
+  class-level Security/CTO adjudication item; the zero-count artifact proves registry
+  coverage, not semantic adjudication.
+- **Noe `ceeac11`**: corrected-origin open-balances visibility edge classified
+  not-freeze-blocking pending CTO/Security acceptance (view is open-balance
+  projection; append-only ledger retains audit lineage).
+
+PF-RES freeze blocker is substantively closed: implementation + all lane
+verifications + heavy green achieved. Formal closure awaits CTO verdict and the
+Gate-C negative-control disposition class adjudication.
