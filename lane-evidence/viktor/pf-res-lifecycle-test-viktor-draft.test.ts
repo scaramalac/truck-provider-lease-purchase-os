@@ -1,10 +1,10 @@
-import '../load-env-helper';
+import '../../tests/load-env-helper';
 import { randomUUID } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import type { PoolClient } from 'pg';
 import { systemDb, withDbContext } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
-import { firstOrganization, firstUser, suffix } from './helpers';
+import { firstOrganization, firstUser, suffix } from '../../tests/unit/helpers';
 
 async function insertContractor(db: PoolClient, organizationId: string, tag: string) {
   const contractor = await db.query<{ id: string }>(
