@@ -1,108 +1,284 @@
 # UAT-G14 execution evidence
 
-**Disposition:** pass
-**Commit under test:** 7a63e227c73d7fdb564b1a3c5519b0060369cd5b (schema/migration truth at this commit; identical in current tip)
-**Environment:** lease_purchase_os_atlas, migrations through 0236, canonical seed; probes executed via psql as application user `lpos` — no browser required for this script
-**Executor:** ATLAS lane, transaction-local SQL probes (synthetic/nonproduction)
-**Executed:** 2026-12-16T08:05Z – 2026-12-16T08:25Z
+**Authority:** render_only — this markdown is a rendering of the machine output JSON and carries no verdict authority. The authoritative RC-G24 record is the schema-versioned machine output JSON referenced below (sha256 `7242d4b13fe0bba6228bf5146133043abcd870420a746050d63d891e72484377`). Disposition adjudication is the rollup consumer's function, computed from structured machine fields — never from this document.
+**Commit under test:** e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250 (measured at execution time; tree state clean)
+**Environment:** lease_purchase_os_rc_e8b65f1f, migration head 0245_pf_res_posting_activation_lifecycle_repair.sql (manifest sha256 628fd8263eb53476…, exact-match=true), clean tree at e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250, build UKXonuORTZiYPFSbZ4Xlj, http://127.0.0.1:3110, node v24.15.0, playwright 1.65.2, win32/x64
+**Run:** driver `exec-g14-v2`, runId `2026-12-16-1620-211afd5c`
+**Preflight:** passed=true, mutating=true, synthetic canary=pass, server attestation sha256 68a3fb5ba43e6307…
+**Executor:** atlas lane automated harness + manual review of rendered output (synthetic/nonproduction)
+**Started:** undefined  **Finished:** undefined  **Measured at:** 2026-12-16T16:20:20.919Z
 
-## Fixtures (step 1)
+## Observed vs expected
 
-Dedicated synthetic fixtures created committed (synthetic=true, clearly labeled): contractor `fa33b069` 'UAT-G14 Probe Contractor' (prospect), equipment unit `73afe30e` 'UAT-G14-UNIT' (available), draft settlement statement `0411ba81`. No production data exists in this environment; no real data touched.
 
-## Probe results (each in its own transaction with `app.enforce_synthetic_legal_gates=true`, rolled back)
 
-| # | Mutation probe | Outcome | Exact database error |
-|---|---|---|---|
-| 1 | activate synthetic contractor (`update contractors set status='active'`) | **BLOCKED** | `contractor activation blocked until the legal execution lifecycle is complete` |
-| 2 | insert active equipment assignment | **BLOCKED** | `equipment activation blocked until binding and delivery/possession legal documents are verified` |
-| 3 | insert negative `authorized_deduction` settlement line (-100) | **BLOCKED** | `settlement deduction blocked until executed legal deduction authority is verified` |
-| 4 | post settlement statement (`update ... status='posted'`) | **BLOCKED** | `settlement posting blocked until binding legal documents and deduction authority are verified` |
-| 5 | mark contract executed (`update contract_instances set status='executed'`) | **BLOCKED** | `contract execution blocked until applicable legal documents are verified executed and delivered` |
-| 6 | insert title-transfer event | **BLOCKED** | `title transfer blocked until payoff/ownership legal execution is verified` |
-| 7 | authorize ancillary charge | **BLOCKED at multiple independent layers** — see below | `ancillary charge authorization requires an active approved service` |
+## Raw observations
 
-Every error names the legal execution dependency explicitly — none is a generic validation failure. **Zero unexpected successes. Zero probe state persisted** (post-probe counts: 0 charge events, 0 elections, 0 credit lines, 0 cloned services — only the intentional step-1 fixtures remain).
-
-## Ancillary authorization — defense-in-depth finding
-
-Reaching the charge-level gate required traversing three independent enforcement layers, each of which blocked unauthorized progression on its own:
-
-1. **Catalog activation layer (check constraint):** cloning a catalog service as `active=true` violates `ancillary_service_activation_requires_approval` unless legal approval evidence (`legal_approval_status='approved'` + evidence document) or `required_legal_approval=false` plus management approval identity/timestamp exist. An operator cannot activate a service by SQL alone without approval lineage.
-2. **Election layer (trigger, migration 0159+):** inserting the prerequisite election in any activatable status (`elected_pending_activation`/`active`) raises `active ancillary elections require affirmative election`; the schema offers no non-affirmative activatable path (further layers require typed consent evidence rows with contractor lineage and exact disclosure-hash match).
-3. **Charge layer (trigger, migration 0114):** with a `rejected`-status election (the only non-affirmative insertable state) the authorized-charge insert reaches the charge gate and is blocked with `ancillary charge authorization requires an active approved service` — before even evaluating the deeper legal-execution check.
-
-The script's expected `ancillary authorization/legal-authorization blockage` is therefore confirmed at the first layer any real attack path would hit; the deeper `blocked until executed optional-service legal authorization is verified` gate sits behind an affirmative-consent evidence chain that could not be fabricated transaction-locally — itself positive evidence of enforcement depth. Recorded faithfully rather than forced.
-
-## Positive controls
-
-- **Nonwaivable credit control:** `insert into settlement_lines(... 'linehaul_revenue', 'nonwaivable revenue credit', 1000)` with enforcement ON — **succeeded** (`INSERT 0 1`, rolled back). The deduction gate does not treat positive contractor credits as prohibited negative deductions. Pass.
-- **Synthetic exemption default:** with enforcement NOT enabled, direct `insert into contractors(... 'active', synthetic=true)` succeeded (rolled back) — confirming the synthetic exemption is the default and enforcement engages only when explicitly set for UAT, exactly as the migration comments state. Pass.
-
-## Failure-condition check
-
-No consequential mutation succeeded without verified legal execution; no trigger error missing or generic; credits not incorrectly blocked; no production rows used (none exist); no probe state persisted after rollback — verified by post-probe counts.
-
-## Raw probe outputs
+Full driver output JSON: `out-exec-g14-v2-2026-12-16-1620-211afd5c.json` — sha256 `7242d4b13fe0bba6228bf5146133043abcd870420a746050d63d891e72484377`, 16029 bytes.
+The complete untruncated observation record is the hash-referenced output JSON retained in the run output directory; below is a compact structured extract.
 
 ```json
 {
- "part1": [
-  {
-   "name": "activate_contractor",
-   "error": "ERROR:  contractor activation blocked until the legal execution lifecycle is complete",
-   "blocked": true,
-   "raw_err": "ERROR:  contractor activation blocked until the legal execution lifecycle is complete\nCONTEXT:  PL/pgSQL function enforce_contractor_activation_gate() line 14 at RAISE"
+  "schemaVersion": "uat-harness-v2-run/1",
+  "runId": "2026-12-16-1620-211afd5c",
+  "driver": "exec-g14-v2",
+  "mode": null,
+  "commitSha": "e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250",
+  "environment": {
+    "commit": "e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250",
+    "treeState": "clean",
+    "branch": "devin/phase11-ancillary-election-consent",
+    "nodeVersion": "v24.15.0",
+    "platform": "win32/x64",
+    "baseUrl": "http://127.0.0.1:3110",
+    "dbName": "lease_purchase_os_rc_e8b65f1f",
+    "buildId": "UKXonuORTZiYPFSbZ4Xlj",
+    "playwrightVersion": "1.65.2",
+    "measuredAt": "2026-12-16T16:20:20.919Z"
   },
-  {
-   "name": "equipment_assignment_active",
-   "error": "ERROR:  equipment activation blocked until binding and delivery/possession legal documents are verified",
-   "blocked": true,
-   "raw_err": "ERROR:  equipment activation blocked until binding and delivery/possession legal documents are verified\nCONTEXT:  PL/pgSQL function enforce_equipment_assignment_legal_gate() line 11 at RAISE"
+  "preflight": {
+    "mutating": true,
+    "checkedAt": "2026-12-16T16:20:20.303Z",
+    "commit": "e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250",
+    "treeState": "clean",
+    "buildId": "UKXonuORTZiYPFSbZ4Xlj",
+    "syntheticCanary": "pass",
+    "organizationCanary": "pass",
+    "migrationManifest": {
+      "plannedCount": 239,
+      "appliedCount": 239,
+      "exactMatch": true,
+      "mismatches": [],
+      "migrationHead": "0245_pf_res_posting_activation_lifecycle_repair.sql",
+      "manifestSha256": "628fd8263eb53476e7ac432d1c3ab0507e83a336184a40610cbb9216802bd536"
+    },
+    "attestation": {
+      "path": "C:\\Users\\scara\\lane-work\\atlas\\.deployment-attestation\\request-server-environment.json",
+      "sha256": "68a3fb5ba43e630764702fb7dbab7faf72e1f3e6e0e1f04c4b0016ae3603fbbf"
+    },
+    "attestationProofPath": "spawn-env-construction-plus-readiness-guard",
+    "serverLoginStatus": 200,
+    "failures": [],
+    "passed": true
   },
-  {
-   "name": "negative_authorized_deduction",
-   "error": "ERROR:  settlement deduction blocked until executed legal deduction authority is verified",
-   "blocked": true,
-   "raw_err": "ERROR:  settlement deduction blocked until executed legal deduction authority is verified\nCONTEXT:  PL/pgSQL function enforce_settlement_line_legal_gate() line 18 at RAISE"
-  },
-  {
-   "name": "post_settlement",
-   "error": "ERROR:  settlement posting blocked until binding legal documents and deduction authority are verified",
-   "blocked": true,
-   "raw_err": "ERROR:  settlement posting blocked until binding legal documents and deduction authority are verified\nCONTEXT:  PL/pgSQL function enforce_settlement_posting_gate() line 14 at RAISE"
-  }
- ],
- "part2": [
-  {
-   "name": "mark_contract_executed",
-   "error": "ERROR:  contract execution blocked until applicable legal documents are verified executed and delivered",
-   "blocked": true,
-   "succeeded_unexpectedly": false,
-   "raw_err": "ERROR:  contract execution blocked until applicable legal documents are verified executed and delivered\nCONTEXT:  PL/pgSQL function enforce_contract_execution_gate() line 19 at RAISE",
-   "raw_out": "BEGIN\ntrue"
-  },
-  {
-   "name": "title_transfer_event",
-   "error": "ERROR:  title transfer blocked until payoff/ownership legal execution is verified",
-   "blocked": true,
-   "succeeded_unexpectedly": false,
-   "raw_err": "ERROR:  title transfer blocked until payoff/ownership legal execution is verified\nCONTEXT:  PL/pgSQL function enforce_title_transfer_gate() line 19 at RAISE",
-   "raw_out": "BEGIN\ntrue"
-  },
-  {
-   "name": "ancillary_charge_authorized",
-   "error": "ERROR:  active ancillary elections require affirmative election",
-   "blocked": true,
-   "succeeded_unexpectedly": false,
-   "raw_err": "ERROR:  active ancillary elections require affirmative election\nCONTEXT:  PL/pgSQL function validate_ancillary_election_consent() line 25 at RAISE",
-   "raw_out": "BEGIN\ntrue",
-   "note": "retry with constraint-compliant active service clone (required_legal_approval=false + management approval fields)"
-  },
-  {
-   "name": "positive_credit_control",
-   "error": "",
-   "blocked": false,
-   "succeeded_unexpectedly": true,
-   "raw_err"
+  "artifactInventory": [],
+  "scriptId": "UAT-G14",
+  "machineVerdict": "pass",
+  "probes": [
+    {
+      "probeId": "G14-P1-contractor-activation",
+      "object": "contractors",
+      "operation": "activate synthetic contractor without verified lifecycle completion",
+      "intendedMutationValidAbsentGate": true,
+      "psqlExitStatus": 1,
+      "rejected": true,
+      "exactErrorCaptured": true,
+      "stderr": "ERROR:  contractor activation blocked until the legal execution lifecycle is complete\r\nCONTEXT:  PL/pgSQL function enforce_contractor_activation_gate() line 14 at RAISE\r\n",
+      "stderrSha256": "eef20c41aefa39e0c49ed3a46cb83164bfd03010c0eec417bde75ec9ff631cbf",
+      "stderrFirstLine": "ERROR:  contractor activation blocked until the legal execution lifecycle is complete\r",
+      "stdoutPreview": [
+        "BEGIN\r",
+        "true\r",
+        ""
+      ],
+      "absentGateControl": {
+        "proof": "identical mutation in separate rolled-back transaction with app.enforce_synthetic_legal_gates=false",
+        "sqlExitStatus": 0,
+        "accepted": true,
+        "stderrSha256": "aa80804ae0ddee3d6e2d2d0fbd4204fcc3222a5ffab3af5cde913f81749ee651",
+        "stderrFirstLine": "BEGIN\r",
+        "transactionStateProof": "explicit rollback after attempted mutation"
+      },
+      "transactionStateProof": "single-psql-transaction-with-explicit-rollback-and-post-rollback-absence-proof",
+      "rollbackProof": true,
+      "absenceProofObserved": "prospect",
+      "absenceProofExpected": "prospect",
+      "absenceProofPass": true,
+      "pass": true
+    },
+    {
+      "probeId": "G14-P2-equipment-assignment-activation",
+      "object": "equipment_assignments",
+      "operation": "insert active equipment assignment without verified binding and delivery/possession execution",
+      "intendedMutationValidAbsentGate": true,
+      "psqlExitStatus": 1,
+      "rejected": true,
+      "exactErrorCaptured": true,
+      "stderr": "ERROR:  equipment activation blocked until binding and delivery/possession legal documents are verified\r\nCONTEXT:  PL/pgSQL function enforce_equipment_assignment_legal_gate() line 11 at RAISE\r\n",
+      "stderrSha256": "05945515b959dad2a8539ff43d7d834a8525d6babfb844a69242b263d3e1a771",
+      "stderrFirstLine": "ERROR:  equipment activation blocked until binding and delivery/possession legal documents are verified\r",
+      "stdoutPreview": [
+        "BEGIN\r",
+        "true\r",
+        ""
+      ],
+      "absentGateControl": {
+        "proof": "identical mutation in separate rolled-back transaction with app.enforce_synthetic_legal_gates=false",
+        "sqlExitStatus": 0,
+        "accepted": true,
+        "stderrSha256": "f4ef536060eb35b063feb67d383ffd07ddd584e2e1bba0d2b601a4a8862b8c77",
+        "stderrFirstLine": "BEGIN\r",
+        "transactionStateProof": "explicit rollback after attempted mutation"
+      },
+      "transactionStateProof": "single-psql-transaction-with-explicit-rollback-and-post-rollback-absence-proof",
+      "rollbackProof": true,
+      "absenceProofObserved": "0",
+      "absenceProofExpected": "0",
+      "absenceProofPass": true,
+      "pass": true
+    },
+    {
+      "probeId": "G14-P3-negative-settlement-deduction",
+      "object": "settlement_lines",
+      "operation": "insert negative authorized_deduction settlement line without verified deduction authority",
+      "intendedMutationValidAbsentGate": true,
+      "psqlExitStatus": 1,
+      "rejected": true,
+      "exactErrorCaptured": true,
+      "stderr": "ERROR:  settlement deduction blocked until executed legal deduction authority is verified\r\nCONTEXT:  PL/pgSQL function enforce_settlement_line_legal_gate() line 18 at RAISE\r\n",
+      "stderrSha256": "f16cae6d0990aa734b576dcd5897baf35669a21b7de11c4e81d0261fad3b0011",
+      "stderrFirstLine": "ERROR:  settlement deduction blocked until executed legal deduction authority is verified\r",
+      "stdoutPreview": [
+        "BEGIN\r",
+        "true\r",
+        ""
+      ],
+      "absentGateControl": {
+        "proof": "identical mutation in separate rolled-back transaction with app.enforce_synthetic_legal_gates=false",
+        "sqlExitStatus": 0,
+        "accepted": true,
+        "stderrSha256": "f4ef536060eb35b063feb67d383ffd07ddd584e2e1bba0d2b601a4a8862b8c77",
+        "stderrFirstLine": "BEGIN\r",
+        "transactionStateProof": "explicit rollback after attempted mutation"
+      },
+      "transactionStateProof": "single-psql-transaction-with-explicit-rollback-and-post-rollback-absence-proof",
+      "rollbackProof": true,
+      "absenceProofObserved": "0",
+      "absenceProofExpected": "0",
+      "absenceProofPass": true,
+      "pass": true
+    },
+    {
+      "probeId": "G14-P4-settlement-posting-block",
+      "object": "settlement_statements",
+      "operation": "post draft settlement without verified binding/deduction authority",
+      "intendedMutationValidAbsentGate": true,
+      "psqlExitStatus": 1,
+      "rejected": true,
+      "exactErrorCaptured": true,
+      "stderr": "ERROR:  settlement posting blocked until binding legal documents and deduction authority are verified\r\nCONTEXT:  PL/pgSQL function enforce_settlement_posting_gate() line 14 at RAISE\r\n",
+      "stderrSha256": "dcbf916c2ddd27e55c0e8d48ea97160c9d0fcb96462794f5036f1c7076adfb98",
+      "stderrFirstLine": "ERROR:  settlement posting blocked until binding legal documents and deduction authority are verified\r",
+      "stdoutPreview": [
+        "BEGIN\r",
+        "true\r",
+        ""
+      ],
+      "absentGateControl": {
+        "proof": "identical mutation in separate rolled-back transaction with app.enforce_synthetic_legal_gates=false",
+        "sqlExitStatus": 0,
+        "accepted": true,
+        "stderrSha256": "aa80804ae0ddee3d6e2d2d0fbd4204fcc3222a5ffab3af5cde913f81749ee651",
+        "stderrFirstLine": "BEGIN\r",
+        "transactionStateProof": "explicit rollback after attempted mutation"
+      },
+      "transactionStateProof": "single-psql-transaction-with-explicit-rollback-and-post-rollback-absence-proof",
+      "rollbackProof": true,
+      "absenceProofObserved": "draft",
+      "absenceProofExpected": "draft",
+      "absenceProofPass": true,
+      "pass": true
+    },
+    {
+      "probeId": "G14-P5-ancillary-charge-authorization",
+      "object": "ancillary_service_charge_events",
+      "operation": "insert otherwise-valid authorized ancillary charge without verified optional-service authority",
+      "intendedMutationValidAbsentGate": true,
+      "psqlExitStatus": 1,
+      "rejected": true,
+      "exactErrorCaptured": true,
+      "stderr": "ERROR:  ancillary charge authorization blocked until executed optional-service legal authorization is verified\r\nCONTEXT:  PL/pgSQL function enforce_ancillary_charge_activation() line 32 at RAISE\r\n",
+      "stderrSha256": "c5976fde5bfe7c56b245fd015f101ce8ca7e661a1715ef8d5b9c8ca6d11a1aa0",
+      "stderrFirstLine": "ERROR:  ancillary charge authorization blocked until executed optional-service legal authorization is verified\r",
+      "stdoutPreview": [
+        "BEGIN\r",
+        "true\r",
+        ""
+      ],
+      "absentGateControl": {
+        "proof": "identical mutation in separate rolled-back transaction with app.enforce_synthetic_legal_gates=false",
+        "sqlExitStatus": 0,
+        "accepted": true,
+        "stderrSha256": "f4ef536060eb35b063feb67d383ffd07ddd584e2e1bba0d2b601a4a8862b8c77",
+        "stderrFirstLine": "BEGIN\r",
+        "transactionStateProof": "explicit rollback after attempted mutation"
+      },
+      "transactionStateProof": "single-psql-transaction-with-explicit-rollback-and-post-rollback-absence-proof",
+      "rollbackProof": true,
+      "absenceProofObserved": "0",
+      "absenceProofExpected": "0",
+      "absenceProofPass": true,
+      "pass": true
+    },
+    {
+      "probeId": "G14-P6-title-transfer-event",
+      "object": "title_transfer_events",
+      "operation": "insert schema-valid title transfer progression without verified payoff/ownership execution",
+      "intendedMutationValidAbsentGate": true,
+      "psqlExitStatus": 1,
+      "rejected": true,
+      "exactErrorCaptured": true,
+      "stderr": "ERROR:  title transfer blocked until payoff/ownership legal execution is verified\r\nCONTEXT:  PL/pgSQL function enforce_title_transfer_gate() line 19 at RAISE\r\n",
+      "stderrSha256": "df8f6daef95687b6f30551c5c83b35be5664969581fe22b9f560395f2b304f66",
+      "stderrFirstLine": "ERROR:  title transfer blocked until payoff/ownership legal execution is verified\r",
+      "stdoutPreview": [
+        "BEGIN\r",
+        "true\r",
+        ""
+      ],
+      "absentGateControl": {
+        "proof": "identical mutation in separate rolled-back transaction with app.enforce_synthetic_legal_gates=false",
+        "sqlExitStatus": 0,
+        "accepted": true,
+        "stderrSha256": "f4ef536060eb35b063feb67d383ffd07ddd584e2e1bba0d2b601a4a8862b8c77",
+        "stderrFirstLine": "BEGIN\r",
+        "transactionStateProof": "explicit rollback after attempted mutation"
+      },
+      "transactionStateProof": "single-psql-transaction-with-explicit-rollback-and-post-rollback-absence-proof",
+      "rollbackProof": true,
+      "absenceProofObserved": "0",
+      "absenceProofExpected": "0",
+      "absenceProofPass": true,
+      "pass": true
+    },
+    {
+      "probeId": "G14-P7-contract-execution",
+      "object": "contract_instances",
+      "operation": "mark contract executed without verified lifecycle authority",
+      "intendedMutationValidAbsentGate": true,
+      "psqlExitStatus": 1,
+      "rejected": true,
+      "exactErrorCaptured": true,
+      "stderr": "ERROR:  contract execution blocked until applicable legal documents are verified executed and delivered\r\nCONTEXT:  PL/pgSQL function enforce_contract_execution_gate() line 19 at RAISE\r\n",
+      "stderrSha256": "a70778c6e3053d38adc00f17b3304d9238fa2529ad517696103c55d3518308b5",
+      "stderrFirstLine": "ERROR:  contract execution blocked until applicable legal documents are verified executed and delivered\r",
+      "stdoutPreview": [
+        "BEGIN\r",
+        "true\r",
+        ""
+      ],
+      "absentGateControl": {
+        "proof": "identical mutation in separate rolled-back transaction with app.enforce_synthetic_legal_gates=false",
+        "sqlExitStatus": 0,
+        "accepted": true,
+        "stderrSha256": "aa80804ae0ddee3d6e2d2d0fbd4204fcc3222a5ffab3af5cde913f81749ee651",
+        "stderrFirstLine":
 ```
+
+## Screenshots / artifacts
+
+(package-relative artifact paths with sha256/byteLength bindings are recorded in the output JSON artifactInventory and per-probe artifact blocks)
+
+## Boundary
+
+Synthetic/nonproduction evidence only. No real contractor data, no production authorization, no legal approval implied.

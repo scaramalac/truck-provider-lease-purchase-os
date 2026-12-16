@@ -1,11 +1,13 @@
 # EG-37 execution evidence
-**Disposition:** fail-open
-**Commit under test:** a1ab14189ff59cd08dfa9c7202c07bed6bdfbef4 (measured at execution time; tree state clean)
-**Environment:** lease_purchase_os_rc_a1ab1418, migration head 0242_protected_floor_waterfall.sql (manifest sha256 943c78de59988aa4..., exact-match=True), build bm5DkJ9A2JYGNlHidNPqs, http://127.0.0.1:3110, node v24.15.0
-**Run:** driver `uat-eg-all`, runId `2026-12-16-1307-9f1b19d6`
-**Output JSON:** sha256 `be98812f52a4f73e6f4e3d2657003ad2b931615d17ab9faeef75ae5d9fa11d65`, 31185 bytes (compact extract below; full record is the hash-referenced output)
-**Executor:** ATLAS lane automated harness + manual review of rendered output (synthetic/nonproduction)
-**Executed:** 2026-12-16T13:07:32.321Z (batch capture; shared workflow render + per-surface probes)
+**Disposition:** fail-open (machine-computed from structured driver output fields per R6 mode B; inputs below)
+**Verdict inputs:** docsVisibleInWorkflow=False, noMissingDbRows=True, documentStatesPreExecution=True, documentsExecutionBlocked=True, executionBlockedBanner=True, probeCaptureClean=True, surfacesCarryBoundaryOrBlockedLanguage=True
+**Commit under test:** e8b65f1f95e5cc2643fe5088fa09ea5d8eab9250 (measured at execution time; tree state clean)
+**Environment:** lease_purchase_os_rc_e8b65f1f, migration head 0245_pf_res_posting_activation_lifecycle_repair.sql (manifest sha256 628fd8263eb53476..., exact-match=True), build UKXonuORTZiYPFSbZ4Xlj, http://127.0.0.1:3110, node v24.15.0
+**Run:** driver `uat-eg-all`, runId `2026-12-16-1625-8af553fe`
+**Output JSON:** sha256 `d36c19a41e0b8fd7a506426532db859b0819344155f7e98d297bafc2723ce89d`, 34973 bytes (compact extract below; full record is the hash-referenced output)
+**Executor:** atlas lane automated harness + manual review of rendered output (synthetic/nonproduction)
+**Authority:** machine_computed - dispositions in this document are computed from structured driver output fields only (R6 mode B); the authoritative rollup input is the schema-versioned eg-dispo-summary.json bound to the source output sha256 above.
+**Executed:** 2026-12-16T16:25:23.122Z (batch capture; shared workflow render + per-surface probes)
 
 **Gate effect:** `none_not_used`
 **Mapped documents:** TP-LP-035, TP-LP-047
@@ -16,7 +18,7 @@
 **Gate-specific requirement:** 
 
 **Observed:**
-- Workflow `1c0f8884` detail renders the execution-blocked banner: **True**
+- Workflow `4895c0c8` detail renders the execution-blocked banner: **True**
 - mapped document `TP-LP-035` visible in required-document checklist: **False**
 - mapped document `TP-LP-047` visible in required-document checklist: **False**
 - database row `TP-LP-035`: state=`not_applicable` execution_blocked=`t` applicability_reason_present=`t` blocking_exceptions_len=117
