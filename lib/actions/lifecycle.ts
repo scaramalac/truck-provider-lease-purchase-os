@@ -27,37 +27,88 @@ export async function submitContractorApplicationAction(formData: FormData) {
     legalName: z.string().min(2).max(200), email: z.string().email().optional(), phone: z.string().max(50).optional(),
     businessEntityType: z.string().max(80).optional(), dotNumber: z.string().max(30).optional(), mcNumber: z.string().max(30).optional(),
     yearsExperience: z.coerce.number().min(0).max(80).optional(), programInterest: z.enum(['A_OWNER','B_STANDARD','C_NEWER','D_INCLUSIVE']).optional(),
-    disclosureNotes: z.string().max(3000).optional()
+    disclosureNotes: z.string().max(3000).optional(),
+    submissionKey: z.string().min(16).max(128).regex(/^[A-Za-z0-9_-]+$/)
   });
   const applicationResult = applicationSchema.safeParse(rawApplication);
   if (!applicationResult.success) redirect('/contractors?error=invalid-application');
   const parsed = applicationResult.data;
-  const id = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+  const submissionHash = objectHash({
+    legalName: parsed.legalName,
+    email: parsed.email ?? null,
+    phone: parsed.phone ?? null,
+    businessEntityType: parsed.businessEntityType ?? null,
+    dotNumber: parsed.dotNumber ?? null,
+    mcNumber: parsed.mcNumber ?? null,
+    yearsExperience: parsed.yearsExperience ?? null,
+    programInterest: parsed.programInterest ?? null,
+    disclosureNotes: parsed.disclosureNotes ?? null
+  });
+  const outcome = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    await db.query(`select pg_advisory_xact_lock(hashtextextended($1,0))`, [`contractor-application-submit:${context.organizationId}`]);
+    const existing = await db.query<{ id: string; contractor_id: string; submission_hash: string | null }>(
+      `select id,contractor_id,submission_hash from contractor_applications where organization_id=$1 and submission_key=$2`,
+      [context.organizationId, parsed.submissionKey]
+    );
+    if (existing.rows[0]) {
+      return existing.rows[0].submission_hash === submissionHash
+        ? { kind: 'duplicate' as const, applicationId: existing.rows[0].id, contractorId: existing.rows[0].contractor_id }
+        : { kind: 'conflict' as const, applicationId: existing.rows[0].id, contractorId: existing.rows[0].contractor_id };
+    }
     const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,email,phone,status,synthetic) values($1,$2,$3,$4,'prospect',true) returning id`, [context.organizationId, parsed.legalName, parsed.email || null, parsed.phone || null]);
     const contractorId = contractor.rows[0]!.id;
-    const count = await db.query<{ count: string }>(`select count(*)::text count from contractor_applications where organization_id=$1`, [context.organizationId]);
+    const nextNumber = await db.query<{ next_number: string }>(
+      `select (coalesce(max(substring(application_number from '^SYN-APP-([0-9]+)$')::bigint),0)+1)::text next_number from contractor_applications where organization_id=$1`,
+      [context.organizationId]
+    );
     const application = await db.query<{ id: string }>(
-      `insert into contractor_applications(organization_id,contractor_id,application_number,status,business_entity_type,dot_number,mc_number,years_experience,program_interest,agreement_selection,financial_disclosure,synthetic)
-       values($1,$2,$3,'submitted',$4,$5,$6,$7,$8,$8,$9,true) returning id`,
-      [context.organizationId, contractorId, `SYN-APP-${String(Number(count.rows[0]!.count) + 1).padStart(4, '0')}`, parsed.businessEntityType || null, parsed.dotNumber || null, parsed.mcNumber || null, parsed.yearsExperience ?? null, parsed.programInterest ?? null, JSON.stringify({ disclosureNotes: parsed.disclosureNotes || '', synthetic: true })]
+      `insert into contractor_applications(organization_id,contractor_id,application_number,status,business_entity_type,dot_number,mc_number,years_experience,program_interest,agreement_selection,financial_disclosure,synthetic,submission_key,submission_hash)
+       values($1,$2,$3,'submitted',$4,$5,$6,$7,$8,$8,$9,true,$10,$11) returning id`,
+      [context.organizationId, contractorId, `SYN-APP-${nextNumber.rows[0]!.next_number.padStart(4, '0')}`, parsed.businessEntityType || null, parsed.dotNumber || null, parsed.mcNumber || null, parsed.yearsExperience ?? null, parsed.programInterest ?? null, JSON.stringify({ disclosureNotes: parsed.disclosureNotes || '', synthetic: true }), parsed.submissionKey, submissionHash]
     );
     await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'application_submitted',$4)`, [context.organizationId, contractorId, context.session.userId, JSON.stringify({ applicationId: application.rows[0]!.id })]);
-    return application.rows[0]!.id;
+    return { kind: 'created' as const, applicationId: application.rows[0]!.id, contractorId };
   });
-  await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'contractor.application_submitted', entityType: 'contractor_application', entityId: id, afterHash: objectHash(parsed) });
-  redirect('/contractors');
+  if (outcome.kind === 'conflict') redirect('/contractors?error=application-idempotency-conflict');
+  if (outcome.kind === 'created') {
+    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'contractor.application_submitted', entityType: 'contractor_application', entityId: outcome.applicationId, afterHash: submissionHash });
+  }
+  redirect(outcome.kind === 'duplicate' ? '/contractors?duplicate=application' : '/contractors');
 }
 
 export async function reviewContractorApplicationAction(formData: FormData) {
   const context = await requirePermission('contractor.onboarding.manage');
   const parsed = z.object({ applicationId: uuid, decision: z.enum(['qualified','rejected','approved','onboarding']), notes: z.string().max(2000).optional() }).parse(Object.fromEntries(formData));
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const app = await db.query<{ id: string; contractor_id: string }>(`update contractor_applications set status=$3,reviewed_by=$4,reviewed_at=now(),decision_notes=$5 where organization_id=$1 and id=$2 returning id,contractor_id`, [context.organizationId, parsed.applicationId, parsed.decision, context.session.userId, parsed.notes || null]);
-    const row = app.rows[0];
+    const current = await db.query<{ id: string; contractor_id: string; status: string; reviewed_by: string | null; decision_notes: string | null }>(
+      `select id,contractor_id,status,reviewed_by,decision_notes from contractor_applications where organization_id=$1 and id=$2 for update`,
+      [context.organizationId, parsed.applicationId]
+    );
+    const row = current.rows[0];
     if (!row?.contractor_id) throw new Error('application not found');
-    const contractorStatus = parsed.decision === 'rejected' ? 'prospect' : parsed.decision === 'approved' || parsed.decision === 'onboarding' ? 'onboarding' : 'prospect';
-    await db.query(`update contractors set status=$3,onboarding_started_at=case when $3='onboarding' then coalesce(onboarding_started_at,now()) else onboarding_started_at end,updated_at=now() where organization_id=$1 and id=$2`, [context.organizationId, row.contractor_id, contractorStatus]);
+    const exactRetry = row.status === parsed.decision && row.reviewed_by === context.session.userId && row.decision_notes === (parsed.notes || null);
+    if (exactRetry) return;
+    const allowedTransitions: Record<string, string[]> = {
+      submitted: ['qualified', 'rejected', 'approved', 'onboarding'],
+      under_review: ['qualified', 'rejected', 'approved', 'onboarding'],
+      qualified: ['approved', 'onboarding'],
+      approved: ['onboarding'],
+      onboarding: [],
+      rejected: [],
+      withdrawn: []
+    };
+    if (!allowedTransitions[row.status]?.includes(parsed.decision)) redirect('/contractors?error=invalid-application-transition');
+    const app = await db.query<{ id: string }>(
+      `update contractor_applications set status=$3,reviewed_by=$4,reviewed_at=now(),decision_notes=$5 where organization_id=$1 and id=$2 and status=$6 returning id`,
+      [context.organizationId, parsed.applicationId, parsed.decision, context.session.userId, parsed.notes || null, row.status]
+    );
+    if (!app.rows[0]) redirect('/contractors?error=invalid-application-transition');
     if (parsed.decision === 'approved' || parsed.decision === 'onboarding') {
+      await db.query(
+        `update contractors set status='onboarding',onboarding_started_at=coalesce(onboarding_started_at,now()),updated_at=case when status is distinct from 'onboarding' then now() else updated_at end
+         where organization_id=$1 and id=$2 and status in ('prospect','onboarding')`,
+        [context.organizationId, row.contractor_id]
+      );
       const tasks = [
         ['insurance', 'Collect and verify insurance records'],
         ['registration', 'Collect registration/authority records'],
@@ -320,11 +371,57 @@ export async function recordPurchasePaymentAction(formData: FormData) {
   redirect('/ownership-progress');
 }
 
+function candidateTitleTransferStatus(eventType: string, eventStatus: string) {
+  if (eventType === 'legal_review') return eventStatus === 'completed' ? 'pending_final_payment' : eventStatus === 'rejected' ? 'title_issue' : 'blocked_legal_review';
+  if (eventType === 'final_payment_confirmed') return eventStatus === 'completed' ? 'documentation_pending' : eventStatus === 'open' ? 'pending_final_payment' : 'title_issue';
+  if (eventType === 'documentation_started') return eventStatus === 'open' || eventStatus === 'completed' ? 'documentation_pending' : 'title_issue';
+  if (eventType === 'lien_release') return eventStatus === 'completed' ? 'transfer_ready' : eventStatus === 'open' ? 'lien_release_pending' : 'title_issue';
+  if (eventType === 'title_submitted') return eventStatus === 'open' || eventStatus === 'completed' ? 'transfer_ready' : 'title_issue';
+  if (eventType === 'title_transfer_completed') return eventStatus === 'completed' ? 'transferred' : eventStatus === 'open' ? 'transfer_ready' : 'title_issue';
+  return 'title_issue';
+}
+
+function titleTransferStatusAfterEvent(currentStatus: string, candidateStatus: string) {
+  if (currentStatus === 'transferred') return currentStatus;
+  if (candidateStatus === 'title_issue' || currentStatus === 'title_issue') return candidateStatus;
+  const progressionRank: Record<string, number> = {
+    not_in_process: 0,
+    blocked_legal_review: 1,
+    pending_final_payment: 2,
+    documentation_pending: 3,
+    lien_release_pending: 4,
+    transfer_ready: 5,
+    transferred: 6
+  };
+  return (progressionRank[candidateStatus] ?? 0) >= (progressionRank[currentStatus] ?? 0) ? candidateStatus : currentStatus;
+}
+
 export async function recordTitleTransferEventAction(formData: FormData) {
   const context = await requirePermission('title.manage');
-  const parsed = z.object({ purchaseScheduleId: uuid, eventType: z.enum(['legal_review','final_payment_confirmed','documentation_started','lien_release','title_submitted','title_transfer_completed','title_issue']), status: z.enum(['open','completed','blocked','rejected']), notes: z.string().max(1000).optional() }).parse(Object.fromEntries(formData));
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const titleEvent = await db.query<{ id: string }>(`insert into title_transfer_events(organization_id,purchase_schedule_id,event_type,status,actor_user_id,notes) values($1,$2,$3,$4,$5,$6) returning id`, [context.organizationId, parsed.purchaseScheduleId, parsed.eventType, parsed.status, context.session.userId, parsed.notes || null]);
+  const parsedResult = z.object({ purchaseScheduleId: uuid, eventType: z.enum(['legal_review','final_payment_confirmed','documentation_started','lien_release','title_submitted','title_transfer_completed','title_issue']), status: z.enum(['open','completed','blocked','rejected']), notes: z.string().max(1000).optional(), titleEventKey: z.string().min(16).max(128).regex(/^[A-Za-z0-9_-]+$/) }).safeParse(Object.fromEntries(formData));
+  if (!parsedResult.success) redirect('/ownership-progress?error=title-event-invalid');
+  const parsed = parsedResult.data;
+  const payloadHash = objectHash({ purchaseScheduleId: parsed.purchaseScheduleId, eventType: parsed.eventType, status: parsed.status, notes: parsed.notes ?? null });
+  const outcome = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    await db.query(`select pg_advisory_xact_lock(hashtextextended($1,0))`, [`title-transfer-event:${context.organizationId}:${parsed.titleEventKey}`]);
+    const existing = await db.query<{ id: string; payload_hash: string | null }>(
+      `select id,payload_hash from title_transfer_events where organization_id=$1 and request_key=$2`,
+      [context.organizationId, parsed.titleEventKey]
+    );
+    if (existing.rows[0]) {
+      return existing.rows[0].payload_hash === payloadHash
+        ? { kind: 'duplicate' as const, titleEventId: existing.rows[0].id }
+        : { kind: 'conflict' as const, titleEventId: existing.rows[0].id };
+    }
+    const schedule = await db.query<{ id: string; title_transfer_status: string }>(
+      `select id,title_transfer_status from purchase_schedules where organization_id=$1 and id=$2 for update`,
+      [context.organizationId, parsed.purchaseScheduleId]
+    );
+    if (!schedule.rows[0]) redirect('/ownership-progress?error=purchase-schedule-not-found');
+    const titleEvent = await db.query<{ id: string }>(
+      `insert into title_transfer_events(organization_id,purchase_schedule_id,event_type,status,actor_user_id,notes,request_key,payload_hash) values($1,$2,$3,$4,$5,$6,$7,$8) returning id`,
+      [context.organizationId, parsed.purchaseScheduleId, parsed.eventType, parsed.status, context.session.userId, parsed.notes || null, parsed.titleEventKey, payloadHash]
+    );
     if (parsed.eventType === 'final_payment_confirmed' && parsed.status === 'completed') {
       const openCredit = await db.query<{ open_accrual_cents: string }>(
         `select coalesce(open_accrual_cents,0)::text from purchase_credit_open_balances where organization_id=$1 and purchase_schedule_id=$2`,
@@ -344,10 +441,16 @@ export async function recordTitleTransferEventAction(formData: FormData) {
         });
       }
     }
-    const status = parsed.eventType === 'title_transfer_completed' && parsed.status === 'completed' ? 'transferred' : parsed.eventType === 'lien_release' ? 'lien_release_pending' : parsed.eventType === 'title_issue' ? 'title_issue' : 'documentation_pending';
-    await db.query(`update purchase_schedules set title_transfer_status=$3,lien_released_at=case when $4='lien_release' and $5='completed' then now() else lien_released_at end where organization_id=$1 and id=$2`, [context.organizationId, parsed.purchaseScheduleId, status, parsed.eventType, parsed.status]);
+    const candidateStatus = candidateTitleTransferStatus(parsed.eventType, parsed.status);
+    const nextStatus = titleTransferStatusAfterEvent(schedule.rows[0].title_transfer_status, candidateStatus);
+    await db.query(
+      `update purchase_schedules set title_transfer_status=$3,lien_released_at=case when $4='lien_release' and $5='completed' then coalesce(lien_released_at,now()) else lien_released_at end where organization_id=$1 and id=$2`,
+      [context.organizationId, parsed.purchaseScheduleId, nextStatus, parsed.eventType, parsed.status]
+    );
+    return { kind: 'created' as const, titleEventId: titleEvent.rows[0]!.id };
   });
-  redirect('/ownership-progress');
+  if (outcome.kind === 'conflict') redirect('/ownership-progress?error=title-event-idempotency-conflict');
+  redirect(outcome.kind === 'duplicate' ? '/ownership-progress?duplicate=title-event' : '/ownership-progress');
 }
 
 export async function submitContractorDisputeAction(formData: FormData) {

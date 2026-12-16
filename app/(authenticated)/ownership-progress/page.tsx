@@ -43,6 +43,10 @@ export default async function OwnershipProgressPage({ searchParams }: { searchPa
     {params.error === 'payment-idempotency-conflict' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Payment rejected: this one-time request key was already used with different payment details.</p> : null}
     {params.error === 'payment-conflict' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Payment rejected: the payment conflicts with an existing source reference or one-time request. No duplicate accounting effect was created.</p> : null}
     {params.error === 'payment-invalid' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Payment rejected: use a valid ISO date, safe integer cent amounts, an allowed source reference, and a valid one-time request key.</p> : null}
+    {params.duplicate === 'title-event' ? <p className="rounded-2xl border border-primary/30 bg-primary/10 p-3 text-sm text-foreground">Duplicate title-transfer milestone retry recognized. The original event and any credit resolution were preserved without a second effect.</p> : null}
+    {params.error === 'title-event-idempotency-conflict' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Title-transfer milestone rejected: this one-time request key was already used with different event details.</p> : null}
+    {params.error === 'title-event-invalid' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Title-transfer milestone rejected: check the schedule, event type, status, notes, and one-time request key.</p> : null}
+    {params.error === 'purchase-schedule-not-found' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Title-transfer milestone rejected because the purchase schedule was not found in this organization.</p> : null}
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <MetricCard label="Active schedules" value={ownershipMetrics.active} detail={`${data.schedules.length} total synthetic schedules`} tone="blue" icon={<Truck className="h-5 w-5" />} />
       <MetricCard label="Principal reduced" value={formatCents(ownershipMetrics.principalPaid)} detail="capital recovery allocation, not profit" tone="green" icon={<BadgeDollarSign className="h-5 w-5" />} />
@@ -95,6 +99,7 @@ export default async function OwnershipProgressPage({ searchParams }: { searchPa
       </Card>
       <Card title="Record title-transfer milestone — production transfer remains disabled">
         <form action={recordTitleTransferEventAction} className="grid gap-3 md:grid-cols-3">
+          <input type="hidden" name="titleEventKey" value={randomUUID()} />
           <select className={inputClass} name="purchaseScheduleId" aria-label="Purchase schedule">{data.schedules.map((row) => <option key={row.id} value={row.id}>{row.legal_name} — {row.unit_number}</option>)}</select>
           <select className={inputClass} name="eventType" aria-label="Title event">{['legal_review','final_payment_confirmed','documentation_started','lien_release','title_submitted','title_transfer_completed','title_issue'].map((value) => <option key={value} value={value}>{value}</option>)}</select>
           <select className={inputClass} name="status" aria-label="Event status">{['open','completed','blocked','rejected'].map((value) => <option key={value} value={value}>{value}</option>)}</select>
