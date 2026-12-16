@@ -197,7 +197,7 @@ describe('authentication and authorization controls', () => {
 
 
 
-  it('prevents concurrent sibling invitation creation while preserving the first active credential flow', async () => {
+  it('scopes sibling invitations by organization without cross-tenant revocation', async () => {
     const { acceptInvitationAction } = await import('@/lib/actions/admin-users');
     const email = `synthetic-invite-race-${Date.now()}@example.invalid`;
     const firstToken = randomToken(32);
@@ -212,8 +212,11 @@ describe('authentication and authorization controls', () => {
       await db.query(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour')`, [orgs.rows[0]!.id, email, hashToken(firstToken)]);
       return orgs.rows.map((row) => row.id);
     });
-    await expect(systemDb(async (db) => {
+    await systemDb(async (db) => {
       await db.query(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour')`, [organizationIds[1]!, email, hashToken(secondToken)]);
+    });
+    await expect(systemDb(async (db) => {
+      await db.query(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour')`, [organizationIds[0]!, email, hashToken(randomToken(32))]);
     })).rejects.toThrow(/duplicate key|already exists/);
     const accepted = new FormData();
     accepted.set('token', firstToken);
@@ -224,7 +227,16 @@ describe('authentication and authorization controls', () => {
       [email, 'FirstPassphrase123!']
     ));
     expect(credentialLogin.rows[0]?.email).toBe(email);
-  });
+    const sibling = await systemDb(async (db) => db.query<{ accepted: string | null; revoked: string | null }>(
+      `select accepted_at::text accepted,revoked_at::text revoked from auth_invitations where organization_id=$1 and email=$2`,
+      [organizationIds[1]!, email]
+    ));
+    expect(sibling.rows[0]).toEqual({ accepted: null, revoked: null });
+    const secondAccept = new FormData();
+    secondAccept.set('token', secondToken);
+    secondAccept.set('password', 'ReplacementPassphrase123!');
+    await expect(acceptInvitationAction(secondAccept)).rejects.toThrow(/invalid or expired/);
+  }, 60_000);
 
 
   it('does not let a stale invitation reactivate a suspended account', async () => {
@@ -245,7 +257,7 @@ describe('authentication and authorization controls', () => {
     const status = await migrationFixtureDb(async (db) => (await db.query<{ status: string }>(`select status from users where email=$1`, [email])).rows[0]!.status);
     expect(status).toBe('suspended');
     const revoked = await systemDb(async (db) => (await db.query<{ revoked_at: string | null }>(`select revoked_at from auth_invitations where email=$1`, [email])).rows[0]!.revoked_at);
-    expect(revoked).toBeTruthy();
+    expect(revoked).toBeNull();
   });
 
   it('carries client-generated one-time request keys in administrative identity forms', () => {
