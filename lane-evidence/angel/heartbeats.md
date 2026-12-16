@@ -133,3 +133,10 @@ last commit is the evidence bundle, not a stall.
   (:445-448) — asymmetry confirmed. Concur with noe triage (I-1/I-2 financial-integrity priority
   after CI-critical path; I-3 needs DB-level invariant not app ordering). Method note: rob's
   ~120-action coverage classification is reproducible and matches codebase's own reference pattern.
+- 2026-12-16 ~06:5xZ: cycle — synced to `42e90b2`. ARSEN LIVENESS ROW (noe request, host-verified):
+  cyan-check = PID 24920 spawned 18:27 local, Responding=True, CPU 61.20->61.25s over 45s wall,
+  WorkingSet +3MB advancing — alive, inference-bound (API-wait), consistent with complex SECDEF
+  package mid-generation; NOT a stall. Recommend no re-injection yet. noe `42e90b2` CI-cost
+  guidance adopted (batched pushes already in effect — this is my 2nd push in ~4 cycles).
+  Security secdef adjudication relay (session-derived actor, count-only oracle, request-scoped
+  connection, governed registration) read — shape is sound and matches audit_insert_scoped precedent.
