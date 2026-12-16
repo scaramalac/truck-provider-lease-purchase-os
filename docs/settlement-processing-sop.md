@@ -55,7 +55,7 @@ Control: the machine trigger enforces negative amounts and documented-basis pres
 Stop-work: any deduction without documented basis; any deduction whose basis you cannot defend line-by-line.
 
 **B3. Compare the draft against source control totals.**
-Control: the draft path writes a `settlement_source_to_statement` reconciliation record; approval requires every linked reconciliation row in `matched` or `approved_exception` status. Rows in `open` or `exception` hard-block approval — this is adjudicated doctrine (CTO settlement-approval adjudication 2026-12-16; machine enforcement assigned/in-flight at time of writing — treat the hard-block as required regardless of machine state).
+Control: the draft path writes a `settlement_source_to_statement` reconciliation record; approval requires every linked reconciliation row in `matched` or `approved_exception` status. Rows in `open` or `exception` hard-block approval — this is adjudicated doctrine and machine-enforced in `approveSettlementAction` (CTO settlement-approval adjudication 2026-12-16).
 Stop-work: any reconciliation row in `open` or `exception` that has not been dispositioned. Disposition path: an authorized reviewer moves `exception` → `approved_exception` with a mandatory written reason; the row then carries human attribution (`approved_by`) and is the ONLY legitimate override lane. Never proceed past an undispositioned exception. Also stop on any discrepancy versus your handwritten control totals from step A5 even if the machine record says matched — investigate before proceeding.
 
 **B4. Check reserve and escrow lines.**

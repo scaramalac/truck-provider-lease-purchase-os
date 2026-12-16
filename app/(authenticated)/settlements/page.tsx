@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
-import { advanceAncillaryClassificationConfirmationAction, advancePassThroughCorrectionApprovalAction, approveSettlementAction, createFreightTransactionAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction } from '@/lib/actions/settlements';
+import { advanceAncillaryClassificationConfirmationAction, advancePassThroughCorrectionApprovalAction, approveReconciliationExceptionAction, approveSettlementAction, createFreightTransactionAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction } from '@/lib/actions/settlements';
 import { buttonClass, Card, DataTable, Field, Pill, inputClass } from '@/components/ui/primitives';
 import { InteractiveTable } from '@/components/ui/interactive-table';
 import { ConfirmSubmitButton } from '@/components/ui/confirm-submit-button';
@@ -28,7 +28,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
         where ss.organization_id=$1 order by ss.created_at desc limit 100`, [context.organizationId]
     );
     const lines = await db.query(`select sl.line_type,sl.description,sl.amount_cents::text,sl.contractual_basis,sl.waterfall_tier,sl.floor_deferral_id,ss.id statement_id from settlement_lines sl join settlement_statements ss on ss.id=sl.settlement_statement_id and ss.organization_id=sl.organization_id where sl.organization_id=$1 order by sl.created_at desc limit 150`, [context.organizationId]);
-    const reconciliations = await db.query(`select reconciliation_type,period_start::text,period_end::text,source_control_total_cents::text,ledger_control_total_cents::text,variance_cents::text,status from reconciliation_records where organization_id=$1 order by created_at desc limit 50`, [context.organizationId]);
+    const reconciliations = await db.query(`select id,settlement_statement_id,reconciliation_type,period_start::text,period_end::text,source_control_total_cents::text,ledger_control_total_cents::text,variance_cents::text,status,approved_exception_reason,approved_exception_at::text from reconciliation_records where organization_id=$1 order by created_at desc limit 50`, [context.organizationId]);
     const correctionCandidates = await db.query(
       `select ce.id charge_event_id,link.cycle_number,ss.id settlement_statement_id,sl.id settlement_line_id,c.legal_name,ce.invoice_number,ce.revenue_classification,ce.classification_provenance,sl.amount_cents::text,
               (select ae.event_type from approval_events ae where ae.organization_id=sl.organization_id and ae.subject_type='other' and ae.subject_id=sl.id and ae.approval_scope='financial' and ae.source_reference=format('pass-through-correction:%s:%s:%s',ce.id,link.cycle_number,ss.id) order by ae.created_at desc limit 1) approval_stage
@@ -67,7 +67,10 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     'correction-decision-reason-required': 'Correction approval review and decision require a documented reason.',
     'pass-through-lineage-required': 'Reversal blocked: this settlement carries pass-through charges that require an approved correction artifact before reopening.',
     'recognition-reversal-entry-missing': 'Reversal blocked: an ancillary recognition journal was already reversed but lacks a posted reversal entry.',
-    'recognition-actors-missing': 'Reversal blocked: ancillary recognition posting actors are missing from the original batch.'
+    'recognition-actors-missing': 'Reversal blocked: ancillary recognition posting actors are missing from the original batch.',
+    'reconciliation-unresolved': 'Settlement approval blocked: linked reconciliation records remain open or in exception. Resolve the reconciliation or record an attributed approved-exception disposition first.',
+    'reconciliation-disposition-reason-required': 'Reconciliation exception disposition rejected: a documented human reason is required.',
+    'reconciliation-not-disposable': 'Reconciliation exception disposition rejected: only an unresolved exception row in this organization can be dispositioned.'
   };
   const settlementTableRows = data.settlements.rows.map((row) => ({
     id: row.id,
@@ -83,7 +86,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     ]
   }));
   return <div className="space-y-6">
-    <div><Pill tone="red">Real settlement posting disabled</Pill><h1 className="mt-3 text-3xl font-bold">Settlements</h1><a className="mt-2 inline-block text-sm font-semibold text-primary" href="/api/finance/general-ledger.csv">Export synthetic general ledger CSV</a><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic settlement workflow with freight control totals, approved-program compensation, documented deduction bases, separation of duties, exact integer-cent ledger posting, reconciliation records, and 15-day payment deadline tracking.</p>{Object.entries(params).map(([key, value]) => key === 'error' && value ? <p key={key} className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{banners[value] ?? value}</p> : null)}{params.freight ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic freight transaction recorded for settlement review.</p> : null}{params.draft ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic settlement draft created and reconciled to source freight.</p> : null}{params.approved ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement approved.</p> : null}{params.posted ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement posted to the balanced synthetic ledger.</p> : null}{params.reversed ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement correction reversal posted; original history preserved.</p> : null}{params.correctionApproval ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Pass-through correction approval lifecycle event recorded.</p> : null}{params.classificationConfirmation ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Legacy classification confirmation lifecycle event recorded.</p> : null}</div>
+    <div><Pill tone="red">Real settlement posting disabled</Pill><h1 className="mt-3 text-3xl font-bold">Settlements</h1><a className="mt-2 inline-block text-sm font-semibold text-primary" href="/api/finance/general-ledger.csv">Export synthetic general ledger CSV</a><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic settlement workflow with freight control totals, approved-program compensation, documented deduction bases, separation of duties, exact integer-cent ledger posting, reconciliation records, and 15-day payment deadline tracking.</p>{Object.entries(params).map(([key, value]) => key === 'error' && value ? <p key={key} className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{banners[value] ?? value}</p> : null)}{params.freight ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic freight transaction recorded for settlement review.</p> : null}{params.draft ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic settlement draft created and reconciled to source freight.</p> : null}{params.approved ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement approved.</p> : null}{params.posted ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement posted to the balanced synthetic ledger.</p> : null}{params.reversed ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement correction reversal posted; original history preserved.</p> : null}{params.correctionApproval ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Pass-through correction approval lifecycle event recorded.</p> : null}{params.classificationConfirmation ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Legacy classification confirmation lifecycle event recorded.</p> : null}{params.reconciliationException ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Reconciliation exception disposition recorded with mandatory human attribution.</p> : null}</div>
 
     <div className="grid gap-5 xl:grid-cols-2">
       {context.permissions.has('settlement.import') ? <Card title="Record synthetic freight transaction">
@@ -173,7 +176,20 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
 
     <div className="grid gap-5 xl:grid-cols-2">
       <Card title="Freight source transactions"><DataTable headers={['Contractor', 'Record', 'Date', 'Linehaul', 'Accessorial', 'Loaded/empty miles', 'Status']} rows={data.freight.rows.length ? data.freight.rows.map((row) => [row.legal_name, row.external_record_id, row.freight_date, money(row.linehaul_cents), money(row.accessorial_cents), `${row.loaded_miles ?? '—'} / ${row.empty_miles ?? '—'}`, row.status]) : [['—', 'No freight transactions yet', '—', '—', '—', '—', '—']]} /></Card>
-      <Card title="Reconciliation control totals"><DataTable headers={['Type', 'Period', 'Source', 'Ledger/statement', 'Variance', 'Status']} rows={data.reconciliations.rows.length ? data.reconciliations.rows.map((row, index) => [row.reconciliation_type, `${row.period_start} – ${row.period_end}`, money(row.source_control_total_cents), money(row.ledger_control_total_cents), money(row.variance_cents), row.status]) : [['—', 'No reconciliation records yet', '—', '—', '—', '—']]} /></Card>
+      <Card title="Reconciliation control totals" subtitle="Open or exception rows hard-block linked settlement approval. Approved exceptions are the controlled human disposition lane and require a mandatory attributed reason."><DataTable headers={['Type', 'Settlement', 'Period', 'Source', 'Ledger/statement', 'Variance', 'Status', 'Disposition']} rows={data.reconciliations.rows.length ? data.reconciliations.rows.map((row) => [
+        row.reconciliation_type,
+        row.settlement_statement_id ? <a key={`${row.id}-settlement`} className="font-semibold text-primary" href={`/settlements/${row.settlement_statement_id}`}>linked settlement</a> : 'organization/period',
+        `${row.period_start} – ${row.period_end}`,
+        money(row.source_control_total_cents),
+        money(row.ledger_control_total_cents),
+        money(row.variance_cents),
+        row.status,
+        row.status === 'exception' && context.permissions.has('settlement.approve') ? <form key={row.id} action={approveReconciliationExceptionAction} className="grid min-w-64 gap-1 text-xs">
+          <input type="hidden" name="reconciliationId" value={row.id} />
+          <input aria-label="Approved exception reason" className="input-compact" name="dispositionReason" placeholder="required human disposition reason" required />
+          <button className="rounded bg-slate-800 px-2 py-1 text-white" type="submit">Approve exception</button>
+        </form> : row.status === 'approved_exception' ? <span key={`${row.id}-disposition`} className="text-xs text-emerald-800">approved exception: {row.approved_exception_reason}<br />{row.approved_exception_at ?? 'timestamp recorded'}</span> : '—'
+      ]) : [['—', '—', 'No reconciliation records yet', '—', '—', '—', '—', '—']]} /></Card>
     </div>
 
     <Card title="Recent statement lines and deduction basis"><DataTable headers={['Type', 'Waterfall tier', 'Description', 'Amount', 'Documented basis/lineage']} rows={data.lines.rows.length ? data.lines.rows.map((row, index) => [row.line_type, row.waterfall_tier ?? '—', row.description, money(row.amount_cents), row.contractual_basis ?? '—']) : [['—', '—', 'No statement lines yet', '—', '—']]} /></Card>

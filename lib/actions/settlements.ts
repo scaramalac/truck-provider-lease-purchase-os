@@ -376,12 +376,19 @@ export async function approveSettlementAction(formData: FormData) {
   const settlementId = requiredString(formData, 'settlementId');
   if (!isUuidString(settlementId)) redirect('/settlements?error=not-approvable');
   const negativeHandling = optionalString(formData, 'negativeHandling');
-  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const existing = await db.query<{ status: string; net_settlement_cents: string; prepared_by: string | null }>(`select status,net_settlement_cents::text,prepared_by from settlement_statements where id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+    const existing = await db.query<{ status: string; net_settlement_cents: string; prepared_by: string | null }>(`select status,net_settlement_cents::text,prepared_by from settlement_statements where id=$1 and organization_id=$2 for update`, [settlementId, context.organizationId]);
     const row = existing.rows[0];
     if (!row || !['draft', 'pending_review'].includes(row.status)) redirect('/settlements?error=not-approvable');
     if (row.prepared_by === context.session.userId) redirect('/settlements?error=separation-of-duties');
     if (Number(row.net_settlement_cents) < 0 && !['carrier_receivable', 'deduct_future_settlement'].includes(negativeHandling ?? '')) redirect('/settlements?error=negative-handling-required');
+    const unresolvedReconciliations = await db.query<{ count: string }>(
+      `select count(*)::text count
+         from reconciliation_records
+        where organization_id=$1 and settlement_statement_id=$2 and status in ('open','exception')`,
+      [context.organizationId, settlementId]
+    );
+    if (Number(unresolvedReconciliations.rows[0]?.count ?? '1') > 0) redirect('/settlements?error=reconciliation-unresolved');
     await db.query(
       `update settlement_statements set status='approved',approved_by=$1,approved_at=now(),negative_handling=coalesce($4,negative_handling) where id=$2 and organization_id=$3`,
       [context.session.userId, settlementId, context.organizationId, negativeHandling]
@@ -389,6 +396,26 @@ export async function approveSettlementAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.approved', entityType: 'settlement_statement', entityId: settlementId }, db);
   });
   redirect('/settlements?approved=1');
+}
+
+export async function approveReconciliationExceptionAction(formData: FormData) {
+  const context = await requirePermission('settlement.approve');
+  const reconciliationId = requiredString(formData, 'reconciliationId');
+  if (!isUuidString(reconciliationId)) redirect('/settlements?error=reconciliation-not-disposable');
+  const dispositionReason = optionalString(formData, 'dispositionReason');
+  if (!dispositionReason) redirect('/settlements?error=reconciliation-disposition-reason-required');
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+    const updated = await db.query<{ id: string }>(
+      `update reconciliation_records
+          set status='approved_exception',approved_by=$1,approved_exception_reason=$2,approved_exception_at=now()
+        where id=$3 and organization_id=$4 and status='exception'
+        returning id`,
+      [context.session.userId, dispositionReason, reconciliationId, context.organizationId]
+    );
+    if (!updated.rows[0]) redirect('/settlements?error=reconciliation-not-disposable');
+    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.reconciliation_exception_approved', entityType: 'reconciliation_record', entityId: reconciliationId, afterHash: objectHash({ reconciliationId, dispositionReason }) }, db);
+  });
+  redirect('/settlements?reconciliationException=approved');
 }
 
 async function ledgerAccountId(db: { query: (text: string, params?: unknown[]) => Promise<{ rows: { id: string }[] }> }, organizationId: string, legalEntityId: string, code: string) {

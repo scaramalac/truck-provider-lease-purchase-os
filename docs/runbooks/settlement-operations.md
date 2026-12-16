@@ -81,7 +81,7 @@ Before approval, compare:
 - tractor allocation intents to exact purchase-schedule installments;
 - negative settlement amount and required `negative_handling` classification.
 
-The draft path writes a `settlement_source_to_statement` reconciliation record. Approval requires `matched` or `approved_exception` on every linked row; `open` or undispositioned `exception` hard-blocks approval (CTO adjudication 2026-12-16 — enforcement implementation in flight). The `approved_exception` lane exists precisely for human disposition: it requires a mandatory written reason and carries `approved_by` attribution. A disposition without a defensible reason is itself a control exception.
+The draft path writes a `settlement_source_to_statement` reconciliation record. Approval requires `matched` or `approved_exception` on every linked row; `open` or undispositioned `exception` hard-blocks approval in `approveSettlementAction` (CTO adjudication 2026-12-16). The `approved_exception` lane exists precisely for human disposition: it requires a mandatory written reason, carries immutable `approved_by`/timestamp/reason metadata, and is exposed through the reconciliation control totals panel on `/settlements`. A disposition without a defensible reason is itself a control exception.
 
 ### 3.4 Approve
 
