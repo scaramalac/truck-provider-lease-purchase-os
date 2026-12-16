@@ -433,3 +433,12 @@ Standing flags unchanged: arsen completion pass (7 + Gate-C, V-1↔V-4 coupled),
 **`58798cc`** — QA formally claimed F2 seed expansion.
 
 Standing flags: arsen completion pass (7+Gate-C), atlas R4 final-RC re-run + full 52-set, F2 QA delivery, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
+
+## Cycle 2026-12-16 ~16:05 UTC — alva closes G14 gate at rehearsal grade; arsen/QA liveness now the open question
+
+- **Alva `219ca34`** — formally closes the G14 probe-shape + run-artifact gate at rehearsal grade, correctly scoped: the absent-gate controls prove rejections are gate-attributable (my exact concern from the probe audit). Final acceptance still gated on final-RC re-run. Atlas's R2 repair loop is now verified closed at rehearsal grade by two independent lanes.
+- **Noe `3693e9e` liveness math is accurate and important**: ALL canon movement since `157ba88` (15:18 UTC) is coordination/verification — **zero arsen implementation output for ~40 min**. Same for QA on F2 (claimed `58798cc`, no output since). Both are now outside heartbeat discipline on active assignments; noe's recommended direct-injection checkpoints (QA 15:45 / arsen 16:05) are the right escalation shape for the watchdog-delivery failure mode.
+- **Security `4efa901`** — Gate-C scan-318..336 adjudication recorded (matches pluto's verdict; other-surface items, not arsen's PF-RES test surface).
+- Atlas `6d87083` — portal-subject fixture exclusion ratcheted further.
+
+Standing flags: arsen completion pass (may need re-injection), F2 QA delivery (same), atlas final-RC re-run + 52-set, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
