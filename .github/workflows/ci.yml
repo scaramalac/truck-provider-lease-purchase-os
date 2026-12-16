@@ -104,6 +104,9 @@ jobs:
         run: npm run db:seed
         env:
           SEED_OWNER_PASSWORD: ${{ env.SEED_OWNER_PASSWORD }}
+      - id: freeze_seed_readiness
+        name: Verify freeze seed readiness before test mutation
+        run: npm run test:freeze-seed-readiness
       - id: backup_restore_verification
         name: Verify coordinated database and document backup restoration
         run: npm run test:backup-restore

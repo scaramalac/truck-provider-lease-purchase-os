@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
-import { firstOrganization } from './helpers';
+import { firstOrganization } from '../unit/helpers';
 
 const requiredPortalContractors = [
   [1, 'One'],
