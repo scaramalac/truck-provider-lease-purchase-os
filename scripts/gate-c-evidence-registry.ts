@@ -942,7 +942,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-017",
     file: "scripts/performance-seed.ts",
-    line: 361,
+    line: 593,
     sqlSha256: "55d6a171b5a45ffa7fb005b77bde40c22c64453a925bea996c53690fe262b7f1",
     wrapper: "migrationArrangementMixed",
     targetTables: ["users"],
@@ -1843,7 +1843,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-073",
     file: "tests/unit/performance-pipeline.test.ts",
-    line: 85,
+    line: 105,
     sqlSha256: "55d6a171b5a45ffa7fb005b77bde40c22c64453a925bea996c53690fe262b7f1",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -2099,7 +2099,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-088",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 382,
+    line: 384,
     sqlSha256: "0c75ae5e4da5e562a6112563d06d89c0f649892d245bca3167c161e33db28a3f",
     wrapper: "migrationFixtureDb",
     targetTables: ["roles"],
@@ -2116,7 +2116,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-089",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 383,
+    line: 385,
     sqlSha256: "215790a52bf53620632f030e9da1f04de430ab00fe2ca6f569f06f31d4cf8fcd",
     wrapper: "migrationFixtureDb",
     targetTables: ["permissions"],
@@ -2133,7 +2133,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-090",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 384,
+    line: 386,
     sqlSha256: "675fe0974796a8eb63027a0b0aaf2829e0080fce822d92e6f58f7ef20e0b7eba",
     wrapper: "migrationFixtureDb",
     targetTables: ["role_permissions"],
@@ -2150,7 +2150,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-091",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 652,
+    line: 654,
     sqlSha256: "8a707fa5f00a4098bc74c533e3ee707fc63180b8367101fb1ed55dfebe5eea48",
     wrapper: "runtimeLaneProbeDb",
     targetTables: ["users"],
@@ -2167,7 +2167,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-092",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 653,
+    line: 655,
     sqlSha256: "ac5fae6485a31e31c1b8ae5e626ff90b7398fa2f67ef3a7a741fb03027c6bc39",
     wrapper: "runtimeLaneProbeDb",
     targetTables: ["auth_sessions"],
@@ -2184,7 +2184,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-093",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 654,
+    line: 656,
     sqlSha256: "e3f52d514219f34c205986837a8c615191b65bf9ad1465c0bfa74f4568ca93d2",
     wrapper: "runtimeLaneProbeDb",
     targetTables: ["auth_login_attempts"],
@@ -2201,7 +2201,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-094",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 655,
+    line: 657,
     sqlSha256: "2a5679d3a1749b294f44b4f2a7f45aa0604aa1e4e65638fc4b275f081063578a",
     wrapper: "runtimeLaneProbeDb",
     targetTables: ["mfa_enrollments"],
@@ -2218,7 +2218,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-095",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 656,
+    line: 658,
     sqlSha256: "b2942920c4044bde772a8d3575bd1d560468ec8ba01ef93a8d1820e332a4fb3e",
     wrapper: "runtimeLaneProbeDb",
     targetTables: ["password_reset_tokens"],
@@ -2235,7 +2235,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-096",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 657,
+    line: 659,
     sqlSha256: "5dedb1c9a4108a466dae29cec6e905c3c658a467b4810e1d52d4e8e3ee64ea92",
     wrapper: "runtimeLaneProbeDb",
     targetTables: ["roles"],
@@ -2252,7 +2252,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-097",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 658,
+    line: 660,
     sqlSha256: "a6994d0dc7eb895a96626d27bfba5c64b05932c9f4b618f372c3391fc507807f",
     wrapper: "runtimeLaneProbeDb",
     targetTables: ["permissions"],
@@ -2269,7 +2269,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-098",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 659,
+    line: 661,
     sqlSha256: "0d2e0d1bf124cb0eee6f4caeac527876bbd0bddbb7ddd36cd2136d58795b27de",
     wrapper: "runtimeLaneProbeDb",
     targetTables: ["role_permissions"],
@@ -2286,7 +2286,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-099",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 726,
+    line: 728,
     sqlSha256: "59df3d816c1642860b99e676713ebd4933a933e21996d567f533fd476534da59",
     wrapper: "runtimeLaneProbeDb",
     targetTables: ["users"],
@@ -2303,7 +2303,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-100",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 772,
+    line: 774,
     sqlSha256: "b058b8e2c3b3567804d4ddc3424de850c18d0ae61f20bab60d558a5aeb4d3d6f",
     wrapper: "runtimeLaneProbeDb",
     targetTables: ["roles"],
@@ -2388,7 +2388,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-105",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 149,
+    line: 151,
     sqlSha256: "43a22462fc18f57d067cac48bf3c00acc00a40456a01b5643b4e543ce2e804b0",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -2405,7 +2405,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-106",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 153,
+    line: 155,
     sqlSha256: "2173fb6dd4b790da0e2cc0d3d0ec7b68ceda997c13717f9e3d6b68cce58da50a",
     wrapper: "migrationFixtureDb",
     targetTables: ["roles"],
@@ -2422,7 +2422,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-107",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 154,
+    line: 156,
     sqlSha256: "bd1139d419eb26897e917dbd7fb683cb217a6bdc823f86704fd8ea19d75c2399",
     wrapper: "migrationFixtureDb",
     targetTables: ["permissions"],
@@ -2439,7 +2439,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-108",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 155,
+    line: 157,
     sqlSha256: "df7e5b200cce5e391fd0f293b70dcdc24028472f15f9ded30a13a905b2bf9c8a",
     wrapper: "migrationFixtureDb",
     targetTables: ["role_permissions"],
@@ -2456,7 +2456,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-109",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 159,
+    line: 161,
     sqlSha256: "2d271a70b4e935816389ef981cad4d8c7bb4205638dbd5e1514da8b7289e2d40",
     wrapper: "migrationFixtureDb",
     targetTables: ["auth_sessions"],
@@ -2473,7 +2473,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-110",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 165,
+    line: 167,
     sqlSha256: "63c67a8d8b330fc52ba916a30e3681a7c15f3478c91ad587992958c81d9fefe6",
     wrapper: "migrationFixtureDb",
     targetTables: ["auth_sessions"],
@@ -2490,7 +2490,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-111",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 170,
+    line: 172,
     sqlSha256: "2cb370d2b8e0de93110b26b2536081a5c301b084c11ab5c13cdf048bff0f9746",
     wrapper: "migrationFixtureDb",
     targetTables: ["auth_login_attempts"],
@@ -2507,7 +2507,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-112",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 171,
+    line: 173,
     sqlSha256: "e4f32e3373376a13240102773c2e2d70f5382cfcc4a933ad51b83a75d29acf72",
     wrapper: "migrationFixtureDb",
     targetTables: ["mfa_enrollments"],
@@ -2524,7 +2524,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-113",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 172,
+    line: 174,
     sqlSha256: "ab6fdfe8eee7d4887467fc45ca922c4c05bc78bcd5d6b0605c357d94d859866d",
     wrapper: "migrationFixtureDb",
     targetTables: ["password_reset_tokens"],
@@ -5223,7 +5223,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
 {
     id: "scan-263",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 128,
+    line: 130,
     sqlSha256: "1e27d0ea4c8b0e78ac3926cff61c2cfc778ad82f29c85b7219a64f132575475a",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -5239,7 +5239,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   },{
     id: "scan-264",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 129,
+    line: 131,
     sqlSha256: "68183d61cde79eadab7dd4a5eadf7008709acb5c260a70e28e19f89b23741fb9",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -5255,7 +5255,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   },{
     id: "scan-265",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 377,
+    line: 379,
     sqlSha256: "6af36a5d6be2843c9f37cf21e349614723888bdcbfbe73c12cbbe3f550272741",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -5271,7 +5271,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   },{
     id: "scan-266",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 378,
+    line: 380,
     sqlSha256: "0a8d7400995c68c5c6616b2297b68e448e159cbd4871f49976f021603f308084",
     wrapper: "migrationFixtureDb",
     targetTables: ["auth_sessions"],
@@ -5287,7 +5287,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   },{
     id: "scan-267",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 379,
+    line: 381,
     sqlSha256: "1fd56773c39d243638f9a38eed6516928e78336a2cac8b121e7e1e8a8e0438d7",
     wrapper: "migrationFixtureDb",
     targetTables: ["auth_login_attempts"],
@@ -5303,7 +5303,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   },{
     id: "scan-268",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 380,
+    line: 382,
     sqlSha256: "11142a33b3e19c97681838131856ba09109db6eed641ec635e81dc62ecd7df3f",
     wrapper: "migrationFixtureDb",
     targetTables: ["mfa_enrollments"],
@@ -5319,7 +5319,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   },{
     id: "scan-269",
     file: "scripts/runtime-conformance-harness.ts",
-    line: 381,
+    line: 383,
     sqlSha256: "65a24189ea806ad57e1cb33a7584bb36f1c805e201b1f6b011e0d22e2b8926bd",
     wrapper: "migrationFixtureDb",
     targetTables: ["password_reset_tokens"],
