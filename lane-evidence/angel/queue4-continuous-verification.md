@@ -137,3 +137,15 @@ Standing flags: atlas R1–R7 coherent completion (sole blocker), CTO one-line G
 **`3ff9a44`** — waterfall evidence mobile-viewport containment fix.
 
 Standing flags: arsen PF-RES-1..4 repair (freeze-blocking), atlas R1–R7 coherent completion, SECDEF formal signoff, OBS-SW-1 hardening, guard-order acquisition variant, `sha256Text` non-migration, Q6. Resolved: security_escrow, BRANCH-AUTH-2, product-critical adjudication, G14 doctrine, scope wording.
+
+## Cycle 2026-12-16 ~13:10 UTC — 3 commits; viktor PF-RES amendment + overflow fix verified
+
+**Viktor `96b5669`/`8a7e79f` — e2e overflow regression + full PF-RES amendment.** The `e87ed8e` waterfall section caused deterministic mobile overflow (64px/48px at 390px on `/settlements/[id]` + `/portal/settlements/[id]` — `documentElement` overflow >1px e2e bound). `3ff9a44` verified at source: `min-w-0` comprehensively applied on every grid item and `overflow-x-auto` region (15 sites) — the exact mechanism (grid item min-content propagating through scroll containment). Viktor reproduced it empirically (693px without, 0px with).
+
+**Viktor verified all 4 PF-RES findings VALID against source** and amended his earlier PASS — with a miss-analysis that applies equally to my 16/16: we both verified arithmetic/trigger internals/test coverage but not (a) lifecycle coherence (draft vs posted), (b) temporal semantics (week key), (c) control reachability (dispute_status can never transition), (d) reverse-direction completeness (orphan lines). Adopting pluto's residual-review methodology for future money-path audits: check lifecycle/state-machine coherence separately from mechanism.
+
+**`a1ab141` atlas** — validation-pass harness corrections (consent-clean subject selection, independent-auditor fixture arrangement, EG probe surface debackticking) — R-family continuation.
+
+**Freeze chain state**: holds on arsen PF-RES-1..4 repair + heavy green at `3ff9a44`+ + atlas R1–R7. Viktor is primary adversarial on the repair; I'm corroboration.
+
+Standing flags: arsen PF-RES-1..4 repair (in-flight), atlas R1–R7, SECDEF formal signoff, OBS-SW-1 (bundled into PF repair), `3ff9a44` heavy result pending, guard-order acquisition variant, `sha256Text` non-migration, Q6.
