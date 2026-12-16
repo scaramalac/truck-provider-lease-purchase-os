@@ -53,7 +53,7 @@ export function config() {
     psqlBin: e.UAT_PSQL_BIN || 'psql',
     pgPassword: e.PGPASSWORD || '',
     authSecret: e.AUTH_SECRET || '',
-    outputDir: e.UAT_OUTPUT_DIR || '',
+    outputDir: e.UAT_OUTPUT_DIR,
     shotsDir: e.UAT_SHOTS_DIR || '',
     ownerEmail: e.UAT_OWNER_EMAIL || 'info@truckprovider.com',
     contractorEmail: e.UAT_CONTRACTOR_EMAIL || 'synthetic.contractor1@example.invalid',

@@ -40,7 +40,7 @@ Non-mutating drivers (`mutating:false`, read-only probes) record the same facts 
 | UAT-G11 | `exec-g11.mjs` | yes |
 | UAT-G12 | `exec-g12-v2.mjs` | yes (export evidence writes) |
 | EG-01..EG-37 | `exec-eg-all-v2.mjs` + `exec-eg-contractor-probes.mjs` | no (read-only) |
-| UAT-G14 | no browser driver - pure SQL transaction-local probes with rollback, documented verbatim in `../uat-g14-evidence.md` | n/a |
+| UAT-G14 | `exec-g14-v2.mjs` - executable transaction-local SQL mutation-gate probes with rollback, absence proofs, positive control, machine verdict | yes |
 | Evidence emission | `emit-evidence.mjs <out-json> <script-id> <disposition>`, `emit-eg-evidence.py <out-eg-all-json>` | n/a |
 
 ## RC execution runbook (freeze-time sequence)
