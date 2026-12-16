@@ -60,7 +60,7 @@ describe('non-production migration-owner fixture access', () => {
 
   it('machine-restricts migration-owner fixture helpers to non-production test seed and simulation paths', () => {
     const helperTokens = ['migrationFixtureDb', 'requireMigrationOwnerFixtureDatabaseUrl', 'runtimeLaneProbeDb'];
-    const allowedDefinitions = new Set(['scripts/fixture-db.ts', 'scripts/gate-c-evidence-scan.ts', 'scripts/gate-c-evidence-registry.ts', 'scripts/gate-c-positive-controls.ts', 'tests/unit/nonproduction-fixture-db.test.ts']);
+    const allowedDefinitions = new Set(['scripts/fixture-db.ts', 'scripts/gate-c-evidence-scan.ts', 'scripts/gate-c-evidence-registry.ts', 'scripts/gate-c-positive-controls.ts', 'scripts/gate-c-reanchor.ts', 'tests/unit/nonproduction-fixture-db.test.ts']);
     const allowedInvocation = (file: string) => file.startsWith('tests/') || [
       'scripts/seed.ts',
       'scripts/simulate-lifecycle.ts',
