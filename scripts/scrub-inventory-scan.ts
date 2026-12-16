@@ -351,6 +351,30 @@ const ZIP_MAGIC = Buffer.from([0x50, 0x4b, 0x03, 0x04]);
 const DOCX_MEMBERS = [/^word\/document\.xml$/, /^word\/(?:header|footer)\d*\.xml$/, /^word\/(?:comments|footnotes|endnotes)\.xml$/, /^docProps\/custom\.xml$/];
 const ZIP_MEMBER_TEXT = /\.(xml|txt|md|json|csv|html|rels)$/i;
 const MAX_FILE_BYTES = 8 * 1024 * 1024;
+const NUL_DENSITY_THRESHOLD = 0.01;
+const NUL_COUNT_FLOOR = 8;
+const NUL_SAMPLE_WINDOW = 16 * 1024;
+const NUL_FULL_SCAN_BYTES = 64 * 1024;
+
+function sampledNulStats(buf: Buffer): { count: number; sampled: number } {
+  if (buf.length <= NUL_FULL_SCAN_BYTES) {
+    let count = 0;
+    for (const b of buf) if (b === 0) count++;
+    return { count, sampled: buf.length };
+  }
+  let count = 0;
+  let sampled = 0;
+  const windows = [
+    buf.subarray(0, NUL_SAMPLE_WINDOW),
+    buf.subarray(Math.max(0, Math.floor(buf.length / 2 - NUL_SAMPLE_WINDOW / 2)), Math.floor(buf.length / 2 + NUL_SAMPLE_WINDOW / 2)),
+    buf.subarray(buf.length - NUL_SAMPLE_WINDOW),
+  ];
+  for (const w of windows) {
+    sampled += w.length;
+    for (const b of w) if (b === 0) count++;
+  }
+  return { count, sampled };
+}
 const MAX_EXPANDED_BYTES = 24 * 1024 * 1024;
 
 function readZipMembers(buf: Buffer): { name: string; data: Buffer }[] | null {
@@ -425,16 +449,37 @@ export function extractBuffer(p: string, buf: Buffer, classification: PathClass,
     return [{ path: p, buffer: buf, layer: 'metadata', classification }];
   }
   if (/\.(png|jpe?g|gif|ico|woff2?|ttf|eot|exe|dll|so)$/.test(lower)) {
+    gaps.push({ kind: 'coverage_gap', path: p, detail: 'known-binary extension; scanned metadata/hash only', severity: 'low' });
     return [{ path: p, buffer: buf, layer: 'metadata', classification }];
   }
+  // NUL-density binary heuristic (Viktor S-1): presence of any NUL used to classify
+  // the file as binary with NO coverage record — a single planted byte silently hid
+  // arbitrary secrets. Tradeoff chosen: size-weighted sampled NUL density (head /
+  // middle / tail windows) requiring BOTH >1% density AND >8 NUL bytes in the
+  // sample, so a handful of planted bytes in a small text file cannot trip it;
+  // below the threshold the buffer is decoded as UTF-8 with U+FFFD replacement
+  // and scanned as text, recording a low-severity gap. Cost: near-text binaries
+  // may yield garbage-lane findings (fail-visible, not fail-silent); truly dense
+  // binaries (incl. UTF-16 without BOM) still take the metadata layer with an
+  // explicit medium gap.
+  const nul = sampledNulStats(buf);
+  const nulDense = nul.count > NUL_COUNT_FLOOR && nul.count / nul.sampled > NUL_DENSITY_THRESHOLD;
   const charset = laneCharset(buf, p);
-  if (buf.includes(0) && 'kind' in charset) {
-    return [{ path: p, buffer: buf, layer: 'metadata', classification }]; // NUL → treat as binary
+  if ('kind' in charset) {
+    gaps.push({ ...charset, path: p });
+    return [{ path: p, buffer: buf, layer: 'metadata', classification }];
   }
-  if (buf.includes(0) && 'text' in charset && charset.charset === 'utf-8') {
-    return [{ path: p, buffer: buf, layer: 'metadata', classification }]; // NUL in non-BOM content → binary
+  // UTF-16 (BOM'd) buffers legitimately interleave NUL bytes — text path only.
+  if (charset.charset !== 'utf-8' && charset.charset !== 'utf-8-bom') {
+    return [{ path: p, buffer: buf, text: charset.text, charset: charset.charset, layer: 'text', classification }];
   }
-  if ('kind' in charset) { gaps.push({ ...charset, path: p }); return [{ path: p, buffer: buf, layer: 'metadata', classification }]; }
+  if (nulDense) {
+    gaps.push({ kind: 'coverage_gap', path: p, detail: `NUL density ${(100 * nul.count / nul.sampled).toFixed(2)}% over ${nul.sampled} sampled bytes; classified binary, scanned metadata/hash only`, severity: 'medium' });
+    return [{ path: p, buffer: buf, layer: 'metadata', classification }];
+  }
+  if (nul.count > 0) {
+    gaps.push({ kind: 'coverage_gap', path: p, detail: `${nul.count} NUL byte(s) in sampled window decoded as U+FFFD during text scan`, severity: 'low' });
+  }
   return [{ path: p, buffer: buf, text: charset.text, charset: charset.charset, layer: 'text', classification }];
 }
 
@@ -709,6 +754,19 @@ export function scanFile(file: ExtractedFile, opts: {
   const findings: Finding[] = [];
   const laneIds: string[] = [];
   const source = opts.source ?? {};
+  // Filename rules apply to every layer (metadata/binary files are still named).
+  if (file.layer === 'text' || file.layer === 'metadata') {
+    const base = file.path.split('!')[0]!;
+    if (SENSITIVE_FILENAME.test(base)) {
+      findings.push({
+        rule_id: 'secrets.sensitive-filename', klass: 'secrets', severity: 'high', confidence: 'medium',
+        path: file.path, line: 0, column: 0, byte_range: [0, 0], lane: 'raw', extraction_layer: 'filename',
+        source, redacted_excerpt: redact(base), match_sha256: sha256(base), suppressed: false,
+        path_class: file.classification, recommended_owner: 'security-control-owner',
+        recommended_remediation: 'Remove sensitive-named file or register an approved exception.', export_effect: 'blocks-export',
+      });
+    }
+  }
   if (file.text === undefined) return { findings, lanes: laneIds };
   const raw: LaneText = { lane: 'raw', text: file.text, map: mapIdentity(file.text.length) };
   const ext = path.posix.extname(file.path.split('!')[0]!).replace('.', '').toLowerCase();
@@ -747,18 +805,6 @@ export function scanFile(file: ExtractedFile, opts: {
     if (seen.has(lane.lane)) continue;
     seen.add(lane.lane);
     scanLaneText(file, lane, RULES, opts.watchlist, opts.suppressions, findings, source);
-  }
-  if (file.layer === 'text' || file.layer === 'metadata') {
-    const base = file.path.split('!')[0]!;
-    if (SENSITIVE_FILENAME.test(base)) {
-      findings.push({
-        rule_id: 'secrets.sensitive-filename', klass: 'secrets', severity: 'high', confidence: 'medium',
-        path: file.path, line: 0, column: 0, byte_range: [0, 0], lane: 'raw', extraction_layer: 'filename',
-        source, redacted_excerpt: redact(base), match_sha256: sha256(base), suppressed: false,
-        path_class: file.classification, recommended_owner: 'security-control-owner',
-        recommended_remediation: 'Remove sensitive-named file or register an approved exception.', export_effect: 'blocks-export',
-      });
-    }
   }
   return { findings, lanes: laneIds };
 }

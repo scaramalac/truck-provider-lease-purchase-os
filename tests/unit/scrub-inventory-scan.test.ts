@@ -108,6 +108,47 @@ describe('extraction', () => {
     extractBuffer('a.pdf', Buffer.from('%PDF-1.4 fake'), 'binary', gaps);
     expect(gaps.some((g) => g.kind === 'coverage_gap' && g.path === 'a.pdf')).toBe(true);
   });
+
+  // Viktor S-1: a single NUL byte must not silently skip scanning.
+  it('scans text containing a single NUL byte (Viktor S-1 reproduction)', () => {
+    const gaps: CoverageGap[] = [];
+    const buf = Buffer.concat([Buffer.from('key = "AKIA' + '0'.repeat(12) + 'CTRL"'), Buffer.from([0]), Buffer.from('trailer')]);
+    const files = extractBuffer('evil.txt', buf, 'authoritative-source', gaps);
+    expect(files[0]?.layer).toBe('text');
+    const { findings } = scanFile(files[0]!, { watchlist: [], suppressions: [], gaps });
+    expect(findings.map((f) => f.rule_id)).toContain('secrets.aws-access-key');
+    expect(gaps.some((g) => g.kind === 'coverage_gap')).toBe(true);
+  });
+
+  it('scans text with NUL at offset 0, at end, and sparse NULs', () => {
+    const key = 'AKIA' + '0'.repeat(12) + 'CTRL';
+    for (const buf of [
+      Buffer.concat([Buffer.from([0]), Buffer.from(key)]),
+      Buffer.concat([Buffer.from(key), Buffer.from([0])]),
+      Buffer.concat([Buffer.from([0]), Buffer.from('pad '), Buffer.from(key), Buffer.from(' pad'), Buffer.from([0]), Buffer.from('tail'), Buffer.from([0])]),
+    ]) {
+      const gaps: CoverageGap[] = [];
+      const files = extractBuffer('e.txt', buf, 'authoritative-source', gaps);
+      expect(files[0]?.layer).toBe('text');
+      const { findings } = scanFile(files[0]!, { watchlist: [], suppressions: [], gaps });
+      expect(findings.map((f) => f.rule_id)).toContain('secrets.aws-access-key');
+    }
+  });
+
+  it('classifies NUL-dense buffers as binary but always records a coverage gap', () => {
+    const buf = Buffer.alloc(4096);
+    for (let i = 0; i < buf.length; i += 2) buf[i] = 0x41; // ~50% NUL
+    const gaps: CoverageGap[] = [];
+    const files = extractBuffer('blob.dat', buf, 'unknown', gaps);
+    expect(files[0]?.layer).toBe('metadata');
+    expect(gaps.some((g) => g.kind === 'coverage_gap' && g.severity === 'medium')).toBe(true);
+  });
+
+  it('records a coverage gap for known-binary extensions', () => {
+    const gaps: CoverageGap[] = [];
+    extractBuffer('logo.png', Buffer.from([0x89, 0x50, 0x4e, 0x47]), 'binary', gaps);
+    expect(gaps.some((g) => g.kind === 'coverage_gap' && g.path === 'logo.png')).toBe(true);
+  });
 });
 
 describe('suppresssion registry', () => {
