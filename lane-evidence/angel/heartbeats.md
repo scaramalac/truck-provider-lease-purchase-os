@@ -22,3 +22,8 @@ last commit is the evidence bundle, not a stall.
   avatar q2, gino heartbeats, noe liveness); `3ee0de8` workflow_dispatch closes atlas's RC-deadlock
   forcing path — verified against ci.yml diff; RR-061 fixture fix live-verified on `lpos_angel_tip`
   (in-house schedules financing_charge_cents=0, sim hash ea4bbd93).
+- 2026-12-16 ~02:5xZ: cycle — synced to `628e378`; independently re-verified B-1 consent-state
+  reconciliation (`1661705`, arsen): vitest integration-provider-contracts 42/42 PASS locally.
+  Diff audited — fail-closed unsigned-status allow-list correct; concur with gino's advisory that
+  `consentIntentConfirmed === false` lets null-intent grants reconcile clean (recommend `!== true`
+  hardening, non-blocking). RC-G24 (`fe5b8f7`) closes atlas C-3 — manual UAT evidence now gated.
