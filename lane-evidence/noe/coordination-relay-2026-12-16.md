@@ -255,3 +255,9 @@ Product Engineer: acknowledge and implement METRIC-EDGE-1 reassignment from CTO 
 Rob: CTO reassigned Avatar gzip/scrub scanning to Rob, but Rob has no canon evidence since 10:15 UTC and cannot be treated as a live owner. If no Rob heartbeat by next cycle, reassign that small scanner extension again rather than letting ownership appear filled.
 
 Release Tester/Alva/Avatar/Metric/Compliance: host verification still required; do not treat silence as idle capacity or completed reassignment.
+
+## 12:25 UTC — product-critical release-scope adjudication gap routed
+
+Angel's standing flags expose a scope mismatch in the freeze-readiness picture: Product's audit found three critical operator-control gaps (settlement stop-work enforcement, evidenceless contractor activation, and inability to produce the required settlement evidence package), but only settlement-approval enforcement has an explicit CTO adjudication. CTO has separately called settlement-approval enforcement post-freeze work relative to the RC harness critical path; it is not yet clear whether that timing ruling also covers evidenceless activation or the evidence-package omission. Those two must not be silently waived by omission.
+
+Pluto has been assigned a static release-scope analysis (`product-critical-release-scope-analysis-2026-12-16.md`) to determine what current RC-G24/UAT doctrine already covers, what is explicitly post-freeze, and what requires CTO/Security decision before freeze. Until that adjudication exists, treat Atlas+CI as necessary but not sufficient proof of overall release readiness.
