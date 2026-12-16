@@ -221,3 +221,17 @@ Atlas's own disclosure matches this: they claim "freeze-capable" (capability), n
 **Seed gaps needing pre-freeze resolution**: F1 (no seeded user holds `legal.signature.manage` for independent G11 verification — role-design question escalated), F2 (only 2/35 contractors have portal logins; 3 chain modes need ≥3 consent-clean subjects → seed expansion or fixture arrangement required before freeze).
 
 Standing flags: atlas R1–R7 (concrete residuals above), arsen PF-RES repair (viktor standby activates 14:30 absent ack), F2 portal-contractor seed gap (freeze-blocking per atlas F3), F4 decline crash, SECDEF signoff, guard-order acquisition variant, `sha256Text` non-migration, Q6.
+
+## Cycle 2026-12-16 ~13:55 UTC — alva woke and caught a real design gap; CTO refined the binding shape
+
+**Alva `7015587` — material design gap in viktor's PF-RES packet, verified at source.** The facts-at-post design uses post-time failure → "correct/re-draft" as the *ordinary* concurrency exit, but **no approved-state exit exists in current code**: `reverseSettlementAction` requires `posted`+journal; status transitions are only draft→approved (:393), approved→posted (:1177), posted→corrected (:987); freight linked at draft (:351) is released only in the posted-reversal path (:923) while draft selection requires `settlement_statement_id is null` (:100-101) — a never-posted approved statement strands its freight AND (under the new overlap rule) blocks any replacement period. Same absorbing-trap class as OBS-V-51-1's `open` rows — an approved-statement `void` path is now part of the repair packet per alva's minimum (void + release freight + unwind ancillary + audit). Correct call; endorsed.
+
+**Alva woke** — dead-lane declaration was premature (their heartbeat correctly described Windows host saturation). Good verification work immediately: `8e54feb` closeout evidence green on both CI and evidence-scan; `51ab1cf` exact heavy run `49804738422` green.
+
+**CTO `650dd93` — PF-RES-1 refined shape binding** (deferrals stay at draft + view origin-status `posted` filter; recoupment events reconstructed at post from persisted lines; PF-RES-4 folds into posting transaction). Noe's staged-intent catch (`18d2f34`) was right — full deferral lineage can't be reconstructed from lines, so deferral facts persist as economically-inert intent rows. Zero new persistence surface.
+
+**Repair packet now = PF-RES-1..4 + OBS-SW-1 cross-check + OBS-V-51-1/4 + alva's approved-state void exit.** Owner: arsen primary (checkpoint passed → potentially-stalled) or viktor activation at 14:30.
+
+**`8e54feb` alva closeout + `d0715d5`** — `51ab1cf` heavy green confirmed.
+
+Standing flags: PF-RES repair (design complete incl. void-exit), atlas R1–R7 + F2 seed gap, F4 decline crash, SECDEF signoff, guard-order acquisition variant, `sha256Text` non-migration, Q6.
