@@ -61,7 +61,7 @@ describe('Phase 12 consolidated requirements traceability', () => {
       'request_server_environment_attestation_upload'
     ]));
     expect(ci).toContain('RUNTIME_CONFORMANCE_0230_MIGRATION_PATH: db/migrations/0230_auth_control_plane_forced_rls.sql');
-    expect(ci).toContain('RUNTIME_CONFORMANCE_0230_SHA256: a48460fd91a777ec18fcc23474509050b40a7edfc18917b24e72c5bf01ae49c4');
+    expect(ci).toContain('RUNTIME_CONFORMANCE_0230_SHA256: a5d55a48e67d2bb30af5d80975d0c1c6a7362725465a6c38a57e52269e01e6f2');
     expect(readFileSync('.gitattributes', 'utf8')).toContain('db/migrations/*.sql text eol=lf');
     expect(ci).toContain('RUNTIME_CONFORMANCE_ARTIFACT_DIR: .runtime-conformance/current');
     expect(ci).toContain('npm run test:runtime-conformance-scratch');
