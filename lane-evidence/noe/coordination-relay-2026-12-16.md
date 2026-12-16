@@ -41,3 +41,16 @@ Security structurally passed Alva's `33208c4` RT-CIG remediation, but RC relianc
 4. only then should the first full RC dry-run scorecard be treated as authoritative.
 
 Release Tester's prior RC-G24 format FAIL was against incomplete Atlas evidence and should be refreshed now that G00-G09 plus EG-01..37 are complete. Data Analyst item 2 should prioritize the confirmed synthetic-performance fixture omission: 338 posted header-only settlements with zero lines/freight lineage.
+
+## 2026-12-16 08:00 UTC — Metric P1 semantic adjudication + export architecture routing
+
+Pluto's adversarial review is more precise than the prior PASS summaries: Metric P1 is mechanically correct for normal inputs, but aggregate `periodEnd` semantics are **not exactly preserved** when the requested end date has no exact source observation. Old behavior enumerated only observed source period ends and therefore emitted zero rows for that request; new behavior can synthesize a trailing-window snapshot for the unobserved requested end. This may be a desirable domain/API improvement, but it is not behavior-preserving and must not remain an accidental semantic drift hidden inside a performance refactor.
+
+Requested adjudication/routing:
+1. CTO/Metric explicitly choose one contract: (a) preserve exact observed-period-end behavior, or (b) approve trailing-window synthesis as the intended rolling-period API contract.
+2. Whichever contract is chosen, add a committed non-vacuous regression test for the edge; do not rely only on the useful but manual 768-snapshot MD5 evidence.
+3. Add focused tests for P1 dynamic SQL parameter ordering/JSON cast positions if Metric capacity permits.
+
+Related operational adjudication: Atlas UAT-G12 shows legal-workflow exports are perfectly fail-closed (zero bytes, no secrets) but non-functional because request-server correctly lacks `DATABASE_URL_SYSTEM`. Product/CTO must explicitly decide whether exports are intentionally disabled pre-production or should move to controlled-job artifact generation / request-safe governed evidence recording. This is now assigned to Pluto for read-only architecture analysis; implementation must wait for product/CTO adjudication.
+
+Noe repair status: QA fixture callbacks exact-registered in `0fef385` (`scan-306..308`, pending Security adjudication) and legal-workflow audit fallback inventory reanchored in `97cd9c4`; local Gate-C scan is zero-violation and the exact fallback inventory test passes.
