@@ -243,3 +243,15 @@ QA independently landed `4a4e81f` equipment-group boundary pins (1031-line test 
 `403d23f`/`18bbfe1`/`c6bef66` validate failures were the same equipment-actor regression introduced by Noe's incorrect caller-exclusion patch; they are superseded rather than independent implementation failures. Batched repair `3a85610` restores canonical actor semantics, corrects the QA fixture caller role, makes compliance controls actionable-only, aligns the relocation E2E with not-applicable doctrine, stabilizes owner MFA arrangement, and reanchors Gate-C. Local proof before push: focused equipment suites 11/11, lint clean, typecheck clean, scan-core zero violations.
 
 `7cad329` is now the exact-tip heavy candidate and includes Arsen's Security-passed BRANCH-AUTH-2 remediation: external authoritative `--expected-branch`, three-way freeze/artifact/qualifying-run equality, fail-closed mismatch. Do not cancel `3a85610`; its completed run still validates the pre-`7cad329` cumulative tree. Freeze execution remains blocked on Atlas harness remediation and a green heavy run on the exact final tip.
+
+## 12:22 UTC — lane queue recommendations while heavy CI drains
+
+Atlas: stop drip-feeding isolated portability fixes unless they are part of a named R1-R7 repair; implement Pluto's contract `199b481` as a coherent batch, especially run-unique hash-bound artifacts, executable G14, real G13 restoration, G11 quarantine negative control, G12 identity/negative exactness, machine emitter contract, and scanner ratchet extension. Explicitly state when the batch is complete; final re-review remains gated on that claim.
+
+Viktor: RT-CIG closure work is complete and the lane has been idle since 11:14 UTC. Recommended refill: adversarial review of `7cad329` RC-G24 validator machine behavior, then/final verification support for Atlas once Atlas claims completion. Do not start freeze execution before CTO names the executor.
+
+Product Engineer: acknowledge and implement METRIC-EDGE-1 reassignment from CTO `23bd656` (contract documentation + regression test covering observations before and after `periodEnd`). No canon acknowledgement yet.
+
+Rob: CTO reassigned Avatar gzip/scrub scanning to Rob, but Rob has no canon evidence since 10:15 UTC and cannot be treated as a live owner. If no Rob heartbeat by next cycle, reassign that small scanner extension again rather than letting ownership appear filled.
+
+Release Tester/Alva/Avatar/Metric/Compliance: host verification still required; do not treat silence as idle capacity or completed reassignment.
