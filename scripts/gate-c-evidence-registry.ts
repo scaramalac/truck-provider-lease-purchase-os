@@ -6211,7 +6211,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove if this exact general-ledger export arrangement no longer requires target-table fixture input, moves outside the migration-owner fixture lane, or security revokes the arrangement registration.",
     approvalSource: "QA Engineer scan-control registration 2026-12-16 under post-hoc review doctrine; pending security-reviewer spot-adjudication",
     presence: "required",
-    adjudicationStatus: "batch-registered by QA Engineer to prevent silent fixture-arrangement omission; pending security-reviewer spot-adjudication",
+    adjudicationStatus: "approved by Security authorization-of-record 2026-12-16; Pluto scan-318..336 adjudication 550323e confirms current-shape arrangement scope",
   },
   {
     id: "scan-319",
@@ -6229,7 +6229,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove if this exact general-ledger export arrangement no longer requires target-table fixture input, moves outside the migration-owner fixture lane, or security revokes the arrangement registration.",
     approvalSource: "QA Engineer scan-control registration 2026-12-16 under post-hoc review doctrine; pending security-reviewer spot-adjudication",
     presence: "required",
-    adjudicationStatus: "batch-registered by QA Engineer to prevent silent fixture-arrangement omission; pending security-reviewer spot-adjudication",
+    adjudicationStatus: "approved by Security authorization-of-record 2026-12-16; Pluto scan-318..336 adjudication 550323e confirms current-shape arrangement scope",
   },
   {
     id: "scan-320",
@@ -6247,7 +6247,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove if this exact general-ledger export arrangement no longer requires target-table fixture input, moves outside the migration-owner fixture lane, or security revokes the arrangement registration.",
     approvalSource: "QA Engineer scan-control registration 2026-12-16 under post-hoc review doctrine; pending security-reviewer spot-adjudication",
     presence: "required",
-    adjudicationStatus: "batch-registered by QA Engineer to prevent silent fixture-arrangement omission; pending security-reviewer spot-adjudication",
+    adjudicationStatus: "approved by Security authorization-of-record 2026-12-16; Pluto scan-318..336 adjudication 550323e confirms current-shape arrangement scope",
   },
   {
     id: "scan-321",
@@ -6265,7 +6265,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove if canonical migrations make these ledger permissions universally present, if this arrangement no longer requires target-table fixture input, or security revokes the arrangement registration.",
     approvalSource: "QA Engineer scan-control registration 2026-12-16 under post-hoc review doctrine; pending security-reviewer spot-adjudication",
     presence: "required",
-    adjudicationStatus: "batch-registered by QA Engineer to prevent silent fixture-arrangement omission; pending security-reviewer spot-adjudication",
+    adjudicationStatus: "approved by Security authorization-of-record 2026-12-16; Pluto scan-318..336 adjudication 550323e confirms current-shape arrangement scope",
   },
   {
     id: "scan-322",
@@ -6283,7 +6283,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove if canonical migrations make these ledger role-permission mappings universally present, if this arrangement no longer requires target-table fixture input, or security revokes the arrangement registration.",
     approvalSource: "QA Engineer scan-control registration 2026-12-16 under post-hoc review doctrine; pending security-reviewer spot-adjudication",
     presence: "required",
-    adjudicationStatus: "batch-registered by QA Engineer to prevent silent fixture-arrangement omission; pending security-reviewer spot-adjudication",
+    adjudicationStatus: "approved by Security authorization-of-record 2026-12-16; Pluto scan-318..336 adjudication 550323e confirms current-shape arrangement scope",
   },
   {
     id: "scan-323",
@@ -6301,7 +6301,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove if the callback acquires exact-target arrangement access, moves outside the migration-owner fixture lane, or security revokes the arrangement registration.",
     approvalSource: "QA Engineer scan-control registration 2026-12-16 under post-hoc review doctrine; pending security-reviewer spot-adjudication",
     presence: "required",
-    adjudicationStatus: "batch-registered by QA Engineer to prevent silent fixture-callback omission; pending security-reviewer spot-adjudication",
+    adjudicationStatus: "approved by Security authorization-of-record 2026-12-16; Pluto scan-318..336 adjudication 550323e confirms current-shape arrangement scope",
   },
   {
     id: "scan-324",
@@ -6319,7 +6319,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove if the callback acquires exact-target arrangement access, leaves any journal-line trigger disabled, omits the compensating arrangement control, weakens final posting validation, moves outside the migration-owner fixture lane, or security revokes the arrangement registration.",
     approvalSource: "QA Engineer scan-control registration 2026-12-16 under post-hoc review doctrine; pending security-reviewer spot-adjudication",
     presence: "required",
-    adjudicationStatus: "batch-registered by QA Engineer to prevent silent fixture-callback omission; pending security-reviewer spot-adjudication",
+    adjudicationStatus: "approved with qualifications by Security authorization-of-record 2026-12-16; Pluto scan-318..336 adjudication 550323e confirms current-shape arrangement-only scope; semantic expansion requires renewed review",
   },
   {
     id: "scan-325",
@@ -6337,7 +6337,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove if the callback acquires exact-target arrangement access, moves outside the migration-owner fixture lane, or security revokes the arrangement registration.",
     approvalSource: "QA Engineer scan-control registration 2026-12-16 under post-hoc review doctrine; pending security-reviewer spot-adjudication",
     presence: "required",
-    adjudicationStatus: "batch-registered by QA Engineer to prevent silent fixture-callback omission; pending security-reviewer spot-adjudication",
+    adjudicationStatus: "approved by Security authorization-of-record 2026-12-16; Pluto scan-318..336 adjudication 550323e confirms current-shape arrangement scope",
   },
   {
     id: "scan-326",
@@ -6355,7 +6355,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove if the callback acquires exact-target arrangement access, moves outside the migration-owner fixture lane, or security revokes the arrangement registration.",
     approvalSource: "QA Engineer scan-control registration 2026-12-16 under post-hoc review doctrine; pending security-reviewer spot-adjudication",
     presence: "required",
-    adjudicationStatus: "batch-registered by QA Engineer to prevent silent fixture-callback omission; pending security-reviewer spot-adjudication",
+    adjudicationStatus: "approved with qualifications by Security authorization-of-record 2026-12-16; Pluto scan-318..336 adjudication 550323e confirms current-shape arrangement-only scope; semantic expansion requires renewed review",
   },
   {
     id: "scan-327",
@@ -6373,7 +6373,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove if this exact tests/unit/escrow-interest-concurrency.test.ts arrangement access is remediated behind a governed interface or security revokes the arrangement registration.",
     approvalSource: "SECURITY-REVIEWER mass-registration doctrine binding adjudication 2026-12-14; COORDINATOR arrangement-registration production directive 2026-12-14; pending security-reviewer spot-adjudication",
     presence: "required",
-    adjudicationStatus: "batch-registered under binding mass-registration rule (i)-(iv); pending security-reviewer spot-adjudication",
+    adjudicationStatus: "approved by Security authorization-of-record 2026-12-16; Pluto scan-318..336 adjudication 550323e confirms current-shape arrangement scope",
   },
   {
     id: "scan-328",
@@ -6391,7 +6391,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove if this exact tests/unit/escrow-interest-concurrency.test.ts arrangement access is remediated behind a governed interface or security revokes the arrangement registration.",
     approvalSource: "SECURITY-REVIEWER mass-registration doctrine binding adjudication 2026-12-14; COORDINATOR arrangement-registration production directive 2026-12-14; pending security-reviewer spot-adjudication",
     presence: "required",
-    adjudicationStatus: "batch-registered under binding mass-registration rule (i)-(iv); pending security-reviewer spot-adjudication",
+    adjudicationStatus: "approved by Security authorization-of-record 2026-12-16; Pluto scan-318..336 adjudication 550323e confirms current-shape arrangement scope",
   },
   {
     id: "scan-329",
@@ -6409,7 +6409,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove if this exact admin optimistic-concurrency arrangement access is remediated behind a governed interface, acquires behavior-evidence use, or security revokes the arrangement registration.",
     approvalSource: "Noe Co-CTO emergency CI-truth registration 2026-12-16 under post-hoc review doctrine; pending security-reviewer spot-adjudication",
     presence: "required",
-    adjudicationStatus: "batch-registered by Noe to prevent silent migration-owner fixture omission; pending security-reviewer spot-adjudication",
+    adjudicationStatus: "approved by Security authorization-of-record 2026-12-16; Pluto scan-318..336 adjudication 550323e confirms current-shape arrangement scope",
   },
   {
     id: "scan-330",
@@ -6427,7 +6427,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove if this exact admin optimistic-concurrency arrangement access is remediated behind a governed interface, acquires behavior-evidence use, or security revokes the arrangement registration.",
     approvalSource: "Noe Co-CTO emergency CI-truth registration 2026-12-16 under post-hoc review doctrine; pending security-reviewer spot-adjudication",
     presence: "required",
-    adjudicationStatus: "batch-registered by Noe to prevent silent migration-owner fixture omission; pending security-reviewer spot-adjudication",
+    adjudicationStatus: "approved by Security authorization-of-record 2026-12-16; Pluto scan-318..336 adjudication 550323e confirms current-shape arrangement scope",
   },
   {
     id: "scan-331",
@@ -6445,7 +6445,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove if this exact admin optimistic-concurrency arrangement access is remediated behind a governed interface, acquires behavior-evidence use, or security revokes the arrangement registration.",
     approvalSource: "Noe Co-CTO emergency CI-truth registration 2026-12-16 under post-hoc review doctrine; pending security-reviewer spot-adjudication",
     presence: "required",
-    adjudicationStatus: "batch-registered by Noe to prevent silent migration-owner fixture omission; pending security-reviewer spot-adjudication",
+    adjudicationStatus: "approved by Security authorization-of-record 2026-12-16; Pluto scan-318..336 adjudication 550323e confirms current-shape arrangement scope",
   },
   {
     id: "scan-332",
@@ -6463,7 +6463,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove if this exact admin optimistic-concurrency arrangement access is remediated behind a governed interface, acquires behavior-evidence use, or security revokes the arrangement registration.",
     approvalSource: "Noe Co-CTO emergency CI-truth registration 2026-12-16 under post-hoc review doctrine; pending security-reviewer spot-adjudication",
     presence: "required",
-    adjudicationStatus: "batch-registered by Noe to prevent silent migration-owner fixture omission; pending security-reviewer spot-adjudication",
+    adjudicationStatus: "approved by Security authorization-of-record 2026-12-16; Pluto scan-318..336 adjudication 550323e confirms current-shape arrangement scope",
   },
   {
     id: "scan-333",
@@ -6481,7 +6481,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove if the callback acquires exact-target arrangement access, moves outside the migration-owner fixture lane, or security revokes the arrangement registration.",
     approvalSource: "Noe Co-CTO emergency CI-truth registration 2026-12-16 under post-hoc review doctrine; pending security-reviewer spot-adjudication",
     presence: "required",
-    adjudicationStatus: "batch-registered by Noe to prevent silent fixture-callback omission; pending security-reviewer spot-adjudication",
+    adjudicationStatus: "approved by Security authorization-of-record 2026-12-16; Pluto scan-318..336 adjudication 550323e confirms current-shape arrangement scope",
   },
   {
     id: "scan-334",
@@ -6499,7 +6499,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove if the callback acquires exact-target arrangement access, moves outside the migration-owner fixture lane, or security revokes the arrangement registration.",
     approvalSource: "Noe Co-CTO emergency CI-truth registration 2026-12-16 under post-hoc review doctrine; pending security-reviewer spot-adjudication",
     presence: "required",
-    adjudicationStatus: "batch-registered by Noe to prevent silent fixture-callback omission; pending security-reviewer spot-adjudication",
+    adjudicationStatus: "approved by Security authorization-of-record 2026-12-16; Pluto scan-318..336 adjudication 550323e confirms current-shape arrangement scope",
   },
   {
     id: "scan-335",
@@ -6517,7 +6517,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove if the callback acquires exact-target arrangement access, moves outside the migration-owner fixture lane, or security revokes the arrangement registration.",
     approvalSource: "Noe Co-CTO emergency CI-truth registration 2026-12-16 under post-hoc review doctrine; pending security-reviewer spot-adjudication",
     presence: "required",
-    adjudicationStatus: "batch-registered by Noe to prevent silent fixture-callback omission; pending security-reviewer spot-adjudication",
+    adjudicationStatus: "approved by Security authorization-of-record 2026-12-16; Pluto scan-318..336 adjudication 550323e confirms current-shape arrangement scope",
   },
   {
     id: "scan-336",
@@ -6535,7 +6535,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     removalCondition: "Remove if the callback acquires exact-target arrangement access, moves outside the migration-owner fixture lane, or security revokes the arrangement registration.",
     approvalSource: "Noe Co-CTO emergency CI-truth registration 2026-12-16 under post-hoc review doctrine; pending security-reviewer spot-adjudication",
     presence: "required",
-    adjudicationStatus: "batch-registered by Noe to prevent silent fixture-callback omission; pending security-reviewer spot-adjudication",
+    adjudicationStatus: "approved by Security authorization-of-record 2026-12-16; Pluto scan-318..336 adjudication 550323e confirms current-shape arrangement scope",
   },
   {
     id: "scan-337",
