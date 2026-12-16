@@ -35,3 +35,23 @@ Audited 2026-12-15/16 after rebase to `adc0ee2`. Files reviewed across `lane-evi
 **Liveness** (`a08e919`): I'm fresh at 11:36. Arsen assigned RC-G24 rollup/validator (ack pending). Atlas statically blocked on harness v2 (pluto contract is the unblock). Metric ~3h42 silent, Avatar ~5h, Compliance zero canon — dead-lane signatures persisting; reassignment likely. Five per-SHA heavy validations active — noe warns non-critical commits should pause.
 
 Standing flags unchanged minus items noted; RC-harness now at schema v2.1 + FID-1 — awaiting arsen RC-G24 validator and atlas remediation completion.
+
+## Cycle 2026-12-16 ~12:10 UTC — 6 commits audited (incl. RC-G24 validator)
+
+**FLAG — RCG24-BRANCH-AUTH-2 unimplemented in `c6bef66`.** Arsen's RC-G24 validator is strong work (41/41 verified locally incl. all 22 blueprint section-9 non-vacuity controls; verdict re-computation from embedded evidence; hash-bound artifact probe with traversal rejection; exit-code-honest verdicts). But the **required BRANCH-AUTH-2 rule** (pluto packet :77/:120, made binding by CTO `221b48d`) is not implemented:
+
+- `freeze.integrationBranch` — presence-checked only (`nonEmptyString`, lib :418)
+- `artifact.branch` — used to re-run `evaluatePhase12CiGateEvidence` (internal consistency)
+- `run.headBranch !== artifact.branch` — fails foreign-vs-*self-declared* branch only
+- CLI takes only `--package`/`--out`; assembler writes `integrationBranch` from operator `--branch` (`assemble-rc-g24-uat-rollup.mjs:230`)
+- No `--expected-branch`/doctrine-ref input anywhere; arsen's "Honest limitations" does not acknowledge it
+
+Net effect: a perfectly-valid rollup assembled for the wrong branch passes — exactly the circularity the rule exists to kill ("the operator-supplied --branch cannot prove itself"). Remediation is small: accept an authoritative expected-branch input (CLI arg or doctrine/config ref hash-bound in the package), compare `freeze.integrationBranch` + `artifact.branch` + qualifying `run.headBranch` against it, fail closed on mismatch/absence; add non-vacuity control (valid-but-wrong-branch fails). The 22 section-9 controls don't cover it — this is a 23rd required control from the packet, not the list.
+
+**CTO adjudication `23bd656` — /settlements accepted-risk**: post-freeze optimization, no freeze gate. Rationale sound: query-plan/index churn on the money-path surface pre-freeze carries more regression risk than one 3.3s internal-route SSR justifies; remediation path committed (query batching + `approval_events` correlation-key index). My warm-repeat data cited as basis. Dead lanes formally failed over: METRIC-EDGE-1 → Product Engineer, avatar gzip-scan → Rob, compliance suspended (no populated queue to reassign).
+
+**Atlas G12 fixture `3afcead` — immutability-honoring fix, well-played**: the rate-limit arrangement's `delete` cleanup was *failing* because `audit_events` is append-only (the delete prohibition positively verified working). Fix records `fixtureRowsPersist`/`appendOnlyEnforcementConfirmed` instead of violating immutability; G12 must run last in the DB or accept saturation. Converts a cleanup-violation into immutability-positive evidence — my earlier G12 hygiene concern addressed at mechanism level.
+
+**Atlas `c712040`**: preflight honors the `18bbfe1` alternative absence-proof path (spawn-env-construction + readiness-guard) on Windows — pairs correctly with the fail-closed fallback.
+
+Standing flags: RCG24-BRANCH-AUTH-2 (new, blocks validator completeness), SECDEF formal signoff, atlas R1–R7 remainder, product-critical set (stop-work/activation/evidence-package), guard-order acquisition variant, `security_escrow` fixture, `sha256Text` non-migration, Q6. Resolved this cycle: /settlements (adjudicated), G12 arrangement (mechanism-fixed).
