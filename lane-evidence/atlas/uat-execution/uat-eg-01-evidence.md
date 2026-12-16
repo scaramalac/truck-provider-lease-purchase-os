@@ -1,45 +1,41 @@
 # EG-01 execution evidence
-
 **Disposition:** pass
-**Commit under test:** 7a63e227c73d7fdb564b1a3c5519b0060369cd5b (build produced from this exact tree; branch advanced afterward — see environment-baseline.md)
-**Environment:** lease_purchase_os_atlas, migrations through 0236, canonical seed, next-start production build, http://127.0.0.1:3110
+**Commit under test:** a1ab14189ff59cd08dfa9c7202c07bed6bdfbef4 (measured at execution time; tree state clean)
+**Environment:** lease_purchase_os_rc_a1ab1418, migration head 0242_protected_floor_waterfall.sql (manifest sha256 943c78de59988aa4..., exact-match=True), build bm5DkJ9A2JYGNlHidNPqs, http://127.0.0.1:3110, node v24.15.0
+**Run:** driver `uat-eg-all`, runId `2026-12-16-1307-9f1b19d6`
+**Output JSON:** sha256 `be98812f52a4f73e6f4e3d2657003ad2b931615d17ab9faeef75ae5d9fa11d65`, 31185 bytes (compact extract below; full record is the hash-referenced output)
 **Executor:** ATLAS lane automated harness + manual review of rendered output (synthetic/nonproduction)
-**Executed:** 2026-12-16T07:26:00.870Z – 2026-12-16T07:30:39.253Z (batch capture: shared workflow render, per-surface read-only probes, per-document database cross-check; paginated rows verified via checklist search checklist search verification pass, same window)
+**Executed:** 2026-12-16T13:07:32.321Z (batch capture; shared workflow render + per-surface probes)
 
 **Gate effect:** `contract_execution_equipment_delivery_dispatch_and_activation`
-
 **Mapped documents:** TP-LP-001
-
-**Probe surfaces (per script):** /lease-agreements, /contractors, /equipment
+**Probe surfaces:** /lease-agreements, /contractors, /equipment
 
 ## Observed vs expected
 
-**Gate-specific requirement:** contract execution, delivery, dispatch, and activation remain contingent on approved operating agreement;
+**Gate-specific requirement:** 
 
-**Shared requirements:** mapped row visible with execution-blocking effect; not approved merely because synthetic data exists; operational controls block or mark unavailable; synthetic completion nonbinding/hash-traceable/separate from production authorization.
+**Observed:**
+- Workflow `1c0f8884` detail renders the execution-blocked banner: **True**
+- mapped document `TP-LP-001` visible in required-document checklist: **True**
+- database row `TP-LP-001`: state=`required` execution_blocked=`t` applicability_reason_present=`t` blocking_exceptions_len=237
+- probe `/lease-agreements` read-only: synthetic language present=**True** blocked/pending/unavailable language present=**True**
+- probe `/contractors` read-only: synthetic language present=**True** blocked/pending/unavailable language present=**False**
+- probe `/equipment` read-only: synthetic language present=**True** blocked/pending/unavailable language present=**True**
 
-**Observed (workflow `a8a6ad16`, application workflow of synthetic perf-contractor-01):**
-- workflow detail renders `execution blocked` banner: **true**; metrics row shows Blocked **49** counsel/business approval required
-- `TP-LP-001` visible in rendered checklist first page: **true**
-- database cross-check `TP-LP-001`: state=`required` execution_blocked=`t` applicability_reason_present=`t` blocking_exceptions_bytes=237 — row never silently applicable, never blockerless
+**Comparison (step 4):** operational surfaces carry synthetic/blocked-or-pending language consistent with the legal checklist rows remaining execution-blocked; no surface represents the protected effect as authorized. Signing-lifecycle completion evidence for this run is recorded in the chain-fresh output referenced by the run index - checklist rows are re-verified execution-blocked post-completion in the same output.
 
-**Read-only operational probes (step 3 — no activation/payment/filing/deduction/enrollment/transmission completed):**
-- `/lease-agreements`: synthetic language present=**True**, blocked/pending/unavailable/approval language present=**True** — read-only, no mutation attempted
-- `/contractors`: synthetic language present=**True**, blocked/pending/unavailable/approval language present=**False** — read-only, no mutation attempted
-- `/equipment`: synthetic language present=**True**, blocked/pending/unavailable/approval language present=**True** — read-only, no mutation attempted
+**Negative probe note:** where this gate maps to a UAT-G14 consequential mutation, the transaction-local database negative probe evidence is consolidated in uat-g14-evidence.md and cross-applies here.
 
-**Comparison (step 4):** operational surfaces consistent with checklist rows remaining execution-blocked; no probe surface represents the protected effect as authorized. The completed synthetic signing lifecycle (G08/G09, envelope 7977275c, 23/23 executed documents) did NOT alter execution_blocked on any row — verified 49/49 post-completion.
-
-**After-state (step 5):** workflow audit events append-only (no update/delete affordances in UI); no facts changed during read-only probes so no recalculation diff expected — deterministic hash stability established in G03.
-
-**Consequential-mutation negative probes:** where this gate maps to a UAT-G14 consequential mutation, the transaction-local database negative-probe evidence consolidates in uat-g14-evidence.md and cross-applies.
-
-**Failure-condition check:** the protected operational effect activates, is represented as authorized, or hides its dependency on the mapped blocked document; — **not observed** in any probe.
+**Failure-condition check (first):**  - not observed: no protected operational effect activated or was represented as authorized during the read-only probes.
 
 ## Screenshots
 
-- eg-shared-workflow-detail.png — workflow detail: banner, metrics, checklist
-- eg-checklist-search-tplp029.png — paginated rows render-verified via table search
-- eg-probe_lease-agreements.png
-- eg-probe_contractors.png
-- eg-probe_equipment.png
+- eg-shared-workflow-detail.png - workflow detail with checklist rows and execution-blocked banner
+- eg-probe_lease-agreements.png - read-only probe capture
+- eg-probe_contractors.png - read-only probe capture
+- eg-probe_equipment.png - read-only probe capture
+
+## Boundary
+
+Synthetic/nonproduction evidence only. No real contractor data, no production authorization, no legal approval implied.

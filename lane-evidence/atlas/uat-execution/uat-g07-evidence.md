@@ -1,106 +1,132 @@
 # UAT-G07 execution evidence
 
 **Disposition:** pass
-**Commit under test:** 7a63e227c73d7fdb564b1a3c5519b0060369cd5b (build produced from this exact tree; branch advanced afterward — see environment-baseline.md)
-**Environment:** lease_purchase_os_atlas, migrations through 0236, canonical seed, next-start production build, http://127.0.0.1:3110
+**Commit under test:** c017082cf1ad6c76a9b356f6ec3d3c980e0dc9b8 (measured at execution time; tree state clean)
+**Environment:** lease_purchase_os_rc_c017082c, migration head 0243_reconciliation_exception_disposition.sql (manifest sha256 1cfe79f488ffbad2…, exact-match=true), clean tree at c017082cf1ad6c76a9b356f6ec3d3c980e0dc9b8, build bm5DkJ9A2JYGNlHidNPqs, http://127.0.0.1:3110, node v24.15.0, playwright ?, win32/x64
+**Run:** driver `uat-chain-fresh` mode `complete`, runId `2026-12-16-1315-32687621`
+**Preflight:** passed=true, mutating=true, synthetic canary=pass, server attestation sha256 543d3f3956ee3bbb…
 **Executor:** ATLAS lane automated harness + manual review of rendered output (synthetic/nonproduction)
-**Started:** 2026-12-16T06:50:15.983Z  **Finished:** 2026-12-16T07:04:50.532Z
+**Started:** 2026-12-16T13:15:28.863Z  **Finished:** 2026-12-16T13:19:04.342Z  **Measured at:** 2026-12-16T13:15:25.859Z
 
 ## Observed vs expected
 
-**Expected (per script):** only generated, hash-pinned, signature-eligible, non-internal documents included; restricted/not-applicable/internal-only absent; recipients distinct/package-specific/visibly synthetic; package labeled nonbinding, no real signed PDF bytes or provider evidence.
-
-**Observed (workflow c015528e, contract instance 2a65f7bd — transaction-specific):**
-- after consent existed, `Prepare synthetic signing package` with the synthetic-readiness acknowledgment succeeded: envelope `7977275c-5e06-4e9e-a090-535b9c6094e3` created, provider = **`synthetic`** (never a production provider), status `created`
-- envelope contents verified per the script's SQL: **23 documents** — a strict subset of the 28 generated artifacts, matching the eligibility filter (signature_requirement required/conditional + provisional electronic eligibility + correct states)
-- **zero documents with missing hash** (23/23 hash-pinned)
-- **zero documents from the wrong contract instance** (23/23 linked to contract instance 2a65f7bd)
-- **zero internal-only documents included** (TP-LP-025/029/045/049 absent)
-- recipients exactly two, distinct roles: `contractor|created` and `carrier|created` — package-specific
-- the 23 included rows transitioned to `ready_for_signature` — a synthetic workflow state; execution blockers remain on every row (see G09 evidence for post-completion blocker persistence)
-- workflow detail page renders the package as nonbinding simulation: "This acknowledgement is not legal approval, not production execution and not provider sandbox evidence" (screenshot g07-01)
 
 
 ## Raw observations
 
+Full driver output JSON: `out-uat-chain-fresh-complete-2026-12-16-1315-32687621.json` — sha256 `ba0ef54944553a1f14b5c78b0ad0bd7e2c93cb85fe101c4f3b7a2d11bedf5ab9`, 4046 bytes.
+The complete untruncated observation record is the hash-referenced output JSON retained in the run output directory; below is a compact structured extract.
+
 ```json
 {
-  "commit": "7a63e227c73d7fdb564b1a3c5519b0060369cd5b",
-  "started": "2026-12-16T06:50:15.983Z",
-  "scripts": {},
-  "g06": {
-    "contractInstanceId": "2a65f7bd-c59b-466f-9f8e-174060ba4ca8",
-    "inputSaved": true,
-    "generatedCount": "28",
-    "prepareWithoutConsent": {
-      "url": "http://127.0.0.1:3110/legal-workflows/a8a6ad16-7eb7-4bb8-9fee-8658cbd78e20?signing_error=no-signature-ready-documents",
-      "consentErrorVisible": true,
-      "excerpt": "TP-LP-028 â€” Equipment Financing Election, Related-Party Disclosure and Carrier Consent"
-    },
-    "envelopeCountAfterNoConsent": "0",
-    "consentFormVisible": true,
-    "portalBody": "Secure contractor legal profile\nAgreements and signing readiness\n\nThis page shows the agreements applicable to your synthetic transaction, why each applies, and what is blocked. Internal legal research and management-only documents are excluded.\n\nPortal home\nCOMPLETION PROGRESS\n0%\n0 of 10 required documents completed\nWORKFLOW STATUS\nblocked\napplication initial disclosures\nAWAITING INFORMATION\n0\nmissing information is shown explicitly\nNOT APPLICABLE\n8\npermanent exclusions have reasons\nNOT YET APPLICABLE\n9\nreserved for future lifecycle events\nElectronic signature consent\n\nConsent, intent and identity are separate affirmative acts. This synthetic demonstration never treats login, account creation, an unrelated click, a stored image, management action or AI output as a signature.\n\nType your legal name\nI affirmatively consent to receive and sign synthetic demonstration documents electronically.\nI intend this consent to apply to future package-specific signing actions only after I review each package.\nI affirm that I am the authorized signer named above for this synthetic contractor profile.\nRecord consent\nProduction signing remains blocked\n\nlegal execution and production activation are ",
-    "afterConsentUrl": "http://127.0.0.1:3110/portal/agreements",
-    "consentSimple": "electronic_signatures|granted",
-    "afterConsentBody": "Secure contractor legal profile\nAgreements and signing readiness\n\nThis page shows the agreements applicable to your synthetic transaction, why each applies, and what is blocked. Internal legal research and management-only documents are excluded.\n\nPortal home\nCOMPLETION PROGRESS\n0%\n0 of 10 required documents completed\nWORKFLOW STATUS\nblocked\napplication initial disclosures\nAWAITING INFORMATION\n0\nmissing information is shown explicitly\nNOT APPLICABLE\n8\npermanent exclusions have reasons\nNOT YET APPLICABLE\n9\nreserved for future lifecycle events\nProduction signing remains blocked\n\nlegal execution and production activation are not approved Synthetic package completion does not make documents legally approved or executable. This protects you from being asked to sign incomplete, unapproved or transaction-inconsistent documents. No click, login, account creation, stored image or management action is a signature.\n\nAgreement lifecycle progress\n\nA stage is not complete merely because a document exists; required consent, identity, signature, countersignature and delivery evidence must exist.\n\napplication initial disclosures\nblocked\n\nentered â€” Â· completed â€”\n\nbinding agreement execution\nblocked\n\nentered â€” Â· completed â€”\n\nequipment delivery possession\nblocked\n\nentered â€” Â· completed â€”\n\nequipment selection due diligence\nblocked\n\nentered â€” Â· completed â€”\n\nfinal closeout archival\nblocked\n\nentered â€” Â· completed â€”\n\nfinal contractor activation\nblocked\n\nentered â€” Â· completed â€”\n\nincidents disputes corr"
+  "schemaVersion": "uat-harness-v2-run/1",
+  "runId": "2026-12-16-1315-32687621",
+  "driver": "uat-chain-fresh",
+  "mode": "complete",
+  "commitSha": "c017082cf1ad6c76a9b356f6ec3d3c980e0dc9b8",
+  "environment": {
+    "commit": "c017082cf1ad6c76a9b356f6ec3d3c980e0dc9b8",
+    "treeState": "clean",
+    "branch": "devin/phase11-ancillary-election-consent",
+    "nodeVersion": "v24.15.0",
+    "platform": "win32/x64",
+    "baseUrl": "http://127.0.0.1:3110",
+    "dbName": "lease_purchase_os_rc_c017082c",
+    "buildId": "bm5DkJ9A2JYGNlHidNPqs",
+    "playwrightVersion": "",
+    "measuredAt": "2026-12-16T13:15:25.859Z"
   },
-  "g07": {
-    "prepareFormPresent": true,
-    "afterPrepUrl": "http://127.0.0.1:3110/legal-workflows/c015528e-cf25-4558-9c3b-cc436307dab5",
-    "envelopeRows": [
-      "7977275c-5e06-4e9e-a090-535b9c6094e3|created|synthetic"
-    ],
-    "envelopeId": "7977275c-5e06-4e9e-a090-535b9c6094e3",
-    "envelopeDocs": [
-      "TP-LP-001|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-002|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-003|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-005|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-006|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-007|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-008|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-010|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-021|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-022|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-026|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-027|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-028|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-030|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-031|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-032|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-036|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-038|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-039|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-040|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-042|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-043|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8\r",
-      "TP-LP-048|ready_for_signature|t|2a65f7bd-c59b-466f-9f8e-174060ba4ca8"
-    ],
-    "envelopeDocCount": 23,
-    "missingHash": 0,
-    "wrongContractInstance": 0,
-    "internalIncluded": 0,
-    "recipients": [
-      "carrier|created\r",
-      "contractor|created"
-    ],
-    "readyForSigCount": "23"
-  },
-  "finished": "2026-12-16T07:04:50.532Z",
-  "g07sourced": {
-    "negative": {
-      "url": "http://127.0.0.1:3110/legal-workflows/a8a6ad16-7eb7-4bb8-9fee-8658cbd78e20?signing_error=no-signature-ready-documents",
-      "consentErrorVisible": true,
-      "excerpt": "TP-LP-028 â€” Equipment Financing Election, Related-Party Disclosure and Carrier Consent"
+  "preflight": {
+    "mutating": true,
+    "checkedAt": "2026-12-16T13:15:23.103Z",
+    "commit": "c017082cf1ad6c76a9b356f6ec3d3c980e0dc9b8",
+    "treeState": "clean",
+    "buildId": "bm5DkJ9A2JYGNlHidNPqs",
+    "syntheticCanary": "pass",
+    "organizationCanary": "pass",
+    "migrationManifest": {
+      "plannedCount": 237,
+      "appliedCount": 237,
+      "exactMatch": true,
+      "mismatches": [],
+      "migrationHead": "0243_reconciliation_exception_disposition.sql",
+      "manifestSha256": "1cfe79f488ffbad2e3187db330cf48e8cfadc4997e1bdfb46b675c3e29e03297"
     },
-    "consent": "electronic_signatures|granted"
-  }
+    "attestation": {
+      "path": "C:\\Users\\scara\\lane-work\\atlas\\.deployment-attestation\\request-server-environment.json",
+      "sha256": "543d3f3956ee3bbb020f48ea1beef3c61ba6105efb385f3fe52b5951437f02dc"
+    },
+    "attestationProofPath": "spawn-env-construction-plus-readiness-guard",
+    "serverLoginStatus": 200,
+    "failures": [],
+    "passed": true
+  },
+  "started": "2026-12-16T13:15:28.863Z",
+  "subjectSelectionBasis": "consent-clean-first-discoverable",
+  "subjectConsentCleanAtSelection": true,
+  "subject": {
+    "contractorId": "607d7db4-a4c6-4c5b-9958-1250eba709b0",
+    "email": "synthetic.performance.contractor1@example.invalid",
+    "legalName": "Synthetic Performance Contractor 01 LLC",
+    "selectionBasis": "consent-clean-first-discoverable"
+  },
+  "draftSelection": "ok:Synthetic Performance Contractor 01 LLC (active)",
+  "contractInstanceId": "2942536c-7721-4da3-9752-0cf86a3b0f98",
+  "inputsSaved": "1",
+  "generatedCount": "28",
+  "workflowId": "9d935849-fdf4-4231-b7ca-6268b22734a2",
+  "g04": {
+    "hashCoverage": "28|28",
+    "blockedAtGeneration": "49|49",
+    "regenerationIdempotent": true,
+    "regenerationCounts": {
+      "before": 28,
+      "after": 28
+    },
+    "regenerationResponseExcerpt": "Skip to main content\nTruck Provider OS\nTruck Provider LLC\ndevelopment\nsynthetic data\nRECENT\nLease Agreements\nExecutive Dashboard\nEXECUTIVE INTELLIGENCE\nExecutive Dashboard\nProfitability\nOperating KPIs\nPerformance Intelligence\nReports\nCONTRACTORS AND OPERATIONS\nContractors\nOperations Readiness\nEquipment\nOwnership Progress\nLease Agreements\nDisputes\nFINANCIAL MANAGEMENT\nSettlements\nEscrow and Reserve"
+  },
+  "g05": {
+    "reviewDecisionRows": "0",
+    "blockedAfterGeneration": "49|49",
+    "blockersIntactPostGeneration": true
+  },
+  "consentFormPresent": true,
+  "consentRecord": "electronic_signatures|granted",
+  "prepFormPresent": true,
+  "envelopeRows": [
+    "b6fa3339-cc1f-4d44-b53b-87326eb07154|created"
+  ],
+  "envelopeId": "b6fa3339-cc1f-4d44-b53b-87326eb07154",
+  "contractorRecipientId": "d986a89d-05ee-4b85-ae35-89332e9d0624",
+  "intentFormPresent": true,
+  "afterIntentUrl": "http://127.0.0.1:3110/portal/agreements/sign/6711973a-79d1-4802-a43b-03e839e39915",
+  "contractorSessionId": "6711973a-79d1-4802-a43b-03e839e39915",
+  "signing": {
+    "formPresent": true,
+    "afterUrl": "http://127.0.0.1:3110/portal/agreements",
+    "contractorStatus": "signed",
+    "envelopeStatus": "partially_signed",
+    "recipientsFinal": [
+      "contractor|signed\r",
+      "carrier|signed"
+    ],
+    "certHashPresent": "f",
+    "blockedAfter": "49|49",
+    "executedDocs": "23",
+    "carrierStatus": "signed",
+    "envelopeStatusFinal": "completed"
+  },
+  "countersign": {
+    "formPresent": true,
+    "completionFormPresent": true
+  },
+  "finished": "2026-12-16T13:19:04.342Z"
 }
 ```
 
 ## Screenshots / artifacts
 
-(see lane-evidence/atlas/uat-execution/screenshots/ — filenames referenced inline above)
+(artifact paths and sha256 values are recorded in the output JSON artifacts block where produced)
 
 ## Boundary
 

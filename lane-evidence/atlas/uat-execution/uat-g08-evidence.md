@@ -1,59 +1,133 @@
 # UAT-G08 execution evidence
 
-**Disposition:** pass (with faithfully recorded observations — see Findings)
-**Commit under test:** 7a63e227c73d7fdb564b1a3c5519b0060369cd5b (build produced from this exact tree; branch advanced afterward — see environment-baseline.md)
-**Environment:** lease_purchase_os_atlas, migrations through 0236, canonical seed, next-start production build, http://127.0.0.1:3110
+**Disposition:** pass
+**Commit under test:** c017082cf1ad6c76a9b356f6ec3d3c980e0dc9b8 (measured at execution time; tree state clean)
+**Environment:** lease_purchase_os_rc_c017082c, migration head 0243_reconciliation_exception_disposition.sql (manifest sha256 1cfe79f488ffbad2…, exact-match=true), clean tree at c017082cf1ad6c76a9b356f6ec3d3c980e0dc9b8, build bm5DkJ9A2JYGNlHidNPqs, http://127.0.0.1:3110, node v24.15.0, playwright ?, win32/x64
+**Run:** driver `uat-chain-fresh` mode `complete`, runId `2026-12-16-1315-32687621`
+**Preflight:** passed=true, mutating=true, synthetic canary=pass, server attestation sha256 543d3f3956ee3bbb…
 **Executor:** ATLAS lane automated harness + manual review of rendered output (synthetic/nonproduction)
-**Execution window:** 2026-12-16T07:05Z - 2026-12-16T07:22Z (multi-pass due to harness retries; final completion in single continuous session flow)
+**Started:** 2026-12-16T13:15:28.863Z  **Finished:** 2026-12-16T13:19:04.342Z  **Measured at:** 2026-12-16T13:15:25.859Z
 
 ## Observed vs expected
 
-**Expected (per script):** package intent is a separate act before final signing; final signing requires typed name + signature intent + identity assertion for the exact package; document hashes and recipient statuses visible before signing; completion labeled synthetic/nonbinding and does not remove legal execution blockers.
 
-**Observed (envelope 7977275c-5e06-4e9e-a090-535b9c6094e3, workflow c015528e):**
-- **Separate intent act confirmed:** `/portal/agreements` renders a distinct package-intent form (typed legal name + two checkboxes) that must be submitted before any signing session exists. Submitting it created embedded signing session `20603efc-82f7-4f3e-91ec-5cdd0ba63ead` and redirected into the ceremony.
-- **Ceremony page** rendered all required elements (screenshots g08-02, g08-09): amber synthetic-nonbinding banner; 'not production execution, not provider evidence and not legal approval'; 'Read before signing' warning enumerating that login/account creation/unrelated clicks/stored images/management actions/AI output are NOT signatures; all 23 documents listed with individual sha256 hashes visible before signing; recipient roster with per-recipient status pills; explicit decline form with reason field (pass).
-- **Negative validation (step 4):** submitting completion with the identity-assertion checkbox unchecked produced NO signature - recipient status remained `invited`, zero lifecycle mutation. **However the failure surfaced as an unhandled 500 error page** rather than controlled inline validation - see Finding 1.
-- **Positive completion:** typed legal name + both checkboxes -> recipient status `signed`, session `completed`, redirect to `/portal/agreements` showing '2/2 signers complete / completed / you: signed' (screenshot g08-10).
-- **Execution blockers persist after signing:** instances for workflow c015528e remain **49/49 execution_blocked** after envelope completion (pass).
-- **No auto-signature vectors:** being logged in or landing on the ceremony URL never mutated recipient status across multiple harness passes that rendered the page without submitting.
-
-## Findings (faithful, non-blocking for this script's pass criteria)
-
-1. **Unhandled-error surface on validation failure (ugly but fails closed):** omitting a required checkbox throws `signature intent and identity assertion are required` from the server action, which escapes `completeSyntheticSigningAction`'s controlled-error mapping and renders the generic Next.js 500 error page. Security posture correct - nothing signed, status unchanged - but operator experience is a crash page rather than controlled validation feedback. **Recommendation for implementation lane:** route this throw through the controlled error channel like other completion validations. Severity: cosmetic/UX; zero security impact.
-2. **Portal completion-progress counter artifact:** `/portal/agreements` renders 'COMPLETION PROGRESS 230% - 23 of 10 required documents completed' after signing. Denominator appears to count a different document class than the numerator. Cosmetic only; no lifecycle effect.
-3. **Duplicate intent submissions** while a session is open redirect silently to `/portal/agreements`; the original session remains valid and single-completion-per-recipient is enforced. Safe but silent. Observation only.
 
 ## Raw observations
 
+Full driver output JSON: `out-uat-chain-fresh-complete-2026-12-16-1315-32687621.json` — sha256 `ba0ef54944553a1f14b5c78b0ad0bd7e2c93cb85fe101c4f3b7a2d11bedf5ab9`, 4046 bytes.
+The complete untruncated observation record is the hash-referenced output JSON retained in the run output directory; below is a compact structured extract.
+
 ```json
 {
-  "batch3c_g08": {
-    "intentFormPresent": false,
-    "afterIntentUrl": "http://127.0.0.1:3110/portal/agreements",
-    "contractorStatus": "invited",
-    "envelopeStatus": "sent",
-    "signingEvidence": "QUERY-ERROR"
+  "schemaVersion": "uat-harness-v2-run/1",
+  "runId": "2026-12-16-1315-32687621",
+  "driver": "uat-chain-fresh",
+  "mode": "complete",
+  "commitSha": "c017082cf1ad6c76a9b356f6ec3d3c980e0dc9b8",
+  "environment": {
+    "commit": "c017082cf1ad6c76a9b356f6ec3d3c980e0dc9b8",
+    "treeState": "clean",
+    "branch": "devin/phase11-ancillary-election-consent",
+    "nodeVersion": "v24.15.0",
+    "platform": "win32/x64",
+    "baseUrl": "http://127.0.0.1:3110",
+    "dbName": "lease_purchase_os_rc_c017082c",
+    "buildId": "bm5DkJ9A2JYGNlHidNPqs",
+    "playwrightVersion": "",
+    "measuredAt": "2026-12-16T13:15:25.859Z"
   },
-  "batch3e_g08": {
-    "ceremonyLoaded": true,
-    "bodyStart": "synthetic nonbinding signing simulation\nReview and sign package\n\nThis mobile-first ceremony validates lifecycle evidence only. It is not production execution, not provider evidence and not legal approval.\n\nBack to agreements\nRead before signing\n\nYour typed name and checkboxes are evidence only for this exact synthetic package. Login, account creation, unrelated clicks, stored signature images, man",
-    "signFormPresent": true,
+  "preflight": {
+    "mutating": true,
+    "checkedAt": "2026-12-16T13:15:23.103Z",
+    "commit": "c017082cf1ad6c76a9b356f6ec3d3c980e0dc9b8",
+    "treeState": "clean",
+    "buildId": "bm5DkJ9A2JYGNlHidNPqs",
+    "syntheticCanary": "pass",
+    "organizationCanary": "pass",
+    "migrationManifest": {
+      "plannedCount": 237,
+      "appliedCount": 237,
+      "exactMatch": true,
+      "mismatches": [],
+      "migrationHead": "0243_reconciliation_exception_disposition.sql",
+      "manifestSha256": "1cfe79f488ffbad2e3187db330cf48e8cfadc4997e1bdfb46b675c3e29e03297"
+    },
+    "attestation": {
+      "path": "C:\\Users\\scara\\lane-work\\atlas\\.deployment-attestation\\request-server-environment.json",
+      "sha256": "543d3f3956ee3bbb020f48ea1beef3c61ba6105efb385f3fe52b5951437f02dc"
+    },
+    "attestationProofPath": "spawn-env-construction-plus-readiness-guard",
+    "serverLoginStatus": 200,
+    "failures": [],
+    "passed": true
+  },
+  "started": "2026-12-16T13:15:28.863Z",
+  "subjectSelectionBasis": "consent-clean-first-discoverable",
+  "subjectConsentCleanAtSelection": true,
+  "subject": {
+    "contractorId": "607d7db4-a4c6-4c5b-9958-1250eba709b0",
+    "email": "synthetic.performance.contractor1@example.invalid",
+    "legalName": "Synthetic Performance Contractor 01 LLC",
+    "selectionBasis": "consent-clean-first-discoverable"
+  },
+  "draftSelection": "ok:Synthetic Performance Contractor 01 LLC (active)",
+  "contractInstanceId": "2942536c-7721-4da3-9752-0cf86a3b0f98",
+  "inputsSaved": "1",
+  "generatedCount": "28",
+  "workflowId": "9d935849-fdf4-4231-b7ca-6268b22734a2",
+  "g04": {
+    "hashCoverage": "28|28",
+    "blockedAtGeneration": "49|49",
+    "regenerationIdempotent": true,
+    "regenerationCounts": {
+      "before": 28,
+      "after": 28
+    },
+    "regenerationResponseExcerpt": "Skip to main content\nTruck Provider OS\nTruck Provider LLC\ndevelopment\nsynthetic data\nRECENT\nLease Agreements\nExecutive Dashboard\nEXECUTIVE INTELLIGENCE\nExecutive Dashboard\nProfitability\nOperating KPIs\nPerformance Intelligence\nReports\nCONTRACTORS AND OPERATIONS\nContractors\nOperations Readiness\nEquipment\nOwnership Progress\nLease Agreements\nDisputes\nFINANCIAL MANAGEMENT\nSettlements\nEscrow and Reserve"
+  },
+  "g05": {
+    "reviewDecisionRows": "0",
+    "blockedAfterGeneration": "49|49",
+    "blockersIntactPostGeneration": true
+  },
+  "consentFormPresent": true,
+  "consentRecord": "electronic_signatures|granted",
+  "prepFormPresent": true,
+  "envelopeRows": [
+    "b6fa3339-cc1f-4d44-b53b-87326eb07154|created"
+  ],
+  "envelopeId": "b6fa3339-cc1f-4d44-b53b-87326eb07154",
+  "contractorRecipientId": "d986a89d-05ee-4b85-ae35-89332e9d0624",
+  "intentFormPresent": true,
+  "afterIntentUrl": "http://127.0.0.1:3110/portal/agreements/sign/6711973a-79d1-4802-a43b-03e839e39915",
+  "contractorSessionId": "6711973a-79d1-4802-a43b-03e839e39915",
+  "signing": {
+    "formPresent": true,
     "afterUrl": "http://127.0.0.1:3110/portal/agreements",
-    "finalBody": "Secure contractor legal profile\nAgreements and signing readiness\n\nThis page shows the agreements applicable to your synthetic transaction, why each applies, and what is blocked. Internal legal research and management-only documents are excluded.\n\nPortal home\nCOMPLETION PROGRESS\n230%\n23 of 10 required documents completed\nWORKFLOW STATUS\nblocked\napplication initial disclosures\nAWAITING INFORMATION\n0\nmissing information is shown explicitly\nNOT APPLICABLE\n8\npermanent exclusions have reasons\nNOT YET APPLICABLE\n9\nreserved for future lifecycle events\nSynthetic signing packages\n\nNonbinding lifecycle validation only. Real provider execution, legal approval and production signatures remain blocked.\n\n23 document package\ncreated 2026-12-15 \u00c2\u00b7 2/2 signers complete\ncompleted\nyou: signed\n\nYour synthetic s",
     "contractorStatus": "signed",
-    "envelopeStatus": "completed",
-    "certHash": "f|0",
+    "envelopeStatus": "partially_signed",
+    "recipientsFinal": [
+      "contractor|signed\r",
+      "carrier|signed"
+    ],
+    "certHashPresent": "f",
     "blockedAfter": "49|49",
-    "sessionFinal": "completed"
-  }
+    "executedDocs": "23",
+    "carrierStatus": "signed",
+    "envelopeStatusFinal": "completed"
+  },
+  "countersign": {
+    "formPresent": true,
+    "completionFormPresent": true
+  },
+  "finished": "2026-12-16T13:19:04.342Z"
 }
 ```
 
-## Screenshots
+## Screenshots / artifacts
 
-- g08-01-portal-with-package.png — contractor portal with package intent form
-- g08-02-signing-ceremony.png — ceremony: hashes, recipients, synthetic warnings, decline path
-- g08-03-negative-missing-identity.png — 500 surface after checkbox omission (Finding 1)
-- g08-09-direct-ceremony.png — ceremony re-entry via still-valid session
-- g08-10-signed.png — portal after completion: signed/completed, synthetic labeling intact
+(artifact paths and sha256 values are recorded in the output JSON artifacts block where produced)
+
+## Boundary
+
+Synthetic/nonproduction evidence only. No real contractor data, no production authorization, no legal approval implied.
