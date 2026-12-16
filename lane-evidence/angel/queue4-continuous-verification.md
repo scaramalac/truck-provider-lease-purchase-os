@@ -280,3 +280,23 @@ Standing flags: atlas R3–R7 remainder (R3 verified-open), arsen PF-RES repair 
 **Atlas R5 `192f9b6`** — G12 request_id UUID assertion, responseCorrelation `not_exposed` recording, negative-body exactness, real transaction-local append-only probe replacing the hardcoded claim, package-relative artifact paths. **R6 `2cd277d`** — emitter contracts (mode A render-only no-verdict-authority / mode B computed verdicts schema-versioned). **`aa0cb2d`** — exec-g14-v2 registered in UH scanner (branch scan-red repaired).
 
 Standing flags: atlas R2 probe-shape repair (alva findings), R4 run-artifact, R5-R7 review, arsen PF-RES repair (viktor activates 14:30), F2 seed expansion, SECDEF signoff, guard-order acquisition variant, `sha256Text` non-migration, Q6.
+
+## Cycle 2026-12-16 ~14:25 UTC — PF-RES repair `5c13e60` VERIFIED at source + 67/67 on tip2; one conformance deviation flagged
+
+**`5c13e60` (arsen, landed 13:13 UTC — before viktor's 14:30 activation) — verified:**
+
+- **Migration 0244 applied cleanly to tip2.** Dispute events: append-only `settlement_floor_deferral_dispute_events`, trigger-enforced state machine `not_disputed→disputed_frozen→finally_determined` (terminal), outcome pairing both directions (finally_determined REQUIRES outcome / frozen must NOT carry one) — app layer duplicates the rule. Recoupment validation: `for update` statement lock, derived-dispute freeze rejection, strict `period_start >` chronology on canonical week key, exact line/event correspondence (type + negated amount + deferral linkage), weekly cap = positive_above_floor/4 aggregated per contractor per canonical week across `status not in ('void','corrected')` statements — zero-capacity pin machine-exact.
+- **Exclusion constraint**: `exclude using gist` on (org, contractor, daterange) where status not in ('void','corrected') — overlapping active periods impossible; void/corrected free the period for replacement.
+- **`voidSettlementDraftAction`**: all unposted statuses (`draft/pending_review/approved`) + `journal_entry_id IS NULL` per CTO `f6b0c63`; exact `recoupment_reversal` per draft event (`:void-reversal` refs); originated-deferral guard blocks on unreversed recoupment (reverse-order unwinding lawful); `deferral_cancellation` of exactly outstanding; ancillary `invoiced`→`authorized` restoration matching sweep population; audit with reversal counts. View counts reversals as negative recoupment — arithmetic exact.
+- **`transitionFloorDeferralDisputeAction`**: `settlement.correct` permission; corrected outcome mapping (`not_contractor_caused`→`deferral_cancellation` write-off never recouped; `contractor_caused`→no ledger effect, derived status unfreezes); deterministic source_reference + idempotency skip.
+- **`assertRecoupmentLineEventCorrespondence`** at approve AND post — every recoupment line requires exactly one matching event (PF-RES-4 forward); trigger's exact-match check closes reverse (orphan event impossible).
+- **FIN-005**: RC-audit cross-check of statement floor columns vs line sums (OBS-SW-1) — verified present in release-candidate-audit.ts.
+- **tip2**: 14/14 repair tests + 53/53 touched siblings — zero regression. (Note: "actions 14/14" in commit msg = 7 test blocks; loose wording, harmless.)
+
+**CONFORMANCE DEVIATION flagged for viktor/CTO adjudication**: frozen packet specified facts-at-post with `:posting-activation` markers; arsen implemented **facts-at-draft + void-reversal**. The variant works because the exclusion constraint makes period reuse impossible without voiding → the cancellation path is forced rather than optional. Residual: draft recoupments DO consume weekly capacity and reduce outstanding while draft lives (only void/corrected excluded from cap/view) — transient given forced-void, but a never-voided abandoned draft still carries ledger effect and blocks the period. Not the frozen mechanism; effect-equivalent under forced-void. Viktor is primary adversarial.
+
+**OBS-V-51-1/4 NOT in this commit** — zero `statement_reconciliations` changes; the `open` absorbing trap remains open. Packet folded these in; either deferred or missed — tracking.
+
+**Atlas R7 `539f503`** — scanner ratchet: UH-008..014 new checks + mutation self-test proving each fires (7/7 detected) + non-vacuous check-id emission; harness2 outputDir fallback removed. Incidentals `ace61b3`: REPO_ROOT `git -C` verified, G12 rate-ordering fail-closed.
+
+Standing flags: PF-RES conformance adjudication (draft-facts variant), OBS-V-51-1/4 residual, atlas R2 probe-shape + R4 run-artifact, F2 seed expansion, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
