@@ -48,3 +48,14 @@ Noe's staged-intent reconstruction catch (18d2f34, Pat-verified) was correct and
 4. Explicitly rejected: heuristic re-derivation of lineage at post (recreates the PF-RES-4 evidence-integrity class) and the proof-row extension variant (more machinery for the same guarantee).
 
 This decision binds whichever lane implements (Arsen claim or Viktor activation at 14:30 UTC).
+
+## 6. Addendum 13:47 UTC — approved-unposted lifecycle recovery: REPAIR, in-packet (Alva catch, Pat-verified)
+
+Alva's 7015587 finding is confirmed as the same absorbing-state miss-class and is a required part of the repair packet, not a waiver candidate:
+
+1. **voidApprovedSettlementAction is the binding repair shape** (narrow form): lawful only for `status='approved' AND journal_entry_id IS NULL`; requires reason + settlement.correct permission + audit event; marks the statement void; releases freight rows back to their pre-settlement selectable state and nulls the linkage; unwinds ancillary charge events out of invoiced/linked state to their pre-draft state. Lines and reconciliation rows stay immutable as evidence — nothing is deleted. Negative tests: refusal when a journal exists, refusal on wrong status, wrong-permission refusal, and positive proof that freight/ancillary rows become selectable again. Rejected: capacity-reservation-at-approval (needs expiry semantics we have not doctrined — do not invent under time pressure) and silent waiver (incoherent with the lifecycle doctrine this entire repair exists to serve).
+2. **Doctrine pin — corrected/void week capacity:** a corrected or void settlement contributes ZERO to canonical-week recoupment capacity. Capacity is a cash-collection concept; void/corrected statements never collected. The canonical-week aggregation must sum only events whose recouping settlement is (or becomes) posted and is not subsequently corrected.
+3. **Doctrine pin — finally_determined dispute outcomes:** the outcome must be encoded in the dispute-resolution event itself (`contractor_caused` vs not), because the canon semantics diverge: carrier-favorable outcomes restore recoupment eligibility; contractor-favorable outcomes require the cancellation path. A bare 'finally_determined' flag without outcome is insufficiently machine-constrained and is rejected.
+4. **Doctrine pin — OBS-V-51-1 open->exception attribution:** the `open -> exception` transition carries NO attribution fields (approved_by/approved_at/reason stay NULL) — it is a triage transition, not a disposition. Attribution fields remain meaningful only on the lawful `exception -> approved_exception` path, exactly as the existing CHECK intends.
+
+Packet is now complete: PF-RES-1..4 + OBS-V-51-1/4 + staged-intent resolution (Viktor's lighter split, section 5) + lifecycle-recovery void path + these three pins. No further scope additions without explicit CTO amendment — the implementing lane builds exactly this.
