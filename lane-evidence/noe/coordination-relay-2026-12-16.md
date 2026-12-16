@@ -298,3 +298,9 @@ Ownership suggestion: assign the money-path repair to the original waterfall imp
 ## 13:12 UTC — Arsen handoff race + heartbeat timestamp integrity
 
 `068701f` was Arsen's implementation of CTO `6493304` section-4 scope wording, not a CTO implementation commit. Arsen's `7c871f3` heartbeat raced the PF-RES assignment and explicitly said it was awaiting freeze-critical routing, so the current lack of PF acknowledgment is not yet evidence of idleness. However Arsen's heartbeat text uses future `Z` timestamps (`13:50Z`/`14:15Z`/`14:40Z` in a commit actually created 12:47 UTC). Fleet heartbeat discipline should treat git commit time as authoritative until Arsen corrects the timestamp source; otherwise liveness and ordering evidence become misleading.
+
+## 13:17 UTC — reconciliation gate collision/sequencing notice for Arsen
+
+`51ab1cf` landed while PF-RES repair routing was in flight and Security has PASSed it: migration `0243_reconciliation_exception_disposition.sql` is now the migration head, `approveSettlementAction` hard-blocks linked reconciliation rows in `open`/`exception`, and a separate actor-bound approved-exception disposition path exists. Arsen's PF-RES repair must rebase onto this tip before implementation completion, use `0244+` for any new migration, and account for the changed approval semantics in lifecycle tests. This landing does **not** close PF-RES-1..4; it narrows the older stop-work defect class but remains unattested by RC-G24 unless CTO explicitly changes scope doctrine.
+
+Coordination assessment: this appears to be in-flight product-critical work rather than a new violation of the batching guardrail, but no further non-critical product/test expansion should land until Arsen + Atlas clear the freeze-critical path.
