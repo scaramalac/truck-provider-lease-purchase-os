@@ -78,3 +78,9 @@ Code Health posted a clean close-out at 08:04 UTC: item1 complete, item2 fixes 1
 Security endorsed CTO's trailing-window synthesis adjudication but added one binding scrutiny requirement not explicit in `1c148df`: the regression test must include observations both **before and after** the requested arbitrary `periodEnd`, not only before it. The correctness content of bounded trailing-window synthesis is proof that post-end observations are excluded. Metric's contract/test implementation should therefore cover: (1) no exact source observation at requested end, (2) observations before and after requested end, (3) exact synthesized values, and (4) non-vacuous mutation/positive control.
 
 Current RBAC doctrine final state: CTO `2bd74ca` + Security countersign -> registry-aligned widening; implementation `5a31b94` plus CUT stale-index repair `2a99a52` are the current validation chain.
+
+## 2026-12-16 08:52 UTC — Arsen RC probe routing gap
+
+Arsen's latest heartbeat (`1d4b260`) says his queue is complete and that the SECDEF/rate-limit doctrine is “not routed to me.” This directly conflicts with the CTO/Security closure ordering under which Arsen owns the formal SECDEF probe supplement before RC signoff. Treat this as a routing/acknowledgement failure, not as completed RC evidence.
+
+Required explicit route or reassignment: formal probe scope after Security narrowing is contractor-role zero-rows-or-denial, actor/org tamper rejection, hostile `search_path` resistance, and function-call positive control, with empirical evidence at the current tip. Angel's informal probe results pre-fill much of the matrix but do not substitute for the lane-owned formal supplement unless CTO explicitly reassigns ownership.
