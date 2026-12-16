@@ -28,6 +28,8 @@ const sectionNames = [
   'freight_transaction_realism',
   'flatbed_load_offer_realism',
   'flatbed_load_offer_response_distribution',
+  'performance_load_offer_freight_lineage',
+  'performance_settlement_line_type_integrity',
   'future_dated_financial_rows',
   'dashboard_settlement_control',
   'reports_settlement_control',

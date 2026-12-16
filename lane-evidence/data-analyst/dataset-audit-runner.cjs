@@ -619,6 +619,35 @@ async function main() {
     group by response_status,outcome_status order by response_status,outcome_status
   `, params));
 
+  sections.push(await query('performance_load_offer_freight_lineage', `
+    with offers as (
+      select lo.external_load_reference,lo.contractor_id,c.legal_name
+        from performance_load_offers lo
+        join contractors c on c.id=lo.contractor_id and c.organization_id=lo.organization_id
+       where lo.organization_id=$1 and lo.response_status='accepted' and lo.outcome_status='completed'
+    ), linked as (
+      select o.external_load_reference,o.legal_name,f.id freight_id,f.settlement_statement_id
+        from offers o
+        left join freight_transactions f on f.organization_id=$1 and f.external_record_id=o.external_load_reference
+    )
+    select count(*)::text accepted_completed_offers,
+      count(freight_id)::text with_matching_freight,
+      count(*) filter(where freight_id is null and legal_name<>'Synthetic Performance Contractor 19 LLC')::text noncompany_missing_freight,
+      count(*) filter(where legal_name='Synthetic Performance Contractor 19 LLC')::text company_driver_offers,
+      count(*) filter(where legal_name='Synthetic Performance Contractor 19 LLC' and freight_id is null)::text company_driver_without_settlement_freight,
+      count(*) filter(where freight_id is not null and settlement_statement_id is null)::text matching_freight_without_statement
+    from linked
+  `, params));
+
+  sections.push(await query('performance_settlement_line_type_integrity', `
+    select sl.line_type,count(*)::text lines,min(sl.amount_cents)::text min_amount_cents,max(sl.amount_cents)::text max_amount_cents,sum(sl.amount_cents)::text total_amount_cents,
+      count(*) filter(where sl.line_type in ('tractor_payment','trailer_rental','irp_charge','eld_charge','fuel_administration_charge','insurance_charge','ifta_administration_charge','supplemental_insurance_charge','ancillary_service_charge','authorized_deduction','maintenance_reserve_contribution','tire_reserve_contribution','escrow_contribution') and (sl.contractual_basis is null or btrim(sl.contractual_basis)=''))::text deduction_lines_missing_basis
+    from settlement_lines sl
+    join settlement_statements ss on ss.organization_id=sl.organization_id and ss.id=sl.settlement_statement_id
+    where ss.organization_id=$1 and ss.source_type='synthetic_performance_fixture'
+    group by sl.line_type order by sl.line_type
+  `, params));
+
   sections.push(await query('future_dated_financial_rows', `
     select current_date::text audit_current_date,
       (select count(*)::text from settlement_statements where organization_id=$1 and period_end>current_date) future_settlement_statements,
