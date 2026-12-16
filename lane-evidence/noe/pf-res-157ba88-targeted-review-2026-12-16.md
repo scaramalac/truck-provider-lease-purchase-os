@@ -53,3 +53,9 @@ This is still test-fixture governance debt, not yet a production-runtime unit/E2
 ## Verification-coverage note
 
 Viktor's pre-staged six probes remain useful and should already catch the missing recouping-statement posted gate, C-1 bypass, and capacity static-scan failures. They do not by themselves cover the full erratum surface. Final acceptance needs additional machine evidence for: legacy-row neutralization/no double activation, exact-one/exact-amount reversal pairing and backfill behavior, deterministic dispute ordering under same-timestamp inserts, net-not-count correction unblock/re-block behavior, week-lock serialization or an equivalent machine-enforced invariant, and Gate-C zero-violation closure. Arsen's unit tests should cover most of this at implementation time; Viktor/Angel probe corroboration should target the money-path boundary cases rather than relying on prose claims.
+
+## 15:29 UTC Pluto capacity-bypass corroboration
+
+Pluto independently sharpened the ordering defect into a money-path invariant violation: because reconstruction occurs while the recouping statement is still `approved`, multiple protected-floor recoupment lines in the same posting do not count each other in the trigger's posted-only weekly-capacity numerator. Two 4,000-cent lines can therefore activate 8,000 against a 4,000 weekly cap in one transaction. This is not new scope; it is a direct consequence of the frozen posted-activation/capacity semantics.
+
+Minimum correction remains unchanged but is now unambiguously freeze-blocking: update the statement to `posted` before event reconstruction in the same transaction; require the recouping statement to be `posted` in the trigger; preserve deterministic reconstruction ordering (`order by sl.created_at, sl.id` or the exact blueprint-mandated equivalent); and add posting-shaped multi-line negative/positive capacity controls rather than relying only on direct pre-posted fixtures.
