@@ -1,0 +1,43 @@
+from pathlib import Path
+import hashlib
+import subprocess
+from datetime import datetime, timezone
+
+out_dir = Path(__file__).resolve().parent
+
+def git(args):
+    return subprocess.check_output(['git'] + args, cwd=out_dir.parents[1], text=True).strip()
+
+def read_exit(name):
+    path = out_dir / name
+    return path.read_text(encoding='utf-8').strip() if path.exists() else 'missing'
+
+lines = [
+    'Compliance evidence command manifest',
+    f"generated_utc: {datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z')}",
+    f"branch: {git(['branch', '--show-current'])}",
+    f"local_head_before_evidence_commit: {git(['rev-parse', 'HEAD'])}",
+    f"audited_integration_head: {git(['rev-parse', 'origin/devin/phase11-ancillary-election-consent'])}",
+    'probe command: node node_modules/tsx/dist/cli.mjs lane-evidence/compliance/compliance-probe.ts > lane-evidence/compliance/compliance-probe-output.txt 2> lane-evidence/compliance/compliance-probe-stderr.txt',
+    f"probe observed exit code: {read_exit('compliance-probe-exit.txt')}",
+    'audit scan command: node node_modules/tsx/dist/cli.mjs lane-evidence/compliance/audit-coverage-scan.ts > lane-evidence/compliance/audit-coverage-scan.txt 2> lane-evidence/compliance/audit-coverage-scan-stderr.txt',
+    f"audit scan observed exit code: {read_exit('audit-coverage-scan-exit.txt')}",
+    'protected-floor test command: npx vitest run tests/unit/settlement-protected-floor-waterfall.test.ts > lane-evidence/compliance/protected-floor-test-output.txt 2> lane-evidence/compliance/protected-floor-test-stderr.txt',
+    f"protected-floor test observed exit code: {read_exit('protected-floor-test-exit.txt')}",
+    'evidence generation command: python lane-evidence/compliance/generate-compliance-evidence.py > lane-evidence/compliance/evidence-generator-output.txt 2> lane-evidence/compliance/evidence-generator-stderr.txt',
+    f"evidence generation observed exit code: {read_exit('evidence-generator-exit.txt')}",
+    'citation validation command: python lane-evidence/compliance/validate-compliance-citations.py > lane-evidence/compliance/citation-validation.txt 2> lane-evidence/compliance/citation-validation-stderr.txt',
+    f"citation validation observed exit code: {read_exit('citation-validation-exit.txt')}",
+    'note: database-backed protected-floor/reconciliation suites are excerpted as source evidence but were not executed by this audit-only lane because they require fixture database mutation.',
+    '',
+]
+
+for path in sorted(out_dir.iterdir()):
+    if not path.is_file() or path.name == 'evidence-manifest.txt':
+        continue
+    data = path.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    lines.append(f'lane-evidence/compliance/{path.name}: bytes={len(data)} sha256={digest}')
+
+(out_dir / 'evidence-manifest.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+print('evidence manifest written')

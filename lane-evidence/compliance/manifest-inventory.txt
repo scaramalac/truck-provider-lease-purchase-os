@@ -1,0 +1,55 @@
+# Legal manifest inventory
+manifestVersion=1.0.0-phase11-discovery-synthetic
+generationMode=deterministic; no execution approval inferred
+deterministicGeneratedFrom={"assessmentPath": "legal-package/legal-document-assessments.json", "inventoryPath": "legal-package/document-inventory.json", "inventorySha256": "50b3acbe2d320c179986703a2686fb4e97483b55fdbd9f543d6244abee3e3919"}
+documentCount=49
+
+TP-LP-001 | independent-contractor-operating-agreement | required=mandatory | rule=all_independent_contractor_transactions | trigger=None | services=-
+TP-LP-002 | equipment-lease-part-376-addendum | required=conditional | rule=carrier_or_affiliate_equipment_use | trigger=None | services=-
+TP-LP-003 | lease-purchase-agreement | required=conditional | rule=accelerated_lease_purchase_selected | trigger=None | services=-
+TP-LP-004 | walk-away-lease-option-addendum | required=optional | rule=approved_walkaway_option_selected | trigger=None | services=-
+TP-LP-005 | equipment-schedule | required=conditional | rule=equipment_transaction_present | trigger=None | services=-
+TP-LP-032 | equipment-purchase-financial-disclosure | required=conditional | rule=equipment_purchase_or_financing_selected | trigger=None | services=-
+TP-LP-006 | compensation-accessorial-addendum | required=mandatory | rule=all_independent_contractor_transactions | trigger=None | services=-
+TP-LP-007 | settlement-deduction-chargeback-authorization | required=mandatory | rule=all_independent_contractor_transactions | trigger=None | services=-
+TP-LP-008 | maintenance-reserve-agreement | required=conditional | rule=maintenance_reserve_required | trigger=None | services=-
+TP-LP-009 | tire-reserve-agreement | required=conditional | rule=tire_reserve_required | trigger=None | services=-
+TP-LP-010 | security-escrow-agreement | required=conditional | rule=security_escrow_required | trigger=None | services=-
+TP-LP-011 | insurance-elections-certificates | required=mandatory | rule=insurance_verification_required | trigger=None | services=-
+TP-LP-012 | fuel-card-toll-advance-agreement | required=optional | rule=fuel_toll_or_advance_service_elected | trigger=None | services=fuel_administration
+TP-LP-013 | trailer-interchange-lease-addendum | required=conditional | rule=trailer_program_or_interchange_selected | trigger=None | services=-
+TP-LP-014 | equipment-delivery-condition-report | required=mandatory | rule=equipment_delivery_event | trigger=equipment_delivery | services=-
+TP-LP-015 | flatbed-equipment-inventory | required=mandatory | rule=flatbed_equipment_inventory_event | trigger=equipment_delivery | services=-
+TP-LP-016 | cargo-property-damage-chargeback-packet | required=conditional | rule=cargo_or_property_damage_claim_event | trigger=cargo_or_property_damage_claim | services=-
+TP-LP-017 | walk-away-voluntary-termination-notice | required=conditional | rule=voluntary_or_walkaway_exit_event | trigger=voluntary_or_walkaway_exit | services=-
+TP-LP-018 | equipment-return-checklist | required=conditional | rule=equipment_return_event | trigger=equipment_return | services=-
+TP-LP-019 | final-settlement-statement | required=conditional | rule=final_settlement_event | trigger=final_settlement | services=-
+TP-LP-020 | title-transfer-bill-sale-lien-release | required=conditional | rule=successful_payoff_or_title_transfer_event | trigger=payoff_or_title_transfer | services=-
+TP-LP-021 | driver-facing-total-cost-disclosure | required=mandatory | rule=all_independent_contractor_transactions | trigger=None | services=-
+TP-LP-022 | business-training-acknowledgment | required=mandatory | rule=all_independent_contractor_transactions | trigger=None | services=-
+TP-LP-023 | settlement-dispute-form | required=optional | rule=settlement_dispute_event | trigger=settlement_dispute | services=-
+TP-LP-024 | security-interest-ucc-authorization | required=conditional | rule=secured_equipment_financing_selected | trigger=None | services=-
+TP-LP-025 | same-day-launch-readiness-checklist | required=internal_only | rule=internal_launch_control | trigger=launch_review | services=-
+TP-LP-026 | illinois-compliance-structural-addendum | required=conditional | rule=illinois_operations_or_governing_law | trigger=None | services=-
+TP-LP-027 | independent-contractor-1099-onboarding-certification | required=mandatory | rule=all_independent_contractor_transactions | trigger=None | services=-
+TP-LP-028 | equipment-group-tri-party-lease-consent | required=conditional | rule=equipment_financing_election | trigger=None | services=-
+TP-LP-029 | downtime-repair-market-hardship-policy | required=internal_only | rule=internal_downtime_policy | trigger=None | services=-
+TP-LP-030 | part-376-schedule-a-operating-cost-allocation | required=mandatory | rule=all_independent_contractor_transactions | trigger=None | services=-
+TP-LP-031 | trailer-program-selection-cost-disclosure | required=mandatory | rule=all_independent_contractor_transactions | trigger=None | services=-
+TP-LP-033 | ifta-administration-service-addendum | required=optional | rule=ifta_service_elected | trigger=None | services=ifta_administration
+TP-LP-034 | supplemental-insurance-participation-disclosure | required=optional | rule=supplemental_insurance_elected | trigger=None | services=tractor_physical_damage_insurance,trailer_physical_damage_insurance,occupational_accident_insurance,non_trucking_liability_insurance
+TP-LP-035 | indiana-relocation-governance-checklist | required=internal_only | rule=internal_indiana_relocation_governance | trigger=None | services=-
+TP-LP-036 | optional-services-election-disclosure | required=mandatory | rule=optional_services_disclosure_required | trigger=None | services=-
+TP-LP-037 | ancillary-tax-permit-maintenance-rental-terms | required=conditional | rule=any_ancillary_service_elected | trigger=None | services=irp_registration_service,ifta_administration,eld_service,fuel_administration
+TP-LP-038 | equipment-purchase-agreement | required=conditional | rule=equipment_purchase_selected | trigger=None | services=-
+TP-LP-039 | equipment-financing-cost-payment-disclosure | required=conditional | rule=equipment_financing_cost_disclosure_required | trigger=None | services=-
+TP-LP-040 | contractor-equipment-financing-election-acknowledgment | required=conditional | rule=contractor_equipment_financing_election_acknowledgment | trigger=None | services=-
+TP-LP-041 | equipment-default-cure-repossession-disposition-procedure | required=conditional | rule=equipment_financing_default_procedure_required | trigger=None | services=-
+TP-LP-042 | startup-deferral-confirmation | required=conditional | rule=equipment_transaction_present | trigger=None | services=-
+TP-LP-043 | preventive-maintenance-schedule | required=conditional | rule=maintenance_reserve_required | trigger=None | services=-
+TP-LP-044 | thirty-day-inspection-form | required=conditional | rule=maintenance_reserve_required | trigger=periodic_pm_inspection | services=-
+TP-LP-045 | gfs-service-documentation | required=internal_only | rule=internal_launch_control | trigger=launch_review | services=-
+TP-LP-046 | trailer-inspection-report | required=conditional | rule=trailer_program_or_interchange_selected | trigger=equipment_delivery | services=-
+TP-LP-047 | indiana-relocation-evidence-artifact-set | required=internal_only | rule=internal_indiana_relocation_governance | trigger=None | services=-
+TP-LP-048 | related-party-disclosure-attachment | required=conditional | rule=related_party_disclosure_attachment_required | trigger=None | services=-
+TP-LP-049 | internal-control-inventory | required=internal_only | rule=internal_control_inventory | trigger=launch_review | services=-

@@ -1,0 +1,1015 @@
+# Cross-lane corroborating evidence index (not primary proof; primary proof is static/mechanical evidence in this lane)
+
+# Historical product-engineer rendered evidence below predates migrations 0242/0243 and is retained only as remediation-delta context.
+
+
+## lane-evidence/product-engineer/product-completeness-audit.md:53-82
+53: 
+54: **Documented requirement.** The handbook says reconciliation differences stop work and security escrow is currently unused; any nonzero security-escrow deduction is a control exception requiring stop/escalation (`docs/operator-handbook.md:30`, `:67`). The current SOP says reconciliation status must be `matched`, any nonzero `escrow_contribution` is a stop-work canon exception, and the master stop-work list includes both conditions with corrective-action disposition (`docs/settlement-processing-sop.md:57-64`, `:117-132`; `docs/runbooks/settlement-operations.md:61`, `:71`, `:84`, `:145-159`).
+55: 
+56: **Rendered behavior.**
+57: 
+58: 1. The draft form exposes `Security escrow cents` and `Security escrow basis` as ordinary inputs. No nearby canon-exception, stop-work, or do-not-proceed warning was rendered.
+59:    - Evidence: `evidence/stopwork-settlement-form-before-draft-dom.txt`; paired screenshot `evidence/stopwork-settlement-form-before-draft.png`.
+60:    - Machine summary: `securityEscrowFormSurface.canonExceptionWarningVisibleNearInput=false` in `evidence/audit-stopwork-results.json`.
+61: 2. A synthetic draft was created with a nonzero escrow contribution. The statement renders `Security escrow contribution`, type `escrow_contribution`, amount `$-100.00`, and the probe basis. No stop-work or corrective-action warning appears.
+62:    - Evidence: `evidence/stopwork-statement-detail-security-escrow-dom.txt`; paired screenshot.
+63:    - Machine summary: `securityEscrowDraftDetail.stopWorkWarningVisible=false` in `evidence/audit-final-probes-results.json`.
+64: 3. As a controlled negative-path experiment, the existing `settlement_source_to_statement` reconciliation row for that draft was arranged into `exception`. The detail page then visibly rendered `exception`, but still no stop-work instruction or corrective-action control.
+65:    - Evidence: `evidence/stopwork-statement-detail-arranged-exception-dom.txt`; machine summary `arrangedReconciliationExceptionSurface` in `evidence/audit-final-probes-results.json`.
+66:    - Important: this exception state was intentionally arranged as a test control. The security-escrow line itself was entered naturally through the product form.
+67: 4. An owner then used the normal row-level **Approve** control. The refreshed page renders `Settlement approved.`, the probe row `2026-12-17 – 2026-12-17 approved`, reconciliation `settlement_source_to_statement ... exception`, and the `escrow_contribution` line together. No stop-work/corrective-action text appears.
+68:    - Evidence: `evidence/stopwork-owner-approved-refresh-dom.txt` lines showing `Settlement approved.`, the approved row, the `exception` reconciliation row, and `escrow_contribution`; paired screenshot.
+69:    - Detail evidence: `evidence/stopwork-approved-statement-detail-refresh-dom.txt` shows `approved`, `Security escrow contribution`, and `settlement_source_to_statement ... exception` together.
+70:    - Machine summary: `stopworkApprovalRefresh` and `stopworkApprovedDetailRefresh` in `evidence/audit-stopwork-refresh-results.json`.
+71: 
+72: **Implementation confirmation.** `approveSettlementAction` checks only draft status, preparer/approver separation, and negative-handling classification before updating to `approved` (`lib/actions/settlements.ts:319-336`). It does not query reconciliation status, security-escrow lines, missing legal/disclosure states, forfeiture-line context, or corrective-action disposition. Posting logic is also wired to operationalize `escrow_contribution` as a `security_escrow` account transaction rather than reject it (`lib/actions/settlements.ts:1108-1117`).
+73: 
+74: **Operator impact.** This is the most severe product completeness gap found. The normal UI permits a canon-forbidden money line and a visible reconciliation exception to progress through approval without even a warning. The operator is not told to stop, cannot open a corrective action from the surface, and is given a success banner for the bypass. This directly violates the handbook rule that a reconciliation difference is not a judgment call.
+75: 
+76: **Completeness classification.** Missing enforcement plus missing operator-facing stop-work UX. Not an environmental artifact.
+77: 
+78: ---
+79: 
+80: ### 3.2 Critical — contractor activation is evidenceless single-actor checklist completion
+81: 
+82: **Documented requirement.** The handbook sequence is application review → compliance records → agreement selection → equipment assignment → contract preparation → final two-person review → activation (`docs/operator-handbook.md:72-78`). The detailed runbook says compliance evidence is recorded and verified before activation; tasks must not be marked complete without evidence; contract preparation requires the exact counsel-approved package/version/hash; and activation requires confirmation of counsel decisions, exact package/hash, Equipment Group facts, equipment/financing elections, reserve/escrow treatment, and security gates (`docs/runbooks/contractor-onboarding-offboarding.md:11`, `:81`, `:96-116`). The same runbook requires retention of task completion evidence, compliance verification evidence, exact contract package/version/hash, activation approvals, and corrective actions (`docs/runbooks/contractor-onboarding-offboarding.md:191-205`).
+
+
+## lane-evidence/product-engineer/product-completeness-audit.md:109-146
+109: 
+110: **Documented requirement.** The handbook requires filing freight records, control totals, reconciliation record id, draft hash, approval timestamp, posting batch and journal ids (`docs/operator-handbook.md:50-52`). The current SOP evidence-filing step and runbook expand that to approval actor/timestamp, line ids, contractual bases, purchase allocation/payment events, reserve transaction ids, reversal/correction lineage, dispute/exception references (`docs/settlement-processing-sop.md:114-115`; `docs/runbooks/settlement-operations.md:161-174`).
+111: 
+112: **Rendered behavior.**
+113: 
+114: Management statement detail for the posted audit settlement shows useful human-readable information — truncated statement id, contractor, period, lines/bases, freight external id, totals, and reconciliation type/status — but omits the evidence-package identifiers and lineage:
+115: 
+116: - statement id is truncated in the rendered body (the full UUID exists in the browser URL, but is not presented as part of a copyable evidence block);
+117: - no draft calculation audit hash / after hash;
+118: - no approval actor or approval timestamp;
+119: - no posting actor or posting timestamp;
+120: - no posting batch id;
+121: - no journal entry id;
+122: - no reconciliation record id;
+123: - no reserve transaction id;
+124: - no source-control-total identifier beyond amount display.
+125: 
+126: Evidence:
+127: 
+128: - `evidence/settlement-statement-detail-posted-dom.txt` and paired screenshot.
+129: - Machine summary `settlementStatementEvidenceRefresh` in `evidence/audit-refresh-results.json`: all identifier/actor/hash checks false except truncated id visibility.
+130: - Contractor portal detail has the same omissions: `evidence/portal-settlement-detail-posted-dom.txt`; machine summary `portalSettlementDetailEvidence` in `evidence/audit-final-probes-results.json`.
+131: - Reversed-state detail preserves original lines/status but still does not expose reversal lineage or journal/batch ids: `evidence/settlement-detail-after-reversal-controller-dom.txt`; machine summary `settlementReversalDetail` in `evidence/audit-reversal-controller-results.json`.
+132: 
+133: The reporting surface partially helps but is insufficient. `/reports?action=settlement&entityType=settlement_statement` renders event time, actor type, action, entity, entity id, approval, app/config version, and request id. Although raw event time is present, the report does not expose actor user id, before/after object hash, posting batch id, journal id, reconciliation record id, reserve transaction id, or a joined approval/posting lifecycle evidence view.
+134: 
+135: - Evidence: `evidence/reports-settlement-audit-refresh-dom.txt` and paired screenshot.
+136: 
+137: The visible audit CSV export was worse in the captured runtime: the authenticated request returned HTTP 500 and an empty captured body.
+138: 
+139: - Evidence: `evidence/audit-refresh-results.json` (`settlementAuditExportRefresh.status=500`, empty `headerLine`); `evidence/reports-settlement-audit-export-head.txt` is empty; server excerpt `evidence/server-runtime-errors-excerpt.txt` shows `DATABASE_URL_SYSTEM is required for controlled system-lane database access`.
+140: - Snapshot implementation context: at the capture baseline, the controlled-export guard depended on a system-lane audit count while request-server isolation deliberately failed closed if controlled credentials were present. That is why the 500 was a real operator-facing runtime failure in this evidence environment, not a browser artifact.
+141: - Freshness/static-current context: upstream migration `0237_controlled_export_rate_count_scoped.sql` and the current `countActorControlledExportEvents` implementation (`lib/audit.ts:95-130`) replace that system-lane count with a governed request-runtime `SECURITY DEFINER` count. This may remediate the 500 once migrated/rebuilt, but this lane did not browser-retest it because the evidence server was built before the rebase. Independent of that runtime remediation, the current export query/header still omit actor user id and before/after object hashes even though they include chain hashes (`app/api/audit/export/route.ts:25-40`). The evidence-package omission is therefore current at `026b4dd` even if the 500 is already fixed upstream.
+142: 
+143: **Operator impact.** The operator cannot assemble the required evidence package from the product. Even a careful operator who follows the handbook cannot prove which human approved/posted, which journal/batch posted, which reconciliation row controlled the statement, or which calculation hash was approved without leaving the product and using privileged database access. That is exactly the kind of manual DB intervention ITEM 1 asks this lane to flag.
+144: 
+145: **Completeness classification.** Missing evidence-package surface is confirmed current. Broken export runtime is confirmed for the capture baseline and explicitly marked for post-0237 retest rather than claimed as still broken.
+146: 
+
+
+## lane-evidence/product-engineer/product-completeness-audit.md:150-177
+150: 
+151: **Documented requirement.** Failed validations, reconciliation diffs, and gates are supposed to be visible controls; bypassing them is prohibited (`docs/operator-handbook.md:120`). The three-person rule is absolute (`docs/operator-handbook.md:27`). Corrections should reverse, never edit (`docs/operator-handbook.md:29`; `docs/settlement-processing-sop.md:106-110`).
+152: 
+153: **Rendered behavior — posting separation.** After the owner approved the Dec. 16 audit settlement, the same owner clicked **Post ledger**. The product rendered a generic authenticated error boundary: `APPLICATION ERROR`, `This workspace could not be loaded`, and reference `1928687795`. It did not say “separation of duties”, “approver cannot post”, “use a third person”, or “this failure means the control worked.”
+154: 
+155: - Evidence: `evidence/settlement-post-separation-error-dom.txt` and paired screenshot.
+156: - Server excerpt: `evidence/server-runtime-errors-excerpt.txt` shows the hidden database message `separation of duties violation: approver cannot post the same batch`.
+157: - Positive continuation: a separate `Synthetic Settlement Poster` session was used and the refreshed list later showed the row posted: `evidence/settlement-posted-by-third-person-dom.txt` (poster identity/session capture) and `evidence/settlements-posted-refresh-dom.txt` (authoritative posted row).
+158: 
+159: The control itself appears to have failed closed correctly. The completeness gap is operator-facing error handling.
+160: 
+161: **Rendered behavior — reversal actor path.** The same pattern occurred during correction. The owner who had approved the original settlement attempted **Reverse** with a written reason and confirmation. The product again rendered only the generic application-error boundary, this time with reference `4203600045`.
+162: 
+163: - Evidence: `evidence/settlement-after-reversal-confirm-dom.txt`; machine summary `applicationErrorVisible=true` in `evidence/audit-reversal-results.json`.
+164: - Server excerpt: `evidence/server-runtime-errors-excerpt.txt` digest `4203600045` and hidden separation-of-duties database message.
+165: 
+166: A financial controller distinct from the original approver then performed the same reversal successfully: success banner, row `corrected`, original lines preserved.
+167: 
+168: - Evidence: `evidence/settlement-after-reversal-controller-dom.txt`; detail `evidence/settlement-detail-after-reversal-controller-dom.txt`; machine summary in `evidence/audit-reversal-controller-results.json`.
+169: 
+170: The correction workflow is still incomplete after that successful reversal. The SOP requires a corrected draft “linked to the original,” but the create-draft form has no original/corrected-settlement input (`evidence/settlements-create-forms-dom.txt` controls inventory), `createSettlementDraftAction` accepts no such linkage (`lib/actions/settlements.ts:61-80`), and the reversed detail does not expose the reversal journal entry id or posting batch id. The reversal journal itself is linked at the journal-entry layer, but the operator-facing settlement replacement chain is not.
+171: 
+172: **Implementation/UX context.** `/settlements` already has friendly redirect banners for several validation failures, including preparer-cannot-approve and negative handling (`app/(authenticated)/settlements/page.tsx:54-68`). The posting/reversal database failures instead escape to the global error boundary. That inconsistency makes the error feel like a crash rather than a control outcome.
+173: 
+174: **Operator impact.** Operators cannot distinguish a correct denial from data corruption or application failure. They are not told which role can safely continue, whether retry is appropriate, or that no financial record was intentionally changed beyond the generic page copy. This weakens trust in exactly the controls the handbook says must never be bypassed.
+175: 
+176: **Completeness classification.** Control enforcement partially present; operator-facing error state incomplete.
+177: 
+
+
+## lane-evidence/alva/item6-protected-floor-waterfall-evidence.md:89-107
+89: ## Independent review state
+90: 
+91: Viktor's adversarial review (`lane-evidence/viktor/protected-floor-waterfall-review-2026-12-16.md`, commit `43fecfd`) returned **PASS with one non-blocking observation** for the waterfall logic, DB trigger enforcement, reversal semantics, oracle/fixture handling, and test coverage. Angel independently verified the protected-floor waterfall suite 16/16 (`725956e`), and Noe's fresh-database corroboration reproduced migration through `0242`, canonical seed, and the 16/16 suite.
+92: 
+93: Pluto's residual review (`lane-evidence/pluto/protected-floor-waterfall-adversarial-review-2026-12-16.md`) subsequently found material gaps not covered by that broad PASS:
+94: 
+95: - **PF-RES-1:** append-only economic facts are created while settlements are only drafts, with no lifecycle-aware cancellation/supersession path;
+96: - **PF-RES-2:** temporal ordering and weekly-cap aggregation are incomplete — “future settlement” was only non-identity and caps were per statement rather than canonical week;
+97: - **PF-RES-3:** `dispute_status` is effectively immutable after insert, so post-creation disputes cannot transition a normal deferral into `disputed_frozen`;
+98: - **PF-RES-4:** reverse completeness is not machine-proven — a recoupment line without exactly one matching event is not blocked at approval/post time;
+99: - **OBS-SW-1:** statement floor columns are application-authored; an RC-audit cross-check or explicit trust-boundary acceptance is needed.
+100: 
+101: CTO adjudication (`lane-evidence/cto/pf-res-repair-routing-2026-12-16.md`) rejected waiver and assigned PF-RES-1..4 plus the OBS-SW-1 cross-check to **Arsen**. Binding temporal doctrine is in `lane-evidence/cto/pf-res2-temporal-doctrine-2026-12-16.md`: canonical week key is `period_start`, recoupment requires a strictly later `period_start`, overlapping periods for a contractor are unlawful, and the 25% cap aggregates per contractor per canonical week.
+102: 
+103: Viktor subsequently amended his own review in `lane-evidence/viktor/sweep-e87ed8e-fallout-and-pf-res-amendment-2026-12-16.md`: PF-RES-1..4 were verified as valid misses in the original PASS scope, the overflow fix in `3ff9a44` was mechanism-verified, and CTO's repair-not-waiver routing was explicitly endorsed. This reinforces that the initial PASS applies to arithmetic/trigger mechanics only, not lifecycle/temporal money-path closure.
+104: 
+105: ## Lane conclusion
+106: 
+107: Alva's assigned implementation scope was delivered and initially review-passed, but queue item 6 is **not closed as a release-quality money-path control**. The exact implementation tip had a real red CI run, the overflow regression was repaired only in a descendant commit, and the PF-RES residuals remain freeze-blocking work owned by Arsen. This evidence deliberately avoids claiming closure; it provides the implementation trail, validation trail, regression/repair lineage, and current ownership boundary needed for later verification.
+
+
+## lane-evidence/viktor/reconciliation-approval-gate-review-2026-12-16.md:7-48
+7: ## Verdict: PASS + 4 OBS (1 MEDIUM, 1 MEDIUM-LOW, 2 LOW)
+8: 
+9: ## What was verified
+10: 
+11: **Gate correctness.** `approveSettlementAction` now counts `reconciliation_records` where `organization_id` + `settlement_statement_id` match and `status in ('open','exception')`; >0 → redirect `reconciliation-unresolved`. `matched`/`approved_exception`/non-settlement-linked (escrow org-period, `settlement_statement_id NULL`) correctly do not block. Fail-closed default (`?? '1'`). `for update` on the settlement row serializes concurrent approvals; second caller sees `status='approved'` → `not-approvable`.
+12: 
+13: **TOCTOU analysis.** Draft-time `settlement_source_to_statement` exception inserts happen before approval exists; posting-time inserts (`purchase_settlement_payment_linkage`, `settlement_journal_control`) are post-approval and hardcode `'matched'`. No app path inserts a settlement-linked `open`/`exception` row during the approval window. Additionally, an INSERT into `reconciliation_records` with `settlement_statement_id` FK takes `FOR KEY SHARE` on the parent `settlement_statements` row, which conflicts with the approval's `FOR UPDATE` — concurrent linked inserts block until commit. No reachable race via app paths.
+14: 
+15: **Disposition control (migration 0243).**
+16: - CHECK constraint: `approved_exception` requires non-blank reason + `approved_by` + `approved_exception_at`; all other statuses require reason/at NULL. Belt-and-suspenders with trigger.
+17: - Trigger `enforce_reconciliation_exception_disposition` (security invoker): DELETE always raises; UPDATE freezes all evidence fields + status/approved_by/reason/at except `exception→approved_exception`; INSERT with `approved_exception` requires full attribution.
+18: - **Lane check is correct and subtle:** `actor_lane` resolves via `session_user` (the connected credential), while `app_actor_type()` resolves via `current_user`. Under a SECURITY DEFINER function owned by the migration role, `current_user`=owner (migration lane) but `session_user`=runtime role → lane='request_runtime' → attribution checks still apply → secdef cannot inherit the migration restore exception. Verified against `0223_role_derived_actor_identity.sql:130-141`. Fail-closed for unregistered roles (NULL lane → `is distinct from 'migration'` → runtime checks → `app_actor_type()`='anonymous' → raise).
+19: - Migration lane (`session_user`=migration owner) bypasses only the app-context/actor-match requirements — restores of already-attributed rows permitted; transition rules and DELETE ban apply to ALL lanes.
+20: 
+21: **Action layer.** `approveReconciliationExceptionAction`: `settlement.approve` permission, UUID validation, trimmed non-empty reason, atomic `UPDATE ... WHERE status='exception' RETURNING` (only exception rows disposable), `approved_by`=session user (server-derived), auditLog entry. `withDbContext` now passes `userId` so `app_current_user_id()` binds — the forged-actor probe (GUC userId ≠ approved_by) is rejected, empirically covered by test.
+22: 
+23: **Test coverage (227 lines):** `it.each(['open','exception'])` hard-block + `matched` positive control; full disposition→audit→approval lifecycle; reason-less rejection without mutation/audit; direct-DB missing-reason rejection; forged-actor rejection; system-lane (`systemDb`) forge rejection; migration-owner restore insert allowed; accepted-disposition immutability.
+24: 
+25: ## Findings
+26: 
+27: ### OBS-V-51-1 (MEDIUM) — `open` is an absorbing state: blocks approval with no transition path for any lane
+28: 
+29: Status domain (`0001_foundation.sql:725`): `('open','matched','exception','approved_exception')`, **default `'open'`**. The adjudicated gate counts `open` as blocking — correct fail-closed semantics. But post-0243, an `open` settlement-linked row can never leave `open`:
+30: 
+31: - Trigger permits ONLY `exception→approved_exception`; every other status change raises — **for all lanes including migration owner** (the lane check relaxes attribution requirements only, not transition rules).
+32: - `approveReconciliationExceptionAction` requires `status='exception'`.
+33: - DELETE raises universally.
+34: - No `UPDATE reconciliation_records` exists anywhere in app/scripts/tests outside the new action.
+35: 
+36: If a settlement-linked `open` row ever exists (column default, manual SQL, future import path), settlement approval deadlocks permanently — remediation requires `ALTER TABLE ... DISABLE TRIGGER`/DDL intervention. Latent today: every app INSERT specifies status explicitly, so `open` is unreachable via app paths. **Same miss-class as PF-RES-3** (status value load-bearing with no reachable exit). Recommend: permit `open→exception` (then dispositionable) or `open→matched` (evaluation path), or record explicit doctrine that `open` settlement-linked rows require migration-lane DDL remediation.
+37: 
+38: ### OBS-V-51-2 (MEDIUM-LOW) — `settlement_journal_control` asserts `'matched'` unconditionally; bases differ by construction
+39: 
+40: `lib/actions/settlements.ts:1238` inserts `source=ss.contractor_compensation_cents`, `ledger=sum(debit_cents)` over the settlement journal, status hardcoded `'matched'` (pre-existing lines, unchanged by this commit). Journal debits = `compensationDebit` (compensation + adjustment credits) + `max(0,-net)` receivable leg (`:1120-1134`). So `variance = adjustment_credits_total + max(0,-net)` — nonzero whenever adjustment credits exist or net<0, yet labeled `matched`. Under the new immutability regime this mislabel is frozen permanently (no `matched→exception` path). `purchase_settlement_payment_linkage` is honest by contrast — it throws on inequality before inserting. Recommend deriving status or fixing the comparison basis (scope ledger side to account `5000`, or compare against expected total debits). Note: created post-approval so it cannot weaken the approval gate — evidence-integrity issue only.
+41: 
+42: ### OBS-V-51-3 (LOW) — disposition action is org-scoped, not settlement-scoped
+43: 
+44: `approveReconciliationExceptionAction` updates any `exception` reconciliation in the org — including escrow/org-period records (`settlement_statement_id NULL`) — from the settlements UI, and auditLogs `settlement.reconciliation_exception_approved` regardless of `reconciliation_type`. Functionally the control semantics are identical; the audit action name mislabels non-settlement dispositions. Cosmetic.
+45: 
+46: ### OBS-V-51-4 (LOW) — CHECK leaves `approved_by` unbounded on non-approved statuses
+47: 
+48: `reconciliation_records_approved_exception_disposition_ck` nulls reason/at for non-`approved_exception` rows but does not constrain `approved_by` — an INSERT can attach `approved_by` to `matched`/`exception` rows (trigger only gates the `approved_exception` transition). Meaningless attribution noise; trigger blocks post-hoc mutation. Trivial.
+
+
+## lane-evidence/arsen/pf-res-repair-implementation-2026-12-16.md:1-70
+1: # PF-RES-1..4 + OBS-SW-1 — Protected-Floor Settlement Waterfall Ledger Repair (Arsen implementer lane)
+2: 
+3: CTO assignment: freeze-blocking money-path repair. Binding doctrine: `lane-evidence/cto/pf-res2-temporal-doctrine-2026-12-16.md`,
+4: Alva/Viktor pins in `lane-evidence/alva/pf-res-standby-design-review-2026-12-16.md` (outcome mapping inversion correction,
+5: legacy post-time activation distinct source references, corrected-statement capacity-equivalence pin).
+6: 
+7: ## Implemented surfaces
+8: 
+9: ### 1. Migration `db/migrations/0244_protected_floor_lifecycle_repair.sql` (renumbered from 0243 after upstream collision)
+10: - **`settlement_floor_deferral_dispute_events`** — append-only table (update/delete triggers raise), one row per transition,
+11:   `determination_outcome text check in ('contractor_caused','not_contractor_caused')`; trigger enforces outcome pairing
+12:   (finally_determined requires outcome, disputed_frozen must not carry one); unique `(organization_id, source_reference)` —
+13:   legacy post-time activation events use deterministic distinct suffixes (`:void-reversal`, `dispute-cancellation-${id}`) per the pin.
+14: - **Recoupment validation trigger** on `settlement_floor_deferral_events` — temporal ordering (recoupment only in a week
+15:   strictly later than the origin week, canonical week key = settlement `period_start`), weekly cap aggregation per contractor
+16:   per canonical week across all active (non-void, non-corrected) statements, cap = `positive_above_floor/4`, dispute-frozen
+17:   rejection, exact line/event correspondence.
+18: - **Exclusion constraint** `settlement_statements_no_overlap_per_contractor` (gist, daterange `[]`, `where status not in ('void','corrected')`) —
+19:   overlapping active periods per contractor prohibited at the database layer.
+20: - **`settlement_open_floor_deferral_balances` view** derives dispute status from the latest event (no mutable status column).
+21: - Privilege registry rows (runtime role grants) included in-file.
+22: 
+23: ### 2. `lib/actions/settlements.ts`
+24: - **`voidSettlementDraftAction`** (permission `settlement.draft`, draft/pending_review/approved scope): reverses the
+25:   statement's recoupments exactly (`recoupment_reversal` events with `:void-reversal` source references), originated-deferral
+26:   guard uses **net** recoupment (`net_recouped_cents > 0` blocks — reverse-order unwinding stays lawful), cancellation amount =
+27:   outstanding balance (amount − net reductions, reversal-sign-aware netting identical to the canonical view), skip when ≤ 0;
+28:   ancillary charges restored to `authorized` exactly matching the draft-sweep population; statement becomes `void`.
+29: - **`transitionFloorDeferralDisputeAction`** (permission `settlement.correct`): outcome-pairing validation mirrors the trigger;
+30:   `not_contractor_caused` writes `deferral_cancellation` for the remaining balance (write-off, never recouped);
+31:   `contractor_caused` needs no ledger effect — recoupment eligibility restored by derived status. Idempotent via unique source reference.
+32: - **`createSettlementDraftAction` recoupment sweep temporal-maturity filter** — future-originated deferrals are never swept
+33:   (they can never lawfully recoup; sweeping them previously caused trigger rejections in sibling suites).
+34: - Both actions pass `userId` in `withDbContext` consistent with upstream pattern.
+35: 
+36: ### 3. `scripts/release-candidate-audit.ts` — FIN-005 OBS-SW-1 cross-check
+37: Floor = `(gross*1000+5000)/10000` when applied; cash_before_recoupment = contractor_compensation + waterfall line sums
+38: excluding `protected_floor_recoupment`; cap checks per canonical week. Scoped to non-synthetic rows (synthetic direct-insert
+39: fixtures bypass the engine by design). Arithmetic verified against `lib/settlements.ts` and empirically against seeded harness.
+40: 
+41: ### 4. UI + docs
+42: - `app/(authenticated)/settlements/page.tsx` — void form (reason required, confirm button) for draft/pending_review/approved
+43:   rows under `settlement.draft` permission, exact reverse-form pattern. Detail page intentionally read-only; dispute transitions
+44:   are machine-level per blueprint.
+45: - `docs/settlement-processing-sop.md` — sections E2 (void discipline) + E3 (dispute lifecycle) documented.
+46: 
+47: ## Test evidence (all green on the seeded harness, port 5498)
+48: - `tests/unit/settlement-floor-lifecycle-repair-db.test.ts` — **7/7**: append-only enforcement probes via `migrationFixtureDb`
+49:   (owner lane hits the trigger; systemDb is permission-walled per upstream precedent), temporal ordering, overlap exclusion,
+50:   weekly cap aggregation including **void frees capacity** AND **corrected frees capacity** negative control (3001-cent probe
+51:   rejected, post-correction replacement recoups full 4000; final balance outstanding 1000 / recouped 4000 — the Alva/Viktor pin),
+52:   dispute outcome pairing at the trigger layer, orphan-line negative control.
+53: - `tests/unit/settlement-floor-lifecycle-actions.test.ts` — **14/14** (incl. PF-RES-3 dispute branch matrix: freeze without
+54:   outcome accepted, freeze with outcome rejected, final without outcome rejected, contractor_caused no-ledger-effect,
+55:   not_contractor_caused write-off exactly outstanding, intent/freeze sequencing). Fixtures use per-test isolated contractors +
+56:   own contract_instances rows (shared seed contractors are nondeterministic under temporal ordering + deferral sweeping);
+57:   2032+ tag-derived windows; `carrier_controlled_market_driven` protection class.
+58: - Sibling collision fallout repaired and verified: ancillary-settlement-cycle 3/3, ancillary-accounting-lifecycle, correction-action-permission-boundary
+59:   (far-past tag-derived windows — `current_date` windows collided with seed occupancy 2026-12-01..2027-01-06),
+60:   database-foundation 42/42 (pinned canonical seed config version `1.0.4-supplemental-modeling-input-2026-12-10`),
+61:   settlement-protected-floor-waterfall-db 3/3, settlement-escrow green.
+62: - Final battery: lint green, legal validation green, secret scan green, tsc green; build + scratch-chain verification +
+63:   residual 4-suite collision batch results reported in the push commit message.
+64: 
+65: ## Notes / boundaries
+66: - Pre-existing cross-file race class in equipment-group/kpi-operating/purchase-payment-allocation config-version selection is
+67:   NOT introduced by this work (existed before); database-foundation hardened by pinning as a same-class repair.
+68: - Scratch-database chain verification (`pg-validation/chain-verify-scratch.mts`) proves migration 0244 as-written produces the
+69:   final schema cleanly end-to-end (the seeded harness was converged manually mid-development before the outcome-mapping edits;
+70:   the scratch chain is the definitive proof).
+
+
+## lane-evidence/noe/pf-res-implementation-targeted-review-2026-12-16.md:5-76
+5: ## Verdict
+6: 
+7: `5c13e60` is a substantial partial implementation, but it is **not yet the frozen PF-RES packet**. Several binding CTO pins are missing or contradicted. Verification lanes should hold acceptance; Arsen remains implementer and should repair incrementally. No reassignment or backup activation is indicated because Arsen delivered before the deadline and is active.
+8: 
+9: ## Confirmed correctly implemented at first pass
+10: 
+11: - Corrected dispute outcome enum and canon mapping: `contractor_caused` collectible/restored; `not_contractor_caused` cancellation.
+12: - Strictly-later temporal ordering by origin/recoupment `period_start`.
+13: - Per-contractor canonical-week cap aggregation rather than per-statement capacity.
+14: - Void/corrected recouping statements stop consuming capacity.
+15: - Overlap exclusion for active settlement periods.
+16: - Append-only dispute events and broad lifecycle tests.
+17: 
+18: ## Material mismatches against the frozen packet
+19: 
+20: 1. **PF-RES-1 lighter split is not implemented.** CTO section 5 binds:
+21:    - deferral facts may persist at draft, but `settlement_floor_deferral_open_balances` must filter origin statements to `status='posted'` so draft facts are economically inert;
+22:    - recoupment events must move to `postSettlementAction`, reconstructed from persisted recoupment settlement lines.
+23: 
+24:    Actual implementation:
+25:    - `createSettlementDraftAction` still inserts `event_type='recoupment'` rows while creating the draft (`lib/actions/settlements.ts` around lines 266-272 in `5c13e60`).
+26:    - `postSettlementAction` has no corresponding insertion/activation path.
+27:    - no `:posting-activation` source-reference marker exists anywhere in the implementation despite CTO section 9 making it required.
+28:    - the 0244 open-balances view aggregates all deferral events without joining/filtering the origin settlement status (migration lines ~246-286), so draft-origin facts still affect balances/portal semantics.
+29: 
+30:    Consequence: the core PF-RES-1 defect class remains open in a different form: draft intent can still consume balance/capacity before economic activation, merely with a compensating void path after the fact.
+31: 
+32: 2. **Void path permission contradicts CTO doctrine.** CTO sections 6/9 require reason + `settlement.correct` + audit. `voidSettlementDraftAction` uses `requirePermission('settlement.draft')` at implementation line ~1029. This is a separation-of-duties/authority mismatch, not a naming issue.
+33: 
+34: 3. **Void path does not release freight rows.** CTO sections 6/9 require freight rows to be released back to their pre-settlement selectable state and linkage nulled. The action unwinds ancillary invoiced rows and marks the statement void, but contains no freight/release update surface. If freight release lives elsewhere, it is not wired into this void transaction.
+35: 
+36: 4. **OBS-V-51-1/4 lifecycle repair appears untouched.** The frozen packet explicitly folded reconciliation lifecycle recovery into the same implementation. The commit does not modify reconciliation machinery at all; no `open -> exception` triage transition or reachability repair is visible. If implemented elsewhere, Arsen should cite exact commit/file; otherwise it remains open.
+37: 
+38: 5. **Capacity aggregation still counts unposted recouping statements.** The trigger filters only `status not in ('void','corrected')`. CTO section 6 pin 2 binds capacity as cash collection and says only events whose recouping settlement is or becomes posted count. Under the binding lighter split this becomes mostly moot because events should only be inserted at posting, but as written draft/approved rows can consume weekly capacity.
+39: 
+40: ## Required immediate repair shape
+41: 
+42: Arsen should implement the missing pieces incrementally on top of `5c13e60` rather than reverting:
+43: 
+44: - move recoupment event insertion out of draft creation and into `postSettlementAction`;
+45: - reconstruct exact event rows from persisted recoupment lines inside the posting transaction;
+46: - use deterministic `:posting-activation` source-reference suffixes;
+47: - add origin-statement-posted filtering to the open-balance economic view while preserving draft intent rows as audit evidence;
+48: - require posted recouping statements in capacity/economic-effect logic or make insertion-at-post structurally guarantee it;
+49: - change void authority to `settlement.correct` unless CTO explicitly amends;
+50: - implement freight release in the same void transaction;
+51: - implement/cite the OBS-V-51 open-to-exception lifecycle repair with attribution remaining null on triage.
+52: 
+53: Heavy CI on `5c13e60` may still be useful for regression evidence, but a green run cannot close PF-RES while these doctrine mismatches remain. Exact-final-tip validation will be required after the repair commit.
+54: 
+55: ## 14:27 UTC addendum after Security mechanism-level PASS
+56: 
+57: Security reviewed `5c13e60` and reached a different conclusion on the central design question: it treats the implemented compensating-reversal/void lifecycle as equivalent or stronger than the CTO-pinned view-activation/posting-time-event shape. That is a plausible control-equivalence argument, but it is still a **deviation from the exact frozen CTO implementation shape**, so it requires explicit CTO adjudication rather than silent acceptance or silent rejection.
+58: 
+59: Accordingly, the mismatch list is narrowed:
+60: 
+61: ### Design-equivalence questions for CTO/Security, not unilateral Noe defects
+62: 
+63: - draft-time recoupment event insertion plus compensating reversal versus posting-time insertion;
+64: - absence of `:posting-activation` markers;
+65: - absence of posted-origin filtering in the balance view;
+66: - whether unposted events may consume capacity before void/correction if the compensating lifecycle is accepted.
+67: 
+68: If CTO explicitly accepts compensating-reversal as the final design, those items can be closed by doctrine amendment. Until then they remain deviations from the written frozen packet.
+69: 
+70: ### Objective issues independent of that design-equivalence question
+71: 
+72: 1. **Freight release still appears missing.** Draft creation links selected `freight_transactions` by setting `settlement_statement_id`; new draft selection requires `settlement_statement_id is null`. `voidSettlementDraftAction` neither nulls that linkage nor restores selectable state. A voided unposted settlement can therefore strand its freight rows even though the overlap constraint allows a replacement settlement. This is directly testable and is not resolved by the compensating-reversal design.
+73: 2. **OBS-V-51 lifecycle repair still appears absent.** Security's PASS covers PF-RES-1..4 + OBS-SW-1, but the commit does not visibly implement the folded OBS-V-51-1/4 `open -> exception` reachability/attribution repair. If that was deliberately deferred or already covered elsewhere, exact file/commit evidence is needed.
+74: 3. **Void permission remains a written-doctrine mismatch.** CTO required `settlement.correct`; implementation uses `settlement.draft`. This may be doctrinally reasonable, but it needs explicit acceptance or correction.
+75: 
+76: Noe's earlier wording “not yet the frozen packet” remains accurate under the written packet, but it should not be read as a full rejection of the implementation's control value. Security correctly verified substantial machinery: dispute state machine, corrected outcome mapping, temporal ordering, overlap exclusion, compensating reversal arithmetic, exact line/event assertion, and OBS-SW-1 audit recomputation.
+
+
+## lane-evidence/pluto/pf-res-targeted-mismatch-corroboration-2026-12-16.md:8-62
+8: ## Verdict
+9: 
+10: Security's mechanism-level PASS is not contradicted by this note. The compensating-reversal design may or may not be control-equivalent to the original posting-activation design; that is a CTO/Security doctrine question, not independently adjudicated here.
+11: 
+12: The three objective residuals Noe narrowed to are nevertheless **real at source** in `5c13e60`, and no later commit through the reviewed tip changes `lib/actions/settlements.ts` or `db/migrations`:
+13: 
+14: 1. freight release is missing from the void transaction;
+15: 2. the OBS-V-51 `open -> exception` lifecycle/attribution repair is absent;
+16: 3. void authority is `settlement.draft`, while the written CTO packet requires `settlement.correct`.
+17: 
+18: ## Design-equivalence items not treated as objective defects here
+19: 
+20: The following are real deviations from the original written implementation shape, but Security has advanced a plausible control-equivalence argument for compensating reversal. They therefore require explicit CTO/Security doctrine adjudication rather than unilateral defect classification:
+21: 
+22: - draft-time recoupment event insertion versus post-time insertion;
+23: - absence of `:posting-activation` markers;
+24: - absence of posted-origin filtering in `settlement_floor_deferral_open_balances`;
+25: - whether unposted events may consume capacity before void/correction if compensating reversal is accepted.
+26: 
+27: Static source facts supporting that equivalence question: draft creation still inserts recoupment events at `lib/actions/settlements.ts:266-272`; the 0244 open-balance view aggregates events without posted-state filtering at `db/migrations/0244_protected_floor_lifecycle_repair.sql:247-289`; weekly capacity counts non-`void`/non-`corrected` statements at migration lines 216-227. This note takes no independent position beyond identifying those as doctrine-adjudication items.
+28: 
+29: ## Objective residual 1 — freight release is missing — **REAL**
+30: 
+31: Draft creation selects only freight rows with `status='approved_for_settlement'` and `settlement_statement_id is null` (`lib/actions/settlements.ts:97-105`), then links the selected rows by setting `settlement_statement_id` to the new draft at line 351. It does not change their status at draft time.
+32: 
+33: `voidSettlementDraftAction` (`lib/actions/settlements.ts:1028-1100`) performs only these relevant unwind operations:
+34: 
+35: - inserts recoupment reversal events at lines 1040-1052;
+36: - inserts originated-deferral cancellation events at lines 1054-1083;
+37: - restores ancillary charge events to `status='authorized'` and nulls their `settlement_line_id` at lines 1085-1095;
+38: - marks the settlement `void` at line 1097.
+39: 
+40: There is no `freight_transactions` update in the void transaction. Therefore a voided unposted settlement can strand freight rows with `settlement_statement_id` still pointing at the void statement; those rows fail the `settlement_statement_id is null` selection predicate for a replacement draft even though their status remains `approved_for_settlement`.
+41: 
+42: This is independent of compensating-reversal design equivalence.
+43: 
+44: ## Objective residual 2 — OBS-V-51 lifecycle repair absent — **REAL**
+45: 
+46: The frozen packet folded OBS-V-51-1/4 into the same implementation unit: an `open -> exception` triage transition with no attribution fields, followed by the existing attributed `exception -> approved_exception` disposition path, plus attribution CHECK hardening.
+47: 
+48: `5c13e60` does not modify reconciliation machinery or add a reconciliation migration. The existing `approveReconciliationExceptionAction` remains only an `exception -> approved_exception` disposition action; no `open -> exception` triage action/trigger branch or corresponding CHECK repair appears in the commit. No later commit through the reviewed tip changes `lib/actions/settlements.ts` or `db/migrations`.
+49: 
+50: This is independent of compensating-reversal design equivalence. If the OBS-V-51 portion was intentionally deferred or moved, exact doctrine/commit evidence is needed; it is not present in `5c13e60`.
+51: 
+52: ## Objective residual 3 — void permission mismatch — **REAL**
+53: 
+54: `voidSettlementDraftAction` starts with `requirePermission('settlement.draft')` at `lib/actions/settlements.ts:1028-1030`.
+55: 
+56: The binding CTO amendment extending void scope to all unposted statuses states: `journal_entry_id IS NULL` required, plus “reason + settlement.correct + audit,” freight release, and ancillary unwind. The implementation does use reason and audit, but the permission is `settlement.draft`, not `settlement.correct`.
+57: 
+58: This may be a reasonable doctrinal amendment — draft voiding arguably belongs with draft authority — but it is not what the written CTO packet currently says. It needs explicit CTO/Security acceptance or a code change. This is independent of compensating-reversal design equivalence.
+59: 
+60: ## Bottom line
+61: 
+62: Noe's narrowed residuals are corroborated. Security's mechanism-level PASS can stand for the protected-floor machinery while these three objective residuals remain open: freight release, OBS-V-51 lifecycle repair, and written void authority. The broader posting-activation versus compensating-reversal question should be adjudicated explicitly as doctrine, not silently treated as either implementation failure or acceptance.
+
+
+## lane-evidence/viktor/pf-res-arsen-repair-adversarial-review-2026-12-16.md:7-97
+7: ## Verdict: FAIL — do not certify. Multiple binding-doctrine violations, two demonstrated live.
+8: 
+9: The outcome-mapping inversion was correctly avoided (`contractor_caused`=collectible, `not_contractor_caused`→`deferral_cancellation`), append-only enforcement, the exclusion constraint, the dispute-lock ordering, and the net-recouped void guard are all sound. But the implementation deviates from the frozen packet on the PF-RES-1 shape itself and misses two in-packet OBS items entirely.
+10: 
+11: ---
+12: 
+13: ## FINDING 1 — PF-RES-1 binding shape not implemented (freeze doc §5, binding)
+14: 
+15: §5 decided "Viktor's lighter split (2d08d99)" and states: *"This decision binds whichever lane implements (Arsen claim or Viktor activation at 14:30 UTC)."*
+16: 
+17: Binding shape: **deferral facts at draft (inert intent) + recoupment events reconstructed inside `postSettlementAction`** + PF-RES-4 assert in the posting transaction.
+18: 
+19: Implemented: recoupment **events are inserted at draft time** in `createSettlementDraftAction` (`lib/actions/settlements.ts:269` at `cc2c20c`), alongside the lines. Events on draft/pending_review/approved statements are live ledger facts — they reduce deferral balances and consume weekly capacity before any cash exists. The "economically inert intent" guarantee is absent; escape depends entirely on the new void path, so a draft that is neither posted nor voided still holds live events (the absorbing-state class the repair exists to close, now escapable but not inert).
+20: 
+21: PF-RES-4 is partially honored: `assertRecoupmentLineEventCorrespondence` runs at approve (`:417`) and post (`:1174`), and the event trigger enforces exact line match — but there is no post-time reconstruction because events already exist.
+22: 
+23: ## FINDING 2 — origin-activation pin violated (Alva msg 63, verbatim pin)
+24: 
+25: Pin: *"For every `recoupment` event, `validate_settlement_floor_deferral_event` should join the origin statement … and require current origin `status='posted'` in addition to requiring the recouping statement posted."*
+26: 
+27: The trigger (`0244:184-231`) checks chronology (`period_start > origin_period_start`), `protected_floor_applied`, line match, dispute-frozen, and cap — it **never reads origin or recouping statement `status`**. Live probe on the applied schema:
+28: 
+29: ```
+30: PROBE2 recoupment-vs-unposted-origin-and-recouping: INSERTED (pin violated — expected rejection)
+31: ```
+32: 
+33: A `recoupment` event inserted against a deferral whose origin statement is `draft` and whose recouping statement is `draft` was accepted. Under the binding post-time shape the recouping-posted clause is natural; under draft-time events neither clause is enforceable at insert — further evidence the shape contradicts the pin. The §5.1 view-level origin-status filter (`origin settlement status='posted'` making draft facts inert) is **also absent** from `settlement_floor_deferral_open_balances` (`0244:248-290` has no origin-status predicate):
+34: 
+35: ```
+36: PROBE1 view-row: [{"amount_outstanding_cents":"5000","dispute_status":"not_disputed"}]
+37: ```
+38: 
+39: A never-posted origin's deferral shows as a live open balance and is sweepable by later-week drafts (the sweep filters only `origin_ss.period_start < periodStart`, no status).
+40: 
+41: ## FINDING 3 — weekly-capacity pin violated (freeze doc §6 pin 2 + §7.3, verbatim)
+42: 
+43: Pin: capacity aggregation *"must sum only events whose recouping settlement is (or becomes) posted and is not subsequently corrected"*; §7.3: *"filter the weekly event-sum by the CURRENT status of the recouping statement (`rs.status='posted'` …)"*.
+44: 
+45: Implemented (`0244:217-227`): `s.status not in ('void','corrected')` — draft, pending_review, and approved statements' recoupments consume capacity though they never collected. Live probe:
+46: 
+47: ```
+48: PROBE3 week-cap-sum-includes-draft: 1000
+49: ```
+50: 
+51: A draft statement's recoupment counted toward the canonical-week sum. Practical blast radius is bounded (the overlap exclusion makes two same-`period_start` statements impossible, so the sum is effectively per-statement in the app path) — but the pin is explicit, bypass-lane inserts are expressly contemplated by the doctrine, and "capacity is a cash-collection concept" is the stated rationale.
+52: 
+53: ## FINDING 4 — OBS-V-51-1 and OBS-V-51-4 not implemented (frozen packet scope miss)
+54: 
+55: §4 dispositions: OBS-V-51-1 `open→exception` triage = "REPAIR, folded into the PF-RES unit … rides the same migration (0244+)"; OBS-V-51-4 = "REPAIR trivially in same migration"; §6 pin 4 binds the no-attribution triage shape.
+56: 
+57: At `cc2c20c`: `enforce_reconciliation_exception_disposition` (0243) still permits **only** `exception→approved_exception`; `open→exception` raises 'immutable except…'. `open` rows therefore deadlock approval forever — the exact dead-lane OBS-V-51-1 named. The CHECK still leaves `approved_by` unbounded on non-`approved_exception` rows (0243 nulled only reason+at). No code anywhere at tip implements either repair. Arsen's evidence claims "PF-RES-1..4 + OBS-SW-1" — OBS-SW-1 (RC-audit cross-check) was implemented, but OBS-SW-1 was the *bundled* item; OBS-V-51-1/4 were separate binding packet items.
+58: 
+59: ## FINDING 5 — void action deviates from binding shape (freeze doc §6.1 + §9 addendum)
+60: 
+61: Binding: *"requires reason + **settlement.correct** permission + audit"* and *"releases freight rows back to their pre-settlement selectable state and nulls the linkage."*
+62: 
+63: Implemented `voidSettlementDraftAction` (`:1028`): permission is **`settlement.draft`** (UI gated identically) — wrong permission vs the twice-stated binding text. And the action **never touches `freight_transactions`** — draft creation links freight at `:367`, draft selection requires `settlement_statement_id is null`, so freight rows remain stranded on the void statement. The §9 addendum's own rationale cites "strands freight and ancillary linkage" as the defect being repaired; ancillary is unwound, freight is not. Status coverage (draft/pending_review/approved), `journal_entry_id IS NULL`, reason, audit, immutable lines/recon, and the ancillary unwind are all correct.
+64: 
+65: ## FINDING 6 — canonical-week cap race under bypass lanes (Alva msg 48 pin, partial)
+66: 
+67: The week-cap sum has no week-scoped advisory lock (seeds 241 per-deferral and the contractor draft-creation lock do not serialize cross-deferral same-week event inserts). App path is serialized by the contractor advisory lock before draft insert, and the overlap exclusion prevents same-`period_start` statement pairs — so the race needs concurrent direct-SQL/bypass inserts of recoupment events for two different deferrals sharing a week key. Doctrine expressly designs for app-bypass; severity medium-low but the pin was explicit.
+68: 
+69: ## Verified sound (no findings)
+70: 
+71: - Outcome mapping correct per §7 correction; ncc write-off computes outstanding net of reversals; `contractor_caused` correctly needs no ledger effect.
+72: - Append-only UPDATE/DELETE rejection on both event tables; dispute transition lifecycle enforced (not_disputed→frozen→determined, terminal).
+73: - Deferral-scoped advisory lock (seed 241) taken by both event triggers — dispute/recoupment ordering serialized per Alva msg 94.
+74: - Exclusion constraint `settlement_statements_no_overlap_per_contractor` is atomic and stricter than the sketched exists()+lock — satisfies the overlap pin's intent (app-bypass-proof).
+75: - Void: `for update` lock, net-recouped guard allowing reverse-order unwinding, outstanding-only cancellation, `:void-reversal`/`dispute-cancellation-*` distinct source references, audit events on both new actions.
+76: - `assertRecoupmentLineEventCorrespondence` at approve+post is a reasonable PF-RES-4 equivalent given trigger-enforced line matching.
+77: - Tests: `settlement-floor-lifecycle-repair-db` + `settlement-floor-lifecycle-actions` = 14/14 green on the seeded harness (independently re-run this review).
+78: 
+79: ## OBS (non-blocking)
+80: 
+81: - Dispute-state derivation orders by `created_at desc, id desc`; `now()` is transaction-time, so two events for one deferral in a single transaction tie and uuid order is arbitrary. Unreachable today (one event per action call, no backfill) — recommend an identity/sequence column like the draft's `event_seq` if multi-event transactions ever appear.
+82: - No `actor_user_id` column on dispute events (audit log carries the actor); pin text did not explicitly require the column.
+83: - `synthetic=true` hardcoded on all new event inserts — consistent with current codebase convention.
+84: - Idempotency check-then-insert on `dispute-transition-${deferralId}-${targetStatus}` can surface a unique-violation under concurrency — fail-closed, acceptable.
+85: - Void cancels originated deferrals regardless of `disputed_frozen` state — semantically debatable (freeze vs void-moots-dispute); trigger permits it; flag for doctrine if it matters.
+86: - No `reverses_event_id` structured lineage — reversal linkage is source_reference-suffix only; Alva's "simpler machine rule" guidance makes this acceptable.
+87: 
+88: ## Required remediation (minimum to certify)
+89: 
+90: 1. Move recoupment event creation into `postSettlementAction` per §5 (or obtain explicit CTO re-adjudication of the shape — the pins were written against post-time events and two are literally unsatisfiable under draft-time events).
+91: 2. Enforce origin `status='posted'` and recouping-statement status in `validate_settlement_floor_deferral_event`; add the §5.1 origin-status filter to the view.
+92: 3. Fix weekly-cap sum to posted-only current status per §6.2/§7.3.
+93: 4. Implement OBS-V-51-1 (`open→exception` unattributed triage + actor binding) and OBS-V-51-4 (CHECK bounds `approved_by`) — frozen packet scope.
+94: 5. Void action: `settlement.correct` permission + freight release (`settlement_statement_id=null` and status restoration to pre-settlement selectable state).
+95: 6. Week-scoped advisory lock (seed 242 or equivalent) before the cap check for bypass-lane serialization.
+96: 
+97: Probe script: `viktor-verify-tmp/probe-origin-activation.tmp.mts` pattern preserved in this evidence; fixtures are synthetic-tagged rows in the shared harness DB.
+
+
+## lane-evidence/alva/pf-res-landed-repair-independent-verification-2026-12-16.md:22-49
+22: ## Part B — independent corroboration of Viktor's landed-repair findings (live, isolated)
+23: 
+24: Fixtures: pre-0244 legacy state reproduced on `lpos_alva_pfupgrade_a` (draft-era recoupment event INSERT accepted pre-migration — the original defect state; overlapping active periods accepted pre-migration), then landed `0244` applied.
+25: 
+26: - **Corroborates Viktor FINDING 2 / CTO completion 1** — `PROBE L2`: recoupment event against a deferral whose origin statement is still `draft` (never posted) in a strictly-later POSTED week — **INSERT ACCEPTED**. Activation hole confirmed at the machine level. `PROBE L1`: the same draft-origin deferral is visible in `settlement_floor_deferral_open_balances` with live outstanding balance 9200 (original 10000, already recouped 800 by a draft-era event) — inertness absent in both directions exactly as the adjudication requires repairing.
+27: - **Corroborates Viktor FINDING 1/3** — `PROBE L3`: recoupment event referencing a **draft** recouping statement — **INSERT ACCEPTED**. Balance effects begin at draft at the machine level; capacity numerator includes draft-statement events by construction (`s.status not in ('void','corrected')`).
+28: - **Corrected-statement capacity release works** — `PROBE L7`: after marking the week-3 recouping statement `corrected` and inserting a same-week posted replacement, a full-cap 1000-cent recoupment was accepted — corrected consumption correctly excluded (§7.3 pin positive control).
+29: - **Exclusion constraint sound** — `PROBE L6a`: overlapping active insert rejected (`23P01`); `L6b`: corrected statement's period freed for replacement. Also: migration application over dirty legacy overlap state **fails loudly** at constraint creation (`23P01 could not create exclusion constraint`) — the dirty-data guard is inherent and verified; after voiding the dirty row the migration applied cleanly.
+30: - **Finality terminal** — `PROBE L5`: re-dispute after final determination rejected ('a finally determined protected-floor dispute is terminal'). The outcome-flip loophole I demonstrated in Viktor's draft (re-raise → flip to contractor_caused → recoupment revived) is closed in the landed design.
+31: - **Legacy fallback coherent** — `PROBE L8`: pre-0244 `dispute_status` column values (`disputed_frozen`/`finally_determined`) derive correctly in the view when no events exist.
+32: 
+33: ## Part C — NEW findings not in Viktor's review or the CTO adjudication
+34: 
+35: ### C-1 (money-path defense-in-depth, demonstrated live): `not_contractor_caused` outcome is not machine-enforced at the recoupment trigger
+36: 
+37: `PROBE L4`: inserted `disputed_frozen` then `finally_determined`/`not_contractor_caused` dispute events by direct SQL (no cancellation — the bypass lane the doctrine explicitly designs against), then inserted a recoupment event in a later posted week — **INSERT ACCEPTED**. The recoupment trigger (`0244:184-187`) rejects only `disputed_frozen`; it never reads `determination_outcome`. Canon (§7 corrected doctrine): not_contractor_caused means the balance "is written off, never recouped". The app action writes the `deferral_cancellation` atomically, so the app path is safe and the balance bound then blocks recoupment — but the machine layer independently enforcing outcome semantics is exactly the class of control this repair exists to provide (compare: the origin-activation pin's rationale — view filtering alone is insufficient because bypass inserts activate retroactively). Viktor's standby draft enforced this at the trigger (`not contractor-caused is cancelled and must not be collected`); the landed variant dropped it. A trigger-level check is one line (`latest outcome = 'not_contractor_caused' → reject`) and removes the dependence on cancellation-write atomicity. Recommend folding into the mandatory repair pass or explicit CTO acceptance.
+38: 
+39: ### C-2 (lifecycle incoherence, static-verified): correction path is permanently blocked once an originated deferral has ANY downstream events — no reverse-order unwinding equivalent
+40: 
+41: `reverseSettlementAction` (`lib/actions/settlements.ts` ~:987-1000 at tip): originated-deferral guard is `if (Number(deferral.event_count) > 0) throw` — a COUNT, not a net. `voidSettlementDraftAction` correctly uses **net** recoupment (`net_recouped_cents > 0` blocks, reverse-order unwinding lawful — acknowledged in its own comment). Asymmetric consequence: once a deferral originated by a posted statement is recouped even once, correcting the recouping later statement writes reversal events — but reversal rows are themselves events, so `event_count` never returns to zero. The origin statement becomes **permanently incorrigible** even after complete reverse-order unwinding, where voiding an equivalent unposted statement would have been lawful. If permanent incorrigibility is intended doctrine (downstream cash entanglement makes correction unsafe), it should be recorded explicitly; if not, the guard should be net-based like the void path. Flagging for CTO adjudication either way — not asserting defect, asserting undocumented incoherence in the lifecycle machine.
+42: 
+43: ### C-3 (observation, upgrade-path): no neutralization/backfill of legacy draft-era events — acceptable under the adjudicated completions, but verify
+44: 
+45: The landed migration neither neutralizes pre-existing draft-era recoupment events (Viktor's draft wrote compensating reversals) nor backfills legacy `dispute_status` into events (it relies on column fallback — coherent). Under adjudication completion 1 (view must filter recouping-posted status), legacy draft-statement events become inert in the view automatically — so the absence of neutralization is consistent with the accepted variant. But the completion must be verified against exactly this legacy state: a draft-era event on a never-posted statement must contribute zero to both open balances and weekly capacity post-repair. Recommend the mandatory-pass negative tests include a legacy-shaped fixture, not only fresh rows.
+46: 
+47: ## Probe environment note
+48: 
+49: Scratch databases `lpos_alva_pfreview_a` / `lpos_alva_pfupgrade_a` are isolated throwaway instances on the local synthetic PostgreSQL; no shared harness state was touched. Probe scripts preserved under `.tmp-validation/pf-*.cjs` in the Alva clone (untracked scratch, not committed). One self-correction for honesty: an early version of my append-only UPDATE probe was itself vacuous (zero-row match cannot fire triggers) — caught and re-proved against real rows; UPDATE rejection confirmed sound.
+
+
+## lane-evidence/cto/pf-res-doctrine-race-reconciliation-2026-12-16.md:1-42
+1: # CTO reconciliation — PF-RES doctrine race: facts-at-post BINDING, conditional acceptance WITHDRAWN
+2: 
+3: **Date:** 2026-12-16 ~14:39 UTC
+4: **Authority:** CTO lane, reconciling the race between 29bd09c (CTO conditional acceptance, ~14:33) and 7c3270c (Security rejection, ~14:32)
+5: 
+6: ## Ruling
+7: 
+8: Security's rejection governs. My conditional acceptance of the facts-at-draft variant in 29bd09c section 1 is **withdrawn**. Facts-at-post is the binding implementation shape, as specified in the frozen packet (Viktor's design, sections 5-6 of the contingency document).
+9: 
+10: ## Why — honest reasoning, not deference theater
+11: 
+12: Security's structural objection is correct and my conditional framing was wrong in a way that matters on the money path:
+13: 
+14: 1. Inertness-by-filter means every current and future consumer of the raw tables must filter correctly forever. The system cannot enforce that. A bypass lane, an analytics query, a migration, a future developer joining the tables raw — any of them sees draft intent as live economic effect. Inertness-by-never-written is enforceable by construction; inertness-by-filter is a hope.
+15: 2. Contractor-visible correctness: the portal and any downstream consumer of raw rows misstates balances for the entire draft-to-post window, indefinitely for abandoned drafts. Viktor's probes demonstrated exactly this — a never-posted draft deferral showed as live outstanding sweepable balance.
+16: 3. The design-equivalence test I proposed (negative test proving zero contribution) verifies the consumers that exist today. It cannot verify consumers that do not exist yet. On money-path semantics, that is the difference between a control and a hope, and this program's zero-compromise directive applies precisely here.
+17: 
+18: Where 29bd09c remains in force (unchanged, all mandatory): freight release in void, settlement.correct permission, OBS-V-51-1/4 fold-in, Gate-C fixture repairs. Added explicitly per Viktor finding 6: **week-scoped advisory lock** in the capacity enforcement — it was in Viktor's original design, fell out of my enumeration by mistake, and is required.
+19: 
+20: ## Implementation direction for the repair pass
+21: 
+22: Arsen reworks the recoupment-event path to facts-at-post: events are inserted inside postSettlementAction (or the posting transaction), reconstructed from the persisted recoupment settlement lines, with the trigger validating chronology/dispute/capacity/lineage at the moment effects activate. Deferral facts may remain inserted at draft ONLY IF the open-balances view filters unposted origins (the packet's explicit asymmetry — deferral rows are intent records with full lineage; recoupment events are the balance-affecting facts that must not exist pre-post). Everything else in 5c13e60 that Viktor verified sound — outcome mapping, append-only machinery, exclusion constraint, void guard, correspondence assert — carries over unchanged. This is a rework of one insertion path, not a rewrite.
+23: 
+24: The substitution-process point is also ratified: future deviations from frozen packets require pre-approval before implementation, not post-hoc rationalization — including from me.
+25: 
+26: ## Addendum 14:47 UTC — Alva C-1/C-2/C-3 dispositions (all three accepted into the repair pass)
+27: 
+28: - **C-1 (outcome enforcement at trigger): REQUIRED.** One-line trigger check — latest determination outcome `not_contractor_caused` rejects recoupment exactly as `disputed_frozen` does. The app-path atomic cancellation is not a substitute: the entire doctrine of this repair is that machine-layer controls must not depend on app-path atomicity, because bypass lanes exist by design. This is precisely the origin-activation pin's rationale applied one level down.
+29: - **C-2 (correction incorrigibility): the count-based guard is WRONG — net-based is the binding semantics.** Permanent incorrigibility after complete reverse-order unwinding is incoherent: if reversal events exactly offset the recoupments, the economic state is as-if-never-recouped, and correction of the origin is no more dangerous than voiding an equivalent unposted statement, which the lifecycle explicitly permits. The guard becomes net-recouped-based, matching the void path. Documented doctrine: reverse-order unwinding is the lawful entanglement resolution; only positive net recoupment blocks correction.
+30: - **C-3 (legacy fixture): REQUIRED in the mandatory negative tests.** A draft-era legacy event on a never-posted statement must contribute zero to open balances and weekly capacity post-repair — the migration's column-fallback coherence must be proven against legacy-shaped state, not only fresh rows. No neutralization migration needed given facts-at-post binding: legacy draft-era events become economically inert by the activation gate itself.
+31: 
+32: These are repair-pass requirements, not scope additions — they implement the frozen packet's intent against defects the packet review missed.
+33: 
+34: ## Erratum 14:53 UTC — narrow ratification unblocking the repair pass (Noe 39face4 process catch, correct)
+35: 
+36: 1. **Net-based correction guard: CONFIRMED binding** (707599d already ruled; Pluto blueprint text is stale, not in conflict).
+37: 2. **Legacy neutralization: Pluto is correct, my C-3 disposition is hereby CORRECTED.** Compensating-reversal neutralization of pre-existing unposted draft recoupment rows is MANDATORY in migration 0245. The double-count scenario Noe/Pat lay out is real: a 5c13e60-era draft carrying recoupment rows that later posts would otherwise acquire fresh post-time events alongside the legacy rows — two active economic events for one line. Posting-time dedupe is rejected: adopting legacy draft-era rows as the activation events would make facts-at-draft effective through the back door, exactly what facts-at-post exists to prevent. Neutralization is unconditional for all recoupment events whose recouping statement is unposted at migration time; reversal pairing uses the deterministic migration marker lineage. The fail-closed alternative (posting blocked, void+recreate escape) is operationally worse and provides no additional integrity.
+38: 3. **Exact-amount / exactly-one-reversal pairing: MANDATORY.** Alva's proof that partial or over-reversal corrupts capacity arithmetic makes this part of the core invariant, not hardening.
+39: 4. **Deterministic dispute-event ordering (event_seq): MANDATORY.** Created-at ties are real in same-transaction inserts; deterministic ordering is a correctness prerequisite for the derived-state machine, not polish.
+40: 5. **Structured reverses_event_id lineage + fail-loud backfill: MANDATORY** where lineage is derivable; rows whose pairing cannot be determined fail the migration loudly rather than silently gaining approximate lineage.
+41: 
+42: The Pluto blueprint as amended by this erratum is the frozen implementation contract. Arsen implements exactly this. Viktor's six probes plus Angel corroboration verify at the repaired exact tip. No further amendments — the next defect class that surfaces goes to post-freeze hardening unless it is independently freeze-blocking.
+
+
+## lane-evidence/pluto/pf-res-blueprint-erratum-2026-12-16.md:7-57
+7: ## Verdict
+8: 
+9: CTO `707599d` closes Alva C-1/C-2/C-3, but its statement that “No neutralization migration needed” is **not internally sufficient** for the legacy duplicate-activation scenario. A pre-existing unposted statement with draft-created recoupment events will either double-count or fail posting when posting-time activation inserts fresh events. One explicit dedupe/neutralization rule is freeze-mandatory. Pluto recommends the original correction: migration neutralization with exact reversal pairing.
+10: 
+11: ## 1. CTO dispositions now closed
+12: 
+13: - **C-1:** mandatory. The recoupment trigger must reject latest final determination outcome `not_contractor_caused`, not only `disputed_frozen`.
+14: - **C-2:** closed. Net-based correction guarding is binding: only positive net recoupment blocks correction after reverse-order unwinding; reversal rows alone must not cause permanent incorrigibility.
+15: - **C-3:** mandatory as a legacy-shaped negative test. A draft-era legacy event on a never-posted statement must contribute zero to open balances and weekly capacity after repair.
+16: 
+17: ## 2. Duplicate-effect analysis — the conflict is real
+18: 
+19: Scenario:
+20: 
+21: 1. Before the repair, `5c13e60`-shape code creates settlement line `L` and recoupment event `E0` while statement `S` is still draft/pending/approved.
+22: 2. The new activation gate prevents **new** events on unposted statements, but it does not alter existing `E0`.
+23: 3. If the economic view/capacity logic correctly treats unposted rows as inert, `E0` contributes zero while `S` is unposted.
+24: 4. When `S` later becomes `posted`, `E0` now satisfies any posted-recoupment activation filter. At the same posting transaction, facts-at-post reconstruction inserts fresh event `E1` for the same line.
+25: 5. Result without a dedupe rule:
+26:    - if posting integrity is correctly enforced, the exact-one assertion sees two active matching events and fails, making the legacy statement unpostable;
+27:    - if that assertion is absent or weakened, both `E0` and `E1` can enter balance arithmetic, causing double economic effect.
+28: 
+29: Therefore “activation gate makes legacy rows inert” is true only while the statement remains unposted. It is not a complete lifecycle rule for statements that later post.
+30: 
+31: ## 3. Minimum correction recommendation
+32: 
+33: Recommended minimum safe correction: **neutralize pre-existing unposted draft recoupment events in `0245` using exact reversal pairing**.
+34: 
+35: Shape:
+36: 
+37: - for each `E0` whose recouping statement is `draft`/`pending_review`/`approved`, insert one `recoupment_reversal` with `reverses_event_id=E0.id` and exactly the same amount;
+38: - source reference deterministic, e.g. `migration-0245-neutralize:<E0.id>`;
+39: - posting then inserts exactly one fresh `E1` with `source_reference || ':posting-activation'`;
+40: - exact-one posting integrity counts only active, unpaired events.
+41: 
+42: This preserves immutable audit history, avoids double effect, and makes the lifecycle deterministic.
+43: 
+44: ### Is reversal pairing required?
+45: 
+46: Yes, if neutralization is chosen. Source-reference suffixes alone do not give the machine a reliable active/inactive relationship. Exact pairing is required to:
+47: 
+48: - exclude neutralized `E0` from active exact-one correspondence;
+49: - prevent duplicate reversal of the same original event;
+50: - reject partial/over-reversal corruption;
+51: - distinguish legacy inert rows from the fresh `:posting-activation` row.
+52: 
+53: Reversal amount must exactly equal the referenced original event amount. Partial reversal semantics are outside current doctrine and should remain rejected.
+54: 
+55: ### Alternative if CTO prohibits neutralization
+56: 
+57: The only coherent alternative is posting-time dedupe/reuse: `postSettlementAction` must detect exactly one pre-existing matching event per line, not insert a fresh one, and run activation-time validation equivalent to the insert trigger because the old row was never validated at posting. That is more application complexity, weaker lineage, and easier to implement incorrectly. It is not the minimum safe path.
+
+
+## lane-evidence/pluto/pf-res-minimum-repair-blueprint-2026-12-16.md:43-85
+43: ### 1.2 Posting activation trigger semantics
+44: 
+45: Replace `validate_settlement_floor_deferral_event` with the Viktor-draft shape adapted to the landed schema. Required machine rules:
+46: 
+47: 1. when `settlement_statement_id` is present, lock/read that statement and require current `status='posted'`; draft/pending/approved events are impossible at insert time;
+48: 2. for `event_type='recoupment'`, read the deferral origin statement and require origin `status='posted'`;
+49: 3. require recouping `period_start` strictly later than origin `period_start`;
+50: 4. require exact line/event correspondence: same statement, same deferral, line type `protected_floor_recoupment`, and `line.amount_cents = -event.amount_cents`;
+51: 5. reject when latest derived dispute state is `disputed_frozen`;
+52: 6. **also reject when latest final determination outcome is `not_contractor_caused`**. This is Alva C-1 and is mandatory defense-in-depth for direct-SQL bypass; do not rely only on the app-written cancellation event;
+53: 7. take the week-scoped advisory lock keyed by `(organization_id, contractor_id, recouping period_start)` before capacity evaluation;
+54: 8. compute canonical-week capacity from posted statements only, and compute consumed capacity only from active recoupment events whose recouping statement is currently `posted` and which have no paired reversal;
+55: 9. preserve balance bounds, tenant/contractor lineage, and append-only behavior from `0244`.
+56: 
+57: The exclusion constraint `settlement_statements_no_overlap_per_contractor` landed in `0244` is stricter than Viktor's trigger sketch and should be retained; no replacement is needed.
+58: 
+59: ### 1.3 Open-balance view activation filter
+60: 
+61: Replace `settlement_floor_deferral_open_balances` so deferral facts are visible as economically active balances only when their origin statement is currently `posted`:
+62: 
+63: ```sql
+64: join settlement_statements origin_statement
+65:   on origin_statement.organization_id=d.organization_id
+66:  and origin_statement.id=d.origin_settlement_statement_id
+67:  and origin_statement.status='posted'
+68: ```
+69: 
+70: Keep tenant/actor filtering unchanged. The view must also derive dispute state from the append-only dispute events rather than trusting mutable insert-time state.
+71: 
+72: Because facts-at-post makes unposted recoupment events impossible going forward and migration neutralization handles legacy rows, the view does not need the risky CTO-conditional draft-filter variant. If defense-in-depth filtering is added anyway, it must treat reversal rows through their paired original event; naively hiding unposted originals while subtracting visible reversals would create negative balances.
+73: 
+74: ### 1.4 Neutralize pre-existing unposted draft recoupment rows
+75: 
+76: Insert compensating `recoupment_reversal` rows for every pre-existing `recoupment` event whose recouping settlement is currently `draft`, `pending_review`, or `approved` and which has no paired reversal:
+77: 
+78: - `reverses_event_id = original_event.id`
+79: - amount exactly equal to the original event
+80: - deterministic source reference such as `migration-0245-neutralize:<original-event-id>`
+81: - reason identifying migration neutralization
+82: 
+83: This is mandatory under facts-at-post. When those statements later post, `postSettlementAction` creates fresh active events from their persisted lines with `:posting-activation` source references. The neutralized original rows remain immutable audit evidence but are inactive.
+84: 
+85: Include a migration negative/legacy test proving this exact upgrade shape: pre-existing draft-era recoupment rows become reversal-paired/inert, and later posting creates exactly one new active event.
+
+
+## lane-evidence/pluto/pf-res-minimum-repair-blueprint-2026-12-16.md:231-248
+231: 1. draft creation persists recoupment lines but creates zero recoupment events;
+232: 2. unposted origin deferral is absent/inert in `settlement_floor_deferral_open_balances`; posting origin activates visibility;
+233: 3. direct-SQL recoupment against unposted recouping statement rejects;
+234: 4. direct-SQL recoupment against unposted origin rejects;
+235: 5. posting reconstructs exactly one event per line with `:posting-activation` and exact amount/deferral lineage;
+236: 6. orphan line blocks posting and rolls back status/journal effects;
+237: 7. duplicate/orphan event blocks the posting integrity assertion;
+238: 8. legacy pre-0245 draft-era recoupment rows are neutralized/reversal-paired and do not satisfy the active exact-one assertion; later posting creates one fresh active event;
+239: 9. posted-only weekly capacity: unposted rows contribute zero; corrected/void rows contribute zero after reversal pairing;
+240: 10. week-scoped cap negative control still rejects over-capacity recoupment;
+241: 11. `disputed_frozen` blocks recoupment;
+242: 12. direct-SQL final `not_contractor_caused` without an app cancellation still blocks recoupment (Alva C-1);
+243: 13. reversal amount mismatch and over-reversal reject;
+244: 14. correction of a posted settlement writes reversal rows with exact `reverses_event_id`;
+245: 15. void requires `settlement.correct`, releases freight linkage, restores ancillary charges, and permits a replacement draft;
+246: 16. OBS-V-51: `open -> approved_exception` rejects; management `open -> exception` succeeds with attribution null; `exception -> approved_exception` requires matching actor/reason/timestamp; non-approved rows with `approved_by` reject.
+247: 
+248: Viktor's `lane-evidence/viktor/pf-res-lifecycle-test-viktor-draft.test.ts` is a useful test blueprint but must be adapted to the landed dispute schema (`dispute_status`, `determination_outcome`, mandatory `source_reference`) and to the exact-amount reversal rule.
+
+# Post-157ba88 repair verification: partial positives and remaining erratum-mandatory omissions.
+
+
+## lane-evidence/noe/pf-res-157ba88-targeted-review-2026-12-16.md:1-41
+1: # Noe targeted review — Arsen `157ba88` PF-RES repair
+2: 
+3: **Date:** 2026-12-16 ~15:18 UTC
+4: **Scope:** fast coordination review only; Viktor remains primary verifier and Angel/Alva corroborate. This is not acceptance.
+5: 
+6: ## Verdict: substantial progress, but NOT the frozen implementation contract
+7: 
+8: `157ba88` correctly removes draft-time recoupment insertion, adds posted-origin view activation, moves recoupment reconstruction into `postSettlementAction`, corrects void authority/freight release, and implements the OBS-V-51 triage surface. However it omits multiple mandatory items from CTO `99b0b68` + Pluto `c66a637`/`604dd14`, and one ordering defect means the central posting-activation control cannot be machine-enforced as written.
+9: 
+10: ## Freeze-blocking mismatches visible at source
+11: 
+12: 1. **Recouping-statement posted gate absent in the trigger.** `validate_settlement_floor_deferral_event` never requires the recouping statement's current `status='posted'`; it selects statement fields but not status. Viktor's prepared P3 probe should still fail: direct-SQL recoupment on a draft recouping statement is possible if other fixtures line up.
+13: 2. **Posting insertion occurs before the statement becomes posted.** In `postSettlementAction`, recoupment events are inserted immediately after the `approved` precondition and before journal posting/update `settlement_statements set status='posted'`. The frozen blueprint required insertion after the status update inside the same transaction. Once the missing trigger gate is added, the current ordering will fail posting rather than activate lawfully.
+14: 3. **No migration neutralization of legacy unposted draft recoupment rows.** CTO `99b0b68` made compensating-reversal neutralization mandatory; `0245` contains no neutralization block.
+15: 4. **No `reverses_event_id` structured lineage, exact-one/exact-amount reversal pairing, or fail-loud backfill.** These are mandatory erratum items, not optional hardening.
+16: 5. **No deterministic dispute-event ordering (`event_seq`).** The view/function still order by `created_at desc, id desc`; same-transaction ties remain arbitrary. CTO ratified deterministic ordering as mandatory.
+17: 6. **No week-scoped advisory lock.** Only the pre-existing per-deferral seed-241 lock remains; the required week-capacity serialization lock is absent.
+18: 7. **No trigger-level `not_contractor_caused` rejection.** The trigger still rejects only `disputed_frozen`; direct-SQL bypass after a final not-contractor-caused determination remains possible if cancellation is absent (Alva C-1).
+19: 8. **C-2 correction guard remains count-based.** `reverseSettlementAction` still blocks when `event_count > 0`, so reversal rows themselves cause permanent incorrigibility. CTO ruled net-based correction binding.
+20: 9. **Capacity active-event semantics incomplete.** The query now requires `s.status='posted'`, which is necessary but not sufficient under the ratified pairing model: reversal-paired neutralized events must not count as active capacity consumers.
+21: 
+22: ## Positive direction
+23: 
+24: The commit is a real step toward the correct architecture: draft lines are now the staging surface, `:posting-activation` lineage exists, origin-posted view activation exists, OBS-V-51 is materially repaired, and void freight/authority defects are addressed. This should be treated as a partial implementation requiring one incremental erratum pass, not as a restart.
+25: 
+26: ## Required next action
+27: 
+28: Arsen implements a narrow second pass against Pluto blueprint + CTO erratum: move posting insertion after the status update; enforce recouping `status='posted'` in the trigger; add neutralization/pairing/backfill/event_seq/week-lock/C-1/net-based correction/active-event capacity semantics; extend tests and Viktor probes accordingly. Verification lanes should hold acceptance until those exact items are present and probed at the repaired tip.
+29: 
+30: ## 15:20 UTC addendum — reconciliation with Security's mechanism PASS
+31: 
+32: Security's review correctly verifies several large positives, but it does not yet falsify the mismatch list above. Pin-by-pin reconciliation:
+33: 
+34: 1. **Facts-at-post machine boundary:** the app now reconstructs events inside the posting transaction, but the DB trigger still does not require the recouping statement itself to be `posted`. A direct-SQL insert can pair with existing draft staging lines and activate economic effect before posting. This is exactly the bypass lane the frozen packet is meant to close, so the machine-layer facts-at-post pin remains unmet even if the app path is correct.
+35: 2. **Activation ordering:** the blueprint explicitly requires insertion after the statement row is updated to `posted` in the same transaction. `157ba88` inserts before journal posting/status update. Once the trigger gate is correctly added, this ordering must change or posting will fail closed.
+36: 3. **C-1:** app-level outcome mapping exists, but Alva's finding was always about direct-SQL bypass. The trigger still rejects only `disputed_frozen` and does not inspect final `not_contractor_caused`; that mandatory defense-in-depth item remains absent.
+37: 4. **C-2:** the event trigger's net arithmetic is not the correction-guard repair. The application correction path still uses `event_count > 0`, so fully unwound reversal history still makes the origin permanently incorrigible. CTO explicitly ruled net-based correction binding.
+38: 5. **Erratum schema items absent:** no `reverses_event_id`, exact pairing/backfill, neutralization migration, `event_seq`, or week-scoped advisory lock. These were all ratified mandatory in CTO `99b0b68`; absence is not a probe-level watch item.
+39: 6. **Fresh-provisioning argument:** even if a fresh RC database would not contain legacy rows, CTO explicitly ratified neutralization as mandatory migration correctness. Treating it as optional because freeze uses fresh provisioning is a scope/design amendment requiring CTO reversal, not silent acceptance.
+40: 
+41: Therefore `157ba88` remains a substantial partial implementation. Security's positives should reduce rework, but acceptance must wait for the narrower erratum completion list above plus Viktor/Angel probes.
+
+
+## lane-evidence/angel/queue4-continuous-verification.md:341-388
+341: ## Cycle 2026-12-16 ~14:55 UTC — alva C-1/C-2 corroborated; implementation contract FROZEN w/ erratum
+342: 
+343: **Alva's new findings — independently corroborated:**
+344: - **C-1 (trigger outcome gap) — corroborated at source**: recoupment trigger `0244:184-187` rejects only `derived_status='disputed_frozen'`; never reads `determination_outcome`. A `not_contractor_caused` determination via bypass-lane inserts (no app-side cancellation) leaves the deferral recoupable — doctrine's exact bypass scenario. One-line trigger fix (`latest outcome='not_contractor_caused' → reject`).
+345: - **C-2 (correction incorrigibility) — corroborated at source `:987-998`**: `reverseSettlementAction` guard is `count(events.id) > 0` — counts reversal rows themselves, which the correction path itself writes. Once any recoupment occurs, `event_count` never returns to zero → origin permanently incorrigible even after lawful reverse-order unwinding. `voidSettlementDraftAction` correctly uses `net_recouped_cents > 0`. CTO `707599d` ruled net-based guard binding.
+346: - Alva also re-proved viktor's F1-F3 on isolated scratch DBs (independent harness-free corroboration), verified upgrade-path dirty-data guard, corrected-capacity positive control, terminal finality, legacy fallback — and self-corrected a vacuous probe honestly.
+347: 
+348: **Frozen implementation contract (pluto blueprint `c66a637` + CTO erratum `99b0b68`, C-3 corrected):**
+349: 1. Recoupment events inside `postSettlementAction` from persisted lines (facts-at-post binding)
+350: 2. Deferrals at draft OK ONLY with view origin-status='posted' filter
+351: 3. Capacity numerator posted-only current status
+352: 4. Trigger outcome enforcement (C-1)
+353: 5. Net-based correction guard (C-2)
+354: 6. **Migration 0245: compensating-reversal neutralization of legacy unposted-draft recoupment events — MANDATORY** (CTO corrected own C-3; prevents double-count when legacy drafts post; deterministic marker lineage; posting-time dedupe explicitly rejected as facts-at-draft through the back door)
+355: 7. Exact-amount/exactly-one-reversal pairing; `event_seq` deterministic ordering; `reverses_event_id` + fail-loud backfill
+356: 8. Freight release + `settlement.correct` void; OBS-V-51-1/4; week-scoped lock; Gate-C fixtures
+357: Viktor's 6 binding-requirement probes (`ec0d6fc`) ready. Contract frozen — next defect class goes to post-freeze unless independently freeze-blocking.
+358: 
+359: Standing flags: arsen frozen-contract implementation, atlas R2/R4, F2 seed, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
+360: 
+361: ## Cycle 2026-12-16 ~15:08 UTC — quiet coordination; atlas R3 backstop verified robust; F2 escalation correct
+362: 
+363: - **Atlas `8fbc0f1` R3 closure verified at source**: `g13RestoreNeeded` flag + lexical try/finally (:171/:200-213) — restoration in finally with status readback + inconclusive-on-failure throw; AND a second-chance backstop at :478 covering abort-between-suspend-and-restore. The flag tracks pending restoration state so a mid-region process exit still restores. Definitively closed (3rd verification pass on this item — first two caught docstring-only/absent).
+364: - **G11 machinery**: probe redesigned for atomic-rejecting intake (surface-rejection evidence + SQL-arranged download surface); driver order corrected g11→g12 for export-budget headroom. R4 still needs a committed run artifact per alva's correct standing.
+365: - **Noe's F2 escalation is accurate**: CTO mandated ≥4 consent-clean portal contractors as pre-freeze repair (QA/atlas race assignment), zero visible owner output since ~13:51 UTC. Noe correctly recommends explicit QA queueing — a freeze-seed-readiness item shouldn't be left as a race.
+366: 
+367: Three parallel freeze tracks: arsen frozen-contract pass (bigger scope post-erratum), atlas R2 probes + R4 artifact, F2 seed expansion (unowned).
+368: 
+369: Standing flags unchanged.
+370: 
+371: ## Cycle 2026-12-16 ~15:25 UTC — `157ba88` core shape VERIFIED (25/25 tip2); SIX erratum-mandatory items missing — NOT frozen-contract complete
+372: 
+373: **Verified implemented (source + 0245 clean on tip2 + 25/25 tests):**
+374: 1. ✅ Facts-at-post: draft inserts lines only (lineage required); `postSettlementAction` inserts events reconstructed `from settlement_lines` with `:posting-activation` markers; `assertRecoupmentLineEventCorrespondence` inside posting txn; approve-assert correctly removed.
+375: 2. ✅ View origin-activation filter: `origin_activation.status='posted'` — draft deferrals inert intent records.
+376: 3. ✅ Trigger activation gate: origin `status is distinct from 'posted'` → reject; capacity numerator `s.status='posted'` (cash-collection exact); reversal can't exceed net recoupment; deferral balance bound.
+377: 4. ✅ Void: renamed `voidSettlementAction`, `settlement.correct`, all unposted + `journal_entry_id IS NULL`, **freight release implemented** with revision-supersession guard mirroring correction path.
+378: 5. ✅ OBS-V-51-1: `open→exception` lawful in trigger, unattributed (no approved_by/reason), `triageReconciliationOpenAction` w/ `settlement.approve` + audit + UI wiring.
+379: 6. ✅ OBS-V-51-4: CHECK extended — `approved_by`+reason+at all null on non-approved rows.
+380: 
+381: **MISSING vs frozen contract erratum `99b0b68` (all MANDATORY):**
+382: 1. ❌ **Legacy neutralization** — 0245 has ZERO data-migration DML. A 0244-era draft carrying recoupment rows that later posts acquires fresh `:posting-activation` events → **two live economic events for one line** (double reduction — the exact scenario CTO mandated neutralization to close). View event lateral has no recouping-status filter, so legacy draft rows remain balance-live regardless.
+383: 2. ❌ **C-1 trigger outcome enforcement** — recoupment trigger still rejects only `disputed_frozen`; `not_contractor_caused` determination via bypass inserts never blocks recoupment. One-line check absent.
+384: 3. ❌ **C-2 net-based correction guard** — `reverseSettlementAction:1018` still `event_count > 0`; origin permanently incorrigible after any recoupment (counts the reversal rows corrections write). CTO `707599d`+erratum confirmed net-based binding.
+385: 4. ❌ **`event_seq` deterministic ordering** — absent; derived-status ordering still `created_at desc, id desc` with arbitrary uuid tie-break under same-tx inserts.
+386: 5. ❌ **`reverses_event_id` + fail-loud backfill** — absent; reversal pairing is net-bound only, no structured lineage.
+387: 6. ❌ **Week-scoped advisory lock** — only deferral-scoped seed-241 present; CTO-restored week-lock (victor F6) absent.
+388: 
+
+
+## lane-evidence/viktor/pf-res-157ba88-adversarial-rereview-2026-12-16.md:1-55
+1: # Viktor adversarial re-review — Arsen PF-RES repair `157ba88` (tip `68ef73f`)
+2: 
+3: **Date:** 2026-12-16 ~15:55 UTC | **Reviewer:** Viktor (adversarial verification, primary)
+4: **Subject:** `157ba88 fix(settlements): frozen-packet PF-RES repair — posting activation, lifecycle recovery, reconciliation triage` + migration `0245`
+5: **Method:** binding-contract diff review (12-item checklist from `20583e1`+`707599d`+`99b0b68`+`604dd14`), live probes on the seeded harness DB (0245 applied), dev-DB cohort census, angel `fa8c5bb` + noe `3cfa998`/`68ef73f` cross-check.
+6: 
+7: ## Verdict: PARTIAL — implemented half verified sound; 6 erratum-mandatory items absent. Cannot certify; second repair pass required.
+8: 
+9: Convergent with angel's independent review (`fa8c5bb`: same 6 missing items, 25/25 tests on implemented half). My live probes independently confirm both the fixes that landed AND two of the gaps.
+10: 
+11: ## Verified implemented and live-probed
+12: 
+13: | Contract item | Status | Evidence |
+14: |---|---|---|
+15: | Draft-time recoupment event insert removed; lines remain as staging | ✅ | `settlements.ts` diff — insert replaced by lineage-validation throw |
+16: | Post-time reconstruction inside posting tx, `:posting-activation` refs | ✅ | `postSettlementAction` insert-select from `settlement_lines`, before correspondence assert |
+17: | View origin-posted filter (draft facts inert) | ✅ | `0245` view joins `origin_activation.status='posted'`; **P1 live: draft-origin deferral invisible (rows=[])** |
+18: | Trigger origin-posted gate | ✅ | **P2 live: recoupment vs draft-origin REJECTED** 'not economically active' |
+19: | Capacity posted-only numerator | ✅ | `s.status='posted'` in week sum; P6 static scan confirms |
+20: | Correspondence assert at post (exact-one) | ✅ | retained inside posting tx |
+21: | Void: `settlement.correct` + freight release + all unposted statuses | ✅ | renamed `voidSettlementAction`, freight null-linkage + revision-supersession guard |
+22: | OBS-V-51-1 `open→exception` unattributed triage | ✅ | trigger branch requires all attribution null; `triageReconciliationOpenAction` (`settlement.approve` + audit) |
+23: | OBS-V-51-4 `approved_by` bound on non-approved | ✅ | CHECK extended |
+24: 
+25: ## MISSING — erratum-mandatory (`99b0b68`), all confirmed absent at source
+26: 
+27: 1. **Legacy neutralization (0245 has zero data-migration DML).** Live census on the dev DB: **18 recoupment events on draft statements, 20 unposted recoupment lines (1 approved)** — the 0244-window cohort exists. Consequence chain verified by source: such a statement posting post-repair inserts fresh `:posting-activation` events alongside legacy draft-era events → `assertRecoupmentLineEventCorrespondence` counts 2 → post blocked (atomic rollback, so no corruption — but permanently unpostable until voided). The erratum explicitly rejected this escape: *"posting blocked, void+recreate escape is operationally worse and provides no additional integrity."* Neutralization was mandated unconditionally for unposted-at-migration events.
+28: 2. **C-1 trigger outcome enforcement.** Live probe **P5 FAIL**: `disputed_frozen` → `finally_determined`/`not_contractor_caused` (direct SQL, no cancellation) → recoupment event **INSERTED**. Trigger rejects only `disputed_frozen`; `determination_outcome` never read. Bypass lane unguarded exactly as Alva demonstrated.
+29: 3. **C-2 net-based correction guard.** `reverseSettlementAction` still `count(events.id) > 0` — count includes the reversal rows corrections themselves write → origin permanently incorrigible after any downstream event. Net-based is binding (`707599d`).
+30: 4. **`event_seq` deterministic dispute ordering.** Absent; derived status still `created_at desc, id desc` — uuid tie-break arbitrary under same-transaction inserts (erratum item 4 mandatory).
+31: 5. **`reverses_event_id` + fail-loud backfill.** Absent; reversal lineage is source-reference-suffix only; erratum item 5 mandatory where derivable, fail-loud otherwise.
+32: 6. **Week-scoped advisory lock (seed 242).** Only deferral-scoped seed-241 present; `20583e1` explicitly restored this per Viktor finding 6 — *"required."*
+33: 
+34: ## Additional residual (OBS, beyond angel's list)
+35: 
+36: - **P3 FAIL (live):** recoupment event against a **draft** recouping statement still INSERTS — the trigger never checks `statement_row.status='posted'`. Contained fail-closed: the bypass event makes the eventual post fail the exact-one assert (double event → rollback), so it cannot activate economically — but Alva's pin letter ("requiring the recouping statement posted") is unmet at the machine layer, and the containing assert only exists on the app post path. One-line trigger addition closes it.
+37: - Void-after-legacy-event interplay is safe today (void reverses `event_type='recoupment'` rows including legacy ones) — but once neutralization lands, void's reversal query must skip already-paired events or the exactly-one-pairing rule will block void (new absorbing state). Flagging for the next pass.
+38: 
+39: ## Probe results (live, this review)
+40: 
+41: ```
+42: PASS P1 draft-origin view inertness: rows=[]
+43: PASS P2 origin-posted gate: REJECTED (not economically active)
+44: FAIL P3 recouping-posted gate: INSERTED   <- residual, contained by post assert
+45: PASS P4 posted/posted positive: INSERTED
+46: FAIL P5 C-1 ncc trigger rejection: INSERTED <- mandatory item 2 confirmed live
+47: PASS P6 capacity posted-only (static)
+48: === 4/6 ===
+49: ```
+50: 
+51: Probe suite: `lane-evidence/viktor/pf-res-rereview-probes/review-probes.tmp.mts` (committed `ec0d6fc`, import-path + fixture-uniqueness fixes applied locally).
+52: 
+53: ## Bottom line
+54: 
+55: The facts-at-post rework is genuinely correct where implemented — posting-time reconstruction, view/trigger activation gates, posted-only capacity, void lifecycle recovery, and both OBS-V-51 items all verify live. But the frozen contract's erratum-mandatory tail (neutralization, C-1, C-2, event_seq, reverses_event_id+backfill, week-lock) is entirely absent — 6 items, matching angel's count independently. Recommend a focused second pass; the implemented half should carry over unchanged per `20583e1`.
+
+
+## lane-evidence/alva/pf-res-frozen-packet-repair-verification-2026-12-16.md:1-73
+1: # Alva verification — frozen-packet PF-RES repair `157ba88`: INCOMPLETE, 5 contract violations confirmed
+2: 
+3: **Date:** 2026-12-16
+4: **Reviewer:** Alva (verification lane), independent of Viktor/Angel
+5: **Subject:** `157ba88 fix(settlements): frozen-packet PF-RES repair — posting activation, lifecycle recovery, reconciliation triage` (migration `0245` + app rework)
+6: **Verified against:** frozen implementation contract = Pluto blueprint `c66a637` as amended by CTO ratification erratum `99b0b68` ("The Pluto blueprint as amended by this erratum is the frozen implementation contract").
+7: **Method:** empirical probes on scratch database `lpos_alva_pfpositive` (full migration chain through `0245` applied cleanly, EXIT:0) + posting-order simulation + static diff review. Probe suite validated non-vacuous against the pre-repair implementation beforehand (8 discriminating failures flipped or persisted exactly as the contract predicts).
+8: 
+9: ## Verdict: FAIL — repair incomplete; 5 frozen-contract violations empirically confirmed, 3 further mandatory items absent
+10: 
+11: The landed repair implements roughly the view/triage half of the contract. Facts-at-post app plumbing exists and the origin-activation/view machinery works. But mandatory trigger-level enforcement and the entire erratum hardening layer (items 2/3/4/5) are missing, and a new severe capacity-enforcement hole was introduced by the posting-transaction ordering.
+12: 
+13: ## Probe results (15-probe suite + capacity-ordering simulation)
+14: 
+15: | Probe | Result | Meaning |
+16: |---|---|---|
+17: | R2 unposted-origin recoupment rejected | PASS | origin-activation gate enforced at trigger |
+18: | R3a draft-origin invisible in view | PASS | PF-RES-1 view half works |
+19: | R3b/R2b posted-origin positive controls | PASS | lawful recoupment still works |
+20: | R4 corrected-statement capacity excluded | PASS | corrected consumption reusable |
+21: | R6 over-cap rejection (posted statement) | PASS | accumulation works once posted |
+22: | R7a disputed_frozen rejection | PASS | freeze enforced |
+23: | R7b contractor_caused restoration | PASS | collectible path works |
+24: | R8 open→exception triage allowed | PASS | OBS-V-51-1 implemented |
+25: | R8b open→approved_exception rejected | PASS | OBS-V-51-4 two-hop enforced |
+26: | **R1 draft-statement recoupment event rejected** | **FAIL — ACCEPTED** | violation 1 |
+27: | **R5 not_contractor_caused recoupment rejected** | **FAIL — ACCEPTED** | violation 2 |
+28: | **R13a/b/c reversal pairing** | **FAIL — SCHEMA-MISSING** | violation 3 |
+29: | **CAPORDER multi-line posting capacity** | **FAIL — both accepted** | violation 4 |
+30: 
+31: ## Confirmed frozen-contract violations
+32: 
+33: ### V-1 (R1): recouping-statement-posted trigger check missing — facts-at-post not machine-enforced
+34: 
+35: Frozen contract 1.2.1: "when `settlement_statement_id` is present, lock/read that statement and require current `status='posted'`; draft/pending/approved events are impossible at insert time." The `0245` trigger reads the recouping statement `for update` but never checks its status. Empirically, a direct-SQL recoupment event on a `draft` recouping statement is still ACCEPTED (`FAIL R1 ... ACCEPTED (draft-era activation persists)`). Facts-at-post currently rests entirely on app-path discipline — exactly the inertness-by-filter/never-written-enforcement gap the CTO's withdrawal of facts-at-draft rejected. A bypass-inserted draft-statement event reduces the view balance immediately and poisons the later posting (exact-one assertion counts it, blocking or duplicating).
+36: 
+37: ### V-2 (R5): C-1 outcome enforcement missing — `not_contractor_caused` does not reject recoupment
+38: 
+39: CTO `707599d` binding: "outcome enforcement must exist in the DB trigger. Latest `not_contractor_caused` must reject recoupment just like `disputed_frozen`; app-path atomic cancellation is insufficient because bypass lanes exist." The trigger checks only `derived_dispute_status='disputed_frozen'`; after a `finally_determined`/`not_contractor_caused` event the derived status is no longer frozen, so recoupment is ACCEPTED (`FAIL R5 ... ACCEPTED (outcome not machine-enforced)`), relying wholly on the app-written cancellation event. Direct bypass of the app action defeats the write-off protection.
+40: 
+41: ### V-3 (R13): exact-amount/exactly-one reversal pairing and structured lineage entirely absent
+42: 
+43: Erratum items 3+5 (MANDATORY): "Exact-amount / exactly-one-reversal pairing" and "Structured `reverses_event_id` lineage + fail-loud backfill". Migration `0245` adds no `reverses_event_id` column at all (probe: `column "reverses_event_id" of relation "settlement_floor_deferral_events" does not exist`). The partial/over-reversal capacity-corruption class I proved against Viktor's draft (partial reversal frees cap incorrectly; over-reversal pairing across net balances) remains open in the landed machine.
+44: 
+45: ### V-4 (CAPORDER, new finding): 25% weekly capacity unenforced inside the posting transaction
+46: 
+47: `postSettlementAction` inserts reconstructed recoupment events (line ~1223) BEFORE `update settlement_statements set status='posted'` (line ~1405 of the function flow). The capacity numerator counts only events whose recouping statement `status='posted'` — therefore none of the posting statement's own events accumulate during the transaction. Empirical simulation of the exact app ordering: two 7000-cent recoupment lines against cap 10000 (cash 50000, floor 10000) are BOTH ACCEPTED — aggregate 14000, 140% of cap. Control on an already-posted statement: first accepted, second correctly rejected — isolating the defect to the event-before-status ordering. The sweep caps staging at draft time, so the standard app path stays within cap only by app discipline; any bypass-injected extra recoupment line in a draft defeats the cap completely at posting. The blueprint's ordering (status update first, then reconstruction, then assertion) was load-bearing and is inverted here. Note: the week-scoped advisory lock (Angel item 6) is separately absent, though the overlap exclusion constraint makes cross-statement same-week races impossible; the within-transaction accumulation this finding proves is the live capacity surface.
+48: 
+49: ### V-5: legacy neutralization absent — erratum item 2 (corrected, MANDATORY)
+50: 
+51: `0245` contains no compensating-reversal neutralization of pre-existing draft-era recoupment rows. My pre-staged upgrade testbed rows (draft-era events inserted under `5c13e60`-era rules) remain fully active post-upgrade: the migration applied cleanly precisely because it does nothing about them. The double-count scenario the erratum describes is live: when such a statement later posts, posting reconstruction adds fresh `:posting-activation` events alongside the economically active legacy rows — two active recoupment events per line, double balance reduction. (The exact-one assertion counts legacy events keyed to the same line, so posting may instead hard-block — either way the lifecycle deadlocks or double-counts.)
+52: 
+53: ### V-6: deterministic dispute-event ordering absent — erratum item 4 (MANDATORY)
+54: 
+55: No `event_seq` surface added; the view's derived dispute state still orders `created_at desc, id desc` — same-transaction inserts tie arbitrarily (uuid ordering), exactly the correctness prerequisite the erratum calls mandatory.
+56: 
+57: ## Verified-working surfaces (credit where due)
+58: 
+59: - View origin-posted filter implemented exactly as specified, tenant/actor filtering preserved.
+60: - Trigger origin-activation rejection with precise error message.
+61: - Line/event exact correspondence validation in trigger (statement, type, amount sign, deferral lineage).
+62: - App facts-at-post plumbing: draft-time event insertion removed; approval-time assertion correctly relaxed; posting reconstruction with `:posting-activation` suffix; exact-one assertion in posting transaction (line→event direction; the reverse direction is implicitly guaranteed by the trigger's mandatory line match).
+63: - Void lifecycle recovery: renamed `voidSettlementAction`, `settlement.correct` permission, freight release with revision-supersession guard, ancillary restoration, net-based originated-deferral guard (C-2 shape present in void path).
+64: - OBS-V-51-1/4 complete: triage transition unattributed + governed action + audit + UI; CHECK extended to `approved_by is null` on non-approved rows; management-context actor binding on dispositions.
+65: - Correction/void/reversal machinery uses outstanding-balance cancellation amounts.
+66: 
+67: ## Not verified in this pass
+68: 
+69: - Correction-path net guard behavior (C-2 in `reverseSettlementAction` specifically), concurrent posting races, app-level UI permission wiring, heavy-validation/Gate-C state, test-suite outcomes. Viktor's independent 6-probe suite and Angel corroboration should be consulted for convergence.
+70: 
+71: ## Bottom line
+72: 
+73: The repair is a substantial correct step — the activation/view/reconciliation spine works. But the frozen contract is explicitly the blueprint **as amended by the erratum**, and the erratum layer is entirely missing, the C-1 trigger requirement is unmet, the recouping-posted check is unmet, and the capacity machine is broken in the one transaction where all real recoupments activate. Recommend: FAIL back to Arsen for the completion pass; the probe suite (`.tmp-validation/pf-repair-verify.cjs`, 15 probes, non-vacuity-validated) plus the capacity-ordering simulation re-run green is the acceptance gate, together with the legacy-neutralization upgrade proof.
+
+
+## lane-evidence/pluto/pf-res-157ba88-residual-methodology-review-2026-12-16.md:1-47
+1: # Pluto residual-methodology review — PF-RES repair `157ba88`
+2: 
+3: **Date:** 2026-12-16  
+4: **Scope:** evidence-only static residual review after Noe `68ef73f` and Angel `fa8c5bb`. This is not implementation, not DB/app/driver execution, and not a duplicate full acceptance review.
+5: 
+6: ## Verdict
+7: 
+8: `157ba88` is confirmed as a substantial but incomplete implementation of the frozen contract. Noe and Angel have already enumerated the principal missing erratum items; this review does not restate that list except where needed. One additional independently freeze-blocking residual exists at the integration boundary: **same-statement multi-line recoupment capacity is vacuous under the current posting order**. This is not new scope; it is a direct consequence of the already-binding posted-activation and weekly-capacity semantics.
+9: 
+10: ## Additional residual: same-transaction weekly-cap bypass
+11: 
+12: In `postSettlementAction`, `157ba88` inserts all `protected_floor_recoupment` events before `settlement_statements.status` is updated to `posted`:
+13: 
+14: 1. the recoupment `insert ... select` runs while the recouping statement is still `approved`;
+15: 2. the trigger's canonical-week capacity query counts only existing recoupment events whose recouping statement is already `status='posted'`;
+16: 3. therefore recoupment rows inserted earlier in the same posting transaction are invisible to later rows in that same transaction;
+17: 4. after all rows are inserted, the statement is finally marked `posted`, but no capacity revalidation occurs.
+18: 
+19: Concrete arithmetic example: if the weekly cap is 4,000 cents and one posting transaction reconstructs two recoupment lines of 4,000 cents each, each row can see zero same-statement posted capacity and pass individually, producing 8,000 cents of activated recoupment against a 4,000-cent cap. The exact-one line/event assertion does not catch this because it checks correspondence, not aggregate weekly capacity.
+20: 
+21: This is a real money-path invariant violation, not merely an ordering-style mismatch. It also explains why the current repair-db capacity probes can pass while the app activation path remains defective: those probes insert recoupments against statements already shaped as `posted`, while the application path inserts before posting.
+22: 
+23: ## Minimum correction already inside frozen scope
+24: 
+25: The existing frozen ordering correction is sufficient to close this residual if implemented exactly:
+26: 
+27: - update the statement to `posted` before reconstructing recoupment events, inside the same posting transaction;
+28: - add the missing trigger requirement that the recouping statement itself is `posted`;
+29: - then same-transaction rows inserted earlier become visible to the canonical-week capacity query for later rows.
+30: 
+31: A non-vacuity test must exercise the application/posting shape rather than only pre-posted direct fixtures:
+32: 
+33: - negative control: two recoupment lines whose sum exceeds the same canonical-week cap fail posting and activate nothing;
+34: - positive control: multiple lines whose sum is within the cap post successfully and exactly-one correspondence still passes;
+35: - direct-SQL control: a recoupment event on an unposted recouping statement is rejected even when the line shape is otherwise exact.
+36: 
+37: ## Secondary conformance mismatch
+38: 
+39: The frozen blueprint's posting reconstruction SQL included deterministic `order by sl.created_at, sl.id`; `157ba88` omits the `ORDER BY`. PostgreSQL documents that row-level `BEFORE` triggers see rows previously processed by the same outer command, but that multi-row visit order is not generally predictable. The missing `ORDER BY` is therefore a real reproducibility/determinism mismatch even though the aggregate over-capacity outcome should eventually fail closed once posted-status ordering is corrected. It should be repaired in the same pass rather than waived silently.
+40: 
+41: ## Relationship to existing reviews
+42: 
+43: Noe's ordering concern is therefore sharper than “the trigger gate will fail once added”: even before that gate is added, the current order makes same-statement capacity aggregation non-probative. Angel's six missing erratum items remain correct and mandatory. The Gate-C findings reproduced by Noe are also consistent with the current test source shape: exact-target `users` fixture inserts remain in the actions suite, interpolation remains in the repair-db statement helper, and target-free migration-fixture update/delete callbacks remain present. Those are test-governance blockers for exact-tip validation, not evidence that the production-money-path findings are false.
+44: 
+45: ## Freeze disposition
+46: 
+47: Hold PF-RES acceptance. The second implementation pass should treat the same-transaction capacity bypass as part of the existing frozen contract, not a scope expansion or post-freeze hardening item.
+
+
+## lane-evidence/qa-engineer/legal-fact-derivation-validation.md:7-35
+7: ## Added coverage
+8: 
+9: `tests/unit/legal-fact-derivation.test.ts` adds 5 direct derivation boundary tests with 19 static assertion expressions. Test-file working-tree sha256: `3c21d359880de42daab6cd9a9e1bcfa6211bfb3dc0aee12282e2e8efa202f05a`; 34,587 bytes; 549 lines. The suite covers:
+10: 
+11: 1. Complete accelerated Equipment Group transaction derivation with exact facts and all 16 provenance tuples: latest application wins; `individual` regex classification; latest contract wins over an older walkaway contract; payload transaction type wins over the contract column; Equipment Group in-house financing maps to Equipment Group ownership; mixed true/false reserve elections are preserved; explicit Illinois jurisdiction wins over Indiana governing law; service elections are sorted and restricted to affirmative pending/active rows; lifecycle aliases, direct events, case/space/hyphen normalization, unmapped-event dropping, deduplication, and first-mapped ordering are exact; `missingSources` is exactly empty.
+12: 2. Driver-count boundary inside that complete matrix: one active plus one terminated driver produces `multi_driver` even with an inactive driver present, pinning the implementation's exact `status <> 'inactive'` count rather than a stricter active-only interpretation.
+13: 3. Walkaway third-party transaction derivation with exact facts and all 16 provenance tuples: business fallback classification, one non-inactive driver as `single_driver`, payload walkaway precedence, independent financing provider mapping, all-false reserve booleans preserved because the snapshot object exists, Indiana governing-law fallback, and authoritative empty optional-service/trigger arrays.
+14: 4. Missing transaction-input row behavior with exact object/missing-source/provenance assertions: the contract `transaction_type` fallback is still treated as a carrier equipment transaction, raw unmapped `equipment_purchase` is recorded as the `equipmentTransactionType` provenance value even though no typed fact is set, ownership becomes `none`, no walkaway or financing facts are set, and missing sources are exactly ordered as approved program, financing/ownership, reserve snapshot, then transaction jurisdiction.
+15: 5. Jurisdiction boundary matrix: unrecognized `Missouri` normalizes to `other`; an empty-string jurisdiction is still a string and therefore blocks the Indiana governing-law fallback, producing exactly `['transaction jurisdiction']` and no jurisdiction provenance tuple.
+16: 6. Driver-query failure and no-contract minimum derivation through a controlled query stub: driver-count rejection is swallowed as zero active drivers, yielding `single_driver`; missing application/contract sources are exact; optional services and trigger events remain authoritative empty arrays; exact four-tuple minimum provenance is asserted.
+17: 
+18: Fixture arrangement is isolated by unique synthetic organization/contractor/service keys. Positive ancillary elections required by the service-selection matrix are arranged through the canonical exact-terms consent helper logic using the seeded synthetic user identity, exact canonical payload/hash/content, direct contractor-context evidence insertion, and top-level transaction boundaries. This test does not mutate or depend on production-like data.
+19: 
+20: ## Validation results
+21: 
+22: Validation subject: QA lane commit rebased directly onto integration base `b7d7f61a5af4d98f8263a8028e0131f42ae04e98`; host `win32`; Node `v24.15.0`; local synthetic PostgreSQL database `lease_purchase_os_qa3` migrated through `0243_reconciliation_exception_disposition.sql` and seeded with synthetic seed data. Database-backed tests ran with the documented non-committed local runtime-URL shim because this workstation cannot provision the canonical CI runtime roles/passwords. CI remains the exact least-privilege runtime-lane gate.
+23: 
+24: - `NODE_OPTIONS="--require C:/Users/scara/AppData/Local/Temp/qa-pg-runtime-rewrite.js" npx vitest run tests/unit/legal-fact-derivation.test.ts --reporter=verbose --pool=threads` — exit 0; execution witness: 1 test file passed, 5/5 tests passed, duration 4.98s after the final rebase and 0243 migration.
+25: - `npm run typecheck` — exit 0.
+26: - `npx eslint tests/unit/legal-fact-derivation.test.ts` — exit 0.
+27: - Gate-C repository evaluator plus positive controls — exit 0; execution witness: 0 repository violations, positive controls passed, 59 controls evaluated, runtime exact-target access count 12/12 approved. The new file adds no direct migration-owner fixture callback and no direct exact-target arrangement access, so no new Gate-C registration was required.
+28: - `npm run scan:secrets` — exit 0 after the final rebase; execution witness: 1,691 tracked files inspected.
+29: - `npm run scan:host-paths` — exit 0 after the final rebase; execution witness: 1,691 tracked files inspected.
+30: - `npm run scan:ci-concurrency` — exit 0 after the final rebase; execution witness: push concurrency remains per-SHA with push cancellation disabled.
+31: - Paired regression `tests/unit/legal-workflow-persistence.test.ts` — 7/8 tests passed. The remaining contractor database-context mutation denial test resolved rather than rejecting only under the local shim: the shim maps the contractor runtime role to the migration-owner login, which bypasses the exact least-privilege contractor runtime posture. This is a known local-harness caveat, not evidence of application behavior; the exact least-privilege denial remains a CI/runtime-lane concern.
+32: 
+33: ## Synthetic-input boundary
+34: 
+35: All arranged organizations, contractors, applications, drivers, programs, contracts, service catalog rows, elections, consent evidence, and lifecycle events use unique synthetic names and vendor-neutral keys. No production identifiers, contractor data, vendor-specific identifiers, credentials, or real customer rows are used.
+
+
+## lane-evidence/qa-engineer/ancillary-terms-validation.md:7-33
+7: ## Added coverage
+8: 
+9: `tests/unit/ancillary-terms.test.ts` adds 6 pure in-process boundary tests with 30 static assertion expressions. Test-file working-tree sha256: `59f67634f6e484e290767da578713b4cf4296f8d3f6bb45b9a39f40e8725ad9c`; 10,841 bytes; 207 lines. The suite covers:
+10: 
+11: 1. Exact database-row snake_case to camelCase mapping for every `AncillaryTermsSource` field, including numeric-to-string conversion, arbitrary object `toString` conversion, and strict `null` preservation for nullable provider, inclusion, cancellation-summary, terms-summary, and effective-to fields.
+12: 2. Exact nested payload shape for `service` and `priceVersion`, exact canonical JSON text, exact 804-character canonical golden length, and exact base disclosure hash `76a8c3787cb08798cc034c30eeaf4158da3bb252a29a60e0613f28fcc6621933`. The golden row includes Unicode letters/punctuation, embedded quotes, an embedded newline, null optional fields, leading-zero numeric strings, and mixed present/absent optional disclosure fields.
+13: 3. Canonical/hash stability when equivalent source-object properties are inserted in the opposite order.
+14: 4. Numeric coercion boundaries: leading-zero decimal strings normalize to `12300.5`, an empty-string version coerces to `0`, invalid numeric text becomes `NaN` in the in-memory payload but canonicalizes as JSON `null`, and positive infinity likewise canonicalizes as JSON `null`. The canonical output is asserted not to retain leading-zero or invalid-number source text.
+15: 5. Runtime `undefined` database-value behavior: unlike strict `null`, undefined optional inputs become the literal string `'undefined'` through `String(...)` conversion, including `effective_from`; payload propagation of that exact string is asserted. This is a compatibility pin for current behavior, not an endorsement of undefined inputs as valid disclosed terms.
+16: 6. Exact single-field mutation detection through 10 independent golden disclosure hashes: service key, contractor price, cancellation method, Unicode-changing terms summary, effective-from date, newly disclosed effective-to date, version hash, revenue classification, version, and newly disclosed third-party provider. Every expected vector hash is exact and asserted not to equal the base hash.
+17: 
+18: ## Validation results
+19: 
+20: Validation subject: QA lane commit rebased directly onto integration base `dcf52a2c9ea74e3d01c99b53c54b034fb38b27b4`; host `win32`; Node `v24.15.0`. This suite is pure and uses no database, network, filesystem fixture, migration-owner fixture callback, runtime lane, external vendor, or production-like data.
+21: 
+22: - `npx vitest run tests/unit/ancillary-terms.test.ts --reporter=verbose --pool=threads` — exit 0; execution witness: 1 test file passed, 6/6 tests passed, duration 730ms after the final rebase.
+23: - `npm run typecheck` — exit 0.
+24: - `npx eslint tests/unit/ancillary-terms.test.ts` — exit 0.
+25: - Paired dependency regression `npx vitest run tests/unit/canonical-json.test.ts --reporter=verbose --pool=threads` — exit 0; execution witness: 1/1 test passed, duration 4.11s.
+26: - Gate-C repository evaluator plus positive controls — exit 0; execution witness: 0 repository violations, positive controls passed, 59 controls evaluated, runtime exact-target access count 12/12 approved. The suite is pure in-process transformation coverage, so no new Gate-C registration was required.
+27: - `npm run scan:secrets` — exit 0 after the final rebase; execution witness: 1,699 tracked files inspected.
+28: - `npm run scan:host-paths` — exit 0 after the final rebase; execution witness: 1,699 tracked files inspected.
+29: - `npm run scan:ci-concurrency` — exit 0 after the final rebase; execution witness: push concurrency remains per-SHA with push cancellation disabled.
+30: 
+31: ## Synthetic-input boundary
+32: 
+33: All services, identifiers, versions, prices, disclosure text, providers, categories, dates, hashes, and mutation vectors are synthetic and vendor-neutral. No production identifiers, contractor data, vendor-specific identifiers, credentials, or real customer rows are used.

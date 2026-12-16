@@ -1,0 +1,1212 @@
+# Lifecycle-triggered document derivation and operational event evidence
+
+
+## lib/legal-workflow/fact-derivation.ts:32-44
+32: function lifecycleTrigger(eventType: string): string | null {
+33:   const normalized = eventType.toLowerCase().replace(/[\s-]+/g, '_');
+34:   const direct = new Set(['equipment_delivery','cargo_or_property_damage_claim','voluntary_or_walkaway_exit','equipment_return','final_settlement','payoff_or_title_transfer','settlement_dispute','launch_review']);
+35:   if (direct.has(normalized)) return normalized;
+36:   if (['delivery_completed','equipment_delivered'].includes(normalized)) return 'equipment_delivery';
+37:   if (['cargo_claim','property_damage_claim'].includes(normalized)) return 'cargo_or_property_damage_claim';
+38:   if (['walkaway_exit','voluntary_exit'].includes(normalized)) return 'voluntary_or_walkaway_exit';
+39:   if (['equipment_returned','return_completed'].includes(normalized)) return 'equipment_return';
+40:   if (['settlement_finalized','final_accounting_completed'].includes(normalized)) return 'final_settlement';
+41:   if (['title_transferred','payoff_completed'].includes(normalized)) return 'payoff_or_title_transfer';
+42:   if (normalized === 'settlement_dispute_submitted') return 'settlement_dispute';
+43:   return null;
+44: }
+
+
+## lib/legal-workflow/fact-derivation.ts:101-145
+101:     if (payloadTransactionType) addFact(provenance, 'equipmentTransactionType', facts.equipmentTransactionType ?? payloadTransactionType, 'contract_transaction_inputs', contractRow.id, contractRow.created_at, 'derived from locked transaction input/contract transaction type');
+102:     if (facts.equipmentTransactionPresent !== undefined) addFact(provenance, 'equipmentTransactionPresent', facts.equipmentTransactionPresent, 'contract_transaction_inputs', contractRow.id, contractRow.created_at, 'transaction input indicates carrier/affiliate equipment transaction');
+103:     if (facts.ownershipPath) addFact(provenance, 'ownershipPath', facts.ownershipPath, 'contract_transaction_inputs', contractRow.id, contractRow.created_at, 'derived from transactionType');
+104:     if (facts.walkawaySelected !== undefined) addFact(provenance, 'walkawaySelected', facts.walkawaySelected, 'contract_transaction_inputs', contractRow.id, contractRow.created_at, 'derived from transactionType');
+105: 
+106:     if (payload.financingProviderType === 'equipment_group_in_house' || payload.financingProviderType === 'independent_financing_provider') facts.equipmentFinancingProviderType = payload.financingProviderType;
+107:     if (payload.financingProviderType === 'equipment_group_in_house') facts.equipmentOwnershipStructure = 'equipment_group_financed_tractor';
+108:     else if (payload.financingProviderType === 'independent_financing_provider') facts.equipmentOwnershipStructure = 'third_party_financed_tractor';
+109:     if (facts.equipmentFinancingProviderType) addFact(provenance, 'equipmentFinancingProviderType', facts.equipmentFinancingProviderType, 'contract_transaction_inputs', contractRow.id, contractRow.created_at, 'derived from financingProviderType');
+110:     if (facts.equipmentOwnershipStructure) addFact(provenance, 'equipmentOwnershipStructure', facts.equipmentOwnershipStructure, 'contract_transaction_inputs', contractRow.id, contractRow.created_at, 'derived from financingProviderType');
+111:     else if (facts.equipmentTransactionPresent) missingSources.push('equipment financing provider/ownership structure');
+112: 
+113:     const reserveElections = payload.escrowReserveElections as Record<string, unknown> | undefined;
+114:     if (reserveElections) {
+115:       facts.maintenanceReserveRequired = reserveElections.maintenanceReserve === true;
+116:       facts.tireReserveRequired = reserveElections.tireReserve === true;
+117:       facts.securityEscrowRequired = reserveElections.securityEscrow === true;
+118:       for (const fact of ['maintenanceReserveRequired','tireReserveRequired','securityEscrowRequired'] as const) addFact(provenance, fact, facts[fact], 'contract_transaction_inputs', contractRow.id, contractRow.created_at, 'derived from escrowReserveElections');
+119:     } else missingSources.push('escrow/reserve election snapshot');
+120: 
+121:     const legalJurisdiction = jurisdiction(typeof payload.jurisdiction === 'string' ? payload.jurisdiction : typeof payload.governingLaw === 'string' ? payload.governingLaw : null);
+122:     if (legalJurisdiction) {
+123:       facts.jurisdiction = legalJurisdiction;
+124:       addFact(provenance, 'jurisdiction', facts.jurisdiction, 'contract_transaction_inputs', contractRow.id, contractRow.created_at, 'derived from jurisdiction/governingLaw');
+125:     } else missingSources.push('transaction jurisdiction');
+126:   }
+127: 
+128:   const elections = await db.query<{ id: string; service_key: string; elected_at: string }>(
+129:     `select cse.id,ascat.service_key,cse.elected_at::text
+130:        from contractor_service_elections cse join ancillary_service_catalog ascat on ascat.id=cse.service_catalog_id and ascat.organization_id=cse.organization_id
+131:       where cse.organization_id=$1 and cse.contractor_id=$2 and cse.status in ('elected_pending_activation','active') and cse.affirmative_election=true
+132:       order by ascat.service_key`,
+133:     [organizationId, contractorId]
+134:   );
+135:   facts.optionalServiceSlugs = elections.rows.map((row) => row.service_key);
+136:   addFact(provenance, 'optionalServiceSlugs', facts.optionalServiceSlugs, 'contractor_service_elections', null, null, 'active/pending affirmative service elections; empty array is authoritative when query returns no rows');
+137: 
+138:   const lifecycle = await db.query<{ id: string; event_type: string; occurred_at: string }>(
+139:     `select id,event_type,occurred_at::text from contractor_lifecycle_events where organization_id=$1 and contractor_id=$2 order by occurred_at`,
+140:     [organizationId, contractorId]
+141:   );
+142:   const triggerEvents = [...new Set(lifecycle.rows.map((row) => lifecycleTrigger(row.event_type)).filter((event): event is string => Boolean(event)))];
+143:   facts.triggerEvents = triggerEvents;
+144:   addFact(provenance, 'triggerEvents', triggerEvents, 'contractor_lifecycle_events', null, null, 'mapped authoritative lifecycle events; empty array is authoritative when query returns no mapped events');
+145: 
+
+
+## lib/contracts/generation.ts:284-303
+284:   const legalWorkflow = await syncLegalWorkflowChecklistFromAuthoritativeFacts(db, {
+285:     organizationId: input.organizationId,
+286:     contractorId: contract.contractor_id,
+287:     contractInstanceId: input.contractInstanceId,
+288:     createdBy: input.userId
+289:   });
+290:   for (const document of generated) {
+291:     const linked = await db.query<{ id: string }>(
+292:       `update legal_required_document_instances rdi
+293:           set generated_document_id=cgd.id,state='awaiting_internal_approval',updated_at=now()
+294:          from contract_generated_documents cgd,legal_document_manifest_entries me,legal_workflow_instances wi
+295:         where cgd.organization_id=$1 and cgd.contract_instance_id=$2 and cgd.slug=$3
+296:           and me.organization_id=$1 and me.slug=cgd.slug
+297:           and wi.organization_id=$1 and wi.id=$4 and rdi.organization_id=$1 and rdi.workflow_instance_id=wi.id and rdi.manifest_entry_id=me.id
+298:         returning rdi.id`,
+299:       [input.organizationId,input.contractInstanceId,document.row.slug,legalWorkflow.workflowInstanceId]
+300:     );
+301:     if (linked.rows[0]) {
+302:       await db.query(
+303:         `insert into legal_workflow_events(organization_id,workflow_instance_id,required_document_instance_id,event_type,actor_user_id,actor_type,event_payload)
+
+
+## lib/actions/legal-workflow.ts:26-51
+26: export async function recalculateLegalWorkflowAction(formData: FormData) {
+27:   const context = await requirePermission('legal.workflow.manage');
+28:   const parsed = z.object({ workflowInstanceId: z.string().uuid(), returnPath: z.string().optional() }).parse(Object.fromEntries(formData));
+29:   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+30:     const workflow = await db.query<{ contractor_id: string; contract_instance_id: string | null }>(
+31:       `select contractor_id,contract_instance_id from legal_workflow_instances where organization_id=$1 and id=$2`,
+32:       [context.organizationId, parsed.workflowInstanceId]
+33:     );
+34:     const row = workflow.rows[0];
+35:     if (!row) throw new Error('legal workflow not found');
+36:     const synced = await syncLegalWorkflowChecklistFromAuthoritativeFacts(db, {
+37:       organizationId: context.organizationId,
+38:       contractorId: row.contractor_id,
+39:       contractInstanceId: row.contract_instance_id,
+40:       createdBy: context.session.userId
+41:     });
+42:     await db.query(
+43:       `insert into legal_workflow_events(organization_id,workflow_instance_id,event_type,actor_user_id,actor_type,event_payload)
+44:        values($1,$2,'manual_checklist_recalculation_requested',$3,'management',$4::jsonb)`,
+45:       [context.organizationId, parsed.workflowInstanceId, context.session.userId, JSON.stringify({ resolutionHash: synced.resolution.resolutionHash })]
+46:     );
+47:     return { contractorId: row.contractor_id, resolutionHash: synced.resolution.resolutionHash };
+48:   });
+49:   await auditLog({ organizationId: context.organizationId, contractorId: result.contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'legal.workflow_recalculated', entityType: 'legal_workflow_instance', entityId: parsed.workflowInstanceId, afterHash: objectHash({ resolutionHash: result.resolutionHash }) });
+50:   revalidatePath('/legal-workflows');
+51:   revalidatePath(`/legal-workflows/${parsed.workflowInstanceId}`);
+
+
+## db/migrations/0033_contractor_equipment_ownership_lifecycle.sql:13-80
+13: create table contractor_applications (
+14:   id uuid primary key default gen_random_uuid(),
+15:   organization_id uuid not null references organizations(id),
+16:   contractor_id uuid,
+17:   application_number text not null,
+18:   status text not null default 'submitted' check (status in ('submitted','under_review','qualified','rejected','approved','onboarding','withdrawn')),
+19:   business_entity_type text,
+20:   dot_number text,
+21:   mc_number text,
+22:   years_experience numeric(5,1),
+23:   safety_rating text,
+24:   program_interest text,
+25:   agreement_selection text,
+26:   financial_disclosure jsonb not null default '{}'::jsonb,
+27:   submitted_at timestamptz not null default now(),
+28:   reviewed_by uuid references users(id),
+29:   reviewed_at timestamptz,
+30:   decision_notes text,
+31:   synthetic boolean not null default true,
+32:   created_at timestamptz not null default now(),
+33:   foreign key (contractor_id, organization_id) references contractors(id, organization_id),
+34:   unique (organization_id, application_number),
+35:   unique (id, organization_id)
+36: );
+37: 
+38: create table contractor_onboarding_tasks (
+39:   id uuid primary key default gen_random_uuid(),
+40:   organization_id uuid not null references organizations(id),
+41:   contractor_id uuid not null,
+42:   contractor_application_id uuid,
+43:   task_type text not null,
+44:   title text not null,
+45:   status text not null default 'open' check (status in ('open','in_progress','waiting_document','completed','blocked','not_applicable')),
+46:   required_document_type text,
+47:   document_object_id uuid,
+48:   due_at timestamptz,
+49:   completed_by uuid references users(id),
+50:   completed_at timestamptz,
+51:   notes text,
+52:   created_at timestamptz not null default now(),
+53:   foreign key (contractor_id, organization_id) references contractors(id, organization_id),
+54:   foreign key (contractor_application_id, organization_id) references contractor_applications(id, organization_id),
+55:   foreign key (document_object_id, organization_id) references document_objects(id, organization_id),
+56:   unique (id, organization_id)
+57: );
+58: 
+59: create table contractor_compliance_records (
+60:   id uuid primary key default gen_random_uuid(),
+61:   organization_id uuid not null references organizations(id),
+62:   contractor_id uuid not null,
+63:   record_type text not null check (record_type in ('insurance','registration','operating_authority','financial_disclosure','tax_form','safety_qualification')),
+64:   status text not null default 'pending' check (status in ('pending','submitted','verified','expired','rejected','not_applicable')),
+65:   identifier text,
+66:   coverage_amount_cents bigint check (coverage_amount_cents is null or coverage_amount_cents >= 0),
+67:   effective_date date,
+68:   expiration_date date,
+69:   evidence_document_id uuid,
+70:   verified_by uuid references users(id),
+71:   verified_at timestamptz,
+72:   notes text,
+73:   synthetic boolean not null default true,
+74:   created_at timestamptz not null default now(),
+75:   updated_at timestamptz not null default now(),
+76:   foreign key (contractor_id, organization_id) references contractors(id, organization_id),
+77:   foreign key (evidence_document_id, organization_id) references document_objects(id, organization_id),
+78:   unique (id, organization_id),
+79:   check (expiration_date is null or effective_date is null or expiration_date >= effective_date)
+80: );
+
+
+## db/migrations/0033_contractor_equipment_ownership_lifecycle.sql:97-117
+97: create table contractor_disputes (
+98:   id uuid primary key default gen_random_uuid(),
+99:   organization_id uuid not null references organizations(id),
+100:   contractor_id uuid not null,
+101:   category text not null check (category in ('settlement','equipment','maintenance','escrow','contract','safety','service','title','other')),
+102:   subject text not null,
+103:   description text not null,
+104:   status text not null default 'open' check (status in ('open','under_review','resolution_proposed','resolved','closed','withdrawn')),
+105:   priority text not null default 'normal' check (priority in ('low','normal','high','urgent')),
+106:   confidential boolean not null default true,
+107:   submitted_by uuid references users(id),
+108:   assigned_to uuid references users(id),
+109:   resolution_summary text,
+110:   resolution_document_id uuid,
+111:   created_at timestamptz not null default now(),
+112:   updated_at timestamptz not null default now(),
+113:   resolved_at timestamptz,
+114:   foreign key (contractor_id, organization_id) references contractors(id, organization_id),
+115:   foreign key (resolution_document_id, organization_id) references document_objects(id, organization_id),
+116:   unique (id, organization_id)
+117: );
+
+
+## db/migrations/0050_kpi_governance_workflow_notifications.sql:160-163
+160: alter table contractor_disputes
+161:   add column if not exists non_retaliation_status text not null default 'monitoring_required' check (non_retaliation_status in ('monitoring_required','monitoring','no_adverse_pattern_observed','potential_concern','substantiated_concern','not_applicable')),
+162:   add column if not exists retaliation_review_due_date date,
+163:   add column if not exists outcome_tracking_notes text;
+
+
+## db/migrations/0098_performance_intelligence_foundation.sql:4-35
+4: create table performance_drivers (
+5:   id uuid primary key default gen_random_uuid(),
+6:   organization_id uuid not null references organizations(id),
+7:   contractor_id uuid,
+8:   driver_type text not null check (driver_type in ('company_driver','owner_operator','lease_purchase_contractor','contractor_owned_tractor','additional_contractor_driver','team_driver')),
+9:   display_name text not null,
+10:   status text not null default 'active' check (status in ('prospect','active','inactive','terminated')),
+11:   activated_at timestamptz,
+12:   terminated_at timestamptz,
+13:   synthetic boolean not null default true,
+14:   created_at timestamptz not null default now(),
+15:   updated_at timestamptz not null default now(),
+16:   foreign key (contractor_id, organization_id) references contractors(id, organization_id),
+17:   unique (organization_id, contractor_id, display_name),
+18:   unique (id, organization_id)
+19: );
+20: 
+21: create table performance_driver_contractor_assignments (
+22:   id uuid primary key default gen_random_uuid(),
+23:   organization_id uuid not null references organizations(id),
+24:   driver_id uuid not null,
+25:   contractor_id uuid not null,
+26:   assignment_role text not null default 'driver' check (assignment_role in ('driver','owner_driver','team_driver','additional_driver')),
+27:   effective_from date not null,
+28:   effective_to date,
+29:   created_at timestamptz not null default now(),
+30:   foreign key (driver_id, organization_id) references performance_drivers(id, organization_id),
+31:   foreign key (contractor_id, organization_id) references contractors(id, organization_id),
+32:   unique (organization_id, driver_id, contractor_id, effective_from),
+33:   unique (id, organization_id),
+34:   check (effective_to is null or effective_to >= effective_from)
+35: );
+
+
+## db/migrations/0098_performance_intelligence_foundation.sql:296-349
+296: create table performance_load_offers (
+297:   id uuid primary key default gen_random_uuid(),
+298:   organization_id uuid not null references organizations(id),
+299:   contractor_id uuid,
+300:   driver_id uuid,
+301:   canonical_event_id uuid,
+302:   external_load_reference text not null,
+303:   offered_at timestamptz not null,
+304:   response_at timestamptz,
+305:   offer_expires_at timestamptz,
+306:   freight_rate_cents bigint check (freight_rate_cents is null or freight_rate_cents >= 0),
+307:   loaded_miles numeric(12,2) check (loaded_miles is null or loaded_miles >= 0),
+308:   estimated_deadhead_miles numeric(12,2) check (estimated_deadhead_miles is null or estimated_deadhead_miles >= 0),
+309:   commodity text,
+310:   pickup_window_start timestamptz,
+311:   pickup_window_end timestamptz,
+312:   delivery_window_start timestamptz,
+313:   delivery_window_end timestamptz,
+314:   equipment_requirements text,
+315:   tarping_required boolean not null default false,
+316:   permits_required boolean not null default false,
+317:   response_status text not null check (response_status in ('offered','accepted','declined','cancelled','expired','safety_refusal','protected_refusal','carrier_cancelled','customer_cancelled')),
+318:   outcome_status text not null default 'pending' check (outcome_status in ('pending','completed','failed_attributable','failed_not_attributable','cancelled','excluded')),
+319:   responsibility_type text not null default 'unresolved' check (responsibility_type in ('driver','contractor','truck_provider','equipment_group','gfs','broker_customer','other','unresolved','not_applicable')),
+320:   noncompletion_reason text,
+321:   protected_reason text,
+322:   synthetic boolean not null default true,
+323:   created_at timestamptz not null default now(),
+324:   foreign key (contractor_id, organization_id) references contractors(id, organization_id),
+325:   foreign key (driver_id, organization_id) references performance_drivers(id, organization_id),
+326:   foreign key (canonical_event_id, organization_id) references performance_canonical_events(id, organization_id),
+327:   unique (organization_id, external_load_reference),
+328:   unique (id, organization_id),
+329:   check (response_status not in ('safety_refusal','protected_refusal') or outcome_status in ('excluded','cancelled','pending'))
+330: );
+331: 
+332: create table performance_availability_records (
+333:   id uuid primary key default gen_random_uuid(),
+334:   organization_id uuid not null references organizations(id),
+335:   contractor_id uuid,
+336:   driver_id uuid,
+337:   availability_date date not null,
+338:   status text not null check (status in ('active_transportation','driving','on_duty','declared_available','planned_home_time','voluntary_time_off','legally_required_rest','maintenance_downtime','equipment_breakdown','weather_downtime','customer_delay','carrier_delay','awaiting_suitable_load','illness_or_family','other_protected')),
+339:   accepted_commitment_reference text,
+340:   scoring_treatment text not null default 'informational' check (scoring_treatment in ('informational','applicable_exposure','excluded_protected','excluded_not_attributable')),
+341:   notes text,
+342:   synthetic boolean not null default true,
+343:   created_at timestamptz not null default now(),
+344:   foreign key (contractor_id, organization_id) references contractors(id, organization_id),
+345:   foreign key (driver_id, organization_id) references performance_drivers(id, organization_id),
+346:   unique (organization_id, contractor_id, driver_id, availability_date, status),
+347:   unique (id, organization_id),
+348:   check (status not in ('planned_home_time','voluntary_time_off','legally_required_rest','weather_downtime','customer_delay','carrier_delay','illness_or_family','other_protected') or scoring_treatment in ('excluded_protected','excluded_not_attributable','informational'))
+349: );
+
+
+## lib/actions/performance-operations.ts:100-125
+100:   redirect(performancePath(formData.get('returnPath')));
+101: }
+102: 
+103: export async function updatePerformanceLoadOutcomeAction(formData: FormData) {
+104:   const context = await requirePermission('performance.manage');
+105:   const parsed = z.object({
+106:     loadOfferId: uuid,
+107:     expectedRowVersion: rowVersion,
+108:     outcomeStatus: z.enum(['pending','completed','failed_attributable','failed_not_attributable','cancelled','excluded']),
+109:     responsibilityType: z.enum(['driver','contractor','truck_provider','equipment_group','gfs','broker_customer','other','unresolved','not_applicable']),
+110:     noncompletionReason: z.string().max(2000).optional(),
+111:     returnPath: z.string().optional()
+112:   }).parse(Object.fromEntries(formData));
+113:   const updated = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+114:     const existing = await db.query<{ response_status: string }>(`select response_status from performance_load_offers where organization_id=$1 and id=$2`, [context.organizationId, parsed.loadOfferId]);
+115:     if (!existing.rows[0]) throw new Error('performance load offer not found');
+116:     if (['safety_refusal','protected_refusal'].includes(existing.rows[0].response_status) && parsed.outcomeStatus === 'failed_attributable') throw new Error('protected or safety refusals cannot be marked attributable failures');
+117:     return db.query<{ id: string; contractor_id: string | null }>(
+118:       `update performance_load_offers set outcome_status=$3,responsibility_type=$4,noncompletion_reason=coalesce($5,noncompletion_reason)
+119:        where organization_id=$1 and id=$2 and row_version=$6 returning id,contractor_id`,
+120:       [context.organizationId, parsed.loadOfferId, parsed.outcomeStatus, parsed.responsibilityType, parsed.noncompletionReason || null, parsed.expectedRowVersion]
+121:     );
+122:   });
+123:   const row = updated.rows[0];
+124:   if (!row) redirect(performanceErrorPath(formData.get('returnPath'), 'stale-or-missing-load-offer'));
+125:   await auditLog({ organizationId: context.organizationId, contractorId: row.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'performance.load_outcome_updated', entityType: 'performance_load_offer', entityId: row.id, afterHash: objectHash(parsed) });
+
+
+## app/(authenticated)/disputes/page.tsx:1-26
+1: import { requireManagementContext } from '@/lib/auth/guard';
+2: import { withDbContext } from '@/lib/db';
+3: import { updateDisputeStatusAction } from '@/lib/actions/lifecycle';
+4: import { Card, Pill } from '@/components/ui/primitives';
+5: import { InteractiveTable } from '@/components/ui/interactive-table';
+6: 
+7: export default async function DisputesPage() {
+8:   const context = await requireManagementContext('dispute.read');
+9:   const disputes = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) =>
+10:     db.query(`select d.id,c.legal_name,d.category,d.subject,d.description,d.status,d.priority,d.confidential,d.created_at::text,d.resolved_at::text,d.resolution_summary from contractor_disputes d join contractors c on c.id=d.contractor_id and c.organization_id=d.organization_id order by d.created_at desc limit 200`)
+11:   );
+12:   const disputeRows = disputes.rows.map((row) => ({
+13:     id: row.id,
+14:     searchText: [row.legal_name, row.subject, row.category, row.priority, row.status, row.resolution_summary].filter(Boolean).join(' '),
+15:     sortValues: [row.legal_name, row.subject, row.category, row.priority, row.status, row.created_at, row.resolution_summary ?? '', ''],
+16:     cells: [
+17:       row.legal_name,row.subject,row.category,row.priority,<Pill key="s" tone={row.status === 'resolved' || row.status === 'closed' ? 'green' : 'amber'}>{row.status}</Pill>,row.created_at,row.resolution_summary ?? '—',
+18:       <form key={row.id} action={updateDisputeStatusAction} className="flex min-w-64 gap-2"><input type="hidden" name="disputeId" value={row.id} /><select aria-label="Dispute status" className="input-compact" name="status" defaultValue={row.status}>{['open','under_review','resolution_proposed','resolved','closed','withdrawn'].map((value) => <option key={value} value={value}>{value}</option>)}</select><input aria-label="Resolution summary" className="w-full input-compact" name="resolutionSummary" placeholder="Resolution summary" /><button className="rounded bg-slate-800 px-2 py-1 text-xs text-white" type="submit">Save</button></form>
+19:     ]
+20:   }));
+21:   return <div className="space-y-6"><div><Pill tone="amber">Confidential contractor dispute workflow</Pill><h1 className="mt-3 text-3xl font-bold">Complaints and disputes</h1><p className="mt-2 text-sm text-muted">Dispatcher roles do not receive dispute-management permission. Records are contractor-confidential by default and status changes are audit logged.</p></div>
+22:     <Card title="Dispute register" subtitle="Searchable confidential workflow with sortable status, priority and resolution fields">
+23:       <InteractiveTable tableKey="dispute-register" caption="Dispute register" headers={['Contractor','Subject','Category','Priority','Status','Submitted','Resolution','Update']} rows={disputeRows} emptyMessage="No disputes match the current view" />
+24:     </Card>
+25:   </div>;
+26: }
+
+
+## lib/actions/lifecycle.ts:79-180
+79: export async function reviewContractorApplicationAction(formData: FormData) {
+80:   const context = await requirePermission('contractor.onboarding.manage');
+81:   const parsed = z.object({ applicationId: uuid, decision: z.enum(['qualified','rejected','approved','onboarding']), notes: z.string().max(2000).optional() }).parse(Object.fromEntries(formData));
+82:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+83:     const current = await db.query<{ id: string; contractor_id: string; status: string; reviewed_by: string | null; decision_notes: string | null }>(
+84:       `select id,contractor_id,status,reviewed_by,decision_notes from contractor_applications where organization_id=$1 and id=$2 for update`,
+85:       [context.organizationId, parsed.applicationId]
+86:     );
+87:     const row = current.rows[0];
+88:     if (!row?.contractor_id) throw new Error('application not found');
+89:     const exactRetry = row.status === parsed.decision && row.reviewed_by === context.session.userId && row.decision_notes === (parsed.notes || null);
+90:     if (exactRetry) return;
+91:     const allowedTransitions: Record<string, string[]> = {
+92:       submitted: ['qualified', 'rejected', 'approved', 'onboarding'],
+93:       under_review: ['qualified', 'rejected', 'approved', 'onboarding'],
+94:       qualified: ['approved', 'onboarding'],
+95:       approved: ['onboarding'],
+96:       onboarding: [],
+97:       rejected: [],
+98:       withdrawn: []
+99:     };
+100:     if (!allowedTransitions[row.status]?.includes(parsed.decision)) redirect('/contractors?error=invalid-application-transition');
+101:     const app = await db.query<{ id: string }>(
+102:       `update contractor_applications set status=$3,reviewed_by=$4,reviewed_at=now(),decision_notes=$5 where organization_id=$1 and id=$2 and status=$6 returning id`,
+103:       [context.organizationId, parsed.applicationId, parsed.decision, context.session.userId, parsed.notes || null, row.status]
+104:     );
+105:     if (!app.rows[0]) redirect('/contractors?error=invalid-application-transition');
+106:     if (parsed.decision === 'approved' || parsed.decision === 'onboarding') {
+107:       await db.query(
+108:         `update contractors set status='onboarding',onboarding_started_at=coalesce(onboarding_started_at,now()),updated_at=case when status is distinct from 'onboarding' then now() else updated_at end
+109:          where organization_id=$1 and id=$2 and status in ('prospect','onboarding')`,
+110:         [context.organizationId, row.contractor_id]
+111:       );
+112:       const tasks = [
+113:         ['insurance', 'Collect and verify insurance records'],
+114:         ['registration', 'Collect registration/authority records'],
+115:         ['financial_disclosure', 'Review financial disclosures'],
+116:         ['agreement_selection', 'Confirm agreement and program selection'],
+117:         ['equipment_assignment', 'Complete tractor/trailer assignment'],
+118:         ['contract_preparation', 'Prepare counsel-controlled contract package']
+119:       ];
+120:       for (const [type, title] of tasks) {
+121:         await db.query(`insert into contractor_onboarding_tasks(organization_id,contractor_id,contractor_application_id,task_type,title,status) values($1,$2,$3,$4,$5,'open') on conflict do nothing`, [context.organizationId, row.contractor_id, row.id, type, title]);
+122:       }
+123:     }
+124:     await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,$4,$5)`, [context.organizationId, row.contractor_id, context.session.userId, `application_${parsed.decision}`, JSON.stringify({ applicationId: row.id, notes: parsed.notes || null })]);
+125:     await auditLog({ organizationId: context.organizationId, contractorId: row.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: `contractor.application_${parsed.decision}`, entityType: 'contractor_application', entityId: row.id }, db);
+126:   });
+127:   redirect('/contractors');
+128: }
+129: 
+130: export async function completeOnboardingTaskAction(formData: FormData) {
+131:   const context = await requirePermission('contractor.onboarding.manage');
+132:   const parsed = z.object({ taskId: uuid, notes: z.string().max(1000).optional() }).parse(Object.fromEntries(formData));
+133:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+134:     const result = await db.query<{ contractor_id: string }>(`update contractor_onboarding_tasks set status='completed',completed_by=$3,completed_at=now(),notes=coalesce($4,notes) where organization_id=$1 and id=$2 returning contractor_id`, [context.organizationId, parsed.taskId, context.session.userId, parsed.notes || null]);
+135:     if (!result.rows[0]) throw new Error('task not found');
+136:     await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'onboarding_task_completed',$4)`, [context.organizationId, result.rows[0].contractor_id, context.session.userId, JSON.stringify({ taskId: parsed.taskId })]);
+137:   });
+138:   redirect('/contractors');
+139: }
+140: 
+141: export async function upsertComplianceRecordAction(formData: FormData) {
+142:   const context = await requirePermission('contractor.onboarding.manage');
+143:   const parsed = z.object({ contractorId: uuid, recordType: z.enum(['insurance','registration','operating_authority','financial_disclosure','tax_form','safety_qualification']), identifier: z.string().max(120).optional(), effectiveDate: z.string().optional(), expirationDate: z.string().optional(), notes: z.string().max(1000).optional() }).parse(Object.fromEntries(formData));
+144:   if ((parsed.effectiveDate && !isIsoDateString(parsed.effectiveDate)) || (parsed.expirationDate && !isIsoDateString(parsed.expirationDate)) || (parsed.effectiveDate && parsed.expirationDate && parsed.expirationDate < parsed.effectiveDate)) redirect('/contractors?error=invalid-compliance-dates');
+145:   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+146:     const contractor = await db.query(`select 1 from contractors where id=$1 and organization_id=$2`, [parsed.contractorId, context.organizationId]);
+147:     if (!contractor.rows[0]) redirect('/contractors?error=contractor-not-found');
+148:     return db.query<{ id: string }>(
+149:     `insert into contractor_compliance_records(organization_id,contractor_id,record_type,status,identifier,effective_date,expiration_date,notes,synthetic)
+150:      values($1,$2,$3,'submitted',$4,nullif($5,'')::date,nullif($6,'')::date,$7,true) returning id`,
+151:     [context.organizationId, parsed.contractorId, parsed.recordType, parsed.identifier || null, parsed.effectiveDate || '', parsed.expirationDate || '', parsed.notes || null]
+152:     );
+153:   });
+154:   await auditLog({ organizationId: context.organizationId, contractorId: parsed.contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'contractor.compliance_record_created', entityType: 'contractor_compliance_record', entityId: result.rows[0]!.id });
+155:   redirect('/contractors');
+156: }
+157: 
+158: export async function verifyComplianceRecordAction(formData: FormData) {
+159:   const context = await requirePermission('contractor.onboarding.manage');
+160:   const id = uuid.parse(formData.get('recordId'));
+161:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+162:     const result = await db.query<{ contractor_id: string }>(`update contractor_compliance_records set status='verified',verified_by=$3,verified_at=now(),updated_at=now() where organization_id=$1 and id=$2 returning contractor_id`, [context.organizationId, id, context.session.userId]);
+163:     if (result.rows[0]) await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'compliance_record_verified',$4)`, [context.organizationId, result.rows[0].contractor_id, context.session.userId, JSON.stringify({ recordId: id })]);
+164:   });
+165:   redirect('/contractors');
+166: }
+167: 
+168: export async function activateSyntheticContractorAction(formData: FormData) {
+169:   const context = await requirePermission('contractor.onboarding.manage');
+170:   const contractorId = uuid.parse(formData.get('contractorId'));
+171:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+172:     const incomplete = await db.query<{ count: string }>(`select count(*)::text count from contractor_onboarding_tasks where organization_id=$1 and contractor_id=$2 and status not in ('completed','not_applicable')`, [context.organizationId, contractorId]);
+173:     if (Number(incomplete.rows[0]!.count) > 0) throw new Error('onboarding tasks remain incomplete');
+174:     await db.query(`update contractors set status='active',activated_at=now(),updated_at=now() where organization_id=$1 and id=$2 and synthetic=true`, [context.organizationId, contractorId]);
+175:     await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'synthetic_operational_activation','{}')`, [context.organizationId, contractorId, context.session.userId]);
+176:     await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'contractor.synthetic_activation', entityType: 'contractor', entityId: contractorId }, db);
+177:   });
+178:   redirect('/contractors');
+179: }
+180: 
+
+
+## lib/actions/lifecycle.ts:182-229
+182: export async function recordContractorLifecycleTransitionAction(formData: FormData) {
+183:   const context = await requirePermission('contractor.onboarding.manage');
+184:   const parsed = z.object({
+185:     contractorId: uuid,
+186:     transition: z.enum(['voluntary_termination','default_review','default_cured','successful_completion','post_title_retention']),
+187:     notes: z.string().min(5).max(2000)
+188:   }).parse(Object.fromEntries(formData));
+189:   const allowedSourceStates: Record<typeof parsed.transition, string[]> = {
+190:     voluntary_termination: ['prospect', 'onboarding', 'active', 'suspended'],
+191:     default_review: ['active'],
+192:     default_cured: ['suspended'],
+193:     successful_completion: ['active'],
+194:     post_title_retention: ['completed']
+195:   };
+196:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+197:     const current = await db.query<{ status: string }>(`select status from contractors where organization_id=$1 and id=$2 and synthetic=true`, [context.organizationId, parsed.contractorId]);
+198:     const sourceStatus = current.rows[0]?.status;
+199:     if (!sourceStatus || !allowedSourceStates[parsed.transition].includes(sourceStatus)) redirect('/contractors?error=invalid-lifecycle-transition');
+200:     let nextStatus: string | null = null;
+201:     if (parsed.transition === 'voluntary_termination') nextStatus = 'terminated';
+202:     if (parsed.transition === 'default_review') nextStatus = 'suspended';
+203:     if (parsed.transition === 'default_cured') nextStatus = 'active';
+204:     if (parsed.transition === 'successful_completion') nextStatus = 'completed';
+205:     if (parsed.transition === 'post_title_retention') {
+206:       const transferred = await db.query<{ count: string }>(
+207:         `select count(*)::text count from purchase_schedules ps join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id
+208:          where ps.organization_id=$1 and ci.contractor_id=$2 and ps.title_transfer_status='transferred'`,
+209:         [context.organizationId, parsed.contractorId]
+210:       );
+211:       if (Number(transferred.rows[0]!.count) === 0) redirect('/contractors?error=invalid-lifecycle-transition');
+212:       nextStatus = 'post_title_retention';
+213:     }
+214:     const transitioned = await db.query<{ id: string }>(
+215:       `update contractors set status=$3,terminated_at=case when $3='terminated' then coalesce(terminated_at,now()) else terminated_at end,updated_at=now()
+216:        where organization_id=$1 and id=$2 and synthetic=true and status=$4 returning id`,
+217:       [context.organizationId, parsed.contractorId, nextStatus, sourceStatus]
+218:     );
+219:     if (!transitioned.rows[0]) redirect('/contractors?error=invalid-lifecycle-transition');
+220:     if (parsed.transition === 'voluntary_termination') {
+221:       await db.query(`update equipment_assignments set status='ended',ended_at=coalesce(ended_at,now()) where organization_id=$1 and contractor_id=$2 and status='active'`, [context.organizationId, parsed.contractorId]);
+222:     }
+223:     await db.query(
+224:       `insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,$4,$5)`,
+225:       [context.organizationId, parsed.contractorId, context.session.userId, parsed.transition, JSON.stringify({ notes: parsed.notes, manualReviewRequired: true })]
+226:     );
+227:     await auditLog({ organizationId: context.organizationId, contractorId: parsed.contractorId, actorUserId: context.session.userId, actorType: 'management', action: `contractor.${parsed.transition}`, entityType: 'contractor', entityId: parsed.contractorId, afterHash: objectHash(parsed) }, db);
+228:   });
+229:   redirect('/contractors');
+
+
+## lib/actions/lifecycle.ts:399-475
+399: export async function recordTitleTransferEventAction(formData: FormData) {
+400:   const context = await requirePermission('title.manage');
+401:   const parsedResult = z.object({ purchaseScheduleId: uuid, eventType: z.enum(['legal_review','final_payment_confirmed','documentation_started','lien_release','title_submitted','title_transfer_completed','title_issue']), status: z.enum(['open','completed','blocked','rejected']), notes: z.string().max(1000).optional(), titleEventKey: z.string().min(16).max(128).regex(/^[A-Za-z0-9_-]+$/) }).safeParse(Object.fromEntries(formData));
+402:   if (!parsedResult.success) redirect('/ownership-progress?error=title-event-invalid');
+403:   const parsed = parsedResult.data;
+404:   const payloadHash = objectHash({ purchaseScheduleId: parsed.purchaseScheduleId, eventType: parsed.eventType, status: parsed.status, notes: parsed.notes ?? null });
+405:   const outcome = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+406:     await db.query(`select pg_advisory_xact_lock(hashtextextended($1,0))`, [`title-transfer-event:${context.organizationId}:${parsed.titleEventKey}`]);
+407:     const existing = await db.query<{ id: string; payload_hash: string | null }>(
+408:       `select id,payload_hash from title_transfer_events where organization_id=$1 and request_key=$2`,
+409:       [context.organizationId, parsed.titleEventKey]
+410:     );
+411:     if (existing.rows[0]) {
+412:       return existing.rows[0].payload_hash === payloadHash
+413:         ? { kind: 'duplicate' as const, titleEventId: existing.rows[0].id }
+414:         : { kind: 'conflict' as const, titleEventId: existing.rows[0].id };
+415:     }
+416:     const schedule = await db.query<{ id: string; title_transfer_status: string }>(
+417:       `select id,title_transfer_status from purchase_schedules where organization_id=$1 and id=$2 for update`,
+418:       [context.organizationId, parsed.purchaseScheduleId]
+419:     );
+420:     if (!schedule.rows[0]) redirect('/ownership-progress?error=purchase-schedule-not-found');
+421:     const titleEvent = await db.query<{ id: string }>(
+422:       `insert into title_transfer_events(organization_id,purchase_schedule_id,event_type,status,actor_user_id,notes,request_key,payload_hash) values($1,$2,$3,$4,$5,$6,$7,$8) returning id`,
+423:       [context.organizationId, parsed.purchaseScheduleId, parsed.eventType, parsed.status, context.session.userId, parsed.notes || null, parsed.titleEventKey, payloadHash]
+424:     );
+425:     if (parsed.eventType === 'final_payment_confirmed' && parsed.status === 'completed') {
+426:       const openCredit = await db.query<{ open_accrual_cents: string }>(
+427:         `select coalesce(open_accrual_cents,0)::text from purchase_credit_open_balances where organization_id=$1 and purchase_schedule_id=$2`,
+428:         [context.organizationId, parsed.purchaseScheduleId]
+429:       );
+430:       if (Number(openCredit.rows[0]?.open_accrual_cents ?? 0) > 0) {
+431:         const sessionTokenHash = await getSessionTokenHash();
+432:         if (!sessionTokenHash) throw new Error('Authenticated session token is required');
+433:         await postPurchaseCreditResolution(db, {
+434:           organizationId: context.organizationId,
+435:           actorUserId: context.session.userId,
+436:           sessionTokenHash,
+437:           purchaseScheduleId: parsed.purchaseScheduleId,
+438:           resolutionType: 'completion_application',
+439:           entryDate: new Date().toISOString().slice(0, 10),
+440:           sourceReference: `purchase-credit-completion-${titleEvent.rows[0]!.id}`
+441:         });
+442:       }
+443:     }
+444:     const candidateStatus = candidateTitleTransferStatus(parsed.eventType, parsed.status);
+445:     const nextStatus = titleTransferStatusAfterEvent(schedule.rows[0].title_transfer_status, candidateStatus);
+446:     await db.query(
+447:       `update purchase_schedules set title_transfer_status=$3,lien_released_at=case when $4='lien_release' and $5='completed' then coalesce(lien_released_at,now()) else lien_released_at end where organization_id=$1 and id=$2`,
+448:       [context.organizationId, parsed.purchaseScheduleId, nextStatus, parsed.eventType, parsed.status]
+449:     );
+450:     return { kind: 'created' as const, titleEventId: titleEvent.rows[0]!.id };
+451:   });
+452:   if (outcome.kind === 'conflict') redirect('/ownership-progress?error=title-event-idempotency-conflict');
+453:   redirect(outcome.kind === 'duplicate' ? '/ownership-progress?duplicate=title-event' : '/ownership-progress');
+454: }
+455: 
+456: export async function submitContractorDisputeAction(formData: FormData) {
+457:   const context = await requireContractorContext('dispute.create_self');
+458:   const parsed = z.object({ category: z.enum(['settlement','equipment','maintenance','escrow','contract','safety','service','title','other']), subject: z.string().min(3).max(180), description: z.string().min(10).max(4000), priority: z.enum(['low','normal','high','urgent']).default('normal') }).parse(Object.fromEntries(formData));
+459:   await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
+460:     await requireWritableContractorStatus(db, context.organizationId, context.contractorId, '/portal?error=contractor-not-active');
+461:     const result = await db.query<{ id: string }>(`insert into contractor_disputes(organization_id,contractor_id,category,subject,description,priority,confidential,submitted_by) values($1,$2,$3,$4,$5,$6,true,$7) returning id`, [context.organizationId, context.contractorId, parsed.category, parsed.subject, parsed.description, parsed.priority, context.session.userId]);
+462:     await auditLog({ organizationId: context.organizationId, contractorId: context.contractorId, actorUserId: context.session.userId, actorType: 'contractor', action: 'dispute.submitted', entityType: 'contractor_dispute', entityId: result.rows[0]!.id, afterHash: objectHash({ category: parsed.category, subject: parsed.subject, priority: parsed.priority }) }, db);
+463:   });
+464:   redirect('/portal?dispute=submitted');
+465: }
+466: 
+467: export async function updateDisputeStatusAction(formData: FormData) {
+468:   const context = await requirePermission('dispute.manage');
+469:   const parsed = z.object({ disputeId: uuid, status: z.enum(['open','under_review','resolution_proposed','resolved','closed','withdrawn']), resolutionSummary: z.string().max(2000).optional() }).parse(Object.fromEntries(formData));
+470:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+471:     const result = await db.query<{ contractor_id: string }>(`update contractor_disputes set status=$3,resolution_summary=coalesce($4,resolution_summary),resolved_at=case when $3 in ('resolved','closed') then now() else resolved_at end,updated_at=now(),assigned_to=$5 where organization_id=$1 and id=$2 returning contractor_id`, [context.organizationId, parsed.disputeId, parsed.status, parsed.resolutionSummary || null, context.session.userId]);
+472:     if (result.rows[0]) await db.query(`insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,'dispute_status_changed',$4)`, [context.organizationId, result.rows[0].contractor_id, context.session.userId, JSON.stringify({ disputeId: parsed.disputeId, status: parsed.status })]);
+473:   });
+474:   redirect('/disputes');
+475: }
+
+
+## lib/actions/master-data.ts:69-103
+69: export async function assignEquipmentAction(formData: FormData) {
+70:   const context = await requirePermission('equipment.assign');
+71:   const equipmentId = String(formData.get('equipmentId') ?? '');
+72:   const contractorId = String(formData.get('contractorId') ?? '');
+73:   if (!equipmentId || !contractorId) redirect('/equipment?error=missing-assignment');
+74:   let rejection: 'contractor' | 'equipment' | null = null;
+75:   try {
+76:     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+77:       const result = await db.query<{ id: string }>(
+78:         `insert into equipment_assignments(organization_id,equipment_unit_id,contractor_id,status,assignment_reason)
+79:          select $1,$2,$3,'active','manual synthetic assignment'
+80:          where exists(select 1 from contractors where organization_id=$1 and id=$3 and status not in ('terminated','suspended','completed','post_title_retention'))
+81:            and exists(select 1 from equipment_units where organization_id=$1 and id=$2 and status='available')
+82:          returning id`,
+83:         [context.organizationId, equipmentId, contractorId]
+84:       );
+85:       if (!result.rows[0]) {
+86:         const diagnosis = await db.query<{ contractor_active: boolean }>(
+87:           `select exists(select 1 from contractors where organization_id=$1 and id=$3 and status not in ('terminated','suspended','completed','post_title_retention')) contractor_active`,
+88:           [context.organizationId, equipmentId, contractorId]
+89:         );
+90:         rejection = diagnosis.rows[0] && !diagnosis.rows[0].contractor_active ? 'contractor' : 'equipment';
+91:         return;
+92:       }
+93:       const flip = await db.query(`update equipment_units set status='assigned',updated_at=now() where id=$1 and organization_id=$2 and status='available'`, [equipmentId, context.organizationId]);
+94:       if (flip.rowCount !== 1) throw new Error('equipment unit availability transitioned concurrently with assignment');
+95:       await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'equipment.assigned', entityType: 'equipment_assignment', entityId: result.rows[0]!.id }, db);
+96:     });
+97:   } catch {
+98:     redirect('/equipment?error=assignment-conflict');
+99:   }
+100:   if (rejection === 'contractor') redirect('/equipment?error=contractor-not-active');
+101:   if (rejection === 'equipment') redirect('/equipment?error=equipment-not-available');
+102:   redirect('/equipment');
+103: }
+
+
+## lib/lifecycle/purchase-credit.ts:1-130
+1: import { randomUUID } from 'node:crypto';
+2: import type { PoolClient } from 'pg';
+3: import { auditLog, objectHash } from '@/lib/audit';
+4: import { postPurchaseCreditResolutionJournal } from '@/lib/finance/equipment-group-accounting';
+5: 
+6: type ResolutionType = 'completion_application' | 'forfeiture';
+7: 
+8: type ResolutionResult =
+9:   | { status: 'created'; resolutionId: string; journalEntryId: string; amountCents: number }
+10:   | { status: 'duplicate'; resolutionId: string; journalEntryId: string; amountCents: number };
+11: 
+12: async function purchaseCreditFact(db: PoolClient, organizationId: string, purchaseScheduleId: string) {
+13:   const result = await db.query<{
+14:     contractor_id: string;
+15:     equipment_unit_id: string;
+16:     in_house_financing: boolean;
+17:     accrued_cents: string;
+18:     resolved_cents: string;
+19:   }>(
+20:     `select ci.contractor_id,ps.equipment_unit_id,ps.in_house_financing,
+21:             coalesce((
+22:               select sum(case when accrual.accrual_event_type='accrual' then accrual.amount_cents else -accrual.amount_cents end)
+23:                 from purchase_credit_accruals accrual
+24:                where accrual.organization_id=ps.organization_id
+25:                  and accrual.purchase_schedule_id=ps.id
+26:             ),0)::text accrued_cents,
+27:             coalesce((
+28:               select sum(case when resolution.resolution_event_type='resolution_reversal' then -resolution.amount_cents else resolution.amount_cents end)
+29:                 from purchase_credit_resolution_events resolution
+30:                where resolution.organization_id=ps.organization_id
+31:                  and resolution.purchase_schedule_id=ps.id
+32:             ),0)::text resolved_cents
+33:        from purchase_schedules ps
+34:        join contract_instances ci on ci.organization_id=ps.organization_id and ci.id=ps.contract_instance_id
+35:       where ps.organization_id=$1 and ps.id=$2
+36:       for update of ps`,
+37:     [organizationId, purchaseScheduleId]
+38:   );
+39:   const row = result.rows[0];
+40:   if (!row) throw new Error('purchase schedule not found in organization');
+41:   return {
+42:     contractorId: row.contractor_id,
+43:     equipmentUnitId: row.equipment_unit_id,
+44:     inHouseFinancing: row.in_house_financing,
+45:     accruedCents: Number(row.accrued_cents),
+46:     resolvedCents: Number(row.resolved_cents),
+47:     openCents: Number(row.accrued_cents) - Number(row.resolved_cents)
+48:   };
+49: }
+50: 
+51: export async function postPurchaseCreditResolution(db: PoolClient, input: {
+52:   organizationId: string;
+53:   actorUserId: string;
+54:   sessionTokenHash: string | null;
+55:   purchaseScheduleId: string;
+56:   resolutionType: ResolutionType;
+57:   entryDate: string;
+58:   settlementLineId?: string | null;
+59:   sourceReference: string;
+60:   explicitActors?: { preparedBy: string; approvedBy: string; postedBy: string } | undefined;
+61: }): Promise<ResolutionResult> {
+62:   const fact = await purchaseCreditFact(db, input.organizationId, input.purchaseScheduleId);
+63:   if (!fact.inHouseFinancing) throw new Error('purchase-credit deferred-application ledger posting requires in-house Equipment Group financing');
+64: 
+65:   const existing = await db.query<{ id: string; journal_entry_id: string; amount_cents: string; resolution_event_type: string }>(
+66:     `select id,journal_entry_id,amount_cents::text,resolution_event_type
+67:        from purchase_credit_resolution_events
+68:       where organization_id=$1 and source_reference=$2`,
+69:     [input.organizationId, input.sourceReference]
+70:   );
+71:   if (existing.rows[0]) {
+72:     const row = existing.rows[0];
+73:     if (row.resolution_event_type !== input.resolutionType) {
+74:       throw new Error('purchase-credit resolution idempotency conflict');
+75:     }
+76:     return { status: 'duplicate', resolutionId: row.id, journalEntryId: row.journal_entry_id, amountCents: Number(row.amount_cents) };
+77:   }
+78:   if (fact.openCents <= 0) throw new Error('purchase-credit resolution cannot post a zero or over-accrued forfeiture/application');
+79:   if (input.resolutionType === 'completion_application') {
+80:     const incompleteInstallments = await db.query<{ count: string }>(
+81:       `select count(*)::text count
+82:          from purchase_schedule_installments
+83:         where organization_id=$1
+84:           and purchase_schedule_id=$2
+85:           and status not in ('paid','waived_approved','void')`,
+86:       [input.organizationId, input.purchaseScheduleId]
+87:     );
+88:     if (Number(incompleteInstallments.rows[0]!.count) !== 0) throw new Error('purchase-credit completion application requires all non-waived scheduled installments to be fully paid');
+89:   }
+90: 
+91:   const resolutionId = randomUUID();
+92:   const journalEntryId = await postPurchaseCreditResolutionJournal(db, {
+93:     organizationId: input.organizationId,
+94:     actorUserId: input.actorUserId,
+95:     sessionTokenHash: input.sessionTokenHash,
+96:     resolutionId,
+97:     resolutionType: input.resolutionType,
+98:     entryDate: input.entryDate,
+99:     contractorId: fact.contractorId,
+100:     amountCents: fact.openCents,
+101:     explicitActors: input.explicitActors
+102:   });
+103:   await db.query(
+104:     `insert into purchase_credit_resolution_events(id,organization_id,contractor_id,equipment_unit_id,purchase_schedule_id,resolution_event_type,amount_cents,settlement_line_id,journal_entry_id,source_reference)
+105:      values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+106:     [resolutionId, input.organizationId, fact.contractorId, fact.equipmentUnitId, input.purchaseScheduleId, input.resolutionType, fact.openCents, input.settlementLineId ?? null, journalEntryId, input.sourceReference]
+107:   );
+108:   await auditLog({
+109:     organizationId: input.organizationId,
+110:     contractorId: fact.contractorId,
+111:     actorUserId: input.actorUserId,
+112:     actorType: 'management',
+113:     action: input.resolutionType === 'forfeiture' ? 'purchase_credit.forfeited' : 'purchase_credit.applied',
+114:     entityType: 'purchase_credit_resolution_event',
+115:     entityId: resolutionId,
+116:     afterHash: objectHash({ purchaseScheduleId: input.purchaseScheduleId, resolutionType: input.resolutionType, amountCents: fact.openCents, journalEntryId })
+117:   }, db);
+118:   return { status: 'created', resolutionId, journalEntryId, amountCents: fact.openCents };
+119: }
+120: 
+121: export async function reversePurchaseCreditResolution(db: PoolClient, input: {
+122:   organizationId: string;
+123:   actorUserId: string;
+124:   sessionTokenHash: string | null;
+125:   originalResolutionId: string;
+126:   entryDate: string;
+127:   sourceReference: string;
+128: }) {
+129:   const original = await db.query<{
+130:     id: string;
+
+
+## lib/lifecycle/purchase-payment-allocation.ts:141-235
+141: async function insertApplication(db: PoolClient, input: {
+142:   organizationId: string;
+143:   paymentEventId: string;
+144:   settlementLineId: string | null;
+145:   installment: InstallmentState;
+146:   amountCents: number;
+147:   principalCents: number;
+148:   financingChargeCents: number;
+149:   feeCents: number;
+150:   direction: 1 | -1;
+151:   restoredStatus?: string | undefined;
+152: }) {
+153:   const { installment } = input;
+154:   const signedAmount = input.direction * input.amountCents;
+155:   const nextAmount = installment.netAmountCents + signedAmount;
+156:   if (nextAmount < 0 || nextAmount > installment.scheduledAmountCents) {
+157:     throw new Error('purchase payment allocation would exceed exact scheduled installment amount');
+158:   }
+159:   if (input.amountCents !== input.principalCents + input.financingChargeCents + input.feeCents) {
+160:     throw new Error('purchase payment application components must equal application amount');
+161:   }
+162:   const priorInstallmentStatus = installment.status;
+163:   const insertedApplication = await db.query<{ id: string }>(
+164:     `insert into purchase_payment_applications(organization_id,payment_event_id,purchase_schedule_installment_id,settlement_line_id,amount_cents,principal_cents,financing_charge_cents,fee_cents,prior_installment_status)
+165:      values($1,$2,$3,$4,$5,$6,$7,$8,$9) returning id`,
+166:     [input.organizationId, input.paymentEventId, installment.id, input.settlementLineId, input.amountCents, input.principalCents, input.financingChargeCents, input.feeCents, priorInstallmentStatus]
+167:   );
+168:   if (input.principalCents > 0) {
+169:     await db.query(
+170:       `insert into purchase_credit_accruals(organization_id,contractor_id,equipment_unit_id,purchase_schedule_id,purchase_schedule_installment_id,payment_event_id,payment_application_id,settlement_line_id,accrual_event_type,amount_cents)
+171:        select pe.organization_id,ci.contractor_id,ps.equipment_unit_id,ps.id,$2,pe.id,$3,$4,$5,$6
+172:          from purchase_payment_events pe
+173:          join purchase_schedules ps on ps.organization_id=pe.organization_id and ps.id=pe.purchase_schedule_id
+174:          join contract_instances ci on ci.organization_id=ps.organization_id and ci.id=ps.contract_instance_id
+175:         where pe.organization_id=$1 and pe.id=$7 and ps.in_house_financing=true`,
+176:       [input.organizationId, installment.id, insertedApplication.rows[0]!.id, input.settlementLineId, input.direction === 1 ? 'accrual' : 'accrual_reversal', input.principalCents, input.paymentEventId]
+177:     );
+178:   }
+179:   installment.netAmountCents += signedAmount;
+180:   installment.netPrincipalCents += input.direction * input.principalCents;
+181:   installment.netFinancingChargeCents += input.direction * input.financingChargeCents;
+182:   installment.netFeeCents += input.direction * input.feeCents;
+183:   installment.status = input.restoredStatus ?? nextStatus(installment);
+184:   await db.query(
+185:     `update purchase_schedule_installments
+186:         set status=$3
+187:       where organization_id=$1 and id=$2`,
+188:     [input.organizationId, installment.id, installment.status]
+189:   );
+190: }
+191: 
+192: export async function consumeExactScheduledInstallments(db: PoolClient, input: {
+193:   organizationId: string;
+194:   purchaseScheduleId: string;
+195:   paymentEventId: string;
+196:   settlementLineId: string;
+197:   applications: ExactInstallmentConsumption[];
+198: }) {
+199:   if (!input.applications.length) throw new Error('settlement pass-through payment requires at least one exact installment application');
+200:   const installments = await loadPurchaseInstallmentState(db, { organizationId: input.organizationId, purchaseScheduleId: input.purchaseScheduleId });
+201:   const byId = new Map(installments.map((installment) => [installment.id, installment]));
+202:   let lastInstallmentNumber = 0;
+203:   let totalCents = 0;
+204:   const seen = new Set<string>();
+205:   for (const application of input.applications) {
+206:     if (seen.has(application.purchaseScheduleInstallmentId)) throw new Error('settlement pass-through payment cannot consume the same installment twice');
+207:     seen.add(application.purchaseScheduleInstallmentId);
+208:     const installment = byId.get(application.purchaseScheduleInstallmentId);
+209:     if (!installment) throw new Error('settlement pass-through installment does not belong to the purchase schedule');
+210:     if (installment.installmentNumber <= lastInstallmentNumber) throw new Error('settlement pass-through installments must be consumed in due order');
+211:     lastInstallmentNumber = installment.installmentNumber;
+212:     if (!['scheduled','deferred','partially_paid'].includes(installment.status) || installment.netAmountCents !== 0) {
+213:       throw new PurchasePaymentAllocationConflictError('purchase installment funding channel conflict: installment has already been consumed');
+214:     }
+215:     if (application.amountCents !== installment.scheduledAmountCents
+216:       || application.principalCents !== installment.principalCents
+217:       || application.financingChargeCents !== installment.financingChargeCents
+218:       || application.feeCents !== installment.feeCents) {
+219:       throw new Error('settlement pass-through payment must consume exact scheduled installment components');
+220:     }
+221:     totalCents += application.amountCents;
+222:     await insertApplication(db, {
+223:       organizationId: input.organizationId,
+224:       paymentEventId: input.paymentEventId,
+225:       settlementLineId: input.settlementLineId,
+226:       installment,
+227:       amountCents: application.amountCents,
+228:       principalCents: application.principalCents,
+229:       financingChargeCents: application.financingChargeCents,
+230:       feeCents: application.feeCents,
+231:       direction: 1
+232:     });
+233:   }
+234:   return { totalCents };
+235: }
+
+
+## lib/actions/settlements.ts:307-349
+307:             context.organizationId,
+308:             contractorId,
+309:             statementId,
+310:             deferral.originSourceReference ? insertedLineIdBySourceReference.get(deferral.originSourceReference) ?? null : null,
+311:             deferral.lineType,
+312:             deferral.waterfallTier,
+313:             deferral.description,
+314:             deferral.contractualBasis,
+315:             deferral.amountCents,
+316:             deferral.sourceReference
+317:           ]
+318:         );
+319:       }
+320:       if (formData.get('finalSettlement') === 'on') {
+321:         const exitSchedules = await db.query<{ id: string; continuation_permitted: boolean; open_accrual_cents: string; continuation_election_id: string | null; continuation_election_type: string | null }>(
+322:           `select ps.id,ps.contractor_payment_continuation_permitted continuation_permitted,
+323:                   coalesce(balance.open_accrual_cents,0)::text open_accrual_cents,
+324:                   continuation.id continuation_election_id,continuation.election_event_type continuation_election_type
+325:              from purchase_schedules ps
+326:              left join purchase_credit_open_balances balance
+327:                on balance.organization_id=ps.organization_id
+328:               and balance.purchase_schedule_id=ps.id
+329:              left join lateral (
+330:                select election.id,election.election_event_type
+331:                  from purchase_payment_method_elections election
+332:                 where election.organization_id=ps.organization_id
+333:                   and election.purchase_schedule_id=ps.id
+334:                   and election.effective_date<=$3::date
+335:                 order by election.effective_date desc,election.election_sequence desc
+336:                 limit 1
+337:              ) continuation on true
+338:             where ps.organization_id=$1
+339:               and ps.contract_instance_id=$2
+340:               and ps.status='active'
+341:             order by ps.created_at,ps.id`,
+342:           [context.organizationId, contractInstanceId, periodEnd]
+343:         );
+344:         for (const exitSchedule of exitSchedules.rows) {
+345:           const openAccrualCents = Number(exitSchedule.open_accrual_cents);
+346:           if (openAccrualCents <= 0) continue;
+347:           if (exitSchedule.continuation_permitted && exitSchedule.continuation_election_id && exitSchedule.continuation_election_type === 'direct_payment_elected') continue;
+348:           const forfeitureSourceReference = `purchase-credit-forfeiture-${exitSchedule.id}-${statementId}`;
+349:           await db.query(
+
+
+## lib/actions/settlements.ts:1111-1128
+1111:           and charge.organization_id=$1
+1112:           and charge.status='invoiced'
+1113:         returning charge.id`,
+1114:       [context.organizationId, settlementId]
+1115:     );
+1116:     // Freight release: rows linked into this unposted statement return to their
+1117:     // pre-settlement selectable state with linkage nulled. The revision-supersession
+1118:     // guard mirrors the correction-reversal path — a stale revision never re-enters
+1119:     // selection when a newer revision of the same freight record exists.
+1120:     await db.query(
+1121:       `update freight_transactions freight
+1122:           set settlement_statement_id=null
+1123:         where freight.organization_id=$1 and freight.settlement_statement_id=$2 and freight.status='approved_for_settlement'
+1124:           and not exists (
+1125:             select 1
+1126:               from freight_transactions replacement
+1127:              where replacement.organization_id=freight.organization_id
+1128:                and replacement.provider=freight.provider
+
+
+## db/migrations/0235_purchase_credit_deferred_application.sql:52-130
+52: -- ---------- canonical accrual facts ----------
+53: create table purchase_credit_accruals (
+54:   id uuid primary key default gen_random_uuid(),
+55:   organization_id uuid not null references organizations(id),
+56:   contractor_id uuid not null,
+57:   equipment_unit_id uuid not null,
+58:   purchase_schedule_id uuid not null,
+59:   purchase_schedule_installment_id uuid not null,
+60:   payment_event_id uuid not null,
+61:   payment_application_id uuid not null,
+62:   settlement_line_id uuid,
+63:   accrual_event_type text not null check (accrual_event_type in ('accrual','accrual_reversal')),
+64:   amount_cents bigint not null check (amount_cents > 0),
+65:   created_at timestamptz not null default now(),
+66:   foreign key (contractor_id, organization_id) references contractors(id, organization_id),
+67:   foreign key (equipment_unit_id, organization_id) references equipment_units(id, organization_id),
+68:   foreign key (purchase_schedule_id, organization_id) references purchase_schedules(id, organization_id),
+69:   foreign key (purchase_schedule_installment_id, organization_id) references purchase_schedule_installments(id, organization_id),
+70:   foreign key (payment_event_id, organization_id) references purchase_payment_events(id, organization_id),
+71:   foreign key (payment_application_id, organization_id) references purchase_payment_applications(id, organization_id),
+72:   foreign key (settlement_line_id, organization_id) references settlement_lines(id, organization_id),
+73:   unique (organization_id, payment_application_id),
+74:   unique (id, organization_id)
+75: );
+76: 
+77: create index purchase_credit_accruals_key_idx
+78:   on purchase_credit_accruals(organization_id, contractor_id, equipment_unit_id, purchase_schedule_id, purchase_schedule_installment_id);
+79: create index purchase_credit_accruals_payment_idx
+80:   on purchase_credit_accruals(organization_id, payment_event_id);
+81: create index purchase_credit_accruals_settlement_line_idx
+82:   on purchase_credit_accruals(organization_id, settlement_line_id)
+83:   where settlement_line_id is not null;
+84: 
+85: create or replace function validate_purchase_credit_accrual()
+86: returns trigger
+87: language plpgsql
+88: set search_path = pg_catalog, public
+89: as $$
+90: declare
+91:   fact record;
+92:   active_forfeited_cents bigint;
+93: begin
+94:   if TG_OP = 'UPDATE' then
+95:     raise exception 'purchase-credit accrual facts are append-only';
+96:   end if;
+97:   select pe.payment_event_type,
+98:          pe.purchase_schedule_id,
+99:          pe.settlement_line_id payment_settlement_line_id,
+100:          ps.equipment_unit_id,
+101:          ps.in_house_financing,
+102:          ci.contractor_id,
+103:          application.purchase_schedule_installment_id,
+104:          application.payment_event_id application_payment_event_id,
+105:          application.settlement_line_id application_settlement_line_id,
+106:          application.principal_cents,
+107:          installment.purchase_schedule_id installment_purchase_schedule_id
+108:     into fact
+109:     from purchase_payment_events pe
+110:     join purchase_schedules ps
+111:       on ps.organization_id=pe.organization_id
+112:      and ps.id=pe.purchase_schedule_id
+113:     join contract_instances ci
+114:       on ci.organization_id=ps.organization_id
+115:      and ci.id=ps.contract_instance_id
+116:     join purchase_payment_applications application
+117:       on application.organization_id=pe.organization_id
+118:      and application.id=NEW.payment_application_id
+119:     join purchase_schedule_installments installment
+120:       on installment.organization_id=application.organization_id
+121:      and installment.id=application.purchase_schedule_installment_id
+122:    where pe.organization_id=NEW.organization_id
+123:      and pe.id=NEW.payment_event_id
+124:    for update of ps;
+125:   if not found then
+126:     raise exception 'purchase-credit accrual requires same-organization payment application lineage';
+127:   end if;
+128:   if fact.in_house_financing is not true then
+129:     raise exception 'purchase-credit accrual requires in-house Equipment Group financing';
+130:   end if;
+
+
+## db/migrations/0235_purchase_credit_deferred_application.sql:177-310
+177: -- ---------- exactly-once resolution events ----------
+178: create table purchase_credit_resolution_events (
+179:   id uuid primary key default gen_random_uuid(),
+180:   organization_id uuid not null references organizations(id),
+181:   contractor_id uuid not null,
+182:   equipment_unit_id uuid not null,
+183:   purchase_schedule_id uuid not null,
+184:   resolution_event_type text not null check (resolution_event_type in ('completion_application','forfeiture','resolution_reversal')),
+185:   amount_cents bigint not null check (amount_cents > 0),
+186:   settlement_line_id uuid,
+187:   journal_entry_id uuid not null,
+188:   reversal_of_id uuid,
+189:   source_reference text not null,
+190:   created_at timestamptz not null default now(),
+191:   foreign key (contractor_id, organization_id) references contractors(id, organization_id),
+192:   foreign key (equipment_unit_id, organization_id) references equipment_units(id, organization_id),
+193:   foreign key (purchase_schedule_id, organization_id) references purchase_schedules(id, organization_id),
+194:   foreign key (settlement_line_id, organization_id) references settlement_lines(id, organization_id),
+195:   foreign key (journal_entry_id, organization_id) references journal_entries(id, organization_id),
+196:   foreign key (reversal_of_id, organization_id) references purchase_credit_resolution_events(id, organization_id),
+197:   unique (organization_id, source_reference),
+198:   unique (id, organization_id),
+199:   check ((resolution_event_type='resolution_reversal') = (reversal_of_id is not null))
+200: );
+201: 
+202: create unique index purchase_credit_resolution_one_reversal
+203:   on purchase_credit_resolution_events(organization_id, reversal_of_id)
+204:   where reversal_of_id is not null;
+205: create index purchase_credit_resolution_key_idx
+206:   on purchase_credit_resolution_events(organization_id, contractor_id, equipment_unit_id, purchase_schedule_id);
+207: 
+208: create or replace function validate_purchase_credit_resolution()
+209: returns trigger
+210: language plpgsql
+211: set search_path = pg_catalog, public
+212: as $$
+213: declare
+214:   schedule_fact record;
+215:   original record;
+216:   accrued_cents bigint;
+217:   resolved_cents bigint;
+218:   open_balance_cents bigint;
+219: begin
+220:   if TG_OP = 'UPDATE' then
+221:     raise exception 'purchase-credit resolution facts are append-only';
+222:   end if;
+223:   select ps.equipment_unit_id,ps.in_house_financing,ci.contractor_id
+224:     into schedule_fact
+225:     from purchase_schedules ps
+226:     join contract_instances ci
+227:       on ci.organization_id=ps.organization_id
+228:      and ci.id=ps.contract_instance_id
+229:    where ps.organization_id=NEW.organization_id
+230:      and ps.id=NEW.purchase_schedule_id
+231:    for update of ps;
+232:   if not found then
+233:     raise exception 'purchase-credit resolution requires same-organization purchase schedule lineage';
+234:   end if;
+235:   if schedule_fact.in_house_financing is not true then
+236:     raise exception 'purchase-credit resolution requires in-house Equipment Group financing';
+237:   end if;
+238:   if schedule_fact.contractor_id is distinct from NEW.contractor_id
+239:     or schedule_fact.equipment_unit_id is distinct from NEW.equipment_unit_id then
+240:     raise exception 'purchase-credit resolution grain does not exactly match contractor, equipment unit, and schedule';
+241:   end if;
+242: 
+243:   select coalesce(sum(case when accrual_event_type='accrual' then amount_cents else -amount_cents end),0)
+244:     into accrued_cents
+245:     from purchase_credit_accruals
+246:    where organization_id=NEW.organization_id
+247:      and purchase_schedule_id=NEW.purchase_schedule_id;
+248:   select coalesce(sum(case when resolution_event_type='resolution_reversal' then -amount_cents else amount_cents end),0)
+249:     into resolved_cents
+250:     from purchase_credit_resolution_events
+251:    where organization_id=NEW.organization_id
+252:      and purchase_schedule_id=NEW.purchase_schedule_id;
+253:   open_balance_cents := accrued_cents - resolved_cents;
+254: 
+255:   if NEW.resolution_event_type in ('completion_application','forfeiture') then
+256:     if NEW.resolution_event_type='completion_application' and exists (
+257:       select 1
+258:         from purchase_schedule_installments installment
+259:        where installment.organization_id=NEW.organization_id
+260:          and installment.purchase_schedule_id=NEW.purchase_schedule_id
+261:          and installment.status not in ('paid','waived_approved','void')
+262:     ) then
+263:       raise exception 'purchase-credit completion application requires all non-waived scheduled installments to be fully paid';
+264:     end if;
+265:     if open_balance_cents <= 0 or NEW.amount_cents <> open_balance_cents then
+266:       raise exception 'purchase-credit resolution amount must equal the exact open accrued balance and cannot be zero or over-accrued';
+267:     end if;
+268:     if NEW.settlement_line_id is not null then
+269:       if not exists (
+270:         select 1
+271:           from settlement_lines sl
+272:          where sl.organization_id=NEW.organization_id
+273:            and sl.id=NEW.settlement_line_id
+274:            and sl.line_type = case when NEW.resolution_event_type='forfeiture' then 'purchase_credit_forfeiture' else 'purchase_credit_application' end
+275:            and abs(sl.amount_cents)=NEW.amount_cents
+276:       ) then
+277:         raise exception 'purchase-credit resolution settlement line must exactly match the resolution type and amount';
+278:       end if;
+279:     end if;
+280:   else
+281:     select * into original
+282:       from purchase_credit_resolution_events
+283:      where organization_id=NEW.organization_id
+284:        and id=NEW.reversal_of_id;
+285:     if not found then
+286:       raise exception 'purchase-credit resolution reversal requires same-organization original resolution lineage';
+287:     end if;
+288:     if original.resolution_event_type='resolution_reversal'
+289:       or original.amount_cents <> NEW.amount_cents
+290:       or original.purchase_schedule_id is distinct from NEW.purchase_schedule_id
+291:       or original.contractor_id is distinct from NEW.contractor_id
+292:       or original.equipment_unit_id is distinct from NEW.equipment_unit_id then
+293:       raise exception 'purchase-credit resolution reversal must exactly mirror the original resolution';
+294:     end if;
+295:   end if;
+296:   return NEW;
+297: end;
+298: $$;
+299: 
+300: create trigger validate_purchase_credit_resolution_trigger
+301: before insert or update on purchase_credit_resolution_events
+302: for each row execute function validate_purchase_credit_resolution();
+303: create trigger purchase_credit_resolution_events_append_only
+304: before update or delete on purchase_credit_resolution_events
+305: for each row execute function prevent_update_delete();
+306: 
+307: -- PostgreSQL 14 views evaluate as their owner.  Because the migration owner is a
+308: -- controlled-system role, these derived views carry an explicit session-user
+309: -- actor predicate instead of relying on base-table RLS for tenant isolation.
+310: -- Derived per-unit open purchase-credit obligation balance.  Settlement-line
+
+
+## scripts/seed.ts:990-1022
+990:       const triggerEvents = [
+991:         ...(index === 4 ? ['cargo_or_property_damage_claim'] : []),
+992:         ...(index === 5 ? ['voluntary_or_walkaway_exit', 'equipment_return'] : []),
+993:         ...(index === 6 ? ['equipment_delivery'] : []),
+994:         ...(index === 7 ? ['payoff_or_title_transfer', 'final_settlement'] : [])
+995:       ];
+996:       await syncLegalWorkflowChecklist(db, {
+997:         organizationId,
+998:         contractorId: contractor.id,
+999:         contractInstanceId: null,
+1000:         createdBy: ownerId,
+1001:         facts: {
+1002:           contractorType: 'independent_contractor',
+1003:           contractorEntityType: index % 3 === 0 ? 'individual' : 'business_entity',
+1004:           driverStructure: index % 5 === 0 ? 'multi_driver' : 'single_driver',
+1005:           programCode,
+1006:           jurisdiction: index === 5 ? 'Indiana' : 'Illinois',
+1007:           equipmentTransactionPresent: financedEquipment,
+1008:           equipmentOwnershipStructure: financedEquipment ? (index % 2 === 0 ? 'equipment_group_financed_tractor' : 'third_party_financed_tractor') : 'contractor_owned_tractor',
+1009:           ...(financedEquipment ? { equipmentTransactionType: 'financed_purchase' as const } : {}),
+1010:           ownershipPath: financedEquipment ? (index % 4 === 3 ? 'walkaway_lease' : 'accelerated_lease_purchase') : 'none',
+1011:           walkawaySelected: financedEquipment && index % 4 === 3,
+1012:           maintenanceReserveRequired: financedEquipment,
+1013:           tireReserveRequired: programCode !== 'D_INCLUSIVE',
+1014:           securityEscrowRequired: financedEquipment,
+1015:           optionalServiceSlugs: [
+1016:             ...(index % 3 === 0 ? ['ifta_administration'] : []),
+1017:             ...(index % 4 === 1 ? ['tractor_physical_damage_insurance'] : []),
+1018:             ...(index % 4 === 2 ? ['fuel_administration'] : [])
+1019:           ],
+1020:           triggerEvents
+1021:         }
+1022:       });
+
+
+## scripts/simulate-lifecycle.ts:280-292
+280: async function ensureLifecycleEvent(db: PoolClient, organizationId: string, contractorId: string, actorUserId: string, eventType: string, occurredDate: string, payload: Record<string, unknown>) {
+281:   const existing = await existingId(
+282:     db,
+283:     `select id from contractor_lifecycle_events where organization_id=$1 and contractor_id=$2 and event_type=$3 and occurred_at=$4::timestamptz limit 1`,
+284:     [organizationId, contractorId, eventType, isoTime(occurredDate)]
+285:   );
+286:   if (existing) return existing;
+287:   return (await db.query<{ id: string }>(
+288:     `insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload,occurred_at)
+289:      values($1,$2,$3,$4,$5::jsonb,$6::timestamptz) returning id`,
+290:     [organizationId, contractorId, actorUserId, eventType, JSON.stringify({ ...payload, simulation: SIM, syntheticOnly: true }), isoTime(occurredDate)]
+291:   )).rows[0]!.id;
+292: }

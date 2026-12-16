@@ -1,0 +1,1449 @@
+# Ancillary election, pricing-version, charge, coverage, and settlement-linkage evidence
+
+
+## lib/actions/ancillary.ts:119-237
+119: export async function createAncillaryPriceVersionAction(formData: FormData) {
+120:   const context = await requirePermission('ancillary.manage');
+121:   const serviceId = requiredString(formData, 'serviceCatalogId');
+122:   const pricingMode = requiredString(formData, 'pricingMode') as AncillaryPricingMode;
+123:   const effectiveFrom = isoDateField(formData, 'effectiveFrom', { required: true });
+124:   const effectiveTo = isoDateField(formData, 'effectiveTo');
+125:   requireDateOrder(effectiveFrom, effectiveTo, 'invalid-price-dates', true);
+126:   const percentageMarkup = percent(formData, 'percentageMarkup');
+127:   const targetGrossMargin = boundedPercent(formData, 'targetGrossMarginPercent', 100, true);
+128:   const authorizedCompensation = boundedPercent(formData, 'authorizedCompensationPercent', 100);
+129:   const participationRate = boundedPercent(formData, 'participationRatePercent', 100);
+130:   const fixedAdministrationFee = cents(formData, 'fixedAdministrationFeeCents');
+131:   const authorizedReferralCompensation = cents(formData, 'authorizedReferralCompensationCents');
+132:   const contractorPrice = cents(formData, 'contractorPriceCents');
+133:   const modeFieldPairs: Array<[string, number | null]> = [
+134:     ['cost_plus_percentage_markup', percentageMarkup],
+135:     ['target_gross_margin', targetGrossMargin],
+136:     ['cost_plus_fixed_administration_fee', fixedAdministrationFee],
+137:     ['authorized_percentage_commission', authorizedCompensation],
+138:     ['authorized_fixed_referral_compensation', authorizedReferralCompensation]
+139:   ];
+140:   if (modeFieldPairs.some(([mode, value]) => value !== null && value !== 0 && pricingMode !== mode)) ancillaryError('invalid-pricing-fields');
+141:   if (contractorPrice !== 0 && !modeFieldPairs.some(([mode]) => mode === pricingMode) && pricingMode !== 'pass_through_only') ancillaryError('invalid-pricing-fields');
+142:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+143:     const next = await db.query<{ next: string }>(`select coalesce(max(version),0)+1 next from ancillary_service_price_versions where organization_id=$1 and service_catalog_id=$2`, [context.organizationId, serviceId]);
+144:     const payload = Object.fromEntries(formData.entries());
+145:     calculateAncillaryServiceEconomics({
+146:       key: serviceId, name: 'server validation', category: 'validation', fleetSize: 1, participationRatePercent: participationRate || 1,
+147:       eventsPerTruckPerYear: 1, contractorPriceCents: contractorPrice, actualCostCents: cents(formData, 'actualCostCents'),
+148:       governmentFeeCents: cents(formData, 'governmentFeeCents'), premiumReimbursementCents: cents(formData, 'premiumReimbursementCents'), fixedAdministrationFeeCents: fixedAdministrationFee,
+149:       percentageMarkupPercent: percentageMarkup, targetGrossMarginPercent: targetGrossMargin ?? 0,
+150:       authorizedCompensationPercent: authorizedCompensation ?? 0, authorizedReferralCompensationCents: authorizedReferralCompensation,
+151:       incrementalAdministrationCostCents: cents(formData, 'incrementalAdministrationCostCents'), discountCreditCents: cents(formData, 'discountCreditCents'),
+152:       billingFrequency: requiredString(formData, 'billingFrequency') as never, pricingMode
+153:     });
+154:     const result = await db.query<{ id: string }>(
+155:       `insert into ancillary_service_price_versions(organization_id,service_catalog_id,version,effective_from,effective_to,status,actual_cost_cents,government_fee_cents,premium_reimbursement_cents,contractor_price_cents,fixed_administration_fee_cents,percentage_markup,target_gross_margin_percent,authorized_compensation_percent,authorized_referral_compensation_cents,incremental_administration_cost_cents,pricing_mode,billing_frequency,participation_rate_percent,discount_credit_cents,cancellation_proration_method,terms_summary,version_hash,approved_by,approved_at)
+156:        values($1,$2,$3,$4::date,$5::date,'approved_for_modeling',$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,now()) returning id`,
+157:       [context.organizationId, serviceId, next.rows[0]!.next, effectiveFrom, effectiveTo, cents(formData, 'actualCostCents'), cents(formData, 'governmentFeeCents'), cents(formData, 'premiumReimbursementCents'), contractorPrice, fixedAdministrationFee, percentageMarkup, targetGrossMargin ?? 0, authorizedCompensation ?? 0, authorizedReferralCompensation, cents(formData, 'incrementalAdministrationCostCents'), pricingMode, requiredString(formData, 'billingFrequency'), participationRate ?? 0, cents(formData, 'discountCreditCents'), requiredString(formData, 'cancellationProrationMethod'), optionalString(formData, 'termsSummary'), crypto.createHash('sha256').update(JSON.stringify(payload)).digest('hex'), context.session.userId]
+158:     );
+159:     await db.query(`update ancillary_service_price_versions set status='superseded' where organization_id=$1 and service_catalog_id=$2 and id<>$3 and status='approved_for_modeling' and effective_to is null`, [context.organizationId, serviceId, result.rows[0]!.id]);
+160:     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.price_version_created', entityType: 'ancillary_service_price_version', entityId: result.rows[0]!.id, afterHash: objectHash(payload) }, db);
+161:   });
+162:   revalidatePath('/ancillary-revenue');
+163:   redirect('/ancillary-revenue?price=versioned');
+164: }
+165: 
+166: async function validateElectionInputs(db: { query: (text: string, params?: unknown[]) => Promise<{ rows: Record<string, unknown>[] }> }, organizationId: string, contractorId: string, serviceId: string, priceVersionId: string) {
+167:   if (!isUuidString(serviceId) || !isUuidString(priceVersionId)) ancillaryError('price-version-mismatch');
+168:   if (!isUuidString(contractorId)) ancillaryError('contractor-not-found');
+169:   const terms = await db.query(
+170:     `select s.id service_id,s.service_key,s.name,s.category,s.revenue_classification,s.description,s.third_party_provider,s.inclusion_key,s.contractor_display_price_cents,s.contractor_display_billing_frequency,s.contractor_cancellation_summary,
+171:             v.id price_version_id,v.version,v.contractor_price_cents,v.billing_frequency,v.cancellation_proration_method,v.terms_summary,v.effective_from::text,v.effective_to::text,v.version_hash,v.status price_status,s.active,s.legal_approval_status,s.required_legal_approval
+172:        from ancillary_service_catalog s
+173:        join ancillary_service_price_versions v on v.organization_id=s.organization_id and v.service_catalog_id=s.id and v.id=$3
+174:       where s.id=$1 and s.organization_id=$2`,
+175:     [serviceId, organizationId, priceVersionId]
+176:   );
+177:   const row = terms.rows[0];
+178:   if (!row) ancillaryError('price-version-mismatch');
+179:   if (row.active !== true || (row.required_legal_approval === true && row.legal_approval_status !== 'approved')) ancillaryError('service-not-active-legally-approved');
+180:   if (row.price_status !== 'approved_for_modeling') ancillaryError('price-version-not-approved');
+181:   const contractor = await db.query(`select id,status from contractors where id=$1 and organization_id=$2 for update`, [contractorId, organizationId]);
+182:   if (!contractor.rows[0]) ancillaryError('contractor-not-found');
+183:   if (['terminated','suspended','completed','post_title_retention'].includes(String(contractor.rows[0].status))) ancillaryError('contractor-not-active');
+184:   const termsSource = ancillaryTermsSourceFromDb(row);
+185:   return { inclusion_key: row.inclusion_key as string | null, termsHash: ancillaryTermsDisclosureHash(termsSource), termsPayload: ancillaryTermsPayload(termsSource), termsCanonical: ancillaryTermsCanonicalJson(termsSource) };
+186: }
+187: 
+188: export async function recordAncillaryConsentEvidenceAction(formData: FormData) {
+189:   const context = await requirePermission('ancillary.manage');
+190:   const contractorId = requiredString(formData, 'contractorId');
+191:   const serviceId = requiredString(formData, 'serviceCatalogId');
+192:   const priceVersionId = requiredString(formData, 'priceVersionId');
+193:   const consentRequestKey = validConsentRequestKey(formData);
+194:   const documentObjectId = optionalString(formData, 'consentDocumentObjectId');
+195:   const externalReference = optionalString(formData, 'consentExternalReference');
+196:   const purpose = optionalString(formData, 'consentPurpose') ?? 'Management-registered contractor consent for exact ancillary service terms';
+197:   if (!documentObjectId && !externalReference) ancillaryError('consent-document-or-external-reference-required');
+198:   if (externalReference && externalReference.length > 200) ancillaryError('consent-external-reference-too-long');
+199:   if (documentObjectId && !isUuidString(documentObjectId)) ancillaryError('consent-document-not-found');
+200:   const consentEffectiveStart = isoDateField(formData, 'consentEffectiveStart');
+201:   try {
+202:     await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+203:       const service = await validateElectionInputs(db, context.organizationId, contractorId, serviceId, priceVersionId);
+204:       let documentHash: string | null = null;
+205:       if (documentObjectId) {
+206:         const document = await db.query<{ sha256: string; contractor_id: string | null; malware_scan_status: string }>(
+207:           `select sha256,contractor_id,malware_scan_status from document_objects where organization_id=$1 and id=$2`,
+208:           [context.organizationId, documentObjectId]
+209:         );
+210:         if (!document.rows[0]) ancillaryError('consent-document-not-found');
+211:         if (document.rows[0].contractor_id !== contractorId) ancillaryError('consent-document-contractor-lineage-required');
+212:         if (!['clean','not_required'].includes(document.rows[0].malware_scan_status)) ancillaryError('consent-document-scan-not-clean');
+213:         documentHash = document.rows[0].sha256;
+214:       }
+215:       const evidence = await recordEvidenceReference(db, {
+216:         organizationId: context.organizationId,
+217:         evidenceType: 'contractor_consent',
+218:         documentObjectId: documentObjectId ?? null,
+219:         evidenceHash: documentHash ?? service.termsHash,
+220:         subjectContentHash: service.termsHash,
+221:         effectiveStart: consentEffectiveStart,
+222:         purpose,
+223:         contractorId,
+224:         sourceSystem: 'management_intake',
+225:         externalReference: externalReference ?? null,
+226:         idempotencyKey: consentRequestKey,
+227:         submittedBy: context.session.userId,
+228:         actorType: 'management'
+229:       });
+230:       if (evidence.status === 'conflict') ancillaryError('duplicate-consent-key-conflict');
+231:     });
+232:   } catch (error) {
+233:     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-consent-evidence');
+234:     throw error;
+235:   }
+236:   revalidatePath('/ancillary-revenue');
+237:   redirect('/ancillary-revenue?consent_evidence=recorded');
+
+
+## lib/actions/ancillary.ts:240-401
+240: export async function recordAncillaryConsentReconciliationAction(formData: FormData) {
+241:   const context = await requirePermission('ancillary.consent.reconcile');
+242:   const consentEvidenceReferenceId = requiredString(formData, 'consentEvidenceReferenceId');
+243:   const reconciliationRequestKey = requiredString(formData, 'reconciliationRequestKey');
+244:   const reconciliationDocumentObjectId = requiredString(formData, 'reconciliationDocumentObjectId');
+245:   const reconciliationExternalReference = requiredString(formData, 'reconciliationExternalReference');
+246:   if (!/^[A-Za-z0-9_-]{16,128}$/.test(reconciliationRequestKey)) ancillaryError('reconciliation-request-key-invalid');
+247:   if (!isUuidString(reconciliationDocumentObjectId)) ancillaryError('reconciliation-document-not-found');
+248:   if (!isUuidString(consentEvidenceReferenceId)) ancillaryError('consent-evidence-not-found');
+249:   try {
+250:     await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+251:       const consent = await db.query<{ id: string; contractor_id: string | null; document_object_id: string | null; subject_content_hash: string | null }>(
+252:         `select id,contractor_id,document_object_id,subject_content_hash from evidence_references where organization_id=$1 and id=$2 and evidence_type in ('contractor_consent','disclosure_acknowledgment')`,
+253:         [context.organizationId, consentEvidenceReferenceId]
+254:       );
+255:       if (!consent.rows[0]?.contractor_id) ancillaryError('consent-evidence-not-found');
+256:       if (consent.rows[0].document_object_id === reconciliationDocumentObjectId) ancillaryError('reconciliation-cannot-reuse-consent-artifact');
+257:       const document = await db.query<{ sha256: string; contractor_id: string | null; malware_scan_status: string }>(
+258:         `select sha256,contractor_id,malware_scan_status from document_objects where organization_id=$1 and id=$2`,
+259:         [context.organizationId, reconciliationDocumentObjectId]
+260:       );
+261:       if (!document.rows[0]) ancillaryError('reconciliation-document-not-found');
+262:       if (!['clean','not_required'].includes(document.rows[0].malware_scan_status)) ancillaryError('reconciliation-document-scan-not-accepted');
+263:       if (document.rows[0].contractor_id && document.rows[0].contractor_id !== consent.rows[0].contractor_id) ancillaryError('reconciliation-contractor-lineage-mismatch');
+264:       const reconciliation = await recordEvidenceReference(db, {
+265:         organizationId: context.organizationId,
+266:         evidenceType: 'external_reconciliation',
+267:         documentObjectId: reconciliationDocumentObjectId,
+268:         evidenceHash: document.rows[0].sha256,
+269:         subjectContentHash: consent.rows[0].subject_content_hash,
+270:         purpose: optionalString(formData, 'reconciliationPurpose') ?? 'External reconciliation of custodial contractor consent artifact',
+271:         contractorId: consent.rows[0].contractor_id,
+272:         sourceSystem: 'external_reconciliation_intake',
+273:         externalReference: reconciliationExternalReference,
+274:         idempotencyKey: reconciliationRequestKey,
+275:         submittedBy: context.session.userId,
+276:         relatedEvidenceReferenceId: consentEvidenceReferenceId,
+277:         actorType: 'management'
+278:       });
+279:       if (reconciliation.status === 'conflict') ancillaryError('duplicate-reconciliation-key-conflict');
+280:     });
+281:   } catch (error) {
+282:     const message = String(error instanceof Error ? error.message : error);
+283:     if (message.includes('external reconciliation')) ancillaryError('reconciliation-evidence-invalid');
+284:     throw error;
+285:   }
+286:   revalidatePath('/ancillary-revenue');
+287:   redirect('/ancillary-revenue?consent_reconciliation=recorded');
+288: }
+289: 
+290: export async function advanceAncillaryConsentVerificationAction(formData: FormData) {
+291:   const evidenceReferenceId = requiredString(formData, 'evidenceReferenceId');
+292:   const eventType = requiredString(formData, 'verificationEventType');
+293:   const approvalRequestKey = requiredString(formData, 'approvalRequestKey');
+294:   const reconciliationEvidenceReferenceId = eventType === 'verified' ? requiredString(formData, 'reconciliationEvidenceReferenceId') : null;
+295:   if (!/^[A-Za-z0-9_-]{16,128}$/.test(approvalRequestKey)) ancillaryError('approval-request-key-invalid');
+296:   if (!['prepared','reviewed','approved','verified'].includes(eventType)) ancillaryError('invalid-verification-event');
+297:   if (!isUuidString(evidenceReferenceId)) ancillaryError('custodial-consent-evidence-not-found');
+298:   if (reconciliationEvidenceReferenceId && !isUuidString(reconciliationEvidenceReferenceId)) ancillaryError('custodial-consent-evidence-not-found');
+299:   const verificationPermission = { prepared: 'ancillary.consent.prepare', reviewed: 'ancillary.consent.review', approved: 'ancillary.consent.approve', verified: 'ancillary.consent.verify' }[eventType] as string;
+300:   const context = await requirePermission(verificationPermission);
+301:   if (['reviewed','approved','verified'].includes(eventType) && !optionalString(formData, 'verificationDecisionReason')) ancillaryError('verification-decision-reason-required');
+302:   try {
+303:     await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+304:       const evidence = await db.query<{ id: string }>(
+305:         `select id from evidence_references where organization_id=$1 and id=$2 and evidence_type in ('contractor_consent','disclosure_acknowledgment') and source_system='management_intake'`,
+306:         [context.organizationId, evidenceReferenceId]
+307:       );
+308:       if (!evidence.rows[0]) ancillaryError('custodial-consent-evidence-not-found');
+309:       let priorEventId: string | null = null;
+310:       if (eventType !== 'prepared') {
+311:         const requiredPriorType = eventType === 'reviewed' ? ['prepared','submitted'] : eventType === 'approved' ? ['reviewed'] : ['approved'];
+312:         const prior = await db.query<{ id: string }>(
+313:           `select id from approval_events
+314:             where organization_id=$1 and subject_type='evidence_reference' and subject_id=$2 and approval_scope='evidence' and event_type=any($3::text[])
+315:             order by created_at desc limit 1`,
+316:           [context.organizationId, evidenceReferenceId, requiredPriorType]
+317:         );
+318:         if (!prior.rows[0]) ancillaryError('verification-prior-event-required');
+319:         priorEventId = prior.rows[0].id;
+320:       }
+321:       const approval = await recordApprovalEvent(db, {
+322:         organizationId: context.organizationId,
+323:         subjectType: 'evidence_reference',
+324:         subjectId: evidenceReferenceId,
+325:         approvalScope: 'evidence',
+326:         eventType,
+327:         actorUserId: context.session.userId,
+328:         actorType: 'management',
+329:         priorEventId,
+330:         evidenceReferenceId: reconciliationEvidenceReferenceId,
+331:         idempotencyKey: approvalRequestKey,
+332:         decisionReason: optionalString(formData, 'verificationDecisionReason')
+333:       });
+334:       if (approval.status === 'conflict') ancillaryError('duplicate-verification-key-conflict');
+335:     });
+336:   } catch (error) {
+337:     const message = String(error instanceof Error ? error.message : error);
+338:     if (message.includes('distinct from')) ancillaryError('verification-requires-independent-actors');
+339:     if (message.includes('exact') || message.includes('lineage')) ancillaryError('verification-lineage-invalid');
+340:     if (message.includes('circular proof')) ancillaryError('verification-circular-evidence-prohibited');
+341:     if (message.includes('reconciliation evidence') || message.includes('external reconciliation')) ancillaryError('verification-reconciliation-evidence-invalid');
+342:     throw error;
+343:   }
+344:   revalidatePath('/ancillary-revenue');
+345:   redirect('/ancillary-revenue?consent_verification=recorded');
+346: }
+347: 
+348: export async function recordContractorServiceElectionAction(formData: FormData) {
+349:   const context = await requirePermission('ancillary.manage');
+350:   const contractorId = requiredString(formData, 'contractorId');
+351:   const serviceId = requiredString(formData, 'serviceCatalogId');
+352:   const priceVersionId = requiredString(formData, 'priceVersionId');
+353:   const consentEvidenceReferenceId = optionalString(formData, 'consentEvidenceReferenceId');
+354:   if (formData.get('affirmativeElection') !== 'on') ancillaryError('affirmative-election-required');
+355:   if (!consentEvidenceReferenceId) ancillaryError('contractor-consent-evidence-required');
+356:   if (!isUuidString(consentEvidenceReferenceId)) ancillaryError('contractor-consent-evidence-lineage-required');
+357:   const authorizationDocumentId = optionalString(formData, 'authorizationDocumentId');
+358:   const eligibilityEvidenceDocumentId = optionalString(formData, 'eligibilityEvidenceDocumentId') ?? authorizationDocumentId;
+359:   if (authorizationDocumentId && !isUuidString(authorizationDocumentId)) ancillaryError('invalid-eligibility-document');
+360:   if (eligibilityEvidenceDocumentId && !isUuidString(eligibilityEvidenceDocumentId)) ancillaryError('invalid-eligibility-document');
+361:   const effectiveStart = isoDateField(formData, 'effectiveStart');
+362:   try {
+363:     await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+364:       const service = await validateElectionInputs(db, context.organizationId, contractorId, serviceId, priceVersionId);
+365:       const consentEvidence = await db.query<{ idempotency_key: string | null; contractor_id: string | null }>(
+366:         `select idempotency_key,contractor_id from evidence_references where organization_id=$1 and id=$2`,
+367:         [context.organizationId, consentEvidenceReferenceId]
+368:       );
+369:       const electionRequestKey = consentEvidence.rows[0]?.idempotency_key;
+370:       if (!electionRequestKey || consentEvidence.rows[0]?.contractor_id !== contractorId) ancillaryError('contractor-consent-evidence-lineage-required');
+371:       const existing = await db.query<{ id: string; contractor_id: string; service_catalog_id: string; price_version_id: string; effective_start: string | null; consent_evidence_reference_id: string; terms_disclosure_hash: string }>(
+372:         `select id,contractor_id,service_catalog_id,price_version_id,effective_start::text,consent_evidence_reference_id::text,terms_disclosure_hash from contractor_service_elections where organization_id=$1 and election_request_key=$2`,
+373:         [context.organizationId, electionRequestKey]
+374:       );
+375:       if (existing.rows[0]) {
+376:         if (existing.rows[0].contractor_id !== contractorId || existing.rows[0].service_catalog_id !== serviceId || existing.rows[0].price_version_id !== priceVersionId || existing.rows[0].consent_evidence_reference_id !== consentEvidenceReferenceId || existing.rows[0].terms_disclosure_hash !== service.termsHash || (existing.rows[0].effective_start ?? null) !== effectiveStart) ancillaryError('duplicate-election-key-conflict');
+377:         return;
+378:       }
+379:       const eligibilityStatus = optionalString(formData, 'eligibilityStatus') ?? 'pending';
+380:       if (!['pending','verified','ineligible','not_applicable'].includes(eligibilityStatus)) ancillaryError('invalid-eligibility-status');
+381:       if (eligibilityStatus === 'verified' && !eligibilityEvidenceDocumentId) ancillaryError('verified-eligibility-requires-evidence');
+382:       await existingDocumentObject(db, context.organizationId!, authorizationDocumentId, 'invalid-eligibility-document');
+383:       await existingDocumentObject(db, context.organizationId!, eligibilityEvidenceDocumentId, 'invalid-eligibility-document');
+384:       const electionStatus = eligibilityStatus === 'verified' || eligibilityStatus === 'not_applicable' ? 'active' : eligibilityStatus === 'ineligible' ? 'rejected' : 'elected_pending_activation';
+385:       const result = await db.query<{ id: string }>(
+386:         `insert into contractor_service_elections(organization_id,contractor_id,service_catalog_id,price_version_id,inclusion_key,status,affirmative_election,authorization_document_id,eligibility_status,eligibility_evidence_document_id,eligibility_verified_at,eligibility_notes,effective_start,consent_evidence_reference_id,terms_disclosure_hash,terms_disclosure_payload,terms_disclosure_canonical,election_request_key,synthetic)
+387:          values($1,$2,$3,$4,$5,$6,true,$7,$8,$9,case when $8='verified' then now() else null end,$10,$11::date,$12,$13,$14::jsonb,$15,$16,true)
+388:          on conflict(organization_id,election_request_key) where election_request_key is not null do nothing returning id`,
+389:         [context.organizationId, contractorId, serviceId, priceVersionId, service.inclusion_key, electionStatus, authorizationDocumentId, eligibilityStatus, eligibilityEvidenceDocumentId, optionalString(formData, 'eligibilityNotes'), effectiveStart, consentEvidenceReferenceId, service.termsHash, JSON.stringify(service.termsPayload), service.termsCanonical, electionRequestKey]
+390:       );
+391:       const electionId = result.rows[0]?.id;
+392:       if (!electionId) {
+393:         const raced = await db.query<{ id: string; contractor_id: string; service_catalog_id: string; price_version_id: string; effective_start: string | null; consent_evidence_reference_id: string; terms_disclosure_hash: string }>(
+394:           `select id,contractor_id,service_catalog_id,price_version_id,effective_start::text,consent_evidence_reference_id::text,terms_disclosure_hash from contractor_service_elections where organization_id=$1 and election_request_key=$2`,
+395:           [context.organizationId, electionRequestKey]
+396:         );
+397:         if (!raced.rows[0]) ancillaryError('election-retry-outcome-not-found');
+398:         if (raced.rows[0].contractor_id !== contractorId || raced.rows[0].service_catalog_id !== serviceId || raced.rows[0].price_version_id !== priceVersionId || raced.rows[0].consent_evidence_reference_id !== consentEvidenceReferenceId || raced.rows[0].terms_disclosure_hash !== service.termsHash || (raced.rows[0].effective_start ?? null) !== effectiveStart) ancillaryError('duplicate-election-key-conflict');
+399:         return;
+400:       }
+401:       await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.service_election_recorded', entityType: 'contractor_service_election', entityId: electionId, afterHash: service.termsHash }, db);
+
+
+## lib/actions/ancillary.ts:492-538
+492: export async function cancelContractorServiceElectionAction(formData: FormData) {
+493:   const context = await requirePermission('ancillary.manage');
+494:   const electionId = requiredString(formData, 'electionId');
+495:   if (!isUuidString(electionId)) ancillaryError('election-not-found-or-already-cancelled');
+496:   const refundCents = cents(formData, 'cancellationRefundCents');
+497:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+498:     const updated = await db.query<{ contractor_id: string }>(
+499:       `update contractor_service_elections set status='cancelled',cancelled_at=now(),cancellation_refund_cents=$3,updated_at=now() where id=$1 and organization_id=$2 and status<>'cancelled' returning contractor_id`,
+500:       [electionId, context.organizationId, refundCents]
+501:     );
+502:     if (!updated.rows[0]) ancillaryError('election-not-found-or-already-cancelled');
+503:     await db.query(
+504:       `update ancillary_service_charge_events set status='cancelled',updated_at=now()
+505:         where organization_id=$1 and contractor_service_election_id=$2 and status in ('pending_authorization','authorized')`,
+506:       [context.organizationId, electionId]
+507:     );
+508:     if (refundCents > 0) {
+509:       const refundableCharge = await db.query<{ id: string; responsible_legal_entity_id: string }>(
+510:         `select id,responsible_legal_entity_id from ancillary_service_charge_events
+511:           where organization_id=$1 and contractor_service_election_id=$2 and status in ('invoiced','settled','paid','refunded')
+512:           order by service_date desc,created_at desc limit 1`,
+513:         [context.organizationId, electionId]
+514:       );
+515:       const charge = refundableCharge.rows[0];
+516:       if (charge) {
+517:         const existingRefund = await db.query<{ count: string }>(
+518:           `select count(*)::text count from ancillary_service_financial_events where organization_id=$1 and charge_event_id=$2 and event_type='refund' and amount_cents=$3 and status<>'cancelled'`,
+519:           [context.organizationId, charge.id, refundCents]
+520:         );
+521:         if (Number(existingRefund.rows[0]!.count) === 0) {
+522:           await db.query(
+523:             `insert into ancillary_service_financial_events(organization_id,charge_event_id,event_type,amount_cents,responsible_legal_entity_id,event_date,status,notes,synthetic)
+524:              values($1,$2,'refund',$3,$4,current_date,'recorded','Election cancellation refund; posting remains subject to controlled accounting review',true)`,
+525:             [context.organizationId, charge.id, refundCents, charge.responsible_legal_entity_id]
+526:           );
+527:           await db.query(
+528:             `update ancillary_service_charge_events set refund_cents=refund_cents+$3,status='refunded',updated_at=now() where organization_id=$1 and id=$2`,
+529:             [context.organizationId, charge.id, refundCents]
+530:           );
+531:         }
+532:       }
+533:     }
+534:     await auditLog({ organizationId: context.organizationId, contractorId: updated.rows[0].contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.service_election_cancelled', entityType: 'contractor_service_election', entityId: electionId, afterHash: objectHash({ refundCents }) }, db);
+535:   });
+536:   revalidatePath('/ancillary-revenue');
+537:   redirect('/ancillary-revenue?election=cancelled');
+538: }
+
+
+## lib/actions/ancillary.ts:540-604
+540: export async function createAncillaryChargeEventAction(formData: FormData) {
+541:   const context = await requirePermission('ancillary.manage');
+542:   const electionId = requiredString(formData, 'electionId');
+543:   if (!isUuidString(electionId)) ancillaryError('election-not-found');
+544:   const serviceDate = isoDateField(formData, 'serviceDate', { required: true });
+545:   const periodStart = isoDateField(formData, 'periodStart');
+546:   const periodEnd = isoDateField(formData, 'periodEnd');
+547:   requireDateOrder(periodStart, periodEnd, 'invalid-charge-period');
+548:   const supportingDocumentId = optionalString(formData, 'supportingDocumentId');
+549:   if (supportingDocumentId && !isUuidString(supportingDocumentId)) ancillaryError('invalid-supporting-document');
+550:   const contractorCharge = cents(formData, 'contractorChargeCents');
+551:   const government = cents(formData, 'governmentFeeCents');
+552:   const premium = cents(formData, 'premiumReimbursementCents');
+553:   const commercial = cents(formData, 'commercialRevenueCents');
+554:   if (contractorCharge < government + premium + commercial) ancillaryError('charge-components-exceed-contractor-charge');
+555:   if (!optionalString(formData, 'contractualBasis')) ancillaryError('contractual-basis-required');
+556:   try {
+557:     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+558:       const election = await db.query<{ contractor_id: string; service_catalog_id: string; responsible_legal_entity_id: string; status: string }>(
+559:         `select e.contractor_id,e.service_catalog_id,c.responsible_legal_entity_id,e.status from contractor_service_elections e join ancillary_service_catalog c on c.id=e.service_catalog_id and c.organization_id=e.organization_id where e.id=$1 and e.organization_id=$2`,
+560:         [electionId, context.organizationId]
+561:       );
+562:       if (!election.rows[0]) ancillaryError('election-not-found');
+563:       if (election.rows[0].status === 'legacy_evidence_required') ancillaryError('charge-blocked-consent-quarantine');
+564:       await existingDocumentObject(db, context.organizationId!, supportingDocumentId, 'invalid-supporting-document');
+565:       const invoice = requiredString(formData, 'invoiceNumber');
+566:       const result = await db.query<{ id: string }>(
+567:         `insert into ancillary_service_charge_events(organization_id,contractor_service_election_id,contractor_id,service_catalog_id,responsible_legal_entity_id,invoice_number,service_date,period_start,period_end,quantity,unit_charge_cents,contractor_charge_cents,government_fee_cents,premium_reimbursement_cents,commercial_revenue_cents,commission_revenue_cents,referral_revenue_cents,direct_cost_cents,incremental_administration_cost_cents,tax_collected_cents,discount_credit_cents,refund_cents,status,contractual_basis,supporting_document_id,source_reference,synthetic)
+568:          values($1,$2,$3,$4,$5,$6,$7::date,$8::date,$9::date,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,'pending_authorization',$23,$24,$25,true) returning id`,
+569:         [context.organizationId, electionId, election.rows[0]!.contractor_id, election.rows[0]!.service_catalog_id, election.rows[0]!.responsible_legal_entity_id, invoice, serviceDate, periodStart, periodEnd, quantity(formData, 'quantity'), cents(formData, 'unitChargeCents', contractorCharge), contractorCharge, government, premium, commercial, cents(formData, 'commissionRevenueCents'), cents(formData, 'referralRevenueCents'), cents(formData, 'directCostCents'), cents(formData, 'incrementalAdministrationCostCents'), cents(formData, 'taxCollectedCents'), cents(formData, 'discountCreditCents'), cents(formData, 'refundCents'), optionalString(formData, 'contractualBasis'), supportingDocumentId, optionalString(formData, 'sourceReference')]
+570:       );
+571:       await auditLog({ organizationId: context.organizationId, contractorId: election.rows[0]!.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.charge_created_pending_authorization', entityType: 'ancillary_service_charge_event', entityId: result.rows[0]!.id }, db);
+572:     });
+573:   } catch (error) {
+574:     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-charge-or-invoice');
+575:     throw error;
+576:   }
+577:   revalidatePath('/ancillary-revenue');
+578:   redirect('/ancillary-revenue?charge=created');
+579: }
+580: 
+581: export async function authorizeAncillaryChargeAction(formData: FormData) {
+582:   const context = await requirePermission('ancillary.manage');
+583:   const chargeId = requiredString(formData, 'chargeEventId');
+584:   if (!isUuidString(chargeId)) ancillaryError('charge-not-found');
+585:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+586:     const gate = await db.query<{ active: boolean; legal_approval_status: string; required_legal_approval: boolean; contractor_id: string }>(
+587:       `select c.active,c.legal_approval_status,c.required_legal_approval,c.legal_evidence_document_id,e.contractor_id,e.status,e.eligibility_status,ce.commission_revenue_cents,ce.referral_revenue_cents from ancillary_service_charge_events ce join contractor_service_elections e on e.id=ce.contractor_service_election_id and e.organization_id=ce.organization_id join ancillary_service_catalog c on c.id=ce.service_catalog_id and c.organization_id=ce.organization_id where ce.id=$1 and ce.organization_id=$2`,
+588:       [chargeId, context.organizationId]
+589:     );
+590:     const row = gate.rows[0];
+591:     if (!row) ancillaryError('charge-not-found');
+592:     if (String((row as { status?: string }).status) === 'legacy_evidence_required') ancillaryError('charge-blocked-consent-quarantine');
+593:     if (String((row as { status?: string }).status) !== 'active') ancillaryError('charge-authorization-requires-active-election');
+594:     if (!row.active || (row.required_legal_approval && row.legal_approval_status !== 'approved')) ancillaryError('charge-activation-blocked-legal-approval');
+595:     if (!['verified','not_applicable'].includes(String((row as { eligibility_status?: string }).eligibility_status))) ancillaryError('charge-authorization-requires-verified-eligibility');
+596:     const regulatedCompensation = Number((row as { commission_revenue_cents?: string | number }).commission_revenue_cents ?? 0) + Number((row as { referral_revenue_cents?: string | number }).referral_revenue_cents ?? 0);
+597:     if (regulatedCompensation > 0 && (row.legal_approval_status !== 'approved' || !(row as { legal_evidence_document_id?: string | null }).legal_evidence_document_id)) ancillaryError('regulated-compensation-requires-approved-legal-evidence');
+598:     const updated = await db.query(`update ancillary_service_charge_events set status='authorized',updated_at=now() where id=$1 and organization_id=$2 and status='pending_authorization' returning id`, [chargeId, context.organizationId]);
+599:     if (!updated.rows[0]) ancillaryError('charge-not-authorizable');
+600:     await auditLog({ organizationId: context.organizationId, contractorId: row.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.charge_authorized_synthetic', entityType: 'ancillary_service_charge_event', entityId: chargeId }, db);
+601:   });
+602:   revalidatePath('/ancillary-revenue');
+603:   redirect('/ancillary-revenue?charge=authorized');
+604: }
+
+
+## lib/actions/ancillary.ts:632-700
+632: export async function upsertRentalEquipmentItemAction(formData: FormData) {
+633:   const context = await requirePermission('ancillary.manage');
+634:   const itemId = optionalString(formData, 'rentalItemId');
+635:   if (itemId && !isUuidString(itemId)) ancillaryError('rental-item-not-found');
+636:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+637:     const params = [context.organizationId, requiredString(formData, 'itemType'), requiredString(formData, 'inventoryTag'), requiredString(formData, 'description'), cents(formData, 'acquisitionCostCents'), cents(formData, 'replacementValueCents'), requiredString(formData, 'conditionRating'), requiredString(formData, 'owningLegalEntityId'), formData.get('includedWithRequiredEquipment') === 'on'];
+638:     const result = itemId
+639:       ? await db.query<{ id: string }>(`update rental_equipment_items set item_type=$2,inventory_tag=$3,description=$4,acquisition_cost_cents=$5,replacement_value_cents=$6,condition_rating=$7,owning_legal_entity_id=$8,included_with_required_equipment=$9,updated_at=now() where id=$10 and organization_id=$1 returning id`, [...params, itemId])
+640:       : await db.query<{ id: string }>(`insert into rental_equipment_items(organization_id,item_type,inventory_tag,description,acquisition_cost_cents,replacement_value_cents,condition_rating,owning_legal_entity_id,included_with_required_equipment,synthetic) values($1,$2,$3,$4,$5,$6,$7,$8,$9,true) returning id`, params);
+641:     if (!result.rows[0]) ancillaryError('rental-item-not-found');
+642:     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: itemId ? 'ancillary.rental_item_updated' : 'ancillary.rental_item_created', entityType: 'rental_equipment_item', entityId: result.rows[0]!.id }, db);
+643:   });
+644:   revalidatePath('/ancillary-revenue');
+645:   redirect('/ancillary-revenue?rental=item-saved');
+646: }
+647: 
+648: export async function assignRentalEquipmentAction(formData: FormData) {
+649:   const context = await requirePermission('ancillary.manage');
+650:   const itemId = requiredString(formData, 'rentalItemId');
+651:   const contractorId = requiredString(formData, 'contractorId');
+652:   if (!isUuidString(itemId)) ancillaryError('rental-item-unavailable');
+653:   if (!isUuidString(contractorId)) ancillaryError('contractor-not-found');
+654:   const rentalStart = isoDateField(formData, 'rentalStart', { required: true });
+655:   const rentalEnd = isoDateField(formData, 'rentalEnd');
+656:   requireDateOrder(rentalStart, rentalEnd, 'invalid-rental-period');
+657:   try {
+658:     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+659:       const item = await db.query<{ included_with_required_equipment: boolean; status: string }>(`select included_with_required_equipment,status from rental_equipment_items where id=$1 and organization_id=$2`, [itemId, context.organizationId]);
+660:       if (!item.rows[0] || item.rows[0].status !== 'available') ancillaryError('rental-item-unavailable');
+661:       if (item.rows[0].included_with_required_equipment && cents(formData, 'weeklyChargeCents') > 0) ancillaryError('included-equipment-cannot-be-separately-charged');
+662:       const result = await db.query<{ id: string }>(
+663:         `insert into rental_equipment_assignments(organization_id,rental_equipment_item_id,contractor_id,contractor_service_election_id,status,rental_start,rental_end,weekly_charge_cents,deposit_cents,synthetic)
+664:          values($1,$2,$3,$4,'active',$5::date,$6::date,$7,$8,true) returning id`,
+665:         [context.organizationId, itemId, contractorId, optionalString(formData, 'electionId'), rentalStart, rentalEnd, cents(formData, 'weeklyChargeCents'), cents(formData, 'depositCents')]
+666:       );
+667:       await db.query(`update rental_equipment_items set status='assigned',updated_at=now() where id=$1 and organization_id=$2`, [itemId, context.organizationId]);
+668:       await auditLog({ organizationId: context.organizationId, contractorId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.rental_equipment_assigned', entityType: 'rental_equipment_assignment', entityId: result.rows[0]!.id }, db);
+669:     });
+670:   } catch (error) {
+671:     if (String(error instanceof Error ? error.message : error).includes('no_overlapping')) ancillaryError('duplicate-overlapping-rental-assignment');
+672:     throw error;
+673:   }
+674:   revalidatePath('/ancillary-revenue');
+675:   redirect('/ancillary-revenue?rental=assigned');
+676: }
+677: 
+678: export async function returnRentalEquipmentAction(formData: FormData) {
+679:   const context = await requirePermission('ancillary.manage');
+680:   const assignmentId = requiredString(formData, 'rentalAssignmentId');
+681:   if (!isUuidString(assignmentId)) ancillaryError('rental-assignment-not-found');
+682:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+683:     const updated = await db.query<{ rental_equipment_item_id: string; contractor_id: string }>(
+684:       `update rental_equipment_assignments set status=$3,ended_at=now(),return_condition=$4,damage_charge_cents=$5,deposit_refunded_cents=$6,updated_at=now() where id=$1 and organization_id=$2 and status='active' returning rental_equipment_item_id,contractor_id`,
+685:       [assignmentId, context.organizationId, requiredString(formData, 'returnStatus'), requiredString(formData, 'returnCondition'), cents(formData, 'damageChargeCents'), cents(formData, 'depositRefundedCents')]
+686:     );
+687:     if (!updated.rows[0]) ancillaryError('rental-assignment-not-found');
+688:     await db.query(`update rental_equipment_items set status=$3,updated_at=now() where id=$1 and organization_id=$2`, [updated.rows[0]!.rental_equipment_item_id, context.organizationId, requiredString(formData, 'returnStatus') === 'damaged' ? 'damaged' : 'available']);
+689:     await auditLog({ organizationId: context.organizationId, contractorId: updated.rows[0]!.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.rental_equipment_returned', entityType: 'rental_equipment_assignment', entityId: assignmentId }, db);
+690:   });
+691:   revalidatePath('/ancillary-revenue');
+692:   redirect('/ancillary-revenue?rental=returned');
+693: }
+694: 
+695: async function requireSessionTokenHash() {
+696:   const tokenHash = await getSessionTokenHash();
+697:   if (!tokenHash) redirect('/login');
+698:   return tokenHash;
+699: }
+700: 
+
+
+## lib/actions/ancillary.ts:701-787
+701: export async function recordTaxComplianceFilingAction(formData: FormData) {
+702:   const context = await requirePermission('ancillary.manage');
+703:   const sessionTokenHash = await requireSessionTokenHash();
+704:   const periodStart = isoDateField(formData, 'periodStart');
+705:   const periodEnd = isoDateField(formData, 'periodEnd');
+706:   requireDateOrder(periodStart, periodEnd, 'invalid-filing-period');
+707:   const dueDate = isoDateField(formData, 'dueDate');
+708:   const renewalDate = isoDateField(formData, 'renewalDate');
+709:   const periodYear = optionalString(formData, 'periodYear');
+710:   const periodQuarter = optionalString(formData, 'periodQuarter');
+711:   if ((periodYear && (!/^\d+$/.test(periodYear) || Number(periodYear) < 2000 || Number(periodYear) > 2200)) ||
+712:       (periodQuarter && !/^[1-4]$/.test(periodQuarter))) ancillaryError('invalid-filing-period');
+713:   const filingContractorId = optionalString(formData, 'contractorId');
+714:   const filingElectionId = optionalString(formData, 'electionId');
+715:   const filingServiceCatalogId = optionalString(formData, 'serviceCatalogId');
+716:   const filingLegalEntityId = requiredString(formData, 'responsibleLegalEntityId');
+717:   if (filingContractorId && !isUuidString(filingContractorId)) ancillaryError('contractor-not-found');
+718:   if (filingElectionId && !isUuidString(filingElectionId)) ancillaryError('election-not-found');
+719:   if (filingServiceCatalogId && !isUuidString(filingServiceCatalogId)) ancillaryError('service-not-found');
+720:   if (!isUuidString(filingLegalEntityId)) ancillaryError('legal-entity-not-found');
+721:   try {
+722:     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+723:       const result = await db.query<{ id: string }>(
+724:         `insert into tax_compliance_filings(organization_id,contractor_id,contractor_service_election_id,service_catalog_id,responsible_legal_entity_id,jurisdiction_code,program_type,period_year,period_quarter,period_start,period_end,filing_frequency,due_date,renewal_date,miles,tax_liability_cents,government_payment_cents,administration_fee_cents,applies_to_operations,contractor_allocation_permitted,allocation_legal_review_status,status,reconciliation_notes,synthetic)
+725:          values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::date,$11::date,$12,$13::date,$14::date,$15,$16,$17,$18,$19,$20,$21,$22,$23,true) returning id`,
+726:         [context.organizationId, filingContractorId, filingElectionId, filingServiceCatalogId, filingLegalEntityId, requiredString(formData, 'jurisdictionCode'), requiredString(formData, 'programType'), Number(periodYear ?? 0) || null, Number(periodQuarter ?? 0) || null, periodStart, periodEnd, optionalString(formData, 'filingFrequency'), dueDate, renewalDate, quantity(formData, 'miles', 0) || null, cents(formData, 'taxLiabilityCents'), cents(formData, 'governmentPaymentCents'), cents(formData, 'administrationFeeCents'), formData.get('appliesToOperations') === 'on', formData.get('contractorAllocationPermitted') === 'on', requiredString(formData, 'allocationLegalReviewStatus'), requiredString(formData, 'status'), optionalString(formData, 'reconciliationNotes')]
+727:       );
+728:       await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.tax_filing_recorded', entityType: 'tax_compliance_filing', entityId: result.rows[0]!.id }, db);
+729:       await createTaxDeadlineNotification(db, context.organizationId!, result.rows[0]!.id, sessionTokenHash);
+730:     });
+731:   } catch (error) {
+732:     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-tax-compliance-filing');
+733:     throw error;
+734:   }
+735:   revalidatePath('/ancillary-revenue');
+736:   redirect('/ancillary-revenue?tax=recorded');
+737: }
+738: 
+739: export async function updateTaxComplianceFilingAction(formData: FormData) {
+740:   const context = await requirePermission('ancillary.manage');
+741:   const sessionTokenHash = await requireSessionTokenHash();
+742:   const filingId = requiredString(formData, 'taxFilingId');
+743:   const status = requiredString(formData, 'status');
+744:   const evidence = optionalString(formData, 'filingEvidenceDocumentId');
+745:   if (!isUuidString(filingId)) ancillaryError('tax-filing-not-found');
+746:   if (['filed','accepted'].includes(status) && !evidence) ancillaryError('filing-evidence-required');
+747:   if (evidence && !isUuidString(evidence)) ancillaryError('invalid-filing-evidence-document');
+748:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+749:     await existingDocumentObject(db, context.organizationId!, evidence, 'invalid-filing-evidence-document');
+750:     const updated = await db.query(
+751:       `update tax_compliance_filings set status=$3,government_payment_cents=$4,administration_fee_cents=$5,filing_evidence_document_id=coalesce($6,filing_evidence_document_id),filed_at=case when $3 in ('filed','accepted') then now() else filed_at end,confirmation_number=$7,reconciliation_notes=$8,updated_at=now() where id=$1 and organization_id=$2 returning id`,
+752:       [filingId, context.organizationId, status, cents(formData, 'governmentPaymentCents'), cents(formData, 'administrationFeeCents'), evidence, optionalString(formData, 'confirmationNumber'), optionalString(formData, 'reconciliationNotes')]
+753:     );
+754:     if (!updated.rows[0]) ancillaryError('tax-filing-not-found');
+755:     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.tax_filing_updated', entityType: 'tax_compliance_filing', entityId: filingId, afterHash: objectHash({ status }) }, db);
+756:     await createTaxDeadlineNotification(db, context.organizationId!, filingId, sessionTokenHash);
+757:   });
+758:   revalidatePath('/ancillary-revenue');
+759:   redirect('/ancillary-revenue?tax=updated');
+760: }
+761: 
+762: export async function upsertMaintenanceServiceOrderAction(formData: FormData) {
+763:   const context = await requirePermission('ancillary.manage');
+764:   const orderId = optionalString(formData, 'maintenanceOrderId');
+765:   if (orderId && !isUuidString(orderId)) ancillaryError('maintenance-order-not-found');
+766:   const orderContractorId = requiredString(formData, 'contractorId');
+767:   const orderEquipmentUnitId = optionalString(formData, 'equipmentUnitId');
+768:   const orderElectionId = optionalString(formData, 'electionId');
+769:   const orderServiceProviderEntityId = requiredString(formData, 'serviceProviderEntityId');
+770:   if (!isUuidString(orderContractorId)) ancillaryError('contractor-not-found');
+771:   if (orderEquipmentUnitId && !isUuidString(orderEquipmentUnitId)) ancillaryError('equipment-unit-not-found');
+772:   if (orderElectionId && !isUuidString(orderElectionId)) ancillaryError('election-not-found');
+773:   if (!isUuidString(orderServiceProviderEntityId)) ancillaryError('service-provider-not-found');
+774:   const covered = formData.get('coveredByAgreement') === 'on';
+775:   if (covered && cents(formData, 'sellingPriceCents') > 0) ancillaryError('included-maintenance-cannot-be-charged');
+776:   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+777:     const params = [context.organizationId, orderContractorId, orderEquipmentUnitId, orderElectionId, requiredString(formData, 'serviceCategory'), orderServiceProviderEntityId, requiredString(formData, 'description'), requiredString(formData, 'invoiceNumber'), requiredString(formData, 'status'), cents(formData, 'estimatedPartsCostCents'), cents(formData, 'estimatedLaborCostCents'), cents(formData, 'actualPartsCostCents'), cents(formData, 'actualLaborCostCents'), cents(formData, 'vendorExpenseCents'), cents(formData, 'sellingPriceCents'), covered, optionalString(formData, 'sourceReference')];
+778:     const result = orderId
+779:       ? await db.query<{ id: string }>(`update maintenance_service_orders set contractor_id=$2,equipment_unit_id=$3,contractor_service_election_id=$4,service_category=$5,service_provider_entity_id=$6,description=$7,invoice_number=$8,status=$9,estimated_parts_cost_cents=$10,estimated_labor_cost_cents=$11,actual_parts_cost_cents=$12,actual_labor_cost_cents=$13,vendor_expense_cents=$14,selling_price_cents=$15,covered_by_agreement=$16,source_reference=$17,updated_at=now() where id=$18 and organization_id=$1 returning id`, [...params, orderId])
+780:       : await db.query<{ id: string }>(`insert into maintenance_service_orders(organization_id,contractor_id,equipment_unit_id,contractor_service_election_id,service_category,service_provider_entity_id,description,invoice_number,status,estimated_parts_cost_cents,estimated_labor_cost_cents,actual_parts_cost_cents,actual_labor_cost_cents,vendor_expense_cents,selling_price_cents,covered_by_agreement,source_reference,synthetic) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,true) returning id`, params);
+781:     if (!result.rows[0]) ancillaryError('maintenance-order-not-found');
+782:     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: orderId ? 'ancillary.maintenance_order_updated' : 'ancillary.maintenance_order_created', entityType: 'maintenance_service_order', entityId: result.rows[0]!.id }, db);
+783:   });
+784:   revalidatePath('/ancillary-revenue');
+785:   redirect('/ancillary-revenue?maintenance=saved');
+786: }
+787: 
+
+
+## lib/actions/ancillary.ts:788-817
+788: export async function upsertInsuranceCoverageDetailAction(formData: FormData) {
+789:   const context = await requirePermission('ancillary.manage');
+790:   const electionId = requiredString(formData, 'electionId');
+791:   if (!isUuidString(electionId)) ancillaryError('election-not-found');
+792:   const scenarioPercent = percent(formData, 'compensationScenarioPercent');
+793:   if (![0, 5, 10, 15, 20, 25].includes(scenarioPercent)) ancillaryError('invalid-compensation-scenario-percent');
+794:   const licensingEvidenceDocumentId = optionalString(formData, 'licensingEvidenceDocumentId');
+795:   if (licensingEvidenceDocumentId && !isUuidString(licensingEvidenceDocumentId)) ancillaryError('invalid-licensing-evidence-document');
+796:   const effectiveFrom = isoDateField(formData, 'effectiveFrom');
+797:   const renewalDate = isoDateField(formData, 'renewalDate');
+798:   try {
+799:     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+800:       const election = await db.query<{ contractor_id: string }>(`select contractor_id from contractor_service_elections where id=$1 and organization_id=$2`, [electionId, context.organizationId]);
+801:       if (!election.rows[0]) ancillaryError('election-not-found');
+802:       await existingDocumentObject(db, context.organizationId!, licensingEvidenceDocumentId, 'invalid-licensing-evidence-document');
+803:       await db.query(
+804:         `insert into ancillary_insurance_coverage_details(organization_id,contractor_service_election_id,contractor_id,coverage_type,policy_number,insured_equipment_value_cents,premium_cents,deductible_cents,coverage_limit_cents,compensation_scenario_percent,compensation_classification,insurer_approval_status,licensing_evidence_document_id,effective_from,renewal_date,synthetic)
+805:          values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14::date,$15::date,true)
+806:          on conflict(organization_id,contractor_service_election_id) do update set coverage_type=excluded.coverage_type,policy_number=excluded.policy_number,insured_equipment_value_cents=excluded.insured_equipment_value_cents,premium_cents=excluded.premium_cents,deductible_cents=excluded.deductible_cents,coverage_limit_cents=excluded.coverage_limit_cents,compensation_scenario_percent=excluded.compensation_scenario_percent,compensation_classification=excluded.compensation_classification,insurer_approval_status=excluded.insurer_approval_status,licensing_evidence_document_id=excluded.licensing_evidence_document_id,effective_from=excluded.effective_from,renewal_date=excluded.renewal_date,updated_at=now()`,
+807:         [context.organizationId, electionId, election.rows[0]!.contractor_id, requiredString(formData, 'coverageType'), optionalString(formData, 'policyNumber'), cents(formData, 'insuredEquipmentValueCents'), cents(formData, 'premiumCents'), cents(formData, 'deductibleCents'), cents(formData, 'coverageLimitCents'), scenarioPercent, requiredString(formData, 'compensationClassification'), requiredString(formData, 'insurerApprovalStatus'), licensingEvidenceDocumentId, effectiveFrom, renewalDate]
+808:       );
+809:       await auditLog({ organizationId: context.organizationId, contractorId: election.rows[0]!.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'ancillary.insurance_coverage_saved', entityType: 'contractor_service_election', entityId: electionId }, db);
+810:     });
+811:   } catch (error) {
+812:     if (String(error instanceof Error ? error.message : error).includes('duplicate key')) ancillaryError('duplicate-overlapping-insurance-coverage');
+813:     throw error;
+814:   }
+815:   revalidatePath('/ancillary-revenue');
+816:   redirect('/ancillary-revenue?insurance=saved');
+817: }
+
+
+## app/portal/page.tsx:145-170
+145:               ...contractorData.ifta.map((row) => ['IFTA administration', row.status, formatCents(row.monthly_administration_charge_cents), row.contractor_disclosure_text]),
+146:               ...contractorData.insurance.map((row) => [row.coverage_type, row.status, formatCents(row.contractor_monthly_charge_cents), row.participation_voluntary ? 'voluntary; choice preserved' : 'choice review required'])
+147:             ]} />
+148:             {contractorData.iftaEvents.length ? <div className="mt-4"><h3 className="text-sm font-semibold">IFTA deadlines and pass-through items</h3><DataTable headers={['Event', 'Period/due', 'Status', 'Government pass-through', 'Admin charge']} rows={contractorData.iftaEvents.map((row) => [`${row.event_type}${row.event_subtype ? ` / ${row.event_subtype}` : ''}`, `${row.period_year ?? '—'}${row.period_quarter ? ` Q${row.period_quarter}` : ''}${row.due_date ? ` due ${row.due_date}` : ''}`, row.status, formatCents(row.government_pass_through_cents), formatCents(row.administration_revenue_cents)])} /></div> : null}
+149:             <p className="mt-3 text-xs text-muted">These are synthetic modeling disclosures only. No IFTA administration fee, insurance charge, markup, commission, referral fee, or supplemental product is active. Government taxes/fees are pass-through items and are not company profit.</p>
+150:           </Card>
+151:         </div>
+152: 
+153:         <div id="services"><Card title="Optional services and equipment rentals">
+154:           <DataTable caption="Contractor optional service catalog" tableKey="contractor-service-catalog" headers={['Service', 'Exact disclosed price/terms', 'Provider/cancellation', 'Availability', 'Synthetic election']} rows={serviceCatalogRows.length ? serviceCatalogRows.map(({ row, termsHash, electionRequestKey }) => [
+155:             `${row.name} — ${row.description}`,
+156:             termsHash ? <div className="max-w-md text-xs"><div>{formatCents(row.contractor_price_cents)} / {row.billing_frequency}; version {row.version}, effective {row.effective_from}{row.effective_to ? ` to ${row.effective_to}` : ' onward'}</div><div className="mt-1">Financial treatment: {row.revenue_classification}; proration: {row.cancellation_proration_method}; terms: {row.terms_summary ?? 'no additional terms'}</div><div className="mt-1 break-all font-mono text-[10px]">disclosure hash {termsHash}</div></div> : 'no currently effective approved price version',
+157:             `${row.third_party_provider ?? 'provider pending'}; cancellation: ${row.contractor_cancellation_summary}`,
+158:             row.active && (!row.required_legal_approval || row.legal_approval_status === 'approved') ? 'available' : `pending approval/activation (${row.legal_approval_status})`,
+159:             activeAncillaryElectionByServiceId.has(row.id) ? `election recorded: ${activeAncillaryElectionByServiceId.get(row.id)?.status}` : termsHash ? <form key={row.id} action={electOptionalServiceAction} className="flex min-w-64 items-center gap-2 text-xs"><input type="hidden" name="serviceCatalogId" value={row.id} /><input type="hidden" name="electionRequestKey" value={electionRequestKey} /><input type="hidden" name="termsDisclosureHash" value={termsHash} /><input type="date" name="effectiveStart" aria-label={`Election effective start date for ${row.name}`} className="input-compact" /><label className="flex items-center gap-1"><input type="checkbox" name="affirmativeElection" required /> I affirmatively elect these exact disclosed terms</label><button className="rounded bg-slate-800 px-2 py-1 text-white" type="submit">Elect</button></form> : 'election unavailable until approved active service and price version exist'
+160:           ]) : [['No optional services', 'insufficient data', '—', '—', '—']]} />
+161:           <div className="mt-4 grid gap-4 xl:grid-cols-2">
+162:             <div className="min-w-0"><h3 className="mb-2 text-sm font-semibold">My service elections</h3><DataTable headers={['Service','Status','Elected','Cancellation/refund']} rows={contractorData.serviceElections.length ? contractorData.serviceElections.map((row) => [row.service_name,row.status,row.elected_at,`${row.contractor_cancellation_summary}; refund ${formatCents(row.cancellation_refund_cents)}`]) : [['No elections','—','—','—']]} /></div>
+163:             <div className="min-w-0"><h3 className="mb-2 text-sm font-semibold">My ancillary invoices</h3><DataTable headers={['Invoice/service','Date/status','Charge','Pass-through/refund']} rows={ancillaryPortalData?.charges.length ? ancillaryPortalData.charges.map((row) => [`${row.invoice_number} — ${row.service_name}`,`${row.service_date} / ${row.status}`,formatCents(row.contractor_charge_cents),`gov/premium/tax ${formatCents(Number(row.government_fee_cents)+Number(row.premium_reimbursement_cents)+Number(row.tax_collected_cents))}; credits/refunds ${formatCents(Number(row.discount_credit_cents)+Number(row.refund_cents))}`]) : [['No invoices','—','—','—']]} /></div>
+164:             <div className="min-w-0"><h3 className="mb-2 text-sm font-semibold">My rental equipment</h3><DataTable headers={['Item','Status','Weekly/deposit','Return/damage']} rows={ancillaryPortalData?.rentals.length ? ancillaryPortalData.rentals.map((row) => [`${row.inventory_tag} — ${row.description}`,row.status,`${formatCents(row.weekly_charge_cents)} / ${formatCents(row.deposit_cents)}`,`refunded ${formatCents(row.deposit_refunded_cents)}; damage ${formatCents(row.damage_charge_cents)}`]) : [['No rentals','—','—','—']]} /></div>
+165:             <div className="min-w-0"><h3 className="mb-2 text-sm font-semibold">My maintenance service invoices</h3><DataTable headers={['Invoice','Service','Price','Status']} rows={ancillaryPortalData?.maintenance.length ? ancillaryPortalData.maintenance.map((row) => [row.invoice_number,`${row.service_category} — ${row.description}`,row.covered_by_agreement ? 'included/no separate charge' : formatCents(row.selling_price_cents),row.status]) : [['No maintenance invoices','—','—','—']]} /></div>
+166:           </div>
+167:           <p className="mt-3 text-xs text-muted">Optional-service elections are immutable synthetic workflow records pending legal approval and activation. Prices and disclosed service-specific cost components are contractor-facing disclosures; internal margins, compensation arrangements and entity economics are excluded.</p>
+168:         </Card></div>
+169: 
+170:         <div id="earnings"><Card title="My earnings versus cash available — synthetic methodology">
+
+
+## lib/actions/settlements.ts:171-187
+171:       const ancillaryCharges = await db.query<{ id: string; invoice_number: string; contractor_charge_cents: string; contractual_basis: string | null; service_name: string; next_cycle_number: string }>(
+172:         `select ce.id,ce.invoice_number,ce.contractor_charge_cents::text,ce.contractual_basis,sc.name service_name,
+173:                 (select coalesce(max(existing.cycle_number),0)+1
+174:                    from ancillary_charge_ledger_links existing
+175:                   where existing.organization_id=ce.organization_id
+176:                     and existing.charge_event_id=ce.id
+177:                     and existing.link_type='settlement_line')::text next_cycle_number
+178:            from ancillary_service_charge_events ce
+179:            join ancillary_service_catalog sc on sc.id=ce.service_catalog_id and sc.organization_id=ce.organization_id
+180:            join contractor_service_elections election on election.id=ce.contractor_service_election_id and election.organization_id=ce.organization_id
+181:           where ce.organization_id=$1 and ce.contractor_id=$2 and ce.status='authorized'
+182:             and election.status='active'
+183:             and ce.service_date>=$3 and ce.service_date<=$4
+184:           order by ce.service_date,ce.invoice_number
+185:           for update of ce`,
+186:         [context.organizationId, contractorId, periodStart, periodEnd]
+187:       );
+
+
+## lib/actions/settlements.ts:236-243
+236:         ancillaryServiceCharges: ancillaryCharges.rows.map((charge) => ({
+237:           chargeEventId: charge.id,
+238:           description: `${charge.service_name} — invoice ${charge.invoice_number}`,
+239:           amountCents: Number(charge.contractor_charge_cents),
+240:           contractualBasis: charge.contractual_basis ?? '',
+241:           sourceReference: `ancillary-charge-${charge.id}${Number(charge.next_cycle_number) > 1 ? `-cycle-${charge.next_cycle_number}` : ''}`
+242:         })),
+243:         priorFloorDeferrals: openFloorDeferrals.rows.map((row) => ({ deferralId: row.deferral_id, amountOutstandingCents: Number(row.amount_outstanding_cents) }))
+
+
+## db/migrations/0208_ancillary_charge_fact_immutability.sql:1-65
+1: -- Ancillary charge base facts are immutable financial facts. Corrections must
+2: -- use typed financial events and controlled reversal/refund lifecycle states.
+3: 
+4: create or replace function protect_ancillary_charge_fact_immutability()
+5: returns trigger
+6: language plpgsql
+7: security invoker
+8: set search_path = pg_catalog, public
+9: as $$
+10: begin
+11:   if TG_OP='DELETE' then
+12:     raise exception 'ancillary charge financial facts cannot be deleted; use controlled cancellation or reversal';
+13:   end if;
+14: 
+15:   if NEW.contractor_service_election_id is distinct from OLD.contractor_service_election_id
+16:     or NEW.contractor_id is distinct from OLD.contractor_id
+17:     or NEW.service_catalog_id is distinct from OLD.service_catalog_id
+18:     or NEW.responsible_legal_entity_id is distinct from OLD.responsible_legal_entity_id
+19:     or NEW.invoice_number is distinct from OLD.invoice_number
+20:     or NEW.service_date is distinct from OLD.service_date
+21:     or NEW.period_start is distinct from OLD.period_start
+22:     or NEW.period_end is distinct from OLD.period_end
+23:     or NEW.quantity is distinct from OLD.quantity
+24:     or NEW.unit_charge_cents is distinct from OLD.unit_charge_cents
+25:     or NEW.contractor_charge_cents is distinct from OLD.contractor_charge_cents
+26:     or NEW.government_fee_cents is distinct from OLD.government_fee_cents
+27:     or NEW.premium_reimbursement_cents is distinct from OLD.premium_reimbursement_cents
+28:     or NEW.commercial_revenue_cents is distinct from OLD.commercial_revenue_cents
+29:     or NEW.commission_revenue_cents is distinct from OLD.commission_revenue_cents
+30:     or NEW.referral_revenue_cents is distinct from OLD.referral_revenue_cents
+31:     or NEW.direct_cost_cents is distinct from OLD.direct_cost_cents
+32:     or NEW.incremental_administration_cost_cents is distinct from OLD.incremental_administration_cost_cents
+33:     or NEW.tax_collected_cents is distinct from OLD.tax_collected_cents
+34:     or NEW.discount_credit_cents is distinct from OLD.discount_credit_cents
+35:     or NEW.contractual_basis is distinct from OLD.contractual_basis
+36:     or NEW.source_reference is distinct from OLD.source_reference
+37:     or NEW.synthetic is distinct from OLD.synthetic then
+38:     raise exception 'ancillary charge identity, linkage, service, amount, and source facts are immutable';
+39:   end if;
+40: 
+41:   if NEW.refund_cents is distinct from OLD.refund_cents then
+42:     if NEW.status<>'refunded' or NEW.refund_cents<OLD.refund_cents then
+43:       raise exception 'ancillary charge refund totals may only increase through controlled refund correction status';
+44:     end if;
+45:   end if;
+46: 
+47:   if OLD.supporting_document_id is not null and NEW.supporting_document_id is distinct from OLD.supporting_document_id then
+48:     raise exception 'ancillary charge supporting document lineage is immutable once linked';
+49:   end if;
+50:   if OLD.settlement_line_id is not null and NEW.settlement_line_id is distinct from OLD.settlement_line_id then
+51:     raise exception 'ancillary charge settlement lineage is immutable once linked';
+52:   end if;
+53:   if OLD.journal_entry_id is not null and NEW.journal_entry_id is distinct from OLD.journal_entry_id then
+54:     raise exception 'ancillary charge journal lineage is immutable once linked';
+55:   end if;
+56:   if OLD.reversal_journal_entry_id is not null and NEW.reversal_journal_entry_id is distinct from OLD.reversal_journal_entry_id then
+57:     raise exception 'ancillary charge reversal journal lineage is immutable once linked';
+58:   end if;
+59: 
+60:   return NEW;
+61: end;
+62: $$;
+63: 
+64: drop trigger if exists protect_ancillary_charge_fact_immutability_trigger on ancillary_service_charge_events;
+65: create trigger protect_ancillary_charge_fact_immutability_trigger
+
+
+## db/migrations/0215_ancillary_charge_ledger_links.sql:448-577
+448: create or replace function validate_ancillary_charge_consent_lineage()
+449: returns trigger
+450: language plpgsql
+451: security invoker
+452: set search_path = pg_catalog, public
+453: as $$
+454: declare
+455:   election_status text;
+456:   refund_evidence_total bigint;
+457:   reversal_journal record;
+458:   resolution_count integer;
+459:   compared_line_count integer;
+460:   exact_inverse_line_count integer;
+461:   cycle_lineage record;
+462:   effective_original_journal_entry_id uuid;
+463:   effective_reversal_journal_entry_id uuid;
+464: begin
+465:   if TG_OP='INSERT' and NEW.status in ('refunded','reversed','held') then
+466:     raise exception 'financial correction statuses cannot be inserted directly; record the original charge then immutable correction evidence';
+467:   end if;
+468:   if TG_OP='UPDATE' then
+469:     select * into cycle_lineage
+470:       from public.ancillary_charge_cycle_journal_lineage(NEW.organization_id,NEW.id);
+471:     if cycle_lineage.settlement_cycle_number is null then
+472:       effective_original_journal_entry_id := OLD.journal_entry_id;
+473:       effective_reversal_journal_entry_id := NEW.reversal_journal_entry_id;
+474:     else
+475:       effective_original_journal_entry_id := cycle_lineage.original_journal_entry_id;
+476:       effective_reversal_journal_entry_id := cycle_lineage.reversal_journal_entry_id;
+477:     end if;
+478: 
+479:     if NEW.status='refunded' then
+480:       if OLD.status not in ('invoiced','settled','paid','refunded') then
+481:         raise exception 'refund status requires an invoiced, settled, paid, or previously refunded charge';
+482:       end if;
+483:       select coalesce(sum(financial.amount_cents),0) into refund_evidence_total
+484:         from public.ancillary_service_financial_events financial
+485:        where financial.organization_id=NEW.organization_id
+486:          and financial.charge_event_id=NEW.id
+487:          and financial.event_type='refund'
+488:          and financial.status not in ('cancelled','reversed');
+489:       if NEW.refund_cents<=0 or refund_evidence_total<NEW.refund_cents then
+490:         raise exception 'refund status requires immutable refund correction evidence covering the refunded amount';
+491:       end if;
+492:     end if;
+493: 
+494:     if NEW.status='reversed' then
+495:       if OLD.status in ('pending_authorization','cancelled','reversed') then
+496:         raise exception 'reversal status requires a financial charge that was authorized or later';
+497:       end if;
+498:       if not exists (
+499:         select 1
+500:           from public.ancillary_service_financial_events financial
+501:          where financial.organization_id=NEW.organization_id
+502:            and financial.charge_event_id=NEW.id
+503:            and financial.event_type='reversal'
+504:            and financial.amount_cents=NEW.contractor_charge_cents
+505:            and financial.status not in ('cancelled','reversed')
+506:       ) then
+507:         raise exception 'reversal status requires exact immutable reversal correction evidence';
+508:       end if;
+509:       if effective_original_journal_entry_id is not null
+510:         and not public.ancillary_reversal_journal_exact(NEW.organization_id,effective_original_journal_entry_id,effective_reversal_journal_entry_id,NEW.id) then
+511:         raise exception 'reversal status requires an exact posted reversal journal with matching entity, period, batch, and charge lineage';
+512:       end if;
+513:     end if;
+514: 
+515:     if NEW.status='authorized' and OLD.status in ('settled','paid') then
+516:       -- Pass-through-only charges can settle without a recognition journal. Those
+517:       -- cycles have no journal to reverse; journal-bearing cycles remain exact.
+518:       -- Boundary: exact reversal linkage is database-enforced only for cycles
+519:       -- with a recognition journal. Pass-through-only reopening is currently
+520:       -- application-controlled because those cycles have no journal to reverse.
+521:       -- HIGH-PRIORITY PRODUCTION FOLLOW-UP: classify pass-through positively
+522:       -- and require an immutable reopening/correction artifact before production use.
+523:       if effective_original_journal_entry_id is not null then
+524:         if effective_reversal_journal_entry_id is null then
+525:           raise exception 'settlement reopening requires a linked posted reversal journal';
+526:         end if;
+527:         if not public.ancillary_reversal_journal_exact(NEW.organization_id,effective_original_journal_entry_id,effective_reversal_journal_entry_id,NEW.id) then
+528:           raise exception 'settlement reopening requires an exact posted reversal journal with matching entity, period, batch, and charge lineage';
+529:         end if;
+530:       end if;
+531:     end if;
+532:   end if;
+533: 
+534:   if TG_OP='UPDATE' and OLD.status='held' and NEW.status is distinct from OLD.status then
+535:     select count(*) into resolution_count
+536:       from public.ancillary_service_financial_events financial
+537:       join public.approval_events approval
+538:         on approval.organization_id=financial.organization_id
+539:        and approval.id=financial.approval_event_id
+540:      where financial.organization_id=NEW.organization_id
+541:        and financial.charge_event_id=NEW.id
+542:        and financial.event_type='hold_resolution'
+543:        and financial.amount_cents=NEW.contractor_charge_cents
+544:        and financial.status='approved'
+545:        and public.ancillary_financial_approval_current(NEW.organization_id,NEW.id,approval.id);
+546:     if resolution_count=0 then
+547:       raise exception 'held ancillary charges require exact independently approved hold-resolution evidence before status advancement';
+548:     end if;
+549:   end if;
+550: 
+551:   select status into election_status
+552:     from public.contractor_service_elections
+553:    where organization_id=NEW.organization_id
+554:      and id=NEW.contractor_service_election_id
+555:    for update;
+556:   if election_status is null then
+557:     raise exception 'ancillary charge election must belong to the same organization';
+558:   end if;
+559:   if election_status = 'legacy_evidence_required' then
+560:     if TG_OP = 'UPDATE' and NEW.status in ('cancelled','disputed','reversed','refunded','held') then
+561:       return NEW;
+562:     end if;
+563:     raise exception 'ancillary charges cannot be created or advanced for quarantined consent lineage';
+564:   end if;
+565:   if election_status <> 'active' then
+566:     if TG_OP='INSERT' then
+567:       raise exception 'ancillary charges require an active service election before charge creation or advancement';
+568:     end if;
+569:     if TG_OP='UPDATE' then
+570:       if NEW.status in ('cancelled','disputed','reversed','refunded','held') then
+571:         return NEW;
+572:       end if;
+573:       if NEW.status in ('authorized','invoiced','settled','paid') then
+574:         -- Already-invoiced financial facts must remain correctable and payable through their
+575:         -- original settlement/reversal lifecycle; only new authorization or draft inclusion is blocked.
+576:         if OLD.status = NEW.status
+577:           or (OLD.status='invoiced' and NEW.status in ('settled','paid'))
+
+
+## db/migrations/0222_pass_through_correction_governance.sql:136-191
+136: create or replace function snapshot_validate_ancillary_charge_classification()
+137: returns trigger
+138: language plpgsql
+139: security invoker
+140: set search_path = pg_catalog, public
+141: as $$
+142: declare
+143:   service_row record;
+144:   election_row record;
+145: begin
+146:   select revenue_classification,classification_provenance into service_row
+147:     from public.ancillary_service_catalog
+148:    where organization_id=NEW.organization_id
+149:      and id=NEW.service_catalog_id;
+150:   if not found then
+151:     raise exception 'ancillary charge service must belong to the same organization';
+152:   end if;
+153: 
+154:   select terms_disclosure_payload into election_row
+155:     from public.contractor_service_elections
+156:    where organization_id=NEW.organization_id
+157:      and id=NEW.contractor_service_election_id;
+158:   if not found then
+159:     raise exception 'ancillary charge election must belong to the same organization';
+160:   end if;
+161: 
+162:   if election_row.terms_disclosure_payload->'service'->>'revenueClassification' is distinct from service_row.revenue_classification then
+163:     raise exception 'ancillary charge creation requires consent disclosure of the current revenue classification';
+164:   end if;
+165: 
+166:   if NEW.revenue_classification is null then
+167:     NEW.revenue_classification := service_row.revenue_classification;
+168:   end if;
+169:   if NEW.classification_provenance is null then
+170:     NEW.classification_provenance := service_row.classification_provenance;
+171:   end if;
+172:   if NEW.revenue_classification is distinct from service_row.revenue_classification then
+173:     raise exception 'ancillary charge revenue classification must snapshot the service catalog classification';
+174:   end if;
+175:   if NEW.classification_provenance is distinct from service_row.classification_provenance then
+176:     raise exception 'ancillary charge classification provenance must snapshot the service catalog provenance';
+177:   end if;
+178: 
+179:   if NEW.revenue_classification in ('external_pass_through','government_pass_through')
+180:     and NEW.commercial_revenue_cents+NEW.commission_revenue_cents+NEW.referral_revenue_cents <> 0 then
+181:     raise exception 'pass-through classified ancillary charges cannot carry commercial, commission, or referral revenue';
+182:   end if;
+183: 
+184:   return NEW;
+185: end;
+186: $$;
+187: 
+188: drop trigger if exists zz_snapshot_validate_ancillary_charge_classification_trigger on ancillary_service_charge_events;
+189: create trigger zz_snapshot_validate_ancillary_charge_classification_trigger
+190: before insert on ancillary_service_charge_events
+191: for each row execute function snapshot_validate_ancillary_charge_classification();
+
+
+## db/migrations/0223_role_derived_actor_identity.sql:197-405
+197: CREATE OR REPLACE FUNCTION public.validate_ancillary_election_consent()
+198:  RETURNS trigger
+199:  LANGUAGE plpgsql
+200:  SET search_path TO 'pg_catalog', 'public'
+201: AS $function$
+202: declare
+203:   evidence_row record;
+204:   service_row record;
+205:   version_row record;
+206:   election_start date;
+207: begin
+208:   if TG_OP = 'UPDATE' then
+209:     if NEW.contractor_id is distinct from OLD.contractor_id
+210:       or NEW.service_catalog_id is distinct from OLD.service_catalog_id
+211:       or NEW.price_version_id is distinct from OLD.price_version_id
+212:       or NEW.consent_evidence_reference_id is distinct from OLD.consent_evidence_reference_id
+213:       or NEW.terms_disclosure_hash is distinct from OLD.terms_disclosure_hash
+214:       or NEW.election_request_key is distinct from OLD.election_request_key
+215:       or NEW.terms_disclosure_payload is distinct from OLD.terms_disclosure_payload
+216:       or NEW.terms_disclosure_canonical is distinct from OLD.terms_disclosure_canonical
+217:       or NEW.affirmative_election is distinct from OLD.affirmative_election
+218:       or NEW.effective_start is distinct from OLD.effective_start then
+219:       raise exception 'ancillary election identity, pricing and consent evidence are immutable';
+220:     end if;
+221:   end if;
+222: 
+223:   if NEW.status in ('elected_pending_activation','active') then
+224:     if NEW.affirmative_election is not true then
+225:       raise exception 'active ancillary elections require affirmative election';
+226:     end if;
+227:     if NEW.consent_evidence_reference_id is null or NEW.terms_disclosure_hash is null then
+228:       raise exception 'active ancillary elections require typed consent evidence for exact disclosed terms';
+229:     end if;
+230:     if nullif(btrim(coalesce(NEW.election_request_key, '')), '') is null then
+231:       raise exception 'active ancillary elections require a durable election request key';
+232:     end if;
+233:     if NEW.terms_disclosure_payload is null or jsonb_typeof(NEW.terms_disclosure_payload) <> 'object' then
+234:       raise exception 'active ancillary elections require an immutable exact terms disclosure payload';
+235:     end if;
+236:     if NEW.terms_disclosure_canonical is null or length(NEW.terms_disclosure_canonical) = 0 then
+237:       raise exception 'active ancillary elections require immutable exact terms disclosure content';
+238:     end if;
+239:     if NEW.terms_disclosure_payload is distinct from NEW.terms_disclosure_canonical::jsonb then
+240:       raise exception 'ancillary election disclosure payload is not equivalent to exact disclosure content';
+241:     end if;
+242:     if encode(digest(NEW.terms_disclosure_canonical, 'sha256'), 'hex') is distinct from NEW.terms_disclosure_hash then
+243:       raise exception 'ancillary election terms hash does not match exact disclosure content';
+244:     end if;
+245: 
+246:     perform pg_advisory_xact_lock(hashtextextended(NEW.organization_id::text||':'||NEW.consent_evidence_reference_id::text, 0));
+247:     select * into evidence_row
+248:       from public.evidence_references
+249:      where organization_id=NEW.organization_id
+250:        and id=NEW.consent_evidence_reference_id;
+251:     if not found then
+252:       raise exception 'ancillary election consent evidence must belong to the same organization';
+253:     end if;
+254:     if evidence_row.evidence_type not in ('contractor_consent','disclosure_acknowledgment') then
+255:       raise exception 'ancillary election requires contractor consent or disclosure acknowledgment evidence';
+256:     end if;
+257:     if evidence_row.contractor_id is distinct from NEW.contractor_id then
+258:       raise exception 'ancillary election consent evidence contractor lineage mismatch';
+259:     end if;
+260:     if evidence_row.document_object_id is null and evidence_row.evidence_hash <> NEW.terms_disclosure_hash then
+261:       raise exception 'ancillary election consent evidence does not match exact disclosed terms hash';
+262:     end if;
+263:     if evidence_row.subject_content_hash is distinct from NEW.terms_disclosure_hash then
+264:       raise exception 'ancillary election consent evidence is not bound to exact disclosed terms';
+265:     end if;
+266:     if evidence_row.idempotency_key is null or evidence_row.idempotency_key is distinct from NEW.election_request_key then
+267:       raise exception 'ancillary election request key must match consent evidence lineage';
+268:     end if;
+269:     if evidence_row.effective_start is distinct from NEW.effective_start then
+270:       raise exception 'ancillary election effective start does not match consent evidence';
+271:     end if;
+272:     if (evidence_row.document_object_id is not null or nullif(btrim(coalesce(evidence_row.external_reference, '')), '') is not null)
+273:       and coalesce((
+274:         select verification.event_type
+275:           from public.approval_events verification
+276:          where verification.organization_id=NEW.organization_id
+277:            and verification.subject_type='evidence_reference'
+278:            and verification.subject_id=NEW.consent_evidence_reference_id
+279:            and verification.approval_scope='evidence'
+280:          order by verification.created_at desc
+281:          limit 1
+282:       ), '') <> 'verified' then
+283:       raise exception 'custodial consent evidence requires current independent verification before election reliance';
+284:     end if;
+285:     if exists (
+286:       select 1
+287:         from public.contractor_service_elections existing
+288:        where existing.organization_id=NEW.organization_id
+289:          and existing.consent_evidence_reference_id=NEW.consent_evidence_reference_id
+290:          and existing.election_request_key is distinct from NEW.election_request_key
+291:          and (TG_OP='INSERT' or existing.id is distinct from NEW.id)
+292:     ) then
+293:       raise exception 'ancillary consent evidence cannot be reused across distinct election requests';
+294:     end if;
+295: 
+296:     select * into service_row
+297:       from public.ancillary_service_catalog
+298:      where organization_id=NEW.organization_id
+299:        and id=NEW.service_catalog_id;
+300:     if not found then
+301:       raise exception 'ancillary election service must belong to the same organization';
+302:     end if;
+303:     if TG_OP = 'INSERT' and NEW.status='active' and public.app_actor_type()='contractor' then
+304:       raise exception 'contractor-directed ancillary elections cannot initially use active status';
+305:     end if;
+306:     if TG_OP <> 'UPDATE' then
+307:       if service_row.active is not true or (service_row.required_legal_approval and service_row.legal_approval_status <> 'approved') then
+308:         raise exception 'ancillary election requires an active legally approved service';
+309:       end if;
+310:     elsif OLD.status is distinct from NEW.status then
+311:       if service_row.active is not true or (service_row.required_legal_approval and service_row.legal_approval_status <> 'approved') then
+312:         raise exception 'ancillary election requires an active legally approved service';
+313:       end if;
+314:     end if;
+315: 
+316:     select * into version_row
+317:       from public.contractor_ancillary_price_options
+318:      where organization_id=NEW.organization_id
+319:        and price_version_id=NEW.price_version_id;
+320:     if not found then
+321:       raise exception 'ancillary election requires an approved contractor-visible price version';
+322:     end if;
+323:     if version_row.service_catalog_id is distinct from NEW.service_catalog_id then
+324:       raise exception 'ancillary election price version does not belong to the selected service';
+325:     end if;
+326:     if NEW.terms_disclosure_payload->'service'->>'id' is distinct from NEW.service_catalog_id::text then
+327:       raise exception 'ancillary election disclosure payload service lineage mismatch';
+328:     end if;
+329:     if NEW.terms_disclosure_payload->'priceVersion'->>'id' is distinct from NEW.price_version_id::text
+330:       or NEW.terms_disclosure_payload->'priceVersion'->>'version' is distinct from version_row.version::text
+331:       or NEW.terms_disclosure_payload->'priceVersion'->>'contractorPriceCents' is distinct from version_row.contractor_price_cents::text
+332:       or NEW.terms_disclosure_payload->'priceVersion'->>'billingFrequency' is distinct from version_row.billing_frequency
+333:       or NEW.terms_disclosure_payload->'priceVersion'->>'cancellationProrationMethod' is distinct from version_row.cancellation_proration_method
+334:       or NEW.terms_disclosure_payload->'priceVersion'->>'termsSummary' is distinct from version_row.terms_summary
+335:       or NEW.terms_disclosure_payload->'priceVersion'->>'effectiveFrom' is distinct from version_row.effective_from::text
+336:       or NEW.terms_disclosure_payload->'priceVersion'->>'effectiveTo' is distinct from version_row.effective_to::text
+337:       or NEW.terms_disclosure_payload->'priceVersion'->>'versionHash' is distinct from version_row.version_hash then
+338:       raise exception 'ancillary election disclosure payload does not match the approved price version';
+339:     end if;
+340:     election_start := coalesce(NEW.effective_start, current_date);
+341:     if election_start < version_row.effective_from or (version_row.effective_to is not null and election_start >= version_row.effective_to) then
+342:       raise exception 'ancillary election effective date is outside the approved price version term';
+343:     end if;
+344:   end if;
+345:   return NEW;
+346: end;
+347: $function$;
+348: 
+349: CREATE OR REPLACE FUNCTION public.validate_ancillary_election_transition()
+350:  RETURNS trigger
+351:  LANGUAGE plpgsql
+352:  SET search_path TO 'pg_catalog', 'public'
+353: AS $function$
+354: begin
+355:   if NEW.status is distinct from OLD.status then
+356:     if OLD.status = 'legacy_evidence_required' then
+357:       raise exception 'legacy ancillary elections are terminal and require new consent lineage';
+358:     end if;
+359:     if NEW.status = 'legacy_evidence_required' then
+360:       return NEW;
+361:     end if;
+362:     if NEW.status = 'active' and OLD.status <> 'active' and coalesce(public.app_actor_type(), '') not in ('management','system') then
+363:       raise exception 'ancillary election activation requires controlled management or system authority';
+364:     end if;
+365:     if OLD.status in ('cancelled','rejected') then
+366:       raise exception 'terminal ancillary elections cannot transition to another status';
+367:     end if;
+368:     if OLD.status = 'elected_pending_activation' and NEW.status not in ('active','cancelled','rejected','suspended') then
+369:       raise exception 'invalid pending ancillary election transition';
+370:     end if;
+371:     if OLD.status = 'active' and NEW.status not in ('suspended','cancelled') then
+372:       raise exception 'invalid active ancillary election transition';
+373:     end if;
+374:     if OLD.status = 'suspended' and NEW.status not in ('active','cancelled') then
+375:       raise exception 'invalid suspended ancillary election transition';
+376:     end if;
+377:   end if;
+378:   return NEW;
+379: end;
+380: $function$;
+381: 
+382: CREATE OR REPLACE FUNCTION public.validate_controlled_actor_identity()
+383:  RETURNS trigger
+384:  LANGUAGE plpgsql
+385:  SET search_path TO 'pg_catalog'
+386: AS $function$
+387: declare
+388:   actor_id uuid;
+389: begin
+390:   if TG_TABLE_NAME = 'approval_events' then
+391:     actor_id := NEW.actor_user_id;
+392:   elsif TG_TABLE_NAME = 'evidence_references' then
+393:     actor_id := NEW.submitted_by;
+394:   else
+395:     return NEW;
+396:   end if;
+397: 
+398:   if public.app_actor_type() in ('management','contractor')
+399:     and (public.app_current_user_id() is null or public.app_current_user_id() is distinct from actor_id)
+400:   then
+401:     raise exception 'controlled evidence actor must match the authenticated user context';
+402:   end if;
+403:   return NEW;
+404: end;
+405: $function$;
+
+
+## db/migrations/0053_ancillary_revenue_optional_services.sql:279-306
+279: create table ancillary_insurance_coverage_details (
+280:   id uuid primary key default gen_random_uuid(),
+281:   organization_id uuid not null references organizations(id),
+282:   contractor_service_election_id uuid not null,
+283:   contractor_id uuid not null,
+284:   coverage_type text not null check (coverage_type in ('tractor_physical_damage','trailer_physical_damage','occupational_accident','non_trucking_liability','roadside_assistance','other_supplemental')),
+285:   policy_number text,
+286:   insured_equipment_value_cents bigint check (insured_equipment_value_cents is null or insured_equipment_value_cents >= 0),
+287:   premium_cents bigint not null default 0 check (premium_cents >= 0),
+288:   deductible_cents bigint not null default 0 check (deductible_cents >= 0),
+289:   coverage_limit_cents bigint check (coverage_limit_cents is null or coverage_limit_cents >= 0),
+290:   compensation_scenario_percent numeric(8,4) not null default 0 check (compensation_scenario_percent in (0,5,10,15,20,25)),
+291:   compensation_classification text not null default 'unapproved_modeling' check (compensation_classification in ('unapproved_modeling','premium_reimbursement','licensed_insurance_commission','authorized_referral_compensation','legal_administrative_fee')),
+292:   insurer_approval_status text not null default 'pending' check (insurer_approval_status in ('not_required','pending','approved','rejected')),
+293:   licensing_evidence_document_id uuid,
+294:   effective_from date,
+295:   renewal_date date,
+296:   cancelled_at timestamptz,
+297:   cancellation_refund_cents bigint not null default 0 check (cancellation_refund_cents >= 0),
+298:   synthetic boolean not null default true,
+299:   created_at timestamptz not null default now(),
+300:   updated_at timestamptz not null default now(),
+301:   unique (id, organization_id),
+302:   unique (organization_id, contractor_service_election_id),
+303:   foreign key (contractor_service_election_id, organization_id) references contractor_service_elections(id, organization_id),
+304:   foreign key (contractor_id, organization_id) references contractors(id, organization_id),
+305:   foreign key (licensing_evidence_document_id, organization_id) references document_objects(id, organization_id)
+306: );
+
+
+## db/migrations/0130_contractor_ancillary_disclosure_projections.sql:1-78
+1: -- Narrow contractor-facing projections for ancillary price, invoice, rental and maintenance disclosures.
+2: -- These tables intentionally omit internal cost, margin, compensation, acquisition and provider economics.
+3: 
+4: create table contractor_ancillary_price_options (
+5:   organization_id uuid not null references organizations(id),
+6:   service_catalog_id uuid not null,
+7:   price_version_id uuid not null,
+8:   version integer not null check (version > 0),
+9:   contractor_price_cents bigint not null check (contractor_price_cents >= 0),
+10:   billing_frequency text not null,
+11:   effective_from date not null,
+12:   effective_to date,
+13:   published_at timestamptz not null default now(),
+14:   primary key (organization_id, price_version_id),
+15:   foreign key (service_catalog_id, organization_id) references ancillary_service_catalog(id, organization_id),
+16:   foreign key (price_version_id, organization_id) references ancillary_service_price_versions(id, organization_id),
+17:   check (effective_to is null or effective_to > effective_from)
+18: );
+19: 
+20: create table contractor_ancillary_charge_disclosures (
+21:   organization_id uuid not null references organizations(id),
+22:   charge_event_id uuid not null,
+23:   contractor_id uuid not null,
+24:   service_catalog_id uuid not null,
+25:   invoice_number text not null,
+26:   service_date date not null,
+27:   status text not null,
+28:   contractor_charge_cents bigint not null check (contractor_charge_cents >= 0),
+29:   government_fee_cents bigint not null default 0 check (government_fee_cents >= 0),
+30:   premium_reimbursement_cents bigint not null default 0 check (premium_reimbursement_cents >= 0),
+31:   tax_collected_cents bigint not null default 0 check (tax_collected_cents >= 0),
+32:   discount_credit_cents bigint not null default 0 check (discount_credit_cents >= 0),
+33:   refund_cents bigint not null default 0 check (refund_cents >= 0),
+34:   published_at timestamptz not null default now(),
+35:   primary key (organization_id, charge_event_id),
+36:   foreign key (charge_event_id, organization_id) references ancillary_service_charge_events(id, organization_id),
+37:   foreign key (contractor_id, organization_id) references contractors(id, organization_id),
+38:   foreign key (service_catalog_id, organization_id) references ancillary_service_catalog(id, organization_id)
+39: );
+40: 
+41: create table contractor_rental_equipment_disclosures (
+42:   organization_id uuid not null references organizations(id),
+43:   rental_assignment_id uuid not null,
+44:   contractor_id uuid not null,
+45:   inventory_tag text not null,
+46:   description text not null,
+47:   status text not null,
+48:   rental_start date not null,
+49:   rental_end date,
+50:   weekly_charge_cents bigint not null default 0 check (weekly_charge_cents >= 0),
+51:   deposit_cents bigint not null default 0 check (deposit_cents >= 0),
+52:   deposit_refunded_cents bigint not null default 0 check (deposit_refunded_cents >= 0),
+53:   damage_charge_cents bigint not null default 0 check (damage_charge_cents >= 0),
+54:   published_at timestamptz not null default now(),
+55:   primary key (organization_id, rental_assignment_id),
+56:   foreign key (rental_assignment_id, organization_id) references rental_equipment_assignments(id, organization_id),
+57:   foreign key (contractor_id, organization_id) references contractors(id, organization_id),
+58:   check (rental_end is null or rental_end >= rental_start),
+59:   check (deposit_refunded_cents <= deposit_cents)
+60: );
+61: 
+62: create table contractor_maintenance_service_disclosures (
+63:   organization_id uuid not null references organizations(id),
+64:   maintenance_order_id uuid not null,
+65:   contractor_id uuid not null,
+66:   invoice_number text not null,
+67:   service_category text not null,
+68:   description text not null,
+69:   status text not null,
+70:   selling_price_cents bigint not null default 0 check (selling_price_cents >= 0),
+71:   covered_by_agreement boolean not null default false,
+72:   created_at timestamptz not null,
+73:   published_at timestamptz not null default now(),
+74:   primary key (organization_id, maintenance_order_id),
+75:   foreign key (maintenance_order_id, organization_id) references maintenance_service_orders(id, organization_id),
+76:   foreign key (contractor_id, organization_id) references contractors(id, organization_id),
+77:   check (covered_by_agreement = false or selling_price_cents = 0)
+78: );
+
+
+## db/migrations/0131_contractor_projection_publication_reconciliation.sql:1-19
+1: -- Contractor-facing ancillary projection hardening: race-safe approved price ranges,
+2: -- explicit publication state, current-effective contractor price visibility and reconciliation evidence.
+3: 
+4: alter table ancillary_service_price_versions
+5:   add column if not exists approved_effective_range daterange
+6:   generated always as (daterange(effective_from, coalesce(effective_to, date 'infinity'), '[)')) stored;
+7: 
+8: do $$
+9: begin
+10:   if not exists (select 1 from pg_constraint where conname='no_overlapping_approved_price_version_ranges') then
+11:     alter table ancillary_service_price_versions
+12:       add constraint no_overlapping_approved_price_version_ranges
+13:       exclude using gist (
+14:         organization_id with =,
+15:         service_catalog_id with =,
+16:         approved_effective_range with &&
+17:       ) where (status='approved_for_modeling');
+18:   end if;
+19: end $$;
+
+
+## db/migrations/0131_contractor_projection_publication_reconciliation.sql:21-88
+21: alter table contractor_ancillary_charge_disclosures
+22:   add column if not exists contractor_publication_state text not null default 'withheld'
+23:   check (contractor_publication_state in ('withheld','published'));
+24: 
+25: update contractor_ancillary_charge_disclosures disclosure
+26:    set contractor_publication_state = case
+27:      when event.status in ('authorized','invoiced','settled','paid','refunded','disputed','reversed') then 'published'
+28:      else 'withheld'
+29:    end
+30:   from ancillary_service_charge_events event
+31:  where event.organization_id=disclosure.organization_id
+32:    and event.id=disclosure.charge_event_id;
+33: 
+34: create or replace function contractor_ancillary_charge_publication_state(source_status text) returns text
+35: language sql
+36: immutable
+37: set search_path = public, pg_temp
+38: as $$
+39:   select case
+40:     when source_status in ('authorized','invoiced','settled','paid','refunded','disputed','reversed') then 'published'
+41:     else 'withheld'
+42:   end
+43: $$;
+44: 
+45: create or replace function sync_contractor_ancillary_charge_disclosure() returns trigger
+46: language plpgsql
+47: set search_path = public, pg_temp
+48: as $$
+49: begin
+50:   if TG_OP = 'DELETE' then
+51:     delete from contractor_ancillary_charge_disclosures where organization_id=OLD.organization_id and charge_event_id=OLD.id;
+52:     return OLD;
+53:   end if;
+54:   insert into contractor_ancillary_charge_disclosures(organization_id,charge_event_id,contractor_id,service_catalog_id,invoice_number,service_date,status,contractor_charge_cents,government_fee_cents,premium_reimbursement_cents,tax_collected_cents,discount_credit_cents,refund_cents,contractor_publication_state)
+55:   values(NEW.organization_id,NEW.id,NEW.contractor_id,NEW.service_catalog_id,NEW.invoice_number,NEW.service_date,NEW.status,NEW.contractor_charge_cents,NEW.government_fee_cents,NEW.premium_reimbursement_cents,NEW.tax_collected_cents,NEW.discount_credit_cents,NEW.refund_cents,contractor_ancillary_charge_publication_state(NEW.status))
+56:   on conflict(organization_id,charge_event_id) do update set
+57:     contractor_id=excluded.contractor_id,
+58:     service_catalog_id=excluded.service_catalog_id,
+59:     invoice_number=excluded.invoice_number,
+60:     service_date=excluded.service_date,
+61:     status=excluded.status,
+62:     contractor_charge_cents=excluded.contractor_charge_cents,
+63:     government_fee_cents=excluded.government_fee_cents,
+64:     premium_reimbursement_cents=excluded.premium_reimbursement_cents,
+65:     tax_collected_cents=excluded.tax_collected_cents,
+66:     discount_credit_cents=excluded.discount_credit_cents,
+67:     refund_cents=excluded.refund_cents,
+68:     contractor_publication_state=excluded.contractor_publication_state;
+69:   return NEW;
+70: end;
+71: $$;
+72: 
+73: drop policy if exists tenant_contractor_isolation on contractor_ancillary_charge_disclosures;
+74: create policy tenant_contractor_isolation on contractor_ancillary_charge_disclosures
+75:   using (
+76:     (app_actor_type() = 'system' or organization_id = app_current_organization_id())
+77:     and (
+78:       app_actor_type() <> 'contractor'
+79:       or (contractor_id = app_current_contractor_id() and contractor_publication_state = 'published')
+80:     )
+81:   )
+82:   with check (
+83:     (app_actor_type() = 'system' or organization_id = app_current_organization_id())
+84:     and (
+85:       app_actor_type() <> 'contractor'
+86:       or (contractor_id = app_current_contractor_id() and contractor_publication_state = 'published')
+87:     )
+88:   );
+
+
+## db/migrations/0131_contractor_projection_publication_reconciliation.sql:128-235
+128: create or replace function contractor_ancillary_projection_reconciliation()
+129: returns table(projection_name text, mismatch_count bigint)
+130: language plpgsql
+131: stable
+132: security invoker
+133: set search_path = public, pg_temp
+134: as $$
+135: begin
+136:   if app_actor_type() in ('contractor','anonymous') then
+137:     raise exception 'contractor ancillary projection reconciliation is restricted to internal operations';
+138:   end if;
+139:   return query with price_source as (
+140:   select organization_id,id,service_catalog_id,version,contractor_price_cents,billing_frequency,effective_from,effective_to
+141:     from ancillary_service_price_versions
+142:    where status='approved_for_modeling'
+143: ), price_comparison as (
+144:   select source.id source_id,
+145:          projection.price_version_id projection_id,
+146:          (
+147:            projection.service_catalog_id is distinct from source.service_catalog_id
+148:            or projection.version is distinct from source.version
+149:            or projection.contractor_price_cents is distinct from source.contractor_price_cents
+150:            or projection.billing_frequency is distinct from source.billing_frequency
+151:            or projection.effective_from is distinct from source.effective_from
+152:            or projection.effective_to is distinct from source.effective_to
+153:          ) values_differ
+154:     from price_source source
+155:     full outer join contractor_ancillary_price_options projection
+156:       on projection.organization_id=source.organization_id
+157:      and projection.price_version_id=source.id
+158: ), charge_source as (
+159:   select organization_id,id,contractor_id,service_catalog_id,invoice_number,service_date,status,contractor_charge_cents,government_fee_cents,premium_reimbursement_cents,tax_collected_cents,discount_credit_cents,refund_cents,contractor_ancillary_charge_publication_state(status) expected_publication_state
+160:     from ancillary_service_charge_events
+161: ), charge_comparison as (
+162:   select source.id source_id,
+163:          projection.charge_event_id projection_id,
+164:          (
+165:            projection.contractor_id is distinct from source.contractor_id
+166:            or projection.service_catalog_id is distinct from source.service_catalog_id
+167:            or projection.invoice_number is distinct from source.invoice_number
+168:            or projection.service_date is distinct from source.service_date
+169:            or projection.status is distinct from source.status
+170:            or projection.contractor_charge_cents is distinct from source.contractor_charge_cents
+171:            or projection.government_fee_cents is distinct from source.government_fee_cents
+172:            or projection.premium_reimbursement_cents is distinct from source.premium_reimbursement_cents
+173:            or projection.tax_collected_cents is distinct from source.tax_collected_cents
+174:            or projection.discount_credit_cents is distinct from source.discount_credit_cents
+175:            or projection.refund_cents is distinct from source.refund_cents
+176:            or projection.contractor_publication_state is distinct from source.expected_publication_state
+177:          ) values_differ
+178:     from charge_source source
+179:     full outer join contractor_ancillary_charge_disclosures projection
+180:       on projection.organization_id=source.organization_id
+181:      and projection.charge_event_id=source.id
+182: ), rental_source as (
+183:   select assignment.organization_id,assignment.id,assignment.contractor_id,item.inventory_tag,item.description,assignment.status,assignment.rental_start,assignment.rental_end,assignment.weekly_charge_cents,assignment.deposit_cents,assignment.deposit_refunded_cents,assignment.damage_charge_cents
+184:     from rental_equipment_assignments assignment
+185:     join rental_equipment_items item on item.organization_id=assignment.organization_id and item.id=assignment.rental_equipment_item_id
+186: ), rental_comparison as (
+187:   select source.id source_id,
+188:          projection.rental_assignment_id projection_id,
+189:          (
+190:            projection.contractor_id is distinct from source.contractor_id
+191:            or projection.inventory_tag is distinct from source.inventory_tag
+192:            or projection.description is distinct from source.description
+193:            or projection.status is distinct from source.status
+194:            or projection.rental_start is distinct from source.rental_start
+195:            or projection.rental_end is distinct from source.rental_end
+196:            or projection.weekly_charge_cents is distinct from source.weekly_charge_cents
+197:            or projection.deposit_cents is distinct from source.deposit_cents
+198:            or projection.deposit_refunded_cents is distinct from source.deposit_refunded_cents
+199:            or projection.damage_charge_cents is distinct from source.damage_charge_cents
+200:          ) values_differ
+201:     from rental_source source
+202:     full outer join contractor_rental_equipment_disclosures projection
+203:       on projection.organization_id=source.organization_id
+204:      and projection.rental_assignment_id=source.id
+205: ), maintenance_comparison as (
+206:   select source.id source_id,
+207:          projection.maintenance_order_id projection_id,
+208:          (
+209:            projection.contractor_id is distinct from source.contractor_id
+210:            or projection.invoice_number is distinct from source.invoice_number
+211:            or projection.service_category is distinct from source.service_category
+212:            or projection.description is distinct from source.description
+213:            or projection.status is distinct from source.status
+214:            or projection.selling_price_cents is distinct from source.selling_price_cents
+215:            or projection.covered_by_agreement is distinct from source.covered_by_agreement
+216:            or projection.created_at is distinct from source.created_at
+217:          ) values_differ
+218:     from maintenance_service_orders source
+219:     full outer join contractor_maintenance_service_disclosures projection
+220:       on projection.organization_id=source.organization_id
+221:      and projection.maintenance_order_id=source.id
+222: )
+223: select 'contractor_ancillary_price_options'::text projection_name,count(*)::bigint mismatch_count
+224:   from price_comparison where source_id is null or projection_id is null or values_differ
+225: union all
+226: select 'contractor_ancillary_charge_disclosures'::text,count(*)::bigint
+227:   from charge_comparison where source_id is null or projection_id is null or values_differ
+228: union all
+229: select 'contractor_rental_equipment_disclosures'::text,count(*)::bigint
+230:   from rental_comparison where source_id is null or projection_id is null or values_differ
+231: union all
+232: select 'contractor_maintenance_service_disclosures'::text,count(*)::bigint
+233:   from maintenance_comparison where source_id is null or projection_id is null or values_differ;
+234: end;
+235: $$;

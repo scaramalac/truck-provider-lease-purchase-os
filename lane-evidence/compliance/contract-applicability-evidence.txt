@@ -1,0 +1,427 @@
+# Contract applicability, election, and generation evidence
+
+
+## lib/contracts/document-selection.ts:28-75
+28: export function legalFactsFromContractPayload(payload: ContractTransactionPayload): LegalTransactionFacts {
+29:   const optionalServiceSlugs = [...new Set(payload.ancillaryServiceElections.map((service) => service.serviceKey))];
+30:   if (payload.operationalElections.fuelCardTollAdvances && !optionalServiceSlugs.includes('fuel_administration')) optionalServiceSlugs.push('fuel_administration');
+31:   if (payload.insuranceElections.tractorPhysicalDamage && !optionalServiceSlugs.includes('tractor_physical_damage_insurance')) optionalServiceSlugs.push('tractor_physical_damage_insurance');
+32:   if (payload.insuranceElections.trailerPhysicalDamage && !optionalServiceSlugs.includes('trailer_physical_damage_insurance')) optionalServiceSlugs.push('trailer_physical_damage_insurance');
+33:   if (payload.insuranceElections.occupationalAccident && !optionalServiceSlugs.includes('occupational_accident_insurance')) optionalServiceSlugs.push('occupational_accident_insurance');
+34:   if (payload.insuranceElections.nonTruckingLiability && !optionalServiceSlugs.includes('non_trucking_liability_insurance')) optionalServiceSlugs.push('non_trucking_liability_insurance');
+35: 
+36:   const accelerated = payload.transactionType === 'accelerated_lease_purchase';
+37:   return {
+38:     contractorType: 'independent_contractor',
+39:     programCode: payload.compensationProgramCode as 'A_OWNER' | 'B_STANDARD' | 'C_NEWER' | 'D_INCLUSIVE',
+40:     jurisdiction: jurisdiction(payload.jurisdiction || payload.governingLaw),
+41:     equipmentTransactionPresent: true,
+42:     equipmentOwnershipStructure: payload.financingProviderType === 'equipment_group_in_house' ? 'equipment_group_financed_tractor' : 'third_party_financed_tractor',
+43:     equipmentFinancingProviderType: payload.financingProviderType,
+44:     equipmentTransactionType: accelerated ? 'lease_purchase' : 'lease',
+45:     ownershipPath: accelerated ? 'accelerated_lease_purchase' : 'walkaway_lease',
+46:     walkawaySelected: true,
+47:     maintenanceReserveRequired: payload.escrowReserveElections.maintenanceReserve,
+48:     tireReserveRequired: payload.escrowReserveElections.tireReserve,
+49:     securityEscrowRequired: payload.escrowReserveElections.securityEscrow,
+50:     optionalServiceSlugs,
+51:     triggerEvents: []
+52:   };
+53: }
+54: 
+55: export function selectApplicableContractDocuments(payload: ContractTransactionPayload): DocumentApplicability[] {
+56:   const facts = legalFactsFromContractPayload(payload);
+57:   const resolution = resolveLegalChecklist(legalManifest, facts);
+58:   const unresolved = resolution.documents.filter((item) => item.applicabilityStatus === 'awaiting_information');
+59:   if (unresolved.length > 0) {
+60:     throw new Error(`contract generation applicability is unresolved; generation is blocked: ${unresolved.map((item) => `${item.documentId} (${item.missingFacts.join(', ') || item.applicabilityReason})`).join('; ')}`);
+61:   }
+62: 
+63:   return resolution.documents
+64:     .filter((item) => item.applicabilityStatus === 'applicable' && ['required','conditionally_required','optional','informational'].includes(item.requiredStatus))
+65:     .map((item) => {
+66:       const document = legalManifest.documents.find((entry) => entry.documentId === item.documentId);
+67:       if (!document) throw new Error(`manifest item ${item.documentId} is missing document metadata`);
+68:       return {
+69:         slug: item.slug,
+70:         classification: classify(document.documentType, document.category, document.title),
+71:         reason: `${item.documentId}: ${item.applicabilityReason}`
+72:       };
+73:     });
+74: }
+75: 
+
+
+## app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx:135-166
+135:             <Field label="Purchase price dollars" name="purchasePriceDollars" type="number" step="0.01" defaultValue={dollars(payload?.purchasePriceCents) || '45000.00'} />
+136:             <Field label="Down payment dollars" name="downPaymentDollars" type="number" step="0.01" defaultValue={dollars(payload?.downPaymentCents) || '0.00'} />
+137:             <Field label="Weekly payment dollars" name="weeklyPaymentDollars" type="number" step="0.01" defaultValue={dollars(payload?.weeklyPaymentCents) || '650.00'} />
+138:             <label className="block text-sm font-medium">Payment term<select className={`${inputClass} mt-1`} name="paymentTermMonths" defaultValue={payload?.paymentTermMonths ?? 24}><option value="12">12 months</option><option value="18">18 months</option><option value="24">24 months</option><option value="30">30 months</option><option value="36">36 months</option></select></label>
+139:             <Field label="Startup deferral weeks" name="startupDeferralWeeks" type="number" step="1" defaultValue={payload?.startupDeferralWeeks ?? 2} />
+140:             <Field label="Purchase option type" name="purchaseOptionType" defaultValue={payload?.purchaseOptionType ?? 'ownership completion purchase option'} />
+141:             <Field label="Residual amount dollars" name="residualAmountDollars" type="number" step="0.01" defaultValue={dollars(payload?.residualAmountCents) || '1.00'} />
+142:             <Field label="Total financing charge dollars" name="financingChargeDollars" type="number" step="0.01" defaultValue={dollars(payload?.financingChargeCents) || '22601.00'} />
+143:             <Field label="Nominal annual financing-rate input %" name="nominalAnnualFinancingRatePercent" type="number" step="0.0001" defaultValue={payload?.nominalAnnualFinancingRatePercent ?? 43.5789} />
+144:           </div><p className="mt-2 text-sm text-muted">Program compensation snapshot: {data.contract.program_code ?? 'missing'} · contractor {data.contract.contractor_percent ?? '—'}% · weekly trailer rent ${((data.contract.weekly_trailer_rent_cents ?? 0) / 100).toFixed(2)}</p></section>
+145:           <section className="rounded-2xl border border-border bg-panel/50 p-4"><h2 className="text-base font-bold tracking-tight">Elections</h2><div className="mt-3 grid gap-3 md:grid-cols-3">
+146:             <Checkbox label="Trailer rental applies" name="trailerRentalElection" defaultChecked={payload?.trailerRentalElection ?? (data.contract.weekly_trailer_rent_cents ?? 0) > 0} />
+147:             <Checkbox label="Tractor physical damage insurance elected" name="insuranceTractorPhysicalDamage" defaultChecked={payload?.insuranceElections.tractorPhysicalDamage ?? true} />
+148:             <Checkbox label="Trailer physical damage insurance elected" name="insuranceTrailerPhysicalDamage" defaultChecked={payload?.insuranceElections.trailerPhysicalDamage ?? true} />
+149:             <Checkbox label="Occupational accident insurance elected" name="insuranceOccupationalAccident" defaultChecked={payload?.insuranceElections.occupationalAccident ?? true} />
+150:             <Checkbox label="Non-trucking liability insurance elected" name="insuranceNonTruckingLiability" defaultChecked={payload?.insuranceElections.nonTruckingLiability ?? true} />
+151:             <Checkbox label="Maintenance reserve elected" name="reserveMaintenance" defaultChecked={payload?.escrowReserveElections.maintenanceReserve ?? true} />
+152:             <Checkbox label="Tire reserve elected" name="reserveTire" defaultChecked={payload?.escrowReserveElections.tireReserve ?? false} />
+153:             <Checkbox label="Security escrow applies" name="securityEscrow" defaultChecked={payload?.escrowReserveElections.securityEscrow ?? true} />
+154:             <Checkbox label="Fuel card / toll advances elected" name="fuelCardTollAdvances" defaultChecked={payload?.operationalElections.fuelCardTollAdvances ?? false} />
+155:           </div></section>
+156:           <section className="rounded-2xl border border-border bg-panel/50 p-4"><h2 className="text-base font-bold tracking-tight">Ancillary service source elections</h2>{data.ancillary.length ? <DataTable headers={['Service', 'Status', 'Price', 'Frequency']} rows={data.ancillary.map((row) => [row.name, row.status, `$${(Number(row.contractor_price_cents) / 100).toFixed(2)}`, row.billing_frequency])} /> : <p className="text-sm text-muted">No active affirmative ancillary elections exist for this contractor. Optional-services documents will be omitted unless elections are created through the ancillary module.</p>}</section>
+157:           <section className="rounded-2xl border border-border bg-panel/50 p-4"><h2 className="text-base font-bold tracking-tight">Fees, jurisdiction, and deadlines</h2><div className="mt-3 grid gap-4 md:grid-cols-2">
+158:             <label className="block text-sm font-medium">Applicable fees — one per line: name|amount dollars|responsible legal entity|description<textarea className={`${inputClass} mt-1 min-h-28`} name="applicableFees" defaultValue={feeLines(payload)} /></label>
+159:             <label className="block text-sm font-medium">Contractual deadlines — one per line: key|YYYY-MM-DD|description<textarea className={`${inputClass} mt-1 min-h-28`} name="contractualDeadlines" required defaultValue={deadlineLines(payload)} /></label>
+160:             <Field label="Governing law" name="governingLaw" defaultValue={payload?.governingLaw ?? 'Illinois law, subject to mandatory federal law and non-waivable protections'} />
+161:             <Field label="Jurisdiction / forum" name="jurisdiction" defaultValue={payload?.jurisdiction ?? 'Illinois jurisdiction input pending counsel review'} />
+162:           </div><div className="mt-3"><Checkbox label="No additional fees apply beyond those itemized above" name="noAdditionalFeesAttested" defaultChecked={payload?.noAdditionalFeesAttested ?? true} /></div></section>
+163:         </fieldset>
+164:         <div className="flex flex-wrap gap-3">
+165:           {!locked ? <button className={buttonClass} type="submit">Validate and save transaction input</button> : null}
+166:         </div>
+
+
+## lib/actions/contracts.ts:77-84
+77:   const ancillary = await db.query<{ election_id: string; price_version_id: string; service_key: string; name: string; category: string; contractor_price_cents: string; billing_frequency: string }>(
+78:     `select cse.id election_id,cse.price_version_id,ascat.service_key,ascat.name,ascat.category,aspv.contractor_price_cents::text,aspv.billing_frequency
+79:        from contractor_service_elections cse
+80:        join ancillary_service_catalog ascat on ascat.id=cse.service_catalog_id and ascat.organization_id=cse.organization_id
+81:        join ancillary_service_price_versions aspv on aspv.id=cse.price_version_id and aspv.organization_id=cse.organization_id
+82:       where cse.organization_id=$1 and cse.contractor_id=$2 and cse.status in ('elected_pending_activation','active') and cse.affirmative_election=true
+83:       order by ascat.service_key`,
+84:     [organizationId,contract.contractor_id]
+
+
+## lib/actions/contracts.ts:143-166
+143:     trailerRentalElection: booleanField(formData, 'trailerRentalElection'),
+144:     insuranceElections: {
+145:       tractorPhysicalDamage: booleanField(formData, 'insuranceTractorPhysicalDamage'),
+146:       trailerPhysicalDamage: booleanField(formData, 'insuranceTrailerPhysicalDamage'),
+147:       occupationalAccident: booleanField(formData, 'insuranceOccupationalAccident'),
+148:       nonTruckingLiability: booleanField(formData, 'insuranceNonTruckingLiability')
+149:     },
+150:     escrowReserveElections: {
+151:       maintenanceReserve: booleanField(formData, 'reserveMaintenance'),
+152:       tireReserve: booleanField(formData, 'reserveTire'),
+153:       securityEscrow: booleanField(formData, 'securityEscrow')
+154:     },
+155:     operationalElections: { fuelCardTollAdvances: booleanField(formData, 'fuelCardTollAdvances') },
+156:     ancillaryServiceElections: ancillary.rows.map((row) => ({
+157:       electionId: row.election_id,
+158:       priceVersionId: row.price_version_id,
+159:       serviceKey: row.service_key,
+160:       name: row.name,
+161:       category: row.category,
+162:       contractorPriceCents: Number(row.contractor_price_cents),
+163:       billingFrequency: row.billing_frequency
+164:     })),
+165:     applicableFees: parseFeeLines(textField(formData, 'applicableFees')),
+166:     noAdditionalFeesAttested: booleanField(formData, 'noAdditionalFeesAttested'),
+
+
+## lib/actions/contracts.ts:180-200
+180:   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+181:     const contractor = await db.query(`select id from contractors where organization_id=$1 and id=$2 and synthetic=true and status not in ('terminated','suspended','completed','post_title_retention') for update`, [context.organizationId, contractorId]);
+182:     const config = await db.query<{ id: string; version: string }>(`select id,version from business_config_versions where organization_id=$1 and status='approved_for_modeling' order by created_at desc limit 1`, [context.organizationId]);
+183:     const program = await db.query<{ id: string }>(
+184:       `select po.id from program_options po join business_config_versions bcv on bcv.id=po.config_version_id and bcv.organization_id=po.organization_id where po.organization_id=$1 and bcv.id=$2 and po.code=$3`,
+185:       [context.organizationId, config.rows[0]?.id ?? '', programCode]
+186:     );
+187:     if (!contractor.rows[0] || !config.rows[0] || !program.rows[0]) return null;
+188:     const inputHash = sha256(JSON.stringify({ contractorId, programCode, configVersion: config.rows[0].id, synthetic: true }));
+189:     const inserted = await db.query<{ id: string }>(
+190:       `insert into contract_instances(organization_id,contractor_id,program_option_id,config_version_id,contract_package_version,transaction_type,status,input_hash,executable,synthetic)
+191:        values($1,$2,$3,$4,'1.1.0-substantive-review-pending-counsel-2026-12-11','counsel_unresolved','draft',$5,false,true) returning id`,
+192:       [context.organizationId, contractorId, program.rows[0]!.id, config.rows[0].id, inputHash]
+193:     );
+194:     const contractInstanceId = inserted.rows[0]!.id;
+195:     const snapshotCount = await captureTemplateSnapshots(db, context.organizationId, contractInstanceId, context.session.userId);
+196:     if (snapshotCount !== 49) throw new Error(`expected 49 legal template snapshots, captured ${snapshotCount}`);
+197:     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'contract.draft_created', entityType: 'contract_instance', entityId: contractInstanceId, afterHash: inputHash, afterReference: { programCode, synthetic: true, templateSnapshotsCaptured: snapshotCount } }, db);
+198:     return { id: contractInstanceId };
+199:   });
+200:   if (!result) redirect('/lease-agreements?error=invalid');
+
+
+## lib/contracts/generation.ts:123-155
+123:   const transaction = await db.query<{ id: string; payload: ContractTransactionPayload; payload_hash: string; locked_at: Date | null; contractor_id: string; program_option_id: string; tractor_equipment_unit_id: string; trailer_equipment_unit_id: string | null }>(
+124:     `update contract_transaction_inputs
+125:         set locked_at=now()
+126:       where organization_id=$1 and contract_instance_id=$2 and locked_at is null
+127:       returning id,payload,payload_hash,locked_at,contractor_id,program_option_id,tractor_equipment_unit_id,trailer_equipment_unit_id`,
+128:     [input.organizationId,input.contractInstanceId]
+129:   );
+130:   const transactionInput = transaction.rows[0];
+131:   if (!transactionInput) {
+132:     const lockedInput = await db.query<{ id: string }>(
+133:       `select id from contract_transaction_inputs where organization_id=$1 and contract_instance_id=$2`,
+134:       [input.organizationId,input.contractInstanceId]
+135:     );
+136:     if (!lockedInput.rows[0]) throw new Error('complete guided transaction input before generating the package');
+137:     const existingAssembly = await db.query<{ id: string; package_document_id: string | null; manifest_sha256: string; manifest: { zip_sha256?: string; transaction_input_hash?: string; document_count?: number; documents?: Array<Record<string, unknown> & { slug: string; title: string }> } }>(
+138:       `select id,package_document_id,manifest_sha256,manifest
+139:          from contract_package_assemblies
+140:         where organization_id=$1 and contract_instance_id=$2 and transaction_input_id=$3
+141:         order by created_at desc limit 1`,
+142:       [input.organizationId,input.contractInstanceId,lockedInput.rows[0].id]
+143:     );
+144:     const existing = existingAssembly.rows[0];
+145:     if (!existing) throw new Error('transaction input is locked before generated package evidence completed');
+146:     return {
+147:       assemblyId: existing.id,
+148:       documentObjectId: existing.package_document_id,
+149:       zipHash: existing.manifest.zip_sha256 ?? '',
+150:       manifestHash: existing.manifest_sha256,
+151:       transactionInputHash: existing.manifest.transaction_input_hash ?? '',
+152:       documentCount: existing.manifest.document_count ?? 0,
+153:       documents: existing.manifest.documents ?? [],
+154:       duplicate: true
+155:     };
+
+
+## lib/contracts/generation.ts:160-249
+160:   const applicable = selectApplicableContractDocuments(transactionInput.payload);
+161:   const snapshots = await db.query<SnapshotRow>(
+162:     `select cts.id snapshot_id,cts.template_id,cts.version_id,cts.document_identifier,cts.slug,cts.title,cts.version,
+163:             v.source_sections,v.html_sha256 template_html_sha256,v.docx_sha256 template_docx_sha256,v.pdf_sha256 template_pdf_sha256,
+164:             cts.html_sha256 snapshot_html_sha256,cts.docx_sha256 snapshot_docx_sha256,cts.pdf_sha256 snapshot_pdf_sha256
+165:        from contract_template_version_snapshots cts
+166:        join legal_document_versions v on v.id=cts.version_id and v.organization_id=cts.organization_id
+167:       where cts.organization_id=$1 and cts.contract_instance_id=$2 and cts.slug=any($3::text[])
+168:       order by cts.document_identifier`,
+169:     [input.organizationId,input.contractInstanceId,applicable.map((document) => document.slug)]
+170:   );
+171:   if (snapshots.rows.length !== applicable.length) throw new Error('contract template version snapshot set is incomplete');
+172:   for (const row of snapshots.rows) {
+173:     if (row.template_html_sha256 !== row.snapshot_html_sha256 || row.template_docx_sha256 !== row.snapshot_docx_sha256 || row.template_pdf_sha256 !== row.snapshot_pdf_sha256) {
+174:       throw new Error(`template artifact hash mismatch for ${row.slug}; snapshot integrity validation failed`);
+175:     }
+176:   }
+177: 
+178:   const generated: Array<{
+179:     row: SnapshotRow;
+180:     applicabilityReason: string;
+181:     classification: string;
+182:     sections: { heading: string; body: string }[];
+183:     unresolvedFields: ReturnType<typeof scanUnresolvedContractFields>;
+184:     html: string;
+185:     htmlSha256: string;
+186:     docx: Buffer;
+187:     docxSha256: string;
+188:     pdf: Buffer;
+189:     pdfSha256: string;
+190:   }> = [];
+191:   for (const row of snapshots.rows) {
+192:     const applicability = applicable.find((document) => document.slug === row.slug)!;
+193:     const sections = populateTemplateSections(row.source_sections, transactionInput.payload, row.slug);
+194:     const artifacts = await renderGeneratedArtifacts(row.title, sections, { documentIdentifier: row.document_identifier, version: row.version, contractInstanceId: input.contractInstanceId });
+195:     generated.push({ row, applicabilityReason: applicability.reason, classification: applicability.classification, sections, unresolvedFields: scanUnresolvedContractFields(row.slug, sections), ...artifacts });
+196:   }
+197: 
+198:   const missingTransactionInputs = generated.flatMap((document) => document.unresolvedFields.filter((entry) => entry.classification === 'missing_transaction_input').map((entry) => `${document.row.slug}: ${entry.line}`));
+199:   if (missingTransactionInputs.length) throw new Error(`material transaction fields remained unpopulated: ${missingTransactionInputs.slice(0, 5).join(' | ')}`);
+200: 
+201:   const crossDocumentConsistencyIssues = validateCrossDocumentConsistency(generated.map((document) => ({ slug: document.row.slug, sections: document.sections })), transactionInput.payload);
+202:   if (crossDocumentConsistencyIssues.length) throw new Error(`cross-document transaction consistency failure: ${crossDocumentConsistencyIssues.join('; ')}`);
+203:   const controlledTermsHash = sha256(canonicalJson(transactionControlSection(transactionInput.payload)));
+204: 
+205:   const manifestDocuments = generated.map((document) => ({
+206:     document_identifier: document.row.document_identifier,
+207:     slug: document.row.slug,
+208:     title: document.row.title,
+209:     template_id: document.row.template_id,
+210:     template_version_id: document.row.version_id,
+211:     template_version: document.row.version,
+212:     template_snapshot_id: document.row.snapshot_id,
+213:     classification: document.classification,
+214:     applicability_reason: document.applicabilityReason,
+215:     source_template_html_sha256: document.row.snapshot_html_sha256,
+216:     source_template_docx_sha256: document.row.snapshot_docx_sha256,
+217:     source_template_pdf_sha256: document.row.snapshot_pdf_sha256,
+218:     generated_html_sha256: document.htmlSha256,
+219:     generated_docx_sha256: document.docxSha256,
+220:     generated_pdf_sha256: document.pdfSha256,
+221:     approval_status: 'pending independent attorney and business approval; synthetic; not for signature; non-executable',
+222:     unresolved_field_count: document.unresolvedFields.length,
+223:     unresolved_execution_blocker_count: document.unresolvedFields.filter((entry) => entry.classification === 'unresolved_legal_or_business_decision').length,
+224:     intentional_future_event_blank_count: document.unresolvedFields.filter((entry) => entry.classification === 'intentional_future_event').length,
+225:     unresolved_fields: document.unresolvedFields,
+226:     structured_field_keys: DOCUMENT_FIELD_MAPPINGS[document.row.slug] ?? ['effectiveDate','contractorLegalName']
+227:   }));
+228:   const manifest = {
+229:     package_type: 'transaction_specific_synthetic_contract_package',
+230:     contract_instance_id: input.contractInstanceId,
+231:     transaction_input_id: transactionInput.id,
+232:     field_dictionary_version: CONTRACT_FIELD_DICTIONARY_VERSION,
+233:     transaction_input_hash: transactionInput.payload_hash,
+234:     generated_at: new Date().toISOString(),
+235:     synthetic: true,
+236:     executable: false,
+237:     not_for_signature: true,
+238:     independent_attorney_approval_required: true,
+239:     document_count: manifestDocuments.length,
+240:     controlled_terms_sha256: controlledTermsHash,
+241:     cross_document_consistency: { validated: true, methodology: 'every applicable document contains the same canonical transaction-control section generated only from explicit payload field identifiers', issues: [] },
+242:     source_record_references: { contractorId: transactionInput.contractor_id, programOptionId: transactionInput.program_option_id, tractorEquipmentUnitId: transactionInput.tractor_equipment_unit_id, trailerEquipmentUnitId: transactionInput.trailer_equipment_unit_id, businessConfigurationVersionId: transactionInput.payload.businessConfigurationSnapshot.configVersionId, ancillaryElectionIds: transactionInput.payload.ancillaryServiceElections.map((service) => service.electionId), ancillaryPriceVersionIds: transactionInput.payload.ancillaryServiceElections.map((service) => service.priceVersionId) },
+243:     structured_field_sources: CONTRACT_FIELD_DICTIONARY.map((field) => ({ key: field.key, required: field.required, source: field.source, validation: field.validation, crossDocumentDependencies: field.crossDocumentDependencies })),
+244:     unresolved_field_summary: manifestDocuments.reduce((summary, document) => ({ total: summary.total + document.unresolved_field_count, executionBlockers: summary.executionBlockers + document.unresolved_execution_blocker_count, intentionalFutureEventBlanks: summary.intentionalFutureEventBlanks + document.intentional_future_event_blank_count }), { total: 0, executionBlockers: 0, intentionalFutureEventBlanks: 0 }),
+245:     omitted_internal_policy_or_checklist_documents: [...INTERNAL_POLICY_OR_CHECKLIST_SLUGS].sort(),
+246:     documents: manifestDocuments
+247:   };
+248:   const manifestHash = sha256(canonicalJson(manifest));
+249: 
+
+
+## lib/contracts/generation.ts:243-303
+243:     structured_field_sources: CONTRACT_FIELD_DICTIONARY.map((field) => ({ key: field.key, required: field.required, source: field.source, validation: field.validation, crossDocumentDependencies: field.crossDocumentDependencies })),
+244:     unresolved_field_summary: manifestDocuments.reduce((summary, document) => ({ total: summary.total + document.unresolved_field_count, executionBlockers: summary.executionBlockers + document.unresolved_execution_blocker_count, intentionalFutureEventBlanks: summary.intentionalFutureEventBlanks + document.intentional_future_event_blank_count }), { total: 0, executionBlockers: 0, intentionalFutureEventBlanks: 0 }),
+245:     omitted_internal_policy_or_checklist_documents: [...INTERNAL_POLICY_OR_CHECKLIST_SLUGS].sort(),
+246:     documents: manifestDocuments
+247:   };
+248:   const manifestHash = sha256(canonicalJson(manifest));
+249: 
+250:   const zip = new JSZip();
+251:   for (const document of generated) {
+252:     const base = `${document.row.document_identifier}-${safeFilename(document.row.slug)}`;
+253:     zip.file(`${base}.html`, document.html);
+254:     zip.file(`${base}.docx`, document.docx);
+255:     zip.file(`${base}.pdf`, document.pdf);
+256:   }
+257:   zip.file('manifest.json', `${JSON.stringify(manifest, null, 2)}\n`);
+258:   const zipBytes = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' });
+259:   const zipHash = sha256(zipBytes);
+260:   const stored = await storeDocumentBytes(input.organizationId, zipBytes);
+261: 
+262:   const documentObject = await db.query<{ id: string }>(
+263:     `insert into document_objects(organization_id,contractor_id,contract_instance_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,retention_class,immutable_generated,uploaded_by,malware_scan_status,malware_scan_completed_at,scan_evidence_reference)
+264:      values($1,$2,$3,'contract_instance',$3,$4,$5,'application/zip',$6,$7,'confidential','contract_lifecycle',true,$8,'not_required',now(),'system-generated-artifact-scan-not-required-v1') returning id`,
+265:     [input.organizationId,contract.contractor_id,input.contractInstanceId,stored.storageKey,`transaction-contract-package-${input.contractInstanceId}.zip`,zipBytes.length,stored.sha256,input.userId]
+266:   );
+267:   const assembly = await db.query<{ id: string }>(
+268:     `insert into contract_package_assemblies(organization_id,contractor_id,contract_instance_id,transaction_input_id,package_name,status,manifest,manifest_sha256,package_document_id,created_by)
+269:      values($1,$2,$3,$4,$5,'assembled',$6::jsonb,$7,$8,$9) returning id`,
+270:     [input.organizationId,contract.contractor_id,input.contractInstanceId,transactionInput.id,`transaction-specific synthetic contract package (${manifestDocuments.length} documents)`,JSON.stringify({ ...manifest, zip_sha256: zipHash }),manifestHash,documentObject.rows[0]!.id,input.userId]
+271:   );
+272: 
+273:   for (const document of generated) {
+274:     await db.query(
+275:       `insert into contract_generated_documents(
+276:          organization_id,contract_instance_id,transaction_input_id,template_snapshot_id,package_assembly_id,document_identifier,slug,title,applicability_reason,populated_sections,unresolved_fields,
+277:          html_content,html_sha256,docx_bytes,docx_sha256,pdf_bytes,pdf_sha256,generated_by
+278:        ) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,$18::jsonb,$11,$12,$13,$14,$15,$16,$17)`,
+279:       [input.organizationId,input.contractInstanceId,transactionInput.id,document.row.snapshot_id,assembly.rows[0]!.id,document.row.document_identifier,document.row.slug,document.row.title,document.applicabilityReason,JSON.stringify(document.sections),document.html,document.htmlSha256,document.docx,document.docxSha256,document.pdf,document.pdfSha256,input.userId,JSON.stringify(document.unresolvedFields)]
+280:     );
+281:   }
+282:   await db.query(`update contract_instances set rendered_hash=$1 where organization_id=$2 and id=$3`, [manifestHash,input.organizationId,input.contractInstanceId]);
+283: 
+284:   const legalWorkflow = await syncLegalWorkflowChecklistFromAuthoritativeFacts(db, {
+285:     organizationId: input.organizationId,
+286:     contractorId: contract.contractor_id,
+287:     contractInstanceId: input.contractInstanceId,
+288:     createdBy: input.userId
+289:   });
+290:   for (const document of generated) {
+291:     const linked = await db.query<{ id: string }>(
+292:       `update legal_required_document_instances rdi
+293:           set generated_document_id=cgd.id,state='awaiting_internal_approval',updated_at=now()
+294:          from contract_generated_documents cgd,legal_document_manifest_entries me,legal_workflow_instances wi
+295:         where cgd.organization_id=$1 and cgd.contract_instance_id=$2 and cgd.slug=$3
+296:           and me.organization_id=$1 and me.slug=cgd.slug
+297:           and wi.organization_id=$1 and wi.id=$4 and rdi.organization_id=$1 and rdi.workflow_instance_id=wi.id and rdi.manifest_entry_id=me.id
+298:         returning rdi.id`,
+299:       [input.organizationId,input.contractInstanceId,document.row.slug,legalWorkflow.workflowInstanceId]
+300:     );
+301:     if (linked.rows[0]) {
+302:       await db.query(
+303:         `insert into legal_workflow_events(organization_id,workflow_instance_id,required_document_instance_id,event_type,actor_user_id,actor_type,event_payload)
+
+
+## db/migrations/0140_legal_generation_immutability.sql:1-70
+1: -- Legal generation evidence must be immutable and naturally retry-safe.
+2: -- A locked transaction input is immutable in every column, immutable legal
+3: -- versions cannot regress or have any artifact hash/content mutated, approval
+4: -- history is append-only, and a package assembly is bound to the transaction
+5: -- input claimed by the generation transaction.
+6: 
+7: alter table contract_package_assemblies add column if not exists transaction_input_id uuid;
+8: 
+9: update contract_package_assemblies
+10:    set transaction_input_id=(manifest->>'transaction_input_id')::uuid
+11:  where transaction_input_id is null
+12:    and manifest ? 'transaction_input_id'
+13:    and manifest->>'transaction_input_id' ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$';
+14: 
+15: alter table contract_package_assemblies
+16:   drop constraint if exists contract_package_assemblies_transaction_input_fk;
+17: alter table contract_package_assemblies
+18:   add constraint contract_package_assemblies_transaction_input_fk
+19:   foreign key (transaction_input_id, organization_id) references contract_transaction_inputs(id, organization_id);
+20: 
+21: create unique index if not exists contract_package_assemblies_one_per_transaction_input_idx
+22:   on contract_package_assemblies (organization_id, contract_instance_id, transaction_input_id)
+23:   where transaction_input_id is not null;
+24: 
+25: create or replace function prevent_locked_contract_transaction_input_mutation()
+26: returns trigger
+27: language plpgsql
+28: set search_path = public
+29: as $$
+30: begin
+31:   if TG_OP = 'DELETE' and OLD.locked_at is not null then
+32:     raise exception 'locked transaction input cannot be deleted';
+33:   end if;
+34:   if TG_OP = 'UPDATE' and OLD.locked_at is not null then
+35:     raise exception 'locked transaction input is immutable';
+36:   end if;
+37:   return coalesce(NEW, OLD);
+38: end;
+39: $$;
+40: 
+41: create or replace function prevent_immutable_legal_version_mutation()
+42: returns trigger
+43: language plpgsql
+44: set search_path = public
+45: as $$
+46: begin
+47:   if TG_OP = 'DELETE' and OLD.immutable then
+48:     raise exception 'immutable legal document version cannot be deleted';
+49:   end if;
+50:   if TG_OP = 'UPDATE' and OLD.immutable and (
+51:     NEW.immutable is distinct from OLD.immutable or
+52:     NEW.version is distinct from OLD.version or
+53:     NEW.html_content is distinct from OLD.html_content or
+54:     NEW.docx_bytes is distinct from OLD.docx_bytes or
+55:     NEW.pdf_bytes is distinct from OLD.pdf_bytes or
+56:     NEW.source_sections is distinct from OLD.source_sections or
+57:     NEW.html_sha256 is distinct from OLD.html_sha256 or
+58:     NEW.docx_sha256 is distinct from OLD.docx_sha256 or
+59:     NEW.pdf_sha256 is distinct from OLD.pdf_sha256 or
+60:     NEW.source_hash is distinct from OLD.source_hash
+61:   ) then
+62:     raise exception 'immutable legal document version content cannot be changed; create a superseding version';
+63:   end if;
+64:   return coalesce(NEW, OLD);
+65: end;
+66: $$;
+67: 
+68: drop trigger if exists legal_document_approvals_append_only on legal_document_approvals;
+69: create trigger legal_document_approvals_append_only before update or delete on legal_document_approvals
+70: for each row execute function prevent_update_delete();
+
+
+## tests/unit/contract-generation.test.ts:420-428
+420:         });
+421:         await saveTransactionInput(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, contractorId: contractor.rows[0]!.id, programOptionId: program.id, tractorEquipmentUnitId: tractor.rows[0]!.id, trailerEquipmentUnitId: trailer.rows[0]!.id, payload, userId: user.rows[0]!.id });
+422:         const generated = await generatePopulatedContractPackage(db, { organizationId: org.rows[0]!.id, contractInstanceId: contractId, userId: user.rows[0]!.id });
+423:         const slugs = generated.documents.map((document) => document.slug);
+424:         if (testCase.transactionType === 'accelerated_lease_purchase') expect(slugs).toContain('lease-purchase-agreement');
+425:         else expect(slugs).not.toContain('lease-purchase-agreement');
+426:         expect(slugs).toContain('walk-away-lease-option-addendum');
+427:         if (testCase.transactionType === 'accelerated_lease_purchase' && ['B_STANDARD','C_NEWER'].includes(program.code)) expect(slugs, `${program.code} ${testCase.transactionType}`).toContain('equipment-purchase-agreement');
+428:         if (testCase.transactionType === 'walkaway_lease') expect(slugs, `${program.code} ${testCase.transactionType}`).not.toContain('equipment-purchase-agreement');

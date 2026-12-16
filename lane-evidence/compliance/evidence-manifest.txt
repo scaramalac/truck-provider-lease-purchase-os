@@ -1,0 +1,53 @@
+Compliance evidence command manifest
+generated_utc: 2026-12-16T16:06:34Z
+branch: compliance/phase11-audit
+local_head_before_evidence_commit: 8b2a69abb590dd27b3cbb628174888c301fed8d7
+audited_integration_head: bd000d145525b82fc18cd132477232c0c5c72836
+probe command: node node_modules/tsx/dist/cli.mjs lane-evidence/compliance/compliance-probe.ts > lane-evidence/compliance/compliance-probe-output.txt 2> lane-evidence/compliance/compliance-probe-stderr.txt
+probe observed exit code: 0
+audit scan command: node node_modules/tsx/dist/cli.mjs lane-evidence/compliance/audit-coverage-scan.ts > lane-evidence/compliance/audit-coverage-scan.txt 2> lane-evidence/compliance/audit-coverage-scan-stderr.txt
+audit scan observed exit code: 0
+protected-floor test command: npx vitest run tests/unit/settlement-protected-floor-waterfall.test.ts > lane-evidence/compliance/protected-floor-test-output.txt 2> lane-evidence/compliance/protected-floor-test-stderr.txt
+protected-floor test observed exit code: 0
+evidence generation command: python lane-evidence/compliance/generate-compliance-evidence.py > lane-evidence/compliance/evidence-generator-output.txt 2> lane-evidence/compliance/evidence-generator-stderr.txt
+evidence generation observed exit code: 0
+citation validation command: python lane-evidence/compliance/validate-compliance-citations.py > lane-evidence/compliance/citation-validation.txt 2> lane-evidence/compliance/citation-validation-stderr.txt
+citation validation observed exit code: 0
+note: database-backed protected-floor/reconciliation suites are excerpted as source evidence but were not executed by this audit-only lane because they require fixture database mutation.
+
+lane-evidence/compliance/ancillary-consent-evidence.txt: bytes=112974 sha256=123c76680691744f3cb1604b2f7dac1ddfdbfdd0c71e2cb72822bf3a64c140e7
+lane-evidence/compliance/audit-chain-evidence.txt: bytes=73927 sha256=ba3bfe20ecde5d6de9e68651d16a73ddd4d45b221c05f7b329ff46d7342dc5a2
+lane-evidence/compliance/audit-coverage-scan-exit.txt: bytes=1 sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
+lane-evidence/compliance/audit-coverage-scan-stderr.txt: bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/audit-coverage-scan.ts: bytes=2991 sha256=792bb8f029c9116daf1e5577a354ebd91adf9bb7d8c90653d467dca0559fac17
+lane-evidence/compliance/audit-coverage-scan.txt: bytes=14141 sha256=4c610ed8b61de41ac6503f858f20e9da3f0b35204a7e674ab994f81c659eb0d7
+lane-evidence/compliance/canon-extracts.txt: bytes=67339 sha256=9053462f336282b36c64d6f92da742167ad44d4712217f022f371d33462cb090
+lane-evidence/compliance/citation-validation-exit.txt: bytes=1 sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
+lane-evidence/compliance/citation-validation-stderr.txt: bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/citation-validation.txt: bytes=223 sha256=a70c8cb5eb557c5766d8ab305148cb9809262f658caff904ee240821862a73f7
+lane-evidence/compliance/compliance-audit.md: bytes=207068 sha256=56173a273f5cd6e7fbf4dc6d265b114ca26f396fda9e7e24f2e9bdd1abbca111
+lane-evidence/compliance/compliance-probe-exit.txt: bytes=1 sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
+lane-evidence/compliance/compliance-probe-output.txt: bytes=35350 sha256=4a318463e2dd83ab378f1088d3460fb8b957ef091f159bac2f5488b9d68daa04
+lane-evidence/compliance/compliance-probe-stderr.txt: bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/compliance-probe.ts: bytes=27405 sha256=b5c51f5c443b88102639b451be13a920cbd3db8d4aaa7b5a27c367b12c353f28
+lane-evidence/compliance/contract-applicability-evidence.txt: bytes=35270 sha256=dc7f1e42da489d8184728b2dbe424ab834cd2b3eeaebe84b5aeda17589bf3d6c
+lane-evidence/compliance/economics-canon-machine-evidence.txt: bytes=63687 sha256=c62e9bd764bdbb7c9594d96f359bdfaedbfbc28b6e3c96371e950750044b789a
+lane-evidence/compliance/escrow-accounting-evidence.txt: bytes=70061 sha256=857ab263a1dac2f9954270d364aed1112dbd712f258d624f3aefd98e27404db9
+lane-evidence/compliance/event-generation-search.txt: bytes=15607 sha256=e032813bc8772f50fba086e4b73b79734c34327c66c166e9306e19ad49f7dc02
+lane-evidence/compliance/evidence-generator-exit.txt: bytes=1 sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
+lane-evidence/compliance/evidence-generator-output.txt: bytes=37 sha256=63f890fac3aa3e9f9aa5e226b0576c88fd8805000f14cb8949d9d48509802a89
+lane-evidence/compliance/evidence-generator-stderr.txt: bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/generate-compliance-evidence.py: bytes=37887 sha256=e8cb93622872910040ec43939f1a2349b585e6ad36e5eb4a961bb3d860db7cf4
+lane-evidence/compliance/insurance-fuel-evidence.txt: bytes=42725 sha256=24ad2989904115d6289c38f42c4076aa66cd38a0729fa30f7d2bec65360cc1c1
+lane-evidence/compliance/lifecycle-trigger-evidence.txt: bytes=82888 sha256=c616e01a3c287ade606cb9d56b10a9b4ae542b064751159e47cbda1fd0d238b5
+lane-evidence/compliance/manifest-inventory.txt: bytes=7714 sha256=2821cc6101f0f23b34aef82a36229b724bc695125036e761b3c812ac3988fd6e
+lane-evidence/compliance/negative-search-evidence.txt: bytes=58448 sha256=b71acb34f778343840da038f79b4ffb318b62a845b69f6680e022442a2083281
+lane-evidence/compliance/operator-handbook-drift-evidence.txt: bytes=34897 sha256=edd4e3b2016ba7c87b4ec478654e49236e421509d7b8a0e9fcd602dd3f757e45
+lane-evidence/compliance/product-corroboration-index.txt: bytes=125589 sha256=a57e29fb30ee2a4eed68ae32fec71ac68fff570d0c8fa5e8dfbea09b7ada5fa2
+lane-evidence/compliance/protected-floor-test-exit.txt: bytes=1 sha256=5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9
+lane-evidence/compliance/protected-floor-test-output.txt: bytes=209 sha256=407de68b6c9484dc695c982fdc054bc2f7bae712e1211328c6e76904c3eda786
+lane-evidence/compliance/protected-floor-test-stderr.txt: bytes=0 sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lane-evidence/compliance/settlement-deduction-evidence.txt: bytes=367031 sha256=6ce1cd18bb6661d5952b61c9c0e0eba656ed4afc7556a0cebc3846a86ae1fca0
+lane-evidence/compliance/signature-consent-evidence.txt: bytes=53557 sha256=2fb9872709297bf8e5fbb45d0b2869d7316ae2667631bb49f611fac7b52e370e
+lane-evidence/compliance/validate-compliance-citations.py: bytes=4290 sha256=749568dd0570308b86ae4fe128b045766931438bc70a2895df0302650419d328
+lane-evidence/compliance/write-evidence-manifest.py: bytes=2964 sha256=b561e5ad56ca67d0ff06e030fa93f68a835879ec477b205050fc0def58e64b35
