@@ -225,3 +225,35 @@ Two independent detectors committed:
 | 13 | R3.4 thin lint ruleset (violations zero) | detection-gap root cause for ranks 1–12 persisting |
 
 Item-1 discipline note: **no fixes applied** — repository source tree untouched (only `lane-evidence/code-health/**` added). Item-2 execution order should follow the rank table, smallest-blast-radius first per mission text — candidates: unused-dep removal (rank 12) and dead-export pruning (rank 10) before semantic consolidations (ranks 1–3).
+
+## Addendum A — corrections and item-2 dispositions (2026-12-16, post-fix-pass)
+
+### A.1 Correction to R1.3 — the cents-validation variant matrix is wider than initially inventoried [VERIFIED]
+
+During fix execution, mechanical re-scan (`grep -rn "^function \(cents\|moneyCentsField\|centsValue\|nonnegativeCents\|integerCents\)" lib/actions/`) surfaced **six** distinct FormData cents-validation implementations, not two. Full semantic matrix at pre-fix state:
+
+| variant | location | absent/empty input | invalid input | negative |
+|---|---|---|---|---|
+| `integerCents` (escrow) | lib/actions/escrow.ts:26 | throw | throw | throw |
+| `integerCents` (settlements) | lib/actions/settlements.ts:16 | fallback 0 | throw | throw |
+| `nonnegativeCents` | lib/actions/supplemental.ts:22 | 0 via `'0'` default | throw (identical message to settlements variant) | throw |
+| `cents` | lib/actions/ancillary.ts:27 | fallback 0 | **redirect** to `/ancillary-revenue?error=invalid-*` | **redirect** |
+| `centsValue` | lib/actions/equipment-group.ts:15 | fallback 0 | throw via zod schema | zod-dependent |
+| `moneyCentsField` | lib/actions/contracts.ts:28 | per textField contract | returns `NaN` | regex-rejected — parses dollar-decimal input, a different format contract |
+
+Adjudication: supplemental's variant was an **exact semantic duplicate** of the settlements variant (merged in fix 6). The escrow/settlements divergence (positive-required vs nonnegative-optional) is a genuine domain difference now made explicit by naming (fix 1). ancillary's redirect error channel, equipment-group's zod raw-value shape, and contracts' dollar-decimal parsing are **distinct contracts** — deliberately not merged; merging them would change user-facing error behavior or input format acceptance. This correction does not weaken the original finding; it strengthens it: the copy-paste cluster was larger than scanned because the initial scan keyed on the function name `integerCents` only.
+
+### A.2 Item-2 fix dispositions (one commit per fix, execution order and evidence)
+
+| fix | finding addressed | commit evidence (subject line prefix `lane-evidence(code-health):`) | behavior delta |
+|---|---|---|---|
+| 1 | R1.3 escrow/settlements integerCents divergence | "unify divergent integerCents validation into shared helper" | zero — per-site semantics preserved, now explicitly named |
+| 2 | R1.1 safety-ceiling fallback duplication (rank 1) | "deduplicate safety-ceiling resolution into scoring.ts" | zero — canonical `safetyCeilingForGateLevel`, both sites migrated |
+| 3 | R1.2 day-count duplication portion (rank 3 partial) | "deduplicate settlement day-count/proration math" | zero — oracle-pinned equivalence; **rate-period inconsistency deliberately retained** pending domain adjudication |
+| 4 | R1.6 equipment input-shape redeclaration (rank 9) | "compose FinancialInputs from EquipmentGroupInputShape" | zero — compile-time only; the one divergent field (`equipment_recovery_remarketing_cost_annual`, a P&L input not a projection input) stays inline by design |
+| 5 | R1.3 requiredString/optionalString 5-module copies | "deduplicate requiredString/optionalString across 5 action modules" | zero — byte-identical copies verified before removal |
+| 6 | R1.3/A.1 supplemental nonnegativeCents exact duplicate | "merge supplemental nonnegativeCents into shared validator" | zero — input-class equivalence verified analytically |
+
+Open findings not yet dispositioned: R1.2 rate-period inconsistency + hardcoded deduction amounts (needs domain adjudication — flagged, not silently "fixed"); R1.4 spreadsheet-helper clones; R1.5 money presentation; R2.1 dead governed endpoints; R2.2 TRUST_X_FORWARDED_FOR duplication; R2.3 non-null assertion triage; R2.4 orphaned validation guard (becomes moot if consumed or pruned); R3.1 dead exports; R3.2 oversized modules (intrinsically large blast radius — recommend CTO scheduling decision); R3.3 dependency hygiene; R3.4 lint ruleset thinness.
+
+Verification posture: every fix commit carries its own vitest regression evidence (oracle-pinned where arithmetic is involved); full `tsc --noEmit` exit 0 corroborated over the fix-1–4 tree (`raw/typecheck-fix1-4.txt`) with a fix-5–6 corroboration run in flight at addendum time.
