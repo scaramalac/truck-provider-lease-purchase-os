@@ -413,3 +413,54 @@ df3153d 2026-12-16T08:30:12Z fix: restore least-privilege rbac reference boundar
 d60ef76 2026-12-16T08:36:55Z lane-evidence(noe): record final rbac consistency state
 minutes_f08_to_5a 10.3
 ```
+
+## R8. Post-window G12 rerun authority scan
+
+Input commit for this scan is `d762850`, the upstream tip used for the publication-time correction. The scan reads pinned blobs, not the incidental working tree.
+
+```bash
+python - <<'PY'
+import subprocess,re
+commit='d762850'
+path='lane-evidence/atlas/uat-execution/uat-g12-rerun-evidence.md'
+t=subprocess.check_output(['git','show',commit+':'+path]).decode('utf-8','replace')
+def tracked(p):
+ return subprocess.run(['git','cat-file','-e',commit+':'+p],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
+root='lane-evidence/atlas/uat-execution'
+tree=subprocess.check_output(['git','ls-tree','-r','--name-only',commit,'--',root],text=True).splitlines()
+print('disposition_line',re.search(r'^## Disposition:.*$',t,re.M).group(0))
+print('exact_uppercase_PASS_literal',bool(re.search(r'\bPASS\b',t)))
+print('operator_role_field',bool(re.search(r'^\*\*Operator role:\*\*',t,re.M)))
+print('iso_started_field',bool(re.search(r'^\*\*started_at',t,re.M|re.I)))
+print('iso_finished_field',bool(re.search(r'^\*\*finished_at',t,re.M|re.I)))
+print('committed_result_json_exists',tracked(root+'/out-g12-rerun.json'))
+print('scratch_result_json_tracked',tracked('scratch/uat/out-g12-rerun.json'))
+print('xlsx_pdf_artifact_files',sorted(p.rsplit('/',1)[-1] for p in tree if 'export-rerun-' in p and ('xlsx' in p or 'pdf' in p)))
+print('sha256_full_values_in_evidence',len(re.findall(r'\b[0-9a-f]{64}\b',t)))
+print('mentions_negative_guard_probe_absent','No guard-rejection negative probe was executed' in t)
+print('uses_long_lived_atlas_db','lease_purchase_os_atlas' in t)
+print('says_authoritative_rc_g24','authoritative RC-G24 reliance' in t)
+pin='037276a606cf0456f6d892f8ae90e68d8e4ecb4c'
+print('pin_commit_exists',subprocess.run(['git','cat-file','-e',pin+'^{commit}'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0)
+print('commits_between_pin_and_d762850',subprocess.check_output(['git','rev-list','--count',pin+'..'+commit],text=True).strip())
+PY
+```
+
+Output:
+
+```text
+disposition_line ## Disposition: **pass** (supersedes prior fail-open)
+exact_uppercase_PASS_literal False
+operator_role_field False
+iso_started_field False
+iso_finished_field False
+committed_result_json_exists False
+scratch_result_json_tracked False
+xlsx_pdf_artifact_files []
+sha256_full_values_in_evidence 0
+mentions_negative_guard_probe_absent True
+uses_long_lived_atlas_db True
+says_authoritative_rc_g24 True
+pin_commit_exists True
+commits_between_pin_and_d762850 26
+```

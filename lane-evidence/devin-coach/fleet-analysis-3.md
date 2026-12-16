@@ -346,6 +346,20 @@ Before publication, `git fetch` showed the integration branch 38 commits ahead o
 
 A post-window search still finds no explicit CTO adoption of Devin Coach's exact mission amendments or MC numbering. The recommendations below therefore remain current, with one refinement: treat Atlas's harness preservation as useful forensic input requiring remediation, not as either a solved re-execution prerequisite or evidence validation machinery.
 
+## 10B. Immediate G12 rerun authority correction at `d762850`
+
+Atlas's `71d9154` G12 rerun is valuable positive current-tip evidence: all 12 report/format combinations returned nonzero downloads, byte-length binding was 12/12 exact, hash binding was controlled-probe verified, and hygiene scans found no secrets/production claims/real hostnames (`lane-evidence/atlas/uat-execution/uat-g12-rerun-evidence.md:24-62`). It empirically closes the stale pre-SECDEF HTTP-500 mechanism at execution commit `037276a`.
+
+It must nevertheless **not** be counted as authoritative RC-G24 completion as written:
+
+1. `037276a` is an execution-time tip, not a declared frozen RC commit. Existing RC-G24 language requires every counted script record to pin the exact RC commit (`docs/phase12-rc-validation-plan.md:107`). By upstream `d762850`, the rerun pin was already 26 commits behind; exact commit binding cannot be retroactively widened.
+2. The required UAT environment is a clean synthetic database built through migrations and seed only (`docs/phase11-execution-gate-uat-scripts.md:31-36`). The rerun used long-lived `lease_purchase_os_atlas` after manual drift reconciliation (`lane-evidence/atlas/uat-execution/uat-g12-rerun-evidence.md:12-14`). Atlas's own reconciliation note correctly says this is inferior to fresh provisioning and that authoritative freeze re-execution should prefer a freshly provisioned database (`lane-evidence/atlas/migration-drift-reconciliation-2026-12-16.md:34-36`); Noe repeats the fresh-database freeze prerequisite (`lane-evidence/noe/liveness-request-2026-12-16.md:52-56`).
+3. Existing evidence minimums require operator role, start/end timestamp, exact artifact filenames, and verdict `PASS`/`FAIL`/`BLOCKED`/`NOT_RUN` (`docs/phase11-execution-gate-uat-scripts.md:40-50`). The rerun record uses approximate local time and lowercase `pass` (`lane-evidence/atlas/uat-execution/uat-g12-rerun-evidence.md:6-16`). The R8 mechanical scan additionally found no explicit operator-role field, no `started_at`/`finished_at` fields, no committed raw result JSON, no committed XLSX/PDF artifact files, and zero full SHA-256 values in the evidence markdown.
+4. The record itself says no guard-rejection negative probe was executed in the rerun (`lane-evidence/atlas/uat-execution/uat-g12-rerun-evidence.md:64-68`). That may be acceptable for a targeted positive-path rehearsal, but it cannot silently inherit negative-path authority from a different commit/environment.
+5. The result JSON remains uncommitted scratch state (`lane-evidence/atlas/uat-execution/uat-g12-rerun-evidence.md:70-75`), so key hash-binding claims are not independently reproducible from canon even though the committed driver is present.
+
+Correct classification: **strong targeted development/rehearsal evidence closing the stale G12 mechanism at `037276a`, not RC-authoritative UAT-G12 evidence**. It may justify a narrower freeze rerun or a future named-authority carry-forward waiver, but only after the CTO explicitly declares the RC freeze/waiver rule. Until then, the Release Tester/MC-10 rollup should keep UAT-G12 `NOT_RUN` or rehearsal-classified for RC purposes, not `PASS`.
+
 ## 11. Recommended immediate CTO actions
 
 Ordered by release risk and mechanizability:
