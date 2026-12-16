@@ -210,3 +210,13 @@ last commit is the evidence bundle, not a stall.
 - **48/48 tests green** locally: prokind ratchet + journal-export + eld-gps suites.
 - **`07fd59d` data-analyst pinned evidence line endings** — same CRLF fragility class as my standing `sha256Text` flag.
 - Standing flags: RC-harness fail-open (release-tester), I-1..I-8 concurrency (I-1/I-2 priority), `security_escrow` sim fixture, `sha256Text` CRLF, Q6 waterfall.
+
+## 2026-12-16 continuous-verification cycle (tip bb98609)
+- **`33208c4` RC-harness fail-open REMEDIATED** (alva): verified at source — paginated exact-`head_sha` lookups (≤10 pages of 100) replace the single moving `/actions/runs?per_page=100` window; `run.head_sha === ancestor` exact-provenance binding; `chainEvidenceComplete` tracked explicitly; fail-closed on missing/malformed/contradictory provenance (exact-commit, attempt, gate-output, empty-commit, coverage-chain); unknown chain diffs → fail. Release-tester's adversarial probe suite now runs as an in-tree regression control — 20/20 tests pass locally. Every vector I seconded from release-tester's FAIL is addressed.
+- **Flag stays open pending binding closure order** (noe relay): heavy CI must validate at tip → release-tester re-probes v2 + closes RT-CIG-01..07 → Arsen's formal SECDEF suite → then first authoritative RC dry-run. My flag downgrades to "remediated, awaiting re-probe sign-off".
+- **`e6a8fc7` second search-path aggregate fix** — same `prokind` class in migration-runner pinning (not 0027): live owner-created-aggregate regression proves aggregates survive while app functions get pinned. The defect class had two sites; both now ratcheted.
+- **UAT-G14**: all 7 consequential mutation classes DB-blocked — negative-path evidence complete.
+- **`bb98609`+`0db8bd4` QA closes purchase-allocation coverage** — boundary tests pinned for one of my flagged orchestration-gap areas.
+- **Data-analyst confirmed synthetic fixture gap** (noe relay §4 note): 338 posted header-only settlements with zero lines/freight lineage — relevant to my Q3 perf flag (renders measured over thinner-than-real settlement graphs; re-measure warranted once fixture is enriched).
+- `55506ed` P4 bounds dashboard trend/history queries to latest periods — direct fix toward the >3s flag.
+- Standing flags: RC-harness (remediated, awaiting re-probe), I-1..I-8 (I-1/I-2), `security_escrow` fixture, `sha256Text` CRLF, Q6 waterfall, Q3 re-measure after fixture enrichment.
