@@ -197,6 +197,26 @@ async function batchInsert(db: PoolClient, table: string, columns: string[], row
 
 const performanceSettlementSyntheticActorAssignmentReason = 'Synthetic performance fixture selected surrogate actors solely to test separation-of-duties accounting arithmetic; this is not human preparation, approval, posting authorization, accounting approval or production authorization';
 
+type PerformanceSettlementFreightFixture = {
+  externalRecordId: string;
+  freightDate: string;
+  linehaulCents: number;
+  accessorialCents: number;
+  loadedMiles: number | null;
+  emptyMiles: number | null;
+  deliveryDocumentsSubmittedAt: string;
+};
+
+type PerformanceSettlementLineFixture = {
+  lineType: string;
+  description: string;
+  amountCents: number;
+  contractualBasis?: string;
+  deductionCategory?: string;
+  sourceReference: string;
+  freightExternalRecordId?: string;
+};
+
 export type PerformanceSettlementFixtureRefresh = {
   contractorId: string;
   periodStart: string;
@@ -207,7 +227,64 @@ export type PerformanceSettlementFixtureRefresh = {
   totalDeductionsCents: number;
   netSettlementCents: number;
   sourceReference: string;
+  freightRows?: PerformanceSettlementFreightFixture[];
+  settlementLines?: PerformanceSettlementLineFixture[];
 };
+
+type PerformanceSettlementFixtureDetail = PerformanceSettlementFixtureRefresh & {
+  freightRows: PerformanceSettlementFreightFixture[];
+  settlementLines: PerformanceSettlementLineFixture[];
+  sourceLinehaulControlCents: number;
+  sourceAccessorialControlCents: number;
+};
+
+function fallbackPerformanceSettlementFixtureDetail(row: PerformanceSettlementFixtureRefresh): PerformanceSettlementFixtureDetail {
+  const externalRecordId = `${row.sourceReference}-FREIGHT-1`;
+  const freightRows = [{
+    externalRecordId,
+    freightDate: row.periodEnd,
+    linehaulCents: row.grossLinehaulCents,
+    accessorialCents: row.accessorialPassThroughCents,
+    loadedMiles: 1000,
+    emptyMiles: 100,
+    deliveryDocumentsSubmittedAt: row.periodEnd
+  }];
+  const settlementLines: PerformanceSettlementLineFixture[] = [
+    { lineType: 'linehaul_revenue', description: 'Synthetic performance fixture linehaul revenue detail', amountCents: row.grossLinehaulCents, sourceReference: `${row.sourceReference}:linehaul`, freightExternalRecordId: externalRecordId },
+    { lineType: 'accessorial_pass_through', description: 'Synthetic performance fixture accessorial pass-through detail', amountCents: row.accessorialPassThroughCents, sourceReference: `${row.sourceReference}:accessorial`, freightExternalRecordId: externalRecordId },
+    { lineType: 'contractor_compensation', description: 'Synthetic performance fixture contractor compensation detail', amountCents: row.contractorCompensationCents, contractualBasis: 'Synthetic performance fixture compensation program', sourceReference: `${row.sourceReference}:compensation`, freightExternalRecordId: externalRecordId }
+  ];
+  if (row.totalDeductionsCents > 0) {
+    settlementLines.push({
+      lineType: 'authorized_deduction',
+      description: 'Synthetic performance fixture authorized deduction detail',
+      amountCents: -row.totalDeductionsCents,
+      contractualBasis: 'Synthetic performance fixture deduction authorization',
+      deductionCategory: 'authorized_deduction',
+      sourceReference: `${row.sourceReference}:authorized-deduction`
+    });
+  }
+  return {
+    ...row,
+    freightRows,
+    settlementLines,
+    sourceLinehaulControlCents: row.grossLinehaulCents,
+    sourceAccessorialControlCents: row.accessorialPassThroughCents
+  };
+}
+
+function performanceSettlementFixtureDetail(row: PerformanceSettlementFixtureRefresh): PerformanceSettlementFixtureDetail {
+  if (row.freightRows?.length && row.settlementLines?.length) {
+    return {
+      ...row,
+      freightRows: row.freightRows,
+      settlementLines: row.settlementLines,
+      sourceLinehaulControlCents: row.freightRows.reduce((sum, freight) => sum + freight.linehaulCents, 0),
+      sourceAccessorialControlCents: row.freightRows.reduce((sum, freight) => sum + freight.accessorialCents, 0)
+    };
+  }
+  return fallbackPerformanceSettlementFixtureDetail(row);
+}
 
 export async function assertNoPostedPerformanceFixtureStatementsWithReversedJournals(db: PoolClient, organizationId: string) {
   const corrupted = await db.query<{ id: string; source_reference: string }>(
@@ -306,10 +383,10 @@ export async function assertCorrectedPerformanceFixtureReversalsExact(db: PoolCl
   }
 }
 
-export async function refreshPerformanceSettlementFixtureStatement(db: PoolClient, organizationId: string, row: PerformanceSettlementFixtureRefresh) {
+export async function refreshPerformanceSettlementFixtureStatement(db: PoolClient, organizationId: string, row: PerformanceSettlementFixtureDetail) {
   await db.query(
     `update settlement_statements ss
-       set status='posted',gross_linehaul_cents=$4,accessorial_pass_through_cents=$5,contractor_compensation_cents=$6,total_deductions_cents=$7,net_settlement_cents=$8
+       set status='posted',gross_linehaul_cents=$4,accessorial_pass_through_cents=$5,contractor_compensation_cents=$6,total_deductions_cents=$7,net_settlement_cents=$8,source_linehaul_control_cents=$10,source_accessorial_control_cents=$11,delivery_documents_submitted_at=$12::date
        where ss.organization_id=$1 and ss.contractor_id=$2 and ss.period_start=$3::date and ss.source_type='synthetic_performance_fixture' and ss.source_reference=$9 and ss.synthetic=true
          and ss.status <> 'corrected'
          and not exists (
@@ -318,8 +395,161 @@ export async function refreshPerformanceSettlementFixtureStatement(db: PoolClien
               and je.id=ss.journal_entry_id
               and je.status='reversed'
          )`,
-    [organizationId, row.contractorId, row.periodStart, row.grossLinehaulCents, row.accessorialPassThroughCents, row.contractorCompensationCents, row.totalDeductionsCents, row.netSettlementCents, row.sourceReference]
+    [organizationId, row.contractorId, row.periodStart, row.grossLinehaulCents, row.accessorialPassThroughCents, row.contractorCompensationCents, row.totalDeductionsCents, row.netSettlementCents, row.sourceReference, row.sourceLinehaulControlCents, row.sourceAccessorialControlCents, row.periodEnd]
   );
+}
+
+async function upsertPerformanceSettlementFixtureDetail(db: PoolClient, organizationId: string, rows: PerformanceSettlementFixtureDetail[]) {
+  const sourceReferences = [...new Set(rows.map((row) => row.sourceReference))];
+  if (!sourceReferences.length) return;
+  const statements = await db.query<{
+    id: string;
+    contractor_id: string;
+    source_reference: string;
+    status: string;
+  }>(
+    `select id,contractor_id,source_reference,status
+       from settlement_statements
+      where organization_id=$1
+        and source_type='synthetic_performance_fixture'
+        and source_reference=any($2::text[])`,
+    [organizationId, sourceReferences]
+  );
+  const statementByReference = new Map(statements.rows.map((statement) => [statement.source_reference, statement]));
+  const freightInsertRows: unknown[][] = [];
+  const freightUpdateRows: Array<Record<string, unknown>> = [];
+  const detailRows: Array<{ detail: PerformanceSettlementFixtureDetail; statementId: string }> = [];
+
+  for (const detail of rows) {
+    const statement = statementByReference.get(detail.sourceReference);
+    if (!statement) throw new Error(`performance fixture statement missing after insert: ${detail.sourceReference}`);
+    if (statement.status === 'corrected' || statement.status === 'void') continue;
+    detailRows.push({ detail, statementId: statement.id });
+    for (const freight of detail.freightRows) {
+      freightInsertRows.push([
+        organizationId,
+        detail.contractorId,
+        null,
+        statement.id,
+        'synthetic_performance_fixture',
+        freight.externalRecordId,
+        'original',
+        freight.freightDate,
+        freight.linehaulCents,
+        freight.accessorialCents,
+        freight.loadedMiles,
+        freight.emptyMiles,
+        freight.deliveryDocumentsSubmittedAt,
+        'settled',
+        true
+      ]);
+      freightUpdateRows.push({
+        external_record_id: freight.externalRecordId,
+        settlement_statement_id: statement.id,
+        freight_date: freight.freightDate,
+        linehaul_cents: freight.linehaulCents,
+        accessorial_cents: freight.accessorialCents,
+        loaded_miles: freight.loadedMiles,
+        empty_miles: freight.emptyMiles,
+        delivery_documents_submitted_at: freight.deliveryDocumentsSubmittedAt
+      });
+    }
+  }
+
+  if (freightInsertRows.length) {
+    await batchInsert(db, 'freight_transactions', ['organization_id','contractor_id','contract_instance_id','settlement_statement_id','provider','external_record_id','revision_identifier','freight_date','linehaul_cents','accessorial_cents','loaded_miles','empty_miles','delivery_documents_submitted_at','status','synthetic'], freightInsertRows, 200);
+    await db.query(
+      `update freight_transactions f
+          set settlement_statement_id=v.settlement_statement_id,
+              freight_date=v.freight_date,
+              linehaul_cents=v.linehaul_cents,
+              accessorial_cents=v.accessorial_cents,
+              loaded_miles=v.loaded_miles,
+              empty_miles=v.empty_miles,
+              delivery_documents_submitted_at=v.delivery_documents_submitted_at,
+              status='settled'
+         from jsonb_to_recordset($1::jsonb) as v(
+           external_record_id text,
+           settlement_statement_id uuid,
+           freight_date date,
+           linehaul_cents bigint,
+           accessorial_cents bigint,
+           loaded_miles numeric,
+           empty_miles numeric,
+           delivery_documents_submitted_at date
+         )
+        where f.organization_id=$2
+          and f.external_record_id=v.external_record_id`,
+      [JSON.stringify(freightUpdateRows), organizationId]
+    );
+  }
+
+  const freightReferences = [...new Set(rows.flatMap((row) => row.freightRows.map((freight) => freight.externalRecordId)))];
+  const freightIdByReference = new Map<string, string>();
+  if (freightReferences.length) {
+    const freightIds = await db.query<{ id: string; external_record_id: string }>(
+      `select id,external_record_id
+         from freight_transactions
+        where organization_id=$1
+          and external_record_id=any($2::text[])`,
+      [organizationId, freightReferences]
+    );
+    for (const freight of freightIds.rows) freightIdByReference.set(freight.external_record_id, freight.id);
+  }
+
+  const lineInsertRows: unknown[][] = [];
+  const lineUpdateRows: Array<Record<string, unknown>> = [];
+  for (const { detail, statementId } of detailRows) {
+    for (const line of detail.settlementLines) {
+      const freightTransactionId = line.freightExternalRecordId ? freightIdByReference.get(line.freightExternalRecordId) : null;
+      if (line.freightExternalRecordId && !freightTransactionId) throw new Error(`performance fixture freight row missing for settlement line ${line.sourceReference}`);
+      lineInsertRows.push([
+        organizationId,
+        statementId,
+        line.lineType,
+        line.description,
+        line.amountCents,
+        line.sourceReference,
+        line.contractualBasis ?? null,
+        line.deductionCategory ?? null,
+        freightTransactionId
+      ]);
+      lineUpdateRows.push({
+        line_type: line.lineType,
+        source_reference: line.sourceReference,
+        description: line.description,
+        amount_cents: line.amountCents,
+        contractual_basis: line.contractualBasis ?? null,
+        deduction_category: line.deductionCategory ?? null,
+        freight_transaction_id: freightTransactionId
+      });
+    }
+  }
+
+  if (lineInsertRows.length) {
+    await batchInsert(db, 'settlement_lines', ['organization_id','settlement_statement_id','line_type','description','amount_cents','source_reference','contractual_basis','deduction_category','freight_transaction_id'], lineInsertRows, 200);
+    await db.query(
+      `update settlement_lines sl
+          set description=v.description,
+              amount_cents=v.amount_cents,
+              contractual_basis=v.contractual_basis,
+              deduction_category=v.deduction_category,
+              freight_transaction_id=v.freight_transaction_id
+         from jsonb_to_recordset($1::jsonb) as v(
+           line_type text,
+           source_reference text,
+           description text,
+           amount_cents bigint,
+           contractual_basis text,
+           deduction_category text,
+           freight_transaction_id uuid
+         )
+        where sl.organization_id=$2
+          and sl.line_type=v.line_type
+          and sl.source_reference=v.source_reference`,
+      [JSON.stringify(lineUpdateRows), organizationId]
+    );
+  }
 }
 
 export async function reseedPerformanceSettlementFixtures(db: PoolClient, organizationId: string, ownerId: string, rows: PerformanceSettlementFixtureRefresh[]) {
@@ -330,11 +560,13 @@ export async function reseedPerformanceSettlementFixtures(db: PoolClient, organi
     `update settlement_statements set status='void'
      where organization_id=$1 and synthetic=true and source_type='synthetic_performance_fixture' and source_reference like 'SYN-P10-SETTLEMENT-CORRECTED-%' and status='posted'`
   , [organizationId]);
-  await batchInsert(db, 'settlement_statements', ['organization_id','contractor_id','contract_instance_id','period_start','period_end','status','gross_linehaul_cents','accessorial_pass_through_cents','contractor_compensation_cents','total_deductions_cents','net_settlement_cents','source_type','source_reference','synthetic'],
-    rows.map((row) => [organizationId,row.contractorId,null,row.periodStart,row.periodEnd, 'posted',row.grossLinehaulCents,row.accessorialPassThroughCents,row.contractorCompensationCents,row.totalDeductionsCents,row.netSettlementCents,'synthetic_performance_fixture',row.sourceReference,true]), 200);
-  for (const row of rows) {
+  const detailRows = rows.map(performanceSettlementFixtureDetail);
+  await batchInsert(db, 'settlement_statements', ['organization_id','contractor_id','contract_instance_id','period_start','period_end','status','gross_linehaul_cents','accessorial_pass_through_cents','contractor_compensation_cents','total_deductions_cents','net_settlement_cents','source_type','source_reference','source_linehaul_control_cents','source_accessorial_control_cents','delivery_documents_submitted_at','synthetic'],
+    detailRows.map((row) => [organizationId,row.contractorId,null,row.periodStart,row.periodEnd, 'posted',row.grossLinehaulCents,row.accessorialPassThroughCents,row.contractorCompensationCents,row.totalDeductionsCents,row.netSettlementCents,'synthetic_performance_fixture',row.sourceReference,row.sourceLinehaulControlCents,row.sourceAccessorialControlCents,row.periodEnd,true]), 200);
+  for (const row of detailRows) {
     await refreshPerformanceSettlementFixtureStatement(db, organizationId, row);
   }
+  await upsertPerformanceSettlementFixtureDetail(db, organizationId, detailRows);
   return postPerformanceSettlementJournals(db, organizationId, ownerId);
 }
 

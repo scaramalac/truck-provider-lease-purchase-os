@@ -9,7 +9,7 @@ describe('synthetic performance fleet and calculation pipeline', () => {
   it('contains at least 30 synthetic contractor profiles, 30 driver profiles and 12 months of history', async () => {
     const organizationId = await firstOrganization();
     const counts = await systemDb(async (db) => db.query<{
-      contractors: string; drivers: string; months: string; observations: string; snapshots: string; metric_results: string; equipment_assignments: string; settlement_rows: string; unjournaled_settlement_rows: string;
+      contractors: string; drivers: string; months: string; observations: string; snapshots: string; metric_results: string; equipment_assignments: string; settlement_rows: string; settlement_lines: string; zero_line_statements: string; freight_control_mismatches: string; settlement_line_math_mismatches: string; unjournaled_settlement_rows: string;
     }>(
       `select
         (select count(*)::text from contractors where organization_id=$1 and legal_name like 'Synthetic Performance Contractor %') contractors,
@@ -20,6 +20,22 @@ describe('synthetic performance fleet and calculation pipeline', () => {
         (select count(*)::text from performance_metric_results where organization_id=$1) metric_results,
         (select count(*)::text from equipment_assignments ea join contractors c on c.id=ea.contractor_id and c.organization_id=ea.organization_id where ea.organization_id=$1 and c.legal_name like 'Synthetic Performance Contractor %' and ea.status='active') equipment_assignments,
         (select count(*)::text from settlement_statements where organization_id=$1 and source_type='synthetic_performance_fixture' and status='posted') settlement_rows,
+        (select count(*)::text from settlement_lines sl join settlement_statements ss on ss.organization_id=sl.organization_id and ss.id=sl.settlement_statement_id where ss.organization_id=$1 and ss.source_type='synthetic_performance_fixture' and ss.status='posted') settlement_lines,
+        (select count(*)::text from settlement_statements ss where ss.organization_id=$1 and ss.source_type='synthetic_performance_fixture' and ss.status='posted' and not exists(select 1 from settlement_lines sl where sl.organization_id=ss.organization_id and sl.settlement_statement_id=ss.id)) zero_line_statements,
+        (select count(*)::text from settlement_statements ss where ss.organization_id=$1 and ss.source_type='synthetic_performance_fixture' and ss.status='posted' and (
+          ss.source_linehaul_control_cents is distinct from coalesce((select sum(f.linehaul_cents) from freight_transactions f where f.organization_id=ss.organization_id and f.settlement_statement_id=ss.id),0)
+          or ss.source_accessorial_control_cents is distinct from coalesce((select sum(f.accessorial_cents) from freight_transactions f where f.organization_id=ss.organization_id and f.settlement_statement_id=ss.id),0)
+        )) freight_control_mismatches,
+        (select count(*)::text from settlement_statements ss join lateral (
+          select coalesce(sum(sl.amount_cents) filter (where sl.line_type='linehaul_revenue'),0) linehaul,
+                 coalesce(sum(sl.amount_cents) filter (where sl.line_type='accessorial_pass_through'),0) accessorial,
+                 coalesce(sum(sl.amount_cents) filter (where sl.line_type='contractor_compensation'),0) compensation,
+                 coalesce(sum(sl.amount_cents) filter (where sl.line_type in ('tractor_payment','trailer_rental','irp_charge','eld_charge','fuel_administration_charge','insurance_charge','ifta_administration_charge','supplemental_insurance_charge','ancillary_service_charge','authorized_deduction','maintenance_reserve_contribution','tire_reserve_contribution','escrow_contribution','adjustment_debit')),0) deduction_signed
+            from settlement_lines sl
+           where sl.organization_id=ss.organization_id and sl.settlement_statement_id=ss.id
+        ) line_totals on true
+         where ss.organization_id=$1 and ss.source_type='synthetic_performance_fixture' and ss.status='posted'
+           and (line_totals.linehaul<>ss.gross_linehaul_cents or line_totals.accessorial<>ss.accessorial_pass_through_cents or line_totals.compensation<>ss.contractor_compensation_cents or line_totals.deduction_signed<>-ss.total_deductions_cents)) settlement_line_math_mismatches,
         (select count(*)::text from settlement_statements where organization_id=$1 and source_type='synthetic_performance_fixture' and status='posted' and journal_entry_id is null) unjournaled_settlement_rows`,
       [organizationId]
     ));
@@ -32,6 +48,10 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     expect(Number(row.metric_results)).toBeGreaterThan(10000);
     expect(Number(row.equipment_assignments)).toBe(60);
     expect(Number(row.settlement_rows)).toBe(338);
+    expect(Number(row.settlement_lines)).toBeGreaterThanOrEqual(Number(row.settlement_rows) * 3);
+    expect(Number(row.zero_line_statements)).toBe(0);
+    expect(Number(row.freight_control_mismatches)).toBe(0);
+    expect(Number(row.settlement_line_math_mismatches)).toBe(0);
     expect(Number(row.unjournaled_settlement_rows)).toBe(0);
   });
 
