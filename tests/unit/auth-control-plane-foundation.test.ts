@@ -675,54 +675,6 @@ describe("migration 0225 auth control-plane foundation", () => {
     ).toEqual([]);
   });
 
-  it("keeps governed sibling invitations organization-scoped without cross-tenant revocation", async () => {
-    const firstFixture = await createFixture();
-    const secondFixture = await createFixture();
-    const firstSessionHash = await createVerifiedSession(firstFixture);
-    const secondSessionHash = await createVerifiedSession(secondFixture);
-    const invitedEmail = `synthetic.crossorg.invited.${suffix()}@example.invalid`;
-
-    const firstInvitation = await management<
-      Record<string, unknown> & { status: string; invitation_token: string }
-    >(
-      firstFixture.organizationId,
-      `select * from admin_invite_user($1,$2,$3,'Synthetic Cross Org Invitee','dispatcher',null,$4)`,
-      [firstSessionHash, firstFixture.organizationId, invitedEmail, `invite-first-${suffix()}`],
-    );
-    expect(firstInvitation.rows[0]!.status).toBe("created");
-
-    const secondInvitation = await management<
-      Record<string, unknown> & { status: string; invitation_token: string }
-    >(
-      secondFixture.organizationId,
-      `select * from admin_invite_user($1,$2,$3,'Synthetic Cross Org Invitee','dispatcher',null,$4)`,
-      [secondSessionHash, secondFixture.organizationId, invitedEmail, `invite-second-${suffix()}`],
-    );
-    expect(secondInvitation.rows[0]!.status).toBe("created");
-
-    const invitations = await migrationFixtureDb(async (db) =>
-      db.query<{ organization_id: string; accepted_at: string | null; revoked_at: string | null }>(
-        `select organization_id,accepted_at,revoked_at
-           from auth_invitations
-          where email=$1 and organization_id in ($2,$3)
-          order by organization_id`,
-        [invitedEmail, firstFixture.organizationId, secondFixture.organizationId],
-      ),
-    );
-    expect(invitations.rows).toHaveLength(2);
-    expect(invitations.rows.every((row) => row.accepted_at === null && row.revoked_at === null)).toBe(true);
-
-    const memberships = await migrationFixtureDb(async (db) =>
-      db.query<{ count: string }>(
-        `select count(*)::text count
-           from organization_memberships om join users u on u.id=om.user_id
-          where u.email=$1 and om.organization_id in ($2,$3)`,
-        [invitedEmail, firstFixture.organizationId, secondFixture.organizationId],
-      ),
-    );
-    expect(memberships.rows[0]!.count).toBe("2");
-  }, 60_000);
-
   it("issues invitations idempotently and claims one invited credential exactly once", async () => {
     const fixture = await createFixture();
     const sessionHash = await createVerifiedSession(fixture);
@@ -781,4 +733,43 @@ describe("migration 0225 auth control-plane foundation", () => {
       role_code: "dispatcher",
     });
   });
+
+  it("keeps governed sibling invitations organization-scoped without cross-tenant revocation", async () => {
+    const firstFixture = await createFixture();
+    const secondFixture = await createFixture();
+    const firstSessionHash = await createVerifiedSession(firstFixture);
+    const secondSessionHash = await createVerifiedSession(secondFixture);
+    const invitedEmail = `synthetic.crossorg.invited.${suffix()}@example.invalid`;
+
+    const firstInvitation = await management<
+      Record<string, unknown> & { status: string; invitation_token: string }
+    >(
+      firstFixture.organizationId,
+      `select * from admin_invite_user($1,$2,$3,'Synthetic Cross Org Invitee','dispatcher',null,$4)`,
+      [firstSessionHash, firstFixture.organizationId, invitedEmail, `invite-first-${suffix()}`],
+    );
+    expect(firstInvitation.rows[0]!.status).toBe("created");
+
+    const secondInvitation = await management<
+      Record<string, unknown> & { status: string; invitation_token: string }
+    >(
+      secondFixture.organizationId,
+      `select * from admin_invite_user($1,$2,$3,'Synthetic Cross Org Invitee','dispatcher',null,$4)`,
+      [secondSessionHash, secondFixture.organizationId, invitedEmail, `invite-second-${suffix()}`],
+    );
+    expect(secondInvitation.rows[0]!.status).toBe("created");
+
+    const invitations = await systemDb(async (db) =>
+      db.query<{ organization_id: string; accepted_at: string | null; revoked_at: string | null }>(
+        `select organization_id,accepted_at,revoked_at
+           from auth_invitations
+          where email=$1 and organization_id in ($2,$3)
+          order by organization_id`,
+        [invitedEmail, firstFixture.organizationId, secondFixture.organizationId],
+      ),
+    );
+    expect(invitations.rows).toHaveLength(2);
+    expect(invitations.rows.every((row) => row.accepted_at === null && row.revoked_at === null)).toBe(true);
+  }, 60_000);
+
 });

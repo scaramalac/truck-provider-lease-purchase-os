@@ -338,7 +338,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "gatec-014",
     file: "tests/unit/auth-security.test.ts",
-    line: 245,
+    line: 257,
     sqlSha256: "31db35097e2f828932b0478c111c1ea5ba9d263f37439e1b95adb34d23fc64c2",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -356,7 +356,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "gatec-015",
     file: "tests/unit/auth-security.test.ts",
-    line: 281,
+    line: 293,
     sqlSha256: "df0871406fdd7a3cd6b2cb13de285f75a57dbe010d4d1b861fab0d6bd374a7a2",
     wrapper: "migrationFixtureDb",
     targetTables: ["users", "password_reset_tokens"],
@@ -374,7 +374,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "gatec-016",
     file: "tests/unit/auth-security.test.ts",
-    line: 289,
+    line: 301,
     sqlSha256: "df0871406fdd7a3cd6b2cb13de285f75a57dbe010d4d1b861fab0d6bd374a7a2",
     wrapper: "migrationFixtureDb",
     targetTables: ["users", "password_reset_tokens"],
@@ -436,7 +436,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "gatec-019",
     file: "tests/unit/auth-security.test.ts",
-    line: 344,
+    line: 356,
     sqlSha256: "a9ac79a73a03631a4740cef523240bd69fc5696c34a08cbdf23f577da60c5413",
     wrapper: "migrationFixtureDb",
     targetTables: ["permissions"],
@@ -4395,7 +4395,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-217",
     file: "tests/unit/auth-security.test.ts",
-    line: 236,
+    line: 248,
     sqlSha256: "76ea3a887e4785d3caaecb71fdc335c66926a501a0e2168e77960a41fe83af65",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -4413,7 +4413,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-218",
     file: "tests/unit/auth-security.test.ts",
-    line: 239,
+    line: 251,
     sqlSha256: "4e87f90e2ffaac48fcff7f36ad378df16e8b85f098eddc873a120ee1b7db18c7",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -4431,7 +4431,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-219",
     file: "tests/unit/auth-security.test.ts",
-    line: 263,
+    line: 275,
     sqlSha256: "8a5c2eedd6a5311e3e794073e915e7806c9c03b4a54b819e63aa906fd0627141",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -4449,7 +4449,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-220",
     file: "tests/unit/auth-security.test.ts",
-    line: 265,
+    line: 277,
     sqlSha256: "7c60088998ae25db5488bce0947e29750a0bc68c61569e4233b056ee4b5ed8d2",
     wrapper: "migrationFixtureDb",
     targetTables: ["users"],
@@ -4467,7 +4467,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-221",
     file: "tests/unit/auth-security.test.ts",
-    line: 269,
+    line: 281,
     sqlSha256: "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
     wrapper: "migrationFixtureDb",
     targetTables: ["auth_sessions"],
