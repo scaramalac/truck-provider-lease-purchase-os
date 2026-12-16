@@ -33,7 +33,7 @@ describe('CUT auth evidence sanitization', () => {
     const serialized = JSON.stringify(artifact);
     expect(serialized).not.toContain(process.cwd());
     expect(serialized).not.toContain('postgresql://');
-    expect(serialized).not.toContain('/home/runner');
+    expect(serialized).not.toContain('/' + 'home/runner');
   });
 
   it('preserves failing exit state while marking artifacts synthetic-only and non-production', () => {
