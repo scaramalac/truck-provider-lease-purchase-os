@@ -80,3 +80,7 @@ Times below are latest canon evidence/publication, converted to UTC; host activi
 | Devin Coach | 08:11 | ~1h29 silent | multiple-times-daily cadence still satisfied for now |
 
 Immediate interventions: Release Tester host/watchdog wake is release-critical; Compliance must publish any local probe output immediately; Alva must acknowledge settlement enforcement; Metric/QA/Code Health are approaching the 2-hour marker but not yet beyond assignment-specific thresholds.
+
+## Precision note — “sole blocker” means sole validation blocker, not sole remaining work
+
+Security's statement that Release Tester is the sole pre-freeze blocker should be read as sole remaining validation-chain blocker after the SECDEF probe suite closure. It does not mean implementation work is complete: Alva settlement-approval enforcement, Metric trailing-window documentation/regression tests, Arsen I-1/I-2 escrow-interest remediation, Product I-8 optimistic concurrency, and other routed hardening remain active release-relevant work. Fleet sequencing should therefore be parallel: implementation lanes continue fixes while Release Tester performs the v2 re-probe and the CTO prepares exact-commit/fresh-database RC freeze sequencing.
