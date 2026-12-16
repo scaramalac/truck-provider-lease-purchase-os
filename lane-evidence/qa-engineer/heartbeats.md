@@ -13,3 +13,4 @@
 2026-12-16T11:37:20Z item-2 area-3 status=complete equipment-group action boundary suite pushed in 4a4e81f; evidence=equipment-group-actions-validation.md; next=financial-scenario-lifecycle
 2026-12-16T11:42:22Z item-2 area-4 status=in-progress financial-scenario lifecycle coverage started; current implementation includes row_version optimistic concurrency; designing exact save/approve/archive/delete boundary matrix
 2026-12-16T12:03:42Z item-2 area-4 status=validation-pass financial-scenario lifecycle suite exact 8/8 pass plus 20/20 domain pair; typecheck/eslint/Gate-C/secrets/host-path/CI scans exit 0; preparing direct evidence commit then rebase
+2026-12-16T12:17:27Z item-2 area-4 status=complete financial-scenario lifecycle boundary suite pushed in 1d57cb9; evidence=financial-scenario-lifecycle-validation.md; next=ancillary-catalog-transformation
