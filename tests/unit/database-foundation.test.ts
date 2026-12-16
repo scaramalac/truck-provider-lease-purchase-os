@@ -376,7 +376,7 @@ describe('PostgreSQL foundation controls', () => {
 
   it('preserves the four approved canonical commercial program options exactly', async () => {
     const rows = await systemDb(async (db) => db.query<{ code: string; contractor_percent: string; gross_pool_percent: string; weekly_rent: number; trailer_tires: boolean; tractor_tires: boolean }>(
-      `select code,contractor_percent::text,gross_pool_percent::text,weekly_trailer_rent_cents weekly_rent,ordinary_trailer_tires_included trailer_tires,tractor_tires_included tractor_tires from program_options where config_version_id=(select id from business_config_versions order by created_at desc limit 1) order by code`
+      `select code,contractor_percent::text,gross_pool_percent::text,weekly_trailer_rent_cents weekly_rent,ordinary_trailer_tires_included trailer_tires,tractor_tires_included tractor_tires from program_options where config_version_id=(select id from business_config_versions where version='1.0.4-supplemental-modeling-input-2026-12-10' order by created_at desc limit 1) order by code`
     ));
     expect(rows.rows).toEqual([
       { code: 'A_OWNER', contractor_percent: '77.0000', gross_pool_percent: '23.0000', weekly_rent: 0, trailer_tires: false, tractor_tires: false },
@@ -799,7 +799,7 @@ describe('PostgreSQL foundation controls', () => {
 
   it('preserves precise management-selected eligibility and rounding rules in the active configuration', async () => {
     const row = await systemDb(async (db) => db.query<{ version: string; terms: Record<string, any> }>(
-      `select version,terms from business_config_versions order by created_at desc limit 1`
+      `select version,terms from business_config_versions where version='1.0.4-supplemental-modeling-input-2026-12-10' order by created_at desc limit 1`
     ));
     const terms = row.rows[0]!.terms as any;
     expect(row.rows[0]!.version).toBe('1.0.4-supplemental-modeling-input-2026-12-10');

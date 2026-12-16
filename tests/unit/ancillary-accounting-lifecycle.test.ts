@@ -48,10 +48,16 @@ describe('ancillary accounting lifecycle validation', () => {
           [organizationId, election.rows[0]!.id, contractorId, service.rows[0]!.id, responsible.id, `INV-${serviceKey}`, document.rows[0]!.id, `src-${serviceKey}`]
         );
         await db.query(`update ancillary_service_charge_events set status='authorized' where organization_id=$1 and id=$2`, [organizationId, charge.rows[0]!.id]);
+        // Non-overlapping active periods per contractor are database-enforced canon:
+        // derive a far-past unique window per run (tag) and per category (index) so the
+        // fixture never collides with seed occupancy or prior-run leftovers.
+        const weekOffsetDays = ((parseInt(tag, 16) % 200) + index) * 7;
+        const windowStart = new Date(Date.UTC(2020, 0, 6) + weekOffsetDays * 86_400_000).toISOString().slice(0, 10);
+        const windowEnd = new Date(Date.UTC(2020, 0, 6) + (weekOffsetDays + 6) * 86_400_000).toISOString().slice(0, 10);
         const statement = await db.query<{ id: string }>(
           `insert into settlement_statements(organization_id,contractor_id,period_start,period_end,status,gross_linehaul_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,synthetic)
-           values($1,$2,date '2026-01-05',date '2026-01-11','draft',100000,77000,5000,72000,'synthetic_ancillary_validation',$3,true) returning id`,
-          [organizationId, contractorId, `settlement-${serviceKey}`]
+           values($1,$2,$4::date,$5::date,'draft',100000,77000,5000,72000,'synthetic_ancillary_validation',$3,true) returning id`,
+          [organizationId, contractorId, `settlement-${serviceKey}`, windowStart, windowEnd]
         );
         const line = await db.query<{ id: string }>(
           `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,source_reference,supporting_document_id,authorization_document_id,contractual_basis,ancillary_service_charge_event_id,waterfall_tier)

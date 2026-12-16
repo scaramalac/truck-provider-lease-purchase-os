@@ -84,6 +84,15 @@ export async function createSettlementDraftAction(formData: FormData) {
         [context.organizationId, contractorId, periodStart, periodEnd, baseSourceReference]
       );
       if (Number(priorStatements.rows[0]?.open ?? 0) > 0) redirect('/settlements?error=duplicate-settlement');
+      const overlappingPeriods = await db.query<{ id: string }>(
+        `select id
+           from settlement_statements
+          where organization_id=$1 and contractor_id=$2 and status not in ('corrected','void')
+            and period_start<=$4::date and period_end>=$3::date
+          limit 1`,
+        [context.organizationId, contractorId, periodStart, periodEnd]
+      );
+      if (overlappingPeriods.rows.length) redirect('/settlements?error=overlapping-settlement-period');
       const priorCount = Number(priorStatements.rows[0]?.total ?? 0);
       const sourceReference = priorCount === 0 ? baseSourceReference : `${baseSourceReference}-reissue-${priorCount + 1}`;
       const contract = await db.query<{ contractor_percent: string; weekly_trailer_rent_cents: number; program_option_code: string | null }>(
@@ -180,13 +189,20 @@ export async function createSettlementDraftAction(formData: FormData) {
         `select pg_advisory_xact_lock(hashtextextended($1, 241))`,
         [`settlement-floor-deferral-contractor:${context.organizationId}:${contractorId}`]
       );
+      // Temporal maturity: a deferral becomes recoupable only in settlement weeks
+      // strictly later than its origin week. Later- or same-week-originated deferrals
+      // are not swept at all — the append-only trigger remains the fail-closed backstop.
       const openFloorDeferrals = await db.query<{ deferral_id: string; amount_outstanding_cents: string }>(
-        `select settlement_floor_deferral_id deferral_id,amount_outstanding_cents::text
-           from settlement_floor_deferral_open_balances
-          where organization_id=$1 and contractor_id=$2 and amount_outstanding_cents>0
-            and dispute_status<>'disputed_frozen'
-          order by created_at,settlement_floor_deferral_id`,
-        [context.organizationId, contractorId]
+        `select balances.settlement_floor_deferral_id deferral_id,balances.amount_outstanding_cents::text
+           from settlement_floor_deferral_open_balances balances
+           join settlement_statements origin_ss
+             on origin_ss.organization_id=balances.organization_id
+            and origin_ss.id=balances.origin_settlement_statement_id
+          where balances.organization_id=$1 and balances.contractor_id=$2 and balances.amount_outstanding_cents>0
+            and balances.dispute_status<>'disputed_frozen'
+            and origin_ss.period_start < $3::date
+          order by balances.created_at,balances.settlement_floor_deferral_id`,
+        [context.organizationId, contractorId, periodStart]
       );
       const calculated = calculateSettlement({
         grossLinehaulCents: grossLinehaul,
@@ -371,6 +387,24 @@ export async function createSettlementDraftAction(formData: FormData) {
   redirect('/settlements?draft=created');
 }
 
+async function assertRecoupmentLineEventCorrespondence(db: { query: (text: string, params?: unknown[]) => Promise<{ rows: { id: string }[] }> }, organizationId: string, settlementId: string) {
+  const orphans = await db.query(
+    `select sl.id
+       from settlement_lines sl
+       left join settlement_floor_deferral_events events
+         on events.organization_id=sl.organization_id
+        and events.settlement_line_id=sl.id
+        and events.event_type='recoupment'
+      where sl.organization_id=$1
+        and sl.settlement_statement_id=$2
+        and sl.line_type='protected_floor_recoupment'
+      group by sl.id
+      having count(events.id) <> 1`,
+    [organizationId, settlementId]
+  );
+  if (orphans.rows.length) throw new Error('every protected-floor recoupment settlement line requires exactly one matching recoupment ledger event');
+}
+
 export async function approveSettlementAction(formData: FormData) {
   const context = await requirePermission('settlement.approve');
   const settlementId = requiredString(formData, 'settlementId');
@@ -380,6 +414,7 @@ export async function approveSettlementAction(formData: FormData) {
     const existing = await db.query<{ status: string; net_settlement_cents: string; prepared_by: string | null }>(`select status,net_settlement_cents::text,prepared_by from settlement_statements where id=$1 and organization_id=$2 for update`, [settlementId, context.organizationId]);
     const row = existing.rows[0];
     if (!row || !['draft', 'pending_review'].includes(row.status)) redirect('/settlements?error=not-approvable');
+    await assertRecoupmentLineEventCorrespondence(db, context.organizationId, settlementId);
     if (row.prepared_by === context.session.userId) redirect('/settlements?error=separation-of-duties');
     if (Number(row.net_settlement_cents) < 0 && !['carrier_receivable', 'deduct_future_settlement'].includes(negativeHandling ?? '')) redirect('/settlements?error=negative-handling-required');
     const unresolvedReconciliations = await db.query<{ count: string }>(
@@ -990,6 +1025,141 @@ export async function reverseSettlementAction(formData: FormData) {
   redirect('/settlements?reversed=1');
 }
 
+export async function voidSettlementDraftAction(formData: FormData) {
+  const context = await requirePermission('settlement.draft');
+  const settlementId = requiredString(formData, 'settlementId');
+  const reason = requiredString(formData, 'voidReason');
+  if (!isUuidString(settlementId)) redirect('/settlements?error=not-voidable');
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+    const statementResult = await db.query<{ id: string; contractor_id: string; status: string; journal_entry_id: string | null }>(
+      `select id,contractor_id,status,journal_entry_id from settlement_statements where id=$1 and organization_id=$2 for update`,
+      [settlementId, context.organizationId]
+    );
+    const statement = statementResult.rows[0];
+    if (!statement || !['draft', 'pending_review', 'approved'].includes(statement.status) || statement.journal_entry_id) redirect('/settlements?error=not-voidable');
+    const recoupments = await db.query<{ id: string; settlement_floor_deferral_id: string; amount_cents: string; source_reference: string }>(
+      `select id,settlement_floor_deferral_id,amount_cents::text,source_reference
+         from settlement_floor_deferral_events
+        where organization_id=$1 and settlement_statement_id=$2 and event_type='recoupment'
+        order by created_at,id`,
+      [context.organizationId, settlementId]
+    );
+    for (const recoupment of recoupments.rows) {
+      await db.query(
+        `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,event_type,amount_cents,reason,source_reference,synthetic)
+         values($1,$2,$3,'recoupment_reversal',$4,$5,$6,true)`,
+        [context.organizationId, statement.contractor_id, recoupment.settlement_floor_deferral_id, Number(recoupment.amount_cents), `Draft settlement voided — recoupment never became economically effective: ${reason}`, `${recoupment.source_reference}:void-reversal`]
+      );
+    }
+    const originatedDeferrals = await db.query<{ id: string; amount_cents: string; net_recouped_cents: string; net_reduction_cents: string }>(
+      `select d.id,d.amount_cents::text,
+              coalesce(sum(case when events.event_type='recoupment' then events.amount_cents
+                                when events.event_type='recoupment_reversal' then -events.amount_cents
+                                else 0 end),0)::text net_recouped_cents,
+              coalesce(sum(case when events.event_type in ('recoupment','waiver','deferral_cancellation') then events.amount_cents
+                                when events.event_type='recoupment_reversal' then -events.amount_cents
+                                else 0 end),0)::text net_reduction_cents
+         from settlement_floor_deferrals d
+         left join settlement_floor_deferral_events events
+           on events.organization_id=d.organization_id
+          and events.settlement_floor_deferral_id=d.id
+        where d.organization_id=$1 and d.origin_settlement_statement_id=$2
+        group by d.id,d.amount_cents
+        order by d.created_at,d.id`,
+      [context.organizationId, settlementId]
+    );
+    for (const deferral of originatedDeferrals.rows) {
+      // Reverse-order unwinding must remain operable: recoupments reversed by the
+      // voiding of later settlements carry no remaining economic effect, so only
+      // UNREVERSED recoupment blocks cancellation. Cancellation retire exactly the
+      // outstanding balance, which already reflects waivers and reversal restorations.
+      if (Number(deferral.net_recouped_cents) > 0) throw new Error('settlement void blocked: a protected-floor deferral originated by this draft has unreversed recoupment events from later settlements; void or correct those settlements first');
+      const outstandingCents = Number(deferral.amount_cents) - Number(deferral.net_reduction_cents);
+      if (outstandingCents <= 0) continue;
+      await db.query(
+        `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,event_type,amount_cents,reason,source_reference,synthetic)
+         values($1,$2,$3,'deferral_cancellation',$4,$5,$6,true)`,
+        [context.organizationId, statement.contractor_id, deferral.id, outstandingCents, `Origin draft settlement voided — deferral never became economically effective: ${reason}`, `deferral-cancellation-${deferral.id}:void`]
+      );
+    }
+    const ancillaryRestorations = await db.query<{ id: string }>(
+      `update ancillary_service_charge_events charge
+          set status='authorized',settlement_line_id=null,updated_at=now()
+         from settlement_lines sl
+        where sl.organization_id=charge.organization_id
+          and sl.settlement_statement_id=$2
+          and sl.ancillary_service_charge_event_id=charge.id
+          and charge.organization_id=$1
+          and charge.status='invoiced'
+        returning charge.id`,
+      [context.organizationId, settlementId]
+    );
+    await db.query(`update settlement_statements set status='void' where id=$1 and organization_id=$2`, [settlementId, context.organizationId]);
+    await auditLog({ organizationId: context.organizationId, contractorId: statement.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.draft_voided', entityType: 'settlement_statement', entityId: settlementId, afterHash: objectHash({ reversedRecoupments: recoupments.rows.length, cancelledDeferrals: originatedDeferrals.rows.length, restoredAncillaryCharges: ancillaryRestorations.rows.length, reason }) }, db);
+  });
+  redirect('/settlements?voided=1');
+}
+
+export async function transitionFloorDeferralDisputeAction(formData: FormData) {
+  const context = await requirePermission('settlement.correct');
+  const deferralId = requiredString(formData, 'deferralId');
+  const targetStatus = requiredString(formData, 'disputeStatus');
+  const reason = requiredString(formData, 'disputeReason');
+  const disputeOutcome = optionalString(formData, 'disputeOutcome');
+  if (!isUuidString(deferralId) || !['disputed_frozen', 'finally_determined'].includes(targetStatus)) redirect('/settlements?error=invalid-dispute-transition');
+  // Canon outcome mapping (CTO corrected doctrine): final determination requires the
+  // mutually exclusive outcome; a freeze must never carry one.
+  if (targetStatus === 'finally_determined' && !['contractor_caused', 'not_contractor_caused'].includes(disputeOutcome ?? '')) redirect('/settlements?error=dispute-outcome-required');
+  if (targetStatus === 'disputed_frozen' && disputeOutcome) redirect('/settlements?error=invalid-dispute-transition');
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId, userId: context.session.userId }, async (db) => {
+    const deferral = await db.query<{ id: string; contractor_id: string }>(
+      `select id,contractor_id from settlement_floor_deferrals where id=$1 and organization_id=$2`,
+      [deferralId, context.organizationId]
+    );
+    if (!deferral.rows[0]) redirect('/settlements?error=deferral-not-found');
+    const sourceReference = `dispute-transition-${deferralId}-${targetStatus}`;
+    const existing = await db.query<{ id: string }>(
+      `select id from settlement_floor_deferral_dispute_events where organization_id=$1 and source_reference=$2`,
+      [context.organizationId, sourceReference]
+    );
+    if (!existing.rows[0]) {
+      await db.query(
+        `insert into settlement_floor_deferral_dispute_events(organization_id,contractor_id,settlement_floor_deferral_id,dispute_status,determination_outcome,reason,source_reference,synthetic)
+         values($1,$2,$3,$4,$5,$6,$7,true)`,
+        [context.organizationId, deferral.rows[0]!.contractor_id, deferralId, targetStatus, targetStatus === 'finally_determined' ? disputeOutcome : null, reason, sourceReference]
+      );
+      // not_contractor_caused write-off: the remaining balance is cancelled exactly,
+      // never recouped. contractor_caused needs no ledger effect — recoupment
+      // eligibility is restored by the derived status leaving the frozen state.
+      if (targetStatus === 'finally_determined' && disputeOutcome === 'not_contractor_caused') {
+        const balance = await db.query<{ amount_cents: string; net_reduction_cents: string }>(
+          `select d.amount_cents::text,
+                  coalesce(sum(case when e.event_type in ('recoupment','waiver','deferral_cancellation') then e.amount_cents
+                                    when e.event_type='recoupment_reversal' then -e.amount_cents
+                                    else 0 end),0)::text net_reduction_cents
+             from settlement_floor_deferrals d
+             left join settlement_floor_deferral_events e
+               on e.organization_id=d.organization_id
+              and e.settlement_floor_deferral_id=d.id
+            where d.organization_id=$1 and d.id=$2
+            group by d.id,d.amount_cents`,
+          [context.organizationId, deferralId]
+        );
+        const outstandingCents = Number(balance.rows[0]!.amount_cents) - Number(balance.rows[0]!.net_reduction_cents);
+        if (outstandingCents > 0) {
+          await db.query(
+            `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,event_type,amount_cents,reason,source_reference,synthetic)
+             values($1,$2,$3,'deferral_cancellation',$4,$5,$6,true)`,
+            [context.organizationId, deferral.rows[0]!.contractor_id, deferralId, outstandingCents, `Dispute finally determined not contractor-caused — remaining balance written off, never recouped: ${reason}`, `dispute-cancellation-${deferralId}`]
+          );
+        }
+      }
+    }
+    await auditLog({ organizationId: context.organizationId, contractorId: deferral.rows[0]!.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'settlement.floor_deferral_dispute_transition', entityType: 'settlement_floor_deferral', entityId: deferralId, afterHash: objectHash({ targetStatus, reason }) }, db);
+  });
+  redirect('/settlements?dispute-transition=recorded');
+}
+
 export async function postSettlementAction(formData: FormData) {
   const context = await requirePermission('settlement.post');
   const settlementId = requiredString(formData, 'settlementId');
@@ -1001,6 +1171,7 @@ export async function postSettlementAction(formData: FormData) {
     );
     const statement = statementResult.rows[0];
     if (!statement || statement.status !== 'approved' || statement.journal_entry_id) redirect('/settlements?error=not-postable');
+    await assertRecoupmentLineEventCorrespondence(db, context.organizationId, settlementId);
     const entity = await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Truck Provider LLC' limit 1`, [context.organizationId]);
     const legalEntityId = entity.rows[0]?.id;
     if (!legalEntityId) throw new Error('Truck Provider legal entity missing');

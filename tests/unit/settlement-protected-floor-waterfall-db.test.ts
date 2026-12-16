@@ -157,7 +157,7 @@ describe('protected-floor waterfall database controls', () => {
          values($1,$2,$3,$4,$5,'recoupment',100,$6,true)`,
         [fixture.organizationId, fixture.contractorId, fixture.deferralId, fixture.originStatementId, sameWeekLine.rows[0]!.id, `${tag}-same-week-event`]
       );
-    })).rejects.toThrow(/future settlement/);
+    })).rejects.toThrow(/strictly later than its origin week/);
 
     await expect(systemDb(async (db) => db.query(
       `insert into settlement_floor_deferral_events(organization_id,contractor_id,settlement_floor_deferral_id,event_type,amount_cents,reason,source_reference,synthetic)

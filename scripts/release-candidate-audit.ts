@@ -571,6 +571,52 @@ async function main() {
       prohibitedSecurityEscrowRows ? 'Apply the protected-floor waterfall migration and investigate any security-escrow rows before financial signoff; do not delete historical evidence.' : undefined
     ));
 
+    // OBS-SW-1 disposition: application-computed statement floor columns are
+    // cross-checked against settlement-line sums and gross linehaul so a single
+    // application arithmetic defect cannot write internally consistent but
+    // canon-wrong floor/cash values without an RC-audit failure. Scope is the
+    // production-canonical population (synthetic=false): direct-insert fixture
+    // rows are controlled probes, not engine output, and carry no identity obligation.
+    const floorColumnDefects = await scalar(db, `with line_sums as (
+      select sl.organization_id,sl.settlement_statement_id,sum(sl.amount_cents) waterfall_deduction_cents
+        from settlement_lines sl
+       where sl.waterfall_tier is not null
+         and sl.line_type <> 'protected_floor_recoupment'
+       group by sl.organization_id,sl.settlement_statement_id
+    ), expectations as (
+      select ss.id,ss.organization_id,
+             case when ss.protected_floor_applied
+                  then (ss.gross_linehaul_cents * 1000 + 5000) / 10000
+                  else 0 end expected_floor_cents,
+             ss.contractor_compensation_cents + coalesce(line_sums.waterfall_deduction_cents, 0) expected_cash_before_recoupment_cents
+        from settlement_statements ss
+        left join line_sums
+          on line_sums.organization_id=ss.organization_id
+         and line_sums.settlement_statement_id=ss.id
+       where ss.status not in ('void','corrected')
+         and not ss.synthetic
+    )
+    select count(*)::text as count
+      from (
+        select expectations.id
+          from expectations
+          join settlement_statements ss on ss.id=expectations.id and ss.organization_id=expectations.organization_id
+         where ss.protected_floor_cents <> expectations.expected_floor_cents
+            or (ss.protected_floor_applied and ss.cash_before_recoupment_cents is distinct from expectations.expected_cash_before_recoupment_cents)
+            or (ss.protected_floor_applied and ss.protected_floor_recoupment_cap_cents <> greatest(0, ss.cash_before_recoupment_cents - ss.protected_floor_cents) / 4)
+            or (not ss.protected_floor_applied and ss.protected_floor_recoupment_cap_cents <> 0)
+      ) floor_column_defects`);
+    checks.push(check(
+      'FIN-005',
+      'Financial integrity',
+      floorColumnDefects ? 'fail' : 'pass',
+      floorColumnDefects
+        ? `${floorColumnDefects} settlement statements carry floor columns inconsistent with settlement-line sums or gross linehaul`
+        : 'Statement protected-floor columns exactly reconcile to settlement-line sums and gross linehaul',
+      `floor_column_defects=${floorColumnDefects}`,
+      floorColumnDefects ? 'Investigate application arithmetic or direct data tampering before release; the database trigger capacity enforcement is only as strong as these columns.' : undefined
+    ));
+
     const expectedManifestEntries = (JSON.parse(readFileSync(path.join(process.cwd(), 'legal-package/phase11-legal-document-manifest.json'), 'utf8')) as { documents: unknown[] }).documents.length;
     const manifestCount = await scalar(db, 'select count(*)::text as count from legal_document_manifest_entries');
     const legalWorkflowCount = await scalar(db, 'select count(*)::text as count from legal_workflow_instances');

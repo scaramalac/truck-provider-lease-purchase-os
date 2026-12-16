@@ -113,10 +113,15 @@ async function createPassThroughFixture(tag: string, input: { inferredLegacy?: b
     let settlementStatementId: string | null = null;
     let settlementLineId: string | null = null;
     if (input.withPostedSettlement) {
+      // Non-overlapping active periods per contractor are database-enforced canon:
+      // a far-past run-unique window never collides with seed occupancy or prior runs.
+      const weekOffsetDays = (parseInt(tag, 16) % 200) * 7;
+      const windowStart = new Date(Date.UTC(2020, 0, 6) + weekOffsetDays * 86_400_000).toISOString().slice(0, 10);
+      const windowEnd = new Date(Date.UTC(2020, 0, 6) + (weekOffsetDays + 6) * 86_400_000).toISOString().slice(0, 10);
       const statement = await db.query<{ id: string }>(
         `insert into settlement_statements(organization_id,contractor_id,contract_instance_id,period_start,period_end,status,gross_linehaul_cents,accessorial_pass_through_cents,contractor_compensation_cents,total_deductions_cents,net_settlement_cents,source_type,source_reference,approved_by,approved_at,synthetic)
-         values($1,$2,$3,current_date-7,current_date-1,'posted',0,0,0,700,-700,'synthetic',$4,$5,now(),true) returning id`,
-        [organizationId, contractorId, contractInstanceId, `boundary-pass-settlement-${tag}`, ownerId]
+         values($1,$2,$3,$6::date,$7::date,'posted',0,0,0,700,-700,'synthetic',$4,$5,now(),true) returning id`,
+        [organizationId, contractorId, contractInstanceId, `boundary-pass-settlement-${tag}`, ownerId, windowStart, windowEnd]
       );
       settlementStatementId = statement.rows[0]!.id;
       const line = await db.query<{ id: string }>(

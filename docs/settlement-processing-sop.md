@@ -109,6 +109,18 @@ Control: reversal creates reversal journal entries in an open accounting period;
 Prohibition: editing or deleting posted financial records is prohibited absolutely (operator handbook rule 3).
 After reversal: create the corrected settlement through the normal draft/approve/post sequence (phases B–D), linking reason/evidence to the original.
 
+**E2. Void pre-posting drafts, never abandon them.**
+Screen/action: `voidSettlementDraftAction` on `/settlements` — void reason required, confirm-submit; available while a settlement is `draft`, `pending_review`, or `approved` and has no posted journal.
+Control: protected-floor recoupment and deferral facts are append-only and become economically effective at draft creation. Abandoning or superseding a draft without voiding leaves those facts in force permanently. Voiding writes exact compensating ledger events — a `recoupment_reversal` for every recoupment the draft consumed and a `deferral_cancellation` for every deferral it originated — and marks the statement `void` so the period becomes reusable for reissue.
+Ordering: overlapping settlement periods for the same contractor are prohibited while any overlapping statement is active. To reissue a corrected period, void the defective draft first, then create the replacement draft for the same period.
+Stop-work: void blocked because an originated deferral already has ledger events from later settlements — void or correct the later settlements first, in reverse chronological order.
+
+**E3. Protected-floor deferral disputes freeze collection, never edit history.**
+Action: `transitionFloorDeferralDisputeAction` (management correction permission) — target status and documented reason required.
+Control: dispute state is append-only lifecycle evidence, never a column edit. Recording `disputed_frozen` evidence freezes the deferral immediately: the database rejects every later recoupment against it while the dispute is pending, and the open-balance view derives the frozen state for management and contractor visibility. When the dispute process concludes, recording `finally_determined` ends the freeze and is terminal — no further transitions are possible. The lawful chain is exactly `not_disputed → disputed_frozen → finally_determined`; every other transition fails closed.
+Stop-work: any recoupment attempt against a frozen deferral; any dispute transition without documented evidence.
+
+
 ## Phase F — evidence filing (every cycle)
 
 **F1. File the cycle evidence package.**
