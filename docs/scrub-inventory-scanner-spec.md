@@ -3,7 +3,8 @@
 Status: implementation specification  
 Lane: ATLAS specification/docs  
 Date: 2026-12-15  
-Scope: canonical private repository, release candidates, generated artifacts, and any future scrubbed public export
+Scope: canonical private repository, release candidates, generated artifacts, and any future scrubbed public export  
+Boundary: this specification authorizes no scan, scrub, redaction, export, publication, or repository transfer. It defines detection requirements only; every export or publication decision remains separately gated, and scanner output never constitutes legal-privilege review, privacy-compliance certification, or production authorization.
 
 ## 1. Purpose
 
