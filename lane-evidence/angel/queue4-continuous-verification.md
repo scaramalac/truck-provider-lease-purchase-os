@@ -246,3 +246,17 @@ CTO formally folded alva's catch + closed design degrees of freedom — packet n
 4. `open→exception` carries NO attribution (triage ≠ disposition) — CHECK semantics preserved exactly.
 
 Viktor's appendix A has concrete 0244 DDL sketches (dispute-events table, view filter, trigger diffs, overlap trigger, post-time event generation + integrity assert, legacy neutralization, `reverses_event_id` pairing) — implementation-ready. The full design loop (pluto defects → noe reconstruction gap → viktor refinement → alva lifecycle catch → CTO freeze) was exemplary adversarial review; the packet is now genuinely complete rather than expediently minimal.
+
+## Cycle 2026-12-16 ~14:00 UTC — 12 commits; atlas R1+R2 landed, outcome-inversion caught, F-items adjudicated
+
+**CTO `cc4d864` — CORRECTED dispute-outcome mapping (alva inversion catch #2, binding).** Viktor's Appendix B had the canon semantics inverted: `contractor_caused` = contractor still owes = **collectible** (recoupment restored, floor doesn't shield); `not_contractor_caused` = cancellation path (write-off). Implementing the inverted mapping would write off canon-collectible debt — money-path semantic inversion, worst defect class. Alva caught it before implementation. Also: capacity filter must use the recouping statement's CURRENT status (post-correction events stop consuming). That's 2 material catches by the revived lane — the dead-lane call was wrong.
+
+**Atlas R1 output isolation `5d78ed2` — verified at source**: `shot(page, run, name)` requires the run object, collision-unique names (numeric suffix per run-scoped counter), hash-bound registration into `run.artifacts` via `packageArtifact`, run-scoped package dirs under `UAT_OUTPUT_DIR` (mandatory all runs, must be outside repo), `scratch/uat` fallbacks eliminated everywhere (line 205 fail-closed requirement + :542 storage-state throw). R1 closed in substance pending pluto review.
+
+**Atlas R2 `693e9fa` — `exec-g14-v2.mjs` exists and is real**: transaction-local mutation-gate probes (begin → `set_config(enforce_synthetic_legal_gates)` → mutation → rollback), exact error capture + post-rollback absence proof + exemption positive-control probe, machine verdicts. Dedicated fixture rows committed honestly (labeled arrangement). Meets the binding contract + CTO `b7a3289` ruling. My earlier R1/R3 residuals: R1 now closed; R3 try/finally still open (atlas's earlier comment-claim unchanged in this drop — recheck next cycle).
+
+**CTO F1/F2/F4 adjudications**: F2 → REPAIR (seed to 4+ consent-clean portal contractors, freeze-sequence input); F1 → DOCTRINE (user-separation is the control, role model correct as designed); F4 → classified product defect, post-freeze, explicitly not waived.
+
+**Viktor `ed6fc7f`** — design packet aligned to frozen CTO scope (void action, outcome encoding, two-hop open→exception, capacity pins).
+
+Standing flags: atlas R3–R7 remainder (R3 verified-open), arsen PF-RES repair (viktor 14:30 activation), F2 seed expansion (assigned QA/atlas), SECDEF signoff, guard-order acquisition variant, `sha256Text` non-migration, Q6. Resolved this cycle: R1, R2, outcome mapping, F1/F2/F4 adjudications.
