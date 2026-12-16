@@ -503,3 +503,10 @@ Standing flags: PF-RES final verification (probes + heavy green), atlas final-RC
 **Atlas `32b77b0`** — RC-G24 freeze-time emission: 51 UAT evidence files refreshed (G07-G14 + global), exact stderr/rejection captures + absent-gate controls per probe. Ordered-UAT assembly is executing.
 
 Standing flags: arsen closure pass (3 items + regression test), heavy green at exact tip, atlas full-52 ordered UAT at RC SHA, canon-compliance post-freeze, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
+
+## Cycle 2026-12-16 ~16:58 UTC — hygiene pass landed correctly
+
+- `f91a5ad`: signing-isolation expectation updated to include `settlement_floor_deferral_dispute_events` (40 — protected posture preserved, not weakened); freeze-seed-readiness reworked to `distinct on (c.legal_name)` minimum-semantics preserving ≥4 consent-clean requirement while admitting the expanded 10-subject seed.
+- Both match CTO dispositions exactly; no product-code touched.
+
+Awaiting: arsen F-1/F-2/F-3 closure pass (the last PF-RES implementation item).
