@@ -1,5 +1,6 @@
 # UAT-G12 execution evidence
 
+> **SUPERSESSION NOTICE (2026-12-16, atlas):** this record's fail-open disposition is exact-commit-pinned to `7a63e22` and is **stale at integration tip**. Pluto independently reproduced positive downloads for all 12 legal report/format combinations at `1d4b260`/`27fe183` (HTTP 200, nonzero bytes, hash-bound audit evidence — see `lane-evidence/pluto/g12-export-and-repair-verification-2026-12-16.md`), closing the credential-topology architecture question. The residual EXPORT-GUARD-ORDER-1 finding (bytes generated before guard evaluation) was remediated in `dcfc814`. A formal atlas-owned re-run at current tip is in progress and will supersede this artifact for RC-G24 reliance; this record is retained unchanged as the honest historical execution record of `7a63e22`.
 **Disposition:** fail-open (faithful negative finding — see analysis; core safety invariants hold)
 **Commit under test:** 7a63e227c73d7fdb564b1a3c5519b0060369cd5b
 **Environment:** lease_purchase_os_atlas, migrations through 0236, canonical seed, next-start production build, http://127.0.0.1:3110

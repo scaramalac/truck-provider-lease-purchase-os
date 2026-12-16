@@ -58,3 +58,5 @@ All 52 phase11 execution-gate UAT scripts executed against the synthetic applica
 | G14 | [uat-g14-evidence.md](uat-g14-evidence.md) |
 
 **Staleness transferability:** `lane-evidence/atlas/uat-staleness-impact-analysis.md` analyzes which verdicts transfer to integration tip vs require re-execution (G12 mandatory; G06-G10 + EG batch recommended; G14 invariant).
+
+**G12 supersession in progress (2026-12-16):** the `7a63e22`-pinned fail-open disposition is stale at tip — pluto reproduced positive downloads for all 12 export combinations at `1d4b260`/`27fe183`; EXPORT-GUARD-ORDER-1 remediated in `dcfc814`. Atlas-owned tip re-run in progress; the G12 evidence file carries a SUPERSESSION NOTICE. Disposition counts above remain the honest record of the original batch commit.
