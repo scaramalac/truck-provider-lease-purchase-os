@@ -193,3 +193,23 @@ The 12:12 table understated two lanes because it relied on lane-evidence commit 
 - CTO messages show CTO directly implemented `7cad329`; Arsen implemented the original validator `c6bef66` and additive strictness pins `7190f7a`. Ownership attribution should distinguish those deltas.
 
 This correction does not change the dead-lane assessment for Metric/Avatar/Compliance/Alva/Release Tester/Rob.
+
+## 12:36 UTC — post-adjudication coordination snapshot
+
+| Lane | Status | Evidence / accountability |
+|---|---|---|
+| CTO | **fresh/active** | `6493304` 12:31 product-critical release-scope dispositions |
+| Noe | **fresh/active** | `39b5fcd` 12:34 freeze matrix + fresh-DB waterfall corroboration |
+| Pluto | **fresh/active** | `85d8c0c` 12:26 scope analysis; now assigned protected-floor adversarial static review |
+| Angel | **fresh/active** | `725956e` 12:30 waterfall 16/16 independent verification |
+| Arsen | **fresh/active** | `b7a7e39` 12:31 heartbeat; waiver doctrine documented |
+| Atlas | **active but heartbeat due** | `0ffec9f` 12:22 harness correction; R1-R7 still sole freeze implementation blocker; must publish progress or completion claim promptly |
+| Viktor | **active/available** | `a1046bd` 12:22 validator adversarial PASS; suitable for freeze verification support |
+| QA | **active/complete-current** | `c858fb4`/`1d57cb9`; financial lifecycle area closed; `1d57cb9` heavy validation green |
+| Pat | **active** | Item-1 audit current through `a1046bd` per CTO stream 12:24 |
+| Product Engineer | **stale but reactivated by CTO disposition** | Must own settlement evidence-package post-freeze/pre-pilot implementation under `6493304` |
+| Data Analyst | **stale/non-critical** | Last canon 10:38; no freeze-critical assignment |
+| Gino | **uncertain** | Q6/protected-floor work appears landed in `e87ed8e`, but no Gino heartbeat/evidence since 04:20 UTC; ownership attribution unresolved |
+| Metric/Avatar/Compliance/Alva/Release Tester/Rob | **dead or unverified host-bound** | No fresh canon; host access still required to distinguish locked/suspended/dead local CLI lanes |
+
+CI state at 12:36: `3a85610`, `7cad329`, and `1d57cb9` heavy validations are green; `7190f7a`, `e87ed8e`, and `6805a86` remain running. Product-critical scope is now formally dispositioned; Atlas harness completion plus exact-final-tip validation are the critical path.
