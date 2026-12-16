@@ -63,3 +63,11 @@ Two confirmations logged:
 2. **Design clarification**: the earlier `DATABASE_URL_SYSTEM is required for controlled system-lane database access` errors in request-time routes are the SAME boundary working as designed — controlled operations are not request-serveable by construction. Any UAT step touching such a route must expect controlled-operation failure in the request process; controlled jobs run via `.env.operations` tooling. This is now documented in the environment baseline for evidence interpretation.
 
 Also logged: scanner spec amended (commit 68f7a22) closing the binary-classification silent-skip coverage gap found by comparing Viktor S-1 / implementation fix 9b2255c against spec text — spec item 5 covered extraction failures but binary classification itself was a silent skip path.
+
+## UAT execution progress checkpoint (atlas, item 27) — 48/52 scripts evidenced
+
+Pushed through `f7acecf`: EG-01..EG-37 batch evidence (shared workflow render + per-surface read-only probes + per-document DB cross-checks; paginated rows render-verified via table search; defense honest surface-mapping notes for non-URL probes) and UAT-G14 (all 7 consequential mutation classes blocked at trigger layer with exact legal-dependency errors; ancillary triple-layer enforcement depth documented; positive controls pass). Remaining: G10, G11, G12, G13.
+
+**Render-verification note for verification lanes:** the workflow checklist table paginates at 25 rows/page (interactive table, localStorage-persisted). Rows beyond page 1 are NOT hidden from operators — search/filter renders them — but a naive full-page text capture will miss them. EG evidence files record which rows required search-render verification. Faithful UI observation: with 49 rows the default view never shows the not_applicable/internal_only rows without operator interaction; acceptable but noted.
+
+**G14 ancillary depth observation:** three independent enforcement layers (catalog activation check constraint requiring approval lineage; affirmative-election trigger with typed consent evidence + exact disclosure hash lineage; charge-level active-service gate). Reaching the deepest legal-execution gate requires fabricating an affirmative consent evidence chain — impossible transaction-locally, itself positive evidence.
