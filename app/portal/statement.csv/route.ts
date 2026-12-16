@@ -26,7 +26,7 @@ export async function GET(request: Request) {
   // Controlled-export governance: the statement is the contractor-grain
   // settlement export surface, so every export is rate/scope guarded and
   // audited with actor, grain, and a fingerprint of the exact bytes.
-  const body = rowsToCsv(rows);
+  // The guard runs before byte generation so a rejected export is never generated.
   const guard = await enforceControlledExportGuard({
     organizationId: context.organizationId,
     actorUserId: context.session.userId,
@@ -37,6 +37,7 @@ export async function GET(request: Request) {
   if (!guard.allowed) {
     return new Response(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   }
+  const body = rowsToCsv(rows);
   await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
     await recordExportEvidence(db, {
       organizationId: context.organizationId,
