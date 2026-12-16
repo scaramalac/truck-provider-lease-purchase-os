@@ -1,0 +1,85 @@
+# RC-G24 machine rollup and validator tooling
+
+**Status:** implementation tooling for the phase-11 execution-gate UAT freeze.
+Synthetic development evidence only — nothing in this document or in any
+artifact the tooling produces authorizes production use, legal approval, or
+release-candidate acceptance by itself.
+
+## Components
+
+| Component | Path | Role |
+|---|---|---|
+| pure validator | `lib/rc-g24-uat-rollup.ts` | schema/types, comparator machine evaluation, artifact-hash verification, waiver rules, verdict evaluation (check families R24-SCHEMA through R24-MANIFEST) |
+| validator CLI | `scripts/validate-rc-g24-uat-rollup.ts` | reads a freeze package directory, recomputes every referenced artifact hash from bytes on disk, writes `rollup-validation.json` with validator self-provenance |
+| assembler | `scripts/assemble-rc-g24-uat-rollup.mjs` | collects v2 driver outputs and freeze-package member artifacts into `rollup.json` without hand-editing; every hash computed from bytes on disk |
+| non-vacuity suite | `tests/unit/rc-g24-uat-rollup.test.ts` | the 22 positive/negative controls of the pluto blueprint section 9 plus the inventory-drift guard |
+
+## Operator usage
+
+```bash
+# assemble a freeze package rollup (freeze execution time only)
+npm run assemble:rc-g24-rollup -- \
+  --package <freeze-package-dir> --freeze-sha <40-hex> \
+  --branch <ref> --executor-lane <lane> --operator-roles MGMT-LEGAL,EVIDENCE
+
+# validate fail-closed
+npm run validate:rc-g24-rollup -- --package <freeze-package-dir>
+```
+
+## Exit-code semantics (machine contract)
+
+| Exit | Verdict | Meaning |
+|---|---|---|
+| 0 | `pass` | all 52 records conform; zero findings, zero waivers, zero fixture gaps |
+| 3 | `conditional_disposition` | structurally complete, all non-waivable controls pass, lawful fixture gaps or narrow named-authority waivers remain — **never renderable as pass** |
+| 1 | `fail` | any non-waivable control failed, evidence missing/malformed, required negative failed, waiver invalid/expired/overbroad |
+| 2 | malformed | invocation or input malformed — never emits a verdict artifact claiming success |
+
+The historical defect class "output text says FAIL but the process exits
+zero" is explicitly foreclosed by `exitCodeForVerdict` and pinned in the
+non-vacuity suite.
+
+## Validator trust model
+
+- Artifact bytes on disk are authority. Every `sha256`/`byteLength` in the
+  rollup is recomputed from bytes; driver- or assembler-supplied hash
+  summaries are never trusted.
+- Assertion `pass` flags are re-evaluated from `expected`/`observed` under
+  the declared comparator; vacuous pass-word observations are nonconforming.
+- The CI-gate linkage parses the embedded v2.1 artifact and re-runs
+  `evaluatePhase12CiGateEvidence` over the embedded run/chain evidence;
+  a copied pass verdict whose evidence re-evaluates to fail is rejected.
+- Retired Atlas rehearsal UUIDs are denylisted; their reuse as run-generated
+  subjects/objects proves state reuse and fails closed.
+- Markdown is never authority. Markdown evidence remains human review output
+  generated from the machine rollup, never input to it.
+
+## CI/evidence fast-path classification (blueprint section 12 item 6)
+
+Under `scripts/ci-heavy-gate.py` push-time classification:
+
+- **Validation tooling changes force heavy validation.** `lib/`,
+  `scripts/`, `tests/`, and `package.json` are non-documentation paths, so
+  any push modifying the validator, assembler, evaluator, fixtures, or their
+  wiring is heavy-classified at push time. No carve-out applies, and none
+  should: a validator change that shipped on the evidence-only fast path
+  could silently weaken the release gate it is meant to enforce.
+- **Evidence-only publication does not force heavy validation.** Freeze
+  packages and `rollup-validation.json` artifacts are produced outside the
+  repository working tree (blueprint section 1), and any human-review
+  publication under `lane-evidence/` or `docs/` rides the documentation-only
+  fast path exactly like other lane evidence.
+- **Machine-read carve-outs remain forced-heavy.** If rollup evidence is
+  ever committed into a machine-read documentation prefix (the
+  `machineReadDocPrefixes` list mirrored in `lib/phase12-ci-gate-evidence.ts`),
+  the gate forces heavy validation regardless of its documentation shape.
+
+## Relationship to freeze execution
+
+This tooling existing is necessary but not sufficient for RC-G24. Freeze
+execution additionally requires the accepted harness wiring, the fresh
+run-bound database, the full 52-script execution, and independent
+verification per the blueprint's lane-separation doctrine. The validator
+fails closed on rehearsal databases, wrong-commit evidence, unpinned harness
+code, and every other non-waivable class regardless of how strong individual
+script writeups are.

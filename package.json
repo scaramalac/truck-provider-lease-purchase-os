@@ -37,6 +37,8 @@
     "scan:gate-c": "tsx scripts/generate-gate-c-scan-artifact.ts",
     "scan:gate-c:reanchor": "tsx scripts/gate-c-reanchor.ts",
     "validate:gate-c-scan": "tsx scripts/validate-gate-c-scan.ts",
+    "validate:rc-g24-rollup": "tsx scripts/validate-rc-g24-uat-rollup.ts",
+    "assemble:rc-g24-rollup": "node scripts/assemble-rc-g24-uat-rollup.mjs",
     "test:runtime-conformance": "tsx scripts/check-runtime-conformance.ts",
     "test:runtime-conformance-scratch": "tsx scripts/run-runtime-conformance-scratch.ts",
     "scan:host-paths": "tsx scripts/host-absolute-path-scan.ts",
