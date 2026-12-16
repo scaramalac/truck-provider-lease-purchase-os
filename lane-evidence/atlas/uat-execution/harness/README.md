@@ -67,7 +67,7 @@ Non-mutating drivers (`mutating:false`, read-only probes) record the same facts 
 
 ## Static conformance
 
-`scripts/uat-harness-scan.ts` (wired as `npm run scan:uat-harness`) enforces UH-001..UH-014: no v1 imports, tombstone integrity, no scratch references/fallbacks in canonical runtime files, no generated UUID literals, no host/db hardcodings, `beginUatRun` before mutations, canon input paths, executable/non-vacuous G14 probes, G11 quarantine/download controls, artifact identity binding, emitter authority contracts, G12 request/negative exactness, and lexical G13 restoration. `--self-test` mutates a copied harness and must detect every ratcheted rule.
+`scripts/uat-harness-scan.ts` (wired as `npm run scan:uat-harness`) enforces UH-001..UH-015: no v1 imports, tombstone integrity, no scratch references/fallbacks in canonical runtime files, no generated UUID literals, no host/db hardcodings, `beginUatRun` before mutations, canon input paths, executable/non-vacuous G14 probes, G11 quarantine/download controls, artifact identity binding, emitter authority contracts, G12 request/negative exactness, lexical G13 restoration, and exclusion of reserved UAT fixture contractors from portal-subject discovery. `--self-test` mutates a copied harness and must detect every ratcheted rule.
 
 ## Boundary (absolute)
 

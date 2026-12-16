@@ -1,5 +1,5 @@
 // UAT harness static conformance scanner - enforces the v2 wiring contract
-// (pluto uat-harness-v2-wiring-blueprint UH-001..007, R7 ratchet extension UH-008..UH-014).
+// (pluto uat-harness-v2-wiring-blueprint UH-001..007, R7 ratchet extension UH-008..UH-015).
 // Fail-closed: any violation exits nonzero with the full finding list.
 //
 // R7 contract shape:
@@ -141,7 +141,7 @@ function scanHarness(dir: string): { findings: Finding[]; checksRun: string[] } 
     }
   }
 
-  // ---- R7 ratchet extension UH-008..UH-014 ----
+  // ---- R7 ratchet extension UH-008..UH-015 ----
 
   // UH-008: no scratch/uat fallback in ANY canonical runtime file including harness2.mjs;
   // harness2 requires UAT_OUTPUT_DIR unconditionally and creates a run-scoped directory
@@ -282,6 +282,17 @@ function scanHarness(dir: string): { findings: Finding[]; checksRun: string[] } 
     }
   }
 
+  // UH-015: portal-subject discovery must exclude reserved UAT fixture contractors. G14's
+  // committed fixture arrangements are syntactically valid but not semantically seeded subjects;
+  // selecting them in chain drivers produces structurally meaningless zero-document evidence.
+  checksRun.push('UH-015');
+  {
+    const text = read('harness2.mjs');
+    if (!/legal_name not like 'UAT-%'/.test(text)) {
+      fail('UH-015', 'harness2.mjs', 'portal contractor discovery does not exclude reserved UAT fixture namespace');
+    }
+  }
+
   return { findings, checksRun };
 }
 
@@ -359,6 +370,14 @@ function selfTest(): boolean {
       mutate: (dir) => {
         const p = path.join(dir, 'exec-g12-v2.mjs');
         fs.writeFileSync(p, fs.readFileSync(p, 'utf8') + '\nout.x = {}; out.x.appendOnlyEnforcementConfirmed = true;\n');
+      },
+    },
+    {
+      name: 'portal discovery UAT fixture exclusion removed',
+      expectId: 'UH-015',
+      mutate: (dir) => {
+        const p = path.join(dir, 'harness2.mjs');
+        fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace(/legal_name not like 'UAT-%'/g, 'legal_name is not null'));
       },
     },
     {
