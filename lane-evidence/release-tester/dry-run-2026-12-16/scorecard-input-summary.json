@@ -1,80 +1,85 @@
 {
+ "hashBasis": "sha256 of committed git blobs (LF-normalized) \u2014 verifiable via git show HEAD:<path>; upstream authority: CI artifact 17031067504 of run 49861986625",
  "evidenceManifest": {
-  "ci-gate-ba2726a.json": {
-   "sha256": "59f7a5f30443c1d6fa986b775f1ebdd7505f6c99666ee93b08941908464560c1",
-   "bytes": 13883
-  },
-  "heavy-run-49861986625-steps.json": {
-   "sha256": "a4a168b8b7374b6a1b77ef5b3d50e71601bd63c632be8b8f3a2264e6b7fecf04",
-   "bytes": 9209
-  },
   "audit-artifact/artifact-manifest.json": {
-   "sha256": "7f0d2ef17e7bec4b025b5d0f1b0b2f40f5c318b07ae44138f6add2e84c91960d",
-   "bytes": 5522
+   "sha256": "07151aaa54f41771746bc06a22823cbec5e8577aed08bab9394ca27912cf08c3",
+   "bytes": 5374
   },
   "audit-artifact/auth-cut-results.json": {
-   "sha256": "68ff662291f8db3af28c8ed27cde4f7ffb81fe6199e0a394dca2a67b72659e82",
-   "bytes": 4007
+   "sha256": "fa0992d70a14da8fe77ad56714201bd19a4656aaf673d3394a4c63621d4fdf4d",
+   "bytes": 3913
   },
   "audit-artifact/frontend-performance.json": {
-   "sha256": "2595f0b2270ab9b58309137bf36c83bf9d1cf7cb60782a91b9271b29820f2db4",
-   "bytes": 18051
+   "sha256": "dc1a0ba11edfbd4ae0eb69121be27126743f484d993e07043af11ab694dc1dc6",
+   "bytes": 17456
   },
   "audit-artifact/functional-route-coverage.json": {
-   "sha256": "4047695e27bec7f42b1243f4e3adc1d56c94d5596d14817c0cb679be57cea3ad",
-   "bytes": 38452
+   "sha256": "de47686afeb8526afa1ce7b2a8a6eb2981da8989f93223a60fa8c321ef8b2795",
+   "bytes": 37038
   },
   "audit-artifact/gate-c-report.json": {
-   "sha256": "25856fed185bb577fa7daf881d23046603ce27357e568c2b76cbff0214ae4cbd",
-   "bytes": 5835195
+   "sha256": "72cf84dcc4bb2d0396b2b09ac5400cc45e2abee80985c95180c5c9eb1d6126de",
+   "bytes": 5783194
   },
   "audit-artifact/gate-c-summary.json": {
-   "sha256": "d7759fd11d8866ae8d8bfde1f5a48d063436648c8249f47e6c45c14ced1ed8f7",
-   "bytes": 348
+   "sha256": "ab184b38ade12f7e343ce416c3dc4f2951f191bbc12a35ef45ad6e1e90d14154",
+   "bytes": 337
   },
   "audit-artifact/integration-contracts.json": {
-   "sha256": "d16293ce9553eb092dfd0e56d8de894823d75a4f5f456aed6cdadb5c1bda369b",
-   "bytes": 7857
+   "sha256": "fadc5cc7466848e27932c1871b656f19074d473468c2a4322339b857083c95b9",
+   "bytes": 7618
   },
   "audit-artifact/migration-manifest.json": {
-   "sha256": "0ab9b5ef347f910ce9664869a40a2ae7e77bb82822b49599b669f5624d7af0a0",
-   "bytes": 68531
+   "sha256": "c808847f969e8cc59381576acd278784b8d20bedaafdea1bb6fadd9d167677d3",
+   "bytes": 66563
   },
   "audit-artifact/performance-smoke.json": {
-   "sha256": "00c26a0e24901e64d6e78812fc5e2c6f686b743dfd42ffcdd648524962c0c1c7",
-   "bytes": 4262
+   "sha256": "45db3214cd5629ae032673d62332602f76908d2f8ad1b66017810d354ef31a17",
+   "bytes": 4084
   },
   "audit-artifact/phase12-release-candidate-audit.json": {
-   "sha256": "41d9479666b5a07cf98214ca429dff2a0658fab7538c0137322d805fcb7b2c13",
-   "bytes": 24268
+   "sha256": "20776f04d5ad4e38ca10eed40fcc6c9df10826830f7d2645dd9505df65739c78",
+   "bytes": 23785
   },
   "audit-artifact/phase12-release-candidate-audit.md": {
-   "sha256": "78471ee7f1a11c806de93ed45b5aa487191086c3416be57b3b23733fa410b1fd",
-   "bytes": 15429
+   "sha256": "ad3ba3093c9a5ba568c615f93a6e9115d789b91261a717d250accc0d873ded9e",
+   "bytes": 15353
   },
   "audit-artifact/request-server-environment.json": {
-   "sha256": "fb022710e586ef7f39b4929f2df137dc87c5b7ee2bee7cdcba3f1359418b5148",
-   "bytes": 2749
+   "sha256": "79dd1536cc4bd28b4eb9bbb25eb31c4727a59ee7a545900cf447e28c6f05ce63",
+   "bytes": 2663
   },
   "audit-artifact/runtime-conformance-negative-control.json": {
-   "sha256": "6327178c8b0a6095c9b19313a35b0b090098c840b2f39b0bc28da3c78554fb57",
-   "bytes": 26525
+   "sha256": "dbcbe8d65caba3fdcbcc90f7f94a653d6ccff3633682852dbf1bf9365be6b356",
+   "bytes": 25643
   },
   "audit-artifact/runtime-conformance-positive.json": {
-   "sha256": "ce4c934ef0caf60a59fc3f7de2cb7d218be481b3f85fbbe55ab2935c8a7f5a6b",
-   "bytes": 26056
+   "sha256": "d038c6a6c90ef545fda8d26607eb7eb2828524cacf7b14030be00f70e373ded9",
+   "bytes": 25136
   },
   "audit-artifact/runtime-conformance-scratch-run-summary.json": {
-   "sha256": "1fd93d9df617372e07d68b6a29744613670f308e6c362f8067dc031fa9487089",
-   "bytes": 2051
+   "sha256": "7f9ec8c408617c1b6ff35e8998c12a8ff7da3ba18979953b3e355865738a90fd",
+   "bytes": 1996
   },
   "audit-artifact/synthetic-lifecycle-evidence.json": {
-   "sha256": "e9652cbd57dc8a611842fa07c80a54ccef34d957b19e008e2276c59fdeaa1066",
-   "bytes": 24407
+   "sha256": "6688a887d7bf6073ec624ee187436bac0d77c70ab7a6c5e331f84ae389de4bdd",
+   "bytes": 23800
   },
   "audit-artifact/workflow-step-outcomes.json": {
-   "sha256": "2a6fa6fc2e3d32a3caab69ff1d37a88ed525891eb2c7d59306aa709dc15a2e7e",
-   "bytes": 6162
+   "sha256": "edd5da837639d4b3acdc8c0cc04a838ead12100c47a10b3a36720682ec838410",
+   "bytes": 5912
+  },
+  "ci-gate-ba2726a.json": {
+   "sha256": "4711c341dcc50766b96038e790f0df890c7575ec4077820dfd8752bfc95202b4",
+   "bytes": 13591
+  },
+  "heavy-run-49861986625-steps.json": {
+   "sha256": "7ce713165de6c0cd61fbbeb36315e3b7bc7623f6a6d456f84cf2d73aa3ea94bf",
+   "bytes": 8896
+  },
+  "scorecard-input-summary.json": {
+   "sha256": "125ace9edb21fa8dc1e5ef36033ab2081fcb04ab08c72bf9853f64b6924be97b",
+   "bytes": 4681
   }
  },
  "auditSummary": {
