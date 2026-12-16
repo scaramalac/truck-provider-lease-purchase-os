@@ -43,3 +43,12 @@ last commit is the evidence bundle, not a stall.
   (duplicate CSV headers fail-closed, duplicate provider-envelope detection, exact TMS identity
   compare) verified via same run. Outstanding: host-path scanner Windows entry-gate vacuity
   (still unfixed at tip), security_escrow fixture, CRLF fragility, gino Q6 waterfall unlanded.
+- 2026-12-16 ~03:2xZ: cycle — synced to `c67b627`. FLAG CLOSED: `c67b627` fixes my host-path scanner
+  Windows vacuity (credited + Viktor-verified); live-verified on this host — scan now executes and
+  correctly flags my uncommitted next.config.ts host path (exit 1). Corroborates mount-prefix
+  advisory: `/mnt/c/Users/x` evades delimiterBefore check — open with Pluto. `43f1de5` refines
+  consent ladder: unrecognized non-granted actions get distinct 'not a recognized consent state'
+  diff (better evidence fidelity, still fail-closed). `a028082` export governance (rate/scope caps,
+  fingerprints, audit) wired across 6 export routes incl portal/statement.csv — the surface from my
+  Q1 workflow evidence; contractors barred from org-grain exports entirely. Re-ran provider-contracts
+  (43/43) + export-governance (6/6) PASS at tip.
