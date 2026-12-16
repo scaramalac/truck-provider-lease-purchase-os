@@ -5,6 +5,7 @@ import { calculateAllPrograms, fleetMix, mergedInputs, type FinancialInputs, typ
 import { validateFinancialScenarioPayload } from '@/lib/finance/scenario-validation';
 import { withDbContext } from '@/lib/db';
 import { exportPurpose, recordExportEvidence } from '@/lib/export-evidence';
+import { enforceControlledExportGuard, fingerprintExportContent } from '@/lib/export-governance';
 
 export async function POST(request: Request) {
   await requireManagementContext('finance.profitability.read');
@@ -84,8 +85,10 @@ export async function POST(request: Request) {
     }
     doc.end();
   });
+  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'record', rowCount: 1 });
+  if (!guard.allowed) return new Response(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    await recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: 'finance_profitability_scenario', format: 'pdf', purpose: exportPurpose(body.purpose), byteLength: pdf.byteLength });
+    await recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: 'finance_profitability_scenario', format: 'pdf', purpose: exportPurpose(body.purpose), grain: 'record', rowCount: 1, byteLength: pdf.byteLength, artifactHash: fingerprintExportContent(pdf) });
   });
   return new Response(new Uint8Array(pdf), {
     headers: {
