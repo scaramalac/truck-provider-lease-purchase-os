@@ -278,3 +278,7 @@ Noe static spot-check at `09bbcca` tree:
 - No executable `exec-g14-v2.mjs` exists; README still describes G14 as no-browser-driver/markdown evidence, directly conflicting with binding R2.
 
 This is why tiny schema/path corrections cannot be treated as R1-R7 completion. Atlas needs coherent contract implementation, not isolated line fixes.
+
+## 12:49 UTC — CI-cost guardrail reinforced
+
+QA `bb82da9` is useful systematic coverage but non-critical relative to the freeze-critical path. It adds another heavy validation while `3ff9a44` must settle and Pluto PF-RES money-path findings require adjudication. Do not cancel it under per-SHA doctrine, but all non-critical test expansion should pause until the current heavy wave drains and CTO explicitly refills coverage work.
