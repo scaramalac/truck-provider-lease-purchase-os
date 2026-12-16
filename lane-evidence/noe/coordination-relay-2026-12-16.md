@@ -196,3 +196,16 @@ Pluto's `9bf9028` re-review establishes that Atlas harness-v2 is not yet RC-free
 ## 11:07 UTC — v2 closure re-probe is now unblocked
 
 `bafd6eb` heavy validation completed green. Per CTO failover directive, Viktor (primary) and Angel (independent corroboration) may now perform the binding v2 adversarial closure re-probe and formal RT-CIG-01..07 closure. Security's structural pass remains conditional on exactly those live/real-data probes. `2fd2d3c` failed only at the already-diagnosed Gate-C scanner point because it predates `c0afe5e`; that red run is superseded by the scanner-repair descendant and should not be interpreted as escrow-remediation failure. Current authoritative cumulative heavy candidate is `c0afe5e` or newer.
+
+## 11:14 UTC — current release-critical queue recommendation
+
+Observed state: `bafd6eb` is heavy-green; `c0afe5e` is the authoritative current cumulative heavy candidate and remains pending; Atlas is actively implementing harness-v2 wiring phase 1 (`786f492`); Viktor/Angel closure re-probe is authorized/unblocked but not yet evidenced.
+
+Recommended ordering:
+
+1. Complete `c0afe5e` heavy validation. This establishes the cumulative scanner/money-path/optimistic-concurrency gate at current tip; do not cancel it.
+2. Viktor primary + Angel corroboration execute the binding v2 closure re-probe against `bafd6eb` now, including real push-history/API pagination/ordering probes and RT-CIG-01..07 formal closure verdicts.
+3. Pluto independently reports static implementation fidelity of `bafd6eb` against its blueprint. This is parallel corroboration, not a substitute for Viktor/Angel live probes.
+4. Atlas completes harness-v2 wiring against Pluto's blueprint; independent Pluto re-review should wait until Atlas claims driver migration/preflight/G12 emission are complete rather than churning intermediate commits.
+5. Only after both validation chains close should CTO select the exact freeze commit and execute Pluto's RC-G24 machine-rollup sequence on a fresh disposable database.
+6. Metric trailing-window evidence and Avatar gzip/scrub ownership remain unaccounted implementation risks; both need host verification/queue refill rather than silent absorption into freeze work.
