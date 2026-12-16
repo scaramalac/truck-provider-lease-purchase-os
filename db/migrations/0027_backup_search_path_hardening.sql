@@ -32,7 +32,11 @@ as $$
   )
 $$;
 
--- Pin search_path for every application-owned function. pg_catalog remains implicitly available.
+-- Pin search_path for every application-owned plain function. pg_catalog remains implicitly
+-- available. The scan must restrict to prokind 'f': pg_proc also carries aggregates (prokind 'a',
+-- notably citext min/max created by 0001), procedures ('p'), and window functions ('w'), and
+-- ALTER FUNCTION against any of those raises a hard error that rolls back the migration chain
+-- on fresh provisioning.
 do $$
 declare
   function_record record;
