@@ -44,3 +44,17 @@ Security verdicts batch through `07deb2f`:
 Security independently confirmed Pluto's METRIC-EDGE-1 and formally corrected the earlier P1 semantic PASS: pre-P1 aggregate combine enumerated only observed source period ends and then filtered to the requested end; post-P1 combines `[options.periodEnd]` unconditionally, so an unobserved requested end can synthesize a trailing-window snapshot. Divergence is aggregate-only and real. Binding routing endorsed: CTO/Metric must explicitly choose exact-observed-end vs trailing-window synthesis as rolling API semantics and add a committed non-vacuous regression test either way.
 
 Security approved `scan-306..308` 3/3 for the QA purchase-allocation fixture callbacks. Security also concurs that UAT-G12 export fail-closed/nonfunctional behavior is safe but requires product/CTO architecture adjudication; the SECDEF count-oracle precedent is available if controlled-job generation is chosen.
+
+## 2026-12-16 08:29 UTC — urgent contradictory RBAC reference-read remediation
+
+A live contradiction now exists and needs explicit Security/CTO adjudication before further CI repair:
+
+- `27382ea`/`74ffdff` widened forced-RLS management SELECT policies to `roles`, `permissions`, and `role_permissions`; Security PASSed this as registry-alignment because the 0225 runtime privilege registry says management is read_only on all three global RBAC reference tables and they contain no tenant column/data. Pat independently called the same series conformant.
+- Concurrently `f08ffd3` changed the runtime-conformance harness to expect direct management visibility only for `roles` and zero rows for `permissions`/`role_permissions`, arguing least privilege: permission resolution should flow through SECURITY DEFINER resolvers, while direct catalog reads should stay closed. That harness expectation now conflicts with the widened migration policies.
+- `1a0b4e3` aligns Rob's resolver test with the widened-management-read doctrine; it will conflict with the narrow doctrine.
+
+This is not a mechanical CI question. Choose one doctrine explicitly:
+A. Registry-aligned direct reference reads: management may SELECT global `roles`/`permissions`/`role_permissions` read-only under forced RLS. Then revert/adjust `f08ffd3` harness narrowing.
+B. Least-privilege resolver-only reads: management may direct-read only `roles(code,name)`; `permissions`/`role_permissions` remain zero-row under RLS despite ACL grants. Then revert `27382ea`/`74ffdff` policy widening and `1a0b4e3`, and reconcile the 0225 registry semantics so read_only ACL does not misleadingly imply direct row visibility.
+
+Security's immediately prior verdict favored A, but `f08ffd3` was landed after that verdict with a least-privilege rationale. No further scanner/test patching should proceed until this is adjudicated.
