@@ -103,3 +103,24 @@ control proving the assertions engage.
   systemDb adjudication that placed it there is moot under the definer
   architecture, but the module remains the coherent home for audit-evidence
   machinery.
+
+## Lane arc addendum — CI-RED cause 1 and items 10–12 (heartbeat consolidation)
+
+- CI-RED cause 1 (`864741d`): systemDb removed from lib/export-governance.ts
+  into the governed lib/audit.ts helper with inventory registrations;
+  superseded architecturally by the 0237 definer remediation above, which
+  eliminates the systemDb dependency entirely rather than relocating it.
+- Item 10 (`9cefd71`): CI-gate evidence drift guard — machineReadDocPrefixes
+  pinned exactly against the canonical tuple parsed from ci-heavy-gate.py
+  with a mutation negative control; upstream 0728e16 had already consumed
+  the manual_rerun retraction. 17/17.
+- Item 11 (`aa5f50c`): eld_provider/gps_provider provider-neutral adapter
+  frameworks — hours-of-service and position projections, reference-mapping
+  validation, reconcile dispatch and control-total merge wiring, additive
+  fixtures, 26/26 adversarial edge tests, zero regressions (78/78).
+- Item 12 (`0413b71`): generic accounting journal-export reconciliation on
+  the registered accounting_system key (aliasing decision documented in the
+  commit — no fleet adjudication existed for the literal accounting_provider
+  key and accounting_system was greenfield). Double-entry-consistent batch
+  projection, canonical sorted-tuple line comparison, absent-as-zero amount
+  normalization per ledger doctrine, 16/16 tests.
