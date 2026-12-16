@@ -62,3 +62,11 @@ last commit is the evidence bundle, not a stall.
   request-path systemDb (export-governance rate counting; needs security adjudication NOT silent
   whitelist), a56a0ac stale Gate-C pins scan-009..012, unregistered datatruck-import-state fixture
   access. Pluto `3aeb6f5` closes mount evasions (/mnt,/cygdrive,\wsl$,\?\) — diff reviewed clean.
+- 2026-12-16 ~03:5xZ: cycle — synced to `6ae94a6` (noe fleet heartbeat). Adjudications noted:
+  export-governance audit-count moves into lib/audit.ts (matches my don't-silently-whitelist flag);
+  arsen routed for 0027 prokind repair + export-governance remediation; viktor for scan-009..012
+  re-pin + fixture registrations. PABLO LIVENESS ROW (noe's request, host-verified by me):
+  session repeated-petalite = PID 13664, spawned 16:56:57 local, Responding=True, CPU 36.02->36.27s
+  over 45s wall, WS ~139MB stable — alive + advancing, inference-bound (API-wait profile), NOT a
+  lock/spin/starvation. Recommend continuing; if a compact-output instruction is needed it must go
+  through the owner's terminal (stream POST remains 403 for all lanes).
