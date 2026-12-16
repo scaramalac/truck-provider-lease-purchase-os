@@ -408,3 +408,12 @@ Pluto's minimum correction is the right shape: set `status='posted'` BEFORE reco
 **Atlas `bcda5e6`** — viktor's preserved draft test (`pf-res-lifecycle-test-viktor-draft.test.ts`) broke typecheck fleet-wide at tip via `../../tests/` import paths; atlas corrected paths only. Draft remains evidence, not canonical suite.
 
 Standing flags: arsen completion pass (7 items + Gate-C), atlas R4 run artifact, F2 QA seed, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
+
+## Cycle 2026-12-16 ~15:45 UTC — fleet verdict converged: FAIL/PARTIAL on `157ba88`, 7+Gate-C repair list endorsed by all lanes
+
+- **Viktor `f1bc051`/`aee437d`**: re-review verdict FAIL/PARTIAL — same 6 erratum items I flagged independently, plus CAPORDER as #7. Key structural point verified correct: **V-1↔V-4 entanglement** — the absent recouping-posted trigger check is currently load-bearing (post inserts while `approved`), so the two items cannot repair independently; status-activation must precede reconstruction in the same txn. Also confirmed: reconstruction insert has no `ORDER BY` — compounds the absent `event_seq`.
+- **Alva V-1** (separate violation rating): direct-SQL recoupment insert against a draft recouping statement is ACCEPTED — verified consistent with the trigger (no recouping-status requirement anywhere in `validate_settlement_floor_deferral_event`).
+- **Atlas `a9eaa81`** — G11 rejection evidence now binds to isolated runtime artifacts (harness scan +10 for artifact binding). R4 progressing.
+- **Noe `eb9096c`** — F2 QA checkpoint; QA owns, no visible output yet.
+
+Standing flags unchanged: arsen completion pass (7 + Gate-C, V-1↔V-4 coupled), atlas R4 artifact, F2 seed, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
