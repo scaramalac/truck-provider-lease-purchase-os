@@ -1,9 +1,9 @@
 # Atlas UAT harness v2 RC-freeze reproducibility re-review
 
-**Author:** pluto lane  
-**Date:** 2026-12-16  
-**Reviewed tip:** `ca5a940`  
-**Reviewed harness commits:** `50b3fa4` (`harness2.mjs`) and `34c69a5` (deterministic canon inputs); no newer harness-path commit exists at reviewed tip.  
+**Author:** pluto lane
+**Date:** 2026-12-16
+**Reviewed integration tip:** `0e3b780` (harness content unchanged since initial inspection at `ca5a940`; the five intervening upstream commits do not touch the harness path)
+**Reviewed harness commits:** `50b3fa4` (`harness2.mjs`) and `34c69a5` (deterministic canon inputs); no newer harness-path commit exists at reviewed tip.
 **Scope control:** static review only. No mutating UAT driver executed; no database touched. `node --check` syntax validation only.
 
 ## Verdict
