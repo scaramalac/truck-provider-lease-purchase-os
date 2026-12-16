@@ -367,3 +367,25 @@ Standing flags: arsen frozen-contract implementation, atlas R2/R4, F2 seed, SECD
 Three parallel freeze tracks: arsen frozen-contract pass (bigger scope post-erratum), atlas R2 probes + R4 artifact, F2 seed expansion (unowned).
 
 Standing flags unchanged.
+
+## Cycle 2026-12-16 ~15:25 UTC — `157ba88` core shape VERIFIED (25/25 tip2); SIX erratum-mandatory items missing — NOT frozen-contract complete
+
+**Verified implemented (source + 0245 clean on tip2 + 25/25 tests):**
+1. ✅ Facts-at-post: draft inserts lines only (lineage required); `postSettlementAction` inserts events reconstructed `from settlement_lines` with `:posting-activation` markers; `assertRecoupmentLineEventCorrespondence` inside posting txn; approve-assert correctly removed.
+2. ✅ View origin-activation filter: `origin_activation.status='posted'` — draft deferrals inert intent records.
+3. ✅ Trigger activation gate: origin `status is distinct from 'posted'` → reject; capacity numerator `s.status='posted'` (cash-collection exact); reversal can't exceed net recoupment; deferral balance bound.
+4. ✅ Void: renamed `voidSettlementAction`, `settlement.correct`, all unposted + `journal_entry_id IS NULL`, **freight release implemented** with revision-supersession guard mirroring correction path.
+5. ✅ OBS-V-51-1: `open→exception` lawful in trigger, unattributed (no approved_by/reason), `triageReconciliationOpenAction` w/ `settlement.approve` + audit + UI wiring.
+6. ✅ OBS-V-51-4: CHECK extended — `approved_by`+reason+at all null on non-approved rows.
+
+**MISSING vs frozen contract erratum `99b0b68` (all MANDATORY):**
+1. ❌ **Legacy neutralization** — 0245 has ZERO data-migration DML. A 0244-era draft carrying recoupment rows that later posts acquires fresh `:posting-activation` events → **two live economic events for one line** (double reduction — the exact scenario CTO mandated neutralization to close). View event lateral has no recouping-status filter, so legacy draft rows remain balance-live regardless.
+2. ❌ **C-1 trigger outcome enforcement** — recoupment trigger still rejects only `disputed_frozen`; `not_contractor_caused` determination via bypass inserts never blocks recoupment. One-line check absent.
+3. ❌ **C-2 net-based correction guard** — `reverseSettlementAction:1018` still `event_count > 0`; origin permanently incorrigible after any recoupment (counts the reversal rows corrections write). CTO `707599d`+erratum confirmed net-based binding.
+4. ❌ **`event_seq` deterministic ordering** — absent; derived-status ordering still `created_at desc, id desc` with arbitrary uuid tie-break under same-tx inserts.
+5. ❌ **`reverses_event_id` + fail-loud backfill** — absent; reversal pairing is net-bound only, no structured lineage.
+6. ❌ **Week-scoped advisory lock** — only deferral-scoped seed-241 present; CTO-restored week-lock (victor F6) absent.
+
+**Verdict: substantial progress — core facts-at-post shape is genuinely correct and verified — but this is still a partial implementation of the frozen contract.** The neutralization miss is the sharpest: it leaves the 0244-window a permanently corrupted data class (double-event activation). Viktor's 6 probes presumably catch several of these formally.
+
+Standing flags: arsen erratum-completion pass (6 items), atlas R2 probes repaired (`d419f43`, alva non-vacuity verified, run artifact pending), F2 QA-owned (`3ad5030`), SECDEF signoff, guard-order variant, `sha256Text`, Q6.
