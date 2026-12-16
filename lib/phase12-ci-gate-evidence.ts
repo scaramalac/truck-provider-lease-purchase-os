@@ -58,7 +58,10 @@ export interface CiGateEvidenceVerdict {
 // Machine-read documentation carve-outs mirrored from scripts/ci-heavy-gate.py.
 // A green skip-run whose cumulative diff touches any of these is a gate
 // misclassification: the chain evidence is compromised fail-closed.
-const machineReadDocPrefixes = [
+// Exported for the drift-guard test that proves this mirror exactly matches
+// the canonical MACHINE_READ_DOC_PREFIXES tuple in scripts/ci-heavy-gate.py —
+// the two classifiers must never diverge silently.
+export const machineReadDocPrefixes = [
   'docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv',
   'docs/evidence/',
   'docs/PHASE13_RUNTIME_ACTOR_IDENTITY.md',

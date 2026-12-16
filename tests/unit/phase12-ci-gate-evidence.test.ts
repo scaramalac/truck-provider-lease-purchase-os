@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { evaluatePhase12CiGateEvidence, type RcCiRun, type ChainLink } from '@/lib/phase12-ci-gate-evidence';
+import { evaluatePhase12CiGateEvidence, machineReadDocPrefixes, type RcCiRun, type ChainLink } from '@/lib/phase12-ci-gate-evidence';
 
 const rcSha = 'a'.repeat(40);
 
@@ -176,5 +178,37 @@ describe('phase12 CI-gate evidence evaluation', () => {
     const verdict = evaluatePhase12CiGateEvidence(input({ runs: [orphan] }));
     expect(verdict.verdict).toBe('fail');
     expect(verdict.checks.find((check) => check.id === 'CIG-001')?.status).toBe('fail');
+  });
+
+  it('drift guard: machineReadDocPrefixes exactly matches the canonical tuple parsed from scripts/ci-heavy-gate.py', () => {
+    // The evaluator mirrors the gate script's machine-read documentation
+    // carve-outs. If either side drifts — a carve-out added to the gate but
+    // not the evaluator, or vice versa — chain-integrity classification
+    // diverges silently from actual gate behavior. This guard parses the
+    // canonical python tuple and pins exact order-and-content equality.
+    const parseCanonicalPrefixes = (source: string): string[] => {
+      const block = source.match(/MACHINE_READ_DOC_PREFIXES\s*=\s*\(([^)]*)\)/);
+      const tupleBody = block?.[1];
+      if (!tupleBody) throw new Error('MACHINE_READ_DOC_PREFIXES tuple not found in ci-heavy-gate.py — parse failure fails closed');
+      const entries = [...tupleBody.matchAll(/"([^"]+)"/g)].map((match) => match[1]).filter((entry): entry is string => typeof entry === 'string');
+      if (entries.length === 0) throw new Error('MACHINE_READ_DOC_PREFIXES parsed empty — parse failure fails closed');
+      return entries;
+    };
+
+    const gateSource = readFileSync(path.join(process.cwd(), 'scripts/ci-heavy-gate.py'), 'utf8');
+    const canonical = parseCanonicalPrefixes(gateSource);
+    expect([...machineReadDocPrefixes]).toEqual(canonical);
+
+    // Negative control against vacuity: the parser must detect drift rather
+    // than trivially agreeing with whatever it reads. A mutated canonical
+    // tuple (entries added, removed, reordered, or altered) never compares
+    // equal to the evaluator mirror.
+    const mutatedAddition = gateSource.replace('"docs/evidence/"', '"docs/evidence/",\n    "docs/EVIDENCE-DRIFT-INJECTED.md"');
+    expect(parseCanonicalPrefixes(mutatedAddition)).not.toEqual([...machineReadDocPrefixes]);
+    const reordered = [...canonical].reverse();
+    if (reordered.join() !== canonical.join()) {
+      expect(reordered).not.toEqual([...machineReadDocPrefixes]);
+    }
+    expect(canonical.length).toBeGreaterThanOrEqual(2);
   });
 });
