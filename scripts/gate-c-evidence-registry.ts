@@ -6162,7 +6162,7 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
   {
     id: "scan-316",
     file: "tests/unit/controlled-export-rate-count.test.ts",
-    line: 96,
+    line: 110,
     sqlSha256: "792def59929679a4af878a70fed8007bbfb1713b44a9c22bece691377fe8f6ac",
     wrapper: "migrationFixtureDb",
     targetTables: [],
@@ -6176,6 +6176,24 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     approvalSource: "Noe Co-CTO emergency CI-truth registration 2026-12-16; pending security-reviewer spot-adjudication",
     presence: "required",
     adjudicationStatus: "batch-registered by Noe to prevent silent fixture-callback omission; pending security-reviewer spot-adjudication",
+  },
+  {
+    id: "scan-317",
+    file: "tests/unit/controlled-export-rate-count.test.ts",
+    line: 49,
+    sqlSha256: "541c1e5567e26fa287ee1acdc1a0f4ffd6301afcfbd508f8b6ec5a6693dc07ff",
+    wrapper: "migrationFixtureDb",
+    targetTables: ["users"],
+    operation: "insert",
+    classification: "scan-control",
+    disposition: "registered-fixture-arrangement-access",
+    owner: "Arsen SECDEF formal probe lane",
+    justification: "Exact migration-owner fixture arrangement inserts the synthetic contractor portal user required for the class-1 contractor-lane probes. It is physically inside migrationFixtureDb, uses an example.invalid test address, and arranges actor state only; behavior assertions execute through request-runtime lanes outside the fixture callback. Registered to prevent silent migration-owner fixture omission while pending security spot-adjudication.",
+    dataClassification: "fixture arrangement/test-control input",
+    removalCondition: "Remove if this exact arrangement moves behind a governed fixture interface, acquires behavior-evidence use, or security revokes the arrangement registration.",
+    approvalSource: "Noe Co-CTO emergency CI-truth registration 2026-12-16; pending security-reviewer spot-adjudication",
+    presence: "required",
+    adjudicationStatus: "batch-registered by Noe to prevent silent migration-owner fixture omission; pending security-reviewer spot-adjudication",
   },
 ];
 
