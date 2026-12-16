@@ -52,6 +52,23 @@ Validation of `3a3db0e`:
 - **G14 naming contract needs explicit final ratification:** Pluto's R2 text literally specified `beginUatRun({ name:'exec-g14-v2' })`; upstream `31c701a` changed the runtime token to `uat-g14` for output naming consistency. The driver executed and passed either way, but the final rollup owner/CTO should ratify the intended token before freeze rather than leave the contract text and implementation divergent.
 - The raw output artifacts were scanned for obvious host-path-shaped strings before this record was written; final artifacts emitted after `3a3db0e` additionally benefit from portable SQL row normalization.
 
+## Post-publication EG emitter hardening amendment
+
+A follow-up emission rehearsal exposed two additional harness-fidelity defects in the original EG capture:
+
+1. The workflow checklist renders through a paginated interactive table (25 rows/page by default). Six EG scripts appeared `fail-open` only because mapped document identifiers outside the first page were absent from the single captured body text, not because the rows were missing in SQL or necessarily unavailable to an operator.
+2. The owner-session `/portal` probe renders an explicit contractor-portal `Access boundary` page. That is negative boundary evidence, but the probe classifier recognized only generic `blocked/unavailable/not-authorized/pending/approval` wording.
+
+Commit `15bd69e harness: make EG visibility evidence pagination-independent` repaired both behaviors and added scanner ratchets **UH-018** (50-row checklist unpagination before visibility assertions) and **UH-019** (portal access-boundary classification). Validation:
+
+- `npm run scan:uat-harness`: clean, 19/19 checks (`UH-001`..`UH-019`)
+- `npm run scan:uat-harness -- --self-test`: all mutations detected, including UH-018/UH-019
+- `npm run typecheck`: pass
+- Runtime EG validation output `2026-12-16-1711-359528cb/out-uat-eg-all-2026-12-16-1711-359528cb.json`, sha256 `200c85f403b5a90b4cab55694284ad4637a572cb1fb5061723715842e7984c55` (34255 bytes): pagination control present, `selected50=true`, `allRowsPaginationTextVisible=true`, zero probe capture errors, no carriage-return row terminators
+- `emit-eg-evidence.py` against that output emitted **37/37 machine-computed `pass` dispositions**. This validates the emitter/harness evidence path only; it is not independent product acceptance and not final RC-G24 approval.
+
+The runtime EG validation was executed immediately before the hardening commit while the worktree carried exactly those harness edits, so its `treeState` is honestly non-final. Final evidence still requires a clean exact-tip re-run.
+
 ## Boundary and remaining freeze gate
 
 This was a synthetic/nonproduction dress rehearsal only. It does not authorize production use, real contractor enrollment, binding execution, legal approval, or use of real personal data.
