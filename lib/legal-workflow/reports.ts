@@ -1,7 +1,7 @@
 import PDFDocument from 'pdfkit';
 import JSZip from 'jszip';
 import type { PoolClient } from 'pg';
-import { csvEscape as sharedCsvEscape, xmlSpreadsheetText } from '@/lib/finance/exporters';
+import { csvEscape as sharedCsvEscape, spreadsheetColumnName, xmlSpreadsheetText } from '@/lib/finance/exporters';
 import { pdfBoldFont, pdfRegularFont } from '@/lib/pdf-fonts';
 
 export type LegalReportType = 'inventory' | 'dependency_matrix' | 'readiness' | 'audit';
@@ -19,21 +19,6 @@ function csvEscape(value: unknown) {
   return sharedCsvEscape(value);
 }
 
-function xml(value: unknown) {
-  return xmlSpreadsheetText(value);
-}
-
-function columnName(index: number) {
-  let value = index + 1;
-  let output = '';
-  while (value > 0) {
-    const remainder = (value - 1) % 26;
-    output = String.fromCharCode(65 + remainder) + output;
-    value = Math.floor((value - 1) / 26);
-  }
-  return output;
-}
-
 export function legalRowsToCsv(rows: LegalReportRow[]) {
   const keys = Object.keys(rows[0] ?? { empty_export: '' });
   const header = keys.map(csvEscape).join(',');
@@ -45,14 +30,14 @@ export async function legalRowsToXlsx(rows: LegalReportRow[], sheetName: string)
   const keys = Object.keys(rows[0] ?? { empty_export: '' });
   const matrix = [keys, ...rows.map((row) => keys.map((key) => row[key]))];
   const sheetRows = matrix.map((row, rowIndex) => `<row r="${rowIndex + 1}">${row.map((value, cellIndex) => {
-    const reference = `${columnName(cellIndex)}${rowIndex + 1}`;
-    return typeof value === 'number' && Number.isFinite(value) ? `<c r="${reference}"><v>${value}</v></c>` : `<c r="${reference}" t="inlineStr"><is><t>${xml(value)}</t></is></c>`;
+    const reference = `${spreadsheetColumnName(cellIndex)}${rowIndex + 1}`;
+    return typeof value === 'number' && Number.isFinite(value) ? `<c r="${reference}"><v>${value}</v></c>` : `<c r="${reference}" t="inlineStr"><is><t>${xmlSpreadsheetText(value)}</t></is></c>`;
   }).join('')}</row>`).join('');
   const safeSheetName = sheetName.replace(/[\\/?*\[\]:]/g, ' ').slice(0, 31) || 'Legal export';
   const zip = new JSZip();
   zip.file('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`);
   zip.file('_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`);
-  zip.file('xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${xml(safeSheetName)}" sheetId="1" r:id="rId1"/></sheets></workbook>`);
+  zip.file('xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${xmlSpreadsheetText(safeSheetName)}" sheetId="1" r:id="rId1"/></sheets></workbook>`);
   zip.file('xl/_rels/workbook.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`);
   zip.file('xl/worksheets/sheet1.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${sheetRows}</sheetData></worksheet>`);
   return zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' });

@@ -19,11 +19,7 @@ export function rowsToCsv(rows: unknown[][]) {
   return `${rows.map((row) => row.map(csvEscape).join(',')).join('\n')}\n`;
 }
 
-function xmlEscape(value: unknown) {
-  return xmlSpreadsheetText(value);
-}
-
-function columnName(index: number) {
+export function spreadsheetColumnName(index: number) {
   let name = '';
   let current = index + 1;
   while (current > 0) {
@@ -37,9 +33,9 @@ function columnName(index: number) {
 export async function rowsToXlsx(rows: unknown[][]) {
   const sheetRows = rows.map((row, rowIndex) => {
     const cells = row.map((value, cellIndex) => {
-      const reference = `${columnName(cellIndex)}${rowIndex + 1}`;
+      const reference = `${spreadsheetColumnName(cellIndex)}${rowIndex + 1}`;
       if (typeof value === 'number' && Number.isFinite(value)) return `<c r="${reference}"><v>${value}</v></c>`;
-      return `<c r="${reference}" t="inlineStr"><is><t>${xmlEscape(value)}</t></is></c>`;
+      return `<c r="${reference}" t="inlineStr"><is><t>${xmlSpreadsheetText(value)}</t></is></c>`;
     }).join('');
     return `<row r="${rowIndex + 1}">${cells}</row>`;
   }).join('');
