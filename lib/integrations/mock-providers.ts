@@ -263,8 +263,14 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
       if (envelopeHasSignatureEvidence(local.status) || envelopeHasSignatureEvidence(provider.status)) {
         if (!local.consentAction) {
           differences.push(`envelope ${envelopeLabel} signature evidence has no projected affirmative consent state`);
-        } else if (local.consentAction !== 'granted') {
+        } else if (local.consentAction === 'withdrawn' || local.consentAction === 'expired') {
           differences.push(`envelope ${envelopeLabel} signature evidence rests on ${local.consentAction} electronic consent`);
+        } else if (local.consentAction !== 'granted') {
+          // The canonical consent domain is CHECK-bounded to granted/withdrawn/
+          // expired; anything else reaching reconciliation is exactly the kind of
+          // unexpected state this control exists to catch, so it fails closed with
+          // a distinct diff rather than reading as a recognized lifecycle state.
+          differences.push(`envelope ${envelopeLabel} signature evidence consent action '${local.consentAction}' is not a recognized consent state`);
         } else if (local.consentIntentConfirmed !== true) {
           differences.push(`envelope ${envelopeLabel} signature evidence consent lacks confirmed affirmative intent`);
         }

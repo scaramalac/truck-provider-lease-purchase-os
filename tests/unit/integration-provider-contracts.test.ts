@@ -269,6 +269,38 @@ describe('Phase 14 synthetic integration provider contracts', () => {
     expect(unconfirmed.differences).toEqual([`envelope ${push.value.providerReference} signature evidence consent lacks confirmed affirmative intent`]);
   });
 
+  it('B-1 hardening: granted consent with unprojected or false intent fails closed, and unrecognized consent actions never reconcile clean', async () => {
+    const emptyFixture: MockProviderFixture = { syntheticOnly: true, providers: { electronic_signature: { records: [] } } };
+    const adapter = createMockIntegrationProviderAdapter('electronic_signature', emptyFixture);
+    const push = await adapter.push({
+      ...request('electronic_signature', 'push'),
+      payload: { synthetic: true, requiredDocumentInstanceId: 'synthetic-required-document-consent-006', envelopeStatus: 'completed' }
+    });
+    if (push.outcome !== 'success') throw new Error('expected success');
+    const run = async (row: Record<string, unknown>) => {
+      const reconcile = await adapter.reconcile({
+        ...request('electronic_signature', 'reconcile'),
+        payload: { localEnvelopeStates: [{ providerEnvelopeId: push.value.providerReference, requiredDocumentInstanceId: 'synthetic-required-document-consent-006', status: 'completed', ...row }] }
+      });
+      if (reconcile.outcome !== 'success') throw new Error('expected success');
+      return reconcile.value;
+    };
+    // granted + intent unprojected (null) — unverifiable affirmative intent fails closed
+    const nullIntent = await run({ consentAction: 'granted' });
+    expect(nullIntent.matched).toBe(false);
+    expect(nullIntent.differences).toEqual([`envelope ${push.value.providerReference} signature evidence consent lacks confirmed affirmative intent`]);
+    // unrecognized consent actions fail closed — including the pointed 'revoked' case
+    for (const action of ['Granted', 'pending', 'revoked', 'not-a-real-state']) {
+      const result = await run({ consentAction: action, consentIntentConfirmed: true });
+      expect(result.matched).toBe(false);
+      expect(result.differences).toEqual([`envelope ${push.value.providerReference} signature evidence consent action '${action}' is not a recognized consent state`]);
+    }
+    // granted + explicitly confirmed intent remains the only clean configuration
+    const clean = await run({ consentAction: 'granted', consentIntentConfirmed: true });
+    expect(clean.matched).toBe(true);
+    expect(clean.differences).toEqual([]);
+  });
+
   it('B-1 evidence classification: unsigned envelopes on withdrawn consent reconcile clean; provider-side evidence triggers consent verification', async () => {
     const emptyFixture: MockProviderFixture = { syntheticOnly: true, providers: { electronic_signature: { records: [] } } };
     const adapter = createMockIntegrationProviderAdapter('electronic_signature', emptyFixture);
