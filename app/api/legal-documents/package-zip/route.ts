@@ -3,9 +3,11 @@ import JSZip from 'jszip';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { auditLog } from '@/lib/audit';
+import { exportPurpose, recordExportEvidence } from '@/lib/export-evidence';
+import { enforceControlledExportGuard } from '@/lib/export-governance';
 import { safeFilename } from '@/lib/legal-document-access';
 
-export async function GET() {
+export async function GET(request: Request) {
   const context = await requireManagementContext('documents.download');
   const result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const documents = await db.query<{
@@ -35,14 +37,26 @@ export async function GET() {
     zip.file('manifest.json', `${JSON.stringify({ generated_at: new Date().toISOString(), synthetic_templates: true, documents: manifest }, null, 2)}\n`);
     const bytes = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' });
     const hash = crypto.createHash('sha256').update(bytes).digest('hex');
+    return { bytes, hash, manifest, count: documents.rows.length };
+  });
+  // Controlled-export governance: the package-zip is a bulk organization-grain
+  // export inside the anti-exfiltration regime. The guard binds before any
+  // assembly or evidence row persists — a rejected export leaves no assembly
+  // record, no controlled-export evidence event, and no disclosure. The
+  // assembly hash is exactly the sha256 content fingerprint of the exported
+  // bytes.
+  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'organization', rowCount: result.count });
+  if (!guard.allowed) return new Response(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
+  const assemblyId = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const assembly = await db.query<{ id: string }>(
       `insert into contract_package_assemblies(organization_id,package_name,status,manifest,manifest_sha256,created_by)
        values($1,$5,'assembled',$2,$3,$4) returning id`,
-      [context.organizationId, JSON.stringify({ documents: manifest, zip_sha256: hash }), hash, context.session.userId, `${manifest.length}-document legal template package`]
+      [context.organizationId, JSON.stringify({ documents: result.manifest, zip_sha256: result.hash }), result.hash, context.session.userId, `${result.manifest.length}-document legal template package`]
     );
-    return { bytes, hash, assemblyId: assembly.rows[0]!.id, count: documents.rows.length };
+    await recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: 'legal_package', format: 'zip', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose')), grain: 'organization', rowCount: result.count, byteLength: result.bytes.length, artifactHash: result.hash });
+    return assembly.rows[0]!.id;
   });
-  await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'legal.package_zip_generated', entityType: 'contract_package_assembly', entityId: result.assemblyId, afterHash: result.hash, afterReference: { document_count: result.count } });
+  await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'legal.package_zip_generated', entityType: 'contract_package_assembly', entityId: assemblyId, afterHash: result.hash, afterReference: { document_count: result.count } });
   return new Response(new Uint8Array(result.bytes), {
     headers: {
       'content-type': 'application/zip',

@@ -2,8 +2,10 @@ import PDFDocument from 'pdfkit';
 import { pdfBoldFont, pdfRegularFont } from '@/lib/pdf-fonts';
 import { requireContractorContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
+import { exportPurpose, recordExportEvidence } from '@/lib/export-evidence';
+import { enforceControlledExportGuard, fingerprintExportContent } from '@/lib/export-governance';
 
-export async function GET() {
+export async function GET(request: Request) {
   const context = await requireContractorContext('performance.read_self');
   const data = await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
     await db.query(`insert into performance_access_logs(organization_id,actor_user_id,actor_type,purpose,resource_type,contractor_id,access_type) values($1,$2,'contractor',$3,'contractor_performance_report',$4,'download')`, [context.organizationId, context.session.userId, 'contractor personal synthetic performance PDF download', context.contractorId]);
@@ -38,6 +40,14 @@ export async function GET() {
     doc.font(pdfBoldFont).text('Protected-process boundaries');
     doc.font(pdfRegularFont).fontSize(9).text('Planned home time, legally required rest, protected complaints, good-faith disputes, DataQs and lawful unsafe-load refusals are not penalties. Missing company/system data reduces confidence rather than becoming a violation or clean performance. Equipment allegations require verified attribution and preventability review.');
     doc.end();
+  });
+  // Controlled-export governance: the contractor-facing scorecard export is
+  // inside the anti-exfiltration regime at contractor grain.
+  const rowCount = data.metrics.length + (data.current ? 1 : 0);
+  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'contractor', grain: 'contractor', rowCount });
+  if (!guard.allowed) return new Response(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
+  await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
+    await recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'contractor', contractorId: context.contractorId, artifact: 'contractor_performance_report', format: 'pdf', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose'), 'contractor_self_service'), grain: 'contractor', rowCount, byteLength: pdf.length, artifactHash: fingerprintExportContent(pdf) });
   });
   return new Response(new Uint8Array(pdf), { headers: { 'content-type': 'application/pdf', 'content-disposition': 'attachment; filename="my-synthetic-performance-scorecard.pdf"', 'cache-control': 'private,no-store', 'x-content-type-options': 'nosniff' } });
 }
