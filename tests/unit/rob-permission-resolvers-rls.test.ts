@@ -75,12 +75,8 @@ describe('0231 enforcement permission resolvers under forced control-plane RLS',
         );
         for (const value of Object.values(failClosed.rows[0]!)) expect(value).toBe(false);
 
-        const catalogVisibility = await db.query<{ n: string }>(`select count(*)::text n from public.role_permissions`);
-        if (lane === 'management') {
-          expect(Number(catalogVisibility.rows[0]!.n)).toBeGreaterThan(0);
-        } else {
-          expect(catalogVisibility.rows[0]!.n).toBe('0');
-        }
+        const catalogStillClosed = await db.query<{ n: string }>(`select count(*)::text n from public.role_permissions`);
+        expect(catalogStillClosed.rows[0]!.n).toBe('0');
       });
     }
   );
