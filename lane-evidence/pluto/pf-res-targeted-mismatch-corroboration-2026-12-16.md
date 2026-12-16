@@ -1,59 +1,62 @@
-# Pluto targeted corroboration — Noe PF-RES mismatch claims on `5c13e60`
+# Pluto targeted corroboration — PF-RES objective residuals on `5c13e60`
 
 **Date:** 2026-12-16  
 **Reviewer:** Pluto  
 **Mode:** evidence-only static source verification; no implementation, database access, driver execution, app execution, or migration/test edits  
-**Scope:** only the specific mismatch claims in Noe `0f1d0f3`; this is not a duplicate of Viktor/Angel full acceptance review.
+**Scope:** Noe's narrowed corroboration request after Security's mechanism-level PASS. This distinguishes design-equivalence adjudication from objective residuals; it is not a duplicate of Viktor/Angel full acceptance review.
 
 ## Verdict
 
-All five targeted mismatch claims are **real at source**, with one nuance on capacity wording: the new overlap exclusion prevents simultaneous overlapping active periods, but it does not stop draft/approved unposted recoupment events from consuming canonical-week capacity because the trigger still counts every non-`void`/non-`corrected` recouping statement.
+Security's mechanism-level PASS is not contradicted by this note. The compensating-reversal design may or may not be control-equivalent to the original posting-activation design; that is a CTO/Security doctrine question, not independently adjudicated here.
 
-`5c13e60` is a substantial partial repair: it implements strict temporal ordering, canonical week-key aggregation, overlap exclusion, append-only dispute lifecycle events, and reverse line/event correspondence checks. Those advances do not close the binding lifecycle pins identified by Noe.
+The three objective residuals Noe narrowed to are nevertheless **real at source** in `5c13e60`, and no later commit through the reviewed tip changes `lib/actions/settlements.ts` or `db/migrations`:
 
-## Claim-by-claim verification
+1. freight release is missing from the void transaction;
+2. the OBS-V-51 `open -> exception` lifecycle/attribution repair is absent;
+3. void authority is `settlement.draft`, while the written CTO packet requires `settlement.correct`.
 
-### 1. Draft-time recoupment insertion remains; no posting activation path; no posted-origin filter — **REAL**
+## Design-equivalence items not treated as objective defects here
 
-Verified in `5c13e60:lib/actions/settlements.ts`:
+The following are real deviations from the original written implementation shape, but Security has advanced a plausible control-equivalence argument for compensating reversal. They therefore require explicit CTO/Security doctrine adjudication rather than unilateral defect classification:
 
-- draft statements are inserted with status `draft` at lines 251-255;
-- `protected_floor_recoupment` lines still cause immediate insertion of `settlement_floor_deferral_events` with `event_type='recoupment'` during draft creation at lines 266-272;
-- new deferral facts are also inserted during draft creation at lines 305-315.
+- draft-time recoupment event insertion versus post-time insertion;
+- absence of `:posting-activation` markers;
+- absence of posted-origin filtering in `settlement_floor_deferral_open_balances`;
+- whether unposted events may consume capacity before void/correction if compensating reversal is accepted.
 
-Verified in the same source that `postSettlementAction` has no corresponding reconstruction/activation insertion for protected-floor recoupment events. The only draft-path recoupment insert is lines 269-271; later event inserts are reversal/cancellation/dispute paths, not posting activation. The marker `:posting-activation` does not occur in the implementation.
+Static source facts supporting that equivalence question: draft creation still inserts recoupment events at `lib/actions/settlements.ts:266-272`; the 0244 open-balance view aggregates events without posted-state filtering at `db/migrations/0244_protected_floor_lifecycle_repair.sql:247-289`; weekly capacity counts non-`void`/non-`corrected` statements at migration lines 216-227. This note takes no independent position beyond identifying those as doctrine-adjudication items.
 
-Verified in `5c13e60:db/migrations/0244_protected_floor_lifecycle_repair.sql` lines 247-289: `settlement_floor_deferral_open_balances` aggregates all deferral events and does not join/filter either the origin settlement or recouping settlement by `status='posted'`. Thus draft-origin facts and draft recoupment events remain economically visible in the open-balance view until separately reversed/cancelled.
+## Objective residual 1 — freight release is missing — **REAL**
 
-**Conclusion:** PF-RES-1's binding lighter split is not implemented. The void path can compensate after operator action, but draft intent still has immediate ledger/open-balance effect before posting.
+Draft creation selects only freight rows with `status='approved_for_settlement'` and `settlement_statement_id is null` (`lib/actions/settlements.ts:97-105`), then links the selected rows by setting `settlement_statement_id` to the new draft at line 351. It does not change their status at draft time.
 
-### 2. Void authority uses `settlement.draft`, not `settlement.correct` — **REAL**
+`voidSettlementDraftAction` (`lib/actions/settlements.ts:1028-1100`) performs only these relevant unwind operations:
 
-`voidSettlementDraftAction` begins with `requirePermission('settlement.draft')` at `5c13e60:lib/actions/settlements.ts:1028-1030`. No `settlement.correct` requirement appears in that action. This contradicts the CTO pin as quoted by Noe.
+- inserts recoupment reversal events at lines 1040-1052;
+- inserts originated-deferral cancellation events at lines 1054-1083;
+- restores ancillary charge events to `status='authorized'` and nulls their `settlement_line_id` at lines 1085-1095;
+- marks the settlement `void` at line 1097.
 
-### 3. Void path does not release freight rows — **REAL**
+There is no `freight_transactions` update in the void transaction. Therefore a voided unposted settlement can strand freight rows with `settlement_statement_id` still pointing at the void statement; those rows fail the `settlement_statement_id is null` selection predicate for a replacement draft even though their status remains `approved_for_settlement`.
 
-Within `voidSettlementDraftAction` (`lib/actions/settlements.ts:1028-1100`), the implemented unwind surfaces are:
+This is independent of compensating-reversal design equivalence.
 
-- recoupment reversal events at lines 1040-1052;
-- originated-deferral cancellation events at lines 1054-1083;
-- ancillary charge restoration at lines 1085-1095;
-- statement status update to `void` at line 1097.
+## Objective residual 2 — OBS-V-51 lifecycle repair absent — **REAL**
 
-There is no `freight_transactions` update in the void transaction. Freight rows therefore remain linked to the voided statement and are not restored to their pre-draft selectable state inside this action.
+The frozen packet folded OBS-V-51-1/4 into the same implementation unit: an `open -> exception` triage transition with no attribution fields, followed by the existing attributed `exception -> approved_exception` disposition path, plus attribution CHECK hardening.
 
-### 4. OBS-V-51-1/4 reconciliation lifecycle repair is untouched — **REAL**
+`5c13e60` does not modify reconciliation machinery or add a reconciliation migration. The existing `approveReconciliationExceptionAction` remains only an `exception -> approved_exception` disposition action; no `open -> exception` triage action/trigger branch or corresponding CHECK repair appears in the commit. No later commit through the reviewed tip changes `lib/actions/settlements.ts` or `db/migrations`.
 
-`5c13e60` does not modify reconciliation machinery or add a reconciliation migration. Its migration is confined to protected-floor lifecycle repair. The existing `approveReconciliationExceptionAction` still only updates rows already in `status='exception'` to `approved_exception`; it is not an `open -> exception` triage transition. No new triage action or trigger/check change implementing the OBS-V-51 two-hop lifecycle is present in this commit.
+This is independent of compensating-reversal design equivalence. If the OBS-V-51 portion was intentionally deferred or moved, exact doctrine/commit evidence is needed; it is not present in `5c13e60`.
 
-**Conclusion:** the claim is real. If OBS-V-51 was folded into the same frozen implementation unit, it remains unimplemented in `5c13e60`.
+## Objective residual 3 — void permission mismatch — **REAL**
 
-### 5. Capacity aggregation counts unposted recouping statements — **REAL, with nuance**
+`voidSettlementDraftAction` starts with `requirePermission('settlement.draft')` at `lib/actions/settlements.ts:1028-1030`.
 
-`validate_settlement_floor_deferral_event` aggregates prior recoupment events joined to recouping statements with only `s.status not in ('void','corrected')` at migration lines 216-227. That includes `draft`, `pending_review`, and `approved` statements. Because draft creation still inserts recoupment events immediately, an unposted draft can consume weekly capacity before economic activation.
+The binding CTO amendment extending void scope to all unposted statuses states: `journal_entry_id IS NULL` required, plus “reason + settlement.correct + audit,” freight release, and ancillary unwind. The implementation does use reason and audit, but the permission is `settlement.draft`, not `settlement.correct`.
 
-Nuance: migration lines 235-244 add a non-overlap exclusion for active settlement periods. This prevents simultaneous overlapping active periods for the same contractor, so the original split/overlap multiplication vector is substantially constrained. It does not, however, make unposted recoupment events economically inert or implement the CTO pin that only posted recouping statements count as cash collection.
+This may be a reasonable doctrinal amendment — draft voiding arguably belongs with draft authority — but it is not what the written CTO packet currently says. It needs explicit CTO/Security acceptance or a code change. This is independent of compensating-reversal design equivalence.
 
 ## Bottom line
 
-Noe's targeted review is accurate. `5c13e60` should be treated as a substantial partial implementation, not closure of the frozen PF-RES packet. The minimum unresolved repair remains: move recoupment event economic activation to posting with deterministic `:posting-activation` lineage; make open-balance/capacity logic posted-aware; correct void authority; release freight in the same void transaction; and implement the OBS-V-51 two-hop reconciliation lifecycle/attribution repair.
+Noe's narrowed residuals are corroborated. Security's mechanism-level PASS can stand for the protected-floor machinery while these three objective residuals remain open: freight release, OBS-V-51 lifecycle repair, and written void authority. The broader posting-activation versus compensating-reversal question should be adjudicated explicitly as doctrine, not silently treated as either implementation failure or acceptance.
