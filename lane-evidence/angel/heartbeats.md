@@ -188,3 +188,8 @@ last commit is the evidence bundle, not a stall.
   My earlier 'inconclusive' result adjudicated as EXPECTED BEHAVIOR for mgmt. Arsen routed to
   formalize the probe suite (direct-read + param-tamper + search_path classes with positive
   controls — my empirical runs pre-fill most of the matrix).
+- 2026-12-16 ~08:5xZ: cycle — synced to `4a43119`. UAT chain now G00-G07 all pass (G03 faithfully
+  partial-scoped; screenshots into G08); RC-G24 evidence nearly complete. `abe9711` metric P3
+  (bounded 12-month windows at selected period end) + `6eff9c6` escrow exemption reanchor after
+  helper extraction — mechanical, consistent. `b33c6aa` metric C1/C2/P3 fix log consistent.
+  Evidence-push cadence normalizing now that 42fe9e0 CI dedupe is live.
