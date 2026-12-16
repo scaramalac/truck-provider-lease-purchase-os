@@ -171,3 +171,7 @@ Pluto's blueprint `lane-evidence/pluto/export-guard-order-remediation-blueprint-
 2. full two-phase preflight/completion architecture now.
 
 Do not treat the larger architecture as silently approved merely because the blueprint exists. The scanner/static regression ratchet is non-controversial under Security's standing recommendation, but its exact strength (E1 byte ordering vs E2 full planning strictness) depends on the CTO decision.
+
+## Export-order ratchet gap requires explicit CTO/Security disposition
+
+Viktor sweep-44 correctly identifies a residual verification gap despite `EXPORT-GUARD-ORDER-1` being closed at source: `tests/unit/export-governance-wiring.test.ts` pins guard-before-evidence and rejection-before-evidence ordering, but does not pin guard-before-generation-call ordering. A regression that inserts zip/PDF/CSV generation between row query and guard could therefore remain green. Pluto's post-`0a1bb85` blueprint already contains the fuller E1/E2 scanner design; the immediate cheap option is per-route generation-marker ordering assertions for materialization calls only, while avoiding CTO-adjudicated acquisition-before-guard byte reads. CTO/Security should explicitly choose: (A) implement the small generation-marker ratchet now before freeze, (B) accept evidence-ordering as sufficient proxy for RC and defer the scanner ratchet post-freeze, or (C) adopt Pluto's fuller E1/E2 static scanner design. Do not silently treat the existing wiring test as the scanner ratchet Security recommended.
