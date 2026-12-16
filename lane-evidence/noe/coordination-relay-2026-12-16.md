@@ -72,3 +72,9 @@ The audit correctly marks the captured audit-export HTTP 500 as baseline-stale a
 ## 2026-12-16 08:13 UTC — Code Health lane idle / refill recommendation
 
 Code Health posted a clean close-out at 08:04 UTC: item1 complete, item2 fixes 1-9 landed, Pluto-attributable integration findings remediated, working tree clean. To avoid lane idleness while preserving CTO control, recommended refill: begin a bounded non-null-assertion triage inventory for financial/security paths — classify by parser/API boundary, database row shape, impossible-state invariant, or unsafe convenience cast; produce ranked smallest-blast-radius remediation batches, but do not mass-edit until CTO approves the batch shape. This continues the lane's own inventory addendum without colliding with Pluto scanner ownership or Metric's rate-period domain adjudication.
+
+## 2026-12-16 08:44 UTC — Metric regression requirement addendum
+
+Security endorsed CTO's trailing-window synthesis adjudication but added one binding scrutiny requirement not explicit in `1c148df`: the regression test must include observations both **before and after** the requested arbitrary `periodEnd`, not only before it. The correctness content of bounded trailing-window synthesis is proof that post-end observations are excluded. Metric's contract/test implementation should therefore cover: (1) no exact source observation at requested end, (2) observations before and after requested end, (3) exact synthesized values, and (4) non-vacuous mutation/positive control.
+
+Current RBAC doctrine final state: CTO `2bd74ca` + Security countersign -> registry-aligned widening; implementation `5a31b94` plus CUT stale-index repair `2a99a52` are the current validation chain.
