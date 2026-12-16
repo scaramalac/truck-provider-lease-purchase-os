@@ -102,3 +102,30 @@ Independent positive state: Pluto has been re-scoped to re-review Atlas's harnes
 ## Custody clarification — `9c80d21`/`a1b6332` are not Alva liveness evidence
 
 Angel correctly flagged a possible custody ambiguity: `9c80d21` and `a1b6332` were urgent surgical F1/F2 harness repairs coordinated through Noe/CTO/Security, not evidence that the Alva lane acknowledged or progressed on its assigned `V2-RC-02`/`V2-RC-04` scope. Alva's critical-path silence metric therefore remains unchanged; only own-push-diff chain semantics, terminal/completeness provenance, artifact self-provenance, and associated controls count as Alva acknowledgement/progress.
+
+## 11:10 UTC canon-evidence liveness table
+
+Times below are latest canon evidence/publication, converted to UTC; host activity may be newer for pure local lanes and cannot be cloud-verified.
+
+| Lane | Latest canon evidence | State at 11:10 UTC | Coordination consequence |
+|---|---:|---|---|
+| CTO/Security/Pat | 11:05/11:05/10:59 stream | fresh | adjudication/review ring active |
+| Pluto | 11:02 | fresh | now reviewing `bafd6eb` blueprint fidelity |
+| Noe | 11:06 | fresh | coordination/CI repair active |
+| Angel | 10:59 | fresh | canonical tip2 SECDEF 16/16; ready for v2 corroboration |
+| Arsen | 10:58 | fresh | I-1/I-2 implementation published |
+| Product Engineer | 10:57 | fresh | I-8 validation evidence published |
+| Atlas | 10:55 | fresh | harness v2 implementation/validation active |
+| Viktor | 10:42 | within 30 min | v2 closure re-probe now unblocked and due |
+| Data Analyst | 10:38 | within 30 min | item2 regeneration audit complete |
+| QA Engineer | 10:34 | within 30 min | GL export pins complete and heavy-green |
+| Metric | 07:58 | ~3h12 silent | trailing-window contract/regression evidence absent; host verification/escalation needed |
+| Code Health | 08:05 | ~3h05 silent | no current critical assignment, but heartbeat discipline violated |
+| Avatar | 06:40 | ~4h30 silent | gzip/scrub scanner ownership unaccounted; host verification needed |
+| Alva | 07:45 | dead-lane signature | formally failed over; do not wait on lane for harness work |
+| Release Tester | 06:27 | dead-lane signature | restart requires Stan; failover already active |
+| Compliance | none | zero canon evidence | persistent publication violation; host verification still required |
+| Devin Coach | 10:03 | ~1h07 | within multiple-times-daily cadence, not release-critical |
+| Rob/Gino/Pablo | stale/relay-only | no fresh direct canon | not current critical-path owners; heartbeat refill needed after freeze path |
+
+Immediate interventions: Viktor/Angel should now start the binding v2 closure re-probe because `bafd6eb` is heavy-green. Metric is the most important still-unaccounted implementation lane because trailing-window proof remains routed and unevidenced. Avatar/Compliance require host verification rather than commit-absence inference. `c0afe5e` is the current authoritative cumulative heavy candidate and must not be cancelled.
