@@ -170,3 +170,37 @@ ratified contract as additive migration `0246_pfres_erratum_pairing_ordering_act
 - scratch chain verify green 0001-0246; harness incremental apply clean.
 - Gate-C scan: zero violations after scan-349..359 occurrence-specific registrations (fixture-arrangement and
   append-only/pairing negative-control callbacks; pending security spot-adjudication per registry doctrine).
+
+
+---
+
+## Erratum-completion addendum — `6e2f42a` (2026-12-16 ~16:30 UTC)
+
+Third pass implementing the CTO-ratified erratum (`99b0b68` + pluto `c66a637`/`604dd14` + viktor `ce3d490` per-item spec). Additive migration `0246` (landed `0242`-`0245` untouched per the additive mandate).
+
+### Checklist mapping (CTO priority item 0, all 9 items)
+
+1. **CAPORDER reorder**: `postSettlementAction` flips `status='posted'` BEFORE the `:posting-activation` reconstruction insert, same transaction; reconstruction select carries `order by sl.created_at, sl.id` determinism.
+2. **Recouping-posted gate**: replacement trigger locks and reads the recouping statement row, rejects unless `status='posted'`; origin statement likewise posted-gated.
+3. **C-1 enforcement**: trigger rejects recoupment against deferrals whose current dispute is `finally_determined` + `not_contractor_caused` (and any `disputed_frozen` state), machine layer.
+4. **Legacy neutralization**: `0246` DML reverses every recoupment event on a non-posted statement with exact-amount `recoupment_reversal` rows, deterministic `migration-0246-neutralize:<event-id>` markers, unconditional. Harness evidence: 20 legacy rows neutralized, 20/20 paired exact-amount, zero unpaired legacy rows remain.
+5. **`event_seq`** (identity, immutable) + **`reverses_event_id`** (composite FK, partial index, pairing-implies-reversal CHECK) with fail-loud backfill — correction-shaped refs parse the embedded event uuid, void-shaped strip the terminal `:void-reversal`; zero/multiple candidates RAISE. Exact-one/exact-amount reversal pairing enforced in the trigger.
+6. **Week-scoped advisory lock**: `pg_advisory_xact_lock(hashtextextended('pf-week:'||org||':'||contractor||':'||period_start, 242))` inside the recoupment branch before capacity evaluation.
+7. **C-2 net-based guard**: `reverseSettlementAction` correction guard uses outstanding-balance cancellation (net recouped > 0 after reversal netting), mirroring void — reverse-order unwind sequences now lawful.
+8. **Gate-C**: fixture registrations `scan-350..360` (renumbered above upstream QA's scan-349 after rebase collision); interpolation violation repaired structurally (parameterized fixture dates); scan zero violations; **release validation PASS failures=0 at pinned tip** (`2521c6f` artifact refresh).
+9. **Capacity reversal-paired semantics**: numerator posted-canonical-week-only and active-event-only — reversal-paired recoupments excluded from consumption in trigger, assert, and open-balances derivation.
+
+### Validation battery at erratum tip
+
+- repair-db 11/11, actions 15/15 (incl. reverse-order correction-pairing integration test), ancillary 3/3 standalone, scratch migration chain 0001-0246 SCHEMA_VERIFY_OK, lint/tsc/build/legal/secrets green, Gate-C zero + release validation pass.
+- **P7 CAPORDER independently reproduced post-push** on the harness: two 3000-cent lines vs 4000-cap single-insert posting reconstruction rejected with the capacity error; zero events persist.
+
+### Verification status
+
+- alva `4125015`: PASS machine layer all freeze-blocking items, 3 residual findings routed to CTO adjudication (F-1 blueprint-1.6 deferral origin gate; F-2 null-lineage reversal admission; F-3 orphan_events pairing asymmetry).
+- angel `b43c91b`: verified 7/7 + 29/29, fail-loud live-proven.
+- Implementation lanes stand by for CTO adjudication on the residuals; no scope expansion implemented unilaterally.
+
+### Harness incident note
+
+pg-validation postgres (port 5498, pgdata-ci) was found down with a stale postmaster pid during post-push verification; restarted with the embedded-postgres binary and `-p 5498` per `postmaster.opts`. Lanes using the shared harness should expect it healthy now.
