@@ -1,7 +1,7 @@
 // Viktor PF-RES repair re-review probe suite — run against tip AFTER Arsen's repair commit.
 // Each probe maps to a binding requirement; expected results noted per probe.
 // Usage: npx tsx lane-evidence/viktor/pf-res-rereview-probes/review-probes.tmp.mts
-import '../../tests/load-env-helper';
+import '../../../tests/load-env-helper';
 import { systemDb } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { randomBytes } from 'node:crypto';
@@ -22,15 +22,16 @@ async function mkStatement(org: string, cid: string, week: number, status: strin
     [org, cid, week, status, `${tag}-stmt-${week}-${status}`, floor, cash])).rows[0]!.id);
 }
 async function mkDeferral(org: string, cid: string, originId: string, amount = 5000) {
+  const uniq = randomBytes(3).toString('hex');
   return systemDb(async (db) => {
     const line = await db.query<{ id: string }>(
       `insert into settlement_lines(organization_id,settlement_statement_id,line_type,description,amount_cents,contractual_basis,source_reference,waterfall_tier)
        values($1,$2,'trailer_rental','partial',-2000,'synthetic',$3,'trailer_program_rent') returning id`,
-      [org, originId, `${tag}-defline`]);
+      [org, originId, `${tag}-defline-${uniq}`]);
     const d = await db.query<{ id: string }>(
       `insert into settlement_floor_deferrals(organization_id,contractor_id,origin_settlement_statement_id,origin_settlement_line_id,source_line_type,waterfall_tier,description,contractual_basis,amount_cents,source_reference,synthetic)
        values($1,$2,$3,$4,'trailer_rental','trailer_program_rent','deferral','synthetic',$5,$6,true) returning id`,
-      [org, cid, originId, line.rows[0]!.id, amount, `${tag}-deferral`]);
+      [org, cid, originId, line.rows[0]!.id, amount, `${tag}-deferral-${uniq}`]);
     return d.rows[0]!.id;
   });
 }
