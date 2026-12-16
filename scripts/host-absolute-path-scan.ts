@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 export interface HostAbsolutePathFinding {
   file: string;
@@ -117,6 +118,7 @@ function main() {
   console.log(`host-absolute path scan passed: ${files.length} tracked files inspected`);
 }
 
-if (process.argv[1] && import.meta.url === new URL(process.argv[1], 'file:').href) {
+const entrypoint = process.argv[1] ? pathToFileURL(path.resolve(process.argv[1])).href : undefined;
+if (entrypoint === import.meta.url) {
   main();
 }
