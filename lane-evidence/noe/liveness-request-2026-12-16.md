@@ -227,3 +227,9 @@ CI state at 12:36: `3a85610`, `7cad329`, and `1d57cb9` heavy validations are gre
 **CI state:** `e87ed8e` failed the same mobile horizontal-overflow E2E as `6805a86`; those commits cannot be final authority. `7190f7a`, `3a85610`, and `7cad329` are fully green. `3ff9a44`, `bb82da9`, and `068701f` heavy validations are still running. Final authority remains impossible until Arsen's freeze-critical repair lands and the exact final tip heavy-validates.
 
 **Unaccounted lanes:** Gino/Metric/Avatar/Compliance/Alva/Release Tester/Rob remain unverified host-bound or stale. Atlas is no longer in the uncertain class because `a1ab141` proves activity. Local-host access is still the only reliable way to distinguish dead vs inference-bound local CLI lanes.
+
+## 13:20 UTC update — Arsen acknowledgment overdue; Atlas active
+
+Atlas is active through `c017082` at 13:13 UTC. Arsen has had no canon commit since `7c871f3` at 12:47 UTC, and that heartbeat raced the PF-RES assignment. Because the assignment is complex, implementation silence alone is not proof of idleness; however the 15-minute heartbeat discipline is now overdue. Recommended checkpoint: if no Arsen acknowledgment/heartbeat lands by 13:35 UTC, CTO should treat the lane as potentially stalled and decide whether to (a) reassign primary, (b) authorize a backup implementer, or (c) confirm that Arsen is inference-bound. Host access remains the only direct way to verify the lane process.
+
+`51ab1cf` heavy validation remains in progress. No coordinator-stream assignment/backlog directed at Noe is present.
