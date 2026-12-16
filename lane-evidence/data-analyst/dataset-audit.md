@@ -80,7 +80,7 @@ sha256sum \
   lane-evidence/data-analyst/api-inventory.txt
 ```
 
-The compact extract is mechanically reproducible through the committed `summarize-audit-output.cjs`; the authoritative evidence remains the runner SQL plus JSON outputs. The committed runner has no dependency on any other lane clone once repository dependencies are installed normally. Bit-identical reproduction of rob/Alva outputs is not guaranteed because those databases are mutable test environments; the committed hashes attest the snapshots captured here. Atlas is the stable clean-seed target and should be prioritized for rerun comparisons.
+The compact extract is mechanically reproducible through the committed `summarize-audit-output.cjs`; the authoritative evidence remains the runner SQL plus JSON outputs. The committed runner has no dependency on any other lane clone once repository dependencies are installed normally. Bit-identical reproduction of rob/Alva outputs is not guaranteed because those databases are mutable test environments; the committed hashes attest the snapshots captured here. Atlas is the stable clean-seed target and should be prioritized for rerun comparisons. A lane-scoped `.gitattributes` file pins LF line endings so the published hashes remain byte-stable across Windows and Unix checkouts. Pre-commit verification reran `sha256sum -c lane-evidence/data-analyst/artifact-hashes.sha256` with all entries `OK`; rerunning the summarizer reproduced `audit-summary-extract.txt` byte-for-byte with hash `deae411eefc1b65467aac6988e05bd94f7042a72da61ab6f5f09ad21a62d6a04`.
 
 ### 2.4 Artifact hashes and sizes
 
@@ -88,8 +88,8 @@ All raw artifacts are below the fleet's 500 KB artifact ceiling. Hashes are also
 
 | Artifact | Bytes | SHA-256 |
 |---|---:|---|
-| `dataset-audit-runner.cjs` | 47,039 | `8200939cffc2cf9ac72a484db38045e207b6daeca6d1fde48edb6fed9a2bde7d` |
-| `summarize-audit-output.cjs` | 1,711 | `9a63a738d2009f2994b04270517aa479d8b7d72b7346c21b6c71bccd6283c072` |
+| `dataset-audit-runner.cjs` | 46,349 | `6d253b4d8e6eadf61075f20ea93d5171c5f52f0c0958778d4d58815fc773aac1` |
+| `summarize-audit-output.cjs` | 1,665 | `2b41b70cdad03bac83f130d6edb017ef1f3349e3a5db28839650d3e0ed6af251` |
 | `atlas-audit-output.json` | 32,445 | `fb1aea034b25235393e2c5ed5830812a239bc3e62d70973334a48004abc82e44` |
 | `rob-audit-output.json` | 37,257 | `07bef3dff76cba1363d1bd610e9f7d9761fbb02fb0deb09d70a74d4f7b93cfa8` |
 | `alva-audit-output.json` | 83,250 | `8eb8f65648887ecff4c92d350d0fed2d16ea081a178df972bea0d432a0b40368` |
