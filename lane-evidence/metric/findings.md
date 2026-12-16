@@ -24,9 +24,22 @@ SQL evidence in `explain-evidence.md`.
   Verified on the seeded fixture via scratch-clone recompute: identical output
   (768 rolling_365 snapshots / 16,896 results, md5 `225d8950…` unchanged)
   in **42.9s vs 107.2s** old code (~2.5×).
+- **P2** `778b3d1` — policy-backtest gate N+1 hoisted to one scan per period
+  window; smoke-verified on fixture clone (30 rows, gate ceiling preserved).
+- **P4** `4e0550d` — three dashboard trend/history queries bounded via
+  `desc limit` subquery + ascending re-sort (command-center trend 24 periods,
+  kpi trend 60 rows, portal history 24); contract test pins the pattern.
+- **H1** `fdcfced` — dead day-grain recency model in `engine.ts` marked
+  `@deprecated` test-only (production model is month-grain in
+  calculation-service).
+- **H2** `b7fc31a` — `computeAndStoreKpis` batched: one definition prefetch,
+  cached recipient resolution, single insert-select per alert with
+  `NOT EXISTS` dedupe; verified 15 snapshots + idempotent notifications on
+  fixture clone.
 
-Remaining findings P2 (backtest N+1), P4, H1/H2 are performance/hygiene —
-queued for the coordinator's next item.
+Remaining: **P5** fixture coverage gap is a *seed* concern (no
+`contractor_weekly_operating_records` / `maintenance_projected_obligations`
+rows) — flagged for the seed lane, not a metric-code defect.
 
 ---
 
