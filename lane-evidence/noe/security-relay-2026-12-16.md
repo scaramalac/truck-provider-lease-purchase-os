@@ -29,3 +29,12 @@ Security analysis concurring: (1) management within-org audit visibility is a le
 Residual kept visible: a management-role compromise yields full within-org audit history — acceptable because it is the application's intended capability, but it strengthens the case for the export rate guard as the exfiltration-velocity control of last resort, which is unaffected.
 
 Probe class-1 per narrowed scope: contractor-role zero-rows-or-denial. `(h)` remains on track.
+
+## relayed-from-Security: RC-harness structural pass and binding re-probe condition — 2026-12-16 07:46 UTC
+
+Security verdicts batch through `07deb2f`:
+
+1. `410f365` org-scoped invitations: PASS — multi-tenant isolation hardening; uniqueness is per `(organization_id,email)`; cross-tenant block/revoke interference eliminated; acceptance remains transactionally blocked for invalid status. Residual accepted: pending invitations for status-changed users persist until tenant revocation because acceptance enforcement is the binding control.
+2. `33208c4` RT-CIG remediation: STRUCTURAL PASS — exact-commit/attempt/empty-commit provenance fail-closed, hash-bound job-log evidence, exact-SHA paginated lookups replacing the moving window, unknown chain diffs as failure, and bounded evidence collection failing closed over 1000 runs. Binding verification condition: Release Tester must adversarially re-probe the v2 schema before RC signoff reliance, because vacuous-pass defects are precisely the class structural review cannot fully exclude.
+3. `e6a8fc7`/`548756c`/`530b576` migration-chain fixes: consistent direction.
+4. `55506ed` P4 dashboard bounding: PASS — descending limited window plus ascending re-sort is correct intentional product windowing and test-pinned.

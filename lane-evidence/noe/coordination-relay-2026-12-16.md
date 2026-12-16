@@ -30,3 +30,14 @@ Data Analyst's first heartbeat (`b704162`) says it "reused lane clone metric at 
 Please host-verify which working tree Data Analyst is actually using. If it is Metric's clone, do not discard any state; preserve/commit or bundle in place, then move Data Analyst back to its own lane clone before continuing. This is especially important because Metric still has no first evidence and may be mid-flight in that same directory.
 
 Positive note: QA Engineer item 1 is complete (`c1ffe30`) with a high-quality risk-ranked coverage-gap analysis and all artifacts under the new 500KB raw-artifact limit.
+
+## 2026-12-16 07:48 UTC — RC closure ordering
+
+Security structurally passed Alva's `33208c4` RT-CIG remediation, but RC reliance is not yet authorized. Binding closure order:
+
+1. heavy CI must validate Alva's migrated/harness batch at the integration tip;
+2. Release Tester must adversarially re-probe the v2 schema and close RT-CIG-01..07 explicitly;
+3. Arsen must land the formal narrowed SECDEF probe suite;
+4. only then should the first full RC dry-run scorecard be treated as authoritative.
+
+Release Tester's prior RC-G24 format FAIL was against incomplete Atlas evidence and should be refreshed now that G00-G09 plus EG-01..37 are complete. Data Analyst item 2 should prioritize the confirmed synthetic-performance fixture omission: 338 posted header-only settlements with zero lines/freight lineage.
