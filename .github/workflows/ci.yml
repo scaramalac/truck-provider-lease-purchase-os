@@ -62,6 +62,8 @@ jobs:
         run: npm run scan:evidence-artifacts
       - id: ci_concurrency_scan
         run: npm run scan:ci-concurrency
+      - id: uat_harness_scan
+        run: npm run scan:uat-harness
       - id: create_ci_database_roles
         name: Create non-superuser CI migration database role
         run: |
