@@ -2,44 +2,44 @@
 
 **Date:** 2026-12-16
 **Verified drafting tip:** `350186ac118a1838250e4b45b1bb36c219750c77` (`350186a`)
-**Publication-base tip:** `6f118c151e2783cba85cc57feff94f246c62e164` (`6f118c1`)
+**Publication-base tip:** `0a1bb8520eb0386b01cdb2855abe53c847f85556` (`0a1bb85`)
 **Scope:** read-only remediation blueprint and scan spot-check. No application, test, migration, scanner, deployment, production, or shared mutable-state change is proposed or made here.
 
-**Publication-state note:** while this blueprint was being prepared, `dcfc814` and `04af565` landed a narrow byte-generation reordering for five row-report routes. Those commits move CSV/XLSX/PDF serialization after the existing guard for legal workflows, three management performance routes, and the contractor statement, but they do not implement the cardinality-planning interface recommended below and they do not move pre-guard row queries or performance access-log writes. At `6f118c1`, six generated-byte routes still generate bytes before guard, and four stored-byte/file/object routes still read artifact bytes before guard.
+**Publication-state note:** while this blueprint was being prepared, `dcfc814`/`04af565` and then `0a1bb85` landed narrow byte-generation reordering across all 11 generated-artifact routes. At `0a1bb85`, generated CSV/XLSX/PDF/ZIP byte construction is post-guard on those routes, but package-zip still selects artifact bytea columns before guard, profitability still performs expensive scenario calculation before guard, row retrieval remains pre-guard on row-report routes, and performance access-log writes remain pre-guard. Four additional stored-byte/file/object routes still read artifact bytes before guard. The table below is updated to `0a1bb85`; it is not a stale critique of the already-closed narrow generated-byte sweep.
 
 ## Verdict
 
-At the verified drafting tip `350186a`, all 15 controlled-export routes in the machine-pinned inventory performed some artifact-producing or artifact-byte-reading work before `enforceControlledExportGuard`. At publication base `6f118c1`, the partial concurrent remediation leaves ten routes with pre-guard generated-byte or stored-byte reads, while five routes are only partially reordered: their serializers run after guard, but row retrieval and in some cases export-related access-log writes still occur before guard.
+At the verified drafting tip `350186a`, all 15 controlled-export routes in the machine-pinned inventory performed some artifact-producing or artifact-byte-reading work before `enforceControlledExportGuard`. At publication base `0a1bb85`, the narrow generated-byte construction ordering has been moved after guard for the 11 generated-artifact routes, but the complete controlled-export surface is not closed under the stronger generate/read resource-cost standard: package-zip plus four stored-byte routes still materialize/read artifact bytes before guard, and most row-report routes still perform non-planning data retrieval or export-related side effects before admission.
 
-The literal invariant in `lib/export-governance.ts` — “a rejected export is never generated” — cannot be fully satisfied by the current one-shot guard interface when exact row-count scope depends on data that has not yet been read. The smallest consistent correction is still a two-phase guard: cheap exact cardinality/metadata planning, pre-generation admission, expensive generation/byte retrieval, exact final scope verification, then hash-bound evidence and disclosure.
+The literal invariant in `lib/export-governance.ts` — “a rejected export is never generated” — cannot be fully satisfied as a resource-cost invariant by the current one-shot guard interface when exact row-count scope depends on data that has not yet been read. The smallest consistent correction is still a two-phase guard: cheap exact cardinality/metadata planning, pre-generation admission, expensive generation/byte retrieval, exact final scope verification, then hash-bound evidence and disclosure.
 
 ## Current route classification
 
 Legend:
 
-- **A** = full generated artifact bytes exist before guard at `6f118c1`.
-- **B** = stored artifact/object/file bytes are read before guard at `6f118c1`.
+- **A** = full generated artifact bytes exist before guard at `0a1bb85`; no route remains in this narrow class after `0a1bb85`.
+- **B** = stored artifact/object/file bytes are read before guard at `0a1bb85`.
 - **C** = additional export-related database side effect occurs before guard.
-- **P** = partially reordered by `dcfc814`/`04af565`: byte serialization/generation is now after guard, but row retrieval and any marked side effects still occur before guard.
+- **P** = partially reordered by `dcfc814`/`04af565`/`0a1bb85`: byte serialization/generation is now after guard, but row retrieval, bytea reads, CPU work, or marked side effects still occur before guard.
 - **D1** = remediate by exact count/cardinality plan, preflight, then row retrieval/generation.
 - **F1** = remediate by immediate fixed-record preflight before CPU/byte generation.
 - **F2** = remediate by metadata authorization, preflight, then object integrity read/stream.
 - **F3** = remediate by metadata-only legal-version authorization, preflight, then byte-column read.
 - **F4** = remediate by path/slug validation and preflight before file read.
 
-| Route | Controlled-export surface state at `6f118c1` | Class | Minimum remediation shape |
+| Route | Controlled-export surface state at `0a1bb85` | Class | Minimum remediation shape |
 |---|---|---:|---|
 | `GET /portal/statement.csv` | Three settlement/escrow/payment row queries and row-array construction before guard; CSV serialization moved after guard by `04af565` | P | D1. Plan exact sum of the three source counts; preflight; query rows and serialize only after admission. |
-| `GET /api/finance/general-ledger.csv` | Journal-line query up to 5000 rows plus CSV serialization before guard | A | D1. Count the same filtered join shape with the same 5000-row output bound; preflight; then retrieve/serialize. |
-| `GET /api/audit/export` | Filtered audit query up to 1000 rows plus CSV serialization before guard | A | D1. Count the same filtered output shape including the 1000-row limit; preflight; then retrieve/serialize. |
-| `GET /api/reports/ancillary` | Two aggregate queries, row-matrix construction, CSV serialization before guard | A | D1. Count service-output rows plus entity-output rows while preserving the current physical row-count formula unless CTO separately adjudicates row-count semantics; preflight; then aggregate/serialize. |
+| `GET /api/finance/general-ledger.csv` | Journal-line query up to 5000 rows before guard; CSV serialization moved after guard by `0a1bb85` | P | D1. Count the same filtered join shape with the same 5000-row output bound; preflight; then retrieve/serialize. |
+| `GET /api/audit/export` | Filtered audit query up to 1000 rows before guard; CSV serialization moved after guard by `0a1bb85` | P | D1. Count the same filtered output shape including the 1000-row limit; preflight; then retrieve/serialize. |
+| `GET /api/reports/ancillary` | Two aggregate queries and row-matrix construction before guard; CSV serialization moved after guard by `0a1bb85` | P | D1. Count service-output rows plus entity-output rows while preserving the current physical row-count formula unless CTO separately adjudicates row-count semantics; preflight; then aggregate/serialize. |
 | `GET /api/legal-workflows/[report]/[format]` | Report rows are queried before guard; CSV/XLSX/PDF generation moved after guard by `dcfc814` | P | D1. Add report-specific count planners mirroring inventory/dependency/readiness/audit queries, including audit's 5000-row limit; preflight; then retrieve rows and generate the selected format. |
-| `POST /api/finance/profitability-pdf` | Scenario calculation and full PDF generation before guard | A | F1. Validate the bounded request body, then preflight fixed record grain (`rowCount: 1`) before financial calculation/PDF generation. |
+| `POST /api/finance/profitability-pdf` | Scenario calculation occurs before guard; PDF generation moved after guard by `0a1bb85` | P | F1. Validate the bounded request body, then preflight fixed record grain (`rowCount: 1`) before financial calculation/PDF generation. |
 | `GET /api/reports/performance.csv` | Performance access-log insert and row query before guard; CSV serialization moved after guard by `04af565` | P+C | D1. Plan exact latest-snapshot output cardinality; preflight; then insert any desired access log, query rows, and serialize. |
 | `GET /api/reports/performance.pdf` | Performance access-log insert and row query before guard; PDF generation moved after guard by `04af565` | P+C | D1. Same planner as performance CSV; preflight before access-log write, row retrieval, and PDF generation. |
 | `GET /api/reports/performance.xlsx` | Performance access-log insert and row query before guard; workbook generation moved after guard by `04af565` | P+C | D1. Same planner as performance CSV; preflight before access-log write, row retrieval, and workbook generation. |
-| `GET /api/portal/performance-report.pdf` | Contractor access-log insert, snapshot/metric queries, and full PDF generation before guard | A+C | D1. Plan `metric count + current-snapshot presence` exactly; preflight before access-log write, data retrieval, and PDF generation. |
-| `GET /api/legal-documents/package-zip` | All current version byte columns are read, ZIP assembled with `zip.generateAsync`, and hash calculated before guard; adjacent comment falsely claims guard binds before assembly | A | D1. Count current legal document versions metadata-only; preflight; then read byte columns/assemble/hash. Correct the false ordering comment when implementing. |
+| `GET /api/portal/performance-report.pdf` | Contractor access-log insert and snapshot/metric queries before guard; PDF generation moved after guard by `0a1bb85` | P+C | D1. Plan `metric count + current-snapshot presence` exactly; preflight before access-log write, data retrieval, and PDF generation. |
+| `GET /api/legal-documents/package-zip` | All current version byte columns (`html_content`, `docx_bytes`, `pdf_bytes`) are still selected/read before guard; ZIP assembly/hash moved after guard by `0a1bb85` | B+P | D1. Count current legal document versions metadata-only; preflight; then read byte columns/assemble/hash. The assembly comment is now true for ZIP generation but remains silent about the pre-guard bytea read. |
 | `GET /api/documents/[documentId]/download` | `hashDocumentObject` streams and hashes the full object before guard; response streaming starts only after guard | B | F2. Keep metadata authorization first, preflight fixed record grain, then perform the pre-disclosure integrity hash and stream. Include `size_bytes` in authorized metadata so evidence can bind byte length as well as hash. |
 | `GET /api/legal-documents/version/[versionId]/pdf` | `getAuthorizedLegalVersion` reads `html_content`, `docx_bytes`, and `pdf_bytes` before guard | B | F3. Use metadata-only authorization/select first; preflight fixed record grain; then read only `pdf_bytes` and fingerprint exact bytes. |
 | `GET /api/legal-documents/version/[versionId]/docx` | `getAuthorizedLegalVersion` reads `html_content`, `docx_bytes`, and nullable `pdf_bytes` before guard | B | F3. Use metadata-only authorization/select first; preflight fixed record grain; then read only `docx_bytes` and fingerprint exact bytes. |
@@ -254,9 +254,9 @@ The scanner should run in the evidence-scan fast path because it is static sourc
 
 ## Scan-309..313 spot-check
 
-Cheap exactness spot-check initially performed at `350186a` and repeated at publication base `6f118c1` found no registration drift:
+Cheap exactness spot-check initially performed at `350186a` and repeated at publication base `0a1bb85` found no registration drift:
 
-- `npm run scan:gate-c` exited zero at `6f118c1` with 416 scanned rows, zero violations, zero unresolved SQL, zero stale/unmatched exemptions, and zero unjustified target-free migration-fixture callbacks. The generated artifact was restored afterward because only its generated timestamp changed locally.
+- `npm run scan:gate-c` exited zero at `0a1bb85` with 416 scanned rows, zero violations, zero unresolved SQL, zero stale/unmatched exemptions, and zero unjustified target-free migration-fixture callbacks. The generated artifact was restored afterward because only its generated timestamp changed locally.
 - `scan-309` line 39 hash `da6420a569422a77839e592fc7d911020009dbe2b83d13a4b47cab5e5114aa75` exactly matches the static SQL `insert into roles(code,name) values($1,$2) on conflict(code) do nothing` in `tests/unit/lifecycle-state-idempotency.test.ts`.
 - `scan-310` line 41 hash `b8824bce4b56d5d2bd7f055d2df73a216234a1ccfd38b7be03918808d6a56df6` exactly matches the static `role_permissions` insert.
 - `scan-311` line 43 hash `25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4` exactly matches the static `users` insert.
