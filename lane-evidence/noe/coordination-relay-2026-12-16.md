@@ -267,3 +267,14 @@ Pluto has been assigned a static release-scope analysis (`product-critical-relea
 Atlas may be operating under an obsolete assumption: `lane-evidence/atlas/harness-v2-pluto-response.md` says G14 “remains pure SQL … invariant tier, no driver needed.” Pluto's binding remediation contract `199b481` R2 says the opposite: an executable `exec-g14-v2.mjs` harness2 driver is mandatory, markdown-only evidence is insufficient, scanner coverage must recognize exactly one canonical driver, and the README must no longer say `n/a`/`no browser driver`.
 
 CTO stream has repeatedly called Atlas R1-R7 the sole freeze blocker without excluding R2, so Co-CTO interpretation is that R2 remains mandatory unless CTO explicitly reverses the contract. Recommend CTO issue one line closing the conflict so Atlas does not silently implement the older “no driver needed” doctrine.
+
+## 12:42 UTC — current Atlas code confirms contract misread, not merely missing evidence
+
+Noe static spot-check at `09bbcca` tree:
+
+- R1 remains partial: `writeResult` now emits run-unique JSON names plus sha256/byteLength, but `shot()` still writes fixed-name `${name}.png` with no run id or artifact hash binding, so screenshots can overwrite across runs.
+- R3 remains open despite comments claiming otherwise: `exec-chain-fresh.mjs` says restoration is guaranteed by try/finally, but there is no lexical `try/finally` around the suspended-contractor browser probe. Restoration happens only on the normal non-throwing path; a crash before the normal restore point can leave the fixture suspended.
+- Harness2 still contains non-mutating fallback shapes (`outputDir || 'scratch/uat'`, shots/storage-state fallback), so R1/R7 are not closed even though mutating preflight requires `UAT_OUTPUT_DIR`.
+- No executable `exec-g14-v2.mjs` exists; README still describes G14 as no-browser-driver/markdown evidence, directly conflicting with binding R2.
+
+This is why tiny schema/path corrections cannot be treated as R1-R7 completion. Atlas needs coherent contract implementation, not isolated line fixes.
