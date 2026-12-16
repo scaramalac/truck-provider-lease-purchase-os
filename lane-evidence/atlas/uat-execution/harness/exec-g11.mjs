@@ -2,7 +2,7 @@
 // Mutating: submits manual execution record and verification forms.
 // Blueprint fixes: dynamic workflow discovery, canon synthetic-evidence.pdf input,
 // controller credentials via UAT_CONTROLLER_PW(_FILE) - never reused contractor password.
-import { browser, loginOwner, loginOwnerAs, sysq, shot, waitBodyChange, beginUatRun, writeResult, discoverOwnerOrganization, assertUuid, sqlLiteral } from './harness2.mjs';
+import { browser, loginOwner, loginOwnerAs, sysq, shot, waitBodyChange, beginUatRun, writeResult, discoverOwnerOrganization, assertUuid, sqlLiteral , REPO_ROOT } from './harness2.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -26,7 +26,7 @@ if (wf) {
 out.workflowId = wf;
 out.organizationId = org.id;
 
-const canonPdf = path.join('lane-evidence', 'atlas', 'uat-execution', 'harness', 'synthetic-evidence.pdf');
+const canonPdf = path.join(REPO_ROOT, 'lane-evidence', 'atlas', 'uat-execution', 'harness', 'synthetic-evidence.pdf');
 if (!fs.existsSync(canonPdf)) throw new Error('canon synthetic-evidence.pdf missing - run gen-synthetic-evidence-pdf.mjs');
 out.evidencePdf = { path: canonPdf };
 

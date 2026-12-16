@@ -13,6 +13,7 @@ import { execFileSync, execSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // ---------- strict input helpers (blueprint section 2 item 4) ----------
 export function assertUuid(value, label = 'value') {
@@ -28,6 +29,14 @@ export function assertRunToken(value, label = 'token') {
   return value;
 }
 // single-quote escaping for unavoidable SQL string literals
+export const REPO_ROOT = (() => {
+  try {
+    return execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim().replace(/\//g, path.sep);
+  } catch {
+    return path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
+  }
+})();
+
 export function sqlLiteral(value) {
   return "'" + String(value).replace(/'/g, "''") + "'";
 }
@@ -50,7 +59,7 @@ export function config() {
     contractorEmail: e.UAT_CONTRACTOR_EMAIL || 'synthetic.contractor1@example.invalid',
     controllerEmail: e.UAT_CONTROLLER_EMAIL || 'synthetic.controller@example.invalid',
     rcSha: e.UAT_RC_SHA || '',
-    attestationPath: e.REQUEST_ENV_ATTESTATION_OUTPUT || '.deployment-attestation/request-server-environment.json',
+    attestationPath: e.REQUEST_ENV_ATTESTATION_OUTPUT || path.join(REPO_ROOT, '.deployment-attestation/request-server-environment.json'),
   };
   cfg.ownerPw = e.UAT_OWNER_PW || (e.UAT_OWNER_PW_FILE ? fs.readFileSync(e.UAT_OWNER_PW_FILE, 'utf8').trim() : '');
   cfg.contractorPw = e.UAT_CONTRACTOR_PW || (e.UAT_CONTRACTOR_PW_FILE ? fs.readFileSync(e.UAT_CONTRACTOR_PW_FILE, 'utf8').trim() : '');
@@ -96,7 +105,7 @@ function sha256File(filePath) {
 // ---------- migration manifest verification (blueprint section 3) ----------
 // Exact one-to-one filename + sha256 comparison using the same UTF-8 semantics as scripts/migrate.ts.
 export function verifyMigrationManifest() {
-  const migrationDir = 'db/migrations';
+  const migrationDir = path.join(REPO_ROOT, 'db', 'migrations');
   const files = fs.readdirSync(migrationDir).filter(f => f.endsWith('.sql')).sort();
   const planned = files.map(f => ({ filename: f, sha256: sha256File(path.join(migrationDir, f)) }));
   const appliedRows = sysq('select filename, sha256 from schema_migrations order by filename;')
@@ -137,7 +146,7 @@ export function measureEnvironment(extra = {}) {
   let branch = '';
   try { branch = execSync('git rev-parse --abbrev-ref HEAD').toString().trim(); } catch {}
   let buildId = '';
-  try { buildId = fs.readFileSync('.next/BUILD_ID', 'utf8').trim(); } catch {}
+  try { buildId = fs.readFileSync(path.join(REPO_ROOT, '.next', 'BUILD_ID'), 'utf8').trim(); } catch {}
   let playwrightVersion = '';
   try { playwrightVersion = JSON.parse(fs.readFileSync('node_modules/playwright/package.json', 'utf8')).version || ''; } catch {}
   return {
@@ -182,7 +191,7 @@ export async function beginUatRun({ name, mutating, mode = '' }) {
     if (c.dbName === 'lease_purchase_os_atlas') failures.push('lease_purchase_os_atlas is explicitly forbidden for mutating RC runs');
     if (!c.outputDir) failures.push('UAT_OUTPUT_DIR is required for mutating runs');
     else {
-      const repoRoot = path.resolve('.');
+      const repoRoot = REPO_ROOT;
       const outAbs = path.resolve(c.outputDir);
       if (outAbs === repoRoot || outAbs.startsWith(repoRoot + path.sep) || outAbs.startsWith(repoRoot + '/')) {
         failures.push('UAT_OUTPUT_DIR must be outside the repository');

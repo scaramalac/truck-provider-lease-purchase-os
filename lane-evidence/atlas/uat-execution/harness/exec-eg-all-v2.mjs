@@ -1,9 +1,10 @@
 // Batch EG driver: all 37 EG scripts in one browser session - harness2 canonical port.
 // Read-only navigation probes and select queries only; no submissions, therefore mutating:false.
-import { browser, loginOwner, sysq, shot, beginUatRun, writeResult, discoverOwnerOrganization, assertUuid, sqlLiteral } from './harness2.mjs';
+import { browser, loginOwner, sysq, shot, beginUatRun, writeResult, discoverOwnerOrganization, assertUuid, sqlLiteral, REPO_ROOT } from './harness2.mjs';
 import fs from 'node:fs';
+import path from 'node:path';
 
-const metas = JSON.parse(fs.readFileSync('lane-evidence/atlas/uat-execution/harness/eg-meta.json', 'utf8'));
+const metas = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'lane-evidence/atlas/uat-execution/harness/eg-meta.json'), 'utf8'));
 const run = await beginUatRun({ name: 'uat-eg-all', mutating: false });
 const BASE = run.baseUrl;
 const out = { started: new Date().toISOString(), scripts: {} };
