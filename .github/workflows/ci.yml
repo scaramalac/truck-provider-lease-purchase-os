@@ -58,6 +58,8 @@ jobs:
         run: npm run scan:secrets
       - id: host_absolute_path_scan
         run: npm run scan:host-paths
+      - id: evidence_artifact_size_scan
+        run: npm run scan:evidence-artifacts
       - id: create_ci_database_roles
         name: Create non-superuser CI migration database role
         run: |
