@@ -15,6 +15,28 @@ import path from 'node:path';
 const run = await beginUatRun({ name: 'uat-g12', mutating: true });
 const out = { started: new Date().toISOString(), combos: {}, negativeProbes: {} };
 
+// machine-enforced ordering constraint (incidental fix): the management export rate budget is
+// 60 successful exports per 60-minute window per actor (lib/export-governance.ts) and ONLY
+// successful exports count. The positive matrix requires 12 successful exports, so the owner
+// actor must enter with at least 12 units of headroom - meaning G12 cannot rerun in a database
+// where a prior run already consumed the budget, and no other management-actor export driver
+// may consume more than 48 units before G12 in the same database. This check turns the
+// documented ordering constraint into a fail-closed precondition instead of garbage evidence.
+{
+  const actorRow = sysq('select id::text from users where email=' + sqlLiteral(run.config.ownerEmail) + ' limit 1;')[0] || '';
+  if (actorRow.trim()) {
+    const inWindow = parseInt((sysq(`select count(*) from audit_events where entity_type='controlled_export' and actor_type='management' and actor_user_id=${sqlLiteral(actorRow.trim())} and created_at > now() - interval '60 minutes';`)[0] || '0').trim(), 10);
+    const headroom = 60 - inWindow;
+    out.orderingConstraint = { inWindowSuccessfulExports: inWindow, headroom, required: 12, enforced: true };
+    if (headroom < 12) {
+      out.orderingConstraint.violated = true;
+      writeResult(run, out, 'ordering-violation');
+      throw new Error(`G12 ordering constraint violated: owner actor has ${inWindow} in-window successful exports (headroom ${headroom} < 12 required). The database is rate-saturated for this actor - provision a fresh disposable database or wait for window expiry. Refusing to produce garbage evidence.`);
+    }
+    console.log(`ordering constraint: ${inWindow} in-window exports, headroom ${headroom} >= 12 - proceeding`);
+  }
+}
+
 const reports = ['inventory', 'dependency_matrix', 'readiness', 'audit'];
 const formats = ['csv', 'xlsx', 'pdf'];
 const artifactDir = path.join(run.runDir, 'export-artifacts');

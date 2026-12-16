@@ -29,11 +29,22 @@ export function assertRunToken(value, label = 'token') {
   return value;
 }
 // single-quote escaping for unavoidable SQL string literals
+// REPO_ROOT is anchored to this script's location, never the caller cwd: harness2.mjs lives
+// at lane-evidence/atlas/uat-execution/harness/ exactly four levels below the repository root
+// of the checkout it belongs to. A cwd-dependent git rev-parse can silently anchor to a
+// DIFFERENT checkout of the same project when invoked from the wrong working directory,
+// which would measure provenance for a tree other than the one executing.
 export const REPO_ROOT = (() => {
+  const anchored = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
   try {
-    return execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim().replace(/\//g, path.sep);
-  } catch {
-    return path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
+    const verified = execFileSync('git', ['-C', anchored, 'rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim().replace(/\//g, path.sep);
+    if (path.resolve(verified) !== path.resolve(anchored)) {
+      throw new Error(`script-anchored path ${anchored} is not the git toplevel ${verified} - harness must run from its own checkout`);
+    }
+    return anchored;
+  } catch (e) {
+    if (String(e && e.message || e).includes('not the git toplevel')) throw e;
+    return anchored;
   }
 })();
 
