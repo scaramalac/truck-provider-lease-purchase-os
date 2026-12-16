@@ -5,7 +5,7 @@ import { requirePermission } from '@/lib/auth/guard';
 import { getSessionTokenHash } from '@/lib/auth/session';
 import { withDbContext } from '@/lib/db';
 import { auditLog, objectHash } from '@/lib/audit';
-import { addDaysIso, calculateSettlement } from '@/lib/settlements';
+import { addDaysIso, calculateSettlement, inclusiveUtcDayCount, monthProratedCents, weekProratedCents } from '@/lib/settlements';
 import { sha256Canonical } from '@/lib/canonical-json';
 import { recordApprovalEvent, recordEvidenceReference } from '@/lib/evidence/approval-primitives';
 import { isIsoDateString, isUuidString } from '@/lib/validation-guards';
@@ -39,11 +39,6 @@ function settlementDate(formData: FormData, key: string, options: { required?: b
   const value = options.required ? requiredString(formData, key) : optionalString(formData, key);
   if (value && !isIsoDateString(value)) redirect(`/settlements?error=invalid-${key.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}`);
   return value;
-}
-
-function weekProratedCents(weeklyCents: number, start: string, end: string) {
-  const days = Math.round((new Date(`${end}T00:00:00Z`).getTime() - new Date(`${start}T00:00:00Z`).getTime()) / 86400000) + 1;
-  return Math.round(weeklyCents * days / 7);
 }
 
 export async function createFreightTransactionAction(formData: FormData) {
@@ -116,7 +111,7 @@ export async function createSettlementDraftAction(formData: FormData) {
       const grossLinehaul = freight.rows.reduce((sum, row) => sum + Number(row.linehaul_cents), 0);
       const accessorial = freight.rows.reduce((sum, row) => sum + Number(row.accessorial_cents), 0);
       const latestDocs = freight.rows.map((row) => String(row.delivery_documents_submitted_at).slice(0, 10)).sort().at(-1) ?? periodEnd;
-      const periodDays = Math.round((new Date(`${periodEnd}T00:00:00Z`).getTime() - new Date(`${periodStart}T00:00:00Z`).getTime()) / 86400000) + 1;
+      const periodDays = inclusiveUtcDayCount(periodStart, periodEnd);
       const settlementWeeks = periodDays / 7;
       const purchaseSchedules = await db.query<{ id: string; weekly_payment_cents: string; election_id: string }>(
         `select ps.id,ps.weekly_payment_cents::text,latest_election.id election_id
@@ -192,7 +187,7 @@ export async function createSettlementDraftAction(formData: FormData) {
         tractorPaymentCents,
         trailerRentalCents: weekProratedCents(program.weekly_trailer_rent_cents, periodStart, periodEnd),
         irpChargeCents: weekProratedCents(6500, periodStart, periodEnd),
-        eldChargeCents: Math.round(20000 * (Math.round((new Date(`${periodEnd}T00:00:00Z`).getTime() - new Date(`${periodStart}T00:00:00Z`).getTime()) / 86400000) + 1) * 12 / 365),
+        eldChargeCents: monthProratedCents(20000, periodStart, periodEnd),
         fuelAdministrationChargeCents: optionalNonnegativeIntegerCents(formData, 'fuelAdministrationChargeCents'),
         fuelAdministrationBasis: optionalString(formData, 'fuelAdministrationBasis') ?? undefined,
         insuranceChargeCents: optionalNonnegativeIntegerCents(formData, 'insuranceChargeCents'),

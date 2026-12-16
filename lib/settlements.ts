@@ -132,3 +132,18 @@ export function addDaysIso(dateIso: string, days: number) {
   date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
 }
+
+/** Inclusive count of UTC calendar days between two ISO dates (both endpoints counted). */
+export function inclusiveUtcDayCount(startIso: string, endIso: string) {
+  return Math.round((new Date(`${endIso}T00:00:00Z`).getTime() - new Date(`${startIso}T00:00:00Z`).getTime()) / 86400000) + 1;
+}
+
+/** Prorates a weekly cents rate across the inclusive day span, rounding to whole cents. */
+export function weekProratedCents(weeklyCents: number, startIso: string, endIso: string) {
+  return Math.round(weeklyCents * inclusiveUtcDayCount(startIso, endIso) / 7);
+}
+
+/** Prorates a monthly cents rate across the inclusive day span using a 365-day year, rounding to whole cents. */
+export function monthProratedCents(monthlyCents: number, startIso: string, endIso: string) {
+  return Math.round(monthlyCents * inclusiveUtcDayCount(startIso, endIso) * 12 / 365);
+}
