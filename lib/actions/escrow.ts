@@ -176,6 +176,12 @@ export async function calculateEscrowInterestAction(formData: FormData) {
   const sessionTokenHash = await requiredSessionTokenHash();
   try {
     await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+      // ROB I-2 remediation: the account row lock serializes every writer on
+      // this account — concurrent calculations for disjoint periods can no
+      // longer race max(sequence_number)+1 into a raw 23505, and the lock
+      // ordering matches the disbursement/refund/payment siblings exactly.
+      const accountLock = await db.query<{ id: string }>(`select id from escrow_accounts where id=$1 and organization_id=$2 for update`, [accountId, context.organizationId]);
+      if (!accountLock.rows[0]) redirect('/escrow-reserves?error=account-not-found');
       const rate = await db.query<{ yield_percent: string }>(`select yield_percent::text from treasury_rate_records where id=$1 and organization_id=$2`, [rateRecordId, context.organizationId]);
       if (!rate.rows[0]) redirect('/escrow-reserves?error=rate-not-found');
       const transactions = await db.query<{ transaction_date: string; principal_effect_cents: string }>(
@@ -232,8 +238,38 @@ export async function payEscrowInterestAction(formData: FormData) {
   const preparedByUserId = requiredString(formData, 'preparedByUserId');
   const postingUserId = requiredString(formData, 'postingUserId');
   if (!isUuidString(preparedByUserId) || !isUuidString(postingUserId)) redirect('/escrow-reserves?error=invalid-ledger-user');
+  const idempotencyKey = requiredString(formData, 'idempotencyKey');
+  if (!/^[A-Za-z0-9_-]{16,128}$/.test(idempotencyKey)) throw new Error('A valid interest payment idempotency key is required');
   const sessionTokenHash = await requiredSessionTokenHash();
+  const sourceReference = `interest-payment:${idempotencyKey}`;
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    // ROB I-1 remediation: the account row lock (same shape as the
+    // disbursement/refund siblings) makes the accrued-interest and per-period
+    // paid-sum checks atomic — two concurrent payments can no longer both
+    // pass and accrue paid > accrued — and serializes sequence allocation so
+    // the loser never surfaces a raw 23505.
+    const accountLock = await db.query<{ id: string }>(`select id from escrow_accounts where id=$1 and organization_id=$2 for update`, [accountId, context.organizationId]);
+    if (!accountLock.rows[0]) redirect('/escrow-reserves?error=account-not-found');
+    // Posting-source dedup mirrors the maintenance-disbursement pattern: an
+    // exact retry of a committed payment short-circuits as a duplicate, and a
+    // key reused with different parameters is a conflict — both decided under
+    // the account lock so concurrent identical submissions cannot both insert.
+    const existing = await db.query<{ escrow_account_id: string; transaction_date: string; amount_cents: string; escrow_interest_period_id: string | null }>(
+      `select t.escrow_account_id,t.transaction_date::text,t.amount_cents::text,ep.escrow_interest_period_id
+         from escrow_transactions t
+         left join escrow_interest_postings ep on ep.escrow_transaction_id=t.id and ep.organization_id=t.organization_id and ep.posting_type='payment'
+        where t.organization_id=$1 and t.transaction_type='interest_payment' and t.source_reference=$2
+        order by t.created_at limit 1`,
+      [context.organizationId, sourceReference]
+    );
+    const existingRow = existing.rows[0];
+    if (existingRow) {
+      const exactRetry = existingRow.escrow_account_id === accountId
+        && existingRow.transaction_date === paymentDate
+        && Number(existingRow.amount_cents) === amountCents
+        && existingRow.escrow_interest_period_id === interestPeriodId;
+      redirect(exactRetry ? '/escrow-reserves?interest-payment=duplicate' : '/escrow-reserves?error=interest-payment-idempotency-conflict');
+    }
     const balance = await db.query<{ interest: string }>(`select coalesce(sum(interest_effect_cents),0)::text interest from escrow_transactions where organization_id=$1 and escrow_account_id=$2`, [context.organizationId, accountId]);
     if (Number(balance.rows[0]!.interest) < amountCents) redirect('/escrow-reserves?error=insufficient-interest-payable');
     const period = await db.query<{ interest_cents: string; paid: string }>(
@@ -246,12 +282,12 @@ export async function payEscrowInterestAction(formData: FormData) {
     if (Number(period.rows[0].interest_cents) - Number(period.rows[0].paid) < amountCents) redirect('/escrow-reserves?error=exceeds-period-interest');
     const seq = await db.query<{ next: string }>(`select coalesce(max(sequence_number),0)+1 next from escrow_transactions where escrow_account_id=$1 and organization_id=$2`, [accountId, context.organizationId]);
     const result = await db.query<{ id: string }>(
-      `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,approved_by,synthetic)
-       values($1,$2,$3,$4,'interest_payment',$5,0,(-1 * $5::bigint),'Synthetic escrow interest payment; no real funds moved',$6,true) returning id`,
-      [context.organizationId, accountId, paymentDate, seq.rows[0]!.next, amountCents, context.session.userId]
+      `insert into escrow_transactions(organization_id,escrow_account_id,transaction_date,sequence_number,transaction_type,amount_cents,principal_effect_cents,interest_effect_cents,description,approved_by,synthetic,source_reference)
+       values($1,$2,$3,$4,'interest_payment',$5,0,(-1 * $5::bigint),'Synthetic escrow interest payment; no real funds moved',$6,true,$7) returning id`,
+      [context.organizationId, accountId, paymentDate, seq.rows[0]!.next, amountCents, context.session.userId, sourceReference]
     );
     await db.query(`insert into escrow_interest_postings(organization_id,escrow_interest_period_id,escrow_transaction_id,posting_type,amount_cents) values($1,$2,$3,'payment',$4)`, [context.organizationId, interestPeriodId, result.rows[0]!.id, amountCents]);
-    await postEscrowJournal(db, context, { accountId, transactionId: result.rows[0]!.id, transactionDate: paymentDate, transactionType: 'interest_payment', amountCents, preparedByUserId, postingUserId, sessionTokenHash });
+    await postEscrowJournal(db, context, { accountId, transactionId: result.rows[0]!.id, transactionDate: paymentDate, transactionType: 'interest_payment', amountCents, preparedByUserId, postingUserId, sessionTokenHash, postingSourceReference: sourceReference });
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'escrow.interest_paid_synthetic', entityType: 'escrow_transaction', entityId: result.rows[0]!.id }, db);
   });
   revalidatePath('/escrow-reserves');

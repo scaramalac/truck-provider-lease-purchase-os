@@ -144,7 +144,8 @@ describe('escrow interest payment reversal netting', () => {
       paymentDate: '2026-04-11',
       escrowInterestPeriodId: periodId,
       preparedByUserId: actors.approver2.userId,
-      postingUserId: actors.poster.userId
+      postingUserId: actors.poster.userId,
+      idempotencyKey: randomUUID()
     });
     setSession(actors.approver.token);
     await expect(payEscrowInterestAction(form(payInput('2000')))).rejects.toThrow('redirect:/escrow-reserves?interest=paid');
@@ -195,7 +196,8 @@ describe('escrow interest payment reversal netting', () => {
       paymentDate: '2026-04-11',
       escrowInterestPeriodId: periodId,
       preparedByUserId: actors.approver2.userId,
-      postingUserId: actors.poster.userId
+      postingUserId: actors.poster.userId,
+      idempotencyKey: randomUUID()
     };
     setSession(actors.approver.token);
     await expect(payEscrowInterestAction(form(payInput))).rejects.toThrow('redirect:/escrow-reserves?interest=paid');
