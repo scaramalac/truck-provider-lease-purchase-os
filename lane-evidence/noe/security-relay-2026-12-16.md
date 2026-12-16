@@ -38,3 +38,9 @@ Security verdicts batch through `07deb2f`:
 2. `33208c4` RT-CIG remediation: STRUCTURAL PASS — exact-commit/attempt/empty-commit provenance fail-closed, hash-bound job-log evidence, exact-SHA paginated lookups replacing the moving window, unknown chain diffs as failure, and bounded evidence collection failing closed over 1000 runs. Binding verification condition: Release Tester must adversarially re-probe the v2 schema before RC signoff reliance, because vacuous-pass defects are precisely the class structural review cannot fully exclude.
 3. `e6a8fc7`/`548756c`/`530b576` migration-chain fixes: consistent direction.
 4. `55506ed` P4 dashboard bounding: PASS — descending limited window plus ascending re-sort is correct intentional product windowing and test-pinned.
+
+## 2026-12-16 08:02 UTC — Security correction/adjudications
+
+Security independently confirmed Pluto's METRIC-EDGE-1 and formally corrected the earlier P1 semantic PASS: pre-P1 aggregate combine enumerated only observed source period ends and then filtered to the requested end; post-P1 combines `[options.periodEnd]` unconditionally, so an unobserved requested end can synthesize a trailing-window snapshot. Divergence is aggregate-only and real. Binding routing endorsed: CTO/Metric must explicitly choose exact-observed-end vs trailing-window synthesis as rolling API semantics and add a committed non-vacuous regression test either way.
+
+Security approved `scan-306..308` 3/3 for the QA purchase-allocation fixture callbacks. Security also concurs that UAT-G12 export fail-closed/nonfunctional behavior is safe but requires product/CTO architecture adjudication; the SECDEF count-oracle precedent is available if controlled-job generation is chosen.
