@@ -129,29 +129,29 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
     ) : { rows: [] as MetricRateRow[] };
     const operational = periodEnd ? await db.query<OperationalSummaryRow>(
       `select
-        (select count(*)::text from performance_canonical_events where organization_id=$1 and occurred_at>=($2::date - interval '12 months') and attribution_status in ('pending_investigation','disputed','unresolved')) unverified_incidents,
-        (select count(*)::text from performance_roadside_inspections where organization_id=$1 and inspection_date>=($2::date - interval '12 months')::date and clean_inspection=true) clean_inspections,
-        (select count(*)::text from performance_violations v join performance_roadside_inspections i on i.id=v.inspection_id and i.organization_id=v.organization_id where v.organization_id=$1 and i.inspection_date>=($2::date - interval '12 months')::date) violation_count,
-        (select count(*)::text from performance_canonical_events where organization_id=$1 and occurred_at>=($2::date - interval '12 months') and preventability_status='preventable' and scoring_included=true) preventable_incidents,
-        (select count(*)::text from performance_equipment_incidents where organization_id=$1 and incident_date>=($2::date - interval '12 months')::date) equipment_incidents,
-        (select coalesce(sum(repair_estimate_cents),0)::text from performance_equipment_incidents where organization_id=$1 and incident_date>=($2::date - interval '12 months')::date) equipment_repair_cents,
+        (select count(*)::text from performance_canonical_events where organization_id=$1 and occurred_at>($2::date - interval '12 months') and occurred_at<=$2::date + interval '1 day' and attribution_status in ('pending_investigation','disputed','unresolved')) unverified_incidents,
+        (select count(*)::text from performance_roadside_inspections where organization_id=$1 and inspection_date>($2::date - interval '12 months')::date and inspection_date<=$2::date and clean_inspection=true) clean_inspections,
+        (select count(*)::text from performance_violations v join performance_roadside_inspections i on i.id=v.inspection_id and i.organization_id=v.organization_id where v.organization_id=$1 and i.inspection_date>($2::date - interval '12 months')::date and i.inspection_date<=$2::date) violation_count,
+        (select count(*)::text from performance_canonical_events where organization_id=$1 and occurred_at>($2::date - interval '12 months') and occurred_at<=$2::date + interval '1 day' and preventability_status='preventable' and scoring_included=true) preventable_incidents,
+        (select count(*)::text from performance_equipment_incidents where organization_id=$1 and incident_date>($2::date - interval '12 months')::date and incident_date<=$2::date) equipment_incidents,
+        (select coalesce(sum(repair_estimate_cents),0)::text from performance_equipment_incidents where organization_id=$1 and incident_date>($2::date - interval '12 months')::date and incident_date<=$2::date) equipment_repair_cents,
         (select count(distinct (contractor_id,period_end))::text from performance_metric_observations where organization_id=$1 and subject_type='contractor' and period_end<=$2::date and period_end>($2::date - interval '12 months')::date) contractor_months`,
       [context.organizationId, periodEnd]
     ) : { rows: [] as OperationalSummaryRow[] };
     const violationBreakdown = periodEnd ? await db.query<BreakdownRow>(
       `select coalesce(v.violation_category,'uncategorized') label,count(*)::text count
        from performance_violations v join performance_roadside_inspections i on i.id=v.inspection_id and i.organization_id=v.organization_id
-       where v.organization_id=$1 and i.inspection_date>=($2::date - interval '12 months')::date group by 1 order by count(*) desc,1 limit 8`,
+       where v.organization_id=$1 and i.inspection_date>($2::date - interval '12 months')::date and i.inspection_date<=$2::date group by 1 order by count(*) desc,1 limit 8`,
       [context.organizationId, periodEnd]
     ) : { rows: [] as BreakdownRow[] };
     const safetyFrequency = periodEnd ? await db.query<FrequencyRow>(
       `select to_char(date_trunc('month',occurred_at),'YYYY-MM') period,count(*)::text count,count(*) filter(where severity in ('serious','critical'))::text serious_count
-       from performance_canonical_events where organization_id=$1 and event_category='safety' and occurred_at>=($2::date - interval '12 months') group by 1 order by 1`,
+       from performance_canonical_events where organization_id=$1 and event_category='safety' and occurred_at>($2::date - interval '12 months') and occurred_at<=$2::date + interval '1 day' group by 1 order by 1`,
       [context.organizationId, periodEnd]
     ) : { rows: [] as FrequencyRow[] };
     const equipmentAnalysis = periodEnd ? await db.query<BreakdownRow>(
       `select damage_category label,count(*)::text count,coalesce(sum(repair_estimate_cents),0)::text total_cents
-       from performance_equipment_incidents where organization_id=$1 and incident_date>=($2::date - interval '12 months')::date group by 1 order by count(*) desc,1 limit 8`,
+       from performance_equipment_incidents where organization_id=$1 and incident_date>($2::date - interval '12 months')::date and incident_date<=$2::date group by 1 order by count(*) desc,1 limit 8`,
       [context.organizationId, periodEnd]
     ) : { rows: [] as BreakdownRow[] };
     const coachingStatuses = await db.query<{ status: string; count: string }>(`select status,count(*)::text from performance_coaching_plans where organization_id=$1 group by status order by status`, [context.organizationId]);
