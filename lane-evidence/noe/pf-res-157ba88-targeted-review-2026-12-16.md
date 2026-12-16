@@ -39,3 +39,13 @@ Security's review correctly verifies several large positives, but it does not ye
 6. **Fresh-provisioning argument:** even if a fresh RC database would not contain legacy rows, CTO explicitly ratified neutralization as mandatory migration correctness. Treating it as optional because freeze uses fresh provisioning is a scope/design amendment requiring CTO reversal, not silent acceptance.
 
 Therefore `157ba88` remains a substantial partial implementation. Security's positives should reduce rework, but acceptance must wait for the narrower erratum completion list above plus Viktor/Angel probes.
+
+## 15:25 UTC CI reproduction addendum
+
+`157ba88` heavy validation is red. The exact artifact hash reproduces locally (`d5b59e5e35e10f0e3cdcf788bb8e5250d44fca8161e27122139db6e208ca4830`). The validator's two high-level failures are zero-violations and final-closure-ready; underlying scan findings remain PF test-surface governance violations:
+
+- five `unregistered_migration_fixture_access` rows in `tests/unit/settlement-floor-lifecycle-actions.test.ts` (`users` fixture inserts at lines 72/474/617/648/660);
+- one unresolved template interpolation in `tests/unit/settlement-floor-lifecycle-repair-db.test.ts` line 30;
+- two unjustified target-free migration-fixture callbacks in the same file at lines 378/382.
+
+This is still test-fixture governance debt, not yet a production-runtime unit/E2E failure, but it blocks the required exact-tip heavy-validation chain and was part of the frozen repair scope.
