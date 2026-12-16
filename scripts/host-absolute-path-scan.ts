@@ -7,7 +7,7 @@ export interface HostAbsolutePathFinding {
   file: string;
   line: number;
   column: number;
-  kind: 'windows-user-profile' | 'posix-user-home';
+  kind: 'windows-user-profile' | 'posix-user-home' | 'unc-host-path';
   path: string;
 }
 
@@ -39,6 +39,12 @@ function placeholderUser(user: string) {
   return placeholderUsers.has(user.trim().toLowerCase());
 }
 
+function userAfterMarker(pathText: string, marker: string) {
+  const segments = pathText.split(/[\\/]+/).filter(Boolean);
+  const index = segments.findIndex((segment) => segment.toLowerCase() === marker.toLowerCase());
+  return index >= 0 ? segments[index + 1] ?? '' : '';
+}
+
 export function hostAbsolutePathFindingsInText(text: string, file = '<memory>') {
   const findings: HostAbsolutePathFinding[] = [];
   const location = (offset: number) => {
@@ -66,20 +72,58 @@ export function hostAbsolutePathFindingsInText(text: string, file = '<memory>') 
     const at = location(index);
     findings.push({ file, line: at.line, column: at.column, kind: 'posix-user-home', path: match[0] });
   }
+  const supplementalUserHomePatterns: Array<[RegExp, HostAbsolutePathFinding['kind'], string]> = [
+    [/(?:\/+(?:mnt|cygdrive)\/+[a-z]\/+Users\/+[^\s"'`]+)/gi, 'windows-user-profile', 'Users'],
+    [/[\\/]{2,}(?:wsl\$|wsl\.localhost)[\\/]+[^\\/\s"'`]+[\\/]+home[\\/]+[^\\/\s"'`]+/gi, 'posix-user-home', 'home'],
+    [/[\\]{2,}\?[\\]+[A-Za-z]:[\\]+Users[\\]+[^\s"'`]+/gi, 'windows-user-profile', 'Users']
+  ];
+  for (const [pattern, kind, marker] of supplementalUserHomePatterns) {
+    for (const match of text.matchAll(pattern)) {
+      const index = match.index ?? 0;
+      if (!delimiterBefore(text, index)) continue;
+      const user = userAfterMarker(match[0], marker);
+      if (placeholderUser(user)) continue;
+      const at = location(index);
+      findings.push({ file, line: at.line, column: at.column, kind, path: match[0] });
+    }
+  }
+  const uncPattern = /[\\]{2,}(?!wsl\$|wsl\.localhost|\?|users[\\]|home[\\])(?![\s"'`])[A-Za-z0-9.-]+[\\]+[^\s"'`]+/gi;
+  for (const match of text.matchAll(uncPattern)) {
+    const index = match.index ?? 0;
+    if (!delimiterBefore(text, index)) continue;
+    const before = text.slice(Math.max(0, index - 120), index);
+    if (/new\s+RegExp\s*\([^)]*$/.test(before)) continue;
+    const at = location(index);
+    findings.push({ file, line: at.line, column: at.column, kind: 'unc-host-path', path: match[0] });
+  }
   return findings;
 }
-
 
 export function runHostAbsolutePathPositiveControls() {
   const windowsControl = 'C:' + '\\Users\\positive-control-user\\repo';
   const posixControl = '/' + 'home/positive-control-user/repo';
   const macControl = '/Users/' + 'positive-control-user/repo';
   const placeholderControl = '/' + 'home/placeholder/repo';
+  const mountedControl = '/mnt/c/Users/' + 'positive-control-user/repo';
+  const wslControl = '//wsl.localhost/Ubuntu/' + 'home/positive-control-user/repo';
+  const backslash = String.fromCharCode(92);
+  const cygdriveControl = '/cygdrive/d/Users/' + 'positive-control-user/repo';
+  const wslDollarControl = backslash.repeat(2) + 'wsl$' + backslash + 'Ubuntu' + backslash + 'home' + backslash + 'positive-control-user';
+  const wslHostControl = backslash.repeat(2) + 'wsl.localhost' + backslash + 'Ubuntu' + backslash + 'home' + backslash + 'positive-control-user';
+  const extendedControl = backslash.repeat(2) + '?' + backslash + 'C:' + backslash + 'Users' + backslash + 'positive-control-user';
+  const uncControl = backslash.repeat(2) + 'positive-control-host' + backslash + 'share' + backslash + 'repo';
   const cases: Array<[string, number]> = [
     [`root='${windowsControl}'`, 1],
     [`root='${posixControl}'`, 1],
     [`root='${macControl}'`, 1],
-    [`root='${placeholderControl}'`, 0]
+    [`root='${placeholderControl}'`, 0],
+    [`root='${mountedControl}'`, 1],
+    [`root='${cygdriveControl}'`, 1],
+    [`root='${wslControl}'`, 1],
+    [`root='${wslDollarControl}'`, 1],
+    [`root='${wslHostControl}'`, 1],
+    [`root='${extendedControl}'`, 1],
+    [`root='${uncControl}'`, 1]
   ];
   const failures = cases.flatMap(([text, expected], index) => {
     const actual = hostAbsolutePathFindingsInText(text, `positive-control-${index}`).length;
@@ -118,7 +162,10 @@ function main() {
   console.log(`host-absolute path scan passed: ${files.length} tracked files inspected`);
 }
 
-const entrypoint = process.argv[1] ? pathToFileURL(path.resolve(process.argv[1])).href : undefined;
-if (entrypoint === import.meta.url) {
+export function hostAbsolutePathScanEntrypoint(argv1: string | undefined) {
+  return argv1 ? pathToFileURL(path.resolve(argv1)).href : undefined;
+}
+
+if (hostAbsolutePathScanEntrypoint(process.argv[1]) === import.meta.url) {
   main();
 }

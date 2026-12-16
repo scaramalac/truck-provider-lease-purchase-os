@@ -1,5 +1,7 @@
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { hostAbsolutePathFindingsInFiles, hostAbsolutePathFindingsInText, isScannedConfigOrCodeFile, runHostAbsolutePathPositiveControls } from '@/scripts/host-absolute-path-scan';
+import { hostAbsolutePathFindingsInFiles, hostAbsolutePathFindingsInText, hostAbsolutePathScanEntrypoint, isScannedConfigOrCodeFile, runHostAbsolutePathPositiveControls } from '@/scripts/host-absolute-path-scan';
 
 const windowsUserPath = 'C:' + '\\Users\\lane-operator\\lane-work';
 const windowsForwardPath = 'D:/Users/' + 'lane-operator' + '/lane-work';
@@ -41,6 +43,39 @@ describe('host-absolute path scanner', () => {
       'const url = \'https://example.test/home/lane-operator/repo\''
     ].join('\n');
     expect(hostAbsolutePathFindingsInText(text, 'config.ts')).toEqual([]);
+  });
+
+  it('detects Windows user profiles through POSIX mount prefixes', () => {
+    const mounted = '/mnt/c/Users/' + 'lane-operator/repo';
+    const cygdrive = '/cygdrive/d/Users/' + 'lane-operator/repo';
+    expect(hostAbsolutePathFindingsInText(`root='${mounted}'`, 'next.config.ts')).toHaveLength(1);
+    expect(hostAbsolutePathFindingsInText(`root='${cygdrive}'`, 'next.config.ts')).toHaveLength(1);
+  });
+
+  it('detects WSL user-home paths in forward-slash and UNC forms', () => {
+    const slash = String.fromCharCode(92);
+    const forward = '//wsl.localhost/Ubuntu/' + 'home/lane-operator/repo';
+    const dollar = slash.repeat(2) + 'wsl$' + slash + 'Ubuntu' + slash + 'home' + slash + 'lane-operator';
+    const host = slash.repeat(2) + 'wsl.localhost' + slash + 'Ubuntu' + slash + 'home' + slash + 'lane-operator';
+    for (const candidate of [forward, dollar, host]) {
+      const findings = hostAbsolutePathFindingsInText(`root='${candidate}'`, 'next.config.ts');
+      expect(findings).toHaveLength(1);
+      expect(findings[0]?.kind).toBe('posix-user-home');
+    }
+  });
+
+  it('detects extended-length Windows and UNC host paths', () => {
+    const slash = String.fromCharCode(92);
+    const extended = slash.repeat(2) + '?' + slash + 'C:' + slash + 'Users' + slash + 'lane-operator';
+    const unc = slash.repeat(2) + 'fileserver' + slash + 'share' + slash + 'repo';
+    expect(hostAbsolutePathFindingsInText(`root='${extended}'`, 'next.config.ts')[0]?.kind).toBe('windows-user-profile');
+    expect(hostAbsolutePathFindingsInText(`root='${unc}'`, 'next.config.ts')[0]?.kind).toBe('unc-host-path');
+  });
+
+  it('normalizes relative invocation paths for the CLI entry gate', () => {
+    const script = 'scripts/host-absolute-path-scan.ts';
+    expect(hostAbsolutePathScanEntrypoint(script)).toBe(pathToFileURL(path.resolve(script)).href);
+    expect(hostAbsolutePathScanEntrypoint(undefined)).toBeUndefined();
   });
 
   it('passes committed non-vacuity positive controls', () => {
