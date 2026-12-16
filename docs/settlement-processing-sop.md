@@ -55,8 +55,8 @@ Control: the machine trigger enforces negative amounts and documented-basis pres
 Stop-work: any deduction without documented basis; any deduction whose basis you cannot defend line-by-line.
 
 **B3. Compare the draft against source control totals.**
-Control: the draft path writes a `settlement_source_to_statement` reconciliation record; status must be `matched`.
-Stop-work: reconciliation status `exception`. Also stop on any discrepancy versus your handwritten control totals from step A5 even if the machine record says matched — investigate before proceeding.
+Control: the draft path writes a `settlement_source_to_statement` reconciliation record; approval requires every linked reconciliation row in `matched` or `approved_exception` status. Rows in `open` or `exception` hard-block approval — this is adjudicated doctrine (CTO settlement-approval adjudication 2026-12-16; machine enforcement assigned/in-flight at time of writing — treat the hard-block as required regardless of machine state).
+Stop-work: any reconciliation row in `open` or `exception` that has not been dispositioned. Disposition path: an authorized reviewer moves `exception` → `approved_exception` with a mandatory written reason; the row then carries human attribution (`approved_by`) and is the ONLY legitimate override lane. Never proceed past an undispositioned exception. Also stop on any discrepancy versus your handwritten control totals from step A5 even if the machine record says matched — investigate before proceeding.
 
 **B4. Check reserve and escrow lines.**
 Control: maintenance/tire reserve contributions post to contractor-owned liability accounts (never carrier revenue — taxonomy §2.2).
@@ -81,7 +81,7 @@ Stop-work: forfeiture line that reduces any cash amount; forfeiture amount that 
 **C1. Independent review then approve.**
 Screen/action: `approveSettlementAction` on `/settlements` — approve button with negative-handling select where applicable.
 Control: the approver must be a different person than the preparer; machine records `approved_by`/`approved_at` and audit-logs `settlement.approved`.
-The approver personally verifies: every line has a basis; no unresolved legal/disclosure state; negative settlements carry explicit classification; reconciliation record is `matched`.
+The approver personally verifies: every line has a basis; no unresolved legal/disclosure state; negative settlements carry explicit classification; every reconciliation record is `matched` or carries a reasoned, attributed `approved_exception` disposition (review the disposition reason — a rubber-stamped exception is not a disposition).
 Stop-work: purchase-credit forfeiture line present in a non-final settlement; any missing deduction basis; unresolved pass-through legal/disclosure state.
 
 ## Phase D — posting (third person)
