@@ -32,3 +32,17 @@ describe('rolling 12-month window bounds', () => {
     }
   });
 });
+
+// Regression: dashboard trend/history queries must stay bounded (desc limit +
+// outer ascending re-sort) instead of scanning every historical period.
+describe('dashboard trend queries stay bounded', () => {
+  const boundedTrendSources = [
+    ['command-center trend', pageSource],
+    ['operating-kpis trend', readFileSync(join(process.cwd(), 'app/(authenticated)/operating-kpis/page.tsx'), 'utf8')],
+    ['portal score history', readFileSync(join(process.cwd(), 'app/portal/performance/page.tsx'), 'utf8')]
+  ] as const;
+
+  it.each(boundedTrendSources)('%s uses a desc-limit window re-sorted ascending', (_name, source) => {
+    expect(source).toMatch(/order by [a-z_.]*period_end desc limit \d+[\s\S]{0,80}order by (t\.)?period_end/i);
+  });
+});

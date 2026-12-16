@@ -102,8 +102,10 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
       [context.organizationId, snapshotIds]
     ) : { rows: [] as { snapshot_id: string; category_code: PerformanceCategory; score: string | null; complete_metrics: string; total_metrics: string }[] };
     const trend = await db.query<{ period_end: string; average_score: string | null; average_coverage: string }>(
-      `select period_end::text,avg(final_score)::text average_score,avg(coverage_percent)::text average_coverage
-       from performance_score_snapshots where organization_id=$1 and subject_type='contractor' and period_type=$2 group by period_end order by period_end`,
+      `select * from (
+         select period_end::text,avg(final_score)::text average_score,avg(coverage_percent)::text average_coverage
+         from performance_score_snapshots where organization_id=$1 and subject_type='contractor' and period_type=$2 group by period_end order by period_end desc limit 24
+       ) t order by period_end`,
       [context.organizationId, periodType]
     );
     const coaching = await db.query<{ open: string; overdue: string }>(`select count(*) filter(where status in ('open','in_progress','overdue'))::text open,count(*) filter(where status='overdue' or (status in ('open','in_progress') and target_completion_date < current_date))::text overdue from performance_coaching_plans where organization_id=$1`, [context.organizationId]);
