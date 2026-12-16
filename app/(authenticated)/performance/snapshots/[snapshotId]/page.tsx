@@ -45,12 +45,12 @@ export default async function PerformanceSnapshotDetailPage({ params }: { params
       `select gate_level,ceiling_score::text,status,activated_at::text,evidence_summary,resolution_summary from performance_safety_gates where organization_id=$1 and contractor_id=$2 and ($3::uuid is null or driver_id=$3) order by activated_at desc`,
       [context.organizationId, row.contractor_id, row.driver_id]
     );
-    const coaching = await db.query<{ id: string; coaching_type: string; plan_classification: string; identified_issue: string; applicable_standard: string; agreed_corrective_action: string; target_completion_date: string | null; status: string; completion_evidence: string | null }>(
-      `select id,coaching_type,plan_classification,identified_issue,applicable_standard,agreed_corrective_action,target_completion_date::text,status,completion_evidence from performance_coaching_plans where organization_id=$1 and contractor_id=$2 and ($3::uuid is null or driver_id=$3 or driver_id is null) order by created_at desc limit 12`,
+    const coaching = await db.query<{ id: string; coaching_type: string; plan_classification: string; identified_issue: string; applicable_standard: string; agreed_corrective_action: string; target_completion_date: string | null; status: string; completion_evidence: string | null; row_version: number }>(
+      `select id,coaching_type,plan_classification,identified_issue,applicable_standard,agreed_corrective_action,target_completion_date::text,status,completion_evidence,row_version from performance_coaching_plans where organization_id=$1 and contractor_id=$2 and ($3::uuid is null or driver_id=$3 or driver_id is null) order by created_at desc limit 12`,
       [context.organizationId, row.contractor_id, row.driver_id]
     );
-    const disputes = await db.query<{ id: string; status: string; disagreement_text: string; supporting_evidence: string | null; decision_text: string | null; created_at: string; target_resolution_due_at: string | null }>(
-      `select id,status,disagreement_text,supporting_evidence,decision_text,created_at::text,target_resolution_due_at::text from performance_score_disputes where organization_id=$1 and contractor_id=$2 order by created_at desc limit 12`,
+    const disputes = await db.query<{ id: string; status: string; disagreement_text: string; supporting_evidence: string | null; decision_text: string | null; created_at: string; target_resolution_due_at: string | null; row_version: number }>(
+      `select id,status,disagreement_text,supporting_evidence,decision_text,created_at::text,target_resolution_due_at::text,row_version from performance_score_disputes where organization_id=$1 and contractor_id=$2 order by created_at desc limit 12`,
       [context.organizationId, row.contractor_id]
     );
     const dataQuality = await db.query<{ scope: string; status: string; coverage_percent: string | null; limitations: string | null; assessed_at: string }>(
@@ -142,7 +142,7 @@ export default async function PerformanceSnapshotDetailPage({ params }: { params
           <h3 className="mt-2 font-semibold">{plan.identified_issue}</h3>
           <p className="mt-1 text-sm text-muted">Standard: {plan.applicable_standard}. Action: {plan.agreed_corrective_action}</p>
           {canCoach && !['completed','verified_improvement','cancelled'].includes(plan.status) ? <form action={updatePerformanceCoachingPlanAction} className="mt-3 flex flex-wrap items-end gap-2">
-            <input type="hidden" name="coachingPlanId" value={plan.id} /><input type="hidden" name="returnPath" value={returnPath} />
+            <input type="hidden" name="coachingPlanId" value={plan.id} /><input type="hidden" name="expectedRowVersion" value={plan.row_version} /><input type="hidden" name="returnPath" value={returnPath} />
             <label className="text-xs font-semibold">Status<select name="status" className="input-compact mt-1 block"><option value="in_progress">in progress</option><option value="completed">completed</option><option value="verified_improvement">verified improvement</option><option value="overdue">overdue</option><option value="cancelled">cancelled</option></select></label>
             <label className="min-w-56 flex-1 text-xs font-semibold">Completion evidence<input name="completionEvidence" className="input-compact mt-1 block w-full" placeholder="required for completion" /></label>
             <button className={secondaryButtonClass} type="submit">Update</button>
@@ -167,7 +167,7 @@ export default async function PerformanceSnapshotDetailPage({ params }: { params
           {dispute.supporting_evidence ? <p className="mt-1 text-xs text-muted">Evidence: {dispute.supporting_evidence}</p> : null}
           {dispute.decision_text ? <p className="mt-2 rounded-xl bg-card p-2 text-xs text-muted">Decision: {dispute.decision_text}</p> : null}
           {canReviewDisputes && !['resolved_corrected','resolved_unchanged','closed'].includes(dispute.status) ? <form action={reviewPerformanceDisputeAction} className="mt-3 flex flex-wrap items-center gap-2">
-            <input type="hidden" name="disputeId" value={dispute.id} /><input type="hidden" name="returnPath" value={returnPath} />
+            <input type="hidden" name="disputeId" value={dispute.id} /><input type="hidden" name="expectedRowVersion" value={dispute.row_version} /><input type="hidden" name="returnPath" value={returnPath} />
             <select name="status" className="input-compact" aria-label="Dispute review status"><option value="acknowledged">acknowledged</option><option value="initial_review">initial review</option><option value="complex_extension">complex extension</option><option value="resolved_corrected">resolved corrected</option><option value="resolved_unchanged">resolved unchanged</option><option value="closed">closed</option></select>
             <input name="decisionText" className="input-compact min-w-52 flex-1" placeholder="decision / review note" aria-label="Dispute decision text" />
             <button className={secondaryButtonClass} type="submit">Review</button>

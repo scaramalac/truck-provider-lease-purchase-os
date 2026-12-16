@@ -13,6 +13,7 @@ import { assertSafePerformanceDataQualityRules, validatePerformancePolicyConfigu
 import { isIsoDateString } from '@/lib/validation-guards';
 
 const uuid = z.string().uuid();
+const rowVersion = z.coerce.number().int().min(1);
 const returnPathSchema = z.string().max(300).refine((value) => value.startsWith('/performance'), 'invalid return path');
 
 function safeReturnPath(value: FormDataEntryValue | null, fallback = '/performance') {
@@ -71,6 +72,7 @@ export async function updatePerformanceCoachingPlanAction(formData: FormData) {
   const context = await requirePermission('performance.coach');
   const parsed = z.object({
     coachingPlanId: uuid,
+    expectedRowVersion: rowVersion,
     status: z.enum(['in_progress','completed','verified_improvement','overdue','cancelled']),
     completionEvidence: z.string().max(3000).optional(),
     followUpReview: z.string().max(3000).optional(),
@@ -80,11 +82,11 @@ export async function updatePerformanceCoachingPlanAction(formData: FormData) {
   if (['completed','verified_improvement'].includes(parsed.status) && !parsed.completionEvidence?.trim()) redirect('/performance?error=completion-evidence-required');
   const updated = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query<{ id: string; contractor_id: string | null }>(
     `update performance_coaching_plans set status=$3,completion_evidence=coalesce($4,completion_evidence),follow_up_review=coalesce($5,follow_up_review),measured_improvement=coalesce($6,measured_improvement),updated_at=now()
-      where organization_id=$1 and id=$2 returning id,contractor_id`,
-    [context.organizationId, parsed.coachingPlanId, parsed.status, parsed.completionEvidence || null, parsed.followUpReview || null, parsed.measuredImprovement || null]
+      where organization_id=$1 and id=$2 and row_version=$7 returning id,contractor_id`,
+    [context.organizationId, parsed.coachingPlanId, parsed.status, parsed.completionEvidence || null, parsed.followUpReview || null, parsed.measuredImprovement || null, parsed.expectedRowVersion]
   ));
   const row = updated.rows[0];
-  if (!row) redirect('/performance?error=coaching-plan-not-found');
+  if (!row) redirect('/performance?error=stale-or-missing-coaching-plan');
   await auditLog({ organizationId: context.organizationId, contractorId: row.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'performance.coaching_plan_updated', entityType: 'performance_coaching_plan', entityId: row.id, afterHash: objectHash(parsed) });
   revalidatePath('/performance');
   redirect(safeReturnPath(formData.get('returnPath')));
@@ -129,6 +131,7 @@ export async function reviewPerformanceDisputeAction(formData: FormData) {
   const context = await requirePermission('performance.dispute.review');
   const parsed = z.object({
     disputeId: uuid,
+    expectedRowVersion: rowVersion,
     status: z.enum(['acknowledged','initial_review','complex_extension','decision_issued','appeal_review','resolved_corrected','resolved_unchanged','closed']),
     decisionText: z.string().max(4000).optional(),
     extensionReason: z.string().max(1000).optional(),
@@ -141,12 +144,12 @@ export async function reviewPerformanceDisputeAction(formData: FormData) {
     if (existing.rows[0].submitted_by_user_id === context.session.userId) redirect('/performance?error=independent-dispute-review-required');
     return db.query<{ id: string; contractor_id: string | null }>(
       `update performance_score_disputes set status=$3,decision_text=coalesce($4,decision_text),extension_reason=coalesce($5,extension_reason),reviewer_user_id=$6,decided_at=case when $3 in ('decision_issued','resolved_corrected','resolved_unchanged','closed') then now() else decided_at end,updated_at=now()
-        where organization_id=$1 and id=$2 returning id,contractor_id`,
-      [context.organizationId, parsed.disputeId, parsed.status, parsed.decisionText || null, parsed.extensionReason || null, context.session.userId]
+        where organization_id=$1 and id=$2 and row_version=$7 returning id,contractor_id`,
+      [context.organizationId, parsed.disputeId, parsed.status, parsed.decisionText || null, parsed.extensionReason || null, context.session.userId, parsed.expectedRowVersion]
     );
   });
   const row = updated.rows[0];
-  if (!row) throw new Error('performance dispute not found');
+  if (!row) redirect('/performance?error=stale-or-missing-performance-dispute');
   await auditLog({ organizationId: context.organizationId, contractorId: row.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'performance.dispute_reviewed', entityType: 'performance_score_dispute', entityId: row.id, afterHash: objectHash(parsed) });
   revalidatePath('/performance');
   redirect(safeReturnPath(formData.get('returnPath')));
@@ -267,7 +270,7 @@ export async function createPerformancePolicyDraftAction(formData: FormData) {
 
 export async function transitionPerformancePolicyVersionAction(formData: FormData) {
   const context = await requirePermission('performance.manage');
-  const parsed = z.object({ policyVersionId: uuid, transition: z.enum(['submit','approve_synthetic','reject']) }).parse(Object.fromEntries(formData));
+  const parsed = z.object({ policyVersionId: uuid, expectedRowVersion: rowVersion, transition: z.enum(['submit','approve_synthetic','reject']) }).parse(Object.fromEntries(formData));
   const updated = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const existing = await db.query<{ status: string; created_by: string | null; category_weights: Record<string, number>; safety_ceilings: Record<string, number>; exposure_requirements: Record<string, unknown>; recency_weights: Record<string, unknown>; data_quality_rules: Record<string, unknown> }>(`select status,created_by,category_weights,safety_ceilings,exposure_requirements,recency_weights,data_quality_rules from performance_scorecard_policy_versions where organization_id=$1 and id=$2`, [context.organizationId, parsed.policyVersionId]);
     const row = existing.rows[0];
@@ -293,13 +296,17 @@ export async function transitionPerformancePolicyVersionAction(formData: FormDat
       if (row.status !== 'pending_management_approval') throw new Error('policy version must be pending approval');
       if (row.created_by === context.session.userId) throw new Error('policy creator cannot approve the same version');
     }
+    if (parsed.transition === 'reject' && !['draft','pending_management_approval'].includes(row.status)) throw new Error('only draft or pending policy versions can be rejected');
     const status = parsed.transition === 'submit' ? 'pending_management_approval' : parsed.transition === 'approve_synthetic' ? 'approved_for_synthetic_modeling' : 'rejected';
     return db.query<{ id: string }>(
       `update performance_scorecard_policy_versions set status=$3,management_approved_by=case when $3='approved_for_synthetic_modeling' then $4 else management_approved_by end,management_approved_at=case when $3='approved_for_synthetic_modeling' then now() else management_approved_at end,immutable=case when $3='approved_for_synthetic_modeling' then true else immutable end
-       where organization_id=$1 and id=$2 returning id`,
-      [context.organizationId, parsed.policyVersionId, status, context.session.userId]
+       where organization_id=$1 and id=$2 and row_version=$5
+         and (($3='pending_management_approval' and status='draft') or ($3='approved_for_synthetic_modeling' and status='pending_management_approval') or ($3='rejected' and status in ('draft','pending_management_approval')))
+       returning id`,
+      [context.organizationId, parsed.policyVersionId, status, context.session.userId, parsed.expectedRowVersion]
     );
   });
+  if (!updated.rows[0]) throw new Error('performance policy version changed or transition is no longer valid');
   await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: `performance.policy_${parsed.transition}`, entityType: 'performance_scorecard_policy_version', entityId: updated.rows[0]?.id ?? parsed.policyVersionId, afterHash: objectHash(parsed) });
   revalidatePath('/performance/policy');
   redirect('/performance/policy?policy=updated');

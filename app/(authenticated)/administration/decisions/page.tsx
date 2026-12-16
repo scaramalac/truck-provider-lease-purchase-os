@@ -12,7 +12,7 @@ export default async function ManagementDecisionsPage({ searchParams }: { search
   const status = (params.status ?? '').trim();
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const decisions = await db.query(
-      `select id,decision_identifier,document_identifier,affected_agreements,description,category,responsible_approver,required_evidence,legal_significance,financial_significance,recommended_resolution,status,execution_blocking,resolution_text,updated_at
+      `select id,decision_identifier,document_identifier,affected_agreements,description,category,responsible_approver,required_evidence,legal_significance,financial_significance,recommended_resolution,status,execution_blocking,resolution_text,row_version,updated_at
          from management_decisions
         where organization_id=$1
           and ($2='' or description ilike '%'||$2||'%' or decision_identifier ilike '%'||$2||'%' or document_identifier ilike '%'||$2||'%')
@@ -35,7 +35,7 @@ export default async function ManagementDecisionsPage({ searchParams }: { search
       <span key={`${row.id}-evidence`} className="block max-w-xs text-xs">{row.required_evidence}<br /><br />Legal: {row.legal_significance}<br />Financial: {row.financial_significance}</span>,
       <span key={`${row.id}-status`}><Pill tone={row.status === 'resolved' ? 'green' : row.status === 'open' ? 'red' : 'amber'}>{row.status}</Pill>{row.resolution_text ? <span className="mt-2 block max-w-xs text-xs text-muted">{row.resolution_text}</span> : null}</span>,
       <form key={`${row.id}-form`} action={updateManagementDecisionAction} className="min-w-72 space-y-2">
-        <input type="hidden" name="decisionId" value={row.decision_identifier} />
+        <input type="hidden" name="decisionId" value={row.decision_identifier} /><input type="hidden" name="expectedRowVersion" value={row.row_version} />
         <select aria-label={`${row.decision_identifier} status`} className={inputClass} name="status" defaultValue={row.status === 'open' ? 'management_selected' : row.status}>{['management_selected','pending_counsel','pending_accounting','resolved','deferred','not_applicable'].map((value) => <option key={value} value={value}>{value}</option>)}</select>
         <textarea aria-label={`${row.decision_identifier} resolution evidence`} className={inputClass} rows={3} name="resolutionText" required placeholder="Decision, evidence reference, and approval basis" />
         <button className={buttonClass} type="submit">Record</button>

@@ -65,10 +65,10 @@ export async function cancelSupplementalInsuranceAction(formData: FormData) {
     if (!existing.rows[0]) redirect('/compliance?supplemental_error=insurance-not-found');
     const updated = await db.query(
       `update supplemental_insurance_enrollments set status='cancelled',cancellation_date=$3,cancellation_refund_cents=$4,prorated_refund_method=$5,updated_at=now()
-        where id=$1 and organization_id=$2 returning id`,
+        where id=$1 and organization_id=$2 and status in ('draft','insurer_counsel_licensing_review_required','approved_for_modeling','active_synthetic') returning id`,
       [enrollmentId, context.organizationId, cancellationDate, refundCents, method]
     );
-    if (!updated.rows[0]) redirect('/compliance?supplemental_error=insurance-not-found');
+    if (!updated.rows[0]) redirect('/compliance?supplemental_error=insurance-already-final-or-missing');
     await auditLog({ organizationId: context.organizationId, contractorId: existing.rows[0]!.contractor_id, actorUserId: context.session.userId, actorType: 'management', action: 'supplemental_insurance.cancelled_modeling_only', entityType: 'supplemental_insurance_enrollment', entityId: enrollmentId, afterHash: objectHash({ cancellationDate, refundCents }) }, db);
   });
   revalidatePath('/compliance');
@@ -88,10 +88,10 @@ export async function updateRelocationTaskAction(formData: FormData) {
     await requireEvidenceDocument(db, context.organizationId, evidenceDocumentId);
     const updated = await db.query<{ id: string }>(
       `update business_relocation_tasks set status=$3,evidence_document_id=$4,completion_notes=$5,effective_date=$6::date,updated_at=now()
-        where id=$1 and organization_id=$2 returning id`,
+        where id=$1 and organization_id=$2 and status <> 'not_applicable' returning id`,
       [taskId, context.organizationId, status, evidenceDocumentId, notes, effectiveDate]
     );
-    if (!updated.rows[0]) redirect('/compliance?supplemental_error=relocation-task-not-found');
+    if (!updated.rows[0]) redirect('/compliance?supplemental_error=relocation-task-already-final-or-missing');
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'relocation.task_updated', entityType: 'business_relocation_task', entityId: taskId, afterHash: objectHash({ status }) }, db);
   });
   revalidatePath('/compliance');
