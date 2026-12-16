@@ -1,9 +1,9 @@
 # Pluto lane evidence — host-absolute path scanner
 
-Date: 2026-12-16 UTC  
+Date: 2026-12-16 UTC
 Lane: Pluto  
 Session: `6f1bb2a3f357457cb5d724275d173f20`  
-Implementation commit: `d4a7105` (`scan: detect committed host-absolute user paths`)  
+Implementation commit: `d4a7105` (`scan: detect committed host-absolute user paths`)
 Integration parent at implementation time: `db1ef19`
 
 ## Scope implemented
@@ -63,3 +63,36 @@ A first local database-backed unit attempt also compared a stale pre-`0236` loca
 ## Boundary
 
 No merge, deployment, production activation, production credential use, or shared mutable-state mutation was performed. The scanner is a static repository-hygiene control: it detects literal committed host-user path shapes but does not prove runtime reachability, and environment-variable indirection remains outside its scope.
+
+## Follow-up addendum — entry gate and mount/UNC forms
+
+Date: 2026-12-16 UTC
+Implementation commit: `3aeb6f5` (`scan: close host-path entry-gate and mount evasions`)
+Integration parent: `070f0e2`
+
+Routed follow-up remediation is implemented:
+
+- CLI entry-gate behavior uses the repository idiom `pathToFileURL(path.resolve(argv1)).href`. While this lane was rebasing, the same production fix landed independently upstream as `c67b627`; `3aeb6f5` preserves that behavior through an exported regression-testable helper;
+- Windows user-profile detection now covers `/mnt/<drive>/Users/<user>` and `/cygdrive/<drive>/Users/<user>` mount forms;
+- WSL user-home detection now covers `//wsl.localhost/.../home/<user>`, `\\wsl$\...home\<user>`, and `\\wsl.localhost\...home\<user>` forms;
+- extended-length Windows user paths `\\?\<drive>:\Users\<user>` are detected;
+- generic UNC host/share paths `\\<host>\<share>\...` are detected as `unc-host-path`, with a narrow regex-constructor suppression because escaped SQL regular-expression text otherwise aliases the same raw backslash shape.
+
+Positive controls now prove the original Windows/POSIX/macOS/placeholder behavior plus `/mnt`, `/cygdrive`, forward-slash WSL, backslash `wsl$`, backslash `wsl.localhost`, extended-length Windows, and generic UNC detection. The unit suite has thirteen host-scanner controls, including a relative-path entry-gate regression control.
+
+Follow-up validation on the final rebased `3aeb6f5` candidate:
+
+| Validation | Result |
+|---|---|
+| `npm run lint` | PASS |
+| `npx tsc --noEmit --pretty false` | PASS |
+| `npm run scan:secrets` | PASS: 1,148 tracked files inspected |
+| `npm run scan:host-paths` | PASS: positive controls green; 1,148 tracked files inspected |
+| `npm audit --omit=dev` | PASS: 0 vulnerabilities |
+| `npm run validate:legal` | PASS |
+| `npm run validate:phase12` | PASS |
+| `npm run export:public` | PASS |
+| `npm run build` | PASS |
+| `npx vitest run tests/unit/host-absolute-path-scan.test.ts` | PASS: 13/13 |
+
+The full unit battery was run after reset/migrate/seed before the final rebase: 997 tests passed and 5 failed, all in pre-existing integration-tip inventory/ratchet surfaces caused by the unrelated new `lib/export-governance.ts` commit `a028082` (`audit-evidence-read-inventory`, `cut-call-path-inventory`, `nonproduction-fixture-db`, and `request-system-credential-inventory`). Those same four inventory test files still fail on the final rebased tip (`5 failed, 33 passed`) and were also rerun on detached baseline `9ad7a2e` without any host-scanner edit; they are disclosed rather than hidden. No application runtime or browser surface is changed by this scanner-only commit.
