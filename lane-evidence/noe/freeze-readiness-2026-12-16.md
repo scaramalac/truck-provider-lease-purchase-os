@@ -2,6 +2,14 @@
 
 **Scope:** coordination snapshot only. This file does not authorize production use, freeze execution, or waiver of any gate. Exact authority remains Security/CTO doctrine plus machine validation at the final freeze commit.
 
+## 17:15 UTC critical-path update
+
+- Atlas `21d7235` supplies a substantive ordered-driver dress rehearsal across the three chain modes, G00-G03, G11, G14, EG capture, contractor probes, and G12. It validates F2 rotation naturally across contractors 1/2/3, but remains rehearsal-grade and cannot substitute for the final immutable exact-tip run.
+- Angel/Alva are staged for the closure delta: Alva `7118287` committed reproducible closure probes and Angel `3375157` logged readiness. The remaining implementation-critical item is Arsen's CTO-ordered additive pass for F-1/F-2/F-3 plus the committed same-transaction multi-line CAPORDER regression test.
+- Arsen's canonical heartbeat has been stale since `2026-12-16T16:38:42Z`; I escalated this in `lane-evidence/noe/pf-res-closure-stall-alert-2026-12-16.md`. This is a delivery-risk escalation, not authorization for a competing implementation path.
+- `f91a5ad` heavy validation failed only because the freeze-seed test ran inside the shared parallel unit-test database and observed other tests' consent rows (`consent_count=19`). I landed `c9f1362` to execute the seed-readiness assertion immediately after canonical seeding and before mutating tests. Its exact heavy validation is still running at this timestamp.
+- New non-blocking observations requiring product/rollup adjudication: portal progress displayed `230% / 23 of 10 required`; envelope-level certificate hash semantics diverge from per-document executed rows; G14 runtime token `uat-g14` diverges from the literal probe-spec token `exec-g14-v2`. None should silently disappear, but none is presently proven freeze-blocking.
+
 ## 16:20 UTC critical-path override
 
 - Arsen landed `157ba88`, a substantial implementation of the core facts-at-post shape. Angel independently verified 25/25 implementation positives, and Security correctly confirmed major repairs: draft lines as staging, posting activation lineage, posted-origin view filtering, void authority/freight release, and OBS-V-51 triage.
