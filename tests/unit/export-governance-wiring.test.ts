@@ -127,6 +127,44 @@ describe('controlled-export route wiring pins', () => {
     expect(migration, 'privileges must be aligned atomically in the migration').toContain('perform public.align_runtime_privileges(role_row.role_name)');
   });
 
+  // Generation-ordering ratchet (Viktor sweep-44 pre-flag): guard<evidence
+  // pins alone cannot detect a regression that materializes bytes between the
+  // row query and the guard. Each route declares the literal call(s) that
+  // serialize its export artifact; every marker present in the source must
+  // appear after the guard invocation. Routes serving pre-existing stored
+  // bytes (structural byte acquisition, CTO-adjudicated) declare no markers.
+  const generationMarkers: Record<string, string[]> = {
+    'app/portal/statement.csv/route.ts': ['rowsToCsv(rows)'],
+    'app/api/finance/general-ledger.csv/route.ts': ['map(csvEscape)'],
+    'app/api/audit/export/route.ts': ['map(csvEscape)'],
+    'app/api/reports/ancillary/route.ts': ['map(csvEscape)'],
+    'app/api/legal-workflows/[report]/[format]/route.ts': ['legalRowsToCsv(rows)', 'legalRowsToXlsx(rows', 'legalRowsToPdf(rows'],
+    'app/api/finance/profitability-pdf/route.ts': ['new PDFDocument('],
+    'app/api/reports/performance.csv/route.ts': ['performanceRowsToCsv(rows)'],
+    'app/api/reports/performance.pdf/route.ts': ['performanceRowsToPdf(rows)'],
+    'app/api/reports/performance.xlsx/route.ts': ['performanceRowsToXlsx(rows)'],
+    'app/api/portal/performance-report.pdf/route.ts': ['new PDFDocument('],
+    'app/api/legal-documents/package-zip/route.ts': ['new JSZip(', 'generateAsync(']
+  };
+
+  it('guard evaluation is ordered before artifact byte generation in every controlled route', () => {
+    let markerCoverage = 0;
+    for (const [file, markers] of Object.entries(generationMarkers)) {
+      const source = routeSource(file);
+      const guardIndex = source.indexOf('enforceControlledExportGuard({');
+      expect(guardIndex, `${file} must call the guard`).toBeGreaterThanOrEqual(0);
+      let found = 0;
+      for (const marker of markers) {
+        const markerIndex = source.indexOf(marker);
+        expect(markerIndex, `${file} must contain declared generation marker ${marker} — remove stale markers or update them when refactoring`).toBeGreaterThanOrEqual(0);
+        expect(markerIndex, `${file} must evaluate the guard before byte generation (${marker})`).toBeGreaterThan(guardIndex);
+        found += 1;
+      }
+      if (found > 0) markerCoverage += 1;
+    }
+    expect(markerCoverage, 'generation-marker coverage must span the serialization routes — a vacuous marker table cannot pin ordering').toBeGreaterThanOrEqual(8);
+  });
+
   it('vacuity control: mutation of a controlled route source breaks the wiring assertion', () => {
     const source = routeSource(controlledExportRoutes[0]!.file);
     const mutated = source.replaceAll('enforceControlledExportGuard', 'voidControlledExportGuard');
