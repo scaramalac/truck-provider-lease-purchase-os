@@ -203,7 +203,7 @@ Machine-readable artifact inventory: path, bytes, compressed flag, hash, metadat
 
 **Rollout note**
 
-Post-window status: core size/compression/grandfather enforcement already landed in `9661410` (`scan: enforce evidence artifact size policy`) and is evidenced in `lane-evidence/pluto/evidence-artifact-size-scan.md`. Do not duplicate that scanner. Use this spec as the conformance checklist for reviewing it and for deciding whether to add the broader metadata requirements in invariant 3 (reproduction recipe, capture timestamp, source command/URL, schema/content type, redaction statement). Any extension should preserve the landed scanner's exact-hash grandfathering and non-vacuity controls.
+Post-window status: core size/compression/grandfather enforcement already landed in `9661410` (`scan: enforce evidence artifact size policy`), with content-classification hardening in `08f02b9`; implementation evidence is in `lane-evidence/pluto/evidence-artifact-size-scan.md`. Do not duplicate that scanner. Use this spec as the conformance checklist for reviewing it and for deciding whether to add the broader metadata requirements in invariant 3 (reproduction recipe, capture timestamp, source command/URL, schema/content type, redaction statement). Any extension should preserve the landed scanner's exact-hash grandfathering and non-vacuity controls.
 
 ---
 
