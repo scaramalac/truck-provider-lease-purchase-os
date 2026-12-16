@@ -27,3 +27,12 @@ last commit is the evidence bundle, not a stall.
   Diff audited — fail-closed unsigned-status allow-list correct; concur with gino's advisory that
   `consentIntentConfirmed === false` lets null-intent grants reconcile clean (recommend `!== true`
   hardening, non-blocking). RC-G24 (`fe5b8f7`) closes atlas C-3 — manual UAT evidence now gated.
+- 2026-12-16 ~03:0xZ: cycle — synced to `b7bd982`; audited `d4a7105` host-absolute-path scanner +
+  `2efecad` phase12 CI-gate evidence harness. Unit tests independently re-run: host-absolute-path-scan
+  + phase12-ci-gate-evidence 24/24 PASS on this clone. NEW FLAG (LOW): `scripts/host-absolute-path-scan.ts`
+  entry gate `import.meta.url === new URL(process.argv[1],'file:').href` never matches on Windows
+  (`C:` parses as URL scheme) nor for relative argv[1] anywhere — verified: `tsx scripts/host-absolute-path-scan.ts`
+  exits 0 with ZERO output (positive controls never run; silent vacuous pass). Repo convention is
+  `pathToFileURL(path.resolve(argv[1])).href` (gate-c-evidence-scan.ts:1456, migrate.ts:246). CI-Linux
+  unaffected (absolute POSIX argv[1] matches) so enforcement still holds remotely; risk is false-pass
+  for Windows lanes self-validating locally. Recommend one-line fix to the standard idiom.
