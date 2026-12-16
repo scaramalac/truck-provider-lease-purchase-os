@@ -14,6 +14,12 @@ export async function GET(request: Request) {
     const metrics = current ? await db.query(`select category_code,metric_code,max_points::text,earned_points::text,confidence_status,improvement_explanation from performance_metric_results where organization_id=$1 and snapshot_id=$2 order by category_code,metric_code limit 40`, [context.organizationId, current.id]) : { rows: [] as Record<string,string>[] };
     return { current, metrics: metrics.rows };
   });
+  // Controlled-export governance: the contractor-facing scorecard export is
+  // inside the anti-exfiltration regime at contractor grain. The guard runs
+  // before byte generation so a rejected export is never generated.
+  const rowCount = data.metrics.length + (data.current ? 1 : 0);
+  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'contractor', grain: 'contractor', rowCount });
+  if (!guard.allowed) return new Response(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   const pdf = await new Promise<Buffer>((resolve, reject) => {
     const doc = new PDFDocument({ size: 'letter', font: pdfRegularFont, margins: { top: 52, bottom: 52, left: 52, right: 52 } });
     const chunks: Buffer[] = [];
@@ -41,11 +47,6 @@ export async function GET(request: Request) {
     doc.font(pdfRegularFont).fontSize(9).text('Planned home time, legally required rest, protected complaints, good-faith disputes, DataQs and lawful unsafe-load refusals are not penalties. Missing company/system data reduces confidence rather than becoming a violation or clean performance. Equipment allegations require verified attribution and preventability review.');
     doc.end();
   });
-  // Controlled-export governance: the contractor-facing scorecard export is
-  // inside the anti-exfiltration regime at contractor grain.
-  const rowCount = data.metrics.length + (data.current ? 1 : 0);
-  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'contractor', grain: 'contractor', rowCount });
-  if (!guard.allowed) return new Response(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   await withDbContext({ actorType: 'contractor', organizationId: context.organizationId, contractorId: context.contractorId }, async (db) => {
     await recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'contractor', contractorId: context.contractorId, artifact: 'contractor_performance_report', format: 'pdf', purpose: exportPurpose(new URL(request.url).searchParams.get('purpose'), 'contractor_self_service'), grain: 'contractor', rowCount, byteLength: pdf.length, artifactHash: fingerprintExportContent(pdf) });
   });

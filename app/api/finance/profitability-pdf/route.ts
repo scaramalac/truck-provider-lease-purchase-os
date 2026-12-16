@@ -34,6 +34,9 @@ export async function POST(request: Request) {
   const inputs = mergedInputs(body.inputs);
   const programs = calculateAllPrograms(inputs);
   const fleet = fleetMix(body.fleetCounts ?? { contractor_owned: 0, standard_rental: 5, newer_rental: 5, all_inclusive: 5 }, inputs);
+  // The guard runs before byte generation so a rejected export is never generated.
+  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'record', rowCount: 1 });
+  if (!guard.allowed) return new Response(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   const pdf = await new Promise<Buffer>((resolve, reject) => {
     const doc = new PDFDocument({ size: 'letter', font: pdfRegularFont, margins: { top: 54, bottom: 54, left: 54, right: 54 } });
     const chunks: Buffer[] = [];
@@ -85,8 +88,6 @@ export async function POST(request: Request) {
     }
     doc.end();
   });
-  const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', grain: 'record', rowCount: 1 });
-  if (!guard.allowed) return new Response(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     await recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: 'finance_profitability_scenario', format: 'pdf', purpose: exportPurpose(body.purpose), grain: 'record', rowCount: 1, byteLength: pdf.byteLength, artifactHash: fingerprintExportContent(pdf) });
   });
