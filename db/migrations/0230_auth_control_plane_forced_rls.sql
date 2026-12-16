@@ -3,8 +3,8 @@
 -- This lane deliberately does not implement AUTH-B privilege enforcement or narrow the
 -- runtime table privilege registry. It enables and forces RLS on the eight target tables,
 -- adds migration-owner-scoped policies using the migrating current_user role dynamically,
--- and preserves the sanctioned Class-3 management roles(code,name) reference read through
--- a select-only policy for the registered runtime management role.
+-- and preserves the sanctioned Class-3 management RBAC reference reads through
+-- select-only policies for the registered runtime management role.
 --
 -- Migration-time validation reads pg_roles.rolbypassrls for the migrating current_user and
 -- emits that environment-specific fact as a notice. It cannot be hard-coded in immutable
@@ -80,11 +80,15 @@ begin
     );
   end loop;
 
-  execute format('drop policy if exists roles_management_reference_read on public.roles');
-  execute format(
-    'create policy roles_management_reference_read on public.roles for select to %I using (true)',
-    v_management_role
-  );
+  foreach v_table_name in array array['roles','permissions','role_permissions'] loop
+    execute format('drop policy if exists %I on public.%I', v_table_name||'_management_reference_read', v_table_name);
+    execute format(
+      'create policy %I on public.%I for select to %I using (true)',
+      v_table_name||'_management_reference_read',
+      v_table_name,
+      v_management_role
+    );
+  end loop;
 
   foreach v_table_name in array v_target_tables loop
     if not exists(
@@ -115,19 +119,21 @@ begin
     end if;
   end loop;
 
-  if not exists(
-    select 1
-      from pg_policies policy
-     where policy.schemaname='public'
-       and policy.tablename='roles'
-       and policy.policyname='roles_management_reference_read'
-       and policy.roles=array[v_management_role]::name[]
-       and policy.cmd='SELECT'
-       and policy.qual='true'
-       and policy.with_check is null
-  ) then
-    raise exception 'management roles reference-read policy validation failed';
-  end if;
+  foreach v_table_name in array array['roles','permissions','role_permissions'] loop
+    if not exists(
+      select 1
+        from pg_policies policy
+       where policy.schemaname='public'
+         and policy.tablename=v_table_name
+         and policy.policyname=v_table_name||'_management_reference_read'
+         and policy.roles=array[v_management_role]::name[]
+         and policy.cmd='SELECT'
+         and policy.qual='true'
+         and policy.with_check is null
+    ) then
+      raise exception 'management % reference-read policy validation failed', v_table_name;
+    end if;
+  end loop;
 
   if exists(
     select 1
@@ -137,8 +143,8 @@ begin
        and not (
          policy.policyname='migration_owner_control_plane'
          or (
-           policy.tablename='roles'
-           and policy.policyname='roles_management_reference_read'
+           policy.tablename=any(array['roles','permissions','role_permissions'])
+           and policy.policyname=policy.tablename||'_management_reference_read'
            and policy.cmd='SELECT'
          )
        )
@@ -150,11 +156,11 @@ begin
     select 1
       from pg_policies policy
      where policy.schemaname='public'
-       and policy.tablename='roles'
-       and policy.policyname='roles_management_reference_read'
+       and policy.tablename=any(array['roles','permissions','role_permissions'])
+       and policy.policyname=policy.tablename||'_management_reference_read'
        and policy.roles<>array[v_management_role]::name[]
   ) then
-    raise exception 'roles management read policy is not exclusive to the registered runtime management role';
+    raise exception 'management reference-read policy is not exclusive to the registered runtime management role';
   end if;
 
   -- Catalog proof: every registered governed security-definer function is present, is

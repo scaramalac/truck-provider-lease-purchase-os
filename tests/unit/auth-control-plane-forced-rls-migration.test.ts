@@ -62,7 +62,7 @@ describe('auth control-plane forced RLS migration', () => {
         [[...targetTables]]
       );
       const expectedPolicies = [
-        ...targetTables.filter((tableName) => tableName !== 'roles').map((tableName) => ({
+        ...targetTables.map((tableName) => ({
           tablename: tableName,
           policyname: 'migration_owner_control_plane',
           cmd: 'ALL',
@@ -70,22 +70,14 @@ describe('auth control-plane forced RLS migration', () => {
           qual: 'true',
           with_check: 'true'
         })),
-        {
-          tablename: 'roles',
-          policyname: 'migration_owner_control_plane',
-          cmd: 'ALL',
-          roles: `{${owner}}`,
-          qual: 'true',
-          with_check: 'true'
-        },
-        {
-          tablename: 'roles',
-          policyname: 'roles_management_reference_read',
+        ...(['permissions', 'role_permissions', 'roles'] as const).map((tableName) => ({
+          tablename: tableName,
+          policyname: `${tableName}_management_reference_read`,
           cmd: 'SELECT',
           roles: `{${managementRole}}`,
           qual: 'true',
           with_check: null
-        }
+        }))
       ];
       expect(policies.rows).toHaveLength(expectedPolicies.length);
       expect(policies.rows).toEqual(expect.arrayContaining(expectedPolicies));
