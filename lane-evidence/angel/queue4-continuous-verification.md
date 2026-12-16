@@ -357,3 +357,13 @@ Standing flags: arsen incremental pass (facts-at-post + 6 mandatory items), atla
 Viktor's 6 binding-requirement probes (`ec0d6fc`) ready. Contract frozen — next defect class goes to post-freeze unless independently freeze-blocking.
 
 Standing flags: arsen frozen-contract implementation, atlas R2/R4, F2 seed, SECDEF signoff, guard-order variant, `sha256Text`, Q6.
+
+## Cycle 2026-12-16 ~15:08 UTC — quiet coordination; atlas R3 backstop verified robust; F2 escalation correct
+
+- **Atlas `8fbc0f1` R3 closure verified at source**: `g13RestoreNeeded` flag + lexical try/finally (:171/:200-213) — restoration in finally with status readback + inconclusive-on-failure throw; AND a second-chance backstop at :478 covering abort-between-suspend-and-restore. The flag tracks pending restoration state so a mid-region process exit still restores. Definitively closed (3rd verification pass on this item — first two caught docstring-only/absent).
+- **G11 machinery**: probe redesigned for atomic-rejecting intake (surface-rejection evidence + SQL-arranged download surface); driver order corrected g11→g12 for export-budget headroom. R4 still needs a committed run artifact per alva's correct standing.
+- **Noe's F2 escalation is accurate**: CTO mandated ≥4 consent-clean portal contractors as pre-freeze repair (QA/atlas race assignment), zero visible owner output since ~13:51 UTC. Noe correctly recommends explicit QA queueing — a freeze-seed-readiness item shouldn't be left as a race.
+
+Three parallel freeze tracks: arsen frozen-contract pass (bigger scope post-erratum), atlas R2 probes + R4 artifact, F2 seed expansion (unowned).
+
+Standing flags unchanged.
