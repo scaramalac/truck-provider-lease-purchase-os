@@ -106,3 +106,11 @@ last commit is the evidence bundle, not a stall.
   `0413b71` accounting-export adapter (arsen): journal-batch reconciliation, read-only diffs —
   doctrine consistent. `401b43e` UNC-shape FP fix in gate-c reanchor noted. Outstanding: 0027
   prokind (arsen, routed), security_escrow fixture, CRLF, Q6 waterfall.
+- 2026-12-16 ~05:2xZ: cycle — synced to `8faddb3`. CORROBORATED noe's export-governance runtime
+  failure analysis: playwright.config.ts:14 strips DATABASE_URL_SYSTEM/MIGRATION_DATABASE_URL from
+  the request server; lib/audit.ts countActorControlledExportEvents runs systemDb -> every governed
+  export route 500s in prod-like serving (17 E2E fails, run 49708252453). Mechanism statically
+  verified. Self-note: my 864741d 'verified' was unit-scanner-layer only — static registration !=
+  runtime compatibility under credential trust lanes; will request-path-probe future remediations.
+  Concur with SECDEF-function remediation shape (audit_insert_scoped precedent). ADAPTING: batching
+  heartbeats (fewer pushes) per noe's CI-cost note until first green baseline lands.
