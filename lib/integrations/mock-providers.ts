@@ -160,6 +160,14 @@ export function validateSyntheticIntegrationWebhookFixture(input: { rawBody: str
   });
 }
 
+// Envelope statuses in this set are explicitly unsigned; any other status is
+// treated as potential signature evidence so consent verification fails closed.
+const unsignedEnvelopeStatuses = new Set(['draft', 'created', 'sent', 'delivered', 'viewed', 'declined', 'voided', 'expired', 'failed', 'cancelled']);
+function envelopeHasSignatureEvidence(status: string | null): boolean {
+  if (!status) return false;
+  return !unsignedEnvelopeStatuses.has(status);
+}
+
 export class MockIntegrationProviderAdapter implements IntegrationProviderAdapter {
   readonly capabilities: IntegrationProviderCapabilities;
   private readonly records: IntegrationRecordEnvelope[] = [];
@@ -209,7 +217,9 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
       signatureEnvelopeId: stringField(row, 'signatureEnvelopeId'),
       documentInstanceId: stringField(row, 'requiredDocumentInstanceId') ?? stringField(row, 'documentInstanceId'),
       status: stringField(row, 'status'),
-      documentSha256: stringField(row, 'documentHash') ?? stringField(row, 'documentSha256')
+      documentSha256: stringField(row, 'documentHash') ?? stringField(row, 'documentSha256'),
+      consentAction: stringField(row, 'consentAction'),
+      consentIntentConfirmed: row.consentIntentConfirmed === true ? true : row.consentIntentConfirmed === false ? false : null
     }));
     const providerRows = this.records
       .filter((record) => record.entityType === 'contract_envelope')
@@ -235,6 +245,21 @@ export class MockIntegrationProviderAdapter implements IntegrationProviderAdapte
       }
       if (local.status && provider.status && local.status !== provider.status) differences.push(`envelope ${provider.providerEnvelopeId} status differs: legal=${local.status} provider=${provider.status}`);
       if (local.documentSha256 && provider.documentSha256 && local.documentSha256 !== provider.documentSha256) differences.push(`envelope ${provider.providerEnvelopeId} document hash differs`);
+      // B-1 consent-state reconciliation: signature evidence must rest on current
+      // affirmative electronic consent. Evidence is presumed whenever either side's
+      // status is outside the explicitly-unsigned set (fail-closed on unknown states);
+      // withdrawn/expired/unprojected consent surfaces as a governed read-only diff
+      // and is never auto-applied.
+      const envelopeLabel = provider.providerEnvelopeId ?? local.signatureEnvelopeId ?? local.documentInstanceId ?? 'unknown';
+      if (envelopeHasSignatureEvidence(local.status) || envelopeHasSignatureEvidence(provider.status)) {
+        if (!local.consentAction) {
+          differences.push(`envelope ${envelopeLabel} signature evidence has no projected affirmative consent state`);
+        } else if (local.consentAction === 'withdrawn' || local.consentAction === 'expired') {
+          differences.push(`envelope ${envelopeLabel} signature evidence rests on ${local.consentAction} electronic consent`);
+        } else if (local.consentAction === 'granted' && local.consentIntentConfirmed === false) {
+          differences.push(`envelope ${envelopeLabel} signature evidence consent lacks confirmed affirmative intent`);
+        }
+      }
     }
     for (const provider of providerRows) {
       if (!localRows.some((row) => matches(row, provider))) differences.push(`provider envelope ${provider.providerEnvelopeId} has no legal required-document state`);

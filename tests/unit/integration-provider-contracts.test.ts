@@ -167,7 +167,9 @@ describe('Phase 14 synthetic integration provider contracts', () => {
         localEnvelopeStates: [{
           providerEnvelopeId: push.value.providerReference,
           requiredDocumentInstanceId: 'synthetic-required-document-diff-001',
-          status: 'completed'
+          status: 'completed',
+          consentAction: 'granted',
+          consentIntentConfirmed: true
         }]
       }
     });
@@ -191,6 +193,125 @@ describe('Phase 14 synthetic integration provider contracts', () => {
     expect(validated.providerEnvelopeId).toBe(String(webhookFixture.event.envelopeId));
     const tamperedBody = rawBody.replace('"completed"', '"sent"');
     expect(() => validateSyntheticIntegrationWebhookFixture({ rawBody: tamperedBody, secret, signature })).toThrow(/signature validation failed/);
+  });
+
+  it('B-1 positive control: signed-then-withdrawn consent produces exactly the governed diff, never auto-applied', async () => {
+    const emptyFixture: MockProviderFixture = { syntheticOnly: true, providers: { electronic_signature: { records: [] } } };
+    const adapter = createMockIntegrationProviderAdapter('electronic_signature', emptyFixture);
+    const push = await adapter.push({
+      ...request('electronic_signature', 'push'),
+      payload: { synthetic: true, requiredDocumentInstanceId: 'synthetic-required-document-consent-001', envelopeStatus: 'completed' }
+    });
+    if (push.outcome !== 'success') throw new Error('expected success');
+    const reconcile = await adapter.reconcile({
+      ...request('electronic_signature', 'reconcile'),
+      payload: {
+        localEnvelopeStates: [{
+          providerEnvelopeId: push.value.providerReference,
+          requiredDocumentInstanceId: 'synthetic-required-document-consent-001',
+          status: 'completed',
+          consentAction: 'withdrawn',
+          consentIntentConfirmed: true
+        }]
+      }
+    });
+    if (reconcile.outcome !== 'success') throw new Error('expected success');
+    expect(reconcile.value.matched).toBe(false);
+    expect(reconcile.value.differences).toEqual([`envelope ${push.value.providerReference} signature evidence rests on withdrawn electronic consent`]);
+  });
+
+  it('B-1 positive control: signed with current affirmative consent reconciles clean', async () => {
+    const emptyFixture: MockProviderFixture = { syntheticOnly: true, providers: { electronic_signature: { records: [] } } };
+    const adapter = createMockIntegrationProviderAdapter('electronic_signature', emptyFixture);
+    const push = await adapter.push({
+      ...request('electronic_signature', 'push'),
+      payload: { synthetic: true, requiredDocumentInstanceId: 'synthetic-required-document-consent-002', envelopeStatus: 'completed' }
+    });
+    if (push.outcome !== 'success') throw new Error('expected success');
+    const reconcile = await adapter.reconcile({
+      ...request('electronic_signature', 'reconcile'),
+      payload: {
+        localEnvelopeStates: [{
+          providerEnvelopeId: push.value.providerReference,
+          requiredDocumentInstanceId: 'synthetic-required-document-consent-002',
+          status: 'completed',
+          consentAction: 'granted',
+          consentIntentConfirmed: true
+        }]
+      }
+    });
+    if (reconcile.outcome !== 'success') throw new Error('expected success');
+    expect(reconcile.value.matched).toBe(true);
+    expect(reconcile.value.differences).toEqual([]);
+  });
+
+  it('B-1 fail-closed classes: expired, unprojected, and unconfirmed consent each surface governed diffs on signed evidence', async () => {
+    const emptyFixture: MockProviderFixture = { syntheticOnly: true, providers: { electronic_signature: { records: [] } } };
+    const adapter = createMockIntegrationProviderAdapter('electronic_signature', emptyFixture);
+    const push = await adapter.push({
+      ...request('electronic_signature', 'push'),
+      payload: { synthetic: true, requiredDocumentInstanceId: 'synthetic-required-document-consent-003', envelopeStatus: 'completed' }
+    });
+    if (push.outcome !== 'success') throw new Error('expected success');
+    const run = async (row: Record<string, unknown>) => {
+      const reconcile = await adapter.reconcile({
+        ...request('electronic_signature', 'reconcile'),
+        payload: { localEnvelopeStates: [{ providerEnvelopeId: push.value.providerReference, requiredDocumentInstanceId: 'synthetic-required-document-consent-003', status: 'completed', ...row }] }
+      });
+      if (reconcile.outcome !== 'success') throw new Error('expected success');
+      return reconcile.value;
+    };
+    const expired = await run({ consentAction: 'expired' });
+    expect(expired.differences).toEqual([`envelope ${push.value.providerReference} signature evidence rests on expired electronic consent`]);
+    const unprojected = await run({});
+    expect(unprojected.differences).toEqual([`envelope ${push.value.providerReference} signature evidence has no projected affirmative consent state`]);
+    const unconfirmed = await run({ consentAction: 'granted', consentIntentConfirmed: false });
+    expect(unconfirmed.differences).toEqual([`envelope ${push.value.providerReference} signature evidence consent lacks confirmed affirmative intent`]);
+  });
+
+  it('B-1 evidence classification: unsigned envelopes on withdrawn consent reconcile clean; provider-side evidence triggers consent verification', async () => {
+    const emptyFixture: MockProviderFixture = { syntheticOnly: true, providers: { electronic_signature: { records: [] } } };
+    const adapter = createMockIntegrationProviderAdapter('electronic_signature', emptyFixture);
+    const push = await adapter.push({
+      ...request('electronic_signature', 'push'),
+      payload: { synthetic: true, requiredDocumentInstanceId: 'synthetic-required-document-consent-004', envelopeStatus: 'sent' }
+    });
+    if (push.outcome !== 'success') throw new Error('expected success');
+    const unsigned = await adapter.reconcile({
+      ...request('electronic_signature', 'reconcile'),
+      payload: {
+        localEnvelopeStates: [{
+          providerEnvelopeId: push.value.providerReference,
+          requiredDocumentInstanceId: 'synthetic-required-document-consent-004',
+          status: 'sent',
+          consentAction: 'withdrawn'
+        }]
+      }
+    });
+    if (unsigned.outcome !== 'success') throw new Error('expected success');
+    expect(unsigned.value.matched).toBe(true);
+    expect(unsigned.value.differences).toEqual([]);
+
+    const completed = await adapter.push({
+      ...request('electronic_signature', 'push'),
+      payload: { synthetic: true, requiredDocumentInstanceId: 'synthetic-required-document-consent-005', envelopeStatus: 'completed' }
+    });
+    if (completed.outcome !== 'success') throw new Error('expected success');
+    const unionCheck = await adapter.reconcile({
+      ...request('electronic_signature', 'reconcile'),
+      payload: {
+        localEnvelopeStates: [{
+          providerEnvelopeId: completed.value.providerReference,
+          requiredDocumentInstanceId: 'synthetic-required-document-consent-005',
+          status: 'sent',
+          consentAction: 'withdrawn'
+        }]
+      }
+    });
+    if (unionCheck.outcome !== 'success') throw new Error('expected success');
+    const unionDiffs = unionCheck.value.differences.join(' ');
+    expect(unionDiffs).toMatch(/rests on withdrawn electronic consent/);
+    expect(unionDiffs).toMatch(/status differs/);
   });
 
   it('fuel-card positive control: one election-linked and one unlinked deduction produces exactly one diff without opt-in', async () => {
