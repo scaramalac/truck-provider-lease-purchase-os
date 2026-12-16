@@ -146,3 +146,14 @@ Coordinator-stream POSTs from this cloud lane continued to return HTTP 403 `Unau
 ## Residual scope boundary
 
 No merge, deployment, production activation, production credential use, or shared mutable-state mutation was performed. The scanner remains a static defense-in-depth control; RLS and least-privilege database roles remain the primary enforcement layer.
+
+## CI closure addendum — 2026-12-16 UTC
+
+The scanner-remediation heavy CI coverage gap is closed:
+
+- Original scanner-implementation run [49676963045](https://github.com/scaramalac/truck-provider-lease-purchase-os/actions/runs/49676963045), manually rerun after runner availability opened, completed **success** at 2026-12-16T00:19:34Z on implementation commit `80dc58cb88d223ce064ca815db37c345683b6144` with `heavy=true`.
+- Exact integration-tip run [49682134018](https://github.com/scaramalac/truck-provider-lease-purchase-os/actions/runs/49682134018) completed **success** at 2026-12-16T00:36:48Z on tip `a5f54a9b559ac1d9cfdecfcc53bea1e4a5bd4835`. Its `changes` job emitted `heavy=true`, and the `validate` job completed successfully through migrations, repeatability, seeding, backup restore, runtime-role topology/privilege checks, lint, public export, typecheck, legal validation, Phase-12 validation, unit tests, build, request-server attestation, Playwright E2E, lifecycle simulation/idempotent replay, performance smoke, audit-chain verification, and Phase-12 release-candidate audit.
+- The positive-control suite is part of the CI unit-test battery, so the exact-tip green run exercised the stricter scanner and the committed evasion positive controls against the full corpus.
+- Independent Gino verification in `lane-evidence/gino/gate-c-scanner-remediation-verdict.md` additionally reproduced **19/19** probe shapes closed, including the quoted-identifier ciphertext absolute-ban case.
+
+No merge, deployment, production activation, production credential use, or shared mutable-state mutation was performed for this addendum.
