@@ -7,3 +7,4 @@
 2026-12-16T08:54:00Z item-2 area-2 status=in-progress general-ledger export suite 6/6 focused assertions drafted; cap boundary optimized and passing isolated run; rebased to 82fc8c5 and running full validation
 2026-12-16T09:22:30Z item-2 area-2 status=validating general-ledger suite passed fresh qa3 at prior base; rebased to e690818, applied migrations 0239-0240, Gate-C fixture registrations scan-314..322 prepared; final focused validation running
 2026-12-16T10:19:24Z item-2 area-2 status=validation-pass general-ledger suite exact 6/6 pass at d762850; typecheck exit 0; final Gate-C/eslint confirmation running before direct evidence commit
+2026-12-16T10:34:56Z item-2 area-2 status=complete general-ledger export boundary suite pushed in 8bc2598; evidence=general-ledger-export-validation.md; next=equipment-group-orchestration
