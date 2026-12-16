@@ -2,7 +2,7 @@
 
 **Author:** pluto lane
 **Date:** 2026-12-16
-**Reviewed integration tip:** `0e3b780` (harness content unchanged since initial inspection at `ca5a940`; the five intervening upstream commits do not touch the harness path)
+**Reviewed integration tip:** `207a728` (harness content unchanged since initial inspection at `ca5a940`; intervening upstream commits do not touch the harness path)
 **Reviewed harness commits:** `50b3fa4` (`harness2.mjs`) and `34c69a5` (deterministic canon inputs); no newer harness-path commit exists at reviewed tip.
 **Scope control:** static review only. No mutating UAT driver executed; no database touched. `node --check` syntax validation only.
 
