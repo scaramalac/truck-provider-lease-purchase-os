@@ -235,3 +235,14 @@ Standing flags: atlas R1–R7 (concrete residuals above), arsen PF-RES repair (v
 **`8e54feb` alva closeout + `d0715d5`** — `51ab1cf` heavy green confirmed.
 
 Standing flags: PF-RES repair (design complete incl. void-exit), atlas R1–R7 + F2 seed gap, F4 decline crash, SECDEF signoff, guard-order acquisition variant, `sha256Text` non-migration, Q6.
+
+### Addendum 2 — packet scope frozen (CTO `3be30fd`, viktor appendix A `e1736b6`)
+
+CTO formally folded alva's catch + closed design degrees of freedom — packet now complete and frozen:
+
+1. `voidApprovedSettlementAction` binding narrow shape (approved + null journal only; reason + `settlement.correct` + audit; freight → pre-settlement selectable; ancillary unwound; lines/reconciliation immutable evidence). Correctly rejected capacity-reservation (needs un-doctrined expiry semantics) and waiver.
+2. Corrected/void statements contribute ZERO canonical-week capacity — capacity is cash-collection, void/corrected never collected.
+3. `finally_determined` must carry outcome class (`contractor_caused` vs not) — carrier-favorable restores recoupment eligibility, contractor-favorable requires cancellation. Bare flag rejected as machine-underconstrained.
+4. `open→exception` carries NO attribution (triage ≠ disposition) — CHECK semantics preserved exactly.
+
+Viktor's appendix A has concrete 0244 DDL sketches (dispute-events table, view filter, trigger diffs, overlap trigger, post-time event generation + integrity assert, legacy neutralization, `reverses_event_id` pairing) — implementation-ready. The full design loop (pluto defects → noe reconstruction gap → viktor refinement → alva lifecycle catch → CTO freeze) was exemplary adversarial review; the packet is now genuinely complete rather than expediently minimal.
