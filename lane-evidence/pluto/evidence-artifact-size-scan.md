@@ -24,7 +24,7 @@ The scanner:
 1. Enumerates tracked files under the canon evidence roots `lane-evidence/` and `docs/evidence/`.
 2. Reads committed `HEAD` object content with `git cat-file`, rather than incidental dirty working-tree regeneration output, because the adjudication governs committed canon history and CI evaluates exactly the commit under validation.
 3. Fails closed for committed text-like evidence artifacts over 500,000 bytes unless the exact path and SHA-256 are pinned in the grandfather registry.
-4. Accepts gzip-compressed captures when content-class detection proves gzip magic, and accepts binary visual/document/audio/font evidence only when recognized binary magic bytes prove the content class. Unrecognized binary-looking content is treated as text and therefore fails closed.
+4. Accepts gzip-compressed captures only when gzip decompression is proven valid, and accepts binary visual/document/audio/font evidence only when recognized binary magic bytes are present and the leading payload does not still look like text scan output. Unrecognized binary-looking content is treated as text and therefore fails closed.
 5. Does not trust file extensions alone: raw text renamed to `.png` remains a violation. Unknown and extensionless oversize evidence fails closed.
 6. Fails closed if an oversize object is unreadable or exceeds the scanner's 128 MiB object-reading safety bound.
 7. Treats `.zip` as non-compliant compression for this policy because the adopted adjudication names gzip; zip is not in the compression exemption set.
@@ -69,17 +69,30 @@ Embedded controls prove:
 - `docs/evidence/` scan output is in scope;
 - non-evidence documentation assets such as UI inventory are outside this scanner;
 - raw text renamed to a binary extension is still detected;
+- valid gzip content is classified as compressed, while gzip magic prepended to raw text does not spoof compression;
 - gzip and PNG magic-byte classification controls prove the content classifier itself is non-vacuous;
+- PNG magic prepended to raw JSON text does not spoof binary classification;
 - unrecognized binary-looking content is classified as text and fails closed rather than receiving a binary exemption.
 
 The unit test suite also verifies the relative-path CLI entry gate using the repo-standard `pathToFileURL(path.resolve(argv1)).href` idiom, avoiding the Windows/relative invocation vacuity class previously repaired in the host-path scanner.
+
+## Follow-up hardening after Viktor sweep 31
+
+Viktor passed the initial scanner but flagged OBS-A: a determined author could prepend recognized binary magic bytes (for example a PNG header) to raw scan text, rename the result to a binary extension, and receive the binary exemption. Follow-up commit `08f02b9` closes that simple spoofing class:
+
+- gzip is now proven by actual decompression using a bounded 64 MiB output cap, not by the two-byte gzip magic prefix alone; gzip magic prepended to raw text is classified as text and rejected;
+- binary magic is accepted only when the leading payload does not still look like valid mostly printable text; PNG magic prepended to raw JSON text is classified as text and rejected;
+- unrecognized binary-looking content remains fail-closed as text;
+- positive controls cover valid gzip, invalid gzip-magic spoofing, genuine PNG magic, PNG-magic-plus-raw-JSON spoofing, and unrecognized binary-looking content.
+
+This is still a storage-shape ratchet, not a complete adversarial file-format proof. Viktor's OBS-B remains accurate: a size policy can be evaded by splitting one logical artifact into chunks below 500,000 bytes. Detecting coordinated chunked evidence requires a separate naming/correlation heuristic and CTO adjudication; it was not silently added here.
 
 ## Local validation
 
 Validated on the final rebased implementation/remediation tree (`9661410` plus `dc87cde` content), with the committed-tree scanner rechecked after this evidence file was committed:
 
 - `npx vitest run tests/unit/evidence-artifact-size-scan.test.ts` — 6/6 tests passed.
-- `npm run scan:evidence-artifacts` — passed after the gzip remediation and again on the committed evidence tree: final result 20 oversize evidence artifacts inspected, 1304 tracked files enumerated, zero findings.
+- `npm run scan:evidence-artifacts` — passed after the gzip remediation and again on the committed evidence tree: final result 28 oversize evidence artifacts inspected, 1325 tracked files enumerated, zero findings.
 - `npx tsc --noEmit --pretty false` — passed.
 - `npm run test` — 121/121 files passed, 1,084 tests passed, 13 todo, 0 failed.
 - `npm run lint` — passed.
@@ -95,6 +108,14 @@ Validated on the final rebased implementation/remediation tree (`9661410` plus `
 - `npm run test:request-server-env` — passed.
 - `npm run attest:request-server-env` — passed; readiness status 200; controlled credential variables absent.
 - Database reset/migration/seed validation was rerun after rebase through migration `0237_controlled_export_rate_count_scoped.sql`.
+
+
+Follow-up validation on the final rebased tree (`08f02b9` plus the concurrency scanner commit, before evidence-only rewrites):
+
+- focused scanner and Gate-C ratchet tests: 4/4 files passed, 32/32 tests passed;
+- full unit suite: 125/125 files passed, 1,114 tests passed, 13 todo, 0 failed;
+- lint, typecheck, build, export allowlist validation, legal validation, Phase-12 traceability validation, secret scan, host-path scan, and npm audit all passed;
+- `scan:evidence-artifacts` passed on the rebased committed tree: 28 oversize evidence artifacts inspected, 1325 tracked files enumerated, zero findings.
 
 ## Boundaries and non-claims
 
