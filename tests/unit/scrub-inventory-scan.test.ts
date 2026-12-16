@@ -64,7 +64,8 @@ describe('normalization lanes', () => {
   });
 
   it('decodes hex, unicode, percent and entity escapes at depth 1', () => {
-    const lane = laneEscapeDecode('\\x41\\u0042%43&#68;&#x45;&amp;');
+    const slash = String.fromCharCode(92);
+    const lane = laneEscapeDecode(`${slash}x41${slash}u0042%43&#68;&#x45;&amp;`);
     expect(lane.text).toBe('ABCDE&');
     const res = scan('a.txt', '%41KIA' + '0'.repeat(12) + 'CTRL');
     expect(res.findings.some((f) => f.rule_id === 'secrets.aws-access-key' && f.lane === 'escape.depth1')).toBe(true);
