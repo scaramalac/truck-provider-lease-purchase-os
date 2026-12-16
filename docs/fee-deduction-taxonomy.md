@@ -15,7 +15,7 @@ Boundary: synthetic/pre-production. This catalog describes what the machine impl
 
 ## 2. Settlement line types — the complete machine truth
 
-The type-check constraint as of migration `0235` admits exactly these 22 line types. Nothing else can exist in `settlement_lines`.
+The type-check constraint as of migration `0235` admits exactly these 24 line types. Nothing else can exist in `settlement_lines`.
 
 ### 2.1 Revenue and compensation lines (never negative — trigger-enforced)
 

@@ -5,7 +5,9 @@ Artifact: `docs/phase12-rc-validation-plan.md` — new gate row RC-G24
 
 ## Adjudication implemented
 
-CTO adjudication on cross-spec audit flag C-3: YES — manual UAT completion evidence becomes an explicit RC gate row. Rationale quoted in the gate row itself: no phase completes on builds/automated tests alone; rendered-interface and complete-workflow verification is mandatory; the 49 execution-gate UAT scripts are exactly that verification.
+CTO adjudication on cross-spec audit flag C-3: YES — manual UAT completion evidence becomes an explicit RC gate row. Rationale recorded in the gate row itself (owner standing directive): no phase completes on builds/automated tests alone — rendered-interface and complete-workflow verification is mandatory, and these scripts are exactly that verification.
+
+**Correction (2026-12-16, Pat item-1 flag):** an earlier version of this evidence narrative attributed the phrase "the 49 execution-gate UAT scripts" to the gate-row rationale. That was inaccurate on two counts: (1) the gate row says "these scripts," not "the 49 execution-gate UAT scripts"; (2) 49 is the legal-document catalog count, not the UAT script count — the actual script count is 52 (15 global UAT-G00..G14 + 37 execution-gate EG-01..EG-37). The governed artifact `docs/phase12-rc-validation-plan.md` was always correct and required no edit; only this evidence narrative is corrected.
 
 ## Implementation details
 
