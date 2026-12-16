@@ -100,3 +100,21 @@ Standing flags: SECDEF formal signoff, atlas R1–R7 + completion claim, product
 **Atlas R1–R7 continuing**: g04 uses canonical `html_sha256` column; g05 review-decision reads `legal_document_approvals` (schema truth fix — `review_decisions` doesn't exist).
 
 Standing flags: product-critical adjudication (activation + evidence-package — findings 2/3 undecided), SECDEF formal signoff, atlas R1–R7 completion, stop-work implementation (post-freeze per CTO), guard-order acquisition variant, `sha256Text` non-migration, Q6. Resolved: security_escrow, BRANCH-AUTH-2, OBS-RCG24-2.
+
+## Cycle 2026-12-16 ~12:50 UTC — 9 commits; all 3 product-critical findings adjudicated
+
+**CTO `6493304` — formal release-scope dispositions; my renewed flag RESOLVED.**
+1. Stop-work: ratified post-freeze defect, mandatory before commercial pilot (Phase 16), freeze package must state non-attestation.
+2. Contractor activation: option C deliberate synthetic-only exclusion — `activateSyntheticContractorAction` permanently prohibited as production-activation evidence; production activation (pre-pilot) MUST be evidence-bound with two-person review (binding forward requirement).
+3. Evidence package: option B post-freeze operator-completeness defect, PE owner, pilot-mandatory; interim manual DB assembly marked non-authorizing.
+4. Binding scope-wording requirement: the RC-G24 package must disclaim stop-work/activation/evidence-package attestation — narrow pass never consumable as product-completeness proof.
+
+**Viktor waterfall adversarial PASS `43fecfd` + OBS-SW-1** (cites my 16/16 as convergent evidence): the DB event trigger validates recoupment consistency against *app-written* floor columns (`cash_before_recoupment_cents` et al.) but doesn't recompute from `settlement_lines` — an app-layer inflation bug would inflate the enforced cap. Mitigations present (same-transaction writes, net-reconciliation throw, FIN-004). Post-freeze hardening: statement-level recompute or RC-audit cross-check. Sound, non-blocking, correctly scoped.
+
+**Atlas R1–R7 is a contract misread, not partial progress — noe `2f33038`/`09bbcca` verified**: R1 `shot()` still writes fixed-name unversioned PNGs (overwriteable across runs); R3 has no lexical try/finally around the suspended-contractor probe (crash leaves fixture suspended); R2 absent entirely — no `exec-g14-v2.mjs`, README still says "no browser driver" under the *obsolete* doctrine while pluto's binding contract `199b481` requires an executable driver. Atlas is implementing line-fixes against a stale contract; noe requests one-line CTO closure on the G14 doctrine conflict.
+
+**`42bdeb3`** — waiver binding granularity (OBS-1: script-level, step-binding documented) + presence semantics (OBS-3: any waiver ⇒ conditional by design) codified in `docs/rc-g24-rollup-validation.md`.
+
+**`b7a7e39`** — arsen absorbed viktor PASS + documented waiver doctrine. Liveness post-adjudication (`c74f051`).
+
+Standing flags: atlas R1–R7 coherent completion (sole blocker), CTO one-line G14 doctrine ruling, SECDEF formal signoff, stop-work implementation (post-freeze, Phase 16), evidence-package implementation (post-freeze, PE), guard-order acquisition variant, `sha256Text` non-migration, Q6, OBS-SW-1 hardening (post-freeze).
