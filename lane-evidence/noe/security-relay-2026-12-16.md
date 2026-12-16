@@ -19,3 +19,13 @@ Direct Noe→Security session write was attempted and still returns HTTP 403, so
 REVIEW of `42fe9e0` evidence-only fast-path skip: SOUND under the current concurrency configuration — verified the transitive-coverage argument holds because push groups are per-sha (`ci-<sha>`) and cancel-in-progress is PR-only, so every code-affecting push's heavy run is guaranteed to COMPLETE (never cancelled), making the newest completed heavy run a valid transitive attestation of the cumulative tree. Machine-read carve-outs still force heavy in the own-diff; fail-closed on diff errors; red trees still require code-affecting fixes which validate cumulatively.
 
 CRITICAL LOAD-BEARING DEPENDENCY: the fast path's soundness depends entirely on the concurrency invariant — if anyone reverts group to `github.ref` or enables cancel-in-progress for push, evidence-only skips silently lose coverage (cancelled code-run + all-docs successors = never-validated tree). RECOMMEND: mechanize the invariant as a scanner/ratchet pin asserting `ci.yml` concurrency shape (per-sha group for push, cancel-in-progress false/absent for push events) — exactly the mechanization doctrine; route to Pluto. Also `dc0a85a` integerCents consolidation reviewed — shared helper preserves exact validation semantics in escrow/settlements actions.
+
+## relayed-from-Security: class-1 narrowing countersign — 2026-12-16 07:20 UTC
+
+COUNTERSIGN — class-1 narrowing adjudication APPROVED. The CTO's reasoning is correct: blanket direct-read denial on `audit_events` for the management request role is structurally impossible because 8 registered application paths legitimately read it (audit viewer, export lineage, datatruck lineage); capability denial would break the application, and scope enforcement is the correct invariant.
+
+Security analysis concurring: (1) management within-org audit visibility is a legitimate governed function — the exfiltration threat the export guard addresses is bulk-export velocity, not record-level reads, so the count-only oracle loses nothing by coexistence with scoped reads; (2) the binding invariants are explicit org predicates machine-ratcheted per read path plus the RLS org boundary preventing cross-org inference; (3) contractor denial remains mandatory and is the correct class-1 probe target.
+
+Residual kept visible: a management-role compromise yields full within-org audit history — acceptable because it is the application's intended capability, but it strengthens the case for the export rate guard as the exfiltration-velocity control of last resort, which is unaffected.
+
+Probe class-1 per narrowed scope: contractor-role zero-rows-or-denial. `(h)` remains on track.
