@@ -67,3 +67,10 @@ Audit finding: `scripts/backup-restore-test.ts` already performed non-destructiv
 - items 1+2 committed; validation battery green on integration surfaces.
 - items 3+4 implemented, tested, committed; CRLF noise class identified and fixed.
 - rebased conflict-free onto `1fbc5ba`; post-rebase verification re-run; evidence committed and pushed direct.
+
+## Follow-up — Viktor sweep-11 consistency observations closed (e8a0c6e)
+
+- OBS-1a closed: control-total merge exemption extended to `tms_provider`; a reconcile carrying both a settlement-import projection and expected control totals now verifies both and merges diffs instead of silently ignoring totals. Regression test proves clean-both matched and dirty-both merged diffs.
+- OBS-1b closed: null-skip amount comparison replaced with the fail-closed integer-equality predicate (`!Number.isInteger` either side or inequality surfaces a diff). Regression tests cover absent and fractional amounts.
+- Battery: typecheck exit 0, lint clean, 61/61 integration/reconciliation tests pass.
+- Stream tail read confirms: coordinator accepted the full 4-item batch; Viktor sweeps #11/#12 PASS; Pat deep review CONFORMANT; N1-residual defect class extinct corpus-wide.
