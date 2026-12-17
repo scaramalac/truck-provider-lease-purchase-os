@@ -1,0 +1,138 @@
+# Phase 11 Architecture — Legal Lifecycle and Electronic Signature Platform
+
+Status: architecture and discovery foundation. This document does not represent attorney approval, production readiness, executable contracts, or a commitment to any electronic-signature vendor.
+
+## Objective
+
+Integrate a deterministic legal transaction lifecycle into the existing Truck Provider Lease-Purchase OS so every required document is identified, generated from authoritative transaction data, presented to the correct parties, executed only through approved controls, delivered, retained, and independently auditable.
+
+The design intentionally extends the existing legal document library, transaction-specific generation engine, contractor portal, equipment financing, settlement authorization, compliance, governance, and audit infrastructure. It does not create a disconnected application or a second source of contractual truth.
+
+## Non-negotiable legal position
+
+- No current document is approved for execution merely because it exists in the repository.
+- All 41 current inventory documents remain blocked for execution because counsel review, business approval, effective dates and transaction-specific facts are incomplete.
+- AI-generated analysis is not licensed legal review.
+- Missing application, privacy, electronic-consent and screening-authorization documents are blocking gaps, not silent omissions.
+- Production signing, real contractor data, paid provider activation and legally binding use remain prohibited without explicit management authorization.
+- Wet-signature, notarization, government-title and state-specific restrictions remain unresolved until counsel and the relevant agencies are verified.
+
+## Existing foundations to reuse
+
+1. `legal_document_templates`, immutable `legal_document_versions`, dependencies and approvals.
+2. Transaction inputs, immutable template snapshots and immutable generated contract documents.
+3. Contractor/equipment/program relational records and the four approved compensation structures.
+4. Existing settlement authorization, escrow/reserve accounting, equipment financing, governance and audit controls.
+5. Existing RBAC, RLS, session/MFA controls, document download controls and append-only audit evidence.
+6. Contractor portal and management legal workspaces added in Phase 9.
+7. Phase 10 contractor performance/scorecard data only as a source of factual workflow events; scores must not silently alter legal rights.
+
+## Phase 11 domain model
+
+The implementation will extend rather than duplicate existing tables. Planned normalized objects:
+
+- `legal_document_manifest_entries`: machine-readable inventory entry per legal document/version.
+- `legal_document_applicability_rules`: effective-dated deterministic applicability rules.
+- `legal_document_dependency_rules`: document/document, document/event, document/approval dependencies.
+- `legal_workflow_definitions` and `legal_workflow_versions`: versioned lifecycle state machine.
+- `legal_workflow_instances`: one contractor/contract transaction lifecycle instance.
+- `legal_workflow_stage_instances`: stage status, entry/exit evidence, blockers and deadlines.
+- `legal_required_document_instances`: per-contractor required/conditional/optional/not-applicable document state.
+- `legal_document_exceptions`: missing documents, unapproved versions, unresolved placeholders, inconsistent terms and manual-review blockers.
+- `legal_signatories` and `legal_signatory_authority`: individuals/entities/capacity evidence.
+- `electronic_consent_records`: versioned consent, withdrawal, method and evidence.
+- `signature_requests`, `signature_envelopes`, `envelope_documents`, `envelope_recipients`, `signature_fields`: provider-neutral execution model.
+- `signature_events`, `provider_integration_events`, `webhook_processing_records`: append-only execution/provider evidence.
+- `executed_legal_documents`, `completion_certificates`, `document_delivery_records`: immutable executed copies, hashes, certificates and delivery evidence.
+- `manual_execution_records` and `notarization_records`: wet signature/notarization alternatives without pretending they are electronic execution.
+- `contract_amendments` and `legal_deadlines`: version/renewal/termination/deadline controls.
+- `legal_holds` and `document_retention_records`: preservation and approved retention enforcement.
+
+All tenant-aware foreign keys include organization id. Execution evidence is immutable; corrections use superseding or reversing records. Contractors can read only their own portal-visible records and cannot mutate authoritative legal workflow state.
+
+## Deterministic rules engine
+
+The rules engine must be pure and versioned:
+
+```text
+resolveLegalChecklist(transactionFacts, manifestVersion, rulesVersion) ->
+  required[], conditional[], optional[], internalOnly[], notApplicable[], gaps[], blockers[]
+```
+
+Inputs are authoritative facts only: contractor type, entity type, driver structure, program code, equipment ownership/financing path, trailer arrangement, jurisdiction, service elections, escrow/reserve configuration and management approvals. Missing facts produce `awaiting_information` or a blocking exception, never a guessed result.
+
+Every not-applicable outcome carries a reason code and rule version. No document is silently skipped.
+
+## Lifecycle state machine
+
+Document instances use explicit statuses such as not-yet-applicable, required, awaiting-information, generated, internal-approval, ready-for-review, sent, viewed, partially-signed, awaiting-countersignature, fully-executed, delivered, active, expired, declined, withdrawn, voided, superseded, disputed and archived.
+
+A document is never fully executed merely because an image or typed name appears. Completion requires all required signer fields, valid consent/intent evidence, correct signatories, provider/manual completion evidence, document hash integrity, countersignature completion where applicable, and delivery/retention records.
+
+Hard server/database gates are required for contract execution, financing activation, equipment delivery, dispatch eligibility, deduction authorization, optional-service activation, reassignment, title transfer and final closeout. Gates must never block nonwaivable payments, refunds or legal rights.
+
+## Electronic signature architecture
+
+The application will use a provider-neutral adapter boundary:
+
+```ts
+interface ElectronicSignatureProvider {
+  createEnvelope(request: CreateEnvelopeRequest): Promise<ProviderEnvelopeResult>;
+  addDocuments(envelopeId: string, documents: EnvelopeDocumentInput[]): Promise<void>;
+  configureRecipients(envelopeId: string, recipients: EnvelopeRecipientInput[]): Promise<void>;
+  configureFields(envelopeId: string, fields: SignatureFieldInput[]): Promise<void>;
+  createEmbeddedSession(envelopeId: string, recipientId: string): Promise<EmbeddedSessionResult>;
+  sendRemoteInvitations(envelopeId: string): Promise<void>;
+  getEnvelopeStatus(envelopeId: string): Promise<ProviderEnvelopeStatus>;
+  sendReminder(envelopeId: string, recipientId?: string): Promise<void>;
+  cancelEnvelope(envelopeId: string, reason: string): Promise<void>;
+  retrieveCompletedDocuments(envelopeId: string): Promise<CompletedDocumentArtifact[]>;
+  retrieveCompletionCertificate(envelopeId: string): Promise<CompletionCertificateArtifact>;
+  validateWebhook(headers: Headers, body: Buffer): Promise<ValidatedWebhookEvent>;
+}
+```
+
+A reputable existing provider is preferred over proprietary signature cryptography. DocuSign is the initial candidate, not a mandatory vendor. Dropbox Sign, Adobe Acrobat Sign, PandaDoc, SignNow and suitable enterprise alternatives must be compared using verified current capabilities/pricing before recommendation.
+
+No mock test is evidence of real provider integration. If credentials are unavailable, the adapter exists but the provider integration remains explicitly credential-blocked.
+
+## Consent, intent and identity
+
+Electronic execution requires separate consent and affirmative document/package-specific intent. Account creation, portal login, an unrelated click, a stored signature image, management action or AI output can never constitute a contractor signature.
+
+Identity assurance levels are configurable: authenticated account plus secure invitation at standard assurance; OTP/MFA/representative verification at enhanced assurance; government/certificate/notary-level verification only where legally required or approved. Sensitive identity evidence is minimized.
+
+## Transaction-specific generation and field validation
+
+Generated documents must reuse the existing authoritative transaction input/template snapshot/generated-document engine. Cross-document validation compares legal entity names, contractor/entity names, VIN/unit identifiers, pricing, financing terms, compensation percentages, trailer charges, escrow/reserve obligations, service elections and effective dates.
+
+Unresolved placeholders, inconsistent amounts, conflicting provisions, missing required fields or unapproved template versions invalidate signing readiness. Material changes require regeneration and renewed review.
+
+## User experience
+
+Management receives a Legal Command Center with portfolio KPIs, deadline/exception queues, contractor-by-document matrix, drill-down workflow timelines and exportable readiness reports.
+
+Contractors receive a mobile-first My Agreements workspace with stage progress, plain-language purpose explanations, complete document preview/download, signature status, next action, correction/clarification requests and legitimate progress preservation. The interface must never pressure a driver to sign while operating a vehicle.
+
+## Audits, reporting and evidence
+
+Continuous completeness audits detect missing mandatory documents, unapproved versions, missing signatures/initials/acknowledgments, wrong signatories, missing delivery evidence, inconsistent financial terms, unauthorized deductions, missing insurance/equipment evidence, expired agreements, missing notices, missing title-transfer records, missing final settlement/escrow/refund evidence and unassigned legal-library documents.
+
+Exports include CSV/XLSX/PDF inventory, applicability matrix, dependency matrix, readiness reports, workflow evidence and completion certificates. Exports are permission-gated and access-logged.
+
+## Data quality and synthetic demonstration
+
+Synthetic demonstrations will cover successful lease-purchase completion, walk-away return, optional services, equipment financing, disputes/corrections, multi-party countersignature, wet-signature fallback, notarization-pending documents and termination closeout. Synthetic signatures are visibly nonbinding test artifacts and are never represented as genuine human execution.
+
+## Production readiness gates
+
+Production readiness requires, at minimum:
+
+1. licensed counsel review and documented approval of final templates/workflow;
+2. management approval of transaction structure, provider, costs and operational procedures;
+3. real provider sandbox validation using authorized credentials;
+4. security/privacy review, webhook validation, backup/restore and retention design;
+5. complete regression and adversarial tests;
+6. management authorization to activate production signing.
+
+Until then the system remains a synthetic, blocked, non-executable workflow platform.
