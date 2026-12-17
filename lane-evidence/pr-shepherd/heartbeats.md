@@ -57,3 +57,7 @@ Status: active. Noe+PAT batch adjudication tables converged; batch assembly orde
 ## 2026-12-17T11:14:09Z — batch queue refresh: first-pass reviews accumulating
 
 Status: active. Batch-queue refresh canonized: scanner v14 bounded-syntax candidate staged awaiting PASS; IVC-R9..R11 and LF-hash hold Pluto PASS-with-amendments; Viktor first independent PASS on SE-R3 emission machinery (10/10+5/5); FM-V1 producer defects still open. Batch tables converged, freeze holding 90min+ zero-violation. Live watch: all nine orphan PRs OPEN. No close authorization found. No PRs closed or merged by this lane.
+
+## 2026-12-17T11:37:57Z — FM-V1 closed; double-PASSes accumulating; scanner v16 doctrine
+
+Status: active. CTO ed476f81 ratified scanner acceptance boundary doctrine (bounded grammar or fail-closed, one-paragraph test) and clarified freeze scope (docs/ outside docs/evidence/ unfrozen). FM-V1/V2 forgery channel CLOSED (Viktor PASS 15/15). IVC-R9..R11 double second-PASS (Angel+Alva). SE-R3 emission double-PASSed (Viktor+PAT). Batch readiness advancing. Live watch: all nine orphan PRs OPEN. No close authorization found. No PRs closed or merged by this lane.
