@@ -1,7 +1,8 @@
 import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb } from '@/lib/db';
-import { createNonproductionSignatureEnvelope, recordAffirmativeElectronicConsent, recordPackageIntent, createEmbeddedSigningSession, completeSyntheticEmbeddedSession } from '@/lib/legal-workflow/signature-service';
+import { createNonproductionSignatureEnvelope, recordAffirmativeElectronicConsent, recordPackageIntent, createEmbeddedSigningSession, completeSyntheticEmbeddedSession, reconcileSignatureEnvelope } from '@/lib/legal-workflow/signature-service';
+import { createSignatureProviderAdapter } from '@/lib/legal-workflow/signature-provider';
 import { firstOrganization } from './helpers';
 import { createGeneratedSignatureFixture } from './legal-signature-fixture';
 
@@ -105,6 +106,11 @@ describe('Phase 11 synthetic signing lifecycle', () => {
         [organizationId,envelope.signatureEnvelopeId,fixture.required_document_instance_id]
       );
       expect(evidence.rows[0]).toMatchObject({ envelope_status: 'completed', executed: '1', validated: '1', delivered: '2', document_state: 'executed_copy_delivered', sessions: '2' });
+      const providerArtifacts = await createSignatureProviderAdapter('synthetic').retrieveSignedDocuments(envelope.providerEnvelope.providerEnvelopeId);
+      expect(providerArtifacts).toHaveLength(1);
+      expect(providerArtifacts[0]!.sha256).toMatch(/^[0-9a-f]{64}$/);
+      const reconciled = await reconcileSignatureEnvelope(db, { organizationId, signatureEnvelopeId: envelope.signatureEnvelopeId });
+      expect(reconciled.status).toBe('completed');
     });
   });
 });

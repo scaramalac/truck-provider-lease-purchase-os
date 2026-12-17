@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { AlertTriangle, ArrowLeft, FileText, LockKeyhole, Scale, ShieldCheck } from 'lucide-react';
 import { requirePermission } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
-import { recalculateLegalWorkflowAction } from '@/lib/actions/legal-workflow';
+import { beginManagementCountersignAction, prepareSyntheticSigningPackageAction, recalculateLegalWorkflowAction } from '@/lib/actions/legal-workflow';
 import { buttonClass, Card, DataTable, MetricCard, PageHeader, Pill, secondaryButtonClass } from '@/components/ui/primitives';
 
 function listText(value: unknown): string {
@@ -22,6 +22,7 @@ export default async function LegalWorkflowDetailPage({ params }: { params: Prom
   const { workflowId } = await params;
   const context = await requirePermission('legal.workflow.read');
   const canManage = context.permissions.has('legal.workflow.manage');
+  const canManageSignatures = context.permissions.has('legal.signature.manage');
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     const workflow = await db.query<{
       id: string; contractor_id: string; contract_instance_id: string | null; status: string; current_stage: string; transaction_facts: Record<string, unknown>; transaction_facts_hash: string; activation_blocked: boolean; blocking_reason: string; updated_at: string; legal_name: string; contractor_status: string;
@@ -68,7 +69,22 @@ export default async function LegalWorkflowDetailPage({ params }: { params: Prom
       `select event_type,actor_type,created_at::text,event_payload from legal_workflow_events where organization_id=$1 and workflow_instance_id=$2 order by created_at desc limit 30`,
       [context.organizationId, workflowId]
     );
-    return { workflow: workflow.rows[0], counts: counts.rows[0]!, stages: stages.rows, documents: documents.rows, dependencies: dependencies.rows, events: events.rows };
+    const signaturePackages = await db.query<{ id: string; status: string; created_at: string; documents: string; signers_completed: string; signer_count: string }>(
+      `select se.id,se.status,se.created_at::text,count(distinct sed.id)::text documents,count(distinct ser.id) filter(where ser.status='signed')::text signers_completed,count(distinct ser.id)::text signer_count
+         from signature_envelopes se
+         left join signature_envelope_documents sed on sed.signature_envelope_id=se.id and sed.organization_id=se.organization_id
+         left join signature_envelope_recipients ser on ser.signature_envelope_id=se.id and ser.organization_id=se.organization_id
+        where se.organization_id=$1 and se.workflow_instance_id=$2
+        group by se.id,se.status,se.created_at order by se.created_at desc`,
+      [context.organizationId, workflowId]
+    );
+    const signatureRecipients = await db.query<{ id: string; signature_envelope_id: string; recipient_role: string; full_name: string; email: string; status: string }>(
+      `select ser.id,ser.signature_envelope_id,ser.recipient_role,ser.full_name,ser.email,ser.status
+         from signature_envelope_recipients ser join signature_envelopes se on se.id=ser.signature_envelope_id and se.organization_id=ser.organization_id
+        where ser.organization_id=$1 and se.workflow_instance_id=$2 order by ser.signing_order,ser.recipient_role`,
+      [context.organizationId, workflowId]
+    );
+    return { workflow: workflow.rows[0], counts: counts.rows[0]!, stages: stages.rows, documents: documents.rows, dependencies: dependencies.rows, events: events.rows, signaturePackages: signaturePackages.rows, signatureRecipients: signatureRecipients.rows };
   });
   if (!data) notFound();
   const { workflow } = data;
@@ -90,6 +106,30 @@ export default async function LegalWorkflowDetailPage({ params }: { params: Prom
       <MetricCard label="Awaiting facts" value={data.counts.awaiting} detail="no silent omission" tone="amber" icon={<AlertTriangle className="h-5 w-5" />} />
       <MetricCard label="Blocked" value={data.counts.blocked} detail="counsel/business approval required" tone="red" icon={<LockKeyhole className="h-5 w-5" />} />
     </section>
+
+    <Card title="Synthetic signature package" subtitle="Creates a nonbinding embedded-signing simulation from generated transaction-specific artifacts. This acknowledgement is not legal approval, not production execution and not provider sandbox evidence.">
+      {canManageSignatures ? <form action={prepareSyntheticSigningPackageAction} className="grid gap-3">
+        <input type="hidden" name="workflowInstanceId" value={workflow.id} />
+        <label className="flex items-start gap-3 text-sm leading-6"><input name="syntheticReadinessAcknowledgment" type="checkbox" required className="mt-1 h-4 w-4" />I acknowledge this is only synthetic lifecycle validation; it does not approve template language, legal effectiveness, production signing or provider activation.</label>
+        <div><button type="submit" className={buttonClass}>Prepare synthetic signing package</button></div>
+      </form> : <p className="text-sm text-muted">You do not have permission to prepare signing packages.</p>}
+      {data.signaturePackages.length > 0 ? <div className="mt-4 grid gap-3">{data.signaturePackages.map((signaturePackage) => {
+        const recipients = data.signatureRecipients.filter((recipient) => recipient.signature_envelope_id === signaturePackage.id);
+        const carrierRecipient = recipients.find((recipient) => recipient.recipient_role === 'carrier' && recipient.email.toLowerCase() === context.session.email.toLowerCase());
+        return <div key={signaturePackage.id} className="rounded-xl border border-border bg-panel/60 p-3">
+          <div className="flex flex-wrap items-center justify-between gap-3"><span className="text-sm"><strong>{signaturePackage.documents} documents</strong> · {signaturePackage.signers_completed}/{signaturePackage.signer_count} signers · created {signaturePackage.created_at.slice(0, 10)}</span><Pill tone={tone(signaturePackage.status)}>{signaturePackage.status}</Pill></div>
+          <div className="mt-3 flex flex-wrap gap-2">{recipients.map((recipient) => <Pill key={recipient.id} tone={recipient.status === 'signed' ? 'green' : 'amber'}>{recipient.recipient_role}: {recipient.status}</Pill>)}</div>
+          {carrierRecipient && carrierRecipient.status !== 'signed' ? <form action={beginManagementCountersignAction} className="mt-4 grid gap-3 rounded-xl border border-primary/20 bg-primary/5 p-3">
+            <input type="hidden" name="signatureEnvelopeRecipientId" value={carrierRecipient.id} />
+            <input type="hidden" name="workflowInstanceId" value={workflow.id} />
+            <label className="grid gap-2 text-sm font-semibold">Type your legal name for carrier countersignature<input name="typedLegalName" required minLength={2} className="rounded-xl border border-border bg-background px-3 py-2" autoComplete="name" /></label>
+            <label className="flex items-start gap-3 text-sm leading-6"><input name="packageIntent" type="checkbox" required className="mt-1 h-4 w-4" />I have reviewed this exact package and affirmatively intend to countersign it.</label>
+            <label className="flex items-start gap-3 text-sm leading-6"><input name="identityAssertion" type="checkbox" required className="mt-1 h-4 w-4" />I affirm my identity and synthetic signatory authority.</label>
+            <div><button type="submit" className={buttonClass}>Begin carrier countersignature</button></div>
+          </form> : null}
+        </div>;
+      })}</div> : null}
+    </Card>
 
     <Card title="Workflow gate position" subtitle="Operational activation remains blocked even if individual synthetic document states later progress.">
       <div className="flex flex-wrap items-center gap-3"><Pill tone={tone(workflow.status)}>{workflow.status}</Pill><Pill tone="amber">{workflow.current_stage.replaceAll('_', ' ')}</Pill><Pill tone={workflow.activation_blocked ? 'red' : 'green'}>{workflow.activation_blocked ? 'activation blocked' : 'activation not blocked'}</Pill></div>

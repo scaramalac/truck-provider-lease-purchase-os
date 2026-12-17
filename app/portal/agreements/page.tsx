@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { ArrowLeft, FileText, LockKeyhole, ShieldCheck } from 'lucide-react';
 import { requireContractorContext } from '@/lib/auth/guard';
+import { beginSyntheticSigningAction, grantElectronicConsentAction } from '@/lib/actions/legal-workflow';
 import { withDbContext } from '@/lib/db';
-import { Card, DataTable, MetricCard, Pill, secondaryButtonClass } from '@/components/ui/primitives';
+import { buttonClass, Card, DataTable, inputClass, MetricCard, Pill, secondaryButtonClass } from '@/components/ui/primitives';
 
 function tone(status: string) {
   if (['fully_executed', 'executed_copy_delivered', 'active', 'complete'].includes(status)) return 'green' as const;
@@ -47,7 +48,27 @@ export default async function ContractorAgreementsPage() {
        where rdi.organization_id=$1 and rdi.workflow_instance_id=$2`,
       [context.organizationId, workflowId]
     );
-    return { workflows: workflows.rows, workflow: workflows.rows[0], stages: stages.rows, documents: documents.rows, counts: counts.rows[0]! };
+    const consent = await db.query<{ action: string; occurred_at: string }>(
+      `select action,occurred_at::text from electronic_consent_records where organization_id=$1 and contractor_id=$2 and consent_type='electronic_signatures' order by occurred_at desc limit 1`,
+      [context.organizationId, context.contractorId]
+    );
+    const packages = await db.query<{ recipient_id: string; recipient_status: string; envelope_id: string; envelope_status: string; created_at: string; documents: string; signers_completed: string; signer_count: string }>(
+      `select ser.id recipient_id,ser.status recipient_status,se.id envelope_id,se.status envelope_status,se.created_at::text,
+        count(distinct sed.id)::text documents,
+        count(distinct allr.id) filter(where allr.status='signed')::text signers_completed,
+        count(distinct allr.id)::text signer_count
+       from signature_envelope_recipients ser
+       join signature_envelopes se on se.id=ser.signature_envelope_id and se.organization_id=ser.organization_id
+       join signature_requests sr on sr.id=se.signature_request_id and sr.organization_id=se.organization_id
+       join legal_workflow_instances wi on wi.id=sr.workflow_instance_id and wi.organization_id=sr.organization_id
+       left join signature_envelope_documents sed on sed.signature_envelope_id=se.id and sed.organization_id=se.organization_id
+       left join signature_envelope_recipients allr on allr.signature_envelope_id=se.id and allr.organization_id=se.organization_id
+       where ser.organization_id=$1 and wi.contractor_id=$2 and ser.recipient_role='contractor'
+       group by ser.id,ser.status,se.id,se.status,se.created_at
+       order by se.created_at desc`,
+      [context.organizationId, context.contractorId]
+    );
+    return { workflows: workflows.rows, workflow: workflows.rows[0], stages: stages.rows, documents: documents.rows, counts: counts.rows[0]!, consent: consent.rows[0] ?? null, packages: packages.rows };
   });
 
   const required = Number(data.counts?.required ?? 0);
@@ -71,8 +92,33 @@ export default async function ContractorAgreementsPage() {
           <MetricCard label="Not yet applicable" value={data.counts?.notYetApplicable ?? '0'} detail="reserved for future lifecycle events" tone="blue" icon={<FileText className="h-5 w-5" />} />
         </section>
 
+        {data.consent?.action !== 'granted' ? <Card title="Electronic signature consent" subtitle="Consent, intent and identity are separate affirmative acts. This synthetic demonstration never treats login, account creation, an unrelated click, a stored image, management action or AI output as a signature.">
+          <form action={grantElectronicConsentAction} className="grid gap-4">
+            <label className="grid gap-2 text-sm font-semibold">Type your legal name<input name="typedLegalName" required minLength={2} className={inputClass} autoComplete="name" /></label>
+            <label className="flex items-start gap-3 text-sm leading-6"><input name="electronicConsent" type="checkbox" required className="mt-1 h-4 w-4" />I affirmatively consent to receive and sign synthetic demonstration documents electronically.</label>
+            <label className="flex items-start gap-3 text-sm leading-6"><input name="signatureIntent" type="checkbox" required className="mt-1 h-4 w-4" />I intend this consent to apply to future package-specific signing actions only after I review each package.</label>
+            <label className="flex items-start gap-3 text-sm leading-6"><input name="identityAssertion" type="checkbox" required className="mt-1 h-4 w-4" />I affirm that I am the authorized signer named above for this synthetic contractor profile.</label>
+            <div><button type="submit" className={buttonClass}>Record consent</button></div>
+          </form>
+        </Card> : null}
+
+        {data.packages.length > 0 ? <Card title="Synthetic signing packages" subtitle="Nonbinding lifecycle validation only. Real provider execution, legal approval and production signatures remain blocked.">
+          <div className="grid gap-4">
+            {data.packages.map((signaturePackage) => <div key={signaturePackage.envelope_id} className="rounded-xl border border-border bg-panel/60 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3"><div><div className="font-bold">{signaturePackage.documents} document package</div><div className="mt-1 text-xs text-muted">created {signaturePackage.created_at.slice(0, 10)} · {signaturePackage.signers_completed}/{signaturePackage.signer_count} signers complete</div></div><div className="flex gap-2"><Pill tone={tone(signaturePackage.envelope_status)}>{signaturePackage.envelope_status}</Pill><Pill tone={tone(signaturePackage.recipient_status)}>you: {signaturePackage.recipient_status}</Pill></div></div>
+              {signaturePackage.recipient_status !== 'signed' ? <form action={beginSyntheticSigningAction} className="mt-4 grid gap-3">
+                <input type="hidden" name="signatureEnvelopeRecipientId" value={signaturePackage.recipient_id} />
+                <label className="grid gap-2 text-sm font-semibold">Type your legal name for this exact package<input name="typedLegalName" required minLength={2} className={inputClass} autoComplete="name" /></label>
+                <label className="flex items-start gap-3 text-sm leading-6"><input name="packageIntent" type="checkbox" required className="mt-1 h-4 w-4" />I have reviewed the package list and affirmatively intend to sign this exact synthetic package.</label>
+                <label className="flex items-start gap-3 text-sm leading-6"><input name="identityAssertion" type="checkbox" required className="mt-1 h-4 w-4" />I affirm my identity and authority for this package-specific signing session.</label>
+                <div><button type="submit" className={buttonClass}>Review and sign synthetic package</button></div>
+              </form> : <p className="mt-3 text-sm text-success">Your synthetic signing act is complete. Carrier countersignature and delivery evidence remain separately visible in the audit trail.</p>}
+            </div>)}
+          </div>
+        </Card> : null}
+
         <section className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-5">
-          <div className="flex items-start gap-3"><LockKeyhole className="mt-1 h-5 w-5 text-warning" /><div><h2 className="font-bold">Signing is not available yet</h2><p className="mt-2 text-sm leading-6 text-muted">{data.workflow.blocking_reason} This protects you from being asked to sign incomplete, unapproved or transaction-inconsistent documents. No click, login, account creation, stored image or management action is a signature.</p></div></div>
+          <div className="flex items-start gap-3"><LockKeyhole className="mt-1 h-5 w-5 text-warning" /><div><h2 className="font-bold">Production signing remains blocked</h2><p className="mt-2 text-sm leading-6 text-muted">{data.workflow.blocking_reason} Synthetic package completion does not make documents legally approved or executable. This protects you from being asked to sign incomplete, unapproved or transaction-inconsistent documents. No click, login, account creation, stored image or management action is a signature.</p></div></div>
         </section>
 
         <Card title="Agreement lifecycle progress" subtitle="A stage is not complete merely because a document exists; required consent, identity, signature, countersignature and delivery evidence must exist.">

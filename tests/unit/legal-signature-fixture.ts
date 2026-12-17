@@ -89,9 +89,9 @@ export function signatureFixturePayload(input: {
   };
 }
 
-export async function createGeneratedSignatureFixture(db: PoolClient, organizationId: string) {
+export async function createGeneratedSignatureFixture(db: PoolClient, organizationId: string, options: { contractorEmail?: string } = {}) {
   const user = await db.query<{ id: string }>(`select id from users order by created_at limit 1`);
-  const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by created_at limit 1`, [organizationId]);
+  const contractor = await db.query<{ id: string; legal_name: string; email: string | null }>(`select id,legal_name,email::text from contractors where organization_id=$1 and email is not null order by case when email=$2 then 0 else 1 end,created_at limit 1`, [organizationId, options.contractorEmail ?? null]);
   const program = await db.query<{ id: string; code: 'B_STANDARD'; contractor_percent: string; gross_pool_percent: string; weekly_trailer_rent_cents: number; config_version_id: string; config_version: string; config_hash: string }>(
     `select po.id,po.code,po.contractor_percent::text,po.gross_pool_percent::text,po.weekly_trailer_rent_cents,bcv.id config_version_id,bcv.version config_version,bcv.config_hash
        from program_options po join business_config_versions bcv on bcv.id=po.config_version_id and bcv.organization_id=po.organization_id

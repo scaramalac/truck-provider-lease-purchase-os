@@ -1,6 +1,6 @@
 import type { PoolClient } from 'pg';
 import { createHash } from 'node:crypto';
-import { createSignatureProviderAdapter, sha256Hex, type ProviderWebhookInput, type SignatureEnvelopeInput, type SignatureProviderName } from './signature-provider';
+import { createSignatureProviderAdapter, sha256Hex, SyntheticSignatureProviderAdapter, type ProviderWebhookInput, type SignatureEnvelopeInput, type SignatureProviderName } from './signature-provider';
 
 type Db = Pick<PoolClient, 'query'>;
 
@@ -310,6 +310,7 @@ async function finalizeSyntheticEnvelopeIfComplete(db: Db, input: { organization
     [input.organizationId,input.signatureEnvelopeId]
   );
   if (sessions.rows.length < signerEvidence.rows.length || intents.rows.length < signerEvidence.rows.length) throw new Error('synthetic execution evidence is incomplete');
+  new SyntheticSignatureProviderAdapter().markSyntheticEnvelopeCompleted(envelope.rows[0]!.provider_envelope_id);
 
   for (const document of documents.rows) {
     const evidence = {
