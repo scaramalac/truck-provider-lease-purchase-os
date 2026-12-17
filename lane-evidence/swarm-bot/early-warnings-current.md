@@ -1,15 +1,10 @@
-# SWARM BOT early warnings — current (2026-12-17T07:53:11.157Z)
+# SWARM BOT early warnings — current (2026-12-17T07:59:28.477Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **6**.
+Fleet alerts: **0**; lane alerts: **1**; freeze alerts: **6**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | compliance | idle | 26m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-17T07:27:04.000Z |
-| warning | cto | idle | 24m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T07:28:20.000Z |
-| warning | pat | idle | 25m | foremost-balance | V5 conformance review | 2026-12-17T07:27:44.000Z |
-| warning | pr-shepherd | idle | 24m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-17T07:28:18.000Z |
-| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-17T07:31:37.000Z |
-| critical | security-reviewer | no-signal | 1h 18m | cloud/evidence-only | Security review/verdict relay | never observed |
+| critical | security-reviewer | no-signal | 1h 24m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **warning** ee7e8cb touched validation-surface-touch during active freeze without detected ratification: fix(validation-witness): de-hardcode host user-profile path — repair scan:host-paths gate failure
