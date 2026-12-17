@@ -849,13 +849,68 @@ Schema-versioned freeze-conformance report: active ruling hash/version, window s
 
 Implement first as a read-only branch auditor over the current freeze window and replay it against the cycle-6 sequence. Before the next re-pin, wire it into integrated-validation or evidence-scan so a binding pin cannot be selected while undispositioned freeze-surface violations exist. The checker must not decide whether validation machinery is substantively good; it decides only whether the active authority rule was followed or explicitly dispositioned.
 
+
+---
+
+## MC-17 — pre-landing patch artifact applicability and base freshness
+
+**Priority:** P0 for freeze-exempt validation-infrastructure repair packages; audit-first immediately, enforce before any patch artifact can receive or rely on an independent pre-landing PASS.
+
+**Manual review class mechanized:** manual reconstruction of whether a proposed patch artifact still applies to the integration base it claims to target, whether the artifact hash/base SHA in the review request are the same bytes the reviewer replayed, whether a concurrent repair moved the base after packaging, and whether post-review regeneration invalidates the prior verdict.
+
+**Input surface**
+
+- Patch artifact file, canonical bytes, sha256, schema/version, author lane, generation timestamp, and claimed base commit/tree SHA.
+- Current protected-branch HEAD and relevant file blobs for every path the patch touches.
+- Reviewer replay evidence: exact base checkout, `git apply --check`/apply result, patched-tree validation commands, reviewer verdict, verdict timestamp, and reviewed patch hash.
+- Concurrent landing inventory for overlapping paths, especially validation machinery under active freeze.
+- Freeze/exemption records required by MC-16, including whether the patch combines separable workstreams such as scanner hardening and witness repair.
+
+**Invariant**
+
+1. Every pre-landing review artifact must bind canonical patch bytes by sha256 and name the exact base commit/tree against which they were generated.
+2. `git apply --check` must succeed against that exact base before review begins; failure is artifact invalidity, not a semantic FAIL requiring deep evasion review.
+3. A PASS verdict is valid only for the exact patch hash and either the unchanged claimed base or a machine-proven equivalent base. If any touched path changes on the protected branch before landing, applicability freshness must be rechecked.
+4. If the patch is regenerated or rebased, the old hash/verdict is stale. The new artifact requires a new verdict or an explicit machine equivalence proof accepted by the reviewer/CTO.
+5. Review evidence must distinguish artifact non-applicability, semantic/evasion failure, and artifact-legitimacy/freeze-procedure failure. These classes must not be collapsed into a single PASS/FAIL label.
+6. Coupled patches touching separable validation workstreams must either justify coupling or be split when collision/review scope makes independent adjudication impossible.
+7. A scanner or hash-refresh patch must not silently legitimize bytes whose freeze disposition is unresolved. Deliberate red/illegitimacy state must remain machine-visible until CTO disposition.
+
+**Fail-closed behavior**
+
+- Missing patch hash, missing base SHA, noncanonical artifact bytes, or mismatch between artifact and claimed hash: fail/manual hold.
+- `git apply --check` failure against claimed current base: artifact invalid; no pre-landing PASS may issue.
+- Any protected-branch mutation to a touched path after verdict but before landing: freshness unknown; require recheck or explicit reviewer acceptance.
+- Verdict cites a different patch hash/base than the artifact proposed for landing: fail provenance.
+- Patch embeds or refreshes allowances for bytes under unresolved freeze adjudication while presenting the result as legitimate/certification-ready: fail artifact legitimacy.
+- Patch combines independent repair domains without coupling justification when one domain blocks or contaminates review of the other: conformance violation requiring split or explicit CTO acceptance.
+
+**Positive control**
+
+- Fixture patch generated against base B, hash-bound, `git apply --check` clean at B, reviewed PASS against the same hash/base, and landed before any overlapping mutation passes.
+- Fixture patch regenerated after overlap with a new hash receives a new PASS after clean applicability replay.
+
+**Negative control**
+
+- Cycle-7 initial scanner-v8 shape fails applicability conformance when the artifact still expects pre-`ee7e8cb8` validation-witness context while the current base contains Metric's partial repair, even if the patch content is substantively strong.
+- A post-landing or post-regeneration reuse of the original v8 review verdict fails hash freshness because corrected hash `909960de…` is different bytes from initial hash `8bd06919…`.
+- A patch that refreshes hash-bound allowances for post-forward-rule `71f74693` collector bytes while presenting those bytes as legitimate fails artifact-legitimacy separation; deliberately leaving them red, as corrected v8 does, is the conforming shape.
+
+**Output**
+
+Schema-versioned patch-provenance report: patch hash, claimed base, current base, touched paths, overlap inventory, apply-check result, reviewer replay hash/base, verdict class, freshness state, coupling findings, freeze-legitimacy interactions, and violations. Human summary distinguishes non-applicable artifacts, semantic review failures, procedural legitimacy blockers, and valid review-ready patches.
+
+**Rollout note**
+
+Implement first as a lightweight evidence-scan/audit script over `lane-evidence/**` patch proposals. Before enforcement, require only machine-readable patch hash/base fields and an apply-check transcript. Once stable, make a pre-landing PASS invalid unless it references a passing MC-17 record for the same bytes.
+
 ---
 
 ## Recommended adoption order
 
 1. Adopt the mission-state and non-vacuous validation amendments first; they define the contracts the lints check. Cycle-3 additions make validator freshness, committed reproducibility, and report-vs-enforce exit semantics explicit.
 2. Implement MC-15 as the immediate G0 merge-train observer/conformance control. It does not override the CTO's explicit risk acceptance; it makes that acceptance machine-visible, prevents intermediate integration state from being confused with certification evidence, and carries independent-verdict debt forward.
-3. Implement MC-16 audit-first immediately and enforce before the next binding pin selection. Freeze windows are now active control-plane machinery; their surface taxonomy, exemption sequencing, mixed-commit classification, and retroactive dispositions must be machine-visible rather than reconstructed by escalation.
+3. Implement MC-16 audit-first immediately and enforce before the next binding pin selection. Freeze windows are now active control-plane machinery; their surface taxonomy, exemption sequencing, mixed-commit classification, and retroactive dispositions must be machine-visible rather than reconstructed by escalation. Implement MC-17 alongside it for freeze-exempt patch packages so applicability/base freshness is proven before review or landing.
 4. Treat MC-12 and MC-13 as immediate freeze-resume prerequisites: the current RC-G24 validator/assembler is strong in isolation, but the driver-output interface and immutable freeze-authority injection must be rehearsed before binding UAT resumes.
 5. Complete MC-10 end-to-end rather than duplicating it: validator/assembler implementation has landed and been adversarially reviewed; the remaining item is real-driver integration plus freeze-time use.
 6. Implement MC-14 audit-first for historical evidence and enforce-first for the new freeze package. Run MC-11 aggregation alongside it so volume policy and retrievability policy are decided together.
