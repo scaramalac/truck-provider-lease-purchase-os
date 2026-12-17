@@ -200,6 +200,16 @@ const rollingPeriodDays: Record<string, number> = {
   rolling_365: 365
 };
 
+/**
+ * Point-in-time performance snapshot contract (CTO adjudication `1c148df`, Security-countersigned):
+ * the semantics are as-of — "what would the performance computation have produced as of an
+ * arbitrary periodEnd." When the requested periodEnd has NO exact source observation end,
+ * the function SYNTHESIZES a trailing-window aggregate: for rolling periods it combines the
+ * observations whose period_end month falls inside the lookback window ending at the requested
+ * end month (age 0..lookbackMonths-1, recency-weighted). Observations after the requested end
+ * are always excluded; emitting zero rows for an unobserved as-of end is NOT the contract.
+ * Regression coverage: tests/unit/performance-trailing-window-contract.test.ts
+ */
 export async function calculatePerformanceSnapshots(
   db: PoolClient,
   organizationId: string,
