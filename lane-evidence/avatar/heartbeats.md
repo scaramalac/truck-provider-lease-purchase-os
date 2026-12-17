@@ -15,3 +15,4 @@
 2026-12-17T11:10Z — batch reviewer assignments published (Viktor/Angel/Alva/Pat — avatar not named, correctly: verification lanes only); scanner v15 in review; zero portal movement; steady-state cadence
 2026-12-17T11:40Z — batch convergence accelerating: IVC-R9-R11 dual independent PASS landed (angel+alva), FM-V1/V2 PASS 15/15; batch landing imminent; zero portal movement; avatar steady-state
 2026-12-17T12:20Z — freeze clean ~2h fleet-verified; batch inputs fully staged, scanner v16 containment review in flight; FM-V3/V4 hardening awaiting second PASS; zero portal movement; steady-state
+2026-12-17T12:45Z — validation batch manifest drafted (noe 1bccadf); FM-V3/V4+OBS-1 PASS 19/19; reviewer-claim mechanism canon adopted; zero portal movement; steady-state
