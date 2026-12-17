@@ -53,3 +53,7 @@ Status: active. PAT batch adjudication table delivered (12 keep/1 split/0 revert
 ## 2026-12-17T10:16:19Z — batch tables converged; IVC repair awaits second PASS; FM-V1 forgery channel
 
 Status: active. Noe+PAT batch adjudication tables converged; batch assembly order set (IVC, scanner v14, witness, byte-restore, scan-373, settlement, Atlas producer, LF canon, email sweep). Pluto validated IVC-R9..R11 machinery, second independent PASS required. Viktor flagged FM-V1 certification-forgery channel in freeze-member producer. Atlas SE-R3-R13..R19 closure awaiting review. Freeze zero-violation holding. Live watch: all nine orphan PRs OPEN. No close authorization found. No PRs closed or merged by this lane.
+
+## 2026-12-17T11:14:09Z — batch queue refresh: first-pass reviews accumulating
+
+Status: active. Batch-queue refresh canonized: scanner v14 bounded-syntax candidate staged awaiting PASS; IVC-R9..R11 and LF-hash hold Pluto PASS-with-amendments; Viktor first independent PASS on SE-R3 emission machinery (10/10+5/5); FM-V1 producer defects still open. Batch tables converged, freeze holding 90min+ zero-violation. Live watch: all nine orphan PRs OPEN. No close authorization found. No PRs closed or merged by this lane.
