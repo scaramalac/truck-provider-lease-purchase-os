@@ -74,6 +74,7 @@ export interface CategoryAssessment {
   score: number | null;
   confidenceStatus: ConfidenceStatus;
   metricResults: MetricCalculation[];
+  dataCoveragePercent?: number;
 }
 
 export interface CompositeInput {
@@ -214,14 +215,21 @@ export function calculateCategoryScore(category: PerformanceCategory, results: M
   const knownMax = scored.reduce((sum, result) => sum + result.definition.maxPoints, 0);
   const earned = scored.reduce((sum, result) => sum + (result.earnedPoints ?? 0), 0);
   const score = knownMax > 0 ? round6((earned / knownMax) * 100) : null;
-  const confidenceStatus: ConfidenceStatus = scored.length === relevant.length
-    ? 'complete'
-    : scored.length > 0
-      ? 'provisional'
-      : relevant.some((result) => result.confidenceStatus === 'missing_source_data')
-        ? 'missing_source_data'
-        : 'insufficient_exposure';
-  return { category, weight: performanceCategoryWeights[category], score, confidenceStatus, metricResults: relevant };
+  const applicableResults = relevant.filter((result) => !['not_applicable', 'excluded'].includes(result.confidenceStatus));
+  const scoredApplicable = applicableResults.filter((result) => result.earnedPoints !== null && result.metricScore !== null);
+  const confidenceStatus: ConfidenceStatus = applicableResults.length === 0
+    ? 'not_applicable'
+    : scoredApplicable.length === applicableResults.length
+      ? 'complete'
+      : scoredApplicable.length > 0
+        ? 'provisional'
+        : applicableResults.some((result) => result.confidenceStatus === 'missing_source_data')
+          ? 'missing_source_data'
+          : 'insufficient_exposure';
+  const applicableMax = applicableResults.reduce((sum, result) => sum + result.definition.maxPoints, 0);
+  const scoredApplicableMax = scoredApplicable.reduce((sum, result) => sum + result.definition.maxPoints, 0);
+  const dataCoveragePercent = applicableMax > 0 ? round6((scoredApplicableMax / applicableMax) * 100) : 0;
+  return { category, weight: performanceCategoryWeights[category], score, confidenceStatus, metricResults: relevant, dataCoveragePercent };
 }
 
 export function gradeForScore(score: number | null): CompositeResult['grade'] {
@@ -252,7 +260,9 @@ export function calculateComposite(input: CompositeInput): CompositeResult {
   const scored = applicable.filter((category) => category.score !== null);
   const knownWeight = scored.reduce((sum, category) => sum + category.weight, 0);
   const weightedKnown = scored.reduce((sum, category) => sum + ((category.score ?? 0) * category.weight), 0);
-  const coveragePercent = totalWeight === 0 ? 0 : round6((knownWeight / totalWeight) * 100);
+  const coveragePercent = totalWeight === 0 ? 0 : round6(
+    applicable.reduce((sum, category) => sum + category.weight * (category.dataCoveragePercent ?? (category.score === null ? 0 : 100)), 0) / totalWeight
+  );
   const rawScore = knownWeight > 0 ? round6(weightedKnown / knownWeight) : null;
   const activeSafetyCeiling = input.activeSafetyCeiling ?? 100;
   const finalScore = rawScore === null ? null : round6(clamp(Math.min(rawScore, activeSafetyCeiling), 0, 100));
@@ -266,6 +276,7 @@ export function calculateComposite(input: CompositeInput): CompositeResult {
   else if (coveragePercent < 70) ratingStatus = 'insufficient_data';
   else if (coveragePercent < 85) ratingStatus = 'provisional';
   else if ((input.activeSafetyCeiling ?? 100) < 100) ratingStatus = 'safety_review_required';
+  else if (input.categories.some((category) => ['provisional', 'insufficient_exposure', 'missing_source_data', 'under_investigation', 'disputed'].includes(category.confidenceStatus))) ratingStatus = 'provisional';
 
   const classification: CompositeResult['classification'] = input.disputed
     ? 'disputed_score'

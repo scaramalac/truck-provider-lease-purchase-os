@@ -105,6 +105,9 @@ describe('performance scoring deterministic policy', () => {
     });
     expect(provisional.coveragePercent).toBe(75);
     expect(provisional.ratingStatus).toBe('provisional');
+    const highCoverageProvisional = calculateComposite({ categories: [category('safety', 98, 'provisional'), category('compliance', 100), category('reliability', 100), category('equipment', 100), category('productivity', 100), category('financial', 100), category('conduct', 100)] });
+    expect(highCoverageProvisional.coveragePercent).toBe(100);
+    expect(highCoverageProvisional.ratingStatus).toBe('provisional');
     expect(provisional.lowerBoundScore).toBeLessThan(provisional.rawScore ?? 0);
     expect(provisional.upperBoundScore).toBeGreaterThan(provisional.rawScore ?? 100);
 
@@ -189,5 +192,26 @@ describe('performance canonical event and protection engine', () => {
     const { activeSafetyCeiling, positiveInspectionCannotClearCriticalGate } = await import('@/lib/performance/engine');
     expect(activeSafetyCeiling([{ status: 'active', ceilingScore: 39 }])).toBe(39);
     expect(positiveInspectionCannotClearCriticalGate({ cleanInspectionCount: 4, activeCriticalOrMajorGate: true })).toBe(true);
+  });
+});
+
+describe('performance telematics ingestion validation', () => {
+  it('validates synthetic CSV rows, rejects precise off-duty location, and summarizes deduplication', async () => {
+    const { validatePerformanceTelematicsCsv, summarizeTelematicsIngestion, telematicsSpeedLimitDataQuality } = await import('@/lib/performance/ingestion');
+    const csv = [
+      'source_identifier,canonical_key,contractor_reference,driver_reference,event_type,occurred_at,severity,operational_status,provider,generalized_location,posted_speed_mph,observed_speed_mph,speed_limit_confidence,duration_seconds',
+      'tel-1,speed-1,SPC01,SPD01,speeding,2026-10-01T15:30:00Z,moderate,driving,synthetic,,65,73,verified,300',
+      'tel-2,speed-1,SPC01,SPD01,speeding,2026-10-01T15:31:00Z,moderate,driving,synthetic,,65,73,verified,240',
+      'tel-3,offduty-1,SPC01,SPD01,idling,2026-10-01T18:00:00Z,minor,personal_conveyance,synthetic,synthetic home area,,,,'
+    ].join('\n');
+    const validated = validatePerformanceTelematicsCsv(csv);
+    expect(validated).toHaveLength(3);
+    expect(validated[2]?.errors.join(' ')).toMatch(/location/i);
+    const summary = summarizeTelematicsIngestion(validated);
+    expect(summary.validRows).toBe(2);
+    expect(summary.rejectedRows).toBe(1);
+    expect(summary.canonicalEvents).toBe(1);
+    expect(summary.duplicateRows).toBe(1);
+    expect(telematicsSpeedLimitDataQuality(validated[0]!.parsedRow!)).toBe('complete');
   });
 });

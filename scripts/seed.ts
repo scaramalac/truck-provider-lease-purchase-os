@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import { systemDb } from '@/lib/db';
 import { getEnv } from '@/lib/env';
 import { importLegalPackage } from '@/lib/legal-package';
+import { seedPerformanceFleet } from './performance-seed';
 
 const roles = [
   ['company_owner', 'Company owner'],
@@ -944,6 +945,9 @@ async function main() {
         [organizationId]
       );
     }
+
+    const performanceSeed = await seedPerformanceFleet(db, organizationId, ownerId);
+    console.log(`synthetic performance fleet complete: ${performanceSeed.contractors} contractors, ${performanceSeed.drivers} drivers, ${performanceSeed.calculation.snapshotsInserted} new score snapshots`);
 
     const integrationConnections = [
       ['datatruck', 'csv_import', 'inbound', ['contractor','truck','trailer','equipment_assignment','freight_transaction','settlement_line','delivery_document'], { mode: 'versioned_csv_foundation', writeback: false, liveApiDocumentationAvailable: false, syntheticFixtures: true }],
