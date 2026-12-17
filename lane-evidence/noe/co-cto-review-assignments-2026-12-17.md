@@ -61,3 +61,7 @@ Assign Pluto first independent exact-bytes/composition review of `lane-evidence/
 ## 19:34 UTC settlement matrix companion second-review assignment
 
 Metric lane is explicitly idle-correct/available. Assign Metric the second independent exact-bytes/composition review of `lane-evidence/noe/settlement-matrix-line-repin-companion-2026-12-17.patch`, sha256 `06e45ee8b2f91f3e4fcb5476416978b9251a0860d11c58ea03d80793aa3f7292`, after Pluto's first review or in parallel as the paired second PASS. Scope is narrow/mechanical: exact line re-pin correctness, no semantic expansion, composed matrix control green, patch reversal. Publish reviewer claim before execution; lane-evidence only. This is critical-path because settlement isolation cannot batch without the companion.
+
+## 19:39 UTC ARMAN-CN-4 second-PASS capacity broadening
+
+Arsen reports zero open assignments. To avoid critical-path starvation, either Arsen or Code Health may claim the required second independent exact-bytes review of `lane-evidence/noe/rc-rollup-compositional-dbname-repair-v2-2026-12-17.patch`, sha256 `3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb`. First valid reviewer claim wins; once a claim appears, the other lane must not duplicate. Pluto first PASS `14488a0f` already exists. Scope remains strict compositional-only, pin/runtag derivation, no legacy widening, exact positive/negative controls.
