@@ -8,6 +8,7 @@ import { evaluateParameterMatrix, type ParameterMatrixViolation } from '@/script
 const ADMIN_ENTRY = gateCArrangementParameterMatrix.find((entry) => entry.helperId === 'admin-optimistic-concurrency.createSessionUser')!;
 const ESCROW_ENTRY = gateCArrangementParameterMatrix.find((entry) => entry.helperId === 'escrow-interest-concurrency.createSessionUser')!;
 const CORRECTION_ENTRY = gateCArrangementParameterMatrix.find((entry) => entry.helperId === 'correction-action-permission-boundary.createSessionUser')!;
+const ROB_ENTRY = gateCArrangementParameterMatrix.find((entry) => entry.helperId === 'rob-validation-guards-hardening.createSessionUser')!;
 
 function scratchRoot(mutate: (source: string) => string, file = ADMIN_ENTRY.file) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gatec-matrix-'));
@@ -164,5 +165,81 @@ describe('Gate-C arrangement parameter matrix', () => {
       expect(entry.file).toMatch(/^(tests|scripts)\//);
       expect(entry.rationale.length).toBeGreaterThan(40);
     }
+  });
+
+  it('positive control: post-initializer push mutation of a module-const permission array fails closed', () => {
+    const root = scratchRoot((source) => source.replace(
+      'const PERMISSIONS = [',
+      "const PERMISSIONS_MUTATE_PROBE = [];\nconst PERMISSIONS = ["
+    ).replace(
+      'const PERMISSIONS_MUTATE_PROBE = [];',
+      "const PERMISSIONS_MUTATE_PROBE = [];\nPERMISSIONS_MUTATE_PROBE.push('x');\nsetTimeout(() => undefined, 0);"
+    ), ROB_ENTRY.file);
+    // baseline: probe-only mutation of an unrelated array does not corrupt PERMISSIONS resolution
+    expect(evaluateParameterMatrix(root, [ROB_ENTRY]).filter((violation) => violation.kind === 'mutable_security_const')).toEqual([]);
+    const mutated = scratchRoot((source) => source.replace(
+      'async function createSessionUser',
+      "PERMISSIONS.push('auth.control_plane.admin');\nasync function createSessionUser"
+    ), ROB_ENTRY.file);
+    const violations = evaluateParameterMatrix(mutated, [ROB_ENTRY]);
+    expect(kinds(violations)).toContain('mutable_security_const');
+  });
+
+  it('positive control: index-write mutation of a module-const permission array fails closed', () => {
+    const root = scratchRoot((source) => source.replace(
+      'async function createSessionUser',
+      "PERMISSIONS[0] = 'auth.control_plane.admin';\nasync function createSessionUser"
+    ), ROB_ENTRY.file);
+    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
+    expect(kinds(violations)).toContain('mutable_security_const');
+  });
+
+  it('positive control: splice mutation of a module-const permission array fails closed', () => {
+    const root = scratchRoot((source) => source.replace(
+      'async function createSessionUser',
+      "PERMISSIONS.splice(0, 1, 'auth.control_plane.admin');\nasync function createSessionUser"
+    ), ROB_ENTRY.file);
+    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
+    expect(kinds(violations)).toContain('mutable_security_const');
+  });
+
+  it('positive control: escape of a module-const permission array to an unanalyzable callee fails closed', () => {
+    const root = scratchRoot((source) => source.replace(
+      'async function createSessionUser',
+      "declare function auditGrantSink(value: unknown): void;\nauditGrantSink(PERMISSIONS);\nasync function createSessionUser"
+    ), ROB_ENTRY.file);
+    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
+    expect(kinds(violations)).toContain('mutable_security_const');
+  });
+
+  it('positive control: non-mutating reads of a module-const permission array do not fail closed', () => {
+    const root = scratchRoot((source) => source.replace(
+      'async function createSessionUser',
+      "const permissionCount = PERMISSIONS.length + PERMISSIONS.includes('governance.manage') ? 1 : 0;\nvoid permissionCount;\nasync function createSessionUser"
+    ), ROB_ENTRY.file);
+    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
+    expect(violations.filter((violation) => violation.kind === 'mutable_security_const')).toEqual([]);
+  });
+
+  it('positive control: lexical shadowing of a module const misresolution is scope-aware', () => {
+    const root = scratchRoot((source) => source.replace(
+      'const sessionToken = await createSessionUser(db, PERMISSIONS);',
+      "const PERMISSIONS = ['auth.control_plane.admin'];\n      const sessionToken = await createSessionUser(db, PERMISSIONS);"
+    ), ROB_ENTRY.file);
+    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
+    expect(kinds(violations)).toContain('unapproved_permission_literal');
+  });
+
+  it('positive control: direct lexical eval in a pinned arrangement-helper file fails closed', () => {
+    const root = scratchRoot((source) => source + "\neval('1');\n", ROB_ENTRY.file);
+    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
+    expect(kinds(violations)).toContain('dynamic_code_primitive');
+    expect(violations.find((violation) => violation.kind === 'dynamic_code_primitive')?.detail).toContain('eval');
+  });
+
+  it('positive control: new Function in a pinned arrangement-helper file fails closed', () => {
+    const root = scratchRoot((source) => source + "\nnew Function('return 1');\n", ROB_ENTRY.file);
+    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
+    expect(kinds(violations)).toContain('dynamic_code_primitive');
   });
 });

@@ -69,3 +69,13 @@ Planned cadence: re-run after each consolidation batch lands in main; escalate n
 - `0158`/`0158z` pairing: documented legacy-z convention, present identically in canon.
 - Gap at `0155` in main: canon shares the same gap (`0155` absent in both) — pre-existing numbering reality, not train-induced.
 - 84 canon migrations not yet in main: expected train lag, not drift.
+
+## Addendum B — dual-0136 hazard closure verification (2026-12-17, code-health)
+
+The latent-fatal dual-`0136` resurrection hazard documented in this baseline is **closed upstream**:
+
+- CTO ruled `0136_legal_audit_export_event_index` retain-unchanged; the signature-envelope variant was renumbered to `0155` by Noe `19f022bb` with Gate-C reanchor `aa70d34`, steward decision record `c9dfc418`, pluto verification `29891926`/`9a230ffa`.
+- Independent byte verification (code-health): integration `db/migrations/0155_signature_envelope_document_immutability.sql` sha256 prefix `d07178fb6f6f183b` is **byte-identical** to main's `db/migrations/0136_signature_envelope_document_immutability.sql` — the renumber is a pure rename with zero content drift, so consolidation convergence carries exactly one copy of each migration lineage.
+- Integration canon now carries `0136` (legal audit index only) + `0155` (signature envelope) — no duplicate numeric prefix in the hardened-runner sense; the fatal duplicate detection in integration's `scripts/migrate.ts` will not fire at consolidation for this pair.
+
+Residual hygiene note: main itself still physically carries both `0136` variants (main tip `f1ee133` unmoved since train pause at #140). This is expected pre-consolidation state, not a defect — the convergence mechanism is the integration canon.
