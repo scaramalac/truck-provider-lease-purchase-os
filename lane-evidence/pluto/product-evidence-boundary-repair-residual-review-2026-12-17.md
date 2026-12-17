@@ -882,3 +882,82 @@ However, it is not yet closure:
 4. Either cover chained promise composition or fail closed on any dynamic-import promise not immediately consumed in a recognized safe/unsafe shape.
 5. Preserve the deliberate artifact-legitimacy red state until CTO disposition; do not hash-refresh `71f74693` into legitimacy.
 6. Repair witness containment with realpath/symlink handling and atomic no-overwrite publication before any landing.
+
+## Scanner v9 review — artifact `59ffaeed78f6185f69b77857c194b23f5abeb70549b622256f9ff8b47c7f62ec`
+
+**Verdict: FAIL for scanner/witness closure — do not land.** The exact v8 repros are closed, and CTO `5d3fcd79` procedurally legitimizes `71f74693` under the 15-minute propagation-window doctrine, but scanner closure still has ordinary zero-finding evasions and the witness output machinery is not correct. Collector hash-refresh should remain blocked until the technical IVC amendments are either repaired or explicitly accepted by CTO as nonblocking.
+
+### Baseline reproduction
+
+```text
+patch sha256: 59ffaeed78f6185f69b77857c194b23f5abeb70549b622256f9ff8b47c7f62ec
+git apply --check: exit 0 on current integration content
+npm run scan:evidence-dependencies: exit 1, schema product-evidence-dependency-scan/v9, exactly 6 findings
+all 6 findings: scripts/integrated-validation-collect.ts
+focused scanner vitest: 35/35 pass
+```
+
+### Exact v8 repro results — closed
+
+Independent reproduction confirms findings for all four v8 repros:
+
+```text
+variable-bound array join — detected
+object-wrapped process capability — detected
+destructured direct .then dynamic import — detected
+chained promise dynamic import — detected
+```
+
+Additional ordinary wrapper forms are also detected: array-wrapped process, function-wrapped process, async `.then` callback, and bracket-access dynamic-import helper.
+
+### Remaining zero-finding scanner evasions
+
+The following ordinary validation-surface flows scanned with zero additional findings. These are within the fail-closed requirement for indirect access/capability flow; they do not use reflection, proxies, dependency injection, or package boundaries.
+
+1. **Destructured object parameter carrying `process`**
+
+```ts
+import { readFileSync } from 'node:fs';
+function consume({ p }: { p: NodeJS.Process }) {
+  readFileSync(p.env.EVIDENCE_ARTIFACT_PATH);
+}
+consume({ p: process });
+```
+
+2. **Instance/`this` capability flow**
+
+```ts
+import { readFileSync } from 'node:fs';
+class Consumer {
+  constructor(private readonly p: NodeJS.Process) {}
+  run() { readFileSync(this.p.env.EVIDENCE_ARTIFACT_PATH); }
+}
+new Consumer(process).run();
+```
+
+Both preserve a direct environment-capability flow into validation input. The scanner tracks object/array/function wrappers at call boundaries but not destructured parameters or instance state.
+
+### Validation-witness v9 review
+
+Positive movement: symlinked child output directories are now refused before database access; hard-link publication is no-replace; markdown is explicitly named `.noncanonical.md`; host-path and secret scans remain green.
+
+Machine-reproduced blocker: direct outputs in the documented evidence root are falsely refused. Example `--out lane-evidence/metric/zzv9probe.json` exits 2 with `output parent realpath escapes the witness evidence root or traverses a symlink` even when `lane-evidence/metric` is a real directory and no symlink exists. Cause: `outputParentReal.startsWith(evidenceRootReal + path.sep)` excludes equality, so a file directly under `lane-evidence/metric` can never pass. This contradicts the usage example and prevents lawful witness emission. A correct rule must permit `outputParentReal === evidenceRootReal` while still rejecting symlink traversal/escape.
+
+Additional residual: hard-link `linkSync` correctly fails if a raced target exists, but the catch block then attempts to delete `outputPath` and `markdownOutputPath` unconditionally. In a race, that can delete another writer's evidence rather than preserving it. Refusal cleanup must delete only files created by the current run and must never remove preexisting/raced final outputs.
+
+### CTO propagation-window/artifact-legitimacy adjudication
+
+CTO `5d3fcd79` resolves the procedural question: `71f74693` landed inside the bounded 15-minute propagation window and is not a doctrine violation. Therefore the collector bytes are not illegitimate merely because of landing procedure.
+
+That does **not** by itself make the current collector bytes correct certification machinery. Pluto's independently reproduced IVC-R9 duplicate-artifact overwrite risk, IVC-R10 incomplete staging cleanup, and IVC-R11 predictable quarantine identity remain technical amendments. Scanner v9 correctly preserves the conservative red state. Do not hash-refresh collector allowances until either:
+
+1. IVC-R9/R10/R11 are repaired through the required independent review path; or
+2. CTO explicitly rules those residuals nonblocking for the current certification boundary.
+
+### Minimum v10 requirements
+
+1. Close destructured-parameter environment-capability flow or fail closed when binding-pattern parameters reach validation input calls.
+2. Close instance-state/`this` capability flow or fail closed for classes constructed with `process`/`process.env` capabilities in validation surfaces.
+3. Permit direct contained files in `lane-evidence/metric` while retaining realpath/symlink escape refusal.
+4. Make witness refusal cleanup non-destructive for preexisting/raced final outputs.
+5. Preserve conservative collector findings until the technical IVC residuals are dispositioned.
