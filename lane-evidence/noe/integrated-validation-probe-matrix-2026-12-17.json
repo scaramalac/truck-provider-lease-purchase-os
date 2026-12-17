@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T01:00:00Z",
+  "generatedAt": "2026-12-17T02:35:00Z",
   "purpose": "Machine-readable design input for Release Tester integrated exact-commit validation machinery; probe IDs and acceptance controls are proposed, not yet implemented.",
   "bindingDoctrine": {
     "exactCandidateOnly": true,
@@ -160,6 +160,134 @@
       "artifactKey": "signatureExecutionBoundary"
     },
     {
+      "id": "integration-merge-composition-reconciliation",
+      "class": "provenance/composition",
+      "required": true,
+      "positiveControl": "machine manifest reconciles final candidate file and migration set to CTO-approved canon inputs, including explicit retain/omit/waive decisions for every integration-omitted or resurrected variant",
+      "negativeControl": "unadjudicated resurrected variant, unintended omission, unexpected evidence/product surface, or missing CTO decision record fails closed",
+      "artifactKey": "integrationMergeCompositionReconciliation"
+    },
+    {
+      "id": "migration-dynamic-manifest-governance",
+      "class": "migration",
+      "required": true,
+      "positiveControl": "runtime-dynamic exact reconciliation proves schema_migrations filenames exactly equal sorted db/migrations filenames at the candidate; duplicate-ID negative control and dynamic-manifest negative control both fire in scratch fixtures",
+      "negativeControl": "handwritten/static-list drift, unadjudicated duplicate canonical ID, undocumented z-suffix pair, missing applied file, extra applied row, or mutated migration hash fails closed",
+      "artifactKey": "migrationDynamicManifestGovernance"
+    },
+    {
+      "id": "migration-renumber-preservation",
+      "class": "migration",
+      "required": true,
+      "positiveControl": "any 0136/0248+ renumber repair preserves migration content semantics, updates all references, preserves strict ordering, and reconciles schema_migrations on both fresh and upgrade paths",
+      "negativeControl": "semantic mutation hidden inside rename, orphan filename reference, incorrect dependency order, edited already-applied content, or unreconciled long-lived migration row fails closed",
+      "artifactKey": "migrationRenumberPreservation"
+    },
+    {
+      "id": "product-evidence-surface-separation",
+      "class": "provenance/surface",
+      "required": true,
+      "positiveControl": "release-candidate product tree either excludes lane-evidence with immutable archive refs preserving evidence ancestry or carries an explicit CTO/owner machine-recorded acceptance of evidence-in-main",
+      "negativeControl": "unapproved introduction of integration lane-evidence files, missing archive provenance, or public-artifact scan failure fails closed",
+      "artifactKey": "productEvidenceSurfaceSeparation"
+    },
+    {
+      "id": "identity-token-invitation-integrity",
+      "class": "auth-security",
+      "required": true,
+      "positiveControl": "valid invited user in correct organization completes exactly one token-bound identity flow; org-scoped pending invitations permit independent organizations",
+      "negativeControl": "token reuse, expired/revoked token, terminal-status retry, cross-tenant invitation collision, or wrong-scope uniqueness failure is rejected for correct reason",
+      "artifactKey": "identityTokenInvitationIntegrity"
+    },
+    {
+      "id": "purchase-payment-idempotency-integrity",
+      "class": "finance-invariant",
+      "required": true,
+      "positiveControl": "exact purchase-payment retry returns original effect and settlement/purchase-credit linkage applies once with correct deferred application",
+      "negativeControl": "changed-key conflict, duplicate payment/credit application, missing settlement linkage, over-application of purchase credit, or orphan posting fails closed",
+      "artifactKey": "purchasePaymentIdempotencyIntegrity"
+    },
+    {
+      "id": "document-upload-tenant-idempotency",
+      "class": "document-security",
+      "required": true,
+      "positiveControl": "same-key exact document upload replay in correct tenant returns original artifact and hash-bound identity",
+      "negativeControl": "cross-tenant key reuse, changed-payload retry, mutated upload identity, duplicate artifact, or hash substitution fails closed",
+      "artifactKey": "documentUploadTenantIdempotency"
+    },
+    {
+      "id": "evidence-approval-primitives-integrity",
+      "class": "evidence-security",
+      "required": true,
+      "positiveControl": "controlled actor can submit/approve evidence once with exact stage lineage, type relevance, and affirmative-act custody",
+      "negativeControl": "wrong actor/context, stage skipping, lineage tampering, non-independent approval, wrong evidence type, or fabricated external affirmative act fails closed",
+      "artifactKey": "evidenceApprovalPrimitivesIntegrity"
+    },
+    {
+      "id": "signature-envelope-concurrency-immutability",
+      "class": "legal-signature-security",
+      "required": true,
+      "positiveControl": "draft/created envelope allows document assembly and exactly one active authoritative envelope per required document",
+      "negativeControl": "concurrent duplicate active envelope, parent-terminal attachment race, or insert/update/delete mutation after envelope preparation fails closed; if signature 0136 is waived, waiver must name replacement management/system write-time control",
+      "artifactKey": "signatureEnvelopeConcurrencyImmutability"
+    },
+    {
+      "id": "output-download-export-security",
+      "class": "document-security",
+      "required": true,
+      "positiveControl": "authorized actor streams integrity-verified document bytes and receives correctly escaped/rate-scoped export output",
+      "negativeControl": "stale bearer token, cross-tenant artifact access, spreadsheet formula/control injection, unsafe control characters, CSP loss, missing no-store boundary, or export rate/count bypass fails closed",
+      "artifactKey": "outputDownloadExportSecurity"
+    },
+    {
+      "id": "contract-legal-generation-immutability",
+      "class": "legal-document-security",
+      "required": true,
+      "positiveControl": "generated contract/legal document bytes and hash reproduce exactly for lawful immutable versioned artifact",
+      "negativeControl": "post-generation byte/hash mutation, template injection, artifact/version mismatch, or wrong-document substitution fails closed",
+      "artifactKey": "contractLegalGenerationImmutability"
+    },
+    {
+      "id": "ancillary-verification-reconciliation-independence",
+      "class": "finance-legal-invariant",
+      "required": true,
+      "positiveControl": "independent verification and external reconciliation chain permits reliance/activation only through current verified leaf",
+      "negativeControl": "self/non-independent verification, recursive chain, stale or invalidated leaf reliance, unreconciled evidence reliance, duplicate-artifact reconciliation, or improper quarantine sweep fails closed",
+      "artifactKey": "ancillaryVerificationReconciliationIndependence"
+    },
+    {
+      "id": "ancillary-financial-correction-ledger-integrity",
+      "class": "finance-invariant",
+      "required": true,
+      "positiveControl": "pass-through corrections and closed-election financial corrections produce exact reversal journals with immutable lineage and ledger links",
+      "negativeControl": "missing lineage, double reversal, mutable correction fact, unauthorized hold resolution, or service-invalidation charge escaping hold fails closed",
+      "artifactKey": "ancillaryFinancialCorrectionLedgerIntegrity"
+    },
+    {
+      "id": "runtime-privilege-control-plane",
+      "class": "security-isolation",
+      "required": true,
+      "positiveControl": "role-derived actor identity resolves correct runtime permissions and governed security-definer functions execute only in authorized actor classes",
+      "negativeControl": "anonymous/management privilege escalation, direct write to controlled evidence/projection table, wrong resolver identity, or unintended security-definer execution fails closed",
+      "artifactKey": "runtimePrivilegeControlPlane"
+    },
+    {
+      "id": "launch-gate-admin-lifecycle-integrity",
+      "class": "operational-security",
+      "required": true,
+      "positiveControl": "launch-gate approval identity, lifecycle submission idempotency, and admin optimistic concurrency permit one exact authorized transition",
+      "negativeControl": "wrong approval identity, duplicate lifecycle submission, stale row version overwrite, replayed mutation, or fail-open scoped permission fails closed",
+      "artifactKey": "launchGateAdminLifecycleIntegrity"
+    },
+    {
+      "id": "settlement-reconciliation-exception-disposition",
+      "class": "finance-invariant",
+      "required": true,
+      "positiveControl": "contractor-caused exception restores lawful recoupment eligibility and not-contractor-caused exception cancels/writes off remaining balance with exact lineage",
+      "negativeControl": "wrong outcome mapping, collectible non-contractor balance, cancellation of contractor-caused balance, missing dispute lineage, or economic-event overcount fails closed",
+      "artifactKey": "settlementReconciliationExceptionDisposition"
+    },
+    {
       "id": "uat-harness-machine-input-presence",
       "class": "validation-infrastructure",
       "required": true,
@@ -175,9 +303,13 @@
     "patch-equivalence may reduce review scope but never replaces exact-candidate execution",
     "explicit non-goals are machine-recorded so green engineering validation cannot be misread as legal, production, provider, or customer-data authorization",
     "upgrade-path replay from the CTO-designated baseline is mandatory in addition to fresh-empty migration",
-    "bare positiveControl/negativeControl pass strings are insufficient; reachability, correct-reason, state-hash, and rollback evidence are machine-required"
+    "bare positiveControl/negativeControl pass strings are insufficient; reachability, correct-reason, state-hash, and rollback evidence are machine-required",
+    "migration pass criteria must use runtime-dynamic schema_migrations/directory reconciliation rather than handwritten or generated static arrays",
+    "both 0136 migration variants require explicit machine-recorded retain/omit/renumber adjudication before final certification",
+    "legacy z-suffix duplicate IDs 158/181/204 must reconcile exactly to documented migration-runner exceptions; any other duplicate fails closed",
+    "final candidate composition must explicitly reconcile integration-omitted variants rather than assuming integration-canon absence or main presence is correct"
   ],
-  "doctrineReview": "hardened from Pluto integrated-validation doctrine review and closure; acceptable as design input, not certification-complete until Release Tester implements machine enforcement",
+  "doctrineReview": "hardened from Pluto integrated-validation doctrine review/closure and migration-manifest repair doctrine; acceptable as design input, not certification-complete until Release Tester implements machine enforcement",
   "explicitNonGoals": {
     "certifies": "integrated engineering composition and control execution at the exact candidate only",
     "doesNotCertify": [
@@ -222,5 +354,45 @@
       "machine-checkable applicability"
     ],
     "knownDefectRule": "known certification-machinery defects fail closed until explicitly dispositioned, including RT-G24V-01 G14 cross-reference production-path defect"
+  },
+  "integrationMergerShape20261217": {
+    "mainRef": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
+    "integrationRef": "66d78c1c1e6792a6665a0ad0bb8fd0eddbfb809d",
+    "migrationCounts": {
+      "mainThrough40": 159,
+      "integrationCanon": 241,
+      "unionBeforeRepair": 243,
+      "intersection": 157
+    },
+    "mainOnlyMigrations": [
+      "0136_legal_audit_export_event_index.sql",
+      "0136_signature_envelope_document_immutability.sql"
+    ],
+    "integrationOnlyMigrationCount": 84,
+    "numericIdShape": {
+      "trueCollisionRequiringAdjudication": [
+        136
+      ],
+      "documentedLegacyZPairs": [
+        158,
+        181,
+        204
+      ],
+      "observedGaps": [
+        155,
+        210,
+        216,
+        217,
+        218,
+        219,
+        220,
+        232
+      ]
+    },
+    "surfaceShape": {
+      "laneEvidenceFilesInMain": 0,
+      "laneEvidenceFilesInIntegration": 811
+    },
+    "shapeUse": "input shape for final validation planning only; do not hard-code 159/241/243 as pass counts because Arsen 0248+ repair may rename/add migrations"
   }
 }
