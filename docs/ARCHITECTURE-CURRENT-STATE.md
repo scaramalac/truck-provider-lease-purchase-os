@@ -234,7 +234,7 @@ Shared primitives include:
 - governance controls and risk registers;
 - notifications/corrective actions.
 
-These primitives are implemented, but adoption is incomplete: domain workflows must still bind evidence and approval lineage to concrete subjects and controlled state transitions before production reliance.
+These primitives are implemented and already adopted in ancillary consent/custodial verification, pass-through settlement correction, legacy classification confirmation, and Datatruck import approval flows. Adoption remains incomplete: legal workflows and other domain workflows must still bind evidence and approval lineage to concrete subjects and controlled state transitions before production reliance.
 
 ### Integrations and imports
 
