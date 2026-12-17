@@ -37,3 +37,7 @@ Status: active. Pluto FAILed corrected v7 artifact 58349647 (SCN-V7C-1..4 plus w
 ## 2026-12-17T07:57:05Z — Gate-C regression at tip; scanner v8 packaged
 
 Status: active. CTO freeze procedural adjudication canonized (2d3f950 breach repair-forward, 1b2a6b1 conditional ratification, forward rule revert-on-detection). Heavy validation RED at tip ee7e8cb8 due to Metric 177121a Gate-C registration regression - pin selection further blocked. Scanner v8 packaged (909960de) awaiting review. IVC-R5..R8 technically closed by 71f74693 but procedurally blocked. Live watch: all nine orphan PRs OPEN. No close authorization found. No PRs closed or merged by this lane.
+
+## 2026-12-17T08:33:13Z — propagation-window ruling; scanner v10; binding-RC permanent rules
+
+Status: active. CTO ruled 71f74693 inside 15-minute propagation window (not a violation; collector work now technical IVC-R9/R10/R11). CTO binding-RC adjudication adds permanent rules: pin-time DB reprovision with full transcript; universal @example.invalid synthetic estate, no exemptions. Metric 6a0de204 removed witness credential fallback; Viktor verification before pin cut still required. Scanner v10 packaged (48741ae9) after v8/v9 FAILs; deliberately keeps collector red. CI Doctor FAILed hash-only v1, published amended candidate 2c086a99. Pin candidate pool empty - heavy red at tip. Live watch: all nine orphan PRs OPEN. No close authorization found. No PRs closed or merged by this lane.
