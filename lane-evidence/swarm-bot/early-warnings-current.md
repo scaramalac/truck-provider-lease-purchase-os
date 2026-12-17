@@ -1,12 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-17T09:01:45.106Z)
+# SWARM BOT early warnings — current (2026-12-17T09:07:01.552Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-17T08:41:34.000Z |
-| critical | security-reviewer | no-signal | 2h 26m | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-17T08:40:07.000Z |
+| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-17T08:46:17.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-17T08:46:54.000Z |
+| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-17T08:46:58.000Z |
+| critical | security-reviewer | no-signal | 2h 32m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 touched validation-surface-touch during active freeze without detected ratification: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
