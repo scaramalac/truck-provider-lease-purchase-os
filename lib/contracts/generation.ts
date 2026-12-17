@@ -154,6 +154,10 @@ export async function verifyCanonicalTransactionArtifacts(db: PoolClient, input:
   return { election, matrix };
 }
 
+function templateEvidenceBySlug(rows: SnapshotRow[]) {
+  return Object.fromEntries(rows.map((row) => [row.slug, { version: row.version, htmlSha256: row.snapshot_html_sha256 }]));
+}
+
 function renderedTextVariants(value: string) {
   const escaped = value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
   return [value, escaped];
@@ -299,7 +303,7 @@ export async function generatePopulatedContractPackage(db: PoolClient, input: {
   }> = [];
   for (const row of snapshots.rows) {
     const applicability = applicable.find((document) => document.slug === row.slug)!;
-    const sections = populateTemplateSections(row.source_sections, transactionInput.payload, row.slug);
+    const sections = populateTemplateSections(row.source_sections, transactionInput.payload, row.slug, { templateEvidenceBySlug: templateEvidenceBySlug(snapshots.rows) });
     const artifacts = await renderGeneratedArtifacts(row.title, sections, { documentIdentifier: row.document_identifier, version: row.version, contractInstanceId: input.contractInstanceId });
     generated.push({ row, applicabilityReason: applicability.reason, classification: applicability.classification, sections, unresolvedFields: scanUnresolvedContractFields(row.slug, sections), ...artifacts });
   }
@@ -545,7 +549,7 @@ export async function generateLifecycleTriggeredContractDocuments(db: PoolClient
   }> = [];
   for (const row of snapshots.rows) {
     const applicability = missingDocuments.find((document) => document.slug === row.slug)!;
-    const sections = populateTemplateSections(row.source_sections, supplementalPayload, row.slug);
+    const sections = populateTemplateSections(row.source_sections, supplementalPayload, row.slug, { templateEvidenceBySlug: templateEvidenceBySlug(snapshots.rows) });
     const artifacts = await renderGeneratedArtifacts(row.title, sections, { documentIdentifier: row.document_identifier, version: row.version, contractInstanceId: input.contractInstanceId });
     generated.push({ row, applicabilityReason: applicability.reason, classification: applicability.classification, sections, unresolvedFields: scanUnresolvedContractFields(row.slug, sections), ...artifacts });
   }

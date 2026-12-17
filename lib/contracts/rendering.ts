@@ -27,6 +27,10 @@ function signedMoney(cents: number) {
   return `${sign}$${(Math.abs(cents) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
+export type ContractRenderingContext = {
+  templateEvidenceBySlug?: Record<string, { version: string; htmlSha256: string }>;
+};
+
 function transactionEconomics(payload: ContractTransactionPayload) {
   const accelerated = payload.transactionType === 'accelerated_lease_purchase' ? true as const : false as const;
   const weeklyPaymentCents = payloadWeeklyPaymentCents(payload);
@@ -455,7 +459,7 @@ function financingOptionLine(payload: ContractTransactionPayload, option: 'A' | 
   return `${box} OPTION C — Equipment Group LLC in-house financing. Equipment Group LLC legal name: ${legalName}. Equipment Group LLC address: ${address}.`;
 }
 
-function populateIdentityDateAndStartupLines(line: string, payload: ContractTransactionPayload, documentSlug: string) {
+function populateIdentityDateAndStartupLines(line: string, payload: ContractTransactionPayload, documentSlug: string, context: ContractRenderingContext = {}) {
   let result = line;
   if (/^Contractor(?:\s*\([^)]*\))?\s+legal name:\s*(?:\[________________________________\]|\[____\])\s*$/i.test(result)) {
     return result.replace(/\[________________________________\]|\[____\]/, () => payload.contractorLegalName);
@@ -480,6 +484,14 @@ function populateIdentityDateAndStartupLines(line: string, payload: ContractTran
     const secondOriginalDueDate = addDaysIso(payload.commencementDate, 14);
     const firstRescheduledDate = addDaysIso(payload.commencementDate, (paymentCount + 1) * 7);
     const secondRescheduledDate = addDaysIso(payload.commencementDate, (paymentCount + 2) * 7);
+    if (/^Controlling agreement:/i.test(result)) {
+      const controllingSlug = payload.transactionType === 'walkaway_lease' ? 'walk-away-lease-option-addendum' : 'lease-purchase-agreement';
+      const controllingDocumentId = payload.transactionType === 'walkaway_lease' ? 'TP-LP-004 Walk-Away Lease Option Addendum' : 'TP-LP-003 Accelerated Lease-Purchase Agreement';
+      const evidence = context.templateEvidenceBySlug?.[controllingSlug];
+      return evidence
+        ? `Controlling agreement: ${controllingDocumentId}, version ${evidence.version}, source-template SHA-256 ${evidence.htmlSha256}.`
+        : result;
+    }
     if (/^Equipment VIN:/i.test(result)) return `Equipment VIN: ${payload.tractorVin}. Equipment unit number: ${payload.tractorUnitNumber}.`;
     if (/^Contractor legal name:/i.test(result)) return `Contractor legal name: ${payload.contractorLegalName}.`;
     if (/^Equipment lessor or financing provider legal name:/i.test(result)) return `Equipment lessor or financing provider legal name: ${payload.lessorLegalName}.`;
@@ -592,14 +604,14 @@ export function scanUnresolvedContractFields(documentSlug: string, sections: Con
   return entries;
 }
 
-function populateSourceSection(section: ContractSection, payload: ContractTransactionPayload, documentSlug: string): ContractSection {
+function populateSourceSection(section: ContractSection, payload: ContractTransactionPayload, documentSlug: string, context: ContractRenderingContext = {}): ContractSection {
   let body = section.body.split(/\n/).map((line) => {
     let result = applyStructuredReplacements(line, payload, STRUCTURED_LINE_REPLACEMENTS, documentSlug);
     result = applyStructuredReplacements(result, payload, STRUCTURED_BODY_REPLACEMENTS, documentSlug);
     result = populateKnownFinancialDisclosureLine(result, payload);
     result = populateOpeningBalanceLine(result, payload);
     result = populateDocumentSpecificFinancialLine(result, payload, documentSlug);
-    result = populateIdentityDateAndStartupLines(result, payload, documentSlug);
+    result = populateIdentityDateAndStartupLines(result, payload, documentSlug, context);
     result = populateCanonicalArtifactLines(result, payload, documentSlug);
     return result;
   }).join('\n');
@@ -640,10 +652,10 @@ function walkawayEquipmentScheduleSections(sourceSections: ContractSection[], pa
   return output;
 }
 
-export function populateTemplateSections(sourceSections: ContractSection[], payload: ContractTransactionPayload, documentSlug: string): ContractSection[] {
+export function populateTemplateSections(sourceSections: ContractSection[], payload: ContractTransactionPayload, documentSlug: string, context: ContractRenderingContext = {}): ContractSection[] {
   const populated = documentSlug === 'equipment-schedule' && payload.transactionType === 'walkaway_lease'
     ? walkawayEquipmentScheduleSections(sourceSections, payload, documentSlug)
-    : sourceSections.map((section) => populateSourceSection(section, payload, documentSlug));
+    : sourceSections.map((section) => populateSourceSection(section, payload, documentSlug, context));
   if (populated.length > 0) return [populated[0]!, transactionControlSection(payload), ...populated.slice(1)];
   return [transactionControlSection(payload)];
 }

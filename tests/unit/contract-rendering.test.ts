@@ -102,6 +102,16 @@ describe('structured transaction-specific contract rendering', () => {
     }
   });
 
+  it('populates the startup-deferral controlling agreement version and source-template hash', () => {
+    const source = 'Controlling agreement: [TP-LP-003 Accelerated Lease-Purchase Agreement / TP-LP-004 Walk-Away Lease Option Addendum], version and hash: [____].';
+    const sections = populateTemplateSections([{ heading: 'Transaction identification block', body: source }], payload(), 'startup-deferral-confirmation', {
+      templateEvidenceBySlug: { 'lease-purchase-agreement': { version: 'test-lease-version', htmlSha256: 'a'.repeat(64) } }
+    });
+    const body = sections.map((section) => section.body).join('\n');
+    expect(body).toContain('Controlling agreement: TP-LP-003 Accelerated Lease-Purchase Agreement, version test-lease-version, source-template SHA-256');
+    expect(scanUnresolvedContractFields('startup-deferral-confirmation', sections).filter((entry) => entry.classification === 'pre_signing_material')).toEqual([]);
+  });
+
   it('renders TP-LP-011 elections, costs, deductibles, and certificate evidence without material blanks', () => {
     const source = [
       '- Physical damage: [elected / declined / independently provided]. Weekly cost: $[____]. Deductible: $[____].',
