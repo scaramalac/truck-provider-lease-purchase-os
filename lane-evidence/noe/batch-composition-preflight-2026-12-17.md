@@ -68,3 +68,13 @@ Results on the clean composed scratch tree:
 - active-surface scan in `app/ lib/ db/ scripts/ tests/`: zero `truckprovider.com`, zero `@synthetic.test`.
 
 This closes the two previously missed composition interactions in scratch: settlement matrix line pins and the nine Gate-C exact SQL hash registrations. It still does not close independent review, final exact-SHA heavy validation, exact pack collection, interference witnesses, binding-run evidence, or Pluto's final GM-R3 exact-tree audit.
+
+## 20:03 UTC — fresh scratch database replay addendum
+
+After migration of the exact 13-patch scratch tree into a newly created local validation database `noe_preflight3`:
+
+- `npm run db:migrate`: PASS, migrations complete through `0248_posting_batches_source_unique_constraint_rename.sql`; runtime privileges aligned for 4 actor roles;
+- `npm run db:seed`: PASS, synthetic seed complete (30 contractors, 34 drivers, 5632 score snapshots, 8 legal workflow foundations);
+- broader focused validation suite across nonproduction fixture DB, Gate-C matrix/scan validation, evidence scanner tests, migration list/runner, phase12 CI evidence, correction boundary, settlement boundary/lifecycle/escrow, integrated-validation collector/executors/gate, and RC rollup: **PASS, 273/273** with `--maxWorkers=1`.
+
+This is stronger scratch composition evidence and directly removes the earlier stale-database/environment ambiguity. It is still **not** exact-SHA heavy validation: the tree is not a landed exact commit, no final pack was collected, no interference-exclusion witness envelope exists, no final GM-R3 exact-tree audit ran, and independent composed-tree dual PASS remains open.
