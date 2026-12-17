@@ -456,8 +456,9 @@
     "failOpenForbidden": "skip-if-missing behavior is not acceptable for drift enforcement"
   },
   "externalCandidateBindingGap20261217": {
-    "status": "open design requirement, not yet implemented in evaluator increment",
-    "reason": "current evaluator validates internal pack consistency but does not itself know the externally authoritative candidate pin or checkout/ancestry facts",
-    "requiredOwner": "Release Tester collector/CLI/evaluator input contract"
+    "status": "evaluator-side external input contract implemented; collector/CLI/CI exact execution remains open",
+    "implemented": "evaluator now requires externally supplied expected candidate SHA/tree hash, compares them to pack identity, requires provenance.externalCandidateInput matching those inputs, and enforces checkout-state schema/dirty-worktree fail-closed semantics",
+    "remaining": "collector must populate these fields from real git evidence; CLI/CI must pass CTO-designated candidate identity; independent exact-candidate execution remains required",
+    "requiredOwner": "Release Tester collector/CLI/evaluator integration"
   }
 }

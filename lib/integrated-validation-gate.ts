@@ -129,6 +129,8 @@ function validateControlShape(
 export function evaluateIntegratedValidationPack(input: {
   packRaw: unknown;
   artifactHashProbe: IntegratedArtifactHashProbe;
+  expectedCandidateSha: string;
+  expectedCandidateTreeHash: string;
   validatedAt?: string;
 }): IntegratedGateEvaluation {
   const state: EvalState = { findings: [] };
@@ -166,6 +168,22 @@ export function evaluateIntegratedValidationPack(input: {
       candidateTreeHash
     });
   }
+  if (!isHex(input.expectedCandidateSha, 40)) {
+    addFinding(state, 'IV-IDENTITY', 'fail', 'external expected candidate SHA missing or not a 40-hex commit SHA');
+  } else if (isHex(candidateSha, 40) && candidateSha !== input.expectedCandidateSha) {
+    addFinding(state, 'IV-IDENTITY', 'fail', 'pack candidateSha differs from externally supplied expected candidate SHA', {
+      packCandidateSha: candidateSha,
+      expectedCandidateSha: input.expectedCandidateSha
+    });
+  }
+  if (!isHex(input.expectedCandidateTreeHash, 40)) {
+    addFinding(state, 'IV-IDENTITY', 'fail', 'external expected candidate tree hash missing or not a 40-hex git tree hash');
+  } else if (isHex(candidateTreeHash, 40) && candidateTreeHash !== input.expectedCandidateTreeHash) {
+    addFinding(state, 'IV-IDENTITY', 'fail', 'pack candidateTreeHash differs from externally supplied expected candidate tree hash', {
+      packCandidateTreeHash: candidateTreeHash,
+      expectedCandidateTreeHash: input.expectedCandidateTreeHash
+    });
+  }
 
   // --- IV-PROVENANCE: execution provenance fields ---
   const provenance = isRecord(pack.provenance) ? pack.provenance : null;
@@ -179,6 +197,45 @@ export function evaluateIntegratedValidationPack(input: {
     }
     if (!Array.isArray(provenance.commandInventory) || provenance.commandInventory.length === 0) {
       addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance.commandInventory missing or empty');
+    }
+    const externalCandidateInput = isRecord(provenance.externalCandidateInput) ? provenance.externalCandidateInput : null;
+    if (!externalCandidateInput) {
+      addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance.externalCandidateInput missing — collector did not record trusted candidate input');
+    } else {
+      if (externalCandidateInput.candidateSha !== input.expectedCandidateSha) {
+        addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance external candidate SHA does not match evaluator input', {
+          recorded: externalCandidateInput.candidateSha,
+          expected: input.expectedCandidateSha
+        });
+      }
+      if (externalCandidateInput.candidateTreeHash !== input.expectedCandidateTreeHash) {
+        addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance external candidate tree hash does not match evaluator input', {
+          recorded: externalCandidateInput.candidateTreeHash,
+          expected: input.expectedCandidateTreeHash
+        });
+      }
+    }
+    const checkoutState = isRecord(provenance.checkoutState) ? provenance.checkoutState : null;
+    if (!checkoutState) {
+      addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance.checkoutState missing');
+    } else {
+      if (!isNonEmptyString(checkoutState.refIdentity)) {
+        addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance.checkoutState.refIdentity missing or empty');
+      }
+      if (typeof checkoutState.worktreeDirty !== 'boolean') {
+        addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance.checkoutState.worktreeDirty missing or not boolean');
+      } else if (checkoutState.worktreeDirty === true) {
+        addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance.checkoutState reports dirty worktree');
+      }
+      if (typeof checkoutState.shallowHistory !== 'boolean') {
+        addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance.checkoutState.shallowHistory missing or not boolean');
+      }
+      if (!isNonEmptyString(checkoutState.fetchProvenance)) {
+        addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance.checkoutState.fetchProvenance missing or empty');
+      }
+      if ('mergeParentAncestryAttestation' in checkoutState && !isNonEmptyString(checkoutState.mergeParentAncestryAttestation)) {
+        addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance.checkoutState.mergeParentAncestryAttestation present but empty/non-string');
+      }
     }
     if (
       isNonEmptyString(provenance.startedAt) &&

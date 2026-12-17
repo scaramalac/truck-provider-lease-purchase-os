@@ -61,7 +61,18 @@ function buildValidPack(overrides: Record<string, unknown> = {}) {
       executionEnvironment: 'synthetic-ci-linux-x64-node22',
       startedAt: '2026-12-17T10:00:00.000Z',
       finishedAt: '2026-12-17T10:59:00.000Z',
-      commandInventory: ['node scripts/integrated-validation-collect.mjs']
+      commandInventory: ['node scripts/integrated-validation-collect.mjs'],
+      externalCandidateInput: {
+        candidateSha: CANDIDATE_SHA,
+        candidateTreeHash: TREE_HASH
+      },
+      checkoutState: {
+        refIdentity: 'detached-pin:' + CANDIDATE_SHA,
+        worktreeDirty: false,
+        shallowHistory: false,
+        fetchProvenance: 'synthetic immutable object-store fetch',
+        mergeParentAncestryAttestation: 'not-applicable-unit-fixture'
+      }
     },
     nonGoals: {
       certifies: INTEGRATED_VALIDATION_CERTIFIES,
@@ -102,11 +113,7 @@ function failingCheckIds(evaluation: ReturnType<typeof evaluateIntegratedValidat
 
 describe('integrated-validation-gate evaluator', () => {
   it('positive control: fully valid pack evaluates pass with zero findings', () => {
-    const evaluation = evaluateIntegratedValidationPack({
-      packRaw: buildValidPack(),
-      artifactHashProbe: hashProbe,
-      validatedAt: VALIDATED_AT
-    });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: buildValidPack(), artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('pass');
     expect(evaluation.findings).toEqual([]);
     expect(evaluation.probeSummary.passedCount).toBe(INTEGRATED_PROBES.length);
@@ -114,14 +121,14 @@ describe('integrated-validation-gate evaluator', () => {
 
   it('negative: probe executed at wrong candidate SHA fails closed (semantic drift forgery)', () => {
     const pack = mutateProbe(buildValidPack(), 'rls-cross-tenant-isolation', { candidateSha: 'f'.repeat(40) });
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(failingCheckIds(evaluation)).toContain('IV-IDENTITY');
   });
 
   it('negative: probe tree hash disagreeing with pack fails closed', () => {
     const pack = mutateProbe(buildValidPack(), 'exact-commit-provenance', { candidateTreeHash: 'e'.repeat(40) });
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(failingCheckIds(evaluation)).toContain('IV-IDENTITY');
   });
@@ -131,7 +138,7 @@ describe('integrated-validation-gate evaluator', () => {
     pack.probeResults = (pack.probeResults as Record<string, unknown>[]).filter(
       (result) => result.probeId !== 'escrow-reserve-integrity'
     );
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(evaluation.probeSummary.missingProbeIds).toContain('escrow-reserve-integrity');
   });
@@ -139,14 +146,14 @@ describe('integrated-validation-gate evaluator', () => {
   it('negative: unknown probe ID fails completeness (coverage inflation resistance)', () => {
     const pack = buildValidPack();
     (pack.probeResults as unknown[]).push(buildProbeResult('rls-cross-tenant-isolation', { probeId: 'invented-probe' }));
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(evaluation.probeSummary.unknownProbeIds).toContain('invented-probe');
   });
 
   it('negative: vacuous negative control (missing non-vacuity pack) fails closed', () => {
     const pack = mutateProbe(buildValidPack(), 'auth-control-plane-forced-rls', { nonVacuity: undefined });
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(failingCheckIds(evaluation)).toContain('IV-NONVACUITY');
   });
@@ -155,7 +162,7 @@ describe('integrated-validation-gate evaluator', () => {
     const probe = buildProbeResult('rls-cross-tenant-isolation');
     (probe.nonVacuity as Record<string, unknown>).reasonCodeAllowlisted = false;
     const pack = mutateProbe(buildValidPack(), 'rls-cross-tenant-isolation', { nonVacuity: probe.nonVacuity });
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(failingCheckIds(evaluation)).toContain('IV-NONVACUITY');
   });
@@ -164,7 +171,7 @@ describe('integrated-validation-gate evaluator', () => {
     const probe = buildProbeResult('settlement-double-entry-integrity');
     (probe.positiveControl as Record<string, unknown>).status = 'fail';
     const pack = mutateProbe(buildValidPack(), 'settlement-double-entry-integrity', { positiveControl: probe.positiveControl });
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(failingCheckIds(evaluation)).toContain('IV-CONTROLS');
   });
@@ -173,6 +180,8 @@ describe('integrated-validation-gate evaluator', () => {
     const evaluation = evaluateIntegratedValidationPack({
       packRaw: buildValidPack(),
       artifactHashProbe: (path) => ({ path, sha256: 'd'.repeat(64), byteLength: 128 }),
+      expectedCandidateSha: CANDIDATE_SHA,
+      expectedCandidateTreeHash: TREE_HASH,
       validatedAt: VALIDATED_AT
     });
     expect(evaluation.verdict).toBe('fail');
@@ -183,6 +192,8 @@ describe('integrated-validation-gate evaluator', () => {
     const evaluation = evaluateIntegratedValidationPack({
       packRaw: buildValidPack(),
       artifactHashProbe: () => null,
+      expectedCandidateSha: CANDIDATE_SHA,
+      expectedCandidateTreeHash: TREE_HASH,
       validatedAt: VALIDATED_AT
     });
     expect(evaluation.verdict).toBe('fail');
@@ -208,7 +219,7 @@ describe('integrated-validation-gate evaluator', () => {
     pack.probeResults = (pack.probeResults as Record<string, unknown>[]).map((result) =>
       result.probeId === probeId ? { ...result, status: 'fail' } : result
     );
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(failingCheckIds(evaluation)).toContain('IV-WAIVERS');
   });
@@ -232,7 +243,7 @@ describe('integrated-validation-gate evaluator', () => {
     pack.probeResults = (pack.probeResults as Record<string, unknown>[]).map((result) =>
       result.probeId === probeId ? { ...result, status: 'fail' } : result
     );
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('conditional');
     expect(evaluation.probeSummary.lawfullyWaivedCount).toBe(1);
   });
@@ -252,7 +263,7 @@ describe('integrated-validation-gate evaluator', () => {
         }
       ]
     });
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(failingCheckIds(evaluation)).toContain('IV-WAIVERS');
   });
@@ -274,7 +285,7 @@ describe('integrated-validation-gate evaluator', () => {
     pack.probeResults = (pack.probeResults as Record<string, unknown>[]).map((result) =>
       result.probeId === probeId ? { ...result, status: 'fail' } : result
     );
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(failingCheckIds(evaluation)).toContain('IV-WAIVERS');
   });
@@ -295,7 +306,7 @@ describe('integrated-validation-gate evaluator', () => {
     pack.probeResults = (pack.probeResults as Record<string, unknown>[]).map((result) =>
       result.probeId === probeId ? { ...result, status: 'fail' } : result
     );
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(failingCheckIds(evaluation)).toContain('IV-WAIVERS');
   });
@@ -304,7 +315,7 @@ describe('integrated-validation-gate evaluator', () => {
     const probe = buildProbeResult('rls-cross-tenant-isolation');
     (probe.nonVacuity as Record<string, unknown>).artifactRefs = ['artifacts/rls-cross-tenant-isolation/negative-raw.json'];
     const pack = mutateProbe(buildValidPack(), 'rls-cross-tenant-isolation', { nonVacuity: probe.nonVacuity });
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(failingCheckIds(evaluation)).toContain('IV-NONVACUITY');
   });
@@ -313,7 +324,7 @@ describe('integrated-validation-gate evaluator', () => {
     const probe = buildProbeResult('auth-control-plane-forced-rls');
     (probe.positiveControl as Record<string, unknown>).witnessArtifactRef = artifactRef('missing/positive-witness.json');
     const pack = mutateProbe(buildValidPack(), 'auth-control-plane-forced-rls', { positiveControl: probe.positiveControl });
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(failingCheckIds(evaluation)).toContain('IV-CONTROLS');
   });
@@ -338,7 +349,7 @@ describe('integrated-validation-gate evaluator', () => {
     pack.probeResults = (pack.probeResults as Record<string, unknown>[]).map((result) =>
       result.probeId === probeId ? probe : result
     );
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(failingCheckIds(evaluation)).toContain('IV-CONTROLS');
   });
@@ -352,7 +363,7 @@ describe('integrated-validation-gate evaluator', () => {
         dispositionArtifactRef: {}
       }]
     });
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(failingCheckIds(evaluation)).toContain('IV-KNOWNDEFECTS');
   });
@@ -360,28 +371,28 @@ describe('integrated-validation-gate evaluator', () => {
   it('negative: non-goals deviation fails closed (green scope containment)', () => {
     const pack = buildValidPack();
     (pack.nonGoals as Record<string, unknown>).certifies = 'production readiness and legal compliance';
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(failingCheckIds(evaluation)).toContain('IV-NONGOALS');
   });
 
   it('negative: missing RT-G24V-01 machinery defect disposition fails closed', () => {
     const pack = buildValidPack({ machineryDefectDispositions: [] });
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(failingCheckIds(evaluation)).toContain('IV-KNOWNDEFECTS');
   });
 
   it('negative: wrong schema fails closed', () => {
     const pack = buildValidPack({ schema: 'integrated-validation-pack/v0' });
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(failingCheckIds(evaluation)).toContain('IV-SCHEMA');
   });
 
   it('negative: probe without artifact references fails closed', () => {
     const pack = mutateProbe(buildValidPack(), 'migration-chain-integrity', { artifactRefs: [] });
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(failingCheckIds(evaluation)).toContain('IV-ARTIFACTS');
   });
@@ -389,7 +400,56 @@ describe('integrated-validation-gate evaluator', () => {
   it('negative: missing provenance command inventory fails closed', () => {
     const pack = buildValidPack();
     (pack.provenance as Record<string, unknown>).commandInventory = [];
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
+    expect(evaluation.verdict).toBe('fail');
+    expect(failingCheckIds(evaluation)).toContain('IV-PROVENANCE');
+  });
+
+
+  it('negative: externally expected candidate SHA mismatch fails closed', () => {
+    const evaluation = evaluateIntegratedValidationPack({
+      packRaw: buildValidPack(),
+      artifactHashProbe: hashProbe,
+      expectedCandidateSha: 'f'.repeat(40),
+      expectedCandidateTreeHash: TREE_HASH,
+      validatedAt: VALIDATED_AT
+    });
+    expect(evaluation.verdict).toBe('fail');
+    expect(failingCheckIds(evaluation)).toContain('IV-IDENTITY');
+  });
+
+  it('negative: externally expected candidate tree hash mismatch fails closed', () => {
+    const evaluation = evaluateIntegratedValidationPack({
+      packRaw: buildValidPack(),
+      artifactHashProbe: hashProbe,
+      expectedCandidateSha: CANDIDATE_SHA,
+      expectedCandidateTreeHash: 'e'.repeat(40),
+      validatedAt: VALIDATED_AT
+    });
+    expect(evaluation.verdict).toBe('fail');
+    expect(failingCheckIds(evaluation)).toContain('IV-IDENTITY');
+  });
+
+  it('negative: missing external candidate input provenance fails closed', () => {
+    const pack = buildValidPack();
+    delete (pack.provenance as Record<string, unknown>).externalCandidateInput;
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
+    expect(evaluation.verdict).toBe('fail');
+    expect(failingCheckIds(evaluation)).toContain('IV-PROVENANCE');
+  });
+
+  it('negative: dirty checkout state fails closed', () => {
+    const pack = buildValidPack();
+    ((pack.provenance as Record<string, unknown>).checkoutState as Record<string, unknown>).worktreeDirty = true;
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
+    expect(evaluation.verdict).toBe('fail');
+    expect(failingCheckIds(evaluation)).toContain('IV-PROVENANCE');
+  });
+
+  it('negative: malformed checkout state fails closed', () => {
+    const pack = buildValidPack();
+    (pack.provenance as Record<string, unknown>).checkoutState = {};
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(failingCheckIds(evaluation)).toContain('IV-PROVENANCE');
   });
@@ -398,7 +458,7 @@ describe('integrated-validation-gate evaluator', () => {
 describe('inconclusive execution semantics (CTO 88d16ce placement doctrine)', () => {
   it('inconclusive probe execution fails closed — timeout/unexecuted evidence is non-evidence', () => {
     const pack = mutateProbe(buildValidPack(), 'migration-upgrade-path-replay', { status: 'inconclusive' });
-    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, validatedAt: VALIDATED_AT });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
     expect(evaluation.verdict).toBe('fail');
     expect(
       evaluation.findings.some(
