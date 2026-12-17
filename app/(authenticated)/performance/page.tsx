@@ -8,6 +8,20 @@ import { performanceCategoryColors, performanceCategoryWeights, type Performance
 import { formatCents } from '@/lib/lifecycle';
 
 const categories = Object.keys(performanceCategoryWeights) as PerformanceCategory[];
+const periodTypeOptions = [
+  ['rolling_90', 'Rolling 90 days'],
+  ['rolling_30', 'Rolling 30 days'],
+  ['rolling_180', 'Rolling 180 days'],
+  ['rolling_365', 'Rolling 365 days'],
+  ['calendar_month', 'Calendar month'],
+  ['calendar_quarter', 'Calendar quarter'],
+  ['year_to_date', 'Year to date'],
+  ['lifetime', 'Lifetime']
+] as const;
+
+function periodTypeLabel(periodType: string) {
+  return periodTypeOptions.find(([value]) => value === periodType)?.[1] ?? periodType.replaceAll('_', ' ');
+}
 const validDate = /^\d{4}-\d{2}-\d{2}$/;
 
 function numeric(value: unknown) { return Number(value ?? 0); }
@@ -64,8 +78,9 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
   const params = await searchParams;
   const context = await requireManagementContext('performance.read');
   const requestedPeriod = validDate.test(params.periodEnd ?? '') ? params.periodEnd! : null;
+  const periodType = periodTypeOptions.some(([value]) => value === params.periodType) ? params.periodType! : 'rolling_90';
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const latestPeriod = await db.query<{ period_end: string | null }>(`select max(period_end)::text period_end from performance_score_snapshots where organization_id=$1 and subject_type='contractor'`, [context.organizationId]);
+    const latestPeriod = await db.query<{ period_end: string | null }>(`select max(period_end)::text period_end from performance_score_snapshots where organization_id=$1 and subject_type='contractor' and period_type=$2`, [context.organizationId, periodType]);
     const periodEnd = requestedPeriod ?? latestPeriod.rows[0]?.period_end ?? null;
     const snapshots = periodEnd ? await db.query<SnapshotRow>(
       `select ss.id snapshot_id,ss.contractor_id,c.legal_name,ss.period_end::text,ss.final_score::text,ss.raw_score::text,ss.grade,ss.classification,ss.rating_status,ss.coverage_percent::text,ss.safety_ceiling::text,
@@ -74,9 +89,9 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
         (select string_agg(distinct eu.unit_type, ',' order by eu.unit_type) from equipment_assignments ea join equipment_units eu on eu.id=ea.equipment_unit_id and eu.organization_id=ea.organization_id where ea.organization_id=ss.organization_id and ea.contractor_id=ss.contractor_id and ea.status='active') equipment_types,
         greatest(0, current_date - coalesce(c.activated_at::date, c.created_at::date))::text tenure_days
        from performance_score_snapshots ss join contractors c on c.id=ss.contractor_id and c.organization_id=ss.organization_id
-       where ss.organization_id=$1 and ss.subject_type='contractor' and ss.period_end=$2::date
+       where ss.organization_id=$1 and ss.subject_type='contractor' and ss.period_type=$3 and ss.period_end=$2::date
        order by ss.final_score asc nulls last,c.legal_name`,
-      [context.organizationId, periodEnd]
+      [context.organizationId, periodEnd, periodType]
     ) : { rows: [] as SnapshotRow[] };
     const snapshotIds = snapshots.rows.map((row) => row.snapshot_id);
     const categoryRows = snapshotIds.length ? await db.query<{ snapshot_id: string; category_code: PerformanceCategory; score: string | null; complete_metrics: string; total_metrics: string }>(
@@ -88,22 +103,22 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
     ) : { rows: [] as { snapshot_id: string; category_code: PerformanceCategory; score: string | null; complete_metrics: string; total_metrics: string }[] };
     const trend = await db.query<{ period_end: string; average_score: string | null; average_coverage: string }>(
       `select period_end::text,avg(final_score)::text average_score,avg(coverage_percent)::text average_coverage
-       from performance_score_snapshots where organization_id=$1 and subject_type='contractor' group by period_end order by period_end`,
-      [context.organizationId]
+       from performance_score_snapshots where organization_id=$1 and subject_type='contractor' and period_type=$2 group by period_end order by period_end`,
+      [context.organizationId, periodType]
     );
     const coaching = await db.query<{ open: string; overdue: string }>(`select count(*) filter(where status in ('open','in_progress','overdue'))::text open,count(*) filter(where status='overdue' or (status in ('open','in_progress') and target_completion_date < current_date))::text overdue from performance_coaching_plans where organization_id=$1`, [context.organizationId]);
     const disputes = await db.query<{ open: string }>(`select count(*) filter(where status in ('submitted','acknowledged','initial_review','complex_extension','appeal_requested','appeal_review'))::text open from performance_score_disputes where organization_id=$1`, [context.organizationId]);
     const ingestion = await db.query<{ provider: string; status: string; completed_at: string | null; rows_read: string; rows_inserted: string; rows_duplicate: string }>(`select provider,status,completed_at::text,rows_read::text,rows_inserted::text,rows_duplicate::text from performance_ingestion_runs where organization_id=$1 order by created_at desc limit 1`, [context.organizationId]);
-    const safetyAlerts = periodEnd ? await db.query<{ count: string }>(`select count(*)::text count from performance_score_snapshots where organization_id=$1 and subject_type='contractor' and period_end=$2::date and rating_status='safety_review_required'`, [context.organizationId, periodEnd]) : { rows: [{ count: '0' }] };
-    const periods = await db.query<{ period_end: string }>(`select distinct period_end::text from performance_score_snapshots where organization_id=$1 and subject_type='contractor' order by period_end desc limit 12`, [context.organizationId]);
+    const safetyAlerts = periodEnd ? await db.query<{ count: string }>(`select count(*)::text count from performance_score_snapshots where organization_id=$1 and subject_type='contractor' and period_type=$3 and period_end=$2::date and rating_status='safety_review_required'`, [context.organizationId, periodEnd, periodType]) : { rows: [{ count: '0' }] };
+    const periods = await db.query<{ period_end: string }>(`select distinct period_end::text from performance_score_snapshots where organization_id=$1 and subject_type='contractor' and period_type=$2 order by period_end desc limit 12`, [context.organizationId, periodType]);
     const movement = periodEnd ? await db.query<MovementRow>(
       `with ordered as (
          select contractor_id,period_end,final_score,lag(final_score) over(partition by contractor_id order by period_end) previous_score
-         from performance_score_snapshots where organization_id=$1 and subject_type='contractor' and period_end<=$2::date
+         from performance_score_snapshots where organization_id=$1 and subject_type='contractor' and period_type=$3 and period_end<=$2::date
        ) select contractor_id,period_end::text,final_score::text,previous_score::text from ordered where period_end=$2::date`,
-      [context.organizationId, periodEnd]
+      [context.organizationId, periodEnd, periodType]
     ) : { rows: [] as MovementRow[] };
-    const ratedDrivers = periodEnd ? await db.query<CountRow>(`select count(*)::text count from performance_score_snapshots where organization_id=$1 and subject_type='driver' and period_end=$2::date`, [context.organizationId, periodEnd]) : { rows: [{ count: '0' }] };
+    const ratedDrivers = periodEnd ? await db.query<CountRow>(`select count(*)::text count from performance_score_snapshots where organization_id=$1 and subject_type='driver' and period_type=$3 and period_end=$2::date`, [context.organizationId, periodEnd, periodType]) : { rows: [{ count: '0' }] };
     const metricRates = periodEnd ? await db.query<MetricRateRow>(
       `select metric_code,sum(numerator)::text numerator,sum(denominator)::text denominator
        from performance_metric_observations
@@ -231,7 +246,7 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
 
   return <div className="space-y-7">
     <PageHeader
-      eyebrow={<><Pill tone="amber">Synthetic modeling only</Pill><Pill tone="red">no automated adverse action</Pill><Pill tone="cyan">{data.periodEnd ?? 'no calculated period'}</Pill></>}
+      eyebrow={<><Pill tone="amber">Synthetic modeling only</Pill><Pill tone="red">no automated adverse action</Pill><Pill tone="cyan">{periodType === 'rolling_90' ? 'rolling 90-day primary' : `${periodTypeLabel(periodType).toLowerCase()} auxiliary`} · {data.periodEnd ?? 'no calculated period'}</Pill></>}
       title="Performance Intelligence"
       description="Explainable driver and contracting-business scorecards. This proprietary synthetic model is not an FMCSA, CSA, SMS, insurance or government rating and cannot by itself trigger termination, repossession, compensation withholding or other adverse action."
       actions={<><Link className={secondaryButtonClass} href="/performance/analytics">Profitability analytics<ArrowUpRight className="h-4 w-4" /></Link><Link className={secondaryButtonClass} href="/performance/operations">Operations center<ArrowUpRight className="h-4 w-4" /></Link><Link className={secondaryButtonClass} href="/performance/screening">Screening</Link><Link className={secondaryButtonClass} href="/performance/policy">Policy workspace<ArrowUpRight className="h-4 w-4" /></Link><Link className={secondaryButtonClass} href="/performance/design-system">Design reference</Link></>}
@@ -258,7 +273,7 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
     </section>
 
     <section className="grid gap-5 xl:grid-cols-[1.1fr_.9fr]">
-      <Card title="Monthly fleet score trend" subtitle="Average contractor-business score by immutable monthly snapshot; missing data is excluded rather than converted to zero.">
+      <Card title={`${periodTypeLabel(periodType)} fleet score trend`} subtitle={`Average contractor-business score by immutable ${periodTypeLabel(periodType).toLowerCase()} snapshot; missing data is excluded rather than converted to zero.`}>
         <PerformanceTrendChart points={trendPoints} />
       </Card>
       <Card title="Distribution and data provenance" subtitle="Grade mix and latest synthetic ingestion evidence.">
@@ -275,6 +290,7 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
             <div className="flex items-start gap-3"><DatabaseZap className="mt-0.5 h-5 w-5 text-cyan" /><div><h3 className="font-semibold">Latest ingestion run</h3>{data.ingestion ? <p className="mt-1 text-sm text-muted">{data.ingestion.provider}: {data.ingestion.status}; {data.ingestion.rows_inserted}/{data.ingestion.rows_read} rows accepted, {data.ingestion.rows_duplicate} duplicates merged. Dry-run synthetic fixture only.</p> : <p className="mt-1 text-sm text-muted">No ingestion run has been recorded.</p>}</div></div>
           </div>
           <form className="flex flex-wrap items-end gap-2" method="get">
+            <label className="text-sm font-semibold">Score window<select name="periodType" defaultValue={periodType} className="input-compact mt-1 block min-w-36">{periodTypeOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}<option disabled>Current week — granular source required</option><option disabled>Previous week — granular source required</option><option disabled>Custom range — month-aligned source required</option></select></label>
             <label className="text-sm font-semibold">Period<select name="periodEnd" defaultValue={data.periodEnd ?? ''} className="input-compact mt-1 block min-w-40">{data.periods.map((period) => <option key={period.period_end} value={period.period_end}>{period.period_end}</option>)}</select></label>
             <label className="text-sm font-semibold">Data quality/status<select name="rating" defaultValue={ratingFilter} className="input-compact mt-1 block min-w-40"><option value="all">All statuses</option><option value="standard">Standard</option><option value="provisional">Provisional</option><option value="insufficient_data">Insufficient data</option><option value="safety_review_required">Safety review</option><option value="disputed">Disputed</option></select></label>
             <label className="text-sm font-semibold">Driver type<select name="driverType" defaultValue={driverTypeFilter} className="input-compact mt-1 block min-w-40"><option value="all">All driver types</option><option value="company_driver">Company driver</option><option value="owner_operator">Owner-operator</option><option value="lease_purchase_contractor">Lease-purchase contractor</option><option value="contractor_owned_tractor">Contractor-owned tractor</option><option value="additional_contractor_driver">Additional contractor driver</option><option value="team_driver">Team driver</option></select></label>
@@ -284,7 +300,7 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
             <label className="text-sm font-semibold">Contractor filter<input name="q" defaultValue={params.q ?? ''} className="input-compact mt-1 block min-w-40" placeholder="Name contains" /></label>
             <button className={secondaryButtonClass} type="submit">Apply</button>
           </form>
-          <p className="text-xs text-muted">Filters affect visible contractor-business rows, category averages, distribution, heatmap and cohort comparisons. Dispatcher and program filters require authoritative production source mappings that are not present in the synthetic performance fixture and are therefore not fabricated.</p>
+          <p className="text-xs text-muted">Filters affect visible contractor-business rows, category averages, distribution, heatmap and cohort comparisons. Dispatcher and program filters require authoritative production source mappings that are not present in the synthetic performance fixture and are therefore not fabricated. Current-week, previous-week and non-month-aligned custom windows are intentionally disabled rather than fabricated from monthly-grain synthetic evidence.</p>
         </div>
       </Card>
     </section>
@@ -386,20 +402,20 @@ export default async function PerformanceCommandCenterPage({ searchParams }: { s
     </section>
 
     <Card title="Driver-level latest snapshots" subtitle="Individual behavior is separated from business performance.">
-      <DriverSnapshotStrip organizationId={context.organizationId} periodEnd={data.periodEnd} />
+      <DriverSnapshotStrip organizationId={context.organizationId} periodEnd={data.periodEnd} periodType={periodType} />
     </Card>
   </div>;
 }
 
-async function DriverSnapshotStrip({ organizationId, periodEnd }: { organizationId: string; periodEnd: string | null }) {
+async function DriverSnapshotStrip({ organizationId, periodEnd, periodType }: { organizationId: string; periodEnd: string | null; periodType: string }) {
   if (!periodEnd) return <p className="text-sm text-muted">No driver snapshots are available.</p>;
   const rows = await withDbContext({ actorType: 'management', organizationId }, async (db) => db.query<{
     snapshot_id: string; display_name: string; driver_type: string; legal_name: string; final_score: string | null; grade: string | null; rating_status: string; coverage_percent: string;
   }>(
     `select ss.id snapshot_id,d.display_name,d.driver_type,c.legal_name,ss.final_score::text,ss.grade,ss.rating_status,ss.coverage_percent::text
      from performance_score_snapshots ss join performance_drivers d on d.id=ss.driver_id and d.organization_id=ss.organization_id left join contractors c on c.id=d.contractor_id and c.organization_id=d.organization_id
-     where ss.organization_id=$1 and ss.subject_type='driver' and ss.period_end=$2::date order by ss.final_score asc nulls last limit 60`,
-    [organizationId, periodEnd]
+     where ss.organization_id=$1 and ss.subject_type='driver' and ss.period_type=$3 and ss.period_end=$2::date order by ss.final_score asc nulls last limit 60`,
+    [organizationId, periodEnd, periodType]
   ));
   return <DataTable caption="Driver performance snapshots" tableKey="driver-performance-snapshots" headers={['Driver','Type','Business','Score','Grade/status','Coverage','Open']} rows={rows.rows.map((row) => [
     row.display_name,

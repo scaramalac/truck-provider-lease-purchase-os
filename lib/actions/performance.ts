@@ -8,6 +8,7 @@ import { requireContractorContext, requirePermission } from '@/lib/auth/guard';
 import { auditLog, objectHash } from '@/lib/audit';
 import { withDbContext } from '@/lib/db';
 import { performanceCategoryWeights } from '@/lib/performance/scoring';
+import { assertSafePerformanceDataQualityRules, validatePerformancePolicyConfiguration } from '@/lib/performance/policy-config';
 
 const uuid = z.string().uuid();
 const returnPathSchema = z.string().max(300).refine((value) => value.startsWith('/performance'), 'invalid return path');
@@ -161,28 +162,75 @@ export async function createPerformancePolicyDraftAction(formData: FormData) {
       major: numericField(formData, 'ceiling:major', Number(sourceRow.safety_ceilings.major ?? 59), { min: 0, max: 100 }),
       critical: numericField(formData, 'ceiling:critical', Number(sourceRow.safety_ceilings.critical ?? 39), { min: 0, max: 100 })
     };
+    const exposureRequirements: Record<string, unknown> = {
+      ...sourceRow.exposure_requirements,
+      minimumElapsedDays: numericField(formData, 'exposure:minimumElapsedDays', Number(sourceRow.exposure_requirements.minimumElapsedDays ?? 21), { min: 1, max: 365 }),
+      standardCoveragePercent: numericField(formData, 'quality:standardCoveragePercent', Number(sourceRow.exposure_requirements.standardCoveragePercent ?? 85), { min: 50, max: 100 }),
+      provisionalCoveragePercent: numericField(formData, 'quality:provisionalCoveragePercent', Number(sourceRow.exposure_requirements.provisionalCoveragePercent ?? 70), { min: 0, max: 100 })
+    };
+    if (Number(exposureRequirements.provisionalCoveragePercent) >= Number(exposureRequirements.standardCoveragePercent)) {
+      throw new Error('provisional coverage threshold must be below the standard coverage threshold');
+    }
+    const applicableSubjectTypes = ['driver', 'contractor'].filter((subject) => formData.get(`population:subject:${subject}`) === 'on');
+    if (applicableSubjectTypes.length === 0) throw new Error('at least one performance subject population must remain applicable');
+    const driverTypeChoices = ['company_driver','owner_operator','lease_purchase_contractor','contractor_owned_tractor','additional_contractor_driver','team_driver'];
+    const applicableDriverTypes = driverTypeChoices.filter((driverType) => formData.get(`population:driver:${driverType}`) === 'on');
+    if (applicableSubjectTypes.includes('driver') && applicableDriverTypes.length === 0) throw new Error('at least one driver population must remain applicable when driver scoring is enabled');
+    exposureRequirements.applicableSubjectTypes = applicableSubjectTypes;
+    exposureRequirements.applicableDriverTypes = applicableDriverTypes;
+    const recencyWeights: Record<string, unknown> = {
+      ...sourceRow.recency_weights,
+      lookbackDays: numericField(formData, 'recency:lookbackDays', Number(sourceRow.recency_weights.lookbackDays ?? 90), { min: 30, max: 365 }),
+      days0To30: numericField(formData, 'recency:days0To30', Number(sourceRow.recency_weights.days0To30 ?? 1), { min: 0, max: 1 }),
+      days31To60: numericField(formData, 'recency:days31To60', Number(sourceRow.recency_weights.days31To60 ?? 0.75), { min: 0, max: 1 }),
+      days61To90: numericField(formData, 'recency:days61To90', Number(sourceRow.recency_weights.days61To90 ?? 0.5), { min: 0, max: 1 }),
+      days91Plus: numericField(formData, 'recency:days91Plus', Number(sourceRow.recency_weights.days91Plus ?? 0.25), { min: 0, max: 1 })
+    };
+    if (!(Number(recencyWeights.days0To30) >= Number(recencyWeights.days31To60) && Number(recencyWeights.days31To60) >= Number(recencyWeights.days61To90) && Number(recencyWeights.days61To90) >= Number(recencyWeights.days91Plus))) {
+      throw new Error('recency weights must be non-increasing for older periods');
+    }
+    const dataQualityRules: Record<string, unknown> = {
+      ...sourceRow.data_quality_rules,
+      missingData: 'provisional_or_insufficient',
+      noPerfectScoreForOutages: true,
+      outageExposureHandling: 'exclude_unverified_numerator_and_denominator',
+      duplicateEventHandling: 'merge_canonical_before_scoring',
+      protectedEventHandling: 'exclude_from_score'
+    };
+    validatePerformancePolicyConfiguration({ categoryWeights, safetyCeilings, exposureRequirements, recencyWeights });
+    assertSafePerformanceDataQualityRules(dataQualityRules);
     const version = await db.query<{ id: string }>(
       `insert into performance_scorecard_policy_versions(organization_id,policy_id,version_number,status,effective_from,category_weights,safety_ceilings,exposure_requirements,recency_weights,data_quality_rules,prohibited_use_rules,config_hash,created_by)
        values($1,$2,$3,'draft',$4::date,$5::jsonb,$6::jsonb,$7::jsonb,$8::jsonb,$9::jsonb,$10::jsonb,'pending',$11) returning id`,
-      [context.organizationId, sourceRow.policy_id, Number(next.rows[0]!.next), parsed.effectiveFrom, JSON.stringify(categoryWeights), JSON.stringify(safetyCeilings), JSON.stringify(sourceRow.exposure_requirements), JSON.stringify(sourceRow.recency_weights), JSON.stringify(sourceRow.data_quality_rules), JSON.stringify(sourceRow.prohibited_use_rules), context.session.userId]
+      [context.organizationId, sourceRow.policy_id, Number(next.rows[0]!.next), parsed.effectiveFrom, JSON.stringify(categoryWeights), JSON.stringify(safetyCeilings), JSON.stringify(exposureRequirements), JSON.stringify(recencyWeights), JSON.stringify(dataQualityRules), JSON.stringify(sourceRow.prohibited_use_rules), context.session.userId]
     );
     const newVersionId = version.rows[0]!.id;
     const definitions = await db.query<{
       id: string; category_code: string; metric_code: string; display_name: string; max_points: string; direction: string; exposure_type: string; standard_exposure_unit: string; target_rate: string; zero_threshold: string; minimum_exposure: string; severity_weight_map: unknown; enabled: boolean; display_order: number;
     }>(`select * from performance_metric_definitions where organization_id=$1 and policy_version_id=$2 order by display_order,metric_code`, [context.organizationId, parsed.sourceVersionId]);
+    const metricConfigurations: Array<Record<string, unknown>> = [];
     for (const definition of definitions.rows) {
       const prefix = `metric:${definition.metric_code}`;
+      const metricConfiguration = {
+        metricCode: definition.metric_code,
+        maxPoints: numericField(formData, `${prefix}:maxPoints`, Number(definition.max_points), { min: 0.0001, max: 100 }),
+        targetRate: numericField(formData, `${prefix}:targetRate`, Number(definition.target_rate)),
+        zeroThreshold: numericField(formData, `${prefix}:zeroThreshold`, Number(definition.zero_threshold)),
+        minimumExposure: numericField(formData, `${prefix}:minimumExposure`, Number(definition.minimum_exposure), { min: 0 }),
+        enabled: formData.get(`${prefix}:enabled`) === 'on'
+      };
+      metricConfigurations.push(metricConfiguration);
       await db.query(
         `insert into performance_metric_definitions(organization_id,policy_version_id,category_code,metric_code,display_name,max_points,direction,exposure_type,standard_exposure_unit,target_rate,zero_threshold,minimum_exposure,severity_weight_map,enabled,display_order)
          values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::jsonb,$14,$15)`,
         [
           context.organizationId, newVersionId, definition.category_code, definition.metric_code, definition.display_name,
-          numericField(formData, `${prefix}:maxPoints`, Number(definition.max_points), { min: 0.0001, max: 100 }),
+          metricConfiguration.maxPoints,
           definition.direction, definition.exposure_type, definition.standard_exposure_unit,
-          numericField(formData, `${prefix}:targetRate`, Number(definition.target_rate)),
-          numericField(formData, `${prefix}:zeroThreshold`, Number(definition.zero_threshold)),
-          numericField(formData, `${prefix}:minimumExposure`, Number(definition.minimum_exposure), { min: 0 }),
-          JSON.stringify(definition.severity_weight_map ?? {}), formData.get(`${prefix}:enabled`) === 'on', definition.display_order
+          metricConfiguration.targetRate,
+          metricConfiguration.zeroThreshold,
+          metricConfiguration.minimumExposure,
+          JSON.stringify(definition.severity_weight_map ?? {}), metricConfiguration.enabled, definition.display_order
         ]
       );
     }
@@ -190,7 +238,7 @@ export async function createPerformancePolicyDraftAction(formData: FormData) {
     for (const row of copied.rows) {
       if (Math.abs(Number(row.total) - Number(categoryWeights[row.category_code] ?? 0)) > 0.0001) throw new Error(`enabled metric points for ${row.category_code} must equal category weight`);
     }
-    const configHash = hash({ categoryWeights, safetyCeilings, metrics: definitions.rows.map((row) => row.metric_code).sort(), effectiveFrom: parsed.effectiveFrom });
+    const configHash = hash({ categoryWeights, safetyCeilings, exposureRequirements, recencyWeights, dataQualityRules, metrics: metricConfigurations, effectiveFrom: parsed.effectiveFrom });
     await db.query(`update performance_scorecard_policy_versions set config_hash=$3 where organization_id=$1 and id=$2`, [context.organizationId, newVersionId, configHash]);
     return newVersionId;
   });
@@ -203,9 +251,11 @@ export async function transitionPerformancePolicyVersionAction(formData: FormDat
   const context = await requirePermission('performance.manage');
   const parsed = z.object({ policyVersionId: uuid, transition: z.enum(['submit','approve_synthetic','reject']) }).parse(Object.fromEntries(formData));
   const updated = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const existing = await db.query<{ status: string; created_by: string | null }>(`select status,created_by from performance_scorecard_policy_versions where organization_id=$1 and id=$2`, [context.organizationId, parsed.policyVersionId]);
+    const existing = await db.query<{ status: string; created_by: string | null; category_weights: Record<string, number>; safety_ceilings: Record<string, number>; exposure_requirements: Record<string, unknown>; recency_weights: Record<string, unknown>; data_quality_rules: Record<string, unknown> }>(`select status,created_by,category_weights,safety_ceilings,exposure_requirements,recency_weights,data_quality_rules from performance_scorecard_policy_versions where organization_id=$1 and id=$2`, [context.organizationId, parsed.policyVersionId]);
     const row = existing.rows[0];
     if (!row) throw new Error('performance policy version not found');
+    validatePerformancePolicyConfiguration({ categoryWeights: row.category_weights, safetyCeilings: row.safety_ceilings, exposureRequirements: row.exposure_requirements, recencyWeights: row.recency_weights });
+    assertSafePerformanceDataQualityRules(row.data_quality_rules);
     if (parsed.transition === 'submit' && row.status !== 'draft') throw new Error('only draft policy versions can be submitted');
     if (['submit','approve_synthetic'].includes(parsed.transition)) {
       const consistency = await db.query<{ weight_total: string; mismatched_categories: string; enabled_total: string }>(

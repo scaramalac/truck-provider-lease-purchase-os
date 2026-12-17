@@ -108,7 +108,9 @@ Where unknown applicable metrics remain, lower and upper possible score bounds a
 
 ### Recency and snapshots
 
-Rolling 90 days is the default primary period. Severity-based verified adverse events use configurable recency weights of 100% for 0–30 days, 75% for 31–60 days and 50% for 61–90 days, with corresponding exposure handling. Historical snapshots are immutable. Corrections generate new adjudication/calculation versions or clearly identified restatements; they never silently rewrite history.
+Rolling 90 days is the default primary period. Severity-based verified adverse events use configurable recency weights of 100% for 0–30 days, 75% for 31–60 days, 50% for 61–90 days and 25% for 91+ days in extended lookbacks, with corresponding exposure-denominator weighting. The synthetic pipeline calculates immutable monthly, rolling 30/90/180/365-day, calendar-quarter, year-to-date and lifetime snapshots from the same canonical monthly observations. Current-week, previous-week and non-month-aligned custom windows are not fabricated from monthly-grain evidence; they require sufficiently granular authorized source data before an official rating can exist. Historical snapshots are immutable. Corrections generate new adjudication/calculation versions or clearly identified restatements; they never silently rewrite history.
+
+Policy versions also carry configurable minimum elapsed exposure, standard/provisional coverage thresholds and applicable subject/driver populations. Unsafe configurations are rejected server-side: category weights must total 100, more severe safety ceilings cannot exceed less severe ceilings, recency weights cannot increase with age, coverage thresholds cannot invert, and missing-data/duplicate/protected-event handling cannot be weakened.
 
 ## 5. Canonical incidents, adjudication and deduplication
 

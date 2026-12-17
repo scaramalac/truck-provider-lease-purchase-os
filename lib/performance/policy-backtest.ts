@@ -9,6 +9,8 @@ import {
   type PerformanceCategory,
   type PerformanceMetricDefinition
 } from './scoring';
+import { combineRollingObservations } from './calculation-service';
+import { assertSafePerformanceDataQualityRules } from './policy-config';
 
 type VersionConfigRow = {
   id: string;
@@ -16,6 +18,9 @@ type VersionConfigRow = {
   status: string;
   category_weights: Record<string, number>;
   safety_ceilings: Record<string, number>;
+  exposure_requirements: Record<string, unknown>;
+  recency_weights: Record<string, unknown>;
+  data_quality_rules: Record<string, unknown>;
 };
 
 type DefinitionRow = {
@@ -32,7 +37,10 @@ type DefinitionRow = {
 };
 
 type ObservationRow = {
-  contractor_id: string;
+  contractor_id: string | null;
+  driver_id: string | null;
+  subject_type: 'driver' | 'contractor';
+  source_references: unknown;
   legal_name: string;
   metric_code: string;
   period_start: string;
@@ -83,6 +91,16 @@ function ceilingForLevel(level: string, ceilings: Record<string, number>) {
   return Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : fallback;
 }
 
+function configuredPositiveNumber(configuration: Record<string, unknown>, key: string, fallback: number): number {
+  const value = Number(configuration[key]);
+  return Number.isFinite(value) && value > 0 ? value : fallback;
+}
+
+function configuredStringArray(configuration: Record<string, unknown>, key: string): string[] {
+  const value = configuration[key];
+  return Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === 'string') : [];
+}
+
 export async function backtestPerformancePolicyVersion(
   db: PoolClient,
   organizationId: string,
@@ -91,11 +109,12 @@ export async function backtestPerformancePolicyVersion(
 ): Promise<PolicyBacktestResult> {
   const subjectType = options.subjectType ?? 'contractor';
   const versionResult = await db.query<VersionConfigRow>(
-    `select id,version_number,status,category_weights,safety_ceilings from performance_scorecard_policy_versions where organization_id=$1 and id=$2`,
+    `select id,version_number,status,category_weights,safety_ceilings,exposure_requirements,recency_weights,data_quality_rules from performance_scorecard_policy_versions where organization_id=$1 and id=$2`,
     [organizationId, policyVersionId]
   );
   const version = versionResult.rows[0];
   if (!version) throw new Error('performance policy version not found');
+  assertSafePerformanceDataQualityRules(version.data_quality_rules);
 
   const definitionsResult = await db.query<DefinitionRow>(
     `select category_code,metric_code,display_name,max_points::float8,direction,exposure_type,standard_exposure_unit::float8,target_rate::float8,zero_threshold::float8,minimum_exposure::float8
@@ -117,28 +136,39 @@ export async function backtestPerformancePolicyVersion(
   }));
   const warnings: string[] = [];
   if (definitions.length === 0) warnings.push('Selected policy version has no enabled metrics.');
+  const applicableSubjectTypes = configuredStringArray(version.exposure_requirements, 'applicableSubjectTypes');
+  if (applicableSubjectTypes.length > 0 && !applicableSubjectTypes.includes(subjectType)) {
+    return { versionId: version.id, versionNumber: version.version_number, periodStart: null, periodEnd: null, rows: [], warnings: [...warnings, `Selected policy population excludes ${subjectType} subjects.`] };
+  }
 
   const period = options.periodEnd
     ? { rows: [{ period_end: options.periodEnd }] }
     : await db.query<{ period_end: string }>(
-        `select max(period_end)::text period_end from performance_metric_observations where organization_id=$1 and subject_type=$2`,
+        `select max(period_end)::text period_end from performance_metric_observations where organization_id=$1 and subject_type=$2 and period_type='calendar_month'`,
         [organizationId, subjectType]
       );
   const periodEnd = period.rows[0]?.period_end ?? null;
   if (!periodEnd) return { versionId: version.id, versionNumber: version.version_number, periodStart: null, periodEnd: null, rows: [], warnings: [...warnings, 'No synthetic metric observations exist for the selected population.'] };
 
-  const observations = await db.query<ObservationRow>(
-    `select o.contractor_id,c.legal_name,o.metric_code,o.period_start::text,o.period_end::text,o.numerator::text,o.denominator::text,o.confidence_status,o.applicable,o.exclusion_reason
+  const sourceObservations = await db.query<ObservationRow>(
+    `select o.contractor_id,o.driver_id,o.subject_type,o.source_references,c.legal_name,o.metric_code,o.period_start::text,o.period_end::text,o.numerator::text,o.denominator::text,o.confidence_status,o.applicable,o.exclusion_reason
        from performance_metric_observations o
        join contractors c on c.id=o.contractor_id and c.organization_id=o.organization_id
-      where o.organization_id=$1 and o.subject_type=$2 and o.period_end=$3::date
+      where o.organization_id=$1 and o.subject_type=$2 and o.period_type='calendar_month' and o.period_end<=$3::date
       order by c.legal_name,o.metric_code`,
     [organizationId, subjectType, periodEnd]
   );
+  const legalNameByContractor = new Map(sourceObservations.rows.map((row) => [row.contractor_id, row.legal_name]));
+  const lookbackDays = Number(version.recency_weights.lookbackDays ?? 90);
+  const lookbackMonths = Math.max(1, Math.min(12, Math.ceil((Number.isFinite(lookbackDays) && lookbackDays > 0 ? lookbackDays : 90) / 30)));
+  const observations = combineRollingObservations(sourceObservations.rows, periodEnd, lookbackMonths, version.recency_weights).map((row) => ({
+    ...row,
+    legal_name: legalNameByContractor.get(row.contractor_id ?? '') ?? 'Unknown contractor'
+  })) satisfies ObservationRow[];
 
   const weights = policyWeights(version.category_weights ?? {});
   const groups = new Map<string, ObservationRow[]>();
-  for (const row of observations.rows) {
+  for (const row of observations) {
     if (!row.contractor_id) continue;
     groups.set(row.contractor_id, [...(groups.get(row.contractor_id) ?? []), row]);
   }
@@ -154,8 +184,10 @@ export async function backtestPerformancePolicyVersion(
         denominator: numeric(source.denominator),
         applicable: source.applicable,
         confidenceStatus: source.confidence_status,
+        periodStart: source.period_start,
+        periodEnd: source.period_end,
         ...(source.exclusion_reason ? { exclusionReason: source.exclusion_reason } : {})
-      } : { numerator: null, denominator: null, confidenceStatus: 'missing_source_data' });
+      } : { numerator: null, denominator: null, confidenceStatus: 'missing_source_data' }, configuredPositiveNumber(version.exposure_requirements, 'minimumElapsedDays', 21));
     });
     const categories = (Object.keys(performanceCategoryWeights) as PerformanceCategory[]).map((category) => {
       const assessment = calculateCategoryScore(category, calculations);
@@ -171,7 +203,12 @@ export async function backtestPerformancePolicyVersion(
       .filter((gate) => ['review_required', 'active', 'temporarily_restricted'].includes(gate.status))
       .map((gate) => ceilingForLevel(gate.gate_level, version.safety_ceilings ?? {}));
     const ceiling = activeCeilings.length ? Math.min(...activeCeilings) : 100;
-    const composite = calculateComposite({ categories, activeSafetyCeiling: ceiling });
+    const composite = calculateComposite({
+      categories,
+      activeSafetyCeiling: ceiling,
+      standardCoveragePercent: Number(version.exposure_requirements.standardCoveragePercent ?? 85),
+      provisionalCoveragePercent: Number(version.exposure_requirements.provisionalCoveragePercent ?? 70)
+    });
     rows.push({
       contractorId,
       legalName: first.legal_name,
@@ -187,7 +224,7 @@ export async function backtestPerformancePolicyVersion(
 
   rows.sort((a, b) => a.legalName.localeCompare(b.legalName));
   if (subjectType === 'driver') warnings.push('Driver backtesting uses contractor-linked observations in this schema only when present; driver population backtesting is not yet independently parameterized.');
-  return { versionId: version.id, versionNumber: version.version_number, periodStart: observations.rows[0]?.period_start ?? null, periodEnd, rows, warnings };
+  return { versionId: version.id, versionNumber: version.version_number, periodStart: observations[0]?.period_start ?? null, periodEnd, rows, warnings };
 }
 
 export function comparePolicyBacktests(baseline: PolicyBacktestRow[], candidate: PolicyBacktestRow[]) {
