@@ -1,0 +1,22 @@
+# Compliance V5 source-ready addenda currentness evidence
+generated_utc: 2026-12-17T07:25:38Z
+reviewed_head: 39251765d6dd88e220c2ab53afb260110fb8833f
+
+## command 1: contract-generation controlled scope diff from remediation-spec baseline
+git diff --name-status 6d23280f225b8438ed6e386be75b93fcd85ecf16..39251765d6dd88e220c2ab53afb260110fb8833f -- lib/contracts lib/actions/legal-workflow.ts app/(authenticated)/lease-agreements legal-package lib/legal-workflow lib/finance/equipment-group.ts lib/actions/lifecycle.ts
+# end command 1 output; no path lines means no controlled contract-generation scope changes
+
+## command 2: controlled legal-package scope diff from Illinois/V5 baseline
+git diff --name-status dff7e6a8d86a0cbadf34e51e8a36033f222a3533..39251765d6dd88e220c2ab53afb260110fb8833f -- legal-package scripts/generate-legal-package-documents.ts scripts/validate-legal-package.ts lib/legal-package.ts tests/unit/legal-parity.test.ts
+# end command 2 output; no path lines means no controlled legal/generation scope changes
+
+## command 3: C-1/C-2/C-2A/H-0 implementation-code surface scan
+git diff --name-status 6d23280f225b8438ed6e386be75b93fcd85ecf16..39251765d6dd88e220c2ab53afb260110fb8833f -- lib/contracts lib/actions/contracts.ts lib/actions/legal-workflow.ts app/(authenticated)/lease-agreements tests/unit/contract-generation.test.ts
+# end command 3 output; no path lines means no product-engineer canon-compliance implementation has landed in the controlled implementation-code surface
+
+## command 4: migration additions observed in broad scan (context only; not canon-compliance repair evidence)
+git diff --name-status 6d23280f225b8438ed6e386be75b93fcd85ecf16..39251765d6dd88e220c2ab53afb260110fb8833f -- db/migrations
+A	db/migrations/0136_legal_audit_export_event_index.sql
+A	db/migrations/0155_signature_envelope_document_immutability.sql
+A	db/migrations/0248_posting_batches_source_unique_constraint_rename.sql
+# end command 4 output; migration additions require separate owner review and do not alter the empty legal/contract implementation diff above
