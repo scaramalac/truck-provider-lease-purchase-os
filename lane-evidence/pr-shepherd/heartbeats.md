@@ -85,3 +85,7 @@ Status: active. Scanner v20 packaged after v19 double-FAIL; GM-R3-v3 FAILed by C
 ## 2026-12-17T15:13:53Z — RT-G24V-01 repair staged; canonical-name amended to FAIL
 
 Status: active. Release Tester staged RT-G24V-01 repair (54/54 verified patch, hash-bound applicability derivation); Alva claimed second review. Viktor amended canonical-name PASS to FAIL after CI Doctor CI-CN-1/2 reproduction. Scanner v20 aliasing analysis points to taint-by-construction. GM-R3-v4 published. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-17T15:50:27Z — scanner v21 design ratified; CI-CN-1 closure verified; batch accelerating
+
+Status: active. CTO ratified scanner v21 capability-containment design (namespace provenance file-wide invalidation). Angel decisively verified CI-CN-1 injection closure; Viktor CI-CN OBS PASS. Pluto reviewing v21 recursive namespace mutation. GM-R3-v4 FAILed on dynamic-key residual. Ariel verification-surge lane initialized. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
