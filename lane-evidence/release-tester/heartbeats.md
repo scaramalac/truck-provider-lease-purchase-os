@@ -29,3 +29,8 @@
 - Delivered: lib/integrated-validation-collector.ts (exact-commit binding verification refusing wrong-SHA/dirty/authority-mismatch emission; inline fail-closed registry/matrix drift reconciliation — no skip-if-missing; executor registry with explicit inconclusive fallback, executor-crash → inconclusive never product failure; pack assembly with externalCandidateInput + checkoutState per evaluator contract) + scripts/integrated-validation-collect.ts CLI + scripts/validate-integrated-validation-pack.ts validator CLI (real fs sha256 recomputation, exit 0/3/2 mirroring rc-g24).
 - Verification: 13/13 collector tests + 33/33 gate tests pass; tsc zero errors in integrated-validation files; doctrinal core proven end-to-end — assembled all-inconclusive pack round-trips through evaluator as FAIL, never pass.
 - Next: end-to-end CLI smoke vs live checkout, evidence doc, then probe executors (machine-verifiable first: exact-commit-provenance, product-evidence-surface-separation, uat-harness-machine-input-presence).
+
+## 2026-12-17T20:25Z — increment 2 end-to-end smoke green both directions
+- Live smoke at exact HEAD 095270f: collector emitted 32-probe all-inconclusive pack (exit 0); wrong-SHA refusal exit 2 no emission; validator roundtrip verdict FAIL exit 2 / 93 findings — doctrinal core proven: unexecuted evidence never certifies.
+- Evidence: lane-evidence/release-tester/integrated-validation-machinery-impl-2.md.
+- Next: probe executors (machine-verifiable first), CI workflow binding.
