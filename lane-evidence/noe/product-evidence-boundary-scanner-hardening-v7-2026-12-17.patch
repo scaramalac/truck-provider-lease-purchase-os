@@ -1,5 +1,5 @@
 diff --git a/scripts/evidence-dependency-scan.ts b/scripts/evidence-dependency-scan.ts
-index 377be24..5d839eb 100644
+index 377be24..61cbd35 100644
 --- a/scripts/evidence-dependency-scan.ts
 +++ b/scripts/evidence-dependency-scan.ts
 @@ -1,9 +1,10 @@
@@ -261,7 +261,47 @@ index 377be24..5d839eb 100644
          const argument = node.arguments[index];
          if (argument && expressionMayResolveToLaneEvidence(argument, new Set(seen))) found = true;
        }
-@@ -327,6 +486,113 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -265,9 +424,39 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+     return found;
+   }
+ 
++  function expressionConstantString(expression: ts.Expression, seen = new Set<string>()): string | null {
++    const unwrapped = unwrapExpression(expression);
++    if (ts.isStringLiteral(unwrapped) || ts.isNoSubstitutionTemplateLiteral(unwrapped)) return unwrapped.text;
++    if (ts.isBinaryExpression(unwrapped) && unwrapped.operatorToken.kind === ts.SyntaxKind.PlusToken) {
++      const left = expressionConstantString(unwrapped.left, new Set(seen));
++      const right = expressionConstantString(unwrapped.right, new Set(seen));
++      if (left !== null && right !== null) return left + right;
++      return null;
++    }
++    if (ts.isTemplateExpression(unwrapped)) {
++      let value = unwrapped.head.text;
++      for (const span of unwrapped.templateSpans) {
++        const part = expressionConstantString(span.expression, new Set(seen));
++        if (part === null) return null;
++        value += part + span.literal.text;
++      }
++      return value;
++    }
++    if (ts.isIdentifier(unwrapped) && !seen.has(unwrapped.text)) {
++      seen.add(unwrapped.text);
++      for (const initializer of variableInitializers.get(unwrapped.text) ?? []) {
++        const resolved = expressionConstantString(initializer, new Set(seen));
++        if (resolved !== null) return resolved;
++      }
++    }
++    return null;
++  }
++
+   function expressionMayResolveToLaneEvidence(expression: ts.Expression, seen = new Set<string>()): boolean {
+     const unwrapped = unwrapExpression(expression);
+     if (containsLaneEvidenceLiteral(unwrapped)) return true;
++    const constant = expressionConstantString(unwrapped);
++    if (constant?.includes('lane-evidence/')) return true;
+     if (ts.isIdentifier(unwrapped)) {
+       const key = `identifier:${unwrapped.text}`;
+       if (seen.has(key)) return false;
+@@ -327,6 +516,113 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
      return false;
    }
  
@@ -375,7 +415,7 @@ index 377be24..5d839eb 100644
    function isFilesystemCallee(expression: ts.Expression): string {
      const name = expressionName(expression);
      if (FILESYSTEM_METHODS.has(name) || filesystemAliases.has(name)) return name || expression.getText(source);
-@@ -335,10 +601,21 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -335,10 +631,21 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
  
    function isProcessCallee(expression: ts.Expression): string {
      const name = expressionName(expression);
@@ -397,7 +437,7 @@ index 377be24..5d839eb 100644
    function visit(node: ts.Node): void {
      if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier)) {
        if (node.moduleSpecifier.text.includes('lane-evidence/')) {
-@@ -361,6 +638,10 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -361,6 +668,10 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
        if (processName && node.arguments.some((argument) => expressionMayResolveToLaneEvidence(argument))) {
          report('evidence-process-invocation', node, `${processName} invokes a command using a lane-evidence path`);
        }
@@ -408,7 +448,7 @@ index 377be24..5d839eb 100644
      }
  
      if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer && ts.isArrayLiteralExpression(unwrapExpression(node.initializer))) {
-@@ -376,6 +657,534 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -376,6 +687,573 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
    return findings;
  }
  
@@ -688,6 +728,8 @@ index 377be24..5d839eb 100644
 +    const source = ts.createSourceFile(file, sourceText, ts.ScriptTarget.Latest, true, file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
 +    const imports = new Map<string, { moduleFile: string; importedName: string }>();
 +    const namespaces = new Map<string, string>();
++    const unresolvedDynamicNamespaces = new Set<string>();
++    const dynamicNamespaces = new Set<string>();
 +    const initializers = new Map<string, ts.Expression[]>();
 +    const environmentBindings = new Set<string>();
 +
@@ -730,9 +772,13 @@ index 377be24..5d839eb 100644
 +        if (ts.isIdentifier(node.name)) {
 +          addInitializer(node.name.text, initializer);
 +          const dynamicImport = ts.isAwaitExpression(initializer) ? unwrapExpression(initializer.expression) : initializer;
-+          if (ts.isCallExpression(dynamicImport) && dynamicImport.expression.kind === ts.SyntaxKind.ImportKeyword && dynamicImport.arguments[0] && ts.isStringLiteral(dynamicImport.arguments[0])) {
-+            const moduleFile = resolveModuleFile(root, file, dynamicImport.arguments[0].text, sourceFiles);
-+            if (moduleFile) namespaces.set(node.name.text, moduleFile);
++          if (ts.isCallExpression(dynamicImport) && dynamicImport.expression.kind === ts.SyntaxKind.ImportKeyword) {
++            const specifier = dynamicImport.arguments[0];
++            const moduleFile = specifier && ts.isStringLiteral(specifier) ? resolveModuleFile(root, file, specifier.text, sourceFiles) : null;
++            if (moduleFile) {
++              namespaces.set(node.name.text, moduleFile);
++              dynamicNamespaces.add(node.name.text);
++            } else unresolvedDynamicNamespaces.add(node.name.text);
 +          }
 +        }
 +        if (ts.isObjectBindingPattern(node.name)) {
@@ -791,23 +837,56 @@ index 377be24..5d839eb 100644
 +      findings.push({ kind: 'evidence-opaque-input', file, line: position.line + 1, message });
 +    };
 +
++    const dynamicImportMemberBinding = (expression: ts.Expression): { moduleFile: string | null; importedName: string; dynamic: boolean } | null => {
++      if (!ts.isPropertyAccessExpression(expression) && !ts.isElementAccessExpression(expression)) return null;
++      let objectExpression = unwrapExpression(expression.expression);
++      if (ts.isAwaitExpression(objectExpression)) objectExpression = unwrapExpression(objectExpression.expression);
++      if (!ts.isCallExpression(objectExpression) || objectExpression.expression.kind !== ts.SyntaxKind.ImportKeyword) return null;
++      const importedName = ts.isPropertyAccessExpression(expression)
++        ? expression.name.text
++        : ts.isStringLiteral(expression.argumentExpression) ? expression.argumentExpression.text : '';
++      if (!importedName) return { moduleFile: null, importedName: '', dynamic: true };
++      const specifier = objectExpression.arguments[0];
++      const moduleFile = specifier && ts.isStringLiteral(specifier) ? resolveModuleFile(root, file, specifier.text, sourceFiles) : null;
++      return { moduleFile, importedName, dynamic: true };
++    };
++
 +    const visitCalls = (node: ts.Node): void => {
 +      if (ts.isCallExpression(node)) {
 +        let binding: { moduleFile: string; importedName: string } | null = null;
++        let dynamicBinding = false;
 +        if (ts.isIdentifier(node.expression)) binding = imports.get(node.expression.text) ?? null;
 +        if ((ts.isPropertyAccessExpression(node.expression) || ts.isElementAccessExpression(node.expression)) && ts.isIdentifier(node.expression.expression)) {
-+          const moduleFile = namespaces.get(node.expression.expression.text);
++          const namespaceName = node.expression.expression.text;
++          const moduleFile = namespaces.get(namespaceName);
 +          if (moduleFile) {
 +            const importedName = ts.isPropertyAccessExpression(node.expression)
 +              ? node.expression.name.text
 +              : ts.isStringLiteral(node.expression.argumentExpression) ? node.expression.argumentExpression.text : '';
-+            if (importedName) binding = { moduleFile, importedName };
++            if (importedName) {
++              binding = { moduleFile, importedName };
++              dynamicBinding = dynamicNamespaces.has(namespaceName);
++            }
++          } else if (unresolvedDynamicNamespaces.has(namespaceName) && node.arguments.some((argument) => environmentControlled(argument))) {
++            report(node, 'unresolved dynamic validation helper import receives an environment/argv-controlled input and fails closed');
++          }
++        }
++        const dynamicMember = dynamicImportMemberBinding(node.expression);
++        if (dynamicMember) {
++          if (dynamicMember.moduleFile && dynamicMember.importedName) {
++            binding = { moduleFile: dynamicMember.moduleFile, importedName: dynamicMember.importedName };
++            dynamicBinding = true;
++          }
++          else if (node.arguments.some((argument) => environmentControlled(argument))) {
++            report(node, 'unresolved inline dynamic validation helper import receives an environment/argv-controlled input and fails closed');
 +          }
 +        }
 +        if (binding) {
 +          const helper = resolveHelperExport(infos, root, sourceFiles, binding.moduleFile, binding.importedName);
 +          if (helper && node.arguments[helper.paramIndex] && environmentControlled(node.arguments[helper.paramIndex]!)) {
 +            report(node, `imported validation helper ${binding.importedName} receives an environment/argv-controlled filesystem/process input through cross-file reachability`);
++          } else if (!helper && dynamicBinding && node.arguments.some((argument) => environmentControlled(argument))) {
++            report(node, `unresolved validation helper export ${binding.importedName} receives an environment/argv-controlled input and fails closed`);
 +          }
 +        }
 +      }
@@ -943,7 +1022,7 @@ index 377be24..5d839eb 100644
  function listSourceFiles(root: string): string[] {
    const results: string[] = [];
    const scanRoots = ['app', 'components', 'db', 'deploy', 'infra', 'lib', 'scripts', 'tests'];
-@@ -402,22 +1211,87 @@ function listSourceFiles(root: string): string[] {
+@@ -402,22 +1280,87 @@ function listSourceFiles(root: string): string[] {
    return [...new Set(results)].sort();
  }
  
@@ -1061,7 +1140,7 @@ index 3c74263..77925e4 100644
  
  // interference signatures per pluto doctrine: administrative termination, cancellation,
 diff --git a/tests/unit/evidence-dependency-scan.test.ts b/tests/unit/evidence-dependency-scan.test.ts
-index 4e3f388..82ece49 100644
+index 4e3f388..c2f4aa8 100644
 --- a/tests/unit/evidence-dependency-scan.test.ts
 +++ b/tests/unit/evidence-dependency-scan.test.ts
 @@ -1,5 +1,8 @@
@@ -1074,7 +1153,7 @@ index 4e3f388..82ece49 100644
  
  describe('evidence dependency scanner', () => {
    it('positive control: product-owned fixture reads and synthetic evidence strings are not dependencies', () => {
-@@ -147,4 +150,244 @@ describe('evidence dependency scanner', () => {
+@@ -147,4 +150,249 @@ describe('evidence dependency scanner', () => {
      const findings = scanSourceForEvidenceDependencies('tests/unit/example.test.ts', source);
      expect(findings.filter((finding) => finding.kind === 'evidence-filesystem-read')).toHaveLength(1);
    });
@@ -1293,7 +1372,8 @@ index 4e3f388..82ece49 100644
 +    for (const source of [
 +      `const proc=process; const env=proc.env; readFileSync(env.X,'utf8');`,
 +      `const { env: { X } } = process; readFileSync(X,'utf8');`,
-+      `readFileSync('lane-' + 'evidence/release-tester/probes.json','utf8');`
++      `readFileSync('lane-' + 'evidence/release-tester/probes.json','utf8');`,
++      `const a='lane-'; const b='evidence/release-tester/probes.json'; readFileSync(a+b,'utf8');`
 +    ]) {
 +      expect(scanSourceForEvidenceDependencies('scripts/validate-example.ts', source).length).toBeGreaterThan(0);
 +    }
@@ -1302,6 +1382,10 @@ index 4e3f388..82ece49 100644
 +    fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
 +    fs.writeFileSync(path.join(root, 'scripts', 'zzv6helper.ts'), `export function loadArtifact(p:string){readFileSync(p,'utf8')}`);
 +    fs.writeFileSync(path.join(root, 'scripts', 'validate-main.ts'), `async function main(){const helper=await import('./zzv6helper'); helper.loadArtifact(process.env.X)}`);
++    expect(scanTreeForEvidenceDependencies(root).some((finding) => finding.kind === 'evidence-opaque-input')).toBe(true);
++    fs.writeFileSync(path.join(root, 'scripts', 'validate-main.ts'), `async function main(){(await import('./zzv6helper')).loadArtifact(process.env.X)}`);
++    expect(scanTreeForEvidenceDependencies(root).some((finding) => finding.kind === 'evidence-opaque-input')).toBe(true);
++    fs.writeFileSync(path.join(root, 'scripts', 'validate-main.ts'), `declare const name:string; async function main(){const helper=await import(name); helper.loadArtifact(process.env.X)}`);
 +    expect(scanTreeForEvidenceDependencies(root).some((finding) => finding.kind === 'evidence-opaque-input')).toBe(true);
 +  });
 +
