@@ -1,4 +1,4 @@
-# Proposal — machine-check specifications MC-01 through MC-08
+# Proposal — machine-check specifications MC-01 through MC-15
 
 Proposed by: Devin Coach under CTO routing `lane-evidence/cto/routing-directives-2026-12-16.md:8-10`.
 Status: exact specification candidates for CTO adoption; not yet adopted. Pluto implements scanner-class items after adoption. MC-01 is primarily an RC-evaluator correction already routed to Alva, but its conformance fixtures can also become scanner/ratchet coverage.
@@ -230,6 +230,7 @@ Post-window status: core size/compression/grandfather enforcement already landed
 6. Positive-control/evasion literals must not trip the scanner they control; encode or construct canaries so scanner implementation/evidence does not self-reference falsely.
 7. Adjudication state must be internally consistent and machine-readable. If `approvalSource` contains pending spot-adjudication language, `adjudicationStatus` is required and must carry the same pending state; if `adjudicationStatus` is pending, the approval source must identify the pending authority. Emergency registrations must have owner, removal condition, and a review-due timestamp or explicit no-expiry adjudication.
 8. The checker emits a registry burn-down report by disposition, owner, age, and adjudication state so the size of the deferred-review queue is visible rather than reconstructed manually.
+9. Registry ids are globally unique. A duplicate id is a provenance violation even when file/line/hash fields agree, because divergent ownership/justification metadata cannot be independently adjudicated as one registration.
 
 **Fail-closed behavior**
 
@@ -240,6 +241,7 @@ Post-window status: core size/compression/grandfather enforcement already landed
 - Self-scan positive-control trip: violation in scanner-change validation.
 - Pending language in `approvalSource` without corresponding machine-readable `adjudicationStatus` (or vice versa): violation.
 - Missing owner/removal condition/review-due state on a deferred adjudication: violation.
+- Duplicate registry id, including duplicate same-file/same-line/same-hash entries with divergent provenance: violation.
 
 **Positive control**
 
@@ -254,6 +256,7 @@ Post-window status: core size/compression/grandfather enforcement already landed
 - Encoded canary still triggers when decoded by the positive-control harness, but does not appear as a literal secret in the scanner corpus.
 - `scan-300`-shaped synthetic fixture (pending in `approvalSource`, missing `adjudicationStatus`) fails the consistency check.
 - Pending emergency registration with no owner/removal condition/review-due state fails.
+- A synthetic duplicate shaped like the cycle-5 `scan-369`/`scan-370` collision — same callback coordinates/hash but different owner/approval prose — fails uniqueness conformance even if scanner behavior is otherwise unchanged.
 
 **Output**
 
@@ -580,13 +583,225 @@ Implement audit-only aggregation first and publish one baseline report before ch
 
 ---
 
+## MC-12 — freeze-toolchain end-to-end integration rehearsal
+
+**Priority:** P0 freeze-operability prerequisite before the binding RC-G24 run resumes.
+
+**Manual review class mechanized:** manual reconciliation of independently correct harness drivers, assembler input contracts, rollup inventory, and validator fixtures that have never been rehearsed as one system.
+
+**Input surface**
+
+- Real or fixture-preserving `uat-harness-v2-run/1` driver outputs from the rehearsal harness.
+- `scripts/assemble-rc-g24-uat-rollup.mjs`, `lib/rc-g24-uat-rollup.ts`, and `scripts/validate-rc-g24-uat-rollup.ts`.
+- The freeze-package layout contract, including required provisioning, migration, seed, attestation, harness-provenance, and CI-gate member artifacts.
+- The exact product pin and any separately authorized evidence-tooling pin.
+
+**Invariant**
+
+1. Before the binding run, an assembler rehearsal must consume real driver-shaped outputs and emit exactly the full machine-derived script inventory (currently 52/52) with zero missing or duplicate script ids.
+2. Every driver output consumed as script evidence must either carry a schema-conformant `scriptEvidence` block or be transformed by a committed, hash-pinned, independently reviewed adapter whose output is itself schema-validated.
+3. Removing one required driver output or one required `scriptEvidence` block must produce an inventory failure, never a partial pass.
+4. Validator unit fixtures alone do not satisfy this rehearsal requirement; they prove evaluator logic, not integration with the real driver output shape.
+5. The rehearsal must record exact assembler/validator/harness file hashes and the product-pin vs tooling-pin doctrine under which it ran.
+6. A rehearsal rollback or failure is evidence of harness/tooling non-readiness, not permission to hand-edit `rollup.json`.
+
+**Fail-closed behavior**
+
+- Missing `scriptEvidence`, unknown driver output schema, duplicate/missing script id, artifact path outside package, hash mismatch, or inventory count drift: fail.
+- Adapter source missing, uncommitted, unreviewed, or hash mismatched: fail.
+- Binding UAT starts without a recorded integration rehearsal pass: freeze-control violation.
+
+**Positive control**
+
+- A miniature but driver-shaped package with two script-evidence-producing outputs assembles two records and validates those records for the reduced inventory fixture.
+- A full rehearsal using the actual driver outputs or faithful preserved copies emits the full current script inventory.
+
+**Negative control**
+
+- The cycle-4 shape fails: real v2 outputs containing useful driver-specific machine fields but zero top-level `scriptEvidence` keys assemble zero script records and therefore fail inventory.
+- A scratch/untracked adapter cannot satisfy the control even if its output happens to parse.
+- A hand-edited `rollup.json` without assembler provenance fails.
+
+**Output**
+
+Schema-versioned integration-rehearsal report: input package hash, driver-output inventory, adapter/harness/assembler/validator hashes, records projected per script, missing/duplicate inventory, artifact recompute count, validator verdict, and exact pin doctrine. Human summary distinguishes evaluator-unit validity from end-to-end freeze readiness.
+
+**Rollout note**
+
+Run once against preserved pre-freeze rehearsal outputs before any new binding UAT execution. This check should not weaken the assembler's intentional fail-closed inventory behavior; it exists to expose integration mismatch before expensive browser/database execution.
+
+---
+
+## MC-13 — freeze-authority and lane-assignment control-plane conformance
+
+**Priority:** P0 operational prerequisite for freeze resume and high-value fleet-reliability improvement independent of freeze.
+
+**Manual review class mechanized:** human verification that lanes received the intended mission text, are using the CTO-owned immutable pin rather than a stale/self-selected tip, and are not confusing owner-pause silence with dead-lane failover or permission to continue execution.
+
+**Input surface**
+
+- Lane mission files, lane/session-id mapping, watchdog injection logs/receipts, lane heartbeats, coordinator routing evidence, owner pause/resume control state, and freeze authority inputs.
+- Immutable RC SHA, expected branch, required database naming rule, output/artifact roots, and product-vs-tooling pin doctrine.
+- Optional process-liveness evidence from the host watchdog.
+
+**Invariant**
+
+1. Every mission write emits a machine receipt with lane, canonical session id, file identity class, SHA-256, byte count, write time, writer identity/session, and assignment id.
+2. Every lane heartbeat echoes the latest observed mission SHA-256 and assignment id. A mismatch distinguishes non-delivery from non-action.
+3. Freeze execution authority is external and machine-readable. The executor never derives the RC SHA from moving tip state, memory, or evidence-only descendants. Self-selected or stale SHA is a fail-closed violation even when the product diff is empty.
+4. Owner pause/resume is an explicit control state. Pause blocks compute-heavy validation/build/browser/UAT/database execution, failover, and product/test/registry mutation unless a bounded exception receipt names the lane, scope, authority, validation boundary, and pin disposition; resume requires explicit authorized state, not merely a generic heartbeat process firing.
+5. There is exactly one canonical lane/session-id mapping. If compatibility requires both role-named and session-id-named files, they must be hash-linked and receipted as one logical mission.
+6. Host process state, canon publication state, and assignment delivery state are separate fields; none may be inferred silently from another.
+
+**Fail-closed behavior**
+
+- Missing mission receipt, unknown lane/session mapping, lane heartbeat without mission hash, freeze authority missing/stale/self-selected, or pause-state ambiguity: fail/manual hold.
+- Any final-freeze artifact whose RC SHA differs from the externally injected SHA fails before database provisioning or UAT mutation.
+- Watchdog restart while owner pause is active fails control conformance.
+- A post-pin product-runtime mutation during heartbeat-only pause posture without an exception receipt and defer/re-pin/waiver disposition fails freeze-authority conformance even if the patch is beneficial and honestly disclosed.
+
+**Positive control**
+
+- A synthetic assignment write plus lane heartbeat with matching assignment id/hash passes as delivered.
+- A freeze-control bundle with the exact CTO pin, expected branch, explicit artifact root, and active resume authorization passes phase-0 conformance.
+- A bounded owner/CTO pause exception with lane, scope, validation boundary, and defer/re-pin/waiver disposition passes as an explicit exception rather than ambiguous noise.
+
+**Negative control**
+
+- A phase-0 artifact shaped like the cycle-4 `freeze-authority-lock` draft — executor-selected descendant SHA and no external immutable-pin receipt — fails even if the descendant is evidence-only/product-identical.
+- A lane with active file writes but no canon heartbeat is classified as host-active/publication-stale, not automatically idle or dead.
+- A lane with no canon output and no mission receipt is classified as delivery-unknown, not unwilling.
+
+**Output**
+
+Schema-versioned control-plane report: lane, session id, mission hash/receipt, last acknowledged assignment, process state, canon state, owner-pause state, freeze authority hash, exact pin/branch/database/output root, violations. The report is safe to publish because it contains hashes and path classes, not secrets.
+
+**Rollout note**
+
+Implement first for freeze-critical lanes (Atlas/executor, Viktor/Angel/verifiers, Noe/CTO coordinators), then expand fleet-wide. Do not use it to punish corrected wedges; use it to make delivery failure visible before release evidence is endangered.
+
+---
+
+## MC-14 — freeze artifact custody and reference-resolution conformance
+
+**Priority:** P1 immediately after freeze-toolchain integration; audit-first for historical artifacts, enforce-first for new freeze packages.
+
+**Manual review class mechanized:** manual determination of whether hash-referenced raw bytes actually exist, where they are retained, whether large visual evidence should be canonical or externalized, and whether machine-cited scorecards/manifests are complete.
+
+**Input surface**
+
+- Freeze-package artifact manifests, rollup artifact manifests, UAT markdown hash references, committed `lane-evidence` blobs, external object-storage/retention manifests, and machine-cited audit/scorecard files.
+- Content-class and size metrics from MC-04/MC-11.
+- Evidence document structure/EOF completeness signals.
+
+**Invariant**
+
+1. Every hash-referenced authoritative artifact resolves either to a committed blob, a freeze-package member with recomputed hash, or an external immutable object manifest entry carrying hash, byte count, storage class, retention expectation, redaction statement, and retrieval recipe.
+2. Small authoritative machine JSON/rollups/validation artifacts must not exist only as unreferenced scratch when they are required for independent adjudication.
+3. Large visual/binary artifacts may be externalized or committed only under explicit policy; either way, resolution and retention metadata are mandatory.
+4. Every committed artifact is referenced or explicitly labeled unreferenced raw capture; every referenced artifact resolves. Silent orphans and dangling references fail.
+5. Machine-cited narrative artifacts must satisfy completeness lint: no unintended mid-sentence EOF, required closing sections present according to schema/template, and manifest hashes resolve to retrievable bytes.
+6. Lossy compression/downscaling preserves original capture hash and transformation chain.
+
+**Fail-closed behavior**
+
+- Bare host path or bare URL without immutable hash/byte/retention metadata: violation for new freeze evidence.
+- Referenced artifact missing, hash mismatch, unreadable bytes, or unknown custody owner: violation.
+- Manifest entry for bytes neither committed nor externally resolvable: violation.
+- Truncated machine-cited report treated as complete: violation.
+
+**Positive control**
+
+- Miniature package containing a small JSON artifact committed or externally manifested, one hash-referenced screenshot with complete custody metadata, and a complete narrative scorecard passes.
+- Historical exempt artifacts pass only under exact grandfather entries and are excluded from new-freeze enforceability.
+
+**Negative control**
+
+- Cycle-4 shape fails: markdown references raw output JSON hashes while zero matching raw output JSON files are tracked and no external custody manifest resolves them.
+- A scorecard ending mid-sentence with uncommitted manifest-hashed files fails completeness/custody conformance even if its substantive analysis is correct.
+- A large PNG with no reference and no orphan label fails reference governance independent of volume policy.
+
+**Output**
+
+Schema-versioned custody report: artifact id/path, hash, bytes, content class, custody class, retention owner, reference count, referring artifacts, resolution status, grandfather status, volume aggregate, completeness defects, violations. Human summary separates historical policy debt from new freeze-package blocking defects.
+
+**Rollout note**
+
+Implement in audit-only mode for existing evidence, but enforce before the binding freeze package is accepted. Coordinate with MC-11 rather than duplicating volume aggregation: MC-11 measures repository shape; MC-14 proves retrievability and completeness of authoritative artifacts.
+
+---
+
+## MC-15 — merge-train provenance, validation-risk, and independent-review conformance
+
+**Priority:** P0 for the G0 consolidation era; audit-first immediately, enforce before any extraction/integration candidate is treated as release content.
+
+**Manual review class mechanized:** manual reconstruction of whether a rapid merge train followed the currently active CTO doctrine, whether rewritten/cascaded heads preserved intended content, whether red-check exceptions were explicit and narrow, whether required independent verdicts existed before reliance, and whether validation cost/queueing was proportionate.
+
+**Input surface**
+
+- Machine PR inventory: PR number, base/head refs, old/new head SHAs, merge commits, parents, timestamps, mergeability, conflict state, and open/closed disposition.
+- Patch-equivalence/range-diff artifacts for rewritten or cascaded heads, including generator identity and input refs.
+- GitHub Actions run/job/check outcomes for PR heads, push heads, and exact `main` merge commits.
+- Active CTO train doctrine record: whether intermediate positions are non-certifying integration surfaces, which red classes halt the train, which narrow exception classes are authorized, and the exact final integrated-validation gate requirement.
+- Required reviewer/verifier assignments and verdict artifacts for conflict resolutions, orphan adjudications, migration-steward decisions, and security/finance-sensitive batches.
+- Workflow cost telemetry: run counts by event/branch/workflow, queue depth, queue wait, wall time, cancellation count, failure count, and merge throughput.
+- Integration→main convergence inputs: machine conflict inventory, semantic-overlap disposition records, main-only hardening witnesses, evidence-ref SHAs, extraction manifests, and product/evidence tree-surface policy.
+
+**Invariant**
+
+1. The active train doctrine must be machine-readable and hash-bound. “Intermediate risk accepted” is lawful only when the same record states that intermediate `main` is non-certifying and names the mandatory exact final integrated-validation gate.
+2. Every rewritten/cascaded head relied on by the train must carry either a machine patch-equivalence artifact or an explicit CTO acceptance record treating it as a new candidate. Prior exact-SHA review/CI never transfers silently.
+3. A completed failed check before merge halts that position unless a machine-recorded CTO exception names the failure class, scope, reason, and final repair gate. Pending/in-progress states are distinct from completed failures and must not be misclassified.
+4. Any merge or disposition requiring independent verification must not be treated as verified until the assigned verifier artifact exists. If the merge intentionally precedes that verdict under emergency doctrine, the gap is recorded as open verification debt with a named owner and expiry.
+5. Cascade/collapse events must be machine-inventoried: parent mapping, future-scope files introduced, migration numbering effects, and whether the collapse is accepted intermediate integration risk or unadjudicated corruption.
+6. Exact `main` validation status must be visible as a train-state field: green, red, pending, not-started, or explicitly non-certifying under doctrine. Red final train tips cannot be represented as release candidates.
+7. Validation-cost telemetry must be emitted at least once per train epoch so O(n²) amplification is measured rather than discovered anecdotally.
+8. Final integrated candidates never inherit intermediate train validation. They require exact-SHA fresh migration/upgrade validation, cross-domain semantic-drift probes, security/RLS probes, finance invariants, migration-canon adjudication, and artifact hash binding.
+9. Product/evidence convergence shape must be machine-explicit. If main is product-only, exclusion of evidence trees must be proven by tree diff and extraction manifest, the pre-merge integration tip must be preserved as an immutable evidence ref, and every non-evidence integration path must be represented exactly or by an adjudicated semantic resolution. Textually clean overlaps are not semantic approval; main-only hardening witnesses must either survive or have an explicit replacement proof.
+
+**Fail-closed behavior**
+
+- Missing active doctrine record, unknown old/new head mapping, missing patch-equivalence/acceptance artifact, or unclassified cascade parent: fail/manual hold for reliance.
+- Completed red check merged without a narrow machine-recorded exception: fail.
+- Required independent verdict absent but the artifact is represented as verified/closed: fail.
+- Migration duplicate canonical ID, unadjudicated resurrected variant, or static/dynamic migration-manifest drift at final candidate: fail.
+- Final certification artifact referencing intermediate train green checks as a substitute for exact-candidate execution: fail.
+- Product-only main tree contains evidence paths, evidence exclusion lacks immutable ref/extraction manifest, or a main-only hardening witness is dropped without explicit semantic replacement proof: fail.
+- Telemetry collector cannot distinguish queued/pending/in-progress/completed-failure states: fail its own conformance, not inference.
+
+**Positive control**
+
+- A synthetic train epoch with patch-equivalent rewritten heads, no completed red merges, explicit intermediate-risk doctrine, visible exact-main status, and a final exact-validation requirement passes as conforming integration risk.
+- A conflict-resolution merge with a pre-existing independent verifier artifact passes the verification-sequencing control.
+
+**Negative control**
+
+- The cycle-5 PR27 shape fails verification-sequencing conformance when a resolution is merged before the assigned independent verdict exists, even if later mechanical review finds the content correct.
+- The cycle-5 cascade shape fails migration-canon conformance when two live files share canonical migration ID `0136`; it may continue as an explicitly accepted intermediate integration state only under a narrow CTO exception and cannot become a certified final candidate in that state.
+- An implementation-evidence artifact that cites pre-integration local commit hashes without a machine mapping to the final integration-lineage hashes fails provenance completeness even when the underlying patch content is correct.
+- A train report that says “no red-merge” while omitting the separate fact that several heads were pending/queued at merge time fails completeness lint.
+- A final candidate whose evidence consists of patch-equivalence plus inherited PR green checks fails exact-candidate validation conformance.
+- A convergence resolution that treats a textually clean overlap as semantic approval, or drops a main-only security hardening witness because integration lacks the same textual surface, fails convergence conformance.
+
+**Output**
+
+Schema-versioned train-conformance report: doctrine hash, PR/head mapping, merge timeline, rewrite/cascade inventory, patch-equivalence artifact hashes, check-state classification at merge time, exception records, independent-verdict debt, migration-canon defects, validation queue/cost metrics, final-gate status, and violations. Human summary separates throughput success, accepted risk, actual corruption/tripwire findings, and certification status.
+
+**Rollout note**
+
+Implement first as a read-only train observer using the already produced Noe inventories/audits plus GitHub Actions API snapshots. Do not use it to re-litigate the CTO's explicit owner-directed risk acceptance; use it to make that risk bounded, visible, and impossible to confuse with certification evidence.
+
+---
+
 ## Recommended adoption order
 
 1. Adopt the mission-state and non-vacuous validation amendments first; they define the contracts the lints check. Cycle-3 additions make validator freshness, committed reproducibility, and report-vs-enforce exit semantics explicit.
-2. Treat MC-01 as P0 release-critical evaluator remediation, independent of scanner backlog ordering. `33208c4` is a promising structural remediation, but RC reliance remains blocked until the binding adversarial re-probe closes.
-3. Implement scanner-class backlog in CTO order: MC-02 financial invariant, then MC-03 security boundary. Run MC-04 as a conformance/gap review of landed `9661410` rather than a duplicate implementation.
-4. Make MC-10 the immediate evidence-state item now that Atlas has 52/52 substantive rehearsal records: commit or clean-room the validator, rerun it against the completed batch, and use it to distinguish rehearsal evidence from RC-authoritative evidence before RC freeze. Do not duplicate it in Pluto.
-5. Implement the unlanded portions of MC-05 before further registry expansion; implement MC-06 as soon as scanner portability is touched again. The RBAC flip-flop shows why conformance edits need current-tip freshness checks before implementation, not merely post-hoc correction.
-6. Run MC-11 audit-only now to establish artifact-volume/reference baselines and decide whether visual-evidence aggregate caps are needed; do not retroactively invalidate current screenshots.
-7. Run MC-09 audit-only immediately because it is cheap and deterministic; enforce only after CTO chooses the commit taxonomy rule.
-8. Keep MC-07/MC-08 audit-only until the mission template migration is complete.
+2. Implement MC-15 as the immediate G0 merge-train observer/conformance control. It does not override the CTO's explicit risk acceptance; it makes that acceptance machine-visible, prevents intermediate integration state from being confused with certification evidence, and carries independent-verdict debt forward.
+3. Treat MC-12 and MC-13 as immediate freeze-resume prerequisites: the current RC-G24 validator/assembler is strong in isolation, but the driver-output interface and immutable freeze-authority injection must be rehearsed before binding UAT resumes.
+4. Complete MC-10 end-to-end rather than duplicating it: validator/assembler implementation has landed and been adversarially reviewed; the remaining item is real-driver integration plus freeze-time use.
+5. Implement MC-14 audit-first for historical evidence and enforce-first for the new freeze package. Run MC-11 aggregation alongside it so volume policy and retrievability policy are decided together.
+6. Treat MC-01 as behaviorally converged after the v2.1 adversarial closure, while preserving its fixtures as regression controls and honoring the documented residual edge cases.
+7. Implement scanner-class backlog in CTO order: MC-02 financial invariant, then MC-03 security boundary. Run MC-04 as a conformance/gap review of landed `9661410` rather than a duplicate implementation.
+8. Implement the unlanded portions of MC-05 before further registry expansion; implement MC-06 as soon as scanner portability is touched again. The RBAC flip-flop shows why conformance edits need current-tip freshness checks before implementation, not merely post-hoc correction.
+9. Run MC-09 audit-only because it is cheap and deterministic; enforce only after CTO chooses the commit taxonomy rule.
+10. Keep MC-07/MC-08 audit-only until the mission template migration is complete.
