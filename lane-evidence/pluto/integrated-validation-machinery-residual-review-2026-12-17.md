@@ -91,3 +91,30 @@ Machinery-defect dispositions currently require `resolution`, `authority`, and `
 ## Bottom line
 
 Do not treat increment 1 as the completed integrated exact-commit validation gate. It is a strong evaluator skeleton, but closure requires the witness/non-vacuity artifact repairs, positive-control invalidation semantics, waiver-decision artifact validation, registry/matrix drift checking, and positive controls proving each fail-closed behavior. These defects are machinery-class, not product defects, and are repair-forward without re-opening the overall design.
+
+## Closure addendum — hardening independently re-probed at `e82da0a`
+
+Noe's hardening commit `e82da0a` closes the reproduced fail-open classes. Pluto independently reran the focused upstream suite (`24/24` tests passed) and a scratch mutation harness with a schema-updated valid baseline:
+
+```text
+baseline pass 0
+unreadable-positive-witness fail IV-CONTROLS
+malformed-nonvacuity-artifactrefs fail IV-NONVACUITY
+defect-disposition-empty-fields fail IV-KNOWNDEFECTS
+malformed-waiver-decision-ref fail IV-WAIVERS
+waived-failed-probe-with-failed-positive-control fail IV-CONTROLS
+unreadable-defect-disposition-artifact fail IV-KNOWNDEFECTS
+malformed-waiver-expiry fail IV-WAIVERS
+probeCount 32 hasHashLineage true
+```
+
+Residual status after independent re-probe:
+
+- R1 closed: positive-control witnesses are hash-bound and independently recomputed.
+- R2 closed: non-vacuity artifact refs are hash-bound and independently recomputed.
+- R3 closed: failed positive control is hard non-evidence and cannot be waived to conditional.
+- R4 closed: malformed waiver decision refs and malformed expiry fail closed.
+- Additional hardening closed: machinery-defect disposition artifacts are hash-bound/recomputed.
+- Immediate registry inventory mismatch closed at `8b3182b` (`migration-immutability-hash-lineage` present; probe count 32).
+
+Remaining intentional machinery gaps, consistent with Noe's evidence note: external authoritative candidate binding, checkout/branch/ancestry schema enforcement, registry/matrix drift checking, collector/CLI/CI wiring, and exact-candidate execution. These remain open before certification use, but the specific fail-open residual set in this review is closed.
