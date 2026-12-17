@@ -9,3 +9,7 @@ Current gate: `PREPARED_NOT_AUTHORIZED` — close-after-consolidation remains th
 Live-state snapshot: all nine orphan PRs observed `OPEN` by unauthenticated GitHub HTML state scrape at 2026-12-17T06:20:26Z. #114 remains the security-significant special case and must close last only after Security concurrence on the widening-aware rationale.
 
 Next watch: CTO convergence/override ruling, Security concurrence for #114, changes to Noe's pre-convergence critical-path register, and any head-SHA/state drift on the nine orphan PRs.
+
+## 2026-12-17T06:35:26Z — tracker refresh after scanner v5/freeze-timeline canon
+
+Status: active. Re-read current canon through `9f11aa91` and refreshed `convergence-tracker.json`: scanner item now tracks Noe v5 pre-landing package after Pluto v3/v4 FAILs; pin selection remains not-valid while run `49991876235` completion and CTO disposition of the IVC freeze-window procedural gap are pending. Orphan-close gate unchanged: prepared, not authorized; no PRs closed or merged by this lane.

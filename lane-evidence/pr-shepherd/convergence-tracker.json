@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T06:30:19Z",
+  "generatedAt": "2026-12-17T06:35:26Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "integrationHead": "f6ac479e98ef07e9e63d34a458214432d0a3f568",
-    "originIntegration": "f6ac479e98ef07e9e63d34a458214432d0a3f568",
+    "integrationHead": "9f11aa912c225b1171c04bcda010e82d98d94053",
+    "originIntegration": "9f11aa912c225b1171c04bcda010e82d98d94053",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0"
   },
   "evidenceBaseline": {
@@ -27,7 +27,9 @@
       "lane-evidence/release-tester/ivc-reprobe-residual-closure-2026-12-17.md",
       "lane-evidence/pluto/product-evidence-boundary-repair-residual-review-2026-12-17.md",
       "lane-evidence/devin-coach/fleet-analysis-6.md",
-      "lane-evidence/avatar/freeze-window-load-shedding-2026-12-17.md"
+      "lane-evidence/avatar/freeze-window-load-shedding-2026-12-17.md",
+      "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v5-proposal-2026-12-17.md",
+      "lane-evidence/angel/freeze-window-compliance-timeline-2026-12-17.md"
     ]
   },
   "integrationToMainReadiness": {
@@ -40,9 +42,9 @@
       "rule": "No product-code commits on integration during the binding-RC window; lane-evidence commits remain unrestricted. Validation-infrastructure hardening is exempt only with independent pre-landing PASS."
     },
     "pinSelection": {
-      "status": "PIN_NOT_YET_VALID",
+      "status": "PIN_NOT_YET_VALID_EXACT_HEAVY_IN_PROGRESS_OR_PENDING_CONFIRMATION",
       "ctoRule": "Atlas selects the first commit at/after the 2026-12-17 05:00 UTC ruling carrying fresh heavy validation green at that exact commit; final tag must be unique immutable rc-pin-<full-sha>.",
-      "currentEvidenceNote": "Exact heavy greens exist at e0c1fe1, 4ce7e70, and a5592a3, but Devin Coach cycle 6 and Noe register both conclude re-pin remains premature while freeze disposition, settlement-test repair, scanner residuals, exact-pin tag procedure, and collector residual closure are incomplete."
+      "currentEvidenceNote": "Angel verifies run 49991876235 at 078f7c3f is executing validate against tip-final product content through 1b2a6b1c. If green, exact-heavy prerequisite may be satisfied at that precise candidate, but pin selection remains blocked until CTO disposes the IVC freeze-window procedural gap and other critical-path items."
     },
     "openCriticalPathItems": [
       {
@@ -52,8 +54,8 @@
       },
       {
         "item": "Release Tester collector residuals and freeze disposition",
-        "status": "partially closed: atomic refusal, externally pinned authority/matrix trust, and semantic-matrix reconciliation closed in Release Tester ivc-reprobe; CTO retroactive freeze disposition still open; real probe executors, fetch-provenance strengthening, and CI binding remain",
-        "blocks": "collector/CLI/CI certification path still cannot bind final candidate until remaining executors/provenance/CI work and freeze disposition close"
+        "status": "partially closed but procedurally blocked: Release Tester ivc-reprobe closes atomic refusal, externally pinned authority/matrix trust, and semantic-matrix reconciliation; Angel flags 6ac16f7/1b2a6b1c as freeze-window procedural gaps requiring CTO disposition; real probe executors, fetch-provenance strengthening, and CI binding remain",
+        "blocks": "collector/CLI/CI certification path cannot bind final candidate until remaining executors/provenance/CI work close and CTO ratifies or resets the post-freeze IVC landings"
       },
       {
         "item": "exact heavy validation at chosen final candidate",
@@ -71,9 +73,9 @@
         "blocks": "scanner evasion classes remain unresolved"
       },
       {
-        "item": "product/evidence scanner v4 adjudication and remaining semantic/dataflow/allowlist/witness closure",
-        "status": "v4 pre-landing review FAIL: v4 closes exact v3 reproductions but remains unlandable for export/access opaque-input evasions, non-code dynamic construction, and file-granular certification-consumer suppression",
-        "blocks": "evidence extraction and product-only main surface cannot be machine-certified until a revised scanner patch passes pre-landing review and exact final execution"
+        "item": "product/evidence scanner v5 adjudication and remaining semantic/dataflow/allowlist/witness closure",
+        "status": "v5 patch packaged for pre-landing review after Pluto FAILed v3/v4; v5 claims repair of v4 export/access, cross-file helper, env-form, non-code dynamic-construction, and granular-allowance classes; exotic dynamic/injected cross-file evasions, full non-code evaluator semantics, scanner-self hash-binding, artifact-backed input legitimacy, argv/env witness recording, and exact final execution remain open",
+        "blocks": "evidence extraction and product-only main surface cannot be machine-certified until v5 or successor passes independent pre-landing review and exact final execution"
       },
       {
         "item": "integration→main semantic conflict implementation",
@@ -102,7 +104,7 @@
       "Exact heavy validation completes green at the chosen final candidate containing all approved validation/test repairs.",
       "Atlas repairs SE-R3 freeze-package containment and deterministic/hash-bound artifact resolution, then exact re-probe.",
       "Gate-C scanner owner closes indirect/global eval and alias/dataflow-aware mutation residuals; hash-only/range-tolerant registry migration proceeds only under approved validation-infra review.",
-      "Pluto/CTO adjudicate packaged product/evidence scanner v4 patch; remaining scanner closure covers semantic/parseability, cross-file/dataflow, allowlist legitimacy, argv/env witness recording, and exact final execution.",
+      "Pluto/CTO adjudicate the packaged product/evidence scanner v5 patch before landing; remaining scanner closure covers exotic dynamic/injected cross-file evasions, full non-code evaluator semantics, artifact-backed input legitimacy, certification argv/env witness recording, and exact final execution.",
       "Only then execute integration→main convergence semantic merge, exact final validation, binding UAT, and final re-pin."
     ]
   },
@@ -123,7 +125,7 @@
     "executionPlan": "lane-evidence/pr-shepherd/orphan-close-execution-plan.json",
     "exactComments": "lane-evidence/pr-shepherd/orphan-close-comments.md",
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
-    "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; fleet analysis reports 10 open PRs total, with #41 as the active integration-line tracking PR and the other nine as stale orphan inventory."
+    "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR."
   },
   "humanApprovalMergeCheck": {
     "status": "NOT_APPLICABLE_CLOSE_ONLY",
