@@ -655,7 +655,15 @@ function scanFinancialInvariants(ref) {
   });
 
   const viktorVerification = readFileAt(ref, 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md') || '';
-  if (viktorVerification.includes('disbursement-site catch-binding probe live-fired') && viktorVerification.includes('5/5 PASS')) positive('financial-disbursement-catch-binding-independent-pass', 'Viktor independently live-fired the disbursement-site posting_batches source-unique catch-binding probe 5/5 PASS, closing the implementer-only separation gap', {
+  const alvaDisbursementRepro = readFileAt(ref, 'lane-evidence/alva/disbursement-catch-independent-reproduction-2026-12-17.md') || '';
+  const viktorDisbursementPass = viktorVerification.includes('disbursement-site catch-binding probe live-fired') && viktorVerification.includes('5/5 PASS');
+  const alvaDisbursementPass = alvaDisbursementRepro.includes('INDEPENDENT REPRODUCTION') && alvaDisbursementRepro.includes('PASS (5/5)') && alvaDisbursementRepro.includes('fresh scratch');
+  if (viktorDisbursementPass && alvaDisbursementPass) positive('financial-disbursement-catch-binding-independent-pass', 'disbursement-site posting_batches source-unique catch-binding has implementer evidence plus two non-implementer 5/5 reproductions (Viktor and Alva); exact-commit CI binding remains separately gated', {
+    viktorReview: 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md wave-11',
+    alvaReview: 'lane-evidence/alva/disbursement-catch-independent-reproduction-2026-12-17.md',
+    exactCommitCiPending: true
+  });
+  else if (viktorDisbursementPass) positive('financial-disbursement-catch-binding-independent-pass', 'Viktor independently live-fired the disbursement-site posting_batches source-unique catch-binding probe 5/5 PASS, closing the implementer-only separation gap', {
     review: 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md wave-11'
   });
 
@@ -947,6 +955,152 @@ function scanBindingRcState(ref) {
   else if (purityRulePresent) positive('rc-synthetic-email-purity-source-clean', 'canon seed source no longer contains the adjudicated real-domain owner email');
 }
 
+
+function scanBatchCandidateState(ref) {
+  const batchTable = readFileAt(ref, 'lane-evidence/noe/hard-freeze-batch-adjudication-table-2026-12-17.md') || '';
+  const registration = readFileAt(ref, 'lane-evidence/code-health/batch-candidate-registration-2026-12-17.md') || '';
+  const migrationCiProposal = readFileAt(ref, 'lane-evidence/qa-engineer/migration-list-governance-ci-wiring-proposal-2026-12-17.md') || '';
+  const oracleMoneyProposal = readFileAt(ref, 'lane-evidence/qa-engineer/v5-golden-fixture-oracle-money-hardening-proposal-2026-12-17.md') || '';
+  const migrationEolProposal = readFileAt(ref, 'lane-evidence/qa-engineer/migration-eol-canonical-hash-hardening-proposal-2026-12-17.md') || '';
+  const migrationEolPlutoReview = readFileAt(ref, 'lane-evidence/pluto/migration-eol-canonicality-review-2026-12-17.md') || '';
+  const migrationEolCodeHealthReview = readFileAt(ref, 'lane-evidence/code-health/qa-migration-eol-hardening-review-2026-12-17.md') || '';
+  const migrationEolCodeHealthAmendment = readFileAt(ref, 'lane-evidence/code-health/qa-migration-eol-review-amendment-2026-12-17.md') || '';
+  const migrationEolCiDoctorReview = readFileAt(ref, 'lane-evidence/ci-doctor/migration-eol-hardening-review-2026-12-17.md') || '';
+  const settlementReview = readFileAt(ref, 'lane-evidence/pluto/heavy-277-settlement-overlap-test-isolation-2026-12-17.md') || '';
+  const complianceOracleReview = readFileAt(ref, 'lane-evidence/compliance/g1-dom00-oracle-hardening-canon-review-2026-12-17.md') || '';
+  const migrationCiDoctorReview = readFileAt(ref, 'lane-evidence/ci-doctor/migration-list-ci-wiring-review-2026-12-17.md') || '';
+  const ctoDocs = listFilesAt(ref, 'lane-evidence/cto')
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => ({ file, text: readFileAt(ref, file) || '' }));
+
+  const queueCandidates = [
+    {
+      key: 'gatec-hash-only-registry-matching',
+      artifact: 'lane-evidence/ci-doctor/hash-only-matching-ci-doctor-v1.patch',
+      sha256: '2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c',
+      present: registration.includes('hash-only-matching-ci-doctor-v1.patch'),
+      reviewState: 'code-health independent PASS published; second independent review still required',
+      batchSemanticToken: 'hash-only'
+    },
+    {
+      key: 'gatec-matrix-gmr3-hardening',
+      artifact: 'lane-evidence/code-health/matrix-gmr3-v1.patch',
+      sha256: 'dc7ce8ff2de2101a8566cb641ee4d8cdd7d2e6ec71d6c2cec2769e24917e587a',
+      present: registration.includes('matrix-gmr3-v1.patch'),
+      reviewState: 'no independent review yet',
+      batchSemanticToken: 'matrix-gmr3'
+    },
+    {
+      key: 'migration-list-governance-ci-wiring',
+      artifact: 'lane-evidence/qa-engineer/migration-list-governance-ci-wiring-2026-12-17.patch',
+      sha256: '610e844bd3593583e1f2717c47f880cdb7ae1db017cbc3f1765beec22af22d56',
+      present: migrationCiProposal.includes('queued batch-adjudication input only'),
+      reviewState: migrationCiDoctorReview.includes('Verdict: PASS') && migrationCiDoctorReview.includes('610e844bd3593583') ? 'CI Doctor first independent PASS for exact patch; second independent PASS still required' : 'review-ready QA proposal; no independent PASS found in scanned canon',
+      batchSemanticToken: 'migration-list-governance-ci-wiring'
+    },
+    {
+      key: 'v5-golden-fixture-oracle-money-hardening',
+      artifact: 'lane-evidence/qa-engineer/v5-golden-fixture-oracle-money-hardening-2026-12-17.patch',
+      sha256: '1674963678e2d04964c8a874b54080dd9f6a8c461923798b4b2b46ffaac33bef',
+      present: oracleMoneyProposal.includes('queued batch-adjudication input only'),
+      reviewState: complianceOracleReview.includes('canon-fit PASS') ? 'Compliance canon-fit PASS for oracle-pin and exact-money machinery; batch-level/second review posture still requires reconciliation' : 'review-ready QA proposal; no independent PASS found in scanned canon',
+      batchSemanticToken: 'oracle-money'
+    }
+  ].filter((candidate) => candidate.present);
+
+  const omittedCandidates = queueCandidates.filter((candidate) =>
+    !batchTable.includes(candidate.sha256)
+    && !batchTable.includes(candidate.artifact)
+    && !batchTable.includes(candidate.batchSemanticToken)
+  );
+  if (omittedCandidates.length) upsertFinding({
+    id: 'AW-BATCH-CANDIDATE-INVENTORY-INCOMPLETE',
+    class: 'validation-evidence', severity: 'high', status: 'active',
+    title: 'hard-freeze batch queue omits live validation-machinery patch candidates that canon says must enter the single batch path',
+    owner: 'Noe/Pat batch coordinators / CTO', refs: { integration: ref },
+    evidence: {
+      batchTable: 'lane-evidence/noe/hard-freeze-batch-adjudication-table-2026-12-17.md',
+      registration: 'lane-evidence/code-health/batch-candidate-registration-2026-12-17.md',
+      omittedCandidates: omittedCandidates.map((candidate) => ({
+        key: candidate.key,
+        artifact: candidate.artifact,
+        sha256: candidate.sha256,
+        reviewState: candidate.reviewState
+      })),
+      consequence: 'under the single-batch ruling, an omitted live patch candidate has no alternate lawful landing channel; omission can silently strand freeze/certification repairs',
+      independentCorroboration: readFileAt(ref, 'lane-evidence/code-health/batch-queue-visibility-gatec-2026-12-17.md') ? 'lane-evidence/code-health/batch-queue-visibility-gatec-2026-12-17.md independently re-surfaces the Gate-C omission and proves candidate composition' : null
+    },
+    recommendedAction: 'Reconcile the batch inventory mechanically: either include each live candidate in the single batch queue with explicit review state, or mark it withdrawn/superseded/deferred by CTO canon. Do not infer omission means withdrawal.'
+  });
+  else if (queueCandidates.length) positive('batch-candidate-live-inventory-registered', 'all scanned live validation-machinery patch candidates are represented in the hard-freeze batch queue or explicitly registered there', {
+    candidateCount: queueCandidates.length
+  });
+
+  const migrationEolSha = ((migrationEolProposal.match(/[0-9a-f]{64}/) || [])[0]) || '40ccf610f30cc4322910a8d8278d1b393c7be147edfce8e9812fe2120c68a6a8';
+  const migrationEolPresent = migrationEolProposal.includes(migrationEolSha);
+  const migrationEolPlutoConditionalPass = migrationEolPlutoReview.includes('PASS-with-amendments as a conditional batch candidate') && migrationEolPlutoReview.includes(migrationEolSha);
+  const migrationEolCodeHealthPass = migrationEolCodeHealthReview.includes('Verdict: PASS') && migrationEolCodeHealthReview.includes(migrationEolSha);
+  const migrationEolDoctrineRatified = ctoDocs.some(({ text }) => text.includes('migration') && text.includes('canonical-LF') && text.includes('ratif'));
+  const migrationEolCiDoctorFail = migrationEolCiDoctorReview.includes('Verdict: FAIL / do-not-batch-as-is') && migrationEolCiDoctorReview.includes(migrationEolSha);
+  const migrationEolCodeHealthAmended = migrationEolCodeHealthAmendment.includes('PASS-with-required-amendment') && migrationEolCodeHealthAmendment.includes('CI-EOL-1');
+  const migrationEolBlockedAsIs = migrationEolCiDoctorFail || migrationEolCodeHealthAmended;
+  const migrationEolTableRegistered = batchTable.includes(migrationEolSha);
+  if (migrationEolPresent && migrationEolTableRegistered && migrationEolPlutoConditionalPass) {
+    if (migrationEolBlockedAsIs) positive('batch-migration-eol-review-triangulation', 'migration EOL reviews now triangulate on a required non-vacuous execution-byte control rather than treating the current patch as batch-final', {
+      patchSha256: migrationEolSha,
+      ciDoctorFail: migrationEolCiDoctorFail,
+      codeHealthAmended: migrationEolCodeHealthAmended,
+      plutoPassWithAmendments: migrationEolPlutoConditionalPass
+    });
+    else positive('batch-migration-eol-candidate-double-review-present', 'migration EOL canonical-hash candidate is in the batch table and carries Pluto PASS-with-amendments plus code-health independent PASS', {
+      patchSha256: migrationEolSha,
+      plutoConditionalPass: migrationEolPlutoConditionalPass,
+      codeHealthPass: migrationEolCodeHealthPass
+    });
+    if (migrationEolBlockedAsIs || !migrationEolDoctrineRatified) upsertFinding({
+      id: 'AW-BATCH-MIGRATION-EOL-DOCTRINE-OPEN',
+      class: 'migration-chain', severity: 'high', status: migrationEolBlockedAsIs ? 'active' : 'tracked-batch-candidate',
+      title: migrationEolBlockedAsIs ? 'migration EOL canonical-hash candidate is blocked as-is: execution-byte positive control is partly vacuous and doctrine remains unratified' : 'migration EOL canonical-hash candidate remains non-binding because CTO/migration-steward doctrine and residual CR/mixed-ending controls are not ratified',
+      owner: 'CTO / migration steward / QA', refs: { integration: ref },
+      evidence: {
+        patchSha256: migrationEolSha,
+        proposal: 'lane-evidence/qa-engineer/migration-eol-canonical-hash-hardening-proposal-2026-12-17.md',
+        plutoReview: 'lane-evidence/pluto/migration-eol-canonicality-review-2026-12-17.md',
+        codeHealthReview: 'lane-evidence/code-health/qa-migration-eol-hardening-review-2026-12-17.md',
+        plutoConditionalPass: migrationEolPlutoConditionalPass,
+        codeHealthPass: migrationEolCodeHealthPass,
+        reviewerDivergence: migrationEolBlockedAsIs ? 'resolved in favor of Pluto/CI Doctor: code-health amended its original PASS and now concurs the multiline SQL execution-byte control is blocking' : 'Pluto requires explicit doctrine plus lone-CR/mixed-ending, multiline SQL positive control, and cross-surface parity controls before final batch PASS; code-health records related observations as non-blocking',
+        ciDoctorReview: migrationEolCiDoctorFail ? 'lane-evidence/ci-doctor/migration-eol-hardening-review-2026-12-17.md verdict FAIL/do-not-batch-as-is for artifact 40ccf610' : null,
+        codeHealthAmendment: migrationEolCodeHealthAmended ? 'lane-evidence/code-health/qa-migration-eol-review-amendment-2026-12-17.md amends PASS to PASS-with-required-amendment' : null,
+        batchTableRegistered: migrationEolTableRegistered
+      },
+      recommendedAction: migrationEolBlockedAsIs ? 'Do not batch artifact 40ccf610 as-is. QA must amend the migration fixture with a multiline string/data literal and assert stored LF-only bytes, then republish the amended patch/hash for independent review; CTO/migration-steward still must ratify normalize-versus-fail-closed doctrine and residual CR/parity rules.' : 'Obtain explicit CTO/migration-steward byte-form doctrine and reconcile reviewer divergence before treating the candidate as batch-final. If normalization is ratified, ensure residual CR/mixed-ending behavior, multiline SQL positive control, and parity control are mechanically pinned in the final batch artifact.'
+    });
+  }
+
+  const settlementPatchSha = 'f84071c570cac96075bde5274332e39295acb2c564925f226687ff41e75bd679';
+  const settlementTechnicallyPassed = settlementReview.includes('Technical verdict: PASS') && settlementReview.includes(settlementPatchSha);
+  const settlementCtoDisposition = ctoDocs.some(({ text }) => text.includes('settlement-overlap') && text.includes('ratif'));
+  const settlementInTable = batchTable.includes('Settlement-overlap') || batchTable.includes('settlement-overlap');
+  if (settlementTechnicallyPassed && settlementInTable) positive('batch-settlement-overlap-technical-pass-registered', 'settlement-overlap isolation repair is registered in batch canon and has Pluto technical PASS for the exact patch', {
+    patchSha256: settlementPatchSha
+  });
+  if (settlementTechnicallyPassed && !settlementCtoDisposition) upsertFinding({
+    id: 'AW-BATCH-SETTLEMENT-OVERLAP-DISPOSITION-OPEN',
+    class: 'validation-evidence', severity: 'medium', status: 'tracked-batch-candidate',
+    title: 'settlement-overlap fixture isolation repair has technical PASS but still lacks explicit CTO disposition and final batch execution',
+    owner: 'CTO / Noe / batch coordinators', refs: { integration: ref },
+    evidence: {
+      patch: 'lane-evidence/noe/settlement-overlap-test-isolation-repair-2026-12-17.patch',
+      patchSha256: settlementPatchSha,
+      review: 'lane-evidence/pluto/heavy-277-settlement-overlap-test-isolation-2026-12-17.md',
+      batchTableRegistered: settlementInTable,
+      validationImpact: 'exact heavy validation remains probabilistically red while the isolation repair is unlanded'
+    },
+    recommendedAction: 'CTO must explicitly classify the product-test repair and keep it in the governed batch. Final closure requires batch landing plus deterministic exact heavy validation, not merely the technical pre-landing PASS.'
+  });
+}
+
 function scanValidationState(ref) {
   const plutoReview = readFileAt(ref, 'lane-evidence/pluto/product-evidence-boundary-repair-residual-review-2026-12-17.md') || '';
   const v4Failed = plutoReview.includes('Verdict: FAIL for the exact v4 patch artifact');
@@ -1003,13 +1157,18 @@ function scanValidationState(ref) {
       validationEvidenceInconsistency: latestPendingReview ? 'the prior reviewed revision failed independent evasion review; the latest proposal claims closure of those repro classes but has not yet received independent pre-landing PASS, and its deliberate collector-red/witness/Gate-C blockers remain certification-bearing' : latestReviewedFail ? 'latest scanner revision failed independent evasion review' : v8CorrectedFailed ? 'corrected v8 applies cleanly and its deliberate collector-red state is reproduced, but Pluto independently reproduced remaining scanner-evasion zero-finding classes plus witness symlink/atomicity gaps' : v8RebasedPendingReview ? 'initial v8 exact patch artifact failed because it did not apply cleanly to the moved integration base; Noe then published a rebased v8 artifact whose deliberate collector-red legitimacy behavior and evasion closure claims still lack independent pre-landing review' : v8Failed ? 'v8 exact patch artifact does not apply cleanly to the moved integration base, so claimed patched-tree validation is not evidence for the current candidate; validation-witness legitimacy remains incomplete' : v7Failed ? 'v7 exact patched-tree scans are green but Pluto reproduced zero-finding evasion classes; validation-witness artifact legitimacy/freeze disposition remains open' : v5Failed ? 'v5 proposal claimed live-scan green, but Pluto independent replay at the exact reviewed base exited 1 with 8 findings; even diagnostic hash substitution left 3 findings' : null,
       reproducedClasses: latestPendingReview ? ['prior-version blockers addressed only as unreviewed latest-proposal claims', 'deliberate collector artifact-legitimacy red state', 'witness freeze/legitimacy disposition unresolved', 'Gate-C/177121a heavy regression unresolved'] : latestReviewedFail ? ['latest scanner revision independent review FAIL; inspect Pluto canon for exact residual classes'] : v8CorrectedFailed ? ['variable-bound array-joined evidence construction', 'object-wrapped process capability flow', 'destructured direct promise dynamic import', 'chained promise dynamic import', 'witness symlink containment bypass', 'witness overwrite publication not atomic'] : v8Failed ? ['patch artifact validity failure on current base', 'stale validation-witness context despite ee7e8cb partial repair', 'artifact legitimacy incomplete'] : v7Failed ? ['variable-split static lane/evidence construction', 'inline dynamic-import member call bypass', 'computed dynamic-import specifier silent pass', 'process capability passed as parameter', 'validation-witness artifact legitimacy incomplete'] : v5Failed ? ['self-scan red at exact reviewed base', 'transitive cross-file helper-chain reachability', 'unresolved dynamic non-code lane/evidence construction'] : ['cross-file helper validation-input reachability', 'export/default/alias binding forms', 'bracket/globalThis/spread environment access', 'dynamic non-code lane/evidence construction', 'whole-file opaque-input suppression in registered consumers']
     },
-    recommendedAction: 'Do not treat product/evidence separation as closed. Any regenerated scanner validation-infrastructure landing requires an exact clean-applying artifact, independent pre-landing PASS under freeze doctrine, and exact final-candidate execution.'
+    recommendedAction: 'Do not treat product/evidence separation as closed. CTO scanner-boundary doctrine terminates shape-patch iteration: the next candidate must state and enforce a bounded evidence-input grammar or fail closed by construction, then receive independent pre-landing PASS and exact final-candidate execution.'
   });
 
   const scriptEvidenceReview = readFileAt(ref, 'lane-evidence/pluto/scriptevidence-emitter-and-pin-provenance-review-2026-12-17.md') || '';
   const seR3Failed = scriptEvidenceReview.includes('Verdict: FAIL for SE-R3 closure');
   const seR3Passed = /Verdict:\s*PASS for SE-R3 closure/i.test(scriptEvidenceReview);
-  if (seR3Failed && !seR3Passed) upsertFinding({
+  const seR3ViktorReview = readFileAt(ref, 'lane-evidence/viktor/fm-r1-r8-review/SE-R3-R13-R19-REVIEW.md') || '';
+  const seR3PatReview = readFileAt(ref, 'lane-evidence/pat/v5-conformance-delta15-2026-12-17.md') || '';
+  const seR3ViktorPassed = seR3ViktorReview.includes('VERDICT: PASS') && seR3ViktorReview.includes('SE-R3-R13') && seR3ViktorReview.includes('10/10 PASS') && seR3ViktorReview.includes('5/5 PASS');
+  const seR3PatPassed = seR3PatReview.includes('SE-R3') && seR3PatReview.includes('second independent review') && seR3PatReview.includes('PASS');
+  const seR3IndependentPassed = seR3Passed || seR3ViktorPassed;
+  if (seR3Failed && !seR3IndependentPassed) upsertFinding({
     id: 'AW-VALIDATION-SE-R3-OPEN',
     class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
     title: 'SE-R3 script-evidence packaging remains independently FAILed; atomic emission/run-identity/reproducibility closure is not established',
@@ -1021,9 +1180,14 @@ function scanValidationState(ref) {
     },
     recommendedAction: 'Do not treat freeze-script evidence as certification-grade until Pluto or another independent reviewer passes exact repair revision with the required positive controls.'
   });
-  else if (seR3Passed) positive('validation-se-r3-independent-pass', 'SE-R3 script-evidence closure has an independent PASS verdict in canon');
+  else if (seR3IndependentPassed) positive('validation-se-r3-independent-pass', 'SE-R3 emission machinery has independent PASS coverage; Viktor reproduced 10/10 positive controls and 5/5 true binding-path fixture controls', {
+    review: seR3ViktorPassed ? 'lane-evidence/viktor/fm-r1-r8-review/SE-R3-R13-R19-REVIEW.md' : 'lane-evidence/pluto/scriptevidence-emitter-and-pin-provenance-review-2026-12-17.md',
+    secondReviewPresent: seR3PatPassed,
+    scope: 'emission machinery only; FM-V1 producer self-certification and lane-harness governance remain separate findings'
+  });
 
   const ivcReview = readFileAt(ref, 'lane-evidence/pluto/integrated-validation-collector-increment-residual-review-2026-12-17.md') || '';
+  const angelIvcSecondReview = readFileAt(ref, 'lane-evidence/angel/ivc-r9-r11-second-review-2026-12-17.md') || '';
   const viktorRepairVerification = readFileAt(ref, 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md') || '';
   const ivcR5R8OpenInPlutoReview = ivcReview.includes('IVC-R5') && ivcReview.includes('IVC-R8');
   const ivcR5R8PlutoSubstantialClosure = ivcReview.includes('substantial technical closure of the four named residuals');
@@ -1050,24 +1214,30 @@ function scanValidationState(ref) {
     recommendedAction: 'Keep convergence/pin blocked until the exact repair revision has independent closure evidence and freeze-procedure compliance.'
   });
   const ivcR9R11ScopedPass = ivcReview.includes('PASS-with-amendments for the scoped R9') && ivcReview.includes('8f1c06d05f5511c3');
-  if (ivcR9R11ScopedPass) positive('validation-ivc-r9-r11-scoped-staged-pass', 'Pluto independently gives PASS-with-amendments to the staged IVC-R9..R11 machinery patch; final certification still awaits second review, batch landing, collector-byte review, and exact-pack execution', {
+  const ivcR9R11SecondPass = angelIvcSecondReview.includes('PASS — eligible as batch material') && angelIvcSecondReview.includes('8f1c06d05f5511c3');
+  if (ivcR9R11ScopedPass) positive('validation-ivc-r9-r11-scoped-staged-pass', ivcR9R11SecondPass ? 'IVC-R9..R11 staged repair now carries Pluto PASS-with-amendments plus Angel second independent PASS; final certification still awaits batch landing, collector-byte review, and exact-pack execution' : 'Pluto independently gives PASS-with-amendments to the staged IVC-R9..R11 machinery patch; final certification still awaits second review, batch landing, collector-byte review, and exact-pack execution', {
     review: 'lane-evidence/pluto/integrated-validation-collector-increment-residual-review-2026-12-17.md',
-    patchSha256Prefix: '8f1c06d05f5511c3'
+    secondReview: ivcR9R11SecondPass ? 'lane-evidence/angel/ivc-r9-r11-second-review-2026-12-17.md' : null,
+    patchSha256Prefix: '8f1c06d05f5511c3',
+    cleanupSurfacingRuling: ivcR9R11SecondPass ? 'Angel rules cleanup-failure surfacing NONBLOCKING; verified amendment may ride as hardening' : null
   });
   if (ivcR9R11Open) upsertFinding({
     id: 'AW-VALIDATION-IVC-R9-R11-OPEN',
-    class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
-    title: ivcR9R11ScopedPass
-      ? 'IVC-R9..R11 staged repair has scoped Pluto PASS-with-amendments, but final collector/certification closure remains pending batch execution'
-      : 'integrated-validation collector still has Pluto IVC-R9..R11 amendments after the R5..R8 repair',
+    class: 'validation-evidence', severity: ivcR9R11SecondPass ? 'medium' : 'high', status: ivcR9R11SecondPass ? 'tracked-batch-candidate' : 'tracked-active-repair',
+    title: ivcR9R11SecondPass
+      ? 'IVC-R9..R11 staged repair has two independent PASS reviews; final collector/certification closure remains pending batch execution'
+      : ivcR9R11ScopedPass
+        ? 'IVC-R9..R11 staged repair has scoped Pluto PASS-with-amendments, but final collector/certification closure remains pending batch execution'
+        : 'integrated-validation collector still has Pluto IVC-R9..R11 amendments after the R5..R8 repair',
     owner: 'Release Tester implementation; Pluto independent review', refs: { integration: ref },
     evidence: {
       review: 'lane-evidence/pluto/integrated-validation-collector-increment-residual-review-2026-12-17.md',
       residualClasses: ['duplicate artifact identity not rejected before write', 'staging cleanup not exception-safe across all pre-commit failure paths', 'quarantine identity remains PID-predictable'],
       stagedRepair: ivcR9R11ScopedPass ? 'patch sha256 prefix 8f1c06d05f5511c3 independently PASS-with-amendments; not final closure' : null,
+      secondIndependentPass: ivcR9R11SecondPass ? 'Angel reproduced 73/73 suites plus own R9 collision construction and ruled cleanup surfacing NONBLOCKING' : null,
       proceduralStatus: 'CTO propagation-window ruling adjudicates 71f74693 as not a violation because it landed inside the bounded 15-minute propagation window; subsequent unreviewed landings are zero-tolerance'
     },
-    recommendedAction: 'Do not treat IVC as certification-closed until R9..R11 are repaired and independently passed. Any new repair landing after the enforcement clock must have pre-landing independent PASS.'
+    recommendedAction: ivcR9R11SecondPass ? 'Include the exact reviewed patch in the governed batch without refreshing collector allowances prematurely; final closure requires batch landing, final collector-byte review, and exact-pack execution at the landed commit.' : 'Do not treat IVC as certification-closed until R9..R11 are repaired and independently passed. Any new repair landing after the enforcement clock must have pre-landing independent PASS.'
   });
 
   const integratedCollector = readFileAt(ref, 'lib/integrated-validation-collector.ts') || '';
@@ -1120,22 +1290,43 @@ function scanValidationState(ref) {
     else positive('validation-witness-host-credential-boundary', 'validation-witness machinery has no mechanical host-path/credential-fallback/full-environment tripwire');
   }
   const fmReview = readFileAt(ref, 'lane-evidence/viktor/fm-r1-r8-review/VERDICT.md') || '';
+  const fmClosureEvidence = readFileAt(ref, 'lane-evidence/atlas/fm-r1-r8-closure-evidence-2026-12-17.md') || '';
+  const fmReReview = readFileAt(ref, 'lane-evidence/viktor/fm-r1-r8-review/FM-V1-V2-REVIEW.md') || '';
+  const fmRepairClaimsClosure = fmClosureEvidence.includes('repairs complete and control-verified') && fmClosureEvidence.includes('11/11 pass');
   const fmV1Open = fmReview.includes('VERDICT: FAIL') && fmReview.includes('FM-V1') && fmReview.includes('operator self-certification channel');
-  const fmPass = /VERDICT:\s*PASS/i.test(fmReview);
+  const fmReReviewPass = fmReReview.includes('VERDICT: PASS') && fmReReview.includes('15/15 PASS');
+  const fmPass = /VERDICT:\s*PASS/i.test(fmReview) || fmReReviewPass || (fmClosureEvidence.includes('Independent') && fmClosureEvidence.includes('VERDICT: PASS'));
   if (fmV1Open && !fmPass) upsertFinding({
     id: 'AW-VALIDATION-FM-V1-SELF-CERT-OPEN',
     class: 'validation-evidence', severity: 'high', status: 'active',
-    title: 'freeze-member journal/producer still leaves scans.* as an operator self-certification channel',
+    title: fmRepairClaimsClosure ? 'freeze-member journal/producer FM repair claims closure but still lacks independent pre-landing PASS for binding use' : 'freeze-member journal/producer still leaves scans.* as an operator self-certification channel',
     owner: 'Atlas implementation; Viktor independent review', refs: { integration: ref },
     evidence: {
       review: 'lane-evidence/viktor/fm-r1-r8-review/VERDICT.md',
       reproducedChain: ['operator scans.* facts accepted outside CERTIFICATION_KEYS', 'harnessProvenance copies journal.scans verbatim', 'rollup carries verbatim values', 'validator gates on scalar values without parsing harnessScanRef content'],
       observationalResiduals: ['prototype-pollution dotted-key segment guard missing', 'checkout-clean witness does not bind pin', 'mark timestamps operator-asserted'],
-      positiveControlStatus: 'Viktor reproduces 11/11 controls PASS but verdict remains FAIL for FM-V1'
+      positiveControlStatus: 'Viktor reproduces 11/11 controls PASS but verdict remains FAIL for FM-V1',
+      atlasRepair: fmRepairClaimsClosure ? 'lane-evidence/atlas/fm-r1-r8-closure-evidence-2026-12-17.md claims FM-R1..R8 closure with 11/11 producer controls plus live smoke; independent review still required' : null,
+      repairCommit: fmRepairClaimsClosure ? '2562e80e/c91c5e47 lane-evidence machinery+evidence; lane-evidence landing is freeze-allowed but not certification proof' : null
     },
-    recommendedAction: 'Do not treat freeze-member producer output as binding-usable until scans.* is witness/machine-derived or validator parses and verifies harnessScanRef content; repair through the off-branch batch path with independent PASS.'
+    recommendedAction: fmRepairClaimsClosure ? 'Independent reviewer must reproduce the 11/11 journal/producer controls and binding-path behavior against the exact post-repair bytes before any certification reliance; keep FM output non-binding until that PASS and batch inclusion.' : 'Do not treat freeze-member producer output as binding-usable until scans.* is witness/machine-derived or validator parses and verifies harnessScanRef content; repair through the off-branch batch path with independent PASS.'
   });
-  else if (fmPass) positive('validation-freeze-member-producer-independent-pass', 'Viktor independent review records PASS for freeze-member producer/journal machinery');
+  else if (fmPass) positive('validation-freeze-member-producer-independent-pass', fmReReviewPass ? 'Viktor re-review PASSes the FM-V1/V2 forgery-channel repair at exact landed bytes with 15/15 controls and original PoC refusals' : 'Viktor independent review records PASS for freeze-member producer/journal machinery', {
+    review: fmReReviewPass ? 'lane-evidence/viktor/fm-r1-r8-review/FM-V1-V2-REVIEW.md' : 'lane-evidence/viktor/fm-r1-r8-review/VERDICT.md'
+  });
+  if (fmReReviewPass) upsertFinding({
+    id: 'AW-VALIDATION-FM-BATCH-SECOND-PASS-PENDING',
+    class: 'validation-evidence', severity: 'medium', status: 'tracked-batch-candidate',
+    title: 'freeze-member journal/producer has first independent PASS but batch doctrine still requires second review plus exact batch provenance',
+    owner: 'assigned independent batch reviewer / Atlas / batch coordinators', refs: { integration: ref },
+    evidence: {
+      firstPass: 'lane-evidence/viktor/fm-r1-r8-review/FM-V1-V2-REVIEW.md',
+      closureScope: 'FM-V1/V2 forgery channel closed at journal, machine-witness, and producer layers; SE-R3 emission machinery separately double-PASSed',
+      nonBlockingResiduals: ['journal authenticity remains procedural rather than cryptographic', 'producer does not yet cross-check artifact scalar content against journal scalars', 'FM-V3/V4/V5 checkout-pin/timestamp/server-env witness limitations remain appendix-tracked'],
+      bindingUseGate: 'batch landing, heavy green, pin, and actual binding artifact emission remain required'
+    },
+    recommendedAction: 'Assign a non-implementer second reviewer for the exact post-repair bytes and carry Viktor non-blocking residuals in the batch appendix. Do not use FM output as binding evidence before the governed batch/pin path completes.'
+  });
 }
 
 function scanSharedWorktreeObservation() {
@@ -1190,6 +1381,7 @@ scanMergeShape(tips);
 scanValidationState(tips.integration);
 scanGrandfatheredArtifacts(tips.integration);
 scanLaneEvidenceHarnessIntegrity(tips.integration);
+scanBatchCandidateState(tips.integration);
 scanBindingRcState(tips.integration);
 scanSharedWorktreeObservation();
 if (!isAncestor(freezeCommit, tips.integration)) upsertFinding({
@@ -1221,6 +1413,8 @@ const register = {
     hardFreezeRulingCommit,
     hardFreezeTotalFreezeAfter: '2026-12-17T09:11:24Z',
     hardFreezeDoctrine: 'no product/validation-surface landings; in-flight work queued off-branch for exactly one double-reviewed batch landing',
+    scannerBoundaryRuling: 'lane-evidence/cto/scanner-boundary-and-freeze-scope-ruling-2026-12-17.md',
+    freezeScopeClarification: 'docs outside docs/evidence are unrestricted only while purely descriptive; certification-status claims are evidence-adjacent and batch-gated',
     ratifiedValidationExemptions: Array.from(ratifiedFreezeExemptions)
   },
   branchTips,

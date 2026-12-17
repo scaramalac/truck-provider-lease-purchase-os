@@ -1,7 +1,7 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-17T10:30:42.091Z
-Integration: `1bf4581e9d8e7c7cd3e24e8c02c037ac1c8dc34b`
+Generated: 2026-12-17T11:28:47.040Z
+Integration: `42d4e3632bb573e1b9feb828ed8d3e7eab42c58e`
 Main: `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
@@ -23,13 +23,15 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **MEDIUM** `AW-FREEZE-BATCH-KEEP-6ac16f7` — post-freeze validation commit 6ac16f7 is classified KEEP in the converged Noe+Pat batch table pending single-batch execution/final CTO acceptance — status `tracked-batch-classified`; owner: Noe+Pat batch table / CTO
 - **HIGH** `AW-FIN-G2-SETTLEMENT-ESCROW-SEQUENCE-RACE` — settlement-module escrow sequence allocation still lacks escrow_accounts FOR UPDATE locking — status `active`; owner: CTO adjudication / product-engineer post-freeze implementation
 - **MEDIUM** `AW-MERGE-INTEGRATION-SYNC-VALIDATION-SIDE-EFFECT` — same-branch synchronization merges admit validation-infrastructure content into integration first-parent history — status `tracked-provenance-review`; owner: CTO / integration operator
-- **HIGH** `AW-VALIDATION-EVBOUNDARY-SCANNER-OPEN` — product/evidence boundary scanner v14 artifact 7c279b10c95d is published after prior-review FAILs but still lacks independent pre-landing PASS — status `tracked-active-repair`; owner: CI Doctor/Noe implementation; Pluto independent review
-- **HIGH** `AW-VALIDATION-SE-R3-OPEN` — SE-R3 script-evidence packaging remains independently FAILed; atomic emission/run-identity/reproducibility closure is not established — status `tracked-active-repair`; owner: Atlas implementation; Pluto independent review
-- **HIGH** `AW-VALIDATION-IVC-R9-R11-OPEN` — IVC-R9..R11 staged repair has scoped Pluto PASS-with-amendments, but final collector/certification closure remains pending batch execution — status `tracked-active-repair`; owner: Release Tester implementation; Pluto independent review
+- **HIGH** `AW-VALIDATION-EVBOUNDARY-SCANNER-OPEN` — product/evidence boundary scanner v15 failed independent pre-landing review; certification boundary remains open — status `tracked-active-repair`; owner: CI Doctor/Noe implementation; Pluto independent review
+- **MEDIUM** `AW-VALIDATION-IVC-R9-R11-OPEN` — IVC-R9..R11 staged repair has two independent PASS reviews; final collector/certification closure remains pending batch execution — status `tracked-batch-candidate`; owner: Release Tester implementation; Pluto independent review
 - **HIGH** `AW-VALIDATION-WITNESS-HOST-CREDENTIAL-DRIFT` — validation-witness narrow host/credential repair is PASS, but the landed artifact still lacks certification-grade containment and executable provenance — status `active`; owner: Metric / Viktor / CTO; Pluto independent artifact-legitimacy review
-- **HIGH** `AW-VALIDATION-FM-V1-SELF-CERT-OPEN` — freeze-member journal/producer still leaves scans.* as an operator self-certification channel — status `active`; owner: Atlas implementation; Viktor independent review
+- **MEDIUM** `AW-VALIDATION-FM-BATCH-SECOND-PASS-PENDING` — freeze-member journal/producer has first independent PASS but batch doctrine still requires second review plus exact batch provenance — status `tracked-batch-candidate`; owner: assigned independent batch reviewer / Atlas / batch coordinators
 - **CRITICAL** `AW-EVIDENCE-GRANDFATHERED-GATEC-ARTIFACT-MUTATED` — grandfathered evidence artifact docs/evidence/gate-c-final-zero-count-scan.json differs from its immutable sha256 — status `active`; owner: CTO / Gate-C evidence stewardship
 - **HIGH** `AW-VALIDATION-LANE-HARNESS-HOST-ENV-DRIFT` — lane-evidence certification harness still contains host-absolute paths and/or whole-environment propagation outside product scanning coverage — status `active`; owner: Atlas / code-health / CTO certification-machinery governance
+- **HIGH** `AW-BATCH-CANDIDATE-INVENTORY-INCOMPLETE` — hard-freeze batch queue omits live validation-machinery patch candidates that canon says must enter the single batch path — status `active`; owner: Noe/Pat batch coordinators / CTO
+- **HIGH** `AW-BATCH-MIGRATION-EOL-DOCTRINE-OPEN` — migration EOL canonical-hash candidate is blocked as-is: execution-byte positive control is partly vacuous and doctrine remains unratified — status `active`; owner: CTO / migration steward / QA
+- **MEDIUM** `AW-BATCH-SETTLEMENT-OVERLAP-DISPOSITION-OPEN` — settlement-overlap fixture isolation repair has technical PASS but still lacks explicit CTO disposition and final batch execution — status `tracked-batch-candidate`; owner: CTO / Noe / batch coordinators
 - **HIGH** `AW-RC-BINDING-PROVISIONING-STALE` — binding certification database is corroborated stale against pin migrations 0246/0247 and no reprovision transcript artifact is present — status `active`; owner: Atlas; CTO certification gate
 - **HIGH** `AW-RC-SYNTHETIC-EMAIL-PURITY-OPEN` — synthetic estate still seeds a real-domain owner email despite the permanent no-exemption purity rule — status `active`; owner: product-engineer sweep owner; QA verifies canary
 
@@ -47,7 +49,7 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - `financial-escrow-interest-i1` — payEscrowInterestAction retains escrow account lock before sequence allocation and idempotency-key source lineage
 - `financial-protected-floor-exact-one` — final protected-floor posting integrity function enforces symmetric orphan and exactly-one active-event correspondence
 - `financial-reconciliation-approval-gate` — settlement approval retains hard-block on open/exception reconciliation rows plus reasoned approved_exception disposition path
-- `financial-disbursement-catch-binding-independent-pass` — Viktor independently live-fired the disbursement-site posting_batches source-unique catch-binding probe 5/5 PASS, closing the implementer-only separation gap
+- `financial-disbursement-catch-binding-independent-pass` — disbursement-site posting_batches source-unique catch-binding has implementer evidence plus two non-implementer 5/5 reproductions (Viktor and Alva); exact-commit CI binding remains separately gated
 - `forbidden-no-skip-or-only` — no it/test/describe.skip or .only declarations found in scanned surfaces
 - `forbidden-no-empty-chain-evidence` — no literal empty chainEvidence assignment found in scanned surfaces
 - `forbidden-no-skip-if-missing` — only negative doctrine comments mention skip-if-missing; no active weakening pattern found
@@ -55,15 +57,19 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - `main-product-only-tree` — main tip contains no lane-evidence tree entries
 - `merge-shape-main-no-duplicate-pr-numbers` — no duplicate PR merge numbers in main first-parent history
 - `merge-shape-main-collapse-adjudicated` — main tip is the adjudicated #140 consolidation merge; historical #34/#35-40 irregularity remains documented rather than a new anomaly
+- `validation-se-r3-independent-pass` — SE-R3 emission machinery has independent PASS coverage; Viktor reproduced 10/10 positive controls and 5/5 true binding-path fixture controls
 - `validation-ivc-r5-r8-technical-closure-reproduced` — Pluto independently reproduces substantial technical closure of the four named IVC-R5..R8 residuals; certification remains blocked by newer R9..R11 amendments and other validation blockers
-- `validation-ivc-r9-r11-scoped-staged-pass` — Pluto independently gives PASS-with-amendments to the staged IVC-R9..R11 machinery patch; final certification still awaits second review, batch landing, collector-byte review, and exact-pack execution
+- `validation-ivc-r9-r11-scoped-staged-pass` — IVC-R9..R11 staged repair now carries Pluto PASS-with-amendments plus Angel second independent PASS; final certification still awaits batch landing, collector-byte review, and exact-pack execution
 - `validation-collector-failclosed-doctrine-present` — integrated-validation collector/CLI retain explicit no-skip-if-missing fail-closed doctrine comments
 - `validation-witness-narrow-host-credential-pass` — Viktor assigned verification records PASS for the narrow host-path/credential-fallback repair arc; broader artifact-legitimacy residuals are tracked separately
+- `validation-freeze-member-producer-independent-pass` — Viktor re-review PASSes the FM-V1/V2 forgery-channel repair at exact landed bytes with 15/15 controls and original PoC refusals
 - `grandfathered-artifact-byte-stable-bff127d` — grandfathered artifact lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.json byte-matches immutable sha256
 - `grandfathered-artifact-byte-stable-4e5ea17` — grandfathered artifact lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.md byte-matches immutable sha256
 - `grandfathered-artifact-byte-stable-513d06d` — grandfathered artifact lane-evidence/release-tester/api-evidence/runs-branch-page2.json byte-matches immutable sha256
 - `grandfathered-artifact-byte-stable-0cbe79b` — grandfathered artifact lane-evidence/release-tester/api-evidence/runs-branch-page1.json byte-matches immutable sha256
 - `grandfathered-artifact-byte-stable-0ac0064` — grandfathered artifact lane-evidence/release-tester/api-evidence/runs-global-page1-chain-input.json byte-matches immutable sha256
+- `batch-migration-eol-review-triangulation` — migration EOL reviews now triangulate on a required non-vacuous execution-byte control rather than treating the current patch as batch-final
+- `batch-settlement-overlap-technical-pass-registered` — settlement-overlap isolation repair is registered in batch canon and has Pluto technical PASS for the exact patch
 
 ## Scan limits
 
