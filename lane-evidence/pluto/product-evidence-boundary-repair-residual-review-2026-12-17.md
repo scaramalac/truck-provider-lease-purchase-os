@@ -295,3 +295,95 @@ and an ordinary validation file contains the same line, only the ordinary file i
 - Preserve the current legitimate-runtime/nonvalidation positive controls; do not repair these gaps by blanket-prohibiting runtime dynamic paths.
 
 The absence of an argv/env runtime witness recorder remains an open final-validation requirement, but Pluto does not count that alone against this scanner-only patch. The blocking verdict rests on the reproduced scanner evasions and unbacked allowlist widening above.
+
+## Pre-landing review of scanner hardening v4 patch `f96db18b` (2026-12-17)
+
+**Verdict: FAIL for the exact v4 patch artifact; do not land this revision.** v4 is real progress and independently closes all five exact v3 reproductions. It still does not satisfy the fail-closed closure contract: simple export/access forms continue to evade opaque-input analysis, non-code dynamic construction remains silently uncovered, and certification-consumer opaque-input suppression is still file-granular rather than artifact-backed.
+
+Independent baseline replay in a detached worktree:
+
+```text
+patch sha256 f96db18b12efbf1fd7a5149803baf6b9836cc00fe226b9defe3aafda00444ae4 — matches proposal
+git apply — clean
+git diff --check — clean
+npx tsc --noEmit — exit 0
+focused vitest — 25/25 pass
+live scan — exit 0, schema v4, zero findings
+```
+
+Exact v3 reproductions now closed:
+
+```text
+same-file helper alias => evidence-opaque-input
+destructured process.env property => evidence-opaque-input
+destructured process env namespace => evidence-opaque-input
+extensionless executable + Makefile + quote/variable concatenated shell segments => evidence-noncode-reference
+undeclared direct literal inside scripts/validate-gate-c-scan.ts => evidence-filesystem-read
+```
+
+### New/remaining blocking machine reproductions
+
+1. **Cross-file helper fail-closure is filename-fragile.** An exported helper in neutral `scripts/helper.ts` remains zero-finding when `scripts/validate-main.ts` passes `process.env.EVIDENCE_ARTIFACT_PATH` into it:
+
+```text
+scanTreeForEvidenceDependencies(...) => []
+```
+
+Renaming the helper to `validate-helper.ts` produces the expected opaque-input finding, proving the control depends on helper filename rather than validation-input reachability.
+
+2. **Common export forms evade even in a validation-named helper.** In `scripts/validate-helper.ts`:
+
+```ts
+function load(p:string){readFileSync(p,'utf8')} export { load };
+function load(p:string){readFileSync(p,'utf8')} export default load;
+function load(p:string){readFileSync(p,'utf8')} const run=load; export { run };
+```
+
+all scan as `[]`, while direct `export function` and `export const` arrow forms are flagged.
+
+3. **Basic environment access forms evade.**
+
+```ts
+const p=process['env']['EVIDENCE']; readFileSync(p,'utf8');
+const p=globalThis.process.env.EVIDENCE; readFileSync(p,'utf8');
+const env={...process.env}; readFileSync(env.EVIDENCE,'utf8');
+```
+
+all scan as `[]`. `process.argv` destructuring/slicing and simple `process.env` aliases are detected, so these are specific unresolved binding/access shapes.
+
+4. **Non-code dynamic construction still silently passes across lines/variables.** Examples returning `[]` include:
+
+```sh
+cat lane-\
+evidence/release-tester/probes.json
+```
+
+```sh
+E=evidence
+cat lane-$E/release-tester/probes.json
+```
+
+```make
+E=evidence
+cat lane-$(E)/release-tester/probes.json
+```
+
+The proposal honestly says non-code scanning is not a full semantic evaluator, but the closure contract requires dynamic static segments to be machine-detected or the unsupported surface class to fail closed. Prose disclosure alone is not fail-closed certification behavior.
+
+5. **Opaque-input suppression remains whole-file granular.** In a tree where `scripts/validate-gate-c-scan.ts` contains:
+
+```ts
+readFileSync(process.env.UNRELATED_ARTIFACT_PATH || '', 'utf8');
+```
+
+the finding is suppressed solely because the file is a registered consumer, while the same line in `scripts/validate-other.ts` is reported. v4 correctly stopped suppressing undeclared direct lane-evidence literals, but indirect environment-selected evidence inputs can still hide inside any registered consumer. This is not yet the granular artifact-backed input-boundary review required by doctrine.
+
+### Minimum repair direction for v5
+
+- Determine validation-input reachability rather than relying on validation-like helper filenames; at minimum fail closed on exported filesystem/path helper parameters throughout `scripts/`/`tests/` unless locally proven safe or granularly registered.
+- Handle `export { f }`, `export default f`, exported aliases, and re-export chains as exported surfaces.
+- Treat bracket access, `globalThis.process`, object spread/rest, and binding-element aliases of `process.env`/`process.argv` as environment-controlled or fail closed in validation input surfaces.
+- For executable non-code surfaces, either implement enough shell/Makefile/YAML static expansion to catch the reproduced variable/continuation forms or fail closed when dynamic lane/evidence construction cannot be resolved; do not rely on line-local regex alone.
+- Replace blanket opaque-input suppression for registered consumers with granular declared input entry points/patterns plus artifact-backed hash review, or scan undeclared opaque uses even inside registered files.
+
+This verdict should not be read as a regression demand to blanket-prohibit runtime dynamic paths. Legitimate fully opaque runtime paths outside validation/test/certification input surfaces must remain lawful.
