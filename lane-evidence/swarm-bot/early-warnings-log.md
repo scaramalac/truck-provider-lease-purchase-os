@@ -509,3 +509,8 @@
 
 ## 2026-12-17T14:45:16.925Z
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-17T14:24:50.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-17T14:51:20.102Z
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-17T14:29:02.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-17T14:29:30.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation

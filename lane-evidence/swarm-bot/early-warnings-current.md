@@ -1,14 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-17T14:45:16.925Z)
+# SWARM BOT early warnings — current (2026-12-17T14:51:20.102Z)
 
-Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 1h 6m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T13:38:25.000Z |
-| warning | pluto | idle | 32m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T14:13:06.000Z |
-| critical | security-reviewer | no-signal | 8h 10m | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-17T14:24:50.000Z |
-| warning | technical-writer | idle | 21m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-17T14:23:32.000Z |
+| warning | cto | idle | 1h 12m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T13:38:25.000Z |
+| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-17T14:29:02.000Z |
+| warning | pluto | idle | 38m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T14:13:06.000Z |
+| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-17T14:29:30.000Z |
+| critical | security-reviewer | no-signal | 8h 16m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | software-factory | idle | 26m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-17T14:24:50.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
