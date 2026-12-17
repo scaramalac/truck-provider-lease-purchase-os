@@ -278,6 +278,26 @@ function batchAdjudicationFor(sha, statuses) {
 }
 const CERTIFICATION_CLAIM_RE = /certification|certified|\bpin(?:ned|ning|candidate)?\b|\bgreen\b|heavy\s+validation|validation\s+(?:green|pass|result|evidence)|evidence\s+(?:hash|sha256)|sha256|binding\s+(?:run|certification)|exact[- ]sha/i;
 const UPPERCASE_PASS_RE = /(^|[^A-Z])PASS([^A-Z]|$)/;
+const EVIDENCE_ADJ_CACHE_PATH = join(STORAGE, 'evidence-adj-cache.json');
+const evidenceAdjCache = (() => {
+  try { return new Map(Object.entries(JSON.parse(readFileSync(EVIDENCE_ADJ_CACHE_PATH, 'utf8')))); } catch { return new Map(); }
+})();
+let evidenceAdjCacheDirty = false;
+function evidenceAdjCached(key, compute) {
+  if (evidenceAdjCache.has(key)) return evidenceAdjCache.get(key);
+  const result = compute();
+  evidenceAdjCache.set(key, result);
+  evidenceAdjCacheDirty = true;
+  return result;
+}
+function persistEvidenceAdjCache(validShas) {
+  if (!evidenceAdjCacheDirty) return;
+  const keep = {};
+  for (const [key, value] of evidenceAdjCache) {
+    if (validShas.has(key.split(':')[0])) keep[key] = value;
+  }
+  try { writeFileSync(EVIDENCE_ADJ_CACHE_PATH, JSON.stringify(keep)); } catch { }
+}
 const docsDiffCache = new Map();
 function addedDocsDiffForCommit(commit) {
   if (docsDiffCache.has(commit.sha)) return docsDiffCache.get(commit.sha);
@@ -290,16 +310,20 @@ function addedDocsDiffForCommit(commit) {
 function evidenceAdjacentDocsFiles(commit) {
   const proseDocs = commit.files.filter((f) => f.startsWith('docs/') && !f.startsWith('docs/evidence/'));
   if (!proseDocs.length) return [];
-  const added = addedDocsDiffForCommit(commit);
-  return (CERTIFICATION_CLAIM_RE.test(added) || UPPERCASE_PASS_RE.test(added)) ? proseDocs : [];
+  return evidenceAdjCached(`${commit.sha}:docs`, () => {
+    const added = addedDocsDiffForCommit(commit);
+    return (CERTIFICATION_CLAIM_RE.test(added) || UPPERCASE_PASS_RE.test(added)) ? proseDocs : [];
+  });
 }
 function evidenceAdjacentAnyPathFiles(commit) {
   const candidates = commit.files.filter((f) => !f.startsWith('lane-evidence/') && !/^(app|lib|db|tests|scripts|docs\/evidence)\//.test(f) && !f.startsWith('.github/'));
   if (!candidates.length) return [];
-  const base = commit.parents?.[0] ?? `${commit.sha}^`;
-  const diff = tryGit(['diff', '--unified=0', base, commit.sha, '--', ...candidates], { timeout: 15000 });
-  const added = diff.split('\n').filter((line) => line.startsWith('+') && !line.startsWith('+++')).join('\n');
-  return (CERTIFICATION_CLAIM_RE.test(added) || UPPERCASE_PASS_RE.test(added)) ? candidates : [];
+  return evidenceAdjCached(`${commit.sha}:any`, () => {
+    const base = commit.parents?.[0] ?? `${commit.sha}^`;
+    const diff = tryGit(['diff', '--unified=0', base, commit.sha, '--', ...candidates], { timeout: 15000 });
+    const added = diff.split('\n').filter((line) => line.startsWith('+') && !line.startsWith('+++')).join('\n');
+    return (CERTIFICATION_CLAIM_RE.test(added) || UPPERCASE_PASS_RE.test(added)) ? candidates : [];
+  });
 }
 function latestCommitMsForPath(path) {
   const out = tryGit(['log', '-1', '--format=%cI', REF, '--', path], { timeout: 10000 }).trim();
@@ -691,6 +715,7 @@ function scanAndPublish(state) {
     }
   }
   writeState(state);
+  persistEvidenceAdjCache(new Set(commits24h.map((c) => c.sha)));
   return { report, transitions, publishResult };
 }
 function sleep(ms) {
@@ -704,7 +729,7 @@ function runCycle() {
     console.error(JSON.stringify({ at: iso(Date.now()), scanError: error?.message ?? String(error) }));
   }
 }
-const SCAN_CHILD_TIMEOUT_MS = Number(process.env.SWARM_SCAN_TIMEOUT_MS ?? 270000);
+const SCAN_CHILD_TIMEOUT_MS = Number(process.env.SWARM_SCAN_TIMEOUT_MS ?? 480000);
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 function runCycleInChild() {
   const childArgs = [SCRIPT_PATH, ...process.argv.slice(2), '--once'];
