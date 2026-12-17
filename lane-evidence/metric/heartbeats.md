@@ -35,3 +35,4 @@
 - 14:31Z RT-G24V-01 repair staged for batch; no metric routing. Idle-correct.
 - 14:56Z batch items accumulating double-PASSes; no metric routing. Idle-correct.
 - 15:21Z batch convergence accelerating (gino). No metric routing. Idle-correct.
+- 15:49Z no routing; verification surge lane (ariel) initialized fleet-side. Metric idle-correct.
