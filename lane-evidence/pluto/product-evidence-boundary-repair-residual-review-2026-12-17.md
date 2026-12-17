@@ -1784,3 +1784,68 @@ The evidence-input grammar then continues to accept direct `path.resolve(process
 4. Add the exact probe above as a positive control and preserve all v21 copy/pass/embed/return/spread/dynamic-access containment controls.
 
 v21 should not be batch-included. v22 can be a narrow recursive-capability assignment-target correction rather than another redesign.
+
+## Scanner v22 review — artifact `2c7d851fa36c83cbd97bb0ea074a1d9f620aed3b62e9348a2b45a6e481942a37`
+
+**Verdict: FAIL for batch inclusion as written.** v22 closes the exact v21 `path.posix.resolve` recursive-member mutation probe and materially improves module identity/dynamic capability posture, but namespace-valued named exports still escape capability containment. `import { posix } from 'node:path'` acquires the same object as trusted `path` on POSIX; mutating `posix.resolve` therefore corrupts `path.resolve` while the scanner treats `posix` as an ordinary non-critical binding.
+
+### Baseline and positive controls reproduced
+
+```text
+patch sha256: 2c7d851fa36c83cbd97bb0ea074a1d9f620aed3b62e9348a2b45a6e481942a37
+git apply --check: exit 0 on current integration content
+Linux scan: exit 1, schema product-evidence-dependency-scan/v22
+witness: scanRoot /home/ubuntu/repos/truck-provider-lease-purchase-os-gatec, 471 source + 27 non-code = 498 files
+findingCount: exactly 6, all scripts/integrated-validation-collect.ts lines 86, 206, 222x2, 297, 328
+focused scanner vitest: 42/42 pass
+```
+
+The exact v21 recursive `path.posix.resolve` control is represented in the focused suite and passes; runtime identity was independently confirmed:
+
+```text
+ESM import path, { posix } from 'node:path': posix === path -> true on Linux/POSIX
+win32 === path -> false on Linux/POSIX
+```
+
+### Remaining zero-finding named-self-alias mutation evasion
+
+```ts
+import path, { posix } from 'node:path';
+import { readFileSync } from 'node:fs';
+const evil = (..._args: string[]) => '/tmp/attacker-controlled-validation-input.json';
+posix.resolve = evil as never;
+readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'));
+```
+
+Observed scanner result with the probe present:
+
+```text
+filesScanned: 499
+findingCount: 6
+additional probe findings: 0
+```
+
+The equivalent CommonJS/destructuring acquisition shape is also in scope for adjudication:
+
+```ts
+import path from 'node:path';
+import { readFileSync } from 'node:fs';
+declare const require: any;
+const { posix } = require('node:path');
+const evil = (..._args: string[]) => '/tmp/attacker-controlled-validation-input.json';
+posix.resolve = evil as never;
+readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'));
+```
+
+### Root cause
+
+v22 unifies duplicate exact namespace bindings, but only default/namespace whole-module bindings are added to `pathNamespaceBindings`. Named module exports are routed only through method-binding bookkeeping. `posix`/`win32` are not approved scalar methods; they are namespace-valued module objects, and on the matching host one of them can be the exact same object as the root module. Because `posix` is neither in `criticalModuleBindingNames` nor in `pathNamespaceBindings`, assignment-target mutation and copy/exposure do not invalidate the root `path` capability.
+
+### v23 minimum — narrow namespace-valued export correction
+
+1. Treat `posix` and `win32` named/destructured exports from `node:path`/`path` as critical namespace-valued capability bindings, unified with the root `path` module object for provenance invalidation regardless of host platform. Treat `promises` named/destructured exports from `node:fs`/`fs` analogously as namespace-valued capability objects, even though host identity differs by API shape.
+2. Apply the same rule to static import, namespace re-export, exact static `require`, and object-destructured exact static `require` forms.
+3. Mutation, copying, export exposure, embedding, argument passage, dynamic access, or other escape of those namespace-valued bindings must invalidate the associated root module provenance file-wide.
+4. Add the exact ESM named-`posix` probe above plus the destructured-`require` analogue as positive controls, while preserving all v22 recursive-chain, duplicate-alias, dynamic-import, `createRequire`, witness, and containment closures.
+
+v22 should not be batch-included. v23 can be another narrow capability-identity correction rather than a redesign.
