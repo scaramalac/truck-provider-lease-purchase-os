@@ -84,6 +84,10 @@ lines = [
     f"g1 snapshot-resolver probe observed exit code: {read_exit('g1-snapshot-resolver-probe-exit.txt')}",
     'g1 snapshot-resolver review validation command: python lane-evidence/compliance/validate-g1-snapshot-resolver-canon-review.py > lane-evidence/compliance/g1-snapshot-resolver-review-validation-run.txt 2> lane-evidence/compliance/g1-snapshot-resolver-review-validation-stderr-run.txt',
     f"g1 snapshot-resolver review validation observed exit code: {read_exit('g1-snapshot-resolver-review-validation-exit.txt')}",
+    'g1 entity-contract probe command: python lane-evidence/compliance/probe-g1-entity-contract-canon.py > lane-evidence/compliance/g1-entity-contract-probe-run.txt 2> lane-evidence/compliance/g1-entity-contract-probe-stderr-run.txt',
+    f"g1 entity-contract probe observed exit code: {read_exit('g1-entity-contract-probe-exit.txt')}",
+    'g1 entity-contract review validation command: python lane-evidence/compliance/validate-g1-entity-contract-canon-review.py > lane-evidence/compliance/g1-entity-contract-review-validation-run.txt 2> lane-evidence/compliance/g1-entity-contract-review-validation-stderr-run.txt',
+    f"g1 entity-contract review validation observed exit code: {read_exit('g1-entity-contract-review-validation-exit.txt')}",
     'note: database-backed protected-floor/reconciliation suites are excerpted as source evidence but were not executed by this audit-only lane because they require fixture database mutation.',
     '',
 ]
