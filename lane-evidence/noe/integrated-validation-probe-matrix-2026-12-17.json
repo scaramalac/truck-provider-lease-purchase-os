@@ -363,7 +363,16 @@
       "exact probe IDs",
       "machine-checkable applicability"
     ],
-    "knownDefectRule": "known certification-machinery defects fail closed until explicitly dispositioned, including RT-G24V-01 G14 cross-reference production-path defect"
+    "knownDefectRule": "known certification-machinery defects fail closed until explicitly dispositioned, including RT-G24V-01 G14 cross-reference production-path defect",
+    "externalExpectedCandidateRule": "the validator/collector invocation must receive the CTO-designated expected candidate SHA and independently computed tree hash as trusted external inputs; the pack cannot bind itself merely by internally consistent self-declared SHA/tree fields. Evaluation must fail closed when external expectation is absent or differs",
+    "checkoutStateRequiredFields": [
+      "exact branch/ref or detached-pin identity",
+      "dirty/clean worktree status",
+      "full-history/shallow status",
+      "fetch/clone provenance",
+      "merge-parent/ancestry attestation where convergence merge ancestry is material"
+    ],
+    "externalInputBindingRule": "external expected inputs and their hashes must be recorded in pack provenance so independent re-execution can distinguish evaluator input error from collector fabrication"
   },
   "integrationMergerShape20261217": {
     "mainRef": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
@@ -445,5 +454,10 @@
     "source": "Noe ba81880 + Pluto 24d7859",
     "rule": "product tests/build/runtime must not read lane-evidence paths; certification-side machinery may consume matrix/evidence only as explicit immutable hash-bound external inputs or through a product-neutral certification lock artifact",
     "failOpenForbidden": "skip-if-missing behavior is not acceptable for drift enforcement"
+  },
+  "externalCandidateBindingGap20261217": {
+    "status": "open design requirement, not yet implemented in evaluator increment",
+    "reason": "current evaluator validates internal pack consistency but does not itself know the externally authoritative candidate pin or checkout/ancestry facts",
+    "requiredOwner": "Release Tester collector/CLI/evaluator input contract"
   }
 }
