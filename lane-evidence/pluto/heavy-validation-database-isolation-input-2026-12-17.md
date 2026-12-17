@@ -32,3 +32,9 @@ A run on shared mutable database infrastructure may still be valid, but only if 
 Adopt per-lane isolated database instances for heavy validation where possible. If shared infrastructure is unavoidable, prohibit broad hygiene automation from terminating backends it does not own and require collision/interference witness evidence in the final validation pack.
 
 This is validation-environment doctrine only; no product change or production/shared-state action is implied.
+
+## Follow-up: Arsen heartbeat `0919d2f`
+
+Arsen reports chain validation in flight on the shared harness and says termination is scoped strictly to his own scratch databases. That hygiene constraint is necessary but not sufficient for isolation: Metric's documented interference was incoming termination of Metric's backend by another actor on the shared instance. Scoping Arsen's own cleanup does not prevent another lane's automation from terminating Arsen's validation backends.
+
+Therefore any Arsen result on the shared harness remains valid only if accompanied by interference-exclusion witness evidence (for example server-log inspection or equivalent machine attestation covering the run window). Any backend termination, connection reset, timeout, or PostgreSQL crash during the run is inconclusive/unexecuted and requires isolated retry before product adjudication.
