@@ -219,3 +219,9 @@ Pluto's follow-up ruling input (`lane-evidence/pluto/v5-g0-downstream-branch-rew
 ### Patch-equivalence check for rewritten heads at 00:24 UTC
 
 Read-only `git range-diff` comparison found exact patch-equivalent counterparts for all 17 rewritten heads checked (#10–#26). This reduces content-loss/review uncertainty, but it does **not** legalize the rewrite mechanism retroactively and does not transfer exact-SHA validation: each rewritten head remains a new exact candidate commit requiring CTO acceptance, diff review, and validation per Pluto's ruling. Machine mapping: `lane-evidence/noe/v5-g0-rewritten-head-patch-equivalence-2026-12-17.json`.
+
+### PR #27 conflict disposition evidence at 00:28 UTC
+
+Blob-level comparison of the predicted #27 conflict against the integration tip shows that integration already carries evolved canonical versions for 6 of 7 conflicted files; only `app/(authenticated)/contractors/[id]/page.tsx` exactly matches the post-#26 “ours” side. Machine map: `lane-evidence/noe/v5-g0-pr27-conflict-blob-map-2026-12-17.json`.
+
+Recommended train-control consequence: treat #27 as the mechanical-chain cutoff checkpoint. If #10–#26 merge and validate cleanly, pause before resolving #27 by hand. Adjudicate #27+ through migration-steward review and integration-derived extraction PRs rather than forcing a numeric-chain merge that may resurrect superseded legal/signature variants. This is consistent with Pluto's final-product-tree doctrine and the one-authoritative-migration-queue rule.

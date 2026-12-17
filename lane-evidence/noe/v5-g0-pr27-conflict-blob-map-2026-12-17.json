@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-12-17T00:28:00Z",
+  "method": "git merge-tree --write-tree <virtual-main-after-pr26> <pr27-head>; blob identity comparison against integration tip",
+  "virtualMainAfterPr26": "77eb455df459cc8390c9a12f6f1083359ccc6df3",
+  "pr27Head": "4d8a9f46008b042fcf051c26ef94ec9e9a3cd30d",
+  "integrationTip": "32f1ad2e6259cbda1f1c6024634d736c26e02250",
+  "conflicts": [
+    {
+      "path": "app/(authenticated)/contractors/[id]/page.tsx",
+      "baseBlob": null,
+      "oursBlob": "c14b11781a4df2f1ba88d025430b9d3128d848de",
+      "theirsBlob": "878ed2c7f092105b2e775fa1eb0cdf7f82250164",
+      "integrationBlob": "c14b11781a4df2f1ba88d025430b9d3128d848de",
+      "integrationEquals": "ours"
+    },
+    {
+      "path": "app/api/webhooks/signature/[provider]/[organizationId]/route.ts",
+      "baseBlob": null,
+      "oursBlob": "a418183110a0f07e4d2417fa66494881821fc99c",
+      "theirsBlob": "a64d347020d1e3acad07a6f33e263ed5740f9bfd",
+      "integrationBlob": "db0f690c36e0ad56384f6f0cdf14ed4d1751408d",
+      "integrationEquals": "neither/evolved"
+    },
+    {
+      "path": "docs/PHASE11_REQUIREMENTS_TRACEABILITY.md",
+      "baseBlob": null,
+      "oursBlob": "fd3c0ad0d8dc3b305254bf8c37021dca81a6543f",
+      "theirsBlob": "a4975af1ea1e3b5aa8142f569dc23fc5fe83101e",
+      "integrationBlob": "0372c318a5997e09a3b5ea8c95dfb191b4f2949d",
+      "integrationEquals": "neither/evolved"
+    },
+    {
+      "path": "lib/legal-workflow/reports.ts",
+      "baseBlob": null,
+      "oursBlob": "a70e9647d4c9764f72ca5375cb597960ef10b8fe",
+      "theirsBlob": "314dba70fe218202dc8f31e0b8de23cc9d565031",
+      "integrationBlob": "93ec66d26378eb444fb3116f16b58dd655f8d06d",
+      "integrationEquals": "neither/evolved"
+    },
+    {
+      "path": "lib/legal-workflow/signature-service.ts",
+      "baseBlob": null,
+      "oursBlob": "1259a11b2f5998fd42690dbb0efb08f1c03d8d44",
+      "theirsBlob": "39befff50c6b7fab0f87d0b35b4553b7e56e6da8",
+      "integrationBlob": "31faa4a28c31e1976f1c2017d34fbb8a7a910f89",
+      "integrationEquals": "neither/evolved"
+    },
+    {
+      "path": "tests/unit/auth-security.test.ts",
+      "baseBlob": "c043dc4be6bf06ee0e40a3c9ee33909d4bbd0a5e",
+      "oursBlob": "f7183b803aba18484a3a2e0a70119610d19d5896",
+      "theirsBlob": "49c5bf240297c2c2435d4ea454a77cb6165fd3b7",
+      "integrationBlob": "99dcb029d86c2a954ff29f722fa96b29c00382aa",
+      "integrationEquals": "neither/evolved"
+    },
+    {
+      "path": "tests/unit/database-foundation.test.ts",
+      "baseBlob": "c44f9e85fa0f19c0781dcf8a25395b875430f3d4",
+      "oursBlob": "853216538045a80a91ed752249a8587b05d36670",
+      "theirsBlob": "820b03f732a0dcc71136bf34f50fd7a73bfdf88d",
+      "integrationBlob": "378e970d395ad8e8e7a1ae06a572b536b3ea8f82",
+      "integrationEquals": "neither/evolved"
+    }
+  ]
+}
