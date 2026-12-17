@@ -1005,3 +1005,44 @@ symlinked child output directory: exit 2 before database access
 ```
 
 The cleanup now tracks only outputs actually published by the current process plus unique temps, so the raced-output deletion defect appears repaired in static review. Canonical JSON remains written last and markdown is explicitly noncanonical. This unit is close to closure, but scanner closure still fails independently; witness landing also still requires the freeze/independent-review path.
+
+## Scanner v11 review — artifact `fd4c4e8572b7395aa2c10937b441a985b048fd05acedfa10e74ad9d55cb4cebc`
+
+**Verdict: FAIL for scanner closure — do not land.** The exact v10 parameter-property repro is closed, and v11 is the strongest iteration so far, but ordinary post-construction instance assignment still provides a zero-finding environment-capability path.
+
+### Baseline reproduction
+
+```text
+patch sha256: fd4c4e8572b7395aa2c10937b441a985b048fd05acedfa10e74ad9d55cb4cebc
+git apply --check: exit 0 on current integration content
+npm run scan:evidence-dependencies: exit 1, schema product-evidence-dependency-scan/v11, exactly 6 findings
+all 6 findings: scripts/integrated-validation-collect.ts
+focused scanner vitest: 35/35 pass
+npx tsc --noEmit: exit 0
+node --check scripts/validation-witness.mjs: exit 0
+host-path scan: exit 0
+secret scan: exit 0
+```
+
+### Closed controls independently reproduced
+
+The exact v10 TypeScript parameter-property repro now produces `evidence-opaque-input`. Additional ordinary forms are also detected: destructured array parameter, nested destructured parameter, array-destructured `process.env`, `Object.assign({}, process.env)`, and optional-chain direct `process?.env` input.
+
+### Remaining zero-finding evasion
+
+Post-construction instance assignment still scans with zero additional findings:
+
+```ts
+import { readFileSync } from 'node:fs';
+class Consumer {
+  p!: NodeJS.Process;
+  run() { readFileSync(this.p.env.EVIDENCE_ARTIFACT_PATH); }
+}
+const consumer = new Consumer();
+consumer.p = process;
+consumer.run();
+```
+
+This is the same environment-capability flow as constructor assignment, merely deferred to an ordinary property write. Scanner closure must either track instance-member assignments or fail closed on validation-surface instance properties whose `.env` reaches filesystem/process input calls.
+
+The deliberate collector findings remain correctly unrefreshed pending IVC-R9/R10/R11 technical closure. Witness hardening remains close but must travel the independent PASS/CTO freeze-disposition path.
