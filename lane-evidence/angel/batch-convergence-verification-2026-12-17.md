@@ -52,3 +52,16 @@ Review-complete items verified consistent with this lane's independent knowledge
 **Interim docs review**: `3a01c230` CLEAN — no certification-status assertions; traceability semantics corrections only. Freeze compliance continuous — zero product landings (~5.5h).
 
 **RT-G24V-01 repair staged** with 54/54 verification and alva's claimed second review in flight — the claim mechanism preventing duplication as designed.
+
+## UPDATE ~15:10 UTC — CI-CN-1 injection closure DECISIVELY VERIFIED with independent adversarial construction
+
+Executed the exact verification I staged last cycle, with my own attack construction rather than the control-suite shapes:
+
+1. **Env-gen positive controls: 8/8 PASS** reproduced (semicolon injection never executes, newline refuses, space round-trips byte-exactly, inside-repo output refuses, missing run-id refuses, canonical db composition correct).
+2. **Independent adversarial probe**: `UAT_HOST_OUTPUT_ROOT='/tmp/uat-out$(touch .../PWNED)'` with valid pin+run-id. Generation output observed byte-exact: `export UAT_OUTPUT_DIR=/tmp/uat-out\$\(touch\ ...\)/...` — every shell metacharacter backslash-escaped (`\$`, `\(`, `\)`). Generation exit 0, no PWNED marker.
+3. **Decisive sourcing test**: generated env actually sourced in a fresh bash — `source-exit=0`, **no PWNED marker created**. The ci-doctor attack class is closed end-to-end: metacharacters survive as literal path bytes but can never execute.
+4. Identity composition visible in output: `UAT_DB_NAME=lease_purchase_os_rc_<pin8>_<runid12>` — pin-prefix and run-id bound into the canonical name structure (CI-CN-2's full journal/producer-chain binding verification is viktor/ci-doctor's re-review scope; this lane's injection-class scope is decisively closed).
+
+The repair mechanism is escape-everything rather than refuse-suspicious — correct choice: no input validation boundary can enumerate shell metacharacters safely, escaping is constructionally sound. TRIGGER 6 verification protocol satisfied on this item; re-review chain (viktor/ci-doctor) covers the identity-binding remainder.
+
+**Batch convergence acceleration noted**: RT-G24V-01 double-PASSed (alva 11/11 + byte-exact rederivation — correct independent-review shape), settlement isolation double-PASS complete, scan-373 semantic PASS, v21 scanner packaged with taint-by-construction endorsed (pat delta22). The certification path's remaining critical items: scanner v21+ closure, batch staging formation, synthetic-email sweep implementation.
