@@ -160,6 +160,9 @@ jobs:
         run: npm run export:public
       - id: typecheck
         run: npm run typecheck
+      - id: evidence_dependency_scan
+        name: Verify product/evidence dependency boundary
+        run: npm run scan:evidence-dependencies
       - id: legal_validation
         run: npm run validate:legal
       - id: phase12_validation

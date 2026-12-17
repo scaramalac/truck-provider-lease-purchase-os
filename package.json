@@ -19,7 +19,7 @@
     "db:reset": "tsx scripts/reset-db.ts",
     "db:up": "docker compose up -d postgres",
     "db:down": "docker compose down",
-    "validate": "npm run lint && npm run typecheck && npm run test && npm run validate:migration-list && npm run build",
+    "validate": "npm run lint && npm run typecheck && npm run test && npm run validate:migration-list && npm run scan:evidence-dependencies && npm run build",
     "validate:migration-list": "node scripts/sync-migration-list.mjs --check",
     "validate:integration-contracts": "tsx scripts/validate-integration-contracts.ts",
     "validate:v5-reference-fixtures": "tsx scripts/validate-v5-reference-fixtures.ts",
@@ -50,7 +50,8 @@
     "scan:scrub-inventory": "tsx scripts/scrub-inventory-scan.ts",
     "scan:uat-harness": "tsx scripts/uat-harness-scan.ts",
     "collect:integrated-validation": "tsx scripts/integrated-validation-collect.ts",
-    "validate:integrated-validation-pack": "tsx scripts/validate-integrated-validation-pack.ts"
+    "validate:integrated-validation-pack": "tsx scripts/validate-integrated-validation-pack.ts",
+    "scan:evidence-dependencies": "tsx scripts/evidence-dependency-scan.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

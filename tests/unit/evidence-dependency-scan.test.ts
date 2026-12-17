@@ -100,4 +100,51 @@ describe('evidence dependency scanner', () => {
     const findings = scanSourceForEvidenceDependencies('tests/unit/example.test.ts', source);
     expect(findings.filter((finding) => finding.kind === 'evidence-process-invocation')).toHaveLength(2);
   });
+
+  it('negative: object property paths and object destructuring fail closed', () => {
+    const source = `
+      const paths = { artifact: 'lane-evidence/release-tester/probes.json', clean: 'tests/fixtures/certification/adversarial-probes.json' };
+      const { artifact } = paths;
+      readFileSync(paths.artifact, 'utf8');
+      readFileSync(artifact, 'utf8');
+      readFileSync(paths.clean, 'utf8');
+    `;
+    const findings = scanSourceForEvidenceDependencies('tests/unit/example.test.ts', source);
+    expect(findings.filter((finding) => finding.kind === 'evidence-filesystem-read')).toHaveLength(2);
+  });
+
+  it('negative: mutable reassignment and array-index paths fail closed', () => {
+    const source = `
+      let artifactPath = 'tests/fixtures/certification/adversarial-probes.json';
+      artifactPath = 'lane-evidence/release-tester/probes.json';
+      const candidates = ['tests/fixtures/certification/adversarial-probes.json', 'lane-evidence/release-tester/probes.json'];
+      readFileSync(artifactPath, 'utf8');
+      readFileSync(candidates[1], 'utf8');
+      readFileSync(candidates[0], 'utf8');
+    `;
+    const findings = scanSourceForEvidenceDependencies('tests/unit/example.test.ts', source);
+    expect(findings.filter((finding) => finding.kind === 'evidence-filesystem-read')).toHaveLength(2);
+  });
+
+  it('negative: identifier-to-identifier filesystem aliases fail closed', () => {
+    const source = `
+      import { readFileSync } from 'node:fs';
+      const reader = readFileSync;
+      const secondReader = reader;
+      secondReader('lane-evidence/release-tester/probes.json', 'utf8');
+    `;
+    const findings = scanSourceForEvidenceDependencies('tests/unit/example.test.ts', source);
+    expect(findings.filter((finding) => finding.kind === 'evidence-filesystem-read')).toHaveLength(1);
+  });
+
+  it('negative: function parameter pass-through fails closed', () => {
+    const source = `
+      function loadArtifact(artifactPath: string) {
+        return readFileSync(artifactPath, 'utf8');
+      }
+      loadArtifact('lane-evidence/release-tester/probes.json');
+    `;
+    const findings = scanSourceForEvidenceDependencies('tests/unit/example.test.ts', source);
+    expect(findings.filter((finding) => finding.kind === 'evidence-filesystem-read')).toHaveLength(1);
+  });
 });
