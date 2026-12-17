@@ -24,3 +24,4 @@
 - 09:06Z daily report regenerated at tip. No new routing; fleet in hard freeze. validation-witness.mjs now referenced by alva/angel/anomaly-watcher canon — doctrine adoption confirmed. Lane quiet, posture correct.
 - 09:35Z report refreshed. Hard freeze holding fleet-wide; metric posture evidence-only (no scripts/ surface churn during freeze). No new routing.
 - 10:00Z no new routing; report artifact already current (refresh cadence throttled to material-change-driven during freeze — daily granularity is the artifact's design resolution). Lane idle-correct.
+- 11:19Z LANE MIGRATION: metric now operating from standalone clone lane-work/metric-solo (shared-gitdir worktree contention documented in prior heartbeats — five worktrees one stash). Old clone left intact for swarm-bot/latency automation. CTO ed476f81 freeze-scope ruling read: scripts/ frozen literal — posture correct.
