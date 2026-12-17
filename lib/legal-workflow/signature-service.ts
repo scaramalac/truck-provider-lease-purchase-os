@@ -768,3 +768,4 @@ export async function reconcileSignatureEnvelope(db: Db, input: { organizationId
     return { providerEnvelope: null, reconciliationStatus: 'provider_error' as const, errorType: error instanceof Error ? error.name : 'unknown_error' };
   }
 }
+
