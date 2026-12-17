@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T06:35:26Z",
+  "generatedAt": "2026-12-17T06:38:36Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "integrationHead": "9f11aa912c225b1171c04bcda010e82d98d94053",
-    "originIntegration": "9f11aa912c225b1171c04bcda010e82d98d94053",
+    "integrationHead": "5fe446cf31f014d2d28ac10c3f50fd7d552d317a",
+    "originIntegration": "c56f91242e5bd40b77358028bc521c0c10386826",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0"
   },
   "evidenceBaseline": {
@@ -29,7 +29,9 @@
       "lane-evidence/devin-coach/fleet-analysis-6.md",
       "lane-evidence/avatar/freeze-window-load-shedding-2026-12-17.md",
       "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v5-proposal-2026-12-17.md",
-      "lane-evidence/angel/freeze-window-compliance-timeline-2026-12-17.md"
+      "lane-evidence/angel/freeze-window-compliance-timeline-2026-12-17.md",
+      "lane-evidence/qa-engineer/migration-list-governance-ci-wiring-proposal-2026-12-17.md",
+      "lane-evidence/qa-engineer/migration-list-governance-verification.md"
     ]
   },
   "integrationToMainReadiness": {
@@ -44,7 +46,7 @@
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_EXACT_HEAVY_IN_PROGRESS_OR_PENDING_CONFIRMATION",
       "ctoRule": "Atlas selects the first commit at/after the 2026-12-17 05:00 UTC ruling carrying fresh heavy validation green at that exact commit; final tag must be unique immutable rc-pin-<full-sha>.",
-      "currentEvidenceNote": "Angel verifies run 49991876235 at 078f7c3f is executing validate against tip-final product content through 1b2a6b1c. If green, exact-heavy prerequisite may be satisfied at that precise candidate, but pin selection remains blocked until CTO disposes the IVC freeze-window procedural gap and other critical-path items."
+      "currentEvidenceNote": "Angel verifies run 49991876235 at 078f7c3f is executing validate against tip-final product content through 1b2a6b1c. Noe now treats it as stronger-but-still-nonfinal evidence until completion and residual disposition. Pin selection remains blocked on CTO disposition of the IVC freeze-window procedural gap, independent collector reprobe, scanner/CI pre-landing packages, and other critical-path items."
     },
     "openCriticalPathItems": [
       {
@@ -54,13 +56,18 @@
       },
       {
         "item": "Release Tester collector residuals and freeze disposition",
-        "status": "partially closed but procedurally blocked: Release Tester ivc-reprobe closes atomic refusal, externally pinned authority/matrix trust, and semantic-matrix reconciliation; Angel flags 6ac16f7/1b2a6b1c as freeze-window procedural gaps requiring CTO disposition; real probe executors, fetch-provenance strengthening, and CI binding remain",
+        "status": "partially closed but procedurally blocked: Release Tester 1b2a6b1 claims atomic staged emission/trust-pinned inputs/semantic reconciliation after 6ac16f7; both batches require CTO retroactive freeze disposition and independent reprobe before use as certification closure; real probe executors, fetch-provenance strengthening, and CI binding remain",
         "blocks": "collector/CLI/CI certification path cannot bind final candidate until remaining executors/provenance/CI work close and CTO ratifies or resets the post-freeze IVC landings"
       },
       {
         "item": "exact heavy validation at chosen final candidate",
         "status": "open",
         "blocks": "final candidate cannot bind without green exact validation"
+      },
+      {
+        "item": "migration-list governance CI wiring",
+        "status": "QA review-ready patch packaged but not landed: wires validate:migration-list fail-closed CI step and deterministic sync manifest into release evidence; requires freeze-exemption classification and independent pre-landing PASS",
+        "blocks": "exact final-candidate CI cannot execute and preserve dynamic migration-list governance evidence until the approved wiring lands"
       },
       {
         "item": "Atlas scriptEvidence SE-R3 containment and deterministic/hash-bound artifact resolution",
@@ -100,8 +107,8 @@
     ],
     "requiredFinalSequence": [
       "CTO/reviewer adjudicates settlement-overlap product-test isolation patch before landing.",
-      "CTO dispositions Release Tester 6ac16f7 retroactively under freeze rule; Release Tester repairs remaining collector residuals under pre-landing PASS review.",
-      "Exact heavy validation completes green at the chosen final candidate containing all approved validation/test repairs.",
+      "CTO dispositions Release Tester 6ac16f7 and post-clarification 1b2a6b1 retroactively under the freeze rule; Pluto or another independent reviewer reprobes the claimed atomic/trust-pinned/semantic collector repairs.",
+      "Exact heavy validation completes green at the chosen final candidate containing all approved validation/test repairs; treat 078f7c3f run 49991876235 as stronger-but-nonfinal pending completion and residual disposition.",
       "Atlas repairs SE-R3 freeze-package containment and deterministic/hash-bound artifact resolution, then exact re-probe.",
       "Gate-C scanner owner closes indirect/global eval and alias/dataflow-aware mutation residuals; hash-only/range-tolerant registry migration proceeds only under approved validation-infra review.",
       "Pluto/CTO adjudicate the packaged product/evidence scanner v5 patch before landing; remaining scanner closure covers exotic dynamic/injected cross-file evasions, full non-code evaluator semantics, artifact-backed input legitimacy, certification argv/env witness recording, and exact final execution.",

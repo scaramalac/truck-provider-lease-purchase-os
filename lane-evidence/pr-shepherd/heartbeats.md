@@ -13,3 +13,7 @@ Next watch: CTO convergence/override ruling, Security concurrence for #114, chan
 ## 2026-12-17T06:35:26Z — tracker refresh after scanner v5/freeze-timeline canon
 
 Status: active. Re-read current canon through `9f11aa91` and refreshed `convergence-tracker.json`: scanner item now tracks Noe v5 pre-landing package after Pluto v3/v4 FAILs; pin selection remains not-valid while run `49991876235` completion and CTO disposition of the IVC freeze-window procedural gap are pending. Orphan-close gate unchanged: prepared, not authorized; no PRs closed or merged by this lane.
+
+## 2026-12-17T06:38:36Z — tracker refresh after QA migration-governance package
+
+Status: active. Refreshed `convergence-tracker.json` through `5fe446cf`: added QA's migration-list governance CI wiring pre-landing package as a convergence blocker, aligned collector freeze-disposition/reprobe language with Noe's updated critical-path register, and kept the orphan-close gate unchanged at prepared-not-authorized. No PRs closed or merged by this lane.
