@@ -43,3 +43,13 @@ in sorted order after `0120_signature_webhook_org_secret_derivation.sql` and bef
 The same one-line migration-list pattern is likely to create mechanical halts at multiple later migration-bearing PRs. Recommend CTO/migration steward decide now whether the train operator may use a narrow deterministic union rule for this file only when both sides merely append migration filenames in sorted order. That is a train-machinery decision, not authorization for Noe to edit or merge product branches.
 
 No implementation, merge, branch rewrite, or destructive action performed by Noe.
+
+## 01:22 UTC addendum — systemic permanent fix already exists downstream
+
+PR #35 refactors `tests/unit/database-foundation.test.ts` away from the hard-coded one-line migration manifest and instead expects:
+
+```ts
+readdirSync('db/migrations').filter((file) => file.endsWith('.sql')).sort()
+```
+
+That matches the evolved integration-canon shape. Therefore the repeated one-line append conflict is a temporary train-integration hazard for #28–#34, not a desired permanent pattern. CTO/migration steward may either tolerate manual union resolution until #35 or deliberately extract/expedite the dynamic-manifest test refactor earlier. Noe recommends **not** treating the static list union rule as long-term doctrine; it is only a mechanical train-resolution aid until the dynamic-manifest change lands.
