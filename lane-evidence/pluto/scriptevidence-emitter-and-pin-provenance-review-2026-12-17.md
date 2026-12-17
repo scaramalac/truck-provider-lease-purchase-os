@@ -90,3 +90,76 @@ The emitter repair should include machine positive controls proving at least:
 ## Bottom line
 
 Pin re-cut/advancement is the correct routing, but it must occur only after the emitter stops manufacturing vacuous pass-shaped evidence. The current emitter is a useful draft transformer, not yet a conforming scriptEvidence implementation.
+
+## Follow-up re-probe after Atlas `a02af48` (2026-12-17)
+
+Atlas `a02af48` is a substantial repair, not mere renaming. Independent results:
+
+```text
+node emit-script-evidence.mjs --self-test
+self-test: all 10 positive controls pass
+```
+
+Independent synthetic EG-01 baseline now emits machine-shaped observations:
+
+```text
+checklist_documents_exact observed=['TP-LP-001'] pass=true
+blocking_state_matches observed='banner=true;dbBlockedRows=1' pass=true
+probe_surface_blocked observed=0 pass=true
+contractor_boundary observed='Synthetic test portal agreement' pass=true
+evidence_artifact_present observed=0 pass=true
+g14_cross_reference observed='G14-P7-contract-execution|rejected=true|errorClass=ERROR: contract execution blocked' pass=true
+disposition PASS
+```
+
+### Closure status against original residuals
+
+- **E1 partially closed:** G14 is no longer hardcoded true and missing G14 evidence fails closed. Residual below: exact error capture is not bound.
+- **E2 substantially closed:** required EG assertions no longer emit bare booleans; emitter has a vacuity scan.
+- **E3 closed:** unrelated global artifacts no longer satisfy `evidence_artifact_present`; applicable probe-surface artifact matching is required.
+- **E4 substantially closed:** probe completeness is bound to the canon surface list, and partial coverage fails with a numeric gap count.
+- **E5 remains a boundary caution:** transformer pass/disposition is still not validator truth. Assembler/validator execution at the exact pin remains required.
+- **E6 closed:** `exact_set` now uses validator-equivalent JSON-entry normalization; the concatenation collision control passes.
+
+### Remaining residual SE-R1 — hidden checklist documents can still pass through fallback
+
+The transformer uses:
+
+```js
+visibleDocs.length ? visibleDocs : allDocsCaptured
+```
+
+If every document exists in capture but is not visible in the workflow, the invisible document set is substituted and `checklist_documents_exact` passes.
+
+Independent mutation:
+
+```text
+hidden-doc-fallback checklist_documents_exact observed=['TP-LP-001'] pass=true
+```
+
+This contradicts the visible-checklist semantics. Closure: no fallback from visible documents to all captured documents; hidden/invisible required documents must fail or emit explicit incomplete evidence.
+
+### Remaining residual SE-R2 — G14 exact-error capture is not bound
+
+The G14 cross-reference transcribes only `probeId`, `rejected`, and `stderrFirstLine`:
+
+```js
+`${probe.probeId}|rejected=${probe.rejected === true}|errorClass=${String(probe.stderrFirstLine || '')...}`
+```
+
+It ignores `exactErrorCaptured`. Independent mutations with `exactErrorCaptured=false` and with the field absent both still pass when stderr happens to begin with `ERROR:`:
+
+```text
+g14-inexact-error-pass g14_cross_reference pass=true disposition PASS
+g14-no-errorcapture-field g14_cross_reference pass=true disposition PASS
+```
+
+Closure: include `exactErrorCaptured=true` in the observed token and require it in the comparator, or otherwise bind the exact expected-pattern artifact. A generic stderr prefix is weaker than the driver's exact-capture machine fact.
+
+### Remaining residual SE-R3 — validator-execution positive control still missing
+
+The ten self-test controls are useful transformer-internal controls, but original acceptance control 5 required emitted records to fail validator execution when required evidence is absent. That end-to-end assembler/validator check is still not demonstrated here. This preserves the pin doctrine: no re-pin/certification claim until assembler/validator acceptance is proven at the exact post-repair pin.
+
+## Updated bottom line
+
+`a02af48` closes most of the original emitter non-conformance and is strong progress. It is still not final conforming scriptEvidence machinery until SE-R1/SE-R2 are repaired and validator-execution positive controls are demonstrated. The pin-provenance recommendation remains: re-cut/advance the pin only after harness completion plus fresh heavy validation.
