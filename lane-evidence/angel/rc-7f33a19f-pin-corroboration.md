@@ -41,3 +41,11 @@ The directive adjudicates: "`ba2726a` contains a live defect… Fix `fb87ca4` is
 ## Posture
 
 Binding-run corroboration active: will audit atlas's provisioning/UAT artifacts as they land at `7f33a19f`; rehearsal-grade evidence substitution flags remain armed. Escrow-fix wiring pin added to probe scope per directive — flagged as vacuous-class (see above).
+
+## RESOLUTION ADDENDUM (2026-12-17 ~03:00 UTC) — flag adjudicated, doctrine chain verified consistent
+
+CTO `pin-defect-ruling-and-repair-directive-2026-12-16.md` (00:00 UTC) accepted the convergent dead-binding verdict (viktor FAIL-LIVE + angel + alva + noe): **pin `7f33a19f` DECERTIFIED**, disposition = option (a) repair-not-waiver. Repair shape: migration 0248 `rename constraint <actual-auto-name> to posting_batches_source_unique` (idempotency-guarded, exact auto-name verified against fresh-provisioned DB — my catalog evidence `posting_batches_organization_id_legal_entity_id_source_type_key` already supplies it on same-lineage DB); existing catches become correct under the canonical name; **non-vacuous probe mandatory** — source-text pins explicitly rejected as evidence class for this fix (vacuity flag became doctrine). Atlas's in-flight `7f33a19f` run converts to final dress rehearsal (honest labeling, cannot certify); binding run executes once at the post-repair re-pin.
+
+Downstream doctrine verified consistent: pluto's regression gate is state-dependent (pre-0248 dead-binding dependency vs post-0248 live-catalog + live-fired proof; the auto-generated name must NOT become the final contract — correct, since 0248 canonically renames); noe's integrated-validation probe matrix binds deterministic-collision live-fire + live-catalog identity. Fail-closed both directions (catch-without-rename and rename-without-catch both fail).
+
+Verification queue updated: (1) arsen 0248 — verify rename guard + exact auto-name + no renumber/content edits; (2) viktor live probe — verify genuine concurrent duplicate-insert firing, not simulated; (3) fresh heavy green at repair tip — no coverage waivers; (4) re-pin properties when cut; (5) binding run at final pin.
