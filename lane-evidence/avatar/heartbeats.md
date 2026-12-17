@@ -7,3 +7,4 @@
 2026-12-17T06:20Z — load-shedding posture: runtime verification deferred until freeze window clears (Atlas resource-blocker canon); static regression watch CLEAN at 49a7259; zero portal findings in re-pin evidence stream
 2026-12-17T07:10Z — portal convergence-merge verification prep complete: P1-P8 machine checklist + strict-superset verdict on portal/performance overlap; runtime verification still deferred per load-shedding posture; zero-cost statics only
 2026-12-17T08:05Z — G1 contract-alignment addendum written: two-axis dimension realignment of portal inventory, zero contradictions; static regression watch CLEAN (zero app/ drift); freeze not yet executed, load-shedding posture holds
+2026-12-17T08:40Z — email-sweep portal exposure inventoried (6 uses across 3 portal specs +8 adjacent); freeze binding RC still provisioning (reprovision-at-pin rule); static watch CLEAN; load-shedding holds
