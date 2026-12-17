@@ -1,0 +1,77 @@
+== env-gen ==
+PASS CN-E1: command substitution in output root never executes
+PASS CN-E2: backtick injection never executes
+PASS CN-E3: space-carrying paths round-trip byte-exactly
+PASS CN-E4: newline in output root refuses
+PASS CN-E5: inside-repo output root refuses — outside-repo doctrine enforced
+PASS CN-E6: missing UAT_RUN_ID refuses
+PASS CN-E7: semicolon injection never executes
+PASS CN-E8: canonical db name composition correct
+
+8/8 controls pass
+envgen_exit=0
+== emission ==
+PASS SE-C1: emitter refuses traversal runId — zero bytes anywhere outside output (SE-R3-R13)
+PASS SE-C2: emitter refuses non-UUID run identity (SE-R3-R14)
+PASS SE-C3: emitter refuses to overwrite pre-existing output files (SE-R3-R15)
+PASS SE-C4: negative-matrix aggregation refuses divergent runIds — cross-run mixing never enters
+PASS SE-C5: aggregation refuses malformed runId inside any se file
+PASS SE-C6: orchestrator refuses multiple candidates per driver — multiplicity is contamination (SE-R3-R17)
+PASS SE-C7: orchestrator refuses non-empty output directory — never merges generations (SE-R3-R15)
+PASS SE-C8: orchestrator refuses malformed shared run identity before any emission (SE-R3-R18)
+PASS SE-C9: orchestrator refusal leaves zero bytes at final output — no partial batch (SE-R3-R16)
+  note: baseline fixture emission refused (freeze emission fails closed: only 44/52 script-evidence files emitted — inventory incomplete, packaging would be non-ev) — full-chain verification covers the passing path
+PASS SE-C10: valid baseline: emission publishes complete batch with hash manifest (SE-R3-R19)
+PASS SE-C11: orchestrator refuses driver runId != journal runUuid — cross-execution evidence non-binding (CI-CN-2)
+PASS SE-C12: orchestrator accepts matching journal identity — positive binding path (CI-CN-2)
+PASS SE-C13: orchestrator refuses omitted --journal — corroboration mandatory, never presence-optional (viktor CI-CN OBS)
+
+13/13 controls pass
+emission_exit=0
+== journal-producer ==
+PASS FM-C1: journal refuses operator entry of certification-shaping keys
+PASS FM-C2: journal refuses re-entry of an immutable key — facts never edited
+PASS FM-C3: journal refuses overwrite of an existing journal file at init
+PASS FM-C4: journal verify detects retroactive entry mutation (hash chain break)
+PASS FM-C5: journal refuses malformed RFC3339 timestamps
+PASS FM-C6: producer refuses when journal pin does not match --pin (FM-R1)
+PASS FM-C7: producer refuses v1 flat journals — schema gate
+PASS FM-C8: producer refuses mutated journal (hash chain verified before use)
+PASS FM-C9: producer refuses missing machine witnesses for certification facts (FM-R2)
+PASS FM-C10: producer refuses a non-empty output directory — never overwrites or merges (FM-R3/R4)
+PASS FM-C11: producer refuses when psql executable is not explicitly configured (FM-R5)
+PASS FM-C12: journal refuses operator entry of scans.* — certification-forgery channel closed (FM-V1)
+PASS FM-C13: journal refuses prototype-pollution key segments unconditionally (FM-V2)
+PASS FM-C14: producer refuses scans entries that are not machine-witnessed (FM-V1 producer gate)
+PASS FM-C15: producer refuses prototype-pollution keys even in chain-valid hand-crafted journals (FM-V2 defense in depth)
+PASS FM-C16: producer refuses checkout-clean witness bound to a different commit (FM-V3)
+PASS FM-C17: producer refuses fabrication-class timestamps — predating journal creation (FM-V4)
+PASS FM-C18: producer refuses fabrication-class future timestamps (FM-V4)
+PASS FM-C19: producer refuses scalar/artifact divergence — hash-equal but meaning-divergent (OBS-1)
+PASS FM-C20: producer refuses checkout witness with MISSING headSha — presence mandatory (CI-FM-1)
+PASS FM-C21: producer detects createdAt header mutation — genesis-bound chain (CI-FM-2)
+PASS FM-C22: producer refuses when scan artifact is unresolvable — corroboration mandatory (CI-FM-3)
+PASS FM-C23: producer refuses non-canonical db name — pin+execution composition mandatory (TRIGGER 6.1)
+PASS FM-C24: producer refuses db name binding the wrong pin — cross-pin substitution impossible
+PASS FM-C25: producer refuses db runtag not derived from journal runUuid — execution identity binding (CI-CN-2)
+PASS FM-C26: producer refuses journal missing runUuid — single execution identity mandatory
+
+26/26 controls pass
+producer_exit=0
+== e2e fixture ==
+ok fixture-normalization — 9 driver outputs normalized to shared runId d599f98e-29f3-4efd-9682-f89c9694d531 and fixture pin 31c701a1
+ok fixture-output-root — 74 artifact basenames, exactly-once-per-name doctrine; g12 exports run-attributed from C:\Users\scara\lane-work\uat-output\2026-12-16-1652-d78c4fe0\export-artifacts
+ok emission — 53 script-evidence files emitted via orchestrator; emission-manifest.json present
+ok negative-matrix-aggregation — negative-matrix present: 13 probes
+ok packaging — package assembled at C:\Users\scara\lane-work\ci-doctor\scratch\e2e-fixture-proof\pkg
+ok boundary-scan — scan reports + boundary machine block written
+ok rollup-assembly — rollup.json assembled
+ok validation — verdict=fail (fixture MUST fail: rehearsal-pinned commits + fixture members); passing families: R24-SCHEMA, R24-INVENTORY, R24-NEGATIVES, R24-BOUNDARY, R24-WAIVERS, R24-MANIFEST
+PASS control E2E-P1-R24-SCHEMA — R24-SCHEMA status=pass
+PASS control E2E-P1-R24-MANIFEST — R24-MANIFEST status=pass
+PASS control E2E-P1-R24-NEGATIVES — R24-NEGATIVES status=pass
+PASS control E2E-P1-R24-BOUNDARY — R24-BOUNDARY status=pass
+PASS control E2E-N1-tamper-fails-closed — tampered uat-eg-all/artifacts/eg-probe_administration.png: findings naming it baseline=0 tampered=2 — script 'EG-34' evidenceRefs[1]: sha256 mismatch for 'runs/uat-eg-all/artifacts/eg-probe_administration.png' (r
+
+end-to-end fixture proof: 5/5 controls pass; report at C:\Users\scara\lane-work\ci-doctor\scratch\e2e-fixture-proof\fixture-proof-report.json
+e2e_exit=0

@@ -1,0 +1,8 @@
+PASS combined quote/metacharacter path round-trips byte-exactly with zero execution
+PASS pin8+runtag12 identity composition present in generated env
+PASS POSIX-style inside-repo output root refuses
+FAIL Windows drive-letter inside-repo containment — inside-repo output root ACCEPTED — realpath spelling bypass leaves outside-repo doctrine unenforced on Windows
+FAIL relative output-root handling — relative root accepted and emitted unresolved — generated env is cwd-dependent, not host-independent
+
+3/5 probes pass
+scratch=/tmp/tmp.qtmCuZUdzW

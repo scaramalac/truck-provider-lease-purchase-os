@@ -1,0 +1,51 @@
+{
+  "reviewer": "ci-doctor",
+  "date": "2026-12-17",
+  "reviewedCanonAtExecution": "1ef50527",
+  "verdict": "FAIL",
+  "positiveVerification": {
+    "envGenControls": "8/8 PASS",
+    "emissionControls": "13/13 PASS",
+    "journalProducerControls": "26/26 PASS",
+    "endToEndFixtureProof": "5/5 PASS",
+    "combinedQuoteMetacharacterRoundtrip": "PASS",
+    "mandatoryJournalGate": "PASS",
+    "driverJournalMismatchRefusal": "PASS",
+    "producerRuntagMismatchRefusal": "PASS"
+  },
+  "blockingFindings": [
+    {
+      "id": "CI-ATLAS-CN-1",
+      "severity": "blocking",
+      "summary": "harness2 mutating preflight still uses the old db-name regex and rejects canonical lease_purchase_os_rc_<pin8>_<runtag12> names generated for CI-CN-2.",
+      "requiredRepair": "Use exact canonical composition and validate pin8/runtag12 against UAT_RC_SHA/UAT_RUN_ID at driver start."
+    },
+    {
+      "id": "CI-ATLAS-CN-2",
+      "severity": "blocking",
+      "summary": "Windows drive-letter spelling of an inside-repo output root bypasses realpath prefix containment and is accepted.",
+      "requiredRepair": "Canonicalize drive-letter spellings or fail closed on non-POSIX absolute forms; add positive control."
+    },
+    {
+      "id": "CI-ATLAS-CN-3",
+      "severity": "blocking",
+      "summary": "Relative output roots are accepted and emitted unresolved, making evidence location cwd-dependent.",
+      "requiredRepair": "Reject relative machine roots or canonicalize once at generation time and emit only absolute canonical paths."
+    }
+  ],
+  "canonicalBlobSha256": {
+    "gen-freeze-env.sh": "0aa6e85561f48226d179f2e941b31b50c8408858094cdd2e704803d47a419b1a",
+    "freeze-journal.mjs": "3cd524dcd1a86dc83189bfef871343e360490b19f649805e080c04aaa624727c",
+    "produce-freeze-members.mjs": "099ac298c659b12574bb698aaa16dadd52ca3cfc4615989c63481376f98aec73",
+    "emit-freeze-script-evidence.mjs": "20545060672d6ae4e46ecb500267c341e2c3499fa9c20b4ebca2a8f245a9ccaa",
+    "positive-controls-emission.mjs": "608618a4b83fdae92361e33cba74ac215334754c8df41de6e55fdd215b1964df",
+    "run-end-to-end-fixture-proof.mjs": "b7e2f0a3b7ee0b5ee3583d53e148fd6daaafcd840512913c8665bb5dfeb56a51"
+  },
+  "evidence": {
+    "controlSuiteLog": "lane-evidence/ci-doctor/atlas-cicn-verification-2026-12-17.txt",
+    "independentProbeHarness": "lane-evidence/ci-doctor/atlas-cicn-independent-probes-2026-12-17.sh",
+    "independentProbeOutput": "lane-evidence/ci-doctor/atlas-cicn-independent-probes-2026-12-17.txt",
+    "canonicalNamePreflight": "lane-evidence/ci-doctor/atlas-cicn-harness-canonical-name-preflight-2026-12-17.txt",
+    "oldShapePreflightControl": "lane-evidence/ci-doctor/atlas-cicn-harness-old-shape-preflight-2026-12-17.txt"
+  }
+}
