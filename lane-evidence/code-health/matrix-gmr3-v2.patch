@@ -1,5 +1,5 @@
 diff --git a/scripts/gate-c-parameter-matrix-scan.ts b/scripts/gate-c-parameter-matrix-scan.ts
-index 16185d4f..f1b3e78f 100644
+index 16185d4f..f7673460 100644
 --- a/scripts/gate-c-parameter-matrix-scan.ts
 +++ b/scripts/gate-c-parameter-matrix-scan.ts
 @@ -46,6 +46,7 @@ export type ParameterMatrixViolation = {
@@ -73,7 +73,7 @@ index 16185d4f..f1b3e78f 100644
        if (ts.isPropertyAccessExpression(node.expression) && ts.isIdentifier(node.expression.expression) && MUTATING_ARRAY_METHODS.has(node.expression.name.text)) {
          note(mutatedNames, node.expression.expression.text, node);
        }
-@@ -204,10 +240,34 @@ function scanConstCorruption(source: ts.SourceFile, exemptCallees: Set<string>):
+@@ -204,10 +240,37 @@ function scanConstCorruption(source: ts.SourceFile, exemptCallees: Set<string>):
          note(mutatedNames, target.expression.text, node);
        }
      }
@@ -94,6 +94,9 @@ index 16185d4f..f1b3e78f 100644
 +    if (ts.isPropertyAssignment(node) && ts.isIdentifier(node.initializer) && !insideExemptCallArgument(node)) {
 +      note(aliasPositions, node.initializer.text, node);
 +    }
++    if (ts.isShorthandPropertyAssignment(node) && !insideExemptCallArgument(node)) {
++      note(aliasPositions, node.name.text, node);
++    }
 +    if (ts.isArrayLiteralExpression(node) && !insideExemptCallArgument(node)) {
 +      for (const element of node.elements) {
 +        if (ts.isIdentifier(element)) {
@@ -109,7 +112,7 @@ index 16185d4f..f1b3e78f 100644
  }
  
  function isFrozenInitializer(expression: ts.Expression): boolean {
-@@ -219,7 +279,7 @@ function isFrozenInitializer(expression: ts.Expression): boolean {
+@@ -219,7 +282,7 @@ function isFrozenInitializer(expression: ts.Expression): boolean {
      && expression.arguments.length === 1;
  }
  
@@ -118,7 +121,7 @@ index 16185d4f..f1b3e78f 100644
  
  function extractStringLiterals(
    expression: ts.Expression,
-@@ -250,12 +310,13 @@ function extractStringLiterals(
+@@ -250,12 +313,13 @@ function extractStringLiterals(
        const mutableLines = corruption
          ? [...(corruption.mutatedNames.get(expression.text) ?? []), ...(corruption.escapedNames.get(expression.text) ?? [])]
          : [];
@@ -135,7 +138,7 @@ index 16185d4f..f1b3e78f 100644
        }
        return extractStringLiterals(binding.declaration.initializer!, source, corruption, depth + 1);
      }
-@@ -267,7 +328,7 @@ function extractStringLiterals(
+@@ -267,7 +331,7 @@ function extractStringLiterals(
  export type ObservedNonStaticParameter = {
    parameter: string;
    expressionSha256: string;
@@ -144,7 +147,7 @@ index 16185d4f..f1b3e78f 100644
  };
  
  export type ObservedCallSite = {
-@@ -496,7 +557,12 @@ export function evaluateArrangementHelperAgainstMatrix(
+@@ -496,7 +560,12 @@ export function evaluateArrangementHelperAgainstMatrix(
        if (exceptionIndex >= 0) {
          matchedDynamic.add(exceptionIndex);
        } else if (nonStatic.mutableConst) {
@@ -159,10 +162,10 @@ index 16185d4f..f1b3e78f 100644
          fail('unresolved_security_input', site.line, 'input object is not a statically analyzable object literal; hidden security input through IIFE/factory/variable expressions fails closed');
        } else {
 diff --git a/tests/unit/gate-c-parameter-matrix.test.ts b/tests/unit/gate-c-parameter-matrix.test.ts
-index 1c366271..65644df2 100644
+index 1c366271..3a861af0 100644
 --- a/tests/unit/gate-c-parameter-matrix.test.ts
 +++ b/tests/unit/gate-c-parameter-matrix.test.ts
-@@ -242,4 +242,99 @@ describe('Gate-C arrangement parameter matrix', () => {
+@@ -242,4 +242,108 @@ describe('Gate-C arrangement parameter matrix', () => {
      const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
      expect(kinds(violations)).toContain('dynamic_code_primitive');
    });
@@ -206,6 +209,15 @@ index 1c366271..65644df2 100644
 +    const root = scratchRoot((source) => source.replace(
 +      'async function createSessionUser',
 +      "const box = { value: PERMISSIONS };\nbox.value.push('auth.control_plane.admin');\nasync function createSessionUser"
++    ), ROB_ENTRY.file);
++    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
++    expect(kinds(violations)).toContain('unapproved_security_array_alias');
++  });
++
++  it('positive control: shorthand object-property alias fails closed', () => {
++    const root = scratchRoot((source) => source.replace(
++      'async function createSessionUser',
++      "const box = { PERMISSIONS };\nbox.PERMISSIONS.push('auth.control_plane.admin');\nasync function createSessionUser"
 +    ), ROB_ENTRY.file);
 +    const violations = evaluateParameterMatrix(root, [ROB_ENTRY]);
 +    expect(kinds(violations)).toContain('unapproved_security_array_alias');
