@@ -78,3 +78,9 @@ After migration of the exact 13-patch scratch tree into a newly created local va
 - broader focused validation suite across nonproduction fixture DB, Gate-C matrix/scan validation, evidence scanner tests, migration list/runner, phase12 CI evidence, correction boundary, settlement boundary/lifecycle/escrow, integrated-validation collector/executors/gate, and RC rollup: **PASS, 273/273** with `--maxWorkers=1`.
 
 This is stronger scratch composition evidence and directly removes the earlier stale-database/environment ambiguity. It is still **not** exact-SHA heavy validation: the tree is not a landed exact commit, no final pack was collected, no interference-exclusion witness envelope exists, no final GM-R3 exact-tree audit ran, and independent composed-tree dual PASS remains open.
+
+## 20:07 UTC — GM-R3 compensating-auditor scratch rehearsal
+
+Pluto's exact auditor script sha256 `a84077c6707e38a884a781c501ea2ddc486acf58d130c69e574ddf08feaa34f6` was executed read-only against the clean 13-patch scratch tree as an additional rehearsal. Result: PASS, 0 findings, 19 matrix entries / 17 files, matrix sha256 `f79d3cd41e65731b989642aa516a574349879259ac117cb1b90f31f23ab522e7`, 431 witnesses. Machine output: `lane-evidence/noe/gmr3-compensating-audit-scratch13-2026-12-17.json`, sha256 `3637f43d903226cc462f1cc975e4dc738e6dbdb6335c92d4020f728c675062a7`.
+
+This is **not** the final GM-R3 audit. It lacks exact candidate commit identity and independent final execution/interpretation. Pluto must rerun/interpret on final assembled bytes under the prepared procedure.
