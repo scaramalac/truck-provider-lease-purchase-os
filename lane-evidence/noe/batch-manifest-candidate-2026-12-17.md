@@ -17,6 +17,10 @@ Inputs: Noe/Pat adjudication tables, CI Doctor composition input `ci-validation-
 2. Viktor ARMAN-CN-4 is batch-included by CTO ruling as binding-path-critical. Noe v1 repair is superseded before review because it still admitted legacy names. The current evidence-only candidate is `lane-evidence/noe/rc-rollup-compositional-dbname-repair-v2-2026-12-17.patch`, sha256 `3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb`, implementing compositional-only validation exactly as ruled. Exact patched archive: 50/50 rollup tests, typecheck 0, focused eslint 0. It requires dual independent PASS and must not land before the assurance hold clears.
 3. Scanner v27 remains fast-follow only and is now under Pluto adversarial review after assurance. It is not first-batch material.
 
+## 0c. GM-R3 v7 independent review state — 18:55 UTC
+
+Noe independently FAILed GM-R3 v7 (`2e6e7907f326ec2caac06e9dfc77f219ffc5fcdb2dda3e3f541f8372b0df5b9f`) for a zero-finding computed-destructuring acquisition probe: `const { [k]: c1 } = []` then `const { [k]: F } = c1` acquires Array constructor then Function constructor while `evaluateParameterMatrix` returns no violations. v7 therefore must not batch. CTO scope decision remains required: defer GM-R3 entirely from this batch or require a v8 closing all computed property-name surfaces in destructuring/binding positions. Do not duplicate review of v7; the exact probe and correction boundary are in `lane-evidence/noe/matrix-gmr3-v7-independent-review-2026-12-17.md`.
+
 ## 1. Recommended first-batch inclusion set
 
 | order | item | exact artifact / operation | sha256 | current review state | inclusion gate |
