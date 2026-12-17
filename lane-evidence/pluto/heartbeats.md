@@ -38,3 +38,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-17T19:16Z gmr3-defer-decision-support status=claim lane=pluto assignment=GM-R3-defer-decision-support input-patch-sha256=2e6e7907f326ec2caac06e9dfc77f219ffc5fcdb2dda3e3f541f8372b0df5b9f; claiming before execution per reviewer-claim canon.
 
 - 2026-12-17T19:24Z gmr3-defer-decision-support status=complete verdict=DEFER-RECOMMENDED evidence=gmr3-defer-decision-support-2026-12-17.md; primary-batch claims may proceed only with explicit matrix restrictions and exact-tree compensating audit; no current-batch v8, at most one class-wide fast-follow redesign after fixed acceptance criteria.
+
+- 2026-12-17T19:32Z v5-oracle-batch-scope-analysis status=claim lane=pluto assignment=v5-oracle-machinery-wiring-scope-analysis wiring-sha256=462937847ae7eee8e9275269c63211945b498e35f2ef6d7c10a1ea6a1470c8cb money-sha256=1674963678e2d04964c8a874b54080dd9f6a8c461923798b4b2b46ffaac33bef; claiming before execution per reviewer-claim canon.
