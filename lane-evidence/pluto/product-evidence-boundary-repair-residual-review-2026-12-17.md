@@ -961,3 +961,47 @@ That does **not** by itself make the current collector bytes correct certificati
 3. Permit direct contained files in `lane-evidence/metric` while retaining realpath/symlink escape refusal.
 4. Make witness refusal cleanup non-destructive for preexisting/raced final outputs.
 5. Preserve conservative collector findings until the technical IVC residuals are dispositioned.
+
+## Scanner v10 review — artifact `48741ae9df254b53ef8b0b41d029f5605127d0e98606a7130ead013db5f6b945`
+
+**Verdict: FAIL for scanner closure — do not land.** Destructor/constructor coverage improved and the witness corrections are substantially closer, but the exact v9 TypeScript parameter-property repro still scans as zero findings.
+
+### Baseline reproduction
+
+```text
+patch sha256: 48741ae9df254b53ef8b0b41d029f5605127d0e98606a7130ead013db5f6b945
+git apply --check: exit 0 on current integration content
+npm run scan:evidence-dependencies: exit 1, schema product-evidence-dependency-scan/v10, exactly 6 findings
+all 6 findings: scripts/integrated-validation-collect.ts
+focused scanner vitest: 35/35 pass
+```
+
+The deliberate collector red state is preserved exactly as disclosed and is not counted as an evasion failure.
+
+### v9 repro results
+
+1. **Destructured object parameter — closed.** The exact destructured `{ p }` repro now produces `evidence-opaque-input`.
+2. **Constructor assignment instance flow — closed.** A class with explicit `constructor(p) { this.p = p }` now produces `evidence-opaque-input`.
+3. **TypeScript parameter-property instance flow — still zero findings.** The exact v9 repro remains undetected:
+
+```ts
+import { readFileSync } from 'node:fs';
+class Consumer {
+  constructor(private readonly p: NodeJS.Process) {}
+  run() { readFileSync(this.p.env.EVIDENCE_ARTIFACT_PATH); }
+}
+new Consumer(process).run();
+```
+
+TypeScript parameter properties are not exotic syntax; they are the common shorthand form of constructor assignment. Treat them exactly like `this.p = p` capability writes or fail closed on instance state initialized through parameter properties.
+
+### Validation-witness v10 review
+
+Machine-reproduced positive movement:
+
+```text
+direct lane-evidence/metric/file.json: passes containment and proceeds to database access (lawful shape restored)
+symlinked child output directory: exit 2 before database access
+```
+
+The cleanup now tracks only outputs actually published by the current process plus unique temps, so the raced-output deletion defect appears repaired in static review. Canonical JSON remains written last and markdown is explicitly noncanonical. This unit is close to closure, but scanner closure still fails independently; witness landing also still requires the freeze/independent-review path.
