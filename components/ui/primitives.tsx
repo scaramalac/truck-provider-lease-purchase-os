@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { clsx } from 'clsx';
+import { InteractiveTable } from '@/components/ui/interactive-table';
+import { inputClassName, secondaryButtonClassName } from '@/components/ui/form-classes';
 
 export function Card({ title, subtitle, children, className, actions }: { title?: string; subtitle?: string; children: React.ReactNode; className?: string; actions?: React.ReactNode }) {
   return <section className={clsx('premium-panel min-w-0 rounded-2xl p-5 transition-shadow duration-200 ease-premium hover:shadow-card', className)}>
@@ -24,14 +26,45 @@ export function Pill({ tone = 'gray', children }: { tone?: 'gray' | 'green' | 'a
   return <span className={clsx('inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold leading-none', styles[tone])}>{children}</span>;
 }
 
-export function DataTable({ headers, rows, caption }: { headers: string[]; rows: React.ReactNode[][]; caption?: string }) {
-  return <div className="max-w-full overflow-x-auto rounded-xl border border-border" tabIndex={0} role="region" aria-label={caption ?? 'Scrollable data table'}>
-    <table className="w-full min-w-[720px] border-collapse text-sm">
-      {caption ? <caption className="sr-only">{caption}</caption> : null}
-      <thead className="sticky top-0 z-[1]"><tr>{headers.map((header) => <th key={header} className="border-b border-border bg-panel/90 px-3 py-2.5 text-left text-[11px] font-bold uppercase tracking-[0.08em] text-muted backdrop-blur">{header}</th>)}</tr></thead>
-      <tbody>{rows.map((row, index) => <tr key={index} className="border-b border-border/70 transition-colors last:border-0 hover:bg-primary/[0.035]">{row.map((cell, cellIndex) => <td key={cellIndex} className="px-3 py-2.5 align-top text-foreground">{cell}</td>)}</tr>)}</tbody>
-    </table>
-  </div>;
+function tableText(value: React.ReactNode): string {
+  if (value == null || typeof value === 'boolean') return '';
+  if (typeof value === 'string' || typeof value === 'number') return String(value);
+  if (Array.isArray(value)) return value.map(tableText).filter(Boolean).join(' ');
+  if (typeof value === 'object' && 'props' in value) {
+    const props = (value as { props?: { children?: React.ReactNode } }).props;
+    return tableText(props?.children);
+  }
+  return '';
+}
+
+function tableSortValue(value: React.ReactNode): string | number {
+  if (typeof value === 'number') return value;
+  const text = tableText(value).trim();
+  const numericText = text.replace(/[$,]/g, '');
+  if (/^-?\d+(\.\d+)?%?$/.test(numericText)) return Number(numericText.replace('%', ''));
+  return text;
+}
+
+export function DataTable({ headers, rows, caption, tableKey }: { headers: string[]; rows: React.ReactNode[][]; caption?: string; tableKey?: string }) {
+  const accessibleCaption = caption ?? `${headers.slice(0, 3).join(' ')} table`;
+  const usedIds = new Set<string>();
+  const interactiveRows = rows.map((row, index) => {
+    const searchText = row.map(tableText).filter(Boolean).join(' ');
+    const baseId = searchText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80) || `row-${index}`;
+    const id = usedIds.has(baseId) ? `${baseId}-${index}` : baseId;
+    usedIds.add(id);
+    return { id, cells: row, searchText, sortValues: row.map(tableSortValue) };
+  });
+  if (rows.length <= 3) {
+    return <div className="max-w-full overflow-x-auto rounded-xl border border-border" tabIndex={0} role="region" aria-label={accessibleCaption}>
+      <table className="w-full min-w-[720px] border-collapse text-sm">
+        <caption className="sr-only">{accessibleCaption}</caption>
+        <thead className="sticky top-0 z-[1]"><tr>{headers.map((header) => <th key={header} className="border-b border-border bg-panel/90 px-3 py-2.5 text-left text-[11px] font-bold uppercase tracking-[0.08em] text-muted backdrop-blur">{header}</th>)}</tr></thead>
+        <tbody>{rows.map((row, index) => <tr key={index} className="border-b border-border/70 transition-colors last:border-0 hover:bg-primary/[0.035]">{row.map((cell, cellIndex) => <td key={cellIndex} className="px-3 py-2.5 align-top text-foreground">{cell}</td>)}</tr>)}</tbody>
+      </table>
+    </div>;
+  }
+  return <InteractiveTable tableKey={tableKey ?? accessibleCaption.toLowerCase().replace(/[^a-z0-9]+/g, '-')} caption={accessibleCaption} headers={headers} rows={interactiveRows} />;
 }
 
 export function MetricCard({ label, value, detail, tone = 'blue', icon }: { label: string; value: React.ReactNode; detail?: React.ReactNode; tone?: 'blue' | 'green' | 'violet' | 'cyan' | 'amber' | 'red' | 'gray'; icon?: React.ReactNode }) {
@@ -72,6 +105,6 @@ export function PageHeader({ eyebrow, title, description, actions }: { eyebrow?:
   </div>;
 }
 
-export const inputClass = 'w-full rounded-xl border border-border bg-card px-3 py-2.5 text-sm text-foreground shadow-sm outline-none transition placeholder:text-muted/70 focus:border-primary focus:ring-4 focus:ring-primary/15 disabled:cursor-not-allowed disabled:opacity-60';
+export const inputClass = inputClassName;
 export const buttonClass = 'inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:from-blue-500 hover:to-violet-500 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50';
-export const secondaryButtonClass = 'inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary disabled:cursor-not-allowed disabled:opacity-50';
+export const secondaryButtonClass = secondaryButtonClassName;

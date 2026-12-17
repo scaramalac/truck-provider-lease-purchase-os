@@ -2,6 +2,8 @@ import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { approveSettlementAction, createFreightTransactionAction, createSettlementDraftAction, postSettlementAction, reverseSettlementAction } from '@/lib/actions/settlements';
 import { buttonClass, Card, DataTable, Field, Pill, inputClass } from '@/components/ui/primitives';
+import { InteractiveTable } from '@/components/ui/interactive-table';
+import { ConfirmSubmitButton } from '@/components/ui/confirm-submit-button';
 
 function money(value: unknown) {
   return value == null ? '—' : `$${(Number(value) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -39,6 +41,19 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
     'not-postable': 'Only approved unposted settlements can be posted.',
     'closed-or-missing-period': 'Posting blocked because the accounting period is missing or closed.'
   };
+  const settlementTableRows = data.settlements.rows.map((row) => ({
+    id: row.id,
+    searchText: [row.legal_name, row.period_start, row.period_end, row.status, row.negative_handling, row.synthetic ? 'synthetic' : 'production'].filter(Boolean).join(' '),
+    sortValues: [row.legal_name, row.period_start, row.status, Number(row.gross_linehaul_cents), Number(row.accessorial_pass_through_cents), Number(row.contractor_compensation_cents), Number(row.total_deductions_cents), Number(row.net_settlement_cents), row.payment_due_date ?? '', row.negative_handling ?? '', row.journal_entry_id ? 'posted balanced entry' : '', ''],
+    cells: [
+      row.legal_name, `${row.period_start} – ${row.period_end}`, <span key={row.id}><Pill tone={row.status === 'posted' ? 'green' : row.status === 'approved' ? 'blue' : 'amber'}>{row.status}</Pill>{row.synthetic ? <><br /><Pill tone="amber">synthetic</Pill></> : null}</span>, money(row.gross_linehaul_cents), money(row.accessorial_pass_through_cents), money(row.contractor_compensation_cents), money(row.total_deductions_cents), money(row.net_settlement_cents), row.payment_due_date ?? '—', row.negative_handling ?? '—', row.journal_entry_id ? 'posted balanced entry' : '—',
+      <span key={`${row.id}-actions`} className="space-y-2"><a className="block font-semibold text-primary" href={`/settlements/${row.id}`}>View statement</a>
+        {row.status === 'draft' && context.permissions.has('settlement.approve') ? <form action={approveSettlementAction} className="flex gap-2"><input type="hidden" name="settlementId" value={row.id} /><select aria-label="Negative settlement handling" className="input-compact" name="negativeHandling"><option value="">negative handling</option><option value="carrier_receivable">carrier receivable</option><option value="deduct_future_settlement">deduct future settlement</option></select><button className="text-primary" type="submit">Approve</button></form> : null}
+        {row.status === 'approved' && context.permissions.has('settlement.post') ? <form action={postSettlementAction}><input type="hidden" name="settlementId" value={row.id} /><button className="text-primary" type="submit">Post ledger</button></form> : null}
+        {row.status === 'posted' && context.permissions.has('settlement.correct') ? <form action={reverseSettlementAction} className="flex gap-1"><input type="hidden" name="settlementId" value={row.id} /><input aria-label="Reversal reason" className="w-32 input-compact" name="reversalReason" placeholder="reason" required /><ConfirmSubmitButton className="text-primary" confirmLabel="Confirm reversal" message="Reverse this posted settlement? The original ledger history remains immutable and a reversal entry will be posted.">Reverse</ConfirmSubmitButton></form> : null}
+      </span>
+    ]
+  }));
   return <div className="space-y-6">
     <div><Pill tone="red">Real settlement posting disabled</Pill><h1 className="mt-3 text-3xl font-bold">Settlements</h1><a className="mt-2 inline-block text-sm font-semibold text-primary" href="/api/finance/general-ledger.csv">Export synthetic general ledger CSV</a><p className="mt-2 max-w-4xl text-sm text-muted">Synthetic settlement workflow with freight control totals, approved-program compensation, documented deduction bases, separation of duties, exact integer-cent ledger posting, reconciliation records, and 15-day payment deadline tracking.</p>{Object.entries(params).map(([key, value]) => key === 'error' && value ? <p key={key} className="mt-2 rounded-lg bg-red-50 p-3 text-sm text-red-800">{banners[value] ?? value}</p> : null)}{params.freight ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic freight transaction recorded for settlement review.</p> : null}{params.draft ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Synthetic settlement draft created and reconciled to source freight.</p> : null}{params.approved ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement approved.</p> : null}{params.posted ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement posted to the balanced synthetic ledger.</p> : null}{params.reversed ? <p className="mt-2 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Settlement correction reversal posted; original history preserved.</p> : null}</div>
 
@@ -91,14 +106,7 @@ export default async function SettlementsPage({ searchParams }: { searchParams: 
       </Card> : null}
     </div>
 
-    <Card title="Settlement statements"><DataTable headers={['Contractor', 'Period', 'Status', 'Linehaul', 'Accessorial', 'Compensation', 'Deductions', 'Net', 'Payment due', 'Negative handling', 'Journal', 'Actions']} rows={data.settlements.rows.length ? data.settlements.rows.map((row) => [
-      row.legal_name, `${row.period_start} – ${row.period_end}`, <span key={row.id}><Pill tone={row.status === 'posted' ? 'green' : row.status === 'approved' ? 'blue' : 'amber'}>{row.status}</Pill>{row.synthetic ? <><br /><Pill tone="amber">synthetic</Pill></> : null}</span>, money(row.gross_linehaul_cents), money(row.accessorial_pass_through_cents), money(row.contractor_compensation_cents), money(row.total_deductions_cents), money(row.net_settlement_cents), row.payment_due_date ?? '—', row.negative_handling ?? '—', row.journal_entry_id ? 'posted balanced entry' : '—',
-      <span key={`${row.id}-actions`} className="space-y-2"><a className="block font-semibold text-primary" href={`/settlements/${row.id}`}>View statement</a>
-        {row.status === 'draft' && context.permissions.has('settlement.approve') ? <form action={approveSettlementAction} className="flex gap-2"><input type="hidden" name="settlementId" value={row.id} /><select className="rounded border border-border px-2 py-1 text-xs" name="negativeHandling"><option value="">negative handling</option><option value="carrier_receivable">carrier receivable</option><option value="deduct_future_settlement">deduct future settlement</option></select><button className="text-primary" type="submit">Approve</button></form> : null}
-        {row.status === 'approved' && context.permissions.has('settlement.post') ? <form action={postSettlementAction}><input type="hidden" name="settlementId" value={row.id} /><button className="text-primary" type="submit">Post ledger</button></form> : null}
-        {row.status === 'posted' && context.permissions.has('settlement.correct') ? <form action={reverseSettlementAction} className="flex gap-1"><input type="hidden" name="settlementId" value={row.id} /><input aria-label="Reversal reason" className="w-32 rounded border border-border px-2 py-1 text-xs" name="reversalReason" placeholder="reason" required /><button className="text-primary" type="submit">Reverse</button></form> : null}
-      </span>
-    ]) : [['—', 'No settlement records yet', '—', '—', '—', '—', '—', '—', '—', '—', '—', '—']]} /></Card>
+    <Card title="Settlement statements" subtitle="Search, filter, sort, paginate, tune columns and preserve row-level lifecycle actions"><InteractiveTable tableKey="settlement-statements" caption="Settlement statements" headers={['Contractor', 'Period', 'Status', 'Linehaul', 'Accessorial', 'Compensation', 'Deductions', 'Net', 'Payment due', 'Negative handling', 'Journal', 'Actions']} rows={settlementTableRows} emptyMessage="No settlement records match the current view" /></Card>
 
     <div className="grid gap-5 xl:grid-cols-2">
       <Card title="Freight source transactions"><DataTable headers={['Contractor', 'Record', 'Date', 'Linehaul', 'Accessorial', 'Loaded/empty miles', 'Status']} rows={data.freight.rows.length ? data.freight.rows.map((row) => [row.legal_name, row.external_record_id, row.freight_date, money(row.linehaul_cents), money(row.accessorial_cents), `${row.loaded_miles ?? '—'} / ${row.empty_miles ?? '—'}`, row.status]) : [['—', 'No freight transactions yet', '—', '—', '—', '—', '—']]} /></Card>

@@ -162,6 +162,6 @@ test('owner can review Equipment Group acquisition financing portfolio and recor
   await page.locator('input[name="auctionSource"]').fill(`Synthetic browser auction ${Date.now()}`);
   await page.getByRole('button', { name: 'Record acquisition' }).click();
   await expect(page.getByText('Synthetic Equipment Group workflow record saved.')).toBeVisible();
-  await expect(page.getByText('FMV less landed cost')).toBeVisible();
+  await expect(page.getByRole('columnheader', { name: 'FMV less landed cost' })).toBeVisible();
   await expect(page.getByText(/Application error|ERROR \d+/)).toHaveCount(0);
 });
