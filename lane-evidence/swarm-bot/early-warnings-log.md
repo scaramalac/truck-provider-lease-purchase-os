@@ -215,3 +215,14 @@
 - WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-17T10:47:52.000Z; assignment: unknown
 - WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-17T10:47:55.000Z; assignment: Index-gap and CI runtime analysis, design first
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+
+## 2026-12-17T11:13:28.059Z
+- RESOLVED: `alva` returned to active (was idle); assignment: CI-truth matrix/pin procedure verification
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-17T10:52:17.000Z; assignment: CI-truth corroboration
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `ci-doctor` returned to active (was idle); assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `code-health` entered idle (was active), age 21m, last activity 2026-12-17T10:52:25.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- RESOLVED: `cto` returned to active (was dead); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
+- RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-17T10:52:20.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
