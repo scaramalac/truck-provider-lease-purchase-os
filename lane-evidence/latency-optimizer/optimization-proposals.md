@@ -1,0 +1,166 @@
+# Latency Optimizer — concrete design-only optimization proposals
+
+**Date:** 2026-12-17  
+**Lane:** Latency Optimizer / `precious-durian`  
+**Integration tip analyzed:** `d98fa3737d89192c86a51b376c4c2ee758c79998` (`d98fa373`)  
+**Freeze posture:** all items below are post-freeze designs. None should land while the product-code freeze remains open.
+
+## 1. Operating principles
+
+1. Optimize the CTO-acknowledged `/settlements` hotspot first; it is the only sustained user-facing hotspot already adjudicated in canon (`lane-evidence/cto/perf-deadlane-adjudication-2026-12-16.md:5-9`).
+2. Separate structural query fixes from index additions so before/after attribution is meaningful.
+3. Add no index solely because it is logically missing. Every index must either support a measured hot path or have a very small, clearly bounded write cost.
+4. Use lifecycle-scale synthetic measurements first, then a larger disposable scale-up drill before any production-like recommendation (`docs/PERFORMANCE.md:22-31`).
+5. Preserve correctness repetition in CI; optimize parallelism and isolation rather than deleting validation.
+
+## 2. Track A — `/settlements` server-side hotspot
+
+### A1. Baseline before touching code
+
+Capture, on the same synthetic dataset and host class:
+
+- route server pre-first-byte / SSR wall time for cold and warm runs;
+- per-query execution time for the seven independent page queries at `app/(authenticated)/settlements/page.tsx:17-51`;
+- `EXPLAIN (ANALYZE, BUFFERS)` for the pass-through correction query at `app/(authenticated)/settlements/page.tsx:32-42` and classification query at `:44-50`;
+- row counts for freight, statements, lines, reconciliation rows, ledger links, charge events, and approval events.
+
+Current canon says the route reaches ~3.3s server-side pre-first-byte. Do not compare this directly to the older frontend resource-timing table in `docs/PERFORMANCE.md:64-77`; those are different measurements.
+
+### A2. First structural patch: reduce independent round trips
+
+The page currently executes independent queries sequentially inside one `withDbContext` callback. `withDbContext` uses a single transaction-bound `PoolClient` (`lib/db.ts:47-66`), so `Promise.all` over that same client is not true database parallelism.
+
+Preferred design order:
+
+1. **Consolidate independent read queries** into a smaller number of SQL round trips where result shapes permit; or
+2. **introduce an explicit read fan-out helper** that opens separate correctly-contextualized read connections, sets the same actor/organization context on each, and joins their results only after all complete; or
+3. **defer non-above-the-fold candidate lists** into separately loaded route segments if product behavior permits.
+
+Do not interleave writes in this fan-out helper. It should be read-only and fail closed if actor-class verification fails on any connection.
+
+### A3. Approval-correlation index
+
+The correlated approval lookups at `app/(authenticated)/settlements/page.tsx:34` and `:46` filter equality keys including `source_reference` and then take latest `created_at`. Existing `approval_events_subject_idx` is `(organization_id,subject_type,subject_id,approval_scope,created_at)` (`db/migrations/0144_evidence_approval_primitives.sql:172-173`), so `source_reference` remains residual.
+
+Post-freeze candidate shape:
+
+```sql
+(organization_id, subject_type, subject_id, approval_scope, source_reference, created_at desc)
+```
+
+Measurement requirement: confirm the planner uses it for both subqueries and that write amplification on approval-event insertion is acceptable. If the correlated rows per subject are always tiny, this may be lower value than query restructuring; the measurement decides.
+
+### A4. Rewrite pass-through candidate discovery before adding broad indexes
+
+The correction query starts with `ancillary_charge_ledger_links` filtered by org + `link_type` (`app/(authenticated)/settlements/page.tsx:35-42`). Existing indexes are charge/cycle and settlement-line-id shaped (`db/migrations/0215_ancillary_charge_ledger_links.sql:43-50`).
+
+Evaluate two competing designs:
+
+1. drive from recent posted settlement statements and join forward through lines/links;
+2. add a link-type access index such as `(organization_id,link_type,settlement_line_id)` or `(organization_id,link_type,charge_event_id,cycle_number)`.
+
+Choose by measured cardinality. Do not add both rewrite and index in the first experiment.
+
+### A5. Acceptance evidence
+
+A valid remediation packet should include:
+
+- exact commit SHA, synthetic scale, and database host;
+- before/after route timing distribution, not one sample;
+- before/after query plans for the two candidate queries;
+- proof of identical rendered row counts/content for representative fixtures;
+- lifecycle and settlement/escrow regression suites green.
+
+No universal latency budget exists in canon yet. The first patch should propose a budget only after measuring the improved distribution.
+
+## 3. Track B — small post-freeze btree gap batch
+
+Only after Track A measurement, evaluate the following as one small migration batch. These are clearer indexing gaps with bounded write cost:
+
+1. `freight_transactions(organization_id,settlement_statement_id,freight_date)` for statement-detail reads at `app/(authenticated)/settlements/[id]/page.tsx:15` and `app/portal/settlements/[id]/page.tsx:15`.
+2. `escrow_transactions(organization_id,reversal_of_id)` partial where non-null for the duplicate-reversal check at `lib/actions/escrow.ts:552`.
+3. `escrow_interest_postings(organization_id,escrow_transaction_id,posting_type,created_at)` for reversal/payment lookups at `lib/actions/escrow.ts:258-263` and `:565-568`.
+
+Then, only if recency feeds are measured hot at scale:
+
+4. `freight_transactions(organization_id,created_at desc,id desc)`;
+5. `settlement_statements(organization_id,created_at desc,id desc)`;
+6. `settlement_lines(organization_id,created_at desc,id desc)`;
+7. `reconciliation_records(organization_id,created_at desc)`.
+
+The recency indexes should not be justified from the current small synthetic smoke alone. They are scale-sensitive list endpoints and need the larger fixture evidence.
+
+## 4. Track C — reporting and aggregation designs
+
+### C1. Escrow/reserve page
+
+The `/escrow-reserves` account aggregate at `app/(authenticated)/escrow-reserves/page.tsx:20-28` is structurally a full-tenant rollup. Candidate designs:
+
+1. covering index on account-scoped transaction effects;
+2. maintained account-balance rollup updated in the same transaction as escrow writes;
+3. cached/derived read model with exact invalidation lineage.
+
+A rollup is semantically risky because escrow history is financial state; it must be reconciled exactly and covered by invariant tests. Try the covering-index measurement first unless write volume or read latency already proves it insufficient.
+
+Ordering refinements to evaluate after that:
+
+- `(organization_id,transaction_date desc,sequence_number desc)` for the org-wide transaction feed at `app/(authenticated)/escrow-reserves/page.tsx:29-33`;
+- `(organization_id,period_end desc)` for the interest-period feed at `app/(authenticated)/escrow-reserves/page.tsx:35`.
+
+### C2. Audit search/export
+
+Default recency is already well covered by `(organization_id,created_at desc)` (`db/migrations/0069_performance_indexes.sql:42-43`). Focus on query semantics instead of index proliferation:
+
+1. rewrite date filters to half-open timestamp ranges instead of `created_at::date` predicates in `app/(authenticated)/reports/page.tsx:26-28` and `app/api/audit/export/route.ts:27-29`;
+2. if action search is meant to be exact operational filtering, replace free-text contains matching with exact action selection;
+3. if free-text search is a real requirement, evaluate `pg_trgm` explicitly, including write cost and security/review implications;
+4. only add `(organization_id,entity_type,created_at desc)` if entity-filtered recency is proven hot.
+
+### C3. Journal/general-ledger reporting
+
+Journal balance aggregation is the slowest measured smoke group (`docs/PERFORMANCE.md:35-45`), but it is not a simple missing-index case. The experiment ladder:
+
+1. benchmark the current query in `scripts/performance-smoke.ts:158-165` at lifecycle and scale-up fixture sizes;
+2. benchmark a production-shaped general-ledger export based on `app/api/finance/general-ledger.csv/route.ts:11-21`;
+3. test whether a covering `journal_lines` index reduces heap I/O;
+4. compare against a period/account rollup or materialized reporting table with exact posting lineage.
+
+Do not optimize only the smoke query if the production export has a different shape. The smoke query joins `journal_entries` without a selective predicate; that may be representative of a reporting invariant check but is not automatically the user-facing bottleneck.
+
+## 5. Track D — CI runtime optimization
+
+Detailed evidence is in `ci-runtime-analysis.md`. The concrete order is:
+
+1. instrument per-test Playwright durations and classify shared-state risk;
+2. build tenant-isolated parallel-safe E2E lanes; keep mutation-heavy specs serial;
+3. only then increase workers gradually or trial matrix sharding;
+4. prototype split validation jobs on a non-binding branch, measuring wall clock **and** runner-minutes;
+5. consolidate duplicate evidence-scan execution without weakening docs-only scan coverage or heavy per-SHA doctrine;
+6. profile seed batching separately.
+
+Do not remove the intentional lifecycle replay or migration repeatability checks; both are cheap relative to their correctness value.
+
+## 6. Proposed experiment matrix
+
+| Experiment | Primary metric | Guardrail metric | Decision rule |
+|---|---|---|---|
+| `/settlements` query consolidation | route server pre-first-byte p50/p95 | identical rows/content; no permission regression | adopt only if material improvement without query correctness drift |
+| approval correlation index | correlated-subquery execution time/buffers | approval insert write cost; planner stability | adopt if selected by planner and write cost bounded |
+| freight detail btree batch | detail-statement query time/buffers | freight insert/update cost | adopt if planner uses index at scale |
+| escrow reversal/posting btree batch | reversal lookup time/buffers | append-only write amplification | adopt as low-risk if planner use confirmed |
+| audit half-open date rewrite | filtered search time/buffers | same result boundaries across timezone/date edge cases | adopt if semantics proven identical/intended |
+| journal covering index | aggregation/export runtime and buffer reads | journal insert amplification, index size | adopt only if meaningful read win beats write/storage cost |
+| E2E tenant isolation | E2E wall clock | flake rate, cross-test contamination, runner-minutes | adopt gradually; rollback on flake increase |
+| split CI jobs | validate wall clock | total runner-minutes, artifact completeness | use for RC-heavy path first, not automatic default |
+
+## 7. Non-goals for the first post-freeze pass
+
+- No broad index-every-column migration.
+- No blind Playwright worker increase against shared mutable fixture state.
+- No deletion of lifecycle replay, migration repeatability, audit-chain verification, or release-candidate audit.
+- No production performance certification claim from local synthetic smoke evidence.
+- No product/database/workflow commits during the freeze window.
+
+## 8. Immediate next action when the freeze lifts
+
+Start with **Track A only**: baseline `/settlements`, implement the smallest query-batching/approval-index experiment, and publish exact before/after evidence. The broader btree batch should be reviewed after that measurement so the lane does not confound structural and index-level effects.

@@ -1,0 +1,204 @@
+# Latency Optimizer — index-coverage vs query-pattern gap analysis
+
+**Date:** 2026-12-17  
+**Lane:** Latency Optimizer / `precious-durian`  
+**Integration tip analyzed:** `d98fa3737d89192c86a51b376c4c2ee758c79998` (`d98fa373`)  
+**Main tip compared:** `f1ee1337501dbfedb87116c0111a8ea04c7d33d0` (`f1ee1337`)  
+**Freeze posture:** design-only. No `app/`, `lib/`, `db/`, `tests/`, or product `scripts/` changes are proposed for landing during the open product-code freeze window (`lane-evidence/cto/re-pin-and-freeze-ruling-2026-12-17.md:5`).
+
+## 1. Migration-chain regression audit
+
+### 1.1 Corrected chain shape
+
+The mission prompt described “159 migrations in main, 0247 in integration.” The measured chain is slightly different:
+
+- `origin/main` at `f1ee1337`: **159 migration files**, highest numeric prefix **0158**.
+- integration at `d98fa373`: **244 migration files**, highest numeric prefix **0248**.
+- The difference between 244 files and numeric 0248 is explained by seven absent numeric prefixes (`0210`, `0216`–`0220`, `0232`) plus three extra suffixed files sharing numeric prefixes with their base migrations (`0158z`, `0181z`, `0204z`); there are 241 distinct numeric prefixes.
+
+### 1.2 Explicit-index regression result
+
+I replayed explicit `CREATE [UNIQUE] INDEX` and `DROP INDEX` statements in migration filename order for both refs, treating the final same-name definition as effective. Result:
+
+| Measure | main | integration |
+|---|---:|---:|
+| effective explicit index names after ordered create/drop replay | 105 | 134 |
+| effective names missing from integration | — | **0** |
+| effective names changed in integration | — | **0** |
+| net effective names added in integration | — | **29** |
+
+Raw `git grep` statement counts are higher (`107` main / `138` integration) because several indexes are deliberately dropped and recreated by later migrations. The two additional created-but-not-net-effective integration indexes are superseded auth/consent indexes. The integration-only drop events are:
+
+- `db/migrations/0149_approval_exact_stage_lineage.sql:3` drops and recreates `approval_events_idempotency_key_idx`;
+- `db/migrations/0158z_approval_keying_lineage_bounds.sql:5` drops and recreates it again;
+- `db/migrations/0162_ancillary_consent_retry_lineage.sql:4` drops `contractor_service_elections_consent_evidence_unique`;
+- `db/migrations/0238_org_scoped_pending_invitations.sql:17` drops `auth_invitations_one_unresolved_per_email_idx`.
+
+**Conclusion:** I found **no explicit index regression** from main into the integrated chain. This does not mean hot paths are well indexed; it means integration did not remove or weaken pre-existing explicit indexes. The remaining risk is predominantly a **query-pattern coverage gap**, especially on newer Phase-11/12 surfaces.
+
+**Method caveat:** the replay covers explicit index DDL only. PostgreSQL also creates implicit btree indexes for `unique` constraints. The hot-table foundation constraints were manually inspected where relevant, especially `settlement_statements` (`db/migrations/0001_foundation.sql:836-862`), `settlement_lines` (`db/migrations/0001_foundation.sql:864-881`), `escrow_transactions` (`db/migrations/0001_foundation.sql:921-947`), `escrow_interest_postings` (`db/migrations/0001_foundation.sql:1025-1037`), and `audit_events` (`db/migrations/0001_foundation.sql:1083-1113`).
+
+## 2. Existing relevant index baseline
+
+Key existing indexes/constraints:
+
+- `settlement_statements`:
+  - foundation uniqueness `(organization_id, contractor_id, period_start, period_end, source_reference)` and `(id, organization_id)` at `db/migrations/0001_foundation.sql:859-860`;
+  - `(organization_id, period_start desc, period_end desc)` at `db/migrations/0069_performance_indexes.sql:5-6`;
+  - `(organization_id, contractor_id, period_start desc)` at `db/migrations/0069_performance_indexes.sql:8-9`.
+- `settlement_lines`:
+  - partial unique `(organization_id,line_type,source_reference)` at `db/migrations/0040_settlement_escrow_operational_accounting.sql:55-57`;
+  - `(organization_id, settlement_statement_id)` at `db/migrations/0069_performance_indexes.sql:11-12`;
+  - partial `(organization_id, purchase_schedule_id)` at `db/migrations/0234_purchase_settlement_payment_linkage.sql:16-18`.
+- `freight_transactions`:
+  - uniqueness `(organization_id, provider, contractor_id, external_record_id, revision_identifier)` and `(id, organization_id)` at `db/migrations/0041_settlement_freight_contract_reconciliation.sql:34-35`;
+  - `(organization_id,contractor_id,freight_date,status)` at `db/migrations/0041_settlement_freight_contract_reconciliation.sql:39-40`.
+- `reconciliation_records`:
+  - `(organization_id, settlement_statement_id, reconciliation_type)` at `db/migrations/0043_reconciliation_settlement_linkage.sql:11`.
+- `escrow_transactions`:
+  - implicit unique `(escrow_account_id, sequence_number)` at `db/migrations/0001_foundation.sql:943`;
+  - partial unique `(organization_id, settlement_line_id, transaction_type)` and `(organization_id, source_reference)` at `db/migrations/0044_escrow_settlement_line_linkage.sql:17-22`;
+  - `(organization_id, escrow_account_id, transaction_date, sequence_number)` at `db/migrations/0069_performance_indexes.sql:30-31`;
+  - `(organization_id, transaction_date)` at `db/migrations/0069_performance_indexes.sql:33-34`.
+- `escrow_interest_periods`:
+  - `(escrow_account_id, period_start, period_end)` at `db/migrations/0001_foundation.sql:1001`.
+- `escrow_interest_postings`:
+  - implicit unique `(organization_id, escrow_interest_period_id, escrow_transaction_id, posting_type)` at `db/migrations/0001_foundation.sql:1035`.
+- `audit_events`:
+  - `(organization_id, created_at)`, `(entity_type, entity_id)`, `(actor_user_id, created_at)` at `db/migrations/0001_foundation.sql:1111-1113`;
+  - `(organization_id, created_at, id)` at `db/migrations/0060_integration_infrastructure_security_hardening.sql:78`;
+  - `(organization_id, chain_sequence)` at `db/migrations/0064_audit_chain_sequence.sql:22`;
+  - `(organization_id, created_at desc)` and `(organization_id, entity_type, entity_id)` at `db/migrations/0069_performance_indexes.sql:42-46`.
+- `approval_events`:
+  - `(organization_id,subject_type,subject_id,approval_scope,created_at)` at `db/migrations/0144_evidence_approval_primitives.sql:172-173`.
+- ancillary pass-through linkage:
+  - `(organization_id, charge_event_id, cycle_number, link_type)` at `db/migrations/0215_ancillary_charge_ledger_links.sql:43-44`;
+  - partial `(organization_id, settlement_line_id)` at `db/migrations/0215_ancillary_charge_ledger_links.sql:45-47`;
+  - partial `(organization_id, journal_entry_id)` at `db/migrations/0215_ancillary_charge_ledger_links.sql:48-50`.
+- protected-floor detail surfaces:
+  - `(organization_id, origin_settlement_statement_id)` at `db/migrations/0242_protected_floor_waterfall.sql:61-62`;
+  - `(organization_id, settlement_floor_deferral_id, created_at, id)` at `db/migrations/0242_protected_floor_waterfall.sql:94-95`;
+  - partial `(organization_id, settlement_statement_id)` at `db/migrations/0242_protected_floor_waterfall.sql:96-98`;
+  - partial `(organization_id, reverses_event_id)` at `db/migrations/0246_pfres_erratum_pairing_ordering_activation.sql:52-54`.
+
+## 3. Query-pattern gap matrix
+
+Legend:
+
+- **covered** — existing index shape is appropriate for the access pattern at expected scale;
+- **partial** — index helps the filter/join but not the ordering or all equality keys;
+- **uncovered** — no useful index shape found for the central access pattern;
+- **structural** — indexes may help, but the dominant cost is query shape/aggregation/serialization.
+
+### 3.1 Management `/settlements` hot surface
+
+The CTO has already accepted this route as a post-freeze remediation item: a sustained ~3.3s server-side pre-first-byte hotspot caused by serial page queries and correlated `approval_events` subqueries (`lane-evidence/cto/perf-deadlane-adjudication-2026-12-16.md:5-9`). The current query inventory corroborates that diagnosis.
+
+| Query | Pattern | Existing coverage | Verdict |
+|---|---|---|---|
+| freight feed, `app/(authenticated)/settlements/page.tsx:24` | `f.organization_id=$1 order by f.created_at desc limit 100` | freight window index is `(organization_id,contractor_id,freight_date,status)` (`db/migrations/0041_settlement_freight_contract_reconciliation.sql:39-40`); no org/`created_at` index | **uncovered for ordering** |
+| settlement feed, `app/(authenticated)/settlements/page.tsx:25-29` | `ss.organization_id=$1 order by ss.created_at desc limit 100` | period indexes at `db/migrations/0069_performance_indexes.sql:5-9` do not order by `created_at` | **partial: org scan possible, sort remains** |
+| settlement-line feed, `app/(authenticated)/settlements/page.tsx:30` | `sl.organization_id=$1 order by sl.created_at desc limit 150` | `(organization_id,settlement_statement_id)` at `db/migrations/0069_performance_indexes.sql:11-12` has no `created_at` ordering and no statement equality in this query | **uncovered for ordering** |
+| reconciliation feed, `app/(authenticated)/settlements/page.tsx:31` | `organization_id=$1 order by created_at desc limit 50` | only `(organization_id,settlement_statement_id,reconciliation_type)` at `db/migrations/0043_reconciliation_settlement_linkage.sql:11` | **partial/uncovered for org-wide recency** |
+| pass-through correction candidates, `app/(authenticated)/settlements/page.tsx:32-42` | outer links filtered by `organization_id` + `link_type='settlement_line'`; anti-exists by org/charge/cycle/link type; correlated latest approval lookup | anti-exists is well matched by `(org,charge_event,cycle,link_type)` at `db/migrations/0215_ancillary_charge_ledger_links.sql:43-44`; outer scan has no `(org,link_type,...)`, and approval lookup lacks `source_reference` in the leading equality prefix | **partial; high-priority structural hotspot** |
+| classification candidates, `app/(authenticated)/settlements/page.tsx:44-50` | charge events filtered by org + provenance + classification + status, ordered by `created_at desc`; anti-exists artifact | artifact anti-exists is covered at `db/migrations/0222_pass_through_correction_governance.sql:217-221`; existing charge indexes at `db/migrations/0069_performance_indexes.sql:54-58` are contractor/catalog/date shaped, not provenance/status/recency shaped | **partial** |
+| approval-stage subqueries, `app/(authenticated)/settlements/page.tsx:34` and `:46` | equality on org, subject type/id, scope, `source_reference`; latest by `created_at desc` | `(org,subject_type,subject_id,approval_scope,created_at)` at `db/migrations/0144_evidence_approval_primitives.sql:172-173` covers most equality keys but not `source_reference` | **partial; exact correlation-key index warranted** |
+
+Important structural note: even perfect indexes do not remove the page-level serialization. Lines `17-51` issue multiple independent queries sequentially inside one `withDbContext` callback, and `withDbContext` uses one `PoolClient` transaction (`lib/db.ts:47-66`). `Promise.all` on that same client would still be pipelined/serialized by the client, so meaningful remediation requires query consolidation, carefully separated read connections, or a different data-access shape — not just adding indexes.
+
+### 3.2 Settlement statement detail and contractor portal
+
+| Query | Pattern | Existing coverage | Verdict |
+|---|---|---|---|
+| statement by id, management detail `app/(authenticated)/settlements/[id]/page.tsx:12`; portal detail `app/portal/settlements/[id]/page.tsx:12` | org + id (+ contractor in portal) | `(id,organization_id)` implicit unique from `db/migrations/0001_foundation.sql:860` | **covered** |
+| lines for one statement, `app/(authenticated)/settlements/[id]/page.tsx:14`; portal `:14` | org + statement, ordered by `created_at` | `(org,statement)` at `db/migrations/0069_performance_indexes.sql:11-12`; ordering residual | **covered for filter; minor sort residual** |
+| freight for one statement, `app/(authenticated)/settlements/[id]/page.tsx:15`; portal `:15` | org + `settlement_statement_id`, ordered by `freight_date` | no explicit/implicit index on `freight_transactions.settlement_statement_id`; PostgreSQL does not automatically index referencing FK columns | **uncovered** |
+| reconciliation for one statement, `app/(authenticated)/settlements/[id]/page.tsx:16` | org + statement | exact index at `db/migrations/0043_reconciliation_settlement_linkage.sql:11` | **covered** |
+| originated floor deferrals, `app/(authenticated)/settlements/[id]/page.tsx:17-22`; portal `:16-21` | org + origin statement | exact leading index at `db/migrations/0242_protected_floor_waterfall.sql:61-62` | **covered** |
+| floor recoupments, `app/(authenticated)/settlements/[id]/page.tsx:24-30`; portal `:23-29` | org + settlement statement + event type, ordered by created/id | partial statement index at `db/migrations/0242_protected_floor_waterfall.sql:96-98`; sort residual | **mostly covered; small bounded result** |
+| contractor statement CSV settlements, `app/portal/statement.csv/route.ts:10` | org + contractor, ordered by `period_end desc` | contractor index is ordered by `period_start desc` (`db/migrations/0069_performance_indexes.sql:8-9`), not `period_end` | **partial** |
+| contractor statement CSV escrow, `app/portal/statement.csv/route.ts:11` | contractor’s accounts joined to transactions, ordered by transaction date | account uniqueness `(org,contractor,account_type)` at `db/migrations/0001_foundation.sql:917` plus per-account transaction index at `db/migrations/0069_performance_indexes.sql:30-31` make nested account scans plausible; cross-account merge/sort remains | **mostly covered at contractor scale** |
+
+### 3.3 Escrow/reserve hot surface
+
+| Query/action | Pattern | Existing coverage | Verdict |
+|---|---|---|---|
+| account balances on `/escrow-reserves`, `app/(authenticated)/escrow-reserves/page.tsx:20-28` | all org accounts left-joined to all transactions, grouped by account | `(org,account,date,sequence)` at `db/migrations/0069_performance_indexes.sql:30-31` can support ordered scan/grouping, but the aggregation itself remains full-tenant and heap/coverage dependent | **structural aggregation** |
+| org-wide transaction feed, `app/(authenticated)/escrow-reserves/page.tsx:29-33` | org filter, `order by transaction_date desc, sequence_number desc limit 200` | `(org,transaction_date)` at `db/migrations/0069_performance_indexes.sql:33-34` supports the first ordering key only | **partial** |
+| org-wide interest-period feed, `app/(authenticated)/escrow-reserves/page.tsx:35` | org filter, `order by period_end desc limit 100` | only `(escrow_account_id,period_start,period_end)` at `db/migrations/0001_foundation.sql:1001`; org is not leading | **uncovered** |
+| interest-calculation transaction history, `lib/actions/escrow.ts:187-190` | one account before period end, ordered by date/sequence | exact `(org,account,transaction_date,sequence_number)` at `db/migrations/0069_performance_indexes.sql:30-31` | **covered** |
+| reconciliation/history reads, `lib/actions/escrow.ts:375-376`, `:440` | one account, ordered by date/sequence | exact `db/migrations/0069_performance_indexes.sql:30-31` | **covered** |
+| sequence allocation, `lib/actions/escrow.ts:206`, `:284`, `:428`, `:522`, `:557` | `max(sequence_number)` for one account | implicit unique `(escrow_account_id,sequence_number)` at `db/migrations/0001_foundation.sql:943` can scan backward for max; writers are serialized by account-row locks such as `lib/actions/escrow.ts:179-184` and `:247-253` | **covered; no new sequence index recommended** |
+| escrow account balance sums, e.g. `lib/actions/escrow.ts:274`, `:493-495`, `:555` | aggregate all transaction effects for one account | account-leading transaction index exists, but amount columns are not covering | **covered logically; possible covering-index refinement only** |
+| idempotency lookup by source reference, `lib/actions/escrow.ts:258-265` and `:497-503` | org + exact `source_reference`, plus transaction type residual | exact leading `(org,source_reference)` at `db/migrations/0044_escrow_settlement_line_linkage.sql:21-22` | **covered** |
+| duplicate reversal check, `lib/actions/escrow.ts:552` | org + `reversal_of_id` | no explicit index on `reversal_of_id`; FK does not create one | **uncovered** |
+| interest-payment posting lookup, `lib/actions/escrow.ts:565-568`; join at `:258-263` | org + transaction + posting type, ordered by created | unique constraint starts `(org,escrow_interest_period_id,escrow_transaction_id,posting_type)` at `db/migrations/0001_foundation.sql:1035`, so transaction is not leading | **uncovered/partial** |
+
+### 3.4 Audit/reporting surface
+
+| Query | Pattern | Existing coverage | Verdict |
+|---|---|---|---|
+| reports audit feed, `app/(authenticated)/reports/page.tsx:23-29` | org, optional action/entity/date filters, `created_at desc limit 100` | `(org,created_at desc)` at `db/migrations/0069_performance_indexes.sql:42-43` is ideal for unfiltered recency | **covered for default hot path** |
+| audit CSV export, `app/api/audit/export/route.ts:25-31` | same shape, limit 1000 | same | **covered for default hot path** |
+| entity-type-filtered audit search | org + exact entity type + recency | `(org,entity_type,entity_id)` at `db/migrations/0069_performance_indexes.sql:45-46` can use org+entity type but cannot order by `created_at` | **partial** |
+| action contains-search | `action ilike '%'||$1||'%'` | btree indexes cannot accelerate a leading-wildcard `ILIKE` | **structural; use exact filters or trigram design** |
+| date-filtered audit search | `created_at::date >= ...` / `<= ...` | cast-to-date predicates are not the cleanest sargable form for a `created_at` btree; ordering may still use the recency index depending on selectivity | **partial/query-rewrite candidate** |
+| audit-chain verification, `scripts/verify-audit-chain.ts:53-60` | full chain scan ordered by org key + chain sequence | `(org,chain_sequence)` exists at `db/migrations/0064_audit_chain_sequence.sql:22`, but this is a batch verification scan across all orgs including null-org ordering | **acceptable batch scan; not a user-facing index defect** |
+
+### 3.5 Journal aggregation observation
+
+The current synthetic smoke evidence identifies journal balance aggregation as the slowest measured query group: serial p95 **52.54ms**, concurrent p95 **97.45ms**, versus settlement index list serial p95 **15.46ms** and audit recent events serial p95 **3.12ms** (`docs/PERFORMANCE.md:35-45`). The measured query is defined at `scripts/performance-smoke.ts:158-165` and joins `journal_lines` → `journal_entries` → `ledger_accounts` → `chart_of_accounts`, then groups by account code.
+
+Existing journal indexes at `db/migrations/0069_performance_indexes.sql:14-28` include org/date/status for entries and org/entry/account/contractor for lines. They are useful for selective entry reads, but the smoke aggregation scans all journal lines for one org. A btree cannot eliminate that aggregation. The `journal_entries` join in the smoke query also carries no date/status/selective predicate, so it does not reduce rows.
+
+The general-ledger export at `app/api/finance/general-ledger.csv/route.ts:11-21` has a related but different shape: it scans org journal lines, joins the same dimensions, and sorts by entry/line recency with `limit 5000`. This deserves a separate production-shaped benchmark before index design.
+
+**Verdict:** **structural aggregation/reporting problem**, not a simple missing btree. Candidate designs are a covering index, a pre-aggregated balance table/materialization, or a rewritten reporting query. These are post-freeze design items and need `EXPLAIN (ANALYZE, BUFFERS)` evidence on lifecycle-scale and larger synthetic fixtures.
+
+## 4. Highest-confidence gaps, ranked
+
+### P0 — directly tied to the CTO-acknowledged `/settlements` hotspot
+
+1. **Approval correlation key is incomplete.** The subqueries at `app/(authenticated)/settlements/page.tsx:34` and `:46` include `source_reference`, but `approval_events_subject_idx` stops at `(org,subject_type,subject_id,approval_scope,created_at)`. Add/post-freeze-design an index whose equality prefix is `(organization_id,subject_type,subject_id,approval_scope,source_reference)` followed by `created_at desc`.
+2. **Outer pass-through ledger-link scan is not shaped for `link_type`.** `app/(authenticated)/settlements/page.tsx:40-42` starts from links with `organization_id` + `link_type='settlement_line'`; existing link indexes are charge/cycle or settlement-line-id shaped (`db/migrations/0215_ancillary_charge_ledger_links.sql:43-50`). Design either `(organization_id,link_type,settlement_line_id)` / `(organization_id,link_type,charge_event_id,cycle_number)` or rewrite the query to drive from recent posted statements.
+3. **Serial independent page queries remain structural.** Index additions alone will not remove the multi-query pre-first-byte cost documented by CTO canon. Query batching/consolidation remains required.
+
+### P1 — clear hot-path missing indexes
+
+4. `freight_transactions` statement detail: add/design `(organization_id,settlement_statement_id,freight_date)` for `app/(authenticated)/settlements/[id]/page.tsx:15` and `app/portal/settlements/[id]/page.tsx:15`.
+5. `freight_transactions` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:24`.
+6. `settlement_statements` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:25-29`.
+7. `settlement_lines` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:30`; optionally extend/replace statement-line index with `(organization_id,settlement_statement_id,created_at)` for detail ordering if measurement justifies it.
+8. `escrow_transactions.reversal_of_id`: add/design partial `(organization_id,reversal_of_id)` where non-null for `lib/actions/escrow.ts:552`.
+9. `escrow_interest_postings` by transaction: add/design `(organization_id,escrow_transaction_id,posting_type,created_at)` for `lib/actions/escrow.ts:565-568` and the interest-payment join at `:258-263`.
+
+### P2 — ordering refinements and selective-report indexes
+
+10. Org-wide escrow transaction feed: extend/design `(organization_id,transaction_date desc,sequence_number desc)` for `app/(authenticated)/escrow-reserves/page.tsx:29-33`; evaluate replacing rather than duplicating `escrow_transactions_org_date_idx`.
+11. Org-wide escrow interest periods: `(organization_id,period_end desc)` for `app/(authenticated)/escrow-reserves/page.tsx:35`.
+12. Contractor statement CSV: `(organization_id,contractor_id,period_end desc)` or a combined `(period_end desc,period_start desc)` shape for `app/portal/statement.csv/route.ts:10`.
+13. Reconciliation recency feed: `(organization_id,created_at desc)` for `app/(authenticated)/settlements/page.tsx:31` and escrow-flavored reconciliation feeds.
+14. Entity-filtered audit search: evaluate `(organization_id,entity_type,created_at desc)`; do not add blindly because `entity_id` lookups already use the existing shape.
+15. Audit date filters: rewrite date predicates to half-open timestamp ranges rather than `created_at::date` comparisons; evaluate before adding indexes.
+16. Action contains-search: prefer exact action selection or a controlled trigram index design if free-text contains-search is a real operator requirement.
+
+### P3 — structural reporting designs, not first index patch
+
+17. Escrow full-tenant balance rollup: measure whether `(organization_id,escrow_account_id) include (principal_effect_cents,interest_effect_cents)` yields index-only scans, or whether a maintained balance rollup is the correct design.
+18. Journal balance aggregation: benchmark covering index vs pre-aggregated reporting model. Do not treat the 52.54ms synthetic smoke number as proof of a production incident; it is a relative hot-spot signal under the documented small synthetic scale.
+19. Classification candidate scan: if legacy-classification review remains common, design a selective provenance/recency index or a dedicated queue table rather than repeatedly scanning charge events.
+
+## 5. Required post-freeze measurement protocol
+
+Before any index lands:
+
+1. Capture `EXPLAIN (ANALYZE, BUFFERS)` for each P0/P1 query on lifecycle-scale synthetic data.
+2. Repeat at a larger disposable fixture (the documented drill supports 100–250 contractors and 24–48 months in `docs/PERFORMANCE.md:22-31`).
+3. Record row counts, shared hit/read blocks, planning/execution time, and whether the proposed index is actually selected.
+4. Measure write amplification on migration-heavy lifecycle simulation, especially for append-only `audit_events`, `escrow_transactions`, and settlement line insert paths.
+5. Land the smallest index batch first; do not combine structural query rewrites and index changes in one measurement unless the experiment is intentionally factorial.
+6. Keep the CTO-ordered `/settlements` remediation separate: first query batching + approval correlation index, then remeasure before broader feed indexes.
+
+## 6. Bottom line
+
+Integration did **not** regress existing explicit indexes relative to main. The integrated chain actually adds coverage for new protected-floor and purchase-linkage paths. The significant performance risk is that several high-traffic reads were designed around recency/order keys that were never indexed, while the worst known route (`/settlements`) is dominated by serial query structure and correlated approval lookups. The first post-freeze patch should therefore be small and evidence-driven: approval correlation index + query batching, followed by the clear P1 btree gaps only after planner evidence confirms each one.
