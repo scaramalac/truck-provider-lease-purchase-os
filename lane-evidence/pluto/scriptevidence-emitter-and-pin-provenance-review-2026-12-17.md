@@ -163,3 +163,30 @@ The ten self-test controls are useful transformer-internal controls, but origina
 ## Updated bottom line
 
 `a02af48` closes most of the original emitter non-conformance and is strong progress. It is still not final conforming scriptEvidence machinery until SE-R1/SE-R2 are repaired and validator-execution positive controls are demonstrated. The pin-provenance recommendation remains: re-cut/advance the pin only after harness completion plus fresh heavy validation.
+
+## Second follow-up re-probe after Atlas `06d8d5a` (2026-12-17)
+
+Atlas `06d8d5a` closes both specific residuals from the prior re-probe. Independent results:
+
+```text
+self-test: all 12 positive controls pass
+hidden-doc-fallback checklist_documents_exact observed=[] pass=false disposition FAIL_OPEN
+g14-inexact-error-pass g14_cross_reference pass=false disposition FAIL_OPEN
+g14-no-errorcapture-field g14_cross_reference pass=false disposition FAIL_OPEN
+```
+
+A valid synthetic baseline still passes with exact machine tokens:
+
+```text
+g14_cross_reference observed='G14-P7-contract-execution|rejected=true|exactError=true|absenceProof=true|absentGateControl=true|errorClass=ERROR: contract execution blocked' pass=true
+```
+
+### Updated closure status
+
+- **SE-R1 closed:** hidden/invisible checklist rows no longer fall back to captured IDs.
+- **SE-R2 closed:** exact error capture, absence proof, and absent-gate-control acceptance are now machine-token inputs to the cross-reference; false/missing exact capture fails closed.
+- **SE-R3 remains open:** end-to-end assembler/validator positive control at the exact pin is still not demonstrated. Transformer-internal pass remains non-certifying until validator execution proves accepted non-vacuous evidence.
+
+## Current bottom line
+
+The emitter now satisfies Pluto's transformer-level E1–E6/SE-R1/SE-R2 concerns in synthetic re-probe. Remaining acceptance gate is external, not transformer-internal: run the assembler/validator path at the exact post-repair pin and prove both valid evidence acceptance and missing-evidence fail-closed behavior before any re-pin or certification claim.
