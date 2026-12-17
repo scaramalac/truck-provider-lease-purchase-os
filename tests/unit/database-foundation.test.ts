@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { systemDb, withDbContext } from '@/lib/db';
 import type { PoolClient } from 'pg';
 import { firstContractor, firstOrganization, firstUser, hash64, suffix } from './helpers';
+import { consumeDocumentDownloadToken } from '@/lib/documents/access';
+import { hashToken } from '@/lib/crypto';
 
 
 async function financialActors(db: PoolClient, organizationId: string, tag: string) {
@@ -36,7 +38,7 @@ describe('PostgreSQL foundation controls', () => {
 
       expect(migrations.rows.map((row) => row.filename)).toEqual(['0001_foundation.sql', '0002_financial_document_integrity.sql', '0003_concurrency_exclusion_constraints.sql', '0004_separation_of_duties.sql', '0005_contractor_invitations.sql', '0006_posting_batch_double_posting.sql', '0007_production_activation_gates.sql', '0008_evidence_backed_gate_checks.sql', '0009_multi_domain_launch_approvals.sql', '0010_organization_seed_identity.sql', '0011_contractor_rls_hardening.sql', '0012_journal_reversal_integrity.sql', '0013_reversal_posting_function.sql', '0014_integration_file_replay_protection.sql', '0015_equipment_owner_legal_entity.sql', '0016_integration_hash_validation.sql', '0017_workflow_subjects.sql', '0018_approved_batch_posting_controls.sql', '0019_login_throttling.sql', '0020_journal_entry_balance_enforcement.sql', '0021_contractor_internal_access_deny.sql', '0022_journal_legal_entity_allocation.sql', '0023_ledger_actor_permissions.sql', '0024_privileged_role_mfa_enforcement.sql', '0025_retroactive_mfa_enforcement.sql', '0026_totp_replay_protection.sql', '0027_backup_search_path_hardening.sql', '0028_explicit_organization_selection.sql', '0029_legal_document_lifecycle.sql', '0030_legal_document_pdf_bytes.sql', '0031_generated_document_immutability.sql', '0032_financial_scenarios.sql', '0033_contractor_equipment_ownership_lifecycle.sql', '0034_onboarding_task_deduplication.sql', '0035_portal_child_record_rls.sql', '0036_contractor_audit_insert.sql', '0037_audit_update_delete_tripwire.sql', '0038_purchase_title_launch_gates.sql', '0039_contractor_completion_statuses.sql', '0040_settlement_escrow_operational_accounting.sql', '0041_settlement_freight_contract_reconciliation.sql', '0042_freight_contractor_rls.sql', '0043_reconciliation_settlement_linkage.sql', '0044_escrow_settlement_line_linkage.sql', '0045_reserve_liability_accounts.sql', '0046_supplemental_ifta_insurance_relocation.sql', '0047_supplemental_settlement_lines_and_accounts.sql', '0048_ifta_null_safe_deduplication.sql', '0049_supplemental_insurance_contribution_jurisdictions.sql', '0050_kpi_governance_workflow_notifications.sql', '0051_workflow_completion_evidence.sql', '0052_structured_workflow_evidence_subjects.sql', '0053_ancillary_revenue_optional_services.sql', '0054_ancillary_activation_approval_controls.sql', '0055_ancillary_contractor_display_fields.sql', '0056_ancillary_sensitive_table_contractor_deny.sql', '0057_ancillary_recognition_reversal_linkage.sql', '0058_named_ancillary_charge_decomposition_constraint.sql', '0059_ancillary_charge_authorization_activation.sql', '0060_integration_infrastructure_security_hardening.sql', '0061_integration_mapping_internal_targets.sql', '0062_document_scan_events.sql', '0063_system_actor_new_security_tables_rls.sql', '0064_audit_chain_sequence.sql', '0065_audit_chain_sequence_ordering.sql', '0066_audit_chain_verification_state_backfill.sql', '0067_synthetic_purchase_activation_controls.sql', '0068_escrow_interest_end_exclusive_ranges.sql', '0069_performance_indexes.sql', '0070_contractor_org_id_performance_index.sql', '0071_contractor_audit_chain_visibility.sql', '0072_transaction_specific_contract_generation.sql', '0073_contract_instance_program_link.sql', '0074_contract_generation_system_policy_fix.sql', '0075_legal_document_classification.sql', '0076_ancillary_pricing_modes.sql', '0077_financial_scenario_permissions.sql', '0078_ancillary_price_pass_through_fields.sql', '0079_readonly_financial_auditor.sql', '0080_ancillary_pricing_mode_backfill.sql', '0081_ancillary_pricing_mode_required.sql', '0082_weekly_pricing_mode_correction.sql', '0083_operating_kpi_source_records.sql', '0084_ancillary_election_eligibility.sql', '0085_ancillary_eligibility_authorization_gate.sql', '0086_ancillary_pricing_mode_precedence.sql', '0087_ancillary_regulated_compensation_gate.sql', '0088_kpi_reporting_mode_methodology.sql', '0089_contract_unresolved_field_reports.sql', '0090_contractor_financial_measure_components.sql', '0091_contractor_financial_completeness.sql', '0092_equipment_group_financing_portfolio.sql', '0093_equipment_cost_of_sales_account.sql', '0094_equipment_group_internal_rls.sql', '0095_contract_financing_structure_fields.sql', '0096_related_party_financing_control_matrix.sql', '0097_synthetic_accounting_actor_controls.sql', '0098_performance_intelligence_foundation.sql', '0099_performance_schema_refinements.sql', '0100_performance_metric_observations.sql', '0101_performance_responsible_party_not_applicable.sql',
       '0102_performance_ui_permissions.sql', '0103_performance_screening_permissions.sql',
-    '0104_performance_alerting.sql', '0105_performance_rls_write_hardening.sql', '0106_legal_workflow_foundation.sql', '0107_legal_workflow_instance_uniqueness.sql', '0108_legal_manifest_contractor_read.sql', '0109_legal_not_yet_applicable.sql', '0110_legal_fact_provenance.sql', '0111_signature_operations_foundation.sql', '0112_signature_webhook_processing.sql', '0113_signature_webhook_claimed_envelope.sql', '0114_legal_execution_operational_gates.sql', '0115_synthetic_gate_execution_boundary.sql', '0116_ancillary_activation_control_restoration.sql', '0117_signature_contractor_read_policies.sql', '0118_signature_webhook_intake_hardening.sql', '0119_signature_provider_configuration_trigger.sql', '0120_signature_webhook_org_secret_derivation.sql', '0121_manual_execution_independent_review.sql', '0122_signature_webhook_quarantine_retention.sql', '0123_signature_webhook_retention_cascade_correction.sql', '0124_manual_actor_and_invitation_status_hardening.sql', '0125_embedded_signing_terminal_lockout.sql', '0126_embedded_terminal_lockout_update_correction.sql', '0136_legal_audit_export_event_index.sql']);
+    '0104_performance_alerting.sql', '0105_performance_rls_write_hardening.sql', '0106_legal_workflow_foundation.sql', '0107_legal_workflow_instance_uniqueness.sql', '0108_legal_manifest_contractor_read.sql', '0109_legal_not_yet_applicable.sql', '0110_legal_fact_provenance.sql', '0111_signature_operations_foundation.sql', '0112_signature_webhook_processing.sql', '0113_signature_webhook_claimed_envelope.sql', '0114_legal_execution_operational_gates.sql', '0115_synthetic_gate_execution_boundary.sql', '0116_ancillary_activation_control_restoration.sql', '0117_signature_contractor_read_policies.sql', '0118_signature_webhook_intake_hardening.sql', '0119_signature_provider_configuration_trigger.sql', '0120_signature_webhook_org_secret_derivation.sql', '0121_manual_execution_independent_review.sql', '0122_signature_webhook_quarantine_retention.sql', '0123_signature_webhook_retention_cascade_correction.sql', '0124_manual_actor_and_invitation_status_hardening.sql', '0125_embedded_signing_terminal_lockout.sql', '0126_embedded_terminal_lockout_update_correction.sql', '0127_document_share_scan_token_enforcement.sql', '0136_legal_audit_export_event_index.sql']);
       const tables = await db.query<{ count: string }>(`select count(*)::text count from information_schema.tables where table_schema='public' and table_name in ('organizations','contractors','equipment_units','business_config_versions','journal_entries','journal_lines','escrow_transactions','document_objects','audit_events','launch_gates')`);
       expect(Number(tables.rows[0]!.count)).toBe(10);
     });
@@ -75,11 +77,16 @@ describe('PostgreSQL foundation controls', () => {
       const b = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Doc Contractor B ${tag}`]);
       for (const [contractor, key] of [[a.rows[0]!.id, 'a'], [b.rows[0]!.id, 'b']] as const) {
         await db.query(
-          `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256)
-           values($1,$2,'contractor',$2,$3,$4,'text/plain',10,$5)`,
+          `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,malware_scan_status,contractor_visible,contractor_shared_purpose)
+           values($1,$2,'contractor',$2,$3,$4,'text/plain',10,$5,'clean',true,'explicit contractor document sharing test')`,
           [organizationId, contractor, `test/${tag}/${key}.txt`, `${key}.txt`, hash64(`${tag}${key}`)]
         );
       }
+      await db.query(
+        `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,malware_scan_status)
+         values($1,$2,'contractor',$2,$3,$4,'text/plain',10,$5,'clean')`,
+        [organizationId, a.rows[0]!.id, `test/${tag}/a-internal.txt`, 'a-internal.txt', hash64(`${tag}-internal`)]
+      );
       return { a: a.rows[0]!.id, b: b.rows[0]!.id };
     });
     const visible = await withDbContext({ actorType: 'contractor', organizationId, contractorId: ids.a }, async (db) =>
@@ -87,6 +94,46 @@ describe('PostgreSQL foundation controls', () => {
     );
     expect(visible.rows).toHaveLength(1);
     expect(visible.rows[0]!.storage_key).toContain('/a.txt');
+    expect(visible.rows.some((row) => row.storage_key.includes('a-internal.txt'))).toBe(false);
+  });
+
+  it('enforces explicit sharing and scan state before contractor download-token issuance', async () => {
+    const organizationId = await firstOrganization();
+    const tag = suffix();
+    const ids = await systemDb(async (db) => {
+      const contractor = await db.query<{ id: string }>(`insert into contractors(organization_id,legal_name,synthetic) values($1,$2,true) returning id`, [organizationId, `Token Contractor ${tag}`]);
+      const shared = await db.query<{ id: string }>(
+        `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,malware_scan_status,contractor_visible,contractor_shared_purpose)
+         values($1,$2,'contractor',$2,$3,$4,'text/plain',10,$5,'clean',true,'contractor receipt copy') returning id`,
+        [organizationId, contractor.rows[0]!.id, `test/${tag}/shared.txt`, 'shared.txt', hash64(`${tag}-shared`)]
+      );
+      const internal = await db.query<{ id: string }>(
+        `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,malware_scan_status)
+         values($1,$2,'contractor',$2,$3,$4,'text/plain',10,$5,'clean') returning id`,
+        [organizationId, contractor.rows[0]!.id, `test/${tag}/internal.txt`, 'internal.txt', hash64(`${tag}-internal-doc`)]
+      );
+      const pending = await db.query<{ id: string }>(
+        `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,malware_scan_status,contractor_visible,contractor_shared_purpose)
+         values($1,$2,'contractor',$2,$3,$4,'text/plain',10,$5,'pending',true,'pending scan test') returning id`,
+        [organizationId, contractor.rows[0]!.id, `test/${tag}/pending.txt`, 'pending.txt', hash64(`${tag}-pending-doc`)]
+      );
+      return { contractorId: contractor.rows[0]!.id, sharedId: shared.rows[0]!.id, internalId: internal.rows[0]!.id, pendingId: pending.rows[0]!.id };
+    });
+    await withDbContext({ actorType: 'contractor', organizationId, contractorId: ids.contractorId }, async (db) => {
+      await db.query(`insert into document_download_tokens(organization_id,document_object_id,token_hash,expires_at) values($1,$2,$3,now()+interval '5 minutes')`, [organizationId, ids.sharedId, hash64(`${tag}-shared-token`)]);
+      await expect(db.query(`insert into document_download_tokens(organization_id,document_object_id,token_hash,expires_at) values($1,$2,$3,now()+interval '5 minutes')`, [organizationId, ids.internalId, hash64(`${tag}-internal-token`)])).rejects.toThrow(/row-level security|violates row-level security|download token document must belong/);
+    });
+    await systemDb(async (db) => {
+      await expect(db.query(`insert into document_download_tokens(organization_id,document_object_id,token_hash,expires_at) values($1,$2,$3,now()+interval '5 minutes')`, [organizationId, ids.pendingId, hash64(`${tag}-pending-token`)])).rejects.toThrow(/clean or not-required malware scan/);
+    });
+    await systemDb(async (db) => {
+      await expect(db.query(`insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,malware_scan_status) values($1,$2,'contractor',$2,$3,$4,'text/plain',10,$5,'infected')`, [organizationId, ids.contractorId, `test/${tag}/bad.txt`, 'bad.txt', hash64(`${tag}-bad-doc`)])).rejects.toThrow(/bad_scan_requires_quarantine/);
+    });
+    const revokedToken = `revoked-token-${tag}`;
+    await systemDb(async (db) => {
+      await db.query(`insert into document_download_tokens(organization_id,document_object_id,token_hash,expires_at,revoked_at) values($1,$2,$3,now()+interval '5 minutes',now())`, [organizationId, ids.sharedId, hashToken(revokedToken)]);
+    });
+    await expect(consumeDocumentDownloadToken(revokedToken)).resolves.toBeNull();
   });
 
   it('prevents contractor actors from reading other contractor master records through RLS', async () => {

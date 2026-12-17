@@ -281,8 +281,8 @@ export async function closeEscrowAccountAction(formData: FormData) {
       const statementBytes = Buffer.from(statementText, 'utf8');
       const stored = await storeDocumentBytes(context.organizationId!, statementBytes);
       const document = await db.query<{ id: string }>(
-        `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,immutable_executed,uploaded_by)
-         values($1,$2,'contractor',$2,$3,$4,'text/plain',$5,$6,'confidential',false,$7) returning id`,
+        `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,immutable_executed,uploaded_by,malware_scan_status,malware_scan_completed_at,scan_evidence_reference)
+         values($1,$2,'contractor',$2,$3,$4,'text/plain',$5,$6,'confidential',false,$7,'not_required',now(),'system-generated-artifact-scan-not-required-v1') returning id`,
         [context.organizationId, escrowAccount.contractor_id, stored.storageKey, `synthetic-final-escrow-accounting-${accountId}.txt`, statementBytes.byteLength, stored.sha256, context.session.userId]
       );
       finalDocumentId = document.rows[0]!.id;
@@ -338,8 +338,8 @@ export async function processEscrowRefundAction(formData: FormData) {
       const bytes = Buffer.from(statementText, 'utf8');
       const stored = await storeDocumentBytes(context.organizationId!, bytes);
       const document = await db.query<{ id: string }>(
-        `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,immutable_executed,uploaded_by)
-         values($1,$2,'contractor',$2,$3,$4,'text/plain',$5,$6,'confidential',false,$7) returning id`,
+        `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,immutable_executed,uploaded_by,malware_scan_status,malware_scan_completed_at,scan_evidence_reference)
+         values($1,$2,'contractor',$2,$3,$4,'text/plain',$5,$6,'confidential',false,$7,'not_required',now(),'system-generated-artifact-scan-not-required-v1') returning id`,
         [context.organizationId, account.rows[0]!.contractor_id, stored.storageKey, `synthetic-final-refund-accounting-${accountId}.txt`, bytes.byteLength, stored.sha256, context.session.userId]
       );
       finalDocumentId = document.rows[0]!.id;

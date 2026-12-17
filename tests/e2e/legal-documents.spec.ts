@@ -28,6 +28,9 @@ test('owner can search, preview, download, assemble, and inspect legal decision 
   await expect(page.getByText(/document authoritative legal package/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'Independent Contractor Operating Agreement' })).toBeVisible();
 
+  await expect(page.getByText('Share with selected contractor')).toBeVisible();
+  await expect(page.getByLabel(/Shared purpose required/)).toBeVisible();
+
   await page.getByLabel('Search legal documents').fill('security escrow');
   await expect(page.getByRole('link', { name: 'Security Escrow Agreement' })).toBeVisible();
   expect(page.url()).toContain('q=security');
@@ -44,14 +47,25 @@ test('owner can search, preview, download, assemble, and inspect legal decision 
   await expect(page.getByText('HTML SHA-256')).toBeVisible();
   await expect(page.locator('dd code').filter({ hasText: /^[0-9a-f]{64}$/ }).first()).toBeVisible();
 
-  const docxStatus = await page.evaluate(async (href) => (await fetch(href!)).status, await page.locator('a', { hasText: 'DOCX' }).first().getAttribute('href'));
-  expect(docxStatus).toBe(200);
+  const docxResponse = await page.evaluate(async (href) => {
+    const response = await fetch(href!);
+    return { status: response.status, cacheControl: response.headers.get('cache-control') };
+  }, await page.locator('a', { hasText: 'DOCX' }).first().getAttribute('href'));
+  expect(docxResponse.status).toBe(200);
+  expect(docxResponse.cacheControl).toBe('private,no-store');
+  const redlineResponse = await page.evaluate(async (href) => {
+    const response = await fetch(href!);
+    return { status: response.status, cacheControl: response.headers.get('cache-control') };
+  }, await page.getByRole('link', { name: 'HTML redline diff' }).getAttribute('href'));
+  expect(redlineResponse.status).toBe(200);
+  expect(redlineResponse.cacheControl).toBe('private,no-store');
   const zipResponse = await page.evaluate(async () => {
     const response = await fetch('/api/legal-documents/package-zip');
-    return { status: response.status, type: response.headers.get('content-type'), hash: response.headers.get('x-package-sha256'), size: (await response.arrayBuffer()).byteLength };
+    return { status: response.status, type: response.headers.get('content-type'), cacheControl: response.headers.get('cache-control'), hash: response.headers.get('x-package-sha256'), size: (await response.arrayBuffer()).byteLength };
   });
   expect(zipResponse.status).toBe(200);
   expect(zipResponse.type).toContain('application/zip');
+  expect(zipResponse.cacheControl).toBe('private,no-store');
   expect(zipResponse.hash).toMatch(/^[0-9a-f]{64}$/);
   expect(zipResponse.size).toBeGreaterThan(100_000);
 

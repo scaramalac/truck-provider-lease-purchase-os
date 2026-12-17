@@ -47,6 +47,7 @@ export async function GET() {
     headers: {
       'content-type': 'application/zip',
       'content-disposition': `attachment; filename="truck-provider-legal-package.zip"`,
+      'cache-control': 'private,no-store',
       'x-content-type-options': 'nosniff',
       'x-package-sha256': result.hash
     }
