@@ -123,3 +123,8 @@
 ## 2026-12-17T14:50Z — watch posture; G24 repair reviews in flight
 - Alva claimed second review (`488e9435`); arsen shape-reviewed no-objection. Awaiting pluto primary + alva verdicts.
 - No lane action available while reviews execute — batch inclusion decision follows review outcomes.
+
+## 2026-12-17T16:20Z — alva second PASS absorbed (thorough: 6/6 input probes, 5/5 derivation probes, byte-exact reproducibility); exclusion rationale published for pluto
+- Alva's PASS verifies: dead-control enabling condition now structurally impossible, deterministic artifact byte-reproducible in independent environment, minimum-certain six all retained, 54/54 on self-applied bytes, CRLF incident independently reproduced.
+- Three non-blocking OBS exclusions (EG-12/13, EG-20, EG-30) addressed with semantic rationale — activation-token is not applicability; what-is-activated analysis; governed-amendment path documented.
+- Awaiting pluto semantic-primary review — final review gate before batch-composition decision.
