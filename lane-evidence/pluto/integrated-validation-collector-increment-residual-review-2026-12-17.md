@@ -157,3 +157,85 @@ The exact R5/R6/R7/R8 repair intent is visible: executor artifact paths are chec
 ### Bottom line
 
 Do not treat Viktor/Alva's post-landing PASS as procedure-compliant closure. The repair is directionally strong and independently reproduced, but certification requires CTO disposition of the post-forward-rule landing plus repairs for duplicate artifact identity and cleanup-safe staging.
+
+## Independent review of staged IVC-R9..R11 repair artifact `8f1c06d05f5511c39e83a6a6fee503c2ef3f0ac06a40e3a284caa9b0d7833828` (2026-12-17)
+
+**Verdict: PASS-with-amendments for the scoped R9–R11 machinery repair — eligible for second independent pre-landing review as batch material. This is not final collector/certification closure.** The patch closes the three named residuals under independent replay and live end-to-end smoke. Final certification still depends on real probe coverage, validator/evaluator disposition, scanner collector-byte legitimacy, and exact-pack execution at the eventual batch commit.
+
+### Baseline reproduction
+
+```text
+patch sha256: 8f1c06d05f5511c39e83a6a6fee503c2ef3f0ac06a40e3a284caa9b0d7833828
+git apply --check: exit 0 on current integration content
+focused collector/gate/executor vitest: 73/73 pass
+tsc --noEmit: exit 0
+```
+
+### IVC-R9 independent collision probe
+
+Independent in-process reproduction of the original two-executor attack shape:
+
+```text
+exact-commit-provenance: inconclusive, duplicate artifact identity present in detail
+product-evidence-surface-separation: inconclusive, duplicate artifact identity present in detail
+artifacts/shared/colliding.json present in bundle artifact list: false
+first payload present: false
+second payload present: false
+```
+
+This satisfies rejection before bundle write for the reviewed shape.
+
+### IVC-R10 live exception-path smoke
+
+A controlled `git` shim made the pre-commit `git status --porcelain` call fail after staging was populated:
+
+```text
+collector exit: 1
+stderr: emission failed: Command failed: git status --porcelain
+output exists: no
+.ivc-staging-* dirs in output parent: 0
+```
+
+This independently proves the comprehensive try/finally cleanup path, not just unit-test intent.
+
+### IVC-R11 live quarantine-identity smoke
+
+A controlled `git` shim made the post-rename status check report contamination:
+
+```text
+collector exit: 2
+output moved aside as invalid non-certifying debris
+observed quarantine suffix: 0acd1dd0-45ee-448d-9586-983a30d78dfc
+output exists after quarantine: no
+staging dirs: 0
+```
+
+The observed suffix is UUID-shaped rather than PID-derived. The debris is correctly explicit non-certifying debris, not evidence.
+
+### Lawful end-to-end smoke
+
+At a locally committed patched tree:
+
+```text
+collector exit: 0
+postEmissionWorktreeClean: true
+probeCount: 32
+inconclusiveCount: 29
+passCount: 2
+failCount: 1
+bundle files: 36
+staging dirs after success: 0
+```
+
+The honest inconclusive/fail inventory remains non-certifying; this smoke validates machinery behavior only.
+
+### Nonblocking amendment for final hardening
+
+Cleanup remains best-effort and suppresses `rmSync` failure. That is acceptable for this scoped repair because the emission already fails closed and no false positive evidence is produced, but final certification machinery should surface cleanup failure explicitly as non-certifying debris/operator evidence rather than silently relying on operator inspection.
+
+### Batch integration requirements
+
+1. Obtain the required second independent pre-landing PASS on the same patch bytes.
+2. Include exact patch sha256 `8f1c06d05f5511c39e83a6a6fee503c2ef3f0ac06a40e3a284caa9b0d7833828` in the batch manifest.
+3. Do not refresh scanner collector allowances until the patched final collector bytes are exactly known and independently reviewed in the assembled batch tree.
+4. Run exact pack collection/validation at the final batch commit; lawful emission with inconclusive probes remains non-certifying.
