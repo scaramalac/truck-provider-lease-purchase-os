@@ -1,0 +1,448 @@
+diff --git a/scripts/evidence-dependency-scan.ts b/scripts/evidence-dependency-scan.ts
+index 377be24..dc6ccbb 100644
+--- a/scripts/evidence-dependency-scan.ts
++++ b/scripts/evidence-dependency-scan.ts
+@@ -3,7 +3,7 @@ import path from 'node:path';
+ import ts from 'typescript';
+ 
+ export type EvidenceDependencyFinding = {
+-  kind: 'evidence-import' | 'evidence-filesystem-read' | 'evidence-fixture-candidate' | 'evidence-process-invocation';
++  kind: 'evidence-import' | 'evidence-filesystem-read' | 'evidence-fixture-candidate' | 'evidence-process-invocation' | 'evidence-noncode-reference' | 'evidence-opaque-input';
+   file: string;
+   line: number;
+   message: string;
+@@ -35,9 +35,34 @@ const PROCESS_METHODS = new Set([
+ export const CERTIFICATION_EVIDENCE_CONSUMERS = new Map<string, string>([
+   ['scripts/evidence-artifact-size-scan.ts', 'certification evidence scanner intentionally consumes lane-evidence artifacts as explicit external evidence inputs'],
+   ['scripts/uat-harness-scan.ts', 'certification evidence scanner intentionally consumes Atlas harness artifacts as explicit external evidence inputs'],
+-  ['scripts/daily-report.mjs', 'fleet reporting tool intentionally reads lane-evidence as its declared input domain']
++  ['scripts/daily-report.mjs', 'fleet reporting tool intentionally reads lane-evidence as its declared input domain; excluded from product-only main certification surface or requires externalization before convergence'],
++  ['scripts/ci-heavy-gate.py', 'validation orchestrator classifies lane-evidence pathnames to skip evidence-only heavy validation but does not consume artifact contents'],
++  ['.github/workflows/evidence-scan.yml', 'evidence-scan workflow trigger/orchestration only; does not consume lane-evidence artifact contents'],
++  ['scripts/assemble-rc-g24-uat-rollup.mjs', 'certification packaging tool intentionally consumes an explicitly supplied freeze-package evidence directory and recomputes/hash-binds artifact members'],
++  ['scripts/scrub-inventory-scan.ts', 'certification inventory scanner intentionally enumerates repository/evidence artifacts as its declared scan input domain'],
++  ['scripts/integrated-validation-collect.ts', 'integrated-validation collector intentionally consumes externally supplied authority/matrix certification inputs; final use still requires independent trust-root/hash binding'],
++  ['scripts/validate-rc-g24-uat-rollup.ts', 'rollup validator intentionally consumes an explicitly supplied certification evidence package and recomputes artifact hashes'],
++  ['scripts/run-runtime-conformance-scratch.ts', 'runtime-conformance validator consumes an externally supplied migration path only when paired with required exact sha256 pinning'],
++  ['scripts/validate-integrated-validation-pack.ts', 'integrated-validation evaluator intentionally consumes explicitly supplied pack/artifact-root certification inputs and recomputes artifact hashes'],
++  ['scripts/validate-gate-c-scan.ts', 'Gate-C validator intentionally consumes an explicitly supplied scan artifact as certification input'],
++  ['scripts/validate-phase12-ci-gate-evidence.ts', 'Phase-12 CI evidence validator intentionally consumes externally supplied CI/evidence metadata as certification input'],
++  ['tests/helpers/v5-golden-fixtures.ts', 'V5 golden-fixture loader intentionally supports externally supplied certification fixture inputs and emits sha256/byteLength evidence; final validation must pin those exact artifact hashes'],
++  ['scripts/evidence-dependency-scan.ts', 'product/evidence dependency scanner intentionally scans caller-selected repository trees as its declared validation input domain'],
++  ['scripts/gate-c-evidence-scan.ts', 'Gate-C scanner intentionally scans caller-selected repository/evidence surfaces as its declared validation input domain'],
++  ['scripts/gate-c-parameter-matrix-scan.ts', 'Gate-C parameter-matrix scanner intentionally scans caller-selected repository/evidence surfaces as its declared validation input domain'],
++  ['tsconfig.json', 'TypeScript configuration excludes lane-evidence from compilation inputs; pathname classification only, not artifact-content consumption']
+ ]);
+ 
++export const CERTIFICATION_EVIDENCE_CONSUMERS_ALLOW_DIRECT_LITERALS = new Set([
++  'scripts/evidence-artifact-size-scan.ts',
++  'scripts/uat-harness-scan.ts',
++  'scripts/daily-report.mjs',
++  'scripts/ci-heavy-gate.py',
++  '.github/workflows/evidence-scan.yml',
++  'tsconfig.json'
++]);
++
++
+ function unwrapExpression(expression: ts.Expression): ts.Expression {
+   let current = expression;
+   while (ts.isAsExpression(current) || ts.isSatisfiesExpression(current) || ts.isParenthesizedExpression(current)) {
+@@ -82,6 +107,7 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+   const variableInitializers = new Map<string, ts.Expression[]>();
+   const filesystemAliases = new Set<string>();
+   const processAliases = new Set<string>();
++  const environmentControlledBindings = new Set<string>();
+   const namedFunctions = new Map<string, ts.FunctionLikeDeclaration>();
+ 
+   function report(kind: EvidenceDependencyFinding['kind'], node: ts.Node, message: string): void {
+@@ -170,6 +196,8 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+           if (moduleName && imported) addBinding(element.name.text, imported, moduleName);
+           if (!moduleName && imported && FILESYSTEM_METHODS.has(imported)) filesystemAliases.add(element.name.text);
+           if (!moduleName && imported) {
++            if (isProcessInputExpression(initializer)) addVariableExpression(element.name.text, initializer);
++            if (initializer.getText(source) === 'process' && (imported === 'env' || imported === 'argv')) environmentControlledBindings.add(element.name.text);
+             const resolved = resolveObjectProperty(initializer, imported);
+             if (resolved) addVariableExpression(element.name.text, resolved);
+             else if (containsLaneEvidenceLiteral(initializer)) addVariableExpression(element.name.text, initializer);
+@@ -244,6 +272,32 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+     return declaration.parameters.findIndex((parameter) => ts.isIdentifier(parameter.name) && parameter.name.text === parameterName);
+   }
+ 
++  function resolveFunctionAlias(name: string, seen = new Set<string>()): string {
++    if (namedFunctions.has(name)) return name;
++    if (seen.has(name)) return name;
++    seen.add(name);
++    for (const initializer of variableInitializers.get(name) ?? []) {
++      const unwrapped = unwrapExpression(initializer);
++      if (ts.isIdentifier(unwrapped)) {
++        const resolved = resolveFunctionAlias(unwrapped.text, new Set(seen));
++        if (namedFunctions.has(resolved)) return resolved;
++      }
++    }
++    return name;
++  }
++
++  function isExportedFunctionOwner(owner: { name: string; declaration: ts.FunctionLikeDeclaration }): boolean {
++    const hasExport = (node: ts.Node): boolean => ts.canHaveModifiers(node) && (ts.getModifiers(node) ?? []).some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword);
++    if (hasExport(owner.declaration)) return true;
++    let current: ts.Node | undefined = owner.declaration.parent;
++    while (current) {
++      if (hasExport(current)) return true;
++      if (ts.isSourceFile(current)) return false;
++      current = current.parent;
++    }
++    return false;
++  }
++
+   function parameterMayReceiveLaneEvidence(identifier: ts.Identifier, seen: Set<string>): boolean {
+     const owner = nearestNamedFunction(identifier);
+     if (!owner) return false;
+@@ -255,7 +309,7 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+     let found = false;
+     const visitCalls = (node: ts.Node): void => {
+       if (found) return;
+-      if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === owner.name) {
++      if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && resolveFunctionAlias(node.expression.text) === owner.name) {
+         const argument = node.arguments[index];
+         if (argument && expressionMayResolveToLaneEvidence(argument, new Set(seen))) found = true;
+       }
+@@ -327,6 +381,87 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+     return false;
+   }
+ 
++  function isProcessInputExpression(expression: ts.Expression): boolean {
++    const text = expression.getText(source);
++    return text === 'process.env' || text.startsWith('process.env.') || text.startsWith('process.env[')
++      || text === 'process.argv' || text.startsWith('process.argv.') || text.startsWith('process.argv[');
++  }
++
++  function parameterMayReceiveEnvironmentControl(identifier: ts.Identifier, seen: Set<string>): boolean {
++    const owner = nearestNamedFunction(identifier);
++    if (!owner) return false;
++    const index = functionParameterIndex(owner.declaration, identifier.text);
++    if (index < 0) return false;
++    const key = `opaque-parameter:${owner.name}:${index}`;
++    if (seen.has(key)) return false;
++    seen.add(key);
++    let found = false;
++    const visitCalls = (node: ts.Node): void => {
++      if (found) return;
++      if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && resolveFunctionAlias(node.expression.text) === owner.name) {
++        const argument = node.arguments[index];
++        if (argument && expressionMayBeEnvironmentControlled(argument, new Set(seen))) found = true;
++      }
++      ts.forEachChild(node, visitCalls);
++    };
++    visitCalls(source);
++    return found;
++  }
++
++  function expressionMayBeEnvironmentControlled(expression: ts.Expression, seen = new Set<string>()): boolean {
++    const unwrapped = unwrapExpression(expression);
++    if (isProcessInputExpression(unwrapped)) return true;
++    if (ts.isIdentifier(unwrapped)) {
++      if (environmentControlledBindings.has(unwrapped.text)) return true;
++      const key = `opaque-identifier:${unwrapped.text}`;
++      if (seen.has(key)) return false;
++      seen.add(key);
++      const owner = nearestNamedFunction(unwrapped);
++      if (owner && functionParameterIndex(owner.declaration, unwrapped.text) >= 0) {
++        if (parameterMayReceiveEnvironmentControl(unwrapped, seen)) return true;
++        return isExportedFunctionOwner(owner);
++      }
++      for (const initializer of variableInitializers.get(unwrapped.text) ?? []) {
++        if (expressionMayBeEnvironmentControlled(initializer, new Set(seen))) return true;
++      }
++      return false;
++    }
++    if (ts.isPropertyAccessExpression(unwrapped)) {
++      return expressionMayBeEnvironmentControlled(unwrapped.expression, new Set(seen));
++    }
++    if (ts.isElementAccessExpression(unwrapped)) {
++      return expressionMayBeEnvironmentControlled(unwrapped.expression, new Set(seen))
++        || expressionMayBeEnvironmentControlled(unwrapped.argumentExpression, new Set(seen));
++    }
++    if (ts.isBinaryExpression(unwrapped)) {
++      return expressionMayBeEnvironmentControlled(unwrapped.left, new Set(seen)) || expressionMayBeEnvironmentControlled(unwrapped.right, new Set(seen));
++    }
++    if (ts.isCallExpression(unwrapped)) {
++      return expressionMayBeEnvironmentControlled(unwrapped.expression, new Set(seen))
++        || unwrapped.arguments.some((argument) => expressionMayBeEnvironmentControlled(argument, new Set(seen)));
++    }
++    if (ts.isTemplateExpression(unwrapped)) {
++      return unwrapped.templateSpans.some((span) => expressionMayBeEnvironmentControlled(span.expression, new Set(seen)));
++    }
++    if (ts.isArrayLiteralExpression(unwrapped)) {
++      return unwrapped.elements.some((element) => ts.isExpression(element) && expressionMayBeEnvironmentControlled(element, new Set(seen)));
++    }
++    if (ts.isObjectLiteralExpression(unwrapped)) {
++      return unwrapped.properties.some((property) => ts.isPropertyAssignment(property) && expressionMayBeEnvironmentControlled(property.initializer, new Set(seen)));
++    }
++    if (ts.isConditionalExpression(unwrapped)) {
++      return expressionMayBeEnvironmentControlled(unwrapped.whenTrue, new Set(seen)) || expressionMayBeEnvironmentControlled(unwrapped.whenFalse, new Set(seen));
++    }
++    return false;
++  }
++
++  function isValidationInputSurface(filePath: string): boolean {
++    const lower = filePath.toLowerCase();
++    if (lower.startsWith('tests/')) return true;
++    if (!lower.startsWith('scripts/')) return false;
++    return /(?:validate|validation|evidence|uat|gate|audit|fixture|certification|release-candidate|integrated|conformance|scan|assemble-rc)/.test(lower);
++  }
++
+   function isFilesystemCallee(expression: ts.Expression): string {
+     const name = expressionName(expression);
+     if (FILESYSTEM_METHODS.has(name) || filesystemAliases.has(name)) return name || expression.getText(source);
+@@ -361,6 +496,10 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+       if (processName && node.arguments.some((argument) => expressionMayResolveToLaneEvidence(argument))) {
+         report('evidence-process-invocation', node, `${processName} invokes a command using a lane-evidence path`);
+       }
++
++      if ((filesystemName || processName || isRequire) && isValidationInputSurface(file) && node.arguments.some((argument) => expressionMayBeEnvironmentControlled(argument))) {
++        report('evidence-opaque-input', node, `${filesystemName || processName || 'require'} receives an environment/argv-controlled path in a validation/test surface`);
++      }
+     }
+ 
+     if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer && ts.isArrayLiteralExpression(unwrapExpression(node.initializer))) {
+@@ -376,6 +515,23 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+   return findings;
+ }
+ 
++export function scanNonCodeForEvidenceDependencies(file: string, sourceText: string): EvidenceDependencyFinding[] {
++  const findings: EvidenceDependencyFinding[] = [];
++  sourceText.split(/\r?\n/).forEach((line, index) => {
++    if (line.trimStart().startsWith('#')) return;
++    const condensed = line.replace(/["'`]/g, '');
++    if (line.includes('lane-evidence') || condensed.includes('lane-evidence') || /lane[-_]?[^\s]{0,40}evidence/.test(condensed)) {
++      findings.push({
++        kind: 'evidence-noncode-reference',
++        file,
++        line: index + 1,
++        message: 'executable non-code/config surface contains a lane-evidence reference'
++      });
++    }
++  });
++  return findings;
++}
++
+ function listSourceFiles(root: string): string[] {
+   const results: string[] = [];
+   const scanRoots = ['app', 'components', 'db', 'deploy', 'infra', 'lib', 'scripts', 'tests'];
+@@ -402,11 +558,66 @@ function listSourceFiles(root: string): string[] {
+   return [...new Set(results)].sort();
+ }
+ 
++function listNonCodeFiles(root: string): string[] {
++  const results: string[] = [];
++  const scanRoots = ['app', 'components', 'db', 'deploy', 'infra', 'lib', 'scripts', 'tests', '.github/workflows'];
++  const extensions = new Set(['.sh', '.yml', '.yaml', '.json', '.py']);
++  const canonicalExecutableNames = new Set(['Makefile', 'makefile', 'Dockerfile', 'Containerfile', 'Justfile', 'Rakefile']);
++  function isExecutableCapableNonCode(absolutePath: string, name: string): boolean {
++    if (extensions.has(path.extname(name))) return true;
++    if (canonicalExecutableNames.has(name)) return true;
++    if (path.extname(name) !== '') return false;
++    try {
++      const stat = fs.statSync(absolutePath);
++      if ((stat.mode & 0o111) !== 0) return true;
++      const descriptor = fs.openSync(absolutePath, 'r');
++      try {
++        const buffer = Buffer.alloc(2);
++        const length = fs.readSync(descriptor, buffer, 0, 2, 0);
++        return length === 2 && buffer.toString('utf8') === '#!';
++      } finally {
++        fs.closeSync(descriptor);
++      }
++    } catch {
++      return false;
++    }
++  }
++  function walk(relativeDirectory: string): void {
++    const absoluteDirectory = path.join(root, relativeDirectory);
++    if (!fs.existsSync(absoluteDirectory)) return;
++    for (const entry of fs.readdirSync(absoluteDirectory, { withFileTypes: true })) {
++      const relative = path.posix.join(relativeDirectory, entry.name);
++      if (entry.isDirectory()) {
++        if (['node_modules', '.next', 'build', 'coverage', 'lane-evidence'].includes(entry.name)) continue;
++        walk(relative);
++      } else if (entry.isFile() && isExecutableCapableNonCode(path.join(root, relative), entry.name)) {
++        results.push(relative);
++      }
++    }
++  }
++  for (const scanRoot of scanRoots) walk(scanRoot);
++  for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
++    if (entry.isFile() && isExecutableCapableNonCode(path.join(root, entry.name), entry.name)) results.push(entry.name);
++  }
++  return [...new Set(results)].sort();
++}
++
++function filterAllowlistedFindings(file: string, fileFindings: EvidenceDependencyFinding[]): EvidenceDependencyFinding[] {
++  if (!CERTIFICATION_EVIDENCE_CONSUMERS.has(file)) return fileFindings;
++  return fileFindings.filter((finding) => {
++    if (finding.kind === 'evidence-opaque-input') return false;
++    if (CERTIFICATION_EVIDENCE_CONSUMERS_ALLOW_DIRECT_LITERALS.has(file)) return false;
++    return true;
++  });
++}
++
+ export function scanTreeForEvidenceDependencies(root: string): EvidenceDependencyFinding[] {
+   const findings: EvidenceDependencyFinding[] = [];
+   for (const file of listSourceFiles(root)) {
+-    if (CERTIFICATION_EVIDENCE_CONSUMERS.has(file)) continue;
+-    findings.push(...scanSourceForEvidenceDependencies(file, fs.readFileSync(path.join(root, file), 'utf8')));
++    findings.push(...filterAllowlistedFindings(file, scanSourceForEvidenceDependencies(file, fs.readFileSync(path.join(root, file), 'utf8'))));
++  }
++  for (const file of listNonCodeFiles(root)) {
++    findings.push(...filterAllowlistedFindings(file, scanNonCodeForEvidenceDependencies(file, fs.readFileSync(path.join(root, file), 'utf8'))));
+   }
+   return findings;
+ }
+@@ -414,7 +625,7 @@ export function scanTreeForEvidenceDependencies(root: string): EvidenceDependenc
+ function main(): void {
+   const findings = scanTreeForEvidenceDependencies(process.cwd());
+   const result = {
+-    schema: 'product-evidence-dependency-scan/v2',
++    schema: 'product-evidence-dependency-scan/v4',
+     findingCount: findings.length,
+     findings,
+     allowlistedCertificationConsumers: [...CERTIFICATION_EVIDENCE_CONSUMERS.entries()].map(([file, justification]) => ({ file, justification }))
+diff --git a/tests/unit/evidence-dependency-scan.test.ts b/tests/unit/evidence-dependency-scan.test.ts
+index 4e3f388..bb1e81f 100644
+--- a/tests/unit/evidence-dependency-scan.test.ts
++++ b/tests/unit/evidence-dependency-scan.test.ts
+@@ -1,5 +1,8 @@
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
+ import { describe, expect, it } from 'vitest';
+-import { scanSourceForEvidenceDependencies } from '../../scripts/evidence-dependency-scan';
++import { CERTIFICATION_EVIDENCE_CONSUMERS, scanNonCodeForEvidenceDependencies, scanSourceForEvidenceDependencies, scanTreeForEvidenceDependencies } from '../../scripts/evidence-dependency-scan';
+ 
+ describe('evidence dependency scanner', () => {
+   it('positive control: product-owned fixture reads and synthetic evidence strings are not dependencies', () => {
+@@ -147,4 +150,124 @@ describe('evidence dependency scanner', () => {
+     const findings = scanSourceForEvidenceDependencies('tests/unit/example.test.ts', source);
+     expect(findings.filter((finding) => finding.kind === 'evidence-filesystem-read')).toHaveLength(1);
+   });
++
++  it('negative: shell, workflow, and package executable surfaces fail closed on lane-evidence literals', () => {
++    const shell = scanNonCodeForEvidenceDependencies('deploy/scripts/example.sh', '# comment mentioning lane-evidence/ignored\n cat lane-evidence/release-tester/probes.json\n');
++    const workflow = scanNonCodeForEvidenceDependencies('.github/workflows/example.yml', 'steps:\n  - run: cat lane-evidence/release-tester/probes.json\n');
++    const packageJson = scanNonCodeForEvidenceDependencies('package.json', '{"scripts":{"bad":"cat lane-evidence/release-tester/probes.json"}}');
++    expect(shell).toHaveLength(1);
++    expect(workflow).toHaveLength(1);
++    expect(packageJson).toHaveLength(1);
++    expect([...shell, ...workflow, ...packageJson].every((finding) => finding.kind === 'evidence-noncode-reference')).toBe(true);
++  });
++
++  it('negative: opaque environment-selected evidence input fails closed in validation surfaces', () => {
++    const source = `
++      const artifactPath = process.env.EVIDENCE_ARTIFACT_PATH;
++      readFileSync(artifactPath, 'utf8');
++    `;
++    const findings = scanSourceForEvidenceDependencies('scripts/validate-example.ts', source);
++    expect(findings.map((finding) => finding.kind)).toContain('evidence-opaque-input');
++  });
++
++  it('positive control: opaque runtime and parameter paths are not automatic evidence dependencies', () => {
++    const runtime = scanSourceForEvidenceDependencies('lib/runtime-example.ts', `
++      const artifactPath = process.env.RUNTIME_DATA_PATH;
++      readFileSync(artifactPath, 'utf8');
++    `);
++    const parameter = scanSourceForEvidenceDependencies('scripts/validate-example.ts', `
++      function loadArtifact(artifactPath: string) {
++        return readFileSync(artifactPath, 'utf8');
++      }
++    `);
++    expect(runtime).toEqual([]);
++    expect(parameter).toEqual([]);
++  });
++
++  it('negative: environment input passed through a validation helper parameter fails closed', () => {
++    const findings = scanSourceForEvidenceDependencies('scripts/validate-example.ts', `
++      function loadArtifact(artifactPath: string) {
++        return readFileSync(artifactPath, 'utf8');
++      }
++      const selectedPath = process.env.EVIDENCE_ARTIFACT_PATH;
++      loadArtifact(selectedPath);
++    `);
++    expect(findings.map((finding) => finding.kind)).toContain('evidence-opaque-input');
++  });
++
++  it('positive control: declared certification consumers have explicit input-boundary justifications', () => {
++    for (const file of [
++      'scripts/integrated-validation-collect.ts',
++      'scripts/validate-integrated-validation-pack.ts',
++      'tests/helpers/v5-golden-fixtures.ts',
++      'scripts/ci-heavy-gate.py',
++      '.github/workflows/evidence-scan.yml'
++    ]) {
++      expect(CERTIFICATION_EVIDENCE_CONSUMERS.get(file)).toMatch(/certification|evidence|validation|fixture|orchestration/i);
++    }
++  });
++
++
++  it('negative: environment input through a same-file function alias fails closed', () => {
++    const findings = scanSourceForEvidenceDependencies('scripts/validate-example.ts', `
++      function loadArtifact(artifactPath: string) {
++        return readFileSync(artifactPath, 'utf8');
++      }
++      const run = loadArtifact;
++      run(process.env.EVIDENCE_ARTIFACT_PATH);
++    `);
++    expect(findings.map((finding) => finding.kind)).toContain('evidence-opaque-input');
++  });
++
++  it('negative: destructured process.env input fails closed', () => {
++    const findings = scanSourceForEvidenceDependencies('scripts/validate-example.ts', `
++      const { EVIDENCE_ARTIFACT_PATH: artifactPath } = process.env;
++      readFileSync(artifactPath, 'utf8');
++    `);
++    expect(findings.map((finding) => finding.kind)).toContain('evidence-opaque-input');
++  });
++
++
++  it('negative: destructured process env/argv namespace input fails closed', () => {
++    const findings = scanSourceForEvidenceDependencies('scripts/validate-example.ts', `
++      const { env } = process;
++      readFileSync(env.EVIDENCE_ARTIFACT_PATH, 'utf8');
++    `);
++    expect(findings.map((finding) => finding.kind)).toContain('evidence-opaque-input');
++  });
++
++  it('negative: exported validation helper parameters fail closed as cross-file inputs', () => {
++    const findings = scanSourceForEvidenceDependencies('scripts/validate-example.ts', `
++      export function loadArtifact(artifactPath: string) {
++        return readFileSync(artifactPath, 'utf8');
++      }
++    `);
++    expect(findings.map((finding) => finding.kind)).toContain('evidence-opaque-input');
++  });
++
++  it('negative: allowlisted certification consumers are not whole-file bypasses for undeclared literals', () => {
++    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'evidence-scan-tree-'));
++    fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
++    fs.writeFileSync(path.join(root, 'scripts', 'validate-gate-c-scan.ts'), `
++      import { readFileSync } from 'node:fs';
++      readFileSync('lane-evidence/release-tester/probes.json', 'utf8');
++    `);
++    const findings = scanTreeForEvidenceDependencies(root);
++    expect(findings.some((finding) => finding.file === 'scripts/validate-gate-c-scan.ts' && finding.kind === 'evidence-filesystem-read')).toBe(true);
++  });
++
++  it('negative: extensionless executables, canonical build files, and concatenated shell segments fail closed', () => {
++    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'evidence-scan-tree-'));
++    fs.mkdirSync(path.join(root, 'deploy'), { recursive: true });
++    const runner = path.join(root, 'deploy', 'runner');
++    fs.writeFileSync(runner, '#!/bin/sh\ncat lane-evidence/release-tester/probes.json\n');
++    fs.chmodSync(runner, 0o755);
++    fs.writeFileSync(path.join(root, 'Makefile'), 'bad:\n\tcat lane-evidence/release-tester/probes.json\n');
++    fs.writeFileSync(path.join(root, 'deploy', 'concat.sh'), '#!/bin/sh\ncat lane-""evidence/release-tester/probes.json\ncat lane-"${empty}"evidence/release-tester/probes.json\n');
++    const findings = scanTreeForEvidenceDependencies(root);
++    expect(findings.filter((finding) => finding.file === 'deploy/runner' && finding.kind === 'evidence-noncode-reference')).toHaveLength(1);
++    expect(findings.filter((finding) => finding.file === 'Makefile' && finding.kind === 'evidence-noncode-reference')).toHaveLength(1);
++    expect(findings.filter((finding) => finding.file === 'deploy/concat.sh' && finding.kind === 'evidence-noncode-reference')).toHaveLength(2);
++  });
++
+ });
