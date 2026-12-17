@@ -111,3 +111,51 @@ The scanner hardcodes certification/evidence consumers with prose justifications
 ## Bottom line
 
 `90f90a3` correctly removes the known direct dependencies and productizes the fixtures, but the scanner cannot yet carry the `product-evidence-surface-separation` positive control. Treat it as a first increment, not closure.
+
+## Follow-up: scanner second increment `a0f1b66` independently re-probed
+
+Noe's increment is real progress. Focused tests pass 10/10, and the previously reproduced simple cases for indirect path variables, concatenation, import/destructured/property aliases, `fs.promises.access/readdir`, dynamic import, and child-process invocation are now covered by positive controls.
+
+The scanner is still not certification-grade, and a new enforcement defect is confirmed.
+
+### PB8 — scanner is not wired into validation or CI
+
+`evidence-dependency-scan.ts` is referenced only by its own unit test. There is no `package.json` script and no `.github/workflows/ci.yml` step invoking it; `npm run scan:evidence-dependencies` does not exist. Live tree zero findings are therefore developer-run evidence only, not a machine-enforced product/evidence boundary. Closure requires wiring into standard validation/CI at the exact candidate.
+
+### Remaining semantic evasions reproduced at `a0f1b66`
+
+Synthetic probe results:
+
+```text
+baseline 0
+objectPropertyPath 0
+functionPassThrough 0
+mutableReassignment 0
+identifierAlias 0
+arrayIndexPath 0
+objectDestructuredPath 0
+```
+
+Examples of zero-finding evasions:
+
+```ts
+const paths = { artifact: 'lane-evidence/x.json' };
+readFileSync(paths.artifact, 'utf8');
+
+function read(p: string) { return readFileSync(p, 'utf8'); }
+read('lane-evidence/x.json');
+
+let p = 'safe.json';
+p = 'lane-evidence/x.json';
+readFileSync(p, 'utf8');
+
+import { readFileSync } from 'node:fs';
+const reader = readFileSync;
+reader('lane-evidence/x.json', 'utf8');
+```
+
+Therefore PB1/PB2 are only partially closed. The scanner handles simple module-local constant and alias shapes but not object/array indexing, destructured object paths, function parameter pass-through, mutable reassignment, or identifier-to-identifier filesystem aliasing. Under fail-closed doctrine, unsupported indirect filesystem/process input shapes must be prohibited or flagged rather than silently accepted.
+
+PB6/PB7 remain open as Noe states: non-code/config/workflow surface semantics and artifact-backed allowlist review are not closed.
+
+Minimum additional closure: wire scanner into validation/CI, add positive controls for the reproduced object/function/mutation/identifier-alias shapes or machine-prohibit those shapes in scanned product code, then exact-candidate zero-finding execution.
