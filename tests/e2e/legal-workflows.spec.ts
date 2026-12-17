@@ -38,6 +38,7 @@ test('management legal command center and workflow detail render deterministic b
   await expect(page.getByText('Mandatory missing workflow documents')).toBeVisible();
   await expect(page.getByText('contractor application and business entity intake').first()).toBeVisible();
   await expect(page.getByText('Contractor legal workflows')).toBeVisible();
+  await expect(page.getByText('Controlled legal exports')).toBeVisible();
   await expect(page.getByText('Contractor-by-document completion matrix')).toBeVisible();
   await expect(page.getByText('Synthetic Performance Contractor 01 LLC').first()).toBeVisible();
 
@@ -50,6 +51,12 @@ test('management legal command center and workflow detail render deterministic b
   await expect(page.getByText('TP-LP-001').first()).toBeVisible();
   await expect(page.getByText('not yet applicable').first()).toBeVisible();
   await expect(page.getByText(/licensed counsel review required/i).first()).toBeVisible();
+  const inventoryCsv = await page.context().request.get('/api/legal-workflows/inventory/csv');
+  expect(inventoryCsv.status()).toBe(200);
+  expect(await inventoryCsv.text()).toContain('TP-LP-001');
+  const readinessXlsx = await page.context().request.get('/api/legal-workflows/readiness/xlsx');
+  expect(readinessXlsx.status()).toBe(200);
+  expect(readinessXlsx.headers()['content-type']).toContain('spreadsheetml');
 
   await page.getByRole('button', { name: 'Recalculate checklist' }).click();
   await expect(page.getByText('manual checklist recalculation requested').first()).toBeVisible();
