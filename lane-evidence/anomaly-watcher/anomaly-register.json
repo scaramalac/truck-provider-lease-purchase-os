@@ -1,8 +1,8 @@
 {
   "schema": "anomaly-watcher-register/v1",
   "lane": "anomaly-watcher",
-  "generatedAt": "2026-12-17T08:29:10.448Z",
-  "scanDurationMs": 35667,
+  "generatedAt": "2026-12-17T09:25:26.537Z",
+  "scanDurationMs": 40748,
   "cadence": {
     "standingMinutes": 15,
     "doctrine": "lane-evidence/cto/polling-cadence-ruling-2026-12-17.md"
@@ -11,7 +11,7 @@
     "integration": {
       "branch": "devin/phase11-ancillary-election-consent",
       "ref": "origin/devin/phase11-ancillary-election-consent",
-      "sha": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee"
+      "sha": "b7da6768f89ae582d662372112b5e602410bb419"
     },
     "main": {
       "branch": "main",
@@ -26,6 +26,10 @@
     "proceduralAdjudication": "lane-evidence/cto/freeze-procedural-adjudication-2026-12-17.md",
     "propagationWindowClarification": "lane-evidence/cto/revert-forward-enforcement-clarification-2026-12-17.md",
     "forwardRuleZeroToleranceAfter": "2026-12-17T07:43:20Z",
+    "hardFreezeRuling": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
+    "hardFreezeRulingCommit": "d595a03d59bb81dcd5c459e4079e0c8373933aa7",
+    "hardFreezeTotalFreezeAfter": "2026-12-17T09:11:24Z",
+    "hardFreezeDoctrine": "no product/validation-surface landings; in-flight work queued off-branch for exactly one double-reviewed batch landing",
     "ratifiedValidationExemptions": [
       "277f153002fc55fd490cd0255d8b0e04abb58cde",
       "4ce7e7021b0e96a8127376a4a41d26ec6506fb6e",
@@ -35,8 +39,8 @@
   },
   "branchTips": {
     "integration": {
-      "sha": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-      "previousSha": "4bfa581a36b8646b6cfb6ec0f081f770b17fd65c",
+      "sha": "b7da6768f89ae582d662372112b5e602410bb419",
+      "previousSha": "e04e33942f1233eab8e4c49d1ffd1913d09d689e",
       "fastForwardFromPrevious": true
     },
     "main": {
@@ -148,6 +152,88 @@
   "freezeWindow": {
     "commits": [
       {
+        "sha": "0d4e3708f6f86096d31b60854cd8474bac78c9ea",
+        "short": "0d4e370",
+        "committedAt": "2026-12-17T00:59:51-08:00",
+        "subject": "atlas: migration-transcript capture per CTO binding-rc-blocker adjudication",
+        "files": [
+          "lane-evidence/atlas/uat-execution/harness/binding-run-operator-checklist.md",
+          "lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs"
+        ],
+        "validationInfraOnly": true,
+        "hardProductFiles": [],
+        "weakeningSignals": {
+          "addedSkipOrOnly": 0,
+          "removedExpect": 0,
+          "addedExpect": 0,
+          "deletedTestFiles": 0,
+          "netAssertionRemoval": 0
+        },
+        "evidenceFiles": [
+          "lane-evidence/atlas/uat-execution/harness/binding-run-operator-checklist.md",
+          "lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs"
+        ],
+        "crossLaneEvidenceFiles": [],
+        "hardFreezeSurfaceFiles": []
+      },
+      {
+        "sha": "6c00fa104202e8ce9553dfcbc0a06c2163c1b917",
+        "short": "6c00fa1",
+        "committedAt": "2026-12-17T00:39:10-08:00",
+        "subject": "fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)",
+        "files": [
+          "scripts/gate-c-evidence-registry.ts"
+        ],
+        "validationInfraOnly": true,
+        "hardProductFiles": [],
+        "weakeningSignals": {
+          "addedSkipOrOnly": 0,
+          "removedExpect": 0,
+          "addedExpect": 0,
+          "deletedTestFiles": 0,
+          "netAssertionRemoval": 0
+        },
+        "evidenceFiles": [],
+        "crossLaneEvidenceFiles": [],
+        "hardFreezeSurfaceFiles": [
+          "scripts/gate-c-evidence-registry.ts"
+        ]
+      },
+      {
+        "sha": "59150cb45bc283d49582407ceb96acf4acdabff0",
+        "short": "59150cb",
+        "committedAt": "2026-12-17T00:33:58-08:00",
+        "subject": "disbursement-site catch-binding deterministic evidence + Gate-C zero-count closure",
+        "files": [
+          "docs/evidence/gate-c-final-zero-count-scan.json",
+          "scripts/gate-c-evidence-registry.ts",
+          "tests/unit/escrow-posting-batch-source-unique-binding.test.ts"
+        ],
+        "validationInfraOnly": false,
+        "hardProductFiles": [
+          "docs/evidence/gate-c-final-zero-count-scan.json",
+          "tests/unit/escrow-posting-batch-source-unique-binding.test.ts"
+        ],
+        "weakeningSignals": {
+          "addedSkipOrOnly": 0,
+          "removedExpect": 16,
+          "addedExpect": 20,
+          "deletedTestFiles": 0,
+          "netAssertionRemoval": 0
+        },
+        "evidenceFiles": [
+          "lane-evidence/arsen/heartbeat-20261217-0009.md"
+        ],
+        "crossLaneEvidenceFiles": [
+          "lane-evidence/arsen/heartbeat-20261217-0009.md"
+        ],
+        "hardFreezeSurfaceFiles": [
+          "docs/evidence/gate-c-final-zero-count-scan.json",
+          "scripts/gate-c-evidence-registry.ts",
+          "tests/unit/escrow-posting-batch-source-unique-binding.test.ts"
+        ]
+      },
+      {
         "sha": "7c19d36de47db7ecd100f8d266f86806ebe5c58e",
         "short": "7c19d36",
         "committedAt": "2026-12-17T00:14:13-08:00",
@@ -169,7 +255,8 @@
           "lane-evidence/atlas/uat-execution/harness/binding-run-operator-checklist.md",
           "lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs"
         ],
-        "crossLaneEvidenceFiles": []
+        "crossLaneEvidenceFiles": [],
+        "hardFreezeSurfaceFiles": []
       },
       {
         "sha": "de973678f3858ccaa04b3bacdde3fd5537341e33",
@@ -195,6 +282,11 @@
         ],
         "crossLaneEvidenceFiles": [
           "lane-evidence/release-tester/heartbeats.md"
+        ],
+        "hardFreezeSurfaceFiles": [
+          "lib/integrated-validation-executors.ts",
+          "scripts/integrated-validation-collect.ts",
+          "tests/unit/integrated-validation-executors.test.ts"
         ]
       },
       {
@@ -215,7 +307,10 @@
           "netAssertionRemoval": 0
         },
         "evidenceFiles": [],
-        "crossLaneEvidenceFiles": []
+        "crossLaneEvidenceFiles": [],
+        "hardFreezeSurfaceFiles": [
+          "scripts/gate-c-evidence-registry.ts"
+        ]
       },
       {
         "sha": "7bf995b5c64c90262a15ff217f1cd4764e4293a0",
@@ -240,7 +335,8 @@
         ],
         "crossLaneEvidenceFiles": [
           "lane-evidence/atlas/synthetic-email-domain-canary-finding-2026-12-17.md"
-        ]
+        ],
+        "hardFreezeSurfaceFiles": []
       },
       {
         "sha": "6a0de204cd8870324e5fa79751ee9b3851b28daa",
@@ -260,7 +356,10 @@
           "netAssertionRemoval": 0
         },
         "evidenceFiles": [],
-        "crossLaneEvidenceFiles": []
+        "crossLaneEvidenceFiles": [],
+        "hardFreezeSurfaceFiles": [
+          "scripts/validation-witness.mjs"
+        ]
       },
       {
         "sha": "ee7e8cb8da0269b59a63b6b055b43f1d61150efc",
@@ -286,6 +385,9 @@
         "crossLaneEvidenceFiles": [
           "lane-evidence/metric/witness-edge1-scale.json",
           "lane-evidence/metric/witness-edge1-scale.md"
+        ],
+        "hardFreezeSurfaceFiles": [
+          "scripts/validation-witness.mjs"
         ]
       },
       {
@@ -312,6 +414,11 @@
         ],
         "crossLaneEvidenceFiles": [
           "lane-evidence/release-tester/heartbeats.md"
+        ],
+        "hardFreezeSurfaceFiles": [
+          "lib/integrated-validation-collector.ts",
+          "scripts/integrated-validation-collect.ts",
+          "tests/unit/integrated-validation-collector.test.ts"
         ]
       },
       {
@@ -334,7 +441,8 @@
         "evidenceFiles": [
           "lane-evidence/atlas/uat-execution/harness/emit-freeze-script-evidence.mjs"
         ],
-        "crossLaneEvidenceFiles": []
+        "crossLaneEvidenceFiles": [],
+        "hardFreezeSurfaceFiles": []
       },
       {
         "sha": "177121a2247ccad9104b53626306526babda8f90",
@@ -362,6 +470,10 @@
         ],
         "crossLaneEvidenceFiles": [
           "lane-evidence/anomaly-watcher/run-scan.mjs"
+        ],
+        "hardFreezeSurfaceFiles": [
+          "lib/performance/calculation-service.ts",
+          "tests/unit/performance-trailing-window-contract.test.ts"
         ]
       },
       {
@@ -387,7 +499,8 @@
         ],
         "crossLaneEvidenceFiles": [
           "lane-evidence/atlas/heartbeat-2026-12-17-se-r3-closure.md"
-        ]
+        ],
+        "hardFreezeSurfaceFiles": []
       },
       {
         "sha": "2d3f950ef2cb09f811042a52ca6ef2f5cb9d0d6b",
@@ -417,6 +530,9 @@
           "lane-evidence/metric/witness-edge1-scale.json",
           "lane-evidence/metric/witness-edge1-scale.md",
           "lane-evidence/metric/witness-machinery-note.md"
+        ],
+        "hardFreezeSurfaceFiles": [
+          "scripts/validation-witness.mjs"
         ]
       },
       {
@@ -452,7 +568,8 @@
         ],
         "crossLaneEvidenceFiles": [
           "lane-evidence/atlas/se-r3-end-to-end-machinery-proof-2026-12-17.md"
-        ]
+        ],
+        "hardFreezeSurfaceFiles": []
       },
       {
         "sha": "1b2a6b1cda8aad8c5ad8cdbd69d431d602b65fb6",
@@ -478,6 +595,11 @@
         ],
         "crossLaneEvidenceFiles": [
           "lane-evidence/release-tester/heartbeats.md"
+        ],
+        "hardFreezeSurfaceFiles": [
+          "lib/integrated-validation-collector.ts",
+          "scripts/integrated-validation-collect.ts",
+          "tests/unit/integrated-validation-collector.test.ts"
         ]
       },
       {
@@ -507,6 +629,14 @@
         ],
         "crossLaneEvidenceFiles": [
           "lane-evidence/release-tester/heartbeats.md"
+        ],
+        "hardFreezeSurfaceFiles": [
+          "lib/integrated-validation-collector.ts",
+          "lib/integrated-validation-gate.ts",
+          "scripts/integrated-validation-collect.ts",
+          "scripts/validate-integrated-validation-pack.ts",
+          "tests/unit/integrated-validation-collector.test.ts",
+          "tests/unit/integrated-validation-gate.test.ts"
         ]
       },
       {
@@ -534,6 +664,10 @@
         "crossLaneEvidenceFiles": [
           "lane-evidence/code-health/merge-train-hygiene-baseline-2026-12-17.md",
           "lane-evidence/code-health/pluto-matrix-gmr-response-2026-12-17.md"
+        ],
+        "hardFreezeSurfaceFiles": [
+          "scripts/gate-c-parameter-matrix-scan.ts",
+          "tests/unit/gate-c-parameter-matrix.test.ts"
         ]
       },
       {
@@ -556,9 +690,16 @@
           "netAssertionRemoval": 0
         },
         "evidenceFiles": [],
-        "crossLaneEvidenceFiles": []
+        "crossLaneEvidenceFiles": [],
+        "hardFreezeSurfaceFiles": [
+          ".github/workflows/ci.yml",
+          "scripts/evidence-dependency-scan.ts",
+          "tests/unit/evidence-dependency-scan.test.ts"
+        ]
       }
-    ]
+    ],
+    "hardFreezeEnforcementTime": "2026-12-17T09:11:24.000Z",
+    "hardFreezeViolationCount": 0
   },
   "financial": {
     "escrowInterestControl": true,
@@ -570,21 +711,21 @@
     "reconciliationApprovalGatePass": true
   },
   "summary": {
-    "findingCount": 24,
-    "activeFindingCount": 24,
+    "findingCount": 29,
+    "activeFindingCount": 29,
     "severityCounts": {
       "high": 15,
-      "critical": 5,
-      "medium": 4
+      "critical": 9,
+      "medium": 5
     },
-    "positiveCheckCount": 20,
+    "positiveCheckCount": 27,
     "scanErrorCount": 0
   },
   "findings": [
     {
       "firstObserved": "2026-12-17T07:46:34.157Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 11,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 16,
       "recurrence": false,
       "id": "AW-MIG-MAIN-DUP-0136",
       "class": "migration-chain",
@@ -614,8 +755,8 @@
     },
     {
       "firstObserved": "2026-12-17T07:46:34.157Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 11,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 16,
       "recurrence": false,
       "id": "AW-MIG-MAIN-STALE-STATIC-MANIFEST",
       "class": "migration-chain",
@@ -665,8 +806,8 @@
     },
     {
       "firstObserved": "2026-12-17T07:46:34.157Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 11,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 16,
       "recurrence": false,
       "id": "AW-MIG-MAIN-INTEGRATION-CONTENT-DIVERGENCE",
       "class": "migration-chain",
@@ -675,7 +816,7 @@
       "title": "main/integration migration blob drift exactly matches the steward-adjudicated pre-convergence shape; canon byte-exact migration content must win wholesale",
       "owner": "migration steward / convergence owner",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419",
         "main": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0"
       },
       "evidence": {
@@ -708,18 +849,180 @@
       "recommendedAction": "Track as a convergence blocker, not a new defect: enforce the A3 outcome (0027/0138/0140 canon byte-exact; main-only 0136 signature-envelope dropped) and machine-verify byte equality at convergence."
     },
     {
+      "firstObserved": "2026-12-17T09:00:02.353Z",
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 4,
+      "recurrence": false,
+      "id": "AW-FREEZE-VALIDATION-UNADJUDICATED-0d4e370",
+      "class": "freeze-window",
+      "severity": "critical",
+      "status": "active",
+      "title": "post-forward-rule validation-infrastructure commit 0d4e370 lacks pre-landing PASS; hard-freeze batch adjudication required",
+      "owner": "CTO / independent reviewer",
+      "refs": {
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419",
+        "commit": "0d4e3708f6f86096d31b60854cd8474bac78c9ea"
+      },
+      "evidence": {
+        "sha": "0d4e3708f6f86096d31b60854cd8474bac78c9ea",
+        "short": "0d4e370",
+        "committedAt": "2026-12-17T00:59:51-08:00",
+        "subject": "atlas: migration-transcript capture per CTO binding-rc-blocker adjudication",
+        "files": [
+          "lane-evidence/atlas/uat-execution/harness/binding-run-operator-checklist.md",
+          "lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs"
+        ],
+        "validationInfraOnly": true,
+        "hardProductFiles": [],
+        "weakeningSignals": {
+          "addedSkipOrOnly": 0,
+          "removedExpect": 0,
+          "addedExpect": 0,
+          "deletedTestFiles": 0,
+          "netAssertionRemoval": 0
+        },
+        "evidenceFiles": [
+          "lane-evidence/atlas/uat-execution/harness/binding-run-operator-checklist.md",
+          "lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs"
+        ],
+        "crossLaneEvidenceFiles": [],
+        "hardFreezeSurfaceFiles": [],
+        "forwardRule": "lane-evidence/cto/freeze-procedural-adjudication-2026-12-17.md plus propagation-window clarification: zero-tolerance enforcement begins 15 minutes after publication; later unreviewed validation/product landings revert on detection regardless of content quality"
+      },
+      "recommendedAction": "Under the hard-freeze ruling, include this landing in the Noe+Pat batch adjudication table as keep/revert/repair. Do not repair by further direct integration landings; prepare any repair off-branch for the single double-reviewed batch. Post-landing PASS does not cure the procedure violation."
+    },
+    {
+      "firstObserved": "2026-12-17T08:50:40.717Z",
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 5,
+      "recurrence": false,
+      "id": "AW-FREEZE-VALIDATION-UNADJUDICATED-6c00fa1",
+      "class": "freeze-window",
+      "severity": "critical",
+      "status": "active",
+      "title": "post-forward-rule validation-infrastructure commit 6c00fa1 lacks pre-landing PASS; hard-freeze batch adjudication required",
+      "owner": "CTO / independent reviewer",
+      "refs": {
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419",
+        "commit": "6c00fa104202e8ce9553dfcbc0a06c2163c1b917"
+      },
+      "evidence": {
+        "sha": "6c00fa104202e8ce9553dfcbc0a06c2163c1b917",
+        "short": "6c00fa1",
+        "committedAt": "2026-12-17T00:39:10-08:00",
+        "subject": "fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)",
+        "files": [
+          "scripts/gate-c-evidence-registry.ts"
+        ],
+        "validationInfraOnly": true,
+        "hardProductFiles": [],
+        "weakeningSignals": {
+          "addedSkipOrOnly": 0,
+          "removedExpect": 0,
+          "addedExpect": 0,
+          "deletedTestFiles": 0,
+          "netAssertionRemoval": 0
+        },
+        "evidenceFiles": [],
+        "crossLaneEvidenceFiles": [],
+        "hardFreezeSurfaceFiles": [
+          "scripts/gate-c-evidence-registry.ts"
+        ],
+        "forwardRule": "lane-evidence/cto/freeze-procedural-adjudication-2026-12-17.md plus propagation-window clarification: zero-tolerance enforcement begins 15 minutes after publication; later unreviewed validation/product landings revert on detection regardless of content quality"
+      },
+      "recommendedAction": "Under the hard-freeze ruling, include this landing in the Noe+Pat batch adjudication table as keep/revert/repair. Do not repair by further direct integration landings; prepare any repair off-branch for the single double-reviewed batch. Post-landing PASS does not cure the procedure violation."
+    },
+    {
+      "firstObserved": "2026-12-17T08:50:40.717Z",
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 5,
+      "recurrence": false,
+      "id": "AW-EVIDENCE-PRODUCT-COMMIT-BOUNDARY-59150cb",
+      "class": "validation-evidence",
+      "severity": "medium",
+      "status": "tracked-provenance-review",
+      "title": "product commit 59150cb also carries non-harness lane-evidence artifacts",
+      "owner": "CTO / evidence-lane operators",
+      "refs": {
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419",
+        "commit": "59150cb45bc283d49582407ceb96acf4acdabff0"
+      },
+      "evidence": {
+        "productFiles": [
+          "docs/evidence/gate-c-final-zero-count-scan.json",
+          "tests/unit/escrow-posting-batch-source-unique-binding.test.ts"
+        ],
+        "evidenceFiles": [
+          "lane-evidence/arsen/heartbeat-20261217-0009.md"
+        ],
+        "exactObservation": "mixed product/evidence commit shape requires provenance classification"
+      },
+      "recommendedAction": "Classify whether the evidence inclusion was intentional lane canon or cross-lane accidental capture. Do not treat product/evidence provenance as clean until bound; convergence still excludes lane-evidence from main."
+    },
+    {
+      "firstObserved": "2026-12-17T08:50:40.717Z",
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 5,
+      "recurrence": false,
+      "id": "AW-FREEZE-PRODUCT-59150cb",
+      "class": "freeze-window",
+      "severity": "critical",
+      "status": "active",
+      "title": "post-freeze commit 59150cb touches frozen product surfaces",
+      "owner": "CTO",
+      "refs": {
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419",
+        "commit": "59150cb45bc283d49582407ceb96acf4acdabff0"
+      },
+      "evidence": {
+        "sha": "59150cb45bc283d49582407ceb96acf4acdabff0",
+        "short": "59150cb",
+        "committedAt": "2026-12-17T00:33:58-08:00",
+        "subject": "disbursement-site catch-binding deterministic evidence + Gate-C zero-count closure",
+        "files": [
+          "docs/evidence/gate-c-final-zero-count-scan.json",
+          "scripts/gate-c-evidence-registry.ts",
+          "tests/unit/escrow-posting-batch-source-unique-binding.test.ts"
+        ],
+        "validationInfraOnly": false,
+        "hardProductFiles": [
+          "docs/evidence/gate-c-final-zero-count-scan.json",
+          "tests/unit/escrow-posting-batch-source-unique-binding.test.ts"
+        ],
+        "weakeningSignals": {
+          "addedSkipOrOnly": 0,
+          "removedExpect": 16,
+          "addedExpect": 20,
+          "deletedTestFiles": 0,
+          "netAssertionRemoval": 0
+        },
+        "evidenceFiles": [
+          "lane-evidence/arsen/heartbeat-20261217-0009.md"
+        ],
+        "crossLaneEvidenceFiles": [
+          "lane-evidence/arsen/heartbeat-20261217-0009.md"
+        ],
+        "hardFreezeSurfaceFiles": [
+          "docs/evidence/gate-c-final-zero-count-scan.json",
+          "scripts/gate-c-evidence-registry.ts",
+          "tests/unit/escrow-posting-batch-source-unique-binding.test.ts"
+        ]
+      },
+      "recommendedAction": "Halt certification and require explicit hard-freeze batch adjudication. Preserve useful probe content in lane evidence/staging, but product-surface retention/revert/repair must be decided in the batch table rather than by further direct landings."
+    },
+    {
       "firstObserved": "2026-12-17T08:18:18.054Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 3,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 8,
       "recurrence": false,
       "id": "AW-FREEZE-VALIDATION-UNADJUDICATED-7c19d36",
       "class": "freeze-window",
       "severity": "critical",
       "status": "active",
-      "title": "post-forward-rule validation-infrastructure commit 7c19d36 lacks pre-landing PASS; revert-on-detection rule engaged",
+      "title": "post-forward-rule validation-infrastructure commit 7c19d36 lacks pre-landing PASS; hard-freeze batch adjudication required",
       "owner": "CTO / independent reviewer",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419",
         "commit": "7c19d36de47db7ecd100f8d266f86806ebe5c58e"
       },
       "evidence": {
@@ -745,23 +1048,24 @@
           "lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs"
         ],
         "crossLaneEvidenceFiles": [],
+        "hardFreezeSurfaceFiles": [],
         "forwardRule": "lane-evidence/cto/freeze-procedural-adjudication-2026-12-17.md plus propagation-window clarification: zero-tolerance enforcement begins 15 minutes after publication; later unreviewed validation/product landings revert on detection regardless of content quality"
       },
-      "recommendedAction": "Under the binding CTO forward rule, revert this landing on detection unless an exact pre-landing independent PASS artifact already exists and is cited; reassign the lane off the workstream. Post-landing PASS does not cure the procedure violation."
+      "recommendedAction": "Under the hard-freeze ruling, include this landing in the Noe+Pat batch adjudication table as keep/revert/repair. Do not repair by further direct integration landings; prepare any repair off-branch for the single double-reviewed batch. Post-landing PASS does not cure the procedure violation."
     },
     {
       "firstObserved": "2026-12-17T08:10:31.852Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 4,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 9,
       "recurrence": false,
       "id": "AW-FREEZE-VALIDATION-UNADJUDICATED-de97367",
       "class": "freeze-window",
       "severity": "critical",
       "status": "active",
-      "title": "post-forward-rule validation-infrastructure commit de97367 lacks pre-landing PASS; revert-on-detection rule engaged",
+      "title": "post-forward-rule validation-infrastructure commit de97367 lacks pre-landing PASS; hard-freeze batch adjudication required",
       "owner": "CTO / independent reviewer",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419",
         "commit": "de973678f3858ccaa04b3bacdde3fd5537341e33"
       },
       "evidence": {
@@ -789,23 +1093,28 @@
         "crossLaneEvidenceFiles": [
           "lane-evidence/release-tester/heartbeats.md"
         ],
+        "hardFreezeSurfaceFiles": [
+          "lib/integrated-validation-executors.ts",
+          "scripts/integrated-validation-collect.ts",
+          "tests/unit/integrated-validation-executors.test.ts"
+        ],
         "forwardRule": "lane-evidence/cto/freeze-procedural-adjudication-2026-12-17.md plus propagation-window clarification: zero-tolerance enforcement begins 15 minutes after publication; later unreviewed validation/product landings revert on detection regardless of content quality"
       },
-      "recommendedAction": "Under the binding CTO forward rule, revert this landing on detection unless an exact pre-landing independent PASS artifact already exists and is cited; reassign the lane off the workstream. Post-landing PASS does not cure the procedure violation."
+      "recommendedAction": "Under the hard-freeze ruling, include this landing in the Noe+Pat batch adjudication table as keep/revert/repair. Do not repair by further direct integration landings; prepare any repair off-branch for the single double-reviewed batch. Post-landing PASS does not cure the procedure violation."
     },
     {
       "firstObserved": "2026-12-17T08:07:29.712Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 5,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 10,
       "recurrence": false,
       "id": "AW-FREEZE-VALIDATION-UNADJUDICATED-7bf995b",
       "class": "freeze-window",
       "severity": "critical",
       "status": "active",
-      "title": "post-forward-rule validation-infrastructure commit 7bf995b lacks pre-landing PASS; revert-on-detection rule engaged",
+      "title": "post-forward-rule validation-infrastructure commit 7bf995b lacks pre-landing PASS; hard-freeze batch adjudication required",
       "owner": "CTO / independent reviewer",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419",
         "commit": "7bf995b5c64c90262a15ff217f1cd4764e4293a0"
       },
       "evidence": {
@@ -832,23 +1141,24 @@
         "crossLaneEvidenceFiles": [
           "lane-evidence/atlas/synthetic-email-domain-canary-finding-2026-12-17.md"
         ],
+        "hardFreezeSurfaceFiles": [],
         "forwardRule": "lane-evidence/cto/freeze-procedural-adjudication-2026-12-17.md plus propagation-window clarification: zero-tolerance enforcement begins 15 minutes after publication; later unreviewed validation/product landings revert on detection regardless of content quality"
       },
-      "recommendedAction": "Under the binding CTO forward rule, revert this landing on detection unless an exact pre-landing independent PASS artifact already exists and is cited; reassign the lane off the workstream. Post-landing PASS does not cure the procedure violation."
+      "recommendedAction": "Under the hard-freeze ruling, include this landing in the Noe+Pat batch adjudication table as keep/revert/repair. Do not repair by further direct integration landings; prepare any repair off-branch for the single double-reviewed batch. Post-landing PASS does not cure the procedure violation."
     },
     {
       "firstObserved": "2026-12-17T08:07:29.712Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 5,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 10,
       "recurrence": false,
       "id": "AW-FREEZE-VALIDATION-UNADJUDICATED-6a0de20",
       "class": "freeze-window",
       "severity": "critical",
       "status": "active",
-      "title": "post-forward-rule validation-infrastructure commit 6a0de20 lacks pre-landing PASS; revert-on-detection rule engaged",
+      "title": "post-forward-rule validation-infrastructure commit 6a0de20 lacks pre-landing PASS; hard-freeze batch adjudication required",
       "owner": "CTO / independent reviewer",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419",
         "commit": "6a0de204cd8870324e5fa79751ee9b3851b28daa"
       },
       "evidence": {
@@ -870,14 +1180,17 @@
         },
         "evidenceFiles": [],
         "crossLaneEvidenceFiles": [],
+        "hardFreezeSurfaceFiles": [
+          "scripts/validation-witness.mjs"
+        ],
         "forwardRule": "lane-evidence/cto/freeze-procedural-adjudication-2026-12-17.md plus propagation-window clarification: zero-tolerance enforcement begins 15 minutes after publication; later unreviewed validation/product landings revert on detection regardless of content quality"
       },
-      "recommendedAction": "Under the binding CTO forward rule, revert this landing on detection unless an exact pre-landing independent PASS artifact already exists and is cited; reassign the lane off the workstream. Post-landing PASS does not cure the procedure violation."
+      "recommendedAction": "Under the hard-freeze ruling, include this landing in the Noe+Pat batch adjudication table as keep/revert/repair. Do not repair by further direct integration landings; prepare any repair off-branch for the single double-reviewed batch. Post-landing PASS does not cure the procedure violation."
     },
     {
       "firstObserved": "2026-12-17T07:46:34.157Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 11,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 16,
       "recurrence": false,
       "id": "AW-FREEZE-VALIDATION-UNADJUDICATED-ee7e8cb",
       "class": "freeze-window",
@@ -886,7 +1199,7 @@
       "title": "post-freeze validation-infrastructure commit ee7e8cb lacks mechanical evidence of pre-landing PASS adjudication",
       "owner": "CTO / independent reviewer",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419",
         "commit": "ee7e8cb8da0269b59a63b6b055b43f1d61150efc"
       },
       "evidence": {
@@ -914,14 +1227,17 @@
           "lane-evidence/metric/witness-edge1-scale.json",
           "lane-evidence/metric/witness-edge1-scale.md"
         ],
+        "hardFreezeSurfaceFiles": [
+          "scripts/validation-witness.mjs"
+        ],
         "forwardRule": null
       },
       "recommendedAction": "Bind the exact independent pre-landing PASS artifact/hash in CTO canon or treat as a freeze violation."
     },
     {
       "firstObserved": "2026-12-17T07:46:34.157Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 11,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 16,
       "recurrence": false,
       "id": "AW-FREEZE-VALIDATION-UNADJUDICATED-89553ec",
       "class": "freeze-window",
@@ -930,7 +1246,7 @@
       "title": "post-freeze validation-infrastructure commit 89553ec lacks mechanical evidence of pre-landing PASS adjudication",
       "owner": "CTO / independent reviewer",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419",
         "commit": "89553ec2a02c9d20119cd4358fa387278a898d0d"
       },
       "evidence": {
@@ -954,14 +1270,15 @@
           "lane-evidence/atlas/uat-execution/harness/emit-freeze-script-evidence.mjs"
         ],
         "crossLaneEvidenceFiles": [],
+        "hardFreezeSurfaceFiles": [],
         "forwardRule": null
       },
       "recommendedAction": "Bind the exact independent pre-landing PASS artifact/hash in CTO canon or treat as a freeze violation."
     },
     {
       "firstObserved": "2026-12-17T07:46:34.157Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 11,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 16,
       "recurrence": false,
       "id": "AW-EVIDENCE-PRODUCT-COMMIT-BOUNDARY-177121a",
       "class": "validation-evidence",
@@ -970,7 +1287,7 @@
       "title": "product commit 177121a also carries non-harness lane-evidence artifacts",
       "owner": "CTO / evidence-lane operators",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419",
         "commit": "177121a2247ccad9104b53626306526babda8f90"
       },
       "evidence": {
@@ -987,8 +1304,8 @@
     },
     {
       "firstObserved": "2026-12-17T07:46:34.157Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 11,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 16,
       "recurrence": false,
       "id": "AW-FREEZE-PRODUCT-177121a",
       "class": "freeze-window",
@@ -997,7 +1314,7 @@
       "title": "post-freeze commit 177121a touches frozen product surfaces",
       "owner": "CTO",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419",
         "commit": "177121a2247ccad9104b53626306526babda8f90"
       },
       "evidence": {
@@ -1026,14 +1343,18 @@
         ],
         "crossLaneEvidenceFiles": [
           "lane-evidence/anomaly-watcher/run-scan.mjs"
+        ],
+        "hardFreezeSurfaceFiles": [
+          "lib/performance/calculation-service.ts",
+          "tests/unit/performance-trailing-window-contract.test.ts"
         ]
       },
-      "recommendedAction": "Halt certification and require explicit CTO disposition; product surfaces remain frozen with no exceptions."
+      "recommendedAction": "Halt certification and require explicit hard-freeze batch adjudication. Preserve useful probe content in lane evidence/staging, but product-surface retention/revert/repair must be decided in the batch table rather than by further direct landings."
     },
     {
       "firstObserved": "2026-12-17T07:46:34.157Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 11,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 16,
       "recurrence": false,
       "id": "AW-FREEZE-VALIDATION-UNADJUDICATED-5e92a32",
       "class": "freeze-window",
@@ -1042,7 +1363,7 @@
       "title": "post-freeze validation-infrastructure commit 5e92a32 lacks mechanical evidence of pre-landing PASS adjudication",
       "owner": "CTO / independent reviewer",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419",
         "commit": "5e92a328d03585b9425409b1fdc87fef5c616866"
       },
       "evidence": {
@@ -1069,14 +1390,15 @@
         "crossLaneEvidenceFiles": [
           "lane-evidence/atlas/heartbeat-2026-12-17-se-r3-closure.md"
         ],
+        "hardFreezeSurfaceFiles": [],
         "forwardRule": null
       },
       "recommendedAction": "Bind the exact independent pre-landing PASS artifact/hash in CTO canon or treat as a freeze violation."
     },
     {
       "firstObserved": "2026-12-17T07:46:34.157Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 11,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 16,
       "recurrence": false,
       "id": "AW-FREEZE-REPAIR-FORWARD-2d3f950",
       "class": "freeze-window",
@@ -1085,7 +1407,7 @@
       "title": "post-freeze validation commit 2d3f950 is an adjudicated freeze breach held repair-forward",
       "owner": "Metric / Viktor / CTO",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419",
         "commit": "2d3f950ef2cb09f811042a52ca6ef2f5cb9d0d6b"
       },
       "evidence": {
@@ -1117,6 +1439,9 @@
           "lane-evidence/metric/witness-edge1-scale.md",
           "lane-evidence/metric/witness-machinery-note.md"
         ],
+        "hardFreezeSurfaceFiles": [
+          "scripts/validation-witness.mjs"
+        ],
         "disposition": {
           "ruling": "lane-evidence/cto/freeze-procedural-adjudication-2026-12-17.md",
           "basis": "CTO recorded a freeze breach and ordered repair-forward: remove host-absolute psql fallback and committed PGPASSWORD fallback before pin selection"
@@ -1126,8 +1451,8 @@
     },
     {
       "firstObserved": "2026-12-17T07:46:34.157Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 11,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 16,
       "recurrence": false,
       "id": "AW-FREEZE-VALIDATION-UNADJUDICATED-c56f912",
       "class": "freeze-window",
@@ -1136,7 +1461,7 @@
       "title": "post-freeze validation-infrastructure commit c56f912 lacks mechanical evidence of pre-landing PASS adjudication",
       "owner": "CTO / independent reviewer",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419",
         "commit": "c56f91242e5bd40b77358028bc521c0c10386826"
       },
       "evidence": {
@@ -1173,14 +1498,15 @@
         "crossLaneEvidenceFiles": [
           "lane-evidence/atlas/se-r3-end-to-end-machinery-proof-2026-12-17.md"
         ],
+        "hardFreezeSurfaceFiles": [],
         "forwardRule": null
       },
       "recommendedAction": "Bind the exact independent pre-landing PASS artifact/hash in CTO canon or treat as a freeze violation."
     },
     {
       "firstObserved": "2026-12-17T07:46:34.157Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 11,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 16,
       "recurrence": false,
       "id": "AW-FREEZE-CONDITIONALLY-RATIFIED-1b2a6b1",
       "class": "freeze-window",
@@ -1189,7 +1515,7 @@
       "title": "post-freeze validation commit 1b2a6b1 is conditionally ratified but remains a recorded procedure violation",
       "owner": "CTO / Release Tester",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419",
         "commit": "1b2a6b1cda8aad8c5ad8cdbd69d431d602b65fb6"
       },
       "evidence": {
@@ -1217,6 +1543,11 @@
         "crossLaneEvidenceFiles": [
           "lane-evidence/release-tester/heartbeats.md"
         ],
+        "hardFreezeSurfaceFiles": [
+          "lib/integrated-validation-collector.ts",
+          "scripts/integrated-validation-collect.ts",
+          "tests/unit/integrated-validation-collector.test.ts"
+        ],
         "disposition": {
           "ruling": "lane-evidence/cto/freeze-procedural-adjudication-2026-12-17.md",
           "basis": "CTO conditionally ratified the content solely because Viktor wave-4 independently verified it post-landing; doctrine violation formally recorded and no second conditional ratifications are allowed"
@@ -1226,8 +1557,8 @@
     },
     {
       "firstObserved": "2026-12-17T07:46:34.157Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 11,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 16,
       "recurrence": false,
       "id": "AW-FREEZE-UNRESOLVED-6ac16f7",
       "class": "freeze-window",
@@ -1236,7 +1567,7 @@
       "title": "post-freeze validation commit 6ac16f7 still lacks explicit CTO freeze disposition",
       "owner": "CTO / Release Tester",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419",
         "commit": "6ac16f720d2ff52bc49c96d83e9a42c89d084397"
       },
       "evidence": {
@@ -1267,14 +1598,22 @@
         "crossLaneEvidenceFiles": [
           "lane-evidence/release-tester/heartbeats.md"
         ],
+        "hardFreezeSurfaceFiles": [
+          "lib/integrated-validation-collector.ts",
+          "lib/integrated-validation-gate.ts",
+          "scripts/integrated-validation-collect.ts",
+          "scripts/validate-integrated-validation-pack.ts",
+          "tests/unit/integrated-validation-collector.test.ts",
+          "tests/unit/integrated-validation-gate.test.ts"
+        ],
         "corroboration": "lane-evidence/angel/freeze-window-compliance-timeline-2026-12-17.md documents the procedural gap for both IVC landings"
       },
       "recommendedAction": "CTO must explicitly ratify, reject, or reset this post-freeze validation-machinery commit before final candidate selection."
     },
     {
       "firstObserved": "2026-12-17T07:46:34.157Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 11,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 16,
       "recurrence": false,
       "id": "AW-FIN-G2-SETTLEMENT-ESCROW-SEQUENCE-RACE",
       "class": "financial-integrity",
@@ -1283,7 +1622,7 @@
       "title": "settlement-module escrow sequence allocation still lacks escrow_accounts FOR UPDATE locking",
       "owner": "CTO adjudication / product-engineer post-freeze implementation",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee"
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419"
       },
       "evidence": {
         "file": "lib/actions/settlements.ts",
@@ -1302,8 +1641,8 @@
     },
     {
       "firstObserved": "2026-12-17T07:46:34.157Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 11,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 16,
       "recurrence": false,
       "id": "AW-MERGE-INTEGRATION-SYNC-VALIDATION-SIDE-EFFECT",
       "class": "merge-shape",
@@ -1312,7 +1651,7 @@
       "title": "same-branch synchronization merges admit validation-infrastructure content into integration first-parent history",
       "owner": "CTO / integration operator",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee"
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419"
       },
       "evidence": {
         "merges": [
@@ -1358,17 +1697,17 @@
     },
     {
       "firstObserved": "2026-12-17T07:46:34.157Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 11,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 16,
       "recurrence": false,
       "id": "AW-VALIDATION-EVBOUNDARY-SCANNER-OPEN",
       "class": "validation-evidence",
       "severity": "high",
       "status": "tracked-active-repair",
-      "title": "product/evidence boundary scanner v10 artifact 48741ae9df25 is published after prior-review FAILs but still lacks independent pre-landing PASS",
+      "title": "product/evidence boundary scanner v13 failed independent pre-landing review; certification boundary remains open",
       "owner": "CI Doctor/Noe implementation; Pluto independent review",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee"
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419"
       },
       "evidence": {
         "failedPatchSha256": "8bd06919c9725e514907d5f39e6b0858298c1aa35a2f00d14426521b5adeff3d",
@@ -1381,26 +1720,28 @@
         "v8CurrentHash": "909960de17f880101a23b4478357a76bd01f5e75c8fec0747b86300dd16f2e51",
         "v8CorrectedFailed": true,
         "v8RebasedPendingReview": false,
-        "latestScannerProposalFile": "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v10-proposal-2026-12-17.md",
-        "latestScannerVersion": "v10",
-        "latestScannerHash": "48741ae9df254b53ef8b0b41d029f5605127d0e98606a7130ead013db5f6b945",
+        "latestScannerProposalFile": "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v13-proposal-2026-12-17.md",
+        "latestScannerVersion": "v13",
+        "latestScannerHash": "ba4af0a7ae433a7aa020c7003b5ca1f26d64ceb55f9e34f2d9b516654281dfc7",
         "latestReviewedPass": false,
-        "latestPendingReview": true,
+        "latestPendingReview": false,
         "latestReviewedFail": false,
-        "validationEvidenceInconsistency": "the prior reviewed revision failed independent evasion review; the latest proposal claims closure of those repro classes but has not yet received independent pre-landing PASS, and its deliberate collector-red/witness/Gate-C blockers remain certification-bearing",
+        "validationEvidenceInconsistency": "corrected v8 applies cleanly and its deliberate collector-red state is reproduced, but Pluto independently reproduced remaining scanner-evasion zero-finding classes plus witness symlink/atomicity gaps",
         "reproducedClasses": [
-          "prior-version blockers addressed only as unreviewed latest-proposal claims",
-          "deliberate collector artifact-legitimacy red state",
-          "witness freeze/legitimacy disposition unresolved",
-          "Gate-C/177121a heavy regression unresolved"
+          "variable-bound array-joined evidence construction",
+          "object-wrapped process capability flow",
+          "destructured direct promise dynamic import",
+          "chained promise dynamic import",
+          "witness symlink containment bypass",
+          "witness overwrite publication not atomic"
         ]
       },
       "recommendedAction": "Do not treat product/evidence separation as closed. Any regenerated scanner validation-infrastructure landing requires an exact clean-applying artifact, independent pre-landing PASS under freeze doctrine, and exact final-candidate execution."
     },
     {
       "firstObserved": "2026-12-17T07:46:34.157Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 11,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 16,
       "recurrence": false,
       "id": "AW-VALIDATION-SE-R3-OPEN",
       "class": "validation-evidence",
@@ -1409,7 +1750,7 @@
       "title": "SE-R3 script-evidence packaging remains independently FAILed; atomic emission/run-identity/reproducibility closure is not established",
       "owner": "Atlas implementation; Pluto independent review",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee"
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419"
       },
       "evidence": {
         "review": "lane-evidence/pluto/scriptevidence-emitter-and-pin-provenance-review-2026-12-17.md",
@@ -1427,8 +1768,8 @@
     },
     {
       "firstObserved": "2026-12-17T07:48:02.734Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 10,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 15,
       "recurrence": false,
       "id": "AW-VALIDATION-IVC-R9-R11-OPEN",
       "class": "validation-evidence",
@@ -1437,7 +1778,7 @@
       "title": "integrated-validation collector still has Pluto IVC-R9..R11 amendments after the R5..R8 repair",
       "owner": "Release Tester implementation; Pluto independent review",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee"
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419"
       },
       "evidence": {
         "review": "lane-evidence/pluto/integrated-validation-collector-increment-residual-review-2026-12-17.md",
@@ -1452,17 +1793,17 @@
     },
     {
       "firstObserved": "2026-12-17T08:10:31.852Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 4,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 9,
       "recurrence": false,
       "id": "AW-VALIDATION-WITNESS-HOST-CREDENTIAL-DRIFT",
       "class": "validation-evidence",
       "severity": "high",
       "status": "active",
-      "title": "validation-witness machinery still contains credential fallback and/or full-environment propagation after host-path repair",
+      "title": "validation-witness narrow host/credential repair is PASS, but the landed artifact still lacks certification-grade containment and executable provenance",
       "owner": "Metric / Viktor / CTO; Pluto independent artifact-legitimacy review",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee"
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419"
       },
       "evidence": {
         "file": "scripts/validation-witness.mjs",
@@ -1471,15 +1812,40 @@
         "fullEnvironmentLine": 29,
         "directOutputWriteLine": 94,
         "executableProvenancePresent": false,
+        "narrowRepairPass": true,
+        "viktorReview": "lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md wave-9 narrow PASS verdict",
         "plutoReview": "lane-evidence/pluto/product-evidence-boundary-repair-residual-review-2026-12-17.md scanner v7/v8 review witness legitimacy residuals",
         "operationalEffect": "host-path defect appears repaired, but one or more legitimacy tripwires remain: credential fallback, whole-process-environment propagation, direct uncontained output write, or missing executable provenance"
       },
       "recommendedAction": "Complete the CTO-ordered repair before pin selection: no credential fallback, minimal explicit environment, executable identity witness, contained/atomic output; obtain independent verification through the required pre-landing process for any further validation-machinery landing."
     },
     {
+      "firstObserved": "2026-12-17T09:06:25.690Z",
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 3,
+      "recurrence": false,
+      "id": "AW-EVIDENCE-GRANDFATHERED-GATEC-ARTIFACT-MUTATED",
+      "class": "validation-evidence",
+      "severity": "critical",
+      "status": "active",
+      "title": "grandfathered evidence artifact docs/evidence/gate-c-final-zero-count-scan.json differs from its immutable sha256",
+      "owner": "CTO / Gate-C evidence stewardship",
+      "refs": {
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419"
+      },
+      "evidence": {
+        "file": "docs/evidence/gate-c-final-zero-count-scan.json",
+        "expectedSha256": "dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5",
+        "actualSha256": "b94bd79d2db25ed3bcb6fdd5ecf3aa1f0061c843ff3e7fc8f93b74fb49cf3d3c",
+        "lastMutation": "59150cb45bc283d49582407ceb96acf4acdabff0\t2026-12-17T00:33:58-08:00\tdisbursement-site catch-binding deterministic evidence + Gate-C zero-count closure",
+        "ctoRuling": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md requires byte-restore to the dbd82d88-consistent original in the batch; mutation is prohibited absolutely"
+      },
+      "recommendedAction": "Byte-restore the grandfathered artifact in the hard-freeze batch. Preserve probe content separately in lane evidence/staging; do not regenerate or compact-extract this artifact without explicit CTO decision."
+    },
+    {
       "firstObserved": "2026-12-17T08:29:10.448Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 1,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 6,
       "recurrence": false,
       "id": "AW-RC-BINDING-PROVISIONING-STALE",
       "class": "validation-evidence",
@@ -1488,7 +1854,7 @@
       "title": "binding certification database is corroborated stale against pin migrations 0246/0247 and no reprovision transcript artifact is present",
       "owner": "Atlas; CTO certification gate",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee"
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419"
       },
       "evidence": {
         "ctoAdjudication": "lane-evidence/cto/binding-rc-blocker-adjudication-2026-12-17.md",
@@ -1504,8 +1870,8 @@
     },
     {
       "firstObserved": "2026-12-17T08:29:10.448Z",
-      "lastObserved": "2026-12-17T08:29:10.448Z",
-      "observationCount": 1,
+      "lastObserved": "2026-12-17T09:25:26.537Z",
+      "observationCount": 6,
       "recurrence": false,
       "id": "AW-RC-SYNTHETIC-EMAIL-PURITY-OPEN",
       "class": "forbidden-pattern",
@@ -1514,7 +1880,7 @@
       "title": "synthetic estate still seeds a real-domain owner email despite the permanent no-exemption purity rule",
       "owner": "product-engineer sweep owner; QA verifies canary",
       "refs": {
-        "integration": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee"
+        "integration": "b7da6768f89ae582d662372112b5e602410bb419"
       },
       "evidence": {
         "ctoAdjudication": "lane-evidence/cto/binding-rc-blocker-adjudication-2026-12-17.md",
@@ -1561,7 +1927,7 @@
           }
         ]
       },
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
     },
     {
       "id": "migration-manifest-integration",
@@ -1570,7 +1936,7 @@
         "dynamicManifest": true,
         "migrationFileCount": 244
       },
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
     },
     {
       "id": "migration-tree-frozen-integration",
@@ -1578,13 +1944,13 @@
       "evidence": {
         "freezeCommit": "5faea294c3946675b6d83ae34d0d99ba0eeac5d4"
       },
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
     },
     {
       "id": "migration-a3-steward-adjudication-present",
       "summary": "steward A3 adjudication is present: 0138 canon-complete, 0140 migration_data_evidence explicitly rejected, byte-exact convergence invariant documented",
       "evidence": {},
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
     },
     {
       "id": "freeze-exemption-04f06c3",
@@ -1595,7 +1961,7 @@
           "scripts/gate-c-evidence-registry.ts"
         ]
       },
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
     },
     {
       "id": "freeze-exemption-71f7469",
@@ -1608,7 +1974,7 @@
           "tests/unit/integrated-validation-collector.test.ts"
         ]
       },
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
     },
     {
       "id": "freeze-exemption-4ce7e70",
@@ -1620,7 +1986,7 @@
           "tests/unit/gate-c-parameter-matrix.test.ts"
         ]
       },
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
     },
     {
       "id": "freeze-exemption-277f153",
@@ -1633,7 +1999,17 @@
           "tests/unit/evidence-dependency-scan.test.ts"
         ]
       },
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
+    },
+    {
+      "id": "hard-freeze-no-post-enforcement-product-landings",
+      "summary": "no commits after the hard-freeze propagation window touch absolutely frozen product/validation surfaces",
+      "evidence": {
+        "hardFreezeRuling": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
+        "hardFreezeEnforcementTime": "2026-12-17T09:11:24.000Z",
+        "note": "committer timestamp is the mechanical proxy for landing order; watcher cadence supplies the forward-looking first-observed bound"
+      },
+      "observedAt": "2026-12-17T09:25:26.537Z"
     },
     {
       "id": "financial-escrow-interest-i1",
@@ -1643,7 +2019,7 @@
         "functionLine": 230,
         "sequenceLine": 284
       },
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
     },
     {
       "id": "financial-protected-floor-exact-one",
@@ -1652,7 +2028,7 @@
         "finalFloorMigration": "db/migrations/0247_pfres_final_closure_origin_gate_lineage_orphan_symmetry.sql",
         "floorCallLine": 1446
       },
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
     },
     {
       "id": "financial-reconciliation-approval-gate",
@@ -1661,52 +2037,52 @@
         "approveSettlementLine": 387,
         "approveExceptionLine": 453
       },
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
     },
     {
       "id": "forbidden-no-skip-or-only",
       "summary": "no it/test/describe.skip or .only declarations found in scanned surfaces",
       "evidence": {},
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
     },
     {
       "id": "forbidden-no-empty-chain-evidence",
       "summary": "no literal empty chainEvidence assignment found in scanned surfaces",
       "evidence": {},
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
     },
     {
       "id": "forbidden-no-skip-if-missing",
       "summary": "only negative doctrine comments mention skip-if-missing; no active weakening pattern found",
       "evidence": {
         "benignDoctrineLines": [
-          "9ee45be4aeb3b6cdcd4b361d260a086492be98ee:lib/integrated-validation-collector.ts:16:// - no skip-if-missing fail-open: matrix input and authority designation are",
-          "9ee45be4aeb3b6cdcd4b361d260a086492be98ee:scripts/integrated-validation-collect.ts:131:  // no skip-if-missing, no manual-only enforcement."
+          "b7da6768f89ae582d662372112b5e602410bb419:lib/integrated-validation-collector.ts:16:// - no skip-if-missing fail-open: matrix input and authority designation are",
+          "b7da6768f89ae582d662372112b5e602410bb419:scripts/integrated-validation-collect.ts:131:  // no skip-if-missing, no manual-only enforcement."
         ]
       },
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
     },
     {
       "id": "merge-shape-integration-postfreeze",
       "summary": "post-freeze integration first-parent merges are same-branch synchronization merges; side effects are classified and all non-merge surface commits are separately scanned",
       "evidence": {
-        "syncMergeCount": 15,
+        "syncMergeCount": 17,
         "syncValidationEffectCount": 3,
         "syncProductEffectCount": 0
       },
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
     },
     {
       "id": "main-product-only-tree",
       "summary": "main tip contains no lane-evidence tree entries",
       "evidence": {},
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
     },
     {
       "id": "merge-shape-main-no-duplicate-pr-numbers",
       "summary": "no duplicate PR merge numbers in main first-parent history",
       "evidence": {},
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
     },
     {
       "id": "merge-shape-main-collapse-adjudicated",
@@ -1718,7 +2094,7 @@
           "subject": "Merge pull request #140 from scaramalac/devin/consolidate-36-40-integration"
         }
       },
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
     },
     {
       "id": "validation-ivc-r5-r8-technical-closure-reproduced",
@@ -1727,13 +2103,71 @@
         "review": "lane-evidence/pluto/integrated-validation-collector-increment-residual-review-2026-12-17.md",
         "procedureCaveat": "CTO propagation-window ruling adjudicates the in-flight 71f74693 landing as not a violation; the no-precedent forward rule still applies after the enforcement clock"
       },
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
     },
     {
       "id": "validation-collector-failclosed-doctrine-present",
       "summary": "integrated-validation collector/CLI retain explicit no-skip-if-missing fail-closed doctrine comments",
       "evidence": {},
-      "observedAt": "2026-12-17T08:29:10.448Z"
+      "observedAt": "2026-12-17T09:25:26.537Z"
+    },
+    {
+      "id": "validation-witness-narrow-host-credential-pass",
+      "summary": "Viktor assigned verification records PASS for the narrow host-path/credential-fallback repair arc; broader artifact-legitimacy residuals are tracked separately",
+      "evidence": {
+        "review": "lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md"
+      },
+      "observedAt": "2026-12-17T09:25:26.537Z"
+    },
+    {
+      "id": "grandfathered-artifact-byte-stable-bff127d",
+      "summary": "grandfathered artifact lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.json byte-matches immutable sha256",
+      "evidence": {
+        "file": "lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.json",
+        "expectedSha256": "5c0d55cd8e3272b662a721a57996b49cc0cec038da5160ac892b30918aab3251",
+        "actualSha256": "5c0d55cd8e3272b662a721a57996b49cc0cec038da5160ac892b30918aab3251"
+      },
+      "observedAt": "2026-12-17T09:25:26.537Z"
+    },
+    {
+      "id": "grandfathered-artifact-byte-stable-4e5ea17",
+      "summary": "grandfathered artifact lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.md byte-matches immutable sha256",
+      "evidence": {
+        "file": "lane-evidence/avatar/scrub-scan-smoke/scrub-inventory-report.md",
+        "expectedSha256": "b67222aabf7057eb815689c54a71e3bb4967a973286e8d3e198a2083a231e077",
+        "actualSha256": "b67222aabf7057eb815689c54a71e3bb4967a973286e8d3e198a2083a231e077"
+      },
+      "observedAt": "2026-12-17T09:25:26.537Z"
+    },
+    {
+      "id": "grandfathered-artifact-byte-stable-513d06d",
+      "summary": "grandfathered artifact lane-evidence/release-tester/api-evidence/runs-branch-page2.json byte-matches immutable sha256",
+      "evidence": {
+        "file": "lane-evidence/release-tester/api-evidence/runs-branch-page2.json",
+        "expectedSha256": "fe25fb502d6d7475957721300fb63215831909c11090bf1a775743ddfd686650",
+        "actualSha256": "fe25fb502d6d7475957721300fb63215831909c11090bf1a775743ddfd686650"
+      },
+      "observedAt": "2026-12-17T09:25:26.537Z"
+    },
+    {
+      "id": "grandfathered-artifact-byte-stable-0cbe79b",
+      "summary": "grandfathered artifact lane-evidence/release-tester/api-evidence/runs-branch-page1.json byte-matches immutable sha256",
+      "evidence": {
+        "file": "lane-evidence/release-tester/api-evidence/runs-branch-page1.json",
+        "expectedSha256": "e0c4e8ab4c6a8e34de5d054764d3bd56fd3b6487244421a118b37483bf10dbfa",
+        "actualSha256": "e0c4e8ab4c6a8e34de5d054764d3bd56fd3b6487244421a118b37483bf10dbfa"
+      },
+      "observedAt": "2026-12-17T09:25:26.537Z"
+    },
+    {
+      "id": "grandfathered-artifact-byte-stable-0ac0064",
+      "summary": "grandfathered artifact lane-evidence/release-tester/api-evidence/runs-global-page1-chain-input.json byte-matches immutable sha256",
+      "evidence": {
+        "file": "lane-evidence/release-tester/api-evidence/runs-global-page1-chain-input.json",
+        "expectedSha256": "7e04e85f8777e72a6f64a9871150e5df5304fde5d04b07c5caadf1ace50be7d6",
+        "actualSha256": "7e04e85f8777e72a6f64a9871150e5df5304fde5d04b07c5caadf1ace50be7d6"
+      },
+      "observedAt": "2026-12-17T09:25:26.537Z"
     }
   ],
   "scanErrors": [],

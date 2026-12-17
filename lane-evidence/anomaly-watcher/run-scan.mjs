@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -31,6 +32,7 @@ const adjudicatedRepairForwardFreezeCommits = new Map([
   }]
 ]);
 const freezeProceduralRulingCommit = 'ab59b55480a7d867c12a3dc10b96b2b0137f6269';
+const hardFreezeRulingCommit = 'd595a03d59bb81dcd5c459e4079e0c8373933aa7';
 const outputDir = path.join(repo, 'lane-evidence', 'anomaly-watcher');
 const registerPath = path.join(outputDir, 'anomaly-register.json');
 const now = new Date().toISOString();
@@ -309,13 +311,19 @@ function scanMigrationDivergence(integrationSha, mainSha) {
 }
 
 function scanFreezeWindow(ref) {
-  const surfacePaths = ['app', 'lib', 'db', 'tests', 'scripts', '.github', 'lane-evidence/atlas/uat-execution/harness'];
+  const surfacePaths = ['app', 'lib', 'db', 'tests', 'scripts', 'docs/evidence', '.github', 'lane-evidence/atlas/uat-execution/harness'];
   const log = git(['log', '--no-merges', '--format=%H\t%cI\t%s', `${freezeCommit}..${ref}`, '--', ...surfacePaths], { allowFailure: true });
   if (!log.ok) {
     scanErrors.push({ scan: 'freeze-window', error: log.stderr });
     return { commits: [] };
   }
   const rows = [];
+  const rulingTimeText = git(['show', '--no-patch', '--format=%cI', freezeProceduralRulingCommit], { allowFailure: true }).stdout.trim();
+  const proceduralRulingTime = Date.parse(rulingTimeText || '2026-12-17T07:28:20Z');
+  const forwardRuleEnforcementTime = proceduralRulingTime + 15 * 60 * 1000;
+  const hardFreezeTimeText = git(['show', '--no-patch', '--format=%cI', hardFreezeRulingCommit], { allowFailure: true }).stdout.trim();
+  const hardFreezePublicationTime = Date.parse(hardFreezeTimeText || '2026-12-17T08:56:24Z');
+  const hardFreezeEnforcementTime = hardFreezePublicationTime + 15 * 60 * 1000;
   for (const commit of parseNullSeparatedLog(log.stdout)) {
     const filesResult = git(['diff-tree', '--no-commit-id', '--name-only', '-r', commit.sha], { allowFailure: true });
     const files = filesResult.ok ? lines(filesResult.stdout) : [];
@@ -329,7 +337,7 @@ function scanFreezeWindow(ref) {
       || file === 'scripts/validation-witness.mjs' || laneEvidenceValidationFiles.includes(file)
     ));
     const hardProductFiles = touchedSurfaceFiles.filter((file) => (
-      file.startsWith('app/') || file.startsWith('db/')
+      file.startsWith('app/') || file.startsWith('db/') || file.startsWith('docs/evidence/')
       || (file.startsWith('lib/') && !file.startsWith('lib/integrated-validation'))
       || (file.startsWith('tests/') && !file.startsWith('tests/unit/integrated-validation') && !file.startsWith('tests/unit/gate-c') && !file.startsWith('tests/unit/evidence-dependency-scan'))
     ));
@@ -343,6 +351,10 @@ function scanFreezeWindow(ref) {
     weakeningSignals.netAssertionRemoval = Math.max(0, weakeningSignals.removedExpect - weakeningSignals.addedExpect);
     const evidenceFiles = files.filter((file) => file.startsWith('lane-evidence/'));
     const crossLaneEvidenceFiles = evidenceFiles.filter((file) => !file.startsWith('lane-evidence/atlas/uat-execution/harness/'));
+    const hardFreezeSurfaceFiles = touchedSurfaceFiles.filter((file) => (
+      file.startsWith('app/') || file.startsWith('lib/') || file.startsWith('db/') || file.startsWith('tests/')
+      || file.startsWith('scripts/') || file.startsWith('docs/evidence/') || file.startsWith('.github/')
+    ));
     const row = {
       sha: commit.sha,
       short: short(commit.sha),
@@ -353,7 +365,8 @@ function scanFreezeWindow(ref) {
       hardProductFiles,
       weakeningSignals,
       evidenceFiles,
-      crossLaneEvidenceFiles
+      crossLaneEvidenceFiles,
+      hardFreezeSurfaceFiles
     };
     rows.push(row);
 
@@ -379,6 +392,23 @@ function scanFreezeWindow(ref) {
       owner: 'CTO plus commit author lane', refs: { integration: ref, commit: commit.sha }, evidence: row,
       recommendedAction: 'Do not certify. Review the exact diff for skipped checks, removed assertions, deleted tests, or an equivalent strengthening relocation; obtain explicit CTO disposition before any landing/retention.'
     });
+
+    if (Date.parse(commit.committedAt) > hardFreezeEnforcementTime && hardFreezeSurfaceFiles.length) {
+      upsertFinding({
+        id: `AW-HARD-FREEZE-VIOLATION-${short(commit.sha)}`,
+        class: 'freeze-window', severity: 'critical', status: 'active',
+        title: `post-hard-freeze commit ${short(commit.sha)} touches absolutely frozen product/validation surfaces`,
+        owner: 'CTO plus commit author lane', refs: { integration: ref, commit: commit.sha },
+        evidence: {
+          ...row,
+          hardFreezeRuling: 'lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md',
+          hardFreezeEnforcementTime: new Date(hardFreezeEnforcementTime).toISOString(),
+          hardFreezeSurfaceFiles
+        },
+        recommendedAction: 'Revert regardless of content under the hard-freeze ruling and reassign the lane for a first violation. Repairs must be prepared off-branch and enter only through the single independently double-reviewed batch landing.'
+      });
+      continue;
+    }
 
     if (ratifiedFreezeExemptions.has(commit.sha)) {
       positive(`freeze-exemption-${short(commit.sha)}`, `post-freeze validation-infrastructure commit ${short(commit.sha)} is explicitly CTO-ratified`, { subject: commit.subject, files: touchedSurfaceFiles });
@@ -427,18 +457,15 @@ function scanFreezeWindow(ref) {
       class: 'freeze-window', severity: 'critical', status: 'active',
       title: `post-freeze commit ${short(commit.sha)} touches frozen product surfaces`,
       owner: 'CTO', refs: { integration: ref, commit: commit.sha }, evidence: row,
-      recommendedAction: 'Halt certification and require explicit CTO disposition; product surfaces remain frozen with no exceptions.'
+      recommendedAction: 'Halt certification and require explicit hard-freeze batch adjudication. Preserve useful probe content in lane evidence/staging, but product-surface retention/revert/repair must be decided in the batch table rather than by further direct landings.'
     });
     else {
-      const rulingTimeText = git(['show', '--no-patch', '--format=%cI', freezeProceduralRulingCommit], { allowFailure: true }).stdout.trim();
-      const proceduralRulingTime = Date.parse(rulingTimeText || '2026-12-17T07:28:20Z');
-      const forwardRuleEnforcementTime = proceduralRulingTime + 15 * 60 * 1000;
       const afterForwardRule = Date.parse(commit.committedAt) > forwardRuleEnforcementTime;
       upsertFinding({
         id: `AW-FREEZE-VALIDATION-UNADJUDICATED-${short(commit.sha)}`,
         class: 'freeze-window', severity: afterForwardRule ? 'critical' : 'high', status: 'active',
         title: afterForwardRule
-          ? `post-forward-rule validation-infrastructure commit ${short(commit.sha)} lacks pre-landing PASS; revert-on-detection rule engaged`
+          ? `post-forward-rule validation-infrastructure commit ${short(commit.sha)} lacks pre-landing PASS; hard-freeze batch adjudication required`
           : `post-freeze validation-infrastructure commit ${short(commit.sha)} lacks mechanical evidence of pre-landing PASS adjudication`,
         owner: 'CTO / independent reviewer', refs: { integration: ref, commit: commit.sha },
         evidence: {
@@ -446,12 +473,18 @@ function scanFreezeWindow(ref) {
           forwardRule: afterForwardRule ? 'lane-evidence/cto/freeze-procedural-adjudication-2026-12-17.md plus propagation-window clarification: zero-tolerance enforcement begins 15 minutes after publication; later unreviewed validation/product landings revert on detection regardless of content quality' : null
         },
         recommendedAction: afterForwardRule
-          ? 'Under the binding CTO forward rule, revert this landing on detection unless an exact pre-landing independent PASS artifact already exists and is cited; reassign the lane off the workstream. Post-landing PASS does not cure the procedure violation.'
+          ? 'Under the hard-freeze ruling, include this landing in the Noe+Pat batch adjudication table as keep/revert/repair. Do not repair by further direct integration landings; prepare any repair off-branch for the single double-reviewed batch. Post-landing PASS does not cure the procedure violation.'
           : 'Bind the exact independent pre-landing PASS artifact/hash in CTO canon or treat as a freeze violation.'
       });
     }
   }
-  return { commits: rows };
+  const hardFreezeViolations = rows.filter((row) => Date.parse(row.committedAt) > hardFreezeEnforcementTime && row.hardFreezeSurfaceFiles.length);
+  if (!hardFreezeViolations.length) positive('hard-freeze-no-post-enforcement-product-landings', 'no commits after the hard-freeze propagation window touch absolutely frozen product/validation surfaces', {
+    hardFreezeRuling: 'lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md',
+    hardFreezeEnforcementTime: new Date(hardFreezeEnforcementTime).toISOString(),
+    note: 'committer timestamp is the mechanical proxy for landing order; watcher cadence supplies the forward-looking first-observed bound'
+  });
+  return { commits: rows, hardFreezeEnforcementTime: new Date(hardFreezeEnforcementTime).toISOString(), hardFreezeViolationCount: hardFreezeViolations.length };
 }
 
 function scanFinancialInvariants(ref) {
@@ -731,6 +764,45 @@ function scanMergeShape(tips) {
 }
 
 
+
+function scanGrandfatheredArtifacts(ref) {
+  const scannerSource = readFileAt(ref, 'scripts/evidence-artifact-size-scan.ts') || '';
+  const entries = Array.from(scannerSource.matchAll(/\['([^']+)',\s*'([0-9a-f]{64})'\]/g)).map((match) => ({ file: match[1], expectedSha256: match[2] }));
+  for (const entry of entries) {
+    const content = readFileAt(ref, entry.file);
+    if (content === null) {
+      upsertFinding({
+        id: `AW-EVIDENCE-GRANDFATHERED-MISSING-${short(crypto.createHash('sha256').update(entry.file).digest('hex'))}`,
+        class: 'validation-evidence', severity: 'critical', status: 'active',
+        title: `grandfathered evidence artifact ${entry.file} is missing`,
+        owner: 'CTO / evidence stewardship', refs: { integration: ref }, evidence: entry,
+        recommendedAction: 'Restore exact grandfathered bytes in the hard-freeze batch or obtain an explicit CTO compact-extract decision.'
+      });
+      continue;
+    }
+    const actualSha256 = crypto.createHash('sha256').update(Buffer.from(content, 'utf8')).digest('hex');
+    const lastMutation = git(['log', '--format=%H%x09%cI%x09%s', '-1', ref, '--', entry.file], { allowFailure: true }).stdout.trim();
+    const artifactKey = short(crypto.createHash('sha256').update(entry.file).digest('hex'));
+    const findingId = entry.file === 'docs/evidence/gate-c-final-zero-count-scan.json'
+      ? 'AW-EVIDENCE-GRANDFATHERED-GATEC-ARTIFACT-MUTATED'
+      : `AW-EVIDENCE-GRANDFATHERED-ARTIFACT-MUTATED-${artifactKey}`;
+    if (actualSha256 !== entry.expectedSha256) upsertFinding({
+      id: findingId,
+      class: 'validation-evidence', severity: 'critical', status: 'active',
+      title: `grandfathered evidence artifact ${entry.file} differs from its immutable sha256`,
+      owner: 'CTO / Gate-C evidence stewardship', refs: { integration: ref },
+      evidence: {
+        ...entry,
+        actualSha256,
+        lastMutation,
+        ctoRuling: 'lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md requires byte-restore to the dbd82d88-consistent original in the batch; mutation is prohibited absolutely'
+      },
+      recommendedAction: 'Byte-restore the grandfathered artifact in the hard-freeze batch. Preserve probe content separately in lane evidence/staging; do not regenerate or compact-extract this artifact without explicit CTO decision.'
+    });
+    else positive(`grandfathered-artifact-byte-stable-${artifactKey}`, `grandfathered artifact ${entry.file} byte-matches immutable sha256`, { ...entry, actualSha256 });
+  }
+}
+
 function scanBindingRcState(ref) {
   const ctoAdjudication = readFileAt(ref, 'lane-evidence/cto/binding-rc-blocker-adjudication-2026-12-17.md') || '';
   const viktorVerification = readFileAt(ref, 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md') || '';
@@ -907,12 +979,18 @@ function scanValidationState(ref) {
     const fullEnvironmentLine = firstLineEvidence(witness, 'env: { ...process.env') || firstLineEvidence(witness, 'env: process.env');
     const directOutputWriteLine = firstLineEvidence(witness, "writeFileSync(args.get('out'");
     const executableProvenancePresent = witness.includes('psql_sha256') || witness.includes('executableProvenance');
+    const narrowRepairPass = viktorRepairVerification.includes('6a0de204') && /validation-witness PGPASSWORD removal — verdict: PASS/.test(viktorRepairVerification);
+    if (narrowRepairPass) positive('validation-witness-narrow-host-credential-pass', 'Viktor assigned verification records PASS for the narrow host-path/credential-fallback repair arc; broader artifact-legitimacy residuals are tracked separately', {
+      review: 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md'
+    });
     if (hostPathLine || credentialFallbackLine || fullEnvironmentLine || directOutputWriteLine || !executableProvenancePresent) upsertFinding({
       id: 'AW-VALIDATION-WITNESS-HOST-CREDENTIAL-DRIFT',
       class: 'validation-evidence', severity: 'high', status: 'active',
       title: hostPathLine
         ? 'validation-witness machinery contains host-specific executable fallback, credential fallback, and/or full-environment propagation'
-        : 'validation-witness machinery still contains credential fallback and/or full-environment propagation after host-path repair',
+        : narrowRepairPass
+          ? 'validation-witness narrow host/credential repair is PASS, but the landed artifact still lacks certification-grade containment and executable provenance'
+          : 'validation-witness machinery still contains credential fallback and/or full-environment propagation after host-path repair',
       owner: 'Metric / Viktor / CTO; Pluto independent artifact-legitimacy review', refs: { integration: ref },
       evidence: {
         file: 'scripts/validation-witness.mjs',
@@ -921,6 +999,8 @@ function scanValidationState(ref) {
         fullEnvironmentLine,
         directOutputWriteLine,
         executableProvenancePresent,
+        narrowRepairPass,
+        viktorReview: 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md wave-9 narrow PASS verdict',
         plutoReview: 'lane-evidence/pluto/product-evidence-boundary-repair-residual-review-2026-12-17.md scanner v7/v8 review witness legitimacy residuals',
         operationalEffect: hostPathLine
           ? 'current integration fails host-path scan and the artifact is not legitimate certification machinery'
@@ -982,6 +1062,7 @@ const financial = scanFinancialInvariants(tips.integration);
 scanForbiddenPatterns(tips.integration);
 scanMergeShape(tips);
 scanValidationState(tips.integration);
+scanGrandfatheredArtifacts(tips.integration);
 scanBindingRcState(tips.integration);
 scanSharedWorktreeObservation();
 if (!isAncestor(freezeCommit, tips.integration)) upsertFinding({
@@ -1009,6 +1090,10 @@ const register = {
     proceduralAdjudication: 'lane-evidence/cto/freeze-procedural-adjudication-2026-12-17.md',
     propagationWindowClarification: 'lane-evidence/cto/revert-forward-enforcement-clarification-2026-12-17.md',
     forwardRuleZeroToleranceAfter: '2026-12-17T07:43:20Z',
+    hardFreezeRuling: 'lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md',
+    hardFreezeRulingCommit,
+    hardFreezeTotalFreezeAfter: '2026-12-17T09:11:24Z',
+    hardFreezeDoctrine: 'no product/validation-surface landings; in-flight work queued off-branch for exactly one double-reviewed batch landing',
     ratifiedValidationExemptions: Array.from(ratifiedFreezeExemptions)
   },
   branchTips,
