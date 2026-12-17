@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "helper_body_drift",
+    "helperId": "settlement-floor-lifecycle-actions.createContractFreightFixture",
+    "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+    "line": null,
+    "detail": "normalized helper body sha256 bceda6369658da40b148cdbe5474800ce79c44d3aeced75f0596a8d0e0c36309 does not match pinned 1db836d14d602cf74d4cdaa1ec8b4fac9bf4487579014bfea1d0838124afdeff; semantic drift in a registered arrangement helper require"
+  },
+  {
+    "kind": "unapproved_email_domain",
+    "helperId": "settlement-floor-lifecycle-actions.createContractFreightFixture",
+    "file": "tests/unit/settlement-floor-lifecycle-actions.test.ts",
+    "line": null,
+    "detail": "email domain 'example.invalid' appears in helper body but is not in the approved matrix set; arrangement identities must remain reserved synthetic domains"
+  }
+]

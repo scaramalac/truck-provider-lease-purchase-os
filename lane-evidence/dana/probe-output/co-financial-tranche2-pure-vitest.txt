@@ -1,0 +1,101 @@
+command: npx vitest run tests/unit/financial-engine.test.ts tests/unit/rob-ancillary-scope-totals.test.ts tests/unit/performance-analytics.test.ts tests/unit/datatruck-csv.test.ts tests/unit/integration-provider-contracts.test.ts tests/unit/integration-contract-runner.test.ts tests/unit/integration-reconciliation-edge-cases.test.ts --reporter=verbose
+utc: 2026-12-17T18:21:43Z
+head: d071f608e2853bc8529f1a2ddd5c8f61d276bb0c
+productDiffFromTranche1Baseline: 0 files
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > preserves canonical per-program profitability baselines 171ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > preserves 5/5/5 fleet separation baselines 156ms
+ ✓ tests/unit/rob-ancillary-scope-totals.test.ts > ancillary headline totals scope > excludes pending and rejected service economics from every portfolio headline total 358ms
+ ✓ tests/unit/rob-ancillary-scope-totals.test.ts > ancillary headline totals scope > keeps non-approved opportunity in the unapproved bucket instead of the headline 76ms
+ ✓ tests/unit/rob-ancillary-scope-totals.test.ts > ancillary headline totals scope > classifies legacy-modeled services into explicit legacy buckets without double-counting them 6ms
+ ✓ tests/unit/rob-ancillary-scope-totals.test.ts > ancillary headline totals scope > marks includedInModel false for pending and rejected services 2ms
+ ✓ tests/unit/rob-ancillary-scope-totals.test.ts > ancillary headline totals scope > excludes non-approved services from entityCatalogAmounts headline earnings 8ms
+ ✓ tests/unit/rob-ancillary-scope-totals.test.ts > ancillary headline totals scope > does not raise program profitability for pending-approval catalog services 16ms
+ ✓ tests/unit/rob-ancillary-scope-totals.test.ts > ancillary headline totals scope > preserves per-service economics even when excluded from headline totals 2ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > preserves trailer-inclusive contractor comparison baselines 61ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > models supplemental IFTA and physical damage assumptions separately from government pass-throughs 705ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > integrates enabled catalog services without double-counting legacy services and separates entity economics 66ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > uses carrier operating profit after applicable incremental expenses for the target assessment and exposes a profit bridge 3ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > gates Indiana relocation economics as not used while retaining inactive machinery 7ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > rejects invalid fleet sizes rather than fabricating financial projections 8ms
+ ✓ tests/unit/financial-engine.test.ts > shared financial calculation engine regression cases > charts sensitivity from the shared engine rather than hard-coded outputs 15ms
+ ✓ tests/unit/integration-contract-runner.test.ts > synthetic integration contract runner > runs health, supported transfer, and reconciliation checks for every Phase 14 provider 75ms
+ ✓ tests/unit/integration-contract-runner.test.ts > synthetic integration contract runner > retries retryable operation results with capped application-owned delays 2ms
+ ✓ tests/unit/integration-contract-runner.test.ts > synthetic integration contract runner > does not retry permanent operation failures 2ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > declares mock-only capabilities without production activation or writeback 194ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > pulls deterministic synthetic fixture records with control totals and cursors 64ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > rejects operations outside declared capabilities instead of inventing provider behavior 5ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > fails closed outside synthetic development use 24ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > reconciles matching and mismatched control totals explicitly 43ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > accepts accounting pushes as deterministic synthetic acknowledgements only 32ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > declares the exact fuel-card provider capability contract 84ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > simulates electronic-signature send-envelope pushes and pulls envelope status records 76ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > detects electronic-signature legal-state reconciliation diffs without mutating either side 29ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > validates synthetic HMAC webhook fixtures and rejects tampered bodies 186ms
+ ✓ tests/unit/integration-reconciliation-edge-cases.test.ts > integration reconciliation edge-case suite > rejects duplicate CSV headers instead of collapsing ambiguous fields 87ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > B-1 positive control: signed-then-withdrawn consent produces exactly the governed diff, never auto-applied 17ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > B-1 positive control: signed with current affirmative consent reconciles clean 38ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > B-1 fail-closed classes: expired, unprojected, and unconfirmed consent each surface governed diffs on signed evidence 61ms
+ ✓ tests/unit/integration-reconciliation-edge-cases.test.ts > integration reconciliation edge-case suite > reconciles exact partial cursor windows and rejects the wrong same-size window 58ms
+ ✓ tests/unit/integration-reconciliation-edge-cases.test.ts > integration reconciliation edge-case suite > detects reordered provider events through control-total reconciliation even when record count is unchanged 21ms
+ ✓ tests/unit/integration-reconciliation-edge-cases.test.ts > integration reconciliation edge-case suite > does not confuse TMS contractor identity with fuel-card cardholder identity across providers 40ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > B-1 hardening: granted consent with unprojected or false intent fails closed, and unrecognized consent actions never reconcile clean 48ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > B-1 evidence classification: unsigned envelopes on withdrawn consent reconcile clean; provider-side evidence triggers consent verification 35ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > fuel-card positive control: one election-linked and one unlinked deduction produces exactly one diff without opt-in 31ms
+ ✓ tests/unit/datatruck-csv.test.ts > Datatruck CSV adapter foundation > parses quoted commas and escaped quotes 99ms
+ ✓ tests/unit/integration-reconciliation-edge-cases.test.ts > integration reconciliation edge-case suite > reports contradictory electronic-signature composite identifiers instead of matching on any single identifier 48ms
+ ✓ tests/unit/integration-reconciliation-edge-cases.test.ts > integration reconciliation edge-case suite > reports duplicate provider envelopes competing for the same legal document state 34ms
+ ✓ tests/unit/integration-reconciliation-edge-cases.test.ts > integration reconciliation edge-case suite > requires explicitly granted affirmative consent and confirmed intent on signed evidence 33ms
+ ✓ tests/unit/integration-reconciliation-edge-cases.test.ts > integration reconciliation edge-case suite > requires exact TMS revision, amount, load, dispatch, and contractor identity rather than silently accepting missing linkage fields 41ms
+ ✓ tests/unit/integration-reconciliation-edge-cases.test.ts > integration reconciliation edge-case suite > rejects TMS settlement projections at the wrong dispatch or contractor grain 30ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > does not allow a request payload flag to disable fuel election reconciliation 21ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > rejects fuel-card election linkage at the wrong contractor or service grain 22ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > accepts a complete exact fuel election-linkage projection as reconciled evidence only 32ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > rejects fuel deduction linkage without signed affirmative election evidence 2ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > rejects fuel deduction linkage when settlement and provider amounts differ 26ms
+ ✓ tests/unit/datatruck-csv.test.ts > Datatruck CSV adapter foundation > validates entity-specific required fields and integer cents 118ms
+ ✓ tests/unit/integration-reconciliation-edge-cases.test.ts > integration reconciliation edge-case suite > rejects duplicate TMS settlement-import projections instead of selecting one silently 29ms
+ ✓ tests/unit/integration-reconciliation-edge-cases.test.ts > integration reconciliation edge-case suite > rejects duplicate provider settlement exports competing for the same settlement identity 34ms
+ ✓ tests/unit/integration-reconciliation-edge-cases.test.ts > integration reconciliation edge-case suite > rejects malformed rows inside a TMS settlement projection instead of silently dropping them 34ms
+ ✓ tests/unit/datatruck-csv.test.ts > Datatruck CSV adapter foundation > rejects unsupported entity types fail closed 39ms
+ ✓ tests/unit/datatruck-csv.test.ts > Datatruck CSV adapter foundation > calculates control totals without rounding floating point values 52ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > rejects fuel deduction linkage when the settlement amount is absent 29ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > rejects malformed rows inside a fuel linkage projection instead of silently dropping them 18ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > rejects orphan fuel settlement linkage rows that have no derived provider transaction 20ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > rejects fuel settlement linkage rows missing their provider transaction identity 17ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > rejects duplicate fuel election-linkage projections as ambiguous instead of selecting one silently 33ms
+ ✓ tests/unit/datatruck-csv.test.ts > Datatruck CSV adapter foundation > rejects unclosed quoted fields instead of swallowing records 44ms
+ ✓ tests/unit/datatruck-csv.test.ts > Datatruck CSV adapter foundation > rejects malformed quotes and inconsistent record width 3ms
+ ✓ tests/unit/datatruck-csv.test.ts > Datatruck CSV adapter foundation > validates dates, mileage precision, accessorial cents, and email format 5ms
+ ✓ tests/unit/datatruck-csv.test.ts > Datatruck CSV adapter foundation > keeps the governed lifecycle fixture private, hash-pinned, synthetic, and valid 60ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > freezes Datatruck fixture records so pull consumers cannot tamper reconciliation evidence 2ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > detaches Datatruck reconciliation evidence from later fixture object mutation 22ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > fails Datatruck reconciliation closed on malformed cursors instead of throwing outside the adapter result 20ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > keeps Datatruck control totals scoped to the exact selected entity window 67ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > detects control-total tampering during reconciliation 17ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > replays adapter pull and reconciliation operations idempotently 49ms
+ ✓ tests/unit/datatruck-csv.test.ts > Datatruck CSV adapter foundation > requires in-file delivery evidence lineage for freight rows 25ms
+ ✓ tests/unit/datatruck-csv.test.ts > Datatruck CSV adapter foundation > fails settlement-line rows closed until settlement import processing exists 18ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > replays identical idempotent operations and rejects key reuse for changed requests 50ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > does not memoize retryable failures, so the same key can retry and succeed 20ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > serializes concurrent same-key execution in the development store 38ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > uses bounded application-owned retry decisions 21ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > declares the exact provider-neutral TMS capability contract 46ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > pulls generic TMS dispatch, load, and settlement fixture records with control totals 72ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > reconciles TMS settlement-import projections as read-only diffs that are never auto-applied 164ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > surfaces settlement control-totals mismatch as a diff and never auto-applies it 72ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > reference implementation mapping covers every generic TMS entity type and conforms to declared vendor capabilities 62ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > reference implementation conformance fails closed when a vendor capability is missing 2ms
+ ✓ tests/unit/integration-provider-contracts.test.ts > Phase 14 synthetic integration provider contracts > replays TMS pulls idempotently without duplicating settlement evidence 62ms
+ ✓ tests/unit/performance-analytics.test.ts > performance profitability analytics > calculates deterministic Pearson correlations and insufficient-data states 372ms
+ ✓ tests/unit/performance-analytics.test.ts > performance profitability analytics > generates escaped CSV and structurally valid XLSX report bytes 1229ms
+ ✓ tests/unit/performance-analytics.test.ts > performance profitability analytics > keeps forecast benefit components separate from actual profit 59ms
+
+ Test Files  7 passed (7)
+      Tests  87 passed (87)
+   Start at  10:23:12
+   Duration  64.34s (transform 70%, import 21%, tests 5%, worker 4%)
+
+exit:0
