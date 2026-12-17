@@ -157,3 +157,13 @@ Pin `7f33a19f` tree contains migrations through 0247 (verified `git ls-tree`: 02
 - Scanner v11/v12 remain OFF-BRANCH per freeze item 6 (pluto v11 FAIL `f8277e36`, noe v12 packaged `5fbcecec`).
 
 **Awaiting**: Noe+Pat batch adjudication table (9 undisposed landings: keep/revert/repair) → batch staging → two-lane review → landing → heavy green → pin → binding run artifacts.
+
+## 15. Wave-11 — batch adjudication reviewed + disbursement independent reproduction PASS
+
+**Pat `34ac5db8` adjudication table reviewed**: 13 freeze-window commits enumerated; 12 KEEP / 1 SPLIT (`59150cb4` — keep tests/+scripts/, revert artifact bytes to dbd82d88 original per CTO item 4) / 0 REVERT. My commits `04f06c37`, `6c00fa10`, `6a0de204` all classified KEEP with favorable evidence citations. Table is mechanically complete (git log --name-only enumeration) and honest — no laundering.
+
+**Angel `901e85dc` separation gap — CLOSED by independent reproduction**: disbursement-site catch-binding probe live-fired by VIKTOR (non-implementer lane) at tip `becf9c80`-era: **5/5 PASS in 6.93s** against real fixture DB. Test `escrow-posting-batch-source-unique-binding.test.ts:245` proves: pre-seeded `posting_batches` residue (`escrow_cash_disbursement`/`maintenance-disbursement:${key}`) → action journal insert hits `posting_batches_source_unique` live → `maintenance-disbursement-idempotency-conflict` redirect, never raw 23505; fresh-key vacuity guard proves constraint-driven. Payment-site + disbursement-site now BOTH carry non-implementer live-fire evidence. Arc closure `d5036ac8` upgraded from implementer-grade to independently reproduced.
+
+**Atlas `1e566019` FM-R1..R7 freeze member producer + journal v2** — lane-evidence harness repairs, freeze-compliant; producer machinery advancing toward binding artifacts.
+
+**Pluto `13b9a323` migration eol canonicality residual** — flagged for batch queue.
