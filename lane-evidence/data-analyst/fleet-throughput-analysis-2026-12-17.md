@@ -1,25 +1,26 @@
 # Data Analyst — fleet throughput and evidence-quality analysis
 
-**Generated:** 2026-12-17T02:55Z (manual analysis of machine outputs).  
-**Integration analysis pin:** `origin/devin/phase11-ancillary-election-consent` = `dfd1b8fa38d2da7475cd768843290a093f701bfe` (`lane-evidence(code-health): orphan PR independent verification input — all 9 close dispositions corroborated`).  
-**Main pin:** `f1ee1337501dbfedb87116c0111a8ea04c7d33d0` after consolidation PR #140.  
-**Window:** rolling 24h ending at the GitHub/API capture, effectively 2026-12-16T02:29:53Z through 2026-12-17T02:30:36Z.
+**Generated:** 2026-12-17T06:30Z analysis window.
+**Integration analysis pin:** `71f06d49b59e04af6c93810161dfbff8f449061e` (`lane-evidence(metric): EDGE-1 scale re-measurement — 4.3x speedup, bit-identical output on v2 dataset`).
+**Main pin:** `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`, consolidation PR #140; main is still an integration surface, not a certified release surface.
+**Rolling measurement window:** 2026-12-16T06:16:42Z through 2026-12-17T06:16:42Z.
+**Canon cutoff:** `71f06d49b59e04af6c93810161dfbff8f449061e` (2026-12-17T05:41:30Z committer time). Later canon does not invalidate this cutoff-pinned analysis.
 
 This is content analysis over metric-lane machinery, not a replacement for that machinery. Machine outputs are preserved in:
 
 - `lane-evidence/data-analyst/fleet-throughput-2026-12-17.json`
 - `lane-evidence/data-analyst/evidence-quality-distribution-2026-12-17.json`
-- `lane-evidence/data-analyst/github-pr-inventory-2026-12-17T023036Z.json`
-- `lane-evidence/data-analyst/metric-daily-report-input-2026-12-17T023027Z.json`
+- `lane-evidence/data-analyst/github-pr-inventory-2026-12-17T061642Z.json`
+- `lane-evidence/data-analyst/metric-daily-report-input-2026-12-17T061838Z.json`
 
 ## 1. Executive readout
 
-1. **Merge throughput is now real and high, but it is consolidation throughput, not certification throughput.** 34 PRs merged to `main` in the rolling 24h, all after the merge train started at 2026-12-17T00:00Z. That is 1.42 merged PRs/hour over 24h and 13.55 merges/elapsed hour during the first 2.51 train hours.
-2. **The original chain bottleneck is substantially cleared.** Merge order was #2–#28, then #35, #29–#34, and consolidation #140 for the #36–#40 tail. The first hard stall was #27 (33.95 minutes maximum inter-merge gap), matching the CTO-designated conflict checkpoint.
-3. **The remaining merge surface is small but not done.** 10 PRs remain open: reverse-direction/integration-head PR #41 (`base=devin/phase11-evidence-approval-primitives`, `head=devin/phase11-ancillary-election-consent`) plus nine orphan PRs. Noe's machine adjudication marks all nine orphans `CLOSE-AS-SUPERSEDED`; code-health's latest tip subject says all nine close dispositions were independently corroborated. CTO still owns the actual close decision.
-4. **Raw integration-branch velocity remains evidence-dominated.** 798 commits landed in 24h (33.23/hour). 634 (79.4%) were evidence-only, 128 (16.0%) product-or-repo-only, and 36 (4.5%) mixed. Do not interpret 798 commits as product throughput.
-5. **Evidence density is mechanically strong, but evidence economics and capture hygiene remain risk.** Of 718 newly added lane-evidence files, 60.2% were tier-A high mechanical density and only 1 file was tier-D narrative-only by the lane's heuristic. However 40 artifacts exceeded the probe's oversize threshold, 112 files were binary captures, and moving-reference terms appear in 121 files. These are hygiene flags, not proof of bad evidence.
-6. **Metric-lane verification volume needs semantic discounting.** The machinery counted 308 verification-pattern artifacts. That is a useful activity signal, but it is not 308 independently verified behaviors; it includes scripts, probes, reviews, and artifacts whose filenames match validation patterns.
+1. **The merge-train burst was real, but it is finished burst throughput rather than a sustained merge rate.** 34 PR merge events reached `main` between 00:00:50Z and 02:07:37Z, covering original chain positions #2–#40 with #36–#40 represented through consolidation #140. That is 16.1 merge events/hour during the 2.11-hour active burst, 1.42/hour when averaged over the rolling 24h, and zero additional PR merges in the approximately 4.15 hours after #140 as of the 06:16Z capture.
+2. **The original chain bottleneck remains substantially cleared, but the residual PR surface is unchanged.** 10 PRs remain open: reverse-direction/integration-head PR #41 plus nine orphan PRs. The inventory payload is unchanged except for an `updated_at` touch on #41; there were no new merges or closures since the 02:30Z capture. Noe/code-health adjudications still support close-as-superseded for the nine orphans, while CTO owns the actual close decision.
+3. **Integration-branch operational velocity increased further.** 924 commits landed in the rolling 24h (38.5 commits/hour), up from 798 in the 02:30Z analysis window. 749 (81.1%) were evidence-only, 125 (13.5%) product-or-repo-only, and 50 (5.4%) mixed. Raw commits remain operational activity, not product throughput.
+4. **Evidence density remains mechanically strong, with persistent economics/hygiene risk.** Of 793 newly added lane-evidence files, 482 (60.8%) were tier-A high mechanical density, 88 (11.1%) tier-B, 111 (14.0%) tier-C, 2 (0.3%) tier-D, 106 (13.4%) binary captures, and 4 (0.5%) operational heartbeats. Hygiene flags: 34 oversize artifacts, 139 files with moving-reference terms, 38 with literal backslash-`r` sequences, and 1 file with actual committed carriage-return bytes.
+5. **Metric-lane verification volume requires semantic discounting.** The refreshed metric input counts 340 verification-pattern artifacts, 14 active lanes, 5 stale lanes, 1 silent lane, and 13 blocker lines. These are useful activity signals, but filename matches and heartbeat keyword hits are not counts of independently verified behaviors or currently open blockers.
+6. **Certification posture improved materially but remains blocked at final-candidate selection.** Exact heavy validation is green at `e0c1fe1`, `a0f1b66`, `4ce7e70`, and `a5592a3`; however Pluto's controlling correction is that exact green is necessary evidence, not sufficient final-candidate certification. IVC, SE-R3, Gate-C residual evasions, scanner-surface doctrine, signature-envelope residuals, settlement-test isolation, freeze disposition, final candidate selection, and controlled immutable pin-ref execution remain open.
 
 ## 2. Merge-rate analysis
 
@@ -33,14 +34,15 @@ This is content analysis over metric-lane machinery, not a replacement for that 
 | closed unmerged at capture | 12 |
 | merged in rolling 24h | 34 |
 | rolling-24h merge rate | 1.42 merges/hour |
-| train window measured | 2026-12-17T00:00:00Z–2026-12-17T02:30:36Z |
-| train merges in that elapsed window | 34 |
-| train merge rate | 13.55 merges/elapsed hour |
 | first train merge | #2 at 2026-12-17T00:00:50Z |
 | last observed train merge | #140 at 2026-12-17T02:07:37Z |
+| active burst duration | 2.11 hours |
+| active-burst merge rate | 16.1 merge events/hour |
+| since-midnight average at capture | 5.42 merges/elapsed hour |
 | median inter-merge gap | 0.683 minutes |
 | mean inter-merge gap | 3.842 minutes |
 | maximum inter-merge gap | 33.95 minutes |
+| merges after #140 before capture | 0 |
 
 Merged PR sequence:
 
@@ -60,52 +62,54 @@ Open PRs at capture:
 - The train achieved the owner's intended break in the multi-day consolidation stall. Before 2026-12-17T00:00Z there were zero merges in the same rolling 24h window.
 - The ordering anomaly (#35 before #29–#34) is consistent with the cascading conflict-resolution shape documented in CTO/Noe canon, not a measurement error.
 - #140 is a consolidation merge for the #36–#40 tail, so counting “34 PRs” overstates the number of independently reviewable original units by one consolidation wrapper while understating the number of logical units contained in that wrapper. For management reporting, use both counts: **34 merge events**, covering original-chain positions #2–#40 with #36–#40 represented through consolidation #140.
-- Merge rate must not be read as release readiness. CTO canon explicitly treats `main` as an integration surface during G0 and requires exact integrated validation before certification (`lane-evidence/cto/merge-train-validation-gating-addendum-2026-12-17.md`).
+- The merge burst has not continued after consolidation. A daily report should say **burst consolidation completed through #140; no subsequent PR throughput yet**, not “the fleet is merging 16 PRs/hour.”
+- Merge rate must not be read as release readiness. CTO canon explicitly treats `main` as an integration surface during G0 and requires exact integrated validation before certification.
 
 ## 3. Commit velocity per lane
 
 ### Verified measurements
 
-The probe parsed all 798 integration commits in the same rolling window and classified each as evidence-only, product-or-repo-only, or mixed by touched paths. Lane attribution uses explicit lane prefixes first, then exactly-one touched evidence lane; otherwise it remains `shared/unknown`.
+The probe parsed all 924 integration commits in the rolling window and classified each as evidence-only, product-or-repo-only, or mixed by touched paths. Lane attribution uses explicit lane prefixes first, then exactly-one touched evidence lane; otherwise it remains `shared/unknown`.
 
 | Lane/attribution | Total commits | Evidence-only | Product-touching* |
 |---|---:|---:|---:|
-| noe | 200 | 200 | 0 |
-| shared/unknown | 109 | 0 | 109 |
-| angel | 87 | 87 | 0 |
-| atlas | 77 | 64 | 13 |
-| pluto | 59 | 59 | 0 |
-| cto | 49 | 47 | 2 |
-| viktor | 39 | 36 | 3 |
-| arsen | 30 | 23 | 7 |
-| alva | 28 | 27 | 1 |
-| code-health | 20 | 11 | 9 |
-| gino | 16 | 16 | 0 |
-| metric | 12 | 5 | 7 |
-| release-tester | 11 | 11 | 0 |
-| qa | 11 | 11 | 0 |
-| qa-engineer | 11 | 3 | 8 |
-| data-analyst | 10 | 10 | 0 |
-| devin-coach | 10 | 10 | 0 |
+| noe | 245 | 239 | 6 |
+| pluto | 110 | 107 | 3 |
+| shared/unknown | 105 | 0 | 105 |
+| atlas | 84 | 72 | 12 |
+| angel | 79 | 79 | 0 |
+| cto | 55 | 52 | 3 |
+| arsen | 37 | 30 | 7 |
+| viktor | 35 | 35 | 0 |
+| alva | 32 | 31 | 1 |
+| code-health | 22 | 12 | 10 |
+| metric | 20 | 12 | 8 |
+| release-tester | 13 | 9 | 4 |
+| gino | 12 | 12 | 0 |
+| data-analyst | 12 | 12 | 0 |
+| qa | 12 | 12 | 0 |
+| devin-coach | 11 | 11 | 0 |
+| qa-engineer | 11 | 1 | 10 |
 | product-engineer | 9 | 9 | 0 |
-| compliance | 5 | 3 | 2 |
-| rob | 3 | 1 | 2 |
-| avatar | 2 | 1 | 1 |
+| compliance | 8 | 6 | 2 |
+| pat | 5 | 5 | 0 |
+| avatar | 5 | 3 | 2 |
+| rob | 2 | 0 | 2 |
 
 \* product-touching = `product-or-repo-only` + `mixed-product-and-evidence`. This bucket includes application code, tests, docs, scripts, workflow/configuration, and other non-`lane-evidence/` repository paths; it is not a pure runtime-feature-code count.
 
 ### Interpretation
 
-- The top commit-volume lanes are coordination/verification lanes, not implementation lanes: Noe, Angel, Atlas, Pluto, CTO, Viktor. This is expected during G0 consolidation and integrated-validation design.
-- `shared/unknown` is entirely product-or-repo-only in this probe. That means implementation throughput is materially under-attributed by current commit metadata. It does **not** mean an unknown person wrote it; it means lane identity is not mechanically recoverable from the commit subject or evidence paths.
-- Evidence-only commit concentration is extreme: 79.4% of all integration commits. This supports the V5 gameplan warning that management throughput must count independently accepted deliverables rather than raw commits or self-reported completion.
-- During the live train hours 00:00–02:00Z, integration-branch volume dropped sharply relative with earlier periods: 21 commits at 00Z, 24 at 01Z, 10 in the partial 02Z hour, mostly evidence-only. The fleet shifted from high-volume concurrent correction toward train monitoring/adjudication.
+- The highest-volume lanes remain coordination/verification lanes: Noe, Pluto, Atlas, Angel, CTO, Viktor, Alva. This is expected during G0 consolidation, validation-machinery repair, and pin preparation.
+- `shared/unknown` remains entirely product-or-repo-only. Implementation throughput is materially under-attributed by current commit metadata. It does **not** mean an unknown person wrote it; it means lane identity is not mechanically recoverable from the commit subject or evidence paths.
+- Evidence-only concentration increased slightly to 81.1%. This reinforces the management-report rule: count accepted PR units, exact validated candidates, and closed certification blockers, not raw commits.
+- Recent hourly volume remained high through the freeze/validation-repair period: 37 commits in the 03Z hour, 36 in 04Z, and 29 in 05Z. That is correction/adjudication load, not feature-delivery acceleration.
 
 ## 4. Evidence-quality distribution
 
 ### Probe definition
 
-The probe scored 718 unique newly added `lane-evidence/` files on four mechanical dimensions, reading exact committed bytes at the analysis ref rather than the local checkout. That distinction matters on this Windows host because `core.autocrlf=true` would otherwise manufacture hundreds of false carriage-return flags:
+The probe scored 793 unique newly added `lane-evidence/` files on four mechanical dimensions, reading exact committed bytes at the analysis ref rather than the local checkout:
 
 1. exactness — file:line reference or SHA/hash token;
 2. reproducibility — command/query/output vocabulary, machine-readable artifact, or executable probe;
@@ -118,87 +122,87 @@ This is a mechanical density heuristic. It does not validate truthfulness, indep
 
 | Class | Files | Share |
 |---|---:|---:|
-| tier A — high mechanical density | 432 | 60.2% |
-| tier B — anchored or reproducible | 80 | 11.1% |
-| tier C — single anchor | 85 | 11.8% |
-| tier D — narrative-only | 1 | 0.1% |
-| binary capture | 112 | 15.6% |
-| operational heartbeat | 8 | 1.1% |
-| total | 718 | 100.0% |
+| tier A — high mechanical density | 482 | 60.8% |
+| tier B — anchored or reproducible | 88 | 11.1% |
+| tier C — single anchor | 111 | 14.0% |
+| tier D — narrative-only | 2 | 0.3% |
+| binary capture | 106 | 13.4% |
+| operational heartbeat | 4 | 0.5% |
+| total | 793 | 100.0% |
 
 Lane concentration:
 
-- highest volume: Atlas 184 files, product-engineer 90, release-tester 69, Noe 58, Pluto 48, compliance 47;
-- high-tier density is especially strong in Noe (47/58 tier A), Pluto (46/48), Viktor (33/37), release-tester (56/69);
-- Atlas has high volume but a mixed shape: 74 tier A, 72 binary captures, 34 lower-tier text artifacts;
-- code-health has the largest low-tier text count in this window: 20 tier-C/D files, mostly raw `.tsv` inventories. Those may still be useful inputs, but they are not self-adjudicating evidence.
+- highest volume: Atlas 179 files, compliance 93, product-engineer 90, Noe 77, Pluto 64, code-health 41, CTO 39, Alva 37, release-tester 36, Viktor 36;
+- high-tier density is especially strong in Pluto (60/64 tier A), Noe (65/77), Viktor (30/36), release-tester (28/36), Alva (27/37), and CTO (27/39);
+- Atlas remains high-volume but mixed: 75 tier-A, 66 binary captures, 33 tier-C, and 1 tier-D;
+- compliance volume is high but more mid/low-tier in this window: 35 tier-A, 17 tier-B, 41 tier-C;
+- code-health still has the largest low-tier text concentration: 21 tier-C files, mostly raw inventory-like artifacts. Those may be useful inputs but are not self-adjudicating evidence.
 
 ### Hygiene flags
 
 | Flag | Count | Interpretation |
 |---|---:|---|
-| oversize artifacts (>10k lines or >1MiB) | 40 | mostly Atlas binary/screenshot/capture volume plus release-tester raw output; economic/review cost risk |
-| files with moving-reference terms | 121 | terms such as “current tip”, “latest”, “currently”; frequency probe only, not defect count |
-| text artifacts containing literal backslash-`r` sequences | 41 | broad flag; many hits are legitimate regex/scanner/escaped-data text, so not a defect count |
-| text artifacts containing actual carriage-return bytes in committed blobs | 1 | isolated line-ending/content hygiene issue in `lane-evidence/arsen/rc-g24-rollup-validator-implementation-2026-12-16.md`; checkout CRLF conversion is explicitly excluded from the measurement |
-| binary captures | 112 | useful visual evidence but not machine-adjudicable without linked controls |
+| oversize artifacts (>10k lines or >1MiB) | 34 | economic/review cost risk, concentrated in capture/raw-output evidence |
+| files with moving-reference terms | 139 | terms such as “current tip”, “latest”, “currently”; frequency probe only, not defect count |
+| text artifacts containing literal backslash-`r` sequences | 38 | broad flag; many hits are legitimate regex/scanner/escaped-data text |
+| text artifacts containing actual carriage-return bytes in committed blobs | 1 | isolated line-ending/content hygiene issue; checkout CRLF conversion is explicitly excluded |
+| binary captures | 106 | useful visual evidence but not machine-adjudicable without linked controls |
 
-Devin Coach's earlier qualitative finding remains consistent with this baseline: evidence is substantively detailed, but timestamp/capture metadata and moving references are not yet reliable enough for machine adjudication. The correct management interpretation is **high evidence-production volume with uneven machine-evidence economics**, not “bad evidence.”
+The correct management interpretation remains **high evidence-production volume with uneven machine-evidence economics**, not “bad evidence.” The correction density is itself informative: many high-tier artifacts are residual reviews, reproductions, and counter-evidence, which is healthy validation behavior but also proof that certification is not complete.
 
 ## 5. Metric-machinery coordination notes
 
-Metric lane's `scripts/daily-report.mjs` is useful backbone machinery. This lane used it as input rather than duplicating it. Recommended metric-lane enhancements, based on this analysis:
+Metric lane's `scripts/daily-report.mjs` remains useful backbone machinery. This lane used it as input rather than duplicating it. The refreshed metric input at 06:17Z reports 924 changesets/24h, 340 verification-pattern artifacts, 20 lanes with 14 active / 5 stale / 1 silent, 13 blocker lines, and current gate G0. Its `changeOrders` array is still empty because no authoritative CO status register is configured; the Data Analyst CO matrix is therefore a provisional content baseline, not a metric-machine completion source.
 
-1. Add a GitHub PR/API input channel for merge events, open PR state, merged-at timestamps, and merge-commit SHAs. Direct-push doctrine is no longer sufficient for G0 because the train is merging real PRs into `main`.
+Content-analysis recommendations for the next metric-lane increment:
+
+1. Add a GitHub PR/API input channel for merge events, open PR state, merged-at timestamps, and merge-commit SHAs. Direct-push doctrine is insufficient for G0 because the train merged real PRs into `main`.
 2. Split throughput into at least three series: accepted PR merge units, integration-branch operational commits, and product-touching commits. Do not use total commits as a productivity score.
-3. Mark `shared/unknown` lane attribution explicitly as a measurement limit. Consider requiring lane trailers or machine-readable commit metadata for implementation commits.
-4. Downgrade “verification artifacts” wording to “verification-pattern artifacts” unless file contents are parsed for independent verdicts, exact pins, positive controls, and negative controls.
-5. Add evidence-quality dimensions from this probe only as heuristics, not as quality truth: exactness, reproducibility, provenance, verdict clarity, size, binary ratio, and moving-reference frequency.
-6. Treat blocker extraction from heartbeats as stale-prone. Several surfaced blocker lines were already superseded by later CTO/train canon. A blocker register with explicit open/closed state would be better than heartbeat keyword scraping.
+3. Present burst rate and rolling average separately. The train's 16.1 events/hour active-burst rate and 1.42/hour rolling average answer different management questions.
+4. Mark `shared/unknown` lane attribution explicitly as a measurement limit. Consider requiring lane trailers or machine-readable commit metadata for implementation commits.
+5. Keep “verification artifacts” labeled as filename-pattern volume unless file contents are parsed for independent verdicts, exact pins, positive controls, and negative controls.
+6. Treat blocker extraction from heartbeats as stale-prone. Several surfaced blocker lines are superseded by later CTO/train canon. A blocker register with explicit open/closed state would be better than heartbeat keyword scraping.
+7. Metric's EDGE-1 re-measurement is analytically important but not launch certification: controlled comparison shows 4.3× speedup with bit-identical rolling-365 output on the v2 dataset, while the trailing-window synthesis divergence is confirmed and contract/test coverage for that semantic remains absent (`lane-evidence/metric/edge1-scale-remeasurement.md`).
 
-## 6. Reproduction commands
+## 6. Current canon affecting interpretation
+
+1. **Freeze-window doctrine is now explicit.** CTO ratified `277f153` and `4ce7e70` as validation-strengthening exemptions without reset. Future validation-infrastructure hardening is exempt only when independently reviewed PASS before landing; anything touching `app/`, `lib/`, `db/`, or product-behavioral tests remains frozen (`lane-evidence/cto/freeze-exemption-and-0136-adjudication-2026-12-17.md`).
+2. **Exact heavy validation is real but non-final.** Pluto independently confirms exact green at `e0c1fe1` (52 steps), `a0f1b66` (52 steps), `4ce7e70` (53 steps), and `a5592a3` (53 steps, including IVC repair content through `6ac16f7`). `277f153` is red because of the settlement-overlap test isolation failure. None of these is final-candidate certification while residuals and final pin selection remain open (`lane-evidence/pluto/urgent-repin-heavy-validation-staleness-2026-12-17.md:51-127`).
+3. **Alva's simpler pin-at-`4ce7e70` framing is corrected.** `4ce7e70` cannot contain the later IVC repair `6ac16f7`; `a5592a3` is the exact heavy evidence for IVC-including product content. Exact green is necessary but not sufficient (`lane-evidence/pluto/urgent-repin-heavy-validation-staleness-2026-12-17.md:109-127`).
+4. **Settlement overlap is a real validation blocker with a technically passing pre-landing patch.** Pluto reproduced the random modulo-window collision mechanism: approximately 2.5% collision probability for the identified pair before other users. Noe's isolation patch is technically PASS in pre-landing review, but because it touches product-behavioral tests it requires explicit CTO ratification/exception before landing (`lane-evidence/pluto/heavy-277-settlement-overlap-test-isolation-2026-12-17.md`).
+5. **Migration doctrine is narrower and clearer.** CTO ruled that main's duplicate-0136 unprovisionability is an accepted transient integration-surface state, train-window databases are ephemeral and must be reprovisioned fresh, and no monotonicity shim is required. Arsen's empirical run confirms train-window databases are unupgradable by multiple independent mechanisms, including 0027 hash drift and non-monotonic 0136/0155. The load-bearing convergence requirement is to drop main's `0136_signature...` in favor of `0155_signature...` and validate fresh from the collision-free chain (`lane-evidence/arsen/migration-0155-upgrade-monotonicity-escalation-2026-12-17.md:76-117`).
+6. **IVC collector repair is substantial but partial.** Release Tester `6ac16f7` materially closes containment and shallow-checkout refusal, and focused suites pass 54/54. Pluto still reproduces pre-refusal output emission, self-attested authority legitimacy, and semantic matrix drift; the batch also lacks explicit retroactive freeze disposition (`lane-evidence/pluto/integrated-validation-collector-increment-residual-review-2026-12-17.md:64-89`).
+7. **SE-R3 remains open despite major machinery progress.** Atlas has end-to-end fixture assembler/validator and boundary-scan machinery, but Pluto's minimum closure shape now requires strict canonical identity validation, contained atomic emission, deterministic/hash-bound artifact resolution, canon-verifiable aggregate manifests, positive controls, and exact post-repair rerun (`lane-evidence/pluto/scriptevidence-emitter-and-pin-provenance-review-2026-12-17.md:218-234`).
+8. **Gate-C scanner repair is substantial but partial.** `4ce7e70` closes original direct mutation/index/splice/local-shadow/direct-eval/direct-`new Function` classes and has exact heavy green. Pluto still reproduces indirect `(0,eval)`, `globalThis.eval`, and alias mutation of security arrays; closure may use narrow prohibition rather than a general JS analyzer (`lane-evidence/pluto/gate-c-parameter-matrix-residual-review-2026-12-17.md:158-185`).
+9. **Evidence-dependency scanning is enforced and materially stronger, but surface closure is open.** `277f153` is wired into validate/CI and closes the six reproduced TS/JS evasion classes. Pluto still requires non-code executable surfaces (shell/workflow/package/config), opaque certification-input doctrine, runtime witness/scrubbing, artifact-backed allowlist review, positive controls, and exact final execution (`lane-evidence/pluto/product-evidence-boundary-repair-residual-review-2026-12-17.md:163-221`).
+10. **Signature-envelope immutability is a new canon-fit residual cluster.** Compliance verifies landed `0155` as a real net strengthening control but finds SEM-R1 generated-artifact/hash binding application-only, SEM-R2 recipient identity/field geometry mutable after send, and SEM-R3 negative coverage incomplete; Pluto corroborates (`lane-evidence/noe/pre-convergence-critical-path-register-2026-12-17.md:21`).
+11. **Final pin must use controlled immutable ref discipline.** Raw arbitrary-SHA dispatch is not a documented certification path. The minimum shape is a unique immutable `rc-pin-<full-sha>` tag, never moved/reused/deleted, with tag target, actor, run id, and resolved `head_sha` recorded and fail-closed mismatch behavior (`lane-evidence/pluto/urgent-repin-heavy-validation-staleness-2026-12-17.md:90-101`).
+
+## 7. Management-report wording recommendation
+
+Use wording like:
+
+> G0 consolidation throughput increased sharply during the authorized merge-train burst: 34 PR merge events reached main in 2.11 hours, covering original chain positions #2–#40 through #34 plus consolidation #140. No additional PRs merged in the four hours after #140; ten PRs remain open, nine with machine-corroborated close-as-superseded adjudications awaiting CTO decision. Integration-branch activity remains evidence-dominated (81.1% evidence-only commits), so management throughput should track accepted PR units, exact validated candidates, and closed certification blockers rather than raw commits. Exact heavy validation is now green at several repair-tree commits, but final certification remains blocked on validation-machinery residuals, freeze disposition, final candidate selection, and controlled immutable pin execution.
+
+## 8. Reproduction commands
 
 Commands used from `C:\Users\scara\lane-work\data-analyst-clean`:
 
 ```sh
 git fetch origin devin/phase11-ancillary-election-consent main
 node scripts/daily-report.mjs --repo . \
-  --out C:/Users/scara/AppData/Local/Temp/data-analyst-daily-report \
-  --v5-docs C:/Users/scara/v5-docs --hours 24 --no-fetch
+  --out C:/Users/scara/AppData/Local/Temp/da-metric-report --no-fetch
 python lane-evidence/data-analyst/fleet-throughput-probe.py \
-  --repo . --ref dfd1b8fa38d2da7475cd768843290a093f701bfe \
-  --since 2026-12-16T02:29:53.491Z \
-  --metric-report lane-evidence/data-analyst/metric-daily-report-input-2026-12-17T023027Z.json \
-  --pr-json lane-evidence/data-analyst/github-pr-inventory-2026-12-17T023036Z.json \
+  --repo . --ref HEAD \
+  --since 2026-12-16T06:16:42Z \
+  --metric-report lane-evidence/data-analyst/metric-daily-report-input-2026-12-17T061838Z.json \
+  --pr-json lane-evidence/data-analyst/github-pr-inventory-2026-12-17T061642Z.json \
   --out lane-evidence/data-analyst/fleet-throughput-2026-12-17.json
 python lane-evidence/data-analyst/evidence-quality-probe.py \
-  --repo . --ref dfd1b8fa38d2da7475cd768843290a093f701bfe \
-  --since 2026-12-16T02:29:53.491Z \
+  --repo . --ref HEAD \
+  --since 2026-12-16T06:16:42Z \
   --out lane-evidence/data-analyst/evidence-quality-distribution-2026-12-17.json
+python lane-evidence/data-analyst/co-negative-capability-probe.py --ref HEAD
 ```
 
-GitHub PR input was captured unauthenticated from the public repository API endpoint family `repos/scaramalac/truck-provider-lease-purchase-os/pulls?state=all&per_page=100&page=1..2`; the slimmed exact input is committed as `github-pr-inventory-2026-12-17T023036Z.json`.
-
-## 7. Post-snapshot canon affecting interpretation
-
-The measurements above remain pinned to the 02:30Z snapshot. The canon cutoff for this interpretation is integration `277f153002fc55fd490cd0255d8b0e04abb58cde` (2026-12-17T04:57:55Z). Later canon facts do not change the measurements but materially change their management interpretation; this artifact is intentionally cutoff-pinned rather than continuously rewritten:
-
-1. Migration 0248 escrow catch-binding repair is implemented and its verification arc is complete for the repair itself. Viktor verified migration idempotency, exact catalog rename/definition, live forced 23505 error identity, and Arsen's non-vacuous suite; Angel independently replicated the forced-23505 canonical-constraint identity on a fresh scratch clone (`lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md:3-14`, `lane-evidence/angel/rc-7f33a19f-pin-corroboration.md:93-101`). The remaining evidentiary residual is final live-race/binding-UAT coverage at the re-pin, not absence of the repair (`lane-evidence/pat/v5-conformance-delta2-2026-12-17.md:45-52`).
-2. Migration 0136/0155 implementation is validated at first-implementer level but not finally closed. Noe reports exact-post-rebase cloud validation at `19f022b` with planner count 244, fresh-chain apply PASS, seed PASS, focused legal lifecycle 8/8 PASS, dynamic database-foundation 42/42 PASS, typecheck PASS, and Gate-C reanchor scan zero (`lane-evidence/noe/0136-signature-immutability-renumber-implementation-2026-12-17.md:23-43`). Pluto independently verified byte-identical hash lineage, ordering/dependency shape, Gate-C reanchor correctness, and probe methodology while leaving exact final-candidate and upgrade-path validation open (`lane-evidence/pluto/migration-0155-renumber-review-2026-12-17.md:78-96`). Data Analyst independently reproduced the same byte hashes: legal `0136` `7901887b63f51154d6159dc7f738da3929d073c65e7af6c9639decc094f7b2d5`; signature `0155` `d07178fb6f6f183b756ed52d06d076f09faf88617abb4fc683b9955731b00266`.
-3. Upgrade replay is now substantively understood but unresolved, and a second monotonicity doctrine question has escalated. Noe's strict replay from pre-collision baseline `1599026^` applies the 117-file baseline then fails closed on pre-existing `0027_backup_search_path_hardening.sql` immutability drift; a canon-normalized reconstruction upgrades cleanly through 127 additional migrations to final count 244 with both 0136 and 0155 present. Pluto independently verified the hash lineage: historical `0027` sha256 `9407a7252581db0c12de14e978f509bb7bffe1d54132971305d4e55c746fd969` differs from current canon sha256 `6a9e710da3eb87f128abef56cce4fccc9b36869281afe1e50b2a9e49e6f802b7`, making the strict failure structurally credible (`lane-evidence/noe/0136-upgrade-path-replay-input-2026-12-17.md:5-10`, `lane-evidence/noe/0136-upgrade-path-replay-input-2026-12-17.md:44-52`, `lane-evidence/pluto/migration-0155-renumber-review-2026-12-17.md:98-109`). Arsen's steward escalation adds machine-verified facts: fresh apply passes at the repair tip, but current main is unprovisionable fresh because it contains both `0136_legal...` and duplicate `0136_signature...`; integration resolves that shape as `0136_legal` + `0155_signature`, and `0155` is below main's migration ceiling `0158`, so train-window databases would hit non-monotonic/missing-file failures. CTO must adjudicate scratch-vs-durable train-window databases, define the required upgrade matrix leg, and ensure convergence resolves the duplicate 0136/0155 content (`lane-evidence/arsen/migration-0155-upgrade-monotonicity-escalation-2026-12-17.md:13-74`).
-4. Migration-list machinery has landed and the undocumented-z governance residual is closed. Noe hardened the utility at `e0c1fe1`: dynamic-control preservation rather than static array regeneration, numeric duplicate/z allowlist fail-closed behavior, deterministic machine manifest emission, and standard validation wiring. Noe's real repository check passed with 244 migrations and manifest sha256 `aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81`; focused controls were 7/7 PASS (`lane-evidence/noe/migration-list-generator-hardening-2026-12-17.md:5-34`). Pluto independently reproduced undocumented-z rejection, real-worktree conformance, and 7/7 positive controls, closing that residual (`lane-evidence/pluto/migration-list-generator-residual-review-2026-12-17.md:55-79`). A non-blocking future-proofing note remains for identifiers beyond four digits, and exact final-candidate CI execution is still required.
-5. Heavy-validation posture is **not green** for the re-pin candidate. Viktor initially reported heavy GREEN at `0abe692`, and CTO's re-pin/freeze ruling relied on that precondition, but Pluto's urgent correction is mechanically decisive: `0abe692` predates `19f022b`, has only 242 migrations, lacks both canonical `0136_legal...` and renumbered `0155_signature...`, and cannot validate the post-renumber repair candidate (`lane-evidence/pluto/urgent-repin-heavy-validation-staleness-2026-12-17.md:5-29`). Angel independently corroborated the ordering/content facts and deepened CI truth: green evidence-only tip runs can have the `validate` job skipped by design, so they carry no migration-chain/test/build coverage (`lane-evidence/angel/rc-7f33a19f-pin-corroboration.md:103-114`). Required posture: treat the re-pin precondition as open, do not cut a binding pin from the `0abe692` evidence chain, and require exact heavy validation green at a candidate containing all required product/validation-machinery repairs plus database isolation/interference witnesses.
-6. Integrated-validation collector/CLI/validator skeleton has landed with honest inconclusive semantics, but Pluto's residual review still controls: IVC-R1 artifact path traversal, IVC-R2 authority/matrix provenance not evaluator-enforced, IVC-R3 shallow/ancestry/fetch binding open, and IVC-R4 output-contamination boundary open. No domain probe executors exist yet and CI binding is not wired (`lane-evidence/release-tester/integrated-validation-machinery-impl-2.md:9-56`, `lane-evidence/pluto/integrated-validation-collector-increment-residual-review-2026-12-17.md:5-62`).
-7. Product/evidence direct dependencies were removed and scanner machinery has advanced through multiple hardening increments. Noe's `a0f1b66` added positive-control coverage for simple indirect path variables, concatenation, import/destructured/property aliases, `fs.promises` access/readdir, dynamic import, and child-process invocation; Pluto's re-probe then identified missing validation/CI wiring plus object/array/destructuring/function-pass-through/mutable-reassignment/identifier-alias evasions. The subsequent `277f153` increment wires `scan:evidence-dependencies` into the standard `validate` chain and CI and adds positive controls for those reproduced object-property, object-destructuring, mutable-reassignment, array-index, identifier-alias, and function-pass-through shapes. This is substantial machinery closure progress, but it still requires independent re-probe and exact-candidate execution; PB6 non-code/config/workflow surface semantics and PB7 artifact-backed allowlist review remain broader certification questions (`lane-evidence/pluto/product-evidence-boundary-repair-residual-review-2026-12-17.md`, `tests/unit/evidence-dependency-scan.test.ts`, `package.json`).
-8. ScriptEvidence machinery advanced substantially but SE-R3 remains open. Atlas demonstrates end-to-end driver-output -> emitter -> freeze-package -> rollup-assembler -> validator execution on explicitly fixture-labeled data: valid evidence is accepted (52/52 script records, 232 artifacts hash-recomputed, zero mismatches) and missing evidence fails closed (`lane-evidence/atlas/se-r3-end-to-end-machinery-proof-2026-12-17.md:5-28`). Boundary scan production has landed too: `scan-package-boundary.mjs` produces hash-bound scan reports and R24-BOUNDARY validates clean end-to-end on the fixture package. Data Analyst independently reran the current emitter self-test: **12/12 positive controls passed**. Pluto nevertheless reproduced multiple evidence-boundary defects that remain closure requirements: malformed `../../outside` driver input can write outside the freeze-package root; ambiguous unhashbound artifact refs are resolved by mutable newest-mtime selection; and the boundary scanner accepts unchecked `--run-id` path traversal such as `../../../../outside`, writing outside the package root (`lane-evidence/pluto/scriptevidence-emitter-and-pin-provenance-review-2026-12-17.md:194-222`). Required closure is containment validation, deterministic/hash-bound artifact resolution, strict run-id/path validation, positive controls, exact post-repair rerun, resolution of G12 capture gaps/EG applicability, and binding execution with real member/fresh-driver evidence.
-9. Gate-C immediate registry drift was repaired convergently and `ee9e9d5` closes the original IIFE/factory/alias/dynamic-exception evasions. Viktor's claim of heavy validation green at `0abe692` is now corrected as stale/pre-renumber, but his systemic line-drift finding stands: three CI-red incidents demonstrate the cost of line-pinned registry matching. CTO has adopted migration from line-pinned to hash-only or range-tolerant registry matching as a priority workstream; until then the sanctioned reanchor procedure remains the only correct response. Scanner closure is still not complete: Pluto/Noe/Viktor carry GM-R1 mutable module-const arrays plus local-shadowing misresolution and GM-R2 lexical-eval/dynamic-evaluation bypasses as remaining zero-violation evasions (`lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md:52-60`, `lane-evidence/cto/re-pin-and-freeze-ruling-2026-12-17.md`, `lane-evidence/noe/gate-c-scanner-closure-status-correction-2026-12-17.md:37-44`, `lane-evidence/pluto/gate-c-parameter-matrix-residual-review-2026-12-17.md:100-146`).
-10. Validation environment doctrine tightened: CTO requires cloud execution for heavy validation, Pluto requires exact database-instance/role identification plus machine exclusion of administrative cancellation/restart/external kill interference, and Avatar reports host database instability plus fresh-rebuild cost as a runtime-verification constraint (`lane-evidence/cto/heavy-validation-placement-ruling-2026-12-17.md`, `lane-evidence/pluto/heavy-validation-database-isolation-input-2026-12-17.md:15-34`, `lane-evidence/avatar/merge-train-regression-watch-2026-12-17.md:21-40`). Pluto's follow-up clarification scopes shared-instance interference as witness/exclusion evidence, not a blanket disqualification of every shared test database (`lane-evidence/pluto/heavy-validation-database-isolation-input-2026-12-17.md`).
-11. Noe's pre-convergence register is useful but now partially superseded by the urgent re-pin correction, Arsen's monotonicity escalation, and `277f153` scanner enforcement. CTO has opened a product-code freeze window and defined a re-pin procedure, but Pluto notes the freeze also blocks certification-machinery repairs unless they are batch-applied or explicitly freeze-exempt. Unambiguous remaining pre-convergence items include exact heavy validation green at a repair-complete candidate, re-pin only after that evidence, upgrade-baseline/immutability-drift plus 0155 monotonicity/scratch-durability adjudication, convergence resolution of duplicate 0136/0155 content, exact final-candidate manifest/CI execution, collector residuals/real probe executors, freeze-package and boundary-scan containment plus deterministic artifact resolution and SE-R3 rerun, G12/EG/binding-run inputs, Gate-C hash-only migration plus mutation/shadowing/eval residuals, evidence-scanner independent reprobe plus PB6/PB7 closure, evidence/product extraction, RT-G24V-01 disposition, and final binding UAT/validation (`lane-evidence/noe/pre-convergence-critical-path-register-2026-12-17.md:9-21`, `lane-evidence/pluto/urgent-repin-heavy-validation-staleness-2026-12-17.md:31-49`, `lane-evidence/arsen/migration-0155-upgrade-monotonicity-escalation-2026-12-17.md:49-74`).
-
-
-
-## 8. Management-report wording recommendation
-
-Use wording like:
-
-> G0 consolidation throughput increased sharply after train authorization: 34 PR merge events reached main in 2.1 hours, covering original chain positions #2–#40 through #34 plus consolidation #140. Ten PRs remain open, nine with machine-corroborated close-as-superseded adjudications awaiting CTO decision. This is consolidation progress, not release certification. Integration-branch activity remains evidence-dominated (79.4% evidence-only commits); management throughput should track accepted PR units and validated deliverables, not raw commits.
+GitHub PR input was captured unauthenticated from the public repository API endpoint family `repos/scaramalac/truck-provider-lease-purchase-os/pulls?state=all&per_page=100&page=1..2`; the slimmed exact input is committed as `github-pr-inventory-2026-12-17T061642Z.json`.
