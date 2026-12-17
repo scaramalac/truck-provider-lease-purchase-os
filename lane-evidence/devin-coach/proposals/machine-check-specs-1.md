@@ -1,4 +1,4 @@
-# Proposal — machine-check specifications MC-01 through MC-15
+# Proposal — machine-check specifications MC-01 through MC-16
 
 Proposed by: Devin Coach under CTO routing `lane-evidence/cto/routing-directives-2026-12-16.md:8-10`.
 Status: exact specification candidates for CTO adoption; not yet adopted. Pluto implements scanner-class items after adoption. MC-01 is primarily an RC-evaluator correction already routed to Alva, but its conformance fixtures can also become scanner/ratchet coverage.
@@ -793,15 +793,74 @@ Implement first as a read-only train observer using the already produced Noe inv
 
 ---
 
+## MC-16 — freeze-window product-surface and exemption conformance
+
+**Priority:** P0 for any active freeze/re-pin window; audit-first immediately, enforce before the next binding pin is selected.
+
+**Manual review class mechanized:** manual reconstruction of whether commits landed during a CTO freeze window, whether their paths touched frozen product surfaces, whether a validation-infrastructure exemption applied, whether that exemption existed before landing, and whether retroactive ratification is being silently treated as prospective compliance.
+
+**Input surface**
+
+- Active CTO freeze rulings with machine-readable start/end state, covered path classes, exemption classes, required pre-landing review artifacts, and explicit exception/reset records.
+- Commit inventory for the protected branch: commit SHA, committer timestamp, parents, changed paths, author lane, and whether the commit mixes product and `lane-evidence/` paths.
+- Independent pre-landing PASS artifacts bound to the exact commit content hash or patch-id, not merely to a subject or branch name.
+- CTO retroactive ratification/reset/rejection records when a violation or ambiguous edge case has already landed.
+- Validation-infrastructure taxonomy registry distinguishing scanner scripts, collector/evaluator libraries, CI wiring, non-behavioral fixture-isolation repair, product-behavioral tests, runtime product code, and migration files.
+
+**Invariant**
+
+1. A freeze ruling is not operative for machine checking unless it has a schema-versioned, hash-bound machine representation with exact start commit/time and covered surface taxonomy.
+2. During an active freeze, any commit touching a frozen surface is a violation unless a matching exemption record existed before the commit landed and binds the exact content or patch being exempted.
+3. Evidence-only commits pass the surface check when every changed path is outside frozen surfaces. Mixed product/evidence commits are classified as product commits for freeze purposes unless the product portion is independently exempt.
+4. Exemption by commit subject, lane identity, or good intent is invalid. “Validation infrastructure” must resolve through the machine taxonomy and exact path classification.
+5. If the ruling requires pre-landing independent PASS, the PASS artifact must exist before integration landing and must bind the same bytes/patch. A post-landing review can support retroactive ratification but cannot rewrite the original sequencing fact.
+6. Retroactive ratification, freeze reset, and rejection/revert are explicit disposition classes. Silence is noncompliance; a later ratification does not erase the need to record the original violation/ambiguity.
+7. Product-only-main extraction and freeze auditing must be able to distinguish implementation commits from evidence commits. Mixed product/evidence commits require an explicit reason or fail conformance.
+8. If a validation-red repair itself touches a frozen surface, the freeze authority must classify it before implementation. A freeze may not create an unrecoverable state in which the required repair is categorically forbidden but not explicitly dispositioned.
+
+**Fail-closed behavior**
+
+- Missing/ambiguous freeze state, unknown surface taxonomy, or unparsable exemption artifact: fail/manual hold.
+- Frozen path changed without a pre-existing exact exemption: violation.
+- Exemption artifact postdates the commit or binds different bytes/patch: violation.
+- `app/`, `lib/`, `db/`, migration, or product-behavioral test change under a ruling that says those surfaces have no exceptions: violation regardless of claimed validation purpose.
+- Mixed product/evidence commit without explicit coupling justification: conformance violation, independent of whether the product portion is otherwise exempt.
+- Red validation repair needed but no lawful freeze path exists: control-plane failure requiring CTO disposition, not silent freeze pass.
+
+**Positive control**
+
+- Fixture branch with an evidence-only commit during freeze passes.
+- Fixture branch with a scanner-script/test-only validation-infrastructure commit passes only when a pre-landing independent PASS artifact and exact exemption record exist.
+- Fixture branch with a documented freeze reset passes after the reset record and before the freeze reopen record.
+
+**Negative control**
+
+- Cycle-6 `277f153`/`4ce7e70` shape fails prospective freeze conformance when landed after window opening without pre-existing exemption, even if later retroactively ratified as net-strengthening.
+- Cycle-6 `6ac16f7` shape fails under a ruling that categorically freezes `lib/` and requires pre-landing independent PASS but has no such pre-landing artifact.
+- A commit titled `test(evidence)` that modifies `.github/workflows/ci.yml`, `package.json`, `scripts/`, or `tests/` is not classified as evidence-only by subject.
+- A mixed commit containing both `scripts/` scanner implementation and `lane-evidence/` review prose fails separation conformance absent explicit coupling justification.
+- A post-landing PASS review reused as though it were pre-landing authorization fails provenance conformance.
+
+**Output**
+
+Schema-versioned freeze-conformance report: active ruling hash/version, window state, commit timeline, per-commit changed-surface classification, exemption matching, pre/post-landing review sequencing, mixed-commit findings, violations, retroactive dispositions, and unresolved freeze-repair traps. Human summary separates bad-faith violations, benign propagation races, ambiguous taxonomy, valid exemptions, and retroactive ratifications.
+
+**Rollout note**
+
+Implement first as a read-only branch auditor over the current freeze window and replay it against the cycle-6 sequence. Before the next re-pin, wire it into integrated-validation or evidence-scan so a binding pin cannot be selected while undispositioned freeze-surface violations exist. The checker must not decide whether validation machinery is substantively good; it decides only whether the active authority rule was followed or explicitly dispositioned.
+
+---
+
 ## Recommended adoption order
 
 1. Adopt the mission-state and non-vacuous validation amendments first; they define the contracts the lints check. Cycle-3 additions make validator freshness, committed reproducibility, and report-vs-enforce exit semantics explicit.
 2. Implement MC-15 as the immediate G0 merge-train observer/conformance control. It does not override the CTO's explicit risk acceptance; it makes that acceptance machine-visible, prevents intermediate integration state from being confused with certification evidence, and carries independent-verdict debt forward.
-3. Treat MC-12 and MC-13 as immediate freeze-resume prerequisites: the current RC-G24 validator/assembler is strong in isolation, but the driver-output interface and immutable freeze-authority injection must be rehearsed before binding UAT resumes.
-4. Complete MC-10 end-to-end rather than duplicating it: validator/assembler implementation has landed and been adversarially reviewed; the remaining item is real-driver integration plus freeze-time use.
-5. Implement MC-14 audit-first for historical evidence and enforce-first for the new freeze package. Run MC-11 aggregation alongside it so volume policy and retrievability policy are decided together.
-6. Treat MC-01 as behaviorally converged after the v2.1 adversarial closure, while preserving its fixtures as regression controls and honoring the documented residual edge cases.
-7. Implement scanner-class backlog in CTO order: MC-02 financial invariant, then MC-03 security boundary. Run MC-04 as a conformance/gap review of landed `9661410` rather than a duplicate implementation.
-8. Implement the unlanded portions of MC-05 before further registry expansion; implement MC-06 as soon as scanner portability is touched again. The RBAC flip-flop shows why conformance edits need current-tip freshness checks before implementation, not merely post-hoc correction.
-9. Run MC-09 audit-only because it is cheap and deterministic; enforce only after CTO chooses the commit taxonomy rule.
-10. Keep MC-07/MC-08 audit-only until the mission template migration is complete.
+3. Implement MC-16 audit-first immediately and enforce before the next binding pin selection. Freeze windows are now active control-plane machinery; their surface taxonomy, exemption sequencing, mixed-commit classification, and retroactive dispositions must be machine-visible rather than reconstructed by escalation.
+4. Treat MC-12 and MC-13 as immediate freeze-resume prerequisites: the current RC-G24 validator/assembler is strong in isolation, but the driver-output interface and immutable freeze-authority injection must be rehearsed before binding UAT resumes.
+5. Complete MC-10 end-to-end rather than duplicating it: validator/assembler implementation has landed and been adversarially reviewed; the remaining item is real-driver integration plus freeze-time use.
+6. Implement MC-14 audit-first for historical evidence and enforce-first for the new freeze package. Run MC-11 aggregation alongside it so volume policy and retrievability policy are decided together.
+7. Treat MC-01 as behaviorally converged after the v2.1 adversarial closure, while preserving its fixtures as regression controls and honoring the documented residual edge cases.
+8. Implement scanner-class backlog in CTO order: MC-02 financial invariant, then MC-03 security boundary. Run MC-04 as a conformance/gap review of landed `9661410` rather than a duplicate implementation.
+9. Implement the unlanded portions of MC-05 before further registry expansion; implement MC-06 as soon as scanner portability is touched again. The RBAC flip-flop shows why conformance edits need current-tip freshness checks before implementation, not merely post-hoc correction.
+10. Run MC-09 audit-only because it is cheap and deterministic; enforce only after CTO chooses the commit taxonomy rule.
+11. Keep MC-07/MC-08 audit-only until the mission template migration is complete.
