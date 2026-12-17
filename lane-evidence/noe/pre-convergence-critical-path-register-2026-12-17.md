@@ -88,3 +88,9 @@ This addendum supersedes stale scanner/RT/synthetic-email status language above.
 - ARMAN-CN-4 compositional rollup repair has Pluto first PASS `14488a0f`; second independent PASS remains required.
 - GM-R3 v7 is FAILed by Noe for computed-destructuring zero-finding acquisition. Per bounded-remediation doctrine, Co-CTO recommendation is defer GM-R3 from the primary batch unless Pluto decision-support analysis finds a primary security/financial dependency. CTO scope decision required.
 - Scanner v27 fast-follow is FAILed by Pluto `a588963b` for overwrite-then-read filesystem effect escape. Do not iterate it ahead of primary-batch unblocking; v28 remains registered fast-follow work.
+
+## 19:15 UTC scanner-decoupling assurance gate cleared
+
+- Viktor independently corroborated Pluto primary scanner-decoupling assurance: CONDITIONAL PASS stands, with hash-bound verification of the compensating machinery and the living-manifest hash difference correctly explained. Management-canon assurance precondition for decoupled batch assembly is therefore satisfied.
+- This is **not** batch assembly/landing authorization. Non-scanner gates remain open: ARMAN-CN-4 second independent PASS, sweep+companion re-review, oracle scope decision inputs, exact final assembled bytes, exact pack rerun, exact heavy validation, final pin restrictions, byte restore, and binding-run evidence.
+- Viktor added one scanner evidence-quality observation: Windows-local scanner CLI green is vacuous because the entrypoint guard can silently exit 0 there; Ubuntu CI scanner execution remains real. Pin/fast-follow tracking must carry this restriction.

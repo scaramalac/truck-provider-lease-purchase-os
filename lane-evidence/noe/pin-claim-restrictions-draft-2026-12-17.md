@@ -12,6 +12,8 @@ Status: evidence-only drafting aid for CTO/pin owner. **Not a pin record, not ba
 
 Additional fast-follow fact after Pluto assurance: scanner v27 itself is FAILed at `a588963b` for filesystem overwrite-then-read effect escape. No scanner v27/v28 claim may be inserted into the primary pin.
 
+Viktor corroboration `DECOUPLING-CORROBORATION.md` adds a mandatory evidence-quality restriction: Windows-local scanner CLI green is vacuous non-evidence because the current `import.meta.url` entrypoint guard can silently exit 0 without running `main()` there. Only scanner executions witnessed on a platform/path form where the entrypoint is real (notably Ubuntu CI) may be cited until the entrypoint repair and non-empty-output control land fast-follow.
+
 ## 2. GM-R3 restrictions required if CTO accepts Pluto defer recommendation `5e3d53ff`
 
 1. **Not certified:** GM-R3 arrangement-parameter matrix scanning is not certified as an adversarially complete dynamic-code, constructor-capability-acquisition, aliasing, or computed-property detection control.
