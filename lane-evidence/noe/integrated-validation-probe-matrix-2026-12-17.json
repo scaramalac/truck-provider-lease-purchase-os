@@ -177,7 +177,7 @@
     "upgrade-path replay from the CTO-designated baseline is mandatory in addition to fresh-empty migration",
     "bare positiveControl/negativeControl pass strings are insufficient; reachability, correct-reason, state-hash, and rollback evidence are machine-required"
   ],
-  "doctrineReview": "hardened from Pluto lane-evidence/pluto/integrated-validation-doctrine-review-2026-12-17.md; still design input, not certification-complete until Release Tester implements machine enforcement",
+  "doctrineReview": "hardened from Pluto integrated-validation doctrine review and closure; acceptable as design input, not certification-complete until Release Tester implements machine enforcement",
   "explicitNonGoals": {
     "certifies": "integrated engineering composition and control execution at the exact candidate only",
     "doesNotCertify": [
@@ -213,7 +213,7 @@
       "start/end timestamps",
       "workflow/run provenance where applicable"
     ],
-    "completenessRule": "required probes enumerated equals probes passed plus probes failed plus probes explicitly waived; omitted probes are invisible failures",
+    "completenessRule": "required probes enumerated must reconcile exactly as passed plus failed plus explicitly waived; any missing/unreconciled probe row fails certification",
     "waiverFields": [
       "scope",
       "expiry",
