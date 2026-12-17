@@ -4,6 +4,13 @@ Authority boundary: Co-CTO coordination artifact for CTO ratification. **This do
 
 Inputs: Noe/Pat adjudication tables, CI Doctor composition input `ci-validation-batch-composition-input/v1`, CTO scanner/freeze/LF/claim/settlement/RT-G24V rulings, Pluto/Security/Viktor/Angel/Alva/QA/Code Health/CI Doctor reviews, and Anomaly Watcher staleness scan.
 
+## 0. Scanner-decoupling and assurance hold update — 18:42 UTC supersedes conflicting scanner/sweep rows
+
+1. Scanner v26 is FAILed and decoupled at Pluto canon `8d875753`; scanner v24/v25/v26 are excluded from the first batch. Scanner v27 (`2281e8eb24f105ecac3b0e366a1d044829bf41ca50b2200102d686e3921889ca`) is evidence-only fast-follow material canonized at `b6c812c6`, not first-batch inclusion material.
+2. Management canon `1bec45c9` imposes an absolute precondition: no decoupled batch assembly/staging/final scope freeze/exact pack rerun until Pluto primary assurance and Viktor independent corroboration publish hash-bound evidence naming any restricted/deferred certification claims.
+3. Synthetic-email sweep v1 is superseded/incomplete for universality despite Alva's exact-rotation PASS. Sweep v2 (`cf9ab0dc27b51a816938cf16c3e48f0faaf44c2574489172e9f4905620937431`) is the current evidence-only candidate; QA claim is active at 18:16 UTC. It remains certification-blocking before binding RC unless QA/CTO evidence establishes otherwise.
+4. Patch-level ready rows below retain their prior meaning only where not superseded by this section. Atlas CI-CN repair bytes were updated at `055734cc` and require refreshed independent verification before use.
+
 ## 1. Recommended first-batch inclusion set
 
 | order | item | exact artifact / operation | sha256 | current review state | inclusion gate |
