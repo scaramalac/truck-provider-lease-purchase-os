@@ -1,13 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-17T15:33:13.113Z)
+# SWARM BOT early warnings — current (2026-12-17T15:38:31.782Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-17T15:11:29.000Z |
-| warning | pluto | idle | 1h 20m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T14:13:06.000Z |
-| critical | security-reviewer | no-signal | 8h 58m | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-17T15:11:31.000Z |
+| info | arsen | idle | 27m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-17T15:11:29.000Z |
+| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-17T15:16:16.000Z |
+| warning | pluto | idle | 1h 25m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T14:13:06.000Z |
+| warning | rob | idle | 21m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-17T15:16:44.000Z |
+| critical | security-reviewer | no-signal | 9h 3m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
