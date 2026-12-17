@@ -1,13 +1,10 @@
-# SWARM BOT early warnings — current (2026-12-17T09:07:01.552Z)
+# SWARM BOT early warnings — current (2026-12-17T09:12:14.244Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **1**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 20m | mildly-darkness | CI-truth corroboration | 2026-12-17T08:46:17.000Z |
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-17T08:46:54.000Z |
-| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-17T08:46:58.000Z |
-| critical | security-reviewer | no-signal | 2h 32m | cloud/evidence-only | Security review/verdict relay | never observed |
+| critical | security-reviewer | no-signal | 2h 37m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 touched validation-surface-touch during active freeze without detected ratification: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
