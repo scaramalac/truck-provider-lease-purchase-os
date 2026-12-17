@@ -757,3 +757,35 @@ The corrected patch still includes the same minimal witness repair: host-specifi
 3. Constant-fold array joins/template concatenations sufficient to detect static lane/evidence construction; unresolved construction with separate static lane/evidence segments must fail closed.
 4. Preserve all corrected-artifact positive controls and add exact positive controls for every zero-finding repro above.
 5. Split or complete validation-witness legitimacy repair before asking the scanner patch to certify it; CTO freeze disposition is mandatory either way.
+
+## Scanner v8 review — exact artifact `8bd06919c9725e514907d5f39e6b0858298c1aa35a2f00d14426521b5adeff3d`
+
+**Verdict: FAIL for this exact patch artifact — do not land.**
+
+The controlling defect is artifact validity, before semantic evasion review: the patch does not apply cleanly to the current integration base it claims to target. In a clean detached worktree at `95c35dcd` (the integration state immediately before Noe's v8 evidence commit), `git apply` fails in `scripts/validation-witness.mjs` at line 24. The patch context still expects the pre-`ee7e8cb8` line
+
+```js
+const psql = process.env.PSQL_BIN || 'C:/Users/scara/lane-work/pgsql16/extracted/pgsql/bin/psql.exe';
+```
+
+while the current base already contains Metric's partial host-path repair
+
+```js
+const psql = args.get('psql-bin') || process.env.PSQL_BIN || 'psql';
+```
+
+Therefore Noe's claim that v8 was rebased onto the moved base is not reproduced for the exact published hash. Because the patch cannot be applied atomically to the reviewed base, its claimed exact patched-tree validation (schema v8 zero findings, 35/35 tests, host-path/secret scans) is not evidence for the current integration candidate.
+
+### Additional legitimacy defect visible from the patch content
+
+Even if regenerated, the patch carries a validation-witness repair that is itself validation machinery inside the freeze surface. That repair requires independent pre-landing PASS and CTO freeze disposition; scanner certification must not use scanner hash refreshing to legitimate either `71f74693` or the witness state. Metric's landed `ee7e8cb8` remains incomplete because it removes the host-specific psql path but preserves the hard-coded credential fallback `PGPASSWORD || 'lpos'`, contrary to the CTO requirement for environment-driven configuration only.
+
+### Required regeneration
+
+1. Regenerate v8 against the exact current integration base, including `ee7e8cb8`, `71f74693`, and all intervening validation/product content.
+2. Prove `git apply --check` succeeds against that exact base before export and record the base SHA in the proposal.
+3. Separate scanner hardening from validation-witness machinery repair or explicitly present both as distinct reviewed units; neither may land without independent PASS and CTO freeze disposition.
+4. Remove the witness credential fallback entirely rather than preserving any default secret-like value.
+5. Do not treat hash-bound allowances for collector/witness files as legitimacy while CTO disposition of post-forward-rule landings remains open.
+
+No implementation mutation was made by Pluto. Because the artifact is non-applicable, deeper semantic evasion probing of v8 is deferred until a regenerated applicable artifact is canonized.
