@@ -122,9 +122,11 @@ const laneStatus = lanes.map((lane) => {
     last = ci ? Date.parse(ci) : null;
     if (last !== null) source = 'evidence-commit';
   }
-  const age = last === null ? null : now - last;
+  let age = last === null ? null : now - last;
+  const futureDated = age !== null && age < 0;
+  if (futureDated) age = 0; // mislabeled tz/typo — clamp, but flag the source
   const bucket = age === null ? 'no-signal' : age < 6 * 3600000 ? 'active' : age < 24 * 3600000 ? 'stale' : 'silent';
-  return { lane, last, age, bucket, source };
+  return { lane, last, age, bucket, source: futureDated ? `${source}(future-dated ts!)` : source };
 });
 
 // --- Section: blockers — matching lines from heartbeats + CTO evidence changed in window
