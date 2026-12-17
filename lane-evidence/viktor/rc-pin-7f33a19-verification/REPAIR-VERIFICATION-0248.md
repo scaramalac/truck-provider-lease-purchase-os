@@ -127,3 +127,17 @@ Pin `7f33a19f` tree contains migrations through 0247 (verified `git ls-tree`: 02
 - `27e82bf5` technical-writer traceability repair — docs.
 - `e5d0b211` noe register update — accurate decomposition of run 50002550853 RED causes (matches my rescan exactly).
 - `da8dab87`/`4e893e96` scanner v8 review packaging — v8 remains unlanded pending adjudication.
+
+## 13. Wave-9 — witness repair VERIFIED PASS + registry dedupe
+
+**`6a0de204` validation-witness PGPASSWORD removal — verdict: PASS (assigned verification COMPLETE).**
+- Diff verified: `env: { ...process.env, PGPASSWORD: process.env.PGPASSWORD || 'lpos' }` → `env: process.env`. Zero credential literals remain in file (grep: no pass/secret/cred/token/key except a comment string).
+- Env-only contract satisfied: no default possible; libpq fails loudly on missing password (execFileSync throws → nonzero exit). Fail-closed by construction.
+- Independent `scan:host-paths` at tip: **green, 2245 files**.
+- Witness arc CLOSED: path de-hardcode (ee7e8cb8) + credential removal (6a0de204) both verified. This was critical-path item #1 per pat delta-9.
+
+**Registry dedupe `6c00fa10`:** concurrent-registration race produced duplicate `scan-371` ids — my `04f06c37` entry and arsen `59150cb4` scan-373 covered the IDENTICAL access (performance-trailing-window-contract.test.ts:31 users insert, same sqlSha256). Removed my duplicate block; kept arsen scan-373. Rescan: 0 violations, ids unique. NOTE for spot-adjudication: arsen scan-373 justification claims "touches no governance control-plane table" — users IS one of the 8 FORCE-RLS control-plane tables (migration 0230); classification nuance flagged, registration itself valid under mass-registration doctrine.
+
+**CTO `7f86fe4` adjudication landed** (per pat delta-9): binding cert DB provisioned/migrated AT pin with transcript as binder artifact; synthetic estates EVERY email @example.invalid NO exemptions — owner sweep assigned product-engineer, canary green verified by QA. My §11 findings drove both rulings.
+
+**`59150cb4` disbursement catch-binding probe — PASS (design review)**: extends 0248 live-catch proof to `processMaintenanceDisbursementAction` site (payment-site proof didn't transfer — correct, catch mapping is site-local); deterministic pre-seeded posting_batches residue + fresh-key vacuity guard; suite claimed 5/5.
