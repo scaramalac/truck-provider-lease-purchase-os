@@ -1,0 +1,12 @@
+cr-dc-006 validation at detached worktree C:\Users\scara\lane-work\code-reaper-tip-verify
+base source tree: ca62e137308f77c625a00182858d94fcb5d0054c, mechanically identical to current origin for app/components/lib/scripts/tests/db/deploy/infra/package.json/package-lock.json at comparison time
+git apply --check: OK
+git apply: OK
+git apply -R --check: OK
+custom JSON invariant: dependency-removal-json-check PASS — both names absent from package.json dependencies, package-lock root dependencies, and package-lock node_modules package entries
+lockfileVersion: 3
+remaining lock packages entries: 637
+git diff --check -- package.json package-lock.json: OK
+not run: npm install, npm ci, typecheck, unit tests, build, runtime tests
+origin package-lock reverse-dependency scan: class-variance-authority dependents exactly [["<root>","dependencies","^0.7.1"]]
+origin package-lock reverse-dependency scan: tailwind-merge dependents exactly [["<root>","dependencies","^2.5.5"]]
