@@ -286,8 +286,11 @@ function parseFreezeWindow(commits24h) {
   const commits = commits24h.filter((c) => Date.parse(c.committedAt) > ruling.openedAtMs && (!lifted || Date.parse(c.committedAt) <= lifted.atMs));
   const rows = commits.map((c) => {
     const classification = classifyCommit(c);
+    const hardSurfaceFiles = c.files.filter((f) => /^(app|lib|db|tests|scripts|docs\/evidence)\//.test(f));
     let freezeStatus = 'compliant';
-    if (classification === 'product-runtime-touch' || classification === 'validation-surface-touch') {
+    if (active && hardFreeze && Date.parse(c.committedAt) >= hardFreeze.atMs && hardSurfaceFiles.length) {
+      freezeStatus = 'hard-freeze-violation';
+    } else if (classification === 'product-runtime-touch' || classification === 'validation-surface-touch') {
       const sideProductCommits = mergeSideProductCommits(c);
       const sideAll = (hashes) => sideProductCommits.length > 0 && sideProductCommits.every((sha) => hashMatches(sha, hashes));
       if (hashMatches(c.sha, [...repairForward]) || sideAll([...repairForward])) freezeStatus = 'procedural-violation-repair-forward';
@@ -301,12 +304,12 @@ function parseFreezeWindow(commits24h) {
       subject: c.subject,
       classification,
       freezeStatus,
-      productFiles: c.files.filter((f) => /^(app|lib|db|tests|scripts)\//.test(f) || f.startsWith('.github/')).slice(0, 30)
+      productFiles: c.files.filter((f) => /^(app|lib|db|tests|scripts|docs\/evidence)\//.test(f) || f.startsWith('.github/')).slice(0, 30)
     };
   });
   const counts = {};
   for (const row of rows) counts[row.freezeStatus] = (counts[row.freezeStatus] ?? 0) + 1;
-  const unratified = rows.filter((r) => r.freezeStatus.startsWith('unratified'));
+  const unratified = rows.filter((r) => r.freezeStatus.startsWith('unratified') || r.freezeStatus === 'hard-freeze-violation');
   const procedural = rows.filter((r) => r.freezeStatus === 'procedural-violation-repair-forward' || r.freezeStatus === 'conditional-ratified-procedure-violation');
   return {
     active,
@@ -315,6 +318,8 @@ function parseFreezeWindow(commits24h) {
     rulingPath: ruling.path,
     liftedAt: lifted?.at ?? null,
     liftPath: lifted?.path ?? null,
+    hardFreezeAt: hardFreeze?.at ?? null,
+    hardFreezePath: hardFreeze?.path ?? null,
     ratifiedExemptions: [...ratified],
     conditionalRatified: [...conditionalRatified],
     repairForward: [...repairForward],
@@ -368,7 +373,8 @@ function buildMarkdown(report) {
   md.push('## Freeze-window compliance');
   md.push(`- Status: **${report.freezeWindow.status}**${report.freezeWindow.active ? ' (window active)' : ''}`);
   if (report.freezeWindow.openedAt) md.push(`- Opened: ${report.freezeWindow.openedAt} by \`${report.freezeWindow.rulingPath}\``);
-  md.push(`- Unratified product/validation touches: **${report.freezeWindow.unratifiedCommits?.length ?? 0}**; adjudicated procedural/conditional exceptions still requiring attention: **${report.freezeWindow.proceduralCommits?.length ?? 0}**; ratified exemptions: ${report.freezeWindow.ratifiedExemptions?.join(', ') || 'none detected'}`);
+  if (report.freezeWindow.hardFreezeAt) md.push(`- HARD FREEZE: effective ${report.freezeWindow.hardFreezeAt} by \`${report.freezeWindow.hardFreezePath}\`; total product-surface freeze includes \`app/\`, \`lib/\`, \`db/\`, \`tests/\`, \`scripts/\`, and \`docs/evidence/\` with no exemption channel`);
+  md.push(`- Unratified/hard-freeze product/validation touches: **${report.freezeWindow.unratifiedCommits?.length ?? 0}** (hard-freeze violations: **${report.freezeWindow.counts?.['hard-freeze-violation'] ?? 0}**); adjudicated procedural/conditional exceptions still requiring attention: **${report.freezeWindow.proceduralCommits?.length ?? 0}**; ratified exemptions: ${report.freezeWindow.ratifiedExemptions?.join(', ') || 'none detected'}`);
   const freezeAttention = [...(report.freezeWindow.unratifiedCommits ?? []), ...(report.freezeWindow.proceduralCommits ?? [])];
   if (freezeAttention.length) {
     md.push('| Commit | Class | Freeze status | Subject | Product files |');
@@ -544,7 +550,7 @@ function scanAndPublish(state) {
   if (localRows.length >= 5 && idleLocal.length / localRows.length >= 0.5) {
     warnings.push({ kind: 'fleet', severity: 'critical', message: `fleet-wide session silence: ${idleLocal.length}/${localRows.length} local sessions idle >${IDLE_MINUTES}m; possible rate-limit/process death recurrence` });
   }
-  for (const c of freezeWindow.unratifiedCommits ?? []) warnings.push({ kind: 'freeze', severity: c.freezeStatus === 'unratified-product-touch' ? 'critical' : 'warning', message: `${c.shortSha} touched ${c.classification} during active freeze without detected ratification: ${c.subject}` });
+  for (const c of freezeWindow.unratifiedCommits ?? []) warnings.push({ kind: 'freeze', severity: (c.freezeStatus === 'unratified-product-touch' || c.freezeStatus === 'hard-freeze-violation') ? 'critical' : 'warning', message: c.freezeStatus === 'hard-freeze-violation' ? `${c.shortSha} landed on a frozen product surface after HARD FREEZE with no exemption channel: ${c.subject}` : `${c.shortSha} touched ${c.classification} during active freeze without detected ratification: ${c.subject}` });
   for (const c of freezeWindow.proceduralCommits ?? []) warnings.push({ kind: 'freeze', severity: 'warning', message: `${c.shortSha} is CTO-adjudicated as ${c.freezeStatus}: ${c.subject}` });
   const report = {
     schemaVersion: 1,
