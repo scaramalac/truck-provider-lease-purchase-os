@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "ci-doctor-migration-list-ci-wiring-review/v1",
+  "generatedAtUtc": "2026-12-17T11:20:58Z",
+  "verdict": "PASS-batch-candidate-only",
+  "candidate": {
+    "patch": "lane-evidence/qa-engineer/migration-list-governance-ci-wiring-2026-12-17.patch",
+    "sha256": "610e844bd3593583e1f2717c47f880cdb7ae1db017cbc3f1765beec22af22d56",
+    "sha256Basis": "canonical LF git blob bytes extracted with git show",
+    "declaredBase": "025f66afe5a0459672af6abf12df36ea1c8e5381",
+    "replayedAtTip": "684059f59acd10589f7ad477ca913bd7c665fb48",
+    "appliesCleanlyAtReplayedTip": true,
+    "landed": false
+  },
+  "independentReplay": {
+    "gitDiffCheck": "pass",
+    "validateMigrationList": {
+      "exitCode": 0,
+      "migrationCount": 244,
+      "manifestSha256": "aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81"
+    },
+    "manifestEmission": {
+      "exitCode": 0,
+      "schemaVersion": "migration-list-sync/v1",
+      "ordering": "numeric-then-documented-legacy-z",
+      "migrationCount": 244,
+      "canonicalSha256": "aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81",
+      "first": "0001_foundation.sql",
+      "last": "0248_posting_batches_source_unique_constraint_rename.sql"
+    },
+    "focusedVitest": {
+      "exitCode": 0,
+      "testFilesPassed": 3,
+      "testsPassed": 72,
+      "durationMs": 18730
+    },
+    "typecheckExitCode": 0,
+    "focusedEslintExitCode": 0,
+    "secretScanExitCode": 0,
+    "hostPathScanExitCode": 0,
+    "ciConcurrencyScanExitCode": 0,
+    "postReviewTree": "patch reverse-applied; product and validation files clean"
+  },
+  "batchCompositionApplyChecks": {
+    "withMigrationEolCandidate40ccf610": true,
+    "withGateCHashOnlyCandidate2c086a99": true
+  },
+  "blockingFindings": [],
+  "nonBlockingObservations": [
+    "migration EOL canonicality remains a separate batch dependency because manifest entry hashes otherwise reflect working-tree bytes outside canonical LF CI checkouts",
+    "fail-closed emission currently relies on adjacent validate-then-emit command ordering; a no-repair emit mode would be stronger future-proofing",
+    "release audit preserves/hashes the emitted artifact but does not semantically revalidate it"
+  ],
+  "doctrineBoundary": "Review evidence only. This does not authorize landing; CTO hard-freeze batch sequencing and a second independent PASS remain required."
+}
