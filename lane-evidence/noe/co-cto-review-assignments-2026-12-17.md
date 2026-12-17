@@ -11,3 +11,18 @@ Authority: coordination routing only; no landing authorization. All reviewers mu
 | 5 | scanner v21 review | `lane-evidence/noe/product-evidence-boundary-scanner-hardening-v21-2026-12-17.patch`, sha256 `37f97b0f8368b6b1471ab696f6cb104a22c378bf24afa19387c37d536d864be2` | Pluto already running | capability containment, recursive posix/self-alias closure, constructor-chain boundary |
 
 Already complete since the prior manifest refresh: settlement second PASS (QA), scan-373 patch-level semantic adjudication (Noe), RT-G24V-01 machinery second PASS (Alva). Do not duplicate those reviews.
+
+
+## Refresh — 2026-12-17 ~17:40 UTC
+
+Completed/closed since the table above: RT-G24V-01 semantic-primary PASS `68a90dd1`; Atlas CI-CN machinery Viktor PASS; scanner v21/v22/v23 superseded. GM-R3 v4 independent review is complete as **FAIL** (CI Doctor: simple-identifier computed keys still permit synthesized `constructor` access); Code Health/CTO must choose v5 repair or defer, not batch v4.
+
+New non-duplicate assignments for currently idle lanes:
+
+| priority | assignment | exact artifact / bytes | primary reviewer | acceptance focus |
+|---|---|---|---|---|
+| 1 | synthetic-email universal sweep independent semantic review | `lane-evidence/noe/synthetic-email-universal-sweep-2026-12-17.patch`, sha256 `91a2ea7e56def3880585984f4a377955cc2b903fcdc9be7c63d20122e47bffa3` | Alva | exact-bytes semantic review: zero remaining exact `info@truckprovider.com`, all 41 replacements across 31 files, no accidental runtime/legal semantics expansion, portal-critical/fixture substitutions remain minimal-blast; publish PASS/FAIL and do not mutate bytes |
+| 2 | synthetic-email sweep mechanical replay second check | same artifact/hash | Rob | independent mechanical replay: apply-check on clean base, exact replacement count/zero-residual scan, diff scope limited to the declared 31 files, typecheck if environment permits; publish PASS/FAIL and do not mutate bytes |
+| 3 | Atlas emission-orchestrator additive delta second-lane verification | emission-orchestrator bytes through `25576e2d`; Viktor closure reference `lane-evidence/viktor/fm-r1-r8-review/CI-CN-OBS-CLOSURE.md` | Pablo | small additive delta only: verify exact current bytes, positive-control count/emission behavior, and absence of weakening relative to Viktor's cited PASS scope; do not duplicate full CI-CN review |
+
+Angel retains migration-list second-PASS assignment. CI Doctor retains combined scan-365/366/373 correction implementation. Pluto is reviewing scanner v24 evasion containment. Viktor is assigned now to the non-duplicate validation-witness machinery portion of scanner v24: review `scripts/validation-witness.mjs` hardening in exact patch sha256 `da941f8baa7c5205216c53e826f2450d110afa0cfb78487c7036c1a26f88c4d4` for executable identity/hash/version witness, minimal child environment, output containment/atomic no-replace behavior, provenance sufficiency, and positive/negative controls; publish witness-scoped PASS/FAIL without executing a duplicate evasion scanner review. Viktor remains first candidate for scanner v24 second/composed review after Pluto's verdict.

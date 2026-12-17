@@ -139,3 +139,7 @@
 - Pre-verification for batch preparer: rt-g24v-01-repair-staged.patch and ivc-r9-r11-repair-staged.patch both `git apply --check` clean at tip; disjoint file sets, composable in either order.
 - Fleet: scanner v24 prohibition-by-class directive absorbed; G24 dual-PASS tracked in pat delta27.
 - Lane assignments complete; awaiting batch composition.
+
+## 2026-12-17T18:15Z — batch-decoupling pre-authorization absorbed; lane ready for post-batch execution
+- CTO `ca62e137`: v26 terminal iteration; if it fails, batch assembly proceeds immediately with all double-PASSed items (both my patches qualify) — certification no longer hostage to scanner convergence.
+- Post-batch lane queue confirmed: exact pack collection/validation at batch commit (machinery smoke, non-certifying), assembled-byte review support, then converged-candidate certification preparation.

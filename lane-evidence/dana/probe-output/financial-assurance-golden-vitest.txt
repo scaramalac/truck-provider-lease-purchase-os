@@ -1,0 +1,22 @@
+command: npx vitest run tests/unit/financial-assurance-golden.test.ts --reporter=verbose
+utc: 2026-12-17T17:15:27Z
+head: 72b052ea403831147996df1dce8efda8474860ab
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/dana
+
+ ✓ tests/unit/financial-assurance-golden.test.ts > golden financial assurance vectors > settlement exact arithmetic and documented deduction reconciliation > half_up_linehaul_full_deduction_reconciliation: independent reference, stored golden vector, and engine reconcile exactly 47ms
+ ✓ tests/unit/financial-assurance-golden.test.ts > golden financial assurance vectors > settlement exact arithmetic and documented deduction reconciliation > negative_settlement_requires_review: independent reference, stored golden vector, and engine reconcile exactly 8ms
+ ✓ tests/unit/financial-assurance-golden.test.ts > golden financial assurance vectors > escrow daily principal and exact actual/actual interest > non_leap_constant_principal_exact_year: independent reference, stored golden vector, and engine reconcile exactly 89ms
+ ✓ tests/unit/financial-assurance-golden.test.ts > golden financial assurance vectors > escrow daily principal and exact actual/actual interest > leap_constant_principal_exact_year: independent reference, stored golden vector, and engine reconcile exactly 56ms
+ ✓ tests/unit/financial-assurance-golden.test.ts > golden financial assurance vectors > escrow daily principal and exact actual/actual interest > cross_year_actual_actual_denominators_round_once: independent reference, stored golden vector, and engine reconcile exactly 4ms
+ ✓ tests/unit/financial-assurance-golden.test.ts > golden financial assurance vectors > escrow daily principal and exact actual/actual interest > transaction_effective_daily_closing_principal: independent reference, stored golden vector, and engine reconcile exactly 95ms
+ ✓ tests/unit/financial-assurance-golden.test.ts > golden financial assurance vectors > equipment financing allocation and payoff reconciliation > zero_interest_exact_full_payoff: independent reference, stored golden vector, and engine reconcile exactly 57ms
+ ✓ tests/unit/financial-assurance-golden.test.ts > golden financial assurance vectors > equipment financing allocation and payoff reconciliation > explicit_one_percent_weekly_allocation_underpayment: independent reference, stored golden vector, and engine reconcile exactly 25ms
+ ✓ tests/unit/financial-assurance-golden.test.ts > golden financial assurance vectors > equipment financing allocation and payoff reconciliation > zero_interest_startup_deferral_moved_to_final_weeks: independent reference, stored golden vector, and engine reconcile exactly 34ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  09:15:53
+   Duration  11.49s (transform 80%, import 10%, tests 5%, worker 5%)
+
+exit:0

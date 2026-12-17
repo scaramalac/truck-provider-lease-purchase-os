@@ -102,6 +102,10 @@ lines = [
     f"g1 acceptance-probe contract probe observed exit code: {read_exit('g1-acceptance-probe-contract-probe-exit.txt')}",
     'g1 acceptance-probe contract review validation command: python lane-evidence/compliance/validate-g1-acceptance-probe-contract-review.py > lane-evidence/compliance/g1-acceptance-probe-contract-review-validation-run.txt 2> lane-evidence/compliance/g1-acceptance-probe-contract-review-validation-stderr-run.txt',
     f"g1 acceptance-probe contract review validation observed exit code: {read_exit('g1-acceptance-probe-contract-review-validation-exit.txt')}",
+    'g1 ds2 hardening probe command: python lane-evidence/compliance/probe-g1-ds2-hardening.py > lane-evidence/compliance/g1-ds2-hardening-probe-run.txt 2> lane-evidence/compliance/g1-ds2-hardening-probe-stderr.txt',
+    f"g1 ds2 hardening probe observed exit code: {read_exit('g1-ds2-hardening-probe-exit.txt')}",
+    'g1 ds2 hardening review validation command: python lane-evidence/compliance/validate-g1-ds2-hardening-review.py > lane-evidence/compliance/g1-ds2-hardening-review-validation-run.txt 2> lane-evidence/compliance/g1-ds2-hardening-review-validation-stderr-run.txt',
+    f"g1 ds2 hardening review validation observed exit code: {read_exit('g1-ds2-hardening-review-validation-exit.txt')}",
     'note: database-backed protected-floor/reconciliation suites are excerpted as source evidence but were not executed by this audit-only lane because they require fixture database mutation.',
     '',
 ]
