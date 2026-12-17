@@ -50,3 +50,18 @@ This is therefore most consistent with a pre-existing flaky test-isolation defec
 ## Required repair doctrine
 
 Do not weaken the exclusion constraint or catch/ignore `23P01`. Repair the fixtures so active settlement windows are unique by construction across all concurrent test files, or use isolated contractors/database namespaces per test. Add a positive control or deterministic collision-matrix proof demonstrating two tests cannot overlap under the scheme. Then rerun exact heavy validation at the repaired final candidate.
+
+## Follow-up: Noe pre-landing repair patch independent review
+
+Patch reviewed: `lane-evidence/noe/settlement-overlap-test-isolation-repair-2026-12-17.patch`, sha256 `f84071c570cac96075bde5274332e39295acb2c564925f226687ff41e75bd679`, 118 lines.
+
+**Technical verdict: PASS for the exact isolation defect, subject to CTO freeze classification.** The patch applies cleanly. Independent lightweight verification in a detached worktree: `tsc --noEmit` exit 0, eslint on the three touched files exit 0, Gate-C scan exit 0 with zero violations and positive controls pass. Pluto did not execute DB-backed tests because the CTO cloud-validation ruling has not routed heavy/DB execution to this lane; Noe's exact scratch result remains implementation evidence rather than independently reproduced execution evidence.
+
+Mechanism review: the repair makes the original overlap impossible by construction. Each fixture invocation creates a new contractor UUID, so even identical random tags or modulo residues cannot share the exclusion-constraint contractor namespace. The ancillary suite still uses spaced dates inside that isolated namespace; correction-boundary no longer depends on borrowing the seeded contract contractor. No runtime, migration, constraint, catch behavior, or product schema is weakened.
+
+Non-blocking review notes:
+
+1. The isolated contractors all reuse the seeded owner user as their contractor portal binding. That is sufficient for the current direct-consent fixture and does not reintroduce settlement overlap because the contractor UUID differs, but it is not complete identity isolation. A future fresh-contractor-user variant would be cleaner if identity coupling ever becomes material.
+2. `helpers.ts` formatting/import grouping is inconsistent with surrounding style, although eslint and typecheck pass.
+
+Freeze adjudication: this PASS is technical pre-landing review only. It does not classify the patch under CTO `501a8a2`; because the patch touches product-behavioral tests, explicit CTO ratification/exception remains required before landing. Pluto still cannot post directly to the coordinator stream (403), so this canon evidence is the relay path.
