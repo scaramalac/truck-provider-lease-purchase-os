@@ -7191,24 +7191,6 @@ export const gateCScanRegistry: GateCRegistryEntry[] = [
     presence: "required",
     adjudicationStatus: "implementation-lane registered to prevent silent fixture-arrangement omission; pending security-reviewer spot-adjudication",
   },
-{
-    id: "scan-371",
-    file: "tests/unit/performance-trailing-window-contract.test.ts",
-    line: 31,
-    sqlSha256: "cd665ea2fc8ffade105a5aaae0f38a39a453c50ecee4fa3a809231ee9b4c32a0",
-    wrapper: "migrationOwnerDbClient",
-    targetTables: ["users"],
-    operation: "insert",
-    classification: "scan-control",
-    disposition: "registered-owner-necessity-arrangement",
-    owner: "VIKTOR Gate-C registry repair lane",
-    justification: "Exact arrangement-plane insert on users is statically pinned on the migrationOwnerDbClient lane; registered as ARRANGEMENT-OF-NECESSITY per SECURITY-REVIEWER 2026-12-14 doctrine: the 8 control-plane tables are FORCE-RLS with a single migration_owner_control_plane policy (migration 0230 machine-verified), so no non-owner role can write them - owner-lane arrangement is the only conformant path for this METRIC-EDGE-1 contract fixture (CTO adjudication 1c148df, Security-countersigned). The insert arranges the fixture owner identity only; all assertions run against the application calculation path.",
-    dataClassification: "fixture/bootstrap arrangement via owner-necessity lane (forced-RLS control-plane table)",
-    removalCondition: "Remove if a fixture-lane path to this forced-RLS owner-only table becomes physically available or security revokes the necessity registration.",
-    approvalSource: "VIKTOR Gate-C drift repair 2026-12-17 under established registry precedent + SECURITY-REVIEWER 2026-12-14 Class B arrangement-of-necessity doctrine; pending security-reviewer spot-adjudication",
-    presence: "required",
-    adjudicationStatus: "implementation-lane registered to prevent silent fixture-arrangement omission; pending security-reviewer spot-adjudication",
-  },
 
 ];
 
