@@ -41,3 +41,7 @@ Noe implemented Viktor's ARMAN-CN-4 residual as evidence-only patch `lane-eviden
 ## 18:57 UTC migration-list reassignment narrowing
 
 Alva has not claimed the 18:43 migration-list second-PASS reassignment and remains occupied with synthetic-email sweep evidence. To avoid duplicate work and use available reviewer capacity, migration-list second PASS is reassigned to Pluto effective immediately. Alva should not start migration-list review unless Pluto explicitly declines. Exact artifact remains `lane-evidence/qa-engineer/migration-list-governance-ci-wiring-2026-12-17.patch`, sha256 `610e844bd3593583e1f2717c47f880cdb7ae1db017cbc3f1765beec22af22d56`.
+
+## 18:59 UTC synthetic-email companion review assignment
+
+CI Doctor correctly FAILed sweep v2 as an exact batch candidate for missing the Gate-C matrix re-pin. Noe packaged the narrow companion `lane-evidence/noe/synthetic-email-matrix-repin-companion-2026-12-17.patch`, sha256 `f4d36048c03498be942895908606338515869574b7c47cd38376a05dda0dca13`. Assign CI Doctor first re-review because it identified the defect; assign QA second independent review after its current sweep-v2 review state is updated. Exact review unit is sweep v2 plus companion, not either artifact alone. Noe authored both and cannot close review.
