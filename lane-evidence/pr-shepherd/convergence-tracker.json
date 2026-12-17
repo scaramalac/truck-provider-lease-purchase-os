@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T12:33:23Z",
+  "generatedAt": "2026-12-17T13:24:22Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "9f6cdfdce1edf2d574beaa552398860fa6721873",
+    "originIntegration": "773bb5be5ad08680e12fd96e7cafbae7343ea9fa",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -16,6 +16,8 @@
     "preConvergenceRegister": "lane-evidence/noe/pre-convergence-critical-path-register-2026-12-17.md",
     "registerTimestamp": "2026-12-17 03:50 UTC",
     "latestCtoRulingsRead": [
+      "lane-evidence/cto/rt-g24v-01-disposition-ruling-2026-12-17.md",
+      "lane-evidence/cto/settlement-isolation-disposition-ruling-2026-12-17.md",
       "lane-evidence/cto/reviewer-claim-mechanism-canon-2026-12-17.md",
       "lane-evidence/cto/migration-lf-doctrine-ruling-2026-12-17.md",
       "lane-evidence/cto/scanner-boundary-and-freeze-scope-ruling-2026-12-17.md",
@@ -67,7 +69,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
-      "batchAdjudication": "BATCH COMPOSITION ADVANCING: CI Doctor mechanically probed seven validation-critical patches in chain (migration-list CI wiring, migration-EOL v2, Gate-C hash-only, scan-373 text, settlement isolation, IVC-R9..R11, v5 oracle-manifest wiring) - chained git apply PASS, diff-check PASS, typecheck PASS, 75/81 focused tests pass with 6 failures environment-only (missing DATABASE_URL/AUTH_SECRET on probe host, must replay on authorized validation host). No mechanical conflicts. Scanner iterated v17 (execution fail-open recorded) to v18 packaged. FM-V triple-verified. Freeze clean 3h+. CTO reviewer-claim mechanism canon: claim-before-execute in heartbeat, 60min expiry, dual-PASS items exempt."
+      "batchAdjudication": "BATCH-STAGED COMPLETE per PAT delta19/RT. CTO settlement disposition RATIFIED as batch-include (validation-integrity repair, second PASS + positive-control proof + DB-backed heavy post-landing required). CTO RT-G24V-01 disposition: REPAIR REQUIRED, waiver rejected (min 6/37 execution gates materially G14-applicable) - binding-run blocker, prefer inclusion in current batch if composition not frozen. Scanner v18 current staged candidate (v16 containment/v17 execution-shape FAILs), v19 packaged. IVC-R9..R11 review-complete (triple PASS); FM-V1/V2 review-complete; migration-EOL v2 awaiting independent review + DB replay; Gate-C byte-restore unconditional operation. Sole remaining honest gap: synthetic-email sweep (blocking-not-ready, assigned product-engineer). Angel pre-positioned consolidated batch-landing-to-binding-run verification protocol with six trigger checklists."
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -77,7 +79,7 @@
     "openCriticalPathItems": [
       {
         "item": "settlement-overlap product-test isolation patch",
-        "status": "patch f84071c570cac96075bde5274332e39295acb2c564925f226687ff41e75bd679 included in CI Doctor composition probe - chains cleanly; still needs explicit CTO disposition before batch inclusion",
+        "status": "CTO DISPOSITION RATIFIED batch-include: validation-integrity repair not product-behavioral change; second independent PASS + positive-control/collision-matrix proof required (fresh UUID per fixture invocation IS the proof, to be stated in batch manifest); DB-backed execution satisfied by exact-SHA heavy post-landing",
         "blocks": "exact heavy validation remains probabilistically red"
       },
       {
@@ -87,12 +89,12 @@
       },
       {
         "item": "exact heavy validation at chosen final candidate",
-        "status": "RED at tip: run 50002550853 at ee7e8cb8 fails due to Metric 177121a Gate-C regression; 078f7c3f green is stale [HARD FREEZE: queued for batch landing, no direct integration landings]",
+        "status": "awaiting batch landing; Angel pre-positioned consolidated batch-landing-to-binding-run verification protocol (six trigger checklists) for mechanical execution by any lane",
         "blocks": "no current green exact validation exists; final candidate cannot even be selected until Gate-C registrations are repaired and revalidated"
       },
       {
         "item": "migration-list governance CI wiring",
-        "status": "[HARD FREEZE: batch candidate] CI Doctor PASSed migration-list CI wiring candidate; migration LF canonicality doctrine now RATIFIED by CTO 99ec9fc8 (normalize-once, identical canonical bytes to execution+hashing, fail-closed certification surfaces, lone-CR/mixed-ending refuse); LF candidate 40ccf610 doctrine blocker disposed but still needs CR/mixed-ending/multiline controls, cross-surface parity, second independent PASS before batch inclusion",
+        "status": "[batch candidate] migration-EOL v2 (sha256 2ebf418922c07f3c93427e6f08c1df9abfcc62094beed1cb0c69287a327cd3a3) supersedes v1: multiline SQL literal coherence, lone-CR/mixed-ending refusal, cross-surface parity per ratified CTO LF doctrine; awaiting independent doctrine/mechanical review plus authorized-host DB replay",
         "blocks": "exact final-candidate CI cannot execute and preserve dynamic migration-list governance evidence until the approved wiring lands"
       },
       {
@@ -107,7 +109,7 @@
       },
       {
         "item": "product/evidence scanner v18 adjudication",
-        "status": "rapid adversarial iteration: v16 FAILed on containment boundary, v17 execution fail-open recorded by Pluto, v18 now packaged for review (Noe acd9a855); Angel flagged scanner silent-exit-zero-output fail-open shape for batch hardening; all off-branch, batch-only landing channel",
+        "status": "v18 current staged candidate (sha256 9c08a88de6ae324a886d059c28096848ccf1be4a832597752ab9273139cb38f8): fileURLToPath entrypoint identity, non-empty witness every run, zero-files exit 2, percent-encoding/mismatch controls, containment grammar preserved. v16 narrowly FAILed on canon containment, v17 FAILed on cross-platform entrypoint execution shape. v19 packaged subsequently. Awaiting Pluto review of current candidate; batch-only landing",
         "blocks": "evidence extraction certification awaits a scanner candidate passing independent review within the batch landing"
       },
       {
@@ -132,11 +134,12 @@
       }
     ],
     "requiredFinalSequence": [
-      "Batch adjudication table DELIVERED by PAT (12 keep/1 split/0 revert, 59150cb4 byte-restore specified); Noe half and final reconciliation pending; byte-restore grandfathered gate-c-final-zero-count-scan.json to dbd82d88-consistent original.",
-      "Batch composition nearly ready: seven patches chain cleanly per CI Doctor probe; remaining inputs - scanner v18+ review, witness hardening, 59150cb4 byte-restore, settlement CTO disposition, LF candidate second PASS + CR/mixed-ending controls, scan-373 semantic adjudication, email sweep, RT-G24V-01, FM-V3/V4 second PASS, authorized-host environmental replay.",
-      "Exactly ONE batch landing prepared on staging branch, independently reviewed PASS by TWO lanes pre-landing, landed as single commit.",
-      "Heavy validation runs at that exact batch commit; if green it becomes pin candidate; further defects repair in NEXT batch, never direct-to-integration.",
-      "Binding-RC execution: Atlas reprovisions certification DB at pin with full migration transcript; universal @example.invalid synthetic estate verified by QA canary.",
+      "Complete sole remaining blocking gap: synthetic-email sweep (product-engineer assigned, universal @example.invalid).",
+      "RT-G24V-01 repair joins current batch if composition not yet frozen, else next batch - binding run is gated on it regardless (canon/hash-bound applicability derivation, production-path positive controls).",
+      "Scanner v18/v19 candidate passes Pluto review; FM-V3/V4 hardening second PASS if included; migration-EOL v2 independent review + authorized DB replay; scan-373 semantic adjudication.",
+      "Exactly ONE batch landing: staged branch, two independent pre-landing PASS reviews, single commit; Gate-C artifact byte-restore to dbd82d88 executed and verified post-landing.",
+      "Exact heavy validation at batch commit per Angel pre-positioned verification protocol; if green, pin candidate selected with unique immutable rc-pin-<full-sha> tag.",
+      "Binding-RC execution: Atlas reprovisions certification DB at pin with full migration transcript; synthetic estate canary verified; RT-G24V-01 repair confirmed in binding path.",
       "Only then execute integration→main convergence semantic merge, exact final validation, binding UAT, and final re-pin."
     ],
     "ctoConvergenceRunbook": {
@@ -145,10 +148,10 @@
         "A-preconditions": {
           "status": "BLOCKED",
           "items": {
-            "A1-freeze-residuals": "BATCH COMPOSITION PHASE: seven validation-critical patch candidates chain cleanly with zero mechanical conflicts per CI Doctor probe; environmental test replay on authorized host still required. Atlas FM-V3/V4+OBS-1 hardening published with second-PASS request for journal/producer machinery. Scanner v18 packaged after v17 execution fail-open. Witness hardening/byte-restore/email sweep/SEM remain queued.",
+            "A1-freeze-residuals": "NEARLY CLOSED: batch-staged complete; settlement batch-include ratified; RT-G24V-01 repair ordered (binding-run blocker); scanner v18/v19 in adversarial review; sole remaining blocking gap is synthetic-email sweep assigned to product-engineer. SEM residuals and FM-V5 serverAppEnv remain as adjudicated/future items.",
             "A2-repin-binding-rc": "OPEN - certification path mechanically simplified by CTO: batch lands -> validation green at exact commit -> pin -> binding run; pin-time DB reprovision with transcript and universal @example.invalid synthetic estate rules stand",
             "A3-migration-drift-adjudication": "CLOSED - Arsen binding steward adjudication published: 0138 canon-complete (enhancement already in canon 0238, zero loss), 0140 migration_data_evidence machinery explicitly REJECTED (zero product consumers, enforcement already in canon original, preflights vacuous under fresh-provision doctrine); hash-chain lineage documented; C2 test-union coupling flagged (migration_data_evidence assertions must not survive union)",
-            "A4-collector-input-decoupling": "OPEN - external immutable/hash-bound matrix input or certification lock artifact not closed",
+            "A4-collector-input-decoupling": "REVIEW-COMPLETE as batch material: IVC-R9..R11 triple-PASSed (Pluto+Angel+Alva), subject to exact assembled-byte review and exact pack rerun",
             "A5-gate-c-scanner-closure": "ADVANCING: CI Doctor PASSed migration-list CI wiring candidate; Gate-C artifact hash-only sequencing resolved; scan-373 text-correction input prepared for batch; hash-only registry migration holds code-health/CI-doctor review lineage; all queued for batch inclusion"
           }
         },
@@ -186,21 +189,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-17T12:33:23Z",
+      "generatedAt": "2026-12-17T13:24:22Z",
       "allNineObservedOpen": true,
       "states": {
-        "105": "OPEN",
-        "132": "OPEN",
-        "136": "OPEN",
         "72": "OPEN",
-        "44": "OPEN",
+        "136": "OPEN",
         "114": "OPEN",
         "77": "OPEN",
+        "44": "OPEN",
+        "105": "OPEN",
+        "132": "OPEN",
         "55": "OPEN",
         "42": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "New CTO reviewer-claim canon contains no orphan-close authorization. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
+      "note": "New CTO settlement/RT-G24V-01 dispositions contain no orphan-close authorization. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {
