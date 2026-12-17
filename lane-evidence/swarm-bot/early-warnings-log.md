@@ -379,3 +379,20 @@
 - WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-17T12:50:08.000Z; assignment: V5 conformance review
 - WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-17T12:49:17.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-17T12:48:08.000Z; assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-17T13:15:33.702Z
+- WARNING: `alva` entered idle (was active), age 20m, last activity 2026-12-17T12:54:51.000Z; assignment: CI-truth matrix/pin procedure verification
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `anomaly-watcher` entered idle (was active), age 21m, last activity 2026-12-17T12:54:32.000Z; assignment: Continuous drift/integrity/freeze-window monitoring
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-17T12:54:39.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `cto` entered idle (was active), age 24m, last activity 2026-12-17T12:50:54.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `data-analyst` entered idle (was active), age 20m, last activity 2026-12-17T12:54:36.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-17T12:54:36.000Z; assignment: unknown
+- WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-17T12:54:57.000Z; assignment: Probe-matrix/stem-identity corroboration
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-17T12:55:02.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- INFO: `product-engineer` entered idle (was active), age 20m, last activity 2026-12-17T12:54:47.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-17T12:54:48.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
