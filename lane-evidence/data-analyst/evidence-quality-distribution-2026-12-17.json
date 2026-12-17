@@ -1,9 +1,9 @@
 {
-  "generatedAtUtc": "2026-12-17T07:44:58.958218Z",
+  "generatedAtUtc": "2026-12-17T09:39:36.158840Z",
   "repo": "C:\\Users\\scara\\lane-work\\data-analyst-clean",
-  "ref": "edcb21887663513e87d296969acd279984d30147",
-  "refSha": "edcb21887663513e87d296969acd279984d30147",
-  "since": "2026-12-16T07:43:28Z",
+  "ref": "a989f818fd041fdff932b8dcb6307effb6d2ca59",
+  "refSha": "a989f818fd041fdff932b8dcb6307effb6d2ca59",
+  "since": "2026-12-16T09:39:12Z",
   "method": {
     "unit": "unique added lane-evidence file; exact committed bytes sampled at analysis ref where present, introducing commit otherwise",
     "scoreDimensions": [
@@ -21,87 +21,94 @@
     "limit": "mechanical density only; does not validate factual correctness, independence, or semantic adequacy"
   },
   "totals": {
-    "files": 723,
+    "files": 644,
     "byClass": {
-      "tier-a-high-mechanical-density": 477,
-      "tier-b-anchored-or-reproducible": 80,
-      "tier-c-single-anchor": 100,
-      "operational-heartbeat": 5,
+      "tier-a-high-mechanical-density": 483,
+      "tier-b-anchored-or-reproducible": 79,
+      "tier-c-single-anchor": 72,
+      "operational-heartbeat": 4,
       "tier-d-narrative-only": 3,
-      "binary-capture": 58
+      "binary-capture": 3
     },
     "byLane": {
-      "alva": 43,
       "code-health": 20,
-      "release-tester": 34,
-      "angel": 5,
+      "atlas": 46,
+      "anomaly-watcher": 5,
+      "pat": 13,
+      "pluto": 61,
+      "release-tester": 38,
+      "angel": 6,
+      "software-factory": 3,
+      "noe": 97,
+      "qa-engineer": 16,
+      "devin-coach": 10,
+      "arsen": 19,
+      "alva": 46,
+      "ci-doctor": 9,
+      "gino": 13,
+      "avatar": 9,
       "cto": 39,
-      "software-factory": 1,
-      "compliance": 105,
-      "gino": 10,
-      "avatar": 6,
-      "arsen": 18,
-      "atlas": 96,
-      "anomaly-watcher": 1,
-      "latency-optimizer": 4,
-      "noe": 85,
-      "metric": 13,
+      "latency-optimizer": 5,
+      "technical-writer": 2,
+      "metric": 14,
+      "compliance": 112,
+      "data-analyst": 18,
       "swarm-bot": 6,
-      "qa-engineer": 13,
       "pr-shepherd": 7,
-      "data-analyst": 15,
-      "devin-coach": 9,
-      "pat": 7,
-      "pluto": 62,
-      "viktor": 34,
-      "product-engineer": 90
+      "viktor": 29,
+      "product-engineer": 1
     },
     "bySignal": {
-      "exact-sha-or-hash-token": 456,
-      "file-line-ref": 97,
-      "command-query-output-vocabulary": 512,
-      "verdict-or-control-result": 504,
-      "provenance-or-chronology": 418,
-      "executable-probe": 76,
-      "machine-readable-extension": 204
+      "exact-sha-or-hash-token": 463,
+      "file-line-ref": 99,
+      "command-query-output-vocabulary": 509,
+      "verdict-or-control-result": 520,
+      "provenance-or-chronology": 401,
+      "executable-probe": 54,
+      "machine-readable-extension": 165
     }
   },
   "byLaneClass": {
     "alva": {
-      "tier-a-high-mechanical-density": 32,
+      "tier-a-high-mechanical-density": 35,
       "tier-b-anchored-or-reproducible": 10,
       "tier-c-single-anchor": 1
     },
     "angel": {
-      "tier-a-high-mechanical-density": 5
+      "tier-a-high-mechanical-density": 6
     },
     "anomaly-watcher": {
-      "tier-a-high-mechanical-density": 1
+      "tier-a-high-mechanical-density": 5
     },
     "arsen": {
       "tier-a-high-mechanical-density": 15,
-      "tier-b-anchored-or-reproducible": 2,
+      "tier-b-anchored-or-reproducible": 3,
       "operational-heartbeat": 1
     },
     "atlas": {
-      "tier-a-high-mechanical-density": 38,
-      "tier-b-anchored-or-reproducible": 5,
-      "tier-c-single-anchor": 33,
+      "tier-a-high-mechanical-density": 31,
+      "tier-b-anchored-or-reproducible": 6,
+      "tier-c-single-anchor": 6,
       "tier-d-narrative-only": 1,
-      "binary-capture": 19
+      "binary-capture": 2
     },
     "avatar": {
-      "tier-a-high-mechanical-density": 5,
+      "tier-b-anchored-or-reproducible": 1,
+      "tier-a-high-mechanical-density": 7,
       "operational-heartbeat": 1
     },
+    "ci-doctor": {
+      "tier-c-single-anchor": 2,
+      "tier-a-high-mechanical-density": 7
+    },
     "code-health": {
-      "tier-a-high-mechanical-density": 10,
+      "tier-a-high-mechanical-density": 14,
       "tier-b-anchored-or-reproducible": 2,
-      "tier-c-single-anchor": 8
+      "tier-c-single-anchor": 4
     },
     "compliance": {
-      "tier-c-single-anchor": 48,
-      "tier-a-high-mechanical-density": 37,
+      "tier-a-high-mechanical-density": 41,
+      "tier-c-single-anchor": 51,
       "tier-b-anchored-or-reproducible": 20
     },
     "cto": {
@@ -110,37 +117,37 @@
       "tier-c-single-anchor": 2
     },
     "data-analyst": {
-      "tier-a-high-mechanical-density": 13,
+      "tier-a-high-mechanical-density": 16,
       "tier-b-anchored-or-reproducible": 2
     },
     "devin-coach": {
-      "tier-a-high-mechanical-density": 9
+      "tier-a-high-mechanical-density": 10
     },
     "gino": {
-      "tier-b-anchored-or-reproducible": 2,
-      "tier-c-single-anchor": 1,
-      "tier-a-high-mechanical-density": 7
-    },
-    "latency-optimizer": {
-      "tier-a-high-mechanical-density": 3,
-      "operational-heartbeat": 1
-    },
-    "metric": {
       "tier-a-high-mechanical-density": 10,
       "tier-b-anchored-or-reproducible": 2,
       "tier-c-single-anchor": 1
     },
+    "latency-optimizer": {
+      "tier-a-high-mechanical-density": 4,
+      "operational-heartbeat": 1
+    },
+    "metric": {
+      "tier-b-anchored-or-reproducible": 3,
+      "tier-a-high-mechanical-density": 10,
+      "tier-c-single-anchor": 1
+    },
     "noe": {
-      "tier-a-high-mechanical-density": 75,
+      "tier-a-high-mechanical-density": 87,
       "tier-b-anchored-or-reproducible": 8,
       "tier-c-single-anchor": 1,
       "tier-d-narrative-only": 1
     },
     "pat": {
-      "tier-a-high-mechanical-density": 7
+      "tier-a-high-mechanical-density": 13
     },
     "pluto": {
-      "tier-a-high-mechanical-density": 58,
+      "tier-a-high-mechanical-density": 57,
       "tier-c-single-anchor": 1,
       "tier-b-anchored-or-reproducible": 3
     },
@@ -150,102 +157,90 @@
       "tier-d-narrative-only": 1
     },
     "product-engineer": {
-      "tier-a-high-mechanical-density": 45,
-      "tier-b-anchored-or-reproducible": 5,
-      "binary-capture": 38,
-      "tier-c-single-anchor": 1,
-      "operational-heartbeat": 1
+      "tier-a-high-mechanical-density": 1
     },
     "qa-engineer": {
-      "tier-a-high-mechanical-density": 13
+      "tier-a-high-mechanical-density": 16
     },
     "release-tester": {
+      "tier-a-high-mechanical-density": 31,
       "tier-b-anchored-or-reproducible": 6,
-      "tier-a-high-mechanical-density": 27,
       "binary-capture": 1
     },
     "software-factory": {
-      "tier-a-high-mechanical-density": 1
+      "tier-a-high-mechanical-density": 3
     },
     "swarm-bot": {
-      "tier-a-high-mechanical-density": 5,
-      "tier-c-single-anchor": 1
+      "tier-a-high-mechanical-density": 6
+    },
+    "technical-writer": {
+      "tier-a-high-mechanical-density": 2
     },
     "viktor": {
-      "tier-a-high-mechanical-density": 28,
+      "tier-a-high-mechanical-density": 23,
       "tier-c-single-anchor": 2,
       "tier-b-anchored-or-reproducible": 4
     }
   },
   "qualityFlags": {
-    "oversizeArtifacts": 10,
+    "oversizeArtifacts": 2,
     "filesWithActualCarriageReturnBytes": 1,
-    "filesWithLiteralBackslashR": 30,
-    "filesWithMovingReferenceTerms": 147
+    "filesWithLiteralBackslashR": 32,
+    "filesWithMovingReferenceTerms": 156
   },
   "examplesByClass": {
     "binary-capture": [
       "lane-evidence/release-tester/dry-run-2026-12-16/audit-artifact/gate-c-report.json.gz",
       "lane-evidence/atlas/uat-execution/harness/synthetic-evidence.pdf",
-      "lane-evidence/atlas/uat-execution/screenshots/g12-rerun-01-workflows.png",
-      "lane-evidence/atlas/uat-execution/screenshots/g11-01-workflow-before.png",
-      "lane-evidence/atlas/uat-execution/screenshots/g11-02-after-upload.png",
-      "lane-evidence/atlas/uat-execution/screenshots/g11-03-self-verify-result.png",
-      "lane-evidence/atlas/uat-execution/screenshots/g11-04-controller-view.png",
-      "lane-evidence/atlas/uat-execution/screenshots/g11-06-controller-workflow.png",
-      "lane-evidence/atlas/uat-execution/screenshots/g11-07-after-verify.png",
-      "lane-evidence/atlas/uat-execution/screenshots/g10-00-prepare-page.png",
-      "lane-evidence/atlas/uat-execution/screenshots/g10-01-portal-with-package.png",
-      "lane-evidence/atlas/uat-execution/screenshots/g10-02-ceremony.png"
+      "lane-evidence/atlas/uat-execution/screenshots/g12-rerun-01-workflows.png"
     ],
     "operational-heartbeat": [
       "lane-evidence/latency-optimizer/heartbeats.md",
       "lane-evidence/pr-shepherd/heartbeats.md",
       "lane-evidence/avatar/heartbeats.md",
-      "lane-evidence/arsen/heartbeats.md",
-      "lane-evidence/product-engineer/heartbeats.md"
+      "lane-evidence/arsen/heartbeats.md"
     ],
     "tier-a-high-mechanical-density": [
-      "lane-evidence/alva/ivc-r5-r8-closure-corroboration-2026-12-17.md",
-      "lane-evidence/code-health/convergence-c5-overlap-semantic-scan-2026-12-17.md",
-      "lane-evidence/angel/heavy-green-regression-at-tip-2026-12-17.md",
-      "lane-evidence/cto/freeze-procedural-adjudication-2026-12-17.md",
-      "lane-evidence/software-factory/g1-hybrid-operating-model-domain-contract-2026-12-17.md",
-      "lane-evidence/compliance/v5-addenda-source-ready-conversion-review-2026-12-17.md",
-      "lane-evidence/compliance/v5-addenda-source-ready-currentness-2026-12-17.txt",
-      "lane-evidence/avatar/portal-convergence-merge-verification-prep.md",
-      "lane-evidence/alva/ivc-r5-r8-independent-corroboration-2026-12-17.md",
-      "lane-evidence/arsen/a3-migration-immutability-adjudication-2026-12-17.md",
-      "lane-evidence/arsen/heartbeat-20261216-2321.md",
-      "lane-evidence/atlas/uat-execution/harness/emit-freeze-script-evidence.mjs"
+      "lane-evidence/code-health/ci-doctor-hash-only-v1-review-2026-12-17.md",
+      "lane-evidence/atlas/fm-r1-r8-closure-evidence-2026-12-17.md",
+      "lane-evidence/anomaly-watcher/hard-freeze-first-post-enforcement-scan-2026-12-17.md",
+      "lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs",
+      "lane-evidence/pat/batch-adjudication-table-2026-12-17.md",
+      "lane-evidence/pat/v5-conformance-delta11-2026-12-17.md",
+      "lane-evidence/pluto/migration-eol-canonicality-review-2026-12-17.md",
+      "lane-evidence/release-tester/batch-adjudication-input-validation-infra-2026-12-17.md",
+      "lane-evidence/angel/hard-freeze-verification-2026-12-17.md",
+      "lane-evidence/software-factory/g1-domain-contract-v02-hardening-2026-12-17.md",
+      "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v13-2026-12-17.patch",
+      "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v13-proposal-2026-12-17.md"
     ],
     "tier-b-anchored-or-reproducible": [
+      "lane-evidence/atlas/scan-coverage-gap-lane-evidence-2026-12-17.md",
+      "lane-evidence/avatar/harness-completion-progress-safety.md",
+      "lane-evidence/metric/daily-report-corroboration.md",
+      "lane-evidence/arsen/heartbeat-20261217-0009.md",
+      "lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs",
       "lane-evidence/release-tester/ivc-r5-r8-closure-note-2026-12-17.md",
       "lane-evidence/compliance/v5-addenda-source-ready-validation.txt",
       "lane-evidence/compliance/v5-legal-addenda-source-ready-drafts-2026-12-17.json",
       "lane-evidence/compliance/validate-v5-addenda-source-ready-drafts.py",
       "lane-evidence/gino/convergence-probe-plan.md",
       "lane-evidence/atlas/uat-execution/harness/gen-freeze-env.sh",
-      "lane-evidence/metric/witness-edge1-scale.md",
-      "lane-evidence/alva/heartbeat-2026-12-17.md",
-      "lane-evidence/arsen/heartbeat-20261216-2222.md",
-      "lane-evidence/cto/polling-cadence-ruling-2026-12-17.md",
-      "lane-evidence/compliance/cto-evidence-report-signature-envelope-canon-review-2026-12-17.md",
-      "lane-evidence/compliance/signature-envelope-review-currentness-2026-12-17.txt"
+      "lane-evidence/metric/witness-edge1-scale.md"
     ],
     "tier-c-single-anchor": [
+      "lane-evidence/ci-doctor/gate-c-cardinality-tip8394.json",
+      "lane-evidence/compliance/hybrid-domain-canon-scan-exit.txt",
+      "lane-evidence/compliance/hybrid-operating-model-canon-review-validation-exit.txt",
+      "lane-evidence/compliance/hybrid-operating-model-canon-review-validation-stderr.txt",
+      "lane-evidence/ci-doctor/gate-c-cardinality-summary.json",
       "lane-evidence/compliance/generate-v5-addenda-source-ready-drafts.py",
       "lane-evidence/compliance/v5-addenda-source-ready-currentness-exit.txt",
       "lane-evidence/compliance/v5-addenda-source-ready-generator-exit.txt",
       "lane-evidence/compliance/v5-addenda-source-ready-generator-output.txt",
       "lane-evidence/compliance/v5-addenda-source-ready-generator-stderr.txt",
       "lane-evidence/compliance/v5-addenda-source-ready-validation-exit.txt",
-      "lane-evidence/compliance/v5-addenda-source-ready-validation-stderr.txt",
-      "lane-evidence/gino/gate-c-probe-reproduction.txt",
-      "lane-evidence/swarm-bot/early-warnings-log.md",
-      "lane-evidence/metric/verify-edge1-scale.ts",
-      "lane-evidence/compliance/signature-envelope-canon-review-validation-exit.txt",
-      "lane-evidence/compliance/signature-envelope-canon-review-validation-stderr.txt"
+      "lane-evidence/compliance/v5-addenda-source-ready-validation-stderr.txt"
     ],
     "tier-d-narrative-only": [
       "lane-evidence/pr-shepherd/artifact-hashes.sha256",
@@ -254,6 +249,1595 @@
     ]
   },
   "artifacts": [
+    {
+      "path": "lane-evidence/code-health/ci-doctor-hash-only-v1-review-2026-12-17.md",
+      "commit": "9a5369c8c7f1cb60b2d645cea8194eb9c9b8b10f",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "file-line-ref",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 4165,
+      "lines": 39,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 1
+    },
+    {
+      "path": "lane-evidence/atlas/fm-r1-r8-closure-evidence-2026-12-17.md",
+      "commit": "7722920dab59c4f4e8002f0bb760d641816052cc",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 6132,
+      "lines": 53,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/anomaly-watcher/hard-freeze-first-post-enforcement-scan-2026-12-17.md",
+      "commit": "8a9fdb6a5aeeb3ba93bf5d8c96b65d51b81c01e0",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 2312,
+      "lines": 25,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 1
+    },
+    {
+      "path": "lane-evidence/atlas/scan-coverage-gap-lane-evidence-2026-12-17.md",
+      "commit": "1e566019b6baf006a1251099699d44b66568532f",
+      "class": "tier-b-anchored-or-reproducible",
+      "score": 2,
+      "signals": [
+        "command-query-output-vocabulary",
+        "provenance-or-chronology"
+      ],
+      "bytes": 3051,
+      "lines": 31,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 1
+    },
+    {
+      "path": "lane-evidence/atlas/uat-execution/harness/positive-controls-journal-producer.mjs",
+      "commit": "1e566019b6baf006a1251099699d44b66568532f",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "command-query-output-vocabulary",
+        "executable-probe",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 11096,
+      "lines": 203,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/pat/batch-adjudication-table-2026-12-17.md",
+      "commit": "34ac5db82d64ecbb55135d5b44cc40d54f09f48c",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 4782,
+      "lines": 29,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/pat/v5-conformance-delta11-2026-12-17.md",
+      "commit": "34ac5db82d64ecbb55135d5b44cc40d54f09f48c",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 4282,
+      "lines": 42,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/pluto/migration-eol-canonicality-review-2026-12-17.md",
+      "commit": "13b9a323ec3d65fe9bf97d0d8652781f75a3e441",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 3694,
+      "lines": 46,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 1
+    },
+    {
+      "path": "lane-evidence/release-tester/batch-adjudication-input-validation-infra-2026-12-17.md",
+      "commit": "120ee4d814f9a6b637c7b9f5cb04b83c5c9f77ff",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 2888,
+      "lines": 31,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/angel/hard-freeze-verification-2026-12-17.md",
+      "commit": "901e85dc26649d5235ec62bc7fcbe92b3983d2cb",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 3289,
+      "lines": 23,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 1
+    },
+    {
+      "path": "lane-evidence/software-factory/g1-domain-contract-v02-hardening-2026-12-17.md",
+      "commit": "92eed6ca35e75ce42249dd1a83c4d9507782ce4a",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 10849,
+      "lines": 105,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v13-2026-12-17.patch",
+      "commit": "e04e33942f1233eab8e4c49d1ffd1913d09d689e",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 100380,
+      "lines": 1812,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 4,
+      "movingReferenceTerms": 2
+    },
+    {
+      "path": "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v13-proposal-2026-12-17.md",
+      "commit": "e04e33942f1233eab8e4c49d1ffd1913d09d689e",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 8046,
+      "lines": 70,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/qa-engineer/migration-manifest-eol-canonicality-2026-12-17.json",
+      "commit": "73ab663380aac679969744b2dd5e0502768e1f6c",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "machine-readable-extension",
+        "provenance-or-chronology"
+      ],
+      "bytes": 1885,
+      "lines": 50,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/qa-engineer/migration-manifest-eol-canonicality-finding-2026-12-17.md",
+      "commit": "73ab663380aac679969744b2dd5e0502768e1f6c",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 8571,
+      "lines": 122,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 1
+    },
+    {
+      "path": "lane-evidence/devin-coach/fleet-analysis-7-reproduction.md",
+      "commit": "ae6555b9dbeaad1481f83a070ea17ed8bb96feac",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "file-line-ref",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 23437,
+      "lines": 412,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 1
+    },
+    {
+      "path": "lane-evidence/devin-coach/fleet-analysis-7.md",
+      "commit": "ae6555b9dbeaad1481f83a070ea17ed8bb96feac",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "file-line-ref",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 34307,
+      "lines": 129,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 10
+    },
+    {
+      "path": "lane-evidence/arsen/heartbeat-20261217-0102.md",
+      "commit": "92145ad46df9b1609b2d0777363c01464a5428d5",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 954,
+      "lines": 13,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/alva/ci-red-59150cb-evidence-artifact-diagnosis-2026-12-17.md",
+      "commit": "6f10ccf224a712115afc3ce49288fc93a345cc2a",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 2832,
+      "lines": 27,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/ci-doctor/gate-c-cardinality-tip8394.json",
+      "commit": "4f3040792af3ec191a7fa472ee4e0ea2aa07f486",
+      "class": "tier-c-single-anchor",
+      "score": 1,
+      "signals": [
+        "machine-readable-extension"
+      ],
+      "bytes": 577,
+      "lines": 15,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/ci-doctor/gate-c-hash-only-tip8394-validation.json",
+      "commit": "4f3040792af3ec191a7fa472ee4e0ea2aa07f486",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "machine-readable-extension",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 5389,
+      "lines": 144,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/ci-doctor/hash-only-tip8394-validation-addendum-2026-12-17.md",
+      "commit": "4f3040792af3ec191a7fa472ee4e0ea2aa07f486",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 3574,
+      "lines": 47,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 1
+    },
+    {
+      "path": "lane-evidence/gino/escrow-binding-arc-final-closure.md",
+      "commit": "d5036ac8bd21a5c7df4260ae04c29a45240b4e2c",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 3113,
+      "lines": 28,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/avatar/harness-completion-progress-safety.md",
+      "commit": "d87ffcedf4bd76042ae77f863ec73980f82ffac2",
+      "class": "tier-b-anchored-or-reproducible",
+      "score": 2,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "verdict-or-control-result"
+      ],
+      "bytes": 1106,
+      "lines": 15,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v12-2026-12-17.patch",
+      "commit": "5fbcecec59fb25543232f35255d2fb7311609c25",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 99560,
+      "lines": 1803,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 4,
+      "movingReferenceTerms": 2
+    },
+    {
+      "path": "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v12-proposal-2026-12-17.md",
+      "commit": "5fbcecec59fb25543232f35255d2fb7311609c25",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 8022,
+      "lines": 69,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
+      "commit": "d595a03d59bb81dcd5c459e4079e0c8373933aa7",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 2661,
+      "lines": 12,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/pat/v5-conformance-delta10-2026-12-17.md",
+      "commit": "d309e10e9f2295ba04c57aa04f8e74e15ca98247",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 4748,
+      "lines": 46,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/latency-optimizer/e2e-parallel-safety-census.md",
+      "commit": "3a3362a7ad0b64d4bd73ff87237bb0b8ae0907c0",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "file-line-ref",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 15040,
+      "lines": 144,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 8
+    },
+    {
+      "path": "lane-evidence/technical-writer/traceability-current-state-drift-followup-2026-12-17.md",
+      "commit": "99841c173633ee8c790ab8b3fdf4e60de735a2a1",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 7560,
+      "lines": 122,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/pluto/atlas-freeze-member-producer-journal-review-2026-12-17.md",
+      "commit": "1c4cc5b5c4b7fd7da91742b2adcd65740c32c79c",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 6886,
+      "lines": 93,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 1
+    },
+    {
+      "path": "lane-evidence/code-health/prelanding-replay-results-2026-12-17.json",
+      "commit": "24dd077f9cf5c86edad9be0d9910b9e0a5ac706b",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "command-query-output-vocabulary",
+        "machine-readable-extension",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 2519,
+      "lines": 101,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/code-health/prelanding-replay-tooling-note-2026-12-17.md",
+      "commit": "24dd077f9cf5c86edad9be0d9910b9e0a5ac706b",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 1671,
+      "lines": 17,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 1
+    },
+    {
+      "path": "lane-evidence/code-health/tools/replay-prelanding-review.mjs",
+      "commit": "24dd077f9cf5c86edad9be0d9910b9e0a5ac706b",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "command-query-output-vocabulary",
+        "executable-probe",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 6633,
+      "lines": 144,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/release-tester/g14-applicability-derivation.json",
+      "commit": "aad9e4fc0d80ea42304c430b7be9bb3cd81cc142",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "file-line-ref",
+        "command-query-output-vocabulary",
+        "machine-readable-extension",
+        "provenance-or-chronology"
+      ],
+      "bytes": 7563,
+      "lines": 272,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/release-tester/rt-g24v-01-materiality-evidence-2026-12-17.md",
+      "commit": "aad9e4fc0d80ea42304c430b7be9bb3cd81cc142",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "file-line-ref",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 3520,
+      "lines": 54,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/anomaly-watcher/escalation-postforward-validation-landings-2026-12-17.md",
+      "commit": "31c302c883f31aec421bb7d5d817b7a99e5861fb",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 2616,
+      "lines": 20,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 1
+    },
+    {
+      "path": "lane-evidence/angel/heavy-green-treadmill-2026-12-17.md",
+      "commit": "232585614308f207b53bef51f450eca3e684736c",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 3679,
+      "lines": 22,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 1
+    },
+    {
+      "path": "lane-evidence/alva/heavy-green-repopulated-04f06c37-6ff2802-2026-12-17.md",
+      "commit": "8394b27a0f7875d6d5e8de4a34f5c4f4ebc6b3d1",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 2182,
+      "lines": 19,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/metric/daily-report-corroboration.md",
+      "commit": "f75fe4e7ad5ab5fcdd9ed93b050dc00e987e979a",
+      "class": "tier-b-anchored-or-reproducible",
+      "score": 2,
+      "signals": [
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 1736,
+      "lines": 17,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 1
+    },
+    {
+      "path": "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v11-2026-12-17.patch",
+      "commit": "1bcb704cb5437e1d3de82d31af0317049ddb18e7",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 99344,
+      "lines": 1802,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 4,
+      "movingReferenceTerms": 2
+    },
+    {
+      "path": "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v11-proposal-2026-12-17.md",
+      "commit": "1bcb704cb5437e1d3de82d31af0317049ddb18e7",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 7682,
+      "lines": 69,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/arsen/disbursement-catch-binding-evidence-2026-12-17.md",
+      "commit": "e483450cf8744f138cf314c3d5ba109e66e7cf4b",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 2693,
+      "lines": 46,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/arsen/heartbeat-20261217-0009.md",
+      "commit": "59150cb45bc283d49582407ceb96acf4acdabff0",
+      "class": "tier-b-anchored-or-reproducible",
+      "score": 2,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "provenance-or-chronology"
+      ],
+      "bytes": 556,
+      "lines": 8,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/pat/v5-conformance-delta9-2026-12-17.md",
+      "commit": "5ee285c30853c2037e6bff5704bf4084cd8e307d",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "file-line-ref",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 4546,
+      "lines": 53,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/alva/rt-g24v-01-escalation-decision-framing-2026-12-17.md",
+      "commit": "2585e7e0222b5e16b36a610c5ed581c29da18526",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 3515,
+      "lines": 25,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/anomaly-watcher/anomaly-register.json",
+      "commit": "a717c345c3a63b3bfe7712a5d8e11af84a40b00b",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "file-line-ref",
+        "command-query-output-vocabulary",
+        "machine-readable-extension",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 95971,
+      "lines": 2185,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/anomaly-watcher/heartbeat-latest.md",
+      "commit": "a717c345c3a63b3bfe7712a5d8e11af84a40b00b",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 11820,
+      "lines": 75,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 1
+    },
+    {
+      "path": "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v10-2026-12-17.patch",
+      "commit": "fc641d863552aa6cc1f0f4303def0f8789e5ede0",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 98827,
+      "lines": 1794,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 4,
+      "movingReferenceTerms": 2
+    },
+    {
+      "path": "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v10-proposal-2026-12-17.md",
+      "commit": "fc641d863552aa6cc1f0f4303def0f8789e5ede0",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 7689,
+      "lines": 69,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/avatar/synthetic-email-sweep-portal-exposure.md",
+      "commit": "42ae9f1147d0c318529c0a61e61ccb4141021988",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "file-line-ref",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 2405,
+      "lines": 33,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/gino/g1-oracle-provenance-and-hardening-verification.md",
+      "commit": "16c032532ae8cdad1a41c08b05f1110fbdbd9d9f",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 3638,
+      "lines": 34,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/pluto/cto-disposition-relay-2026-12-17.md",
+      "commit": "4ba5de4f27e7f93c8e4629e97527c88cc73d649d",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 1634,
+      "lines": 20,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/atlas/uat-execution/harness/binding-run-operator-checklist.md",
+      "commit": "7c19d36de47db7ecd100f8d266f86806ebe5c58e",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 7719,
+      "lines": 116,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs",
+      "commit": "7c19d36de47db7ecd100f8d266f86806ebe5c58e",
+      "class": "tier-b-anchored-or-reproducible",
+      "score": 2,
+      "signals": [
+        "command-query-output-vocabulary",
+        "executable-probe",
+        "verdict-or-control-result"
+      ],
+      "bytes": 10232,
+      "lines": 217,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/cto/binding-rc-blocker-adjudication-2026-12-17.md",
+      "commit": "7f86fe41f0ebb3927e503419513cacca521b8d03",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 1553,
+      "lines": 9,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/software-factory/g1-dom-00-architecture-decision-packet-2026-12-17.md",
+      "commit": "a2c7efe744985fd8ebc7dd05da53da80e0400fc5",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 12779,
+      "lines": 141,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 1
+    },
+    {
+      "path": "lane-evidence/compliance/hybrid-domain-canon-scan-2026-12-17.txt",
+      "commit": "54b8dd9968bc2e07b9aec9d382a095e4b3a3b545",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "file-line-ref",
+        "command-query-output-vocabulary",
+        "machine-readable-extension",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 3478,
+      "lines": 33,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 2
+    },
+    {
+      "path": "lane-evidence/compliance/hybrid-domain-canon-scan-exit.txt",
+      "commit": "54b8dd9968bc2e07b9aec9d382a095e4b3a3b545",
+      "class": "tier-c-single-anchor",
+      "score": 1,
+      "signals": [
+        "machine-readable-extension"
+      ],
+      "bytes": 1,
+      "lines": 1,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/compliance/hybrid-operating-model-canon-review-2026-12-17.md",
+      "commit": "54b8dd9968bc2e07b9aec9d382a095e4b3a3b545",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "file-line-ref",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 19961,
+      "lines": 210,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 1
+    },
+    {
+      "path": "lane-evidence/compliance/hybrid-operating-model-canon-review-validation-exit.txt",
+      "commit": "54b8dd9968bc2e07b9aec9d382a095e4b3a3b545",
+      "class": "tier-c-single-anchor",
+      "score": 1,
+      "signals": [
+        "machine-readable-extension"
+      ],
+      "bytes": 1,
+      "lines": 1,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/compliance/hybrid-operating-model-canon-review-validation-stderr.txt",
+      "commit": "54b8dd9968bc2e07b9aec9d382a095e4b3a3b545",
+      "class": "tier-c-single-anchor",
+      "score": 1,
+      "signals": [
+        "machine-readable-extension"
+      ],
+      "bytes": 0,
+      "lines": 0,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/compliance/hybrid-operating-model-canon-review-validation.txt",
+      "commit": "54b8dd9968bc2e07b9aec9d382a095e4b3a3b545",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "machine-readable-extension",
+        "verdict-or-control-result"
+      ],
+      "bytes": 208,
+      "lines": 2,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/compliance/validate-hybrid-operating-model-canon-review.py",
+      "commit": "54b8dd9968bc2e07b9aec9d382a095e4b3a3b545",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "command-query-output-vocabulary",
+        "executable-probe",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 6486,
+      "lines": 113,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/release-tester/ivc-increment3-executors-2026-12-18.md",
+      "commit": "6ff2802b342e93a1240b9732ea08924610b01a18",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 2726,
+      "lines": 47,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/qa-engineer/v5-golden-fixture-oracle-money-hardening-2026-12-17.patch",
+      "commit": "8eb29496472fba257785e6598a5a62ddaf1d8143",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 26663,
+      "lines": 564,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/qa-engineer/v5-golden-fixture-oracle-money-hardening-proposal-2026-12-17.md",
+      "commit": "8eb29496472fba257785e6598a5a62ddaf1d8143",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 6847,
+      "lines": 99,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/ci-doctor/gate-c-cardinality-summary.json",
+      "commit": "f70c558a427bee93afc1a69e741b68a26fcf33d6",
+      "class": "tier-c-single-anchor",
+      "score": 1,
+      "signals": [
+        "machine-readable-extension"
+      ],
+      "bytes": 506,
+      "lines": 13,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/ci-doctor/gate-c-hash-only-validation.json",
+      "commit": "f70c558a427bee93afc1a69e741b68a26fcf33d6",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "machine-readable-extension",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 7872,
+      "lines": 181,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/ci-doctor/hash-only-matching-ci-doctor-v1.patch",
+      "commit": "f70c558a427bee93afc1a69e741b68a26fcf33d6",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 22155,
+      "lines": 381,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/ci-doctor/hash-only-prelanding-review-2026-12-17.md",
+      "commit": "f70c558a427bee93afc1a69e741b68a26fcf33d6",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "file-line-ref",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 6748,
+      "lines": 68,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/ci-doctor/migration-list-stress.json",
+      "commit": "f70c558a427bee93afc1a69e741b68a26fcf33d6",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "machine-readable-extension",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 2226,
+      "lines": 49,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/ci-doctor/migration-list-verification-2026-12-17.md",
+      "commit": "f70c558a427bee93afc1a69e741b68a26fcf33d6",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 1028,
+      "lines": 13,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/atlas/synthetic-email-domain-canary-finding-2026-12-17.md",
+      "commit": "7bf995b5c64c90262a15ff217f1cd4764e4293a0",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "file-line-ref",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 2487,
+      "lines": 31,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs",
+      "commit": "7bf995b5c64c90262a15ff217f1cd4764e4293a0",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "command-query-output-vocabulary",
+        "executable-probe",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 21693,
+      "lines": 388,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 1,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/code-health/hash-only-retroactive-prevention-proof-2026-12-17.md",
+      "commit": "dde4298b6b0718ba666c3ad52e212685c5ba071a",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 2399,
+      "lines": 22,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 2
+    },
+    {
+      "path": "lane-evidence/data-analyst/github-ci-run-50002550853-ee7e8cb8-jobs.json",
+      "commit": "536657e1ddac6cd0acce91cd0534a7898e0cef96",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "machine-readable-extension",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 16754,
+      "lines": 510,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/data-analyst/github-pr-inventory-2026-12-17T074328Z.json",
+      "commit": "536657e1ddac6cd0acce91cd0534a7898e0cef96",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "machine-readable-extension",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 99506,
+      "lines": 3020,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/data-analyst/metric-daily-report-input-2026-12-17T074347Z.json",
+      "commit": "536657e1ddac6cd0acce91cd0534a7898e0cef96",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "file-line-ref",
+        "command-query-output-vocabulary",
+        "machine-readable-extension",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 15957,
+      "lines": 505,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v9-2026-12-17.patch",
+      "commit": "68c86938daacdc787a1f6eec78fadad41aa921f6",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 95455,
+      "lines": 1725,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 4,
+      "movingReferenceTerms": 2
+    },
+    {
+      "path": "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v9-proposal-2026-12-17.md",
+      "commit": "68c86938daacdc787a1f6eec78fadad41aa921f6",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 7615,
+      "lines": 68,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/pat/v5-conformance-delta8-2026-12-17.md",
+      "commit": "a1285cf8eec5c8c8fbe7f5cca6830c46802acf13",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 4828,
+      "lines": 48,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/pat/v5-conformance-delta7-2026-12-17.md",
+      "commit": "9bdc33a5b2dab27b49f620db0a553977058a13a9",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "file-line-ref",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 7104,
+      "lines": 59,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/cto/revert-forward-enforcement-clarification-2026-12-17.md",
+      "commit": "5d3fcd793277a0d87ae306a1a5c15c3702fc6cfa",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 1647,
+      "lines": 8,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/alva/ci-red-gatec-witness-repair-diagnosis-2026-12-17.md",
+      "commit": "17bf77ce1b8dd44040ee590ef0f0bd63f5e89791",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "file-line-ref",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 3559,
+      "lines": 34,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/avatar/g1-inventory-contract-alignment-addendum.md",
+      "commit": "6b9cb7f29c0d2ccf9c42e2f9aa27e16e95679bc7",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 4284,
+      "lines": 42,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/gino/hybrid-domain-contract-watch-registration.md",
+      "commit": "7a4d17c7451b6bfebafa1202f430627206a84f1b",
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "verdict-or-control-result"
+      ],
+      "bytes": 3401,
+      "lines": 27,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/technical-writer/traceability-architecture-current-state-2026-12-17.md",
+      "commit": "27e82bf5b0cb7e99d99a34ae251dbcef2cbd64c5",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 8781,
+      "lines": 117,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
+    {
+      "path": "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v8-2026-12-17.patch",
+      "commit": "4e893e96998a50acb86f5904f51487324ab42df9",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 90114,
+      "lines": 1633,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 4,
+      "movingReferenceTerms": 2
+    },
+    {
+      "path": "lane-evidence/noe/product-evidence-boundary-scanner-hardening-v8-proposal-2026-12-17.md",
+      "commit": "4e893e96998a50acb86f5904f51487324ab42df9",
+      "class": "tier-a-high-mechanical-density",
+      "score": 4,
+      "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
+        "provenance-or-chronology",
+        "verdict-or-control-result"
+      ],
+      "bytes": 5975,
+      "lines": 60,
+      "oversizeArtifact": false,
+      "actualCarriageReturnOccurrences": 0,
+      "literalBackslashROccurrences": 0,
+      "movingReferenceTerms": 0
+    },
     {
       "path": "lane-evidence/alva/ivc-r5-r8-closure-corroboration-2026-12-17.md",
       "commit": "7ff02a2bd9506feb44ec0cbae890401b616356bf",
@@ -317,8 +1901,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 4031,
-      "lines": 33,
+      "bytes": 6672,
+      "lines": 45,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -685,12 +2269,12 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 40870,
-      "lines": 663,
+      "bytes": 81108,
+      "lines": 1133,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 2,
-      "movingReferenceTerms": 2
+      "movingReferenceTerms": 6
     },
     {
       "path": "lane-evidence/latency-optimizer/ci-runtime-analysis.md",
@@ -704,7 +2288,7 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 15141,
+      "bytes": 15493,
       "lines": 186,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
@@ -715,13 +2299,14 @@
       "path": "lane-evidence/latency-optimizer/heartbeats.md",
       "commit": "61c0137e5f2e3b553832b7e6f2bf7653efaa5f01",
       "class": "operational-heartbeat",
-      "score": 2,
+      "score": 3,
       "signals": [
         "exact-sha-or-hash-token",
-        "provenance-or-chronology"
+        "provenance-or-chronology",
+        "verdict-or-control-result"
       ],
-      "bytes": 472,
-      "lines": 3,
+      "bytes": 1591,
+      "lines": 5,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -739,8 +2324,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 25956,
-      "lines": 204,
+      "bytes": 31144,
+      "lines": 228,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -758,8 +2343,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 11748,
-      "lines": 166,
+      "bytes": 12656,
+      "lines": 168,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -1110,8 +2695,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 1202,
-      "lines": 13,
+      "bytes": 3315,
+      "lines": 24,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -1120,13 +2705,15 @@
     {
       "path": "lane-evidence/swarm-bot/early-warnings-log.md",
       "commit": "071be18378cab04b67d674d120008668834937f1",
-      "class": "tier-c-single-anchor",
-      "score": 1,
+      "class": "tier-a-high-mechanical-density",
+      "score": 3,
       "signals": [
+        "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
         "provenance-or-chronology"
       ],
-      "bytes": 1024,
-      "lines": 12,
+      "bytes": 11507,
+      "lines": 115,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -1143,8 +2730,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 7157,
-      "lines": 57,
+      "bytes": 9557,
+      "lines": 65,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -1162,8 +2749,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 76037,
-      "lines": 2011,
+      "bytes": 86556,
+      "lines": 2235,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -1179,8 +2766,8 @@
         "machine-readable-extension",
         "provenance-or-chronology"
       ],
-      "bytes": 4799,
-      "lines": 165,
+      "bytes": 5350,
+      "lines": 178,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -1198,8 +2785,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 30602,
-      "lines": 584,
+      "bytes": 35163,
+      "lines": 642,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 1,
@@ -1234,8 +2821,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 5432,
-      "lines": 56,
+      "bytes": 7598,
+      "lines": 67,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -1252,8 +2839,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 6356,
-      "lines": 72,
+      "bytes": 8122,
+      "lines": 82,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -1317,14 +2904,15 @@
       "path": "lane-evidence/pr-shepherd/heartbeats.md",
       "commit": "43f8bdeb8de07c35c3af355124152156e335b130",
       "class": "operational-heartbeat",
-      "score": 3,
+      "score": 4,
       "signals": [
         "exact-sha-or-hash-token",
+        "command-query-output-vocabulary",
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 3907,
-      "lines": 35,
+      "bytes": 5906,
+      "lines": 47,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -1427,8 +3015,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 14289,
-      "lines": 183,
+      "bytes": 16444,
+      "lines": 201,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -2155,8 +3743,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 11876,
-      "lines": 133,
+      "bytes": 14308,
+      "lines": 171,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -2296,12 +3884,12 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 20239,
-      "lines": 79,
+      "bytes": 22321,
+      "lines": 80,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 1
+      "movingReferenceTerms": 0
     },
     {
       "path": "lane-evidence/data-analyst/evidence-quality-distribution-2026-12-17.json",
@@ -2315,12 +3903,12 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 441831,
-      "lines": 13546,
+      "bytes": 410951,
+      "lines": 12586,
       "oversizeArtifact": true,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 2
+      "movingReferenceTerms": 3
     },
     {
       "path": "lane-evidence/data-analyst/evidence-quality-probe.py",
@@ -2352,8 +3940,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 19756,
-      "lines": 647,
+      "bytes": 21090,
+      "lines": 684,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -2371,8 +3959,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 20440,
-      "lines": 208,
+      "bytes": 24672,
+      "lines": 219,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -2388,8 +3976,8 @@
         "executable-probe",
         "provenance-or-chronology"
       ],
-      "bytes": 8140,
-      "lines": 170,
+      "bytes": 8506,
+      "lines": 171,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -2783,8 +4371,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 13558,
-      "lines": 124,
+      "bytes": 17271,
+      "lines": 159,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -2819,8 +4407,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 10869,
-      "lines": 92,
+      "bytes": 21291,
+      "lines": 169,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -3229,8 +4817,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 44156,
-      "lines": 759,
+      "bytes": 68430,
+      "lines": 1183,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -3387,8 +4975,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 11187,
-      "lines": 32,
+      "bytes": 12506,
+      "lines": 33,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -5149,8 +6737,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 16131,
-      "lines": 512,
+      "bytes": 16518,
+      "lines": 524,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -5168,8 +6756,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 11394,
-      "lines": 132,
+      "bytes": 11617,
+      "lines": 136,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -5188,8 +6776,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 16131,
-      "lines": 512,
+      "bytes": 16518,
+      "lines": 524,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -5207,8 +6795,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 11394,
-      "lines": 132,
+      "bytes": 11617,
+      "lines": 136,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -7726,8 +9314,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 21574,
-      "lines": 151,
+      "bytes": 23219,
+      "lines": 162,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -7973,8 +9561,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 8526,
-      "lines": 73,
+      "bytes": 9226,
+      "lines": 77,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -8322,8 +9910,8 @@
         "provenance-or-chronology",
         "verdict-or-control-result"
       ],
-      "bytes": 1563,
-      "lines": 8,
+      "bytes": 2226,
+      "lines": 11,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,
@@ -9877,2706 +11465,6 @@
       ],
       "bytes": 8972,
       "lines": 22,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/pluto/export-guard-order-remediation-blueprint-2026-12-16.md",
-      "commit": "97367994d1ce2b8383a5031c5d914013be5f8511",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 29292,
-      "lines": 274,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 6
-    },
-    {
-      "path": "lane-evidence/atlas/migration-drift-reconciliation-2026-12-16.md",
-      "commit": "3979de623a29140a2fc2146065a0d31df1c4e567",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 3785,
-      "lines": 36,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/viktor/sweep-verdicts-38-41-through-b025a55.md",
-      "commit": "94fa26785419346a1340eba3af98e00e3105bbb6",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "file-line-ref",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 5248,
-      "lines": 43,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 1
-    },
-    {
-      "path": "lane-evidence/product-engineer/lifecycle-idempotency-fix.md",
-      "commit": "350186ac118a1838250e4b45b1bb36c219750c77",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 10285,
-      "lines": 135,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/README.md",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 8272,
-      "lines": 75,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 1
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/emit-eg-evidence.py",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 10087,
-      "lines": 150,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/emit-evidence.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 6843,
-      "lines": 118,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-batch1.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 468,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-batch2.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 468,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-batch2b.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 469,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-batch2c.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 469,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-batch3.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 468,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-batch3b.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 469,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-batch3c.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 469,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-batch3d.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 469,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-batch4.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 468,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-batch5.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 468,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-batch5b.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 469,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-batch5c.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 469,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-batch5d.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 469,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-batch5e.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 469,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-eg-all.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 468,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-eg-contractor-probes.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "executable-probe"
-      ],
-      "bytes": 1895,
-      "lines": 33,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-g00-g03.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 5143,
-      "lines": 89,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-g04.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 465,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-g04b.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 466,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-g05.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 465,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-g11-resume.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 472,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-g11.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 22718,
-      "lines": 325,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 2
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-g12.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 465,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/exec-g13.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe"
-      ],
-      "bytes": 465,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/harness/harness.mjs",
-      "commit": "875167bf5f1cd05c03c2c754ac7ba102083946ee",
-      "class": "tier-b-anchored-or-reproducible",
-      "score": 2,
-      "signals": [
-        "command-query-output-vocabulary",
-        "executable-probe",
-        "verdict-or-control-result"
-      ],
-      "bytes": 503,
-      "lines": 6,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/pluto/g12-export-and-repair-verification-2026-12-16.md",
-      "commit": "9e4b830f31bbbac32652f2a2dd9d6d0cef94dd82",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "file-line-ref",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 20180,
-      "lines": 182,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 2
-    },
-    {
-      "path": "lane-evidence/arsen/secdef-runtime-validation-2026-12-16.md",
-      "commit": "27fe1837db2f962e9d82b0edbc0f8faf30bac9f8",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 2846,
-      "lines": 53,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-staleness-impact-analysis.md",
-      "commit": "6577d9a738c1933679b48f155be3aa99c07d7ead",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 9089,
-      "lines": 72,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/angel/secdf-probe-matrix.md",
-      "commit": "82fc8c5c1ba0add99ba5975a4fe54aee89b4957e",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "file-line-ref",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 4002,
-      "lines": 40,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/cto/arsen-probe-directive-2026-12-16.md",
-      "commit": "a163e0af571e521fea45c468671474d8f3744d7f",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "file-line-ref",
-        "command-query-output-vocabulary",
-        "verdict-or-control-result"
-      ],
-      "bytes": 2444,
-      "lines": 22,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/cto/rbac-reference-read-doctrine-adjudication-2026-12-16.md",
-      "commit": "2bd74caf23f8a734be9a3912a73315f8411ed70c",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "file-line-ref",
-        "command-query-output-vocabulary",
-        "verdict-or-control-result"
-      ],
-      "bytes": 2818,
-      "lines": 23,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 1
-    },
-    {
-      "path": "lane-evidence/viktor/sweep-verdicts-36-37-through-f08ffd3.md",
-      "commit": "a7966664167a71238ef0f262158550bebbcac265",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "file-line-ref",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 6976,
-      "lines": 54,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 1
-    },
-    {
-      "path": "lane-evidence/arsen/rob-i3-equipment-assignment-evidence.md",
-      "commit": "34c6de55ce274320a431c1c0ae808d9c74cf2cb9",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "file-line-ref",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 6307,
-      "lines": 113,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/cto/settlement-approval-enforcement-adjudication-2026-12-16.md",
-      "commit": "1c148dfe5c5ddd5cc7af13c33f85637bf27fc496",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "file-line-ref",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 3788,
-      "lines": 30,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 1
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/INDEX.md",
-      "commit": "01f429a6b42c2e30cbba68d18fd2bb12253b5393",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 4471,
-      "lines": 64,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/screenshots/g11-01-workflow-before.png",
-      "commit": "e26090f287795625721c708ae04bb65f9f464c66",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 2786669,
-      "lines": 8987,
-      "oversizeArtifact": true,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/screenshots/g11-02-after-upload.png",
-      "commit": "e26090f287795625721c708ae04bb65f9f464c66",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 2805735,
-      "lines": 9207,
-      "oversizeArtifact": true,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/screenshots/g11-03-self-verify-result.png",
-      "commit": "e26090f287795625721c708ae04bb65f9f464c66",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 171815,
-      "lines": 464,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/screenshots/g11-04-controller-view.png",
-      "commit": "e26090f287795625721c708ae04bb65f9f464c66",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 88056,
-      "lines": 260,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/screenshots/g11-06-controller-workflow.png",
-      "commit": "e26090f287795625721c708ae04bb65f9f464c66",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 2770890,
-      "lines": 9016,
-      "oversizeArtifact": true,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/screenshots/g11-07-after-verify.png",
-      "commit": "e26090f287795625721c708ae04bb65f9f464c66",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 2760073,
-      "lines": 8721,
-      "oversizeArtifact": true,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/uat-g11-evidence.md",
-      "commit": "e26090f287795625721c708ae04bb65f9f464c66",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 9504,
-      "lines": 213,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 1,
-      "movingReferenceTerms": 1
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/screenshots/g10-00-prepare-page.png",
-      "commit": "2a7007bd51cdd3a8e922ee255a1a7b728cf5cd57",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 938901,
-      "lines": 3206,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/screenshots/g10-01-portal-with-package.png",
-      "commit": "2a7007bd51cdd3a8e922ee255a1a7b728cf5cd57",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 1181450,
-      "lines": 4615,
-      "oversizeArtifact": true,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/screenshots/g10-02-ceremony.png",
-      "commit": "2a7007bd51cdd3a8e922ee255a1a7b728cf5cd57",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 542404,
-      "lines": 1896,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/screenshots/g10-03-short-decline-result.png",
-      "commit": "2a7007bd51cdd3a8e922ee255a1a7b728cf5cd57",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 15082,
-      "lines": 23,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/screenshots/g10-04-after-valid-decline.png",
-      "commit": "2a7007bd51cdd3a8e922ee255a1a7b728cf5cd57",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 15082,
-      "lines": 23,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/screenshots/g10-05-ceremony-fresh.png",
-      "commit": "2a7007bd51cdd3a8e922ee255a1a7b728cf5cd57",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 542404,
-      "lines": 1896,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/screenshots/g10-06-after-valid-decline.png",
-      "commit": "2a7007bd51cdd3a8e922ee255a1a7b728cf5cd57",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 1135565,
-      "lines": 4338,
-      "oversizeArtifact": true,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/screenshots/g12-01-exports.png",
-      "commit": "2a7007bd51cdd3a8e922ee255a1a7b728cf5cd57",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 6989,
-      "lines": 5,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/uat-g10-evidence.md",
-      "commit": "2a7007bd51cdd3a8e922ee255a1a7b728cf5cd57",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 7243,
-      "lines": 169,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 2,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/devin-coach/fleet-analysis-2.md",
-      "commit": "c227cbe770e32d77d83ac12746c0935d12232aee",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "file-line-ref",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 22566,
-      "lines": 357,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 3,
-      "movingReferenceTerms": 2
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/accounting-integrations-access-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-b-anchored-or-reproducible",
-      "score": 2,
-      "signals": [
-        "machine-readable-extension",
-        "provenance-or-chronology"
-      ],
-      "bytes": 465,
-      "lines": 20,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/accounting-integrations-access.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 22017,
-      "lines": 105,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/audit-additional-probes-results.json",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-b-anchored-or-reproducible",
-      "score": 2,
-      "signals": [
-        "machine-readable-extension",
-        "provenance-or-chronology"
-      ],
-      "bytes": 1115,
-      "lines": 36,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/audit-capture-results.json",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 5828,
-      "lines": 181,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/audit-final-probes-results.json",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 3749,
-      "lines": 113,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/audit-refresh-results.json",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "machine-readable-extension",
-        "provenance-or-chronology"
-      ],
-      "bytes": 3967,
-      "lines": 73,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/audit-reversal-controller-results.json",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "machine-readable-extension",
-        "provenance-or-chronology"
-      ],
-      "bytes": 1111,
-      "lines": 33,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/audit-reversal-results.json",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-b-anchored-or-reproducible",
-      "score": 2,
-      "signals": [
-        "machine-readable-extension",
-        "provenance-or-chronology"
-      ],
-      "bytes": 684,
-      "lines": 23,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/audit-stopwork-refresh-results.json",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 871,
-      "lines": 27,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/audit-stopwork-results.json",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 1605,
-      "lines": 53,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/contractors-activated-single-actor-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology"
-      ],
-      "bytes": 55987,
-      "lines": 2409,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/contractors-activated-single-actor.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 638489,
-      "lines": 3025,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/contractors-active-refresh-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology"
-      ],
-      "bytes": 57582,
-      "lines": 2469,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/contractors-active-refresh.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 668170,
-      "lines": 2704,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/contractors-before-onboarding-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology"
-      ],
-      "bytes": 52277,
-      "lines": 2286,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/contractors-before-onboarding.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 584132,
-      "lines": 2570,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/contractors-onboarding-checklist-created-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology"
-      ],
-      "bytes": 53816,
-      "lines": 2380,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/contractors-onboarding-checklist-created.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 648294,
-      "lines": 3443,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/contractors-preactivation-single-actor-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology"
-      ],
-      "bytes": 55987,
-      "lines": 2409,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/contractors-preactivation-single-actor.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 679476,
-      "lines": 2668,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/dispute-status-under-review-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-b-anchored-or-reproducible",
-      "score": 2,
-      "signals": [
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology"
-      ],
-      "bytes": 12651,
-      "lines": 717,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/dispute-status-under-review.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 75730,
-      "lines": 364,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/disputes-management-register-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-b-anchored-or-reproducible",
-      "score": 2,
-      "signals": [
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology"
-      ],
-      "bytes": 13021,
-      "lines": 739,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/disputes-management-register.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 73378,
-      "lines": 370,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/portal-after-posted-settlement-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 12111,
-      "lines": 467,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 1
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/portal-after-posted-settlement.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 291011,
-      "lines": 1199,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/portal-dispute-submitted-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 11251,
-      "lines": 439,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 1
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/portal-dispute-submitted.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 328936,
-      "lines": 1292,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/portal-settlement-detail-posted-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 1758,
-      "lines": 62,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/portal-settlement-detail-posted.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 64197,
-      "lines": 163,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/reference-legal-documents-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology"
-      ],
-      "bytes": 70181,
-      "lines": 3112,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/reference-legal-documents.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 693768,
-      "lines": 2719,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/reference-legal-workflows-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology"
-      ],
-      "bytes": 22680,
-      "lines": 1021,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 1
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/reference-legal-workflows.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 228810,
-      "lines": 1126,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/reference-operations-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 27856,
-      "lines": 1070,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/reference-operations.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 504664,
-      "lines": 2460,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/reports-settlement-audit-export-head.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "machine-readable-extension"
-      ],
-      "bytes": 0,
-      "lines": 0,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/reports-settlement-audit-refresh-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 11957,
-      "lines": 583,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/reports-settlement-audit-refresh.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 137195,
-      "lines": 582,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/reports-settlement-audit-search-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 11911,
-      "lines": 583,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/reports-settlement-audit-search.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 131235,
-      "lines": 599,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/server-runtime-errors-excerpt.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "file-line-ref",
-        "machine-readable-extension",
-        "verdict-or-control-result"
-      ],
-      "bytes": 5567,
-      "lines": 77,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-after-reversal-confirm-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "machine-readable-extension",
-        "provenance-or-chronology"
-      ],
-      "bytes": 8185,
-      "lines": 478,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-after-reversal-confirm.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 47260,
-      "lines": 243,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-after-reversal-controller-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 37549,
-      "lines": 1785,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-after-reversal-controller.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 318422,
-      "lines": 1201,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-approved-by-owner-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 47140,
-      "lines": 2236,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-approved-by-owner.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 341913,
-      "lines": 1675,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-before-reversal-controller-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 37959,
-      "lines": 1812,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-before-reversal-controller.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 357820,
-      "lines": 1480,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-before-reversal-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 50495,
-      "lines": 2375,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-before-reversal.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 431826,
-      "lines": 2141,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-detail-after-reversal-controller-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 7072,
-      "lines": 375,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-detail-after-reversal-controller.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 99803,
-      "lines": 452,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-duplicate-freight-rejection-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 34091,
-      "lines": 1441,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-duplicate-freight-rejection-refresh-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 34646,
-      "lines": 1464,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-duplicate-freight-rejection-refresh.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 425816,
-      "lines": 1706,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-duplicate-freight-rejection.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 434018,
-      "lines": 1790,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-post-separation-error-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "machine-readable-extension",
-        "provenance-or-chronology"
-      ],
-      "bytes": 8436,
-      "lines": 494,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-post-separation-error.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 44623,
-      "lines": 260,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-posted-by-third-person-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 30677,
-      "lines": 1297,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-posted-by-third-person.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 361803,
-      "lines": 1460,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-statement-detail-posted-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 9872,
-      "lines": 538,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlement-statement-detail-posted.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 97984,
-      "lines": 421,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlements-after-draft-create-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 27457,
-      "lines": 1145,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlements-after-draft-create.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 368057,
-      "lines": 1559,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlements-create-forms-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 27566,
-      "lines": 1156,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlements-create-forms.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 351292,
-      "lines": 1762,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlements-posted-refresh-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 46994,
-      "lines": 2226,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/settlements-posted-refresh.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 386810,
-      "lines": 1771,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/stopwork-approved-statement-detail-refresh-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 9835,
-      "lines": 530,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/stopwork-approved-statement-detail-refresh.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 103340,
-      "lines": 414,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/stopwork-draft-created-with-security-escrow-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 32974,
-      "lines": 1420,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/stopwork-draft-created-with-security-escrow.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 415752,
-      "lines": 1681,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/stopwork-owner-after-approve-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 50730,
-      "lines": 2385,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/stopwork-owner-after-approve.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 394607,
-      "lines": 1528,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/stopwork-owner-approved-refresh-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 50528,
-      "lines": 2377,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/stopwork-owner-approved-refresh.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 437599,
-      "lines": 1851,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/stopwork-probe-failure-state-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 33830,
-      "lines": 1428,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/stopwork-probe-failure-state.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 432135,
-      "lines": 2033,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/stopwork-settlement-form-before-draft-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 30375,
-      "lines": 1276,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/stopwork-settlement-form-before-draft.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 382911,
-      "lines": 1778,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/stopwork-statement-detail-arranged-exception-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 6032,
-      "lines": 308,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/stopwork-statement-detail-arranged-exception.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 94661,
-      "lines": 395,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/stopwork-statement-detail-security-escrow-dom.txt",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "machine-readable-extension",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 6030,
-      "lines": 308,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/evidence/stopwork-statement-detail-security-escrow.png",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 94682,
-      "lines": 437,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/heartbeats.md",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "operational-heartbeat",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 4665,
-      "lines": 15,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/product-engineer/product-completeness-audit.md",
-      "commit": "e229e325f79291a85dab228b8af6d1982b4de7aa",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "file-line-ref",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 41462,
-      "lines": 327,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 1
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/screenshots/g13-01-inactive-portal.png",
-      "commit": "c03530adda7dd6556aee58d37a6e9bdc6b9e504a",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 103913,
-      "lines": 523,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/screenshots/g13-01-suspended-portal.png",
-      "commit": "c03530adda7dd6556aee58d37a6e9bdc6b9e504a",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 1185901,
-      "lines": 4884,
-      "oversizeArtifact": true,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/screenshots/g13-02-write-attempt-result.png",
-      "commit": "c03530adda7dd6556aee58d37a6e9bdc6b9e504a",
-      "class": "binary-capture",
-      "score": null,
-      "signals": [],
-      "bytes": 1202762,
-      "lines": 4595,
-      "oversizeArtifact": true,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/uat-g13-evidence.md",
-      "commit": "c03530adda7dd6556aee58d37a6e9bdc6b9e504a",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 8650,
-      "lines": 204,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 1,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/code-health/pluto-review-response-2026-12-16.md",
-      "commit": "2c46b562b59c979e62c917f40c03076a38b2201b",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "file-line-ref",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 2987,
-      "lines": 42,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 1
-    },
-    {
-      "path": "lane-evidence/viktor/sweep-verdicts-35-through-2b4051a.md",
-      "commit": "ce4967d67aa4278866a10c1e83a9c5522931d710",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "file-line-ref",
-        "command-query-output-vocabulary",
-        "verdict-or-control-result"
-      ],
-      "bytes": 1537,
-      "lines": 32,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 1
-    },
-    {
-      "path": "lane-evidence/viktor/sweep-verdicts-34-through-2ef9e6f.md",
-      "commit": "8c3219be035ab904744ed511815379dd4715b17e",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 2772,
-      "lines": 49,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/export-audit.csv.txt",
-      "commit": "078d937406f5102f85f7390b1c20880c46800e6c",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "machine-readable-extension"
-      ],
-      "bytes": 0,
-      "lines": 0,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/export-dependency_matrix.csv.txt",
-      "commit": "078d937406f5102f85f7390b1c20880c46800e6c",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "machine-readable-extension"
-      ],
-      "bytes": 0,
-      "lines": 0,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/export-inventory.csv.txt",
-      "commit": "078d937406f5102f85f7390b1c20880c46800e6c",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "machine-readable-extension"
-      ],
-      "bytes": 0,
-      "lines": 0,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/export-readiness.csv.txt",
-      "commit": "078d937406f5102f85f7390b1c20880c46800e6c",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "machine-readable-extension"
-      ],
-      "bytes": 0,
-      "lines": 0,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/uat-g12-evidence.md",
-      "commit": "078d937406f5102f85f7390b1c20880c46800e6c",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 13970,
-      "lines": 347,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/code-health/raw/typecheck-after-fix1.txt",
-      "commit": "5c4d0cbafb7f6a4022e6d189a05d3cea2b1d376e",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "machine-readable-extension"
-      ],
-      "bytes": 244,
-      "lines": 4,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/code-health/raw/typecheck-after-fix2.txt",
-      "commit": "5c4d0cbafb7f6a4022e6d189a05d3cea2b1d376e",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "machine-readable-extension"
-      ],
-      "bytes": 12,
-      "lines": 1,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/code-health/raw/typecheck-fix5-6.txt",
-      "commit": "5c4d0cbafb7f6a4022e6d189a05d3cea2b1d376e",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "machine-readable-extension"
-      ],
-      "bytes": 12,
-      "lines": 1,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/pluto/artifact-chunk-correlation-scan-spec.md",
-      "commit": "3da4961b9a8091828ae77717fb2ce1fabf1356e9",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 10806,
-      "lines": 198,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/pluto/metric-codehealth-adversarial-review-2026-12-16.md",
-      "commit": "3da4961b9a8091828ae77717fb2ce1fabf1356e9",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "file-line-ref",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 13674,
-      "lines": 167,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/code-health/raw/typecheck-fix7-9.txt",
-      "commit": "2ef9e6f039d0b6fb820b603442e6b2fd1fc55505",
-      "class": "tier-c-single-anchor",
-      "score": 1,
-      "signals": [
-        "machine-readable-extension"
-      ],
-      "bytes": 12,
-      "lines": 1,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/qa-engineer/purchase-payment-allocation-validation.md",
-      "commit": "0db8bd40195b64421ab01d07a7b7e11d8583954a",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 3998,
-      "lines": 37,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/atlas/uat-execution/uat-g14-evidence.md",
-      "commit": "f7acecf8648e24163c676191ddccb1bb9d13da09",
-      "class": "tier-a-high-mechanical-density",
-      "score": 4,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 13940,
-      "lines": 285,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 42,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/viktor/sweep-verdicts-33-through-7c720d1.md",
-      "commit": "2e56ddf9c2f32cb350d59e95bd345d9e8644521f",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "command-query-output-vocabulary",
-        "verdict-or-control-result"
-      ],
-      "bytes": 3143,
-      "lines": 56,
-      "oversizeArtifact": false,
-      "actualCarriageReturnOccurrences": 0,
-      "literalBackslashROccurrences": 0,
-      "movingReferenceTerms": 0
-    },
-    {
-      "path": "lane-evidence/alva/item2-aa5f50c-adversarial-review.md",
-      "commit": "d2a4fb7a83165d3854164079dcc13cfe5f4834c1",
-      "class": "tier-a-high-mechanical-density",
-      "score": 3,
-      "signals": [
-        "exact-sha-or-hash-token",
-        "provenance-or-chronology",
-        "verdict-or-control-result"
-      ],
-      "bytes": 2354,
-      "lines": 31,
       "oversizeArtifact": false,
       "actualCarriageReturnOccurrences": 0,
       "literalBackslashROccurrences": 0,

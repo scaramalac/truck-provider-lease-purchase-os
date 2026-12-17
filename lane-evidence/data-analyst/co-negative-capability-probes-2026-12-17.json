@@ -1,13 +1,13 @@
 {
-  "generatedAtUtc": "2026-12-17T07:45:01.706740Z",
-  "integrationSha": "edcb21887663513e87d296969acd279984d30147",
+  "generatedAtUtc": "2026-12-17T09:39:37.111488Z",
+  "integrationSha": "a989f818fd041fdff932b8dcb6307effb6d2ca59",
   "scope": "product runtime paths lib/, app/, db/ at exact committed ref; string-negative probes only, not proof of absence",
   "probes": {
     "recipe_or_autonomy_runtime": {
       "patterns": [
         "\\b(recipe registry|recipe_id|autonomy|kill switch|transactional outbox|execution attempt)\\b"
       ],
-      "filesScanned": 432,
+      "filesScanned": 433,
       "matchCount": 0,
       "matches": []
     },
@@ -16,7 +16,7 @@
         "\\b(payroll|wage|wages|salary)\\b",
         "(?<![A-Za-z0-9_-])W-2(?![A-Za-z0-9-])"
       ],
-      "filesScanned": 432,
+      "filesScanned": 433,
       "matchCount": 0,
       "matches": []
     },
@@ -24,7 +24,7 @@
       "patterns": [
         "\\b(digital twin|opportunity engine|portfolio optimization)\\b"
       ],
-      "filesScanned": 432,
+      "filesScanned": 433,
       "matchCount": 0,
       "matches": []
     },
@@ -32,7 +32,7 @@
       "patterns": [
         "\\b(marketplace|entitlement|subscription tier|usage metering)\\b"
       ],
-      "filesScanned": 432,
+      "filesScanned": 433,
       "matchCount": 0,
       "matches": []
     },
@@ -40,7 +40,7 @@
       "patterns": [
         "\\b(outcome ledger|customer value|value ledger|causal attribution)\\b"
       ],
-      "filesScanned": 432,
+      "filesScanned": 433,
       "matchCount": 0,
       "matches": []
     },
@@ -48,7 +48,7 @@
       "patterns": [
         "\\b(source authority|source_authority)\\b"
       ],
-      "filesScanned": 432,
+      "filesScanned": 433,
       "matchCount": 0,
       "matches": []
     },
@@ -56,7 +56,7 @@
       "patterns": [
         "\\b(data fabric|canonical record|ingestion time|valid time)\\b"
       ],
-      "filesScanned": 432,
+      "filesScanned": 433,
       "matchCount": 0,
       "matches": []
     }
