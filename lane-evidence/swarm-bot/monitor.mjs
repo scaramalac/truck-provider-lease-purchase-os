@@ -10,7 +10,7 @@ for (let i = 2; i < process.argv.length; i += 1) {
   const a = process.argv[i];
   if (!a.startsWith('--')) continue;
   const key = a.slice(2);
-  if (['once', 'no-push', 'no-fetch'].includes(key)) args.set(key, true);
+  if (['once', 'no-push', 'no-fetch', 'live-rows'].includes(key)) args.set(key, true);
   else args.set(key, process.argv[++i]);
 }
 
@@ -161,10 +161,12 @@ function readSessions() {
     const result = [];
     for (const row of rows) {
       let latestRowAt = null;
-      try {
-        const live = db.prepare('select max(started_at) started_at from live_row_times where session_id=?').get(row.id);
-        latestRowAt = parseIsoLoose(live?.started_at);
-      } catch {}
+      if (args.has('live-rows')) {
+        try {
+          const live = db.prepare('select max(started_at) started_at from live_row_times where session_id=?').get(row.id);
+          latestRowAt = parseIsoLoose(live?.started_at);
+        } catch {}
+      }
       let metadata = {};
       try { metadata = JSON.parse(row.metadata ?? '{}'); } catch {}
       result.push({
@@ -344,7 +346,7 @@ function buildMarkdown(report) {
     md.push(`| ${lane.lane} | ${lane.state}${lane.expectedIdle ? ' (expected-idle)' : ''} | ${relAge(lane.ageMs)} | ${relAge(lane.sessionAgeMs)} | ${lane.lastActivity ?? '—'} | ${lane.activitySource ?? '—'} | ${mdCell(lane.session?.id ?? 'cloud/evidence-only')} | ${mdCell(lane.assignment?.assignment ?? '—')} |`);
   }
   md.push('');
-  md.push('Method: sessions.db `sessions.last_activity_at` plus `live_row_times.started_at` are primary local liveness signals; lane-evidence commits/heartbeats are canon cross-checks and the only signal for cloud lanes. `last-activity` in JSON is the best observed signal, with per-source timestamps retained separately.');
+  md.push('Method: sessions.db `sessions.last_activity_at` is the primary local liveness signal (`live_row_times` is available behind `--live-rows` but is intentionally not scanned every cycle because it is unindexed and host-expensive); lane-evidence commits/heartbeats are canon cross-checks and the only signal for cloud lanes. `last-activity` in JSON is the best observed signal, with per-source timestamps retained separately.');
   return `${md.join('\n')}\n`;
 }
 function buildWarningsMarkdown(report) {
