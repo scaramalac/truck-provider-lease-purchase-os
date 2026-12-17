@@ -1,6 +1,6 @@
 # Hybrid Operating Model Implementation Plan
 
-**Status:** G1 implementation plan, v0.2 — queued design implementation sequence hardened for Compliance HDC-R1 through HDC-R4.
+**Status:** G1 implementation plan, v0.3 — queued design implementation sequence hardened for Compliance HDC-R1 through HDC-R4 plus artifact/tri-state fact alignment.
 **Date:** 2026-12-17 UTC
 **Lane:** software-factory / domain architecture
 **Controlling contract:** `docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md`
@@ -25,8 +25,8 @@ The first implementation session must record explicit dispositions for:
 | Party identity representation | Add a minimal `domain_parties` identity supertype with tenant-aware optional links to existing `legal_entities`, `contractors`, and `performance_drivers` rows plus external-only parties | Avoids unsafe polymorphic foreign keys while preserving existing tables as system-of-record for their own lifecycles |
 | Dimension snapshot persistence | Keep arrangement tables as facts; persist immutable snapshot projections only when a material calculation/consumer needs reproducible evidence | Matches the projection doctrine: facts remain authoritative, projections are regenerable and lineage-bound |
 | Payroll/pay-plan source authority | Start with synthetic CSV/manual source records behind existing integration import infrastructure | No payroll replacement or live connector claim |
-| Party relationship/control evidence | Add a canonical evidence object/table for ownership/control chains, affiliation, family/proxy/nominee, support/guarantee/dependence, and decision-independence evidence | Compliance HDC-R1: missing evidence is unknown and fails closed; it is never independence |
-| Review-artifact binding | Require exact artifact ID/version/hash, reviewer authority class, factual/arrangement/jurisdiction scope, valid time, and supersession lineage for classification and relationship review artifacts | Compliance HDC-R2: identifiers without hash/version binding are not sufficient legal/canon evidence |
+| Party relationship/control evidence | Add a canonical evidence object/table for tri-state ownership/control chains, affiliation, family/proxy/nominee, support/guarantee/dependence, overlap roles, decision-independence scopes, and evidence source/date/document lineage | Compliance HDC-R1: missing evidence is unknown and fails closed; evidenced absence is distinct from both affirmative evidence and unknown |
+| Review/immutable-artifact binding | Separate generic immutable artifact references from review-specific artifacts; require exact artifact kind, ID/version/hash, canonical serialization, reviewer authority class where review/approval semantics apply, factual/arrangement/jurisdiction scope, valid time, and supersession lineage | Compliance HDC-R2: identifiers without typed hash/version binding are not sufficient legal/canon evidence, and signed/generated artifacts must not masquerade as review artifacts |
 | Legal-readiness boundary | Use `domainCompleteness` only for domain facts; contract generation/signing readiness remains a compliance-controlled projection or narrow gate adapter output | Compliance HDC-R3: domain completeness must not be misread as legal or activation readiness |
 | Activation-gate vocabulary | Model source observation, synthetic internal analysis, contract generation, signature execution, payroll, settlement posting, external operational activation, and termination/suspension/correction transitions as separate gates with owning authorities and audit-event lineage; only detailed reason-code reuse remains open | Compliance HDC-R4: one activation boolean or one review artifact cannot cross all gates |
 | Migration ordering | Migration steward chooses next free canonical number after freeze and validates dependency order | Current CTO doctrine assigns stewardship outside this lane |
@@ -68,10 +68,13 @@ Deviations from the recommended defaults require written CTO or architect dispos
 - accelerated LP program enrollment preserves legacy program-key vocabulary;
 - unknown/conflicting asset-control facts produce conflict/unresolved states;
 - missing party relationship/independence evidence remains `unknown` and never evaluates as independent;
-- wrong-version, wrong-scope, stale, tampered, missing-reviewer, unknown-authority, or missing review artifact hash fails closed;
+- explicit false, zero ownership, empty overlap-role, or negative independence facts without evidence source/date/document remain `unknown` and fail closed;
+- omission of a required related-party matrix party class is unknown/blocking rather than complete;
+- wrong-kind, wrong-version, wrong-scope, stale, tampered, missing-reviewer, unknown-authority, wrong-serialization, or missing artifact hash fails closed;
+- signed elections, templates, generated documents, financing elections, and related-party matrices are not accepted as classification-review artifacts merely because they carry hashes;
 - `domain_complete` does not imply eligibility for contract generation, signature, payroll, settlement posting, or external operations;
 - synthetic internal analysis remains distinct from all downstream activation gates;
-- termination/suspension/correction transition decisions carry separate authority, evidence artifact, decision time, and audit-event lineage.
+- termination/suspension/correction transition decisions carry separate tenant/jurisdiction/valid-time, required-evidence, authority, evidence artifact, decision time, and audit-event lineage.
 
 **Verification:** focused vitest file, `npm run typecheck`, lint on touched files.
 
@@ -88,12 +91,12 @@ Deviations from the recommended defaults require written CTO or architect dispos
 2. `domain_party_entity_links` or nullable typed link columns — tenant-safe links to existing legal entities, contractors, performance drivers, or external source rows;
 3. `operating_arrangements` — carrier/subject operating model, compensation channel, payer/authority refs, effective range, status, source lineage;
 4. `worker_engagements` — worker/engaging-party relationship, observed relationship, compensation method/version, payer/jurisdiction, effective range;
-5. `classification_reviews` — review status plus exact artifact ID/version/hash, reviewer authority class, factual/arrangement/jurisdiction scope, valid time, and supersession lineage;
-6. `party_relationship_evidence` — ownership/control chain links, affiliation, family/proxy/nominee, support/guarantee/dependence, decision-independence scope, exact artifact binding, effective range, and correction lineage;
+5. `classification_reviews` — review status plus exact typed artifact kind, ID/version/hash, canonical serialization, reviewer authority class, factual/arrangement/jurisdiction scope, valid time, and supersession lineage;
+6. `party_relationship_evidence` — tri-state ownership/control chain links, explicit direction/through-party lineage, party roles, ownership type/basis points, overlap roles, affiliation, family/proxy/nominee, support/guarantee/dependence, leasing/pricing/credit/disposition decision-independence facts, evidence source/date/document refs, exact artifact binding, effective range, and correction lineage;
 7. `asset_arrangements` — equipment use model plus independent title/control/lessee/lessor/lienholder/authority refs;
 8. `program_enrollments` — arrangement-to-versioned-program terms, including legacy LP keys by reference rather than replacement enum;
-9. `activation_gate_decisions` or an adapter to owning control-plane gate records — gate-specific status/reason/authority/artifact/audit lineage with no single cross-gate activation boolean;
-10. `contract_canon_readiness` projections or a narrow read-only adapter to compliance-controlled readiness facts — no duplicate applicability derivation;
+9. `activation_gate_decisions` or an adapter to owning control-plane gate records — gate-specific tenant/jurisdiction/valid-time, required-evidence, status/reason/authority/artifact/audit lineage with no single cross-gate activation boolean;
+10. `contract_canon_readiness` projections or a narrow read-only adapter to compliance-controlled readiness facts — typed immutable references for signed elections, templates, generated artifacts, financing election, related-party matrices, and approvals, with no duplicate applicability derivation;
 11. optional `dimension_snapshot_projections` — immutable/regenerable projections only if decision gate selects persistence.
 
 **Required controls:**
@@ -102,7 +105,8 @@ Deviations from the recommended defaults require written CTO or architect dispos
 - forced RLS consistent with neighboring domain tables;
 - effective-range validity checks;
 - immutable correction/supersession lineage where rows represent evidence or review artifacts;
-- exact artifact version/hash plus non-null reviewer identity, non-unknown authority class, scope, and valid-time fields required whenever verified/approved use is represented;
+- exact artifact kind/version/hash/canonical serialization plus non-null reviewer identity, non-unknown authority class, scope, and valid-time fields required whenever verified/approved use is represented;
+- explicit false, zero ownership, empty overlap roles, or negative independence facts require evidence source/date/document references and otherwise fail closed;
 - no automatic activation status and no single cross-gate activation boolean;
 - database constraints preventing W-2 payroll facts from being marked as contractor-settlement facts;
 - database constraints or trigger guards preventing company-fleet observed-1099 activation without review artifact state that explicitly permits the scoped arrangement and gate;
@@ -135,7 +139,9 @@ Deviations from the recommended defaults require written CTO or architect dispos
 - overlapping arrangements that represent distinct layers are labeled distinctly; ambiguous overlaps are conflicted;
 - unresolved party/VIN/driver mappings never join silently;
 - unknown or broken relationship-evidence chains fail related-party-dependent gates closed;
-- wrong-scope/tampered/stale review artifact hashes fail closed;
+- evidenced absence remains distinct from unknown and cannot be fabricated by omission;
+- missing required matrix party classes fail closed;
+- wrong-kind/wrong-scope/tampered/stale artifact hashes or wrong canonical serialization fail closed;
 - post-resolution artifact substitution creates detectable new lineage rather than mutating prior decisions;
 - `domain_complete` leaves contract/payroll/settlement/external gates unevaluated or blocked unless their owning control plane supplies exact scoped evidence;
 - two tenants with identical external IDs resolve independently.
@@ -196,7 +202,7 @@ Deviations from the recommended defaults require written CTO or architect dispos
 
 **Deliverables:**
 - bridge legal fact derivation to dimension snapshots for hybrid-aware populations;
-- consume exact hash/version/scoped review artifacts rather than artifact IDs or labels alone;
+- consume exact typed immutable/review artifact references rather than artifact IDs, labels, or free-text summaries alone;
 - expose party relationship/control evidence to the compliance related-party/independence path without inferring independence from missing data;
 - preserve existing LP behavior for existing transactions;
 - remove the population-wide independent-contractor assumption only where the new authoritative facts exist;
@@ -246,10 +252,10 @@ Deviations from the recommended defaults require written CTO or architect dispos
 | W-2 pay routed into contractor settlement | Type/schema negative test plus posting-path static boundary check |
 | Contractor employee treated as carrier employee | Synthetic arrangement resolver test |
 | Company-truck observed-1099 silently activated | Database constraint/activation-state negative test |
-| Related-party/independence evidence missing or inferred | Unknown/broken-chain fail-closed probes across ownership, control, family/proxy/nominee, support/guarantee, and dependence cases |
-| Review artifact accepted by mutable ID or label | Exact artifact ID/version/hash, reviewer authority, scope, valid-time, and supersession negative tests |
+| Related-party/independence evidence missing or inferred | Unknown/broken-chain fail-closed probes across ownership, control, family/proxy/nominee, support/guarantee, dependence, overlap-role, and leasing/pricing/credit/disposition decision-independence cases; evidenced absence requires source/date/document lineage |
+| Review or legal artifact accepted by mutable ID, wrong kind, or label | Exact artifact kind/ID/version/hash/canonical-serialization, reviewer authority, scope, valid-time, and supersession negative tests |
 | Domain completeness misread as legal readiness | Snapshot without contract-canon facts still blocks generation, signing, payroll, settlement posting, and external activation |
-| Activation gates collapsed into one boolean | Separate status/reason/authority/audit assertions for source observation, synthetic analysis, contract generation, signature, payroll, settlement posting, external operations, and termination/suspension/correction transitions |
+| Activation gates collapsed into one boolean | Separate tenant/jurisdiction/valid-time, required-evidence, status/reason/authority/artifact/audit assertions for source observation, synthetic analysis, contract generation, signature, payroll, settlement posting, external operations, and termination/suspension/correction transitions |
 | Blanket 1099/relationship backfill | Migration-content scan plus adapter fixture proving `unknown` remains unknown |
 | Confidential oracle leakage | tree/history scan for host-local fixture values and oracle file content |
 | Legacy LP regression | Existing accepted LP scenario/fixture suite unchanged |

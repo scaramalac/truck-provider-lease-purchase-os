@@ -1,6 +1,6 @@
 # Hybrid Operating Model Domain Dimension Contract
 
-**Status:** G1 design contract, v0.2 — architecture review draft hardened for compliance residuals HDC-R1 through HDC-R4.
+**Status:** G1 design contract, v0.3 — architecture review draft hardened for compliance residuals HDC-R1 through HDC-R4 plus follow-on artifact/tri-state fact alignment.
 **Date:** 2026-12-17 UTC
 **Lane:** software-factory / domain architecture
 **Binding posture:** design-only. This document authorizes no schema migration, production activation, contract execution, payroll or settlement posting, money movement, worker classification, employment decision, or live external adapter write.
@@ -15,7 +15,7 @@ HaulStrata V5 requires one canonical domain model that can represent a mixed car
 - W-2 worker engagements;
 - observed-1099 worker engagements, including high-risk company-truck observed-1099 arrangements.
 
-The V5/V4 source documents are confidential host-local planning material and are not reproduced here. This document uses only the architecture-level consequences needed for implementation. Fixture values remain host-local and are referenced by fixture identifiers only. This v0.2 revision incorporates independent Compliance canon-review hardening around party relationship/control evidence, exact review-artifact hash binding, legal-readiness separation, and activation-gate vocabulary.
+The V5/V4 source documents are confidential host-local planning material and are not reproduced here. This document uses only the architecture-level consequences needed for implementation. Fixture values remain host-local and are referenced by fixture identifiers only. The v0.2 revision incorporated independent Compliance canon-review hardening around party relationship/control evidence, exact review-artifact hash binding, legal-readiness separation, and activation-gate vocabulary. This v0.3 revision further separates generic immutable artifact references from review-specific artifacts and makes related-party facts explicitly tri-state so evidenced absence is distinct from unknown.
 
 Current repository constraints incorporated by reference:
 
@@ -100,6 +100,29 @@ interface VersionedTermsRef {
   approvalStatus: string;
 }
 
+type ArtifactKind =
+  | 'review_artifact'
+  | 'signed_election'
+  | 'template_artifact'
+  | 'generated_document'
+  | 'financing_election'
+  | 'related_party_matrix'
+  | 'approval_artifact'
+  | 'gate_evidence'
+  | 'other_artifact';
+
+interface ImmutableArtifactRef {
+  artifactId: string;
+  artifactVersion: string;
+  artifactHash: string;
+  hashAlgorithm: 'sha256';
+  canonicalSerialization: string;
+  artifactKind: ArtifactKind;
+  supersedesArtifactId: string | null;
+  supersededByArtifactId: string | null;
+  sourceRefs: SourceObjectRef[];
+}
+
 type ReviewAuthorityClass =
   | 'counsel'
   | 'cpa_payroll'
@@ -107,10 +130,8 @@ type ReviewAuthorityClass =
   | 'other_review_authority'
   | 'unknown';
 
-interface ReviewArtifactRef {
-  artifactId: string;
-  artifactVersion: string;
-  artifactHash: string;
+interface ReviewArtifactRef extends ImmutableArtifactRef {
+  artifactKind: 'review_artifact' | 'approval_artifact';
   reviewerPartyId: string | null;
   reviewerAuthorityClass: ReviewAuthorityClass;
   factualScope: string | null;
@@ -119,9 +140,6 @@ interface ReviewArtifactRef {
   reviewedAt: string | null;
   validFrom: string | null;
   validThrough: string | null;
-  supersedesArtifactId: string | null;
-  supersededByArtifactId: string | null;
-  sourceRefs: SourceObjectRef[];
 }
 
 interface JurisdictionRef {
@@ -130,6 +148,8 @@ interface JurisdictionRef {
   evidenceRefs: SourceObjectRef[];
 }
 ```
+
+`ImmutableArtifactRef` is the generic exact identity/version/hash reference for elections, templates, generated artifacts, related-party matrices, financing elections, approvals, and gate evidence. `ReviewArtifactRef` extends it only when reviewer identity/authority and review scope are semantically required. This separation prevents a signed election or generated document from being represented as if it were a classification/legal review. `artifactHash` is the SHA-256 of the named canonical serialization; any content or serialization change requires a new version/hash and visible supersession lineage.
 
 ### 3.1 Canonical object identity and precision
 
@@ -266,7 +286,7 @@ Rules:
 - A contractor’s employee driver is not a carrier employee merely because the driver operates in the carrier’s network.
 - W-2 percent pay remains wage compensation even when calculated from load revenue.
 - `observed_1099` requires explicit high-risk review treatment when the worker uses carrier-controlled equipment or lacks independent business evidence.
-- A classification review artifact is valid only for its exact artifact ID/version/hash, reviewer authority class, factual scope, arrangement/population scope, jurisdiction scope, valid time, and supersession lineage. `approved_within_scope` is invalid when reviewer identity is missing, reviewer authority is `unknown`, required scope/validity fields are absent, or artifact evidence is missing, stale, wrong-version, wrong-scope, or tampered; all such cases fail closed.
+- A classification review artifact is valid only for its exact artifact kind/ID/version/hash/canonical serialization, reviewer authority class, factual scope, arrangement/population scope, jurisdiction scope, valid time, and supersession lineage. `approved_within_scope` is invalid when reviewer identity is missing, reviewer authority is `unknown`, required scope/validity fields are absent, or artifact evidence is missing, stale, wrong-version, wrong-scope, or tampered; all such cases fail closed.
 - Existence of a classification review artifact is never by itself permission for contract generation, signing, payroll execution, settlement posting, or external operational activation.
 - `unknown` blocks activation and material financial completeness; it does not block read-only analytical ingestion when labeled incomplete.
 
@@ -326,6 +346,60 @@ type PartyRelationshipType =
   | 'other_evidence'
   | 'unknown';
 
+type TriStateFactValue =
+  | 'true'
+  | 'false'
+  | 'unknown'
+  | 'not_applicable';
+
+type RelationshipPartyRole =
+  | 'carrier'
+  | 'equipment_group'
+  | 'financing_provider'
+  | 'owner'
+  | 'officer'
+  | 'manager'
+  | 'control_person'
+  | 'guarantor'
+  | 'family_proxy_nominee'
+  | 'other'
+  | 'unknown';
+
+type OwnershipType =
+  | 'none'
+  | 'direct'
+  | 'indirect'
+  | 'beneficial'
+  | 'mixed'
+  | 'unknown'
+  | 'not_applicable';
+
+type RelationshipDirection =
+  | 'subject_to_related'
+  | 'related_to_subject'
+  | 'mutual_or_common'
+  | 'unknown'
+  | 'not_applicable';
+
+type OverlapRole =
+  | 'officer'
+  | 'director'
+  | 'manager'
+  | 'control_person'
+  | 'other';
+
+type DecisionIndependenceScope =
+  | 'leasing'
+  | 'pricing'
+  | 'credit'
+  | 'disposition';
+
+interface DecisionIndependenceFact {
+  scope: DecisionIndependenceScope;
+  independentDecisionMaking: TriStateFactValue;
+  factText: string | null;
+}
+
 type RelationshipEvidenceStatus =
   | 'unknown'
   | 'pending_review'
@@ -339,13 +413,23 @@ interface PartyRelationshipEvidence {
   organizationId: string;
   subjectPartyId: string;
   relatedPartyId: string;
+  subjectRoleInScope: RelationshipPartyRole;
+  relatedPartyRoleInScope: RelationshipPartyRole;
   relationshipType: PartyRelationshipType;
+  relationshipDirection: RelationshipDirection;
+  factValue: TriStateFactValue;
+  ownershipType: OwnershipType;
   ownershipBasisPoints: number | null;
   ownershipChainParentEvidenceId: string | null;
+  throughPartyId: string | null;
+  overlapRoles: OverlapRole[];
   controlOrInfluenceScope: string | null;
   supportOrGuaranteeScope: string | null;
-  decisionIndependenceScope: string | null;
+  decisionIndependenceFacts: DecisionIndependenceFact[];
   status: RelationshipEvidenceStatus;
+  evidenceSource: string | null;
+  evidenceDate: string | null;
+  evidenceDocumentRef: ImmutableArtifactRef | null;
   reviewArtifact: ReviewArtifactRef | null;
   jurisdiction: JurisdictionRef | null;
   effectiveFrom: string;
@@ -357,11 +441,18 @@ interface PartyRelationshipEvidence {
 
 Rules:
 
-- Indirect ownership/control chains are represented as linked evidence rows. Any unknown break in the chain makes the chain unresolved, not independent.
-- `ownershipBasisPoints` is an exact integer basis-point value when present; unknown is null, never zero.
+- `factValue` is tri-state by design. `true` means the relationship/fact is affirmatively evidenced within scope; `false` means its absence is affirmatively evidenced within scope; `unknown` is blocking for dependent gates; `not_applicable` is valid only when the scoped artifact explains why the fact class is outside the arrangement.
+- Explicit `false`, explicit zero ownership, empty `overlapRoles`, or negative independence facts are valid only with non-null evidence source, evidence date, and evidence document reference. `evidenceDate` is the ISO calendar date of the underlying evidence, not the ingestion timestamp. Without that evidence these values remain `unknown`; omission of a row is never evidenced absence.
+- `relationshipDirection` is explicit. For ownership/control/support/guarantee facts it records whether the subject acts on the related party, the related party acts on the subject, the relation is mutual/common, or direction is unknown/not applicable. Direction must never be inferred from row ordering alone.
+- Indirect ownership/control chains are represented as linked evidence rows. `throughPartyId` records an intermediary/common owner/control party when applicable. Any unknown break in the chain makes the chain unresolved, not independent.
+- `ownershipBasisPoints` is an exact integer basis-point value when present. Null means unknown; zero means evidenced no ownership for the scoped ownership type and may not be used as a default.
+- `ownershipType` distinguishes none/direct/indirect/beneficial/mixed ownership and is `not_applicable` for non-ownership relationship facts.
+- Officer/director/manager/control-person overlaps are machine-visible in `overlapRoles`; free text alone is not sufficient.
+- Leasing, pricing, credit, and disposition independence facts are separate machine-visible entries in `decisionIndependenceFacts`; a single summary assertion cannot satisfy all four scopes.
 - Family, proxy, nominee, support, guarantee, financial-dependence, management-control, operations-control, and decision-independence facts are separate evidence rows or explicitly scoped facets of one evidence artifact.
+- Where an arrangement scope requires a related-party matrix, omission of a required party class — carrier, equipment group where relevant, financing provider/lessor, material owner, officer/manager/control person, guarantor, or family/proxy/nominee relationship — is itself `unknown` and blocks dependent gates.
 - Absence of relationship evidence is `unknown` and fails closed for related-party/independence-dependent gates. It is never treated as independence.
-- Valid or verified evidence is bound to exact artifact ID/version/hash, non-null reviewer identity, non-`unknown` reviewer authority, factual scope, arrangement/population scope, jurisdiction, valid time, and correction lineage. Missing required fields fail closed.
+- Raw evidence document references and qualified review artifacts are distinct. Valid or verified evidence is bound to exact artifact ID/version/hash, canonical serialization, non-null reviewer identity, non-`unknown` reviewer authority, factual scope, arrangement/population scope, jurisdiction, valid time, and correction lineage. Missing required fields fail closed.
 - Name similarity, management assertion without evidence, or a checkbox cannot create independence evidence.
 - Relationship evidence may block or inform gates, but it never by itself authorizes contract execution, worker activation, payroll, settlement posting, or external operations.
 
@@ -418,8 +509,13 @@ type GateEvaluationStatus =
 
 interface ActivationGateDecision {
   gate: ActivationGate;
+  organizationId: string;
   status: GateEvaluationStatus;
+  requiredEvidenceCodes: string[];
   reasonCodes: string[];
+  jurisdictionScope: string | null;
+  validFrom: string | null;
+  validThrough: string | null;
   decidingAuthority:
     | 'hybrid_domain_resolver'
     | 'contract_canon_gate'
@@ -428,7 +524,7 @@ interface ActivationGateDecision {
     | 'external_operations_gate'
     | 'termination_or_correction_gate'
     | 'unresolved';
-  evidenceArtifacts: ReviewArtifactRef[];
+  evidenceArtifacts: ImmutableArtifactRef[];
   decisionAuditEventId: string | null;
   decidedAt: string | null;
 }
@@ -443,12 +539,13 @@ interface ContractCanonReadiness {
   status: ContractCanonReadinessStatus;
   legalDocumentFamilyRef: string | null;
   manifestVersion: string | null;
-  signedElectionArtifacts: ReviewArtifactRef[];
-  templateArtifactRefs: ReviewArtifactRef[];
-  generatedArtifactRefs: ReviewArtifactRef[];
+  signedElectionArtifacts: ImmutableArtifactRef[];
+  templateArtifactRefs: ImmutableArtifactRef[];
+  generatedArtifactRefs: ImmutableArtifactRef[];
   unresolvedMaterialBlankIds: string[];
   unresolvedSigningBlockerCodes: string[];
-  financingElectionArtifact: ReviewArtifactRef | null;
+  financingElectionArtifact: ImmutableArtifactRef | null;
+  relatedPartyMatrixArtifacts: ImmutableArtifactRef[];
   relatedPartyGateDecision: ActivationGateDecision | null;
   counselOrBusinessApprovalArtifacts: ReviewArtifactRef[];
   scopeDescription: string | null;
@@ -491,9 +588,9 @@ Activation gates are independent machine-visible decisions:
 7. external operational activation;
 8. termination, suspension, or correction transitions.
 
-`contractCanonReadiness` is a nullable projection supplied by the compliance-controlled contract-canon path or its narrow approved adapter. The hybrid resolver must not derive package applicability, signed elections, template/generated artifact sufficiency, material blank clearance, signing blockers, financing-election completion, related-party execution permission, counsel/business approval, or legal readiness independently. A non-null financing-election artifact represents the compliance path's exactly-one affirmative election determination for the scoped arrangement; conflicting, multiple, missing, or wrong-scope elections must already be represented as `blocked` by that owning path. `null` or `not_evaluated` means no legal readiness inference is available; it never means ready.
+`contractCanonReadiness` is a nullable projection supplied by the compliance-controlled contract-canon path or its narrow approved adapter. The hybrid resolver must not derive package applicability, signed elections, template/generated artifact sufficiency, material blank clearance, signing blockers, financing-election completion, related-party matrix completeness, related-party execution permission, counsel/business approval, or legal readiness independently. A non-null financing-election artifact represents the compliance path's exactly-one affirmative election determination for the scoped arrangement; conflicting, multiple, missing, or wrong-scope elections must already be represented as `blocked` by that owning path. Related-party matrix artifact references are exact immutable identity/version/hash references, not free-text summaries. `null` or `not_evaluated` means no legal readiness inference is available; it never means ready.
 
-The hybrid resolver may inform all gates but may directly mark only source-observed existence and synthetic analytical visibility. Contract-canon, payroll, settlement, external-operations, termination/correction, or other owning control planes must supply their own eligible/blocked decisions with exact evidence artifact/version/hash lineage, deciding authority, decision time, and audit-event reference. A classification review artifact may be necessary for some gates but is never sufficient for all gates. Unknown, incomplete, or conflicted dimensions block dependent gates explicitly rather than silently.
+The hybrid resolver may inform all gates but may directly mark only source-observed existence and synthetic analytical visibility. Contract-canon, payroll, settlement, external-operations, termination/correction, or other owning control planes must supply their own eligible/blocked decisions with tenant, jurisdiction scope, valid time, machine-readable required-evidence codes, exact evidence artifact kind/ID/version/hash lineage, deciding authority, decision time, and audit-event reference. A classification review artifact may be necessary for some gates but is never sufficient for all gates. Unknown, incomplete, or conflicted dimensions block dependent gates explicitly rather than silently.
 
 ## 4. Time, correction, and identity contract
 
@@ -509,7 +606,7 @@ The hybrid resolver may inform all gates but may directly mark only source-obser
 
 | Dimension/fact | Authoritative source class | HaulStrata role | Prohibited derivation |
 |---|---|---|---|
-| Legal worker classification | Qualified review artifact scoped to facts/jurisdiction | Store status, exact artifact ID/version/hash, reviewer authority, scope, expiry, and supersession lineage | Inferring from tax form, compensation, asset ownership, or software default |
+| Legal worker classification | Qualified review artifact scoped to facts/jurisdiction | Store status, exact artifact kind/ID/version/hash/canonical serialization, reviewer authority, scope, expiry, and supersession lineage | Inferring from tax form, compensation, asset ownership, software default, or a non-review artifact that merely carries a hash |
 | Observed W-2/1099 evidence | Payroll/tax/contract/source documents | Import as observed evidence with source lineage | Treating observed evidence as legal approval |
 | Compensation method and version | Executed agreement, pay plan, payroll record, or approved terms version | Resolve effective version at valid time | Inferring from amount shape or current UI selection |
 | Payer/employing entity | Payroll register, settlement/payment source, contract, legal-entity registry | Store legal-entity reference and evidence | Assuming carrier is employer because carrier dispatches freight |
@@ -545,12 +642,12 @@ G1 exposes a small catalog of governed domain services. These are interface boun
 | `OperatingArrangementRegistry` | Resolve effective-dated LP/managed-OO/company-fleet arrangements and status | Governed import/mapping only |
 | `WorkerEngagementRegister` | Resolve worker/engaging-party observed relationship, compensation method/version, payer, jurisdiction, and review linkage | Governed import/mapping only |
 | `AssetArrangementRegistry` | Resolve effective-dated equipment ownership/control/lease/lien/authority facts | Governed import/mapping only |
-| `PartyRelationshipEvidenceRegister` | Resolve ownership/control/affiliation/family/proxy/nominee/support/guarantee/independence evidence without treating unknown as independent | Qualified evidence artifact registration only |
+| `PartyRelationshipEvidenceRegister` | Resolve tri-state ownership/control/affiliation/family/proxy/nominee/support/guarantee/overlap/decision-independence evidence without treating unknown or omission as independent | Qualified evidence artifact registration only |
 | `ProgramTermsCatalog` | Resolve exact versioned program/pay terms, including legacy LP program references and approval state | Existing configuration/version workflows |
-| `ClassificationReviewRegister` | Return current classification-review artifact status, exact artifact ID/version/hash, reviewer authority, scope, expiry, and supersession lineage without deciding classification | Qualified-review artifact registration only |
+| `ClassificationReviewRegister` | Return current classification-review artifact status, exact artifact kind/ID/version/hash/canonical serialization, reviewer authority, scope, expiry, and supersession lineage without deciding classification | Qualified-review artifact registration only |
 | `DimensionSnapshotResolver` | Compose arrangement, engagement, asset, party-relationship evidence, program, domain completeness, gate decisions, conflict, and lineage into one reproducible snapshot | Read-only derivation/projection |
-| `ActivationGateRegistry` | Expose gate-specific status/reason/authority/evidence/audit lineage for the independent activation gates without executing activation | Owning control planes only |
-| `ContractCanonReadinessAdapter` | Project compliance-controlled package applicability, signed-election, artifact-hash, blocker, financing-election, related-party, and approval readiness without deriving a second legal path | Compliance/contract-canon control plane only |
+| `ActivationGateRegistry` | Expose gate-specific tenant/jurisdiction/valid-time, required-evidence, status/reason/authority/artifact/audit lineage for the independent activation gates without executing activation | Owning control planes only |
+| `ContractCanonReadinessAdapter` | Project compliance-controlled package applicability, signed-election, artifact-hash, blocker, financing-election, related-party matrix, and approval readiness without deriving a second legal path | Compliance/contract-canon control plane only |
 | `SourceAuthorityRegistry` | Declare which source class is authoritative for each fact and reject prohibited derivations | Versioned architecture/configuration |
 
 Consumers use these services rather than querying arrangement tables ad hoc. Write-side automation, if ever approved, must use the separate V5 execution/approval runtime and cannot bypass these contracts.
@@ -608,10 +705,10 @@ The G1 implementation is not acceptable unless all of the following are true:
 10. Missing payroll, settlement, fuel, maintenance, or compensation coverage produces materially incomplete financial truth, not definitive margin.
 11. Cross-surface outputs use the same dimension snapshot and financial definitions.
 12. No settlement/escrow finance-engine internals, signed documents, production activation gates, or historical fixture semantics are modified.
-13. `HYB-H0-RELATED-PARTY-MATRIX`: unknown, missing, stale, tampered, wrong-scope, family/proxy/nominee, support/guarantee, or broken-chain relationship evidence fails closed and is never treated as independence.
-14. `HYB-REVIEW-ARTIFACT-HASH-BIND`: classification/review evidence passes only for exact artifact ID/version/hash, reviewer authority, scope, jurisdiction, valid time, and supersession lineage; artifact existence alone never activates downstream gates.
+13. `HYB-H0-RELATED-PARTY-MATRIX`: unknown, missing, stale, tampered, wrong-scope, family/proxy/nominee, support/guarantee, overlap-role, decision-independence, missing required party-class, or broken-chain relationship evidence fails closed and is never treated as independence; explicit false/zero/empty facts require evidence source/date/document lineage.
+14. `HYB-REVIEW-ARTIFACT-HASH-BIND`: classification/review evidence passes only for exact artifact kind/ID/version/hash/canonical serialization, reviewer authority, scope, jurisdiction, valid time, and supersession lineage; artifact existence alone never activates downstream gates.
 15. `HYB-LEGAL-READINESS-NO-DEFAULT`: `domain_complete` without contract-canon facts still blocks contract generation, signing, payroll activation, settlement posting, external operational activation, and dependent termination/suspension/correction transitions.
-16. `HYB-ACTIVATION-VOCABULARY-SEPARATION`: source observation, synthetic analysis, contract generation, signature, payroll, settlement posting, external operational activation, and termination/suspension/correction transitions remain separately evaluated gates with distinct authority/evidence/audit lineage.
+16. `HYB-ACTIVATION-VOCABULARY-SEPARATION`: source observation, synthetic analysis, contract generation, signature, payroll, settlement posting, external operational activation, and termination/suspension/correction transitions remain separately evaluated gates with distinct tenant/jurisdiction/valid-time, required-evidence, authority, artifact, and audit lineage.
 
 ## 10. Explicit non-goals for G1
 
