@@ -132,3 +132,11 @@
 - WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-17T09:33:25.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-17T09:32:04.000Z; assignment: unknown
 - WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-17T09:31:28.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-17T09:59:35.546Z
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-17T09:37:45.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `pluto` returned to active (was idle); assignment: Independent review/probing; relay path to CTO while direct writes 403
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-17T09:38:43.000Z; assignment: Independent wave verification; note stale heavy-green caveat

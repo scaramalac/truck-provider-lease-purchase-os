@@ -1,15 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-17T09:54:10.273Z)
+# SWARM BOT early warnings — current (2026-12-17T09:59:35.546Z)
 
-Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | code-health | idle | 20m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-17T09:33:25.000Z |
-| warning | cto | idle | 57m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T08:56:24.000Z |
-| warning | pablo | idle | 22m | repeated-petalite | — | 2026-12-17T09:32:04.000Z |
-| warning | pluto | idle | 31m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T09:22:13.000Z |
-| warning | rob | idle | 22m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-17T09:31:28.000Z |
-| critical | security-reviewer | no-signal | 3h 19m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | cto | idle | 1h 3m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T08:56:24.000Z |
+| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-17T09:37:45.000Z |
+| critical | security-reviewer | no-signal | 3h 24m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | viktor | idle | 20m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-17T09:38:43.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 touched validation-surface-touch during active freeze without detected ratification: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
