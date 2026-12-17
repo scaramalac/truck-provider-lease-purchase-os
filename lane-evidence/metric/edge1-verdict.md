@@ -59,3 +59,40 @@ scan is merely bounded by it — same numeric results for any *observed* end (bi
 
 Adjudication of whether trailing-window synthesis is the *desired* semantic belongs to the
 governance stream (see `metric-interim-assignment-2026-12-16`); this lane reports the mechanism.
+
+---
+
+## Assignment item 2 — is the trailing-window contract documented/tested at tip? NO.
+
+Exact tip SHA at measurement time: `77a19050` (product code last touched by metric lane at
+`8958662`/`076cc7d` P1; intervening commits are evidence/review only).
+
+Contract inventory at tip:
+
+| artifact | what it pins | covers synthesis semantic? |
+|---|---|---|
+| `tests/unit/performance-window-bounds.test.ts` | two-sided 12-month window bounds in dashboard/correlation SQL (P3); bounded trend queries (P4) | NO — bounds *within* a query, not which period ends materialize |
+| `tests/unit/performance-pipeline.test.ts` | end-to-end pipeline on the seeded fixture; asserts snapshot contents at **observed** ends (e.g. `period_end=date '2026-09-30'`, `max(period_end)`) | NO — never requests an unobserved end |
+| `tests/unit/performance-rolling.test.ts` / `performance-scoring.test.ts` | scoring math, gate precedence | NO |
+| docs / contract files | no trailing-window-synthesis contract statement found in repo docs | NO |
+
+**Precise gap (reported, not fixed — assignment item 4 forbids implementation):**
+nothing at tip documents or tests the intended behavior of
+`calculatePerformanceSnapshots(periodType, periodEnd)` when `periodEnd` has zero source
+observations. Post-P1 the function synthesizes a trailing-window snapshot stamped at the
+requested end (mechanically confirmed above); pre-P1 only observed ends were materialized.
+A non-vacuous regression test would call the function on a fixture with observations ending
+`2026-11-30`, request `periodEnd: '2026-12-31'`, and assert either presence (if synthesis is
+the ratified semantic) or absence (if exact-observed-end is). Which assertion is correct is a
+governance decision — this lane reports the divergence mechanism and the coverage hole.
+
+## Exact commands (item 3)
+
+```
+# on the migrated disposable DB lpos_metric_v2 (migrations 0001..0247 at tip):
+VERIFY_DATABASE_URL=postgres://lpos:****@127.0.0.1:5432/lpos_metric_v2 npx tsx verify-edge1.ts
+# repro script committed at lane-evidence/metric/verify-edge1.ts
+```
+
+Timing: fixture build + both snapshot runs complete in < 60 s on the portable PG16 instance
+(minimal fixture — full-scale re-measurement pending the v2 seed, reported separately).
