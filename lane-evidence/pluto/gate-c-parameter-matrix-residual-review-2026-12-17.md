@@ -96,3 +96,51 @@ Required repair: dynamic exceptions must fail closed unless they bind at least t
 ## Updated bottom line
 
 `618e6ce` expands useful direct-call coverage, but scanner closure remains open. Do not treat the arrangement-helper blind spot as closed until unresolved input objects and alias/rebinding fail closed, dynamic exceptions are semantically bound, and positive controls prove each class.
+
+## Follow-up re-probe after `ee9e9d5` (2026-12-17)
+
+`ee9e9d5` closes the three previously reproduced direct evasion classes. Independent re-probe:
+
+```text
+baseline 0
+iife-unresolved-input 1 unresolved_security_input
+helper-alias 1 unapproved_helper_reference
+factory-unresolved-input 1 unresolved_security_input
+```
+
+The dynamic exception mechanism is also materially stronger: it now binds line + parameter + exact expression hash rather than line alone, and the correction-action exception chain remains pinned through `createStageRole`.
+
+### Residual GM-R1 — static module-const resolution ignores object mutation
+
+The scanner resolves module-scope const arrays depth-1 but does not prove the array object is unmutated. A permission can be broadened without changing line numbers or helper shape:
+
+```ts
+const MUTATED_PERMISSIONS = ['governance.manage'];
+MUTATED_PERMISSIONS.push('auth.control_plane.admin');
+// later approved-shape call:
+permissions: MUTATED_PERMISSIONS
+```
+
+Independent no-line-shift mutation probes:
+
+```text
+module-const-push-mutation-nolinewshift 0
+module-const-index-mutation-nolinewshift 0
+```
+
+Zero violations means the scanner certifies the initializer, not the runtime array contents. Closure options: resolve only frozen immutable arrays with mutation scan; scan the defining file for mutation of resolved arrays and fail closed; or prohibit indirect module-const permission arrays unless machine-proven immutable. Positive controls required for push/index/spread/destructuring mutation.
+
+### Residual GM-R2 — dynamic evaluation primitives bypass the call-site model
+
+Independent probes:
+
+```text
+eval-indirect-invocation 0
+new-function-indirect 0
+```
+
+`eval` is the material direct lexical-scope bypass. `new Function` is not independently sufficient to reach a module-local helper without passing the helper (which the alias detector should catch), but both primitives are dynamic-code escape hatches and should be prohibited or fail closed in pinned arrangement-helper files. Positive control required at least for direct lexical `eval`.
+
+## Updated bottom line
+
+`ee9e9d5` is a real closure increment for the originally reproduced IIFE/factory/alias classes and the line-only dynamic-exception defect. It is still not scanner closure while mutable module-const arrays and dynamic evaluation can hide permission expansion with zero findings.
