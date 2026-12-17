@@ -219,3 +219,79 @@ Minimum closure shape for the next product/evidence scanner batch:
 6. **Positive controls:** shell literal, workflow YAML literal, package-script literal, dynamic static segment, opaque evidence-selection input, legitimate opaque runtime input, and allowlisted certification consumer cases must all produce their declared outcomes.
 
 This is a certification-boundary scanner requirement. It should not become a general prohibition on dynamic runtime data paths.
+
+## Pre-landing review of scanner hardening v3 patch `e4a16f22` (2026-12-17)
+
+**Verdict: FAIL for the exact patch artifact; do not land this revision.** This is not a rejection of the implementation direction. The patch is substantial, honestly bounded, typechecks, passes its 19/19 focused controls in independent replay, and the live tree scan is zero under schema v3. It nevertheless does not satisfy the `d3b6057` minimum closure shape and expands file-granularity allowlisting before that allowlist is artifact-backed.
+
+Independent baseline replay in a detached worktree:
+
+```text
+patch sha256 e4a16f2248711fadac129179c8029c80683c18b7889d4028bd2b0487df24aa1e — matches proposal
+git apply — clean
+git diff --check — clean
+npx tsc --noEmit — exit 0
+focused vitest — 19/19 pass
+live scan — exit 0, schema v3, zero findings
+direct shell/workflow/package literals — detected as expected
+```
+
+### Blocking machine reproductions
+
+1. **Same-file helper alias evades opaque-input detection.**
+
+```ts
+function load(p:string){readFileSync(p,'utf8')}
+const run=load;
+const x=process.env.EVIDENCE;
+run(x);
+```
+
+result: `[]`. Direct helper invocation is detected, so this is not merely a cross-file limitation.
+
+2. **Destructured environment input evades opaque-input detection.**
+
+```ts
+const {EVIDENCE:p}=process.env;
+readFileSync(p,'utf8');
+```
+
+result: `[]`. Simple `const env=process.env; const p=env.EVIDENCE` is detected, so the gap is specifically binding-shape analysis.
+
+3. **Executable non-code coverage remains name/extension fragile.** An executable extensionless shell file with a shebang, a root `Makefile`, and shell/YAML concatenation forms all returned zero tree-scan findings:
+
+```sh
+# executable deploy/scripts/read-evidence, no .sh extension
+cat lane-evidence/release-tester/probes.json
+```
+
+```make
+test:
+	cat lane-evidence/release-tester/probes.json
+```
+
+```sh
+cat lane-""evidence/release-tester/probes.json
+```
+
+The direct `.sh`/`.yml`/`package.json` literals are detected, but executable shell semantics are not bounded by filename extension and the closure contract requires dynamic static segments to fail closed or be explicitly unsupported by a machine-enforced rule, not only prose.
+
+4. **Cross-file helper propagation remains zero-finding.** With `scripts/helper.ts` exporting `loadArtifact(p){readFileSync(p)}` and `scripts/validate-main.ts` passing `process.env.EVIDENCE_ARTIFACT_PATH` to it, tree scan result is `[]`. This limitation is disclosed, but certification doctrine requires unresolved validation-input flow to fail closed or be constrained/prohibited; silent pass is not fail-closed.
+
+5. **File-level certification-consumer allowlisting bypasses unrelated direct evidence reads.** In a tree where `scripts/validate-gate-c-scan.ts` contains only:
+
+```ts
+readFileSync('lane-evidence/release-tester/probes.json','utf8');
+```
+
+and an ordinary validation file contains the same line, only the ordinary file is reported. The allowlisted file is skipped wholesale. Some allowlisting is necessary, but whole-file suppression is not artifact-backed and lets an unrelated direct evidence dependency hide inside a certification consumer. The expanded registry makes this materially broader.
+
+### Minimum repair direction
+
+- Track or prohibit environment/argv rebinding, destructuring, and same-file helper aliases in validation input surfaces; add positive controls for the exact reproduced forms.
+- Treat unresolved/cross-file validation-input dataflow as fail-closed or restrict validation helpers to analyzable/registered forms; do not silently pass opaque imported-helper calls.
+- Cover executable non-code surfaces by executable bit/shebang and canonical build filenames as well as extensions; dynamically constructed static lane/evidence segments must be rejected or the surface class must fail closed as unsupported.
+- Replace whole-file allowlist suppression with granular, artifact-backed allowances bound to exact input patterns/hash-reviewed file revisions, or continue scanning direct undeclared lane-evidence literals even inside allowlisted files.
+- Preserve the current legitimate-runtime/nonvalidation positive controls; do not repair these gaps by blanket-prohibiting runtime dynamic paths.
+
+The absence of an argv/env runtime witness recorder remains an open final-validation requirement, but Pluto does not count that alone against this scanner-only patch. The blocking verdict rests on the reproduced scanner evasions and unbacked allowlist widening above.
