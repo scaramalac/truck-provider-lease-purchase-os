@@ -106,6 +106,12 @@ lines = [
     f"g1 ds2 hardening probe observed exit code: {read_exit('g1-ds2-hardening-probe-exit.txt')}",
     'g1 ds2 hardening review validation command: python lane-evidence/compliance/validate-g1-ds2-hardening-review.py > lane-evidence/compliance/g1-ds2-hardening-review-validation-run.txt 2> lane-evidence/compliance/g1-ds2-hardening-review-validation-stderr-run.txt',
     f"g1 ds2 hardening review validation observed exit code: {read_exit('g1-ds2-hardening-review-validation-exit.txt')}",
+    'contract-generation canonical-hash addendum validation command: python lane-evidence/compliance/validate-contract-generation-canonical-hash-addendum.py > lane-evidence/compliance/contract-generation-canonical-hash-addendum-validation-run.txt 2> lane-evidence/compliance/contract-generation-canonical-hash-addendum-validation-stderr-run.txt',
+    f"contract-generation canonical-hash addendum validation observed exit code: {read_exit('contract-generation-canonical-hash-addendum-validation-exit.txt')}",
+    'contract-generation canonical-hash addendum currentness command series: recorded with exact commands in lane-evidence/compliance/contract-generation-canonical-hash-addendum-currentness-2026-12-17.txt',
+    f"contract-generation canonical-hash addendum currentness observed exit code: {read_exit('contract-generation-canonical-hash-addendum-currentness-exit.txt')}",
+    'identity-assurance docs canon review validation command: python lane-evidence/compliance/validate-identity-assurance-docs-review.py > lane-evidence/compliance/identity-assurance-docs-review-validation-run.txt 2> lane-evidence/compliance/identity-assurance-docs-review-validation-stderr-run.txt',
+    f"identity-assurance docs canon review validation observed exit code: {read_exit('identity-assurance-docs-review-validation-exit.txt')}",
     'note: database-backed protected-floor/reconciliation suites are excerpted as source evidence but were not executed by this audit-only lane because they require fixture database mutation.',
     '',
 ]
