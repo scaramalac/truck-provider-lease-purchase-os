@@ -3,10 +3,10 @@
 Evidence-only review package. **No scanner/product/validation code is committed or landed by this proposal.**
 
 - Patch artifact: `lane-evidence/noe/product-evidence-boundary-scanner-hardening-v25-2026-12-17.patch`
-- Patch sha256: `1846bfed3c95486998107ce1316a8dcfc598dc4e3febea67c70e9e12f30f7aea`
+- Patch sha256: `a1471cfb39d740ccbb4d1f7fd65722c1fabb868720e85c6147d4603177af7fbc`
 - Schema after patch: `product-evidence-dependency-scan/v25`
-- Patch size: 3616 lines
-- Supersedes v24 hash `da941f8baa7c5205216c53e826f2450d110afa0cfb78487c7036c1a26f88c4d4`; addresses Pluto v24 canon `e07867c8` while preserving the v24 prohibition-by-class and cross-module contamination controls
+- Patch size: 3631 lines
+- Supersedes v24 hash `da941f8baa7c5205216c53e826f2450d110afa0cfb78487c7036c1a26f88c4d4`; addresses Pluto v24 canon `e07867c8` while preserving the v24 prohibition-by-class and cross-module contamination controls; implements CTO scope clarification `b4528df1` that detection is file-local and invalidation corpus-wide
 
 This artifact deliberately preserves the collector red state: it does **not** hash-refresh integrated-validation collector bytes while final assembled collector bytes remain under batch review.
 
@@ -26,7 +26,7 @@ A validation surface importing that helper remained locally clean while the shar
 
 v25 closes that class globally across scanned first-party modules:
 
-1. **Constructor-primitive containment is global, not validation-local.** Any runtime-position occurrence of `process.getBuiltinModule`, `process.binding`/`_linkedBinding`/`dlopen`, `process.mainModule`, require object capability members, `module.require`/`require.main.require`/`process.mainModule.require`, `createRequire`, `eval`, or `Function` outside the approved direct-static-member grammar marks the containing first-party module capability-contaminated. Contamination propagates through the static import graph into validation/test surfaces.
+1. **Constructor-primitive containment is global, not validation-local.** Any runtime-position occurrence of `process.getBuiltinModule`, `process.binding`/`_linkedBinding`/`dlopen`, `process.mainModule`, require object capability members, `module.require`/`require.main.require`/`process.mainModule.require`, `createRequire`, `eval`, or `Function` outside the approved direct-static-member grammar emits a corpus-wide `evidence-opaque-input` finding in the file where it occurs and marks the containing first-party module capability-contaminated. Contamination also propagates through the static import graph into validation/test surfaces.
 2. **Constructor results are soundly fail-closed.** Rather than attempting unbounded alias/dataflow proof for values returned by capability constructors, any constructor acquisition or copying contaminates the containing module file-wide. That is deliberately stricter than necessary and follows the CTO prohibition-by-class doctrine.
 3. **Process-module identity aliases are unified.** Default, namespace, exact-`require`, named, and destructured acquisition from `node:process`/`process` is tracked. `proc.getBuiltinModule` is treated exactly like `process.getBuiltinModule`; named/destructured `getBuiltinModule`, `binding`, `_linkedBinding`, `dlopen`, and `createRequire` bindings are constructor primitives.
 4. **Exact inline require-member acquisition closes.** `require('node:process').getBuiltinModule` and equivalent exact require member chains are constructor primitives, including destructured and copied use.
@@ -46,7 +46,7 @@ v25 closes that class globally across scanned first-party modules:
 9. `npm run scan:secrets` exits 0: 2713 tracked files inspected.
 10. `git diff --check` passes for patched source files.
 11. Empty-directory control exits 2 after emitting non-empty witness JSON with schema `product-evidence-dependency-scan/v25` and `filesScanned: 0`.
-12. Patch artifact is 3616 lines, LF-only, and `git apply --check` passes against a clean archive of current integration merge-base bytes (`eb6ae2ad` local canon state).
+12. Patch artifact is 3631 lines, LF-only, and `git apply --check` passes against a clean archive of current integration merge-base bytes (`eb6ae2ad` local canon state).
 
 ## Composition interaction disclosed
 
@@ -70,4 +70,4 @@ The patch intentionally excludes the sweep's email byte changes. It includes onl
 
 ## Requested pre-landing decision
 
-Independent reviewer decision requested: evasion-technical PASS / PASS-with-amendments / FAIL for exact patch sha256 `1846bfed3c95486998107ce1316a8dcfc598dc4e3febea67c70e9e12f30f7aea`. Please specifically adjudicate (a) whether global constructor-primitive containment and constructor-result fail-closed propagation satisfy Pluto canon `e07867c8`; (b) whether named/default/namespace/exact-require/re-export process-constructor identities are unified sufficiently; (c) whether any ordinary JavaScript cross-module constructor acquisition or same-object mutation form still permits contamination of a verified namespace while preserving a zero-finding evidence-input path; and (d) whether the conservative arrangement exceptions remain acceptable. The deliberate collector red state, final collector-byte review, witness batch disposition, binding-RC provisioning freshness rule, RT-G24V-01 exact binding-run caveat, and composed allowance-hash interaction remain certification blockers even if scanner evasion coverage passes.
+Independent reviewer decision requested: evasion-technical PASS / PASS-with-amendments / FAIL for exact patch sha256 `a1471cfb39d740ccbb4d1f7fd65722c1fabb868720e85c6147d4603177af7fbc`. Please specifically adjudicate (a) whether global constructor-primitive containment and constructor-result fail-closed propagation satisfy Pluto canon `e07867c8`; (b) whether named/default/namespace/exact-require/re-export process-constructor identities are unified sufficiently; (c) whether any ordinary JavaScript cross-module constructor acquisition or same-object mutation form still permits contamination of a verified namespace while preserving a zero-finding evidence-input path; and (d) whether the conservative arrangement exceptions remain acceptable. The deliberate collector red state, final collector-byte review, witness batch disposition, binding-RC provisioning freshness rule, RT-G24V-01 exact binding-run caveat, and composed allowance-hash interaction remain certification blockers even if scanner evasion coverage passes.

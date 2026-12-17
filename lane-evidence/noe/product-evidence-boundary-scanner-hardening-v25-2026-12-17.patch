@@ -1,5 +1,5 @@
 diff --git a/scripts/evidence-dependency-scan.ts b/scripts/evidence-dependency-scan.ts
-index 377be249..51f072a2 100644
+index 377be249..7757c487 100644
 --- a/scripts/evidence-dependency-scan.ts
 +++ b/scripts/evidence-dependency-scan.ts
 @@ -1,9 +1,11 @@
@@ -967,7 +967,7 @@ index 377be249..51f072a2 100644
        const resolved = resolveObjectProperty(unwrapped.expression, unwrapped.name.text);
        if (resolved) return expressionMayResolveToLaneEvidence(resolved, new Set(seen));
        return expressionMayResolveToLaneEvidence(unwrapped.expression, new Set(seen));
-@@ -327,58 +1134,1777 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -327,58 +1134,1792 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
      return false;
    }
  
@@ -2008,6 +2008,7 @@ index 377be249..51f072a2 100644
 +type CriticalModuleContamination = {
 +  capabilityRisk: boolean;
 +  directMutationLine: number | null;
++  capabilityConstructorLine: number | null;
 +  dependencies: string[];
 +};
 +
@@ -2137,6 +2138,12 @@ index 377be249..51f072a2 100644
 +  const dependencies = new Set<string>();
 +  let capabilityRisk = false;
 +  let directMutationLine: number | null = null;
++  let capabilityConstructorLine: number | null = null;
++
++  const markCapabilityConstructor = (node: ts.Node): void => {
++    capabilityRisk = true;
++    if (capabilityConstructorLine === null) capabilityConstructorLine = source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1;
++  };
 +
 +  const markDirectMutation = (node: ts.Node): void => {
 +    capabilityRisk = true;
@@ -2299,7 +2306,7 @@ index 377be249..51f072a2 100644
 +    }
 +
 +    if ((ts.isIdentifier(node) || ts.isPropertyAccessExpression(node) || ts.isElementAccessExpression(node)) && expressionIsGlobalCapabilityConstructorAccess(node as ts.Expression, capabilityConstructorBindings, processCapabilityBindings)) {
-+      capabilityRisk = true;
++      markCapabilityConstructor(node);
 +    }
 +
 +    if (ts.isIdentifier(node) && criticalBindings.has(node.text) && !identifierIsDeclarationOrTypePosition(node) && !identifierHasLexicalShadow(node)) {
@@ -2316,7 +2323,7 @@ index 377be249..51f072a2 100644
 +    ts.forEachChild(node, visit);
 +  };
 +  visit(source);
-+  return { capabilityRisk, directMutationLine, dependencies: [...dependencies] };
++  return { capabilityRisk, directMutationLine, capabilityConstructorLine, dependencies: [...dependencies] };
 +}
 +
 +function isAssignmentOperatorKindForContamination(kind: ts.SyntaxKind): boolean {
@@ -2366,6 +2373,14 @@ index 377be249..51f072a2 100644
 +  };
 +
 +  for (const [file, info] of contaminationInfos.entries()) {
++    if (info.capabilityConstructorLine !== null) {
++      findings.push({
++        kind: 'evidence-opaque-input',
++        file,
++        line: info.capabilityConstructorLine,
++        message: 'capability-constructor primitive containment is prohibited corpus-wide in every scanned source file'
++      });
++    }
 +    if (info.directMutationLine !== null) {
 +      findings.push({
 +        kind: 'evidence-opaque-input',
@@ -2780,7 +2795,7 @@ index 377be249..51f072a2 100644
    const extensions = new Set(['.ts', '.tsx', '.js', '.mjs', '.cjs']);
    function walk(relativeDirectory: string): void {
      const absoluteDirectory = path.join(root, relativeDirectory);
-@@ -402,27 +2928,115 @@ function listSourceFiles(root: string): string[] {
+@@ -402,27 +2943,115 @@ function listSourceFiles(root: string): string[] {
    return [...new Set(results)].sort();
  }
  
