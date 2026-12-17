@@ -14,6 +14,12 @@ export type MatrixApprovedCallSite = {
   enclosingFunction: string | null;
 };
 
+export type MatrixApprovedDynamicArgument = {
+  line: number;
+  parameter: string;
+  justification: string;
+};
+
 export type ArrangementHelperMatrixEntry = {
   helperId: string;
   file: string;
@@ -21,6 +27,7 @@ export type ArrangementHelperMatrixEntry = {
   bodySha256: string;
   approvedCallSites: MatrixApprovedCallSite[];
   securityParameters: MatrixSecurityParameters;
+  approvedDynamicArguments?: MatrixApprovedDynamicArgument[];
   rationale: string;
 };
 
@@ -33,7 +40,8 @@ export type ParameterMatrixViolation = {
     | 'nonstatic_security_argument'
     | 'unapproved_permission_literal'
     | 'unapproved_role_literal'
-    | 'unapproved_email_domain';
+    | 'unapproved_email_domain'
+    | 'stale_dynamic_exception';
   helperId: string;
   file: string;
   line: number | null;
@@ -89,7 +97,21 @@ function enclosingFunctionName(node: ts.Node): string | null {
   return null;
 }
 
-function extractStringLiterals(expression: ts.Expression): { literals: string[]; static: boolean } {
+function resolveModuleConst(source: ts.SourceFile, name: string): ts.Expression | null {
+  for (const statement of source.statements) {
+    if (!ts.isVariableStatement(statement)) continue;
+    const isConst = (statement.declarationList.flags & ts.NodeFlags.Const) !== 0;
+    if (!isConst) continue;
+    for (const declaration of statement.declarationList.declarations) {
+      if (ts.isIdentifier(declaration.name) && declaration.name.text === name && declaration.initializer) {
+        return declaration.initializer;
+      }
+    }
+  }
+  return null;
+}
+
+function extractStringLiterals(expression: ts.Expression, source?: ts.SourceFile, depth = 0): { literals: string[]; static: boolean } {
   if (ts.isStringLiteral(expression) || ts.isNoSubstitutionTemplateLiteral(expression)) {
     return { literals: [expression.text], static: true };
   }
@@ -103,6 +125,12 @@ function extractStringLiterals(expression: ts.Expression): { literals: string[];
       }
     }
     return { literals, static: true };
+  }
+  if (ts.isIdentifier(expression) && source && depth === 0) {
+    const resolved = resolveModuleConst(source, expression.text);
+    if (resolved) {
+      return extractStringLiterals(resolved, source, depth + 1);
+    }
   }
   return { literals: [], static: false };
 }
@@ -124,7 +152,7 @@ export type ObservedHelper = {
   emailDomains: string[];
 };
 
-const SECURITY_INPUT_KEYS = ['permissions', 'roleCode'];
+const SECURITY_INPUT_KEYS = ['permissions', 'roleCode', 'permission'];
 
 function extractInputObjectArgument(call: ts.CallExpression): ts.ObjectLiteralExpression | null {
   for (const argument of call.arguments) {
@@ -135,6 +163,30 @@ function extractInputObjectArgument(call: ts.CallExpression): ts.ObjectLiteralEx
     }
   }
   return null;
+}
+
+function helperParameterNames(definition: ts.FunctionLikeDeclaration): string[] {
+  return definition.parameters.map((parameter) => ts.isIdentifier(parameter.name) ? parameter.name.text : '');
+}
+
+function extractPositionalSecurityArguments(
+  call: ts.CallExpression,
+  definition: ts.FunctionLikeDeclaration,
+  site: ObservedCallSite,
+  source: ts.SourceFile
+): void {
+  const parameterNames = helperParameterNames(definition);
+  call.arguments.forEach((argument, index) => {
+    const parameterName = parameterNames[index] ?? '';
+    if (!SECURITY_INPUT_KEYS.includes(parameterName)) return;
+    const extracted = extractStringLiterals(argument, source);
+    if (!extracted.static) {
+      site.nonStaticSecurityArgument = true;
+      return;
+    }
+    if (parameterName === 'permissions' || parameterName === 'permission') site.permissionLiterals.push(...extracted.literals);
+    if (parameterName === 'roleCode') site.roleLiterals.push(...extracted.literals);
+  });
 }
 
 function extractEmailDomains(bodyText: string): string[] {
@@ -178,16 +230,17 @@ export function observeArrangementHelper(root: string, file: string, functionNam
           if (!ts.isPropertyAssignment(property) || !ts.isIdentifier(property.name)) continue;
           const key = property.name.text;
           if (key === 'permissions') {
-            const extracted = extractStringLiterals(property.initializer);
+            const extracted = extractStringLiterals(property.initializer, source);
             if (!extracted.static) site.nonStaticSecurityArgument = true;
             site.permissionLiterals.push(...extracted.literals);
           } else if (key === 'roleCode') {
-            const extracted = extractStringLiterals(property.initializer);
+            const extracted = extractStringLiterals(property.initializer, source);
             if (!extracted.static) site.nonStaticSecurityArgument = true;
             site.roleLiterals.push(...extracted.literals);
           }
         }
       }
+      extractPositionalSecurityArguments(node, definition, site, source);
       callSites.push(site);
     }
     ts.forEachChild(node, visit);
@@ -234,10 +287,24 @@ export function evaluateArrangementHelperAgainstMatrix(
   const approvedPermissions = new Set(entry.securityParameters.permissionLiterals ?? []);
   const approvedRoles = new Set(entry.securityParameters.roleLiterals ?? []);
   const approvedDomains = new Set(entry.securityParameters.emailDomains ?? []);
+  const approvedDynamic = entry.approvedDynamicArguments ?? [];
+  const matchedDynamic = new Set<number>();
   for (const site of observed.callSites) {
     if (site.nonStaticSecurityArgument) {
-      fail('nonstatic_security_argument', site.line, 'security-significant argument is not statically resolvable; the parameter matrix only approves static literals');
+      const exceptionIndex = approvedDynamic.findIndex((exception) => exception.line === site.line);
+      if (exceptionIndex >= 0) {
+        matchedDynamic.add(exceptionIndex);
+      } else {
+        fail('nonstatic_security_argument', site.line, 'security-significant argument is not statically resolvable; the parameter matrix only approves static literals');
+      }
     }
+  }
+  approvedDynamic.forEach((exception, index) => {
+    if (!matchedDynamic.has(index)) {
+      fail('stale_dynamic_exception', exception.line, 'approved-dynamic exception no longer matches a non-static observation; the matrix is stale and must be re-pinned with adjudication');
+    }
+  });
+  for (const site of observed.callSites) {
     for (const literal of site.permissionLiterals) {
       if (!approvedPermissions.has(literal)) {
         fail('unapproved_permission_literal', site.line, `permission literal '${literal}' is not in the approved matrix set; broader arrangement permission grants require renewed adjudication`);

@@ -129,5 +129,273 @@ export const gateCArrangementParameterMatrix: ArrangementHelperMatrixEntry[] = [
       'data are embedded in the SQL text and therefore hash-bound; the matrix pins the transitive ' +
       'call surface (including the createStandardLedgerFixture/createCapFixture wrappers through which ' +
       'most tests consume the arrangement) and the example.invalid identity domain.'
+  },
+  {
+    helperId: 'ancillary-charge-permission-boundary.createSessionUser',
+    file: 'tests/unit/ancillary-charge-permission-boundary.test.ts',
+    functionName: 'createSessionUser',
+    bodySha256: 'b2847066de96af9e0408f592299815ad370c9ae49ddb445199765dd36bdb2195',
+    approvedCallSites: [
+      { line: 120, enclosingFunction: null },
+      { line: 121, enclosingFunction: null }
+    ],
+    securityParameters: {
+      roleLiterals: ['accounting', 'executive_management'],
+      emailDomains: ['example.invalid']
+    },
+    rationale: 'Ancillary charge permission-boundary probes. Assigns pre-existing roles (accounting, executive_management) to synthetic actors; identities on example.invalid.'
+  },
+  {
+    helperId: 'correction-action-permission-boundary.createSessionUser',
+    file: 'tests/unit/correction-action-permission-boundary.test.ts',
+    functionName: 'createSessionUser',
+    bodySha256: 'c93fd9e532d3de05568710efaadb422ecc6b83ff65ae22d5c64d932e711dd059',
+    approvedCallSites: [
+      { line: 146, enclosingFunction: 'createActors' },
+      { line: 147, enclosingFunction: 'createActors' },
+      { line: 148, enclosingFunction: 'createActors' },
+      { line: 149, enclosingFunction: 'createActors' },
+      { line: 150, enclosingFunction: 'createActors' },
+      { line: 151, enclosingFunction: 'createActors' }
+    ],
+    securityParameters: {
+      roleLiterals: ['accounting', 'company_owner', 'dispatcher'],
+      emailDomains: ['example.invalid']
+    },
+    approvedDynamicArguments: [
+      { line: 147, parameter: 'roleCode', justification: 'Fixture-generated bespoke role from createStageRole; the role carries only the static permission literal financial.approval.prepare pinned at the createStageRole call site - narrow adjudicated dynamic exception.' }
+    ],
+    rationale: 'Correction-action permission-boundary probes. Assigns pre-existing roles including company_owner for lifecycle actors; line 147 passes a fixture-generated bespoke role from createStageRole whose single permission literal financial.approval.prepare is static at the createStageRole call site - the dynamic exception is narrow and pinned exactly.'
+  },
+  {
+    helperId: 'escrow-disbursement-reversal.createSessionUser',
+    file: 'tests/unit/escrow-disbursement-reversal.test.ts',
+    functionName: 'createSessionUser',
+    bodySha256: 'efc884705b1b28c44808b69d62ebf98db3550c900c6f42810c9d45b010478814',
+    approvedCallSites: [
+      { line: 122, enclosingFunction: null },
+      { line: 123, enclosingFunction: null },
+      { line: 124, enclosingFunction: null },
+      { line: 125, enclosingFunction: null },
+      { line: 126, enclosingFunction: null }
+    ],
+    securityParameters: {
+      roleLiterals: ['accounting', 'executive_management', 'financial_controller'],
+      emailDomains: ['example.invalid']
+    },
+    rationale: 'Escrow disbursement-reversal probes. Pre-existing role assignments only (accounting, financial_controller, executive_management).'
+  },
+  {
+    helperId: 'escrow-permission-boundary.createSessionUser',
+    file: 'tests/unit/escrow-permission-boundary.test.ts',
+    functionName: 'createSessionUser',
+    bodySha256: 'b806f35dddd24491d0005f77a13dfe8b677aa4e557d1316f907bacb11dff1d00',
+    approvedCallSites: [
+      { line: 128, enclosingFunction: null },
+      { line: 129, enclosingFunction: null },
+      { line: 130, enclosingFunction: null },
+      { line: 131, enclosingFunction: null },
+      { line: 132, enclosingFunction: null },
+      { line: 133, enclosingFunction: null },
+      { line: 186, enclosingFunction: null }
+    ],
+    securityParameters: {
+      roleLiterals: ['accounting', 'executive_management', 'financial_controller'],
+      emailDomains: ['example.invalid']
+    },
+    rationale: 'Escrow permission-boundary probes. Pre-existing role assignments only.'
+  },
+  {
+    helperId: 'lifecycle-state-idempotency.createSessionUser',
+    file: 'tests/unit/lifecycle-state-idempotency.test.ts',
+    functionName: 'createSessionUser',
+    bodySha256: '738f839c92f79a8a56717db34bda82ee1cc69b4e9951a241963d4624177ee4e6',
+    approvedCallSites: [
+      { line: 70, enclosingFunction: null },
+      { line: 71, enclosingFunction: null },
+      { line: 161, enclosingFunction: null },
+      { line: 250, enclosingFunction: null }
+    ],
+    securityParameters: {
+      permissionLiterals: [
+        'contractor.onboarding.manage',
+        'launch_gate.approve_business',
+        'title.manage'
+      ],
+      emailDomains: ['example.invalid']
+    },
+    rationale: 'Lifecycle state-idempotency probes. Bespoke per-test roles with explicit permission arrays: launch_gate.approve_business, contractor.onboarding.manage, title.manage only.'
+  },
+  {
+    helperId: 'lifecycle-transition.createSessionUser',
+    file: 'tests/unit/lifecycle-transition.test.ts',
+    functionName: 'createSessionUser',
+    bodySha256: '771af898076b13b5e234c32e3d6f9696b9c81e467b965a2e8eee925c6a69f74c',
+    approvedCallSites: [
+      { line: 74, enclosingFunction: null },
+      { line: 122, enclosingFunction: null },
+      { line: 161, enclosingFunction: null }
+    ],
+    securityParameters: {
+      roleLiterals: ['company_owner'],
+      emailDomains: ['example.invalid']
+    },
+    rationale: 'Lifecycle-transition probes. Pre-existing company_owner grants only.'
+  },
+  {
+    helperId: 'purchase-credit-rr061.createSessionUser',
+    file: 'tests/unit/purchase-credit-rr061.test.ts',
+    functionName: 'createSessionUser',
+    bodySha256: '525d20e3609c467d93537cfc13ba062fd8cb75748f04a18704e3c9d8a0949014',
+    approvedCallSites: [
+      { line: 59, enclosingFunction: null },
+      { line: 60, enclosingFunction: null },
+      { line: 61, enclosingFunction: null },
+      { line: 62, enclosingFunction: null },
+      { line: 63, enclosingFunction: null }
+    ],
+    securityParameters: {
+      roleLiterals: ['accounting', 'company_owner', 'financial_controller'],
+      emailDomains: ['example.invalid']
+    },
+    rationale: 'Purchase-credit RR061 probes. Pre-existing role assignments including company_owner.'
+  },
+  {
+    helperId: 'rob-escrow-interest-reversal-netting.createSessionUser',
+    file: 'tests/unit/rob-escrow-interest-reversal-netting.test.ts',
+    functionName: 'createSessionUser',
+    bodySha256: '6c100f129960677fd55cd424d51e0ae0b42f6485ebc7706ca9919e970ef86bc0',
+    approvedCallSites: [
+      { line: 90, enclosingFunction: null },
+      { line: 91, enclosingFunction: null },
+      { line: 92, enclosingFunction: null },
+      { line: 93, enclosingFunction: null },
+      { line: 94, enclosingFunction: null }
+    ],
+    securityParameters: {
+      roleLiterals: ['accounting', 'financial_controller'],
+      emailDomains: ['example.invalid']
+    },
+    rationale: 'Rob escrow-interest reversal-netting probes. Pre-existing role assignments only.'
+  },
+  {
+    helperId: 'rob-validation-guards-2.createSessionUser',
+    file: 'tests/unit/rob-validation-guards-2.test.ts',
+    functionName: 'createSessionUser',
+    bodySha256: '39a7f7c4f648487678ca70c4108566f3438566a9d612509f142f6e8901ce0b2f',
+    approvedCallSites: [
+      { line: 77, enclosingFunction: null }
+    ],
+    securityParameters: {
+      permissionLiterals: [
+        'ancillary.manage',
+        'contractor.onboarding.manage',
+        'documents.write',
+        'escrow.approve_disbursement',
+        'escrow.post_draft',
+        'escrow.reconcile',
+        'governance.manage',
+        'launch_gate.approve_legal',
+        'performance.coach',
+        'performance.read_self',
+        'settlement.draft',
+        'settlement.import'
+      ],
+      emailDomains: ['example.invalid']
+    },
+    rationale: 'Validation-guards tier probes. Broad static permission list (12 grants) for worst-case action validation; arrangement-only, assertions execute outside the fixture lane.'
+  },
+  {
+    helperId: 'rob-validation-guards-hardening.createSessionUser',
+    file: 'tests/unit/rob-validation-guards-hardening.test.ts',
+    functionName: 'createSessionUser',
+    bodySha256: '1d4cef274f11e136a67ab6157280b5b3f3d8b2e0f1ff8247fadb6cc811351272',
+    approvedCallSites: [
+      { line: 99, enclosingFunction: null }
+    ],
+    securityParameters: {
+      permissionLiterals: [
+        'ancillary.manage',
+        'escrow.approve_disbursement',
+        'escrow.post_draft',
+        'escrow.verify_interest',
+        'financial.approval.prepare',
+        'governance.manage',
+        'launch_gate.approve_legal',
+        'operations.kpi.manage'
+      ],
+      emailDomains: ['example.invalid']
+    },
+    rationale: 'Validation-guards hardening probes. 8-permission static grant list resolved through the module-level PERMISSIONS constant; broad-but-static arrangement for adversarial-input validation.'
+  },
+  {
+    helperId: 'rob-validation-guards.createSessionUser',
+    file: 'tests/unit/rob-validation-guards.test.ts',
+    functionName: 'createSessionUser',
+    bodySha256: 'c9c40563f8c355748d4e55eef9fe365830c8fa0c5dcc49e046ba3d9ba638e074',
+    approvedCallSites: [
+      { line: 76, enclosingFunction: null }
+    ],
+    securityParameters: {
+      permissionLiterals: [
+        'ancillary.manage',
+        'escrow.post_draft',
+        'escrow.verify_interest'
+      ],
+      emailDomains: ['example.invalid']
+    },
+    rationale: 'Validation-guards tier 1+2 probes. Static 3-permission grant list.'
+  },
+  {
+    helperId: 'settlement-permission-boundary.createSessionUser',
+    file: 'tests/unit/settlement-permission-boundary.test.ts',
+    functionName: 'createSessionUser',
+    bodySha256: '7166032be1e71f19a4b79a31242110661140fd15c50fec90ced2c3068929c05c',
+    approvedCallSites: [
+      { line: 142, enclosingFunction: null },
+      { line: 143, enclosingFunction: null },
+      { line: 144, enclosingFunction: null },
+      { line: 145, enclosingFunction: null },
+      { line: 146, enclosingFunction: null }
+    ],
+    securityParameters: {
+      roleLiterals: ['accounting', 'executive_management', 'financial_controller'],
+      emailDomains: ['example.invalid']
+    },
+    rationale: 'Settlement permission-boundary probes. Pre-existing role assignments only.'
+  },
+  {
+    helperId: 'settlement-tractor-payment-linkage.createSessionUser',
+    file: 'tests/unit/settlement-tractor-payment-linkage.test.ts',
+    functionName: 'createSessionUser',
+    bodySha256: '252fae17d6accf6a82abc47fb71d11e7948a4b67c41782a6eaf3ac6e2eb2aa8d',
+    approvedCallSites: [
+      { line: 59, enclosingFunction: null },
+      { line: 60, enclosingFunction: null },
+      { line: 61, enclosingFunction: null },
+      { line: 62, enclosingFunction: null },
+      { line: 63, enclosingFunction: null }
+    ],
+    securityParameters: {
+      roleLiterals: ['accounting', 'company_owner', 'financial_controller'],
+      emailDomains: ['example.invalid']
+    },
+    rationale: 'Settlement tractor-payment linkage probes. Pre-existing role assignments including company_owner.'
+  },
+  {
+    helperId: 'correction-action-permission-boundary.createStageRole',
+    file: 'tests/unit/correction-action-permission-boundary.test.ts',
+    functionName: 'createStageRole',
+    bodySha256: '94cf0400255acd3bb0531726e409717cd7d14e282c1a4b1033758d627e5fef73',
+    approvedCallSites: [
+      { line: 145, enclosingFunction: 'createActors' }
+    ],
+    securityParameters: {
+      permissionLiterals: [
+        'financial.approval.prepare'
+      ],
+      emailDomains: []
+    },
+    rationale: 'Bespoke single-permission stage-role factory for correction-action boundary probes. The role it generates is consumed by the createSessionUser line-147 approved-dynamic exception; pinning its static permission input closes that chain exactly.'
   }
 ];
