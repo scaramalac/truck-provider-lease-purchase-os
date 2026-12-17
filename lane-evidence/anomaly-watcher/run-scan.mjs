@@ -11,12 +11,26 @@ const mainRef = process.env.AW_MAIN_REF || `origin/${mainBranch}`;
 const freezeCommit = '5faea294c3946675b6d83ae34d0d99ba0eeac5d4';
 const ratifiedFreezeExemptions = new Set([
   '277f153002fc55fd490cd0255d8b0e04abb58cde',
-  '4ce7e7021b0e96a8127376a4a41d26ec6506fb6e'
+  '4ce7e7021b0e96a8127376a4a41d26ec6506fb6e',
+  '71f74693e329f6ed444cd3c1fb65708316b1a6c5',
+  '04f06c37d99ffa3e2a84e28997aea67ca10493f5'
 ]);
 const knownUnresolvedFreezeCommits = new Set([
-  '6ac16f720d2ff52bc49c96d83e9a42c89d084397',
-  '1b2a6b1cda8aad8c5ad8cdbd69d431d602b65fb6'
+  '6ac16f720d2ff52bc49c96d83e9a42c89d084397'
 ]);
+const conditionallyRatifiedFreezeCommits = new Map([
+  ['1b2a6b1cda8aad8c5ad8cdbd69d431d602b65fb6', {
+    ruling: 'lane-evidence/cto/freeze-procedural-adjudication-2026-12-17.md',
+    basis: 'CTO conditionally ratified the content solely because Viktor wave-4 independently verified it post-landing; doctrine violation formally recorded and no second conditional ratifications are allowed'
+  }]
+]);
+const adjudicatedRepairForwardFreezeCommits = new Map([
+  ['2d3f950ef2cb09f811042a52ca6ef2f5cb9d0d6b', {
+    ruling: 'lane-evidence/cto/freeze-procedural-adjudication-2026-12-17.md',
+    basis: 'CTO recorded a freeze breach and ordered repair-forward: remove host-absolute psql fallback and committed PGPASSWORD fallback before pin selection'
+  }]
+]);
+const freezeProceduralRulingCommit = 'ab59b55480a7d867c12a3dc10b96b2b0137f6269';
 const outputDir = path.join(repo, 'lane-evidence', 'anomaly-watcher');
 const registerPath = path.join(outputDir, 'anomaly-register.json');
 const now = new Date().toISOString();
@@ -51,6 +65,14 @@ function readFileAt(ref, file) {
 function listFilesAt(ref, root) {
   const result = git(['ls-tree', '-r', '--name-only', ref, root], { allowFailure: true });
   return result.ok ? lines(result.stdout) : [];
+}
+function listTreeEntriesAt(ref, root) {
+  const result = git(['ls-tree', '-r', ref, root], { allowFailure: true });
+  if (!result.ok) return [];
+  return lines(result.stdout).map((line) => {
+    const match = line.match(/^\d+ blob ([0-9a-f]+)	(.+)$/);
+    return match ? { blob: match[1], file: match[2] } : null;
+  }).filter(Boolean);
 }
 function isAncestor(ancestor, descendant) {
   return git(['merge-base', '--is-ancestor', ancestor, descendant], { allowFailure: true }).ok;
@@ -230,8 +252,64 @@ function scanMigrationSurface(ref, label) {
   };
 }
 
+
+function scanMigrationDivergence(integrationSha, mainSha) {
+  const integrationEntries = listTreeEntriesAt(integrationSha, 'db/migrations');
+  const mainEntries = listTreeEntriesAt(mainSha, 'db/migrations');
+  const integrationMap = new Map(integrationEntries.map((entry) => [entry.file, entry.blob]));
+  const mainMap = new Map(mainEntries.map((entry) => [entry.file, entry.blob]));
+  const sharedDivergent = [...integrationMap.keys()].filter((file) => mainMap.has(file) && mainMap.get(file) !== integrationMap.get(file))
+    .map((file) => ({ file, integrationBlob: integrationMap.get(file), mainBlob: mainMap.get(file) }));
+  const mainOnly = [...mainMap.keys()].filter((file) => !integrationMap.has(file)).sort();
+  const integrationOnly = [...integrationMap.keys()].filter((file) => !mainMap.has(file)).sort();
+  const expectedDivergent = new Set([
+    'db/migrations/0027_backup_search_path_hardening.sql',
+    'db/migrations/0138_identity_token_idempotency.sql',
+    'db/migrations/0140_legal_generation_immutability.sql'
+  ]);
+  const expectedMainOnly = new Set(['db/migrations/0136_signature_envelope_document_immutability.sql']);
+  const unexpectedDivergent = sharedDivergent.filter((row) => !expectedDivergent.has(row.file));
+  const missingExpectedDivergent = [...expectedDivergent].filter((file) => integrationMap.has(file) && mainMap.has(file) && !sharedDivergent.some((row) => row.file === file));
+  const unexpectedMainOnly = mainOnly.filter((file) => !expectedMainOnly.has(file));
+  const expectedShape = !unexpectedDivergent.length && !unexpectedMainOnly.length && sharedDivergent.length === expectedDivergent.size && mainOnly.length === expectedMainOnly.size;
+  if (!expectedShape) upsertFinding({
+    id: 'AW-MIG-MAIN-INTEGRATION-CONTENT-DIVERGENCE',
+    class: 'migration-chain', severity: 'critical', status: 'active',
+    title: 'main/integration migration blob drift differs from the steward-dispositioned 0027/0138/0140 plus dropped-0136 shape',
+    owner: 'migration steward / CTO', refs: { integration: integrationSha, main: mainSha },
+    evidence: { sharedDivergent, unexpectedDivergent, missingExpectedDivergent, mainOnly, unexpectedMainOnly, integrationOnlyCount: integrationOnly.length, integrationOnlySample: integrationOnly.slice(0, 30) },
+    recommendedAction: 'Halt convergence planning and re-run steward disposition. Any new in-place migration mutation or unclassified main-only file is a migration-chain integrity anomaly.'
+  });
+  else {
+    const a3 = readFileAt(integrationSha, 'lane-evidence/arsen/a3-migration-immutability-adjudication-2026-12-17.md') || '';
+    const a3Closed = a3.includes('A3-0140') && a3.includes('EXPLICIT REJECTION') && a3.includes('A3-0138') && a3.includes('canon byte-exact');
+    upsertFinding({
+      id: 'AW-MIG-MAIN-INTEGRATION-CONTENT-DIVERGENCE',
+      class: 'migration-chain', severity: 'high', status: 'tracked-convergence-blocker',
+      title: a3Closed
+        ? 'main/integration migration blob drift exactly matches the steward-adjudicated pre-convergence shape; canon byte-exact migration content must win wholesale'
+        : 'main/integration migration blob drift exactly matches the steward-dispositioned pre-convergence shape; A3 adjudication evidence is incomplete',
+      owner: 'migration steward / convergence owner', refs: { integration: integrationSha, main: mainSha },
+      evidence: {
+        sharedDivergent,
+        mainOnly,
+        integrationOnlyCount: integrationOnly.length,
+        stewardPackage: 'lane-evidence/arsen/migration-drift-disposition-package-2026-12-17.md',
+        a3Adjudication: 'lane-evidence/arsen/a3-migration-immutability-adjudication-2026-12-17.md',
+        a3Closed,
+        convergenceInvariant: 'post-convergence main db/migrations must equal integration byte-for-byte for every migration path'
+      },
+      recommendedAction: a3Closed
+        ? 'Track as a convergence blocker, not a new defect: enforce the A3 outcome (0027/0138/0140 canon byte-exact; main-only 0136 signature-envelope dropped) and machine-verify byte equality at convergence.'
+        : 'Halt convergence migration disposition until the steward A3 adjudication is complete and machine-readable in canon.'
+    });
+    if (a3Closed) positive('migration-a3-steward-adjudication-present', 'steward A3 adjudication is present: 0138 canon-complete, 0140 migration_data_evidence explicitly rejected, byte-exact convergence invariant documented');
+  }
+  return { sharedDivergent, mainOnly, integrationOnlyCount: integrationOnly.length, expectedShape };
+}
+
 function scanFreezeWindow(ref) {
-  const surfacePaths = ['app', 'lib', 'db', 'tests', 'scripts', '.github'];
+  const surfacePaths = ['app', 'lib', 'db', 'tests', 'scripts', '.github', 'lane-evidence/atlas/uat-execution/harness'];
   const log = git(['log', '--no-merges', '--format=%H\t%cI\t%s', `${freezeCommit}..${ref}`, '--', ...surfacePaths], { allowFailure: true });
   if (!log.ok) {
     scanErrors.push({ scan: 'freeze-window', error: log.stderr });
@@ -242,11 +320,13 @@ function scanFreezeWindow(ref) {
     const filesResult = git(['diff-tree', '--no-commit-id', '--name-only', '-r', commit.sha], { allowFailure: true });
     const files = filesResult.ok ? lines(filesResult.stdout) : [];
     const touchedSurfaceFiles = files.filter((file) => surfacePaths.some((root) => file === root || file.startsWith(`${root}/`)));
+    const laneEvidenceValidationFiles = touchedSurfaceFiles.filter((file) => file.startsWith('lane-evidence/atlas/uat-execution/harness/'));
     const validationInfraOnly = touchedSurfaceFiles.length > 0 && touchedSurfaceFiles.every((file) => (
-      file.startsWith('lib/integrated-validation') || file.startsWith('scripts/integrated-validation')
+      file.startsWith('lib/integrated-validation') || file.startsWith('scripts/integrated-validation') || file.startsWith('scripts/validate-integrated-validation')
       || file.startsWith('tests/unit/integrated-validation') || file.startsWith('scripts/gate-c')
       || file.startsWith('tests/unit/gate-c') || file.startsWith('scripts/evidence-dependency-scan')
       || file.startsWith('tests/unit/evidence-dependency-scan') || file.startsWith('.github/workflows/')
+      || file === 'scripts/validation-witness.mjs' || laneEvidenceValidationFiles.includes(file)
     ));
     const hardProductFiles = touchedSurfaceFiles.filter((file) => (
       file.startsWith('app/') || file.startsWith('db/')
@@ -261,6 +341,8 @@ function scanFreezeWindow(ref) {
       deletedTestFiles: countMatches(diff, /^deleted file mode.*\n(?=diff --git a\/tests\/)/gm)
     };
     weakeningSignals.netAssertionRemoval = Math.max(0, weakeningSignals.removedExpect - weakeningSignals.addedExpect);
+    const evidenceFiles = files.filter((file) => file.startsWith('lane-evidence/'));
+    const crossLaneEvidenceFiles = evidenceFiles.filter((file) => !file.startsWith('lane-evidence/atlas/uat-execution/harness/'));
     const row = {
       sha: commit.sha,
       short: short(commit.sha),
@@ -269,9 +351,26 @@ function scanFreezeWindow(ref) {
       files: touchedSurfaceFiles,
       validationInfraOnly,
       hardProductFiles,
-      weakeningSignals
+      weakeningSignals,
+      evidenceFiles,
+      crossLaneEvidenceFiles
     };
     rows.push(row);
+
+    if (hardProductFiles.length && crossLaneEvidenceFiles.length) upsertFinding({
+      id: `AW-EVIDENCE-PRODUCT-COMMIT-BOUNDARY-${short(commit.sha)}`,
+      class: 'validation-evidence', severity: 'medium', status: 'tracked-provenance-review',
+      title: `product commit ${short(commit.sha)} also carries non-harness lane-evidence artifacts`,
+      owner: 'CTO / evidence-lane operators', refs: { integration: ref, commit: commit.sha },
+      evidence: {
+        productFiles: hardProductFiles,
+        evidenceFiles: crossLaneEvidenceFiles,
+        exactObservation: crossLaneEvidenceFiles.includes('lane-evidence/anomaly-watcher/run-scan.mjs')
+          ? 'metric EDGE-1 product commit canonized anomaly-watcher machinery before the watcher lane published it'
+          : 'mixed product/evidence commit shape requires provenance classification'
+      },
+      recommendedAction: 'Classify whether the evidence inclusion was intentional lane canon or cross-lane accidental capture. Do not treat product/evidence provenance as clean until bound; convergence still excludes lane-evidence from main.'
+    });
 
     if (weakeningSignals.addedSkipOrOnly || weakeningSignals.netAssertionRemoval || weakeningSignals.deletedTestFiles) upsertFinding({
       id: `AW-FREEZE-TEST-WEAKENING-${short(commit.sha)}`,
@@ -283,6 +382,30 @@ function scanFreezeWindow(ref) {
 
     if (ratifiedFreezeExemptions.has(commit.sha)) {
       positive(`freeze-exemption-${short(commit.sha)}`, `post-freeze validation-infrastructure commit ${short(commit.sha)} is explicitly CTO-ratified`, { subject: commit.subject, files: touchedSurfaceFiles });
+      continue;
+    }
+    if (conditionallyRatifiedFreezeCommits.has(commit.sha)) {
+      const disposition = conditionallyRatifiedFreezeCommits.get(commit.sha);
+      upsertFinding({
+        id: `AW-FREEZE-CONDITIONALLY-RATIFIED-${short(commit.sha)}`,
+        class: 'freeze-window', severity: 'medium', status: 'tracked-adjudicated-violation',
+        title: `post-freeze validation commit ${short(commit.sha)} is conditionally ratified but remains a recorded procedure violation`,
+        owner: 'CTO / Release Tester', refs: { integration: ref, commit: commit.sha },
+        evidence: { ...row, disposition },
+        recommendedAction: 'Do not re-escalate content quality solely on procedure. Enforce the forward rule: subsequent self-landed validation/product work without pre-landing PASS must be reverted on detection.'
+      });
+      continue;
+    }
+    if (adjudicatedRepairForwardFreezeCommits.has(commit.sha)) {
+      const disposition = adjudicatedRepairForwardFreezeCommits.get(commit.sha);
+      upsertFinding({
+        id: `AW-FREEZE-REPAIR-FORWARD-${short(commit.sha)}`,
+        class: 'freeze-window', severity: 'medium', status: 'tracked-adjudicated-violation',
+        title: `post-freeze validation commit ${short(commit.sha)} is an adjudicated freeze breach held repair-forward`,
+        owner: 'Metric / Viktor / CTO', refs: { integration: ref, commit: commit.sha },
+        evidence: { ...row, disposition },
+        recommendedAction: 'Track the separate validation-witness artifact-legitimacy finding. Pin selection halts if host/credential fallbacks remain unrepaired.'
+      });
       continue;
     }
     if (knownUnresolvedFreezeCommits.has(commit.sha)) {
@@ -306,13 +429,27 @@ function scanFreezeWindow(ref) {
       owner: 'CTO', refs: { integration: ref, commit: commit.sha }, evidence: row,
       recommendedAction: 'Halt certification and require explicit CTO disposition; product surfaces remain frozen with no exceptions.'
     });
-    else upsertFinding({
-      id: `AW-FREEZE-VALIDATION-UNADJUDICATED-${short(commit.sha)}`,
-      class: 'freeze-window', severity: 'high', status: 'active',
-      title: `post-freeze validation-infrastructure commit ${short(commit.sha)} lacks mechanical evidence of pre-landing PASS adjudication`,
-      owner: 'CTO / independent reviewer', refs: { integration: ref, commit: commit.sha }, evidence: row,
-      recommendedAction: 'Bind the exact independent pre-landing PASS artifact/hash in CTO canon or treat as a freeze violation.'
-    });
+    else {
+      const rulingTimeText = git(['show', '--no-patch', '--format=%cI', freezeProceduralRulingCommit], { allowFailure: true }).stdout.trim();
+      const proceduralRulingTime = Date.parse(rulingTimeText || '2026-12-17T07:28:20Z');
+      const forwardRuleEnforcementTime = proceduralRulingTime + 15 * 60 * 1000;
+      const afterForwardRule = Date.parse(commit.committedAt) > forwardRuleEnforcementTime;
+      upsertFinding({
+        id: `AW-FREEZE-VALIDATION-UNADJUDICATED-${short(commit.sha)}`,
+        class: 'freeze-window', severity: afterForwardRule ? 'critical' : 'high', status: 'active',
+        title: afterForwardRule
+          ? `post-forward-rule validation-infrastructure commit ${short(commit.sha)} lacks pre-landing PASS; revert-on-detection rule engaged`
+          : `post-freeze validation-infrastructure commit ${short(commit.sha)} lacks mechanical evidence of pre-landing PASS adjudication`,
+        owner: 'CTO / independent reviewer', refs: { integration: ref, commit: commit.sha },
+        evidence: {
+          ...row,
+          forwardRule: afterForwardRule ? 'lane-evidence/cto/freeze-procedural-adjudication-2026-12-17.md plus propagation-window clarification: zero-tolerance enforcement begins 15 minutes after publication; later unreviewed validation/product landings revert on detection regardless of content quality' : null
+        },
+        recommendedAction: afterForwardRule
+          ? 'Under the binding CTO forward rule, revert this landing on detection unless an exact pre-landing independent PASS artifact already exists and is cited; reassign the lane off the workstream. Post-landing PASS does not cure the procedure violation.'
+          : 'Bind the exact independent pre-landing PASS artifact/hash in CTO canon or treat as a freeze violation.'
+      });
+    }
   }
   return { commits: rows };
 }
@@ -387,13 +524,39 @@ function scanFinancialInvariants(ref) {
   });
   else positive('financial-protected-floor-exact-one', 'final protected-floor posting integrity function enforces symmetric orphan and exactly-one active-event correspondence', { finalFloorMigration, floorCallLine });
 
+  const approveSettlement = extractExportedFunction(settlements, 'approveSettlementAction');
+  const approveException = extractExportedFunction(settlements, 'approveReconciliationExceptionAction');
+  const reconciliationApprovalGatePass = Boolean(approveSettlement?.body.includes('reconciliation_records')
+    && approveSettlement.body.includes("status in ('open','exception')")
+    && approveSettlement.body.includes('reconciliation-unresolved')
+    && approveException?.body.includes('dispositionReason')
+    && approveException.body.includes("status='exception'")
+    && approveException.body.includes("status='approved_exception'"));
+  if (!reconciliationApprovalGatePass) upsertFinding({
+    id: 'AW-FIN-RECONCILIATION-GATE-REGRESSION',
+    class: 'financial-integrity', severity: 'critical', status: 'active',
+    title: 'settlement approval no longer mechanically shows the adjudicated hard-block on open/exception reconciliation rows',
+    owner: 'product-engineer / CTO', refs: { integration: ref },
+    evidence: {
+      approveSettlementLine: approveSettlement ? lineOf(settlements, approveSettlement.start) : null,
+      approveExceptionLine: approveException ? lineOf(settlements, approveException.start) : null,
+      doctrine: 'lane-evidence/cto/settlement-approval-enforcement-adjudication-2026-12-16.md'
+    },
+    recommendedAction: 'Block certification: restore hard-block, approved_exception disposition path, reason requirement, and non-vacuous regression coverage.'
+  });
+  else positive('financial-reconciliation-approval-gate', 'settlement approval retains hard-block on open/exception reconciliation rows plus reasoned approved_exception disposition path', {
+    approveSettlementLine: lineOf(settlements, approveSettlement.start),
+    approveExceptionLine: lineOf(settlements, approveException.start)
+  });
+
   return {
     escrowInterestControl: Boolean(payInterest),
     settlementSequenceAllocationCount: seqMatches.length,
     settlementEscrowAccountLockPresent: escrowLockInSettlements,
     uniqueBackstop,
     floorDefinitionPass,
-    floorCallLine
+    floorCallLine,
+    reconciliationApprovalGatePass
   };
 }
 
@@ -460,10 +623,31 @@ function scanMergeShape(tips) {
   const integrationMergeRows = integrationMerges.ok ? parseNullSeparatedLog(integrationMerges.stdout) : [];
   const unexpectedIntegrationMerges = [];
   const syncMerges = [];
+  const syncValidationEffects = [];
+  const syncProductEffects = [];
   for (const merge of integrationMergeRows) {
     const parents = git(['show', '-s', '--format=%P', merge.sha], { allowFailure: true }).stdout.trim().split(/\s+/).filter(Boolean);
-    const row = { ...merge, parents };
-    if (parents.length === 2 && /^merge remote integration\b/i.test(merge.subject || '')) syncMerges.push(row);
+    const sideEffectFiles = parents.length === 2
+      ? lines(git(['diff', '--name-only', parents[0], merge.sha], { allowFailure: true }).stdout)
+      : [];
+    const validationInfraEffectFiles = sideEffectFiles.filter((file) => (
+      file.startsWith('lib/integrated-validation') || file.startsWith('scripts/integrated-validation') || file.startsWith('scripts/validate-integrated-validation')
+      || file.startsWith('tests/unit/integrated-validation') || file.startsWith('lane-evidence/atlas/uat-execution/harness/')
+    ));
+    const hardProductEffectFiles = sideEffectFiles.filter((file) => (
+      file.startsWith('app/') || file.startsWith('db/')
+      || (file.startsWith('lib/') && !file.startsWith('lib/integrated-validation'))
+      || (file.startsWith('tests/') && !file.startsWith('tests/unit/integrated-validation'))
+    ));
+    const row = { ...merge, parents, sideEffectFiles, validationInfraEffectFiles, hardProductEffectFiles };
+    const explicitSync = /^merge remote integration\b/i.test(merge.subject || '');
+    const implicitSameBranchSync = /^Merge branch 'devin\/phase11-ancillary-election-consent' of /i.test(merge.subject || '')
+      || /^Merge remote-tracking branch 'origin\/devin\/phase11-ancillary-election-consent' into devin\/phase11-ancillary-election-consent/i.test(merge.subject || '');
+    if (parents.length === 2 && (explicitSync || implicitSameBranchSync)) {
+      syncMerges.push(row);
+      if (validationInfraEffectFiles.length) syncValidationEffects.push(row);
+      if (hardProductEffectFiles.length) syncProductEffects.push(row);
+    }
     else unexpectedIntegrationMerges.push(row);
   }
   if (unexpectedIntegrationMerges.length) upsertFinding({
@@ -473,7 +657,30 @@ function scanMergeShape(tips) {
     owner: 'CTO / integration operator', refs: { integration: tips.integration }, evidence: { merges: unexpectedIntegrationMerges, syncMerges },
     recommendedAction: 'Classify whether this is authorized convergence machinery or an unexpected bypass before using the tip as certification input.'
   });
-  else positive('merge-shape-integration-postfreeze', 'post-freeze integration merges are only same-branch remote synchronization merges; all product-surface commits are separately scanned with --no-merges', { syncMerges });
+  else positive('merge-shape-integration-postfreeze', 'post-freeze integration first-parent merges are same-branch synchronization merges; side effects are classified and all non-merge surface commits are separately scanned', {
+    syncMergeCount: syncMerges.length,
+    syncValidationEffectCount: syncValidationEffects.length,
+    syncProductEffectCount: syncProductEffects.length
+  });
+  if (syncProductEffects.length) upsertFinding({
+    id: 'AW-MERGE-INTEGRATION-SYNC-PRODUCT-SIDE-EFFECT',
+    class: 'merge-shape', severity: 'high', status: 'active',
+    title: 'same-branch synchronization merges admit frozen product-surface content into integration first-parent history',
+    owner: 'CTO / integration operator', refs: { integration: tips.integration },
+    evidence: { merges: syncProductEffects },
+    recommendedAction: 'Treat as merge-shape escalation independent of per-commit freeze scanning: bind exact authorship/review provenance before certification.'
+  });
+  if (syncValidationEffects.length) upsertFinding({
+    id: 'AW-MERGE-INTEGRATION-SYNC-VALIDATION-SIDE-EFFECT',
+    class: 'merge-shape', severity: 'medium', status: 'tracked-provenance-review',
+    title: 'same-branch synchronization merges admit validation-infrastructure content into integration first-parent history',
+    owner: 'CTO / integration operator', refs: { integration: tips.integration },
+    evidence: {
+      merges: syncValidationEffects.map((row) => ({ sha: row.sha, subject: row.subject, validationInfraEffectFiles: row.validationInfraEffectFiles, parents: row.parents })),
+      canonContext: 'Viktor wave-4 characterizes integration merge commits as lane sync merges; this finding tracks provenance risk rather than asserting a train-order bypass'
+    },
+    recommendedAction: 'Do not use first-parent merge shape alone as certification provenance. Continue exact non-merge commit scanning and require pre-landing PASS evidence for each underlying validation-infrastructure commit.'
+  });
 
   const laneEvidenceOnMain = listFilesAt(tips.main, 'lane-evidence');
   if (laneEvidenceOnMain.length) upsertFinding({
@@ -526,19 +733,106 @@ function scanMergeShape(tips) {
 function scanValidationState(ref) {
   const plutoReview = readFileAt(ref, 'lane-evidence/pluto/product-evidence-boundary-repair-residual-review-2026-12-17.md') || '';
   const v4Failed = plutoReview.includes('Verdict: FAIL for the exact v4 patch artifact');
+  const v5Failed = plutoReview.includes('Verdict: FAIL for the exact v5 patch artifact');
+  const v6Failed = plutoReview.includes('Verdict: FAIL for the exact v6 patch artifact');
+  const v7Failed = plutoReview.includes('Verdict: FAIL for the exact v7 patch artifact');
+  const v8Failed = plutoReview.includes('Scanner v8 review') && plutoReview.includes('Verdict: FAIL for this exact patch artifact');
+  const v8Proposal = readFileAt(ref, 'lane-evidence/noe/product-evidence-boundary-scanner-hardening-v8-proposal-2026-12-17.md') || '';
+  const v8CurrentHash = (v8Proposal.match(/Patch sha256:\s*`([0-9a-f]{64})`/) || [])[1] || null;
+  const v8InitialFailedHash = '8bd06919c9725e514907d5f39e6b0858298c1aa35a2f00d14426521b5adeff3d';
+  const v8CorrectedFailed = Boolean(v8CurrentHash && plutoReview.includes(`artifact \`${v8CurrentHash}\``) && plutoReview.includes('Scanner-evasion verdict: FAIL'));
+  const v8RebasedPendingReview = Boolean(v8Failed && v8CurrentHash && v8CurrentHash !== v8InitialFailedHash && !v8CorrectedFailed);
+  const v9Proposal = readFileAt(ref, 'lane-evidence/noe/product-evidence-boundary-scanner-hardening-v9-proposal-2026-12-17.md') || '';
+  const v9CurrentHash = (v9Proposal.match(/Patch sha256:\s*`([0-9a-f]{64})`/) || [])[1] || null;
+  const v9ReviewedFail = Boolean(v9CurrentHash && plutoReview.includes(v9CurrentHash) && /v9[\s\S]{0,500}verdict:\s*FAIL/i.test(plutoReview));
+  const v9PendingReview = Boolean(v9CurrentHash && !plutoReview.includes(v9CurrentHash));
+  const scannerVersion = v9CurrentHash ? 'v9' : v8Failed ? 'v8' : v7Failed ? 'v7' : v6Failed ? 'v6' : 'v5';
   const v5Proposal = readFileAt(ref, 'lane-evidence/noe/product-evidence-boundary-scanner-hardening-v5-proposal-2026-12-17.md') || '';
-  if (v4Failed) upsertFinding({
+  if (v4Failed || v5Failed || v6Failed || v7Failed || v8Failed) upsertFinding({
     id: 'AW-VALIDATION-EVBOUNDARY-SCANNER-OPEN',
     class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
-    title: 'product/evidence boundary scanner v4 failed independent pre-landing review; certification boundary remains open',
+    title: v9PendingReview
+      ? `product/evidence boundary scanner v9 artifact ${v9CurrentHash.slice(0, 12)} is published after the v8 FAIL but still lacks independent pre-landing PASS`
+      : v9ReviewedFail
+        ? 'product/evidence boundary scanner v9 failed independent pre-landing review; certification boundary remains open'
+        : v8RebasedPendingReview
+          ? `product/evidence boundary scanner v8 was regenerated after the initial artifact FAIL; current artifact ${v8CurrentHash.slice(0, 12)} still lacks independent pre-landing PASS`
+          : `product/evidence boundary scanner ${scannerVersion} failed independent pre-landing review; certification boundary remains open`,
     owner: 'CI Doctor/Noe implementation; Pluto independent review', refs: { integration: ref },
     evidence: {
-      failedPatchSha256: 'f96db18b12efbf1fd7a5149803baf6b9836cc00fe226b9defe3aafda00444ae4',
+      failedPatchSha256: v8Failed ? '8bd06919c9725e514907d5f39e6b0858298c1aa35a2f00d14426521b5adeff3d' : 'f96db18b12efbf1fd7a5149803baf6b9836cc00fe226b9defe3aafda00444ae4',
       review: 'lane-evidence/pluto/product-evidence-boundary-repair-residual-review-2026-12-17.md',
       v5ProposalPresent: Boolean(v5Proposal),
-      reproducedClasses: ['cross-file helper validation-input reachability', 'export/default/alias binding forms', 'bracket/globalThis/spread environment access', 'dynamic non-code lane/evidence construction', 'whole-file opaque-input suppression in registered consumers']
+      v5Failed,
+      v6Failed,
+      v7Failed,
+      v8Failed,
+      v8CurrentHash,
+      v8CorrectedFailed,
+      v8RebasedPendingReview,
+      v9CurrentHash,
+      v9PendingReview,
+      v9ReviewedFail,
+      validationEvidenceInconsistency: v9PendingReview ? 'corrected v8 failed independent evasion review; v9 claims closure of those repro classes but has not yet received independent pre-landing PASS, and its deliberate collector-red/witness/Gate-C blockers remain certification-bearing' : v9ReviewedFail ? 'v9 failed independent evasion review' : v8CorrectedFailed ? 'corrected v8 applies cleanly and its deliberate collector-red state is reproduced, but Pluto independently reproduced remaining scanner-evasion zero-finding classes plus witness symlink/atomicity gaps' : v8RebasedPendingReview ? 'initial v8 exact patch artifact failed because it did not apply cleanly to the moved integration base; Noe then published a rebased v8 artifact whose deliberate collector-red legitimacy behavior and evasion closure claims still lack independent pre-landing review' : v8Failed ? 'v8 exact patch artifact does not apply cleanly to the moved integration base, so claimed patched-tree validation is not evidence for the current candidate; validation-witness legitimacy remains incomplete' : v7Failed ? 'v7 exact patched-tree scans are green but Pluto reproduced zero-finding evasion classes; validation-witness artifact legitimacy/freeze disposition remains open' : v5Failed ? 'v5 proposal claimed live-scan green, but Pluto independent replay at the exact reviewed base exited 1 with 8 findings; even diagnostic hash substitution left 3 findings' : null,
+      reproducedClasses: v9PendingReview ? ['v8 blockers addressed only as unreviewed v9 claims', 'deliberate collector artifact-legitimacy red state', 'witness freeze/legitimacy disposition unresolved', 'Gate-C/177121a heavy regression unresolved'] : v9ReviewedFail ? ['v9 independent review FAIL; inspect Pluto canon for exact residual classes'] : v8CorrectedFailed ? ['variable-bound array-joined evidence construction', 'object-wrapped process capability flow', 'destructured direct promise dynamic import', 'chained promise dynamic import', 'witness symlink containment bypass', 'witness overwrite publication not atomic'] : v8Failed ? ['patch artifact validity failure on current base', 'stale validation-witness context despite ee7e8cb partial repair', 'artifact legitimacy incomplete'] : v7Failed ? ['variable-split static lane/evidence construction', 'inline dynamic-import member call bypass', 'computed dynamic-import specifier silent pass', 'process capability passed as parameter', 'validation-witness artifact legitimacy incomplete'] : v5Failed ? ['self-scan red at exact reviewed base', 'transitive cross-file helper-chain reachability', 'unresolved dynamic non-code lane/evidence construction'] : ['cross-file helper validation-input reachability', 'export/default/alias binding forms', 'bracket/globalThis/spread environment access', 'dynamic non-code lane/evidence construction', 'whole-file opaque-input suppression in registered consumers']
     },
-    recommendedAction: 'Do not treat product/evidence separation as closed. Any v5+ validation-infrastructure landing requires independent pre-landing PASS under freeze doctrine and exact final-candidate execution.'
+    recommendedAction: 'Do not treat product/evidence separation as closed. Any regenerated scanner validation-infrastructure landing requires an exact clean-applying artifact, independent pre-landing PASS under freeze doctrine, and exact final-candidate execution.'
+  });
+
+  const scriptEvidenceReview = readFileAt(ref, 'lane-evidence/pluto/scriptevidence-emitter-and-pin-provenance-review-2026-12-17.md') || '';
+  const seR3Failed = scriptEvidenceReview.includes('Verdict: FAIL for SE-R3 closure');
+  const seR3Passed = /Verdict:\s*PASS for SE-R3 closure/i.test(scriptEvidenceReview);
+  if (seR3Failed && !seR3Passed) upsertFinding({
+    id: 'AW-VALIDATION-SE-R3-OPEN',
+    class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
+    title: 'SE-R3 script-evidence packaging remains independently FAILed; atomic emission/run-identity/reproducibility closure is not established',
+    owner: 'Atlas implementation; Pluto independent review', refs: { integration: ref },
+    evidence: {
+      review: 'lane-evidence/pluto/scriptevidence-emitter-and-pin-provenance-review-2026-12-17.md',
+      reproducedResiduals: ['nonempty output merged rather than refused', 'partial evidence remains after refusal', 'missing driver canonicalized to unknown-driver', 'invalid run identity accepted', 'host-local mutable proof inputs', 'host-specific freeze-env generator'],
+      convergenceRunbookPrecondition: 'A1 freeze residuals include SE-R3 closure'
+    },
+    recommendedAction: 'Do not treat freeze-script evidence as certification-grade until Pluto or another independent reviewer passes exact repair revision with the required positive controls.'
+  });
+  else if (seR3Passed) positive('validation-se-r3-independent-pass', 'SE-R3 script-evidence closure has an independent PASS verdict in canon');
+
+  const ivcReview = readFileAt(ref, 'lane-evidence/pluto/integrated-validation-collector-increment-residual-review-2026-12-17.md') || '';
+  const viktorRepairVerification = readFileAt(ref, 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md') || '';
+  const ivcR5R8OpenInPlutoReview = ivcReview.includes('IVC-R5') && ivcReview.includes('IVC-R8');
+  const ivcR5R8PlutoSubstantialClosure = ivcReview.includes('substantial technical closure of the four named residuals');
+  const ivcR9R11Open = ivcReview.includes('IVC-R9') && ivcReview.includes('IVC-R10') && ivcReview.includes('IVC-R11');
+  const ivcR5R8IndependentPass = viktorRepairVerification.includes('71f74693') && /IVC-R5\.\.R8:\s*\*\*PASS\*\*/.test(viktorRepairVerification);
+  if (ivcR5R8PlutoSubstantialClosure) positive('validation-ivc-r5-r8-technical-closure-reproduced', 'Pluto independently reproduces substantial technical closure of the four named IVC-R5..R8 residuals; certification remains blocked by newer R9..R11 amendments and other validation blockers', {
+    review: 'lane-evidence/pluto/integrated-validation-collector-increment-residual-review-2026-12-17.md',
+    procedureCaveat: 'CTO propagation-window ruling adjudicates the in-flight 71f74693 landing as not a violation; the no-precedent forward rule still applies after the enforcement clock'
+  });
+  else if (ivcR5R8IndependentPass) positive('validation-ivc-r5-r8-independent-pass-present', 'Viktor wave-6 records PASS for the landed IVC-R5..R8 repair; procedural freeze compliance is tracked separately because the PASS is post-landing', {
+    review: 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md',
+    procedureCaveat: 'CTO forward rule requires pre-landing PASS; post-landing PASS does not cure a procedure violation'
+  });
+  else if (ivcR5R8OpenInPlutoReview) upsertFinding({
+    id: 'AW-VALIDATION-IVC-R5-R8-OPEN',
+    class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
+    title: 'integrated-validation collector IVC-R5..R8 residuals lack an independent closure PASS',
+    owner: 'Release Tester implementation; Pluto/Viktor independent review', refs: { integration: ref },
+    evidence: {
+      review: 'lane-evidence/pluto/integrated-validation-collector-increment-residual-review-2026-12-17.md',
+      residualClasses: ['write-time artifact containment escape', 'mutable authority/matrix input rereads', 'predictable/non-unique staging', 'post-rename refusal leaves emitted bundle'],
+      convergenceRunbookPrecondition: 'A1 freeze residuals include IVC closure'
+    },
+    recommendedAction: 'Keep convergence/pin blocked until the exact repair revision has independent closure evidence and freeze-procedure compliance.'
+  });
+  if (ivcR9R11Open) upsertFinding({
+    id: 'AW-VALIDATION-IVC-R9-R11-OPEN',
+    class: 'validation-evidence', severity: 'high', status: 'tracked-active-repair',
+    title: 'integrated-validation collector still has Pluto IVC-R9..R11 amendments after the R5..R8 repair',
+    owner: 'Release Tester implementation; Pluto independent review', refs: { integration: ref },
+    evidence: {
+      review: 'lane-evidence/pluto/integrated-validation-collector-increment-residual-review-2026-12-17.md',
+      residualClasses: ['duplicate artifact identity not rejected before write', 'staging cleanup not exception-safe across all pre-commit failure paths', 'quarantine identity remains PID-predictable'],
+      proceduralStatus: 'CTO propagation-window ruling adjudicates 71f74693 as not a violation because it landed inside the bounded 15-minute propagation window; subsequent unreviewed landings are zero-tolerance'
+    },
+    recommendedAction: 'Do not treat IVC as certification-closed until R9..R11 are repaired and independently passed. Any new repair landing after the enforcement clock must have pre-landing independent PASS.'
   });
 
   const integratedCollector = readFileAt(ref, 'lib/integrated-validation-collector.ts') || '';
@@ -551,6 +845,37 @@ function scanValidationState(ref) {
     owner: 'Release Tester / CTO', refs: { integration: ref }, evidence: { collectorBytes: integratedCollector.length, cliBytes: integratedCli.length },
     recommendedAction: 'Inspect implementation behavior, not just comments; doctrine-marker loss is a drift tripwire requiring exact review.'
   });
+
+  const witness = readFileAt(ref, 'scripts/validation-witness.mjs');
+  if (witness) {
+    const hostPathLine = firstLineEvidence(witness, 'C:/Users/');
+    const credentialFallbackLine = firstLineEvidence(witness, "PGPASSWORD: process.env.PGPASSWORD || 'lpos'");
+    const fullEnvironmentLine = firstLineEvidence(witness, 'env: { ...process.env') || firstLineEvidence(witness, 'env: process.env');
+    const directOutputWriteLine = firstLineEvidence(witness, "writeFileSync(args.get('out'");
+    const executableProvenancePresent = witness.includes('psql_sha256') || witness.includes('executableProvenance');
+    if (hostPathLine || credentialFallbackLine || fullEnvironmentLine || directOutputWriteLine || !executableProvenancePresent) upsertFinding({
+      id: 'AW-VALIDATION-WITNESS-HOST-CREDENTIAL-DRIFT',
+      class: 'validation-evidence', severity: 'high', status: 'active',
+      title: hostPathLine
+        ? 'validation-witness machinery contains host-specific executable fallback, credential fallback, and/or full-environment propagation'
+        : 'validation-witness machinery still contains credential fallback and/or full-environment propagation after host-path repair',
+      owner: 'Metric / Viktor / CTO; Pluto independent artifact-legitimacy review', refs: { integration: ref },
+      evidence: {
+        file: 'scripts/validation-witness.mjs',
+        hostPathLine,
+        credentialFallbackLine,
+        fullEnvironmentLine,
+        directOutputWriteLine,
+        executableProvenancePresent,
+        plutoReview: 'lane-evidence/pluto/product-evidence-boundary-repair-residual-review-2026-12-17.md scanner v7/v8 review witness legitimacy residuals',
+        operationalEffect: hostPathLine
+          ? 'current integration fails host-path scan and the artifact is not legitimate certification machinery'
+          : 'host-path defect appears repaired, but one or more legitimacy tripwires remain: credential fallback, whole-process-environment propagation, direct uncontained output write, or missing executable provenance'
+      },
+      recommendedAction: 'Complete the CTO-ordered repair before pin selection: no credential fallback, minimal explicit environment, executable identity witness, contained/atomic output; obtain independent verification through the required pre-landing process for any further validation-machinery landing.'
+    });
+    else positive('validation-witness-host-credential-boundary', 'validation-witness machinery has no mechanical host-path/credential-fallback/full-environment tripwire');
+  }
 }
 
 function scanSharedWorktreeObservation() {
@@ -597,6 +922,7 @@ const migration = {
   integration: scanMigrationSurface(tips.integration, 'integration'),
   main: scanMigrationSurface(tips.main, 'main')
 };
+const migrationDivergence = scanMigrationDivergence(tips.integration, tips.main);
 const freeze = scanFreezeWindow(tips.integration);
 const financial = scanFinancialInvariants(tips.integration);
 scanForbiddenPatterns(tips.integration);
@@ -625,10 +951,14 @@ const register = {
     commit: freezeCommit,
     ruling: 'lane-evidence/cto/re-pin-and-freeze-ruling-2026-12-17.md',
     clarification: 'lane-evidence/cto/freeze-exemption-and-0136-adjudication-2026-12-17.md',
+    proceduralAdjudication: 'lane-evidence/cto/freeze-procedural-adjudication-2026-12-17.md',
+    propagationWindowClarification: 'lane-evidence/cto/revert-forward-enforcement-clarification-2026-12-17.md',
+    forwardRuleZeroToleranceAfter: '2026-12-17T07:43:20Z',
     ratifiedValidationExemptions: Array.from(ratifiedFreezeExemptions)
   },
   branchTips,
   migration,
+  migrationDivergence,
   freezeWindow: freeze,
   financial,
   summary: {
