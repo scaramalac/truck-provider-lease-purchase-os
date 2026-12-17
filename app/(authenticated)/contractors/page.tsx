@@ -4,21 +4,53 @@ import {
   activateSyntheticContractorAction, completeOnboardingTaskAction, reviewContractorApplicationAction,
   recordContractorLifecycleTransitionAction, submitContractorApplicationAction, upsertComplianceRecordAction, verifyComplianceRecordAction
 } from '@/lib/actions/lifecycle';
-import { buttonClass, Card, DataTable, Field, inputClass, Pill } from '@/components/ui/primitives';
+import { buttonClass, Card, DataTable, Field, inputClass, MetricCard, PageHeader, Pill } from '@/components/ui/primitives';
+import { ContractorDirectory } from '@/components/contractors/contractor-directory';
+import { AlertTriangle, ClipboardCheck, FileCheck2, UserRoundCheck, UsersRound } from 'lucide-react';
 
 export default async function ContractorsPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
   const context = await requireManagementContext('contractor.read');
   const data = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const contractors = await db.query(`select id,legal_name,email,phone,status,synthetic,onboarding_started_at::text,activated_at::text,terminated_at::text,created_at::text from contractors order by created_at desc`);
+    const contractors = await db.query(`select c.id,c.legal_name,c.email,c.phone,c.status,c.synthetic,c.onboarding_started_at::text,c.activated_at::text,c.terminated_at::text,c.created_at::text,
+      coalesce((select count(*) from equipment_assignments ea where ea.contractor_id=c.id and ea.organization_id=c.organization_id and ea.status='active'),0)::text active_equipment_count,
+      coalesce((select count(*) from contractor_disputes d where d.contractor_id=c.id and d.organization_id=c.organization_id and d.status in ('open','under_review','resolution_proposed')),0)::text open_dispute_count,
+      coalesce((select count(*) from contractor_compliance_records r where r.contractor_id=c.id and r.organization_id=c.organization_id and r.expiration_date is not null and r.expiration_date <= current_date + interval '45 days'),0)::text expiring_compliance_count,
+      coalesce((select count(*) from contract_instances ci where ci.contractor_id=c.id and ci.organization_id=c.organization_id and ci.status='executed'),0)::text active_contract_count
+      from contractors c order by c.created_at desc`);
     const applications = await db.query(`select ca.id,ca.contractor_id,c.legal_name,ca.application_number,ca.status,ca.business_entity_type,ca.dot_number,ca.mc_number,ca.years_experience,ca.program_interest,ca.submitted_at::text,ca.reviewed_at::text from contractor_applications ca join contractors c on c.id=ca.contractor_id and c.organization_id=ca.organization_id order by ca.submitted_at desc limit 50`);
     const tasks = await db.query(`select t.id,c.legal_name,t.task_type,t.title,t.status,t.required_document_type,t.due_at::text,t.completed_at::text from contractor_onboarding_tasks t join contractors c on c.id=t.contractor_id and c.organization_id=t.organization_id order by t.created_at desc limit 100`);
     const compliance = await db.query(`select r.id,c.legal_name,r.record_type,r.status,r.identifier,r.effective_date::text,r.expiration_date::text,r.verified_at::text from contractor_compliance_records r join contractors c on c.id=r.contractor_id and c.organization_id=r.organization_id order by r.created_at desc limit 100`);
     const events = await db.query(`select c.legal_name,e.event_type,e.occurred_at::text,e.payload from contractor_lifecycle_events e join contractors c on c.id=e.contractor_id and c.organization_id=e.organization_id order by e.occurred_at desc limit 50`);
     return { contractors: contractors.rows, applications: applications.rows, tasks: tasks.rows, compliance: compliance.rows, events: events.rows };
   });
+  const canReadDisputes = context.permissions.has('dispute.read');
+  const directoryRows = data.contractors.map((row) => ({ ...row, open_dispute_count: canReadDisputes ? row.open_dispute_count : '0' }));
+  const metrics = {
+    total: data.contractors.length,
+    active: data.contractors.filter((row) => row.status === 'active').length,
+    onboarding: data.contractors.filter((row) => row.status === 'onboarding').length,
+    attention: data.contractors.reduce((sum, row) => sum + (canReadDisputes ? Number(row.open_dispute_count) : 0) + Number(row.expiring_compliance_count), 0),
+    executed: data.contractors.reduce((sum, row) => sum + Number(row.active_contract_count), 0)
+  };
+
   return <div className="space-y-6">
-    <div><Pill tone="amber">Synthetic lifecycle records only — real enrollment disabled</Pill><h1 className="mt-3 text-3xl font-bold">Contractor lifecycle management</h1><p className="mt-2 max-w-3xl text-sm text-muted">Application, qualification, onboarding, compliance records, program selection, activation status, disputes, termination and post-title lifecycle are tracked without authorizing real contractor enrollment.</p>{params.error ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">{params.error === 'invalid-application' ? 'Application rejected. Check required fields, email format, experience, and program selection.' : 'Action failed. Verify required onboarding/compliance state and references.'}</p> : null}</div>
+    <PageHeader
+      eyebrow={<Pill tone="amber">Synthetic lifecycle records only — real enrollment disabled</Pill>}
+      title="Contractor lifecycle management"
+      description="Application, qualification, onboarding, compliance records, program selection, activation status, disputes, termination and post-title lifecycle are tracked without authorizing real contractor enrollment."
+    />
+    {params.error ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">{params.error === 'invalid-application' ? 'Application rejected. Check required fields, email format, experience, and program selection.' : 'Action failed. Verify required onboarding/compliance state and references.'}</p> : null}
+
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+      <MetricCard label="Contractors" value={metrics.total} detail="all synthetic lifecycle records" tone="blue" icon={<UsersRound className="h-5 w-5" />} />
+      <MetricCard label="Active" value={metrics.active} detail="activated contractor businesses" tone="green" icon={<UserRoundCheck className="h-5 w-5" />} />
+      <MetricCard label="Onboarding" value={metrics.onboarding} detail="in onboarding workflow" tone="amber" icon={<ClipboardCheck className="h-5 w-5" />} />
+      <MetricCard label="Executed agreements" value={metrics.executed} detail="synthetic executed contract instances" tone="violet" icon={<FileCheck2 className="h-5 w-5" />} />
+      <MetricCard label="Attention indicators" value={metrics.attention} detail={canReadDisputes ? 'open disputes plus compliance expiring within 45 days' : 'compliance expiring within 45 days; dispute counts restricted'} tone="red" icon={<AlertTriangle className="h-5 w-5" />} />
+    </div>
+
+    <ContractorDirectory rows={directoryRows} />
 
     <Card title="Submit synthetic contractor application">
       <form action={submitContractorApplicationAction} className="grid gap-4 md:grid-cols-4 xl:grid-cols-5"><input type="hidden" name="organizationId" value={context.organizationId} />
@@ -39,7 +71,7 @@ export default async function ContractorsPage({ searchParams }: { searchParams: 
       <Card title="Applications and qualification">
         <DataTable headers={['Application', 'Contractor', 'Status', 'DOT/MC', 'Program', 'Submitted', 'Review actions']} rows={data.applications.map((row) => [
           row.application_number, row.legal_name, <Pill key="s" tone={row.status === 'rejected' ? 'red' : row.status === 'submitted' ? 'amber' : 'green'}>{row.status}</Pill>, `${row.dot_number ?? '—'} / ${row.mc_number ?? '—'}`, row.program_interest ?? '—', row.submitted_at,
-          <form key="review" action={reviewContractorApplicationAction} className="flex flex-wrap gap-1"><input type="hidden" name="applicationId" value={row.id} /><select className="rounded border border-border px-2 py-1 text-xs" name="decision" defaultValue="qualified"><option value="qualified">Qualify</option><option value="approved">Approve</option><option value="onboarding">Start onboarding</option><option value="rejected">Reject</option></select><button className="rounded bg-slate-800 px-2 py-1 text-xs text-white" type="submit">Apply</button></form>
+          <form key="review" action={reviewContractorApplicationAction} className="flex flex-wrap gap-1"><input type="hidden" name="applicationId" value={row.id} /><select aria-label="Application review decision" className="rounded border border-border px-2 py-1 text-xs" name="decision" defaultValue="qualified"><option value="qualified">Qualify</option><option value="approved">Approve</option><option value="onboarding">Start onboarding</option><option value="rejected">Reject</option></select><button className="rounded bg-slate-800 px-2 py-1 text-xs text-white" type="submit">Apply</button></form>
         ])} />
       </Card>
       <Card title="Contractor master records">
@@ -62,7 +94,7 @@ export default async function ContractorsPage({ searchParams }: { searchParams: 
           <form action={upsertComplianceRecordAction} className="grid gap-3 md:grid-cols-3">
             <select className={inputClass} name="contractorId" aria-label="Compliance contractor">{data.contractors.map((row) => <option key={row.id} value={row.id}>{row.legal_name}</option>)}</select>
             <select className={inputClass} name="recordType" aria-label="Record type"><option value="insurance">Insurance</option><option value="registration">Registration</option><option value="operating_authority">Operating authority</option><option value="financial_disclosure">Financial disclosure</option><option value="tax_form">Tax form</option><option value="safety_qualification">Safety qualification</option></select>
-            <input className={inputClass} name="identifier" placeholder="Policy/registration identifier" />
+            <input className={inputClass} name="identifier" aria-label="Policy or registration identifier" placeholder="Policy/registration identifier" />
             <input className={inputClass} name="effectiveDate" type="date" aria-label="Effective date" />
             <input className={inputClass} name="expirationDate" type="date" aria-label="Expiration date" />
             <button className={buttonClass} type="submit">Add record</button>
@@ -80,7 +112,7 @@ export default async function ContractorsPage({ searchParams }: { searchParams: 
       <form action={recordContractorLifecycleTransitionAction} className="grid gap-3 md:grid-cols-4">
         <select className={inputClass} name="contractorId" aria-label="Lifecycle contractor">{data.contractors.map((row) => <option key={row.id} value={row.id}>{row.legal_name}</option>)}</select>
         <select className={inputClass} name="transition" aria-label="Lifecycle transition"><option value="voluntary_termination">Voluntary termination</option><option value="default_review">Default review / suspension</option><option value="default_cured">Default cured / reactivation</option><option value="successful_completion">Successful completion</option><option value="post_title_retention">Post-title retention</option></select>
-        <input className={inputClass} name="notes" placeholder="Required manual review notes" required minLength={5} />
+        <input aria-label="Required manual review notes" className={inputClass} name="notes" placeholder="Required manual review notes" required minLength={5} />
         <button className={buttonClass} type="submit">Record transition</button>
       </form>
     </Card>

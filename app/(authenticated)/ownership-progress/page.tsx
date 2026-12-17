@@ -2,7 +2,8 @@ import { requireManagementContext } from '@/lib/auth/guard';
 import { withDbContext } from '@/lib/db';
 import { createPurchaseScheduleAction, recordPurchasePaymentAction, recordTitleTransferEventAction } from '@/lib/actions/lifecycle';
 import { formatCents, purchaseScheduleSummary } from '@/lib/lifecycle';
-import { buttonClass, Card, DataTable, Field, inputClass, Pill } from '@/components/ui/primitives';
+import { buttonClass, Card, DataTable, Field, inputClass, MetricCard, PageHeader, Pill } from '@/components/ui/primitives';
+import { BadgeDollarSign, FileCheck2, ShieldCheck, Truck } from 'lucide-react';
 
 export default async function OwnershipProgressPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const params = await searchParams;
@@ -12,13 +13,37 @@ export default async function OwnershipProgressPage({ searchParams }: { searchPa
     const equipment = await db.query(`select id,unit_type,unit_number,model_year,condition_status from equipment_units order by unit_number`);
     const schedules = await db.query(`select ps.*,c.legal_name,eu.unit_number,eu.unit_type,ci.status contract_status from purchase_schedules ps join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.organization_id order by ps.created_at desc`);
     const payments = await db.query(`select * from purchase_payment_events order by payment_date desc,created_at desc limit 100`);
+    const paymentTotals = await db.query(`select purchase_schedule_id,coalesce(sum(amount_cents),0)::text amount_cents,coalesce(sum(principal_cents),0)::text principal_cents,coalesce(sum(interest_cents),0)::text interest_cents,coalesce(sum(fee_cents),0)::text fee_cents from purchase_payment_events group by purchase_schedule_id`);
     const installments = await db.query(`select * from purchase_schedule_installments order by purchase_schedule_id,installment_number limit 100`);
+    const installmentAdjustments = await db.query(`select purchase_schedule_id,coalesce(sum(scheduled_amount_cents) filter(where status='void'),0)::text voided_installment_cents from purchase_schedule_installments group by purchase_schedule_id`);
     const acquisitions = await db.query(`select a.id,eu.unit_number,a.acquisition_date::text,a.total_landed_cost_cents,a.status from equipment_acquisition_records a left join equipment_units eu on eu.id=a.equipment_unit_id and eu.organization_id=a.organization_id order by a.created_at desc limit 100`);
     const titleEvents = await db.query(`select t.*,c.legal_name,eu.unit_number from title_transfer_events t join purchase_schedules ps on ps.id=t.purchase_schedule_id and ps.organization_id=t.organization_id join contract_instances ci on ci.id=ps.contract_instance_id and ci.organization_id=ps.organization_id join contractors c on c.id=ci.contractor_id and c.organization_id=ci.organization_id join equipment_units eu on eu.id=ps.equipment_unit_id and eu.organization_id=ps.organization_id order by t.created_at desc limit 100`);
-    return { contracts: contracts.rows, equipment: equipment.rows, schedules: schedules.rows, payments: payments.rows, installments: installments.rows, titleEvents: titleEvents.rows, acquisitions: acquisitions.rows };
+    return { contracts: contracts.rows, equipment: equipment.rows, schedules: schedules.rows, payments: payments.rows, paymentTotals: paymentTotals.rows, installments: installments.rows, installmentAdjustments: installmentAdjustments.rows, titleEvents: titleEvents.rows, acquisitions: acquisitions.rows };
   });
+  const paymentTotalsByScheduleId = new Map(data.paymentTotals.map((row) => [row.purchase_schedule_id, row]));
+  const voidedInstallmentByScheduleId = new Map(data.installmentAdjustments.map((row) => [row.purchase_schedule_id, Number(row.voided_installment_cents)]));
+  const summaryForSchedule = (row: (typeof data.schedules)[number]) => {
+    const totals = paymentTotalsByScheduleId.get(row.id);
+    const payments = totals ? [{ amountCents: Number(totals.amount_cents), principalCents: Number(totals.principal_cents), interestCents: Number(totals.interest_cents), feeCents: Number(totals.fee_cents) }] : [];
+    return purchaseScheduleSummary({ agreedEquipmentValueCents: Number(row.agreed_equipment_value_cents), initialPaymentCents: Number(row.initial_payment_cents), weeklyPaymentCents: Number(row.weekly_payment_cents), termWeeks: Number(row.term_weeks), deferredPaymentWeeks: Number(row.deferred_payment_weeks), financingChargeCents: Number(row.financing_charge_cents), purchaseOptionCents: Number(row.purchase_option_cents), residualObligationCents: Number(row.residual_obligation_cents), contractualMaturityDate: row.contractual_maturity_date?.toISOString?.() ?? row.contractual_maturity_date, projectedOwnershipDate: row.projected_ownership_date?.toISOString?.() ?? row.projected_ownership_date, voidedInstallmentCents: voidedInstallmentByScheduleId.get(row.id) ?? 0 }, payments);
+  };
+  const ownershipMetrics = data.schedules.reduce((summary, row) => {
+    const scheduleSummary = summaryForSchedule(row);
+    summary.outstandingPrincipal += scheduleSummary.remainingPrincipal;
+    summary.principalPaid += scheduleSummary.principalPaid;
+    summary.active += row.status === 'active' ? 1 : 0;
+    summary.completed += row.status === 'completed' ? 1 : 0;
+    return summary;
+  }, { outstandingPrincipal: 0, principalPaid: 0, active: 0, completed: 0 });
   return <div className="space-y-6">
-    <div><Pill tone="amber">Synthetic purchase-progress modeling only</Pill><h1 className="mt-3 text-3xl font-bold">Ownership and purchase balance management</h1><p className="mt-2 max-w-3xl text-sm text-muted">Tracks purchase price, schedule, deferrals, installments, actual payment allocation, remaining obligations, payoff, lien release and title-transfer status. Payment progress is not characterized as vested ownership equity unless the counsel-approved transaction structure supports it.</p>{params.error === 'payment-allocation' ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">Payment rejected: principal + financing/interest + fees must exactly equal the payment amount.</p> : null}{params.error === 'inconsistent-schedule' ? <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">Schedule rejected: weekly payment × term must exactly equal financed principal plus financing charges.</p> : null}</div>
+    <PageHeader eyebrow={<Pill tone="amber">Synthetic purchase-progress modeling only</Pill>} title="Ownership and purchase balance management" description="Tracks purchase price, schedule, deferrals, installments, actual payment allocation, remaining obligations, payoff, lien release and title-transfer status. Payment progress is not characterized as vested ownership equity unless the counsel-approved transaction structure supports it." />
+    {params.error === 'payment-allocation' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Payment rejected: principal + financing/interest + fees must exactly equal the payment amount.</p> : null}{params.error === 'inconsistent-schedule' ? <p className="rounded-2xl border border-danger/30 bg-danger/10 p-3 text-sm text-foreground">Schedule rejected: weekly payment × term must exactly equal financed principal plus financing charges.</p> : null}
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <MetricCard label="Active schedules" value={ownershipMetrics.active} detail={`${data.schedules.length} total synthetic schedules`} tone="blue" icon={<Truck className="h-5 w-5" />} />
+      <MetricCard label="Principal reduced" value={formatCents(ownershipMetrics.principalPaid)} detail="capital recovery allocation, not profit" tone="green" icon={<BadgeDollarSign className="h-5 w-5" />} />
+      <MetricCard label="Outstanding principal" value={formatCents(ownershipMetrics.outstandingPrincipal)} detail="remaining contractual principal" tone="cyan" icon={<ShieldCheck className="h-5 w-5" />} />
+      <MetricCard label="Completed schedules" value={ownershipMetrics.completed} detail="title controls still apply" tone="violet" icon={<FileCheck2 className="h-5 w-5" />} />
+    </div>
 
     <Card title="Create synthetic purchase schedule — zero prepayment penalty preserved">
       <form action={createPurchaseScheduleAction} className="grid gap-3 md:grid-cols-4 xl:grid-cols-6">
@@ -41,12 +66,9 @@ export default async function OwnershipProgressPage({ searchParams }: { searchPa
 
     <Card title="Purchase schedules and ownership balances">
       <DataTable headers={['Contractor/equipment', 'Structure/legal status', 'Purchase price', 'Required obligation', 'Paid/principal', 'Remaining principal', 'Remaining obligation', 'Progress', 'Projected ownership', 'Title status']} rows={data.schedules.map((row) => {
-        const payments = data.payments.filter((payment) => payment.purchase_schedule_id === row.id);
-        const summary = purchaseScheduleSummary({
-          agreedEquipmentValueCents: Number(row.agreed_equipment_value_cents), initialPaymentCents: Number(row.initial_payment_cents), weeklyPaymentCents: Number(row.weekly_payment_cents), termWeeks: Number(row.term_weeks), deferredPaymentWeeks: Number(row.deferred_payment_weeks), financingChargeCents: Number(row.financing_charge_cents), purchaseOptionCents: Number(row.purchase_option_cents), residualObligationCents: Number(row.residual_obligation_cents), contractualMaturityDate: row.contractual_maturity_date?.toISOString?.() ?? row.contractual_maturity_date, projectedOwnershipDate: row.projected_ownership_date?.toISOString?.() ?? row.projected_ownership_date
-        }, payments.map((payment) => ({ amountCents: Number(payment.amount_cents), principalCents: Number(payment.principal_cents), interestCents: Number(payment.interest_cents), feeCents: Number(payment.fee_cents) })));
+        const summary = summaryForSchedule(row);
         return [
-          `${row.legal_name} / ${row.unit_number}`, `${row.transaction_structure} / ${row.legal_characterization_status}${row.in_house_financing ? ` / EG in-house rate-eq ${(Number(row.effective_annual_rate_equivalent_bps ?? 0) / 100).toFixed(2)}%` : ''}`, formatCents(row.agreed_equipment_value_cents), formatCents(summary.totalContractualObligation), `${formatCents(summary.paidAmount)} / ${formatCents(summary.principalPaid)}`, formatCents(summary.remainingPrincipal), formatCents(summary.remainingContractualObligation), `${summary.paymentProgressPercent}% contractual / ${summary.ownershipProgressPercent}% principal`, summary.projectedOwnershipDate?.slice(0, 10) ?? '—', row.title_transfer_status
+          `${row.legal_name} / ${row.unit_number}`, `${row.transaction_structure} / ${row.legal_characterization_status}${row.in_house_financing ? ` / EG in-house rate-eq ${(Number(row.effective_annual_rate_equivalent_bps ?? 0) / 100).toFixed(2)}%` : ''}`, formatCents(row.agreed_equipment_value_cents), <span key={`${row.id}-obligation`}>{formatCents(summary.adjustedContractualObligation)}{summary.voidedInstallmentCents ? <span className="block text-[11px] text-muted">original {formatCents(summary.totalContractualObligation)} · voided {formatCents(summary.voidedInstallmentCents)}</span> : null}</span>, `${formatCents(summary.paidAmount)} / ${formatCents(summary.principalPaid)}`, formatCents(summary.remainingPrincipal), formatCents(summary.remainingContractualObligation), `${summary.paymentProgressPercent}% contractual / ${summary.ownershipProgressPercent}% principal`, summary.projectedOwnershipDate?.slice(0, 10) ?? '—', row.title_transfer_status
         ];
       })} />
     </Card>
@@ -56,11 +78,11 @@ export default async function OwnershipProgressPage({ searchParams }: { searchPa
         <form action={recordPurchasePaymentAction} className="grid gap-3 md:grid-cols-3">
           <select className={inputClass} name="purchaseScheduleId" aria-label="Purchase schedule">{data.schedules.map((row) => <option key={row.id} value={row.id}>{row.legal_name} — {row.unit_number}</option>)}</select>
           <input className={inputClass} name="paymentDate" type="date" required aria-label="Payment date" />
-          <input className={inputClass} name="amountCents" type="number" min="0" placeholder="Amount cents" required />
-          <input className={inputClass} name="principalCents" type="number" min="0" placeholder="Principal cents" required />
-          <input className={inputClass} name="interestCents" type="number" min="0" defaultValue="0" placeholder="Financing/interest cents" />
-          <input className={inputClass} name="feeCents" type="number" min="0" defaultValue="0" placeholder="Fee cents" />
-          <input className={inputClass} name="sourceReference" placeholder="Synthetic source reference" />
+          <input aria-label="Payment amount cents" className={inputClass} name="amountCents" type="number" min="0" placeholder="Amount cents" required />
+          <input aria-label="Payment principal cents" className={inputClass} name="principalCents" type="number" min="0" placeholder="Principal cents" required />
+          <input aria-label="Payment financing or interest cents" className={inputClass} name="interestCents" type="number" min="0" defaultValue="0" placeholder="Financing/interest cents" />
+          <input aria-label="Payment fee cents" className={inputClass} name="feeCents" type="number" min="0" defaultValue="0" placeholder="Fee cents" />
+          <input aria-label="Synthetic source reference" className={inputClass} name="sourceReference" placeholder="Synthetic source reference" />
           <button className={buttonClass} type="submit">Record payment</button>
         </form>
       </Card>
@@ -69,7 +91,7 @@ export default async function OwnershipProgressPage({ searchParams }: { searchPa
           <select className={inputClass} name="purchaseScheduleId" aria-label="Purchase schedule">{data.schedules.map((row) => <option key={row.id} value={row.id}>{row.legal_name} — {row.unit_number}</option>)}</select>
           <select className={inputClass} name="eventType" aria-label="Title event">{['legal_review','final_payment_confirmed','documentation_started','lien_release','title_submitted','title_transfer_completed','title_issue'].map((value) => <option key={value} value={value}>{value}</option>)}</select>
           <select className={inputClass} name="status" aria-label="Event status">{['open','completed','blocked','rejected'].map((value) => <option key={value} value={value}>{value}</option>)}</select>
-          <input className={inputClass} name="notes" placeholder="Synthetic notes/evidence reference" />
+          <input aria-label="Synthetic notes or evidence reference" className={inputClass} name="notes" placeholder="Synthetic notes/evidence reference" />
           <button className={buttonClass} type="submit">Record milestone</button>
         </form>
       </Card>

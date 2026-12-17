@@ -115,7 +115,7 @@ test('contractor portal shows scoped lifecycle, ownership, documents, statement,
   await page.goto('/portal');
   await expect(page.getByRole('heading', { name: 'Contractor Portal' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible();
-  await expect(page.getByText('Synthetic Contractor 1 LLC')).toBeVisible();
+  await expect(page.getByText('Synthetic Contractor 1 LLC', { exact: true })).toBeVisible();
   await expect(page.getByText('TR-SYN-1').first()).toBeVisible();
   await expect(page.getByText('Truck payment history, remaining purchase obligations, and ownership progress')).toBeVisible();
   await expect(page.getByText('$50,000.00').first()).toBeVisible();
