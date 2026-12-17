@@ -1,0 +1,1558 @@
+{
+  "totalEntriesWithDenialPhrase": 168,
+  "entriesTargetingUsersOrAuthSessions": 160,
+  "uniqueSqlSha256TargetingUsersOrAuthSessions": 62,
+  "targetTableCounts": {
+    "users": 126,
+    "mfa_enrollments": 23,
+    "auth_sessions": 36,
+    "password_reset_tokens": 1
+  },
+  "specificLineage": [
+    "scan-327",
+    "scan-328",
+    "scan-365",
+    "scan-366",
+    "scan-373"
+  ],
+  "entries": [
+    {
+      "id": "scan-114",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "scripts/frontend-performance-audit.ts",
+      "registryStartLine": 2541
+    },
+    {
+      "id": "scan-115",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "scripts/frontend-performance-audit.ts",
+      "registryStartLine": 2559
+    },
+    {
+      "id": "scan-116",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "2892529a0a640734cfbd3c77f041ccbad38b5c384d54de2029d38ea11bd1b325",
+      "file": "scripts/seed.ts",
+      "registryStartLine": 2577
+    },
+    {
+      "id": "scan-117",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "7c308bfc118f2bf4693781208da4b04e953a13f549469ace423e38f26ff0e78d",
+      "file": "scripts/seed.ts",
+      "registryStartLine": 2595
+    },
+    {
+      "id": "scan-118",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "8ffbbceee42338c4c0550e63a71467ab90046666945fc7b85abec3e9bc95506b",
+      "file": "scripts/seed.ts",
+      "registryStartLine": 2613
+    },
+    {
+      "id": "scan-119",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "0882fcfda850ee56adcf33065f77b9f424be53e62cf746f14227a8eb72e13bcf",
+      "file": "scripts/seed.ts",
+      "registryStartLine": 2631
+    },
+    {
+      "id": "scan-120",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "29cf19599f9f254d07cc84eb5d618f17b559ccbff9e5b6daaee48ad068483b91",
+      "file": "tests/contracts/auth-cut-conformance.test.ts",
+      "registryStartLine": 2649
+    },
+    {
+      "id": "scan-121",
+      "tables": [
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "2d1d4dd69cb242e762723d902f471e7f198b8319ccbda18ae31b49d7c99233df",
+      "file": "tests/contracts/auth-cut-conformance.test.ts",
+      "registryStartLine": 2667
+    },
+    {
+      "id": "scan-122",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "ac934b857cad0386fba00ca88f5e01094af305e8d69d0c452125739ed2517cef",
+      "file": "tests/contracts/auth-cut-conformance.test.ts",
+      "registryStartLine": 2685
+    },
+    {
+      "id": "scan-123",
+      "tables": [
+        "auth_login_attempts"
+      ],
+      "sqlSha256": "4c6bbee89f85379b0b0944a9be08f3d2a236f5f0387ebe85b81e1d5c967a9805",
+      "file": "tests/contracts/auth-cut-conformance.test.ts",
+      "registryStartLine": 2703
+    },
+    {
+      "id": "scan-124",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "1d97f4405287259ad43de2be2696b9a0dd5411a1eadbfb6bd400c8014c28c839",
+      "file": "tests/contracts/auth-cut-conformance.test.ts",
+      "registryStartLine": 2721
+    },
+    {
+      "id": "scan-125",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "4e87f90e2ffaac48fcff7f36ad378df16e8b85f098eddc873a120ee1b7db18c7",
+      "file": "tests/contracts/auth-cut-conformance.test.ts",
+      "registryStartLine": 2739
+    },
+    {
+      "id": "scan-126",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "29b3bfa6fb5ed7bdd1b7eab03fc96b646b5133bf9469029f3c989e2f9b982244",
+      "file": "tests/contracts/auth-cut-conformance.test.ts",
+      "registryStartLine": 2757
+    },
+    {
+      "id": "scan-127",
+      "tables": [
+        "password_reset_tokens"
+      ],
+      "sqlSha256": "967dc6e73285f9cf0235e8606b118c29fca957fd3d3c3a39b28c7b659dd79a75",
+      "file": "tests/contracts/auth-cut-conformance.test.ts",
+      "registryStartLine": 2775
+    },
+    {
+      "id": "scan-128",
+      "tables": [
+        "password_reset_tokens"
+      ],
+      "sqlSha256": "7caaf868af2ebb57c5e903d3d1c85e082af64ae26c6471ba3be7c172fb55f95c",
+      "file": "tests/contracts/auth-cut-conformance.test.ts",
+      "registryStartLine": 2793
+    },
+    {
+      "id": "scan-129",
+      "tables": [
+        "password_reset_tokens"
+      ],
+      "sqlSha256": "d2783d1f38b98911335339a32bd7ef6918eb739fc1c5dc2911cfb07f386c1ea0",
+      "file": "tests/contracts/auth-cut-conformance.test.ts",
+      "registryStartLine": 2811
+    },
+    {
+      "id": "scan-130",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "tests/e2e/ancillary-services.spec.ts",
+      "registryStartLine": 2829
+    },
+    {
+      "id": "scan-131",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "tests/e2e/ancillary-services.spec.ts",
+      "registryStartLine": 2847
+    },
+    {
+      "id": "scan-132",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "tests/e2e/auth-shell.spec.ts",
+      "registryStartLine": 2865
+    },
+    {
+      "id": "scan-133",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "tests/e2e/auth-shell.spec.ts",
+      "registryStartLine": 2883
+    },
+    {
+      "id": "scan-134",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "4d83689b7eb20324e81714e0aafbf323899a985209a8991e8bf34c09b50ecfde",
+      "file": "tests/e2e/auth-shell.spec.ts",
+      "registryStartLine": 2901
+    },
+    {
+      "id": "scan-135",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "4058eb6a61a3e2035741f46e91e92115484d424fe4538188a38ffa169b4dfdd7",
+      "file": "tests/e2e/auth-shell.spec.ts",
+      "registryStartLine": 2919
+    },
+    {
+      "id": "scan-136",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "8cc7948b84983e5f5fdbe8b7c89465475d3e0a13b96e1e29cfc7ff0cc473763e",
+      "file": "tests/e2e/auth-shell.spec.ts",
+      "registryStartLine": 2937
+    },
+    {
+      "id": "scan-137",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "84883340ddb25dc2233dd9f570e920e857f943824fb0987692ca63177f809c8f",
+      "file": "tests/e2e/auth-shell.spec.ts",
+      "registryStartLine": 2955
+    },
+    {
+      "id": "scan-138",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "39186650d02c9d362eb8ecccf76043f8ac83b4130b4e8dc2e4f9f6d511ee9f7f",
+      "file": "tests/e2e/auth-shell.spec.ts",
+      "registryStartLine": 2973
+    },
+    {
+      "id": "scan-139",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "07a4c71dfee07e774e9f94e7eda5e5013beaac59324f925ab06f81c1c5d605c9",
+      "file": "tests/e2e/auth-shell.spec.ts",
+      "registryStartLine": 2991
+    },
+    {
+      "id": "scan-140",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "251e526335bb2d1ca8ad1da88008d1c003230085805f569e9742f1414e6a70fd",
+      "file": "tests/e2e/auth-shell.spec.ts",
+      "registryStartLine": 3009
+    },
+    {
+      "id": "scan-141",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "bab316b7a08dad5cdf6d8d1dca7cd096021dbd8cfc74c93efb98154cf7efc931",
+      "file": "tests/e2e/auth-shell.spec.ts",
+      "registryStartLine": 3027
+    },
+    {
+      "id": "scan-142",
+      "tables": [
+        "users",
+        "auth_sessions"
+      ],
+      "sqlSha256": "6d73eeb8c22ff6a70197016964032c37ee5e9006b6ff2dc8f558f79b1b132cfb",
+      "file": "tests/e2e/auth-shell.spec.ts",
+      "registryStartLine": 3045
+    },
+    {
+      "id": "scan-143",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "7e98c49a14b9af5301f698db3b2b856bcb242c01df2ee9f0af49a0fe824f9644",
+      "file": "tests/e2e/auth-shell.spec.ts",
+      "registryStartLine": 3063
+    },
+    {
+      "id": "scan-144",
+      "tables": [
+        "users",
+        "auth_sessions"
+      ],
+      "sqlSha256": "33f1aee5c4c2c273be4ca0e54ba5235e91b06470abbefebdc92207c21e3bc620",
+      "file": "tests/e2e/auth-shell.spec.ts",
+      "registryStartLine": 3081
+    },
+    {
+      "id": "scan-145",
+      "tables": [
+        "users",
+        "password_reset_tokens"
+      ],
+      "sqlSha256": "a30fcca46360515856a77dcbf2da1b2b1eff4ff9c0bb7f1c3803d56756ebc5ca",
+      "file": "tests/e2e/auth-shell.spec.ts",
+      "registryStartLine": 3099
+    },
+    {
+      "id": "scan-146",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "tests/e2e/contractor-ui.spec.ts",
+      "registryStartLine": 3117
+    },
+    {
+      "id": "scan-147",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "tests/e2e/contractor-ui.spec.ts",
+      "registryStartLine": 3135
+    },
+    {
+      "id": "scan-148",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "tests/e2e/kpi-governance.spec.ts",
+      "registryStartLine": 3153
+    },
+    {
+      "id": "scan-149",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "tests/e2e/kpi-governance.spec.ts",
+      "registryStartLine": 3171
+    },
+    {
+      "id": "scan-150",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "tests/e2e/legal-documents.spec.ts",
+      "registryStartLine": 3189
+    },
+    {
+      "id": "scan-151",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "tests/e2e/legal-documents.spec.ts",
+      "registryStartLine": 3207
+    },
+    {
+      "id": "scan-152",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "tests/e2e/legal-signing.spec.ts",
+      "registryStartLine": 3225
+    },
+    {
+      "id": "scan-153",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "tests/e2e/legal-signing.spec.ts",
+      "registryStartLine": 3243
+    },
+    {
+      "id": "scan-154",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "55fb2921de1e34bff53241fe4447d736c5b91db06392957a7fcfcaa47eaea34c",
+      "file": "tests/e2e/legal-signing.spec.ts",
+      "registryStartLine": 3261
+    },
+    {
+      "id": "scan-155",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "tests/e2e/legal-workflows.spec.ts",
+      "registryStartLine": 3279
+    },
+    {
+      "id": "scan-156",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "tests/e2e/legal-workflows.spec.ts",
+      "registryStartLine": 3297
+    },
+    {
+      "id": "scan-157",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "tests/e2e/lifecycle.spec.ts",
+      "registryStartLine": 3315
+    },
+    {
+      "id": "scan-158",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "tests/e2e/lifecycle.spec.ts",
+      "registryStartLine": 3333
+    },
+    {
+      "id": "scan-159",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "15e6fc1610042abd7bd3f2fc1669a4f372b6e2c96179bdef603aa2613890d29d",
+      "file": "tests/e2e/mfa-setup.spec.ts",
+      "registryStartLine": 3351
+    },
+    {
+      "id": "scan-160",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "tests/e2e/mobile-accessibility.spec.ts",
+      "registryStartLine": 3369
+    },
+    {
+      "id": "scan-161",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "tests/e2e/mobile-accessibility.spec.ts",
+      "registryStartLine": 3387
+    },
+    {
+      "id": "scan-162",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "tests/e2e/performance-analytics.spec.ts",
+      "registryStartLine": 3405
+    },
+    {
+      "id": "scan-163",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "tests/e2e/performance-analytics.spec.ts",
+      "registryStartLine": 3423
+    },
+    {
+      "id": "scan-164",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "tests/e2e/performance-intelligence.spec.ts",
+      "registryStartLine": 3441
+    },
+    {
+      "id": "scan-165",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "tests/e2e/performance-intelligence.spec.ts",
+      "registryStartLine": 3459
+    },
+    {
+      "id": "scan-166",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "tests/e2e/performance-operations.spec.ts",
+      "registryStartLine": 3477
+    },
+    {
+      "id": "scan-167",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "tests/e2e/performance-operations.spec.ts",
+      "registryStartLine": 3495
+    },
+    {
+      "id": "scan-168",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "tests/e2e/phase12-functional-assurance.spec.ts",
+      "registryStartLine": 3513
+    },
+    {
+      "id": "scan-169",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "tests/e2e/phase12-functional-assurance.spec.ts",
+      "registryStartLine": 3531
+    },
+    {
+      "id": "scan-170",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "tests/e2e/profitability.spec.ts",
+      "registryStartLine": 3549
+    },
+    {
+      "id": "scan-171",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "tests/e2e/profitability.spec.ts",
+      "registryStartLine": 3567
+    },
+    {
+      "id": "scan-172",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "tests/e2e/responsive-matrix.spec.ts",
+      "registryStartLine": 3585
+    },
+    {
+      "id": "scan-173",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "tests/e2e/responsive-matrix.spec.ts",
+      "registryStartLine": 3603
+    },
+    {
+      "id": "scan-174",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "tests/e2e/settlement-escrow.spec.ts",
+      "registryStartLine": 3621
+    },
+    {
+      "id": "scan-175",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "tests/e2e/settlement-escrow.spec.ts",
+      "registryStartLine": 3639
+    },
+    {
+      "id": "scan-176",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "4d83689b7eb20324e81714e0aafbf323899a985209a8991e8bf34c09b50ecfde",
+      "file": "tests/e2e/settlement-escrow.spec.ts",
+      "registryStartLine": 3657
+    },
+    {
+      "id": "scan-177",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "eba7ba8d39c07a92a42f36bef751520a7192ac3a31fbea2fd980bcf7ebd682b5",
+      "file": "tests/e2e/settlement-escrow.spec.ts",
+      "registryStartLine": 3675
+    },
+    {
+      "id": "scan-178",
+      "tables": [
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "2d1d4dd69cb242e762723d902f471e7f198b8319ccbda18ae31b49d7c99233df",
+      "file": "tests/e2e/settlement-escrow.spec.ts",
+      "registryStartLine": 3693
+    },
+    {
+      "id": "scan-179",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "f0730657dc057ac889b6b88aa0bc430964ffe63af4f5946a28d0a4af7c481be1",
+      "file": "tests/e2e/settlement-escrow.spec.ts",
+      "registryStartLine": 3711
+    },
+    {
+      "id": "scan-180",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "tests/e2e/uat.spec.ts",
+      "registryStartLine": 3729
+    },
+    {
+      "id": "scan-181",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "tests/e2e/uat.spec.ts",
+      "registryStartLine": 3747
+    },
+    {
+      "id": "scan-182",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "19578f0b3108675aa13deff4a93ed024ae4e0794f67c9a99084b02d6effa6731",
+      "file": "tests/e2e/uat.spec.ts",
+      "registryStartLine": 3765
+    },
+    {
+      "id": "scan-183",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "tests/e2e/ui-foundation.spec.ts",
+      "registryStartLine": 3783
+    },
+    {
+      "id": "scan-184",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "tests/e2e/ui-foundation.spec.ts",
+      "registryStartLine": 3801
+    },
+    {
+      "id": "scan-185",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "0215a2fba7e62640343bd71647f05478e55512d60169b20515e218abc02a9fd7",
+      "file": "tests/unit/admin-identity-console-projection.test.ts",
+      "registryStartLine": 3819
+    },
+    {
+      "id": "scan-186",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "8c8ec0df22541f310dc81a1056f6a88147fc47f94d9034b230e176b383facbc4",
+      "file": "tests/unit/admin-identity-console-projection.test.ts",
+      "registryStartLine": 3837
+    },
+    {
+      "id": "scan-187",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "46dea54170e65aef93a055ef7c99e4db17f58a12ca5ad5eef25031431de02f8f",
+      "file": "tests/unit/admin-identity-console-projection.test.ts",
+      "registryStartLine": 3855
+    },
+    {
+      "id": "scan-188",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "03558ee228674bd680adba205a303e89fa40295b4816d9bbc2c2f23e986e61e2",
+      "file": "tests/unit/admin-users-cut-conformance.test.ts",
+      "registryStartLine": 3873
+    },
+    {
+      "id": "scan-189",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
+      "file": "tests/unit/admin-users-cut-conformance.test.ts",
+      "registryStartLine": 3891
+    },
+    {
+      "id": "scan-190",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "a29683e2cdbfab2537f01b0aa21ce1c24a1451f68494fc59de39bdbbce049863",
+      "file": "tests/unit/admin-users-cut-conformance.test.ts",
+      "registryStartLine": 3909
+    },
+    {
+      "id": "scan-191",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "registryStartLine": 3927
+    },
+    {
+      "id": "scan-192",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "registryStartLine": 3945
+    },
+    {
+      "id": "scan-193",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/ancillary-charge-permission-boundary.test.ts",
+      "registryStartLine": 3963
+    },
+    {
+      "id": "scan-194",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "541c1e5567e26fa287ee1acdc1a0f4ffd6301afcfbd508f8b6ec5a6693dc07ff",
+      "file": "tests/unit/ancillary-database-controls.test.ts",
+      "registryStartLine": 3981
+    },
+    {
+      "id": "scan-195",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "541c1e5567e26fa287ee1acdc1a0f4ffd6301afcfbd508f8b6ec5a6693dc07ff",
+      "file": "tests/unit/ancillary-database-controls.test.ts",
+      "registryStartLine": 3999
+    },
+    {
+      "id": "scan-196",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "541c1e5567e26fa287ee1acdc1a0f4ffd6301afcfbd508f8b6ec5a6693dc07ff",
+      "file": "tests/unit/ancillary-database-controls.test.ts",
+      "registryStartLine": 4017
+    },
+    {
+      "id": "scan-197",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "541c1e5567e26fa287ee1acdc1a0f4ffd6301afcfbd508f8b6ec5a6693dc07ff",
+      "file": "tests/unit/ancillary-database-controls.test.ts",
+      "registryStartLine": 4035
+    },
+    {
+      "id": "scan-198",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "541c1e5567e26fa287ee1acdc1a0f4ffd6301afcfbd508f8b6ec5a6693dc07ff",
+      "file": "tests/unit/ancillary-database-controls.test.ts",
+      "registryStartLine": 4053
+    },
+    {
+      "id": "scan-199",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/ancillary-settlement-cycle.test.ts",
+      "registryStartLine": 4071
+    },
+    {
+      "id": "scan-200",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/ancillary-settlement-cycle.test.ts",
+      "registryStartLine": 4089
+    },
+    {
+      "id": "scan-201",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "ca878cd9652ac9397050e775a293211d1cb298db0220ff562aff9e5d3ae567a1",
+      "file": "tests/unit/auth-control-plane-foundation.test.ts",
+      "registryStartLine": 4107
+    },
+    {
+      "id": "scan-202",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "c098ee027de41c35fccf57f362eaf375b57b6c68c81bb47d52df9633c634bd33",
+      "file": "tests/unit/auth-control-plane-foundation.test.ts",
+      "registryStartLine": 4125
+    },
+    {
+      "id": "scan-203",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "4e87f90e2ffaac48fcff7f36ad378df16e8b85f098eddc873a120ee1b7db18c7",
+      "file": "tests/unit/auth-control-plane-foundation.test.ts",
+      "registryStartLine": 4143
+    },
+    {
+      "id": "scan-204",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "1c49772a09c06d95a78e9d3d63daf748391d04c843efb7167670fe60957f9c5a",
+      "file": "tests/unit/auth-identity-display-cutover.test.ts",
+      "registryStartLine": 4161
+    },
+    {
+      "id": "scan-205",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "2d98563153598cca97e562f523ff394ca885c63e2c4e0a4eb322c886bdb5a9e3",
+      "file": "tests/unit/auth-identity-display-cutover.test.ts",
+      "registryStartLine": 4179
+    },
+    {
+      "id": "scan-206",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "994268e9168666952fbee47a1a1b9cca199a899209033013e90d8d8e862f101f",
+      "file": "tests/unit/auth-identity-display-cutover.test.ts",
+      "registryStartLine": 4197
+    },
+    {
+      "id": "scan-207",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "1a1626490d749905896768e3bef1892b3de7f15c39415cd653cf7b52b208fe3c",
+      "file": "tests/unit/auth-identity-display-cutover.test.ts",
+      "registryStartLine": 4215
+    },
+    {
+      "id": "scan-208",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "4e029eacc7881f7453f11fabe24d386bbd608a857b6552f4d59b6e9fcdbcce8c",
+      "file": "tests/unit/auth-identity-projections.test.ts",
+      "registryStartLine": 4233
+    },
+    {
+      "id": "scan-209",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "46dea54170e65aef93a055ef7c99e4db17f58a12ca5ad5eef25031431de02f8f",
+      "file": "tests/unit/auth-identity-projections.test.ts",
+      "registryStartLine": 4251
+    },
+    {
+      "id": "scan-210",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "7afdc3a9d1e749abdf21c02b17fc3dd4ce309db2e2b68c6d5c7e61d2ed3afed0",
+      "file": "tests/unit/auth-identity-projections.test.ts",
+      "registryStartLine": 4269
+    },
+    {
+      "id": "scan-211",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "7afdc3a9d1e749abdf21c02b17fc3dd4ce309db2e2b68c6d5c7e61d2ed3afed0",
+      "file": "tests/unit/auth-identity-projections.test.ts",
+      "registryStartLine": 4287
+    },
+    {
+      "id": "scan-212",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "3475e504f59cf667f252dc65885d2c21b7b66cd31091c2ec7b6fa27b99ffd1ee",
+      "file": "tests/unit/auth-identity-projections.test.ts",
+      "registryStartLine": 4305
+    },
+    {
+      "id": "scan-213",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "2d98563153598cca97e562f523ff394ca885c63e2c4e0a4eb322c886bdb5a9e3",
+      "file": "tests/unit/auth-security.test.ts",
+      "registryStartLine": 4323
+    },
+    {
+      "id": "scan-214",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "fb7a8064404657b86a7b3837feb7a5ab8a5d6b325562e77094078498f28ac4cb",
+      "file": "tests/unit/auth-security.test.ts",
+      "registryStartLine": 4341
+    },
+    {
+      "id": "scan-215",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "0a58d74c05825823f7d8e976da1c1ecaa243bab60b8d9955fae67f7bed6b5ff1",
+      "file": "tests/unit/auth-security.test.ts",
+      "registryStartLine": 4359
+    },
+    {
+      "id": "scan-216",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "ee554fdfa8778ee4b6e061b8cf4c2dedd6811efd836d946f18fd9606fa38ff26",
+      "file": "tests/unit/auth-security.test.ts",
+      "registryStartLine": 4377
+    },
+    {
+      "id": "scan-217",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "76ea3a887e4785d3caaecb71fdc335c66926a501a0e2168e77960a41fe83af65",
+      "file": "tests/unit/auth-security.test.ts",
+      "registryStartLine": 4395
+    },
+    {
+      "id": "scan-218",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "4e87f90e2ffaac48fcff7f36ad378df16e8b85f098eddc873a120ee1b7db18c7",
+      "file": "tests/unit/auth-security.test.ts",
+      "registryStartLine": 4413
+    },
+    {
+      "id": "scan-219",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "8a5c2eedd6a5311e3e794073e915e7806c9c03b4a54b819e63aa906fd0627141",
+      "file": "tests/unit/auth-security.test.ts",
+      "registryStartLine": 4431
+    },
+    {
+      "id": "scan-220",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "7c60088998ae25db5488bce0947e29750a0bc68c61569e4233b056ee4b5ed8d2",
+      "file": "tests/unit/auth-security.test.ts",
+      "registryStartLine": 4449
+    },
+    {
+      "id": "scan-221",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
+      "file": "tests/unit/auth-security.test.ts",
+      "registryStartLine": 4467
+    },
+    {
+      "id": "scan-222",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "01710593c2ff1e274caf1742c496a104e709f7415b8cd9f894041812e8210345",
+      "file": "tests/unit/contractor-signing-isolation.test.ts",
+      "registryStartLine": 4485
+    },
+    {
+      "id": "scan-223",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "registryStartLine": 4503
+    },
+    {
+      "id": "scan-224",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
+      "file": "tests/unit/correction-action-permission-boundary.test.ts",
+      "registryStartLine": 4521
+    },
+    {
+      "id": "scan-225",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "53201c380ba125ff7884cd0685e491cc5c9b0d15c4d81a42b7cf38e4919091ac",
+      "file": "tests/unit/cut-core-auth-conformance.test.ts",
+      "registryStartLine": 4539
+    },
+    {
+      "id": "scan-226",
+      "tables": [
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "2d1d4dd69cb242e762723d902f471e7f198b8319ccbda18ae31b49d7c99233df",
+      "file": "tests/unit/cut-core-auth-conformance.test.ts",
+      "registryStartLine": 4557
+    },
+    {
+      "id": "scan-227",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "63e51b11e19b2a9a3303f79c770eb00a850074363eb21e52daca7cc5703b2ebe",
+      "file": "tests/unit/cut-core-auth-conformance.test.ts",
+      "registryStartLine": 4575
+    },
+    {
+      "id": "scan-228",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "2d98563153598cca97e562f523ff394ca885c63e2c4e0a4eb322c886bdb5a9e3",
+      "file": "tests/unit/cut-core-auth-conformance.test.ts",
+      "registryStartLine": 4593
+    },
+    {
+      "id": "scan-229",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "2d98563153598cca97e562f523ff394ca885c63e2c4e0a4eb322c886bdb5a9e3",
+      "file": "tests/unit/cut-core-auth-conformance.test.ts",
+      "registryStartLine": 4611
+    },
+    {
+      "id": "scan-230",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "2d98563153598cca97e562f523ff394ca885c63e2c4e0a4eb322c886bdb5a9e3",
+      "file": "tests/unit/cut-core-auth-conformance.test.ts",
+      "registryStartLine": 4629
+    },
+    {
+      "id": "scan-231",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "541c1e5567e26fa287ee1acdc1a0f4ffd6301afcfbd508f8b6ec5a6693dc07ff",
+      "file": "tests/unit/database-foundation.test.ts",
+      "registryStartLine": 4647
+    },
+    {
+      "id": "scan-232",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "541c1e5567e26fa287ee1acdc1a0f4ffd6301afcfbd508f8b6ec5a6693dc07ff",
+      "file": "tests/unit/database-foundation.test.ts",
+      "registryStartLine": 4665
+    },
+    {
+      "id": "scan-233",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "541c1e5567e26fa287ee1acdc1a0f4ffd6301afcfbd508f8b6ec5a6693dc07ff",
+      "file": "tests/unit/database-foundation.test.ts",
+      "registryStartLine": 4683
+    },
+    {
+      "id": "scan-234",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/database-foundation.test.ts",
+      "registryStartLine": 4701
+    },
+    {
+      "id": "scan-235",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "7afdc3a9d1e749abdf21c02b17fc3dd4ce309db2e2b68c6d5c7e61d2ed3afed0",
+      "file": "tests/unit/database-foundation.test.ts",
+      "registryStartLine": 4719
+    },
+    {
+      "id": "scan-236",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "215de347a8a686d5241404d1263f1d310c8fbf73f55b73416029b795c7088fd8",
+      "file": "tests/unit/equipment-accounting-actor-cutover.test.ts",
+      "registryStartLine": 4737
+    },
+    {
+      "id": "scan-237",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
+      "file": "tests/unit/equipment-accounting-actor-cutover.test.ts",
+      "registryStartLine": 4755
+    },
+    {
+      "id": "scan-238",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "registryStartLine": 4773
+    },
+    {
+      "id": "scan-239",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
+      "file": "tests/unit/escrow-permission-boundary.test.ts",
+      "registryStartLine": 4791
+    },
+    {
+      "id": "scan-240",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "541c1e5567e26fa287ee1acdc1a0f4ffd6301afcfbd508f8b6ec5a6693dc07ff",
+      "file": "tests/unit/evidence-approval-primitives.test.ts",
+      "registryStartLine": 4809
+    },
+    {
+      "id": "scan-241",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "541c1e5567e26fa287ee1acdc1a0f4ffd6301afcfbd508f8b6ec5a6693dc07ff",
+      "file": "tests/unit/evidence-approval-primitives.test.ts",
+      "registryStartLine": 4827
+    },
+    {
+      "id": "scan-242",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "541c1e5567e26fa287ee1acdc1a0f4ffd6301afcfbd508f8b6ec5a6693dc07ff",
+      "file": "tests/unit/evidence-approval-primitives.test.ts",
+      "registryStartLine": 4845
+    },
+    {
+      "id": "scan-243",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "541c1e5567e26fa287ee1acdc1a0f4ffd6301afcfbd508f8b6ec5a6693dc07ff",
+      "file": "tests/unit/evidence-approval-primitives.test.ts",
+      "registryStartLine": 4863
+    },
+    {
+      "id": "scan-244",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "2d95ebeeaed85d38c6880771760f9143ac2a77aa6326266d99dde492c2f0af67",
+      "file": "tests/unit/evidence-approval-primitives.test.ts",
+      "registryStartLine": 4881
+    },
+    {
+      "id": "scan-245",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "7afdc3a9d1e749abdf21c02b17fc3dd4ce309db2e2b68c6d5c7e61d2ed3afed0",
+      "file": "tests/unit/kpi-governance.test.ts",
+      "registryStartLine": 4899
+    },
+    {
+      "id": "scan-246",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "531b2d6fc941bfafabf9421dc7f5e48eb0c3b1db4effd337bc7778b70903d8c0",
+      "file": "tests/unit/legal-lifecycle-operations.test.ts",
+      "registryStartLine": 4917
+    },
+    {
+      "id": "scan-247",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "e10d9edd6c69236bda5a8713df431857fc8b3913ffc919bde95f43950be9a4f6",
+      "file": "tests/unit/legal-management-rls.test.ts",
+      "registryStartLine": 4935
+    },
+    {
+      "id": "scan-248",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "08d5f90511072b509145a80f77785e52074ae8cf3d1b8124466e78ff5a6cdae8",
+      "file": "tests/unit/recipient-resolution-cutover.test.ts",
+      "registryStartLine": 4953
+    },
+    {
+      "id": "scan-249",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "7afdc3a9d1e749abdf21c02b17fc3dd4ce309db2e2b68c6d5c7e61d2ed3afed0",
+      "file": "tests/unit/recipient-resolution-cutover.test.ts",
+      "registryStartLine": 4971
+    },
+    {
+      "id": "scan-250",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "registryStartLine": 4989
+    },
+    {
+      "id": "scan-251",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
+      "file": "tests/unit/settlement-permission-boundary.test.ts",
+      "registryStartLine": 5007
+    },
+    {
+      "id": "scan-293",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/auth-security.test.ts",
+      "registryStartLine": 5335
+    },
+    {
+      "id": "scan-270",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "registryStartLine": 5353
+    },
+    {
+      "id": "scan-271",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
+      "file": "tests/unit/escrow-disbursement-reversal.test.ts",
+      "registryStartLine": 5371
+    },
+    {
+      "id": "scan-272",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "registryStartLine": 5389
+    },
+    {
+      "id": "scan-273",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
+      "file": "tests/unit/lifecycle-transition.test.ts",
+      "registryStartLine": 5407
+    },
+    {
+      "id": "scan-274",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "registryStartLine": 5425
+    },
+    {
+      "id": "scan-275",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
+      "file": "tests/unit/rob-escrow-interest-reversal-netting.test.ts",
+      "registryStartLine": 5443
+    },
+    {
+      "id": "scan-278",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "registryStartLine": 5497
+    },
+    {
+      "id": "scan-279",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
+      "file": "tests/unit/rob-validation-guards-2.test.ts",
+      "registryStartLine": 5515
+    },
+    {
+      "id": "scan-282",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "registryStartLine": 5569
+    },
+    {
+      "id": "scan-283",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
+      "file": "tests/unit/rob-validation-guards-hardening.test.ts",
+      "registryStartLine": 5587
+    },
+    {
+      "id": "scan-286",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "registryStartLine": 5641
+    },
+    {
+      "id": "scan-287",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
+      "file": "tests/unit/rob-validation-guards.test.ts",
+      "registryStartLine": 5659
+    },
+    {
+      "id": "scan-288",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "registryStartLine": 5677
+    },
+    {
+      "id": "scan-289",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "registryStartLine": 5695
+    },
+    {
+      "id": "scan-290",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/settlement-tractor-payment-linkage.test.ts",
+      "registryStartLine": 5713
+    },
+    {
+      "id": "scan-292",
+      "tables": [
+        "password_reset_tokens"
+      ],
+      "sqlSha256": "fde105782a07daefd12bc7b80e39fb81c52ced5add694423ff12ba2ecf864b5b",
+      "file": "tests/unit/auth-control-plane-foundation.test.ts",
+      "registryStartLine": 5749
+    },
+    {
+      "id": "scan-294",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "registryStartLine": 5768
+    },
+    {
+      "id": "scan-295",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "registryStartLine": 5786
+    },
+    {
+      "id": "scan-296",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/purchase-credit-rr061.test.ts",
+      "registryStartLine": 5804
+    },
+    {
+      "id": "scan-297",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "92d629ecf066dbd7b7ad72d7c1852d20d050d06553dd88568d0079b006f32857",
+      "file": "tests/e2e/contractor-portal.spec.ts",
+      "registryStartLine": 5822
+    },
+    {
+      "id": "scan-299",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "541c1e5567e26fa287ee1acdc1a0f4ffd6301afcfbd508f8b6ec5a6693dc07ff",
+      "file": "tests/unit/datatruck-import-state.test.ts",
+      "registryStartLine": 5857
+    },
+    {
+      "id": "scan-301",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "5959b2dc63597edacaf67a23f6a5b3218019dc3375272ce2111711297d2fb27c",
+      "file": "tests/e2e/accessibility-management.spec.ts",
+      "registryStartLine": 5892
+    },
+    {
+      "id": "scan-302",
+      "tables": [
+        "users",
+        "mfa_enrollments"
+      ],
+      "sqlSha256": "1ea572e1990820f2d7f1451b7898c7c2d90c034b90eb5b14a1d53dcd8334171a",
+      "file": "tests/e2e/accessibility-management.spec.ts",
+      "registryStartLine": 5910
+    },
+    {
+      "id": "scan-303",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "34e25edc736965acec0113b42deb4eed5af180007bd4cc35d8bdcf651dccfc99",
+      "file": "tests/e2e/accessibility-management.spec.ts",
+      "registryStartLine": 5928
+    },
+    {
+      "id": "scan-327",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "registryStartLine": 6360
+    },
+    {
+      "id": "scan-328",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
+      "file": "tests/unit/escrow-interest-concurrency.test.ts",
+      "registryStartLine": 6378
+    },
+    {
+      "id": "scan-365",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "25f316074b9959089f0b654f199941d6fcca721873430535b094e41c943c12b4",
+      "file": "tests/unit/escrow-posting-batch-source-unique-binding.test.ts",
+      "registryStartLine": 7032
+    },
+    {
+      "id": "scan-366",
+      "tables": [
+        "auth_sessions"
+      ],
+      "sqlSha256": "db25acd3586f416537c8a73b4001a7b790d805a66778168e9e0730c296e35ee5",
+      "file": "tests/unit/escrow-posting-batch-source-unique-binding.test.ts",
+      "registryStartLine": 7050
+    },
+    {
+      "id": "scan-373",
+      "tables": [
+        "users"
+      ],
+      "sqlSha256": "cd665ea2fc8ffade105a5aaae0f38a39a453c50ecee4fa3a809231ee9b4c32a0",
+      "file": "tests/unit/performance-trailing-window-contract.test.ts",
+      "registryStartLine": 7140
+    }
+  ]
+}
