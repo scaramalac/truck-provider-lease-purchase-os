@@ -29,7 +29,7 @@ test('owner can search, preview, download, assemble, and inspect legal decision 
   await expect(page.getByRole('link', { name: 'Independent Contractor Operating Agreement' })).toBeVisible();
 
   await page.locator('input[name="q"]').fill('security escrow');
-  await page.getByRole('button', { name: 'Search' }).click();
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Security Escrow Agreement' })).toBeVisible();
   await page.getByRole('link', { name: 'Security Escrow Agreement' }).click();
   await expect(page.getByRole('heading', { name: 'Security Escrow Agreement' })).toBeVisible();

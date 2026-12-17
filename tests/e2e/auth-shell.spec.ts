@@ -92,7 +92,7 @@ test('owner can sign in, enroll MFA, and inspect genuine synthetic foundation sh
 test('unauthenticated protected page redirects to login', async ({ page }) => {
   await page.goto('/dashboard');
   await page.waitForURL(/login/);
-  await expect(page.getByText('Sign in to the Phase 2 foundation')).toBeVisible();
+  await expect(page.getByText('Production enrollment, binding execution, financial posting, escrow movement, and live integrations remain disabled.')).toBeVisible();
 });
 
 
@@ -305,6 +305,8 @@ test('legal approver can record evidence-backed approval without unlocking missi
   await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
   await page.getByRole('button', { name: 'Confirm MFA' }).click();
   await page.waitForURL(/lease-agreements/);
+  await expect(page.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/lease-agreements');
+  await expect(page.locator('aside a').first()).toHaveAttribute('href', '/lease-agreements');
 
   await page.goto('/compliance');
   const launchApprovalForm = page.locator('form:has(select[name="launchGateId"])');
