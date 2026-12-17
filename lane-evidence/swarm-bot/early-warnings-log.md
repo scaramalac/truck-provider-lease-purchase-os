@@ -76,3 +76,9 @@
 ## 2026-12-17T08:56:25.329Z
 - INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-17T08:35:42.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+
+## 2026-12-17T09:01:45.106Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-17T08:41:34.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- WARNING: `viktor` entered idle (was active), age 21m, last activity 2026-12-17T08:40:07.000Z; assignment: Independent wave verification; note stale heavy-green caveat

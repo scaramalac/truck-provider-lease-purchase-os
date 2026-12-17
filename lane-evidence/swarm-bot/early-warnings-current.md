@@ -1,12 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-17T08:56:25.329Z)
+# SWARM BOT early warnings — current (2026-12-17T09:01:45.106Z)
 
 Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-17T08:35:42.000Z |
-| warning | cto | idle | 44m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T08:12:05.000Z |
-| critical | security-reviewer | no-signal | 2h 21m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-17T08:41:34.000Z |
+| critical | security-reviewer | no-signal | 2h 26m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-17T08:40:07.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 touched validation-surface-touch during active freeze without detected ratification: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
