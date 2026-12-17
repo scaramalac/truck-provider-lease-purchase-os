@@ -17,6 +17,16 @@ If access is denied, the `/forbidden` page means the authenticated account lacks
 
 Navigation is permission-filtered. A user sees only modules authorized by assigned roles.
 
+Phase 9 redesigned the shell as a premium responsive SaaS workspace:
+
+- use the collapsible categorized sidebar for Executive Intelligence, Contractors and Operations, Financial Management, Legal and Compliance, and Platform Administration;
+- use breadcrumbs and the workspace search/button or `Ctrl+K`/`Cmd+K` command palette for navigation;
+- use the theme control for light, dark or system mode; the selection persists locally;
+- large operational tables provide search, column filters, sorting, pagination, column visibility, sticky headers and local layout preferences without changing the underlying permission-gated records;
+- consequential reversal, cancellation or termination actions display confirmation dialogs before submission;
+- nonbinding contractor dispute descriptions are autosaved only in the current browser tab and are removed after valid submission;
+- mobile layouts preserve access to important financial and contractual information, sometimes through horizontally scrollable table regions rather than hiding it.
+
 | Module | Implemented use |
 |---|---|
 | Executive Dashboard | synthetic record counts, configuration/version status, integration status, launch gates, module implementation status, unread notifications |
@@ -116,7 +126,7 @@ Synthetic records are labeled synthetic. `insufficient_data` means the system do
 
 ## 12. Management UAT walkthrough
 
-Open **Management UAT** in the navigation. The page provides a 16-step interactive walkthrough covering contractor creation, equipment registration, program selection, transaction configuration, populated agreement generation, optional services, profitability scenarios, synthetic freight import, settlement, escrow/reserve activity, maintenance, disputes, payoff/completion, title milestones, KPIs and exports.
+Open **Management UAT** in the navigation. The page provides a 17-step interactive walkthrough covering contractor creation, equipment registration, program selection, transaction configuration, populated agreement generation, optional services, profitability scenarios, synthetic freight import, settlement, escrow/reserve activity, maintenance, disputes, payoff/completion, title milestones, KPIs and exports.
 
 Use the included synthetic fixture at `/uat/synthetic-datatruck-freight-uat.csv` for the freight-import step. It creates only synthetic contractor, truck, assignment and freight records. The UAT page intentionally omits passwords and MFA secrets; use administrator-provisioned test credentials from the approved local secret store. The browser checklist is a convenience only and is not server-side approval evidence.
 
