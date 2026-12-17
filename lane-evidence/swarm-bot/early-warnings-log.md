@@ -497,3 +497,7 @@
 
 ## 2026-12-17T14:26:10.634Z
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+
+## 2026-12-17T14:36:25.215Z
+- WARNING: `pluto` entered idle (was active), age 23m, last activity 2026-12-17T14:13:06.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-17T14:15:30.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
