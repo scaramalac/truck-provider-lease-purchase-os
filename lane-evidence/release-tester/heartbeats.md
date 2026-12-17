@@ -119,3 +119,7 @@
 - Production CLI non-optional loading with live byte-exact re-derivation; positive controls prove the dead control is now live (missing cross-reference fails through real CLI path).
 - Verification incident IS evidence: CRLF byte mutation during patch application fired the staleness control unprompted — non-vacuity proven environmentally.
 - Review requested: pluto + one of angel/alva/viktor; semantic focus = canon mapping rationales.
+
+## 2026-12-17T14:50Z — watch posture; G24 repair reviews in flight
+- Alva claimed second review (`488e9435`); arsen shape-reviewed no-objection. Awaiting pluto primary + alva verdicts.
+- No lane action available while reviews execute — batch inclusion decision follows review outcomes.
