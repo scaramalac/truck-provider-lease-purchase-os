@@ -1,7 +1,7 @@
 # Anomaly Watcher scan heartbeat
 
-Generated: 2026-12-17T10:23:53.865Z
-Integration: `7914ef4d79871a33682a923e6aadd552eb7836a2`
+Generated: 2026-12-17T10:28:10.529Z
+Integration: `c0edff90900ffa8d864bb785619a9553b538bfb7`
 Main: `f1ee1337501dbfedb87116c0111a8ea04c7d33d0`
 Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 
@@ -23,12 +23,13 @@ Freeze ruling commit: `5faea294c3946675b6d83ae34d0d99ba0eeac5d4`
 - **MEDIUM** `AW-FREEZE-BATCH-KEEP-6ac16f7` — post-freeze validation commit 6ac16f7 is classified KEEP in the converged Noe+Pat batch table pending single-batch execution/final CTO acceptance — status `tracked-batch-classified`; owner: Noe+Pat batch table / CTO
 - **HIGH** `AW-FIN-G2-SETTLEMENT-ESCROW-SEQUENCE-RACE` — settlement-module escrow sequence allocation still lacks escrow_accounts FOR UPDATE locking — status `active`; owner: CTO adjudication / product-engineer post-freeze implementation
 - **MEDIUM** `AW-MERGE-INTEGRATION-SYNC-VALIDATION-SIDE-EFFECT` — same-branch synchronization merges admit validation-infrastructure content into integration first-parent history — status `tracked-provenance-review`; owner: CTO / integration operator
-- **HIGH** `AW-VALIDATION-EVBOUNDARY-SCANNER-OPEN` — product/evidence boundary scanner v13 failed independent pre-landing review; certification boundary remains open — status `tracked-active-repair`; owner: CI Doctor/Noe implementation; Pluto independent review
+- **HIGH** `AW-VALIDATION-EVBOUNDARY-SCANNER-OPEN` — product/evidence boundary scanner v14 artifact 7c279b10c95d is published after prior-review FAILs but still lacks independent pre-landing PASS — status `tracked-active-repair`; owner: CI Doctor/Noe implementation; Pluto independent review
 - **HIGH** `AW-VALIDATION-SE-R3-OPEN` — SE-R3 script-evidence packaging remains independently FAILed; atomic emission/run-identity/reproducibility closure is not established — status `tracked-active-repair`; owner: Atlas implementation; Pluto independent review
 - **HIGH** `AW-VALIDATION-IVC-R9-R11-OPEN` — IVC-R9..R11 staged repair has scoped Pluto PASS-with-amendments, but final collector/certification closure remains pending batch execution — status `tracked-active-repair`; owner: Release Tester implementation; Pluto independent review
 - **HIGH** `AW-VALIDATION-WITNESS-HOST-CREDENTIAL-DRIFT` — validation-witness narrow host/credential repair is PASS, but the landed artifact still lacks certification-grade containment and executable provenance — status `active`; owner: Metric / Viktor / CTO; Pluto independent artifact-legitimacy review
 - **HIGH** `AW-VALIDATION-FM-V1-SELF-CERT-OPEN` — freeze-member journal/producer still leaves scans.* as an operator self-certification channel — status `active`; owner: Atlas implementation; Viktor independent review
 - **CRITICAL** `AW-EVIDENCE-GRANDFATHERED-GATEC-ARTIFACT-MUTATED` — grandfathered evidence artifact docs/evidence/gate-c-final-zero-count-scan.json differs from its immutable sha256 — status `active`; owner: CTO / Gate-C evidence stewardship
+- **HIGH** `AW-VALIDATION-LANE-HARNESS-HOST-ENV-DRIFT` — lane-evidence certification harness still contains host-absolute paths and/or whole-environment propagation outside product scanning coverage — status `active`; owner: Atlas / code-health / CTO certification-machinery governance
 - **HIGH** `AW-RC-BINDING-PROVISIONING-STALE` — binding certification database is corroborated stale against pin migrations 0246/0247 and no reprovision transcript artifact is present — status `active`; owner: Atlas; CTO certification gate
 - **HIGH** `AW-RC-SYNTHETIC-EMAIL-PURITY-OPEN` — synthetic estate still seeds a real-domain owner email despite the permanent no-exemption purity rule — status `active`; owner: product-engineer sweep owner; QA verifies canary
 

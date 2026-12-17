@@ -880,6 +880,30 @@ function scanGrandfatheredArtifacts(ref) {
   }
 }
 
+
+function scanLaneEvidenceHarnessIntegrity(ref) {
+  const harnessRoots = ['lane-evidence/atlas/uat-execution/harness'];
+  const hostPathHits = gitGrepAt(ref, 'C:/Users/', harnessRoots);
+  const fullEnvironmentHits = gitGrepAt(ref, 'env:\\s*(\\{\\s*\\.\\.\\.process\\.env|process\\.env)', harnessRoots);
+  const noeCorrection = readFileAt(ref, 'lane-evidence/noe/atlas-9eec9ca4-freeze-violation-report-correction-2026-12-17.md') || '';
+  const governanceGapCanon = noeCorrection.includes('certification-machinery governance defect') && noeCorrection.includes('lane-evidence');
+  if (hostPathHits.length || fullEnvironmentHits.length) upsertFinding({
+    id: 'AW-VALIDATION-LANE-HARNESS-HOST-ENV-DRIFT',
+    class: 'validation-evidence', severity: 'high', status: 'active',
+    title: 'lane-evidence certification harness still contains host-absolute paths and/or whole-environment propagation outside product scanning coverage',
+    owner: 'Atlas / code-health / CTO certification-machinery governance', refs: { integration: ref },
+    evidence: {
+      hostPathHits,
+      fullEnvironmentHits,
+      governanceGapCanon,
+      noeCorrection: 'lane-evidence/noe/atlas-9eec9ca4-freeze-violation-report-correction-2026-12-17.md',
+      boundary: 'lane-evidence is unrestricted by hard freeze, but executable machinery there is not thereby certification-legitimate; Pluto/Noe identify the scanning governance gap'
+    },
+    recommendedAction: 'Classify legacy rehearsal harness versus binding machinery. Binding machinery must use explicit operator-supplied configuration, narrow environment, executable provenance, and mechanical scan coverage for lane-evidence executables before any certification reliance.'
+  });
+  else positive('lane-harness-no-host-env-tripwires', 'lane-evidence Atlas harness has no mechanical C:/Users host-path or whole-process-environment tripwires', { governanceGapCanon });
+}
+
 function scanBindingRcState(ref) {
   const ctoAdjudication = readFileAt(ref, 'lane-evidence/cto/binding-rc-blocker-adjudication-2026-12-17.md') || '';
   const viktorVerification = readFileAt(ref, 'lane-evidence/viktor/rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md') || '';
@@ -1165,6 +1189,7 @@ scanForbiddenPatterns(tips.integration);
 scanMergeShape(tips);
 scanValidationState(tips.integration);
 scanGrandfatheredArtifacts(tips.integration);
+scanLaneEvidenceHarnessIntegrity(tips.integration);
 scanBindingRcState(tips.integration);
 scanSharedWorktreeObservation();
 if (!isAncestor(freezeCommit, tips.integration)) upsertFinding({
