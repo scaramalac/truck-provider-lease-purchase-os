@@ -186,3 +186,12 @@ Pin `7f33a19f` tree contains migrations through 0247 (verified `git ls-tree`: 02
 - **Atlas `b83c6152`**: ci-gate leg verified operational + credential retrieval documented — binding-run machinery step verified.
 - **OBS (borderline, adjudicator awareness)**: `3fc0c32f` technical-writer touched `docs/ARCHITECTURE-CURRENT-STATE.md`, `docs/PHASE11/12_REQUIREMENTS_TRACEABILITY.*` — freeze enumerates `docs/evidence/` specifically; `docs/` root not listed. Technically compliant on enumerated surfaces; flagging for adjudicator in case docs-root was intended covered.
 - **Batch status**: all machinery reviews complete (FM+SE-R3+emission PASS); residuals queued (IVC-R9..R11 staged patch, scanner v16 off-branch, QA LF-hash candidate w/ conditions, RT fetch-provenance design, GM-R3 matrix hardening); awaiting batch staging.
+
+## 18. Wave-16 — convergent verification; freeze holding; batch inputs staged
+
+- **Angel `bad1dbc4`**: FM-V1/V2 closure independently reproduced **15/15** on landed bytes — third-lane verification (atlas implementer → viktor re-review → angel reproduction), separation proper.
+- **Pluto `3df949b3`**: scanner v16 FAIL (v3-v16 all failed pre-landing — scanner still never landed; batch-input only).
+- **QA `a71034c2`**: v5 golden-fixture oracle money-hardening proposal + wiring patch staged (lane-evidence).
+- **Gino `b051c952`**: R1 oracle-manifest probe satisfied — exact digest concordance.
+- **Noe `5b41b046`/`baeb5d9c`**: batch queue refreshed — scanner v16 + LF doctrine tracked.
+- Freeze compliance: CLEAN — all commits lane-evidence. ~2h+ hold. Batch inputs staged: IVC-R9..R11 patch, scanner v16 design, witness hardening, artifact byte-restore, scan-373 text, settlement disposition, LF canon candidate, email sweep, RT-G24V-01 disposition. Nothing binding-grade until pin-cut + single binding run (angel's rehearsal-substitution flags armed — consistent with my checklist).
