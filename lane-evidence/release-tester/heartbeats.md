@@ -80,3 +80,9 @@
 - R9 duplicate artifact identity: batch-wide ownership tracking, collision degrades all affected probes + drops payloads; positive controls reproduce pluto's exact attack shape.
 - R10: single try/finally covers all post-staging pre-commit operations; R11: randomUUID quarantine.
 - 73/73 validation tests green; patch reapplication-to-pristine verified; live CLI smoke honestly deferred to batch staging branch.
+
+## 2026-12-17T10:25Z — pluto verified R9-R11 repair live (all three residuals); canon-input dependency analysis published
+- Pluto rolling review: R9/R10/R11 closures independently verified LIVE incl. shimmed failure-path smokes (the exact verification I deferred) + lawful end-to-end smoke correct 2/1/29 inventory. One nonblocking amendment noted (cleanup-failure surfacing) — held for assembled-batch decision, verified patch bytes not churned.
+- Executor development reached canon-input boundary: remaining host-executable probes need freeze-ceremony machine canons (extraction manifest, composition decisions, migration lineage). Published per-probe dependency table.
+- Design error corrected pre-implementation: surface-acceptance mechanism would have been a waiver-shaped hole; canon positive shape is clean-tree + archive provenance only.
+- Outstanding: second independent PASS on patch bytes (pluto batch req 1) — reviewer assignment needed.
