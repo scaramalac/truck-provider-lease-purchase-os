@@ -29,10 +29,11 @@ Then these artifacts applied in order, each `git apply --check` + forward apply 
 10. `synthetic-email-universal-sweep-v2-2026-12-17.patch` — `cf9ab0dc27b51a816938cf16c3e48f0faaf44c2574489172e9f4905620937431`
 11. `synthetic-email-matrix-repin-companion-2026-12-17.patch` — `f4d36048c03498be942895908606338515869574b7c47cd38376a05dda0dca13`
 12. `settlement-matrix-line-repin-companion-2026-12-17.patch` — `06e45ee8b2f91f3e4fcb5476416978b9251a0860d11c58ea03d80793aa3f7292`
+13. `gatec-registry-synthetic-email-repin-companion-2026-12-17.patch` — `d2b7684f06cbf67593b70259ac8c07964cfbeee55a6128f0efcfb8373683f2f6`
 
 ## Results on the scratch composed tree
 
-- focused matrix/rollup: PASS, 81/81;
+- focused matrix/rollup before the later Gate-C registry companion: PASS, 81/81; after adding that companion, focused nonproduction+matrix+rollup: PASS, 98/98;
 - focused Gate-C scan validation + matrix after byte restore: PASS, 30/30;
 - `npm run typecheck`: PASS, exit 0;
 - `npm run validate:migration-list`: PASS, dynamic reconciliation conformant, 244 migrations, canonical manifest sha256 `aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81`;
@@ -44,6 +45,6 @@ Then these artifacts applied in order, each `git apply --check` + forward apply 
 
 1. Scanner green is only the current narrow v2 scanner signal, not adversarial-completeness evidence.
 2. This rehearsal does not supply DB-backed execution, exact-SHA heavy validation, exact pack collection, interference-exclusion witnesses, final arrangement-helper audit, or binding-run evidence.
-3. The settlement matrix line re-pin companion is mandatory in this composition. Without it, the matrix fails with correction-action call-site/dynamic-exception drift.
+3. The settlement matrix line re-pin companion is mandatory in this composition. Without it, the matrix fails with correction-action call-site/dynamic-exception drift. The Gate-C registry synthetic-email re-pin companion is also mandatory when sweep+hash-only compose: without it, nine exact SQL hash registrations become stale/unmatched.
 4. Technical Writer documentation changes landed after the approximate base; they do not overlap the patch surfaces mechanically, but final exact-tree validation must use the true final base.
 5. `npm run validate:gate-c-scan` is meaningful only against a generated exact immutable implementation worktree artifact and expected commit. The scratch archive is not a git commit/worktree, so its default no-input failure mode is methodological non-evidence and was not counted as a product failure. Final staging must run the real generator/validator path exactly.

@@ -9,15 +9,16 @@ Designated preparer: **Release Tester**, because that lane already verified its 
 1. ARMAN-CN-4 v2 second independent PASS for patch `3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb`.
 2. Synthetic-email sweep v2 + matrix re-pin pair independent re-review PASSes sufficient under reviewer-claim doctrine; QA has claimed second review. Evidence must not rely on the FAILed validator as a certified control.
 3. Settlement matrix line re-pin companion second independent PASS for patch `06e45ee8b2f91f3e4fcb5476416978b9251a0860d11c58ea03d80793aa3f7292` (Pluto first PASS `9d94b173` exists).
-4. No unresolved CTO scope item: scanner/GM-R3/V5 oracle are final deferred/out of primary batch.
-5. Current integration base synchronized immediately before staging; any product/docs surface drift after preflight invalidates the rehearsal for exact-byte purposes.
+4. Gate-C registry synthetic-email re-pin companion independent review for patch `d2b7684f06cbf67593b70259ac8c07964cfbeee55a6128f0efcfb8373683f2f6`.
+5. No unresolved CTO scope item: scanner/GM-R3/V5 oracle are final deferred/out of primary batch.
+6. Current integration base synchronized immediately before staging; any product/docs surface drift after preflight invalidates the rehearsal for exact-byte purposes.
 
 ## Staging composition order
 
 On a new staging branch from exact current integration tip:
 
 1. restore immutable Gate-C artifact bytes from canonical object `ba2726a93e6a5ff60caabfe7f7d1e3e265e7901b:docs/evidence/gate-c-final-zero-count-scan.json`; verify sha256 exactly `dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5`;
-2. apply the 12 artifacts in the exact order recorded in `lane-evidence/noe/batch-composition-preflight-2026-12-17.md`;
+2. apply the 13 artifacts in the exact order recorded in `lane-evidence/noe/batch-composition-preflight-2026-12-17.md`;
 3. stop immediately on any apply/check/hash mismatch; do not improvisation-fix content inside staging;
 4. produce a machine-readable artifact inventory mapping every patch sha256 to applied file list and post-apply blob hashes.
 
