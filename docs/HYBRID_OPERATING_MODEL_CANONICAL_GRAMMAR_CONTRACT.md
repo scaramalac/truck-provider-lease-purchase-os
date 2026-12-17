@@ -1,6 +1,6 @@
 # Hybrid Operating Model Canonical Grammar Contract
 
-**Status:** G1 design contract, v0.1 — queued off-integration hardening candidate.
+**Status:** G1 design contract, v0.2 — queued off-integration hardening candidate responsive to Compliance DS2-R1, DS2-R2, and DS2-R4.
 **Date:** 2026-12-17 UTC
 **Lane:** software-factory / domain architecture
 **Companion contracts:** source-envelope/import, canonical entity topology, and dimension snapshot resolver candidates
@@ -28,6 +28,7 @@ Initial versions:
 | Canonical identity profile | `HS-ID-1` |
 | External source-key normalization profile family | `HS-SRCKEY-NORM-1` |
 | Controlled vocabulary registry | `HS-VOCAB-1` |
+| Structured scope reference grammar | `HS-SCOPE-1` |
 | Provenance/data-classification registry | `HS-PROVENANCE-1` |
 | Exact money/measurement profile | `HS-UNITS-1` |
 | Artifact/review requirement matrix | `HS-ARTIFACT-MATRIX-1` |
@@ -38,7 +39,7 @@ Rules:
 1. Unsupported, missing, malformed, or mismatched grammar versions fail closed.
 2. Grammar versions are immutable once used for evidence. Corrections create a new version with explicit supersession and migration/restatement policy.
 3. Producer-supplied hashes, normalization claims, vocabulary versions, or grammar versions are inputs to verify, never proof by themselves.
-4. Cross-implementation disagreement in canonical bytes, digests, timestamps, normalized keys, or controlled-vocabulary interpretation fails closed.
+4. Cross-implementation disagreement in canonical bytes, digests, timestamps, normalized keys, structured scope identity, or controlled-vocabulary interpretation fails closed.
 5. Grammar-version changes never silently rewrite historical evidence. Restatement is a separate versioned projection.
 
 ## 2. Canonical serialization and hashing — `HS-CANON-JSON-1`
@@ -273,13 +274,48 @@ Rules:
 3. Retired keys remain in lineage and are not deleted.
 4. Exact source-key idempotency is distinct from cross-key real-world identity resolution. Cross-key party/worker/equipment/arrangement identity requires governed evidence and remains unresolved or conflicted when ambiguous.
 
-## 6. Controlled vocabulary registry — `HS-VOCAB-1`
+## 6. Controlled vocabulary registry and structured scope grammar — `HS-VOCAB-1` / `HS-SCOPE-1`
+
+### 6.1 Versioned registry artifact
+
+`HS-VOCAB-1` is not a requirement shell. The initial logical registry is the exact machine-readable artifact:
+
+`docs/HYBRID_OPERATING_MODEL_CONTROLLED_VOCABULARY_REGISTRY.json`
+
+Registry identity for this candidate:
+
+| Property | Value |
+|---|---|
+| registry version | `HS-VOCAB-REG-2026-12-17.v1` |
+| registry schema version | `HS-VOCAB-REGISTRY-SCHEMA-1` |
+| canonical LF/git-blob SHA-256 | `302fa118d098dbc947a23e2528f8714440bc62099631cd5adadbb9f87d2d8dba` |
+| canonical LF/git-blob bytes | `164680` |
+| canonical JSON SHA-256 under `HS-CANON-JSON-1` | `085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931` |
+| canonical JSON bytes | `109645` |
+| status | active design-candidate registry |
+
+The registry artifact is normative for initial values. It defines, for every controlled type and initial value: semantic meaning, valid use context, owning control plane, active/deprecated state, introduction version, deprecation/supersession fields, unknown-value handling, logical-vs-physical representation rules, change control, migration/restatement policy, raw-external-value preservation, and digest participation.
+
+Rules:
+
+1. The registry artifact is immutable once evidence uses it. Any semantic addition, deprecation, renaming, ownership change, or scope change creates a new registry version with explicit supersession and restatement policy.
+2. Logical registry values are controlled concepts. Physical strings are only lossless encodings of those exact logical values. Display labels, localized text, external IDs, and free text are never canonical controlled meaning.
+3. Unregistered values fail closed for canonical use unless the exact controlled type defines an explicit unknown/unresolved fallback. Even then, the raw external value may be preserved only in restricted source lineage where lawful and must not acquire canonical meaning.
+4. Deprecated values remain interpretable for historical evidence only as declared by the registry. They are invalid for new writes unless the superseding registry expressly permits them.
+5. Registry version and canonical JSON digest participate in fact identity, artifact references, resolver digest inputs, derivation digest inputs, access projections, and snapshot digest inputs wherever controlled meaning affects output.
+6. Repository presentation formatting of the JSON artifact is not itself the canonical JSON digest input. The canonical JSON digest is independently recomputed over the schema object under `HS-CANON-JSON-1`; the canonical LF/git-blob digest separately identifies the exact repository artifact bytes.
+7. No implementation may scatter TypeScript unions, database labels, UI labels, or provider strings as a parallel vocabulary registry. Physical enum/check-constraint generation must derive from the exact registry version or fail closed.
+
+### 6.2 Controlled logical types
+
+The initial registry covers at least the following logical types. These types remain distinct even when their physical representation is a string:
 
 ```ts
 type ControlledDimensionKey = string;
 type ControlledFactKind = string;
 type ControlledAssertionKey = string;
 type ControlledReasonCode = string;
+type ControlledPartyIntrinsicKind = string;
 type ControlledPartyCapacity = string;
 type ControlledOverlapRole = string;
 type ControlledProviderKey = string;
@@ -295,38 +331,126 @@ type ControlledEvidenceSourceClass = string;
 type ControlledIdentitySubjectKind = string;
 type ControlledActorAuthorityClass = string;
 type ControlledResolutionPurpose = string;
+type ControlledPopulationKey = string;
 type ControlledScopeKind = string;
 type ControlledDerivationKind = string;
-
-interface ControlledScopeRef {
-  scopeKind: ControlledScopeKind;
-  scopeValue: string;
-  jurisdictionScope: string | null;
-  validFrom: string | null;
-  validThrough: string | null;
-}
+type ControlledArtifactKind = string;
+type ControlledReviewAuthorityClass = string;
+type ControlledOperatingModel = string;
+type ControlledObservedWorkerRelationship = string;
+type ControlledClassificationReviewStatus = string;
+type ControlledPayChannel = string;
+type ControlledRelationshipType = string;
+type ControlledRelationshipDirection = string;
+type ControlledOwnershipType = string;
+type ControlledDecisionIndependenceScope = string;
+type ControlledMeasurementUnit = string;
+type ControlledProvenanceClass = string;
+type ControlledSensitivityClass = string;
+type ControlledActivationGateKind = string;
+type ControlledGateStatus = string;
+type ControlledControlPlane = string;
+type ControlledCapabilityClass = string;
+type ControlledAccessDecision = string;
 ```
-
-These logical types are distinct even when their physical representation is a string. Their permissible values come only from the versioned registry; they are not free-text producer input.
 
 Implementation-grade contracts must use versioned controlled vocabularies rather than uncontrolled raw strings for:
 
 - source systems, source object types, source entity kinds, providers, environments, capability classes;
-- canonical subject kinds, actor kinds, actor authority classes, resolution purposes;
-- dimensions, fact kinds, assertion keys, layer/scope kinds, reason codes;
+- canonical subject kinds, actor kinds, actor authority classes, resolution purposes, access decisions;
+- dimensions, fact kinds, assertion keys, layer/scope kinds, population keys, reason codes;
 - artifact kinds, review authority classes, factual/arrangement/jurisdiction scope classes;
 - operating models, observed worker relationships, classification review statuses, compensation methods/channels;
 - equipment use models, party intrinsic kinds, party capacities/roles, relationship types/directions, ownership types, overlap roles, decision-independence scopes;
 - currencies, measurement units, provenance classes, sensitivity/data-classification classes;
 - activation gate kinds, gate statuses, control-plane ownership classes.
 
+### 6.3 Structured scope reference grammar — `HS-SCOPE-1`
+
+`ControlledScopeRef` is a structured versioned object. It must not contain display names, external IDs, provider labels, or free text as canonical scope targets.
+
+```ts
+type ControlledScopeTarget =
+  | {
+      targetKind: 'canonical_subject';
+      subjectRef: CanonicalSubjectRef;
+    }
+  | {
+      targetKind: 'jurisdiction';
+      jurisdiction: ControlledJurisdictionKey;
+    }
+  | {
+      targetKind: 'population';
+      populationKey: ControlledPopulationKey;
+      populationVersion: string;
+    }
+  | {
+      targetKind: 'fact_class';
+      factKind: ControlledFactKind;
+      assertionKey: ControlledAssertionKey | null;
+    };
+
+interface ControlledScopeRef {
+  scopeVersion: 'HS-SCOPE-1';
+  scopeKind: ControlledScopeKind;
+  targets: ControlledScopeTarget[];
+  jurisdictionScope: ControlledJurisdictionKey | null;
+  validFrom: string | null;
+  validThrough: string | null;
+}
+```
+
+Exact scope-kind cardinality and target rules:
+
+| Scope kind | Target cardinality | Required target shape |
+|---|---:|---|
+| `arrangement` | exactly 1 | `canonical_subject` whose `subjectKind` is `operating_arrangement` |
+| `worker_engagement` | exactly 1 | `canonical_subject` whose `subjectKind` is `worker_engagement` |
+| `asset_arrangement` | exactly 1 | `canonical_subject` whose `subjectKind` is `asset_arrangement` |
+| `party` | exactly 1 | `canonical_subject` whose `subjectKind` is `party` |
+| `artifact` | exactly 1 | `canonical_subject` whose `subjectKind` is `artifact` |
+| `population` | exactly 1 | `population` target with controlled key/version |
+| `jurisdiction` | exactly 1 | `jurisdiction` target with controlled jurisdiction key |
+| `fact_class` | exactly 1 | `fact_class` target with controlled fact kind and optional assertion key |
+| `program` | exactly 1 | `canonical_subject` whose `subjectKind` is `program_enrollment` |
+| `gate` | exactly 1 | `canonical_subject` whose `subjectKind` is `gate_decision` |
+| `composite` | 2 or more | conjunctive composition of otherwise valid targets; no duplicate target identity |
+| `global_tenant` | 0 | tenant-wide scope only |
+| `unscoped_not_applicable` | 0 | permitted only with a governed not-applicable reason/evidence lineage |
+
 Rules:
 
-1. Vocabulary registries are versioned and immutable once evidence uses them.
-2. Unknown/unmapped external values map to explicit `unknown`/quarantine states with the raw value preserved in restricted lineage where lawful; they are never coerced into a canonical meaning.
-3. Deprecated values remain interpretable for historical evidence but are not valid for new writes unless the registry says so.
-4. Vocabulary version participates in digest/replay inputs where it affects meaning.
-5. Raw strings may exist at the ingestion boundary only as untrusted input before controlled-vocabulary validation.
+1. Every target is tenant-enforcing. `CanonicalSubjectRef.organizationId` must equal the enclosing object tenant; population versions and fact-class targets are tenant-neutral definitions but are evaluated only within the enclosing tenant. A `canonical_subject` scope target must have `canonicalId` present; unresolved-subject keys are valid fact subjects where expressly allowed, but they are not valid canonical scope targets because scope identity must be exact.
+2. `scopeKind` determines target cardinality. Missing, extra, duplicate, wrong-kind, wrong-tenant, malformed, or free-text targets fail closed.
+3. Composite scope is conjunctive and deterministic. Targets are canonically ordered by their `HS-CANON-JSON-1` serialized bytes before digesting or comparison; producer order is not evidence.
+4. Population scope is permitted only for versioned controlled populations. It is not a shortcut for arbitrary query text.
+5. Factual scope is controlled by fact kind/assertion key, not by descriptions. Jurisdiction scope uses controlled jurisdiction keys. Artifact, arrangement, engagement, asset, party, program, and gate scopes use canonical subject references.
+6. `jurisdictionScope` is a convenience projection only when the target set implies exactly one jurisdiction; otherwise it is null. It must never contradict a jurisdiction target.
+7. `validFrom`/`validThrough` use `HS-TIME-1` inclusive-start/exclusive-end semantics and the central null-bound registry. They constrain the scope's validity; they do not replace target identity.
+8. Scope digest identity is the SHA-256 over canonical bytes of the full structured `ControlledScopeRef`, including `scopeVersion`, targets, jurisdiction projection, and valid bounds. Two scopes with different target composition are never equivalent merely because their display labels match.
+9. Every artifact, fact, capacity assignment, role occupancy, overlap/layer key, not-applicable decision, gate decision, readiness projection, and resolver digest that uses `ControlledScopeRef` uses this structured grammar. Legacy/free-text scope values are untrusted source evidence only and must be mapped explicitly or quarantined.
+
+### 6.4 Registry digest participation
+
+A versioned object that uses controlled vocabulary must carry:
+
+```ts
+interface ControlledVocabularyUse {
+  registryVersion: string;
+  registryCanonicalJsonSha256: string;
+  grammarVersion: 'HS-VOCAB-1';
+}
+```
+
+The use object does not duplicate all registry content. It proves which immutable registry version controlled interpretation. Missing, mismatched, unsupported, or floating registry identity fails closed.
+
+Exact rules:
+
+1. Source envelopes, versioned facts, capacity/role occupancy facts, derived facts, resolver requests/results, access projections, snapshot digest inputs, and artifact registration/verification records carry `ControlledVocabularyUse` or an exact successor object.
+2. `registryCanonicalJsonSha256` is the canonical JSON digest of the registry artifact, not merely the repository byte digest. Implementations independently recompute it before accepting controlled meaning.
+3. Immutable artifact references may remain exact artifact references without embedding registry use only when the artifact registration/verification record that interprets their controlled kind/scope/review fields carries the exact use object. Artifact verification cannot occur without that binding.
+4. Resolver and derivation digest inputs include registry version and canonical JSON digest wherever controlled meaning affects output. Snapshot replay with a different registry version/digest is a new resolution/restatement, not silent reinterpretation of the original evidence.
+5. Historical evidence retains the registry version/digest under which it was interpreted. Registry migration may create a restatement projection, never silent rewriting.
 
 ## 7. Provenance, sensitivity, access, audit, and retention — `HS-PROVENANCE-1`
 
@@ -468,7 +592,100 @@ Rules:
 
 ## 10. Relationship derivation profile — `HS-REL-DERIVE-1`
 
-Raw source-asserted relationship facts and derived/aggregate relationship facts are distinct.
+Raw source-asserted relationship facts and derived/aggregate relationship facts are distinct. Derived facts are reproducible projections over exact typed input lineage; they are never new evidence and never legal readiness by themselves.
+
+### 10.1 Typed derivation input lineage
+
+```ts
+interface DerivedRelationshipInputRef {
+  organizationId: string;
+  inputKind: 'relationship_evidence' | 'derived_relationship_fact';
+  inputId: string;
+  inputRevision: string;
+  correctionChainId: string;
+  payloadHash: string;
+  artifactRefs: ImmutableArtifactRef[];
+  validFrom: string | null;
+  validThrough: string | null;
+  observedAt: string;
+  subjectPartyId: string;
+  relatedPartyId: string | null;
+  scopeRef: ControlledScopeRef | null;
+  inputDigest: string;
+}
+```
+
+Rules:
+
+1. `inputId` alone is insufficient. Every input carries exact revision, correction-chain identity, payload hash, artifact hash lineage, valid/observation time, tenant, subject/related party, and structured scope identity.
+2. `inputDigest` is independently recomputed as SHA-256 over the `HS-CANON-JSON-1` bytes of the typed input reference fields above, excluding `inputDigest` itself. Producer-supplied input digests are verified, never trusted.
+3. Inputs are canonically ordered by the tuple `(inputKind, inputId, inputRevision, correctionChainId, payloadHash, observedAt)` before digesting. Producer order is not evidence.
+4. Exact duplicate inputs are deduplicated only when every identity field and payload hash match. Same input identity with different payload hash or competing correction lineage is conflict, not deduplication.
+5. If a derived fact is used as input to another derivation, its exact derivation digest and revision participate in the downstream input payload hash/lineage. Recursive or cyclic derivation lineage is invalid.
+
+### 10.2 Versioned derived-output schemas
+
+`derivedValue` is never `unknown` or free-form. It must conform to the schema selected by `derivationKind` and `derivationPolicyVersion`.
+
+```ts
+type DerivedRelationshipValue =
+  | {
+      kind: 'ownership_total_direct_indirect';
+      directBasisPoints: number | null;
+      indirectBasisPoints: number | null;
+      totalBasisPoints: number | null;
+      unknownComponent: boolean;
+      conflictComponent: boolean;
+    }
+  | {
+      kind: 'beneficial_mixed_ownership_summary';
+      beneficialBasisPoints: number | null;
+      mixedBasisPoints: number | null;
+      ownerPartyIds: string[];
+      unknownComponent: boolean;
+      conflictComponent: boolean;
+    }
+  | {
+      kind: 'common_control_projection';
+      commonControlState: 'evidenced' | 'unknown' | 'conflicted' | 'not_applicable';
+      controllingPartyIds: string[];
+      controlledPartyIds: string[];
+    }
+  | {
+      kind: 'circular_chain_detection';
+      circularityState: 'detected' | 'not_detected' | 'unknown';
+      cyclePartyIds: string[];
+    }
+  | {
+      kind: 'matrix_completeness';
+      completenessState: 'complete' | 'incomplete' | 'conflicted' | 'unknown';
+      missingRequiredCellRefs: string[];
+      conflictedCellRefs: string[];
+    }
+  | {
+      kind: 'required_party_class_coverage';
+      coverageState: 'complete' | 'incomplete' | 'conflicted' | 'unknown';
+      missingPartyClasses: ControlledPartyCapacity[];
+      conflictedPartyClasses: ControlledPartyCapacity[];
+    }
+  | {
+      kind: 'independence_summary';
+      independenceScope: ControlledDecisionIndependenceScope;
+      independenceState: 'evidenced_independent' | 'evidenced_not_independent' | 'unknown' | 'conflicted' | 'not_applicable';
+      evidenceFailureReasonCodes: ControlledReasonCode[];
+    }
+  | {
+      kind: 'overlap_role_summary';
+      overlapRoles: ControlledOverlapRole[];
+      overlappingPartyIds: string[];
+      unknownComponent: boolean;
+      conflictComponent: boolean;
+    };
+```
+
+Integer basis points must be exact safe integers. Null means unknown, never zero. Arrays have schema-declared deterministic ordering; party IDs and controlled values are canonically sorted unless the schema explicitly defines another order. Any additional derivation kind requires a new registry/policy version and an exact output schema before use.
+
+### 10.3 Derived relationship fact shape
 
 ```ts
 interface DerivedRelationshipFact {
@@ -476,28 +693,43 @@ interface DerivedRelationshipFact {
   organizationId: string;
   derivationKind: ControlledDerivationKind;
   derivationPolicyVersion: string;
+  vocabularyRegistryVersion: string;
+  vocabularyRegistryDigest: string;
   subjectPartyId: string;
   relatedPartyId: string | null;
+  scopeRef: ControlledScopeRef | null;
   validFrom: string | null;
   validThrough: string | null;
   observedAt: string;
-  inputRelationshipEvidenceIds: string[];
+  inputs: DerivedRelationshipInputRef[];
   inputArtifactRefs: ImmutableArtifactRef[];
-  derivedValue: unknown;
+  derivedValue: DerivedRelationshipValue;
   derivationDigest: string;
   provenanceClass: 'derived_internal';
   sourceLineage: SourceObjectRef[];
 }
 ```
 
-Rules:
+Derivation digest is SHA-256 over the `HS-CANON-JSON-1` bytes of a schema object containing:
 
-1. Derived aggregates include total direct-plus-indirect ownership, beneficial/mixed ownership summaries, common-control conclusions, circular-chain consequences, matrix completeness, and required-party-class coverage.
-2. Derivation digest is `HS-CANON-JSON-1` SHA-256 over the exact input evidence IDs/revisions/artifact hashes, derivation policy/version, valid/observation times, and canonical subject identity.
-3. Raw evidence remains preserved when derived facts are corrected, restated, or superseded.
-4. Circular, conflicting, incomplete, or unreachable chains produce unknown/conflicted/blocked derived states; they never silently resolve to independence.
-5. Raw source rows and derived aggregates are not legal independence, related-party execution permission, or contract-canon readiness by themselves.
-6. Compliance-controlled TP-LP-048/related-party matrix and readiness projections remain the owning path for legal/canon readiness.
+1. tenant, derivation kind, derivation policy version, controlled vocabulary registry version/digest, and grammar versions;
+2. canonical subject/related party identity and structured scope identity;
+3. valid/observation times under `HS-TIME-1`;
+4. canonically ordered typed inputs, including exact input IDs/revisions/correction-chain IDs/payload hashes/artifact hash lineage/input digests;
+5. exact input artifact refs;
+6. the full canonical derived output value selected by the derivation-kind schema;
+7. provenance class and source lineage references.
+
+Because the derived output is part of the digest input, materially different outputs cannot share a digest merely because their inputs match. Digest mismatch, missing output schema, wrong derivation kind, missing input lineage, cyclic derivation, duplicate conflict, or unordered/noncanonical input treatment fails closed.
+
+### 10.4 Derivation semantics
+
+1. Derived aggregates include total direct-plus-indirect ownership, beneficial/mixed ownership summaries, common-control conclusions, circular-chain consequences, matrix completeness, required-party-class coverage, independence summaries, and overlap-role summaries.
+2. Raw evidence remains preserved when derived facts are corrected, restated, or superseded.
+3. Circular, conflicting, incomplete, or unreachable chains produce unknown/conflicted/blocked derived states; they never silently resolve to independence.
+4. Raw source rows and derived aggregates are not legal independence, related-party execution permission, or contract-canon readiness by themselves.
+5. Compliance-controlled TP-LP-048/related-party matrix and readiness projections remain the owning path for legal/canon readiness.
+6. Synthetic non-confidential derivation digest test vectors are required before implementation acceptance. They must include positive reproduction, changed-output digest mismatch, missing-input-revision failure, artifact-hash mismatch, correction-chain conflict, and cyclic-lineage failure.
 
 ## 11. Failure canon
 
@@ -508,12 +740,14 @@ The following fail closed/quarantine unless an explicit reviewed grammar says ot
 - malformed timestamps, mixed timezone semantics, empty intervals, or unregistered null-bound use;
 - malformed/reused/cross-tenant canonical IDs;
 - unnormalized/unknown source-key normalization or provider key reuse conflicts;
-- uncontrolled vocabulary values used as canonical meaning;
+- uncontrolled vocabulary values, unsupported registry versions/digests, or physical labels used as canonical meaning;
+- malformed/free-text/wrong-cardinality/cross-tenant structured scope targets;
 - unitless/floating money or unitless measurements;
 - wrong artifact kind/hash/scope/valid time/reviewer/authority;
 - synthetic/manual/shadow data represented as live/reviewed evidence;
 - dangling/cyclic/conflicting correction or supersession lineage;
 - access outside actor/purpose/tenant/scope entitlement;
+- derivation inputs missing exact revision/hash/artifact/time lineage, derived outputs outside their versioned schema, or derivation digests omitting canonical output;
 - stale persisted projections outside their declared valid/observation time and grammar/policy versions.
 
 ## 12. Validation contract
@@ -524,10 +758,13 @@ The shared grammar layer is not acceptable unless all of the following are true:
 2. Malformed/unsupported canonicalization, tuple, batch metadata, or producer hash disagreement fails closed.
 3. Timestamp normalization, interval boundaries, equal-boundary handling, null-bound registry behavior, and overlap comparisons are reproducible.
 4. External ID normalization profiles, normalization versions, rotation/reuse/retirement, and cross-key identity separation are reproducible.
-5. Unknown/unmapped vocabulary values never acquire canonical meaning silently.
+5. Unknown/unmapped vocabulary values never acquire canonical meaning silently; the exact registry artifact version/digest is machine-visible.
+5A. `G1-VOCAB-REGISTRY-ARTIFACT`: the registry artifact is exact, versioned, semantically defined, owned, digestible, immutable, and participates in downstream identity.
+5B. `G1-SCOPE-REFERENCE-GRAMMAR`: scope targets are structured, typed, tenant-safe, versioned, digestible, and free of display-name/free-text canonical identity.
 6. Money without currency, floating money, unitless measurements, and missing measurements fail closed or remain unknown as specified.
 7. Artifact/review applicability follows the versioned matrix; wrong-kind/reviewerless/unknown-authority/stale/hash-mismatched review artifacts fail closed.
-8. Derived relationship facts carry policy/version/input lineage/digest and never masquerade as raw evidence or legal readiness.
+8. Derived relationship facts carry policy/version/typed input lineage/schema-controlled output/digest and never masquerade as raw evidence or legal readiness.
+8A. `G1-REL-DERIVE-DIGEST-CONGRUENCE`: input revision/hash/artifact/time lineage, canonical derived output, deterministic ordering, correction handling, and digest reproduction are congruent.
 9. Provenance, sensitivity, actor/purpose access, minimum-necessary projection, and audit behavior are machine-visible.
 10. Legal hold, privacy pressure, backup/restore, archival/export, replay, correction, and restatement never mutate historical evidence or falsify lineage.
 
@@ -536,11 +773,11 @@ The shared grammar layer is not acceptable unless all of the following are true:
 Before implementation, CTO/architecture must disposition:
 
 1. final ownership of canonical serialization/hash and control-total grammar;
-2. exact vocabulary registry storage/versioning mechanism;
+2. physical storage/generation mechanism for the exact logical vocabulary registry artifact;
 3. actor/authentication/authorization integration boundaries;
 4. retention durations and jurisdiction-specific privacy/legal-hold policy with Compliance/counsel;
 5. whether canonical IDs are physically UUID columns/text and how legacy IDs are adapted;
-6. controlled layer/scope vocabularies and reason-code ownership across control planes;
+6. final physical layer/scope indexing and reason-code ownership across control planes;
 7. migration ordering/numbering, assigned only by the migration steward after freeze sequencing.
 
 ## 14. Explicit non-goals

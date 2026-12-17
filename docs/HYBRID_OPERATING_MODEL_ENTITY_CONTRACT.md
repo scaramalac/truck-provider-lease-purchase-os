@@ -1,11 +1,11 @@
 # Hybrid Operating Model Canonical Entity Contract
 
-**Status:** G1 design contract, v0.2 — queued off-integration hardening candidate responsive to Compliance ENT-R1 through ENT-R6.
+**Status:** G1 design contract, v0.3 — queued off-integration hardening candidate responsive to Compliance ENT-R1 through ENT-R6 and DS2-R2/DS2-R3.
 **Date:** 2026-12-17 UTC
 **Lane:** software-factory / domain architecture
 **Controlling domain contract:** `docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md` v0.3 candidate
 **Related companion contracts:** `docs/HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md` v0.2 hardening candidate; `docs/HYBRID_OPERATING_MODEL_SNAPSHOT_RESOLVER_CONTRACT.md` v0.2 hardening candidate
-**Shared grammar:** this v0.2 candidate composes `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` for canonical serialization/hash, time/overlap, canonical identity/source-key normalization, controlled vocabularies, provenance/access/audit/retention, exact units, artifact necessity, and asserted-vs-derived relationship grammar.
+**Shared grammar:** this v0.3 candidate composes `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` v0.2 for canonical serialization/hash, time/overlap, canonical identity/source-key normalization, exact controlled vocabulary registry, structured scope references, provenance/access/audit/retention, exact units, artifact necessity, and asserted-vs-derived relationship grammar.
 **Binding posture:** design-only. This document authorizes no schema migration, database DDL, product-code implementation, resolver implementation, production activation, payroll execution, settlement posting, contract generation, worker classification, employment decision, money movement, or live external adapter write.
 **Candidate relationship:** additive companion candidate. It does not amend the exact Compliance-reviewed v0.3 domain-contract/implementation-plan artifacts; adoption requires its own CTO/architecture and Compliance review under the current freeze/batch posture.
 
@@ -21,7 +21,7 @@ The purpose is not to choose final table names or migration ordering. It is to p
 2. **Existing systems of record remain authoritative.** Existing `legal_entities`, `contractors`, `performance_drivers`, `equipment_units`, `program_options`, contract, settlement, evidence, and integration tables are not rewritten by this contract. Canonical entities may reference or adapt them only through reviewed compatibility paths.
 3. **No unsafe polymorphic identity.** A party reference must be typed and tenant-aware. Contractor businesses and human workers are not interchangeable merely because both are “parties.”
 4. **Every cross-reference carries tenant discipline.** Composite tenant-aware foreign keys or equivalent structural controls are required when physically implemented. Cross-tenant references fail closed.
-5. **Evidence and facts are versioned.** Evidence-bearing facts carry valid time, observation time, source lineage, revision, correction/supersession lineage, provenance/sensitivity, controlled vocabulary versions, and exact artifact identity determined by the artifact-requirement matrix.
+5. **Evidence and facts are versioned.** Evidence-bearing facts carry valid time, observation time, source lineage, revision, correction/supersession lineage, provenance/sensitivity, exact `ControlledVocabularyUse` registry version/canonical JSON digest, and exact artifact identity determined by the artifact-requirement matrix.
 6. **Forward-only correction.** Corrections add new revisions/facts linked to exact predecessors. They never mutate signed artifacts, posted financial records, historical observations, or prior snapshot lineage.
 7. **Unknown is first-class.** Missing relationship, classification, payer, jurisdiction, compensation, ownership/control, authority, or artifact facts remain unknown/materially incomplete. They are not false, zero, independent, approved, or ready.
 8. **No activation boolean.** Source observation, synthetic analysis, contract generation, signing, payroll, settlement posting, external operations, termination, suspension, and correction transitions are separate gate decisions owned by separate control planes.
@@ -57,21 +57,21 @@ This is logical topology, not physical join-table design. `DimensionSnapshot` is
 
 ## 2.1 Hardened composition and overlap grammar
 
-This v0.2 contract is implementable only as part of the mutually dependent hardened candidate set: source envelope v0.2, snapshot resolver v0.2, and shared canonical grammar. Exact reviewed candidate SHAs must be pinned in adoption lane evidence; implementation must not use floating branch state or mix v0.1/v0.2 semantics.
+This v0.3 contract is implementable only as part of the mutually dependent hardened candidate set: source envelope v0.3, snapshot resolver v0.3, and shared canonical grammar v0.2. Exact reviewed candidate SHAs must be pinned in adoption lane evidence; implementation must not use floating branch state or mix prior companion semantics.
 
-Pinned upstream companion candidates for this v0.2 entity contract: shared grammar canonical LF SHA-256 `46104081ed3ddf7dbe36182c680bd19543f9f23ae5453f2d2476008592423a6e`; source-envelope v0.2 canonical LF SHA-256 `b1b94ebee37bdda25e7fb9d0eceb2093b36ab31d6812a36a94ef5780c0a7af7d`. The snapshot resolver is downstream of this entity contract and must pin this entity revision rather than the reverse.
+Pinned upstream companion candidates for this v0.3 entity contract: shared grammar canonical LF SHA-256 `ea29458b5118ffd14f5d08db9ab77755972d51aac79bd045ca4d3eb9c9d91275`; source-envelope v0.3 canonical LF SHA-256 `ad3fc92dd777e7a666f7aa83f9e52de3bfff55eb05acc153ce2279a10558a269`; controlled-vocabulary registry canonical LF SHA-256 `302fa118d098dbc947a23e2528f8714440bc62099631cd5adadbb9f87d2d8dba` and canonical JSON SHA-256 `085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931`. The snapshot resolver is downstream of this entity contract and must pin this entity revision rather than the reverse.
 
-Temporal/overlap evaluation uses `HS-TIME-1`: canonical UTC timestamps, inclusive start/exclusive end, exact null-bound registry entries, no implicit session-local ordering, and deterministic layer/scope keys. The controlled layer vocabulary includes at least `business_arrangement`, `worker_engagement`, `asset_title`, `asset_possession_control`, `asset_lease`, `asset_lien`, `operating_authority`, `program_enrollment`, `party_relationship`, `capacity_assignment`, `gate_decision`, and `derived_relationship_projection`. Overlap comparison uses the exact tuple `(organizationId, layer, scopeRef, validInterval)` plus any fact-specific discriminating keys declared by the matrix. Different layers may overlap truthfully; same layer/scope overlaps conflict unless exact supersession resolves them. Layer/scope values are controlled, not free text.
+Temporal/overlap evaluation uses `HS-TIME-1`: canonical UTC timestamps, inclusive start/exclusive end, exact null-bound registry entries, no implicit session-local ordering, and deterministic layer/scope keys. Every `scopeRef` in overlap comparison, capacity assignment, role occupancy, artifact necessity, and relationship evidence uses structured `HS-SCOPE-1` targets; free-text/display/external-ID scope values are invalid canonical identity. The controlled layer vocabulary includes at least `business_arrangement`, `worker_engagement`, `asset_title`, `asset_possession_control`, `asset_lease`, `asset_lien`, `operating_authority`, `program_enrollment`, `party_relationship`, `capacity_assignment`, `gate_decision`, and `derived_relationship_projection`. Overlap comparison uses the exact tuple `(organizationId, layer, scopeRef, validInterval)` plus any fact-specific discriminating keys declared by the matrix. Different layers may overlap truthfully; same layer/scope overlaps conflict unless exact supersession resolves them. Layer/scope values are controlled, not free text.
 
 ## 3. Party identity contract
 
 ### 3.1 Canonical party
 
-A canonical party represents one intrinsic real-world person, business organization, legal entity, or external organization within one tenant. Required logical identity:
+A canonical party represents one intrinsic real-world person, business organization, legal entity, external organization, or unresolved-intrinsic party within one tenant. Required logical identity:
 
 - tenant-scoped opaque `partyId`;
-- intrinsic `partyKind` (`person`, `business_organization`, `legal_entity`, or `external_organization`) that does not collapse a human worker into a contractor business;
-- one or more governed `PartyCapacityAssignment` records describing the capacities in which the party participates (`carrier_legal_entity`, `equipment_owner_legal_entity`, `contractor_business_principal`, `worker_person`, `external_provider`, `reviewer_or_authority`, or unresolved);
+- intrinsic `partyKind` (`person`, `business_organization`, `legal_entity`, `external_organization`, or `unresolved_intrinsic`) that does not collapse a human worker into a contractor business and never forces a guessed person/organization kind before evidence exists;
+- one or more governed `PartyCapacityAssignment` records describing the capacities in which the party participates (`carrier_legal_entity`, `equipment_owner_legal_entity`, `contractor_business_principal`, `worker_person`, `external_provider`, `reviewer_or_authority`, or `unresolved_capacity`);
 - compatibility projection to the v0.3 `PartyType` only where a single dominant capacity is unambiguous; this projection is never the sole authority for role/capacity reasoning;
 - display/reference metadata clearly separated from identity evidence;
 - optional typed links to existing system-of-record rows;
@@ -87,6 +87,7 @@ interface PartyCapacityAssignment {
   validThrough: string | null;
   provenanceClass: EvidenceProvenanceClass;
   sensitivityClass: EvidenceSensitivityClass;
+  vocabularyUse: ControlledVocabularyUse;
   evidenceDocumentRef: ImmutableArtifactRef | null;
   sourceLineage: SourceObjectRef[];
   correctionChainId: string;
@@ -101,6 +102,7 @@ interface PartyRoleOccupancy {
   scopeRef: ControlledScopeRef | null;
   validFrom: string | null;
   validThrough: string | null;
+  vocabularyUse: ControlledVocabularyUse;
   evidenceDocumentRef: ImmutableArtifactRef | null;
   sensitivityClass: EvidenceSensitivityClass;
   sourceLineage: SourceObjectRef[];
@@ -116,18 +118,39 @@ Capacity rules:
 5. Self-dealing/common-principal risk is represented through explicit role occupancy and relationship evidence among the distinct legal organizations involved. It remains independent evidence and never becomes automatic approval/disapproval.
 6. Party type/capacity compatibility is a validation constraint for specific topology rows, not a substitute for worker classification, payer, independence, or control evidence.
 
+Intrinsic-kind rules:
+
+1. `unresolved_intrinsic` is a first-class canonical state when evidence establishes that a party exists but not whether it is a person or organization kind. It is not a capacity, not a pseudo-party, and not a license to duplicate the party.
+2. Canonical-party creation may occur with `unresolved_intrinsic` only when the source evidence is preserved, the unresolved state is blocking for dependent classification/independence/activation uses, and the party remains quarantined from topology rows that require a specific intrinsic kind.
+3. Promotion to `person` requires evidence sufficient to distinguish a natural person from an organization: government/payroll/worker evidence, signed personal capacity evidence, or other controlled evidence defined by the adaptation matrix. Display name or first/last-name shape is insufficient.
+4. Promotion to `business_organization`, `legal_entity`, or `external_organization` requires evidence of organizational existence/form or external institutional role as defined by the adaptation matrix. Corporate suffixes, email domains, or provider labels are hints only.
+5. Intrinsic-kind correction/promotion is forward-only lineage with actor/authority/evidence/audit references. It never rewrites prior unresolved evidence or makes prior unknown-dependent uses retroactively valid.
+6. Capacity multiplicity must not be used as a workaround for unknown intrinsic identity. A party cannot acquire `worker_person` capacity-dependent use while intrinsic kind remains unresolved; the capacity row may exist only as unresolved/quarantined evidence.
+7. Machine-visible failure semantics use the controlled reason codes `party_kind_unresolved`, `party_kind_promotion_evidence_missing`, and `adaptation_matrix_conflict`. These states are never rewritten into false independence, false classification, personhood, organizational status, readiness, or activation eligibility.
+
 ### 3.2 Existing-row adaptation
 
-Typed links may reference existing rows as follows:
+Typed links may reference existing rows only under versioned adaptation matrix `G1-ROW-ADAPT-2026-12-17.v1`. “Semantically correct” is not discretionary implementation wording: each row type has explicit evidence, authority, conflict behavior, and prohibited inference.
 
-| Canonical party type | Possible existing system-of-record link | Constraint |
-|---|---|---|
-| carrier legal entity | `legal_entities` | Must remain tenant-consistent and legally scoped |
-| equipment owner legal entity | `legal_entities` or external-only party | Equipment ownership does not imply employer/payer status |
-| contractor business | `contractors` | Not interchangeable with a human driver |
-| worker person | `performance_drivers` only where semantically correct, or external-only/manual party evidence | Driver operational labels are not classification facts |
-| external provider | integration/source mapping or external-only party | Provider identity does not imply authority, review competence, or approval |
-| unknown/unresolved | no forced link | Must remain unresolved rather than guessed |
+| Existing/source row type | Allowed canonical use | Required evidence before adaptation | Deciding authority | Conflict behavior | Prohibited inference |
+|---|---|---|---|---|---|
+| `legal_entities` carrier/legal-entity row | `legal_entity` intrinsic party plus `carrier_legal_entity` capacity where row scope matches | tenant row identity, legal-entity type/status evidence, exact source lineage | domain control plane with compliance review where legally material | conflicting legal-entity status/type leaves capacity unresolved; no overwrite | carrier status never implies employer/payer/classification |
+| `legal_entities` equipment-owner row | `legal_entity` intrinsic party plus `equipment_owner_legal_entity` capacity | equipment/title/ownership evidence linked to exact legal entity | domain control plane | competing owner rows remain conflicted until governed correction | ownership never implies worker status or operating authority |
+| `contractors` row | `business_organization` or `legal_entity` intrinsic party plus contractor-business capacity linkage, only as evidenced | contractor row tenant/status/source lineage plus evidence that the row represents an organization | domain control plane | person-shaped contractor evidence does not convert row to person; conflict quarantines | contractor row is never the human worker by itself |
+| `performance_drivers` row | `person` intrinsic party plus `worker_person` capacity only where evidence establishes the row represents a natural person worker | worker/payroll/operational evidence establishing natural-person subject; exact tenant row/source lineage | domain control plane; payroll/compliance authority for payroll evidence | ambiguous organization/person evidence leaves intrinsic kind unresolved and blocks dependent use | driver label never implies W-2/1099 classification, payer, or employment status |
+| external provider/integration mapping row | `external_organization` or `unresolved_intrinsic` party plus `external_provider` capacity | provider source object type/key, source-system evidence, mapping approval | source-integration control plane | duplicate/reused keys remain mapping conflict; no merge by similarity | provider identity never implies reviewer authority or approval competence |
+| `equipment_units` row | equipment subject reference, never a party | exact tenant equipment identity/source lineage | domain control plane | VIN/equipment conflicts quarantine subject mapping | equipment identity never implies party identity, ownership, classification, or operating model |
+| `program_options`/program configuration row | program/terms subject reference, never a party | exact immutable/versioned program key/reference | domain control plane | version conflict fails closed | current defaults never rewrite historical signed/approved terms |
+| contract/document/evidence row | artifact/evidence reference, never intrinsic party kind evidence unless its controlled content establishes identity | exact artifact kind/version/hash/scope/valid time/source lineage | compliance/legal control plane for legally significant evidence | hash/kind/scope/tenant mismatch fails closed | artifact existence never implies approval, consent, classification, activation, or party kind |
+| manual/source party evidence with no existing row | canonical party may be created as person/organization only when promotion evidence exists; otherwise `unresolved_intrinsic` | controlled promotion evidence plus source lineage | domain control plane with compliance review for sensitive/legally material cases | insufficient evidence preserves unresolved intrinsic state | names, email domains, phone/address, tax-ID fragments, or provider labels never establish intrinsic kind by themselves |
+
+Matrix rules:
+
+1. Adaptation decisions are versioned evidence facts with actor/authority/purpose/time, exact source lineage, before/after adaptation state, reason codes, and audit lineage.
+2. Unknown/unresolved rows must remain unresolved rather than be guessed. Dependent classification, independence, readiness, activation, payroll, settlement, contract, and signing uses fail closed while intrinsic kind or adaptation is unresolved.
+3. No blanket backfill is permitted. Existing rows are adapted only when row-level evidence satisfies the matrix.
+4. Compatibility projection to the v0.3 `PartyType` is a derived convenience projection only where a single dominant capacity is unambiguous; it is never authority for intrinsic kind, role overlap, classification, payer, independence, or activation.
+5. Matrix changes require a new version, owning-control-plane approval, migration/restatement disposition, and exact downstream digest/review lineage.
 
 ### 3.3 Party uniqueness and merging
 
@@ -405,6 +428,8 @@ Canonical entity implementation is not acceptable unless all of the following ar
 20. `ENT-RELATIONSHIP-DERIVATION-LINEAGE`: asserted relationship evidence remains separate from derived control/independence projections; derivation versions/input lineage are visible and cannot masquerade as evidence.
 21. `ENT-ARTIFACT-REQUIREMENT-MATRIX`: artifact/review necessity is determined by the exact versioned matrix for each fact/edge/use; vague applicability wording is absent and substitutions fail closed.
 22. `ENT-EVIDENCE-ACCESS-RETENTION`: sensitive evidence access/audit/retention/legal-hold/privacy lifecycle is explicit, purpose-limited, and does not rewrite immutable lineage.
+23. `G1-PARTY-KIND-UNKNOWN-ADAPTATION`: unknown intrinsic party kind cannot be falsified; promotion evidence, versioned adaptation matrix behavior, conflict handling, and dependent-use blocking are exact.
+24. `G1-SCOPE-REFERENCE-GRAMMAR`: capacity, role occupancy, overlap, artifact, gate, and relationship scopes use structured tenant-safe `HS-SCOPE-1` targets rather than display/free-text identity.
 
 ## 15. Open decisions requiring disposition
 

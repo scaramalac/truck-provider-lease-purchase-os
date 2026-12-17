@@ -1,12 +1,12 @@
 # Hybrid Operating Model Source-Envelope and Import Contract
 
-**Status:** G1 design contract, v0.2 — queued off-integration hardening candidate responsive to Compliance GSE-R1 through GSE-R5.
+**Status:** G1 design contract, v0.3 — queued off-integration hardening candidate responsive to Compliance GSE-R1 through GSE-R5 and DS2-R1/DS2-R2 cross-cutting grammar residuals.
 **Date:** 2026-12-17 UTC
 **Lane:** software-factory / domain architecture
 **Controlling domain contract:** `docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md`
 **Binding posture:** design-only. This document authorizes no schema migration, product-code implementation, production connector, activation, payroll execution, settlement posting, contract generation, worker classification, money movement, or live external write-back.
 **Candidate relationship:** additive companion candidate. It does not amend the exact Compliance-reviewed v0.3 domain-contract/implementation-plan artifacts; adoption requires its own CTO/architecture and Compliance review under the current freeze/batch posture.
-**Shared grammar:** this v0.2 candidate composes `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` for canonical serialization/hash, time, source-key normalization, controlled vocabularies, provenance, access/audit/retention, exact units, artifact requirements, and relationship-derivation grammar.
+**Shared grammar:** this v0.3 candidate composes `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` v0.2 for canonical serialization/hash, time, source-key normalization, versioned controlled vocabularies, structured scope references, provenance, access/audit/retention, exact units, artifact requirements, and relationship-derivation grammar.
 
 ## 0. Purpose
 
@@ -42,16 +42,17 @@ Implementation-grade interpretation of this contract uses the shared grammar con
 - `HS-CANON-JSON-1` for canonical JSON bytes, SHA-256 payload hashes, and control totals;
 - `HS-TIME-1` for canonical UTC timestamps, inclusive-start/exclusive-end valid intervals, and null-bound semantics;
 - `HS-SRCKEY-NORM-1` for external ID/revision normalization, provider key rotation/reuse/retirement, and normalization-version lineage;
-- `HS-VOCAB-1` for controlled source/entity/artifact/relationship/vocabulary values;
+- `HS-VOCAB-1` plus exact registry artifact `HS-VOCAB-REG-2026-12-17.v1` for controlled source/entity/artifact/relationship/vocabulary values;
+- `HS-SCOPE-1` for typed structured artifact/factual/arrangement/jurisdiction/authority scope references;
 - `HS-PROVENANCE-1` for provenance, sensitivity, access, audit, retention, and synthetic-evidence handling;
 - `HS-UNITS-1` for exact money and measurements;
 - `HS-ARTIFACT-MATRIX-1` for artifact/review applicability.
 
-The pinned shared-grammar candidate for this v0.2 source contract is canonical LF SHA-256 `46104081ed3ddf7dbe36182c680bd19543f9f23ae5453f2d2476008592423a6e`.
+The pinned shared-grammar candidate for this v0.3 source contract is canonical LF SHA-256 `ea29458b5118ffd14f5d08db9ab77755972d51aac79bd045ca4d3eb9c9d91275`. The pinned controlled-vocabulary registry artifact is canonical LF SHA-256 `302fa118d098dbc947a23e2528f8714440bc62099631cd5adadbb9f87d2d8dba` and canonical JSON SHA-256 `085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931`.
 
 Unsupported or mismatched grammar versions fail closed. Producer-supplied hashes, normalized keys, controlled-vocabulary labels, or grammar-version claims are verified inputs, never proof by themselves.
 
-External IDs, display names, reconciliation keys, and source-specific free-text evidence remain raw evidence strings; they are never controlled-vocabulary labels or canonical identity. Enumerated operational values must use the controlled logical types above. Unknown/unregistered controlled values fail closed or map to explicit `unknown` only when the vocabulary contract permits that exact fallback.
+External IDs, display names, reconciliation keys, and source-specific free-text evidence remain raw evidence strings; they are never controlled-vocabulary labels, structured scope targets, or canonical identity. Enumerated operational values must use the controlled logical types above at exact registry version `HS-VOCAB-REG-2026-12-17.v1`. Unknown/unregistered controlled values fail closed or map to explicit `unknown` only when the registry permits that exact fallback. Source-provided scope labels are untrusted input until mapped into `HS-SCOPE-1` structured scope targets.
 
 ## 2. Canonical source envelope
 
@@ -115,6 +116,7 @@ interface HybridSourceEnvelope {
   payloadHash: string;
   hashAlgorithm: 'sha256';
   canonicalSerialization: 'HS-CANON-JSON-1';
+  vocabularyUse: ControlledVocabularyUse;
   rawPayloadRef: SourceObjectRef | null;
   evidenceDocumentRef: ImmutableArtifactRef | null;
   correctionOf: SourceObjectRef | null;
@@ -131,6 +133,7 @@ Types not defined inline in this document — including `SourceObjectRef`, `Immu
 Rules:
 
 - `payloadHash` is lowercase SHA-256 over the exact `HS-CANON-JSON-1` canonical bytes of the schema-valid source payload, not over presentation formatting, database JSON ordering, or producer-selected serialization. Unsupported/mismatched canonicalization versions or independently recomputed hash disagreement fail closed.
+- `vocabularyUse` must exactly identify registry version `HS-VOCAB-REG-2026-12-17.v1` and canonical JSON SHA-256 `085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931` for this candidate generation, or an exact reviewed successor. Missing/mismatched registry identity fails closed before controlled values are interpreted.
 - `normalizationProfile`, `normalizationVersion`, and `sourceRevisionSemantics` are mandatory for implementation-grade key comparison. Unknown normalization or unordered/unknown revision semantics cannot order corrections automatically.
 - `sourceEventAt` is when the source system recorded/emitted the event; `ingestedAt` is when HaulStrata observed it; `validFrom`/`validThrough` are the operational validity interval when known. They are never conflated.
 - `rawPayloadRef` may reference restricted raw evidence storage. Raw payload access does not weaken tenant isolation, malware/document controls, or audit lineage.

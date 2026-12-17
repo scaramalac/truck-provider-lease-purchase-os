@@ -1,0 +1,4912 @@
+{
+  "canonicalSerialization": "HS-CANON-JSON-1",
+  "changeControl": {
+    "deprecation": "Deprecated values remain interpretable for historical evidence but are invalid for new writes unless the superseding registry expressly permits otherwise.",
+    "digestParticipation": "Registry version and canonical JSON digest participate in fact, artifact, resolver, derivation, access-projection, and snapshot digest identity wherever controlled meaning affects output.",
+    "immutability": "Once evidence uses a registry version, that version is immutable for replay/restatement.",
+    "newValues": "New values require a new registry version, owning-control-plane approval, semantic definition, valid-use context, and migration/restatement disposition.",
+    "rawExternalValuePreservation": "Raw external values may be preserved in restricted source lineage where lawful, but never participate as canonical controlled meaning.",
+    "unknownExternalValues": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state."
+  },
+  "digestAlgorithm": "SHA-256",
+  "digestEncoding": "lowercase-hex-ascii",
+  "effectiveDate": "2026-12-17",
+  "grammarVersion": "HS-VOCAB-1",
+  "logicalVsPhysicalRepresentation": "Logical values are controlled concepts. Physical storage may use strings only as lossless encodings of these exact logical values; display labels, external IDs, localized text, and free text are not canonical values.",
+  "registryVersion": "HS-VOCAB-REG-2026-12-17.v1",
+  "schemaVersion": "HS-VOCAB-REGISTRY-SCHEMA-1",
+  "status": "active",
+  "types": {
+    "ControlledAccessDecision": {
+      "meaning": "Access decisions for sensitive resolver/entity projections.",
+      "owner": "security_control_plane",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Access allowed for exact actor/purpose/scope.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "allow"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Partial access allowed with sensitive fields redacted.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "redact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Dimension/fact suppressed for exact actor/purpose/scope.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "suppress"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Request or subject access denied; no partial resolution permitted.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "hard_deny"
+        }
+      ]
+    },
+    "ControlledActivationGateKind": {
+      "meaning": "Independent activation/gate kinds.",
+      "owner": "cto_architecture",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Source-observed existence gate.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "source_observation"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Synthetic/internal analytical visibility gate.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "synthetic_analysis"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Contract generation gate.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "contract_generation"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Signing gate.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "signing"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Payroll execution gate.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "payroll"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Settlement posting gate.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "settlement_posting"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "External operational activation gate.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "external_operations"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Termination transition gate.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "termination"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Suspension transition gate.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "suspension"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Correction transition gate.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "correction"
+        }
+      ]
+    },
+    "ControlledActorAuthorityClass": {
+      "meaning": "Authority classes for actors; authentication identity remains separate.",
+      "owner": "security_control_plane",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values map only to the explicit unknown/unresolved value when present; they never acquire a nearest canonical meaning.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Tenant owner authority.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access",
+            "gate"
+          ],
+          "value": "owner"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Compliance officer authority.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access",
+            "review"
+          ],
+          "value": "compliance_officer"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Legal counsel authority.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "review"
+          ],
+          "value": "legal_counsel"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Financial controller authority.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "finance"
+          ],
+          "value": "finance_controller"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Operations manager authority.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "operations"
+          ],
+          "value": "operations_manager"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Payroll administrator authority.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "payroll"
+          ],
+          "value": "payroll_administrator"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Settlement posting authority.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "settlement"
+          ],
+          "value": "settlement_poster"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Controlled system service authority.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "service"
+          ],
+          "value": "system_service"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "External qualified reviewer authority.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "review"
+          ],
+          "value": "external_qualified_reviewer"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Synthetic test actor with no live authority.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "synthetic"
+          ],
+          "value": "synthetic_test_actor"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Unknown or unestablished authority.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "quarantine"
+          ],
+          "value": "unknown_authority"
+        }
+      ]
+    },
+    "ControlledArtifactKind": {
+      "meaning": "Artifact kinds for immutable and review artifact references.",
+      "owner": "compliance_legal",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values map only to the explicit unknown/unresolved value when present; they never acquire a nearest canonical meaning.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Ordinary immutable evidence document.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "artifact"
+          ],
+          "value": "immutable_evidence_document"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Qualified classification review artifact.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "review"
+          ],
+          "value": "classification_review_artifact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Related-party matrix artifact.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "review",
+            "compliance"
+          ],
+          "value": "related_party_matrix_artifact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Signed election artifact.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "artifact"
+          ],
+          "value": "signed_election_artifact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Generated contract artifact.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "artifact"
+          ],
+          "value": "generated_contract_artifact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Financing election artifact.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "artifact"
+          ],
+          "value": "financing_election_artifact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Contract package manifest artifact.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "artifact"
+          ],
+          "value": "contract_package_manifest"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Immutable template snapshot artifact.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "artifact"
+          ],
+          "value": "template_snapshot"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Evidence artifact used by an owning gate.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "gate_evidence_artifact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Payroll register/line artifact.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "payroll"
+          ],
+          "value": "payroll_record_artifact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Management/intake document.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "artifact"
+          ],
+          "value": "intake_document"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Program/pay terms artifact.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "terms"
+          ],
+          "value": "terms_document"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Artifact superseding a prior review artifact.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "review"
+          ],
+          "value": "review_supersession_artifact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Unknown artifact kind pending controlled classification.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "quarantine"
+          ],
+          "value": "unknown_artifact"
+        }
+      ]
+    },
+    "ControlledAssertionKey": {
+      "meaning": "Machine-visible assertion within a fact kind and dimension.",
+      "owner": "cto_architecture",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Observed state without approval inference.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_projection"
+          ],
+          "value": "observed_state"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Intrinsic identity rather than capacity or role.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "party_topology"
+          ],
+          "value": "intrinsic_identity"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Capacity in which a party participates.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "party_topology"
+          ],
+          "value": "capacity_assignment"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Overlap role occupied in an organization/context.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "role_occupancy"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Exact ownership percentage in integer basis points.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "ownership_basis_points"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Control or common-control evidence.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "control_fact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Decision-independence evidence for a controlled scope.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "independence_fact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Review status scoped by artifact and validity.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "compliance_review"
+          ],
+          "value": "review_status"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Exact artifact hash/version identity.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "artifact"
+          ],
+          "value": "artifact_hash"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Owning gate decision status.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "gate_status"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Exact integer minor-unit amount.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "finance",
+            "payroll"
+          ],
+          "value": "amount_minor_units"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Exact measurement value with controlled unit.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "operations"
+          ],
+          "value": "measurement_value"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Valid-time interval assertion.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "temporal"
+          ],
+          "value": "valid_interval"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Identity mapping state.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_mapping"
+          ],
+          "value": "mapping_state"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Governed scoped not-applicable assertion.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "snapshot_resolution"
+          ],
+          "value": "not_applicable"
+        }
+      ]
+    },
+    "ControlledCapabilityClass": {
+      "meaning": "Source-adapter capability classes; capability never implies activation.",
+      "owner": "source_integration_control_plane",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "No source capability currently exists.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "unavailable"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Manual CSV import capability.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "manual_csv"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Synthetic mock adapter capability.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "synthetic"
+          ],
+          "value": "synthetic_mock"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Sandbox read-only adapter capability.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "sandbox_read_only"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Live read-only adapter capability, still non-activating.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "live_read_only"
+        }
+      ]
+    },
+    "ControlledClassificationReviewStatus": {
+      "meaning": "Scoped classification review statuses.",
+      "owner": "compliance_legal",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "No scoped review exists.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "classification"
+          ],
+          "value": "unreviewed"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Review is pending.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "classification"
+          ],
+          "value": "pending"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Approved within exact artifact scope/validity only.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "classification"
+          ],
+          "value": "approved_within_scope"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Rejected by scoped review.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "classification"
+          ],
+          "value": "rejected"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Previously approved but expired for requested time.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "classification"
+          ],
+          "value": "expired"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Superseded by later exact review artifact.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "classification"
+          ],
+          "value": "superseded"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Governed scoped not-applicable state.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "classification"
+          ],
+          "value": "not_applicable"
+        }
+      ]
+    },
+    "ControlledCompensationMethod": {
+      "meaning": "Compensation methods, independent of worker classification.",
+      "owner": "payroll_control_plane",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values map only to the explicit unknown/unresolved value when present; they never acquire a nearest canonical meaning.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Percentage-of-revenue compensation.",
+          "owner": "payroll_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "terms"
+          ],
+          "value": "percentage_of_revenue"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Mileage-based compensation.",
+          "owner": "payroll_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "terms"
+          ],
+          "value": "mileage"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Hourly compensation.",
+          "owner": "payroll_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "terms"
+          ],
+          "value": "hourly"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Salary compensation.",
+          "owner": "payroll_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "terms"
+          ],
+          "value": "salary"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Flat-rate compensation.",
+          "owner": "payroll_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "terms"
+          ],
+          "value": "flat_rate"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Per-diem compensation.",
+          "owner": "payroll_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "terms"
+          ],
+          "value": "per_diem"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Hybrid compensation requiring exact component terms.",
+          "owner": "payroll_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "terms"
+          ],
+          "value": "hybrid"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "No compensation dimension applies for the scoped use.",
+          "owner": "payroll_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "terms"
+          ],
+          "value": "not_applicable"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Compensation method unknown.",
+          "owner": "payroll_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "terms",
+            "quarantine"
+          ],
+          "value": "unknown"
+        }
+      ]
+    },
+    "ControlledControlPlane": {
+      "meaning": "Owning control planes for gates, vocabularies, and evidence policy.",
+      "owner": "cto_architecture",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "CTO/architecture control plane.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "governance"
+          ],
+          "value": "cto_architecture"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Compliance/legal control plane.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "governance"
+          ],
+          "value": "compliance_legal"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Payroll owning control plane.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "governance"
+          ],
+          "value": "payroll_control_plane"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Settlement owning control plane.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "governance"
+          ],
+          "value": "settlement_control_plane"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "External operations control plane.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "governance"
+          ],
+          "value": "external_operations_control_plane"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Contract generation control plane.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "governance"
+          ],
+          "value": "contract_generation_control_plane"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Source integration control plane.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "governance"
+          ],
+          "value": "source_integration_control_plane"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Canonical domain control plane.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "governance"
+          ],
+          "value": "domain_control_plane"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Security/access control plane.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "governance"
+          ],
+          "value": "security_control_plane"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Migration steward control plane.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "governance"
+          ],
+          "value": "migration_steward"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "QA/validation control plane.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "governance"
+          ],
+          "value": "qa_validation"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Qualified counsel control plane.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "governance"
+          ],
+          "value": "counsel"
+        }
+      ]
+    },
+    "ControlledCurrencyCode": {
+      "meaning": "Controlled ISO-4217 currency codes for exact minor-unit money.",
+      "owner": "settlement_control_plane",
+      "physicalRepresentation": "uppercase ISO-4217 alphabetic code",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "United States dollar; minor unit is cents.",
+          "owner": "settlement_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "money"
+          ],
+          "value": "USD"
+        }
+      ]
+    },
+    "ControlledDecisionIndependenceScope": {
+      "meaning": "Decision scopes for independence facts.",
+      "owner": "compliance_legal",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Leasing decision independence.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "leasing"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Pricing decision independence.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "pricing"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Credit decision independence.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "credit"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Asset disposition decision independence.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "disposition"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Contract execution independence.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "contract_execution"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "General control/independence scope.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "general_control"
+        }
+      ]
+    },
+    "ControlledDerivationKind": {
+      "meaning": "Controlled derived relationship projection kinds.",
+      "owner": "compliance_legal",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Aggregate direct plus indirect ownership.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "derivation"
+          ],
+          "value": "ownership_total_direct_indirect"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Beneficial/mixed ownership summary.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "derivation"
+          ],
+          "value": "beneficial_mixed_ownership_summary"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Common-control projection.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "derivation"
+          ],
+          "value": "common_control_projection"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Circular ownership/control chain detection.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "derivation"
+          ],
+          "value": "circular_chain_detection"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Related-party matrix completeness projection.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "derivation"
+          ],
+          "value": "matrix_completeness"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Required party-class coverage projection.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "derivation"
+          ],
+          "value": "required_party_class_coverage"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Decision-independence evidence summary, not legal conclusion.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "derivation"
+          ],
+          "value": "independence_summary"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Overlap role aggregation summary.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "derivation"
+          ],
+          "value": "overlap_role_summary"
+        }
+      ]
+    },
+    "ControlledDimensionKey": {
+      "meaning": "Independent hybrid-domain dimensions that must not be inferred from one another.",
+      "owner": "cto_architecture",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Business arrangement model such as LP, managed owner-operator, or company fleet.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "snapshot_resolution",
+            "arrangement"
+          ],
+          "value": "operating_model"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Observed W-2/1099/unknown evidence state, not legal classification.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "snapshot_resolution",
+            "worker_engagement"
+          ],
+          "value": "observed_worker_relationship"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Scoped qualified classification-review state.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "snapshot_resolution",
+            "compliance_review"
+          ],
+          "value": "classification_review"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Compensation method evidenced for a worker engagement.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "snapshot_resolution",
+            "terms"
+          ],
+          "value": "compensation_method"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Exact immutable/versioned compensation terms identity.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "snapshot_resolution",
+            "terms"
+          ],
+          "value": "compensation_version"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Payroll/wage versus contractor-settlement channel.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "snapshot_resolution",
+            "finance_boundary"
+          ],
+          "value": "pay_channel"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Observed asset title ownership fact.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "snapshot_resolution",
+            "asset"
+          ],
+          "value": "asset_title"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Observed possession/control fact distinct from title.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "snapshot_resolution",
+            "asset"
+          ],
+          "value": "asset_possession_control"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Observed lease/lessee/lessor fact.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "snapshot_resolution",
+            "asset"
+          ],
+          "value": "asset_lease"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Observed lienholder/security-interest fact.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "snapshot_resolution",
+            "asset"
+          ],
+          "value": "asset_lien"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Observed operating authority/credential fact.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "snapshot_resolution",
+            "authority"
+          ],
+          "value": "operating_authority"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Ownership/control/relationship/independence fact family.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "snapshot_resolution",
+            "relationship"
+          ],
+          "value": "party_relationship_control"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Actual payer/employing or contracting entity evidence.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "snapshot_resolution",
+            "worker_engagement"
+          ],
+          "value": "payer"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Work/governing-law jurisdiction evidence.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "snapshot_resolution",
+            "jurisdiction"
+          ],
+          "value": "jurisdiction"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Exact program enrollment and terms lineage.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "snapshot_resolution",
+            "program"
+          ],
+          "value": "program_enrollment"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Observed financial cost coverage completeness evidence.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "snapshot_resolution",
+            "finance"
+          ],
+          "value": "financial_cost_coverage"
+        }
+      ]
+    },
+    "ControlledEnvironmentKey": {
+      "meaning": "Environment evidentiary class.",
+      "owner": "source_integration_control_plane",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Live production environment evidence.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "production"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "External sandbox environment evidence.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "sandbox"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Synthetic non-live evidence environment.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "synthetic"
+          ],
+          "value": "synthetic"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Shadow/replay environment evidence.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "validation"
+          ],
+          "value": "shadow_replay"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Ordinary test environment evidence.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "validation"
+          ],
+          "value": "test"
+        }
+      ]
+    },
+    "ControlledEquipmentUseModelHint": {
+      "meaning": "Observed equipment use model hint, never operating model or worker classification by itself.",
+      "owner": "cto_architecture",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values map only to the explicit unknown/unresolved value when present; they never acquire a nearest canonical meaning.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Company-fleet truck use hint.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "asset"
+          ],
+          "value": "company_truck"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Owner-operator truck use hint.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "asset"
+          ],
+          "value": "owner_operator_truck"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Lease-purchase truck use hint.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "asset"
+          ],
+          "value": "lease_purchase_truck"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Mixed or unknown equipment use.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "asset",
+            "quarantine"
+          ],
+          "value": "mixed_or_unknown"
+        }
+      ]
+    },
+    "ControlledEvidenceSourceClass": {
+      "meaning": "Evidence source classes at ingestion/projection boundaries.",
+      "owner": "source_integration_control_plane",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values map only to the explicit unknown/unresolved value when present; they never acquire a nearest canonical meaning.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Live external evidence.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "live_external"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "External sandbox evidence.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "sandbox_external"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Manual internal evidence.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "manual_internal"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "CSV-imported evidence.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "imported_csv"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Synthetic mock evidence.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "synthetic"
+          ],
+          "value": "synthetic_mock"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Shadow/replay evidence.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "validation"
+          ],
+          "value": "shadow_replay"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Internally derived evidence/projection.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "derivation"
+          ],
+          "value": "derived_internal"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Restatement projection.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "restatement"
+          ],
+          "value": "restated_projection"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Unknown evidence source class.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "quarantine"
+          ],
+          "value": "unknown_evidence_source"
+        }
+      ]
+    },
+    "ControlledFactKind": {
+      "meaning": "Kinds of versioned facts consumed or produced by the hybrid model.",
+      "owner": "cto_architecture",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Fact about an operating arrangement.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_projection",
+            "snapshot_resolution"
+          ],
+          "value": "operating_arrangement_fact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Fact about a worker engagement.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_projection",
+            "snapshot_resolution"
+          ],
+          "value": "worker_engagement_fact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Observed payroll register/line evidence.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_projection"
+          ],
+          "value": "payroll_record_fact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Observed or approved compensation/program terms fact.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_projection",
+            "terms"
+          ],
+          "value": "pay_terms_fact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Observed asset title/control/lease/lien/authority fact.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_projection",
+            "asset"
+          ],
+          "value": "asset_arrangement_fact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Observed operating authority evidence.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_projection",
+            "authority"
+          ],
+          "value": "operating_authority_fact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Canonical party intrinsic identity fact.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "party_topology"
+          ],
+          "value": "party_identity_fact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Party capacity assignment fact.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "party_topology"
+          ],
+          "value": "party_capacity_fact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Controlled overlap-role occupancy fact.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "party_topology",
+            "relationship"
+          ],
+          "value": "party_role_occupancy_fact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Asserted party relationship/control/independence evidence.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "party_relationship_evidence"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Derived aggregate relationship projection distinct from raw evidence.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship",
+            "derivation"
+          ],
+          "value": "derived_relationship_fact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Artifact identity/version/hash/scope registration fact.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "artifact"
+          ],
+          "value": "artifact_registration_fact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Scoped classification-review status fact.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "compliance_review"
+          ],
+          "value": "classification_review_fact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Decision projected from an owning control plane.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "gate_decision_fact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Observed coverage/cost fact.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "finance"
+          ],
+          "value": "financial_cost_coverage_fact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Source-to-canonical identity mapping decision.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_mapping"
+          ],
+          "value": "mapping_decision_fact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Immutable resolver snapshot or restatement projection.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "snapshot_resolution"
+          ],
+          "value": "snapshot_projection_fact"
+        }
+      ]
+    },
+    "ControlledGateStatus": {
+      "meaning": "Statuses for owning control-plane gate decisions.",
+      "owner": "cto_architecture",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Owning gate explicitly allows the exact scoped transition/use.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "allowed"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Owning gate explicitly blocks the exact scoped transition/use.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "blocked"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Owning gate decision pending.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "pending"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Owning gate decision expired for requested time.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "expired"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "No owning gate evaluation exists.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "not_evaluated"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Governed scoped gate not-applicable state.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "not_applicable"
+        }
+      ]
+    },
+    "ControlledIdentitySubjectKind": {
+      "meaning": "Existing system-of-record row classes usable in typed adaptation links.",
+      "owner": "cto_architecture",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Existing legal_entities row.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "adaptation"
+          ],
+          "value": "legal_entity_row"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Existing contractors row.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "adaptation"
+          ],
+          "value": "contractor_row"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Existing performance_drivers row.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "adaptation"
+          ],
+          "value": "performance_driver_row"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Existing equipment_units row.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "adaptation"
+          ],
+          "value": "equipment_unit_row"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Existing program_options row.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "adaptation"
+          ],
+          "value": "program_option_row"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Existing contract/document row.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "adaptation"
+          ],
+          "value": "contract_row"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Existing evidence row.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "adaptation"
+          ],
+          "value": "evidence_row"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Existing integration mapping row.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "adaptation"
+          ],
+          "value": "integration_mapping_row"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "No forced existing-row link.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "adaptation"
+          ],
+          "value": "no_existing_row"
+        }
+      ]
+    },
+    "ControlledJurisdictionKey": {
+      "meaning": "Controlled jurisdiction keys. Initial registry is intentionally narrow; expansion requires a new registry version.",
+      "owner": "compliance_legal",
+      "physicalRepresentation": "uppercase ISO-like ASCII string",
+      "unknownValueHandling": "Unregistered values map only to the explicit unknown/unresolved value when present; they never acquire a nearest canonical meaning.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Jurisdiction unknown/unresolved.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "jurisdiction",
+            "quarantine"
+          ],
+          "value": "UNKNOWN"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "United States federal/national scope only where exact state/local scope is not asserted.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "jurisdiction"
+          ],
+          "value": "US"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Illinois, United States.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "jurisdiction"
+          ],
+          "value": "US-IL"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Indiana, United States.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "jurisdiction"
+          ],
+          "value": "US-IN"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Wisconsin, United States.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "jurisdiction"
+          ],
+          "value": "US-WI"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Ohio, United States.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "jurisdiction"
+          ],
+          "value": "US-OH"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Michigan, United States.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "jurisdiction"
+          ],
+          "value": "US-MI"
+        }
+      ]
+    },
+    "ControlledMeasurementUnit": {
+      "meaning": "Controlled units for exact measurements.",
+      "owner": "cto_architecture",
+      "physicalRepresentation": "lowercase ASCII string or symbol registered exactly",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Hour.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "measurement"
+          ],
+          "value": "hour"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Mile.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "measurement"
+          ],
+          "value": "mile"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Dimensionless count.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "measurement"
+          ],
+          "value": "count"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Integer basis points; 10,000 equals 100 percent.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "measurement"
+          ],
+          "value": "basis_point"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Exact decimal percent where explicitly defined.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "measurement"
+          ],
+          "value": "percent"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Day.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "measurement"
+          ],
+          "value": "day"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Week.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "measurement"
+          ],
+          "value": "week"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "United States cent as a monetary minor unit; money still requires USD currency.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "money"
+          ],
+          "value": "usd_cent"
+        }
+      ]
+    },
+    "ControlledObservedWorkerRelationship": {
+      "meaning": "Observed worker relationship evidence states, not legal conclusions.",
+      "owner": "compliance_legal",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values map only to the explicit unknown/unresolved value when present; they never acquire a nearest canonical meaning.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Observed W-2/payroll evidence state.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "worker_engagement"
+          ],
+          "value": "observed_w2"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Observed 1099/independent-contractor evidence state.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "worker_engagement"
+          ],
+          "value": "observed_1099"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "No worker relationship dimension applies for the exact scope.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "worker_engagement"
+          ],
+          "value": "not_applicable"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Conflicting observed relationship evidence.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "worker_engagement"
+          ],
+          "value": "conflicted"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Observed relationship unknown.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "worker_engagement",
+            "quarantine"
+          ],
+          "value": "unknown"
+        }
+      ]
+    },
+    "ControlledOperatingModel": {
+      "meaning": "Operating arrangement model values.",
+      "owner": "cto_architecture",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values map only to the explicit unknown/unresolved value when present; they never acquire a nearest canonical meaning.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Lease-purchase operating model.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "arrangement"
+          ],
+          "value": "lease_purchase"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Managed owner-operator operating model.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "arrangement"
+          ],
+          "value": "managed_owner_operator"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Company-fleet operating model.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "arrangement"
+          ],
+          "value": "company_fleet"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Transitionary hybrid arrangement requiring exact component evidence.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "arrangement"
+          ],
+          "value": "hybrid_transition"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Operating model unknown.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "arrangement",
+            "quarantine"
+          ],
+          "value": "unknown"
+        }
+      ]
+    },
+    "ControlledOverlapRole": {
+      "meaning": "Controlled role occupied by a person or party in an organizational context.",
+      "owner": "compliance_legal",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values map only to the explicit unknown/unresolved value when present; they never acquire a nearest canonical meaning.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Officer role.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship",
+            "overlap"
+          ],
+          "value": "officer"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Director role.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship",
+            "overlap"
+          ],
+          "value": "director"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Manager role.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship",
+            "overlap"
+          ],
+          "value": "manager"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Control-person role.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship",
+            "overlap"
+          ],
+          "value": "control_person"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Ownership role.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship",
+            "overlap"
+          ],
+          "value": "owner"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Principal role.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship",
+            "overlap"
+          ],
+          "value": "principal"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Employee role.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship",
+            "overlap"
+          ],
+          "value": "employee"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Driver/worker operational role.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship",
+            "overlap"
+          ],
+          "value": "driver"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Dispatcher role.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship",
+            "overlap"
+          ],
+          "value": "dispatcher"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Guarantor role.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship",
+            "overlap"
+          ],
+          "value": "guarantor"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Authorized signer role.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship",
+            "overlap"
+          ],
+          "value": "authorized_signer"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Family relationship role.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship",
+            "overlap"
+          ],
+          "value": "family_member"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Proxy/nominee role.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship",
+            "overlap"
+          ],
+          "value": "proxy_or_nominee"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Other evidenced overlap requiring review; not a free-text role.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship",
+            "overlap"
+          ],
+          "value": "other_overlap"
+        }
+      ]
+    },
+    "ControlledOwnershipType": {
+      "meaning": "Ownership evidence types.",
+      "owner": "compliance_legal",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values map only to the explicit unknown/unresolved value when present; they never acquire a nearest canonical meaning.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Direct ownership.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "direct"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Indirect ownership through chain.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "indirect"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Beneficial ownership.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "beneficial"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Mixed direct/indirect/beneficial ownership.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "mixed"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Ownership type unknown.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship",
+            "quarantine"
+          ],
+          "value": "unknown"
+        }
+      ]
+    },
+    "ControlledPartyCapacity": {
+      "meaning": "Capacity in which a canonical party participates; never intrinsic identity.",
+      "owner": "cto_architecture",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values map only to the explicit unknown/unresolved value when present; they never acquire a nearest canonical meaning.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Carrier/legal-entity capacity.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "arrangement"
+          ],
+          "value": "carrier_legal_entity"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Equipment owner capacity.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "asset"
+          ],
+          "value": "equipment_owner_legal_entity"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Principal/owner/control person of a contractor business.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "party_topology",
+            "relationship"
+          ],
+          "value": "contractor_business_principal"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Person performing work under an engagement.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "worker_engagement"
+          ],
+          "value": "worker_person"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Party engaging the worker.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "worker_engagement"
+          ],
+          "value": "engaging_party"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Party actually paying compensation.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "worker_engagement",
+            "payroll"
+          ],
+          "value": "payer_entity"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "External source/provider organization.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "integration"
+          ],
+          "value": "external_provider"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Qualified reviewer, counsel, or authority actor.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "review",
+            "gate"
+          ],
+          "value": "reviewer_or_authority"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Lessee capacity.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "asset"
+          ],
+          "value": "lessee_party"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Lessor capacity.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "asset"
+          ],
+          "value": "lessor_party"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Lienholder capacity.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "asset"
+          ],
+          "value": "lienholder_party"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Holder of operating authority/credentials.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "authority"
+          ],
+          "value": "operating_authority_holder"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Capacity is asserted but not yet evidenced enough to classify.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "party_topology",
+            "quarantine"
+          ],
+          "value": "unresolved_capacity"
+        }
+      ]
+    },
+    "ControlledPartyIntrinsicKind": {
+      "meaning": "Intrinsic real-world party kind, distinct from capacity or role.",
+      "owner": "cto_architecture",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values map only to the explicit unknown/unresolved value when present; they never acquire a nearest canonical meaning.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "A natural person.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "party_topology"
+          ],
+          "value": "person"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "A business organization that is not separately typed as a legal entity in the source evidence.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "party_topology"
+          ],
+          "value": "business_organization"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "A formed legal entity such as an LLC or corporation.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "party_topology"
+          ],
+          "value": "legal_entity"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "An external organization/provider/governmental or institutional party.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "party_topology"
+          ],
+          "value": "external_organization"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "A party exists but evidence has not yet established whether it is a person or organization kind.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "party_topology",
+            "quarantine"
+          ],
+          "value": "unresolved_intrinsic"
+        }
+      ]
+    },
+    "ControlledPartyTypeHint": {
+      "meaning": "Untrusted source hints about party type, never intrinsic identity by themselves.",
+      "owner": "source_integration_control_plane",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values map only to the explicit unknown/unresolved value when present; they never acquire a nearest canonical meaning.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Source hints that the party may be a person.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "person_hint"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Source hints that the party may be an organization.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "organization_hint"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Source hints that the party is an external provider.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "external_provider_hint"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "No reliable intrinsic-type hint.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope",
+            "quarantine"
+          ],
+          "value": "unknown_hint"
+        }
+      ]
+    },
+    "ControlledPayChannel": {
+      "meaning": "Compensation/payment channels that must not cross-post.",
+      "owner": "payroll_control_plane",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values map only to the explicit unknown/unresolved value when present; they never acquire a nearest canonical meaning.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "W-2 payroll/wage channel.",
+          "owner": "payroll_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "payroll"
+          ],
+          "value": "payroll_wage"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Contractor settlement channel.",
+          "owner": "payroll_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "settlement"
+          ],
+          "value": "contractor_settlement"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Reimbursement channel distinct from wages/settlement.",
+          "owner": "payroll_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "finance"
+          ],
+          "value": "reimbursement"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Pay channel unknown.",
+          "owner": "payroll_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "finance",
+            "quarantine"
+          ],
+          "value": "unknown"
+        }
+      ]
+    },
+    "ControlledPopulationKey": {
+      "meaning": "Versioned named populations usable as structured scope targets.",
+      "owner": "cto_architecture",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "All hybrid operating arrangements in one tenant.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "all_hybrid_arrangements"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Legacy lease-purchase population.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "lp_legacy_population"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Managed owner-operator population.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "managed_owner_operator_population"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Company-fleet population.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "company_fleet_population"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "W-2/payroll population.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "w2_payroll_population"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Contractor settlement population.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "contractor_settlement_population"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "High-risk company-truck observed-1099 population.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope",
+            "review"
+          ],
+          "value": "high_risk_observed_1099_population"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Population requiring qualified review.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope",
+            "review"
+          ],
+          "value": "review_required_population"
+        }
+      ]
+    },
+    "ControlledProvenanceClass": {
+      "meaning": "Machine-visible provenance classes.",
+      "owner": "cto_architecture",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values map only to the explicit unknown/unresolved value when present; they never acquire a nearest canonical meaning.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Live external source provenance.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "provenance"
+          ],
+          "value": "live_external"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Sandbox external provenance.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "provenance"
+          ],
+          "value": "sandbox_external"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Manual internal provenance.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "provenance"
+          ],
+          "value": "manual_internal"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "CSV import provenance.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "provenance"
+          ],
+          "value": "imported_csv"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Synthetic mock provenance.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "synthetic"
+          ],
+          "value": "synthetic_mock"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Shadow replay provenance.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "validation"
+          ],
+          "value": "shadow_replay"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Derived internal provenance.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "derivation"
+          ],
+          "value": "derived_internal"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Restated projection provenance.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "restatement"
+          ],
+          "value": "restated_projection"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Unknown provenance; fails dependent use closed.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "quarantine"
+          ],
+          "value": "unknown_provenance"
+        }
+      ]
+    },
+    "ControlledProviderKey": {
+      "meaning": "Provider families for source evidence.",
+      "owner": "source_integration_control_plane",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values map only to the explicit unknown/unresolved value when present; they never acquire a nearest canonical meaning.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Manual internal evidence entry.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "manual_entry"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Manual or controlled CSV import.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "csv_import"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Payroll provider source family.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "payroll_provider"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Transportation-management provider source family.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "tms_provider"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Telematics/ELD provider source family.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "telematics_provider"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Fuel-card/provider source family.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "fuel_provider"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Maintenance provider source family.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "maintenance_provider"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Accounting provider source family.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "accounting_provider"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Contract/document system source family.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "contract_system"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Signature/evidence system source family.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "signature_system"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Synthetic non-live provider used only for testing.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "synthetic"
+          ],
+          "value": "synthetic_test"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Provider family not yet identified.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "quarantine"
+          ],
+          "value": "unknown_provider"
+        }
+      ]
+    },
+    "ControlledReasonCode": {
+      "meaning": "Machine-readable reason codes for unresolved, conflicted, blocked, access-limited, or invalid states.",
+      "owner": "cto_architecture",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Exactly-one subject resolution failed because multiple candidates remain.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "resolver"
+          ],
+          "value": "subject_ambiguous"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "No canonical subject can be resolved.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "resolver"
+          ],
+          "value": "subject_unresolved"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "A reference crosses tenant boundaries.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "resolver",
+            "entity",
+            "artifact"
+          ],
+          "value": "cross_tenant_reference"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Required valid time is unknown or malformed.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "resolver",
+            "temporal"
+          ],
+          "value": "valid_time_unknown"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Fact was not visible at the requested observation cutoff.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "resolver"
+          ],
+          "value": "fact_not_observed_at_cutoff"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "A required dimension has no eligible fact.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "resolver"
+          ],
+          "value": "missing_required_dimension"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Required evidence/artifact lineage is absent.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "artifact",
+            "resolver"
+          ],
+          "value": "missing_required_evidence"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Authoritative facts conflict without supersession.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "resolver"
+          ],
+          "value": "authoritative_fact_conflict"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Corrections do not form one ordered lineage.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "correction"
+          ],
+          "value": "competing_correction_lineage"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Artifact kind is wrong for the required use.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "artifact"
+          ],
+          "value": "artifact_kind_mismatch"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Artifact hash/bytes do not match reference.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "artifact"
+          ],
+          "value": "artifact_hash_mismatch"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Artifact scope does not cover requested use.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "artifact"
+          ],
+          "value": "artifact_scope_mismatch"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Artifact is outside valid time.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "artifact"
+          ],
+          "value": "artifact_expired_or_not_yet_valid"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Gate decision is stale for requested time.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "gate_decision_stale"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Gate decision does not cover the requested scope.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "gate_decision_wrong_scope"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Gate decision lacks required evidence/audit lineage.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "gate"
+          ],
+          "value": "gate_decision_missing_lineage"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Compliance-controlled contract-canon projection is absent.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "contract_canon"
+          ],
+          "value": "contract_canon_not_evaluated"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Required classification review is absent.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "classification"
+          ],
+          "value": "classification_review_not_evaluated"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "High-risk company-truck observed-1099 activation remains blocked.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "activation"
+          ],
+          "value": "high_risk_observed_1099_activation_block"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "A prohibited cross-dimension inference was attempted.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "resolver"
+          ],
+          "value": "prohibited_dimension_derivation"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "A controlled value is unregistered or unsupported.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "vocabulary"
+          ],
+          "value": "controlled_vocabulary_unknown"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Structured scope target is malformed or wrong cardinality.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "scope_target_malformed"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Structured scope target crosses tenant boundary.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "scope_target_cross_tenant"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Intrinsic party kind is unknown/unresolved.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "party_topology"
+          ],
+          "value": "party_kind_unresolved"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Evidence required to promote intrinsic party kind is missing.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "party_topology"
+          ],
+          "value": "party_kind_promotion_evidence_missing"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Existing-row adaptation evidence conflicts or is unauthorized.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "adaptation"
+          ],
+          "value": "adaptation_matrix_conflict"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Derived input lacks exact revision/hash/artifact/time lineage.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "derivation"
+          ],
+          "value": "derivation_input_lineage_incomplete"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Derived output does not match the schema for its derivation kind.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "derivation"
+          ],
+          "value": "derivation_output_schema_mismatch"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Access is prohibited as a hard denial.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "access_hard_denied"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Fact details are redacted under purpose limitation.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "access_fact_redacted"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "An entire sensitive dimension is suppressed for the actor/purpose.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "access_dimension_suppressed"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "No exact access-policy decision exists.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "access_policy_unknown"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Synthetic/manual/shadow evidence is represented as live/reviewed evidence.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "provenance"
+          ],
+          "value": "synthetic_provenance_misuse"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Required audit lineage cannot be created or referenced.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "audit"
+          ],
+          "value": "audit_event_unavailable"
+        }
+      ]
+    },
+    "ControlledRelationshipDirection": {
+      "meaning": "Direction of asserted relationship evidence.",
+      "owner": "compliance_legal",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Subject party to related party direction.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "subject_to_related"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Related party to subject direction.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "related_to_subject"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Evidence supports both directions for the exact relationship type.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "bidirectional"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Relationship through an intermediary/common-control party.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "indirect_through_intermediary"
+        }
+      ]
+    },
+    "ControlledRelationshipType": {
+      "meaning": "Asserted relationship evidence types.",
+      "owner": "compliance_legal",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Ownership relationship.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "ownership"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Control relationship.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "control"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Family relationship.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "family"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Proxy/nominee relationship.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "proxy_or_nominee"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Support relationship.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "support"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Guarantee relationship.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "guarantee"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Dependence relationship.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "dependence"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Common-control relationship.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "common_control"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Overlap-role relationship evidence.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "overlap_role"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Scoped independence fact evidence.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "independence_fact"
+        }
+      ]
+    },
+    "ControlledResolutionPurpose": {
+      "meaning": "Purpose limitation classes for resolver/data access.",
+      "owner": "cto_architecture",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Financial truth reconstruction/reporting.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "resolver"
+          ],
+          "value": "financial_truth"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Opportunity/portfolio analytics.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "resolver"
+          ],
+          "value": "opportunity_portfolio"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Control and risk review.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "resolver"
+          ],
+          "value": "control_risk"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Outcome/value ledger analysis.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "resolver"
+          ],
+          "value": "outcome_value"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Decision-support/AI summarization, explicitly non-authoritative.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "resolver",
+            "ai"
+          ],
+          "value": "decision_ai"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Internal engineering/domain analysis.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "resolver"
+          ],
+          "value": "internal_analysis"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Audit explanation or evidence reconstruction.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "resolver",
+            "audit"
+          ],
+          "value": "audit_explanation"
+        }
+      ]
+    },
+    "ControlledReviewAuthorityClass": {
+      "meaning": "Authority class asserted by a review artifact.",
+      "owner": "compliance_legal",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values map only to the explicit unknown/unresolved value when present; they never acquire a nearest canonical meaning.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Qualified independent reviewer for the exact scoped subject.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "review"
+          ],
+          "value": "qualified_independent_reviewer"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Legal counsel review authority.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "review"
+          ],
+          "value": "legal_counsel"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Compliance officer review authority.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "review"
+          ],
+          "value": "compliance_officer"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Business approver authority, not qualified legal/classification review by itself.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "review"
+          ],
+          "value": "business_approver"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "System validation evidence, not human qualified review.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "review"
+          ],
+          "value": "system_validation"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Unknown review authority; cannot satisfy qualified review.",
+          "owner": "compliance_legal",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "review",
+            "quarantine"
+          ],
+          "value": "unknown_review_authority"
+        }
+      ]
+    },
+    "ControlledScopeKind": {
+      "meaning": "Kinds of structured scope references.",
+      "owner": "cto_architecture",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Exactly one operating-arrangement canonical subject.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "arrangement"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Exactly one worker-engagement canonical subject.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "worker_engagement"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Exactly one asset-arrangement canonical subject.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "asset_arrangement"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Exactly one party canonical subject.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "party"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Exactly one artifact canonical subject.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "artifact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Exactly one controlled population target.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "population"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Exactly one controlled jurisdiction target.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "jurisdiction"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Exactly one controlled fact-class target.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "fact_class"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Exactly one program-enrollment canonical subject.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "program"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Exactly one gate-decision canonical subject.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "gate"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Two or more structured targets composed conjunctively in deterministic order.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "composite"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Tenant-wide scope with zero object targets.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "global_tenant"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "No scope applies because the governed fact is not applicable; requires controlled reason lineage.",
+          "owner": "cto_architecture",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "scope"
+          ],
+          "value": "unscoped_not_applicable"
+        }
+      ]
+    },
+    "ControlledSensitivityClass": {
+      "meaning": "Sensitivity/data-classification classes.",
+      "owner": "security_control_plane",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values fail closed for canonical use; raw external input may be preserved only in restricted source lineage with explicit unknown/quarantine state.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Ordinary internal operational data.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "operational_internal"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Financially confidential data.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "financial_confidential"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Employment-sensitive data.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "employment_sensitive"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Legal/compliance-sensitive data.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "legal_compliance_sensitive"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Relationship/control/independence-sensitive data.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "relationship_sensitive"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Identity-sensitive data.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "access"
+          ],
+          "value": "identity_sensitive"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Synthetic non-confidential data explicitly barred from live representation.",
+          "owner": "security_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "synthetic"
+          ],
+          "value": "synthetic_nonconfidential"
+        }
+      ]
+    },
+    "ControlledSourceObjectTypeKey": {
+      "meaning": "External source object type keys.",
+      "owner": "source_integration_control_plane",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values map only to the explicit unknown/unresolved value when present; they never acquire a nearest canonical meaning.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "External worker/person object.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "worker"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "External contractor/business object.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "contractor"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "External driver operational object.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "driver"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "External equipment object.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "equipment"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "External arrangement object.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "arrangement"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Payroll register object.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "payroll"
+          ],
+          "value": "payroll_register"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Payroll line object.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "payroll"
+          ],
+          "value": "payroll_line"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Pay plan/terms object.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "terms"
+          ],
+          "value": "pay_plan"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Contract document object.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "artifact"
+          ],
+          "value": "contract_document"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Generic immutable artifact object.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "artifact"
+          ],
+          "value": "artifact"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Operating authority/credential object.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "authority"
+          ],
+          "value": "authority_credential"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Relationship/control evidence object.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "relationship"
+          ],
+          "value": "relationship_record"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Contractor settlement record object.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "settlement"
+          ],
+          "value": "settlement_record"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Financial cost coverage object.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "finance"
+          ],
+          "value": "coverage_record"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Unidentified external object type.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "quarantine"
+          ],
+          "value": "unknown_source_object"
+        }
+      ]
+    },
+    "ControlledSourceSystemKey": {
+      "meaning": "Source-system family keys used in source-key tuples.",
+      "owner": "source_integration_control_plane",
+      "physicalRepresentation": "lowercase snake_case ASCII string",
+      "unknownValueHandling": "Unregistered values map only to the explicit unknown/unresolved value when present; they never acquire a nearest canonical meaning.",
+      "values": [
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Manual internal source entry.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "manual_internal"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "CSV file import source.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "csv_file"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Payroll system source.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "payroll_system"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "TMS source.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "tms_system"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "ELD/telematics source.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "eld_system"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Fuel source.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "fuel_system"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Maintenance source.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "maintenance_system"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Accounting source.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "accounting_system"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Contract system source.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "contract_system"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Signature system source.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "source_envelope"
+          ],
+          "value": "signature_system"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Synthetic source keyspace.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "synthetic"
+          ],
+          "value": "synthetic_source"
+        },
+        {
+          "deprecatedBy": null,
+          "introducedIn": "HS-VOCAB-REG-2026-12-17.v1",
+          "meaning": "Unidentified source system.",
+          "owner": "source_integration_control_plane",
+          "state": "active",
+          "supersededBy": null,
+          "validUseContexts": [
+            "quarantine"
+          ],
+          "value": "unknown_source_system"
+        }
+      ]
+    }
+  }
+}

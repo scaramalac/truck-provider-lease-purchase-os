@@ -1,10 +1,10 @@
 # Hybrid Operating Model Acceptance Probe Contract
 
-**Status:** G1 design contract, v0.1 — queued off-integration additive acceptance-probe candidate.
+**Status:** G1 design contract, v0.2 — queued off-integration additive acceptance-probe candidate responsive to Compliance DS2-R1 through DS2-R5.
 **Date:** 2026-12-17 UTC
 **Lane:** software-factory / domain architecture
 **Binding posture:** design-only. This document authorizes no schema migration, product-code implementation, test implementation, resolver implementation, adapter implementation, production activation, payroll execution, settlement posting, contract generation, worker classification, employment decision, money movement, or live external adapter write.
-**Candidate relationship:** additive companion candidate. It does not amend the exact Compliance-reviewed v0.3 domain-contract/implementation-plan artifacts or the pinned v0.2 source/entity/resolver/grammar candidates. Adoption requires its own CTO/architecture and Compliance review under the current freeze/batch posture.
+**Candidate relationship:** additive companion candidate. It does not amend the exact Compliance-reviewed v0.3 domain-contract/implementation-plan artifacts or the pinned source/entity/resolver/grammar candidates. Adoption requires its own CTO/architecture and Compliance review under the current freeze/batch posture.
 
 ## 0. Purpose
 
@@ -14,14 +14,15 @@ This is a probe contract, not a test implementation. It exists so future probes 
 
 ## 1. Pinned design objects
 
-This v0.1 acceptance-probe contract composes the following exact canonical LF/git-blob design objects:
+This v0.2 acceptance-probe contract composes the following exact canonical LF/git-blob design objects:
 
 | Design object | Version | Canonical LF SHA-256 |
 |---|---|---|
-| `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` | v0.1 candidate | `46104081ed3ddf7dbe36182c680bd19543f9f23ae5453f2d2476008592423a6e` |
-| `docs/HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md` | v0.2 candidate | `b1b94ebee37bdda25e7fb9d0eceb2093b36ab31d6812a36a94ef5780c0a7af7d` |
-| `docs/HYBRID_OPERATING_MODEL_ENTITY_CONTRACT.md` | v0.2 candidate | `bc67cc65bdf39ca115ff1f5c7dd5ae99c923777c7cee156feab3da7d79f69b72` |
-| `docs/HYBRID_OPERATING_MODEL_SNAPSHOT_RESOLVER_CONTRACT.md` | v0.2 candidate | `a487f55413124a2a6613cef980410bd559b757f634c080277c4ac8d60de11a5c` |
+| `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` | v0.2 candidate | `ea29458b5118ffd14f5d08db9ab77755972d51aac79bd045ca4d3eb9c9d91275` |
+| `docs/HYBRID_OPERATING_MODEL_CONTROLLED_VOCABULARY_REGISTRY.json` | `HS-VOCAB-REG-2026-12-17.v1` | `302fa118d098dbc947a23e2528f8714440bc62099631cd5adadbb9f87d2d8dba` |
+| `docs/HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md` | v0.3 candidate | `ad3fc92dd777e7a666f7aa83f9e52de3bfff55eb05acc153ce2279a10558a269` |
+| `docs/HYBRID_OPERATING_MODEL_ENTITY_CONTRACT.md` | v0.3 candidate | `a2ef610042e44a5543bff803c4c211e32d94b401629b78f688cd6b8b290892da` |
+| `docs/HYBRID_OPERATING_MODEL_SNAPSHOT_RESOLVER_CONTRACT.md` | v0.3 candidate | `62b92c413ee600216edffd4ca71fbe6162b3e8c2801aa06e6a81e71d8a7fa52d` |
 
 Context objects whose exact v0.3 hashes must remain unchanged:
 
@@ -30,7 +31,7 @@ Context objects whose exact v0.3 hashes must remain unchanged:
 | `docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md` | `373a93f60fd6a7afcc4cc0004d3082848887ede00ccb848f07d37b2bc51707e2` |
 | `docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md` | `52146f12f5c986bf8d15722b3834a701297d0bde366e62c7d556f5749192b3ec` |
 
-If any pinned design object changes, this probe contract must either be revised/repinned or explicitly review the newer exact object. A probe result against one artifact hash must never be represented as a result against another hash.
+If any pinned design object changes, this probe contract must either be revised/repinned or explicitly review the newer exact object. A probe result against one artifact hash must never be represented as a result against another hash. The controlled-vocabulary registry also has canonical JSON SHA-256 `085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931` under `HS-CANON-JSON-1`; both repository byte identity and canonical JSON identity must be verified.
 
 ## 2. Probe canon
 
@@ -215,6 +216,70 @@ Required proof:
 - audit avoids secrets and unnecessary raw sensitive payloads;
 - legal hold/privacy pressure/backup/restore/archival do not falsify lineage.
 
+### 5.9 `G1-VOCAB-REGISTRY-ARTIFACT`
+
+Purpose: prove controlled vocabularies are exact versioned/digested registry artifacts rather than scattered strings.
+
+Required positive controls:
+
+1. recompute the registry artifact canonical LF/git-blob SHA-256 and canonical JSON SHA-256 independently;
+2. verify registry version/schema/status, owning control plane, semantic meaning, valid-use context, state, deprecation/supersession fields, unknown-value handling, logical-vs-physical rule, migration/restatement rule, raw-value preservation rule, and digest-participation rule for every initial type/value;
+3. verify downstream grammar/source/entity/resolver digest identity carries registry version/digest where controlled meaning affects output.
+
+Required negative controls:
+
+- unregistered value represented as canonical meaning fails closed;
+- deprecated value used for a new write fails closed unless registry expressly permits it;
+- raw external value is preserved only as restricted lineage and never becomes canonical meaning;
+- modified registry bytes or canonical JSON digest mismatch invalidates dependent facts/digests;
+- TypeScript/UI/database labels cannot form a parallel registry.
+
+Synthetic corpus: `VOCAB-REGISTRY-1`, `VOCAB-UNKNOWN-1`, `VOCAB-DEPRECATED-1`, `VOCAB-DIGEST-MISMATCH-1`.
+
+### 5.10 `G1-SCOPE-REFERENCE-GRAMMAR`
+
+Purpose: prove scope targets are structured, typed, tenant-safe, versioned, digestible, and free of display-name/free-text canonical identity.
+
+Required positive controls:
+
+1. every scope kind enforces exact target cardinality and target shape;
+2. arrangement/worker/asset/party/artifact/program/gate scopes use canonical subject references;
+3. population/jurisdiction/fact-class scopes use controlled keys/versions;
+4. composite scopes are conjunctive, duplicate-free, canonically ordered, and reproducibly digested;
+5. artifact, fact, capacity, NA, gate, overlap, readiness, and resolver uses consume the same structured grammar.
+
+Required negative controls:
+
+- raw string/display name/external ID/free text as `scopeValue` or equivalent fails closed;
+- wrong target cardinality, wrong target kind, duplicate composite target, cross-tenant subject, contradictory jurisdiction projection, malformed population/fact-class target, or missing scope version fails closed;
+- producer ordering of composite targets does not alter canonical digest;
+- legacy/free-text scope values remain untrusted source evidence until explicitly mapped.
+
+Synthetic corpus: `SCOPE-VALID-1`, `SCOPE-COMPOSITE-ORDER-1`, `SCOPE-FREETEXT-NEG`, `SCOPE-CROSS-TENANT-NEG`, `SCOPE-CARDINALITY-NEG`.
+
+### 5.11 `G1-REL-DERIVE-DIGEST-CONGRUENCE`
+
+Purpose: prove derived relationship inputs carry exact revision/hash lineage, derived outputs are schema-controlled, and output/input/policy/time/subject all participate reproducibly in derivation digests.
+
+Required positive controls:
+
+1. typed input references carry input kind/ID/revision/correction-chain/payload hash/artifact refs/valid/observation time/tenant/subject/related party/scope/input digest;
+2. every derivation kind has an exact versioned output schema and `derivedValue` is never `unknown`;
+3. derivation digest includes canonical derived output, typed inputs, artifact lineage, policy/grammar/vocabulary versions, subject/scope, and valid/observation times;
+4. canonical input ordering and exact-duplicate deduplication are deterministic;
+5. non-confidential synthetic digest vectors reproduce identical digests independently.
+
+Required negative controls:
+
+- missing input revision/hash/artifact/time/scope lineage fails closed;
+- same input identity with changed payload hash or competing correction lineage conflicts;
+- changed derived output changes derivation digest;
+- output outside the derivation-kind schema fails closed;
+- cyclic/recursive derivation lineage fails closed;
+- artifact hash mismatch or unordered producer-dependent digest behavior fails closed.
+
+Synthetic corpus: `REL-DERIVE-VALID-1`, `REL-DERIVE-OUTPUT-MISMATCH-1`, `REL-DERIVE-MISSING-REV-NEG`, `REL-DERIVE-CORRECTION-CONFLICT-NEG`, `REL-DERIVE-CYCLE-NEG`.
+
 ## 6. Source-envelope probes
 
 ### 6.1 `G1-SRC-REVIEW-ARTIFACT-TYPE-SEPARATION`
@@ -359,6 +424,28 @@ Required cases:
 7. backup/restore preserves hashes, tenant scope, correction lineage, and audit consistency;
 8. synthetic/manual/imported evidence cannot masquerade as live/reviewed evidence.
 
+### 7.7 `G1-PARTY-KIND-UNKNOWN-ADAPTATION`
+
+Purpose: prove unknown intrinsic party kind cannot be falsified and that existing-row adaptation is exact/versioned/fail-closed.
+
+Required positive controls:
+
+1. a source can establish that a party exists while intrinsic kind remains `unresolved_intrinsic`;
+2. promotion to person/business/legal/external organization requires the exact evidence class in adaptation matrix `G1-ROW-ADAPT-2026-12-17.v1`;
+3. unresolved intrinsic kind blocks dependent classification/independence/readiness/activation uses;
+4. existing-row adaptations carry actor/authority/evidence/audit/source lineage and forward-only correction;
+5. capacity multiplicity does not duplicate pseudo-parties or bypass unresolved intrinsic identity.
+
+Required negative controls:
+
+- display name, corporate suffix, email domain, phone/address, tax-ID fragment, provider label, or driver label alone cannot promote intrinsic kind;
+- forced person/organization selection without evidence fails closed or remains unresolved as specified;
+- ambiguous `performance_drivers`/`contractors`/provider adaptation remains quarantined/conflicted;
+- unresolved intrinsic party cannot satisfy worker-person-dependent topology use;
+- blanket backfill is absent.
+
+Synthetic corpus: `ENT-CAPACITY-1`, `PARTY-UNKNOWN-1`, `PARTY-PROMOTE-PERSON-1`, `PARTY-PROMOTE-ORG-1`, `PARTY-NAME-ONLY-NEG`, `PARTY-ADAPT-CONFLICT-NEG`.
+
 ## 8. Snapshot resolver probes
 
 ### 8.1 `SNAP-SOURCE-ENVELOPE-COMPOSE`
@@ -434,6 +521,29 @@ Required proof:
 6. retention, legal hold, privacy pressure, backup/restore, archival, and export preserve required lineage;
 7. purely computed-on-demand deployments still retain replay/access audit evidence as required.
 
+### 8.7 `G1-ACCESS-REDACTION-SEMANTICS`
+
+Purpose: prove hard denial, redaction, suppression, partial resolution, machine states/reason codes, access-projection digest, and audit lifecycle are exact and non-ambiguous.
+
+Required positive controls:
+
+1. subject-level prohibited access produces hard `request_error`/`access_hard_denied` with no partial resolution;
+2. dimension-level sensitivity produces exact `redacted` or `suppressed` state plus machine-readable reason codes where partial resolution is permitted;
+3. consumers can distinguish redacted/suppressed evidence from genuinely absent/unknown evidence;
+4. `accessProjectionDigest` recomputes independently from access policy, purpose, actor authority class/kind, tenant/subject, dimension decisions, sensitivity classes, reasons, and times;
+5. access-decision audit is created before sensitive fact access; resolution/read audit is created after digest computation; replay creates a new audit event and cannot expand authority;
+6. suppressed required dimensions prevent `domain_complete`; redacted dimensions resolve only where redacted detail is unnecessary to the dimension value.
+
+Required negative controls:
+
+- unknown/mismatched access policy, unknown actor authority, cross-tenant subject, synthetic-as-live misuse, or raw identity-sensitive access without exact need hard-denies;
+- redacted/suppressed facts are never silently treated as absent evidence;
+- audit-event creation failure fails closed rather than permitting unaudited access;
+- request-supplied audit refs cannot authorize access or create circular ordering;
+- altered access decisions alter access projection digest and snapshot digest.
+
+Synthetic corpus: `ACCESS-ALLOW-1`, `ACCESS-REDACT-1`, `ACCESS-SUPPRESS-1`, `ACCESS-HARD-DENY-NEG`, `ACCESS-DIGEST-MISMATCH-NEG`, `AUDIT-ORDER-1`, `AUDIT-FAIL-CLOSED-NEG`.
+
 ## 9. Cross-suite composition probes
 
 ### 9.1 `G1-DESIGN-HASH-PINNING`
@@ -501,7 +611,7 @@ This acceptance-probe contract is not acceptable unless all of the following are
 1. Every Compliance-required source probe family is represented with positive and negative controls.
 2. Every Compliance-required entity probe family is represented with positive and negative controls.
 3. Every Compliance-required resolver probe family is represented with positive and negative controls.
-4. Shared grammar probes cover canonical bytes/hashes, control totals, time/null semantics, source-key normalization, exact units, artifact applicability, relationship derivation, provenance/access/audit, and retention/privacy behavior.
+4. Shared grammar probes cover canonical bytes/hashes, control totals, time/null semantics, source-key normalization, exact units, artifact applicability, controlled vocabulary registry artifact, structured scope grammar, relationship derivation digest congruence, provenance/access/audit, and retention/privacy behavior.
 5. Probe evidence distinguishes design structural verification from future executable implementation verification.
 6. Synthetic fixtures are non-confidential and cannot masquerade as live/reviewed evidence.
 7. Digest/time/source-key/artifact/vocabulary behaviors require independent recomputation.
@@ -515,6 +625,7 @@ Before implementation, CTO/architecture and Compliance must disposition:
 
 1. final ownership of probe harness implementation and review responsibility;
 2. exact repository location/naming for future probe fixtures once implementation is authorized;
+2A. whether the logical controlled-vocabulary registry JSON remains a docs artifact, moves to a generated product-owned registry artifact after authorization, or both with exact digest equivalence;
 3. whether design-tier probes are maintained by Compliance, software-factory, QA, or jointly;
 4. final artifact requirement matrix rows keyed by jurisdiction/risk/fact/use beyond the minimum logical baseline;
 5. final controlled vocabularies/reason-code ownership across control planes;

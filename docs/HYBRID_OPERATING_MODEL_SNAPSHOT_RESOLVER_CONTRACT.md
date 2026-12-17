@@ -1,11 +1,11 @@
 # Hybrid Operating Model Dimension Snapshot Resolver Contract
 
-**Status:** G1 design contract, v0.2 — queued off-integration hardening candidate responsive to Compliance SSR-R1 through SSR-R6.
+**Status:** G1 design contract, v0.3 — queued off-integration hardening candidate responsive to Compliance SSR-R1 through SSR-R6 and DS2-R2/DS2-R5.
 **Date:** 2026-12-17 UTC
 **Lane:** software-factory / domain architecture
 **Controlling domain contract:** `docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md` v0.3 candidate
 **Related source contract:** `docs/HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md` v0.2 hardening candidate
-**Shared grammar:** this v0.2 candidate composes `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` for canonical serialization/hash, time, identity, source-key normalization, controlled vocabularies, provenance, access/audit/retention, exact units, artifact requirements, and relationship-derivation grammar.
+**Shared grammar:** this v0.3 candidate composes `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` v0.2 for canonical serialization/hash, time, identity, source-key normalization, exact controlled vocabulary registry, structured scope references, provenance, access/audit/retention, exact units, artifact requirements, and relationship-derivation grammar.
 **Binding posture:** design-only. This document authorizes no schema migration, product-code implementation, resolver implementation, database access path, production activation, payroll execution, settlement posting, contract generation, worker classification, employment decision, money movement, or live external adapter write.
 **Candidate relationship:** additive companion candidate. It does not amend the exact Compliance-reviewed v0.3 domain-contract/implementation-plan artifacts; adoption requires its own CTO/architecture and Compliance review under the current freeze/batch posture.
 
@@ -19,9 +19,9 @@ The controlling v0.3 domain contract defines the snapshot shape and service cata
 
 ## 0.1 Hardened dependency posture
 
-This resolver is composable only with the hardened source-envelope v0.2 candidate and the shared canonical grammar contract. It must not consume the superseded source-envelope v0.1 grammar, raw source rows, convenience projections, or unversioned correction/hash/time semantics. Because the v0.2 companions are being revised as one mutually dependent design set, exact reviewed candidate SHAs must be pinned in lane evidence at CTO/architecture/Compliance adoption time; implementation must use those exact reviewed versions, not floating branch state.
+This resolver is composable only with the hardened source-envelope v0.3 candidate, canonical entity v0.3 candidate, and shared canonical grammar v0.2 contract. It must not consume superseded companion grammar, raw source rows, convenience projections, free-text scopes, or unversioned correction/hash/time semantics. Because the companions are being revised as one mutually dependent design set, exact reviewed candidate SHAs must be pinned in lane evidence at CTO/architecture/Compliance adoption time; implementation must use those exact reviewed versions, not floating branch state.
 
-Pinned upstream companion candidates for this v0.2 resolver contract: shared grammar canonical LF SHA-256 `46104081ed3ddf7dbe36182c680bd19543f9f23ae5453f2d2476008592423a6e`; source-envelope v0.2 canonical LF SHA-256 `b1b94ebee37bdda25e7fb9d0eceb2093b36ab31d6812a36a94ef5780c0a7af7d`; canonical-entity v0.2 canonical LF SHA-256 `bc67cc65bdf39ca115ff1f5c7dd5ae99c923777c7cee156feab3da7d79f69b72`. Resolver subject, party, actor, arrangement, relationship, source-key, and artifact identity must use the pinned entity topology, not a parallel identity model.
+Pinned upstream companion candidates for this v0.3 resolver contract: shared grammar canonical LF SHA-256 `ea29458b5118ffd14f5d08db9ab77755972d51aac79bd045ca4d3eb9c9d91275`; source-envelope v0.3 canonical LF SHA-256 `ad3fc92dd777e7a666f7aa83f9e52de3bfff55eb05acc153ce2279a10558a269`; canonical-entity v0.3 canonical LF SHA-256 `a2ef610042e44a5543bff803c4c211e32d94b401629b78f688cd6b8b290892da`; controlled-vocabulary registry canonical LF SHA-256 `302fa118d098dbc947a23e2528f8714440bc62099631cd5adadbb9f87d2d8dba` and canonical JSON SHA-256 `085cd476beb99739437448cf296a43dabf00e38e6338a2c8df44f177a8a98931`. Resolver subject, party, actor, arrangement, relationship, source-key, scope, and artifact identity must use the pinned entity topology and grammar, not a parallel identity model.
 
 Source-object acceptance, quarantine, conflict, stale/out-of-scope valid time, artifact mismatch, exact-unit failure, and correction-congruence failure become resolver facts, unknown/blocked states, or absent evidence according to the hardened source-envelope rules. They never become silent defaults.
 
@@ -64,6 +64,7 @@ interface ResolverGrammarVersions {
   identity: 'HS-ID-1';
   sourceKeyNormalization: 'HS-SRCKEY-NORM-1';
   vocabulary: 'HS-VOCAB-1';
+  scope: 'HS-SCOPE-1';
   provenance: 'HS-PROVENANCE-1';
   units: 'HS-UNITS-1';
   artifactMatrix: 'HS-ARTIFACT-MATRIX-1';
@@ -85,7 +86,8 @@ interface ResolveDimensionSnapshotRequest {
   grammarVersions: ResolverGrammarVersions;
   sourceEnvelopeContractVersion: string;
   accessPolicyVersion: string;
-  requestAuditRef: string | null;
+  vocabularyUse: ControlledVocabularyUse;
+  clientRequestRef: string | null;
 }
 ```
 
@@ -96,11 +98,11 @@ Rules:
 - `validAt` and `observedAt` are mandatory canonical `HS-TIME-1` UTC timestamps. `validAt` is the operational time being analyzed; `observedAt` is the knowledge cutoff. They must not be silently collapsed to “now.”
 - `actor` is the authenticated user/service/system actor making the request. It is distinct from source lineage. Unknown actors cannot access sensitive dimensions, and synthetic actors cannot represent live/reviewed authority.
 - `purpose` is a controlled resolution purpose under `HS-VOCAB-1`; access, minimum-necessary projection, and read-audit behavior are purpose-dependent.
-- `resolutionPolicyVersion`, `digestInputSchemaVersion`, every grammar version, source-envelope contract version, access policy version, and controlled vocabulary version are mandatory. Unsupported/missing/mismatched versions fail closed.
+- `resolutionPolicyVersion`, `digestInputSchemaVersion`, every grammar version, source-envelope contract version, access policy version, controlled vocabulary version, and exact `vocabularyUse` registry version/canonical JSON digest are mandatory. Unsupported/missing/mismatched versions or digests fail closed.
 - `requiredDimensions` uses the versioned controlled dimension vocabulary, not arbitrary strings. A caller may request more dimensions than the default but may not weaken canonical minimums for its purpose.
 - `includeGateDecisions` and `includeContractCanonReadiness` control projection inclusion only. Omission never means eligible or ready.
 - `snapshot_replay` is verification-only and must match the exact immutable snapshot digest. Replay cannot be used to expand authority.
-- `requestAuditRef` references access/replay audit lineage where sensitive dimensions are resolved. It does not replace the required audit event.
+- `clientRequestRef` is an optional non-authoritative idempotency/troubleshooting reference supplied by the caller. It is never an audit-event reference and does not create access authority. Audit lineage is created by the resolver/access boundary in the ordered lifecycle defined in section 8.1.
 
 ## 3. Versioned fact model
 
@@ -126,6 +128,7 @@ interface VersionedFact<T> {
   payloadHash: string;
   provenanceClass: EvidenceProvenanceClass;
   sensitivityClass: EvidenceSensitivityClass;
+  vocabularyUse: ControlledVocabularyUse;
   evidenceDocumentRef: ImmutableArtifactRef | null;
   supersedesFactId: string | null;
   sourceLineage: SourceObjectRef[];
@@ -141,7 +144,7 @@ A fact is eligible for a snapshot only when all of the following hold:
 5. required evidence/artifact references are exact and valid for the requested scope under `HS-ARTIFACT-MATRIX-1`;
 6. the fact kind is authoritative for the dimension under the source-authority matrix;
 7. provenance, sensitivity, controlled vocabulary, exact-unit, source-key normalization, and correction-congruence requirements are satisfied;
-8. the requesting actor/purpose is entitled to the fact's sensitivity class, or the fact is excluded/redacted according to the access policy rather than silently treated as absent.
+8. the requesting actor/purpose is entitled to the fact's sensitivity class under the exact access-decision matrix in section 8.1, or the fact is represented as redacted/suppressed according to that matrix rather than silently treated as absent.
 
 Null valid bounds are not universal defaults. The central `HS-TIME-1` registry defines whether null means unknown validity, evidence-backed open-ended validity, invalid input, or not applicable. Unknown validity prevents use where time-scoped precision is required.
 
@@ -221,14 +224,14 @@ Compute `domain_complete`, `materially_incomplete`, `conflicted`, or `blocked` a
 
 The snapshot must carry `snapshotDigest`, a lowercase SHA-256 digest over the exact `HS-CANON-JSON-1` canonical bytes of the versioned `HS-SNAPSHOT-DIGEST-1` input schema. The digest input includes:
 
-1. resolution policy version, digest-input schema version, controlled vocabulary versions, access policy version, and all grammar versions;
+1. resolution policy version, digest-input schema version, controlled vocabulary registry version/canonical JSON digest, access policy version, and all grammar versions;
 2. tenant and canonical subject selector;
 3. canonical valid/observed timestamps under `HS-TIME-1`;
 4. exact input fact IDs/fact identity tuples/revisions/correction-chain IDs/payload hashes/provenance/supersession lineage;
 5. exact artifact kind/ID/version/hash/canonical serialization/scope/valid-time references;
 6. exact gate decision IDs/revisions/valid scopes where included;
 7. resolved dimension values, NA evidence/decision lineage, completeness state, and controlled reason codes;
-8. redaction/access-projection policy version where sensitive fields are purpose-limited.
+8. exact access-policy version, access-projection digest, per-dimension access decisions, and redaction/suppression reason codes where sensitive fields are purpose-limited.
 
 Digest input schema rules:
 
@@ -250,7 +253,9 @@ type DimensionResolutionState =
   | 'unknown'
   | 'not_applicable'
   | 'conflicted'
-  | 'blocked';
+  | 'blocked'
+  | 'redacted'
+  | 'suppressed';
 
 interface DimensionResolution<T> {
   dimension: ControlledDimensionKey;
@@ -266,6 +271,8 @@ interface DimensionResolution<T> {
   provenanceClass: EvidenceProvenanceClass | null;
   sensitivityClass: EvidenceSensitivityClass | null;
   notApplicableDecisionRef: string | null;
+  accessDecision: 'not_evaluated' | 'allow' | 'redact' | 'suppress' | 'hard_deny';
+  accessReasonCodes: ControlledReasonCode[];
 }
 
 interface ResolveDimensionSnapshotResult {
@@ -276,8 +283,10 @@ interface ResolveDimensionSnapshotResult {
   resolutionPolicyVersion: string;
   digestInputSchemaVersion: 'HS-SNAPSHOT-DIGEST-1';
   grammarVersions: ResolverGrammarVersions;
+  vocabularyUse: ControlledVocabularyUse;
   accessProjectionDigest: string | null;
-  readAuditEventRef: string | null;
+  accessDecisionAuditRef: string | null;
+  resolutionReadAuditEventRef: string | null;
   requestErrors: Array<{ code: ControlledReasonCode; message: string }>;
   explanationLineage: SourceObjectRef[];
 }
@@ -289,13 +298,16 @@ Rules:
 - A successful outcome may still produce a `blocked`, `conflicted`, or `materially_incomplete` snapshot. That is truthful resolution, not resolver failure.
 - `DimensionSnapshot` remains the v0.3 canonical shape. The additional per-dimension explanation array is diagnostic/projection metadata and must not become a parallel truth model.
 - `snapshotDigest` is mandatory for successful snapshots.
-- Empty unresolved/conflict/blocking arrays mean explicitly none, not unknown.
+- Empty unresolved/conflict/blocking/access-reason arrays mean explicitly none, not unknown.
+- `redacted` means the dimension or fact existence may be visible but sensitive detail is withheld under purpose limitation. It never means evidence was absent.
+- `suppressed` means the fact/dimension is withheld entirely for the actor/purpose. It never means evidence was absent. A required dimension that is suppressed cannot produce `domain_complete`.
+- `accessDecisionAuditRef` is created before sensitive fact access and therefore cannot contain the final snapshot digest. `resolutionReadAuditEventRef` is created after resolution/digest computation. The ordering is non-circular by construction.
 
 ## 6. Completeness decision table
 
 | Snapshot state | Required condition | Consumer meaning |
 |---|---|---|
-| `domain_complete` | Every required dimension is `resolved` or governed/evidenced `not_applicable`; no required dimension is unknown/conflicted/blocked; artifact integrity, access, provenance, exact-unit, and time-scope checks used by the resolution pass | Hybrid dimensions are complete for this exact time/scope/purpose only. No legal/payroll/settlement/activation readiness is implied. |
+| `domain_complete` | Every required dimension is `resolved` or governed/evidenced `not_applicable`; no required dimension is unknown/conflicted/blocked/redacted/suppressed; artifact integrity, access, provenance, exact-unit, and time-scope checks used by the resolution pass | Hybrid dimensions are complete for this exact time/scope/purpose only. No legal/payroll/settlement/activation readiness is implied. |
 | `materially_incomplete` | At least one required dimension is unknown or missing required evidence, and no higher-precedence conflict/blocked state applies | Missing information is material. Consumers must carry incompleteness or block dependent use. |
 | `conflicted` | Two or more authoritative eligible facts disagree within a required dimension/fact scope and no explicit supersession resolves them | Consumers must not choose a side locally. Escalate/resolve through governed correction or evidence. |
 | `blocked` | Artifact hash/kind/scope/tenant/validity mismatch, prohibited derivation, wrong-scope gate use, hard high-risk block, or other integrity condition makes use unsafe | Dependent use fails closed. This is stronger than incomplete/conflicted. |
@@ -350,9 +362,82 @@ Resolve exact immutable versioned program/pay terms effective at valid time. Cur
 
 Every governed fact, evidence reference, dimension resolution, snapshot, and digest input carries typed provenance and sensitivity classes under `HS-PROVENANCE-1`. Live external, sandbox, manual internal, imported CSV, synthetic mock, shadow replay, derived internal, restatement, and unknown provenance remain machine-distinguishable. Synthetic/mock/shadow/manual facts cannot masquerade as live or reviewed evidence.
 
-Resolution is a data-access path. Implementations must authenticate the actor, enforce tenant/role/scope entitlement and purpose limitation, apply minimum-necessary projection/redaction/suppression for sensitive dimensions, and prevent cross-purpose reuse of legal/compliance-sensitive and relationship-sensitive evidence. Decision/AI consumption is explicitly non-authoritative and prohibited from automated legal, employment, payroll, settlement, contract, or activation decisions.
+### 8.1.1 Exact access-decision matrix
 
-Read/replay audit lineage is required when sensitive dimensions are accessed. Audit lineage must include actor, purpose, tenant, subject class, snapshot digest, policy/grammar versions, sensitive-dimension access class, and access time without logging secrets or unnecessary sensitive payload content.
+Access behavior is determined by access policy version `G1-ACCESS-2026-12-17.v1` or an exact reviewed successor. Unknown policy, unknown actor authority, unknown purpose, cross-tenant scope, or missing entitlement fails closed.
+
+Actor-authority groups used in the matrix are exact logical groups over `ControlledActorAuthorityClass` values:
+
+| Group | Permitted actor authority classes |
+|---|---|
+| `OPS-FIN` | `owner`, `operations_manager`, `finance_controller`, `system_service` |
+| `ANALYSIS` | `owner`, `operations_manager`, `finance_controller`, `system_service` |
+| `CONTROL` | `owner`, `operations_manager`, `finance_controller`, `compliance_officer`, `legal_counsel` |
+| `COMPLIANCE` | `owner`, `compliance_officer`, `legal_counsel` |
+| `PAYROLL` | `owner`, `payroll_administrator`, `finance_controller`, `compliance_officer` |
+| `AUDIT` | `owner`, `compliance_officer`, `legal_counsel`, `finance_controller`, `external_qualified_reviewer` |
+| `PAYROLL-COMPLIANCE` | `owner`, `payroll_administrator`, `finance_controller`, `compliance_officer`, `legal_counsel` |
+| `COMPLIANCE-AUDIT` | `owner`, `compliance_officer`, `legal_counsel`, `finance_controller`, `external_qualified_reviewer` |
+
+Cell notation is `decision:GROUP`. A decision applies only when the authenticated actor has one listed authority class, the tenant/scope is correct, and the purpose is the column purpose. `system_service` may use a group only for a declared service purpose and cannot satisfy qualified human review. `synthetic_test_actor` has no live-evidence authority. The initial logical matrix is:
+
+| Sensitivity class | `financial_truth` | `opportunity_portfolio` | `control_risk` | `outcome_value` | `decision_ai` | `internal_analysis` | `audit_explanation` |
+|---|---|---|---|---|---|---|---|
+| `operational_internal` | allow:OPS-FIN | allow:ANALYSIS | allow:CONTROL | allow:ANALYSIS | allow:ANALYSIS, non-authoritative | allow:ANALYSIS | allow:AUDIT |
+| `financial_confidential` | allow:OPS-FIN; redact:CONTROL actors without finance entitlement | redact:ANALYSIS | allow:CONTROL; otherwise suppress | redact:ANALYSIS | suppress | redact:ANALYSIS only with explicit finance/analysis entitlement | allow:AUDIT |
+| `employment_sensitive` | redact:PAYROLL only; otherwise suppress | suppress | allow:PAYROLL-COMPLIANCE; otherwise suppress | suppress | suppress | suppress | allow:COMPLIANCE-AUDIT with exact audit need |
+| `legal_compliance_sensitive` | suppress | suppress | allow:COMPLIANCE; otherwise suppress | suppress | suppress | suppress | allow:COMPLIANCE-AUDIT with exact audit need |
+| `relationship_sensitive` | suppress | suppress | allow:COMPLIANCE with exact control/risk purpose; otherwise suppress | suppress | suppress | suppress | allow:COMPLIANCE-AUDIT with exact audit need |
+| `identity_sensitive` | hard-deny raw identifiers; redacted references only for PAYROLL-COMPLIANCE exact need | suppress | redacted references only for COMPLIANCE exact need | suppress | suppress | suppress | redacted references only for AUDIT exact need |
+| `synthetic_nonconfidential` | allow only when synthetic provenance remains visible | allow only synthetic-labeled analysis | allow only synthetic-labeled control validation | allow only synthetic-labeled analysis | allow only non-authoritative synthetic-labeled analysis | allow | allow as synthetic evidence |
+
+Dimension-specific overlay:
+
+| Dimension/fact family | Additional rule |
+|---|---|
+| `party_relationship_control`, asserted/derived relationship facts, overlap roles | Never less restrictive than `relationship_sensitive`; derived summaries inherit the most restrictive sensitive input class needed to explain them. |
+| `classification_review`, review artifacts, contract-canon readiness | Never less restrictive than `legal_compliance_sensitive`; readiness existence may be visible only as a scoped status projection where the matrix allows, never as underlying sensitive evidence. |
+| `payer`, compensation method/version, payroll facts | Never less restrictive than `employment_sensitive`; exact money may also be `financial_confidential`. |
+| artifact hashes/lineage metadata | Hash/ID/version lineage may be visible when the underlying artifact content is redacted, provided the metadata itself does not disclose sensitive content. |
+| synthetic dimensions | Synthetic provenance label must remain visible in every allowed projection. |
+
+If sensitivity class and dimension overlay disagree, the more restrictive decision applies. No dimension may be less restrictive than the sensitivity class of the facts needed to resolve it.
+
+Matrix rules:
+
+1. `allow` means the actor may access the fact value for the exact tenant/purpose/scope/time. It does not create authority to act on it.
+2. `redact` means fact existence/dimension state may be visible while sensitive detail is withheld. The dimension state is `redacted` unless resolution can truthfully produce `resolved` without the redacted detail; in either case machine-visible `access_fact_redacted` is required.
+3. `suppress` means the fact/dimension is withheld entirely for that actor/purpose. The dimension state is `suppressed`; it is never represented as unknown evidence absence.
+4. `hard_deny` means the request or subject access itself is prohibited and the outcome is `request_error` with `access_hard_denied`. Hard denial is required for cross-tenant access, unauthenticated/unknown actor, prohibited purpose, synthetic-as-live misuse, raw identity-sensitive identifier access without exact need, or access-policy mismatch.
+5. If some facts are redacted/suppressed but the request itself is permitted, the resolver may return a partial successful resolution only when the result carries machine-visible per-dimension `redacted`/`suppressed` states and reason codes. Consumers must not treat those states as missing evidence.
+6. A required dimension that is suppressed cannot produce `domain_complete`. A redacted dimension can produce `resolved` only if the redacted detail is not necessary to the dimension value; otherwise it remains `redacted` and the snapshot is not domain-complete for dependent use.
+7. Subject-level denial differs from dimension-level limitation: if the actor may not access the subject at all, outcome is hard `request_error`; if the subject is visible but particular sensitive dimensions are limited, partial resolution with exact states is permitted.
+8. Decision/AI purpose is always non-authoritative. It receives the most restrictive useful projection and can never unlock legal/compliance-sensitive, relationship-sensitive, employment-sensitive, or identity-sensitive detail.
+
+### 8.1.2 Access projection digest
+
+`accessProjectionDigest` is SHA-256 over the `HS-CANON-JSON-1` bytes of a versioned object containing:
+
+1. access policy version, controlled vocabulary registry version/digest, grammar versions, tenant, canonical subject selector, purpose, actor authority class, and actor kind;
+2. per-dimension access decisions (`allow`, `redact`, `suppress`, `hard_deny`) and machine-readable access reason codes;
+3. sensitivity classes evaluated, redaction/suppression policy version, and valid/observation timestamps;
+4. whether subject-level access was allowed before dimension-level evaluation.
+
+Exact actor identity is not embedded unnecessarily in the evidence digest; it is captured in audit lineage. `accessProjectionDigest` is computed before final snapshot digesting and is included in `snapshotDigest` input. Missing, mismatched, or non-reproducible access projection digest fails closed.
+
+### 8.1.3 Audit ordering and lifecycle
+
+Audit references are non-circular:
+
+1. Authenticate actor and enforce tenant/purpose/policy versions.
+2. Before sensitive fact access, create an access-decision audit event containing actor, authority class, purpose, tenant, subject class, access policy version, requested dimensions, and access decision summary. This event cannot contain the final snapshot digest because resolution has not completed.
+3. Resolve facts and compute per-dimension states, access projection digest, and snapshot digest.
+4. After resolution, create a resolution/read audit event linking the access-decision audit event and containing snapshot digest, access projection digest, policy/grammar versions, sensitive-dimension access classes, and access time.
+5. The result may carry `accessDecisionAuditRef` and `resolutionReadAuditEventRef`. The request never carries either as a precondition; caller-supplied `clientRequestRef` is non-authoritative metadata only.
+6. Replay creates a new replay/read audit event linked to the original immutable snapshot/digest. Replay cannot expand the actor's authority or reuse the original actor's entitlement.
+7. Audit records must avoid secrets and unnecessary sensitive payload content. Hash/lineage references are preferred to raw values.
+
+Read/replay audit lineage is required when sensitive dimensions are accessed. Failure to create required audit lineage is `audit_event_unavailable` and fails closed rather than permitting unaudited access.
 
 ## 8.2 Persistence, retention, restatement, and privacy lifecycle
 
@@ -401,6 +486,15 @@ Machine-readable reason codes are required. The following initial vocabulary is 
 - `classification_review_not_evaluated`
 - `high_risk_observed_1099_activation_block`
 - `prohibited_dimension_derivation`
+- `controlled_vocabulary_unknown`
+- `scope_target_malformed`
+- `scope_target_cross_tenant`
+- `access_hard_denied`
+- `access_fact_redacted`
+- `access_dimension_suppressed`
+- `access_policy_unknown`
+- `synthetic_provenance_misuse`
+- `audit_event_unavailable`
 
 CTO/architecture remains the owner for final reason-code enumeration/reuse across control planes. This design vocabulary does not close that open G1-DOM-00 condition.
 
@@ -429,6 +523,7 @@ CTO/architecture remains the owner for final reason-code enumeration/reuse acros
 19. `SNAP-NA-EVIDENCE-GATE`: `not_applicable` is a scoped/authorized/evidenced governed fact where permitted; unsupported NA cannot produce `domain_complete` or downstream readiness.
 20. `SNAP-DIGEST-TIME-GRAMMAR`: interval boundaries, null semantics, timestamp normalization, canonical serialization, digest input schema, and non-confidential synthetic test vectors are exact and reproducible.
 21. `SNAP-PROVENANCE-ACCESS-AUDIT`: synthetic/live provenance is machine-visible; actor/purpose/tenant/scope authorization, minimum-necessary projection, sensitive-data handling, and read/replay audit are enforced.
+21A. `G1-ACCESS-REDACTION-SEMANTICS`: hard denial, redaction, suppression, partial resolution, machine states/reason codes, access-projection digest, subject-vs-dimension access, and non-circular audit lifecycle are exact and reproducible.
 22. `SNAP-PERSISTENCE-RETENTION`: persisted or replayed snapshots have immutable identity, retention/legal-hold/privacy treatment, restatement lineage, backup/restore consistency, and stale-use prohibitions.
 
 ## 12. Open decisions requiring disposition
