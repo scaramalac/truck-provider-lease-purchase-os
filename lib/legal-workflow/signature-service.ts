@@ -123,61 +123,279 @@ export async function createNonproductionSignatureEnvelope(db: Db, input: {
   };
   const providerEnvelope = await adapter.createEnvelope(providerInput);
 
-  return db.query('select 1').then(async () => {
-    await db.query('begin');
-    try {
-      const request = await db.query<{ id: string }>(
-        `insert into signature_requests(organization_id,workflow_instance_id,request_type,status,nonbinding_synthetic,idempotency_key,blocked_reason,created_by)
-         values($1,$2,$3,'draft',true,$4,'created for nonproduction preview only; internal approval and counsel authorization still required before any send',$5)
-         on conflict(organization_id,idempotency_key) do update set updated_at=now() returning id`,
-        [input.organizationId,input.workflowInstanceId,input.requestType,idempotencyKey,input.createdBy ?? null]
-      );
-      const envelope = await db.query<{ id: string }>(
-        `insert into signature_envelopes(organization_id,signature_request_id,provider,provider_envelope_id,status,signing_order_mode,provider_status_payload)
-         values($1,$2,$3,$4,$5,$6,$7::jsonb) returning id`,
-        [input.organizationId,request.rows[0]!.id,input.provider,providerEnvelope.providerEnvelopeId,providerEnvelope.status,providerInput.signingOrderMode,JSON.stringify(providerEnvelope.raw)]
-      );
-      const documentIds = new Map<string,string>();
-      for (const row of documents.rows) {
-        const inserted = await db.query<{ id: string }>(
-          `insert into signature_envelope_documents(organization_id,signature_envelope_id,required_document_instance_id,generated_document_id,provider_document_id,document_hash)
-           values($1,$2,$3,$4,$5,$6) returning id`,
-          [input.organizationId,envelope.rows[0]!.id,row.id,row.generated_document_id,`synthetic-doc-${row.id}`,row.rendered_hash]
-        );
-        documentIds.set(row.id, inserted.rows[0]!.id);
-      }
-      const recipientIds = new Map<string,string>();
-      for (const recipient of input.recipients) {
-        const signatoryId = await createOrReuseSignatory(db, { organizationId: input.organizationId, contractorId: workflowRow.contractor_id, recipient });
-        const inserted = await db.query<{ id: string }>(
-          `insert into signature_envelope_recipients(organization_id,signature_envelope_id,signatory_id,recipient_role,full_name,email,signing_order,authentication_level,status,provider_recipient_id)
-           values($1,$2,$3,$4,$5,$6,$7,$8,'created',$9) returning id`,
-          [input.organizationId,envelope.rows[0]!.id,signatoryId,recipient.role,recipient.fullName,recipient.email,recipient.signingOrder,recipient.authenticationLevel,`synthetic-recipient-${recipient.key}`]
-        );
-        recipientIds.set(recipient.key, inserted.rows[0]!.id);
-      }
-      for (const field of input.fields) {
-        const documentId = documentIds.get(field.documentKey);
-        const recipientId = recipientIds.get(field.recipientKey);
-        if (!documentId || !recipientId) throw new Error('signature field does not match envelope document/recipient keys');
-        await db.query(
-          `insert into signature_fields(organization_id,signature_envelope_document_id,signature_envelope_recipient_id,field_type,page_number,x_position,y_position,width,height,required,validation_status)
-           values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'pending_render_validation')`,
-          [input.organizationId,documentId,recipientId,field.fieldType,field.pageNumber,field.xPosition,field.yPosition,field.width,field.height,field.required]
-        );
-      }
+  const request = await db.query<{ id: string }>(
+    `insert into signature_requests(organization_id,workflow_instance_id,request_type,status,nonbinding_synthetic,idempotency_key,blocked_reason,created_by)
+     values($1,$2,$3,'draft',true,$4,'created for nonproduction preview only; internal approval and counsel authorization still required before any send',$5)
+     on conflict(organization_id,idempotency_key) do update set updated_at=now() returning id`,
+    [input.organizationId,input.workflowInstanceId,input.requestType,idempotencyKey,input.createdBy ?? null]
+  );
+  const envelope = await db.query<{ id: string }>(
+    `insert into signature_envelopes(organization_id,signature_request_id,provider,provider_envelope_id,status,signing_order_mode,provider_status_payload)
+     values($1,$2,$3,$4,$5,$6,$7::jsonb) returning id`,
+    [input.organizationId,request.rows[0]!.id,input.provider,providerEnvelope.providerEnvelopeId,providerEnvelope.status,providerInput.signingOrderMode,JSON.stringify(providerEnvelope.raw)]
+  );
+  const documentIds = new Map<string,string>();
+  for (const row of documents.rows) {
+    const inserted = await db.query<{ id: string }>(
+      `insert into signature_envelope_documents(organization_id,signature_envelope_id,required_document_instance_id,generated_document_id,provider_document_id,document_hash)
+       values($1,$2,$3,$4,$5,$6) returning id`,
+      [input.organizationId,envelope.rows[0]!.id,row.id,row.generated_document_id,`synthetic-doc-${row.id}`,row.rendered_hash]
+    );
+    documentIds.set(row.id, inserted.rows[0]!.id);
+  }
+  const recipientIds = new Map<string,string>();
+  for (const recipient of input.recipients) {
+    const signatoryId = await createOrReuseSignatory(db, { organizationId: input.organizationId, contractorId: workflowRow.contractor_id, recipient });
+    const inserted = await db.query<{ id: string }>(
+      `insert into signature_envelope_recipients(organization_id,signature_envelope_id,signatory_id,recipient_role,full_name,email,signing_order,authentication_level,status,provider_recipient_id)
+       values($1,$2,$3,$4,$5,$6,$7,$8,'created',$9) returning id`,
+      [input.organizationId,envelope.rows[0]!.id,signatoryId,recipient.role,recipient.fullName,recipient.email,recipient.signingOrder,recipient.authenticationLevel,`synthetic-recipient-${recipient.key}`]
+    );
+    recipientIds.set(recipient.key, inserted.rows[0]!.id);
+  }
+  for (const field of input.fields) {
+    const documentId = documentIds.get(field.documentKey);
+    const recipientId = recipientIds.get(field.recipientKey);
+    if (!documentId || !recipientId) throw new Error('signature field does not match envelope document/recipient keys');
+    await db.query(
+      `insert into signature_fields(organization_id,signature_envelope_document_id,signature_envelope_recipient_id,field_type,page_number,x_position,y_position,width,height,required,validation_status)
+       values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'pending_render_validation')`,
+      [input.organizationId,documentId,recipientId,field.fieldType,field.pageNumber,field.xPosition,field.yPosition,field.width,field.height,field.required]
+    );
+  }
+  await db.query(
+    `insert into legal_workflow_events(organization_id,workflow_instance_id,event_type,actor_user_id,actor_type,event_payload)
+     values($1,$2,'nonproduction_signature_envelope_created',$3,'management',$4::jsonb)`,
+    [input.organizationId,input.workflowInstanceId,input.createdBy ?? null,JSON.stringify({ signatureRequestId: request.rows[0]!.id, provider: input.provider, providerEnvelopeId: providerEnvelope.providerEnvelopeId })]
+  );
+  return { signatureRequestId: request.rows[0]!.id, signatureEnvelopeId: envelope.rows[0]!.id, providerEnvelope };
+
+}
+
+async function requireCurrentConsent(db: Db, organizationId: string, contractorId: string) {
+  const consent = await db.query<{ action: string; intent_confirmed: boolean }>(
+    `select action,intent_confirmed from electronic_consent_records where organization_id=$1 and contractor_id=$2 and consent_type='electronic_signatures' order by occurred_at desc,created_at desc limit 1`,
+    [organizationId,contractorId]
+  );
+  if (consent.rows[0]?.action !== 'granted' || consent.rows[0]?.intent_confirmed !== true) throw new Error('current affirmative electronic signature consent and intent are required');
+}
+
+export async function recordPackageIntent(db: Db, input: {
+  organizationId: string;
+  signatureRequestId: string;
+  signatoryId: string;
+  documentInstanceIds: string[];
+  typedLegalName: string;
+  affirmativePackageIntent: boolean;
+  identityAssertion: boolean;
+  intentTextVersion: string;
+  authenticationMethod: string;
+  actorType: 'contractor' | 'management';
+  userAgent?: string | null;
+}) {
+  if (!input.affirmativePackageIntent || !input.identityAssertion) throw new Error('package-specific intent and identity assertion must be separate affirmative acts');
+  if (!input.typedLegalName.trim() || input.typedLegalName.trim().length < 2) throw new Error('typed legal name is required for package intent');
+  if (input.documentInstanceIds.length === 0) throw new Error('package intent requires at least one document');
+  const request = await db.query<{ id: string; workflow_instance_id: string; contractor_id: string }>(
+    `select sr.id,sr.workflow_instance_id,wi.contractor_id
+       from signature_requests sr join legal_workflow_instances wi on wi.id=sr.workflow_instance_id and wi.organization_id=sr.organization_id
+      where sr.organization_id=$1 and sr.id=$2`,
+    [input.organizationId,input.signatureRequestId]
+  );
+  const row = request.rows[0];
+  if (!row) throw new Error('signature request not found');
+  await requireCurrentConsent(db, input.organizationId, row.contractor_id);
+  const documents = await db.query<{ count: string }>(
+    `select count(*)::text count from legal_required_document_instances where organization_id=$1 and workflow_instance_id=$2 and id=any($3::uuid[])`,
+    [input.organizationId,row.workflow_instance_id,input.documentInstanceIds]
+  );
+  if (Number(documents.rows[0]!.count) !== input.documentInstanceIds.length) throw new Error('package intent documents do not belong to the signature workflow');
+  const signatory = await db.query<{ id: string }>(`select id from legal_signatories where organization_id=$1 and id=$2`, [input.organizationId,input.signatoryId]);
+  if (!signatory.rows[0]) throw new Error('signatory not found');
+  const evidence = {
+    syntheticSimulationBoundary: 'package intent evidence for nonbinding synthetic lifecycle validation only',
+    typedLegalNameSha256: sha256Hex(input.typedLegalName.trim()),
+    separateAffirmativeActs: { packageIntent: input.affirmativePackageIntent, identityAssertion: input.identityAssertion },
+    userAgentHash: input.userAgent ? sha256Hex(input.userAgent) : null,
+    exclusions: 'login, account creation, unrelated clicks, stored signature images, management actions and AI output are not signatures'
+  };
+  const inserted = await db.query<{ id: string }>(
+    `insert into signature_package_intent_records(organization_id,workflow_instance_id,signature_request_id,signatory_id,document_instance_ids,intent_text_version,action,typed_name_sha256,authentication_method,evidence)
+     values($1,$2,$3,$4,$5::uuid[],$6,'affirmed',$7,$8,$9::jsonb) returning id`,
+    [input.organizationId,row.workflow_instance_id,input.signatureRequestId,input.signatoryId,input.documentInstanceIds,input.intentTextVersion,sha256Hex(input.typedLegalName.trim()),input.authenticationMethod,JSON.stringify(evidence)]
+  );
+  await db.query(
+    `insert into legal_workflow_events(organization_id,workflow_instance_id,event_type,actor_type,event_payload)
+     values($1,$2,'signature_package_intent_recorded',$3,$4::jsonb)`,
+    [input.organizationId,row.workflow_instance_id,input.actorType,JSON.stringify({ packageIntentRecordId: inserted.rows[0]!.id, signatureRequestId: input.signatureRequestId })]
+  );
+  return inserted.rows[0]!.id;
+}
+
+export async function createEmbeddedSigningSession(db: Db, input: {
+  organizationId: string;
+  signatureEnvelopeId: string;
+  signatureEnvelopeRecipientId: string;
+  contractorId?: string | null;
+  authenticatedUserId?: string | null;
+  expiresMinutes?: number;
+}) {
+  const recipient = await db.query<{ id: string; signature_envelope_id: string; signatory_id: string; status: string; signature_request_id: string; workflow_instance_id: string; provider: string }>(
+    `select ser.id,ser.signature_envelope_id,ser.signatory_id,ser.status,se.signature_request_id,se.workflow_instance_id,se.provider
+       from signature_envelope_recipients ser
+       join signature_envelopes se on se.id=ser.signature_envelope_id and se.organization_id=ser.organization_id
+      where ser.organization_id=$1 and ser.id=$2 and ser.signature_envelope_id=$3`,
+    [input.organizationId,input.signatureEnvelopeRecipientId,input.signatureEnvelopeId]
+  );
+  const row = recipient.rows[0];
+  if (!row) throw new Error('signature recipient does not belong to envelope');
+  if (row.provider !== 'synthetic') throw new Error('embedded sessions are implemented only for the nonproduction synthetic provider until a real sandbox is authorized');
+  const documents = await db.query<{ required_document_instance_id: string }>(
+    `select required_document_instance_id from signature_envelope_documents where organization_id=$1 and signature_envelope_id=$2`,
+    [input.organizationId,input.signatureEnvelopeId]
+  );
+  const documentIds = documents.rows.map((document) => document.required_document_instance_id).sort();
+  const intent = await db.query<{ id: string }>(
+    `select id from signature_package_intent_records
+      where organization_id=$1 and signature_request_id=$2 and signatory_id=$3 and action='affirmed'
+        and (select array_agg(x order by x) from unnest(document_instance_ids) x) = $4::uuid[]
+      order by occurred_at desc limit 1`,
+    [input.organizationId,row.signature_request_id,row.signatory_id,documentIds]
+  );
+  if (!intent.rows[0]) throw new Error('current package-specific affirmative intent is required before exposing an embedded signing session');
+  const session = await db.query<{ id: string; expires_at: string }>(
+    `insert into embedded_signing_sessions(organization_id,signature_envelope_id,signature_envelope_recipient_id,signatory_id,authenticated_user_id,contractor_id,provider_session_identifier,status,expires_at,evidence)
+     values($1,$2,$3,$4,$5,$6,$7,'created',now() + ($8 || ' minutes')::interval,$9::jsonb) returning id,expires_at`,
+    [input.organizationId,input.signatureEnvelopeId,input.signatureEnvelopeRecipientId,row.signatory_id,input.authenticatedUserId ?? null,input.contractorId ?? null,`synthetic-session-${sha256Hex(`${input.signatureEnvelopeId}:${input.signatureEnvelopeRecipientId}:${Date.now()}`).slice(0,24)}`,String(input.expiresMinutes ?? 20),JSON.stringify({ nonbindingSynthetic: true, providerUrlNotPersisted: true, packageIntentRecordId: intent.rows[0]!.id })]
+  );
+  await db.query(`update signature_envelope_recipients set status='invited',updated_at=now() where organization_id=$1 and id=$2 and status='created'`, [input.organizationId,input.signatureEnvelopeRecipientId]);
+  await db.query(`update signature_envelopes set status='sent',updated_at=now() where organization_id=$1 and id=$2 and status in ('draft','created')`, [input.organizationId,input.signatureEnvelopeId]);
+  await db.query(`update signature_requests set status='sent',updated_at=now() where organization_id=$1 and id=(select signature_request_id from signature_envelopes where organization_id=$1 and id=$2) and status in ('draft','pending_internal_approval','ready_to_send')`, [input.organizationId,input.signatureEnvelopeId]);
+  return { embeddedSigningSessionId: session.rows[0]!.id, expiresAt: session.rows[0]!.expires_at, syntheticPath: `/portal/agreements/sign/${session.rows[0]!.id}` };
+}
+
+async function finalizeSyntheticEnvelopeIfComplete(db: Db, input: { organizationId: string; signatureEnvelopeId: string; actorType: 'contractor' | 'management' }) {
+  const incomplete = await db.query<{ count: string }>(
+    `select count(*)::text count from signature_envelope_recipients where organization_id=$1 and signature_envelope_id=$2 and status <> 'signed'`,
+    [input.organizationId,input.signatureEnvelopeId]
+  );
+  if (Number(incomplete.rows[0]!.count) > 0) {
+    await db.query(`update signature_envelopes set status='partially_signed',updated_at=now() where organization_id=$1 and id=$2`, [input.organizationId,input.signatureEnvelopeId]);
+    return { completed: false as const };
+  }
+
+  await db.query(`update signature_envelopes set status='completed',updated_at=now() where organization_id=$1 and id=$2`, [input.organizationId,input.signatureEnvelopeId]);
+  const envelope = await db.query<{ workflow_instance_id: string; provider_envelope_id: string }>(
+    `select workflow_instance_id,provider_envelope_id from signature_envelopes where organization_id=$1 and id=$2`,
+    [input.organizationId,input.signatureEnvelopeId]
+  );
+  const documents = await db.query<{ id: string; required_document_instance_id: string; document_hash: string; document_identifier: string }>(
+    `select sed.id, sed.required_document_instance_id, sed.document_hash, me.document_identifier
+       from signature_envelope_documents sed
+       join legal_required_document_instances rdi on rdi.id=sed.required_document_instance_id and rdi.organization_id=sed.organization_id
+       join legal_document_manifest_entries me on me.id=rdi.manifest_entry_id and me.organization_id=rdi.organization_id
+      where sed.organization_id=$1 and sed.signature_envelope_id=$2`,
+    [input.organizationId,input.signatureEnvelopeId]
+  );
+  const signerEvidence = await db.query<{ id: string; signatory_id: string; recipient_role: string; email: string }>(
+    `select id,signatory_id,recipient_role,email from signature_envelope_recipients where organization_id=$1 and signature_envelope_id=$2 and status='signed'`,
+    [input.organizationId,input.signatureEnvelopeId]
+  );
+  const sessions = await db.query<{ id: string; signature_envelope_recipient_id: string }>(
+    `select id,signature_envelope_recipient_id from embedded_signing_sessions where organization_id=$1 and signature_envelope_id=$2 and status='completed'`,
+    [input.organizationId,input.signatureEnvelopeId]
+  );
+  const intents = await db.query<{ id: string; signatory_id: string }>(
+    `select id,signatory_id from signature_package_intent_records where organization_id=$1 and signature_request_id=(select signature_request_id from signature_envelopes where organization_id=$1 and id=$2) and action='affirmed'`,
+    [input.organizationId,input.signatureEnvelopeId]
+  );
+  if (sessions.rows.length < signerEvidence.rows.length || intents.rows.length < signerEvidence.rows.length) throw new Error('synthetic execution evidence is incomplete');
+
+  for (const document of documents.rows) {
+    const evidence = {
+      syntheticSimulation: true,
+      nonbinding: true,
+      validationBoundary: 'deterministic internal synthetic lifecycle validation only; not provider execution evidence, attorney approval, production signature validity, or external independent validation',
+      originalGeneratedDocumentSha256: document.document_hash,
+      providerEnvelopeId: envelope.rows[0]!.provider_envelope_id,
+      recipients: signerEvidence.rows,
+      completedSessionIds: sessions.rows.map((session) => session.id),
+      packageIntentRecordIds: intents.rows.map((intentRecord) => intentRecord.id),
+      artifactBytesBoundary: 'no real signed PDF bytes exist in synthetic simulation'
+    };
+    const executedHash = sha256Hex(JSON.stringify({ type: 'synthetic-executed-document', document: document.document_hash, envelope: envelope.rows[0]!.provider_envelope_id, recipients: signerEvidence.rows.map((recipient) => recipient.id).sort() }));
+    const certificateHash = sha256Hex(JSON.stringify({ type: 'synthetic-completion-certificate', document: document.document_hash, evidence }));
+    const executed = await db.query<{ id: string }>(
+      `insert into executed_legal_documents(organization_id,workflow_instance_id,required_document_instance_id,signature_envelope_document_id,execution_method,executed_pdf_sha256,completion_certificate_sha256,execution_evidence,fully_executed_at,nonbinding_synthetic,independent_validation_status)
+       values($1,$2,$3,$4,'synthetic_simulation',$5,$6,$7::jsonb,now(),true,'validated')
+       on conflict(organization_id,required_document_instance_id,executed_pdf_sha256) do nothing returning id`,
+      [input.organizationId,envelope.rows[0]!.workflow_instance_id,document.required_document_instance_id,document.id,executedHash,certificateHash,JSON.stringify(evidence)]
+    );
+    const executedId = executed.rows[0]?.id ?? (await db.query<{ id: string }>(`select id from executed_legal_documents where organization_id=$1 and required_document_instance_id=$2 and executed_pdf_sha256=$3`, [input.organizationId,document.required_document_instance_id,executedHash])).rows[0]!.id;
+    for (const delivery of [
+      { recipientType: 'contractor', recipientIdentifier: 'contractor_portal' },
+      { recipientType: 'carrier_internal', recipientIdentifier: 'legal_command_center' }
+    ]) {
       await db.query(
-        `insert into legal_workflow_events(organization_id,workflow_instance_id,event_type,actor_user_id,actor_type,event_payload)
-         values($1,$2,'nonproduction_signature_envelope_created',$3,'management',$4::jsonb)`,
-        [input.organizationId,input.workflowInstanceId,input.createdBy ?? null,JSON.stringify({ signatureRequestId: request.rows[0]!.id, provider: input.provider, providerEnvelopeId: providerEnvelope.providerEnvelopeId })]
+        `insert into legal_document_delivery_records(organization_id,executed_legal_document_id,recipient_type,recipient_identifier,delivery_method,status,delivered_at,evidence)
+         values($1,$2,$3,$4,'synthetic_portal_record','delivered',now(),$5::jsonb)`,
+        [input.organizationId,executedId,delivery.recipientType,delivery.recipientIdentifier,JSON.stringify({ syntheticSimulation: true, nonbinding: true })]
       );
-      await db.query('commit');
-      return { signatureRequestId: request.rows[0]!.id, signatureEnvelopeId: envelope.rows[0]!.id, providerEnvelope };
-    } catch (error) {
-      await db.query('rollback');
-      throw error;
     }
-  });
+    await db.query(
+      `update legal_required_document_instances set state='executed_copy_delivered',updated_at=now() where organization_id=$1 and id=$2`,
+      [input.organizationId,document.required_document_instance_id]
+    );
+  }
+  await db.query(
+    `insert into legal_workflow_events(organization_id,workflow_instance_id,event_type,actor_type,event_payload)
+     values($1,$2,'synthetic_signature_package_completed',$3,$4::jsonb)`,
+    [input.organizationId,envelope.rows[0]!.workflow_instance_id,input.actorType,JSON.stringify({ signatureEnvelopeId: input.signatureEnvelopeId, nonbindingSynthetic: true })]
+  );
+  return { completed: true as const };
+}
+
+export async function completeSyntheticEmbeddedSession(db: Db, input: {
+  organizationId: string;
+  embeddedSigningSessionId: string;
+  typedLegalName: string;
+  affirmativeSignatureIntent: boolean;
+  identityAssertion: boolean;
+  contractorId?: string | null;
+  authenticatedUserId?: string | null;
+  actorType: 'contractor' | 'management';
+}) {
+  if (!input.affirmativeSignatureIntent || !input.identityAssertion) throw new Error('signature intent and identity assertion must be separate affirmative acts at completion');
+  const session = await db.query<{
+    id: string; status: string; expires_at: string; signatory_id: string; contractor_id: string | null; authenticated_user_id: string | null;
+    signature_envelope_recipient_id: string; signature_envelope_id: string; signature_request_id: string; evidence: { packageIntentRecordId?: string };
+  }>(
+    `select ess.id,ess.status,ess.expires_at,ess.signatory_id,ess.contractor_id,ess.authenticated_user_id,ess.signature_envelope_recipient_id,ess.signature_envelope_id,se.signature_request_id,ess.evidence
+       from embedded_signing_sessions ess join signature_envelopes se on se.id=ess.signature_envelope_id and se.organization_id=ess.organization_id
+      where ess.organization_id=$1 and ess.id=$2`,
+    [input.organizationId,input.embeddedSigningSessionId]
+  );
+  const row = session.rows[0];
+  if (!row) throw new Error('embedded signing session not found');
+  if (!['created','opened'].includes(row.status)) throw new Error('embedded signing session is not active');
+  if (new Date(row.expires_at).getTime() <= Date.now()) throw new Error('embedded signing session expired');
+  if (input.contractorId && row.contractor_id !== input.contractorId) throw new Error('embedded signing session does not belong to this contractor');
+  if (input.authenticatedUserId && row.authenticated_user_id !== input.authenticatedUserId) throw new Error('embedded signing session does not belong to this authenticated user');
+  const intent = await db.query<{ typed_name_sha256: string }>(
+    `select typed_name_sha256 from signature_package_intent_records where organization_id=$1 and id=$2 and action='affirmed'`,
+    [input.organizationId,row.evidence?.packageIntentRecordId ?? '']
+  );
+  if (!intent.rows[0] || intent.rows[0].typed_name_sha256 !== sha256Hex(input.typedLegalName.trim())) throw new Error('typed legal name does not match the package-specific intent evidence');
+
+  await db.query(`update embedded_signing_sessions set status='completed',first_used_at=coalesce(first_used_at,now()),evidence=evidence||$3::jsonb where organization_id=$1 and id=$2`, [input.organizationId,input.embeddedSigningSessionId,JSON.stringify({ completedAt: new Date().toISOString(), completionActorType: input.actorType })]);
+  await db.query(`update signature_envelope_recipients set status='signed',updated_at=now() where organization_id=$1 and id=$2`, [input.organizationId,row.signature_envelope_recipient_id]);
+  await db.query(
+    `insert into signature_events(organization_id,signature_envelope_id,signature_envelope_recipient_id,provider,event_type,actor_type,actor_identifier,provider_event_identifier,payload_hash,occurred_at,synthetic)
+     values($1,$2,$3,'synthetic','signed',$4,$5,$6,$7,now(),true)
+     on conflict(organization_id,provider,event_type,provider_event_identifier) do nothing`,
+    [input.organizationId,row.signature_envelope_id,row.signature_envelope_recipient_id,input.actorType,input.authenticatedUserId ?? input.contractorId ?? 'synthetic-signer',`synthetic-signed-${row.signature_envelope_recipient_id}`,sha256Hex(JSON.stringify({ session: input.embeddedSigningSessionId, recipient: row.signature_envelope_recipient_id }))]
+  );
+  return finalizeSyntheticEnvelopeIfComplete(db, { organizationId: input.organizationId, signatureEnvelopeId: row.signature_envelope_id, actorType: input.actorType });
 }
 
 export function validateProviderWebhook(provider: SignatureProviderName, input: ProviderWebhookInput) {
