@@ -1,0 +1,251 @@
+current-artifact-sha256 b94bd79d2db25ed3bcb6fdd5ecf3aa1f0061c843ff3e7fc8f93b74fb49cf3d3c
+target-artifact-sha256 dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5
+artifact-byte-restore-simulated
+apply PASS lane-evidence/release-tester/ivc-r9-r11-repair-staged.patch 8f1c06d05f5511c39e83a6a6fee503c2ef3f0ac06a40e3a284caa9b0d7833828
+apply PASS lane-evidence/release-tester/ivc-cleanup-surfacing-amendment-staged.patch ac1a82a9e748ea8b349268db108c1d7a48a7643a31f6031267f218861ea05916
+apply PASS lane-evidence/noe/settlement-overlap-test-isolation-repair-2026-12-17.patch f84071c570cac96075bde5274332e39295acb2c564925f226687ff41e75bd679
+apply PASS lane-evidence/ci-doctor/migration-eol-canonical-hash-hardening-ci-doctor-v2.patch 2ebf418922c07f3c93427e6f08c1df9abfcc62094beed1cb0c69287a327cd3a3
+apply PASS lane-evidence/qa-engineer/migration-list-governance-ci-wiring-2026-12-17.patch 610e844bd3593583e1f2717c47f880cdb7ae1db017cbc3f1765beec22af22d56
+apply PASS lane-evidence/ci-doctor/hash-only-matching-ci-doctor-v1.patch 2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c
+apply PASS lane-evidence/ci-doctor/scan-373-text-correction-ci-doctor-v1.patch e533b5cda229c661b250c10df89a42b78bc4ca41d45808b6595952b558f00ccf
+warning: in the working copy of 'docs/evidence/gate-c-final-zero-count-scan.json', LF will be replaced by CRLF the next time Git touches it
+diff-check exit=0
+
+> truck-provider-lease-purchase-os@0.1.0 typecheck
+> tsc --noEmit
+
+typecheck exit=0
+
+> truck-provider-lease-purchase-os@0.1.0 validate:migration-list
+> node scripts/sync-migration-list.mjs --check
+
+sync-migration-list: dynamic reconciliation conformant (244 migrations)
+sync-migration-list: manifest count=244 sha256=aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81
+validate-migration-list exit=0
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/ci-doctor
+
+ ❯ tests/unit/nonproduction-fixture-db.test.ts (17 tests | 1 failed) 20609ms
+   ❯ non-production migration-owner fixture access (17)
+     × executes through the migration owner while preserving the database system actor context 20ms
+ ❯ tests/unit/correction-action-permission-boundary.test.ts (3 tests | 3 failed) 86ms
+   ❯ correction approval action permission boundaries (3)
+     × rejects missing stage permissions before pass-through evidence, approval, or artifact mutation 66ms
+     × rejects missing stage permissions before classification confirmation evidence, approval, or artifact mutation 6ms
+     × preserves separation-of-duties after real permission resolution succeeds 4ms
+ ❯ tests/unit/ancillary-accounting-lifecycle.test.ts (2 tests | 2 failed) 79ms
+   ❯ ancillary accounting lifecycle validation (2)
+     × validates representative services through election, authorization, settlement, allocation, refund and reversal controls 65ms
+     × enforces verified eligibility before direct database charge authorization 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/ancillary-accounting-lifecycle.test.ts > ancillary accounting lifecycle validation > validates representative services through election, authorization, settlement, allocation, refund and reversal controls
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/ancillary-accounting-lifecycle.test.ts:11:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/unit/ancillary-accounting-lifecycle.test.ts > ancillary accounting lifecycle validation > enforces verified eligibility before direct database charge authorization
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ firstOrganization tests/unit/helpers.ts:11:10
+ ❯ tests/unit/ancillary-accounting-lifecycle.test.ts:108:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/unit/correction-action-permission-boundary.test.ts > correction approval action permission boundaries > rejects missing stage permissions before pass-through evidence, approval, or artifact mutation
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ createPassThroughFixture tests/unit/correction-action-permission-boundary.test.ts:76:32
+ ❯ tests/unit/correction-action-permission-boundary.test.ts:150:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/unit/correction-action-permission-boundary.test.ts > correction approval action permission boundaries > rejects missing stage permissions before classification confirmation evidence, approval, or artifact mutation
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ createPassThroughFixture tests/unit/correction-action-permission-boundary.test.ts:76:32
+ ❯ tests/unit/correction-action-permission-boundary.test.ts:189:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/unit/correction-action-permission-boundary.test.ts > correction approval action permission boundaries > preserves separation-of-duties after real permission resolution succeeds
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ actorConnectionString lib/db.ts:31:15
+ ❯ withDbContext lib/db.ts:48:32
+ ❯ systemDb lib/db.ts:70:10
+ ❯ Module.firstOrganization tests/unit/helpers.ts:11:10
+ ❯ createPassThroughFixture tests/unit/correction-action-permission-boundary.test.ts:76:32
+ ❯ tests/unit/correction-action-permission-boundary.test.ts:224:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/unit/nonproduction-fixture-db.test.ts > non-production migration-owner fixture access > executes through the migration owner while preserving the database system actor context
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ tests/unit/nonproduction-fixture-db.test.ts:219:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  3 failed | 3 passed (6)
+      Tests  6 failed | 75 passed (81)
+   Start at  06:44:16
+   Duration  44.26s (tests 72%, import 24%, transform 3%, worker 1%)
+
+    Isolate  6 workers spawned · ~1.07s startup each (spawn + environment, per file)
+             at least ~5.35s faster with isolate: false — reuses workers across files instead of one per file
+
+focused-vitest exit=1
+reverse PASS lane-evidence/ci-doctor/scan-373-text-correction-ci-doctor-v1.patch
+reverse PASS lane-evidence/ci-doctor/hash-only-matching-ci-doctor-v1.patch
+reverse PASS lane-evidence/qa-engineer/migration-list-governance-ci-wiring-2026-12-17.patch
+reverse PASS lane-evidence/ci-doctor/migration-eol-canonical-hash-hardening-ci-doctor-v2.patch
+reverse PASS lane-evidence/noe/settlement-overlap-test-isolation-repair-2026-12-17.patch
+reverse PASS lane-evidence/release-tester/ivc-cleanup-surfacing-amendment-staged.patch
+reverse PASS lane-evidence/release-tester/ivc-r9-r11-repair-staged.patch
+artifact-current-bytes-restored
+post-artifact-sha256 b94bd79d2db25ed3bcb6fdd5ecf3aa1f0061c843ff3e7fc8f93b74fb49cf3d3c (working tree checkout bytes; canonical comparison uses git show)
+post-probe-controlled-tree clean
