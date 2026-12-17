@@ -1,0 +1,16 @@
+measurementUtc=2026-12-17T17:25:53.613Z
+baselineHead=5bb00bb8c1acb93f9bc291f776438591485119f0
+parsedEgCount=37 expectedEgCount=37
+eg-meta.json
+ path=lane-evidence/atlas/uat-execution/harness/eg-meta.json
+ committedBytes=6559 freshBytes=6558 exact=false
+ firstDiffOffset=6558 committedTailHex=656e7473220a20207d0a5d0a freshTailHex=6d656e7473220a20207d0a5d
+ crlfCount=0 lfCount=310 semantic=json-equal
+ committedMinusOneTrailingLfEqualsFresh=true
+eg-sections.json
+ path=lane-evidence/atlas/uat-execution/harness/eg-sections.json
+ committedBytes=8961 freshBytes=8961 exact=true
+ firstDiffOffset=-1 committedTailHex=6d656e7473220a20207d0a7d freshTailHex=6d656e7473220a20207d0a7d
+ crlfCount=0 lfCount=223 semantic=json-equal
+ committedMinusOneTrailingLfEqualsFresh=true
+conclusion=eg-meta exact-check drift is one trailing LF byte only; sections byte-exact; semantic JSON content equal

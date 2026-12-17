@@ -1,0 +1,13 @@
+CN-1 static compositional probe
+canonical_db=lease_purchase_os_rc_01234567_aaaa1111bbbb
+harness2_legacy_regex_accepts=no
+harness2_source_regex=    if (!/^lease_purchase_os_rc_[0-9a-f]{8,40}$/.test(c.dbName)) { 
+
+CN-2 drive-letter inside-repo probe
+drive_letter_inside_repo_exit=0
+drive_letter_inside_repo_accepted=yes
+
+CN-3 relative-root probe
+relative_root_exit=0
+relative_root_accepted=yes
+export UAT_OUTPUT_DIR=<relative-emitted>
