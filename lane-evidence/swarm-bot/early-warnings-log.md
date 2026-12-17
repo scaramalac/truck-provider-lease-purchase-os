@@ -501,3 +501,8 @@
 ## 2026-12-17T14:36:25.215Z
 - WARNING: `pluto` entered idle (was active), age 23m, last activity 2026-12-17T14:13:06.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - WARNING: `pr-shepherd` entered idle (was active), age 20m, last activity 2026-12-17T14:15:30.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-17T14:41:34.242Z
+- WARNING: `avatar` entered idle (was active), age 24m, last activity 2026-12-17T14:17:29.000Z; assignment: Merge-train regression watch
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-17T14:20:14.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`

@@ -1,13 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-17T14:36:25.215Z)
+# SWARM BOT early warnings — current (2026-12-17T14:41:34.242Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **12**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 58m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T13:38:25.000Z |
-| warning | pluto | idle | 23m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T14:13:06.000Z |
-| warning | pr-shepherd | idle | 20m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-17T14:15:30.000Z |
-| critical | security-reviewer | no-signal | 8h 1m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | avatar | idle | 24m | young-peace | Merge-train regression watch | 2026-12-17T14:17:29.000Z |
+| warning | cto | idle | 1h 3m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T13:38:25.000Z |
+| warning | pluto | idle | 28m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T14:13:06.000Z |
+| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-17T14:20:14.000Z |
+| critical | security-reviewer | no-signal | 8h 6m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **critical** 3a01c23 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct executed-copy delivery semantics
