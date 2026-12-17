@@ -65,7 +65,7 @@ CI Doctor chained items migration-list CI wiring, migration-EOL v2, Gate-C hash-
 | second independent PASS for Gate-C hash-only | first available non-implementer reviewer other than code-health | claim-before-execute |
 | semantic adjudication of scan-373 correction | Security or delegated reviewer | claim-before-execute |
 | scanner v19 review | Pluto already assigned/running; second reviewer only after Pluto verdict | pair-claim allowed because batch PASS requirement |
-| synthetic-email sweep implementation | Product Engineer/QA implementation lane TBD | no patch exists; do not start product edits outside batch staging authority |
+| synthetic-email sweep implementation | Product Engineer (CTO-assigned), QA verification | no patch exists; implementation must be prepared off-branch/staged for batch, not directly landed |
 | RT-G24V-01 repair design/implementation owner | CTO to assign Product Engineer/Release Tester/validation owner | applicability fact is established; waiver rejected; repair requires hash-bound applicability artifact and positive production CLI controls |
 
 
