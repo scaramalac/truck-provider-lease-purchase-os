@@ -67,3 +67,10 @@ This addendum supersedes stale scanner/RT/synthetic-email status language above.
 4. **Synthetic-email sweep:** artifact exists and is certification-blocking. Alva assigned independent semantic review; Rob assigned mechanical replay second check; QA exact-candidate seed/canary/portal/harness verification remains required after batch composition.
 5. **Emission delta:** Pablo assigned the small second-lane additive verification of Atlas emission-orchestrator bytes through `25576e2d`; full CI-CN review must not be duplicated.
 6. **Still open before batch freeze:** scanner v24 verdict plus second/composed review; migration-list Angel second PASS; combined scan-365/366/373 correction artifact and independent review; Gate-C immutable artifact byte-restore; final assembled collector bytes/exact pack rerun; CTO scope decisions for oracle wiring/oracle machinery/GM-R3 defer-or-v5; authorized DB replay.
+
+## 18:42 UTC scanner-decoupling assurance state
+
+- Scanner v26 FAILed at Pluto canon `8d875753`; first-batch scanner inclusion is foreclosed under the CTO terminal ruling. Scanner v27 whitelist fast-follow artifact is evidence-only at `b6c812c6`, sha256 `2281e8eb24f105ecac3b0e366a1d044829bf41ca50b2200102d686e3921889ca`, with exact archive scan limited to the six deliberate collector findings and scanner tests 46/46.
+- Management canon `1bec45c9` blocks decoupled batch assembly until Pluto primary assurance and Viktor independent corroboration publish hash-bound evidence addressing scanner-weakness impact, compensating assurance, explicitly restricted/deferred claims, and fast-follow integration regression risk.
+- Synthetic-email sweep v2 is the active candidate (`cf9ab0dc27b51a816938cf16c3e48f0faaf44c2574489172e9f4905620937431`); QA claim active. Sweep v1 exact rotation is independently correct but not universal closure.
+

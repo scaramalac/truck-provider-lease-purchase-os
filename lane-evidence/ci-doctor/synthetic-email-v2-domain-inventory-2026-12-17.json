@@ -1,0 +1,152 @@
+{
+  "db.acme-logistics.example": {
+    "count": 1,
+    "examples": [
+      {
+        "file": "tests/unit/phase12-traceability.test.ts",
+        "line": 140,
+        "text": "const findings = scanPublicArtifactText('fixture', 'postgresql://runtime:supersecretpassword@db.acme-logistics.example prod_api_key=abcdef1234567890');"
+      }
+    ]
+  },
+  "db.example.com": {
+    "count": 27,
+    "examples": [
+      {
+        "file": "tests/unit/phase13-environment-validation.test.ts",
+        "line": 16,
+        "text": "DATABASE_URL: 'postgresql://lpos_runtime_anonymous:anonymous-password@db.example.com:5432/lpos_staging',"
+      },
+      {
+        "file": "tests/unit/phase13-environment-validation.test.ts",
+        "line": 17,
+        "text": "DATABASE_URL_MANAGEMENT: 'postgresql://lpos_runtime_management:management-password@db.example.com:5432/lpos_staging',"
+      },
+      {
+        "file": "tests/unit/phase13-environment-validation.test.ts",
+        "line": 18,
+        "text": "DATABASE_URL_CONTRACTOR: 'postgresql://lpos_runtime_contractor:contractor-password@db.example.com:5432/lpos_staging',"
+      },
+      {
+        "file": "tests/unit/phase13-environment-validation.test.ts",
+        "line": 19,
+        "text": "MIGRATION_DATABASE_URL: 'postgresql://lpos_migration:migration-password@db.example.com:5432/lpos_staging',"
+      },
+      {
+        "file": "tests/unit/phase13-environment-validation.test.ts",
+        "line": 20,
+        "text": "BACKUP_DATABASE_URL: 'postgresql://lpos_backup:backup-password@db.example.com:5432/lpos_staging',"
+      },
+      {
+        "file": "tests/unit/phase13-environment-validation.test.ts",
+        "line": 91,
+        "text": "DATABASE_URL_SYSTEM: 'postgresql://lpos_runtime_system:system-password@db.example.com:5432/lpos_staging'"
+      },
+      {
+        "file": "tests/unit/phase13-environment-validation.test.ts",
+        "line": 110,
+        "text": "MIGRATION_DATABASE_URL: 'postgresql://lpos_migration:migration-password@db.example.com:5432/lpos_staging'"
+      },
+      {
+        "file": "tests/unit/phase13-environment-validation.test.ts",
+        "line": 128,
+        "text": "DATABASE_URL_SYSTEM: 'postgresql://lpos_runtime_system:system-password@db.example.com:5432/lpos_staging'"
+      }
+    ]
+  },
+  "db.internal.example.net": {
+    "count": 1,
+    "examples": [
+      {
+        "file": "scripts/scrub-inventory-scan.ts",
+        "line": 653,
+        "text": "{ id: 'pc.dburl', path: 'ctrl/db.txt', buffer: Buffer.from('DATABASE_URL=postgresql://svc:S3cr3tPassw0rd@db.internal.example.net:5432/proddb', 'utf8'), expect: { rule: 'secrets.db-connection-string' } },"
+      }
+    ]
+  },
+  "db.invalid": {
+    "count": 1,
+    "examples": [
+      {
+        "file": "scripts/check-request-server-env.ts",
+        "line": 10,
+        "text": "const controlledValue = `postgresql://probe_user:${probeSecret}@db.invalid/lpos_probe`;"
+      }
+    ]
+  },
+  "db.prod.internal": {
+    "count": 1,
+    "examples": [
+      {
+        "file": "tests/unit/scrub-inventory-scan.test.ts",
+        "line": 25,
+        "text": "expect(scan('a.env', 'postgresql://u:p@db.prod.internal:5432/app').findings.map((f) => f.rule_id)).toContain('secrets.db-connection-string');"
+      }
+    ]
+  },
+  "example.com": {
+    "count": 3,
+    "examples": [
+      {
+        "file": "scripts/scrub-inventory-scan.ts",
+        "line": 684,
+        "text": "{ id: 'nc.example-domain', path: 'ctrl/neg2.txt', buffer: Buffer.from('mail me at a@example.com or host example.net', 'utf8'), expect: 'clean' },"
+      },
+      {
+        "file": "tests/unit/auth-control-plane-foundation.test.ts",
+        "line": 541,
+        "text": "[`production-owner-${unique}@example.com`],"
+      },
+      {
+        "file": "tests/unit/auth-control-plane-foundation.test.ts",
+        "line": 558,
+        "text": "[`synthetic-name-${unique}@example.com`],"
+      }
+    ]
+  },
+  "example.invalid": {
+    "count": 275,
+    "examples": [
+      {
+        "file": "app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx",
+        "line": 119,
+        "text": "<Field label=\"Carrier email\" name=\"carrierEmail\" type=\"email\" defaultValue={payload?.carrierEmail ?? 'synthetic.owner@example.invalid'} />"
+      },
+      {
+        "file": "app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx",
+        "line": 124,
+        "text": "<Field label=\"Financing provider / lessor email\" name=\"lessorEmail\" type=\"email\" defaultValue={payload?.lessorEmail ?? 'lessor@example.invalid'} />"
+      },
+      {
+        "file": "app/(authenticated)/uat/page.tsx",
+        "line": 45,
+        "text": "{ id: 1, title: 'Create synthetic contractor', href: '/contractors', roles: ['compliance', 'company owner'], evidenceCount: count(c, 'contractors'), evidenceLabel: 'synthetic contractor records', action: 'Open Contractors and submit a new a"
+      },
+      {
+        "file": "app/(authenticated)/uat/page.tsx",
+        "line": 70,
+        "text": "<ul className=\"min-w-0 list-disc space-y-2 break-words pl-5\"><li><strong>Company owner/executive:</strong> use the management account provisioned for this private test environment; MFA is required. Credentials must come from the approved lo"
+      },
+      {
+        "file": "lib/cut-call-path-inventory.ts",
+        "line": 681,
+        "text": "exactCurrentSemantics: ['Runs only in production after the application rejects preview MFA bypass.', 'Checks active users with email ILIKE %@example.invalid or lowercase full_name LIKE synthetic %.', 'Returns no row, count, email, id, or us"
+      },
+      {
+        "file": "lib/actions/legal-workflow.ts",
+        "line": 124,
+        "text": "{ key: 'contractor', role: 'contractor', fullName: row.contractor_name, email: row.contractor_email ?? `contractor-${row.contractor_id}@example.invalid`, signingOrder: 1, authenticationLevel: 'standard' as const },"
+      },
+      {
+        "file": "lib/auth/production-isolation.ts",
+        "line": 4,
+        "text": "export const PREVIEW_DEMO_OWNER_EMAIL = 'demo.owner.review@example.invalid';"
+      },
+      {
+        "file": "db/migrations/0225_auth_control_plane_foundation.sql",
+        "line": 353,
+        "text": "and (users.email ilike '%@example.invalid' or lower(users.full_name) like 'synthetic %')"
+      }
+    ]
+  }
+}
