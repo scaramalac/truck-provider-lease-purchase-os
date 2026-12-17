@@ -122,3 +122,38 @@ Minor hygiene: successful detached-head runs print `fatal: ref HEAD is not a sym
 ## Exact heavy validation at `078f7c3f`
 
 Run `49991876235` completed success at exact `headSha` `078f7c3fc2fc32d2a4f9843c148fb6fb2c390db5` (`push`, integration branch). Independent jobs-API verification: validate job success, **53 successful steps, 0 failed, 1 skipped**. This is strong exact heavy evidence for product content through `1b2a6b1c` because the push range included that product commit. It is still not final-candidate certification: freeze disposition, IVC-R5–R8, scanner hardening review, SE-R3, Gate-C residuals, signature SEM residuals, settlement-patch adjudication, and final candidate/pin selection remain open.
+
+## Independent re-probe of IVC-R5..R8 repair `71f74693` (2026-12-17)
+
+**Verdict: substantial technical closure of the four named residuals, but not certification closure. Procedure is revert-on-detection unless the CTO explicitly adjudicates the in-flight landing, and two technical amendments remain required.**
+
+### Independent baseline at `7ff02a2b`
+
+```text
+focused collector+gate vitest: 60/60 pass
+lawful collector run: exit 0
+probe inventory: 32 probes, 32 inconclusive, 0 pass, 0 fail
+postEmissionWorktreeClean: true
+bundle files: 35
+staging dirs after success: 0
+copied authority sha256: ddb33f633095521e639cc96e14b53dffd8b4d838ae20cabefb520dba58f0fad7 (exact input bytes)
+copied matrix sha256: 973430f7c69ab5de63e1cc8198f349d58cb8155052977ae4bb12e295cc23aeef (exact input bytes)
+forged authority pin: exit 2, exact binding refusal, output absent, zero staging dirs
+preexisting nonempty output: exit 2, original file preserved, zero staging dirs
+```
+
+The exact R5/R6/R7/R8 repair intent is visible: executor artifact paths are checked before bundle write, reserved input paths are protected, already trust-verified authority/matrix byte buffers are copied rather than reread, staging uses `mkdtemp`, and post-rename contamination is quarantined/marked invalid.
+
+### Procedural blocker
+
+`ab59b554` landed the CTO forward rule at epoch `1797492500`: validation-infrastructure or product landings without required independent pre-landing review are reverted on detection regardless of content quality, with no second conditional ratifications. `71f74693` landed at epoch `1797492674`, after that rule, without visible pre-landing independent PASS. Viktor/Alva corroborations are post-landing reviews. Unless the CTO explicitly treats this as an in-flight overlap exception, `71f74693` is revert-on-detection under the CTO's own rule. This review does not implement or authorize reset/revert.
+
+### Remaining technical amendments
+
+1. **IVC-R9 — duplicate artifact identity is not rejected before write.** Independent in-process probe: two probe executors both emitted `artifacts/shared/colliding.json` with different bytes (`first` and `second`); both probe results remained `pass` and `artifactFiles` retained both payloads. The write loop would silently overwrite one artifact with the other. Downstream hash recomputation may often fail closed if the overwritten artifact is referenced, but bundle assembly must not silently destroy artifact identity. Require artifact-path uniqueness across the entire batch before any write; duplicates fail the affected probes/closed emission.
+2. **IVC-R10 — staging cleanup is not exception-safe across all pre-commit failure paths.** Artifact write/pack write paths clean staging, but `assemblePack` and the pre-commit `git status` call sit outside a comprehensive `try/finally`; an exception there can leave `.ivc-staging-*` debris. This does not create false positive evidence, but it violates the post-refusal/crash cleanliness evidence contract. Wrap all post-staging pre-commit operations in cleanup-safe control flow.
+3. **IVC-R11 — quarantine identity remains PID-predictable.** Post-rename contamination is unlikely and now honestly invalid/non-certifying, but the quarantine path is `${output}.invalid-noncertifying-debris-${process.pid}`. Use `mkdtemp`/unique quarantine or content-hash/run identity so debris cannot collide or be pre-created.
+
+### Bottom line
+
+Do not treat Viktor/Alva's post-landing PASS as procedure-compliant closure. The repair is directionally strong and independently reproduced, but certification requires CTO disposition of the post-forward-rule landing plus repairs for duplicate artifact identity and cleanup-safe staging.
