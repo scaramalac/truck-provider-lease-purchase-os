@@ -51,3 +51,29 @@ Before relying on this generator at convergence or in CI:
 5. wire `--check` into CI if handwritten static lists remain anywhere in scope.
 
 No implementation by Pluto. This is a machinery residual review only.
+
+## Follow-up: repair `e0c1fe1` independently verified
+
+The undocumented-z residual is closed. Independent positive controls:
+
+```text
+temp fixture 0002_a.sql + 0002z_evil.sql
+node scripts/sync-migration-list.mjs --check
+exit 1
+undocumented z-suffix/lexical migration identifier anomaly
+numeric migration identifier 2 is duplicated
+
+integration worktree
+node scripts/sync-migration-list.mjs --check
+exit 0
+dynamic reconciliation conformant (244 migrations)
+manifest sha256 aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81
+
+tests/unit/migration-list-sync.test.ts 7/7 pass
+```
+
+The repaired utility no longer regenerates handwritten static arrays; it converts legacy static expectations to the runtime-dynamic control or fails closed in `--check` mode. It also validates malformed identifiers, duplicate numeric identifiers, exact documented legacy z filenames, and emits a deterministic sha256-bound machine manifest.
+
+Doctrine assessment on static-to-dynamic conversion: acceptable. CI/validation uses fail-only `--check`; non-check conversion is an explicit local repair aid, not CI self-mutation, and it converts toward the stronger runtime-dynamic source of truth rather than generating a second static canon.
+
+One non-blocking future-proofing residual remains: both runtime planning and the generator permit `\d{4,}` identifiers, while the dynamic test uses lexicographic `.sort()`. If identifiers ever exceed four digits, lexicographic order (`10000...` before `9999...`) diverges from numeric migration order. Either enforce exactly four digits or make the dynamic test/manifest share numeric ordering semantics before that boundary. This does not affect the current 244-migration chain.
