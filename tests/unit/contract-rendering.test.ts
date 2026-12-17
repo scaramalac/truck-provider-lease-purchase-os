@@ -1,27 +1,62 @@
 import { describe, expect, it } from 'vitest';
-import type { ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
+import { buildAcceleratedOwnershipEconomics, buildWalkawayLeaseTerms, type ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
 import { populateTemplateSections, scanUnresolvedContractFields, validateCrossDocumentConsistency } from '@/lib/contracts/rendering';
 import { createSimpleDocx } from '@/lib/contracts/docx-writer';
+import { ancillaryEvidenceFromSnapshots, canonicalApplicabilityFactsForTest, canonicalArtifactReferences } from './canonical-artifact-fixture';
 
 function payload(overrides: Partial<ContractTransactionPayload> = {}): ContractTransactionPayload {
-  return {
+  const result: ContractTransactionPayload = {
     transactionType: 'accelerated_lease_purchase', effectiveDate: '2026-04-01', commencementDate: '2026-04-01', endDate: '2028-03-31',
     contractorLegalName: 'Synthetic Contractor', contractorEmail: 'c@example.invalid', contractorPhone: '555', contractorStatus: 'active',
     carrierLegalName: 'Truck Provider LLC', carrierAddress: 'Address', carrierEmail: 'info@truckprovider.com', carrierUsdot: 'USDOT', carrierMc: 'MC',
     lessorLegalName: 'Independent Lessor LLC', lessorAddress: 'Lessor Address', lessorEmail: 'lessor@example.invalid', lessorIndependenceConfirmed: true,
-    financingProviderType: 'independent_financing_provider', relatedPartyRelationshipSummary: 'Independent third-party financing provider; no Equipment Group affiliation represented in this synthetic input.', financingChargeCents: 2260100, nominalAnnualFinancingRatePercent: 43.5789, paymentContinuationIndependentOfCarrier: true,
+    financingProviderType: 'independent_financing_provider', relatedPartyRelationshipSummary: 'Independent third-party financing provider; no Equipment Group affiliation represented in this synthetic input.', financingChargeCents: 0, nominalAnnualFinancingRatePercent: 0, paymentContinuationIndependentOfCarrier: true,
     tractorUnitId: 'tractor-id', tractorUnitNumber: 'T-1', tractorVin: 'TRACTORVIN1', tractorYearMakeModel: '2021 Tractor', tractorOdometerMiles: 100000,
     trailerUnitId: 'trailer-id', trailerUnitNumber: 'TR-1', trailerVin: 'TRAILERVIN1', trailerYearMakeModel: '2020 Trailer',
-    purchasePriceCents: 4500000, downPaymentCents: 0, weeklyPaymentCents: 65000, paymentTermMonths: 24, paymentTermWeeks: 104, startupDeferralWeeks: 2,
-    purchaseOptionType: 'purchase option', residualAmountCents: 100,
+    equipmentAcquisition: {
+      equipmentAcquisitionRecordId: 'acquisition-id', equipmentUnitId: 'tractor-id', marketValuationId: 'valuation-id', acquisitionDate: '2026-03-01', acquisitionStatus: 'documented', auctionSource: 'synthetic invoice',
+      documentedVehiclePurchaseCostCents: 5108000, documentedPreSaleReconditioningCostCents: 300000, documentedAcquisitionCostBasisCents: 5408000,
+      fixedProgramMarkupPercent: 25, fixedProgramMarkupCents: 1352000, cashPriceCents: 6760000,
+      fairMarketValueCents: 5500000, valuationSource: 'synthetic independent appraisal', valuationDate: '2026-03-02', valuationEvidenceSummary: 'synthetic valuation evidence'
+    },
+    purchasePriceCents: 6760000, downPaymentCents: 0, weeklyPaymentCents: 65000, paymentTermMonths: 24, paymentTermWeeks: 104, startupDeferralWeeks: 2,
+    purchaseOptionType: 'fixed $0 full-amortization ownership completion', residualAmountCents: 0,
     businessConfigurationSnapshot: { configVersionId: 'config-id', configVersion: 'v1', configHash: '0'.repeat(64), programCode: 'B_STANDARD', programLabel: 'Standard', contractorPercent: 77, grossPoolPercent: 23, weeklyTrailerRentCents: 35000, ordinaryTrailerTiresIncluded: true, tractorTiresIncluded: false },
     compensationProgramCode: 'B_STANDARD', contractorPercent: 77, carrierPercent: 23, weeklyTrailerRentCents: 35000, trailerRentalElection: true,
-    insuranceElections: { tractorPhysicalDamage: true, trailerPhysicalDamage: true, occupationalAccident: true, nonTruckingLiability: true },
-    escrowReserveElections: { maintenanceReserve: true, tireReserve: false, securityEscrow: true },
+    insuranceElections: { tractorPhysicalDamage: false, trailerPhysicalDamage: false, occupationalAccident: false, nonTruckingLiability: false },
+    escrowReserveElections: { maintenanceReserve: true, tireReserve: true, securityEscrow: false },
     operationalElections: { fuelCardTollAdvances: false }, ancillaryServiceElections: [], applicableFees: [], noAdditionalFeesAttested: true,
     governingLaw: 'Illinois', jurisdiction: 'Illinois', contractualDeadlines: [{ key: 'payment_due', date: '2026-04-15', description: 'payment' },{ key: 'title_submission_deadline', date: '2028-04-15', description: 'title' },{ key: 'escrow_refund_deadline', date: '2028-05-15', description: 'refund' }],
+    ...canonicalArtifactReferences(),
+    applicabilityFacts: canonicalApplicabilityFactsForTest({ transactionType: 'accelerated_lease_purchase', ancillaryServiceElections: [] }),
+    ancillaryElectionEvidence: [],
     equipmentPurchaseCharacterization: 'counsel_unresolved', ...overrides
   };
+  const refs = canonicalArtifactReferences({ tractorEquipmentUnitId: result.tractorUnitId, providerLegalName: result.lessorLegalName, providerAddress: result.lessorAddress, contractorLegalName: result.contractorLegalName });
+  result.financingElection = refs.financingElection;
+  result.relatedPartyMatrix = refs.relatedPartyMatrix;
+  result.ancillaryElectionEvidence = ancillaryEvidenceFromSnapshots(result.ancillaryServiceElections);
+  result.applicabilityFacts = canonicalApplicabilityFactsForTest({ transactionType: result.transactionType, ancillaryServiceElections: result.ancillaryServiceElections, lifecycleTriggerEvents: result.lifecycleTriggerEvents ?? [] });
+  if (result.transactionType === 'accelerated_lease_purchase') {
+    result.acceleratedOwnershipEconomics = buildAcceleratedOwnershipEconomics({ acquisition: result.equipmentAcquisition!, downPaymentCents: result.downPaymentCents!, weeklyPaymentCents: result.weeklyPaymentCents!, paymentCount: result.paymentTermWeeks! });
+    delete result.walkawayLeaseTerms;
+  } else {
+    const weeklyWalkawayPaymentCents = result.weeklyPaymentCents ?? 65_000;
+    const walkawayDownPaymentCents = result.downPaymentCents ?? 0;
+    result.walkawayLeaseTerms = buildWalkawayLeaseTerms({ weeklyWalkawayPaymentCents, maximumLeaseTermYears: result.paymentTermMonths / 12, maximumLeaseEndDate: result.endDate, downPaymentCents: walkawayDownPaymentCents });
+    delete result.acceleratedOwnershipEconomics;
+    delete result.equipmentAcquisition;
+    delete result.purchasePriceCents;
+    delete result.downPaymentCents;
+    delete result.weeklyPaymentCents;
+    delete result.paymentTermWeeks;
+    delete result.startupDeferralWeeks;
+    delete result.purchaseOptionType;
+    delete result.residualAmountCents;
+    delete result.financingChargeCents;
+    delete result.nominalAnnualFinancingRatePercent;
+  }
+  return result;
 }
 
 describe('structured transaction-specific contract rendering', () => {
@@ -72,8 +107,8 @@ describe('structured transaction-specific contract rendering', () => {
       'Signature: [________________________________]  Date: [____________]'
     ].join('\n') }], payload(), 'test-document');
     const report = scanUnresolvedContractFields('test-document', sections);
-    expect(report.find((entry) => entry.line.includes('DISPUTE FORUM'))?.classification).toBe('unresolved_legal_or_business_decision');
-    expect(report.find((entry) => entry.line.includes('Signature'))?.classification).toBe('intentional_future_event');
+    expect(report.find((entry) => entry.line.includes('DISPUTE FORUM'))?.classification).toBe('counsel_or_business_decision_blocker');
+    expect(report.find((entry) => entry.line.includes('Signature'))?.classification).toBe('future_event_or_signature_completion');
   });
 
   it('populates the dual-track weekly payment line transaction-type-aware without injecting into the wrong track label', () => {
@@ -106,7 +141,7 @@ describe('structured transaction-specific contract rendering', () => {
     const report = scanUnresolvedContractFields('test-document', [
       { heading: 'Test', body: 'Weekly walk-away lease payment: $[500–850 modeled range].' }
     ]);
-    expect(report.find((entry) => entry.line.includes('500–850'))?.classification).toBe('missing_transaction_input');
+    expect(report.find((entry) => entry.line.includes('500–850'))?.classification).toBe('pre_signing_material');
   });
 
   it('populates the TP-LP-007 deduction-authorization dual-track line transaction-type-aware', () => {
@@ -127,7 +162,7 @@ describe('structured transaction-specific contract rendering', () => {
 
   it('never renders a single transaction payment into both TP-LP-007 track slots', () => {
     const line = '- Accelerated ownership truck payment: $[500–750] weekly per Equipment Schedule, or walk-away lease payment: $[500–850] weekly per Walk-Away Lease Option Addendum.';
-    for (const [transactionType, cents, wrongLabel] of [['accelerated_lease_purchase', 70000, 'walk-away lease payment: $700.00'], ['walkaway_lease', 84000, 'Accelerated ownership truck payment: $840.00']] as const) {
+    for (const [transactionType, cents, wrongLabel] of [['accelerated_lease_purchase', 65000, 'walk-away lease payment: $650.00'], ['walkaway_lease', 84000, 'Accelerated ownership truck payment: $840.00']] as const) {
       const sections = populateTemplateSections([{ heading: 'Test', body: line }], payload({ transactionType, weeklyPaymentCents: cents }), 'settlement-deduction-chargeback-authorization');
       const body = sections.map((section) => section.body).join('\n');
       expect(body).not.toContain(wrongLabel);
@@ -141,15 +176,15 @@ describe('structured transaction-specific contract rendering', () => {
     ]);
     const entries = report.filter((entry) => entry.line.includes('500–750') || entry.line.includes('500–850'));
     expect(entries.length).toBeGreaterThan(0);
-    expect(entries[0]?.classification).toBe('missing_transaction_input');
+    expect(entries[0]?.classification).toBe('pre_signing_material');
   });
 
   it('leaves no unresolved transaction-input brackets after rendering the genuine TP-LP-007 source section for both transaction types', () => {
     const sourceLine = '- Accelerated ownership truck payment: $[500–750] weekly per Equipment Schedule, or walk-away lease payment: $[500–850] weekly per Walk-Away Lease Option Addendum. The first two weekly truck payments are deferred, not waived, with no interest or penalty and are added to the end of the schedule only if the applicable independent equipment lessor approves in writing.';
     for (const transactionType of ['accelerated_lease_purchase', 'walkaway_lease'] as const) {
-      const sections = populateTemplateSections([{ heading: 'Test', body: sourceLine }], payload({ transactionType, weeklyPaymentCents: transactionType === 'walkaway_lease' ? 82000 : 64000 }), 'settlement-deduction-chargeback-authorization');
+      const sections = populateTemplateSections([{ heading: 'Test', body: sourceLine }], payload({ transactionType, weeklyPaymentCents: transactionType === 'walkaway_lease' ? 82000 : 65000 }), 'settlement-deduction-chargeback-authorization');
       const unresolved = scanUnresolvedContractFields('settlement-deduction-chargeback-authorization', sections);
-      expect(unresolved.filter((entry) => entry.classification === 'missing_transaction_input')).toEqual([]);
+      expect(unresolved.filter((entry) => entry.classification === 'pre_signing_material')).toEqual([]);
     }
   });
 

@@ -1247,7 +1247,7 @@
       "currentVersion": "1.2.5-in-house-financing-architecture-review-pending-counsel-2026-12-11",
       "effectiveDate": "BUSINESS INPUT REQUIRED",
       "category": "Reserves",
-      "documentType": "operative legal agreement",
+      "documentType": "reference-only regulatory framework artifact",
       "legalPurpose": "Optional security escrow terms compliant with 49 CFR 376.12(k); use only if a security escrow is truly necessary.",
       "executionScope": "TEMPLATE DOCUMENT",
       "parties": "Contractor and Truck Provider LLC unless the document title/body states otherwise",
@@ -1260,13 +1260,13 @@
         "managementApproval": "pending",
         "attorneyApproval": "pending"
       },
-      "lifecycleStage": "binding_agreement_execution",
-      "signingStage": "binding_agreement_execution",
+      "lifecycleStage": "precontract_disclosures_review",
+      "signingStage": "precontract_disclosures_review",
       "deliveryStage": "post_execution_delivery",
-      "requiredStatus": "conditional",
+      "requiredStatus": "informational",
       "applicabilityRule": {
-        "ruleType": "security_escrow_required",
-        "description": "Applies when the approved transaction includes a security escrow obligation.",
+        "ruleType": "reference_only_security_escrow_retention",
+        "description": "NOT USED — security escrow is never operative in the program; TP-LP-010 is retained independently as reference-only regulatory framework documentation and is not signature material.",
         "contractorTypes": [
           "independent_contractor"
         ],
@@ -1284,42 +1284,28 @@
         "triggerEvent": null
       },
       "applicabilityConfidence": "provisional_operational_hypothesis_pending_licensed_counsel_review",
-      "signatureRequirement": "required",
-      "requiredSignatories": [
-        {
-          "role": "contractor",
-          "label": "Contractor or authorized contractor-business representative",
-          "capacity": "pending counsel verification of individual/representative authority"
-        },
-        {
-          "role": "carrier",
-          "label": "Truck Provider LLC authorized signatory",
-          "capacity": "authorized company representative capacity pending counsel verification"
-        }
-      ],
+      "signatureRequirement": "not_applicable",
+      "requiredSignatories": [],
       "signatoryCapacity": "authority and capacity must be verified for every signer; synthetic users may not represent genuine human authorization",
-      "requiredAcknowledgments": [
-        "Equipment lessor only when actually a party or limited consent is necessary"
-      ],
+      "requiredAcknowledgments": [],
       "requiredInitials": "pending document-specific counsel-approved field mapping",
       "notarizationRequirement": "none currently approved; pending counsel verification",
       "witnessRequirements": "none currently approved; pending counsel verification",
-      "electronicSignatureEligibility": "provisional_eligible_pending_counsel",
-      "electronicSignatureRestrictions": [],
+      "electronicSignatureEligibility": "not_applicable_reference_only",
+      "electronicSignatureRestrictions": [
+        "reference-only nonoperative artifact; electronic execution is not applicable and must not be requested"
+      ],
       "requiredSupportingDocumentation": [],
       "applicableJurisdictions": [
         "Illinois"
       ],
-      "applicableLegalEntities": [
-        "contractor",
-        "carrier"
-      ],
-      "earliestExecutionEvent": "binding_agreement_execution",
+      "applicableLegalEntities": [],
+      "earliestExecutionEvent": "precontract_disclosures_review",
       "legalDeadline": "pending counsel-approved deadline matrix",
       "expirationRequirement": "not currently specified; pending legal retention/deadline matrix",
       "renewalRequirement": "not currently specified",
       "retentionRequirement": "pending approved legal record-retention schedule; preserve immutable synthetic evidence meanwhile",
-      "executionBlockingEffect": "security_escrow_deduction_authorization",
+      "executionBlockingEffect": "none_reference_only",
       "legalAuthority": "pending legal requirements traceability and licensed counsel review",
       "operationalStatus": "blocked_for_execution",
       "dependencies": [],

@@ -45,7 +45,7 @@ type DocumentRule = {
   requiredStatus: 'mandatory' | 'conditional' | 'optional' | 'informational' | 'internal_only';
   applicabilityRule: ApplicabilityRule;
   signatureRequirement: 'required' | 'conditional' | 'not_applicable' | 'pending_counsel_review';
-  electronicSignatureEligibility: 'provisional_eligible_pending_counsel' | 'restricted_pending_counsel' | 'not_applicable_internal_only';
+  electronicSignatureEligibility: 'provisional_eligible_pending_counsel' | 'restricted_pending_counsel' | 'not_applicable_internal_only' | 'not_applicable_reference_only';
   executionBlockingEffect: string;
 };
 
@@ -110,8 +110,8 @@ const documentRules: Record<string, DocumentRule> = {
     signatureRequirement: 'required', electronicSignatureEligibility: 'provisional_eligible_pending_counsel', executionBlockingEffect: 'tire_reserve_deduction_authorization'
   },
   'TP-LP-010': {
-    signingStage: 'binding_agreement_execution', deliveryStage: 'post_execution_delivery', requiredStatus: 'conditional', applicabilityRule: rule('security_escrow_required', 'Applies when the approved transaction includes a security escrow obligation.', { equipmentOwnershipStructures: equipmentFinanced }),
-    signatureRequirement: 'required', electronicSignatureEligibility: 'provisional_eligible_pending_counsel', executionBlockingEffect: 'security_escrow_deduction_authorization'
+    signingStage: 'precontract_disclosures_review', deliveryStage: 'post_execution_delivery', requiredStatus: 'informational', applicabilityRule: rule('reference_only_security_escrow_retention', 'NOT USED — security escrow is never operative in the program; TP-LP-010 is retained independently as reference-only regulatory framework documentation and is not signature material.', { equipmentOwnershipStructures: equipmentFinanced }),
+    signatureRequirement: 'not_applicable', electronicSignatureEligibility: 'not_applicable_reference_only', executionBlockingEffect: 'none_reference_only'
   },
   'TP-LP-011': {
     signingStage: 'insurance_registration_preactivation', deliveryStage: 'pre_activation_records', requiredStatus: 'mandatory', applicabilityRule: rule('insurance_verification_required', 'Insurance elections, certificates and evidence are required before activation to the extent applicable to the transaction.'),
@@ -387,17 +387,17 @@ function enrichmentFor(document: InventoryDocument) {
     applicabilityRule: base.applicabilityRule,
     applicabilityConfidence: 'provisional_operational_hypothesis_pending_licensed_counsel_review',
     signatureRequirement: base.signatureRequirement,
-    requiredSignatories: document.document_type.includes('internal') ? [] : signatoriesFor(document.parties),
+    requiredSignatories: document.document_type.includes('internal') || document.document_id === 'TP-LP-010' ? [] : signatoriesFor(document.parties),
     signatoryCapacity: 'authority and capacity must be verified for every signer; synthetic users may not represent genuine human authorization',
-    requiredAcknowledgments: document.acknowledging_parties && document.acknowledging_parties !== 'none' ? [document.acknowledging_parties] : [],
+    requiredAcknowledgments: document.document_id !== 'TP-LP-010' && document.acknowledging_parties && document.acknowledging_parties !== 'none' ? [document.acknowledging_parties] : [],
     requiredInitials: 'pending document-specific counsel-approved field mapping',
     notarizationRequirement: document.document_id === 'TP-LP-020' ? 'state-title-specific wet/notarization requirements pending counsel and agency verification' : 'none currently approved; pending counsel verification',
     witnessRequirements: 'none currently approved; pending counsel verification',
     electronicSignatureEligibility: base.electronicSignatureEligibility,
-    electronicSignatureRestrictions: base.electronicSignatureEligibility === 'provisional_eligible_pending_counsel' ? [] : ['do not execute electronically until counsel/agency/provider eligibility is approved'],
+    electronicSignatureRestrictions: base.electronicSignatureEligibility === 'not_applicable_reference_only' ? ['reference-only nonoperative artifact; electronic execution is not applicable and must not be requested'] : base.electronicSignatureEligibility === 'provisional_eligible_pending_counsel' ? [] : ['do not execute electronically until counsel/agency/provider eligibility is approved'],
     requiredSupportingDocumentation: supportingDocumentsFor(document),
     applicableJurisdictions: ['TP-LP-035','TP-LP-047'].includes(document.document_id) ? ['Indiana — NOT USED; Illinois permanent'] : ['Illinois'],
-    applicableLegalEntities: [...new Set(signatoriesFor(document.parties).map((signatory) => signatory.role))],
+    applicableLegalEntities: document.document_id === 'TP-LP-010' ? [] : [...new Set(signatoriesFor(document.parties).map((signatory) => signatory.role))],
     earliestExecutionEvent: base.signingStage,
     legalDeadline: 'pending counsel-approved deadline matrix',
     expirationRequirement: document.document_id === 'TP-LP-011' ? 'insurance/policy expiration must be tracked' : 'not currently specified; pending legal retention/deadline matrix',
@@ -417,7 +417,7 @@ function main() {
   const assessments = JSON.parse(fs.readFileSync(assessmentPath, 'utf8')) as Assessment[];
   const assessmentMap = new Map(assessments.map((assessment) => [assessment.document_id, assessment]));
   const slugMap = titleSlugMap(inventory);
-  const inventoryHash = sha256(fs.readFileSync(inventoryPath));
+  const inventoryHash = sha256(Buffer.from(fs.readFileSync(inventoryPath).toString('utf8').replace(/\r\n/g, '\n'), 'utf8'));
 
   const documents = inventory.map((document) => {
     const assessment = assessmentMap.get(document.document_id);
@@ -435,7 +435,7 @@ function main() {
       currentVersion: document.version,
       effectiveDate: document.effective_date,
       category: document.category,
-      documentType: document.document_type,
+      documentType: document.document_id === 'TP-LP-010' ? 'reference-only regulatory framework artifact' : document.document_type,
       legalPurpose: assessment?.intended_legal_purpose ?? 'pending legal-purpose enrichment; inventory title/category preserved',
       executionScope: document.execution_scope,
       parties: document.parties,

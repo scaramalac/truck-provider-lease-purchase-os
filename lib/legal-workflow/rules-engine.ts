@@ -130,7 +130,7 @@ function evaluateSpecialRule(rule: LegalApplicabilityRule, facts: LegalTransacti
       return facts.equipmentTransactionType === 'purchase' || facts.equipmentTransactionType === 'financed_purchase' || facts.equipmentTransactionType === 'lease_purchase';
     case 'equipment_purchase_or_financing_selected':
       if (!facts.equipmentTransactionType && !facts.equipmentFinancingProviderType) { missing(missingFacts, 'equipmentTransactionType'); missing(missingFacts, 'equipmentFinancingProviderType'); return null; }
-      return Boolean(facts.equipmentFinancingProviderType) || ['purchase', 'financed_purchase', 'lease_purchase'].includes(facts.equipmentTransactionType ?? '');
+      return facts.ownershipPath === 'accelerated_lease_purchase' || ['purchase', 'financed_purchase', 'lease_purchase'].includes(facts.equipmentTransactionType ?? '');
     case 'carrier_or_affiliate_equipment_use':
     case 'equipment_transaction_present':
       if (facts.equipmentTransactionPresent === undefined) { missing(missingFacts, 'equipmentTransactionPresent'); return null; }
@@ -169,6 +169,12 @@ export function evaluateDocumentApplicability(rule: LegalApplicabilityRule, fact
   const missingFacts: string[] = [];
   if (rule.ruleType === 'internal_indiana_relocation_governance') {
     return { status: 'not_applicable', reason: 'NOT USED — Illinois is permanent under the owner decision; the Indiana relocation rule type is retained as inactive machinery with an empty population', missingFacts };
+  }
+  if (rule.ruleType === 'security_escrow_required') {
+    return { status: 'not_applicable', reason: 'NOT USED — security escrow is not an operative program structure; legacy operative TP-LP-010 applicability is disabled', missingFacts };
+  }
+  if (rule.ruleType === 'reference_only_security_escrow_retention') {
+    return { status: 'applicable', reason: 'NOT USED — security escrow is not operative; TP-LP-010 is applicable only as reference-only regulatory framework documentation independent of securityEscrowRequired', missingFacts };
   }
   if (rule.contractorTypes.length === 0) {
     return { status: 'internal_only', reason: 'document is internal-only under the manifest rule and is not presented for contractor execution', missingFacts };
