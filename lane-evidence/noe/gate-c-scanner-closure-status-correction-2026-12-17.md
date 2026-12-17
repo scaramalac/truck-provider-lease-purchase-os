@@ -21,3 +21,9 @@ Treat Gate-C arrangement-helper matrix closure as **open** until all of the foll
 - independent re-verification confirms the evasions no longer produce zero violations.
 
 This does not invalidate the useful direct-call coverage already landed; it means that coverage is necessary but not sufficient for certification closure.
+
+## Update after `618e6ce` / Pluto `e286af9`
+
+`618e6ce` usefully expands direct-call coverage, but closure remains open. Pluto re-probed at `d921122` and reproduced zero-violation evasions for IIFE unresolved input, helper aliasing, and factory unresolved input, all while broadening `auth.control_plane.admin`. The focused suite remains 11/11 but lacks positive controls for these classes.
+
+Additional residual: `approvedDynamicArguments` currently match line number only, not parameter/expression/hash. A synthetic wrong-parameter exception can therefore suppress `nonstatic_security_argument` incorrectly. Closure now additionally requires dynamic exceptions to be semantically bound to parameter identity and expression/hash/content shape, with positive controls proving wrong-parameter or mutated dynamic exceptions fail closed.
