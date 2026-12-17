@@ -27,3 +27,9 @@ This does not invalidate the useful direct-call coverage already landed; it mean
 `618e6ce` usefully expands direct-call coverage, but closure remains open. Pluto re-probed at `d921122` and reproduced zero-violation evasions for IIFE unresolved input, helper aliasing, and factory unresolved input, all while broadening `auth.control_plane.admin`. The focused suite remains 11/11 but lacks positive controls for these classes.
 
 Additional residual: `approvedDynamicArguments` currently match line number only, not parameter/expression/hash. A synthetic wrong-parameter exception can therefore suppress `nonstatic_security_argument` incorrectly. Closure now additionally requires dynamic exceptions to be semantically bound to parameter identity and expression/hash/content shape, with positive controls proving wrong-parameter or mutated dynamic exceptions fail closed.
+
+## Update after `ee9e9d5` — implementation pending independent closure review
+
+`ee9e9d5` implements the residual closure classes: unresolved IIFE/factory input objects fail closed, spread/shorthand security inputs fail closed, helper aliasing/non-call references are prohibited, and approved-dynamic exceptions are bound by line + parameter + normalized expression hash. Local validation at the current tree: focused matrix suite **18/18 PASS** and live matrix evaluation reports **0 violations**.
+
+This is implementation-complete evidence only. Closure still requires Pluto/Security independent re-probe of the prior evasion classes and review of the new reference-walk semantics for false negatives/false positives.
