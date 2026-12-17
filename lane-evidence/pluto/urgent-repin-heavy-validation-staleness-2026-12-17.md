@@ -105,3 +105,23 @@ This uses documented branch-or-tag dispatch behavior and requires no workflow/pr
 Run `49981124005` at exact `a5592a36c7782fe2bca287cbae93f147272d461d` completed success. The gate correctly ran heavy because the push contained non-documentation validation machinery changes since baseline `de44087`. Validate job: 53 successful steps, zero failures, one expected skipped failure-diagnostics upload. Logs include migrations complete/repeatability, unit suite 1507 passed/13 todo/zero failed, legal lifecycle 8/8, migration-list sync 7/7, evidence-dependency controls 14/14, and integrated-validation collector tests 14/14.
 
 This is strong exact heavy validation for the IVC repair tree. It is not certification closure because Pluto's IVC residuals remain reproduced at machinery level (pre-refusal output emission, self-attested authority legitimacy, semantic matrix drift), CTO retroactive freeze disposition for `6ac16f7`/`a5592a3` is still absent, the settlement-isolation patch is not yet landed/ratified, SE-R3 and Gate-C alias/eval residuals remain open, and final pin selection/dispatch has not occurred.
+
+## Correction to Alva `fc1f3a9` pin-candidate framing (2026-12-17)
+
+Alva's job-level verification of run `49980175392` is useful, but the statement that `4ce7e70` “contains … IVC collector repairs” is factually false. Independent ancestry check:
+
+```text
+git merge-base --is-ancestor 4ce7e70 6ac16f7 => true
+git merge-base --is-ancestor 6ac16f7 4ce7e70 => false
+```
+
+`6ac16f7` is the IVC product repair commit and is a descendant of `4ce7e70`; therefore `4ce7e70` cannot contain it. `a5592a3` is evidence-only by file diff, but its push range included `6ac16f7`, which explains why its exact run executed heavy validation. Thus `a5592a3` is exact heavy evidence for product content through `6ac16f7`, not merely evidence-only noise.
+
+This correction does not make `a5592a3` certification closure: Pluto's IVC authority/semantic/pre-refusal residuals remain reproduced, and the batch still requires CTO freeze disposition. Conversely, `4ce7e70` cannot become the final pin merely because it is simpler or green: even if the CTO rejects/resets the IVC batch, Gate-C indirect/global eval + alias mutation, scanner surfaces/opaque-input doctrine, SE-R3, signature SEM residuals, and the unlanded settlement-isolation patch remain unresolved. Exact heavy green is necessary evidence, never sufficient final-candidate certification.
+
+Correct pin-candidate posture:
+
+1. `4ce7e70` heavy green is exact positive evidence for scanner/Gate-C content through that commit only.
+2. `a5592a3` heavy green is exact positive evidence for IVC-including product content through `6ac16f7` plus evidence-only `a5592a3`.
+3. Neither is a valid final pin while substantive residuals and freeze disposition remain open.
+4. Final selection still requires CTO disposition, repairs/pre-landing PASS where applicable, exact candidate selection, and controlled immutable pin-ref dispatch if the selected candidate does not already have exact heavy execution at that exact commit.
