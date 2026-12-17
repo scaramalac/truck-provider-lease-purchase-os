@@ -3,12 +3,22 @@ import { pdfBoldFont, pdfRegularFont } from '@/lib/pdf-fonts';
 import { requireManagementContext } from '@/lib/auth/guard';
 import { calculateAllPrograms, fleetMix, mergedInputs, type FinancialInputs, type FleetCounts } from '@/lib/finance/engine';
 import { validateFinancialScenarioPayload } from '@/lib/finance/scenario-validation';
+import { withDbContext } from '@/lib/db';
+import { exportPurpose, recordExportEvidence } from '@/lib/export-evidence';
 
 export async function POST(request: Request) {
   await requireManagementContext('finance.profitability.read');
+  const context = await requireManagementContext('reports.export_scoped');
   const contentLength = Number(request.headers.get('content-length') ?? 0);
   if (contentLength > 262144) return new Response('Payload too large', { status: 413 });
-  const body = await request.json() as { inputs?: Partial<FinancialInputs>; fleetCounts?: FleetCounts; scenarioName?: string };
+  const bodyBytes = Buffer.from(await request.arrayBuffer());
+  if (bodyBytes.byteLength > 262144) return new Response('Payload too large', { status: 413 });
+  let body: { inputs?: Partial<FinancialInputs>; fleetCounts?: FleetCounts; scenarioName?: string; purpose?: string };
+  try {
+    body = JSON.parse(bodyBytes.toString('utf8')) as typeof body;
+  } catch {
+    return new Response('Invalid JSON payload', { status: 400 });
+  }
   const scenarioName = String(body.scenarioName ?? 'Unsaved scenario').replace(/[\x00-\x1f\x7f]/g, ' ').slice(0, 120);
   try {
     validateFinancialScenarioPayload({
@@ -73,10 +83,14 @@ export async function POST(request: Request) {
     }
     doc.end();
   });
+  await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
+    await recordExportEvidence(db, { organizationId: context.organizationId, actorUserId: context.session.userId, artifact: 'finance_profitability_scenario', format: 'pdf', purpose: exportPurpose(body.purpose), byteLength: pdf.byteLength });
+  });
   return new Response(new Uint8Array(pdf), {
     headers: {
       'content-type': 'application/pdf',
       'content-disposition': 'attachment; filename="synthetic-profitability-scenario.pdf"',
+      'cache-control': 'private,no-store',
       'x-content-type-options': 'nosniff'
     }
   });
