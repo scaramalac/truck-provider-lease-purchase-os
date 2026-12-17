@@ -143,7 +143,19 @@ Detailed evidence is in `ci-runtime-analysis.md`. The concrete order is:
 
 Do not remove the intentional lifecycle replay or migration repeatability checks; both are cheap relative to their correctness value.
 
-## 6. Proposed experiment matrix
+## 6. Track P — performance-intelligence indexing follow-up
+
+Detailed evidence is in `performance-index-gap-analysis.md`. This is not part of the first `/settlements` remediation; it is a separate post-freeze measurement track.
+
+1. **Snapshot index reshape.** Benchmark replacing `performance_snapshots_subject_idx` with `(organization_id,subject_type,period_type,contractor_id,driver_id,period_end)`, then compare against a narrower complementary `(organization_id,subject_type,period_type,period_end)` only if fleet latest/trend queries remain hot. Include index/constraint consolidation in the design because the plain snapshot uniqueness btree at `db/migrations/0098_performance_intelligence_foundation.sql:568` and the nullsafe expression key at `db/migrations/0099_performance_schema_refinements.sql:58-68` already overlap heavily.
+2. **Observation index reshape.** Benchmark the grouping/order-shaped and range-first period-type-leading variants specified in `performance-index-gap-analysis.md` rather than assuming one shape. The seed currently invokes eight serial calculation passes at `scripts/performance-seed.ts:1333-1337`, so the calculation scan is a high-value batch target.
+3. **Query-semantics fixes before indexes.** Clarify/add the intended observation `period_type` grain at `app/(authenticated)/performance/page.tsx:124-130` and rewrite the snapshot-history driver null comparison at `app/(authenticated)/performance/snapshots/[snapshotId]/page.tsx:36-38`. These are correctness/semantics prerequisites, not merely planner tuning.
+4. **Org-time recency batch.** Measure selective `(organization_id,time)` indexes for canonical events, inspections, telematics, load offers, equipment incidents, obligations, complaints, and compliance records. Do not land all eight as a bundle; canonical events and telematics may be append-heavy, while complaints/compliance may be small enough that indexes are unnecessary.
+5. **Structural alternatives.** Treat profitability correlation and operations-page fan-out as reporting/query-structure problems as well as index gaps. Compare composite indexes with query batching, pagination/windowing, and a pre-aggregated performance-financial mart before choosing a final design.
+
+All heavy measurements belong in cloud validation sessions under the CTO placement ruling, not on the saturated lane host.
+
+## 7. Proposed experiment matrix
 
 | Experiment | Primary metric | Guardrail metric | Decision rule |
 |---|---|---|---|
@@ -153,10 +165,13 @@ Do not remove the intentional lifecycle replay or migration repeatability checks
 | escrow reversal/posting btree batch | reversal lookup time/buffers | append-only write amplification | adopt as low-risk if planner use confirmed |
 | audit half-open date rewrite | filtered search time/buffers | same result boundaries across timezone/date edge cases | adopt if semantics proven identical/intended |
 | journal covering index | aggregation/export runtime and buffer reads | journal insert amplification, index size | adopt only if meaningful read win beats write/storage cost |
+| performance snapshot index reshape | command-center/portal snapshot query time and buffers | snapshot insert/update write cost; index consolidation | adopt only after comparing replacement vs complementary index shapes |
+| performance observation index reshape | calculation/backtest scan time and buffers | observation batch-insert write cost; grouping-vs-range shape tradeoff | adopt only after cloud `EXPLAIN (ANALYZE, BUFFERS)` evidence |
+| performance operations org-time indexes | operations feed query time/buffers | append-write amplification and index size | adopt selectively, never as an automatic eight-index batch |
 | E2E tenant isolation | E2E wall clock | flake rate, cross-test contamination, runner-minutes | adopt gradually; rollback on flake increase |
 | split CI jobs | validate wall clock | total runner-minutes, artifact completeness | use for RC-heavy path first, not automatic default |
 
-## 7. Non-goals for the first post-freeze pass
+## 8. Non-goals for the first post-freeze pass
 
 - No broad index-every-column migration.
 - No blind Playwright worker increase against shared mutable fixture state.
@@ -164,6 +179,6 @@ Do not remove the intentional lifecycle replay or migration repeatability checks
 - No production performance certification claim from local synthetic smoke evidence.
 - No product/database/workflow commits during the freeze window.
 
-## 8. Immediate next action when the freeze lifts
+## 9. Immediate next action when the freeze lifts
 
 Start with **Track A only**: baseline `/settlements`, implement the smallest query-batching/approval-index experiment, and publish exact before/after evidence. The broader btree batch should be reviewed after that measurement so the lane does not confound structural and index-level effects.

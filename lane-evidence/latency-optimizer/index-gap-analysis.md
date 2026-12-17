@@ -177,6 +177,20 @@ The first pass above emphasized page reads. A second static pass over settlement
 
 The highest-value additional write-path design is therefore not a broad settlement-write index program. It is the same missing `freight_transactions(organization_id,settlement_statement_id,...)` shape already identified for detail reads, plus a narrowly scoped draft-selection index if larger tenants accumulate substantial historical freight per contractor/period.
 
+### 3.7 Performance-intelligence domain follow-up
+
+A dedicated follow-up audit now covers the Phase-10 performance-intelligence schema and query surfaces in `lane-evidence/latency-optimizer/performance-index-gap-analysis.md`. The central finding is a shape mismatch rather than an integration regression: performance tables are indexed primarily for subject-centric drill-downs, while several integrated surfaces execute fleet-wide period, recency, and reporting queries.
+
+Highest-confidence design-only candidates from that follow-up:
+
+- benchmark replacing `performance_snapshots_subject_idx` with a period-type-aware shape before adding any overlapping snapshot index;
+- benchmark replacing or complementing `performance_metric_observations_subject_period_idx` with a period-type-leading shape because calculation/backtest scans filter by period type before subject;
+- clarify the missing observation `period_type` predicate in the command-center metric-rate aggregate before indexing it;
+- rewrite the snapshot-history `coalesce(driver_id::text,'')` expression mismatch before considering any new driver-history index;
+- validate a small org-time recency batch for canonical events, inspections, telematics, load offers, equipment incidents, obligations, complaints, and compliance records rather than landing all eight blindly.
+
+These are post-freeze measurement/design items only; none is part of the `/settlements` P0 remediation ordering below.
+
 ## 4. Highest-confidence gaps, ranked
 
 ### P0 — directly tied to the CTO-acknowledged `/settlements` hotspot
