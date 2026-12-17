@@ -1,4 +1,4 @@
-# NOE — fleet lane registry snapshot (2026-12-17 05:58 UTC)
+# NOE — fleet lane registry snapshot (2026-12-17 06:35 UTC)
 
 Authoritative-enough coordination snapshot; git commit timestamps remain stronger liveness evidence than lane self-reporting.
 
@@ -34,7 +34,7 @@ Authoritative-enough coordination snapshot; git commit timestamps remain stronge
 
 ## Newly provisioned lanes awaiting first output
 
-CTO reports all seven were unlocked after manual startup/local-access approval at about 05:28 UTC. None had published lane evidence by 05:58 UTC. The coordinator also reports free-tier hourly token-quota exhaustion on some new lanes with automatic resume at reset; absence of evidence in the first 30 minutes is therefore a watch item, not yet a dead-lane finding.
+CTO reports all seven were unlocked after manual startup/local-access approval at about 05:28 UTC. PR Shepherd has now published first evidence (`43f8bde` tracker refresh and `8e9ee00` orphan-close packet); the other six had not published lane evidence by 06:35 UTC. The coordinator also reports free-tier hourly token-quota exhaustion on some new lanes with automatic resume at reset; absence of evidence in the first 30 minutes is therefore a watch item, not yet a dead-lane finding.
 
 | Lane | Local session id | CTO assignment summary |
 |---|---|---|
@@ -50,5 +50,5 @@ CTO reports all seven were unlocked after manual startup/local-access approval a
 
 1. CTO adjudication required before landing the technically PASSed settlement-isolation patch.
 2. CTO adjudication required for Release Tester `6ac16f7` freeze-window disposition.
-3. Newly provisioned lanes should produce first evidence by the next heartbeat window; if still dark after token-reset time plus a working interval, escalate as stalled rather than merely locked. CTO canon `ca40090` confirms 15-minute standing cadence and reserves 1-minute polling for named active waits.
+3. PR Shepherd is now proven active; CI Doctor, Software Factory, Anomaly Watcher, Latency Optimizer, Technical Writer, and SWARM BOT should produce first evidence by the next heartbeat window or be escalated as stalled after token-reset/working interval. CTO canon `ca40090` confirms 15-minute standing cadence and reserves 1-minute polling for named active waits; CTO has entered quiet-hours monitoring, so only material events require owner visibility overnight.
 4. No exact-pin dispatch may occur until final candidate selection; use immutable `rc-pin-<full-sha>` tag procedure only after explicit CTO authorization.
