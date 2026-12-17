@@ -1,15 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-17T08:38:45.318Z)
+# SWARM BOT early warnings — current (2026-12-17T08:43:56.621Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **10**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | atlas | idle | 20m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-17T08:18:22.000Z |
-| warning | cto | idle | 26m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T08:12:05.000Z |
-| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-17T08:18:08.000Z |
-| critical | security-reviewer | no-signal | 2h 3m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | cto | idle | 31m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T08:12:05.000Z |
+| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-17T08:23:18.000Z |
+| critical | security-reviewer | no-signal | 2h 8m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
+- **warning** 6c00fa1 touched validation-surface-touch during active freeze without detected ratification: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
 - **warning** 59150cb touched validation-surface-touch during active freeze without detected ratification: disbursement-site catch-binding deterministic evidence + Gate-C zero-count closure
 - **critical** de97367 touched product-runtime-touch during active freeze without detected ratification: release-tester: first real probe executors — provenance, surface separation, harness input presence
 - **warning** 04f06c3 touched validation-surface-touch during active freeze without detected ratification: fix(gate-c): reanchor scan-304/305 (+10 line drift) + register scan-371 performance-trailing-window users fixture insert — rescan 0 violations
