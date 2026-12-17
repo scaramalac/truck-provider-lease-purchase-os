@@ -635,3 +635,7 @@
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `rob` entered idle (was active), age 25m, last activity 2026-12-17T16:06:14.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `viktor` entered idle (was active), age 28m, last activity 2026-12-17T16:02:49.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-17T16:54:31.044Z
+- RESOLVED: `cto` returned to active (was idle); assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `release-tester` entered idle (was active), age 20m, last activity 2026-12-17T16:34:22.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`

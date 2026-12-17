@@ -1,12 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-17T16:48:13.900Z)
+# SWARM BOT early warnings — current (2026-12-17T16:54:31.044Z)
 
 Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | ariel | idle | 1h 6m | cloud/evidence-only | — | 2026-12-17T15:41:35.000Z |
-| warning | cto | idle | 1h 25m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T15:23:03.000Z |
-| critical | security-reviewer | no-signal | 10h 13m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | ariel | idle | 1h 12m | cloud/evidence-only | — | 2026-12-17T15:41:35.000Z |
+| warning | release-tester | idle | 20m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-17T16:34:22.000Z |
+| critical | security-reviewer | no-signal | 10h 19m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
