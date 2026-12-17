@@ -1,0 +1,33 @@
+{
+  "artifact": "gate-c-artifact-hash-only-sequencing-2026-12-17",
+  "author": "ci-doctor",
+  "batchGuidance": [
+    "restore exact grandfathered bytes",
+    "do not regenerate docs/evidence artifact after hash-only",
+    "run live scans with explicit scratch --out",
+    "no relative ordering requirement versus hash-only"
+  ],
+  "ciLiveScanOutput": ".gate-c-evidence/gate-c-report.json",
+  "currentHeadArtifactSha256": "b94bd79d2db25ed3bcb6fdd5ecf3aa1f0061c843ff3e7fc8f93b74fb49cf3d3c",
+  "generatedAtUtc": "2026-12-17T11:28:24.038350Z",
+  "hashOnlyPatchSha256": "2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c",
+  "hashOnlyPatchTouches": [
+    "scripts/gate-c-evidence-registry.ts",
+    "scripts/gate-c-evidence-scan.ts",
+    "scripts/gate-c-positive-controls.ts",
+    "scripts/generate-gate-c-scan-artifact.ts",
+    "tests/unit/nonproduction-fixture-db.test.ts"
+  ],
+  "historicalArtifactPins": {
+    "implementationCommitSha": "80dc58cb88d223ce064ca815db37c345683b6144",
+    "implementationTreeSha": "5ddf60a58ee926bb0b298a457d33de99e6abae99",
+    "integrationBaselineSha": "b7d217f1eed32674903810692ab51365d2f50074",
+    "scannerRevisionSha256": "d672b91b929093873f667c846a2c5f79fc6187c4d5ce9f2cecc8412678af05a7"
+  },
+  "requiredGrandfatheredArtifactSha256": "dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5",
+  "resolution": "no sequencing blocker; byte-restore unconditional; regeneration prohibited",
+  "restorePrecedentCommits": [
+    "ba2726a9",
+    "9d7c0390"
+  ]
+}
