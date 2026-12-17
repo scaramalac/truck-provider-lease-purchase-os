@@ -168,11 +168,19 @@ producerCase('WIT-C4', (j) => {
 {
   const f = path.join(scratch, 'g4-journal.json');
   run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', DB, '--run-id', RUN_ID]);
-  const r = run(JOURNAL, ['witness', '--file', f, '--kind', 'server-app-env'], { env: { APP_ENV: 'staging' } });
+  const g4env = {
+    APP_ENV: 'staging',
+    UAT_DB_NAME: DB,
+    PGPASSWORD: 'probe-not-a-secret',
+    UAT_OUTPUT_DIR: path.join(scratch, 'g4-output'),
+    UAT_OWNER_PW: 'probe-not-a-secret'
+  };
+  const r = run(JOURNAL, ['witness', '--file', f, '--kind', 'server-app-env'], { env: g4env });
   const j = JSON.parse(fs.readFileSync(f, 'utf8'));
   const entry = (j.entries || []).find((e) => e.key === 'serverAppEnv');
   if (r.status === 0 && entry && entry.value === 'staging') record('OPEN', 'WIT-G4', 'server-app-env witness succeeds with no server process/readiness/proof input; it records only the witness shell APP_ENV');
-  else record('CLOSED', 'WIT-G4', 'server-app-env witness requires server-process or attestation linkage');
+  else if (/server-app-env UI witness failed|UI witness spawn failed|fails closed/.test(r.stderr + r.stdout)) record('CLOSED', 'WIT-G4', 'server-app-env witness no longer shell-captures: without a reachable authenticated server it fails closed');
+  else record('ERROR', 'WIT-G4', `server-app-env witness failure did not reach the UI-witness path; inconclusive dependency/config failure: ${(r.stderr + r.stdout).slice(0, 180).replace(/\n/g, ' | ')}`);
 }
 
 const counts = results.reduce((acc, r) => { acc[r.status] = (acc[r.status] || 0) + 1; return acc; }, {});
