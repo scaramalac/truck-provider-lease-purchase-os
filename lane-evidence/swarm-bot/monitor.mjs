@@ -396,23 +396,27 @@ function publishOutputs(outputs, report) {
   if (NO_PUSH) return { status: 'disabled' };
   const indexPath = join(STORAGE, `publish-index-${Date.now()}-${Math.random().toString(16).slice(2)}`);
   const env = { GIT_INDEX_FILE: indexPath };
-  try {
-    git(['fetch', 'origin', BRANCH]);
-    const tip = git(['rev-parse', REF]).trim();
-    if (outputsMatchRef(outputs)) return { status: 'unchanged', base: tip };
-    git(['read-tree', tip], { env });
-    for (const [path, content] of outputs) {
-      const blob = git(['hash-object', '-w', '--stdin'], { input: content }).trim();
-      git(['update-index', '--add', '--cacheinfo', `100644,${blob},${path}`], { env });
+  const message = `lane-evidence(swarm-bot): fleet health snapshot ${report.generatedAt}\n\nGenerated with [Devin](https://devin.ai)\n\nCo-Authored-By: Devin <158243242+devin-ai-integration[bot]@users.noreply.github.com>`;
+  let lastError = null;
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      git(['fetch', 'origin', BRANCH]);
+      const tip = git(['rev-parse', REF]).trim();
+      if (outputsMatchRef(outputs)) return { status: 'unchanged', base: tip };
+      git(['read-tree', tip], { env });
+      for (const [path, content] of outputs) {
+        const blob = git(['hash-object', '-w', '--stdin'], { input: content }).trim();
+        git(['update-index', '--add', '--cacheinfo', `100644,${blob},${path}`], { env });
+      }
+      const tree = git(['write-tree'], { env }).trim();
+      const commit = git(['commit-tree', tree, '-p', tip, '-m', message], { env }).trim();
+      git(['push', 'origin', `${commit}:refs/heads/${BRANCH}`]);
+      return { status: 'published', commit, base: tip, attempts: attempt };
+    } catch (error) {
+      lastError = error?.stderr?.toString?.() || error?.message || String(error);
     }
-    const tree = git(['write-tree'], { env }).trim();
-    const message = `lane-evidence(swarm-bot): fleet health snapshot ${report.generatedAt}\n\nGenerated with [Devin](https://devin.ai)\n\nCo-Authored-By: Devin <158243242+devin-ai-integration[bot]@users.noreply.github.com>`;
-    const commit = git(['commit-tree', tree, '-p', tip, '-m', message], { env }).trim();
-    git(['push', 'origin', `${commit}:refs/heads/${BRANCH}`]);
-    return { status: 'published', commit, base: tip };
-  } catch (error) {
-    return { status: 'failed', error: error?.stderr?.toString?.() || error?.message || String(error) };
   }
+  return { status: 'failed', error: lastError };
 }
 function scanAndPublish(state) {
   const now = Date.now();
