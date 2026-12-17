@@ -43,6 +43,13 @@ The patch intentionally does **not** mutate `schema_migrations`, rewrite existin
 - Canonical LF-hashed ledgers, including the probed synthetic `lease_purchase_os` ledger, become portable across LF and CRLF worktrees.
 - Any legacy host-local ledger that was written with CRLF hashes is noncanonical and will still fail immutability validation. That failure is intentional pending CTO/migration-steward disposition; this patch does not silently rewrite immutable ledger rows. Synthetic lane databases can be reprovisioned if such ledgers are found.
 
+
+## Independent doctrine corroboration after packaging
+
+Pluto `migration-eol-canonicality-review-2026-12-17.md` independently reproduced the EOL defect and ruled out the dangerous middle ground: never normalize only for hashing while executing different raw bytes. This candidate satisfies Pluto's explicitly acceptable normalization shape because `scripts/migrate.ts` canonicalizes once immediately after file read, then executes and ledger-hashes that same canonical SQL text.
+
+Pluto also recommends fail-closed behavior for binding surfaces unless that coherent normalization rule is adopted. The externally supplied 0230 runtime-conformance path already has the required fail-closed shape: it hashes the exact bytes it executes and refuses anything not matching `RUNTIME_CONFORMANCE_0230_SHA256`; the current pinned value is the canonical LF/git-blob hash. This patch therefore does not alter that separate external-artifact harness. The batch adjudication table already carries migration LF canon enforcement as a queued batch input.
+
 ## Validation performed while the exact patch was applied
 
 - Real migration-list control in this CRLF-contaminated QA worktree: PASS, 244 migrations, manifest sha256 `aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81` rather than the previous noncanonical `91f6f01e...`.
