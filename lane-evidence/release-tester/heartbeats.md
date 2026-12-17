@@ -86,3 +86,8 @@
 - Executor development reached canon-input boundary: remaining host-executable probes need freeze-ceremony machine canons (extraction manifest, composition decisions, migration lineage). Published per-probe dependency table.
 - Design error corrected pre-implementation: surface-acceptance mechanism would have been a waiver-shaped hole; canon positive shape is clean-tree + archive provenance only.
 - Outstanding: second independent PASS on patch bytes (pluto batch req 1) — reviewer assignment needed.
+
+## 2026-12-17T11:10Z — cleanup-surfacing amendment prepared as verified delta; awaiting second PASS ruling
+- Noe assigned Viktor/Angel/Alva for second independent PASS on R9-R11 patch bytes, including explicit ruling on whether cleanup-failure surfacing is blocking.
+- Amendment pre-built as 34-line delta on pluto-verified base; composition byte-exact verified; 63/63 tests green — zero-latency either way the ruling lands.
+- Freeze posture: working tree pristine, nothing on product surfaces.
