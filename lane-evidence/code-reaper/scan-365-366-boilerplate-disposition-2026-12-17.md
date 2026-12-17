@@ -76,3 +76,18 @@ git show HEAD:lane-evidence/ci-doctor/scan-373-text-correction-ci-doctor-v1.patc
 ## Recommendation to Security/CTO
 
 Use the **root-class candidate** if the program intends the registry's justification text to be internally truthful rather than merely leaf-corrected. Treat the larger 160-entry lexical class as a separate Security/CTO adjudication item; do not let the scan-365/366 closeout imply that larger class was reviewed or corrected.
+
+## Addendum — origin-tip revalidation after branch evidence advancement (2026-12-17T18:30Z)
+
+After resuming, Code Reaper fetched `origin/devin/phase11-ancillary-election-consent` at `ca62e137308f77c625a00182858d94fcb5d0054c`. The branch had advanced 128 commits beyond this lane's original local base, but mechanical comparison showed **no drift** in `app/`, `components/`, `lib/`, `scripts/`, `tests/`, `db/`, `deploy/`, `infra/`, `package.json`, or `package-lock.json`; in particular `scripts/gate-c-evidence-registry.ts` is unchanged.
+
+Executed in detached worktree `C:\Users\scara\lane-work\code-reaper-tip-verify` at `ca62e137308f77c625a00182858d94fcb5d0054c`:
+
+```bash
+git apply --check ../code-reaper/lane-evidence/code-reaper/scan-365-366-control-plane-justification-narrow-v1.patch
+# observed APPLY_CHECK_OK
+git apply --check ../code-reaper/lane-evidence/code-reaper/scan-327-328-365-366-control-plane-justification-root-class-v1.patch
+# observed APPLY_CHECK_OK
+```
+
+This revalidates only exact patch applicability at the fetched tip. It is not a renewed typecheck/scan validation of the scan-365/366 candidates and does not alter the Security/CTO adjudication boundary above.

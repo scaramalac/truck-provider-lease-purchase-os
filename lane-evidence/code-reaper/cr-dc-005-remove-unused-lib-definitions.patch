@@ -1,0 +1,41 @@
+--- a/lib/finance/scenario-validation.ts
++++ b/lib/finance/scenario-validation.ts
+@@ -12,14 +12,6 @@
+ const numericInputKeys = new Set(Object.entries(DEFAULT_FINANCIAL_INPUTS).filter(([, value]) => typeof value === 'number').map(([key]) => key));
+ const costAllocationKeys = new Set(['escrow_interest_expense_annual','onboarding_recruiting_cost_annual','legal_compliance_cost_annual','equipment_recovery_remarketing_cost_annual','defaults_uncollectible_cost_annual','additional_management_cost_annual']);
+ const entityAllocations = new Set(['carrier','equipment_owner','other']);
+-
+-function canonicalJson(value: unknown): string {
+-  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`;
+-  if (value && typeof value === 'object') {
+-    return `{${Object.entries(value as Record<string, unknown>).filter(([, entry]) => entry !== undefined).sort(([a], [b]) => a.localeCompare(b)).map(([key, entry]) => `${JSON.stringify(key)}:${canonicalJson(entry)}`).join(',')}}`;
+-  }
+-  return JSON.stringify(value);
+-}
+ 
+ function validateService(service: AncillaryServiceModelInput, index: number) {
+   if (!service || typeof service !== 'object') throw new Error(`ancillary service ${index + 1} must be an object`);
+--- a/lib/performance/policy-backtest.ts
++++ b/lib/performance/policy-backtest.ts
+@@ -6,7 +6,6 @@
+   performanceCategoryWeights,
+   safetyCeilingForGateLevel,
+   type ConfidenceStatus,
+-  type MetricObservation,
+   type PerformanceCategory,
+   type PerformanceMetricDefinition
+ } from './scoring';
+--- a/lib/settlements.ts
++++ b/lib/settlements.ts
+@@ -85,11 +85,6 @@
+   sourceReference: string;
+ };
+ 
+-function cents(value: number) {
+-  if (!Number.isSafeInteger(value)) throw new Error('settlement amounts must be integer cents');
+-  return BigInt(value);
+-}
+-
+ export function percentOfCents(amountCents: number, percent: number) {
+   if (!Number.isSafeInteger(amountCents) || !Number.isFinite(percent) || percent < 0 || percent > 100) throw new Error('invalid percentage compensation input');
+   const numerator = BigInt(amountCents) * BigInt(Math.round(percent * 100));
