@@ -94,10 +94,11 @@
       "id": "escrow-reserve-integrity",
       "class": "finance-invariant",
       "required": true,
-      "positiveControl": "contractor-owned reserve/escrow funds remain liabilities; lawful payment/disbursement and interest exact-retry serialize without overpayment or overdraft",
-      "negativeControl": "carrier-revenue/equipment-funding misuse, overpayment/overdraft, changed-parameter idempotency conflict, refund deadline violation, or reserve-account type confusion fails closed; deterministic posting_batches collision must prove the database-backstop catch actually fires after migration 0248 renames the real auto-generated constraint to canonical posting_batches_source_unique",
-      "liveCatalogRequirement": "migration 0248 must rename the actual PostgreSQL-generated constraint to canonical posting_batches_source_unique without changing key semantics; live catalog must prove that canonical name/columns and deterministic collision must observe the existing application catch firing. The catch must not be rewritten to the auto-generated PostgreSQL name",
-      "artifactKey": "escrowReserveIntegrity"
+      "positiveControl": "contractor-owned reserve/escrow funds remain liabilities; lawful payment/disbursement and interest exact-retry serialize without overpayment or overdraft; fresh-key positive-control payment succeeds in the same binding UAT shape used for collision evidence",
+      "negativeControl": "carrier-revenue/equipment-funding misuse, overpayment/overdraft, changed-parameter idempotency conflict, refund deadline violation, or reserve-account type confusion fails closed; deterministic posting_batches collision and cross-account same-key concurrent race must prove the database-backstop catch actually fires after migration 0248 renames the real auto-generated constraint to canonical posting_batches_source_unique",
+      "liveCatalogRequirement": "migration 0248 must rename the actual PostgreSQL-generated constraint to canonical posting_batches_source_unique without changing key semantics; live catalog must prove canonical name/columns. Deterministic collision and live concurrent-race evidence must observe the existing application catch firing; the catch must not be rewritten to the auto-generated PostgreSQL name",
+      "artifactKey": "escrowReserveIntegrity",
+      "bindingUatRequirement": "because the next pin is the first tree where this catch path is live, concurrent-race probe execution belongs inside binding UAT scope at that exact pin, not only unit-test scope (Security relay 2026-12-17)"
     },
     {
       "id": "ancillary-consent-activation-integrity",
@@ -420,5 +421,10 @@
       "zero lane-evidence paths in final main tree"
     ],
     "confidentialityBoundary": "V5 host-local documents never enter public repo tree or history"
+  },
+  "escrowCatchBindingUatDoctrine20261217": {
+    "source": "Security relayed review of 0248 repair, 2026-12-17",
+    "rule": "the next pin candidate is the first tree where the escrow idempotency-conflict path is actually live; binding validation must include the cross-account same-key concurrent-race probe class, not only deterministic/unit evidence",
+    "reason": "no prior pin ever executed this code path"
   }
 }
