@@ -157,13 +157,30 @@ control('FM-C9', 'producer refuses missing machine witnesses for certification f
 // construction exactly so the producer's upstream gates pass and the specific
 // refusal under test is what fires. witness integration against live git/db is
 // separately proven by the live smoke; these controls isolate producer logic.
+function genesisHashFor(header) {
+  return crypto.createHash('sha256').update(JSON.stringify({
+    schema: header.schema, pin: header.pin, dbName: header.dbName, createdAt: header.createdAt
+  })).digest('hex');
+}
+
 function buildWitnessedJournal(file, pin) {
+  // CI-FM-3: scans corroboration requires a resolvable artifact whose content
+  // agrees with the witnessed scalars — fixtures write one beside the journal.
+  const artifactContent = JSON.stringify({
+    schema: 'uat-harness-scan-evidence/1', result: 'pass', v1ImportCount: 0, forbiddenLiteralCount: 0, checksRun: []
+  });
+  fs.writeFileSync(path.join(path.dirname(file), 'fixture-scan.json'), artifactContent);
+  const artifactSha = crypto.createHash('sha256').update(artifactContent).digest('hex');
+  const header = {
+    schema: 'freeze-execution-journal/2', pin, dbName: 'ctrl_db',
+    createdAt: new Date().toISOString()
+  };
   const entries = [];
   const add = (key, value, witness) => {
     const entry = {
       seq: entries.length + 1, key, value,
       recordedAt: new Date().toISOString(),
-      prevEntryHash: entries.length ? entries[entries.length - 1].entryHash : 'genesis',
+      prevEntryHash: entries.length ? entries[entries.length - 1].entryHash : genesisHashFor(header),
       witness
     };
     entry.entryHash = crypto.createHash('sha256').update(JSON.stringify({
@@ -187,11 +204,8 @@ function buildWitnessedJournal(file, pin) {
   add('scans.result', 'pass', machine('harness-scan'));
   add('scans.v1ImportCount', 0, machine('harness-scan'));
   add('scans.forbiddenLiteralCount', 0, machine('harness-scan'));
-  add('scans.harnessScanRef', { path: 'fixture-scan.json', sha256: 'b'.repeat(64) }, machine('harness-scan'));
-  fs.writeFileSync(file, JSON.stringify({
-    schema: 'freeze-execution-journal/2', pin, dbName: 'ctrl_db',
-    createdAt: new Date().toISOString(), entries
-  }));
+  add('scans.harnessScanRef', { path: 'fixture-scan.json', sha256: artifactSha }, machine('harness-scan'));
+  fs.writeFileSync(file, JSON.stringify({ ...header, entries }));
 }
 
 control('FM-C10', 'producer refuses a non-empty output directory — never overwrites or merges (FM-R3/R4)', () => {
@@ -288,7 +302,7 @@ control('FM-C15', 'producer refuses prototype-pollution keys even in chain-valid
 // rehash helper — after mutating entries, repair the chain so ONLY the
 // inspected behavior (not chain breakage) is under test
 function rehashChain(j) {
-  let prev = 'genesis';
+  let prev = genesisHashFor(j);
   for (const entry of j.entries) {
     entry.prevEntryHash = prev;
     entry.entryHash = crypto.createHash('sha256').update(JSON.stringify({
@@ -360,6 +374,42 @@ control('FM-C19', 'producer refuses scalar/artifact divergence — hash-equal bu
   const r = run(PRODUCER, producerArgs(f, path.join(dir, 'out')));
   assert(r.status !== 0, 'divergent scalar/artifact pair accepted — forgery channel open');
   assert(/diverges|forgery/.test(r.stderr), `refusal does not name the divergence doctrine: ${r.stderr.slice(0, 200)}`);
+});
+
+// ---------- CI-FM hardening controls (ci-doctor residuals) ----------
+
+control('FM-C20', 'producer refuses checkout witness with MISSING headSha — presence mandatory (CI-FM-1)', () => {
+  const f = path.join(scratch, 'c20.json');
+  buildWitnessedJournal(f, PIN_A);
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  for (const entry of j.entries) {
+    if (entry.key === 'checkoutCleanAtStart') entry.witness.observed = {};
+  }
+  rehashChain(j);
+  fs.writeFileSync(f, JSON.stringify(j));
+  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c20-out')));
+  assert(r.status !== 0, 'missing-headSha witness accepted — presence-optional bypass open');
+  assert(/no well-formed observed\.headSha/.test(r.stderr), `refusal does not name the presence doctrine: ${r.stderr.slice(0, 200)}`);
+});
+
+control('FM-C21', 'producer detects createdAt header mutation — genesis-bound chain (CI-FM-2)', () => {
+  const f = path.join(scratch, 'c21.json');
+  buildWitnessedJournal(f, PIN_A);
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  j.createdAt = new Date(Date.now() - 86400000).toISOString(); // backdate the lifetime anchor
+  fs.writeFileSync(f, JSON.stringify(j));
+  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c21-out')));
+  assert(r.status !== 0, 'mutated createdAt accepted — lifetime anchor outside tamper evidence');
+  assert(/chain broken/.test(r.stderr), `refusal is not chain-breakage: ${r.stderr.slice(0, 200)}`);
+});
+
+control('FM-C22', 'producer refuses when scan artifact is unresolvable — corroboration mandatory (CI-FM-3)', () => {
+  const f = path.join(scratch, 'c22.json');
+  buildWitnessedJournal(f, PIN_A);
+  fs.rmSync(path.join(scratch, 'fixture-scan.json'), { force: true }); // remove the artifact after journaling
+  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c22-out')));
+  assert(r.status !== 0, 'unresolvable scan artifact accepted with warning — corroboration optional');
+  assert(/never certifies|not resolvable/.test(r.stderr), `refusal does not name the corroboration doctrine: ${r.stderr.slice(0, 200)}`);
 });
 
 // ---------- summary ----------

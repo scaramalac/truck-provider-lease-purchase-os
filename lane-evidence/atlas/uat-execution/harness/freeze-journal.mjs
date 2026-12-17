@@ -60,9 +60,19 @@ function entryHash(entry) {
   return sha256(JSON.stringify({ seq: entry.seq, key: entry.key, value: entry.value, recordedAt: entry.recordedAt, prevEntryHash: entry.prevEntryHash, witness: entry.witness }));
 }
 
+// CI-FM-2: the chain genesis binds the journal header (pin, dbName, createdAt) —
+// header mutation after the fact breaks entry 1's prevEntryHash and is detected
+// by every verification. without this, createdAt (the FM-V4 lifetime anchor)
+// was outside tamper evidence.
+function genesisHash(journal) {
+  return sha256(JSON.stringify({
+    schema: journal.schema, pin: journal.pin, dbName: journal.dbName, createdAt: journal.createdAt
+  }));
+}
+
 function verifyChain(journal) {
   const problems = [];
-  let prev = 'genesis';
+  let prev = genesisHash(journal);
   for (const [index, entry] of (journal.entries || []).entries()) {
     if (entry.seq !== index + 1) problems.push(`entry ${index}: seq ${entry.seq} !== ${index + 1}`);
     if (entry.prevEntryHash !== prev) problems.push(`entry ${index}: prevEntryHash chain break`);
@@ -130,7 +140,7 @@ function appendEntry(key, value, witness) {
   const state = currentState(journal);
   if (key in state) die(`key '${key}' already recorded — journal facts are immutable; a contradicting fact means the run is void, not editable`);
   const entries = journal.entries || [];
-  const prevEntryHash = entries.length ? entries[entries.length - 1].entryHash : 'genesis';
+  const prevEntryHash = entries.length ? entries[entries.length - 1].entryHash : genesisHash(journal);
   const entry = {
     seq: entries.length + 1,
     key,

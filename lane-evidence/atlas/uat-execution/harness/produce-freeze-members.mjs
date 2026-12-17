@@ -110,8 +110,17 @@ if (journalRaw.pin !== args.pin) refuse(`journal pin ${journalRaw.pin} does not 
 function entryHashVer(entry) {
   return sha256(JSON.stringify({ seq: entry.seq, key: entry.key, value: entry.value, recordedAt: entry.recordedAt, prevEntryHash: entry.prevEntryHash, witness: entry.witness }));
 }
+// CI-FM-2: chain genesis binds the journal header — and createdAt is mandatory,
+// because it anchors the FM-V4 fabrication bounds. a journal without parseable
+// createdAt or with header mutation fails chain verification.
+if (!journalRaw.createdAt || Number.isNaN(Date.parse(journalRaw.createdAt))) {
+  refuse('journal createdAt missing or unparseable — the FM-V4 lifetime anchor is mandatory, never optional');
+}
+const genesisBound = sha256(JSON.stringify({
+  schema: journalRaw.schema, pin: journalRaw.pin, dbName: journalRaw.dbName, createdAt: journalRaw.createdAt
+}));
 const chainProblems = [];
-let prevHash = 'genesis';
+let prevHash = genesisBound;
 for (const [index, entry] of (journalRaw.entries || []).entries()) {
   if (entry.seq !== index + 1) chainProblems.push(`entry ${index}: seq break`);
   if (entry.prevEntryHash !== prevHash) chainProblems.push(`entry ${index}: chain break`);
@@ -186,7 +195,12 @@ const checkoutCleanWitnessed = requireMachineWitness('checkoutCleanAtStart');
 // FM-V3: the checkout-clean witness must bind the pin it observed — a clean
 // witness recorded on a different commit never certifies this run's start state.
 const checkoutWitnessObserved = journalWitness.checkoutCleanAtStart.observed || {};
-if (checkoutWitnessObserved.headSha && checkoutWitnessObserved.headSha !== args.pin) {
+// CI-FM-1: presence is mandatory, never optional — a missing headSha is not a
+// neutral absence but an unbound witness, and unbound witnesses never certify.
+if (typeof checkoutWitnessObserved.headSha !== 'string' || !/^[0-9a-f]{40}$/.test(checkoutWitnessObserved.headSha)) {
+  refuse('checkout-clean witness carries no well-formed observed.headSha — the pin binding is mandatory; an unbound cleanliness witness never certifies this run');
+}
+if (checkoutWitnessObserved.headSha !== args.pin) {
   refuse(`checkout-clean witness observed headSha ${checkoutWitnessObserved.headSha} — not the freeze pin ${args.pin}: the witness belongs to a different commit and never certifies this run`);
 }
 const dbAbsentAtInit = requireMachineWitness('dbAbsentAtInit');
@@ -405,7 +419,12 @@ function buildWitnessedScans() {
         refuse(`harness scan artifact does not parse as scan evidence — corroboration impossible, fail closed`);
       }
     } else {
-      console.error(`WARNING: harness scan artifact '${ref.path}' not resolvable at member production — hash corroboration deferred to the validator's artifact recompute`);
+      // CI-FM-3: resolution is mandatory — a scan artifact that cannot be
+      // resolved means scalar/artifact agreement cannot be verified at all,
+      // and unverifiable corroboration never certifies. the artifact is
+      // produced during the run and retained as evidence; absence is a
+      // procedural void, not a warning.
+      refuse(`harness scan artifact '${ref.path}' not resolvable at member production — scalar/artifact agreement cannot be verified; unresolved corroboration never certifies (searched beside journal and cwd)`);
     }
   }
   return scans;
