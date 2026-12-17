@@ -28,6 +28,34 @@ The integration→main event is **not a clean mechanical merge** and must not be
 
 Therefore the merger requires a semantic control-plane repair before or during convergence: preserve governed-function authority while restoring terminal-retry distinction, tenant authorization outcomes, audit pseudonymization where still applicable, and exact non-vacuous tests. This is a final-candidate correctness requirement, not a reason to re-open direct application writes.
 
+## Textual conflicts are not the whole semantic-risk surface
+
+Main changed 28 files since the merge base. Besides the 8 textual conflicts, 13 files were changed on both sides but auto-merge textually clean. Textual cleanliness is not semantic safety; each requires domain review before convergence:
+
+- `app/(authenticated)/contractors/[id]/page.tsx`
+- `app/(authenticated)/legal-workflows/page.tsx`
+- `app/(authenticated)/ownership-progress/page.tsx`
+- `app/(authenticated)/performance/analytics/page.tsx`
+- `app/portal/performance/page.tsx`
+- `docs/PHASE11_ARCHITECTURE.md`
+- `lib/actions/contracts.ts`
+- `lib/actions/lifecycle.ts`
+- `lib/contracts/generation.ts`
+- `lib/legal-workflow/reports.ts`
+- `lib/legal-workflow/signature-service.ts`
+- `scripts/seed.ts`
+- `tests/unit/legal-lifecycle-operations.test.ts`
+
+Five additional main-only changes auto-win because integration did not change those paths after the base:
+
+- `app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx`
+- `db/migrations/0138_identity_token_idempotency.sql` — org-scoped pending-invitation uniqueness and removal of cross-tenant global revocation trigger
+- `db/migrations/0140_legal_generation_immutability.sql` — expanded backfill evidence/preflight/append-only assembly control
+- `docs/PHASE11_REQUIREMENTS_TRACEABILITY.md`
+- `lib/crypto.ts` — HMAC email pseudonymization helper
+
+The two 0136 migrations are also main-only additions but are superseded by CTO renumber/adjudication execution. Auto-winning content still requires compatibility validation against later integration control-plane/auth/legal migrations; it is not proof of semantic convergence.
+
 ## Migration-chain preconditions
 
 CTO `f26297b` adjudicated both 0136 variants:
@@ -47,6 +75,15 @@ Observed surface shape: integration tip has **822** files under `lane-evidence/`
 4. record evidence-ref SHA and extraction manifest in the merge evidence.
 
 Important limitation: making integration a merge parent preserves lane evidence in repository history even when absent from the main tree. That satisfies product-surface hygiene, not confidentiality erasure. Confidential V5 host-local documents must still never be committed.
+
+Per Pluto `7a44963`, the owner/CTO decision must explicitly cover the evidence-canon lifecycle, not only this one merge:
+
+1. tree surface — whether release/main trees ever contain `lane-evidence/**`;
+2. history surface — whether evidence ancestry remains reachable through merge parents/archive refs;
+3. continuation rule — where lane evidence continues after convergence and how it rebases/merges;
+4. repeatability rule — how later integration events avoid recurring add/delete divergence;
+5. confidentiality boundary — what may never enter public repo history;
+6. validation boundary — which evidence artifacts are certification inputs even when absent from the product tree.
 
 ## Required final-validation additions implied by this conflict map
 
