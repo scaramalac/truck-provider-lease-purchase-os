@@ -2,6 +2,20 @@
 
 Read-only integration-lead inventory. No merge, rewrite, recovery commit, or branch mutation performed.
 
+## 0. Doctrine refinement update (2026-12-17 02:08 UTC)
+
+Pluto's re-evaluation `e2c6409` is accepted as an important narrowing: because the open PRs are explicitly stacked and CTO had already accepted stacked-PR machinery/intermediate ordering risk while reserving certification for the exact final integrated candidate, cascade collapse or out-of-order arrival **alone** is not automatic proof of final content corruption. The wrong #34→#39 parent remains a provenance/ordering defect and forensic evidence, but it is not independently train-halting if CTO's limited repair-forward exception covers the resulting migration-queue state.
+
+Accordingly, the operative controls are narrower than the initial halt framing:
+
+1. both `0136` variants require explicit migration-canon adjudication;
+2. migration-list generation/sync and strict canonical migration queue repair are mandatory before final acceptance;
+3. fresh and upgrade-path migration-chain validation remain mandatory;
+4. any completed failure outside the known migration-manifest/queue class remains an immediate train halt/escalation;
+5. exact final integrated validation remains mandatory and unmoved.
+
+The rest of this inventory remains valuable as exact forensic evidence and recovery-option analysis, but wherever it says halt is mandatory solely because of cascade collapse/wrong-parent ordering, this section narrows that conclusion.
+
 ## 1. Controlling current state
 
 - `main`: `9cc70e2c04ad5119025e233ee0271a001467ebbb` (merge of #34).
