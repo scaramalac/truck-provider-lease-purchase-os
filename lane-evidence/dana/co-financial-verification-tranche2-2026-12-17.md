@@ -92,7 +92,7 @@ Verdict meanings match tranche 1. In particular, **FAIL — evidence gap** means
 
 | control objective | verdict | evidence / limitation |
 |---|---|---|
-| Configurable managed owner-operator compensation/retention model | **FAIL — evidence gap** | Tranche-2 scan found zero tracked files matching managed-owner-operator or exact configuration needles. Existing `program_options` evidence covers the lease-purchase program structures, not the managed-OO model. |
+| Configurable managed owner-operator compensation/retention model | **FAIL — evidence gap** | Tranche-2 scan found zero tracked files matching the exact managed-owner-operator-services/configuration needles. Correction/narrowing after the broader CO surface-matrix scan: generic `managed owner-operator` design-contract mentions do exist in `docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md` and `docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md`, but those documents are explicitly design-only and no implementing configurable compensation/retention surface was located. Existing `program_options` evidence covers the lease-purchase program structures, not the managed-OO model. |
 | Itemized services, included-vs-optional status, refusal/duplicate/accessorial/dispute/no-load/correction acceptance sequence | **INCONCLUSIVE / mostly evidence gap** | Ancillary service machinery exists and is partially tested, but the exact CO12 acceptance sequence and M3 fixture identifiers were not found. |
 | Counsel/CPA pre-activation separation | **INCONCLUSIVE** | Approval/gate machinery exists in adjacent ancillary/legal surfaces, but no CO12-specific managed-OO activation surface was located. |
 
