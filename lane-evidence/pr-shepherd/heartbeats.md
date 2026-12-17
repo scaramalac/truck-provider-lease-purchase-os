@@ -33,3 +33,7 @@ Status: active. Post-merge pull brought Arsen binding A3 steward adjudication (r
 ## 2026-12-17T07:26:43Z — corrected scanner v7 FAILed; v8 required
 
 Status: active. Pluto FAILed corrected v7 artifact 58349647 (SCN-V7C-1..4 plus witness legitimacy/freeze gaps) even though it closed every claimed dynamic-import/split repro. Scanner critical-path item now requires a v8/successor patch. Tracker updated. Orphan close gate unchanged: PREPARED_NOT_AUTHORIZED. No PRs closed or merged by this lane.
+
+## 2026-12-17T07:57:05Z — Gate-C regression at tip; scanner v8 packaged
+
+Status: active. CTO freeze procedural adjudication canonized (2d3f950 breach repair-forward, 1b2a6b1 conditional ratification, forward rule revert-on-detection). Heavy validation RED at tip ee7e8cb8 due to Metric 177121a Gate-C registration regression - pin selection further blocked. Scanner v8 packaged (909960de) awaiting review. IVC-R5..R8 technically closed by 71f74693 but procedurally blocked. Live watch: all nine orphan PRs OPEN. No close authorization found. No PRs closed or merged by this lane.
