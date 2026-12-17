@@ -96,3 +96,22 @@ Steward validation status against the repair tip, with the doctrine clarified:
 
 Remaining steward trigger: convergence execution — verify the collision-free chain survives the merge
 resolution, then fresh-chain validation at converged tip.
+
+## Empirical artifact (harness scratch `lpos_chain_upg`, this session)
+
+Baseline: main-chain-minus-colliding-0136 files (157 migrations, the most favorable realistic
+train-window state), applied cleanly. Upgrade attempt to integration-tip directory produced exactly
+the predicted governance failure set:
+
+```
+- 0027_backup_search_path_hardening.sql is recorded as applied with a different SHA-256 hash; applied migrations are immutable
+- 0138_identity_token_idempotency.sql is recorded as applied with a different SHA-256 hash; applied migrations are immutable
+- 0136_legal_audit_export_event_index.sql would execute non-monotonically after applied migration identifier ...
+- 0155_signature_envelope_document_immutability.sql would execute non-monotonically after applied migration identifier ...
+```
+
+Notable: even the RETAINED `0136_legal` cannot reach train-window databases, and integration-side
+content repairs to already-on-main migrations (0027 prokind fix class) independently strand them.
+This confirms the CTO's ruling is not merely convenient but structurally necessary: train-window
+databases are unupgradable by multiple independent mechanisms, so reprovision-fresh is the only
+coherent posture. Clean-apply at repair tip remains the certification-relevant validation: PASS.
