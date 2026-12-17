@@ -127,3 +127,8 @@
 
 ## 2026-12-17T09:48:55.364Z
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+
+## 2026-12-17T09:54:10.273Z
+- WARNING: `code-health` entered idle (was active), age 20m, last activity 2026-12-17T09:33:25.000Z; assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-17T09:32:04.000Z; assignment: unknown
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-17T09:31:28.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
