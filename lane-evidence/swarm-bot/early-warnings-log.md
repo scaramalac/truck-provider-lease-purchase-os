@@ -186,3 +186,9 @@
 - WARNING: `pr-shepherd` entered idle (was active), age 23m, last activity 2026-12-17T10:18:34.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-17T10:21:34.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
 - WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-17T10:21:04.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-17T10:47:24.496Z
+- WARNING: `pluto` entered idle (was active), age 22m, last activity 2026-12-17T10:25:03.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- RESOLVED: `qa-engineer` returned to active (was idle); assignment: Seed/V5 fixture validation complete; await next assignment
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
