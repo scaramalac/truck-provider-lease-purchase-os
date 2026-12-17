@@ -1,0 +1,31 @@
+[
+ {
+  "id": "W1-honest-waived-cosmetic-positive-path",
+  "verdict": "conditional_disposition",
+  "exitCode": 3,
+  "findings": [],
+  "conditionalReasons": [
+   "script 'EG-09' disposition WAIVED under named authority"
+  ]
+ },
+ {
+  "id": "W2-lie-detector-under-waiver",
+  "verdict": "fail",
+  "exitCode": 1,
+  "findings": [
+   "[R24-ASSERTIONS:nw] script 'EG-09' assertions[0] ('checklist_documents_exact'): claimed pass=true but machine recomputation yields false — validation is not self-attestation"
+  ]
+ },
+ {
+  "id": "W3-fixture-gap-positive-path-corrected",
+  "verdict": "conditional_disposition",
+  "exitCode": 3,
+  "findings": []
+ },
+ {
+  "id": "W4-waiver-stepids-unrelated-to-failure",
+  "verdict": "conditional_disposition",
+  "exitCode": 3,
+  "findings": []
+ }
+]
