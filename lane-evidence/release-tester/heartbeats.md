@@ -143,3 +143,8 @@
 ## 2026-12-17T18:15Z — batch-decoupling pre-authorization absorbed; lane ready for post-batch execution
 - CTO `ca62e137`: v26 terminal iteration; if it fails, batch assembly proceeds immediately with all double-PASSed items (both my patches qualify) — certification no longer hostage to scanner convergence.
 - Post-batch lane queue confirmed: exact pack collection/validation at batch commit (machinery smoke, non-certifying), assembled-byte review support, then converged-candidate certification preparation.
+
+## 2026-12-17T18:55Z — batch manifest hash-chain verified: all three release-tester artifacts match exactly
+- Independent blob-byte verification against manifest items 2/3/10: ivc-r9-r11 `8f1c06d0...` exact; cleanup amendment `ac1a82a9...` exact; rt-g24v-01 repair `26d65d1d...` exact. Manifest accurate; batch preparer can trust pin verification.
+- Scanner decoupled from first batch per terminal ruling (item 9 removed); batch assembly proceeding.
+- Post-landing lane queue stands: exact pack rerun at batch commit + landed-byte verification vs reviewed patch bytes.
