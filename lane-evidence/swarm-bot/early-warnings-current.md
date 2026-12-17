@@ -1,13 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-17T11:13:28.059Z)
+# SWARM BOT early warnings — current (2026-12-17T11:18:45.773Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-17T10:52:17.000Z |
-| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-17T10:52:25.000Z |
-| warning | metric | idle | 21m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-17T10:52:20.000Z |
-| critical | security-reviewer | no-signal | 4h 38m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | gino | idle | 23m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-17T10:55:38.000Z |
+| warning | noe | idle | 23m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-17T10:55:12.000Z |
+| warning | pluto | idle | 20m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T10:58:04.000Z |
+| critical | security-reviewer | no-signal | 4h 43m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | viktor | idle | 22m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-17T10:55:50.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)

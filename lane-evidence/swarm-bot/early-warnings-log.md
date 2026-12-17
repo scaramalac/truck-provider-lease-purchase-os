@@ -226,3 +226,12 @@
 - RESOLVED: `devin-coach` returned to active (was idle); assignment: unknown
 - RESOLVED: `latency-optimizer` returned to active (was idle); assignment: Index-gap and CI runtime analysis, design first
 - WARNING: `metric` entered idle (was active), age 21m, last activity 2026-12-17T10:52:20.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+
+## 2026-12-17T11:18:45.773Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- RESOLVED: `code-health` returned to active (was idle); assignment: Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review
+- WARNING: `gino` entered idle (was active), age 23m, last activity 2026-12-17T10:55:38.000Z; assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `noe` entered idle (was active), age 23m, last activity 2026-12-17T10:55:12.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- WARNING: `pluto` entered idle (was active), age 20m, last activity 2026-12-17T10:58:04.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-17T10:55:50.000Z; assignment: Independent wave verification; note stale heavy-green caveat
