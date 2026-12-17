@@ -29,3 +29,7 @@ Status: active. Re-read CTO canon including the authoritative integration→main
 ## 2026-12-17T07:25:01Z — A3 closed; scanner v7 corrective artifact pending
 
 Status: active. Post-merge pull brought Arsen binding A3 steward adjudication (runbook Phase-A precondition CLOSED: 0138 canon-complete, 0140 migration_data_evidence explicitly rejected) and Pluto v7 FAIL (SCN-V7-1..V7-5) plus Noe corrective v7 artifact 58349647. Atlas freeze emission orchestrator published; SE-R3 re-probe still open. Tracker updated. Orphan close gate unchanged: PREPARED_NOT_AUTHORIZED. No PRs closed or merged by this lane.
+
+## 2026-12-17T07:26:43Z — corrected scanner v7 FAILed; v8 required
+
+Status: active. Pluto FAILed corrected v7 artifact 58349647 (SCN-V7C-1..4 plus witness legitimacy/freeze gaps) even though it closed every claimed dynamic-import/split repro. Scanner critical-path item now requires a v8/successor patch. Tracker updated. Orphan close gate unchanged: PREPARED_NOT_AUTHORIZED. No PRs closed or merged by this lane.

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T07:25:01Z",
+  "generatedAt": "2026-12-17T07:26:43Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
-    "integrationHead": "a1f76f4e66d7a88505827edff9d8b82429e9e592",
-    "originIntegration": "39251765d6dd88e220c2ab53afb260110fb8833f",
+    "integrationHead": "11f657b03363d5bd95630dc722e4696e85108248",
+    "originIntegration": "e3c5b03153ec91cb68c9646ce1871bf0895aa700",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0"
   },
   "evidenceBaseline": {
@@ -88,9 +88,9 @@
         "blocks": "scanner evasion classes remain unresolved"
       },
       {
-        "item": "product/evidence scanner v7 adjudication and remaining semantic/dataflow/allowlist/witness closure",
-        "status": "first v7 artifact 87efadae FAILed by Pluto (SCN-V7-1 variable-split concatenation, SCN-V7-2 inline dynamic-import member call, SCN-V7-3 computed specifier not failing closed, SCN-V7-4 process-as-parameter dataflow, SCN-V7-5 validation-witness legitimacy gaps); Noe published corrective v7 artifact sha256 583496471f8b77ac061727f88f68e8b92c5fe26855175df2f8d7354425563b30 strengthening dynamic-import closure and constant-variable concatenation folding; independent pre-landing review of the corrected artifact is now required",
-        "blocks": "evidence extraction and product-only main surface cannot be machine-certified until v7 or successor passes independent pre-landing review, lands lawfully, and executes exactly at the final candidate"
+        "item": "product/evidence scanner v8 successor required after v7 FAILs",
+        "status": "both v7 artifacts FAILed by Pluto: first 87efadae (SCN-V7-1..5) then corrected 58349647 (SCN-V7C-1 process-as-parameter, SCN-V7C-2 function-returned process.env, SCN-V7C-3 promise-shaped dynamic imports, SCN-V7C-4 array-joined static construction, plus validation-witness legitimacy/freeze gaps). Corrected artifact did close every dynamic-import/split repro Noe claimed. Minimum v8 requirements now canon: environment-capability flow through params/returns must fail closed, promise-chain dynamic imports must resolve or fail closed, array-join/template constant folding required, witness needs executable identity/output containment/minimal-env plus CTO freeze disposition",
+        "blocks": "evidence extraction and product-only main surface cannot be machine-certified until a v8/successor patch passes independent pre-landing review, lands lawfully, and executes exactly at the final candidate"
       },
       {
         "item": "integration→main semantic conflict implementation",
@@ -119,7 +119,7 @@
       "Exact heavy validation completes green at the chosen final candidate containing all approved validation/test repairs; preserve e0c1fe1/4ce7e70/a5592a3/078f7c3f greens as strong but non-final evidence.",
       "Atlas repairs Pluto 8025543b SE-R3 residuals: atomic staging/rename with nonempty-output refusal and zero-byte-on-refusal, strict driver/run identity, hash-pinned reproducible proof inputs, no timestamp/newest selection, host-path-free freeze env generation, then independent re-probe.",
       "Gate-C scanner owner closes indirect/global eval and alias/dataflow-aware mutation residuals; hash-only/range-tolerant registry migration proceeds only under approved validation-infra review.",
-      "Pluto/CTO adjudicate the packaged product/evidence scanner v7 patch before landing, including validation-witness legitimacy/freeze disposition; remaining closure covers exotic dynamic/injected cross-file evasions, full non-code evaluator semantics, artifact-backed input legitimacy, argv/env witness recording, and exact final execution.",
+      "Scanner owner prepares a v8/successor patch after Pluto FAILed both v7 artifacts (corrected 58349647 fails on environment-capability dataflow, promise-shaped dynamic imports, and array-joined construction); Pluto/CTO adjudicate before landing, then close remaining exotic evasions, artifact-backed input legitimacy, argv/env witness recording, and exact final execution.",
       "Only then execute integration→main convergence semantic merge, exact final validation, binding UAT, and final re-pin."
     ],
     "ctoConvergenceRunbook": {
