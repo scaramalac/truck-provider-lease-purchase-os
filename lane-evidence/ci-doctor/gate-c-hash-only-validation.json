@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "ci-doctor-gate-c-hash-only-validation/v2",
+  "generatedAt": "2026-12-17T08:02:03.616Z",
+  "baseCommit": "e3c5b03153ec91cb68c9646ce1871bf0895aa700",
+  "doctrine": {
+    "migrationListGenerator": "already landed upstream; CI Doctor verified rather than duplicating",
+    "hashOnlyMigration": "published as a prelanding patch artifact only; scripts were not committed because CTO freeze-exemption canon requires independent PASS before validation-infrastructure landing"
+  },
+  "migrationList": {
+    "evidenceFile": "migration-list-stress.json",
+    "passed": true,
+    "runs": 5,
+    "migrationCount": 244,
+    "manifestSha256": "aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81",
+    "elapsedMs": [
+      3851,
+      3113,
+      4158,
+      4718,
+      4065
+    ]
+  },
+  "codeHealthPatchReview": {
+    "artifact": "lane-evidence/code-health/hash-only-matching-v1.patch",
+    "sha256": "078e9c6612aec554c614c06341eb05b721d055d4b5fc2fedf5791518e12a7862",
+    "verifiedSha256": true,
+    "cleanApplyToBase": true,
+    "verdict": "fail-do-not-land-v1",
+    "blockers": [
+      "malformed fixture-callback registrations are prefiltered out of both pairing and stale checking, so they can disappear fail-open instead of remaining stale/invalid",
+      "generated scan artifact still declares exact file+line drift invalidation after the matcher migration, making release evidence untruthful",
+      "hash-only semantic-key duplicate groups have no registry validation against conflicting presence/classification/disposition semantics",
+      "positive-control coverage does not pin fixture-callback cardinality, malformed fixture-callback rejection, conflicting duplicate rejection, or query hash-mismatch exposure in the unit-test expectation"
+    ]
+  },
+  "candidatePatch": {
+    "file": "hash-only-matching-ci-doctor-v1.patch",
+    "sha256": "2c086a99a0e9e99caf5df779d8f76579475ec95bcb4498749c60c4700ea0983c",
+    "bytes": 22155,
+    "status": "published-for-independent-prelanding-review-not-landed",
+    "baseCommit": "e3c5b03153ec91cb68c9646ce1871bf0895aa700",
+    "files": [
+      "scripts/gate-c-evidence-registry.ts",
+      "scripts/gate-c-evidence-scan.ts",
+      "scripts/gate-c-positive-controls.ts",
+      "scripts/generate-gate-c-scan-artifact.ts",
+      "tests/unit/nonproduction-fixture-db.test.ts"
+    ]
+  },
+  "validation": {
+    "gitDiffCheck": "pass",
+    "typecheck": "pass",
+    "lint": "pass",
+    "focusedVitest": {
+      "command": "npx vitest run tests/unit/nonproduction-fixture-db.test.ts -t positive-controls",
+      "testFilesPassed": 1,
+      "testsPassed": 1,
+      "testsSkipped": 16,
+      "durationMs": 23030
+    },
+    "candidateScanCore": {
+      "runs": 2,
+      "byteIdentical": true,
+      "canonicalJsonSha256": [
+        "67347580af321550e8e201fa0cd598ddb687a64242eb50825254eb567b92e4af",
+        "67347580af321550e8e201fa0cd598ddb687a64242eb50825254eb567b92e4af"
+      ],
+      "rows": 474,
+      "violationCount": 1,
+      "positiveControlsMatrixStatus": "pass",
+      "positiveControlCount": 66,
+      "failedPositiveControls": [],
+      "hashOnlyPositiveControls": {
+        "hash-only-line-drift-tolerance": true,
+        "hash-mismatch-exemption-fails": true,
+        "duplicate-identical-hash-cardinality": true,
+        "fixture-callback-line-drift-tolerance": true,
+        "duplicate-identical-callback-cardinality": true,
+        "malformed-fixture-callback-registration-rejected": true,
+        "conflicting-duplicate-registry-semantics": true
+      }
+    },
+    "baselineLinePinnedScanCore": {
+      "rows": 474,
+      "violationCount": 5,
+      "positiveControlsMatrixStatus": "pass",
+      "positiveControlCount": 59,
+      "canonicalJsonSha256": "b277c65d8530b1067cacfd0cefa4129f1c833e820bdac14ca97fc9956cc8a4bd"
+    },
+    "baselineVersusCandidate": {
+      "sameRowCount": true,
+      "candidateIntroducedViolations": [],
+      "baselineOnlyViolationsEliminatedByHashOnly": [
+        {
+          "file": "lib/performance/calculation-service.ts",
+          "kind": "unresolved_sql",
+          "lane": "mixed",
+          "line": 267,
+          "operation": "unresolved",
+          "reason": "unresolved concatenation operand: observationSelectBase + observationPeriodClause + (options.subjectType ? ` and o.subject_type = $${observationParams.len",
+          "sqlSha256": "f9b1aec2437ab47be4a528cdae1d97a0b7db71e269248d5ef854df73f6117437",
+          "targetTables": []
+        },
+        {
+          "file": "lib/performance/calculation-service.ts",
+          "kind": "unresolved_sql",
+          "lane": "mixed",
+          "line": 434,
+          "operation": "unresolved",
+          "reason": "unresolved template interpolation: placeholders",
+          "sqlSha256": "c063616582e800b3a2b27c231adf8639484b04a39aa09ec7b24cd18fe9c7d6b9",
+          "targetTables": []
+        },
+        {
+          "file": "lib/performance/calculation-service.ts",
+          "kind": "stale_or_unmatched_exemption",
+          "lane": "mixed",
+          "line": 257,
+          "operation": "unresolved",
+          "reason": "registered exemption scan-304 no longer exactly matches file+line+SQL hash+wrapper+table+operation",
+          "registryId": "scan-304",
+          "sqlSha256": "f9b1aec2437ab47be4a528cdae1d97a0b7db71e269248d5ef854df73f6117437",
+          "targetTables": []
+        },
+        {
+          "file": "lib/performance/calculation-service.ts",
+          "kind": "stale_or_unmatched_exemption",
+          "lane": "mixed",
+          "line": 424,
+          "operation": "unresolved",
+          "reason": "registered exemption scan-305 no longer exactly matches file+line+SQL hash+wrapper+table+operation",
+          "registryId": "scan-305",
+          "sqlSha256": "c063616582e800b3a2b27c231adf8639484b04a39aa09ec7b24cd18fe9c7d6b9",
+          "targetTables": []
+        }
+      ],
+      "sharedRemainingViolations": [
+        {
+          "file": "tests/unit/performance-trailing-window-contract.test.ts",
+          "kind": "unregistered_migration_fixture_access",
+          "lane": "migrationOwnerDbClient",
+          "line": 31,
+          "operation": "insert",
+          "reason": "exact-target migration-owner fixture access is not individually registered as arrangement/test-control",
+          "sqlSha256": "cd665ea2fc8ffade105a5aaae0f38a39a453c50ecee4fa3a809231ee9b4c32a0",
+          "targetTables": [
+            "users"
+          ]
+        }
+      ]
+    },
+    "cardinality": {
+      "schemaVersion": "ci-doctor-gate-c-cardinality/v1",
+      "queryRegistryRequiredEntries": 350,
+      "queryRowsScanned": 474,
+      "queryDuplicateEntrySemanticGroups": 25,
+      "queryEntriesInDuplicateSemanticGroups": 64,
+      "queryEntrySemanticGroupsExactCardinality": 311,
+      "queryEntrySemanticGroupsCardinalityMismatch": [],
+      "fixtureCallbackRegistryRequiredEntries": 36,
+      "fixtureCallbacksScanned": 204,
+      "fixtureCallbackEntryGroupsExactCardinality": 36,
+      "fixtureCallbackEntryGroupsCardinalityMismatch": []
+    }
+  },
+  "knownPreexistingRed": {
+    "violation": {
+      "file": "tests/unit/performance-trailing-window-contract.test.ts",
+      "kind": "unregistered_migration_fixture_access",
+      "lane": "migrationOwnerDbClient",
+      "line": 31,
+      "operation": "insert",
+      "reason": "exact-target migration-owner fixture access is not individually registered as arrangement/test-control",
+      "sqlSha256": "cd665ea2fc8ffade105a5aaae0f38a39a453c50ecee4fa3a809231ee9b4c32a0",
+      "targetTables": [
+        "users"
+      ]
+    },
+    "interpretation": "METRIC-EDGE-1 trailing-window contract fixture insert is unregistered in the upstream registry. It is common to baseline and candidate scans, so it is not caused by the hash-only migration. It requires normal Gate-C registration/security adjudication outside this prelanding scanner patch."
+  }
+}

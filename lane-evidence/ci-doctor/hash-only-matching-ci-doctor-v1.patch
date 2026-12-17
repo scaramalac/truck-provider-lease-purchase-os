@@ -1,0 +1,381 @@
+diff --git a/scripts/gate-c-evidence-registry.ts b/scripts/gate-c-evidence-registry.ts
+index d306ae29..ddfbfa0d 100644
+--- a/scripts/gate-c-evidence-registry.ts
++++ b/scripts/gate-c-evidence-registry.ts
+@@ -7145,4 +7145,32 @@ export function validateGateCRegistry(registry: GateCRegistryEntry[] = gateCScan
+   if (ineligible.length) {
+     throw new Error(`Gate-C registry validation failed: migrationDb conformance-oracle registrations are select-only and non-select oracle-lane access is ineligible for registration: ${ineligible.map((entry) => entry.id).join(', ')}`);
+   }
++
++  const failures: string[] = [];
++  const seenIds = new Set<string>();
++  const duplicateIds = new Set<string>();
++  for (const entry of registry) {
++    if (seenIds.has(entry.id)) duplicateIds.add(entry.id);
++    seenIds.add(entry.id);
++  }
++  if (duplicateIds.size) failures.push(`registry ids must be unique: ${[...duplicateIds].sort().join(', ')}`);
++
++  const malformedHashes = registry.filter((entry) => !/^[0-9a-f]{64}$/.test(entry.sqlSha256)).map((entry) => entry.id);
++  if (malformedHashes.length) failures.push(`registry SQL/callback hashes must be lowercase sha256 hex: ${malformedHashes.join(', ')}`);
++
++  const malformedCallbacks = registry.filter((entry) => entry.operation === 'fixture-callback' && (entry.wrapper !== 'migrationFixtureDb' || entry.targetTables.length > 0)).map((entry) => entry.id);
++  if (malformedCallbacks.length) failures.push(`fixture-callback registrations must use migrationFixtureDb with no target tables: ${malformedCallbacks.join(', ')}`);
++
++  const identityGroups = new Map<string, GateCRegistryEntry[]>();
++  for (const entry of registry) {
++    const key = JSON.stringify([entry.file, entry.sqlSha256, entry.wrapper, entry.operation, [...entry.targetTables].sort()]);
++    identityGroups.set(key, [...(identityGroups.get(key) ?? []), entry]);
++  }
++  const semanticallyAmbiguous = [...identityGroups.values()]
++    .filter((entries) => entries.length > 1)
++    .filter((entries) => new Set(entries.map((entry) => JSON.stringify([entry.presence, entry.classification, entry.disposition]))).size > 1)
++    .map((entries) => entries.map((entry) => entry.id).join('|'));
++  if (semanticallyAmbiguous.length) failures.push(`hash-only duplicate registrations must not carry conflicting presence/classification/disposition semantics: ${semanticallyAmbiguous.join(', ')}`);
++
++  if (failures.length) throw new Error(`Gate-C registry validation failed:\n- ${failures.join('\n- ')}`);
+ }
+diff --git a/scripts/gate-c-evidence-scan.ts b/scripts/gate-c-evidence-scan.ts
+index 29b295ed..a3a40daf 100644
+--- a/scripts/gate-c-evidence-scan.ts
++++ b/scripts/gate-c-evidence-scan.ts
+@@ -1196,17 +1196,44 @@ export type GateCScanEvaluation = {
+   };
+ };
+ 
+-function sameStringSet(left: readonly string[], right: readonly string[]) {
+-  return JSON.stringify([...left].sort()) === JSON.stringify([...right].sort());
++function registryEntryMatchKey(entry: GateCRegistryEntry) {
++  return JSON.stringify([entry.file, entry.sqlSha256, entry.wrapper, entry.operation, [...entry.targetTables].sort()]);
+ }
+ 
+-function registryEntryMatchesRow(entry: GateCRegistryEntry, row: QueryScanRow) {
+-  return entry.file === row.file
+-    && entry.line === row.line
+-    && entry.sqlSha256 === row.sqlSha256
+-    && entry.wrapper === row.effectiveWrapper
+-    && entry.operation === row.statementType
+-    && sameStringSet(entry.targetTables, row.targetTables);
++function queryRowMatchKey(row: QueryScanRow) {
++  return JSON.stringify([row.file, row.sqlSha256, row.effectiveWrapper, row.statementType, [...row.targetTables].sort()]);
++}
++
++function fixtureCallbackMatchKey(callback: MigrationFixtureCallbackScan) {
++  return JSON.stringify([callback.file, callback.callbackSha256, 'migrationFixtureDb', 'fixture-callback', []]);
++}
++
++function buildOneToOneRegistryMatches<Candidate extends { line: number }>(
++  candidates: Candidate[],
++  entries: GateCRegistryEntry[],
++  candidateKey: (candidate: Candidate) => string
++) {
++  const entriesByKey = new Map<string, GateCRegistryEntry[]>();
++  const orderedEntries = [...entries].sort((left, right) => left.line - right.line || left.id.localeCompare(right.id));
++  for (const entry of orderedEntries) {
++    const key = registryEntryMatchKey(entry);
++    entriesByKey.set(key, [...(entriesByKey.get(key) ?? []), entry]);
++  }
++
++  const matches = new Map<Candidate, GateCRegistryEntry>();
++  const matchedEntries = new Set<GateCRegistryEntry>();
++  const orderedCandidates = [...candidates].sort((left, right) => left.line - right.line);
++  for (const candidate of orderedCandidates) {
++    const entry = entriesByKey.get(candidateKey(candidate))?.shift();
++    if (!entry) continue;
++    matches.set(candidate, entry);
++    matchedEntries.add(entry);
++  }
++
++  return {
++    matches,
++    unmatchedEntries: entries.filter((entry) => !matchedEntries.has(entry))
++  };
+ }
+ 
+ 
+@@ -1422,40 +1449,30 @@ export function evaluateMigrationFixtureCallbacks(analyses: FileAnalysis[], rows
+   };
+ 
+   const violations: GateCScanViolation[] = [];
++  const allCallbacks = analyses.flatMap((analysis) => analysis.fixtureCallbacks);
++  const requiredCallbackRegistry = registry.filter((entry) => entry.presence === 'required' && entry.operation === 'fixture-callback');
++  const callbackMatches = buildOneToOneRegistryMatches(allCallbacks, requiredCallbackRegistry, fixtureCallbackMatchKey);
+   for (const analysis of analyses) {
+     for (const callback of analysis.fixtureCallbacks) {
+       const direct = callback.mentionsTargetTables || rows.some((row) => row.file === callback.file && row.position >= callback.start && row.position <= callback.end && row.targetTables.length > 0);
+       const indirect = callback.calledFunctions.some((name) => functionContainsTarget(resolveCalleeKey(analysis, name)));
+       if (direct || indirect) continue;
+-      const exemption = registry.find((entry) => entry.presence === 'required'
+-        && entry.operation === 'fixture-callback'
+-        && entry.file === callback.file
+-        && entry.line === callback.line
+-        && entry.sqlSha256 === callback.callbackSha256
+-        && entry.wrapper === 'migrationFixtureDb');
++      const exemption = callbackMatches.matches.get(callback);
+       if (!exemption) violations.push(fixtureCallbackViolation(callback));
+     }
+   }
+-  for (const entry of registry) {
+-    if (entry.presence !== 'required' || entry.operation !== 'fixture-callback') continue;
+-    const matched = analyses.some((analysis) => analysis.fixtureCallbacks.some((callback) => callback.file === entry.file
+-      && callback.line === entry.line
+-      && callback.callbackSha256 === entry.sqlSha256
+-      && entry.wrapper === 'migrationFixtureDb'
+-      && entry.targetTables.length === 0));
+-    if (!matched) {
+-      violations.push({
+-        kind: 'stale_or_unmatched_exemption',
+-        file: entry.file,
+-        line: entry.line,
+-        sqlSha256: entry.sqlSha256,
+-        lane: 'migrationFixtureDb',
+-        targetTables: [],
+-        operation: 'fixture-callback',
+-        reason: `registered fixture-callback exemption ${entry.id} no longer exactly matches file+line+callback hash+wrapper+operation`,
+-        registryId: entry.id
+-      });
+-    }
++  for (const entry of callbackMatches.unmatchedEntries) {
++    violations.push({
++      kind: 'stale_or_unmatched_exemption',
++      file: entry.file,
++      line: entry.line,
++      sqlSha256: entry.sqlSha256,
++      lane: 'migrationFixtureDb',
++      targetTables: [],
++      operation: 'fixture-callback',
++      reason: `registered fixture-callback exemption ${entry.id} no longer has an unmatched same-file callback with identical callback hash, wrapper, and operation`,
++      registryId: entry.id
++    });
+   }
+   return violations;
+ }
+@@ -1464,8 +1481,9 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
+   const violations: GateCScanViolation[] = [];
+   const matchedRegistryIds = new Set<string>();
+   const requiredRegistry = registry.filter((entry) => entry.presence === 'required' && entry.operation !== 'fixture-callback');
++  const registryMatches = buildOneToOneRegistryMatches(rows, requiredRegistry, queryRowMatchKey);
+ 
+-  const matchFor = (row: QueryScanRow) => requiredRegistry.find((entry) => registryEntryMatchesRow(entry, row));
++  const matchFor = (row: QueryScanRow) => registryMatches.matches.get(row);
+ 
+   for (const row of rows) {
+     const match = matchFor(row);
+@@ -1525,13 +1543,8 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
+     }
+   }
+ 
+-  const matchedRows = new Set<number>();
+-  requiredRegistry.forEach((entry, index) => {
+-    const matched = rows.some((row) => registryEntryMatchesRow(entry, row));
+-    if (matched) matchedRows.add(index);
+-  });
+-  const unmatchedRequiredRegistryIds = requiredRegistry.filter((_, index) => !matchedRows.has(index)).map((entry) => entry.id);
+-  for (const entry of requiredRegistry.filter((_, index) => !matchedRows.has(index))) {
++  const unmatchedRequiredRegistryIds = registryMatches.unmatchedEntries.map((entry) => entry.id);
++  for (const entry of registryMatches.unmatchedEntries) {
+     violations.push({
+       kind: 'stale_or_unmatched_exemption',
+       file: entry.file,
+@@ -1540,7 +1553,7 @@ export function evaluateGateCScan(rows: QueryScanRow[], registry: GateCRegistryE
+       lane: entry.wrapper,
+       targetTables: entry.targetTables,
+       operation: entry.operation,
+-      reason: `registered exemption ${entry.id} no longer exactly matches file+line+SQL hash+wrapper+table+operation`,
++      reason: `registered exemption ${entry.id} no longer has an unmatched same-file row with identical SQL hash, wrapper, target tables, and operation`,
+       registryId: entry.id
+     });
+   }
+diff --git a/scripts/gate-c-positive-controls.ts b/scripts/gate-c-positive-controls.ts
+index 84c6a1e0..8c194e3e 100644
+--- a/scripts/gate-c-positive-controls.ts
++++ b/scripts/gate-c-positive-controls.ts
+@@ -1,5 +1,5 @@
+ import { validateGateCRegistry, type GateCRegistryEntry } from './gate-c-evidence-registry';
+-import { analyzeQueryText, evaluateGateCRepositoryScan, evaluateGateCScan, gateCTargetTables } from './gate-c-evidence-scan';
++import { analyzeQueryText, evaluateGateCRepositoryScan, evaluateGateCScan, evaluateMigrationFixtureCallbacks, gateCTargetTables } from './gate-c-evidence-scan';
+ 
+ export type GateCPositiveControlResult = {
+   controls: Array<{
+@@ -431,6 +431,79 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
+     disposition: 'positive-control stale registration',
+     justification: 'Proves required registrations cannot drift silently.'
+   }]);
++  const oracleRow = evaluation.rows.find((row) => row.file === 'tests/contracts/oracle-permitted.ts');
++  const lineDriftedOracleRegistration: GateCRegistryEntry = {
++    ...oracleRegistration,
++    id: 'line-drifted-oracle-registration',
++    line: oracleRegistration.line + 100
++  };
++  const lineDriftEvaluation = evaluateGateCScan(evaluation.rows, [lineDriftedOracleRegistration]);
++  const lineDriftTolerated = Boolean(oracleRow)
++    && lineDriftEvaluation.matchedRegistryIds.includes(lineDriftedOracleRegistration.id)
++    && !lineDriftEvaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-permitted.ts');
++  const hashMismatchOracleRegistration: GateCRegistryEntry = {
++    ...oracleRegistration,
++    id: 'hash-mismatch-oracle-registration',
++    sqlSha256: '0'.repeat(64)
++  };
++  const hashMismatchEvaluation = evaluateGateCScan(evaluation.rows, [hashMismatchOracleRegistration]);
++  const hashMismatchRejected = hashMismatchEvaluation.counts.stale_or_unmatched_exemption_count === 1
++    && hashMismatchEvaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-permitted.ts' && violation.kind === 'unregistered_conformance_oracle_access');
++  const duplicatedOracleRow = oracleRow ? { ...oracleRow, line: oracleRow.line + 1, position: oracleRow.position + 1 } : null;
++  const duplicateCardinalityEvaluation = oracleRow && duplicatedOracleRow
++    ? evaluateGateCScan([oracleRow, duplicatedOracleRow], [oracleRegistration])
++    : null;
++  const duplicateCardinalityRejected = Boolean(duplicateCardinalityEvaluation)
++    && duplicateCardinalityEvaluation?.unmatchedRequiredRegistryIds.length === 0
++    && duplicateCardinalityEvaluation?.violations.some((violation) => violation.file === 'tests/contracts/oracle-permitted.ts' && violation.kind === 'unregistered_conformance_oracle_access') === true;
++  const targetFreeCallback = analyses.flatMap((analysis) => analysis.fixtureCallbacks).find((callback) => callback.file === 'tests/generated/target-free-callback.ts');
++  const targetFreeCallbackRegistration: GateCRegistryEntry | null = targetFreeCallback ? {
++    id: 'target-free-callback-registration',
++    file: targetFreeCallback.file,
++    line: targetFreeCallback.line,
++    sqlSha256: targetFreeCallback.callbackSha256,
++    wrapper: 'migrationFixtureDb',
++    targetTables: [],
++    operation: 'fixture-callback',
++    classification: 'scan-control',
++    disposition: 'positive-control target-free callback registration',
++    owner: 'Gate-C positive control',
++    justification: 'Proves target-free fixture-callback registrations use hash-only line-tolerant identity.',
++    dataClassification: 'synthetic fixture arrangement',
++    removalCondition: 'positive control only',
++    approvalSource: 'Gate-C positive control',
++    presence: 'required'
++  } : null;
++  const callbackLineDriftRegistration = targetFreeCallbackRegistration ? { ...targetFreeCallbackRegistration, id: 'target-free-callback-line-drift-registration', line: targetFreeCallbackRegistration.line + 100 } : null;
++  const callbackLineDriftViolations = callbackLineDriftRegistration
++    ? evaluateMigrationFixtureCallbacks(analyses, evaluation.rows, [callbackLineDriftRegistration])
++    : [];
++  const callbackLineDriftTolerated = Boolean(targetFreeCallback && callbackLineDriftRegistration)
++    && !callbackLineDriftViolations.some((violation) => violation.file === 'tests/generated/target-free-callback.ts');
++  const targetFreeCallbackAnalysis = targetFreeCallback
++    ? analyses.find((analysis) => analysis.fixtureCallbacks.includes(targetFreeCallback))
++    : null;
++  const duplicatedTargetFreeCallback = targetFreeCallback
++    ? { ...targetFreeCallback, line: targetFreeCallback.line + 1 }
++    : null;
++  const callbackCardinalityAnalyses = targetFreeCallbackAnalysis && targetFreeCallback && duplicatedTargetFreeCallback
++    ? analyses.map((analysis) => analysis === targetFreeCallbackAnalysis
++      ? { ...analysis, fixtureCallbacks: [targetFreeCallback, duplicatedTargetFreeCallback] }
++      : analysis)
++    : [];
++  const callbackCardinalityViolations = targetFreeCallbackRegistration && callbackCardinalityAnalyses.length
++    ? evaluateMigrationFixtureCallbacks(callbackCardinalityAnalyses, evaluation.rows, [targetFreeCallbackRegistration])
++    : [];
++  const duplicateCallbackCardinalityRejected = callbackCardinalityViolations.filter((violation) => violation.file === 'tests/generated/target-free-callback.ts' && violation.kind === 'unjustified_target_free_migration_fixture_callback').length === 1
++    && !callbackCardinalityViolations.some((violation) => violation.kind === 'stale_or_unmatched_exemption');
++  let malformedFixtureCallbackRejected = false;
++  if (targetFreeCallbackRegistration) {
++    try {
++      validateGateCRegistry([{ ...targetFreeCallbackRegistration, wrapper: 'migrationDb' }]);
++    } catch {
++      malformedFixtureCallbackRejected = true;
++    }
++  }
+   const forgedRow = evaluation.rows.find((row) => row.file === 'tests/contracts/oracle-dml-delete.ts');
+   const forgedOracleDml: GateCRegistryEntry | null = forgedRow ? {
+     id: 'forged-oracle-dml-registration',
+@@ -460,6 +533,15 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
+     const forgedEvaluation = evaluateGateCScan(evaluation.rows, [forgedOracleDml]);
+     forgedScanStillFires = forgedEvaluation.violations.some((violation) => violation.file === 'tests/contracts/oracle-dml-delete.ts' && violation.kind === 'unregistered_conformance_oracle_access');
+   }
++  let conflictingDuplicateSemanticsRejected = false;
++  try {
++    validateGateCRegistry([
++      oracleRegistration,
++      { ...oracleRegistration, id: 'conflicting-duplicate-oracle-registration', disposition: 'conflicting positive-control disposition' }
++    ]);
++  } catch {
++    conflictingDuplicateSemanticsRejected = true;
++  }
+   const directDmlTables = new Set(evaluation.rows.filter((row) => row.file.startsWith('tests/generated/direct-') && ['insert','update','delete'].includes(row.statementType)).flatMap((row) => row.targetTables));
+   const directSelectTables = new Set(evaluation.rows.filter((row) => row.file.startsWith('tests/generated/direct-select-') && row.statementType === 'select').flatMap((row) => row.targetTables));
+   const controls = [
+@@ -525,10 +607,52 @@ export function runGateCPositiveControls(): GateCPositiveControlResult {
+     },
+     {
+       id: 'stale-exact-exemption',
+-      description: 'stale file/line/SQL exemption registration is hard failure',
++      description: 'stale file/SQL-hash exemption registration is hard failure',
+       detected: stale.counts.stale_or_unmatched_exemption_count === 1,
+       detail: `${stale.counts.stale_or_unmatched_exemption_count} stale exemption violation(s)`
+     },
++    {
++      id: 'hash-only-line-drift-tolerance',
++      description: 'query exemption identity ignores line-number drift when file+SQL hash+wrapper+table+operation match',
++      detected: lineDriftTolerated,
++      detail: 'oracle registration moved by +100 informational lines must still match exactly one identical row'
++    },
++    {
++      id: 'hash-mismatch-exemption-fails',
++      description: 'SQL hash mismatch invalidates the registration and exposes the row',
++      detected: hashMismatchRejected,
++      detail: 'mismatched SQL hash must produce a stale registration plus an unregistered oracle violation'
++    },
++    {
++      id: 'duplicate-identical-hash-cardinality',
++      description: 'identical repeated rows consume registrations one-to-one instead of sharing one exemption',
++      detected: duplicateCardinalityRejected,
++      detail: 'a duplicated identical oracle row must produce one unregistered oracle violation while the single registration remains matched'
++    },
++    {
++      id: 'fixture-callback-line-drift-tolerance',
++      description: 'fixture-callback exemption identity ignores line-number drift when file+callback hash+wrapper+operation match',
++      detected: callbackLineDriftTolerated,
++      detail: 'target-free callback registration moved by +100 informational lines must still match its identical callback'
++    },
++    {
++      id: 'duplicate-identical-callback-cardinality',
++      description: 'identical repeated fixture callbacks consume registrations one-to-one instead of sharing one exemption',
++      detected: duplicateCallbackCardinalityRejected,
++      detail: 'a duplicated identical target-free callback must produce one unjustified-callback violation while the single registration remains matched'
++    },
++    {
++      id: 'malformed-fixture-callback-registration-rejected',
++      description: 'fixture-callback registrations may not use a non-fixture wrapper or target-table-bearing shape',
++      detected: malformedFixtureCallbackRejected,
++      detail: 'validateGateCRegistry must reject malformed fixture-callback registrations rather than letting them disappear from stale matching'
++    },
++    {
++      id: 'conflicting-duplicate-registry-semantics',
++      description: 'hash-only duplicate registrations may not carry conflicting security semantics',
++      detected: conflictingDuplicateSemanticsRejected,
++      detail: 'validateGateCRegistry must reject identical hash-only identities with conflicting dispositions'
++    },
+     {
+       id: 'oracle-wrapper-narrowing',
+       description: 'migrationDb oracle outside conformance context is rejected',
+diff --git a/scripts/generate-gate-c-scan-artifact.ts b/scripts/generate-gate-c-scan-artifact.ts
+index 76014f6f..255a152e 100644
+--- a/scripts/generate-gate-c-scan-artifact.ts
++++ b/scripts/generate-gate-c-scan-artifact.ts
+@@ -160,7 +160,8 @@ function coreArtifact(rootInput: string, integrationBaselineSha: string, impleme
+     zero_count_scan_properties: {
+       all_eight_target_tables_configured: gateCTargetTables.length === 8,
+       oracle_exemption_narrowed_to_physical_migrationDb_conformance_suite: true,
+-      exemption_drift_invalidation_exact_file_line_sql_wrapper_table_operation: true,
++      exemption_identity_hash_file_sql_wrapper_table_operation_cardinality: true,
++      exemption_line_drift_tolerance_hash_only: true,
+       sql_shape_coverage_fail_closed: sqlShapeCoverageControls.length >= 4 && sqlShapeCoverageControls.every((control) => control.detected),
+       sql_shape_coverage_positive_controls: sqlShapeCoverageControls.map((control) => ({ id: control.id, detected: control.detected })),
+       positive_controls_required_in_same_artifact: true
+diff --git a/tests/unit/nonproduction-fixture-db.test.ts b/tests/unit/nonproduction-fixture-db.test.ts
+index 7d690826..7484f5d9 100644
+--- a/tests/unit/nonproduction-fixture-db.test.ts
++++ b/tests/unit/nonproduction-fixture-db.test.ts
+@@ -167,6 +167,13 @@ describe('non-production migration-owner fixture access', () => {
+       'sign-in-ciphertext-readback',
+       'target-free-migration-fixture-callback',
+       'stale-exact-exemption',
++      'hash-only-line-drift-tolerance',
++      'hash-mismatch-exemption-fails',
++      'duplicate-identical-hash-cardinality',
++      'fixture-callback-line-drift-tolerance',
++      'duplicate-identical-callback-cardinality',
++      'malformed-fixture-callback-registration-rejected',
++      'conflicting-duplicate-registry-semantics',
+       'oracle-wrapper-narrowing',
+       'sensitive-oracle-output',
+       'sensitive-oracle-output-cast-function',
