@@ -44,7 +44,7 @@ const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'fm-controls-'));
 
 control('FM-C1', 'journal refuses operator entry of certification-shaping keys', () => {
   const f = path.join(scratch, 'c1.json');
-  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb']);
+  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', '--run-id', 'aaaa1111-bbbb-4111-8111-111111111111']);
   const r = run(JOURNAL, ['fact', '--file', f, '--key', 'freshDisposable', '--value', 'true']);
   assert(r.status !== 0, `expected refusal, got status 0: ${r.stdout}`);
   assert(/certification-shaping/.test(r.stderr + r.stdout), 'refusal does not name the certification-key doctrine');
@@ -52,7 +52,7 @@ control('FM-C1', 'journal refuses operator entry of certification-shaping keys',
 
 control('FM-C2', 'journal refuses re-entry of an immutable key — facts never edited', () => {
   const f = path.join(scratch, 'c2.json');
-  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb']);
+  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', '--run-id', 'aaaa1111-bbbb-4111-8111-111111111111']);
   run(JOURNAL, ['fact', '--file', f, '--key', 'migrationCommandFamily', '--value', 'x']);
   const r = run(JOURNAL, ['fact', '--file', f, '--key', 'migrationCommandFamily', '--value', 'y']);
   assert(r.status !== 0, 'second entry of same key accepted — journal mutable');
@@ -61,14 +61,14 @@ control('FM-C2', 'journal refuses re-entry of an immutable key — facts never e
 
 control('FM-C3', 'journal refuses overwrite of an existing journal file at init', () => {
   const f = path.join(scratch, 'c3.json');
-  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb']);
-  const r = run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb']);
+  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', '--run-id', 'aaaa1111-bbbb-4111-8111-111111111111']);
+  const r = run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', '--run-id', 'aaaa1111-bbbb-4111-8111-111111111111']);
   assert(r.status !== 0, 'init overwrote an existing journal — single-run doctrine broken');
 });
 
 control('FM-C4', 'journal verify detects retroactive entry mutation (hash chain break)', () => {
   const f = path.join(scratch, 'c4.json');
-  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb']);
+  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', '--run-id', 'aaaa1111-bbbb-4111-8111-111111111111']);
   run(JOURNAL, ['mark', '--file', f, '--key', 'startedAt', '--value', '2026-12-17T10:00:00Z']);
   run(JOURNAL, ['mark', '--file', f, '--key', 'migrationStartedAt', '--value', '2026-12-17T10:01:00Z']);
   const j = JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -80,7 +80,7 @@ control('FM-C4', 'journal verify detects retroactive entry mutation (hash chain 
 
 control('FM-C5', 'journal refuses malformed RFC3339 timestamps', () => {
   const f = path.join(scratch, 'c5.json');
-  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb']);
+  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', '--run-id', 'aaaa1111-bbbb-4111-8111-111111111111']);
   const r = run(JOURNAL, ['mark', '--file', f, '--key', 'startedAt', '--value', 'tuesday morning']);
   assert(r.status !== 0, 'free-text timestamp accepted');
 });
@@ -103,7 +103,7 @@ function fixtureTimestamps() {
 
 function buildValidJournal(file, pin) {
   const ts = fixtureTimestamps();
-  run(JOURNAL, ['init', '--file', file, '--pin', pin, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb']);
+  run(JOURNAL, ['init', '--file', file, '--pin', pin, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', '--run-id', 'aaaa1111-bbbb-4111-8111-111111111111']);
   run(JOURNAL, ['mark', '--file', file, '--key', 'startedAt', '--value', ts.startedAt]);
   run(JOURNAL, ['mark', '--file', file, '--key', 'migrationStartedAt', '--value', ts.migrationStartedAt]);
   run(JOURNAL, ['mark', '--file', file, '--key', 'migrationFinishedAt', '--value', ts.migrationFinishedAt]);
@@ -159,7 +159,7 @@ control('FM-C9', 'producer refuses missing machine witnesses for certification f
 // separately proven by the live smoke; these controls isolate producer logic.
 function genesisHashFor(header) {
   return crypto.createHash('sha256').update(JSON.stringify({
-    schema: header.schema, pin: header.pin, dbName: header.dbName, createdAt: header.createdAt
+    schema: header.schema, pin: header.pin, dbName: header.dbName, runUuid: header.runUuid, createdAt: header.createdAt
   })).digest('hex');
 }
 
@@ -172,7 +172,7 @@ function buildWitnessedJournal(file, pin, dbNameOverride) {
   fs.writeFileSync(path.join(path.dirname(file), 'fixture-scan.json'), artifactContent);
   const artifactSha = crypto.createHash('sha256').update(artifactContent).digest('hex');
   const header = {
-    schema: 'freeze-execution-journal/2', pin, dbName: dbNameOverride || 'lease_purchase_os_rc_6893047c_aaaa1111bbbb',
+    schema: 'freeze-execution-journal/2', pin, dbName: dbNameOverride || 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', runUuid: 'aaaa1111-bbbb-4111-8111-111111111111',
     createdAt: new Date().toISOString()
   };
   const entries = [];
@@ -234,7 +234,7 @@ control('FM-C11', 'producer refuses when psql executable is not explicitly confi
 
 control('FM-C12', 'journal refuses operator entry of scans.* — certification-forgery channel closed (FM-V1)', () => {
   const f = path.join(scratch, 'c12.json');
-  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb']);
+  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', '--run-id', 'aaaa1111-bbbb-4111-8111-111111111111']);
   const r = run(JOURNAL, ['fact', '--file', f, '--key', 'scans.result', '--value', 'pass']);
   assert(r.status !== 0, 'operator self-certification of scans.result accepted — FM-V1 channel open');
   assert(/certification-shaping/.test(r.stderr + r.stdout), 'refusal does not name the certification doctrine');
@@ -242,7 +242,7 @@ control('FM-C12', 'journal refuses operator entry of scans.* — certification-f
 
 control('FM-C13', 'journal refuses prototype-pollution key segments unconditionally (FM-V2)', () => {
   const f = path.join(scratch, 'c13.json');
-  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb']);
+  run(JOURNAL, ['init', '--file', f, '--pin', PIN_A, '--db', 'lease_purchase_os_rc_6893047c_aaaa1111bbbb', '--run-id', 'aaaa1111-bbbb-4111-8111-111111111111']);
   for (const key of ['a.__proto__.polluted', 'constructor.x', 'a.prototype.y']) {
     const r = run(JOURNAL, ['fact', '--file', f, '--key', key, '--value', 'x']);
     assert(r.status !== 0, `pollution key '${key}' accepted`);
@@ -431,6 +431,31 @@ control('FM-C24', 'producer refuses db name binding the wrong pin — cross-pin 
   const r = run(PRODUCER, argsWrong);
   assert(r.status !== 0, 'db name binding a different pin accepted');
   assert(/does not match --pin prefix|binds a different commit/.test(r.stderr), `refusal does not name the cross-pin doctrine: ${r.stderr.slice(0, 200)}`);
+});
+
+control('FM-C25', 'producer refuses db runtag not derived from journal runUuid — execution identity binding (CI-CN-2)', () => {
+  const f = path.join(scratch, 'c25.json');
+  // chain-valid journal whose db name embeds a DIFFERENT runtag than the header
+  // runUuid derives — journal and database are not the same execution.
+  buildWitnessedJournal(f, PIN_A, 'lease_purchase_os_rc_6893047c_cccc2222dddd');
+  const argsBad = producerArgs(f, path.join(scratch, 'c25-out')).map((a) => (a === `lease_purchase_os_rc_${PIN_A.slice(0, 8)}_aaaa1111bbbb` ? 'lease_purchase_os_rc_6893047c_cccc2222dddd' : a));
+  const r = run(PRODUCER, argsBad);
+  assert(r.status !== 0, 'db runtag unrelated to journal runUuid accepted');
+  assert(/not the same run|CI-CN-2|does not derive from journal runUuid/.test(r.stderr), `refusal does not name the identity-binding doctrine: ${r.stderr.slice(0, 200)}`);
+});
+
+control('FM-C26', 'producer refuses journal missing runUuid — single execution identity mandatory', () => {
+  const f = path.join(scratch, 'c26.json');
+  buildWitnessedJournal(f, PIN_A);
+  // strip runUuid consistently: rebuild header hash chain impossible by hand, so
+  // the refusal must fire on the missing-field validation BEFORE chain math —
+  // verify the refusal names the identity doctrine.
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  delete j.runUuid;
+  fs.writeFileSync(f, JSON.stringify(j, null, 1));
+  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c26-out')));
+  assert(r.status !== 0, 'journal without runUuid accepted');
+  assert(/runUuid|chain break|execution identity/.test(r.stderr), `refusal does not name the identity doctrine: ${r.stderr.slice(0, 200)}`);
 });
 
 // ---------- summary ----------

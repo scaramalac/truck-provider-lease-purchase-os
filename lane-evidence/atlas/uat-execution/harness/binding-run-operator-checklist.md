@@ -19,7 +19,7 @@ bash lane-evidence/atlas/uat-execution/harness/gen-freeze-env.sh $PIN > scratch/
 source scratch/uat-rc-env.sh   # derives UAT_RC_SHA, UAT_DB_NAME (pin8+runtag12), UAT_OUTPUT_DIR (fresh-empty)
 mkdir -p "$UAT_OUTPUT_DIR"     # MUST be empty — rehearsal outputs structurally unreachable
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs init \
-  --file scratch/freeze-journal.json --pin $PIN --db $UAT_DB_NAME
+  --file scratch/freeze-journal.json --pin $PIN --db $UAT_DB_NAME --run-id $UAT_RUN_ID
 # journal v2 doctrine: single-run artifact, append-only hash-chained entries,
 # immutable keys. a contradicting fact means the run is VOID — never edit;
 # start a new run with a new journal. verify integrity any time with:
@@ -74,7 +74,9 @@ Quiet-window doctrine: heavy fleet jobs must be paused/coordinated per CTO heavy
 
 ## 4. Ordered driver execution (G12 LAST)
 ```bash
-export UAT_RUN_ID=$(node -e "console.log(crypto.randomUUID())")   # one shared identity
+# UAT_RUN_ID is ALREADY the single execution identity minted in step 0 and
+# recorded in the journal header — NEVER remint it here (CI-CN-2: a second
+# mint breaks the pin+execution binding end-to-end). drivers inherit it.
 bash scratch/run-all-drivers-freeze.sh   # g11 -> chain x3 -> g00-g03 -> eg-all -> probes -> g14 -> g12 LAST
 ```
 Driver outputs land in `$UAT_OUTPUT_DIR`. Partial outputs never count — rerun the driver.
@@ -82,7 +84,8 @@ Driver outputs land in `$UAT_OUTPUT_DIR`. Partial outputs never count — rerun 
 ## 5. Emission
 ```bash
 node lane-evidence/atlas/uat-execution/harness/emit-freeze-script-evidence.mjs \
-  --pin $PIN --output-root "$UAT_OUTPUT_DIR" --out-dir scratch/freeze-se
+  --pin $PIN --output-root "$UAT_OUTPUT_DIR" --out-dir scratch/freeze-se \
+  --journal scratch/freeze-journal.json
 ```
 Fail-closed gates: pin-exact per driver, exactly-one shared runId, 52/52 inventory, negative matrix aggregated.
 
@@ -114,7 +117,7 @@ host=github.com
 node lane-evidence/atlas/uat-execution/harness/assemble-freeze-package.mjs \
   --se-dir scratch/freeze-se --output-root "$UAT_OUTPUT_DIR" \
   --members scratch/freeze-members --out scratch/freeze-package
-RUN_ID=<shared UAT_RUN_ID>
+RUN_ID=$UAT_RUN_ID   # the single execution identity — never a fresh mint
 node lane-evidence/atlas/uat-execution/harness/scan-package-boundary.mjs \
   --package scratch/freeze-package --run-id $RUN_ID
 node scripts/assemble-rc-g24-uat-rollup.mjs --package scratch/freeze-package \

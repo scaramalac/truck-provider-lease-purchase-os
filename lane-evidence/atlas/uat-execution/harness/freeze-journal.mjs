@@ -66,7 +66,7 @@ function entryHash(entry) {
 // was outside tamper evidence.
 function genesisHash(journal) {
   return sha256(JSON.stringify({
-    schema: journal.schema, pin: journal.pin, dbName: journal.dbName, createdAt: journal.createdAt
+    schema: journal.schema, pin: journal.pin, dbName: journal.dbName, runUuid: journal.runUuid, createdAt: journal.createdAt
   }));
 }
 
@@ -102,11 +102,17 @@ if (!args.file) die('--file required');
 if (command === 'init') {
   if (!args.pin || !/^[0-9a-f]{40}$/.test(args.pin)) die('init requires --pin <full lowercase 40-hex>');
   if (!args.db) die('init requires --db <name>');
+  // CI-CN-2: single execution identity. the runUuid is minted ONCE per execution
+  // (operator input), recorded in the journal header — genesis binding makes it
+  // tamper-evident — and compositionally bound into the database/output names.
+  // drivers and member production consume the same identity; nothing re-mints.
+  if (!args['run-id'] || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(args['run-id'])) die('init requires --run-id <lowercase uuid> — the single execution identity minted once per binding attempt');
   if (fs.existsSync(args.file)) die(`journal '${args.file}' already exists — freeze journals are single-run artifacts; a new run gets a new journal, never an overwrite`);
   writeAtomic(args.file, {
     schema: 'freeze-execution-journal/2',
     pin: args.pin,
     dbName: args.db,
+    runUuid: args['run-id'],
     createdAt: new Date().toISOString(),
     syntheticDevelopmentEvidenceOnly: true,
     entries: []

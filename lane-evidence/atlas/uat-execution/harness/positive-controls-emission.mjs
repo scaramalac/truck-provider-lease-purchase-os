@@ -211,6 +211,34 @@ control('SE-C10', 'valid baseline: emission publishes complete batch with hash m
   }
 });
 
+control('SE-C11', 'orchestrator refuses driver runId != journal runUuid — cross-execution evidence non-binding (CI-CN-2)', () => {
+  const dir = path.join(scratch, 'c11');
+  buildFreezeRoot(path.join(dir, 'root'));
+  const journal = path.join(dir, 'journal.json');
+  fs.writeFileSync(journal, JSON.stringify({
+    schema: 'freeze-execution-journal/2', pin: PIN,
+    runUuid: crypto.randomUUID(), // DIFFERENT identity than the drivers share
+    dbName: 'x', createdAt: new Date().toISOString(), entries: []
+  }));
+  const r = run(ORCH, ['--pin', PIN, '--output-root', path.join(dir, 'root'), '--out-dir', path.join(dir, 'se'), '--journal', journal]);
+  assert(r.status !== 0, 'driver/journal identity mismatch accepted — cross-execution substitution possible');
+  assert(/not the same run|CI-CN-2|does not equal journal runUuid/.test(r.stderr), `refusal does not name the identity doctrine: ${r.stderr.slice(0, 200)}`);
+});
+
+control('SE-C12', 'orchestrator accepts matching journal identity — positive binding path (CI-CN-2)', () => {
+  const dir = path.join(scratch, 'c12');
+  buildFreezeRoot(path.join(dir, 'root'), { runId: UUID });
+  const journal = path.join(dir, 'journal.json');
+  fs.writeFileSync(journal, JSON.stringify({
+    schema: 'freeze-execution-journal/2', pin: PIN, runUuid: UUID,
+    dbName: 'x', createdAt: new Date().toISOString(), entries: []
+  }));
+  const r = run(ORCH, ['--pin', PIN, '--output-root', path.join(dir, 'root'), '--out-dir', path.join(dir, 'se'), '--journal', journal]);
+  // fixture transformer-incompleteness may refuse downstream — the control
+  // verifies the identity gate itself did NOT fire
+  assert(!/does not equal journal runUuid/.test(r.stderr), `identity gate fired on matching identities: ${r.stderr.slice(0, 200)}`);
+});
+
 const passed = results.filter((r) => r.pass).length;
 console.log(`\n${passed}/${results.length} controls pass`);
 fs.rmSync(scratch, { recursive: true, force: true });

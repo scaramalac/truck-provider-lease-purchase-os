@@ -117,7 +117,7 @@ if (!journalRaw.createdAt || Number.isNaN(Date.parse(journalRaw.createdAt))) {
   refuse('journal createdAt missing or unparseable — the FM-V4 lifetime anchor is mandatory, never optional');
 }
 const genesisBound = sha256(JSON.stringify({
-  schema: journalRaw.schema, pin: journalRaw.pin, dbName: journalRaw.dbName, createdAt: journalRaw.createdAt
+  schema: journalRaw.schema, pin: journalRaw.pin, dbName: journalRaw.dbName, runUuid: journalRaw.runUuid, createdAt: journalRaw.createdAt
 }));
 const chainProblems = [];
 let prevHash = genesisBound;
@@ -165,6 +165,18 @@ if (journalRaw.dbName && journalRaw.dbName !== args.db) refuse(`journal dbName '
 const dbm = /^lease_purchase_os_rc_([0-9a-f]{8})_([0-9a-f]{12})$/.exec(args.db);
 if (!dbm) refuse(`--db '${args.db}' does not match the canonical composition lease_purchase_os_rc_<pin8>_<runtag12> — binding-run database names bind pin+execution identity (TRIGGER 6.1)`);
 if (dbm[1] !== args.pin.slice(0, 8)) refuse(`--db pin component '${dbm[1]}' does not match --pin prefix '${args.pin.slice(0, 8)}' — database name binds a different commit than production claims`);
+// CI-CN-2: single execution identity, mechanically verified. the journal header
+// runUuid (genesis-bound, tamper-evident) is the one identity minted per
+// execution; the db-name runtag must derive from it exactly — otherwise the
+// journal and the database are not the same execution and nothing binds
+// driver emissions to either.
+if (!journalRaw.runUuid || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(journalRaw.runUuid)) {
+  refuse('journal.runUuid missing or malformed — the single execution identity is mandatory in the journal header (CI-CN-2)');
+}
+const expectedRuntag = journalRaw.runUuid.replace(/-/g, '').slice(0, 12);
+if (dbm[2] !== expectedRuntag) {
+  refuse(`--db runtag '${dbm[2]}' does not derive from journal runUuid '${journalRaw.runUuid}' (expected '${expectedRuntag}') — database identity and execution identity are not the same run; cross-execution substitution is non-binding (CI-CN-2)`);
+}
 for (const [ts, label] of [['startedAt', 'started'], ['migrationStartedAt', 'migration start'], ['migrationFinishedAt', 'migration finish'], ['seedFinishedAt', 'seed finish']]) {
   if (Number.isNaN(Date.parse(journal[ts]))) refuse(`journal.${ts} is not a parseable timestamp (${label})`);
 }

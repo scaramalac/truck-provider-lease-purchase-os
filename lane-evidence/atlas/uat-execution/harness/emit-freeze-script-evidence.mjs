@@ -31,6 +31,7 @@ function parseArgs(argv) {
     if (argv[i] === '--pin') { args.pin = argv[i + 1]; i += 1; }
     else if (argv[i] === '--output-root') { args.outputRoot = argv[i + 1]; i += 1; }
     else if (argv[i] === '--out-dir') { args.outDir = argv[i + 1]; i += 1; }
+    else if (argv[i] === '--journal') { args.journal = argv[i + 1]; i += 1; }
   }
   if (!args.pin || !/^[0-9a-f]{40}$/.test(args.pin)) { console.error('usage: --pin <full lowercase 40-hex> required'); process.exit(2); }
   if (!args.outputRoot) { console.error('usage: --output-root <freeze-driver-output-root> required'); process.exit(2); }
@@ -112,6 +113,23 @@ function main() {
   // traversal identity never reaches emission machinery.
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(runId)) {
     refuse(`shared run identity '${runId}' is not a strict lowercase UUID — malformed run identity can never enter a binding package`);
+  }
+  // CI-CN-2: when the freeze execution journal is supplied, the driver-shared
+  // run identity must EQUAL the journal-header runUuid exactly — the single
+  // execution identity minted once per attempt. a mismatch means drivers ran
+  // under a different identity than the journal/database, and the emission
+  // can never bind to that execution.
+  if (args.journal) {
+    if (!fs.existsSync(args.journal)) refuse(`journal '${args.journal}' does not exist`);
+    const jr = JSON.parse(fs.readFileSync(args.journal, 'utf8'));
+    if (!jr.runUuid) refuse(`journal '${args.journal}' carries no runUuid — pre-CI-CN-2 journal, not certifying for binding emission`);
+    if (jr.runUuid !== runId) {
+      refuse(`shared driver run identity '${runId}' does not equal journal runUuid '${jr.runUuid}' — driver emissions and the execution journal are not the same run; cross-execution evidence is non-binding (CI-CN-2)`);
+    }
+    if (jr.pin && jr.pin !== args.pin) {
+      refuse(`journal pin '${jr.pin}' does not match emission --pin '${args.pin}' — journal/emission mismatch`);
+    }
+    console.log(`journal binding verified: runUuid ${jr.runUuid} == shared driver identity`);
   }
   console.log(`pin verified at ${args.pin.slice(0, 8)} across 9 drivers; shared run identity ${runId}`);
 
