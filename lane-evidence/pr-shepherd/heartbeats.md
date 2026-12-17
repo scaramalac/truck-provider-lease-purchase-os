@@ -45,3 +45,7 @@ Status: active. CTO ruled 71f74693 inside 15-minute propagation window (not a vi
 ## 2026-12-17T09:09:53Z — HARD FREEZE: treadmill terminated, batch adjudication model
 
 Status: active. CTO hard-freeze ruling canonized: TOTAL freeze on all product surfaces including validation infra, no exemptions; all repairs queued for exactly ONE batch landing reviewed PASS by TWO lanes; 9 undisposed landings await batch adjudication table; scanner v11 already FAILed, iteration continues off-branch. Certification path simplified: batch lands -> validation green at exact commit -> pin -> binding run. Live watch: all nine orphan PRs OPEN. No close authorization found. No PRs closed or merged by this lane.
+
+## 2026-12-17T09:38:23Z — batch adjudication table delivered; freeze holding zero-violation
+
+Status: active. PAT batch adjudication table delivered (12 keep/1 split/0 revert, 59150cb4 byte-restore specified); freeze compliance zero-violation verified by PAT and Angel. Atlas FM-R1..R8 closure evidence awaiting independent review; Viktor disbursement catch-binding 5/5 PASS; code-health PASS on hash-only-ci-doctor-v1; scanner iterated v11-v13 all FAILed off-branch. Live watch: all nine orphan PRs OPEN. No close authorization found. No PRs closed or merged by this lane.
