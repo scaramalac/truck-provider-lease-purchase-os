@@ -1,12 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-17T10:04:50.235Z)
+# SWARM BOT early warnings — current (2026-12-17T10:10:08.401Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| info | arsen | idle | 20m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-17T09:44:24.000Z |
-| warning | cto | idle | 1h 8m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T08:56:24.000Z |
-| critical | security-reviewer | no-signal | 3h 29m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | cto | idle | 1h 13m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T08:56:24.000Z |
+| warning | noe | idle | 22m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-17T09:47:49.000Z |
+| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-17T09:50:08.000Z |
+| warning | pr-shepherd | idle | 23m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-17T09:46:30.000Z |
+| critical | security-reviewer | no-signal | 3h 35m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 touched validation-surface-touch during active freeze without detected ratification: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)

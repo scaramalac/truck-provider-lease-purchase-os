@@ -145,3 +145,9 @@
 - INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-17T09:44:24.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
 - RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-17T10:10:08.401Z
+- RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+- WARNING: `noe` entered idle (was active), age 22m, last activity 2026-12-17T09:47:49.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-17T09:50:08.000Z; assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 23m, last activity 2026-12-17T09:46:30.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes

@@ -248,6 +248,34 @@ function mergeSideProductCommits(commit) {
   mergeSideProductCommitsCache.set(commit.sha, productTouching);
   return productTouching;
 }
+function readBatchAdjudications() {
+  const files = [...listFiles('lane-evidence/pat'), ...listFiles('lane-evidence/noe')].filter((f) => /batch-adjudication.*\.md$/i.test(f));
+  const ranks = { keep: 1, 'repair-forward': 2, 'split-artifact-restore': 3, revert: 4 };
+  const statuses = new Map();
+  for (const path of files) {
+    const content = gitShow(path);
+    if (!content) continue;
+    for (const line of content.split('\n')) {
+      if (!line.startsWith('|')) continue;
+      const hash = line.match(/`([0-9a-f]{7,40})`/i)?.[1]?.toLowerCase();
+      if (!hash) continue;
+      const bold = line.match(/\*\*([^*]+)\*\*/)?.[1]?.toLowerCase() ?? line.toLowerCase();
+      let status = null;
+      if (/split/.test(bold)) status = 'split-artifact-restore';
+      else if (/repair-forward|repair required/.test(bold)) status = 'repair-forward';
+      else if (/\brevert\b/.test(bold) && !/0 full revert/.test(bold)) status = 'revert';
+      else if (/\bkeep\b/.test(bold)) status = 'keep';
+      if (!status) continue;
+      const prior = statuses.get(hash);
+      if (!prior || ranks[status] > ranks[prior]) statuses.set(hash, status);
+    }
+  }
+  return statuses;
+}
+function batchAdjudicationFor(sha, statuses) {
+  for (const [hash, status] of statuses) if (hashMatches(sha, [hash])) return status;
+  return null;
+}
 function parseFreezeWindow(commits24h) {
   const ctoFiles = listFiles('lane-evidence/cto').filter((f) => f.endsWith('.md'));
   const rulings = [];
@@ -256,6 +284,7 @@ function parseFreezeWindow(commits24h) {
   const repairForward = new Set();
   let lifted = null;
   let hardFreeze = null;
+  const batchAdjudications = readBatchAdjudications();
   for (const path of ctoFiles) {
     const content = gitShow(path);
     if (!content) continue;
@@ -295,7 +324,11 @@ function parseFreezeWindow(commits24h) {
       const sideAll = (hashes) => sideProductCommits.length > 0 && sideProductCommits.every((sha) => hashMatches(sha, hashes));
       if (hashMatches(c.sha, [...repairForward]) || sideAll([...repairForward])) freezeStatus = 'procedural-violation-repair-forward';
       else if (hashMatches(c.sha, [...conditionalRatified]) || sideAll([...conditionalRatified])) freezeStatus = 'conditional-ratified-procedure-violation';
-      else freezeStatus = (hashMatches(c.sha, [...ratified]) || sideAll([...ratified])) ? 'ratified-exemption' : classification === 'product-runtime-touch' ? 'unratified-product-touch' : 'unratified-validation-touch';
+      else if (hashMatches(c.sha, [...ratified]) || sideAll([...ratified])) freezeStatus = 'ratified-exemption';
+      else {
+        const batchStatus = batchAdjudicationFor(c.sha, batchAdjudications);
+        freezeStatus = batchStatus ? `batch-adjudicated-${batchStatus}` : classification === 'product-runtime-touch' ? 'unratified-product-touch' : 'unratified-validation-touch';
+      }
     }
     return {
       sha: c.sha,
@@ -311,9 +344,10 @@ function parseFreezeWindow(commits24h) {
   for (const row of rows) counts[row.freezeStatus] = (counts[row.freezeStatus] ?? 0) + 1;
   const unratified = rows.filter((r) => r.freezeStatus.startsWith('unratified') || r.freezeStatus === 'hard-freeze-violation');
   const procedural = rows.filter((r) => r.freezeStatus === 'procedural-violation-repair-forward' || r.freezeStatus === 'conditional-ratified-procedure-violation');
+  const batchPending = rows.filter((r) => r.freezeStatus.startsWith('batch-adjudicated'));
   return {
     active,
-    status: !active ? 'lifted' : (unratified.length || procedural.length) ? 'attention-required' : 'compliant',
+    status: !active ? 'lifted' : unratified.length ? 'attention-required' : (batchPending.length || procedural.length) ? 'batch-queue-active' : 'compliant',
     openedAt: iso(ruling.openedAtMs),
     rulingPath: ruling.path,
     liftedAt: lifted?.at ?? null,
@@ -326,6 +360,7 @@ function parseFreezeWindow(commits24h) {
     counts,
     unratifiedCommits: unratified,
     proceduralCommits: procedural,
+    batchPendingCommits: batchPending,
     commits: rows.slice(0, 100)
   };
 }
@@ -374,8 +409,8 @@ function buildMarkdown(report) {
   md.push(`- Status: **${report.freezeWindow.status}**${report.freezeWindow.active ? ' (window active)' : ''}`);
   if (report.freezeWindow.openedAt) md.push(`- Opened: ${report.freezeWindow.openedAt} by \`${report.freezeWindow.rulingPath}\``);
   if (report.freezeWindow.hardFreezeAt) md.push(`- HARD FREEZE: effective ${report.freezeWindow.hardFreezeAt} by \`${report.freezeWindow.hardFreezePath}\`; total product-surface freeze includes \`app/\`, \`lib/\`, \`db/\`, \`tests/\`, \`scripts/\`, and \`docs/evidence/\` with no exemption channel`);
-  md.push(`- Unratified/hard-freeze product/validation touches: **${report.freezeWindow.unratifiedCommits?.length ?? 0}** (hard-freeze violations: **${report.freezeWindow.counts?.['hard-freeze-violation'] ?? 0}**); adjudicated procedural/conditional exceptions still requiring attention: **${report.freezeWindow.proceduralCommits?.length ?? 0}**; ratified exemptions: ${report.freezeWindow.ratifiedExemptions?.join(', ') || 'none detected'}`);
-  const freezeAttention = [...(report.freezeWindow.unratifiedCommits ?? []), ...(report.freezeWindow.proceduralCommits ?? [])];
+  md.push(`- Unratified/hard-freeze product/validation touches: **${report.freezeWindow.unratifiedCommits?.length ?? 0}** (hard-freeze violations: **${report.freezeWindow.counts?.['hard-freeze-violation'] ?? 0}**); batch-adjudicated items pending batch action/review: **${report.freezeWindow.batchPendingCommits?.length ?? 0}**; adjudicated procedural/conditional exceptions still requiring attention: **${report.freezeWindow.proceduralCommits?.length ?? 0}**; ratified exemptions: ${report.freezeWindow.ratifiedExemptions?.join(', ') || 'none detected'}`);
+  const freezeAttention = [...(report.freezeWindow.unratifiedCommits ?? []), ...(report.freezeWindow.batchPendingCommits ?? []), ...(report.freezeWindow.proceduralCommits ?? [])];
   if (freezeAttention.length) {
     md.push('| Commit | Class | Freeze status | Subject | Product files |');
     md.push('|---|---|---|---|---|');
@@ -551,6 +586,7 @@ function scanAndPublish(state) {
     warnings.push({ kind: 'fleet', severity: 'critical', message: `fleet-wide session silence: ${idleLocal.length}/${localRows.length} local sessions idle >${IDLE_MINUTES}m; possible rate-limit/process death recurrence` });
   }
   for (const c of freezeWindow.unratifiedCommits ?? []) warnings.push({ kind: 'freeze', severity: (c.freezeStatus === 'unratified-product-touch' || c.freezeStatus === 'hard-freeze-violation') ? 'critical' : 'warning', message: c.freezeStatus === 'hard-freeze-violation' ? `${c.shortSha} landed on a frozen product surface after HARD FREEZE with no exemption channel: ${c.subject}` : `${c.shortSha} touched ${c.classification} during active freeze without detected ratification: ${c.subject}` });
+  for (const c of freezeWindow.batchPendingCommits ?? []) warnings.push({ kind: 'freeze', severity: c.freezeStatus === 'batch-adjudicated-split-artifact-restore' || c.freezeStatus === 'batch-adjudicated-revert' ? 'critical' : 'warning', message: `${c.shortSha} is batch-adjudicated as ${c.freezeStatus}; action/review must flow through the single pre-reviewed batch: ${c.subject}` });
   for (const c of freezeWindow.proceduralCommits ?? []) warnings.push({ kind: 'freeze', severity: 'warning', message: `${c.shortSha} is CTO-adjudicated as ${c.freezeStatus}: ${c.subject}` });
   const report = {
     schemaVersion: 1,
@@ -578,7 +614,7 @@ function scanAndPublish(state) {
     }
     state.lanes[row.lane] = { state: row.state, lastActivity: row.lastActivity, updatedAt: report.generatedAt };
   }
-  const freezeAttentionKeys = [...(freezeWindow.unratifiedCommits ?? []), ...(freezeWindow.proceduralCommits ?? [])].map((c) => c.sha).sort();
+  const freezeAttentionKeys = [...(freezeWindow.unratifiedCommits ?? []), ...(freezeWindow.batchPendingCommits ?? []), ...(freezeWindow.proceduralCommits ?? [])].map((c) => c.sha).sort();
   const priorFreezeAttention = new Set(state.freezeAttentionKeys ?? []);
   const newFreezeAttention = freezeAttentionKeys.filter((sha) => !priorFreezeAttention.has(sha));
   state.freezeAttentionKeys = freezeAttentionKeys;
