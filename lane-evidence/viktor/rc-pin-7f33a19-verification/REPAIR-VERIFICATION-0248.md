@@ -65,3 +65,12 @@ Residual: OBS-V-MATRIX-1 (module-const shadow misresolution) remains open — na
 - `6ac16f72` collector IVC-R1..R4: PASS — shallow-history refusal, authority/matrix binding, output boundary.
 - `277f1530`: evidence-dependency scanner wired into ci.yml — product/evidence boundary now CI-enforced.
 - Immutable pin tag doctrine adopted (noe `184b0309`, pluto `0b4bfc4f`).
+
+## 7. Wave-4 sweep (tip 8fc2f59f)
+
+- `1b2a6b1c` collector residuals IVC-reprobe: **PASS** — externally-pinned authority/matrix sha256 legitimacy (self-attestation closed), artifactKey omission = drift, atomic staged emission, 58/58 tests.
+- Scanner v5 `8fc2f59f`: **FAIL pre-landing** — self-inconsistent artifact (fails own live scan: collector hash drift + 3 residual opaque-input findings), cross-file reachability evasion, unresolved non-code dynamic construction. v6 required. Iteration count v3→v4→v5 all failed pre-landing — healthy loop, no weakening observed.
+- `c56f9124` atlas SE-R3 harness repairs: evidence-lane tooling (.mjs), containment/determinism + end-to-end reproof — reviewed stat-level, consistent with emitter non-vacuity arc.
+- `d98fa373` steward disposition: upgrade replay PASS + H1/H2 convergence resolution analysis.
+- `15f5dbf4` angel: IVC-landings procedural gap flagged under freeze-window doctrine.
+- Merge commits on integration = lane sync merges; actual train convergence + 0136_sig→0155 resolution still pending.
