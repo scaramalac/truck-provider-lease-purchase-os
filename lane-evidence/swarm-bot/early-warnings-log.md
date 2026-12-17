@@ -575,3 +575,11 @@
 ## 2026-12-17T15:58:15.959Z
 - RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-17T15:38:08.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-17T16:03:38.723Z
+- WARNING: `ariel` entered idle (was active), age 22m, last activity 2026-12-17T15:41:35.000Z; assignment: unknown
+- WARNING: `devin-coach` entered idle (was active), age 23m, last activity 2026-12-17T15:39:51.000Z; assignment: unknown
+- WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-17T15:40:53.000Z; assignment: unknown
+- WARNING: `pluto` entered idle (was active), age 20m, last activity 2026-12-17T15:43:13.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- WARNING: `rob` entered idle (was active), age 22m, last activity 2026-12-17T15:41:13.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
