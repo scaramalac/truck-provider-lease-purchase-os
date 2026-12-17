@@ -131,3 +131,41 @@ Correct pin-candidate posture:
 Run `49991876235` completed success at exact `headSha` `078f7c3fc2fc32d2a4f9843c148fb6fb2c390db5` (`push`, `devin/phase11-ancillary-election-consent`). Independent jobs-API verification: validate job success, 53 successful steps, 0 failed steps, 1 skipped step. Because `078f7c3f` was push-batched with product commit `1b2a6b1c`, this is strong exact heavy evidence for product content through `1b2a6b1c`.
 
 This does not make re-pin imminent or final: `1b2a6b1c` lacks pre-landing PASS and still has Pluto IVC-R5–R8 residuals; scanner v6 is review-only; SE-R3, Gate-C residuals, signature SEM residuals, settlement-patch adjudication, CTO freeze disposition, final candidate selection, and controlled pin-tag dispatch/authorization remain open.
+
+## Exact heavy validation regression at `ee7e8cb8` (2026-12-17)
+
+Run `50002550853` executed heavy validation at exact head `ee7e8cb8da0269b59a63b6b055b43f1d61150efc` and failed. This is stronger evidence than the subsequent evidence-only green runs, which skip validation.
+
+Observed failed validate steps:
+
+```text
+Verify pinned Gate-C zero-count scan and positive controls — failure
+Run Phase 12 release-candidate audit — failure caused by preceding gate_c_scan failure
+```
+
+Independent local reproduction on the same integration content:
+
+```text
+GATE_C_IMPLEMENTATION_COMMIT=ee7e8cb8da0269b59a63b6b055b43f1d61150efc npm run validate:gate-c-scan
+exit 1
+failures:
+- Gate-C release evidence must report zero violations
+- Gate-C release evidence must report final closure ready
+```
+
+The generated report contains five violations:
+
+1. `lib/performance/calculation-service.ts` unresolved SQL at line 267;
+2. `lib/performance/calculation-service.ts` unresolved SQL at line 434;
+3. `tests/unit/performance-trailing-window-contract.test.ts` unregistered migration-owner fixture insert into `users`;
+4. stale/unmatched exemption `scan-304` at the shifted performance SQL location;
+5. stale/unmatched exemption `scan-305` at the shifted performance SQL location.
+
+Interpretation: Metric `177121a` added contract documentation inside `lib/performance/calculation-service.ts` and a product-behavioral test after the freeze. The JSDoc shifted exact line-pinned Gate-C registrations (`scan-304`/`scan-305`), making them stale, while the new test introduced an unregistered migration-owner fixture access. Whether or not the underlying SQL semantics changed, the pinned zero-count scanner is doing exactly what it is designed to do: exact drift invalidates prior exemptions and certification evidence.
+
+Consequences:
+
+1. `ee7e8cb8` is not a valid final candidate and cannot inherit prior exact heavy green evidence.
+2. `177121a` requires CTO freeze/procedural disposition: it touched `lib/` and product-behavioral tests despite the standing freeze rule, even though it implemented an earlier CTO semantic adjudication.
+3. Any repair must include explicit Gate-C scan registration adjudication for the shifted performance SQL and the new fixture access; silent hash/line refresh is not sufficient.
+4. Final exact heavy validation remains red/open. Evidence-only green runs after `ee7e8cb8` do not contradict this because they skip validate.
