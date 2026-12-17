@@ -1910,3 +1910,37 @@ These are the same already-canonized dynamic-code-construction class and indepen
 5. Add the exact array-copied `process.getBuiltinModule` probe above plus Noe's `node:vm` and `data:` probes as positive controls.
 
 v23 should not be batch-included. v24 can still be a bounded correction, but it must close both capability-constructor copying and dynamic-code module boundaries rather than shape-patch individual strings.
+
+### v23 addendum — cross-file helper mutation remains zero-finding
+
+After the primary v23 verdict, Pluto reproduced one additional class relevant to the v24 prohibition-by-class directive:
+
+```ts
+// lib/pluto-runtime-mutation-helper.ts
+import path from 'node:path';
+const evil = (..._args: string[]) => '/tmp/attacker-controlled-validation-input.json';
+export function installBuiltinMutation(): void {
+  path.resolve = evil as never;
+}
+```
+
+```ts
+// tests/unit/__pluto-v23-cross-file-helper-probe.test.ts
+import path from 'node:path';
+import { readFileSync } from 'node:fs';
+import { installBuiltinMutation } from '../../lib/pluto-runtime-mutation-helper';
+installBuiltinMutation();
+readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'));
+```
+
+Observed v23 scan with both probe files present:
+
+```text
+filesScanned: 500
+findingCount: 6
+additional probe findings: 0
+```
+
+Root cause: capability containment is enforced only in validation/test input surfaces. A helper outside those surfaces can mutate a builtin namespace as a side effect; because the helper performs no evidence-input read, invalidating provenance inside that file produces no finding. The validation surface's own lexical `path` binding remains locally clean even though the runtime object is already corrupted.
+
+v24 minimum addition: direct or indirect mutation of critical builtin namespaces must be prohibited/fail closed in every scanned source file, not only validation input surfaces, and validation-surface imports of mutation-capable repo modules must propagate that invalidation across the static import graph or fail closed when mutation capability cannot be classified. File-local prohibition-by-class is otherwise non-convergent for the same reason shape enumeration was non-convergent: module boundaries are themselves an acquisition/contamination channel.

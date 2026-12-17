@@ -1,0 +1,214 @@
+typecheck=0
+
+ RUN  v5.1.2 C:/Users/scara/lane-work/ci-doctor
+
+ ❯ tests/unit/contract-generation.test.ts (7 tests | 4 failed) 234ms
+   ❯ transaction-specific contract generation (7)
+     × generates populated immutable agreements from preserved template snapshots and a verifiable ZIP manifest 44ms
+     × serializes concurrent package generation and returns the original assembly exactly once 5ms
+     × protects immutable legal version artifacts and append-only approval evidence 5ms
+     × generates representative rendered packages for all four programs and the walk-away financing structure 6ms
+ ❯ tests/unit/auth-production-isolation.test.ts (5 tests | 3 failed) 227ms
+   ❯ production demo authentication isolation (5)
+     × allows the explicitly scoped preview exception only outside production 103ms
+     × rejects inherited preview exceptions and synthetic seed users in production 57ms
+     × does not block development synthetic preview authentication 29ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/auth-production-isolation.test.ts > production demo authentication isolation > allows the explicitly scoped preview exception only outside production
+ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+     18|
+     19| export function getEnv(): AppEnv {
+     20|   return envSchema.parse({
+       |                    ^
+     21|     DATABASE_URL: process.env.DATABASE_URL,
+     22|     DATABASE_URL_MANAGEMENT: process.env.DATABASE_URL_MANAGEMENT,
+ ❯ previewDemoMfaBypassEnabled lib/auth/production-isolation.ts:7:15
+ ❯ tests/unit/auth-production-isolation.test.ts:16:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/unit/auth-production-isolation.test.ts > production demo authentication isolation > rejects inherited preview exceptions and synthetic seed users in production
+AssertionError: expected [Function] to throw error matching /preview demo MFA bypass/ but got '[\n  {\n    "expected": "string",\n  …'
+
+- Expected:
+/preview demo MFA bypass/
+
++ Received:
+"[
+  {
+    \"expected\": \"string\",
+    \"code\": \"invalid_type\",
+    \"path\": [
+      \"DATABASE_URL\"
+    ],
+    \"message\": \"Invalid input: expected string, received undefined\"
+  },
+  {
+    \"expected\": \"string\",
+    \"code\": \"invalid_type\",
+    \"path\": [
+      \"AUTH_SECRET\"
+    ],
+    \"message\": \"Invalid input: expected string, received undefined\"
+  }
+]"
+
+ ❯ tests/unit/auth-production-isolation.test.ts:23:60
+     21|     process.env.APP_ENV = 'production';
+     22|     process.env.ALLOW_PREVIEW_DEMO_MFA_BYPASS = 'true';
+     23|     await expect(assertProductionAuthenticationIsolation()).rejects.to…
+       |                                                            ^
+     24|
+     25|     process.env.ALLOW_PREVIEW_DEMO_MFA_BYPASS = 'false';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/unit/auth-production-isolation.test.ts > production demo authentication isolation > does not block development synthetic preview authentication
+AssertionError: promise rejected "ZodError: [
+  {
+    "expected": "string",… { …(2) }" instead of resolving
+ ❯ tests/unit/auth-production-isolation.test.ts:47:60
+     45|     process.env.APP_ENV = 'development';
+     46|     process.env.ALLOW_PREVIEW_DEMO_MFA_BYPASS = 'true';
+     47|     await expect(assertProductionAuthenticationIsolation()).resolves.t…
+       |                                                            ^
+     48|   });
+     49| });
+
+Caused by: ZodError: [
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]
+ ❯ getEnv lib/env.ts:20:20
+ ❯ assertProductionAuthenticationIsolation lib/auth/production-isolation.ts:12:15
+ ❯ tests/unit/auth-production-isolation.test.ts:47:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { _zod: { def: [ { expected: 'string', code: 'invalid_type', path: [ 'DATABASE_URL' ], message: 'Invalid input: expected string, received undefined' }, { expected: 'string', code: 'invalid_type', path: [ 'AUTH_SECRET' ], message: 'Invalid input: expected string, received undefined' } ], constr: 'Function<ZodError>', traits: { constructor: 'Function<Set>', has: 'Function<has>', add: 'Function<add>', delete: 'Function<delete>', difference: 'Function<difference>', clear: 'Function<clear>', entries: 'Function<entries>', forEach: 'Function<forEach>', intersection: 'Function<intersection>', isSubsetOf: 'Function<isSubsetOf>', isSupersetOf: 'Function<isSupersetOf>', isDisjointFrom: 'Function<isDisjointFrom>', size: 2, symmetricDifference: 'Function<symmetricDifference>', union: 'Function<union>', values: 'Function<values>', keys: 'Function<values>' }, message: '[
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "DATABASE_URL"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "AUTH_SECRET"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  }
+]' }, issues: [ { expected: 'string', code: 'invalid_type', path: [ 'DATABASE_URL' ], message: 'Invalid input: expected string, received undefined' }, { expected: 'string', code: 'invalid_type', path: [ 'AUTH_SECRET' ], message: 'Invalid input: expected string, received undefined' } ], format: 'Function<anonymous>', flatten: 'Function<anonymous>', addIssue: 'Function<anonymous>', addIssues: 'Function<anonymous>', isEmpty: false }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/unit/contract-generation.test.ts > transaction-specific contract generation > generates populated immutable agreements from preserved template snapshots and a verifiable ZIP manifest
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ tests/unit/contract-generation.test.ts:128:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/unit/contract-generation.test.ts > transaction-specific contract generation > serializes concurrent package generation and returns the original assembly exactly once
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ tests/unit/contract-generation.test.ts:260:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/unit/contract-generation.test.ts > transaction-specific contract generation > protects immutable legal version artifacts and append-only approval evidence
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ tests/unit/contract-generation.test.ts:331:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/unit/contract-generation.test.ts > transaction-specific contract generation > generates representative rendered packages for all four programs and the walk-away financing structure
+Error: MIGRATION_DATABASE_URL is required for migration execution; DATABASE_URL runtime credentials are not a fallback
+ ❯ requireMigrationDatabaseUrl scripts/migration-database-url.ts:4:11
+      2|   const url = env.MIGRATION_DATABASE_URL?.trim();
+      3|   if (!url) {
+      4|     throw new Error('MIGRATION_DATABASE_URL is required for migration …
+       |           ^
+      5|   }
+      6|   return url;
+ ❯ requireMigrationOwnerFixtureAuthority scripts/fixture-db.ts:44:47
+ ❯ withVerifiedMigrationOwnerDbContext scripts/fixture-db.ts:81:7
+ ❯ migrationFixtureDb scripts/fixture-db.ts:103:10
+ ❯ tests/unit/contract-generation.test.ts:357:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  7 failed | 17 passed (24)
+   Start at  08:49:36
+   Duration  29.86s (import 68%, transform 22%, tests 8%, worker 2%)
+
+    Isolate  3 workers spawned · ~4.72s startup each (spawn + environment, per file)
+             at least ~9.44s faster with isolate: false — reuses workers across files instead of one per file
+
+vitest=1

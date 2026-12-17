@@ -128,3 +128,9 @@
 - Alva's PASS verifies: dead-control enabling condition now structurally impossible, deterministic artifact byte-reproducible in independent environment, minimum-certain six all retained, 54/54 on self-applied bytes, CRLF incident independently reproduced.
 - Three non-blocking OBS exclusions (EG-12/13, EG-20, EG-30) addressed with semantic rationale — activation-token is not applicability; what-is-activated analysis; governed-amendment path documented.
 - Awaiting pluto semantic-primary review — final review gate before batch-composition decision.
+
+## 2026-12-17T17:10Z — RT-G24V-01 repair DUAL-PASS complete: pluto semantic primary PASS + alva second PASS; batch-ready
+- Pluto semantic-primary PASS (`rt-g24v01-semantic-primary-review-PASS`): canon 20/37 accepted; all four challenged exclusions (EG-12/13/20/30) adjudicated CORRECT with UAT-text grounding (pluto read the underlying TP-LP documents — not token matching); all inclusions accepted with correct fail-safe reasoning.
+- Review pair complete per assignment requirement. Batch-composition decision now rests with CTO/batch-preparer; exact assembled batch-byte review remains required post-composition (pluto residual obligation 1).
+- BINDING-RUN OPERATIONAL REQUIREMENT propagated: the rollup g14_cross_reference assertion does NOT replace the operator obligation — binding-run operators must execute the class-applicable UAT-G14 negative probes and record exact trigger errors, with evidence naming the applicable probe/mutation class per gate (pluto residual obligation 2). Atlas binding-run checklist should carry this explicitly.
+- Governed canon-amendment path documented for future domain fact changes (EG-20/30/32 implementation semantics).
