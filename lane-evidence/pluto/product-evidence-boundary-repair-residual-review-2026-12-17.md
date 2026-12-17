@@ -1115,3 +1115,69 @@ Witness hardening is close to technical closure for the reviewed path-control re
 2. Constant-fold or fail closed on computed access to `env`/`argv` property names, including split literals such as `['en' + 'v']`.
 3. Prefer a broad conservative rule over further shape chasing: in validation/test surfaces, dynamic/property access capable of resolving `env` or `argv` and reaching evidence input calls fails closed unless explicitly artifact-backed/allowlisted.
 4. Preserve collector red state until IVC-R9/R10/R11 are repaired or CTO explicitly accepts them nonblocking.
+
+## Scanner v13 review — artifact `ba4af0a7ae433a7aa020c7003b5ca1f26d64ceb55f9e34f2d9b516654281dfc7`
+
+**Verdict: FAIL for scanner closure — exclude from the CTO hard-freeze batch until repaired.** v13 closes both exact v12 repros, but indirect environment extraction still has ordinary zero-finding paths.
+
+### Baseline reproduction
+
+```text
+patch sha256: ba4af0a7ae433a7aa020c7003b5ca1f26d64ceb55f9e34f2d9b516654281dfc7
+git apply --check: exit 0 on current integration content
+npm run scan:evidence-dependencies: exit 1, schema product-evidence-dependency-scan/v13, exactly 6 findings
+all 6 findings: scripts/integrated-validation-collect.ts
+focused scanner vitest: 35/35 pass
+```
+
+The deliberate collector red state remains correct and is not counted as an evasion failure.
+
+### Closed controls independently reproduced
+
+Both exact v12 repros now produce `evidence-opaque-input`:
+
+```text
+scripts/zzv13validate-mapcopy.ts line 3: new Map(Object.entries(process.env))
+scripts/zzv13validate-computedenv.ts line 6: consumer.p['en' + 'v']
+```
+
+### Remaining zero-finding evasions
+
+1. **Reflective extraction of the whole environment object**
+
+```ts
+import { readFileSync } from 'node:fs';
+const env = Reflect.get(process, 'env') as NodeJS.ProcessEnv;
+readFileSync(env.EVIDENCE_ARTIFACT_PATH);
+```
+
+2. **Property-descriptor extraction of the whole environment object**
+
+```ts
+import { readFileSync } from 'node:fs';
+const env = Object.getOwnPropertyDescriptor(process, 'env')?.value as NodeJS.ProcessEnv;
+readFileSync(env.EVIDENCE_ARTIFACT_PATH);
+```
+
+3. **Unresolved computed key over a post-construction process-capability object**
+
+```ts
+import { readFileSync } from 'node:fs';
+class Consumer { p!: NodeJS.Process; }
+const consumer = new Consumer();
+consumer.p = process;
+function envKey() { return 'env'; }
+const env = consumer.p[envKey()] as NodeJS.ProcessEnv;
+readFileSync(env.EVIDENCE_ARTIFACT_PATH);
+```
+
+All three scanned with zero additional findings (total remained exactly the six deliberate collector findings). These are ordinary indirect/rebinding forms within the CTO-required closure classes, not exotic metaprogramming.
+
+### Minimum v14 scanner requirements
+
+1. Treat `Reflect.get`, property-descriptor extraction, and equivalent whole-object environment accessors as environment capability extraction when applied to `process` or process-capability aliases.
+2. Carry process-capability state through post-construction member assignment sufficiently to fail closed on unresolved computed property access (`object[key]`) in validation/test surfaces.
+3. More conservatively, fail closed on unresolved computed member access in validation/test surfaces where either target or key is object-capability/opaque and the result reaches validation input calls.
+4. Preserve collector red state until IVC-R9/R10/R11 are repaired or CTO explicitly accepts them nonblocking.
+
+This continues to support the conservative design direction, but implementation is still below the closure bar. A bounded syntax allowlist for validation/test evidence-input construction may now be more reliable than additional JavaScript dataflow cases.
