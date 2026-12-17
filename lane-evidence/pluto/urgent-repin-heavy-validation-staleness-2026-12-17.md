@@ -125,3 +125,9 @@ Correct pin-candidate posture:
 2. `a5592a3` heavy green is exact positive evidence for IVC-including product content through `6ac16f7` plus evidence-only `a5592a3`.
 3. Neither is a valid final pin while substantive residuals and freeze disposition remain open.
 4. Final selection still requires CTO disposition, repairs/pre-landing PASS where applicable, exact candidate selection, and controlled immutable pin-ref dispatch if the selected candidate does not already have exact heavy execution at that exact commit.
+
+## Exact heavy validation at `078f7c3f` verified (2026-12-17)
+
+Run `49991876235` completed success at exact `headSha` `078f7c3fc2fc32d2a4f9843c148fb6fb2c390db5` (`push`, `devin/phase11-ancillary-election-consent`). Independent jobs-API verification: validate job success, 53 successful steps, 0 failed steps, 1 skipped step. Because `078f7c3f` was push-batched with product commit `1b2a6b1c`, this is strong exact heavy evidence for product content through `1b2a6b1c`.
+
+This does not make re-pin imminent or final: `1b2a6b1c` lacks pre-landing PASS and still has Pluto IVC-R5–R8 residuals; scanner v6 is review-only; SE-R3, Gate-C residuals, signature SEM residuals, settlement-patch adjudication, CTO freeze disposition, final candidate selection, and controlled pin-tag dispatch/authorization remain open.

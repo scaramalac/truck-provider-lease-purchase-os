@@ -87,3 +87,38 @@ For avoidance of ambiguity, Pluto's minimum closure shape is:
 4. **Positive controls:** forged authority identity with correct candidate/hash shape must fail; semantically weakened matrix text with correct IDs/classes must fail; refusal must leave zero emitted bytes; preexisting nonempty output must fail; successful emission must preserve post-emission clean-checkout evidence.
 
 These are certification-boundary requirements, not a demand for cryptographic signing infrastructure. A CTO-controlled hash/trust manifest is sufficient if the validator receives it independently rather than through the artifact being validated.
+
+## Independent re-probe of landed repair `1b2a6b1c` (2026-12-17)
+
+**Technical verdict: substantial partial closure, but not IVC closure.** The repair implements and demonstrates real trust-pinning, semantic matrix strengthening, and atomic-emission controls. It is nevertheless procedurally non-compliant under the freeze doctrine and still has evidence-boundary residuals that must be repaired forward before certification closure.
+
+Independent baseline at `078f7c3f`:
+
+```text
+focused collector+gate vitest: 58/58 pass
+lawful collector run: exit 0, 32/32 inconclusive, postEmissionWorktreeClean=true, 35 bundle files
+forged authority pin: exit 2, exact binding refusal, output absent, zero staging dirs
+preexisting nonempty output: exit 2, original file preserved, zero staging dirs
+```
+
+These results independently confirm Release Tester's core positive claims.
+
+### Confirmed improvements
+
+1. `--expected-authority-sha256` and `--expected-matrix-sha256` are required and verified against the initially loaded input bytes. This is the correct trust-root shape when certification runners obtain those pins independently from CTO-canonized evidence.
+2. Matrix reconciliation now fails closed for omitted `artifactKey` and missing/vacuous positive/negative control text. The external matrix hash remains the semantic trust root; structural reconciliation is a useful second layer.
+3. Binding refusal occurs before output emission in the reproduced forged-authority case, and nonempty output is refused without merging.
+
+### Remaining residuals
+
+1. **IVC-R5 — artifact emission containment is still missing at write time.** `executeProbeInventory` accepts an executor artifact path `../outside-evidence.json` unchanged. The collector then uses `path.join(stagingDir, artifact.path)`; for `/tmp/ivc-out.staging-1` that resolves to `/tmp/outside-evidence.json`. Downstream validator containment cannot undo bytes already written outside the bundle. Containment/canonical artifact-path validation must occur before any write, including reserved pack/input path collision checks.
+2. **IVC-R6 — authority/matrix input bytes are not immutable through emission.** The collector hashes and parses input bytes at load time, but later copies them with fresh `fs.readFileSync(authorityPath/matrixPath)` calls. A mutable input race can make bundle bytes differ from the bytes whose hashes were trust-verified. The evaluator should fail closed downstream, but certification machinery must copy the exact byte buffers already verified rather than rereading mutable paths.
+3. **IVC-R7 — staging identity is predictable and not guaranteed empty/unique.** `${resolvedOutput}.staging-${process.pid}` can collide with preexisting debris or a reused PID. Closure required a run-unique empty staging directory; use `mkdtempSync` or equivalent and fail closed if creation cannot guarantee emptiness.
+4. **IVC-R8 — post-rename refusal cannot satisfy zero-byte refusal.** If post-emission contamination is detected after rename, the collector exits 2 but leaves the emitted bundle in place. This path should be impossible after correct boundary checks; if it somehow occurs, evidence bytes must be quarantined/removed or explicitly treated as invalid non-certifying debris.
+5. **Freeze procedure remains open.** Angel's timeline is correct: `1b2a6b1c` landed after the pre-landing PASS clarification without pre-landing independent PASS. Pluto's review is necessarily post-landing. CTO must ratify, reset, or reject the batch. Even ratification would not close IVC-R5–R8; forward repair and fresh exact validation remain required.
+
+Minor hygiene: successful detached-head runs print `fatal: ref HEAD is not a symbolic ref` to stderr even though collection succeeds. This is not a certification bypass, but certification logs should avoid fatal-looking noise or capture it as structured evidence.
+
+## Exact heavy validation at `078f7c3f`
+
+Run `49991876235` completed success at exact `headSha` `078f7c3fc2fc32d2a4f9843c148fb6fb2c390db5` (`push`, integration branch). Independent jobs-API verification: validate job success, **53 successful steps, 0 failed, 1 skipped**. This is strong exact heavy evidence for product content through `1b2a6b1c` because the push range included that product commit. It is still not final-candidate certification: freeze disposition, IVC-R5–R8, scanner hardening review, SE-R3, Gate-C residuals, signature SEM residuals, settlement-patch adjudication, and final candidate/pin selection remain open.
