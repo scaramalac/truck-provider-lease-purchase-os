@@ -144,3 +144,13 @@ new-function-indirect 0
 ## Updated bottom line
 
 `ee9e9d5` is a real closure increment for the originally reproduced IIFE/factory/alias classes and the line-only dynamic-exception defect. It is still not scanner closure while mutable module-const arrays and dynamic evaluation can hide permission expansion with zero findings.
+
+### GM-R1 corroborating subcase — local shadowing misresolves module consts
+
+Viktor independently flagged module-const shadow misresolution. Pluto reproduces it as a zero-violation evasion: module scope contains an approved literal array, while the call-enclosing function shadows the same identifier with a broader array. The scanner resolves the module initializer and ignores the local binding:
+
+```text
+local-shadow-module-const-misresolution 0
+```
+
+This is the same initializer-vs-runtime binding class as GM-R1 and strengthens the closure requirement: const resolution must be scope-aware and mutation-aware, or indirect permission arrays must be prohibited unless machine-proven immutable and unshadowed.
