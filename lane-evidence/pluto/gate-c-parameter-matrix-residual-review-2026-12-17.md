@@ -65,3 +65,34 @@ Exact line-plus-enclosing-function pins are strict and fail closed, but unrelate
 ## Bottom line
 
 Do not treat `a198788` as closure of the arrangement-helper scanner blind spot yet. Closure requires unresolved-input fail-closed behavior, alias/rebinding detection or prohibition, and positive controls for both evasion classes. The existing direct-literal matrix can remain as the foundation once those holes are repaired.
+
+## Follow-up review — `618e6ce` does not close the original residuals
+
+Commit `618e6ce` usefully expands the matrix family, adds module-level const resolution, positional-argument extraction, and approved-dynamic exceptions. It does **not** close the two blocking evasion classes reproduced above.
+
+Independent scratch re-probe at integration tip `d921122`:
+
+```text
+baseline 0
+iife-unresolved-input 0
+helper-alias 0
+factory-unresolved-input 0
+```
+
+The IIFE/object-expression and alias shapes still produce zero violations even when carrying `auth.control_plane.admin`. A factory-produced unresolved input object also produces zero violations. The focused suite remains 11/11 passing, but it contains no positive control for these classes; `618e6ce` did not change `tests/unit/gate-c-parameter-matrix.test.ts`.
+
+### New residual — approved-dynamic exceptions are not semantically bound
+
+The exception matcher checks only line number:
+
+```ts
+approvedDynamic.findIndex((exception) => exception.line === site.line)
+```
+
+It does not bind the exception's declared `parameter`, the exact expression, or a hash of the approved dynamic derivation. A synthetic positive-control probe with `approvedDynamicArguments[0].parameter = 'roleCode'` but actual dynamic input `permissions: dynamicPermissions` produced zero violations once the helper hash was correct. Thus a wrong-parameter or differently scoped dynamic exception can silently authorize unresolved security input.
+
+Required repair: dynamic exceptions must fail closed unless they bind at least the exact parameter, exact call-site identity, and preferably normalized expression/derivation hash with explicit adjudication. Positive controls must prove wrong parameter, changed expression, and stale line all fail.
+
+## Updated bottom line
+
+`618e6ce` expands useful direct-call coverage, but scanner closure remains open. Do not treat the arrangement-helper blind spot as closed until unresolved input objects and alias/rebinding fail closed, dynamic exceptions are semantically bound, and positive controls prove each class.
