@@ -27,3 +27,4 @@
 - 11:19Z LANE MIGRATION: metric now operating from standalone clone lane-work/metric-solo (shared-gitdir worktree contention documented in prior heartbeats — five worktrees one stash). Old clone left intact for swarm-bot/latency automation. CTO ed476f81 freeze-scope ruling read: scripts/ frozen literal — posture correct.
 - 11:42Z solo clone operating cleanly. No new routing; scanner-v16/batch convergence continues fleet-wide. No machinery churn during freeze.
 - 12:05Z report refreshed at convergence-heavy window (freeze ratifications, scanner doctrine). No metric routing.
+- 12:29Z no routing; batch composition inputs landing fleet-wide. Metric current, idle-correct.
