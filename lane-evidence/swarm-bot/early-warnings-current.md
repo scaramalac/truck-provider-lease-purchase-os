@@ -1,12 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-17T08:22:58.921Z)
+# SWARM BOT early warnings — current (2026-12-17T08:28:22.571Z)
 
 Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **9**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | pablo | idle | 23m | repeated-petalite | — | 2026-12-17T07:59:34.000Z |
-| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-17T08:02:54.000Z |
-| critical | security-reviewer | no-signal | 1h 47m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | code-health | idle | 21m | dune-protest | Close Gate-C indirect/global eval and alias/dataflow mutation residuals; hash-only migration only under pre-landing review | 2026-12-17T08:06:59.000Z |
+| warning | data-analyst | idle | 22m | oasis-petunia | CO baseline/provisional report corrections | 2026-12-17T08:06:04.000Z |
+| critical | security-reviewer | no-signal | 1h 53m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **critical** de97367 touched product-runtime-touch during active freeze without detected ratification: release-tester: first real probe executors — provenance, surface separation, harness input presence
