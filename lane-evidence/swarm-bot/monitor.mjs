@@ -230,11 +230,17 @@ function parseFreezeWindow(commits24h) {
   const ctoFiles = listFiles('lane-evidence/cto').filter((f) => f.endsWith('.md') && /freeze|re-pin|lift/i.test(f));
   const rulings = [];
   const ratified = new Set();
+  const conditionalRatified = new Set();
+  const repairForward = new Set();
   let lifted = null;
   for (const path of ctoFiles) {
     const content = gitShow(path);
     if (!content) continue;
     if (/ratified as exemption/i.test(content)) for (const m of content.matchAll(/\b[0-9a-f]{7,40}\b/gi)) ratified.add(m[0]);
+    for (const line of content.split('\n')) {
+      if (/freeze breach recorded|repair-forward/i.test(line)) for (const m of line.matchAll(/\b[0-9a-f]{7,40}\b/gi)) repairForward.add(m[0]);
+      if (/conditionally ratified/i.test(line)) for (const m of line.matchAll(/\b[0-9a-f]{7,40}\b/gi)) conditionalRatified.add(m[0]);
+    }
     const head = content.split('\n').slice(0, 10).join('\n');
     const headMs = parseCanonTimestamp(head);
     if (/freeze window opens now/i.test(content)) rulings.push({ path, openedAtMs: headMs });
@@ -252,7 +258,9 @@ function parseFreezeWindow(commits24h) {
     const classification = classifyCommit(c);
     let freezeStatus = 'compliant';
     if (classification === 'product-runtime-touch' || classification === 'validation-surface-touch') {
-      freezeStatus = hashMatches(c.sha, [...ratified]) ? 'ratified-exemption' : classification === 'product-runtime-touch' ? 'unratified-product-touch' : 'unratified-validation-touch';
+      if (hashMatches(c.sha, [...repairForward])) freezeStatus = 'procedural-violation-repair-forward';
+      else if (hashMatches(c.sha, [...conditionalRatified])) freezeStatus = 'conditional-ratified-procedure-violation';
+      else freezeStatus = hashMatches(c.sha, [...ratified]) ? 'ratified-exemption' : classification === 'product-runtime-touch' ? 'unratified-product-touch' : 'unratified-validation-touch';
     }
     return {
       sha: c.sha,
@@ -267,16 +275,20 @@ function parseFreezeWindow(commits24h) {
   const counts = {};
   for (const row of rows) counts[row.freezeStatus] = (counts[row.freezeStatus] ?? 0) + 1;
   const unratified = rows.filter((r) => r.freezeStatus.startsWith('unratified'));
+  const procedural = rows.filter((r) => r.freezeStatus === 'procedural-violation-repair-forward' || r.freezeStatus === 'conditional-ratified-procedure-violation');
   return {
     active,
-    status: !active ? 'lifted' : unratified.length ? 'attention-required' : 'compliant',
+    status: !active ? 'lifted' : (unratified.length || procedural.length) ? 'attention-required' : 'compliant',
     openedAt: iso(ruling.openedAtMs),
     rulingPath: ruling.path,
     liftedAt: lifted?.at ?? null,
     liftPath: lifted?.path ?? null,
     ratifiedExemptions: [...ratified],
+    conditionalRatified: [...conditionalRatified],
+    repairForward: [...repairForward],
     counts,
     unratifiedCommits: unratified,
+    proceduralCommits: procedural,
     commits: rows.slice(0, 100)
   };
 }
@@ -324,11 +336,12 @@ function buildMarkdown(report) {
   md.push('## Freeze-window compliance');
   md.push(`- Status: **${report.freezeWindow.status}**${report.freezeWindow.active ? ' (window active)' : ''}`);
   if (report.freezeWindow.openedAt) md.push(`- Opened: ${report.freezeWindow.openedAt} by \`${report.freezeWindow.rulingPath}\``);
-  md.push(`- Unratified product/validation touches: **${report.freezeWindow.unratifiedCommits?.length ?? 0}**; ratified exemptions: ${report.freezeWindow.ratifiedExemptions?.join(', ') || 'none detected'}`);
-  if (report.freezeWindow.unratifiedCommits?.length) {
-    md.push('| Commit | Class | Subject | Product files |');
-    md.push('|---|---|---|---|');
-    for (const c of report.freezeWindow.unratifiedCommits.slice(0, 12)) md.push(`| ${c.shortSha} | ${c.classification} | ${mdCell(c.subject)} | ${mdCell(c.productFiles.join('<br>'))} |`);
+  md.push(`- Unratified product/validation touches: **${report.freezeWindow.unratifiedCommits?.length ?? 0}**; adjudicated procedural/conditional exceptions still requiring attention: **${report.freezeWindow.proceduralCommits?.length ?? 0}**; ratified exemptions: ${report.freezeWindow.ratifiedExemptions?.join(', ') || 'none detected'}`);
+  const freezeAttention = [...(report.freezeWindow.unratifiedCommits ?? []), ...(report.freezeWindow.proceduralCommits ?? [])];
+  if (freezeAttention.length) {
+    md.push('| Commit | Class | Freeze status | Subject | Product files |');
+    md.push('|---|---|---|---|---|');
+    for (const c of freezeAttention.slice(0, 12)) md.push(`| ${c.shortSha} | ${c.classification} | ${c.freezeStatus} | ${mdCell(c.subject)} | ${mdCell(c.productFiles.join('<br>'))} |`);
   }
   md.push('');
   md.push('## Integration commit velocity');
@@ -500,6 +513,7 @@ function scanAndPublish(state) {
     warnings.push({ kind: 'fleet', severity: 'critical', message: `fleet-wide session silence: ${idleLocal.length}/${localRows.length} local sessions idle >${IDLE_MINUTES}m; possible rate-limit/process death recurrence` });
   }
   for (const c of freezeWindow.unratifiedCommits ?? []) warnings.push({ kind: 'freeze', severity: c.freezeStatus === 'unratified-product-touch' ? 'critical' : 'warning', message: `${c.shortSha} touched ${c.classification} during active freeze without detected ratification: ${c.subject}` });
+  for (const c of freezeWindow.proceduralCommits ?? []) warnings.push({ kind: 'freeze', severity: 'warning', message: `${c.shortSha} is CTO-adjudicated as ${c.freezeStatus}: ${c.subject}` });
   const report = {
     schemaVersion: 1,
     generatedAt: iso(now),
