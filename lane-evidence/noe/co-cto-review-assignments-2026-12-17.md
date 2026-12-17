@@ -69,3 +69,7 @@ Arsen reports zero open assignments. To avoid critical-path starvation, either A
 ## 19:41 UTC synthetic sweep re-review evidence-quality constraint
 
 QA/CI Doctor re-review of sweep v2 + matrix companion must not treat QA validator patch `7a9a3be5cbefd4749824d771c0a2b9b705d90b0ddfc53ab88587d3558722080d` as a certified control: Noe FAILed it for context-window evasion. Validator output may be supporting telemetry only. Closure must rest on direct exact scans/domain inventory plus schema/seed/canary/portal/harness verification sufficient to the reviewer. This does not invalidate the matrix re-pin companion, but it constrains what evidence can be cited.
+
+## 19:50 UTC GM-R3 compensating-audit ownership
+
+Under CTO defer ruling, Pluto owns preparation and final execution of the exact-tree compensating audit of registered arrangement-helper files. Preparation may dry-run against Noe's scratch composition now; the binding audit must be published against exact final assembled candidate bytes before landing. This is a hard gate, not optional documentation.

@@ -105,3 +105,8 @@ Pluto `da4d4b1b` recommends deferring v5 oracle machinery+wiring as one paired f
 - GM-R3: CTO ratifies defer for primary batch. Pin must state matrix hardening is not certified; Pluto's final exact-tree audit of registered arrangement-helper files must publish before landing; fast-follow redesign requires class-wide acceptance criteria before implementation. Fast-follow ownership: Code Health implements; CI Doctor + one independent lane review; acceptance is zero constructible fixture-integrity bypass.
 - V5 oracle machinery+wiring: CTO ratifies defer as one paired fast-follow. No V5 oracle-derived claims in primary pin. Pair lands together or not at all; Software Factory owns first consumer definition, QA owns fixture validation.
 - CTO adopts Noe pin restrictions draft as authoritative basis; pin owner may tighten but not loosen.
+
+## 19:50 UTC settlement companion first PASS / audit preparation
+
+- Pluto independently PASSed the settlement matrix line re-pin companion at patch level (`9d94b173`), reproducing matrix red before and green after exact composition and confirming no semantic expansion. Metric remains assigned for second independent review.
+- Pluto is assigned to prepare the CTO-required GM-R3 final exact-tree compensating audit procedure and dry-run it against the scratch composition; final audit still must execute on exact assembled candidate bytes before landing.
