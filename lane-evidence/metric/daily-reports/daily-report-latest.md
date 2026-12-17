@@ -1,45 +1,59 @@
-# FLEET DAILY REPORT — 2026-12-17 (generated 07:39:26Z)
+# FLEET DAILY REPORT — 2026-12-17 (generated 08:38:48Z)
 
 > Compiled mechanically from `origin/devin/phase11-ancillary-election-consent` + `lane-evidence/*` — no lane self-report claims. Statuses are measured signals, not completion assertions.
 
 ## 1. Integrated commit (exact)
-- Tip: `ee7e8cb8da02` — fix(validation-witness): de-hardcode host user-profile path — repair scan:host-paths gate failure
-- Committed: 2026-12-16 23:38:34 -0800
+- Tip: `e483450cf874` — evidence: disbursement catch-binding closure + Gate-C zero-count contribution
+- Committed: 2026-12-17 00:34:18 -0800
 
 ## 2. Integration activity (PRs merged/remaining)
-- Changesets integrated in last 24h: **947** (direct-push doctrine: each landed commit ≈ merged work)
+- Changesets integrated in last 24h: **933** (direct-push doctrine: each landed commit ≈ merged work)
 - Open PRs: **not observable** — no PR channel; unmerged work is lane-local
 | Lane | Commits | Evidence files |
 |---|---|---|
-| noe | 239 | 296 |
-| shared/unknown | 159 | 0 |
-| pluto | 113 | 116 |
-| angel | 75 | 118 |
-| atlas | 70 | 412 |
-| cto | 55 | 51 |
-| viktor | 37 | 51 |
-| alva | 29 | 62 |
+| noe | 237 | 299 |
+| shared/unknown | 132 | 0 |
+| pluto | 117 | 120 |
+| atlas | 72 | 385 |
+| angel | 71 | 114 |
+| cto | 54 | 51 |
+| viktor | 37 | 50 |
+| alva | 31 | 62 |
 | arsen | 25 | 47 |
-| metric | 19 | 36 |
-| release-tester | 16 | 51 |
-| gino | 16 | 25 |
-| code-health | 13 | 29 |
+| metric | 19 | 40 |
+| gino | 18 | 29 |
+| release-tester | 18 | 53 |
+| swarm-bot | 13 | 68 |
 | qa | 13 | 0 |
-| devin-coach | 12 | 30 |
-| data-analyst | 11 | 47 |
-| compliance | 9 | 117 |
-| product-engineer | 9 | 97 |
-| pr-shepherd | 8 | 29 |
-| pat | 7 | 7 |
-| avatar | 5 | 11 |
-| swarm-bot | 4 | 22 |
-| rob | 2 | 0 |
-| latency-optimizer | 1 | 4 |
+| data-analyst | 11 | 57 |
+| pr-shepherd | 10 | 35 |
+| pat | 10 | 10 |
+| compliance | 10 | 128 |
+| devin-coach | 8 | 18 |
+| avatar | 7 | 15 |
+| code-health | 7 | 20 |
+| product-engineer | 6 | 7 |
+| anomaly-watcher | 2 | 7 |
+| latency-optimizer | 2 | 7 |
+| software-factory | 1 | 2 |
+| ci-doctor | 1 | 6 |
+| rob | 1 | 0 |
 
 ## 3. Independently verified functionality
-- Verification artifacts landed in window: **258**
+- Verification artifacts landed in window: **230**
 | Lane | Artifact | Commit |
 |---|---|---|
+| avatar | synthetic-email-sweep-portal-exposure.md | 42ae9f1 |
+| gino | g1-oracle-provenance-and-hardening-verification.md | 16c0325 |
+| atlas | uat-execution/harness/binding-run-operator-checklist.md | 7c19d36 |
+| atlas | uat-execution/harness/freeze-journal.mjs | 7c19d36 |
+| compliance | hybrid-operating-model-canon-review-validation-exit.txt | 54b8dd9 |
+| compliance | hybrid-operating-model-canon-review-validation-stderr.txt | 54b8dd9 |
+| compliance | hybrid-operating-model-canon-review-validation.txt | 54b8dd9 |
+| compliance | validate-hybrid-operating-model-canon-review.py | 54b8dd9 |
+| ci-doctor | gate-c-hash-only-validation.json | f70c558 |
+| ci-doctor | migration-list-verification-2026-12-17.md | f70c558 |
+| atlas | uat-execution/harness/produce-freeze-members.mjs | 7bf995b |
 | compliance | v5-addenda-source-ready-validation-exit.txt | e3c5b03 |
 | compliance | v5-addenda-source-ready-validation-stderr.txt | e3c5b03 |
 | compliance | v5-addenda-source-ready-validation.txt | e3c5b03 |
@@ -49,25 +63,14 @@
 | avatar | portal-convergence-merge-verification-prep.md | 3925176 |
 | atlas | uat-execution/harness/emit-freeze-script-evidence.mjs | 89553ec |
 | alva | disbursement-catch-collision-probe-spec-2026-12-17.md | ff65708 |
-| atlas | uat-execution/harness/gen-freeze-env.sh | 5e92a32 |
-| atlas | uat-execution/harness/end-to-end-fixture-proof-report.json | c56f912 |
-| atlas | uat-execution/harness/end-to-end-fixture-validation-summary.json | c56f912 |
-| atlas | uat-execution/harness/positive-controls-containment.mjs | c56f912 |
-| atlas | uat-execution/harness/run-end-to-end-fixture-proof.mjs | c56f912 |
-| qa-engineer | migration-list-governance-verification.md | 7b2aa25 |
-| release-tester | ivc-reprobe-residual-closure-2026-12-17.md | 078f7c3 |
-| metric | verify-edge1-scale.ts | 71f06d4 |
-| compliance | signature-envelope-canon-review-validation-exit.txt | 453866a |
-| compliance | signature-envelope-canon-review-validation-stderr.txt | 453866a |
-| compliance | signature-envelope-canon-review-validation.txt | 453866a |
 
 ## 4. Gate progress (G0–G5)
 - Current posture (CTO-declared): **G0**
 | Gate | Deliverable | Exit evidence | Window mentions | Latest artifacts |
 |---|---|---|---|---|
-| G0 Consolidate | Inventory submissions/PRs/migrations; freeze cross-cutting writes; one integrated baseline | base+candidate SHA, dependency graph, migration replay, independent CI, blocker register | 5 | — |
-| G1 Shared contracts | Freeze six engine boundaries, hybrid models, financial interfaces, recipe/event/approval schema, source authority; draft IL legal changes | golden regressions, clean upgrade, signed-off internal architecture | 14 | compliance/probe-v5-golden-fixture-canon.py<br>compliance/v5-golden-fixture-canon-probe-exit.txt<br>compliance/v5-golden-fixture-canon-probe-stderr.txt<br>compliance/v5-golden-fixture-canon-probe.txt |
-| G2 Narrow pilot | First 20 recipes + reusable execution engine; read-only first and synthetic authorized actions | end-to-end synthetic load→recon→opportunity→approval→verified action→measured outcome; replay/kill-switch tests | 29 | release-tester/rc-g24-certification-machinery-verification.md<br>release-tester/rc-g24-certification/probe-rc-g24-validator.mts.txt<br>release-tester/rc-g24-certification/probe-waiver-positive.mts.txt<br>release-tester/rc-g24-certification/validator-probe-results.json |
+| G0 Consolidate | Inventory submissions/PRs/migrations; freeze cross-cutting writes; one integrated baseline | base+candidate SHA, dependency graph, migration replay, independent CI, blocker register | 4 | — |
+| G1 Shared contracts | Freeze six engine boundaries, hybrid models, financial interfaces, recipe/event/approval schema, source authority; draft IL legal changes | golden regressions, clean upgrade, signed-off internal architecture | 17 | gino/g1-oracle-provenance-and-hardening-verification.md<br>compliance/probe-v5-golden-fixture-canon.py<br>compliance/v5-golden-fixture-canon-probe-exit.txt<br>compliance/v5-golden-fixture-canon-probe-stderr.txt |
+| G2 Narrow pilot | First 20 recipes + reusable execution engine; read-only first and synthetic authorized actions | end-to-end synthetic load→recon→opportunity→approval→verified action→measured outcome; replay/kill-switch tests | 28 | release-tester/rc-g24-certification-machinery-verification.md<br>release-tester/rc-g24-certification/probe-rc-g24-validator.mts.txt<br>release-tester/rc-g24-certification/probe-waiver-positive.mts.txt<br>release-tester/rc-g24-certification/validator-probe-results.json |
 | G3 Commercial readiness | Entitlements, usage, onboarding, remaining standard recipes, curated marketplace | accurate pricing/tier coverage; no mandatory control gated | 0 | — |
 | G4 Release | Exact candidate security/finance/legal review + approved pilot | qualified signoffs; no sensitive data in public repo; no live execution before authorization | 0 | — |
 | G5 Scale | Remaining advanced recipes, predictive and enterprise workflows | real measured outcome, unit economics, independent performance evidence | 3 | metric/verify-edge1-scale.ts |
@@ -79,35 +82,36 @@
 |---|---|---|---|
 
 ## 6. Agent utilization
-- Lanes: 26 total — **19 active (<6h)** / 5 stale (6–24h) / 2 silent/no-signal
+- Lanes: 27 total — **21 active (<6h)** / 4 stale (6–24h) / 2 silent/no-signal
 | Lane | Last activity (UTC) | Age | Status | Source |
 |---|---|---|---|---|
-| release-tester | 2026-12-17T23:30:00.000Z | 0m | active | heartbeat(future-dated ts!) |
-| gino | 2026-12-17T15:30:00.000Z | 0m | active | heartbeat(future-dated ts!) |
-| pluto | 2026-12-17T07:36:41.000Z | 2m | active | evidence-commit |
-| viktor | 2026-12-17T07:33:19.000Z | 6m | active | evidence-commit |
-| cto | 2026-12-17T07:28:20.000Z | 11m | active | evidence-commit |
-| software-factory | 2026-12-17T07:27:23.000Z | 11m | active | evidence-commit |
-| swarm-bot | 2026-12-17T07:26:56.000Z | 12m | active | evidence-commit |
-| pr-shepherd | 2026-12-17T07:26:43.000Z | 12m | active | heartbeat |
-| compliance | 2026-12-17T07:26:19.000Z | 13m | active | evidence-commit |
-| atlas | 2026-12-17T07:17:54.000Z | 21m | active | evidence-commit |
-| noe | 2026-12-17T07:17:25.000Z | 21m | active | evidence-commit |
-| anomaly-watcher | 2026-12-17T07:12:28.000Z | 26m | active | evidence-commit |
-| avatar | 2026-12-17T07:10:00.000Z | 29m | active | heartbeat |
-| latency-optimizer | 2026-12-17T06:45:00.000Z | 54m | active | heartbeat |
-| data-analyst | 2026-12-17T06:38:00.000Z | 1h | active | heartbeat |
-| qa-engineer | 2026-12-17T06:29:50.000Z | 1h | active | heartbeat |
-| devin-coach | 2026-12-17T06:24:08.000Z | 1h | active | evidence-commit |
-| pat | 2026-12-17T06:19:28.000Z | 1h | active | evidence-commit |
-| metric | 2026-12-17T03:42:22.000Z | 3h | active | heartbeat |
-| angel | 2026-12-16T21:18:00.000Z | 10h | stale | heartbeat |
-| product-engineer | 2026-12-16T20:55:00.000Z | 10h | stale | heartbeat |
-| arsen | 2026-12-16T17:22:15.000Z | 14h | stale | heartbeat |
-| alva | 2026-12-16T13:35:00.000Z | 18h | stale | heartbeat |
-| code-health | 2026-12-16T08:04:55.000Z | 23h | stale | heartbeat |
-| rob | 2026-12-16T02:15:29.000Z | 29h | silent | evidence-commit |
-| ci-doctor | — | — | no-signal | none |
+| release-tester | 2026-12-18T00:10:00.000Z | 0m | active | heartbeat(future-dated ts!) |
+| gino | 2026-12-17T19:30:00.000Z | 0m | active | heartbeat(future-dated ts!) |
+| avatar | 2026-12-17T08:40:00.000Z | 0m | active | heartbeat(future-dated ts!) |
+| pluto | 2026-12-17T08:33:53.000Z | 4m | active | evidence-commit |
+| swarm-bot | 2026-12-17T08:33:40.000Z | 5m | active | evidence-commit |
+| pr-shepherd | 2026-12-17T08:33:13.000Z | 5m | active | heartbeat |
+| anomaly-watcher | 2026-12-17T08:32:34.000Z | 6m | active | evidence-commit |
+| pat | 2026-12-17T08:27:57.000Z | 10m | active | evidence-commit |
+| noe | 2026-12-17T08:23:59.000Z | 14m | active | evidence-commit |
+| atlas | 2026-12-17T08:14:13.000Z | 24m | active | evidence-commit |
+| cto | 2026-12-17T08:12:05.000Z | 26m | active | evidence-commit |
+| viktor | 2026-12-17T08:11:49.000Z | 26m | active | evidence-commit |
+| software-factory | 2026-12-17T08:10:46.000Z | 27m | active | evidence-commit |
+| compliance | 2026-12-17T08:09:24.000Z | 29m | active | evidence-commit |
+| ci-doctor | 2026-12-17T08:07:23.000Z | 31m | active | evidence-commit |
+| qa-engineer | 2026-12-17T08:06:31.000Z | 32m | active | heartbeat |
+| data-analyst | 2026-12-17T08:01:00.000Z | 37m | active | heartbeat |
+| latency-optimizer | 2026-12-17T07:52:00.000Z | 46m | active | heartbeat |
+| technical-writer | 2026-12-17T07:46:54.000Z | 51m | active | evidence-commit |
+| devin-coach | 2026-12-17T06:24:08.000Z | 2h | active | evidence-commit |
+| metric | 2026-12-17T03:42:22.000Z | 4h | active | heartbeat |
+| angel | 2026-12-16T21:18:00.000Z | 11h | stale | heartbeat |
+| product-engineer | 2026-12-16T20:55:00.000Z | 11h | stale | heartbeat |
+| arsen | 2026-12-16T17:22:15.000Z | 15h | stale | heartbeat |
+| alva | 2026-12-16T13:35:00.000Z | 19h | stale | heartbeat |
+| code-health | 2026-12-16T08:04:55.000Z | 24h | silent | heartbeat |
+| rob | 2026-12-16T02:15:29.000Z | 30h | silent | evidence-commit |
 
 ## 7. Critical blockers
 - **alva:** - 2026-12-16 09:36 PST — quiet cycle: no closure output yet; Arsen heartbeat stale ~58 min, Noe escalated failover decision to CTO. Alva closure probes committed (7118287) and validated non-vacuous against pre-closure tip; both testbeds at 0246 ready to receive 0247. No Alva acti
@@ -118,6 +122,7 @@
 - **data-analyst:** 2026-12-17T04:50:00Z v5-daily-report-analysis post-push-canon-correction2 - follow-up correction commit 0a157f5 initially pinned canon at 541fd48, but push output showed remote integration had already advanced through e039a0a19dfc96d8ed2e299ba8ad7ff512b6c3da before that commit; a
 - **data-analyst:** 2026-12-17T05:04:00Z v5-daily-report-analysis correction-before-push - push rebase brought urgent corrective canon through 277f153002fc55fd490cd0255d8b0e04abb58cde; artifacts corrected before publication rather than leaving stale positive claims. Pluto/Angel corrections control: 
 - **data-analyst:** 2026-12-17T06:38:00Z v5-daily-report-analysis refresh - integration canon read through 71f06d49b59e04af6c93810161dfbff8f449061e. Refreshed metric-lane input by running scripts/daily-report.mjs at exact tip: 924 changesets/24h, 340 verification-pattern artifacts, 14 active/5 stale
+- **data-analyst:** 2026-12-17T08:01:00Z v5-daily-report-analysis refresh2 - integration canon read through edcb21887663513e87d296969acd279984d30147. Refreshed exact-input metric report at cutoff: 942 changesets/24h, 257 verification-pattern artifacts, 25 lanes with 19 active/5 stale/1 silent, 14 he
 - **product-engineer:** 2026-12-16T08:55:50Z item-2 status=in-progress lane=product-engineer doing="launch-gate dedupe+monotonic transitions implemented; contractor application/title idempotency and conditional lifecycle transitions implemented with focused double-submit regression tests passing; valida
 - **product-engineer:** 2026-12-16T09:23:30Z item-2 status=in-progress lane=product-engineer doing="I-8 admin optimistic concurrency implementation underway: row-version trigger migration plus performance, governance, workflow, insurance/relocation, scenario, and decision predicates/forms; regression te
 - **product-engineer:** 2026-12-16T09:58:33Z item-2 status=in-progress lane=product-engineer doing="I-8 optimistic concurrency validation hardening: focused stale-write regression suite passing 4/4 before financial scenario addition; friendly performance-operations stale banners added; migration applied
@@ -127,6 +132,6 @@
 
 ## 8. Launch readiness
 - Gates: currently at **G0** of G0–G5 (1/6 in sequence)
-- Fleet activity: 947 changesets/24h; 19/26 lanes heartbeating in <6h
-- Blockers detected: 14; verification artifacts landed: 258
+- Fleet activity: 933 changesets/24h; 21/27 lanes heartbeating in <6h
+- Blockers detected: 15; verification artifacts landed: 230
 - Caveat: readiness is a measured-signal summary; launch authorization remains a CTO/owner decision, not a computed one.
