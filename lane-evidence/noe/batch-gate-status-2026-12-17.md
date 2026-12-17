@@ -1,4 +1,4 @@
-# NOE — primary batch gate status (2026-12-17 ~23:18 UTC)
+# NOE — primary batch gate status (2026-12-17 ~23:22 UTC)
 
 Authoritative Co-CTO working snapshot. Detailed citations live in the critical-path register/manifest; this file is the short operational board. Nothing here authorizes staging/landing.
 
@@ -13,7 +13,7 @@ Authoritative Co-CTO working snapshot. Detailed citations live in the critical-p
 | Gate-C registry synthetic-email re-pin companion | **GREEN patch-level** | Pluto independent exact-bytes/semantic PASS `6b45107e`: exactly 9 stale/unregistered before, zero violations after, hashes and semantic equivalence reproduced. Final staging hash reverification and composed dual PASS remain. |
 | Gate-C immutable artifact byte restore | **YELLOW** | exact object/restore procedure verified in scratch; must execute/verify on final staging and landed bytes. |
 | GM-R3 final compensating exact-tree audit | **YELLOW** | Pluto claimed preparation at 20:08Z; binding audit must execute on exact final assembled bytes before landing reliance. |
-| synthetic-email estate validator v3 | **YELLOW** | v3 closes Security OBS-1 and has Noe first independent PASS. Second independent exact-bytes PASS plus CTO batch-scope/repair adjudication remain required. Static-only remains non-certifying; final use requires full DB estate + negative canary. |
+| synthetic-email estate validator v3 | **YELLOW** | v3 closes Security OBS-1. Noe first full independent PASS includes DB estate+canary; Security independently concurs on static-scan axis but did not execute DB axes. Full second PASS or explicit CTO acceptance of complementary-axis coverage plus batch-scope/repair adjudication remains required. Static-only remains non-certifying. |
 | staging assembly | **BLOCKED** | wait for the three yellow review gates above. Release Tester is designated preparer only after they clear. |
 | composed-tree dual pre-landing PASS | **PENDING** | after staging assembly. Patch-level PASSes do not substitute. |
 | pin restrictions draft | **GREEN pre-verification** | Security reviewed Noe draft conformant at `19038d2e`; binding verification remains pin-time only. |
