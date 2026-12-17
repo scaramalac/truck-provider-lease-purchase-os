@@ -276,7 +276,8 @@ function batchAdjudicationFor(sha, statuses) {
   for (const [hash, status] of statuses) if (hashMatches(sha, [hash])) return status;
   return null;
 }
-const CERTIFICATION_CLAIM_RE = /certification|certified|\bpin(?:ned|ning|candidate)?\b|heavy\s+(?:validation|green)|validation\s+(?:green|pass|result)|evidence\s+hash|sha256|binding\s+(?:run|certification)|exact[- ]sha|\bPASS\b/i;
+const CERTIFICATION_CLAIM_RE = /certification|certified|\bpin(?:ned|ning|candidate)?\b|heavy\s+(?:validation|green)|validation\s+(?:green|pass|result)|evidence\s+hash|sha256|binding\s+(?:run|certification)|exact[- ]sha/i;
+const UPPERCASE_PASS_RE = /(^|[^A-Z])PASS([^A-Z]|$)/;
 const docsDiffCache = new Map();
 function addedDocsDiffForCommit(commit) {
   if (docsDiffCache.has(commit.sha)) return docsDiffCache.get(commit.sha);
@@ -289,7 +290,8 @@ function addedDocsDiffForCommit(commit) {
 function evidenceAdjacentDocsFiles(commit) {
   const proseDocs = commit.files.filter((f) => f.startsWith('docs/') && !f.startsWith('docs/evidence/'));
   if (!proseDocs.length) return [];
-  return CERTIFICATION_CLAIM_RE.test(addedDocsDiffForCommit(commit)) ? proseDocs : [];
+  const added = addedDocsDiffForCommit(commit);
+  return (CERTIFICATION_CLAIM_RE.test(added) || UPPERCASE_PASS_RE.test(added)) ? proseDocs : [];
 }
 function latestCommitMsForPath(path) {
   const out = tryGit(['log', '-1', '--format=%cI', REF, '--', path], { timeout: 10000 }).trim();
@@ -336,7 +338,10 @@ function parseFreezeWindow(commits24h) {
   const commits = commits24h.filter((c) => Date.parse(c.committedAt) > ruling.openedAtMs && (!lifted || Date.parse(c.committedAt) <= lifted.atMs));
   const rows = commits.map((c) => {
     const classification = classifyCommit(c);
-    const hardSurfaceFiles = c.files.filter((f) => /^(app|lib|db|tests|scripts|docs\/evidence)\//.test(f));
+    const hardSurfaceFiles = [
+      ...c.files.filter((f) => /^(app|lib|db|tests|scripts|docs\/evidence)\//.test(f)),
+      ...(evidenceAdjacentDocsAtMs && Date.parse(c.committedAt) >= evidenceAdjacentDocsAtMs ? evidenceAdjacentDocsFiles(c) : [])
+    ];
     let freezeStatus = 'compliant';
     if (active && hardFreeze && Date.parse(c.committedAt) >= hardFreeze.atMs && hardSurfaceFiles.length) {
       freezeStatus = 'hard-freeze-violation';
@@ -358,7 +363,7 @@ function parseFreezeWindow(commits24h) {
       subject: c.subject,
       classification,
       freezeStatus,
-      productFiles: c.files.filter((f) => /^(app|lib|db|tests|scripts|docs\/evidence)\//.test(f) || f.startsWith('.github/')).slice(0, 30)
+      productFiles: [...new Set([...c.files.filter((f) => /^(app|lib|db|tests|scripts|docs\/evidence)\//.test(f) || f.startsWith('.github/')), ...hardSurfaceFiles])].slice(0, 30)
     };
   });
   const counts = {};
@@ -429,7 +434,7 @@ function buildMarkdown(report) {
   md.push('## Freeze-window compliance');
   md.push(`- Status: **${report.freezeWindow.status}**${report.freezeWindow.active ? ' (window active)' : ''}`);
   if (report.freezeWindow.openedAt) md.push(`- Opened: ${report.freezeWindow.openedAt} by \`${report.freezeWindow.rulingPath}\``);
-  if (report.freezeWindow.hardFreezeAt) md.push(`- HARD FREEZE: effective ${report.freezeWindow.hardFreezeAt} by \`${report.freezeWindow.hardFreezePath}\`; total product-surface freeze includes \`app/\`, \`lib/\`, \`db/\`, \`tests/\`, \`scripts/\`, and \`docs/evidence/\` with no exemption channel`);
+  if (report.freezeWindow.hardFreezeAt) md.push(`- HARD FREEZE: effective ${report.freezeWindow.hardFreezeAt} by \`${report.freezeWindow.hardFreezePath}\`; total product-surface freeze includes \`app/\`, \`lib/\`, \`db/\`, \`tests/\`, \`scripts/\`, \`docs/evidence/\`, and docs asserting certification status; purely descriptive prose docs remain unrestricted`);
   md.push(`- Unratified/hard-freeze product/validation touches: **${report.freezeWindow.unratifiedCommits?.length ?? 0}** (hard-freeze violations: **${report.freezeWindow.counts?.['hard-freeze-violation'] ?? 0}**); batch-adjudicated items pending batch action/review: **${report.freezeWindow.batchPendingCommits?.length ?? 0}**; adjudicated procedural/conditional exceptions still requiring attention: **${report.freezeWindow.proceduralCommits?.length ?? 0}**; ratified exemptions: ${report.freezeWindow.ratifiedExemptions?.join(', ') || 'none detected'}`);
   const freezeAttention = [...(report.freezeWindow.unratifiedCommits ?? []), ...(report.freezeWindow.batchPendingCommits ?? []), ...(report.freezeWindow.proceduralCommits ?? [])];
   if (freezeAttention.length) {
