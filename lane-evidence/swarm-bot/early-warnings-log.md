@@ -555,3 +555,13 @@
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-17T15:16:16.000Z; assignment: unknown
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-17T15:16:44.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-17T15:43:52.614Z
+- WARNING: `angel` entered idle (was active), age 20m, last activity 2026-12-17T15:23:08.000Z; assignment: CI-truth corroboration
+- WARNING: `cto` entered idle (was active), age 20m, last activity 2026-12-17T15:23:03.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
+- WARNING: `metric` entered idle (was active), age 20m, last activity 2026-12-17T15:22:56.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `noe` entered idle (was active), age 24m, last activity 2026-12-17T15:19:00.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- WARNING: `pat` entered idle (was active), age 24m, last activity 2026-12-17T15:18:58.000Z; assignment: V5 conformance review
+- RESOLVED: `pluto` returned to active (was idle); assignment: Independent review/probing; relay path to CTO while direct writes 403
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
