@@ -1,4 +1,4 @@
-# NOE — primary batch gate status (2026-12-17 ~19:33 UTC)
+# NOE — primary batch gate status (2026-12-17 ~21:38 UTC)
 
 Authoritative Co-CTO working snapshot. Detailed citations live in the critical-path register/manifest; this file is the short operational board. Nothing here authorizes staging/landing.
 
@@ -13,12 +13,12 @@ Authoritative Co-CTO working snapshot. Detailed citations live in the critical-p
 | Gate-C registry synthetic-email re-pin companion | **GREEN patch-level** | Pluto independent exact-bytes/semantic PASS `6b45107e`: exactly 9 stale/unregistered before, zero violations after, hashes and semantic equivalence reproduced. Final staging hash reverification and composed dual PASS remain. |
 | Gate-C immutable artifact byte restore | **YELLOW** | exact object/restore procedure verified in scratch; must execute/verify on final staging and landed bytes. |
 | GM-R3 final compensating exact-tree audit | **YELLOW** | Pluto claimed preparation at 20:08Z; binding audit must execute on exact final assembled bytes before landing reliance. |
-| QA synthetic validator | **RED as control** | FAILed for context-window evasion; supporting telemetry only unless corrected and independently reviewed. |
+| synthetic-email estate validator v2 | **YELLOW** | Pluto structural correction patch `d2d633a6...fed11`; Noe first independent PASS below. Second independent exact-bytes PASS and CTO batch-scope decision required. Static-only output remains non-certifying; final use requires full DB estate + negative canary. |
 | staging assembly | **BLOCKED** | wait for the three yellow review gates above. Release Tester is designated preparer only after they clear. |
 | composed-tree dual pre-landing PASS | **PENDING** | after staging assembly. Patch-level PASSes do not substitute. |
 | exact pack/heavy validation/pin/binding run | **PENDING** | after landed exact batch commit and required evidence. |
 
-Immediate critical path: ARMAN second PASS + sweep/companions re-review + matrix companion second PASS + Gate-C registry companion review → Release Tester staging assembly → composed dual PASS → single landing → exact pack/heavy validation/audit → pin.
+Immediate critical path: ARMAN second PASS + sweep/companions re-review + matrix companion second PASS + synthetic validator v2 second PASS/scope decision → Release Tester staging assembly → composed dual PASS → single landing → exact pack/heavy validation/audit → pin.
 
 ## 19:57 UTC external pause overlay
 
