@@ -1,4 +1,4 @@
-# Proposal — machine-check specifications MC-01 through MC-16
+# Proposal — machine-check specifications MC-01 through MC-18
 
 Proposed by: Devin Coach under CTO routing `lane-evidence/cto/routing-directives-2026-12-16.md:8-10`.
 Status: exact specification candidates for CTO adoption; not yet adopted. Pluto implements scanner-class items after adoption. MC-01 is primarily an RC-evaluator correction already routed to Alva, but its conformance fixtures can also become scanner/ratchet coverage.
@@ -806,6 +806,8 @@ Implement first as a read-only train observer using the already produced Noe inv
 - Independent pre-landing PASS artifacts bound to the exact commit content hash or patch-id, not merely to a subject or branch name.
 - CTO retroactive ratification/reset/rejection records when a violation or ambiguous edge case has already landed.
 - Validation-infrastructure taxonomy registry distinguishing scanner scripts, collector/evaluator libraries, CI wiring, non-behavioral fixture-isolation repair, product-behavioral tests, runtime product code, and migration files.
+- Content-sensitive documentation classifier distinguishing purely descriptive prose from documentation that asserts certification status, pin claims, validation results, or evidence hashes where the active ruling makes that distinction.
+- Executable-certification-machinery registry covering validator/producer/harness executables regardless of whether they live under `scripts/`, `lib/`, `lane-evidence/**`, or another path.
 
 **Invariant**
 
@@ -817,6 +819,8 @@ Implement first as a read-only train observer using the already produced Noe inv
 6. Retroactive ratification, freeze reset, and rejection/revert are explicit disposition classes. Silence is noncompliance; a later ratification does not erase the need to record the original violation/ambiguity.
 7. Product-only-main extraction and freeze auditing must be able to distinguish implementation commits from evidence commits. Mixed product/evidence commits require an explicit reason or fail conformance.
 8. If a validation-red repair itself touches a frozen surface, the freeze authority must classify it before implementation. A freeze may not create an unrecoverable state in which the required repair is categorically forbidden but not explicitly dispositioned.
+9. Surface classification must implement the active ruling's semantics exactly. Where the ruling distinguishes purely descriptive documentation from certification-status documentation, path matching alone is insufficient; the checker must classify content or fail closed/manual-hold on uncertainty.
+10. Ordinary lane-evidence notes and artifacts may remain unfrozen, but executable producer/harness machinery whose output feeds validation or certification must carry explicit binding-use gate/review status independent of directory.
 
 **Fail-closed behavior**
 
@@ -826,6 +830,8 @@ Implement first as a read-only train observer using the already produced Noe inv
 - `app/`, `lib/`, `db/`, migration, or product-behavioral test change under a ruling that says those surfaces have no exceptions: violation regardless of claimed validation purpose.
 - Mixed product/evidence commit without explicit coupling justification: conformance violation, independent of whether the product portion is otherwise exempt.
 - Red validation repair needed but no lawful freeze path exists: control-plane failure requiring CTO disposition, not silent freeze pass.
+- A docs change records pin claims, validation results, evidence hashes, or certification status during a freeze without batch/exemption coverage: violation, or manual hold when semantic classification is uncertain.
+- Lane-evidence executable machinery enters binding use without independent PASS or CTO disposition even if its landing was lawful under the unrestricted evidence path rule: binding evidence invalid/manual hold.
 
 **Positive control**
 
@@ -843,7 +849,7 @@ Implement first as a read-only train observer using the already produced Noe inv
 
 **Output**
 
-Schema-versioned freeze-conformance report: active ruling hash/version, window state, commit timeline, per-commit changed-surface classification, exemption matching, pre/post-landing review sequencing, mixed-commit findings, violations, retroactive dispositions, and unresolved freeze-repair traps. Human summary separates bad-faith violations, benign propagation races, ambiguous taxonomy, valid exemptions, and retroactive ratifications.
+Schema-versioned freeze-conformance report: active ruling hash/version, window state, commit timeline, per-commit changed-surface classification, content-sensitive documentation classification, executable-certification-machinery classification, exemption matching, pre/post-landing review sequencing, mixed-commit findings, violations, retroactive dispositions, and unresolved freeze-repair traps. Human summary separates bad-faith violations, benign propagation races, ambiguous taxonomy, valid exemptions, and retroactive ratifications.
 
 **Rollout note**
 
@@ -863,6 +869,7 @@ Implement first as a read-only branch auditor over the current freeze window and
 - Patch artifact file, canonical bytes, sha256, schema/version, author lane, generation timestamp, and claimed base commit/tree SHA.
 - Current protected-branch HEAD and relevant file blobs for every path the patch touches.
 - Reviewer replay evidence: exact base checkout, `git apply --check`/apply result, patched-tree validation commands, reviewer verdict, verdict timestamp, and reviewed patch hash.
+- Ordered patch-chain/composition manifest when a final candidate is a base patch plus amendment deltas: parent patch hash, child patch hash, application order, composed final tree/diff hash, and reviewer disposition for each composition alternative.
 - Concurrent landing inventory for overlapping paths, especially validation machinery under active freeze.
 - Freeze/exemption records required by MC-16, including whether the patch combines separable workstreams such as scanner hardening and witness repair.
 
@@ -875,6 +882,7 @@ Implement first as a read-only branch auditor over the current freeze window and
 5. Review evidence must distinguish artifact non-applicability, semantic/evasion failure, and artifact-legitimacy/freeze-procedure failure. These classes must not be collapsed into a single PASS/FAIL label.
 6. Coupled patches touching separable validation workstreams must either justify coupling or be split when collision/review scope makes independent adjudication impossible.
 7. A scanner or hash-refresh patch must not silently legitimize bytes whose freeze disposition is unresolved. Deliberate red/illegitimacy state must remain machine-visible until CTO disposition.
+8. If a batch candidate is an ordered chain of patches, the review/manifest must bind the exact chain and final composed tree bytes. A PASS on a base patch does not automatically cover later amendment deltas, and a PASS on the composed tree must state whether the base-only alternative is also reviewed.
 
 **Fail-closed behavior**
 
@@ -884,6 +892,7 @@ Implement first as a read-only branch auditor over the current freeze window and
 - Verdict cites a different patch hash/base than the artifact proposed for landing: fail provenance.
 - Patch embeds or refreshes allowances for bytes under unresolved freeze adjudication while presenting the result as legitimate/certification-ready: fail artifact legitimacy.
 - Patch combines independent repair domains without coupling justification when one domain blocks or contaminates review of the other: conformance violation requiring split or explicit CTO acceptance.
+- Missing/exact-base metadata, unresolved template placeholders such as a literal `${BASE}`, ambiguous patch-chain order, or missing final composed-tree hash: fail/manual hold even when `git apply --check` currently succeeds.
 
 **Positive control**
 
@@ -895,6 +904,8 @@ Implement first as a read-only branch auditor over the current freeze window and
 - Cycle-7 initial scanner-v8 shape fails applicability conformance when the artifact still expects pre-`ee7e8cb8` validation-witness context while the current base contains Metric's partial repair, even if the patch content is substantively strong.
 - A post-landing or post-regeneration reuse of the original v8 review verdict fails hash freshness because corrected hash `909960de…` is different bytes from initial hash `8bd06919…`.
 - A patch that refreshes hash-bound allowances for post-forward-rule `71f74693` collector bytes while presenting those bytes as legitimate fails artifact-legitimacy separation; deliberately leaving them red, as corrected v8 does, is the conforming shape.
+- Release Tester's otherwise good IVC-R9..R11 closure note fails provenance metadata if it literally records integration HEAD `${BASE}` instead of an exact commit/tree, even though the canonical patch hash matches and applies during the freeze.
+- A base-patch PASS fails to cover a cleanup-surfacing amendment delta unless the verdict or batch manifest explicitly binds the ordered base+delta composition and final tree bytes.
 
 **Output**
 
@@ -904,13 +915,70 @@ Schema-versioned patch-provenance report: patch hash, claimed base, current base
 
 Implement first as a lightweight evidence-scan/audit script over `lane-evidence/**` patch proposals. Before enforcement, require only machine-readable patch hash/base fields and an apply-check transcript. Once stable, make a pre-landing PASS invalid unless it references a passing MC-17 record for the same bytes.
 
+
+---
+
+## MC-18 — canonical byte provenance for hash-bound evidence
+
+**Priority:** P0 for binding/certification evidence, migration-ledger semantics, and pre-landing patch artifacts; audit-first immediately, enforce before accepting any hash-bound artifact into the hard-freeze batch or binding UAT package.
+
+**Manual review class mechanized:** manual reconciliation of whether a reported sha256 describes committed git-blob bytes, normalized canonical bytes, compressed bytes, or incidental host working-tree bytes; whether line-ending conversion changed the hash; whether the same bytes were executed, archived, and validated; and whether reviewers replayed the same artifact bytes the author hashed.
+
+**Input surface**
+
+- Hash-bearing evidence artifacts and patch artifacts under `lane-evidence/**`, `docs/evidence/**`, release evidence, UAT packages, and validation transcripts.
+- Migration SQL files, migration manifest generation, `schema_migrations` ledger validation/insertion, release-audit migration manifest inputs, and runtime-conformance hash probes.
+- `.gitattributes`, `git ls-files --eol`, committed git-blob bytes, working-tree bytes, host OS/autocrlf state, compression/encoding metadata, and canonicalization rules.
+- Reviewer replay transcripts that compute artifact hashes or apply patches.
+- Scanner behavior distinguishing committed canon bytes from incidental local files.
+
+**Invariant**
+
+1. Every binding hash must declare its byte basis: exact committed git blob, canonical LF text, exact compressed binary, exact working-tree bytes, or another schema-named representation. Unlabeled hashes are nonbinding.
+2. Cross-host certification evidence must use a canonical representation independent of checkout history and host line-ending conversion. Committed git-blob bytes are preferred for canon artifacts; schema-declared canonical bytes are required where normalization is intentional.
+3. If bytes are normalized, the same canonical bytes must govern execution, ledger insertion/validation, manifest emission, and evidence hashing. Normalizing only for hashing while executing different raw bytes is a critical evidence/execution mismatch.
+4. Patch artifact hashes in pre-landing review must refer to canonical committed patch-blob bytes. A reviewer working on CRLF-converted working-copy bytes must not treat the resulting different hash as the reviewed artifact hash.
+5. Scanners validating committed canon must hash committed objects, not dirty or line-ending-converted working copies. Scanners validating local executability must declare that separate scope explicitly.
+6. Historical hash corrections must carry erratum provenance: old hash, new hash, byte-basis explanation, affected conclusions, and whether the underlying artifact bytes changed.
+7. Existing immutable ledger rows must not be silently rewritten to make canonicality retrofit convenient. Reprovision or explicit migration-steward disposition is required.
+
+**Fail-closed behavior**
+
+- Missing byte-basis declaration, missing artifact hash, hash/artifact mismatch, or ambiguous compressed/text encoding: nonbinding/manual hold.
+- Canonical cross-host evidence differs between LF/git-blob reconstruction and the reported artifact without an erratum: fail evidence provenance.
+- A patch apply/review transcript hashes working-copy bytes while the proposal declares git-blob bytes, or vice versa: fail MC-17/MC-18 provenance.
+- Migration validation would produce different ledger/manifest hashes solely because of host EOL state, without an explicit coherent canonicalization rule: fail portability.
+- Execution bytes and ledger/evidence hash bytes can diverge after normalization: critical failure.
+- Hash correction commits that change a value without explaining whether bytes or provenance changed: audit finding, nonbinding until explained.
+
+**Positive control**
+
+- QA's migration-EOL candidate declares patch hash `40ccf610f30cc4322910a8d8278d1b393c7be147edfce8e9812fe2120c68a6a8` as committed git-blob bytes and instructs reviewers to hash/apply `git show` output; Devin Coach independently reproduced that blob hash and a clean `git apply --check` from canonical bytes.
+- `scripts/evidence-artifact-size-scan.ts` scans `HEAD:` committed object bytes for canon artifacts rather than incidental working-tree regeneration bytes; this is the correct committed-canon posture for artifact mutation detection.
+- A migration fixture produces identical manifest hashes for LF and CRLF input only when the schema explicitly declares LF canonical and the same LF bytes are executed and ledger-hashed.
+
+**Negative control**
+
+- QA's prior migration manifest hash `91f6f01e…` is nonbinding because it reflected a CRLF-contaminated Windows working tree; canonical git-blob reconstruction and Linux evidence produce `aec94c50…` for the same 244-migration ordering.
+- In this Windows lane clone, the QA patch working-copy bytes hash differently from the committed git blob even though the artifact is unchanged in canon; treating the working-copy hash as the artifact hash would falsely invalidate the review package.
+- A rule that LF-normalizes migration SQL only before ledger hashing while executing original CRLF text fails execution/evidence coherence even if the manifest becomes reproducible.
+- A hash inventory correction that changes a sha256 without recording byte-basis provenance fails audit transparency even when the corrected hash is accurate.
+
+**Output**
+
+Schema-versioned byte-provenance report: artifact path, declared byte basis, hash, recomputed canonical hash, working-tree/hash divergence, git-blob/hash divergence, EOL inventory, compression/encoding class, execution-vs-hash coherence status, consumer surfaces, errata, and binding acceptance decision. Human summary separates true artifact mutation from host checkout artifacts, canonicalization defects, and undocumented provenance corrections.
+
+**Rollout note**
+
+Implement first as an evidence audit over existing patch artifacts, migration manifest evidence, and oversize evidence exceptions. Require byte-basis labels for new hash-bearing evidence immediately. Before the hard-freeze batch lands, run it over every batch patch artifact and migration/evidence hash input; binding UAT must reject unlabeled or host-dependent hashes.
+
 ---
 
 ## Recommended adoption order
 
 1. Adopt the mission-state and non-vacuous validation amendments first; they define the contracts the lints check. Cycle-3 additions make validator freshness, committed reproducibility, and report-vs-enforce exit semantics explicit.
 2. Implement MC-15 as the immediate G0 merge-train observer/conformance control. It does not override the CTO's explicit risk acceptance; it makes that acceptance machine-visible, prevents intermediate integration state from being confused with certification evidence, and carries independent-verdict debt forward.
-3. Implement MC-16 audit-first immediately and enforce before the next binding pin selection. Freeze windows are now active control-plane machinery; their surface taxonomy, exemption sequencing, mixed-commit classification, and retroactive dispositions must be machine-visible rather than reconstructed by escalation. Implement MC-17 alongside it for freeze-exempt patch packages so applicability/base freshness is proven before review or landing.
+3. Implement MC-16 audit-first immediately and enforce before the next binding pin selection. Freeze windows are now active control-plane machinery; their surface taxonomy, exemption sequencing, mixed-commit classification, and retroactive dispositions must be machine-visible rather than reconstructed by escalation. Implement MC-17 alongside it for freeze-exempt patch packages so applicability/base freshness is proven before review or landing. Implement MC-18 with them so every hash-bound artifact declares canonical byte provenance before the hard-freeze batch or binding UAT relies on it.
 4. Treat MC-12 and MC-13 as immediate freeze-resume prerequisites: the current RC-G24 validator/assembler is strong in isolation, but the driver-output interface and immutable freeze-authority injection must be rehearsed before binding UAT resumes.
 5. Complete MC-10 end-to-end rather than duplicating it: validator/assembler implementation has landed and been adversarially reviewed; the remaining item is real-driver integration plus freeze-time use.
 6. Implement MC-14 audit-first for historical evidence and enforce-first for the new freeze package. Run MC-11 aggregation alongside it so volume policy and retrievability policy are decided together.
