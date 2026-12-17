@@ -56,6 +56,8 @@ Five additional main-only changes auto-win because integration did not change th
 
 The two 0136 migrations are also main-only additions but are superseded by CTO renumber/adjudication execution. Auto-winning content still requires compatibility validation against later integration control-plane/auth/legal migrations; it is not proof of semantic convergence.
 
+Machine spot-check of the write-tree output found representative markers from both sides present in every one of those 13 clean overlaps: secure-download anchors, dynamic document counts, payment/title-event status surfaces, row-version concurrency fields, fixed generation error categories, 49-template expectations, idempotency keys, evidence-integrity mismatch validation, scoped legal-event CTE, provider-neutral signature slots, fixture migration helpers, and signature-envelope immutability probes. This means the clean overlaps are plausible unions, not obviously lossy text merges. It is still only a static spot-check: compile, migration application, seed, unit, and live behavioral validation remain mandatory.
+
 ## Migration-chain preconditions
 
 CTO `f26297b` adjudicated both 0136 variants:
