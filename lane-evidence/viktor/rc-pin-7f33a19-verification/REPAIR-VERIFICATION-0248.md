@@ -82,3 +82,11 @@ Residual: OBS-V-MATRIX-1 (module-const shadow misresolution) remains open — na
 - `ff657089` alva disbursement-catch deterministic collision probe spec — binding-UAT prep for second escrow catch (escrow.ts:533); code-verified parameters, convergent with 0248 repair verification.
 - `df44d92a` code-health proposals: hash-only occurrence pairing + GM-R3 matrix residuals (pending).
 - `127371a5`/`6e35dffe`: exact heavy green verified at `078f7c3f`; alva flags scanner-iteration sequencing risk.
+
+## 9. Wave-6 sweep (tip ff4e2582)
+
+- `902dbd19` angel pin-posture regression: **my validation-witness OBS confirmed as active freeze blocker** — `scan:host-paths` RED at tip (`scripts/validation-witness.mjs:27` `C:/Users/scara`), only validate-executed run covering post-078f7c3f content is RED, **candidate pool empty for pin**.
+- `ab59b554` CTO freeze adjudication: witness repair-forward (NOT reverted — detection worked honestly); REQUIRED before pin cut: env-driven psql path + no committed PGPASSWORD fallback. **VIKTOR assigned verifier.** IVC `1b2a6b1c` conditionally ratified — my wave-4 review cited as the independent PASS; forward rule: no self-certification, revert-on-detection.
+- `71f74693` IVC-R5..R8: **PASS** — write-time containment, TOCTOU-free input copies, mkdtemp staging, debris quarantine.
+- Scanner v7 `c239504e` also FAILed pre-landing — v8 required (v3-v7 all FAIL).
+- Defect still live at tip (line 27 psql path, line 29 PGPASSWORD fallback) — repair pending metric lane.
