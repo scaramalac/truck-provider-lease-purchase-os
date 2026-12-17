@@ -1,0 +1,1316 @@
+{
+  "generatedAt": "2026-12-17T17:36:00Z",
+  "evidenceType": "settlements-rls-policy-scalar-initplan-consolidated-scratch-evidence",
+  "integrationTipAtAnalysis": "16a6b790d8b8a03be77cb0a3031a3d1500175606",
+  "database": "lpos_latency_settlement_scratch",
+  "organizationId": "80b51c08-1993-4d7c-87ff-dd8698b8eea4",
+  "contractorControlId": "1843c206-9ab3-45b2-b3bc-808a8e05bd79",
+  "scratchOnly": true,
+  "sourceRowsMutated": false,
+  "finalPolicyState": "original policies restored after alternating experiment",
+  "fixtureCounts": {
+    "contractors": "38",
+    "contract_instances": "1",
+    "freight_transactions": "3867",
+    "settlement_statements": "338",
+    "settlement_lines": "10617",
+    "reconciliation_records": "0",
+    "ancillary_service_charge_events": "0",
+    "ancillary_charge_ledger_links": "0",
+    "ancillary_charge_correction_artifacts": "0",
+    "approval_events": "0"
+  },
+  "indexState": "scratch database already contained narrow latency_experiment (organization_id,created_at desc) indexes for settlement_lines, freight_transactions, settlement_statements, and contractors; these are not proposed product migrations by themselves",
+  "hostCaveat": "contended local Windows fleet host; alternating Latin-square comparison is more meaningful than earlier single-pass absolute timings, but cloud validation is still required",
+  "policyVariants": {
+    "original": [
+      {
+        "tablename": "contractors",
+        "policyname": "tenant_contractor_isolation",
+        "permissive": "PERMISSIVE",
+        "roles": "{public}",
+        "cmd": "ALL",
+        "qual": "(((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())) AND contractor_visible(id))",
+        "with_check": "(((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())) AND contractor_visible(id))"
+      },
+      {
+        "tablename": "freight_transactions",
+        "policyname": "freight_transactions_tenant_contractor_isolation",
+        "permissive": "PERMISSIVE",
+        "roles": "{public}",
+        "cmd": "ALL",
+        "qual": "((app_actor_type() = 'system'::text) OR ((organization_id = app_current_organization_id()) AND ((app_actor_type() <> 'contractor'::text) OR (contractor_id = app_current_contractor_id()))))",
+        "with_check": "((app_actor_type() = 'system'::text) OR ((organization_id = app_current_organization_id()) AND ((app_actor_type() <> 'contractor'::text) OR (contractor_id = app_current_contractor_id()))))"
+      },
+      {
+        "tablename": "settlement_lines",
+        "policyname": "settlement_lines_tenant_contractor_isolation",
+        "permissive": "PERMISSIVE",
+        "roles": "{public}",
+        "cmd": "ALL",
+        "qual": "(((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())) AND ((app_actor_type() <> 'contractor'::text) OR (EXISTS ( SELECT 1\n   FROM settlement_statements ss\n  WHERE ((ss.id = settlement_lines.settlement_statement_id) AND (ss.organization_id = settlement_lines.organization_id) AND (ss.contractor_id = app_current_contractor_id()))))))",
+        "with_check": "(((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())) AND ((app_actor_type() <> 'contractor'::text) OR (EXISTS ( SELECT 1\n   FROM settlement_statements ss\n  WHERE ((ss.id = settlement_lines.settlement_statement_id) AND (ss.organization_id = settlement_lines.organization_id) AND (ss.contractor_id = app_current_contractor_id()))))))"
+      },
+      {
+        "tablename": "settlement_statements",
+        "policyname": "settlement_statements_tenant_contractor_isolation",
+        "permissive": "PERMISSIVE",
+        "roles": "{public}",
+        "cmd": "ALL",
+        "qual": "(((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())) AND contractor_visible(contractor_id))",
+        "with_check": "(((app_actor_type() = 'system'::text) OR (organization_id = app_current_organization_id())) AND contractor_visible(contractor_id))"
+      }
+    ],
+    "naive_scalar": [
+      {
+        "tablename": "contractors",
+        "policyname": "tenant_contractor_isolation",
+        "permissive": "PERMISSIVE",
+        "roles": "{public}",
+        "cmd": "ALL",
+        "qual": "(((( SELECT app_actor_type() AS app_actor_type) = 'system'::text) OR (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id))) AND ((( SELECT app_actor_type() AS app_actor_type) <> 'contractor'::text) OR (id = ( SELECT app_current_contractor_id() AS app_current_contractor_id))))",
+        "with_check": "(((( SELECT app_actor_type() AS app_actor_type) = 'system'::text) OR (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id))) AND ((( SELECT app_actor_type() AS app_actor_type) <> 'contractor'::text) OR (id = ( SELECT app_current_contractor_id() AS app_current_contractor_id))))"
+      },
+      {
+        "tablename": "freight_transactions",
+        "policyname": "freight_transactions_tenant_contractor_isolation",
+        "permissive": "PERMISSIVE",
+        "roles": "{public}",
+        "cmd": "ALL",
+        "qual": "((( SELECT app_actor_type() AS app_actor_type) = 'system'::text) OR ((organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id)) AND ((( SELECT app_actor_type() AS app_actor_type) <> 'contractor'::text) OR (contractor_id = ( SELECT app_current_contractor_id() AS app_current_contractor_id)))))",
+        "with_check": "((( SELECT app_actor_type() AS app_actor_type) = 'system'::text) OR ((organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id)) AND ((( SELECT app_actor_type() AS app_actor_type) <> 'contractor'::text) OR (contractor_id = ( SELECT app_current_contractor_id() AS app_current_contractor_id)))))"
+      },
+      {
+        "tablename": "settlement_lines",
+        "policyname": "settlement_lines_tenant_contractor_isolation",
+        "permissive": "PERMISSIVE",
+        "roles": "{public}",
+        "cmd": "ALL",
+        "qual": "(((( SELECT app_actor_type() AS app_actor_type) = 'system'::text) OR (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id))) AND ((( SELECT app_actor_type() AS app_actor_type) <> 'contractor'::text) OR (EXISTS ( SELECT 1\n   FROM settlement_statements ss\n  WHERE ((ss.id = settlement_lines.settlement_statement_id) AND (ss.organization_id = settlement_lines.organization_id) AND (ss.contractor_id = ( SELECT app_current_contractor_id() AS app_current_contractor_id)))))))",
+        "with_check": "(((( SELECT app_actor_type() AS app_actor_type) = 'system'::text) OR (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id))) AND ((( SELECT app_actor_type() AS app_actor_type) <> 'contractor'::text) OR (EXISTS ( SELECT 1\n   FROM settlement_statements ss\n  WHERE ((ss.id = settlement_lines.settlement_statement_id) AND (ss.organization_id = settlement_lines.organization_id) AND (ss.contractor_id = ( SELECT app_current_contractor_id() AS app_current_contractor_id)))))))"
+      },
+      {
+        "tablename": "settlement_statements",
+        "policyname": "settlement_statements_tenant_contractor_isolation",
+        "permissive": "PERMISSIVE",
+        "roles": "{public}",
+        "cmd": "ALL",
+        "qual": "(((( SELECT app_actor_type() AS app_actor_type) = 'system'::text) OR (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id))) AND ((( SELECT app_actor_type() AS app_actor_type) <> 'contractor'::text) OR (contractor_id = ( SELECT app_current_contractor_id() AS app_current_contractor_id))))",
+        "with_check": "(((( SELECT app_actor_type() AS app_actor_type) = 'system'::text) OR (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id))) AND ((( SELECT app_actor_type() AS app_actor_type) <> 'contractor'::text) OR (contractor_id = ( SELECT app_current_contractor_id() AS app_current_contractor_id))))"
+      }
+    ],
+    "bitmask_scalar": [
+      {
+        "tablename": "contractors",
+        "policyname": "tenant_contractor_isolation",
+        "permissive": "PERMISSIVE",
+        "roles": "{public}",
+        "cmd": "ALL",
+        "qual": "((( SELECT\n        CASE app_actor_type()\n            WHEN 'system'::text THEN 4\n            WHEN 'contractor'::text THEN 1\n            ELSE 2\n        END AS \"case\") &\nCASE\n    WHEN (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id)) THEN\n    CASE\n        WHEN (id = ( SELECT app_current_contractor_id() AS app_current_contractor_id)) THEN 7\n        ELSE 6\n    END\n    ELSE 4\nEND) <> 0)",
+        "with_check": "((( SELECT\n        CASE app_actor_type()\n            WHEN 'system'::text THEN 4\n            WHEN 'contractor'::text THEN 1\n            ELSE 2\n        END AS \"case\") &\nCASE\n    WHEN (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id)) THEN\n    CASE\n        WHEN (id = ( SELECT app_current_contractor_id() AS app_current_contractor_id)) THEN 7\n        ELSE 6\n    END\n    ELSE 4\nEND) <> 0)"
+      },
+      {
+        "tablename": "freight_transactions",
+        "policyname": "freight_transactions_tenant_contractor_isolation",
+        "permissive": "PERMISSIVE",
+        "roles": "{public}",
+        "cmd": "ALL",
+        "qual": "((( SELECT\n        CASE app_actor_type()\n            WHEN 'system'::text THEN 4\n            WHEN 'contractor'::text THEN 1\n            ELSE 2\n        END AS \"case\") &\nCASE\n    WHEN (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id)) THEN\n    CASE\n        WHEN (contractor_id = ( SELECT app_current_contractor_id() AS app_current_contractor_id)) THEN 7\n        ELSE 6\n    END\n    ELSE 4\nEND) <> 0)",
+        "with_check": "((( SELECT\n        CASE app_actor_type()\n            WHEN 'system'::text THEN 4\n            WHEN 'contractor'::text THEN 1\n            ELSE 2\n        END AS \"case\") &\nCASE\n    WHEN (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id)) THEN\n    CASE\n        WHEN (contractor_id = ( SELECT app_current_contractor_id() AS app_current_contractor_id)) THEN 7\n        ELSE 6\n    END\n    ELSE 4\nEND) <> 0)"
+      },
+      {
+        "tablename": "settlement_lines",
+        "policyname": "settlement_lines_tenant_contractor_isolation",
+        "permissive": "PERMISSIVE",
+        "roles": "{public}",
+        "cmd": "ALL",
+        "qual": "((( SELECT\n        CASE app_actor_type()\n            WHEN 'system'::text THEN 4\n            WHEN 'contractor'::text THEN 1\n            ELSE 2\n        END AS \"case\") &\nCASE\n    WHEN (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id)) THEN\n    CASE\n        WHEN (EXISTS ( SELECT 1\n           FROM settlement_statements ss\n          WHERE ((ss.id = settlement_lines.settlement_statement_id) AND (ss.organization_id = settlement_lines.organization_id) AND (ss.contractor_id = ( SELECT app_current_contractor_id() AS app_current_contractor_id))))) THEN 7\n        ELSE 6\n    END\n    ELSE 4\nEND) <> 0)",
+        "with_check": "((( SELECT\n        CASE app_actor_type()\n            WHEN 'system'::text THEN 4\n            WHEN 'contractor'::text THEN 1\n            ELSE 2\n        END AS \"case\") &\nCASE\n    WHEN (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id)) THEN\n    CASE\n        WHEN (EXISTS ( SELECT 1\n           FROM settlement_statements ss\n          WHERE ((ss.id = settlement_lines.settlement_statement_id) AND (ss.organization_id = settlement_lines.organization_id) AND (ss.contractor_id = ( SELECT app_current_contractor_id() AS app_current_contractor_id))))) THEN 7\n        ELSE 6\n    END\n    ELSE 4\nEND) <> 0)"
+      },
+      {
+        "tablename": "settlement_statements",
+        "policyname": "settlement_statements_tenant_contractor_isolation",
+        "permissive": "PERMISSIVE",
+        "roles": "{public}",
+        "cmd": "ALL",
+        "qual": "((( SELECT\n        CASE app_actor_type()\n            WHEN 'system'::text THEN 4\n            WHEN 'contractor'::text THEN 1\n            ELSE 2\n        END AS \"case\") &\nCASE\n    WHEN (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id)) THEN\n    CASE\n        WHEN (contractor_id = ( SELECT app_current_contractor_id() AS app_current_contractor_id)) THEN 7\n        ELSE 6\n    END\n    ELSE 4\nEND) <> 0)",
+        "with_check": "((( SELECT\n        CASE app_actor_type()\n            WHEN 'system'::text THEN 4\n            WHEN 'contractor'::text THEN 1\n            ELSE 2\n        END AS \"case\") &\nCASE\n    WHEN (organization_id = ( SELECT app_current_organization_id() AS app_current_organization_id)) THEN\n    CASE\n        WHEN (contractor_id = ( SELECT app_current_contractor_id() AS app_current_contractor_id)) THEN 7\n        ELSE 6\n    END\n    ELSE 4\nEND) <> 0)"
+      }
+    ]
+  },
+  "visibilityEvidence": {
+    "original_to_naive_scalar": {
+      "management": {
+        "tableVisibility": {
+          "contractors": {
+            "beforeCount": "38",
+            "afterCount": "38",
+            "equal": true,
+            "beforeHash": "951013c9149a7e2a41ffe101808b9dd4",
+            "afterHash": "951013c9149a7e2a41ffe101808b9dd4"
+          },
+          "freight_transactions": {
+            "beforeCount": "3867",
+            "afterCount": "3867",
+            "equal": true,
+            "beforeHash": "89e6c9a2eed002a2f6b3b62e219cb8fd",
+            "afterHash": "89e6c9a2eed002a2f6b3b62e219cb8fd"
+          },
+          "settlement_statements": {
+            "beforeCount": "338",
+            "afterCount": "338",
+            "equal": true,
+            "beforeHash": "0334ffa16c85e12980a560108e5965a4",
+            "afterHash": "0334ffa16c85e12980a560108e5965a4"
+          },
+          "settlement_lines": {
+            "beforeCount": "10617",
+            "afterCount": "10617",
+            "equal": true,
+            "beforeHash": "04acc67233d403c3559bf29dfcc8a11b",
+            "afterHash": "04acc67233d403c3559bf29dfcc8a11b"
+          }
+        },
+        "queryResults": {
+          "lines_exact": {
+            "beforeRows": 150,
+            "afterRows": 150,
+            "hashEqual": true,
+            "beforeHash": "14ea389bc50868820dcbe497e05737b7d6b4918f10af56dd39ae1473ebf0c4b9",
+            "afterHash": "14ea389bc50868820dcbe497e05737b7d6b4918f10af56dd39ae1473ebf0c4b9"
+          },
+          "lines_rewrite": {
+            "beforeRows": 150,
+            "afterRows": 150,
+            "hashEqual": true,
+            "beforeHash": "14ea389bc50868820dcbe497e05737b7d6b4918f10af56dd39ae1473ebf0c4b9",
+            "afterHash": "14ea389bc50868820dcbe497e05737b7d6b4918f10af56dd39ae1473ebf0c4b9"
+          },
+          "freight_exact": {
+            "beforeRows": 100,
+            "afterRows": 100,
+            "hashEqual": true,
+            "beforeHash": "3a6b16e39fe052563d6070c8558372c670d365146045f19dd866d20b3da0ede0",
+            "afterHash": "3a6b16e39fe052563d6070c8558372c670d365146045f19dd866d20b3da0ede0"
+          },
+          "settlements_exact": {
+            "beforeRows": 100,
+            "afterRows": 100,
+            "hashEqual": false,
+            "beforeHash": "b39a880977e2a72828dabcf04052e23592580202f1d25214239fa3463099b771",
+            "afterHash": "4c598042344538401a94d3a899a40ecce218729a484f7ed6806619e994382456"
+          },
+          "contractors_exact": {
+            "beforeRows": 38,
+            "afterRows": 38,
+            "hashEqual": true,
+            "beforeHash": "0b468b216f46e00a0362fc352090e4eb2b2669d8701e768f27537277abb1c2a4",
+            "afterHash": "0b468b216f46e00a0362fc352090e4eb2b2669d8701e768f27537277abb1c2a4"
+          }
+        }
+      },
+      "contractor": {
+        "tableVisibility": {
+          "contractors": {
+            "beforeCount": "1",
+            "afterCount": "1",
+            "equal": true,
+            "beforeHash": "e5f42aeeda306f9953dcab74670cd114",
+            "afterHash": "e5f42aeeda306f9953dcab74670cd114"
+          },
+          "freight_transactions": {
+            "beforeCount": "156",
+            "afterCount": "156",
+            "equal": true,
+            "beforeHash": "8694ed6b495706c0a15957d6240e99cd",
+            "afterHash": "8694ed6b495706c0a15957d6240e99cd"
+          },
+          "settlement_statements": {
+            "beforeCount": "12",
+            "afterCount": "12",
+            "equal": true,
+            "beforeHash": "c4f09d2a8f556154e9a6f46d41cf7f6b",
+            "afterHash": "c4f09d2a8f556154e9a6f46d41cf7f6b"
+          },
+          "settlement_lines": {
+            "beforeCount": "426",
+            "afterCount": "426",
+            "equal": true,
+            "beforeHash": "bed651e3ad0affff280fe3a9988dedc8",
+            "afterHash": "bed651e3ad0affff280fe3a9988dedc8"
+          }
+        },
+        "queryResults": {
+          "lines_exact": {
+            "beforeRows": 150,
+            "afterRows": 150,
+            "hashEqual": true,
+            "beforeHash": "93dfa6ca0c76972744299ba855f73b2d962ff1bbf8a75788f7ddc78a5b674851",
+            "afterHash": "93dfa6ca0c76972744299ba855f73b2d962ff1bbf8a75788f7ddc78a5b674851"
+          },
+          "lines_rewrite": {
+            "beforeRows": 150,
+            "afterRows": 150,
+            "hashEqual": true,
+            "beforeHash": "93dfa6ca0c76972744299ba855f73b2d962ff1bbf8a75788f7ddc78a5b674851",
+            "afterHash": "93dfa6ca0c76972744299ba855f73b2d962ff1bbf8a75788f7ddc78a5b674851"
+          },
+          "freight_exact": {
+            "beforeRows": 100,
+            "afterRows": 100,
+            "hashEqual": true,
+            "beforeHash": "1c17ad5bba92679b2c42c1fdce76278e4eab94b36abc515afbb2d87f6cfafa81",
+            "afterHash": "1c17ad5bba92679b2c42c1fdce76278e4eab94b36abc515afbb2d87f6cfafa81"
+          },
+          "settlements_exact": {
+            "beforeRows": 12,
+            "afterRows": 12,
+            "hashEqual": true,
+            "beforeHash": "2306825cdfbc9a5f80947f5c4d741c268ac3f8df45203b16797cf2d4463fc282",
+            "afterHash": "2306825cdfbc9a5f80947f5c4d741c268ac3f8df45203b16797cf2d4463fc282"
+          },
+          "contractors_exact": {
+            "beforeRows": 1,
+            "afterRows": 1,
+            "hashEqual": true,
+            "beforeHash": "13b43c99f4e612bc07d7ee789b2943374fc08df573bdd18195cd7063a6a16eba",
+            "afterHash": "13b43c99f4e612bc07d7ee789b2943374fc08df573bdd18195cd7063a6a16eba"
+          }
+        }
+      },
+      "anonymous": {
+        "tableVisibility": {
+          "contractors": {
+            "beforeCount": "38",
+            "afterCount": "38",
+            "equal": true,
+            "beforeHash": "951013c9149a7e2a41ffe101808b9dd4",
+            "afterHash": "951013c9149a7e2a41ffe101808b9dd4"
+          },
+          "freight_transactions": {
+            "beforeCount": "3867",
+            "afterCount": "3867",
+            "equal": true,
+            "beforeHash": "89e6c9a2eed002a2f6b3b62e219cb8fd",
+            "afterHash": "89e6c9a2eed002a2f6b3b62e219cb8fd"
+          },
+          "settlement_statements": {
+            "beforeCount": "338",
+            "afterCount": "338",
+            "equal": true,
+            "beforeHash": "0334ffa16c85e12980a560108e5965a4",
+            "afterHash": "0334ffa16c85e12980a560108e5965a4"
+          },
+          "settlement_lines": {
+            "beforeCount": "10617",
+            "afterCount": "10617",
+            "equal": true,
+            "beforeHash": "04acc67233d403c3559bf29dfcc8a11b",
+            "afterHash": "04acc67233d403c3559bf29dfcc8a11b"
+          }
+        },
+        "queryResults": {
+          "lines_exact": {
+            "beforeRows": 150,
+            "afterRows": 150,
+            "hashEqual": true,
+            "beforeHash": "14ea389bc50868820dcbe497e05737b7d6b4918f10af56dd39ae1473ebf0c4b9",
+            "afterHash": "14ea389bc50868820dcbe497e05737b7d6b4918f10af56dd39ae1473ebf0c4b9"
+          },
+          "lines_rewrite": {
+            "beforeRows": 150,
+            "afterRows": 150,
+            "hashEqual": true,
+            "beforeHash": "14ea389bc50868820dcbe497e05737b7d6b4918f10af56dd39ae1473ebf0c4b9",
+            "afterHash": "14ea389bc50868820dcbe497e05737b7d6b4918f10af56dd39ae1473ebf0c4b9"
+          },
+          "freight_exact": {
+            "beforeRows": 100,
+            "afterRows": 100,
+            "hashEqual": true,
+            "beforeHash": "3a6b16e39fe052563d6070c8558372c670d365146045f19dd866d20b3da0ede0",
+            "afterHash": "3a6b16e39fe052563d6070c8558372c670d365146045f19dd866d20b3da0ede0"
+          },
+          "settlements_exact": {
+            "beforeRows": 100,
+            "afterRows": 100,
+            "hashEqual": false,
+            "beforeHash": "b39a880977e2a72828dabcf04052e23592580202f1d25214239fa3463099b771",
+            "afterHash": "4c598042344538401a94d3a899a40ecce218729a484f7ed6806619e994382456"
+          },
+          "contractors_exact": {
+            "beforeRows": 38,
+            "afterRows": 38,
+            "hashEqual": true,
+            "beforeHash": "0b468b216f46e00a0362fc352090e4eb2b2669d8701e768f27537277abb1c2a4",
+            "afterHash": "0b468b216f46e00a0362fc352090e4eb2b2669d8701e768f27537277abb1c2a4"
+          }
+        }
+      }
+    },
+    "naive_scalar_to_bitmask_scalar": {
+      "management": {
+        "tableVisibility": {
+          "contractors": {
+            "beforeCount": "38",
+            "afterCount": "38",
+            "equal": true,
+            "beforeHash": "951013c9149a7e2a41ffe101808b9dd4",
+            "afterHash": "951013c9149a7e2a41ffe101808b9dd4"
+          },
+          "freight_transactions": {
+            "beforeCount": "3867",
+            "afterCount": "3867",
+            "equal": true,
+            "beforeHash": "89e6c9a2eed002a2f6b3b62e219cb8fd",
+            "afterHash": "89e6c9a2eed002a2f6b3b62e219cb8fd"
+          },
+          "settlement_statements": {
+            "beforeCount": "338",
+            "afterCount": "338",
+            "equal": true,
+            "beforeHash": "0334ffa16c85e12980a560108e5965a4",
+            "afterHash": "0334ffa16c85e12980a560108e5965a4"
+          },
+          "settlement_lines": {
+            "beforeCount": "10617",
+            "afterCount": "10617",
+            "equal": true,
+            "beforeHash": "04acc67233d403c3559bf29dfcc8a11b",
+            "afterHash": "04acc67233d403c3559bf29dfcc8a11b"
+          }
+        },
+        "queryResults": {
+          "lines_exact": {
+            "beforeRows": 150,
+            "afterRows": 150,
+            "hashEqual": true,
+            "beforeHash": "14ea389bc50868820dcbe497e05737b7d6b4918f10af56dd39ae1473ebf0c4b9",
+            "afterHash": "14ea389bc50868820dcbe497e05737b7d6b4918f10af56dd39ae1473ebf0c4b9"
+          },
+          "lines_rewrite": {
+            "beforeRows": 150,
+            "afterRows": 150,
+            "hashEqual": true,
+            "beforeHash": "14ea389bc50868820dcbe497e05737b7d6b4918f10af56dd39ae1473ebf0c4b9",
+            "afterHash": "14ea389bc50868820dcbe497e05737b7d6b4918f10af56dd39ae1473ebf0c4b9"
+          },
+          "freight_exact": {
+            "beforeRows": 100,
+            "afterRows": 100,
+            "hashEqual": true,
+            "beforeHash": "3a6b16e39fe052563d6070c8558372c670d365146045f19dd866d20b3da0ede0",
+            "afterHash": "3a6b16e39fe052563d6070c8558372c670d365146045f19dd866d20b3da0ede0"
+          },
+          "settlements_exact": {
+            "beforeRows": 100,
+            "afterRows": 100,
+            "hashEqual": true,
+            "beforeHash": "4c598042344538401a94d3a899a40ecce218729a484f7ed6806619e994382456",
+            "afterHash": "4c598042344538401a94d3a899a40ecce218729a484f7ed6806619e994382456"
+          },
+          "contractors_exact": {
+            "beforeRows": 38,
+            "afterRows": 38,
+            "hashEqual": true,
+            "beforeHash": "0b468b216f46e00a0362fc352090e4eb2b2669d8701e768f27537277abb1c2a4",
+            "afterHash": "0b468b216f46e00a0362fc352090e4eb2b2669d8701e768f27537277abb1c2a4"
+          }
+        }
+      },
+      "contractor": {
+        "tableVisibility": {
+          "contractors": {
+            "beforeCount": "1",
+            "afterCount": "1",
+            "equal": true,
+            "beforeHash": "e5f42aeeda306f9953dcab74670cd114",
+            "afterHash": "e5f42aeeda306f9953dcab74670cd114"
+          },
+          "freight_transactions": {
+            "beforeCount": "156",
+            "afterCount": "156",
+            "equal": true,
+            "beforeHash": "8694ed6b495706c0a15957d6240e99cd",
+            "afterHash": "8694ed6b495706c0a15957d6240e99cd"
+          },
+          "settlement_statements": {
+            "beforeCount": "12",
+            "afterCount": "12",
+            "equal": true,
+            "beforeHash": "c4f09d2a8f556154e9a6f46d41cf7f6b",
+            "afterHash": "c4f09d2a8f556154e9a6f46d41cf7f6b"
+          },
+          "settlement_lines": {
+            "beforeCount": "426",
+            "afterCount": "426",
+            "equal": true,
+            "beforeHash": "bed651e3ad0affff280fe3a9988dedc8",
+            "afterHash": "bed651e3ad0affff280fe3a9988dedc8"
+          }
+        },
+        "queryResults": {
+          "lines_exact": {
+            "beforeRows": 150,
+            "afterRows": 150,
+            "hashEqual": true,
+            "beforeHash": "93dfa6ca0c76972744299ba855f73b2d962ff1bbf8a75788f7ddc78a5b674851",
+            "afterHash": "93dfa6ca0c76972744299ba855f73b2d962ff1bbf8a75788f7ddc78a5b674851"
+          },
+          "lines_rewrite": {
+            "beforeRows": 150,
+            "afterRows": 150,
+            "hashEqual": true,
+            "beforeHash": "93dfa6ca0c76972744299ba855f73b2d962ff1bbf8a75788f7ddc78a5b674851",
+            "afterHash": "93dfa6ca0c76972744299ba855f73b2d962ff1bbf8a75788f7ddc78a5b674851"
+          },
+          "freight_exact": {
+            "beforeRows": 100,
+            "afterRows": 100,
+            "hashEqual": true,
+            "beforeHash": "1c17ad5bba92679b2c42c1fdce76278e4eab94b36abc515afbb2d87f6cfafa81",
+            "afterHash": "1c17ad5bba92679b2c42c1fdce76278e4eab94b36abc515afbb2d87f6cfafa81"
+          },
+          "settlements_exact": {
+            "beforeRows": 12,
+            "afterRows": 12,
+            "hashEqual": true,
+            "beforeHash": "2306825cdfbc9a5f80947f5c4d741c268ac3f8df45203b16797cf2d4463fc282",
+            "afterHash": "2306825cdfbc9a5f80947f5c4d741c268ac3f8df45203b16797cf2d4463fc282"
+          },
+          "contractors_exact": {
+            "beforeRows": 1,
+            "afterRows": 1,
+            "hashEqual": true,
+            "beforeHash": "13b43c99f4e612bc07d7ee789b2943374fc08df573bdd18195cd7063a6a16eba",
+            "afterHash": "13b43c99f4e612bc07d7ee789b2943374fc08df573bdd18195cd7063a6a16eba"
+          }
+        }
+      },
+      "anonymous": {
+        "tableVisibility": {
+          "contractors": {
+            "beforeCount": "38",
+            "afterCount": "38",
+            "equal": true,
+            "beforeHash": "951013c9149a7e2a41ffe101808b9dd4",
+            "afterHash": "951013c9149a7e2a41ffe101808b9dd4"
+          },
+          "freight_transactions": {
+            "beforeCount": "3867",
+            "afterCount": "3867",
+            "equal": true,
+            "beforeHash": "89e6c9a2eed002a2f6b3b62e219cb8fd",
+            "afterHash": "89e6c9a2eed002a2f6b3b62e219cb8fd"
+          },
+          "settlement_statements": {
+            "beforeCount": "338",
+            "afterCount": "338",
+            "equal": true,
+            "beforeHash": "0334ffa16c85e12980a560108e5965a4",
+            "afterHash": "0334ffa16c85e12980a560108e5965a4"
+          },
+          "settlement_lines": {
+            "beforeCount": "10617",
+            "afterCount": "10617",
+            "equal": true,
+            "beforeHash": "04acc67233d403c3559bf29dfcc8a11b",
+            "afterHash": "04acc67233d403c3559bf29dfcc8a11b"
+          }
+        },
+        "queryResults": {
+          "lines_exact": {
+            "beforeRows": 150,
+            "afterRows": 150,
+            "hashEqual": true,
+            "beforeHash": "14ea389bc50868820dcbe497e05737b7d6b4918f10af56dd39ae1473ebf0c4b9",
+            "afterHash": "14ea389bc50868820dcbe497e05737b7d6b4918f10af56dd39ae1473ebf0c4b9"
+          },
+          "lines_rewrite": {
+            "beforeRows": 150,
+            "afterRows": 150,
+            "hashEqual": true,
+            "beforeHash": "14ea389bc50868820dcbe497e05737b7d6b4918f10af56dd39ae1473ebf0c4b9",
+            "afterHash": "14ea389bc50868820dcbe497e05737b7d6b4918f10af56dd39ae1473ebf0c4b9"
+          },
+          "freight_exact": {
+            "beforeRows": 100,
+            "afterRows": 100,
+            "hashEqual": true,
+            "beforeHash": "3a6b16e39fe052563d6070c8558372c670d365146045f19dd866d20b3da0ede0",
+            "afterHash": "3a6b16e39fe052563d6070c8558372c670d365146045f19dd866d20b3da0ede0"
+          },
+          "settlements_exact": {
+            "beforeRows": 100,
+            "afterRows": 100,
+            "hashEqual": true,
+            "beforeHash": "4c598042344538401a94d3a899a40ecce218729a484f7ed6806619e994382456",
+            "afterHash": "4c598042344538401a94d3a899a40ecce218729a484f7ed6806619e994382456"
+          },
+          "contractors_exact": {
+            "beforeRows": 38,
+            "afterRows": 38,
+            "hashEqual": true,
+            "beforeHash": "0b468b216f46e00a0362fc352090e4eb2b2669d8701e768f27537277abb1c2a4",
+            "afterHash": "0b468b216f46e00a0362fc352090e4eb2b2669d8701e768f27537277abb1c2a4"
+          }
+        }
+      }
+    },
+    "settlementStatementOrderingTieAnalysis": {
+      "rows": "338",
+      "distinctCreatedAtValues": "1",
+      "rowsAtLimitBoundaryTimestamp": "338",
+      "interpretation": "all settlement_statement created_at values are identical in this fixture, so exact settlements_exact result hashes can differ across plans without any visibility difference; table-wide ordered-id visibility hashes are the valid control"
+    },
+    "writePathCaveat": "WITH CHECK expressions were recreated with the same predicate as USING, but no insert/update matrix was run; full RLS and permission suites remain mandatory before any product migration"
+  },
+  "alternatingComparison": {
+    "method": "Latin-square alternating policy application; two EXPLAIN ANALYZE repetitions per query per variant per round; same scratch database, same pre-existing latency_experiment indexes, same runtime management role",
+    "resultsByQuery": {
+      "lines_exact": {
+        "original": {
+          "medianMs": 74.554,
+          "minMs": 52.125,
+          "maxMs": 109.658,
+          "samples": [
+            {
+              "round": 0,
+              "rep": 0,
+              "executionMs": 54.873,
+              "planningMs": 24.685
+            },
+            {
+              "round": 0,
+              "rep": 1,
+              "executionMs": 74.554,
+              "planningMs": 4.546
+            },
+            {
+              "round": 1,
+              "rep": 0,
+              "executionMs": 91.109,
+              "planningMs": 10.957
+            },
+            {
+              "round": 1,
+              "rep": 1,
+              "executionMs": 109.658,
+              "planningMs": 6.411
+            },
+            {
+              "round": 2,
+              "rep": 0,
+              "executionMs": 52.125,
+              "planningMs": 28.298
+            },
+            {
+              "round": 2,
+              "rep": 1,
+              "executionMs": 91.2,
+              "planningMs": 5.929
+            }
+          ],
+          "rootSharedHit": 410,
+          "rootSharedRead": 0,
+          "rootRows": 150
+        },
+        "naive_scalar": {
+          "medianMs": 5.645,
+          "minMs": 4.446,
+          "maxMs": 17.54,
+          "samples": [
+            {
+              "round": 0,
+              "rep": 0,
+              "executionMs": 5.645,
+              "planningMs": 7.381
+            },
+            {
+              "round": 0,
+              "rep": 1,
+              "executionMs": 11.417,
+              "planningMs": 2.956
+            },
+            {
+              "round": 1,
+              "rep": 0,
+              "executionMs": 5.107,
+              "planningMs": 5.566
+            },
+            {
+              "round": 1,
+              "rep": 1,
+              "executionMs": 4.446,
+              "planningMs": 2.468
+            },
+            {
+              "round": 2,
+              "rep": 0,
+              "executionMs": 17.54,
+              "planningMs": 15.407
+            },
+            {
+              "round": 2,
+              "rep": 1,
+              "executionMs": 10.633,
+              "planningMs": 2.697
+            }
+          ],
+          "rootSharedHit": 78,
+          "rootSharedRead": 0,
+          "rootRows": 150
+        },
+        "bitmask_scalar": {
+          "medianMs": 5.852,
+          "minMs": 3.631,
+          "maxMs": 6.415,
+          "samples": [
+            {
+              "round": 0,
+              "rep": 0,
+              "executionMs": 6.244,
+              "planningMs": 7.016
+            },
+            {
+              "round": 0,
+              "rep": 1,
+              "executionMs": 3.631,
+              "planningMs": 2.528
+            },
+            {
+              "round": 1,
+              "rep": 0,
+              "executionMs": 6.415,
+              "planningMs": 5.714
+            },
+            {
+              "round": 1,
+              "rep": 1,
+              "executionMs": 6.029,
+              "planningMs": 5.303
+            },
+            {
+              "round": 2,
+              "rep": 0,
+              "executionMs": 5.852,
+              "planningMs": 10.005
+            },
+            {
+              "round": 2,
+              "rep": 1,
+              "executionMs": 4.455,
+              "planningMs": 3.318
+            }
+          ],
+          "rootSharedHit": 76,
+          "rootSharedRead": 0,
+          "rootRows": 150
+        },
+        "improvement": {
+          "original_to_naive_scalar_factor": 13.21,
+          "original_to_bitmask_scalar_factor": 12.74,
+          "naive_scalar_to_bitmask_factor": 0.96,
+          "original_to_naive_root_buffer_reduction_pct": 81.0,
+          "original_to_bitmask_root_buffer_reduction_pct": 81.5
+        }
+      },
+      "lines_rewrite": {
+        "original": {
+          "medianMs": 34.901,
+          "minMs": 24.832,
+          "maxMs": 75.153,
+          "samples": [
+            {
+              "round": 0,
+              "rep": 0,
+              "executionMs": 75.153,
+              "planningMs": 2.95
+            },
+            {
+              "round": 0,
+              "rep": 1,
+              "executionMs": 46.198,
+              "planningMs": 5.303
+            },
+            {
+              "round": 1,
+              "rep": 0,
+              "executionMs": 31.065,
+              "planningMs": 4.956
+            },
+            {
+              "round": 1,
+              "rep": 1,
+              "executionMs": 34.901,
+              "planningMs": 10.691
+            },
+            {
+              "round": 2,
+              "rep": 0,
+              "executionMs": 36.766,
+              "planningMs": 2.291
+            },
+            {
+              "round": 2,
+              "rep": 1,
+              "executionMs": 24.832,
+              "planningMs": 5.64
+            }
+          ],
+          "rootSharedHit": 320,
+          "rootSharedRead": 0,
+          "rootRows": 150
+        },
+        "naive_scalar": {
+          "medianMs": 2.899,
+          "minMs": 2.607,
+          "maxMs": 8.172,
+          "samples": [
+            {
+              "round": 0,
+              "rep": 0,
+              "executionMs": 3.033,
+              "planningMs": 1.714
+            },
+            {
+              "round": 0,
+              "rep": 1,
+              "executionMs": 2.607,
+              "planningMs": 1.737
+            },
+            {
+              "round": 1,
+              "rep": 0,
+              "executionMs": 2.899,
+              "planningMs": 5.264
+            },
+            {
+              "round": 1,
+              "rep": 1,
+              "executionMs": 2.654,
+              "planningMs": 1.636
+            },
+            {
+              "round": 2,
+              "rep": 0,
+              "executionMs": 7.457,
+              "planningMs": 1.527
+            },
+            {
+              "round": 2,
+              "rep": 1,
+              "executionMs": 8.172,
+              "planningMs": 1.465
+            }
+          ],
+          "rootSharedHit": 22,
+          "rootSharedRead": 0,
+          "rootRows": 150
+        },
+        "bitmask_scalar": {
+          "medianMs": 1.86,
+          "minMs": 1.689,
+          "maxMs": 15.691,
+          "samples": [
+            {
+              "round": 0,
+              "rep": 0,
+              "executionMs": 1.981,
+              "planningMs": 1.926
+            },
+            {
+              "round": 0,
+              "rep": 1,
+              "executionMs": 1.964,
+              "planningMs": 1.494
+            },
+            {
+              "round": 1,
+              "rep": 0,
+              "executionMs": 1.689,
+              "planningMs": 1.445
+            },
+            {
+              "round": 1,
+              "rep": 1,
+              "executionMs": 1.86,
+              "planningMs": 1.393
+            },
+            {
+              "round": 2,
+              "rep": 0,
+              "executionMs": 1.787,
+              "planningMs": 1.601
+            },
+            {
+              "round": 2,
+              "rep": 1,
+              "executionMs": 15.691,
+              "planningMs": 1.578
+            }
+          ],
+          "rootSharedHit": 21,
+          "rootSharedRead": 0,
+          "rootRows": 150
+        },
+        "improvement": {
+          "original_to_naive_scalar_factor": 12.04,
+          "original_to_bitmask_scalar_factor": 18.76,
+          "naive_scalar_to_bitmask_factor": 1.56,
+          "original_to_naive_root_buffer_reduction_pct": 93.1,
+          "original_to_bitmask_root_buffer_reduction_pct": 93.4
+        }
+      },
+      "freight_exact": {
+        "original": {
+          "medianMs": 29.694,
+          "minMs": 21.282,
+          "maxMs": 123.377,
+          "samples": [
+            {
+              "round": 0,
+              "rep": 0,
+              "executionMs": 29.694,
+              "planningMs": 12.53
+            },
+            {
+              "round": 0,
+              "rep": 1,
+              "executionMs": 123.377,
+              "planningMs": 42.226
+            },
+            {
+              "round": 1,
+              "rep": 0,
+              "executionMs": 21.282,
+              "planningMs": 4.071
+            },
+            {
+              "round": 1,
+              "rep": 1,
+              "executionMs": 41.212,
+              "planningMs": 1.967
+            },
+            {
+              "round": 2,
+              "rep": 0,
+              "executionMs": 26.711,
+              "planningMs": 3.541
+            },
+            {
+              "round": 2,
+              "rep": 1,
+              "executionMs": 37.984,
+              "planningMs": 1.682
+            }
+          ],
+          "rootSharedHit": 215,
+          "rootSharedRead": 0,
+          "rootRows": 100
+        },
+        "naive_scalar": {
+          "medianMs": 5.278,
+          "minMs": 3.908,
+          "maxMs": 7.018,
+          "samples": [
+            {
+              "round": 0,
+              "rep": 0,
+              "executionMs": 4.736,
+              "planningMs": 3.086
+            },
+            {
+              "round": 0,
+              "rep": 1,
+              "executionMs": 3.908,
+              "planningMs": 1.401
+            },
+            {
+              "round": 1,
+              "rep": 0,
+              "executionMs": 6.426,
+              "planningMs": 2.844
+            },
+            {
+              "round": 1,
+              "rep": 1,
+              "executionMs": 5.278,
+              "planningMs": 1.421
+            },
+            {
+              "round": 2,
+              "rep": 0,
+              "executionMs": 7.018,
+              "planningMs": 7.824
+            },
+            {
+              "round": 2,
+              "rep": 1,
+              "executionMs": 5.62,
+              "planningMs": 1.377
+            }
+          ],
+          "rootSharedHit": 15,
+          "rootSharedRead": 0,
+          "rootRows": 100
+        },
+        "bitmask_scalar": {
+          "medianMs": 3.641,
+          "minMs": 2.85,
+          "maxMs": 5.431,
+          "samples": [
+            {
+              "round": 0,
+              "rep": 0,
+              "executionMs": 4.382,
+              "planningMs": 3.751
+            },
+            {
+              "round": 0,
+              "rep": 1,
+              "executionMs": 3.488,
+              "planningMs": 1.493
+            },
+            {
+              "round": 1,
+              "rep": 0,
+              "executionMs": 3.641,
+              "planningMs": 2.676
+            },
+            {
+              "round": 1,
+              "rep": 1,
+              "executionMs": 2.85,
+              "planningMs": 1.333
+            },
+            {
+              "round": 2,
+              "rep": 0,
+              "executionMs": 5.431,
+              "planningMs": 3.209
+            },
+            {
+              "round": 2,
+              "rep": 1,
+              "executionMs": 4.684,
+              "planningMs": 1.624
+            }
+          ],
+          "rootSharedHit": 13,
+          "rootSharedRead": 0,
+          "rootRows": 100
+        },
+        "improvement": {
+          "original_to_naive_scalar_factor": 5.63,
+          "original_to_bitmask_scalar_factor": 8.16,
+          "naive_scalar_to_bitmask_factor": 1.45,
+          "original_to_naive_root_buffer_reduction_pct": 93.0,
+          "original_to_bitmask_root_buffer_reduction_pct": 94.0
+        }
+      },
+      "settlements_exact": {
+        "original": {
+          "medianMs": 328.142,
+          "minMs": 267.305,
+          "maxMs": 635.494,
+          "samples": [
+            {
+              "round": 0,
+              "rep": 0,
+              "executionMs": 372.745,
+              "planningMs": 54.756
+            },
+            {
+              "round": 0,
+              "rep": 1,
+              "executionMs": 328.142,
+              "planningMs": 1.854
+            },
+            {
+              "round": 1,
+              "rep": 0,
+              "executionMs": 282.669,
+              "planningMs": 7.1
+            },
+            {
+              "round": 1,
+              "rep": 1,
+              "executionMs": 336.637,
+              "planningMs": 2.714
+            },
+            {
+              "round": 2,
+              "rep": 0,
+              "executionMs": 635.494,
+              "planningMs": 4.029
+            },
+            {
+              "round": 2,
+              "rep": 1,
+              "executionMs": 267.305,
+              "planningMs": 1.844
+            }
+          ],
+          "rootSharedHit": 1036,
+          "rootSharedRead": 0,
+          "rootRows": 100
+        },
+        "naive_scalar": {
+          "medianMs": 5.161,
+          "minMs": 4.607,
+          "maxMs": 9.382,
+          "samples": [
+            {
+              "round": 0,
+              "rep": 0,
+              "executionMs": 8.654,
+              "planningMs": 1.981
+            },
+            {
+              "round": 0,
+              "rep": 1,
+              "executionMs": 5.602,
+              "planningMs": 5.272
+            },
+            {
+              "round": 1,
+              "rep": 0,
+              "executionMs": 4.838,
+              "planningMs": 1.461
+            },
+            {
+              "round": 1,
+              "rep": 1,
+              "executionMs": 5.161,
+              "planningMs": 1.489
+            },
+            {
+              "round": 2,
+              "rep": 0,
+              "executionMs": 4.607,
+              "planningMs": 1.634
+            },
+            {
+              "round": 2,
+              "rep": 1,
+              "executionMs": 9.382,
+              "planningMs": 1.453
+            }
+          ],
+          "rootSharedHit": 87,
+          "rootSharedRead": 0,
+          "rootRows": 100
+        },
+        "bitmask_scalar": {
+          "medianMs": 3.698,
+          "minMs": 3.451,
+          "maxMs": 15.083,
+          "samples": [
+            {
+              "round": 0,
+              "rep": 0,
+              "executionMs": 3.698,
+              "planningMs": 1.549
+            },
+            {
+              "round": 0,
+              "rep": 1,
+              "executionMs": 3.451,
+              "planningMs": 1.409
+            },
+            {
+              "round": 1,
+              "rep": 0,
+              "executionMs": 3.743,
+              "planningMs": 1.476
+            },
+            {
+              "round": 1,
+              "rep": 1,
+              "executionMs": 3.584,
+              "planningMs": 1.443
+            },
+            {
+              "round": 2,
+              "rep": 0,
+              "executionMs": 15.083,
+              "planningMs": 2.195
+            },
+            {
+              "round": 2,
+              "rep": 1,
+              "executionMs": 12.264,
+              "planningMs": 4.755
+            }
+          ],
+          "rootSharedHit": 85,
+          "rootSharedRead": 0,
+          "rootRows": 100
+        },
+        "improvement": {
+          "original_to_naive_scalar_factor": 63.58,
+          "original_to_bitmask_scalar_factor": 88.73,
+          "naive_scalar_to_bitmask_factor": 1.4,
+          "original_to_naive_root_buffer_reduction_pct": 91.6,
+          "original_to_bitmask_root_buffer_reduction_pct": 91.8
+        }
+      },
+      "contractors_exact": {
+        "original": {
+          "medianMs": 34.407,
+          "minMs": 30.841,
+          "maxMs": 273.681,
+          "samples": [
+            {
+              "round": 0,
+              "rep": 0,
+              "executionMs": 273.681,
+              "planningMs": 0.946
+            },
+            {
+              "round": 0,
+              "rep": 1,
+              "executionMs": 30.841,
+              "planningMs": 0.679
+            },
+            {
+              "round": 1,
+              "rep": 0,
+              "executionMs": 34.407,
+              "planningMs": 0.684
+            },
+            {
+              "round": 1,
+              "rep": 1,
+              "executionMs": 33.666,
+              "planningMs": 0.751
+            },
+            {
+              "round": 2,
+              "rep": 0,
+              "executionMs": 35.072,
+              "planningMs": 0.65
+            },
+            {
+              "round": 2,
+              "rep": 1,
+              "executionMs": 77.84,
+              "planningMs": 0.842
+            }
+          ],
+          "rootSharedHit": 77,
+          "rootSharedRead": 0,
+          "rootRows": 38
+        },
+        "naive_scalar": {
+          "medianMs": 1.582,
+          "minMs": 1.506,
+          "maxMs": 4.022,
+          "samples": [
+            {
+              "round": 0,
+              "rep": 0,
+              "executionMs": 2.019,
+              "planningMs": 0.501
+            },
+            {
+              "round": 0,
+              "rep": 1,
+              "executionMs": 1.506,
+              "planningMs": 0.476
+            },
+            {
+              "round": 1,
+              "rep": 0,
+              "executionMs": 1.766,
+              "planningMs": 0.45
+            },
+            {
+              "round": 1,
+              "rep": 1,
+              "executionMs": 1.582,
+              "planningMs": 0.428
+            },
+            {
+              "round": 2,
+              "rep": 0,
+              "executionMs": 4.022,
+              "planningMs": 0.452
+            },
+            {
+              "round": 2,
+              "rep": 1,
+              "executionMs": 1.534,
+              "planningMs": 0.431
+            }
+          ],
+          "rootSharedHit": 3,
+          "rootSharedRead": 0,
+          "rootRows": 38
+        },
+        "bitmask_scalar": {
+          "medianMs": 1.233,
+          "minMs": 1.033,
+          "maxMs": 2.793,
+          "samples": [
+            {
+              "round": 0,
+              "rep": 0,
+              "executionMs": 1.233,
+              "planningMs": 0.474
+            },
+            {
+              "round": 0,
+              "rep": 1,
+              "executionMs": 1.248,
+              "planningMs": 0.595
+            },
+            {
+              "round": 1,
+              "rep": 0,
+              "executionMs": 1.167,
+              "planningMs": 0.466
+            },
+            {
+              "round": 1,
+              "rep": 1,
+              "executionMs": 1.033,
+              "planningMs": 0.407
+            },
+            {
+              "round": 2,
+              "rep": 0,
+              "executionMs": 2.793,
+              "planningMs": 0.655
+            },
+            {
+              "round": 2,
+              "rep": 1,
+              "executionMs": 1.512,
+              "planningMs": 0.752
+            }
+          ],
+          "rootSharedHit": 2,
+          "rootSharedRead": 0,
+          "rootRows": 38
+        },
+        "improvement": {
+          "original_to_naive_scalar_factor": 21.75,
+          "original_to_bitmask_scalar_factor": 27.91,
+          "naive_scalar_to_bitmask_factor": 1.28,
+          "original_to_naive_root_buffer_reduction_pct": 96.1,
+          "original_to_bitmask_root_buffer_reduction_pct": 97.4
+        }
+      }
+    }
+  },
+  "interpretation": {
+    "primary": "naive scalar-initplan policy forms preserve measured visibility while eliminating most repeated runtime_actor_role_policy buffer work and producing large latency improvements in alternating EXPLAIN ANALYZE measurements",
+    "secondary": "bitmask scalar forms reduce duplicated scalar actor evaluations and are somewhat faster on several single-table shapes, but their incremental benefit is small/inconsistent compared with their readability and security-review cost",
+    "recommendation": "use naive scalar-initplan policy forms as the first settlement-scoped security-reviewed pilot shape; treat bitmasking only as evidence that further deduplication/role-specific policy design may be valuable, not as the recommended production syntax"
+  },
+  "integrationTipAtPublication": "ec5e5d14f6cd19be71cd5fcf560357f00991cb65",
+  "publicationSurfaceCheck": "git diff --name-only 16a6b790d8b8a03be77cb0a3031a3d1500175606..ec5e5d14f6cd19be71cd5fcf560357f00991cb65 -- app lib db tests scripts .github docs/evidence produced no paths; earlier checks likewise showed no frozen-surface drift since the measurement tree",
+  "restorationVerification": "post-experiment pg_policies rows for contractors, freight_transactions, settlement_statements, and settlement_lines matched the captured original policy tuples exactly (JSON tuple comparison, verified before publication)"
+}
