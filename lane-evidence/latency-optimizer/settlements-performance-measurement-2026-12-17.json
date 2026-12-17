@@ -1,0 +1,370 @@
+{
+  "generatedAt": "2026-12-17T15:39:04.296Z",
+  "evidenceType": "settlements-route-preliminary-performance-decomposition",
+  "baseBranch": "devin/phase11-ancillary-election-consent",
+  "measurementTreeCommit": "f0f0e4a042daa148e24303849b42f419073326f7",
+  "publicationIntegrationTip": "05ffc01a114e1f7165afe8b6ae77e95b00b13a23",
+  "publicationSurfaceCheck": "git diff --name-only measurementTreeCommit..publicationIntegrationTip -- app lib db tests scripts .github docs/evidence produced no paths",
+  "sourceDatabase": "lpos_alva_bindverify",
+  "scratchDatabase": "lpos_latency_settlement_scratch",
+  "organizationId": "80b51c08-1993-4d7c-87ff-dd8698b8eea4",
+  "role": "lpos_runtime_management",
+  "migrationTip": "0248_posting_batches_source_unique_constraint_rename.sql",
+  "caveats": [
+    "local Windows fleet host with variable contention; use relative shape and buffer counts more than absolute milliseconds",
+    "source database is populated/current-migration but not the original Angel tip2 database; row shape is canonical-like and exact measurements must be repeated on the approved fixture before closure",
+    "EXPLAIN and serial-query measurements were read-only; index experiments were performed only in a scratch clone"
+  ],
+  "fixtureCounts": {
+    "organizations": "1",
+    "contractors": "38",
+    "contract_instances": "1",
+    "freight_transactions": "3867",
+    "settlement_statements": "338",
+    "settlement_lines": "10617",
+    "reconciliation_records": "0",
+    "ancillary_service_charge_events": "0",
+    "ancillary_charge_ledger_links": "0",
+    "ancillary_charge_correction_artifacts": "0",
+    "approval_events": "0"
+  },
+  "serialQueryMeasurement": {
+    "actualSummary": {
+      "contractors": {
+        "medianMs": 21.217,
+        "minMs": 15.954,
+        "maxMs": 30.236,
+        "rows": 38,
+        "samples": [
+          21.217,
+          30.236,
+          20.445,
+          22.646,
+          15.954
+        ]
+      },
+      "contracts": {
+        "medianMs": 4.576,
+        "minMs": 4.013,
+        "maxMs": 8.413,
+        "rows": 1,
+        "samples": [
+          4.691,
+          8.413,
+          4.013,
+          4.288,
+          4.576
+        ]
+      },
+      "freight": {
+        "medianMs": 531.463,
+        "minMs": 381.372,
+        "maxMs": 1093.603,
+        "rows": 100,
+        "samples": [
+          622.052,
+          1093.603,
+          531.463,
+          449.436,
+          381.372
+        ]
+      },
+      "settlements": {
+        "medianMs": 213.776,
+        "minMs": 116.915,
+        "maxMs": 691.567,
+        "rows": 100,
+        "samples": [
+          227.303,
+          691.567,
+          160.361,
+          213.776,
+          116.915
+        ]
+      },
+      "lines": {
+        "medianMs": 1710.555,
+        "minMs": 1101.149,
+        "maxMs": 2618.234,
+        "rows": 150,
+        "samples": [
+          2618.234,
+          1830.928,
+          1710.555,
+          1481.427,
+          1101.149
+        ]
+      },
+      "reconciliations": {
+        "medianMs": 1.603,
+        "minMs": 1.405,
+        "maxMs": 1.65,
+        "rows": 0,
+        "samples": [
+          1.439,
+          1.603,
+          1.405,
+          1.644,
+          1.65
+        ]
+      },
+      "correctionCandidates": {
+        "medianMs": 14.474,
+        "minMs": 12.969,
+        "maxMs": 28.005,
+        "rows": 0,
+        "samples": [
+          28.005,
+          23.981,
+          14.474,
+          12.969,
+          13.077
+        ]
+      },
+      "classificationCandidates": {
+        "medianMs": 3.413,
+        "minMs": 2.947,
+        "maxMs": 8.946,
+        "rows": 0,
+        "samples": [
+          8.946,
+          3.517,
+          3.413,
+          3.15,
+          2.947
+        ]
+      }
+    },
+    "serialMedianTotalMs": 2501.077,
+    "transactionStats": [
+      {
+        "totalMs": 3535.8569,
+        "commitMs": 0.59440000000086,
+        "setupMs": 2.774499999999989
+      },
+      {
+        "totalMs": 3687.721699999999,
+        "commitMs": 0.6783999999988737,
+        "setupMs": 2.652299999999741
+      },
+      {
+        "totalMs": 2449.693799999999,
+        "commitMs": 0.5670000000009168,
+        "setupMs": 2.4884000000001834
+      },
+      {
+        "totalMs": 2192.6782000000003,
+        "commitMs": 0.6697000000003754,
+        "setupMs": 2.140400000000227
+      },
+      {
+        "totalMs": 1641.1443,
+        "commitMs": 0.610899999999674,
+        "setupMs": 2.4184000000004744
+      }
+    ],
+    "explainSummary": {
+      "contractors": {
+        "planningMs": 0.292,
+        "executionMs": 8.279,
+        "rootNode": "Limit",
+        "rootRows": 38
+      },
+      "contracts": {
+        "planningMs": 0.791,
+        "executionMs": 2.029,
+        "rootNode": "Limit",
+        "rootRows": 1
+      },
+      "freight": {
+        "planningMs": 0.709,
+        "executionMs": 254.571,
+        "rootNode": "Limit",
+        "rootRows": 100
+      },
+      "settlements": {
+        "planningMs": 0.85,
+        "executionMs": 80.951,
+        "rootNode": "Limit",
+        "rootRows": 100
+      },
+      "lines": {
+        "planningMs": 1.35,
+        "executionMs": 884.33,
+        "rootNode": "Limit",
+        "rootRows": 150
+      },
+      "reconciliations": {
+        "planningMs": 0.34,
+        "executionMs": 0.094,
+        "rootNode": "Limit",
+        "rootRows": 0
+      },
+      "correctionCandidates": {
+        "planningMs": 7.493,
+        "executionMs": 0.348,
+        "rootNode": "Limit",
+        "rootRows": 0
+      },
+      "classificationCandidates": {
+        "planningMs": 1.482,
+        "executionMs": 0.192,
+        "rootNode": "Limit",
+        "rootRows": 0
+      }
+    }
+  },
+  "scratchIndexExperiment": {
+    "beforeDatabaseSize": "245 MB",
+    "indexes": [
+      {
+        "tablename": "contractors",
+        "indexname": "latency_experiment_contractors_org_created",
+        "size": "16 kB"
+      },
+      {
+        "tablename": "freight_transactions",
+        "indexname": "latency_experiment_freight_org_created",
+        "size": "48 kB"
+      },
+      {
+        "tablename": "settlement_lines",
+        "indexname": "latency_experiment_settlement_lines_org_created",
+        "size": "96 kB"
+      },
+      {
+        "tablename": "settlement_statements",
+        "indexname": "latency_experiment_settlement_statements_org_created",
+        "size": "16 kB"
+      }
+    ],
+    "summary": {
+      "lines_exact": {
+        "beforeMs": 552.114,
+        "afterMs": 16.436,
+        "beforeRootBuffers": {
+          "sharedHit": 23648,
+          "sharedRead": 0
+        },
+        "afterRootBuffers": {
+          "sharedHit": 410,
+          "sharedRead": 0
+        }
+      },
+      "lines_rewrite": {
+        "beforeMs": 624.165,
+        "afterMs": 10.769,
+        "beforeRootBuffers": {
+          "sharedHit": 22004,
+          "sharedRead": 0
+        },
+        "afterRootBuffers": {
+          "sharedHit": 320,
+          "sharedRead": 0
+        }
+      },
+      "freight_exact": {
+        "beforeMs": 400.916,
+        "afterMs": 7.695,
+        "beforeRootBuffers": {
+          "sharedHit": 8474,
+          "sharedRead": 0
+        },
+        "afterRootBuffers": {
+          "sharedHit": 215,
+          "sharedRead": 0
+        }
+      },
+      "settlements_exact": {
+        "beforeMs": 78.808,
+        "afterMs": 99.803,
+        "beforeRootBuffers": {
+          "sharedHit": 1169,
+          "sharedRead": 0
+        },
+        "afterRootBuffers": {
+          "sharedHit": 1036,
+          "sharedRead": 0
+        }
+      },
+      "contractors_exact": {
+        "beforeMs": 8.938,
+        "afterMs": 10.014,
+        "beforeRootBuffers": {
+          "sharedHit": 77,
+          "sharedRead": 0
+        },
+        "afterRootBuffers": {
+          "sharedHit": 77,
+          "sharedRead": 0
+        }
+      },
+      "contractors_explicit_org": {
+        "beforeMs": 8.522,
+        "afterMs": 10.454,
+        "beforeRootBuffers": {
+          "sharedHit": 78,
+          "sharedRead": 0
+        },
+        "afterRootBuffers": {
+          "sharedHit": 77,
+          "sharedRead": 0
+        }
+      }
+    }
+  },
+  "rlsControlMeasurement": {
+    "note": "same scratch database after experiment indexes; PostgreSQL superuser with row_security=off to isolate RLS-policy evaluation cost",
+    "linesRewriteMs": [
+      0.197,
+      0.113
+    ],
+    "linesRewriteRootBuffers": {
+      "sharedHit": 20
+    },
+    "freightExactMs": [
+      0.205,
+      0.144
+    ],
+    "freightExactRootBuffers": {
+      "sharedHit": 11
+    },
+    "contractorsExactMs": [
+      0.065,
+      0.03
+    ],
+    "contractorsExactRootBuffers": {
+      "sharedHit": 1
+    }
+  },
+  "actorPolicyMicrobenchmark": {
+    "note": "count over 10,617 org-scoped settlement_lines with row_security=off; demonstrates per-row runtime_actor_role_policy lookups vs scalar-initplan behavior",
+    "regularActorFirstOr": {
+      "executionMs": [
+        111.756,
+        113.842,
+        119.383
+      ],
+      "sharedHit": 10629
+    },
+    "actorInitplanOrgFunction": {
+      "executionMs": [
+        32.586,
+        33.66
+      ],
+      "sharedHit": 13
+    },
+    "actorAndOrgScalarInitplans": {
+      "executionMs": [
+        1.618
+      ],
+      "sharedHit": 27
+    },
+    "orgFirstScalarInitplans": {
+      "executionMs": [
+        1.232
+      ],
+      "sharedHit": 12
+    }
+  }
+}

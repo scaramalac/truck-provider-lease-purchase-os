@@ -15,18 +15,24 @@
 
 ## 2. Track A — `/settlements` server-side hotspot
 
+### A0. Measured reorder — read this before the older A2/A3 ordering
+
+`lane-evidence/latency-optimizer/settlements-performance-remediation-design.md` and its machine-readable companion now supersede the earlier Track-A ordering wherever they conflict. Exact runtime-management measurement on a populated current-migration substrate found the dominant page costs in the ordinary settlement-lines/freight recency feeds, while ancillary charge/link/approval tables were empty and the two correlated candidate queries were not materially exercised. Scratch `(organization_id,created_at desc)` experiments reduced the exact lines query from 552.1ms/23,648 root buffers to 16.4ms/410 buffers and freight from 400.9ms/8,474 buffers to 7.7ms/215 buffers in the captured warm final plans. The same measurement surfaced a larger systemic RLS policy-evaluation cost around repeated `app_actor_type()` lookups.
+
+Therefore the first implementation experiment is now: settlement-lines/freight recency-feed indexing plus the settlement-lines structural rewrite. Approval-correlation indexing remains a populated-fixture hardening item, and query batching is a residual-latency experiment after total database work is reduced.
+
 ### A1. Baseline before touching code
 
 Capture, on the same synthetic dataset and host class:
 
-- route server pre-first-byte / SSR wall time for cold and warm runs;
-- per-query execution time for the seven independent page queries at `app/(authenticated)/settlements/page.tsx:17-51`;
-- `EXPLAIN (ANALYZE, BUFFERS)` for the pass-through correction query at `app/(authenticated)/settlements/page.tsx:32-42` and classification query at `:44-50`;
-- row counts for freight, statements, lines, reconciliation rows, ledger links, charge events, and approval events.
+- navigation `responseStart`, `responseEnd`, DOMContentLoaded/load, and wall time for cold and warm runs;
+- per-query execution time for the eight independent page queries at `app/(authenticated)/settlements/page.tsx:17-50`;
+- `EXPLAIN (ANALYZE, BUFFERS)` for every page query, not only the pass-through correction query at `app/(authenticated)/settlements/page.tsx:32-42` and classification query at `:44-50`;
+- row counts for freight, statements, lines, reconciliation rows, ledger links, charge events, correction artifacts, and approval events.
 
-Current canon says the route reaches ~3.3s server-side pre-first-byte. Do not compare this directly to the older frontend resource-timing table in `docs/PERFORMANCE.md:64-77`; those are different measurements.
+Current canon sometimes abbreviates the route as ~3.3s server-side “pre-first-byte.” Treat that as shorthand until `responseStart` is captured: Angel's published metric is warm `responseEnd`, not literal first-byte timing. Do not compare this directly to the older frontend resource-timing table in `docs/PERFORMANCE.md:64-77`; those are different measurements.
 
-### A2. First structural patch: reduce independent round trips
+### A2. Residual structural patch: reduce independent round trips only after scan/sort work is reduced
 
 The page currently executes independent queries sequentially inside one `withDbContext` callback. `withDbContext` uses a single transaction-bound `PoolClient` (`lib/db.ts:47-66`), so `Promise.all` over that same client is not true database parallelism.
 
@@ -162,7 +168,9 @@ All heavy measurements belong in cloud validation sessions under the CTO placeme
 
 | Experiment | Primary metric | Guardrail metric | Decision rule |
 |---|---|---|---|
-| `/settlements` query consolidation | route server pre-first-byte p50/p95 | identical rows/content; no permission regression | adopt only if material improvement without query correctness drift |
+| `/settlements` recency-feed index + lines structural rewrite | exact lines/freight query time/buffers; route responseEnd p50/p95 | identical rows/content; no permission regression; insert/update write amplification | first implementation experiment; adopt only with same-fixture before/after evidence |
+| `/settlements` RLS scalar-initplan pilot | runtime-management query time/buffers after indexes | identical contractor/management/anonymous visibility; no weakening of 0223 role-derived authority | separate security-reviewed migration after recency patch evidence |
+| `/settlements` query consolidation | residual route responseEnd p50/p95 and total DB work | identical rows/content; no permission regression; pool utilization | adopt only if material residual improvement without hiding or multiplying database work |
 | approval correlation index | correlated-subquery execution time/buffers | approval insert write cost; planner stability | adopt if selected by planner and write cost bounded |
 | freight detail btree batch | detail-statement query time/buffers | freight insert/update cost | adopt if planner uses index at scale |
 | escrow reversal/posting btree batch | reversal lookup time/buffers | append-only write amplification | adopt as low-risk if planner use confirmed |
@@ -189,4 +197,4 @@ All heavy measurements belong in cloud validation sessions under the CTO placeme
 
 ## 9. Immediate next action when the freeze lifts
 
-Start with **Track A only**: baseline `/settlements`, implement the smallest query-batching/approval-index experiment, and publish exact before/after evidence. The broader btree batch should be reviewed after that measurement so the lane does not confound structural and index-level effects.
+Start with **Track A only**: repeat the `/settlements` baseline on the approved fixture, implement the smallest settlement-lines/freight recency-feed experiment (index plus lines structural rewrite), and publish exact before/after evidence. Then evaluate the settlement-scoped RLS scalar-initplan pilot as a separate security-reviewed patch. Approval-correlation indexing and query batching follow only after a populated ancillary fixture or residual latency measurement shows they are the binding cost.

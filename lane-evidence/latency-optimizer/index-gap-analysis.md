@@ -197,36 +197,41 @@ These are post-freeze measurement/design items only; none is part of the `/settl
 
 ### P0 — directly tied to the CTO-acknowledged `/settlements` hotspot
 
-1. **Approval correlation key is incomplete.** The subqueries at `app/(authenticated)/settlements/page.tsx:34` and `:46` include `source_reference`, but `approval_events_subject_idx` stops at `(org,subject_type,subject_id,approval_scope,created_at)`. Add/post-freeze-design an index whose equality prefix is `(organization_id,subject_type,subject_id,approval_scope,source_reference)` followed by `created_at desc`.
-2. **Outer pass-through ledger-link scan is not shaped for `link_type`.** `app/(authenticated)/settlements/page.tsx:40-42` starts from links with `organization_id` + `link_type='settlement_line'`; existing link indexes are charge/cycle or settlement-line-id shaped (`db/migrations/0215_ancillary_charge_ledger_links.sql:43-50`). Design either `(organization_id,link_type,settlement_line_id)` / `(organization_id,link_type,charge_event_id,cycle_number)` or rewrite the query to drive from recent posted statements.
-3. **Serial independent page queries remain structural.** Index additions alone will not remove the multi-query pre-first-byte cost documented by CTO canon. Query batching/consolidation remains required.
+`lane-evidence/latency-optimizer/settlements-performance-remediation-design.md` now supersedes the earlier static ordering in this subsection. Exact runtime-management decomposition on a populated current-migration substrate found zero ancillary charge/link/approval rows and identified the ordinary settlement-lines/freight recency feeds as the dominant measured database cost. Treat the approval/link items below as populated-fixture hazards, not as the assumed primary cause of Angel's measured hotspot.
+
+1. **Settlement-lines management recency feed is the first measured index/structure gap.** `app/(authenticated)/settlements/page.tsx:30` orders all org lines by `created_at desc` before `limit 150`; existing statement/scoped indexes do not support that recency ordering (`db/migrations/0069_performance_indexes.sql:11-12`). Scratch evidence in the remediation design showed the exact query improving from 552.1ms/23,648 root buffers to 16.4ms/410 buffers with a narrow `(organization_id,created_at desc)` experiment index, with further benefit from removing/deferring the redundant parent join.
+2. **Freight management recency feed is the second measured index gap.** `app/(authenticated)/settlements/page.tsx:24` orders all org freight by `created_at desc` before `limit 100`; the existing index is contractor/freight-date shaped (`db/migrations/0041_settlement_freight_contract_reconciliation.sql:39-40`). Scratch evidence showed 400.9ms/8,474 buffers falling to 7.7ms/215 buffers with `(organization_id,created_at desc)`.
+3. **RLS actor-policy evaluation is a systemic multiplier.** The settlement policies repeatedly invoke `app_actor_type()` per candidate row (`db/migrations/0011_contractor_rls_hardening.sql:35-43`, `db/migrations/0021_contractor_internal_access_deny.sql:44-54`, `db/migrations/0042_freight_contractor_rls.sql:3-17`). Isolated evidence in the remediation design shows scalar-initplan predicate forms reducing actor/org policy evaluation over 10,617 rows from ~112–119ms/10,629 hits to ~1.2–1.6ms/12–27 hits. This requires a separate security-reviewed policy pilot; it is not a reason to weaken RLS.
+4. **Approval correlation key is incomplete, but currently unexercised by the measured fixture.** The subqueries at `app/(authenticated)/settlements/page.tsx:34` and `:46` include `source_reference`, while `approval_events_subject_idx` stops at `(org,subject_type,subject_id,approval_scope,created_at)`. Keep the post-freeze design for an equality prefix `(organization_id,subject_type,subject_id,approval_scope,source_reference)` followed by `created_at desc`, but measure it on a fixture that actually contains ancillary approval rows.
+5. **Outer pass-through ledger-link scan is not shaped for `link_type`.** `app/(authenticated)/settlements/page.tsx:40-42` starts from links with `organization_id` + `link_type='settlement_line'`; existing link indexes are charge/cycle or settlement-line-id shaped (`db/migrations/0215_ancillary_charge_ledger_links.sql:43-50`). Design either `(organization_id,link_type,settlement_line_id)` / `(organization_id,link_type,charge_event_id,cycle_number)` or rewrite the query to drive from recent posted statements after populated-fixture evidence.
+6. **Serial independent page queries remain structural but are now residual rather than first priority.** Index additions and RLS evaluation reduction address total database work; query batching may hide latency but does not inherently reduce that work. Measure batching only after the recency/RLS fixes.
 
 ### P1 — clear hot-path missing indexes
 
-4. `freight_transactions` statement detail: add/design `(organization_id,settlement_statement_id,freight_date)` for `app/(authenticated)/settlements/[id]/page.tsx:15` and `app/portal/settlements/[id]/page.tsx:15`.
-5. `freight_transactions` draft-selection write path: evaluate `(organization_id,contractor_id,contract_instance_id,status,freight_date)` or a partial unassigned-only variant for `lib/actions/settlements.ts:106-114`; choose partial vs non-partial only after measuring update/write amplification.
-6. `journal_entries.reversal_of_id`: evaluate partial `(organization_id,reversal_of_id,status,created_at desc)` where non-null for `lib/actions/settlements.ts:910-912`.
-7. `freight_transactions` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:24`.
-8. `settlement_statements` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:25-29`.
-9. `settlement_lines` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:30`; optionally extend/replace statement-line index with `(organization_id,settlement_statement_id,created_at)` for detail ordering if measurement justifies it.
-10. `escrow_transactions.reversal_of_id`: add/design partial `(organization_id,reversal_of_id)` where non-null for `lib/actions/escrow.ts:552`.
-11. `escrow_interest_postings` by transaction: add/design `(organization_id,escrow_transaction_id,posting_type,created_at)` for `lib/actions/escrow.ts:565-568` and the interest-payment join at `:258-263`.
+7. `freight_transactions` statement detail: add/design `(organization_id,settlement_statement_id,freight_date)` for `app/(authenticated)/settlements/[id]/page.tsx:15` and `app/portal/settlements/[id]/page.tsx:15`.
+8. `freight_transactions` draft-selection write path: evaluate `(organization_id,contractor_id,contract_instance_id,status,freight_date)` or a partial unassigned-only variant for `lib/actions/settlements.ts:106-114`; choose partial vs non-partial only after measuring update/write amplification.
+9. `journal_entries.reversal_of_id`: evaluate partial `(organization_id,reversal_of_id,status,created_at desc)` where non-null for `lib/actions/settlements.ts:910-912`.
+10. `freight_transactions` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:24`.
+11. `settlement_statements` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:25-29`.
+12. `settlement_lines` management recency feed: add/design `(organization_id,created_at desc,id desc)` for `app/(authenticated)/settlements/page.tsx:30`; optionally extend/replace statement-line index with `(organization_id,settlement_statement_id,created_at)` for detail ordering if measurement justifies it.
+13. `escrow_transactions.reversal_of_id`: add/design partial `(organization_id,reversal_of_id)` where non-null for `lib/actions/escrow.ts:552`.
+14. `escrow_interest_postings` by transaction: add/design `(organization_id,escrow_transaction_id,posting_type,created_at)` for `lib/actions/escrow.ts:565-568` and the interest-payment join at `:258-263`.
 
 ### P2 — ordering refinements and selective-report indexes
 
-12. Org-wide escrow transaction feed: extend/design `(organization_id,transaction_date desc,sequence_number desc)` for `app/(authenticated)/escrow-reserves/page.tsx:29-33`; evaluate replacing rather than duplicating `escrow_transactions_org_date_idx`.
-13. Org-wide escrow interest periods: `(organization_id,period_end desc)` for `app/(authenticated)/escrow-reserves/page.tsx:35`.
-14. Contractor statement CSV: `(organization_id,contractor_id,period_end desc)` or a combined `(period_end desc,period_start desc)` shape for `app/portal/statement.csv/route.ts:10`.
-15. Reconciliation recency feed: `(organization_id,created_at desc)` for `app/(authenticated)/settlements/page.tsx:31` and escrow-flavored reconciliation feeds.
-16. Entity-filtered audit search: evaluate `(organization_id,entity_type,created_at desc)`; do not add blindly because `entity_id` lookups already use the existing shape.
-17. Audit date filters: rewrite date predicates to half-open timestamp ranges rather than `created_at::date` comparisons; evaluate before adding indexes.
-18. Action contains-search: prefer exact action selection or a controlled trigram index design if free-text contains-search is a real operator requirement.
+15. Org-wide escrow transaction feed: extend/design `(organization_id,transaction_date desc,sequence_number desc)` for `app/(authenticated)/escrow-reserves/page.tsx:29-33`; evaluate replacing rather than duplicating `escrow_transactions_org_date_idx`.
+16. Org-wide escrow interest periods: `(organization_id,period_end desc)` for `app/(authenticated)/escrow-reserves/page.tsx:35`.
+17. Contractor statement CSV: `(organization_id,contractor_id,period_end desc)` or a combined `(period_end desc,period_start desc)` shape for `app/portal/statement.csv/route.ts:10`.
+18. Reconciliation recency feed: `(organization_id,created_at desc)` for `app/(authenticated)/settlements/page.tsx:31` and escrow-flavored reconciliation feeds.
+19. Entity-filtered audit search: evaluate `(organization_id,entity_type,created_at desc)`; do not add blindly because `entity_id` lookups already use the existing shape.
+20. Audit date filters: rewrite date predicates to half-open timestamp ranges rather than `created_at::date` comparisons; evaluate before adding indexes.
+21. Action contains-search: prefer exact action selection or a controlled trigram index design if free-text contains-search is a real operator requirement.
 
 ### P3 — structural reporting designs, not first index patch
 
-19. Escrow full-tenant balance rollup: measure whether `(organization_id,escrow_account_id) include (principal_effect_cents,interest_effect_cents)` yields index-only scans, or whether a maintained balance rollup is the correct design.
-20. Journal balance aggregation: benchmark covering index vs pre-aggregated reporting model. Do not treat the 52.54ms synthetic smoke number as proof of a production incident; it is a relative hot-spot signal under the documented small synthetic scale.
-21. Classification candidate scan: if legacy-classification review remains common, design a selective provenance/recency index or a dedicated queue table rather than repeatedly scanning charge events.
+22. Escrow full-tenant balance rollup: measure whether `(organization_id,escrow_account_id) include (principal_effect_cents,interest_effect_cents)` yields index-only scans, or whether a maintained balance rollup is the correct design.
+23. Journal balance aggregation: benchmark covering index vs pre-aggregated reporting model. Do not treat the 52.54ms synthetic smoke number as proof of a production incident; it is a relative hot-spot signal under the documented small synthetic scale.
+24. Classification candidate scan: if legacy-classification review remains common, design a selective provenance/recency index or a dedicated queue table rather than repeatedly scanning charge events.
 
 ## 5. Required post-freeze measurement protocol
 
@@ -237,8 +242,8 @@ Before any index lands:
 3. Record row counts, shared hit/read blocks, planning/execution time, and whether the proposed index is actually selected.
 4. Measure write amplification on migration-heavy lifecycle simulation, especially for append-only `audit_events`, `escrow_transactions`, and settlement line insert paths.
 5. Land the smallest index batch first; do not combine structural query rewrites and index changes in one measurement unless the experiment is intentionally factorial.
-6. Keep the CTO-ordered `/settlements` remediation separate: first query batching + approval correlation index, then remeasure before broader feed indexes.
+6. Keep the `/settlements` remediation evidence-separated: first validate/land the measured lines/freight recency-feed design, then evaluate the RLS scalar-initplan pilot, then populated-fixture approval/ledger-link hazards, and only then residual query batching or broader feed indexes.
 
 ## 6. Bottom line
 
-Integration did **not** regress existing explicit indexes relative to main. The integrated chain actually adds coverage for new protected-floor and purchase-linkage paths. The significant performance risk is that several high-traffic reads were designed around recency/order keys that were never indexed, while the worst known route (`/settlements`) is dominated by serial query structure and correlated approval lookups. The first post-freeze patch should therefore be small and evidence-driven: approval correlation index + query batching, followed by the clear P1 btree gaps only after planner evidence confirms each one.
+Integration did **not** regress existing explicit indexes relative to main. The integrated chain actually adds coverage for new protected-floor and purchase-linkage paths. The significant performance risk is that several high-traffic reads were designed around recency/order keys that were never indexed. Exact `/settlements` evidence now shows the worst measured work in ordinary settlement-lines/freight recency scans plus repeated RLS actor-policy evaluation, not in the currently empty ancillary approval-correlation path. The first post-freeze patch should therefore be small and evidence-driven: settlement-lines/freight recency indexing plus the settlement-lines structural rewrite, followed by the security-reviewed RLS policy pilot and populated-fixture approval/ledger-link measurement before batching or broader btree work.
