@@ -33,6 +33,7 @@ export async function withDbContext<T>(context: ActorContext, fn: (client: PoolC
     await client.query('select set_config($1,$2,true)', ['app.organization_id', context.organizationId ?? '']);
     await client.query('select set_config($1,$2,true)', ['app.contractor_id', context.contractorId ?? '']);
     await client.query('select set_config($1,$2,true)', ['app.actor_type', context.actorType]);
+    await client.query('select set_config($1,$2,true)', ['app.user_id', context.userId ?? '']);
     const result = await fn(client);
     await client.query('commit');
     return result;
