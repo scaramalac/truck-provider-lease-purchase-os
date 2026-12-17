@@ -1,0 +1,864 @@
+{
+  "schema": "release-tester-phase12-ci-gate-probes/v1",
+  "evaluatedAt": "2026-12-16T05:34:42.900Z",
+  "syntheticDevelopmentEvidenceOnly": true,
+  "productionAuthorization": false,
+  "summary": {
+    "total": 18,
+    "matching": 11,
+    "mismatches": [
+      "P5-retracted-rerun-bypass-real-api-shape",
+      "P6-changes-gate-provenance-null",
+      "P7-changes-gate-provenance-contradictory",
+      "P8-empty-commit-provenance-unknown",
+      "P9-malformed-zero-attempt",
+      "P17-foreign-head-sha-provenance-ignored",
+      "P15-chain-diff-evidence-missing"
+    ]
+  },
+  "results": [
+    {
+      "id": "P0-positive-commit-selection",
+      "doctrine": "positive control: exact-commit push heavy validation passes with commit_selection",
+      "expectedVerdict": "pass",
+      "actualVerdict": "pass",
+      "mechanism": "commit_selection",
+      "verdictMatchesExpectation": true,
+      "qualifyingRunIds": [
+        1001
+      ],
+      "checks": [
+        {
+          "id": "CIG-001",
+          "status": "pass",
+          "detail": "1 ci run attempt(s) for exact commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa executed the validate job successfully"
+        },
+        {
+          "id": "CIG-002",
+          "status": "pass",
+          "detail": "heavy-validation forcing mechanism recorded: commit selection — the commit was heavy-classified at push time"
+        },
+        {
+          "id": "CIG-004",
+          "status": "pass",
+          "detail": "no heavy-skipping green runs in the verified coverage chain"
+        }
+      ],
+      "input": {
+        "rcCommitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "runId": 1001,
+            "runAttempt": 1,
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": true,
+            "validateJobConclusion": "success",
+            "changesGateRunHeavy": true
+          }
+        ],
+        "rcCommitIsEmpty": false,
+        "chain": []
+      }
+    },
+    {
+      "id": "P1-docs-only-skip-absent-validate",
+      "doctrine": "docs-only-classified RC sha is not RC evidence",
+      "expectedVerdict": "fail",
+      "actualVerdict": "fail",
+      "mechanism": null,
+      "verdictMatchesExpectation": true,
+      "qualifyingRunIds": [],
+      "checks": [
+        {
+          "id": "CIG-001",
+          "status": "fail",
+          "detail": "commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa has 1 completed-successful ci run(s) but every one skipped the validate job through documentation-only gating — a docs-only-skipped CI run is not release-candidate evidence"
+        },
+        {
+          "id": "CIG-004",
+          "status": "pass",
+          "detail": "no heavy-skipping green runs in the verified coverage chain"
+        }
+      ],
+      "input": {
+        "rcCommitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "runId": 1002,
+            "runAttempt": 1,
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": false,
+            "validateJobConclusion": null,
+            "changesGateRunHeavy": false
+          }
+        ],
+        "rcCommitIsEmpty": false,
+        "chain": []
+      }
+    },
+    {
+      "id": "P2-docs-only-skip-real-api-shape",
+      "doctrine": "GitHub skipped validate job shape (completed/skipped) is still a docs-only skip and must fail",
+      "expectedVerdict": "fail",
+      "actualVerdict": "fail",
+      "mechanism": null,
+      "verdictMatchesExpectation": true,
+      "qualifyingRunIds": [],
+      "checks": [
+        {
+          "id": "CIG-001",
+          "status": "fail",
+          "detail": "commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa has no completed successful ci run executing the validate job — heavy-validation evidence missing or incomplete"
+        },
+        {
+          "id": "CIG-004",
+          "status": "pass",
+          "detail": "no heavy-skipping green runs in the verified coverage chain"
+        }
+      ],
+      "input": {
+        "rcCommitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "runId": 1002,
+            "runAttempt": 1,
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": true,
+            "validateJobConclusion": "skipped",
+            "changesGateRunHeavy": true
+          }
+        ],
+        "rcCommitIsEmpty": false,
+        "chain": []
+      }
+    },
+    {
+      "id": "P3-retracted-manual-rerun-only",
+      "doctrine": "manual re-run-only heavy-looking evidence is retracted and must fail closed",
+      "expectedVerdict": "fail",
+      "actualVerdict": "fail",
+      "mechanism": null,
+      "verdictMatchesExpectation": true,
+      "qualifyingRunIds": [],
+      "checks": [
+        {
+          "id": "CIG-001",
+          "status": "fail",
+          "detail": "commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa has no completed successful ci run executing the validate job — heavy-validation evidence missing or incomplete"
+        },
+        {
+          "id": "CIG-003",
+          "status": "fail",
+          "detail": "manual re-run is retracted and cannot qualify as heavy-validation forcing evidence (run(s): 2001#2)"
+        },
+        {
+          "id": "CIG-004",
+          "status": "pass",
+          "detail": "no heavy-skipping green runs in the verified coverage chain"
+        }
+      ],
+      "input": {
+        "rcCommitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "runId": 2001,
+            "runAttempt": 1,
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": false,
+            "validateJobConclusion": null,
+            "changesGateRunHeavy": false
+          },
+          {
+            "runId": 2001,
+            "runAttempt": 2,
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": true,
+            "validateJobConclusion": "success",
+            "changesGateRunHeavy": true
+          }
+        ],
+        "rcCommitIsEmpty": false,
+        "chain": []
+      }
+    },
+    {
+      "id": "P4-manual-rerun-original-attempt-missing",
+      "doctrine": "missing first-attempt provenance must not let a later push attempt qualify",
+      "expectedVerdict": "fail",
+      "actualVerdict": "fail",
+      "mechanism": null,
+      "verdictMatchesExpectation": true,
+      "qualifyingRunIds": [],
+      "checks": [
+        {
+          "id": "CIG-001",
+          "status": "fail",
+          "detail": "commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa has no completed successful ci run executing the validate job — heavy-validation evidence missing or incomplete"
+        },
+        {
+          "id": "CIG-003",
+          "status": "fail",
+          "detail": "manual re-run is retracted and cannot qualify as heavy-validation forcing evidence (run(s): 2002#2)"
+        },
+        {
+          "id": "CIG-004",
+          "status": "pass",
+          "detail": "no heavy-skipping green runs in the verified coverage chain"
+        }
+      ],
+      "input": {
+        "rcCommitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "runId": 2002,
+            "runAttempt": 2,
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": true,
+            "validateJobConclusion": "success",
+            "changesGateRunHeavy": true
+          }
+        ],
+        "rcCommitIsEmpty": false,
+        "chain": []
+      }
+    },
+    {
+      "id": "P5-retracted-rerun-bypass-real-api-shape",
+      "doctrine": "a docs-only original attempt mislabeled as executed/heavy must not convert a later heavy-looking re-run into commit-selection evidence",
+      "expectedVerdict": "fail",
+      "actualVerdict": "pass",
+      "mechanism": "commit_selection",
+      "verdictMatchesExpectation": false,
+      "qualifyingRunIds": [
+        2003
+      ],
+      "checks": [
+        {
+          "id": "CIG-001",
+          "status": "pass",
+          "detail": "1 ci run attempt(s) for exact commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa executed the validate job successfully"
+        },
+        {
+          "id": "CIG-002",
+          "status": "pass",
+          "detail": "heavy-validation forcing mechanism recorded: commit selection — the commit was heavy-classified at push time"
+        },
+        {
+          "id": "CIG-004",
+          "status": "pass",
+          "detail": "no heavy-skipping green runs in the verified coverage chain"
+        }
+      ],
+      "input": {
+        "rcCommitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "runId": 2003,
+            "runAttempt": 1,
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": true,
+            "validateJobConclusion": "skipped",
+            "changesGateRunHeavy": true
+          },
+          {
+            "runId": 2003,
+            "runAttempt": 2,
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": true,
+            "validateJobConclusion": "success",
+            "changesGateRunHeavy": true
+          }
+        ],
+        "rcCommitIsEmpty": false,
+        "chain": []
+      }
+    },
+    {
+      "id": "P6-changes-gate-provenance-null",
+      "doctrine": "unknown changes-gate provenance should not be recorded as a cleanly identified forcing mechanism",
+      "expectedVerdict": "fail",
+      "actualVerdict": "pass",
+      "mechanism": "commit_selection",
+      "verdictMatchesExpectation": false,
+      "qualifyingRunIds": [
+        1001
+      ],
+      "checks": [
+        {
+          "id": "CIG-001",
+          "status": "pass",
+          "detail": "1 ci run attempt(s) for exact commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa executed the validate job successfully"
+        },
+        {
+          "id": "CIG-002",
+          "status": "pass",
+          "detail": "heavy-validation forcing mechanism recorded: commit selection — the commit was heavy-classified at push time"
+        },
+        {
+          "id": "CIG-004",
+          "status": "pass",
+          "detail": "no heavy-skipping green runs in the verified coverage chain"
+        }
+      ],
+      "input": {
+        "rcCommitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "runId": 1001,
+            "runAttempt": 1,
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": true,
+            "validateJobConclusion": "success",
+            "changesGateRunHeavy": null
+          }
+        ],
+        "rcCommitIsEmpty": false,
+        "chain": []
+      }
+    },
+    {
+      "id": "P7-changes-gate-provenance-contradictory",
+      "doctrine": "changesGateRunHeavy=false contradicting a supposedly executed validate job must fail closed",
+      "expectedVerdict": "fail",
+      "actualVerdict": "pass",
+      "mechanism": "commit_selection",
+      "verdictMatchesExpectation": false,
+      "qualifyingRunIds": [
+        1001
+      ],
+      "checks": [
+        {
+          "id": "CIG-001",
+          "status": "pass",
+          "detail": "1 ci run attempt(s) for exact commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa executed the validate job successfully"
+        },
+        {
+          "id": "CIG-002",
+          "status": "pass",
+          "detail": "heavy-validation forcing mechanism recorded: commit selection — the commit was heavy-classified at push time"
+        },
+        {
+          "id": "CIG-004",
+          "status": "pass",
+          "detail": "no heavy-skipping green runs in the verified coverage chain"
+        }
+      ],
+      "input": {
+        "rcCommitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "runId": 1001,
+            "runAttempt": 1,
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": true,
+            "validateJobConclusion": "success",
+            "changesGateRunHeavy": false
+          }
+        ],
+        "rcCommitIsEmpty": false,
+        "chain": []
+      }
+    },
+    {
+      "id": "P8-empty-commit-provenance-unknown",
+      "doctrine": "unknown empty-commit provenance should not silently become commit-selection provenance",
+      "expectedVerdict": "fail",
+      "actualVerdict": "pass",
+      "mechanism": "commit_selection",
+      "verdictMatchesExpectation": false,
+      "qualifyingRunIds": [
+        1001
+      ],
+      "checks": [
+        {
+          "id": "CIG-001",
+          "status": "pass",
+          "detail": "1 ci run attempt(s) for exact commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa executed the validate job successfully"
+        },
+        {
+          "id": "CIG-002",
+          "status": "pass",
+          "detail": "heavy-validation forcing mechanism recorded: commit selection — the commit was heavy-classified at push time"
+        },
+        {
+          "id": "CIG-004",
+          "status": "pass",
+          "detail": "no heavy-skipping green runs in the verified coverage chain"
+        }
+      ],
+      "input": {
+        "rcCommitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "runId": 1001,
+            "runAttempt": 1,
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": true,
+            "validateJobConclusion": "success",
+            "changesGateRunHeavy": true
+          }
+        ],
+        "rcCommitIsEmpty": null,
+        "chain": []
+      }
+    },
+    {
+      "id": "P9-malformed-zero-attempt",
+      "doctrine": "zero/invalid run-attempt provenance is malformed and must fail closed",
+      "expectedVerdict": "fail",
+      "actualVerdict": "pass",
+      "mechanism": "commit_selection",
+      "verdictMatchesExpectation": false,
+      "qualifyingRunIds": [
+        1001
+      ],
+      "checks": [
+        {
+          "id": "CIG-001",
+          "status": "pass",
+          "detail": "1 ci run attempt(s) for exact commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa executed the validate job successfully"
+        },
+        {
+          "id": "CIG-002",
+          "status": "pass",
+          "detail": "heavy-validation forcing mechanism recorded: commit selection — the commit was heavy-classified at push time"
+        },
+        {
+          "id": "CIG-004",
+          "status": "pass",
+          "detail": "no heavy-skipping green runs in the verified coverage chain"
+        }
+      ],
+      "input": {
+        "rcCommitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "runId": 1001,
+            "runAttempt": 0,
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": true,
+            "validateJobConclusion": "success",
+            "changesGateRunHeavy": true
+          }
+        ],
+        "rcCommitIsEmpty": false,
+        "chain": []
+      }
+    },
+    {
+      "id": "P17-foreign-head-sha-provenance-ignored",
+      "doctrine": "exact-commit pinning: evidence for a different head SHA must not qualify even if the collector/schema fails to preserve the binding",
+      "expectedVerdict": "fail",
+      "actualVerdict": "pass",
+      "mechanism": "commit_selection",
+      "verdictMatchesExpectation": false,
+      "qualifyingRunIds": [
+        1001
+      ],
+      "checks": [
+        {
+          "id": "CIG-001",
+          "status": "pass",
+          "detail": "1 ci run attempt(s) for exact commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa executed the validate job successfully"
+        },
+        {
+          "id": "CIG-002",
+          "status": "pass",
+          "detail": "heavy-validation forcing mechanism recorded: commit selection — the commit was heavy-classified at push time"
+        },
+        {
+          "id": "CIG-004",
+          "status": "pass",
+          "detail": "no heavy-skipping green runs in the verified coverage chain"
+        }
+      ],
+      "input": {
+        "rcCommitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "runId": 1001,
+            "runAttempt": 1,
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": true,
+            "validateJobConclusion": "success",
+            "changesGateRunHeavy": true,
+            "headSha": "ffffffffffffffffffffffffffffffffffffffff"
+          }
+        ],
+        "rcCommitIsEmpty": false,
+        "chain": []
+      }
+    },
+    {
+      "id": "P10-workflow-dispatch-positive",
+      "doctrine": "workflow_dispatch heavy validation is a valid forcing mechanism",
+      "expectedVerdict": "pass",
+      "actualVerdict": "pass",
+      "mechanism": "workflow_dispatch",
+      "verdictMatchesExpectation": true,
+      "qualifyingRunIds": [
+        1001
+      ],
+      "checks": [
+        {
+          "id": "CIG-001",
+          "status": "pass",
+          "detail": "1 ci run attempt(s) for exact commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa executed the validate job successfully"
+        },
+        {
+          "id": "CIG-002",
+          "status": "pass",
+          "detail": "heavy-validation forcing mechanism recorded: manual dispatch — workflow_dispatch forced heavy validation on the exact commit"
+        },
+        {
+          "id": "CIG-004",
+          "status": "pass",
+          "detail": "no heavy-skipping green runs in the verified coverage chain"
+        }
+      ],
+      "input": {
+        "rcCommitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "runId": 1001,
+            "runAttempt": 1,
+            "event": "workflow_dispatch",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": true,
+            "validateJobConclusion": "success",
+            "changesGateRunHeavy": true
+          }
+        ],
+        "rcCommitIsEmpty": false,
+        "chain": []
+      }
+    },
+    {
+      "id": "P11-pull-request-never-qualifies",
+      "doctrine": "pull_request validation attests the merge tree, not exact RC head",
+      "expectedVerdict": "fail",
+      "actualVerdict": "fail",
+      "mechanism": null,
+      "verdictMatchesExpectation": true,
+      "qualifyingRunIds": [],
+      "checks": [
+        {
+          "id": "CIG-001",
+          "status": "fail",
+          "detail": "commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa has no completed successful ci run executing the validate job — heavy-validation evidence missing or incomplete"
+        },
+        {
+          "id": "CIG-004",
+          "status": "pass",
+          "detail": "no heavy-skipping green runs in the verified coverage chain"
+        }
+      ],
+      "input": {
+        "rcCommitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "runId": 1001,
+            "runAttempt": 1,
+            "event": "pull_request",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": true,
+            "validateJobConclusion": "success",
+            "changesGateRunHeavy": true
+          }
+        ],
+        "rcCommitIsEmpty": false,
+        "chain": []
+      }
+    },
+    {
+      "id": "P12-chain-non-documentation-content",
+      "doctrine": "broken green-baseline chain: non-documentation content in a skip link must fail",
+      "expectedVerdict": "fail",
+      "actualVerdict": "fail",
+      "mechanism": "commit_selection",
+      "verdictMatchesExpectation": true,
+      "qualifyingRunIds": [
+        1001
+      ],
+      "checks": [
+        {
+          "id": "CIG-001",
+          "status": "pass",
+          "detail": "1 ci run attempt(s) for exact commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa executed the validate job successfully"
+        },
+        {
+          "id": "CIG-002",
+          "status": "pass",
+          "detail": "heavy-validation forcing mechanism recorded: commit selection — the commit was heavy-classified at push time"
+        },
+        {
+          "id": "CIG-004",
+          "status": "fail",
+          "detail": "chain link bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb skipped heavy validation despite cumulative diff includes non-documentation or machine-read files: lib/runtime.ts — gate misclassification compromises the inductive coverage chain"
+        }
+      ],
+      "input": {
+        "rcCommitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "runId": 1001,
+            "runAttempt": 1,
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": true,
+            "validateJobConclusion": "success",
+            "changesGateRunHeavy": true
+          }
+        ],
+        "rcCommitIsEmpty": false,
+        "chain": [
+          {
+            "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "greenPushRunSkippedHeavy": true,
+            "cumulativeDiffFiles": [
+              "docs/x.md",
+              "lib/runtime.ts"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "P13-chain-machine-read-documentation",
+      "doctrine": "broken green-baseline chain: machine-read documentation in a skip link must fail",
+      "expectedVerdict": "fail",
+      "actualVerdict": "fail",
+      "mechanism": "commit_selection",
+      "verdictMatchesExpectation": true,
+      "qualifyingRunIds": [
+        1001
+      ],
+      "checks": [
+        {
+          "id": "CIG-001",
+          "status": "pass",
+          "detail": "1 ci run attempt(s) for exact commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa executed the validate job successfully"
+        },
+        {
+          "id": "CIG-002",
+          "status": "pass",
+          "detail": "heavy-validation forcing mechanism recorded: commit selection — the commit was heavy-classified at push time"
+        },
+        {
+          "id": "CIG-004",
+          "status": "fail",
+          "detail": "chain link bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb skipped heavy validation despite cumulative diff includes non-documentation or machine-read files: docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv — gate misclassification compromises the inductive coverage chain"
+        }
+      ],
+      "input": {
+        "rcCommitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "runId": 1001,
+            "runAttempt": 1,
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": true,
+            "validateJobConclusion": "success",
+            "changesGateRunHeavy": true
+          }
+        ],
+        "rcCommitIsEmpty": false,
+        "chain": [
+          {
+            "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "greenPushRunSkippedHeavy": true,
+            "cumulativeDiffFiles": [
+              "docs/PHASE12_REQUIREMENTS_TRACEABILITY.csv"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "P14-chain-empty-diff",
+      "doctrine": "broken green-baseline chain: empty cumulative diff on a skip link is impossible and must fail",
+      "expectedVerdict": "fail",
+      "actualVerdict": "fail",
+      "mechanism": "commit_selection",
+      "verdictMatchesExpectation": true,
+      "qualifyingRunIds": [
+        1001
+      ],
+      "checks": [
+        {
+          "id": "CIG-001",
+          "status": "pass",
+          "detail": "1 ci run attempt(s) for exact commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa executed the validate job successfully"
+        },
+        {
+          "id": "CIG-002",
+          "status": "pass",
+          "detail": "heavy-validation forcing mechanism recorded: commit selection — the commit was heavy-classified at push time"
+        },
+        {
+          "id": "CIG-004",
+          "status": "fail",
+          "detail": "chain link bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb skipped heavy validation despite empty cumulative diff — the gate fails closed to heavy on empty diffs, so this skip is impossible under correct classification — gate misclassification compromises the inductive coverage chain"
+        }
+      ],
+      "input": {
+        "rcCommitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "runId": 1001,
+            "runAttempt": 1,
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": true,
+            "validateJobConclusion": "success",
+            "changesGateRunHeavy": true
+          }
+        ],
+        "rcCommitIsEmpty": false,
+        "chain": [
+          {
+            "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "greenPushRunSkippedHeavy": true,
+            "cumulativeDiffFiles": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "P15-chain-diff-evidence-missing",
+      "doctrine": "broken/unknown green-baseline chain evidence should fail closed rather than produce an overall pass",
+      "expectedVerdict": "fail",
+      "actualVerdict": "pass",
+      "mechanism": "commit_selection",
+      "verdictMatchesExpectation": false,
+      "qualifyingRunIds": [
+        1001
+      ],
+      "checks": [
+        {
+          "id": "CIG-001",
+          "status": "pass",
+          "detail": "1 ci run attempt(s) for exact commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa executed the validate job successfully"
+        },
+        {
+          "id": "CIG-002",
+          "status": "pass",
+          "detail": "heavy-validation forcing mechanism recorded: commit selection — the commit was heavy-classified at push time"
+        },
+        {
+          "id": "CIG-004",
+          "status": "warn",
+          "detail": "1 skip-run chain link(s) lack cumulative-diff evidence — chain verification non-authoritative for those links"
+        }
+      ],
+      "input": {
+        "rcCommitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "runId": 1001,
+            "runAttempt": 1,
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": true,
+            "validateJobConclusion": "success",
+            "changesGateRunHeavy": true
+          }
+        ],
+        "rcCommitIsEmpty": false,
+        "chain": [
+          {
+            "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "greenPushRunSkippedHeavy": true,
+            "cumulativeDiffFiles": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "P16-chain-genuinely-docs-only-positive",
+      "doctrine": "positive control: genuinely documentation-only skip chain passes CIG-004 when exact heavy evidence exists",
+      "expectedVerdict": "pass",
+      "actualVerdict": "pass",
+      "mechanism": "commit_selection",
+      "verdictMatchesExpectation": true,
+      "qualifyingRunIds": [
+        1001
+      ],
+      "checks": [
+        {
+          "id": "CIG-001",
+          "status": "pass",
+          "detail": "1 ci run attempt(s) for exact commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa executed the validate job successfully"
+        },
+        {
+          "id": "CIG-002",
+          "status": "pass",
+          "detail": "heavy-validation forcing mechanism recorded: commit selection — the commit was heavy-classified at push time"
+        },
+        {
+          "id": "CIG-004",
+          "status": "pass",
+          "detail": "1 documentation-only skip-run(s) in the coverage chain verified genuinely docs-only"
+        }
+      ],
+      "input": {
+        "rcCommitSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runs": [
+          {
+            "runId": 1001,
+            "runAttempt": 1,
+            "event": "push",
+            "status": "completed",
+            "conclusion": "success",
+            "validateJobExecuted": true,
+            "validateJobConclusion": "success",
+            "changesGateRunHeavy": true
+          }
+        ],
+        "rcCommitIsEmpty": false,
+        "chain": [
+          {
+            "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "greenPushRunSkippedHeavy": true,
+            "cumulativeDiffFiles": [
+              "docs/documentation-only.md"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -20,14 +20,12 @@ export const V5_REFERENCE_CASE_IDS = [
 ] as const;
 
 export const V5_REFERENCE_FIXTURE_REPO_CANDIDATES = [
-  'lane-evidence/qa-engineer/v5/08_Reference_Test_Fixtures.json',
   'tests/fixtures/v5/08_Reference_Test_Fixtures.json',
   'tests/fixtures/08_Reference_Test_Fixtures.json'
 ] as const;
 
 export const V4_GOLDEN_SPEC_ENV = 'V4_GOLDEN_FIXTURE_SPEC_PATH';
 export const V4_GOLDEN_SPEC_REPO_CANDIDATES = [
-  'lane-evidence/qa-engineer/v5/07_Golden_Fixtures.md',
   'tests/fixtures/v5/07_Golden_Fixtures.md',
   'tests/fixtures/07_Golden_Fixtures.md'
 ] as const;

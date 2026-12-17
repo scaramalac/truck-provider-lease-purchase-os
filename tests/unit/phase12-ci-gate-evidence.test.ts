@@ -259,7 +259,7 @@ describe('phase12 CI-gate evidence evaluation', () => {
   });
 
   it('release-tester adversarial probe suite matches doctrine under the v2 provenance schema', () => {
-    const artifact = JSON.parse(readFileSync(path.join(process.cwd(), 'lane-evidence/release-tester/adversarial-probes.json'), 'utf8')) as {
+    const artifact = JSON.parse(readFileSync(path.join(process.cwd(), 'tests/fixtures/certification/adversarial-probes.json'), 'utf8')) as {
       results: {
         id: string;
         expectedVerdict: 'pass' | 'fail';

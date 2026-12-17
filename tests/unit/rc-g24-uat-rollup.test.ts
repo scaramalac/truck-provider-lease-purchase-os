@@ -1168,7 +1168,7 @@ describe('rc-g24 inventory-drift guard', () => {
 
   it('canon eg-meta.json covers exactly EG-01..EG-37 with no drift', () => {
     const egMeta = JSON.parse(
-      readFileSync(path.join(repoRoot, 'lane-evidence', 'atlas', 'uat-execution', 'harness', 'eg-meta.json'), 'utf8')
+      readFileSync(path.join(repoRoot, 'tests', 'fixtures', 'certification', 'eg-meta.json'), 'utf8')
     ) as Array<{ id: string; effect: string; docs: string[] }>;
     expect(egMeta.map((entry) => entry.id)).toEqual([...EG_SCRIPT_IDS]);
     for (const entry of egMeta) {

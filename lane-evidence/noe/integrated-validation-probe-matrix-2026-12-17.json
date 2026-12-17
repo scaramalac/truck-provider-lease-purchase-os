@@ -189,8 +189,8 @@
       "id": "product-evidence-surface-separation",
       "class": "provenance/surface",
       "required": true,
-      "positiveControl": "release-candidate product tree contains zero lane-evidence paths and no product runtime/test/build input depends on lane-evidence paths; exact pre-merge integration evidence tip is preserved by immutable archive/ref; extraction manifest and evidence-ref SHA reconcile to merge evidence; lane evidence continuation remains on integration only per CTO main-surface ruling 70727c4",
-      "negativeControl": "any lane-evidence path in main tree, product test/build/runtime dependency on lane-evidence input, missing archive provenance, evidence continuation attempted on main, or public-artifact scan failure fails closed",
+      "positiveControl": "release-candidate product tree contains zero lane-evidence paths and product/evidence dependency scanner reports zero unallowlisted imports, filesystem reads, or fixture candidates; no product runtime/test/build input depends on lane-evidence paths; exact pre-merge integration evidence tip is preserved by immutable archive/ref; extraction manifest and evidence-ref SHA reconcile to merge evidence; lane evidence continuation remains on integration only per CTO main-surface ruling 70727c4",
+      "negativeControl": "any lane-evidence path in main tree, scanner finding outside the explicit certification-consumer allowlist, product test/build/runtime dependency on lane-evidence input, missing archive provenance, evidence continuation attempted on main, or public-artifact scan failure fails closed",
       "artifactKey": "productEvidenceSurfaceSeparation"
     },
     {
@@ -460,5 +460,11 @@
     "implemented": "evaluator now requires externally supplied expected candidate SHA/tree hash, compares them to pack identity, requires provenance.externalCandidateInput matching those inputs, and enforces checkout-state schema/dirty-worktree fail-closed semantics",
     "remaining": "collector must populate these fields from real git evidence; CLI/CI must pass CTO-designated candidate identity; independent exact-candidate execution remains required",
     "requiredOwner": "Release Tester collector/CLI/evaluator integration"
+  },
+  "evidenceDependencyScan20261217": {
+    "status": "implemented and clean at authoring tree; exact-candidate execution still required",
+    "scanner": "scripts/evidence-dependency-scan.ts",
+    "currentResult": "findingCount 0",
+    "allowlistBoundary": "certification/evidence tools only; each entry requires explicit justification and independent security review"
   }
 }
