@@ -23,3 +23,4 @@
 2026-12-17T19:31Z batch-assembly-runbook status=published preparer=release-tester hard-gates=arman-cn4-second-pass+sweep-pair-pass+matrix-companion-second-pass staging=single-branch exact-order+byte-restore dual-prelanding-pass-required no-deferred-items
 2026-12-17T19:33Z batch-gate-board status=published evidence=batch-gate-status-2026-12-17.md critical=arman-second-pass+sweep-pair-review+matrix-companion-second-review then staging
 2026-12-17T19:33Z timestamp-erratum status=corrected several manual headings had future estimates (runbook/gate-board/companion-audit); content unchanged; use actual date -u going forward
+2026-12-17T19:45Z gatec-registry-repin status=batch-candidate-packaged patch=d2b7684f06cbf67593b70259ac8c07964cfbeee55a6128f0efcfb8373683f2f6; scratch composition exposed 9 stale SQL hash pins from synthetic sweep; exact re-pin restores focused nonproduction+matrix+rollup 98/98 and typecheck green; independent review required
