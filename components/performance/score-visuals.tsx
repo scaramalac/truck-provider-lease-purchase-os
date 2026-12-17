@@ -121,6 +121,32 @@ export function PerformanceCategoryBar({ label, score, weight, color, detail }: 
   </div>;
 }
 
+
+export function PerformanceRadarChart({ values }: { values: { category: PerformanceCategory; score: number | null }[] }) {
+  const center = 110;
+  const maxRadius = 78;
+  const axisStep = 360 / values.length;
+  const pointFor = (index: number, ratio: number) => polar(center, maxRadius * ratio, index * axisStep);
+  const polygon = values.map((value, index) => pointFor(index, Math.max(0, Math.min(1, (value.score ?? 0) / 100)))).join(' ');
+  const rings = [0.25, 0.5, 0.75, 1];
+  return <div className="min-w-0">
+    <svg viewBox="0 0 220 220" role="img" aria-label="Fleet seven-category radar chart" className="mx-auto h-64 w-full max-w-sm">
+      {rings.map((ring) => <polygon key={ring} points={values.map((_, index) => pointFor(index, ring)).join(' ')} fill="none" stroke="rgb(var(--color-border))" strokeWidth="1" />)}
+      {values.map((value, index) => {
+        const end = pointFor(index, 1).split(' ').map(Number);
+        const labelPoint = pointFor(index, 1.16).split(' ').map(Number);
+        return <g key={value.category}>
+          <line x1={center} y1={center} x2={end[0]} y2={end[1]} stroke="rgb(var(--color-border))" strokeWidth="1" />
+          <text x={labelPoint[0]} y={labelPoint[1]} textAnchor="middle" className="fill-current opacity-70" style={{ fontSize: 9, fontWeight: 650 }}>{categoryLabels[value.category].replace('Professional conduct', 'Conduct').replace('Revenue/Productivity', 'Revenue')}</text>
+        </g>;
+      })}
+      {values.every((value) => value.score !== null) ? <polygon points={polygon} fill="#2563EB" fillOpacity=".24" stroke="#2563EB" strokeWidth="3" strokeLinejoin="round" /> : null}
+      {values.map((value, index) => value.score === null ? null : <circle key={`${value.category}-point`} cx={Number(pointFor(index, value.score / 100).split(' ')[0])} cy={Number(pointFor(index, value.score / 100).split(' ')[1])} r="4" fill={performanceCategoryColors[value.category]} stroke="rgb(var(--color-card))" strokeWidth="1.5" />)}
+    </svg>
+    <div className="sr-only">Fleet category radar values: {values.map((value) => `${categoryLabels[value.category]}: ${value.score === null ? 'insufficient data' : value.score.toFixed(1)}`).join('; ')}</div>
+  </div>;
+}
+
 export function PerformanceTrendChart({ points }: { points: { label: string; score: number | null; coverage: number }[] }) {
   const width = 640;
   const height = 180;

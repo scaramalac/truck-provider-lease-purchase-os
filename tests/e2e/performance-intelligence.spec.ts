@@ -39,7 +39,7 @@ async function expectNoSeriousAxe(page: Page) {
 }
 
 async function expectNoHorizontalOverflow(page: Page) {
-  await page.waitForLoadState('networkidle');
+  await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => undefined);
   const measurement = await page.evaluate(() => ({
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     offenders: Array.from(document.querySelectorAll('body *')).map((element) => {
@@ -85,7 +85,7 @@ test('management performance command center, immutable scorecard, policy workspa
   await page.goto('/performance/policy');
   await expect(page.getByRole('heading', { name: 'Performance policy workspace' })).toBeVisible();
   await expect(page.getByText('Production operational activation remains blocked')).toBeVisible();
-  await expect(page.getByText('Weighted roadside violations')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Editable performance metric' }).getByText('Weighted roadside violations')).toBeVisible();
   await page.getByLabel('Draft effective date').fill('2027-01-01');
   await page.getByRole('button', { name: 'Create immutable-review draft' }).click();
   await expect(page.getByText('draft', { exact: true }).first()).toBeVisible();
@@ -117,6 +117,13 @@ test('contractor performance portal is mobile-first, transparent and supports pr
   await expect(page.getByText('Your protections')).toBeVisible();
   await expect(page.getByText(/No automatic deduction, termination, repossession/i)).toBeVisible();
   await expect(page.getByText(/planned home time, legally required rest/i).first()).toBeVisible();
+  const report = await page.context().request.get('/api/portal/performance-report.pdf');
+  expect(report.status()).toBe(200);
+  expect(report.headers()['content-type']).toContain('application/pdf');
+  expect((await report.body()).subarray(0, 4).toString()).toBe('%PDF');
+  const unauthorizedFleetExport = await page.context().request.get('/api/reports/performance.csv', { maxRedirects: 0 });
+  expect(unauthorizedFleetExport.status()).not.toBe(200);
+  expect(unauthorizedFleetExport.headers()['content-type'] ?? '').not.toContain('text/csv');
   await expectNoHorizontalOverflow(page);
   await expectNoSeriousAxe(page);
 
@@ -129,7 +136,7 @@ test('contractor performance portal is mobile-first, transparent and supports pr
 });
 
 test('contractor cannot open management performance command center', async ({ page }) => {
-  await signIn(page, 'synthetic.contractor1@example.invalid', /\/portal/);
+  await signIn(page, 'synthetic.performance.contractor1@example.invalid', /\/portal/);
   await page.goto('/performance');
   await page.waitForURL(/\/portal/);
   await expect(page.getByRole('heading', { name: 'Contractor Portal' })).toBeVisible();

@@ -26,8 +26,6 @@ type ScenarioProfile = {
   deadheadRate: number;
   paymentTimeliness: number;
   overdueRate: number;
-  breachRate: number;
-  dishonestyRate: number;
   telematicsOutage?: boolean;
   insufficient?: boolean;
   companyDriver?: boolean;
@@ -54,8 +52,6 @@ const baseline: ScenarioProfile = {
   deadheadRate: 11,
   paymentTimeliness: 98,
   overdueRate: 0,
-  breachRate: 0,
-  dishonestyRate: 0
 };
 
 function sha256(value: unknown) {
@@ -142,6 +138,12 @@ function scenarioProfile(index: number, monthIndex: number): ScenarioProfile {
     case 20:
       Object.assign(profile, { revenueAttainment: 101, rpmAttainment: 99, paymentTimeliness: 96, roadsideRate: 0.7 });
       break;
+    case 21:
+      Object.assign(profile, { revenueAttainment: 91, paymentTimeliness: 93 });
+      break;
+    case 22:
+      Object.assign(profile, { revenueAttainment: 89, paymentTimeliness: 94 });
+      break;
     default: {
       const variation = (index % 5) * 0.15;
       Object.assign(profile, {
@@ -217,20 +219,27 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
 
   const contractorIds: string[] = [];
   for (let index = 1; index <= 30; index += 1) {
+    const tenureStart = index % 3 === 0 ? '2023-06-01T12:00:00Z' : index % 3 === 1 ? '2025-06-01T12:00:00Z' : '2026-06-01T12:00:00Z';
     const contractor = await db.query<{ id: string }>(
-      `insert into contractors(organization_id,legal_name,email,status,synthetic)
-       values($1,$2,$3,'active',true)
-       on conflict(organization_id,legal_name) do update set email=excluded.email,status='active' returning id`,
-      [organizationId, `Synthetic Performance Contractor ${String(index).padStart(2, '0')} LLC`, `synthetic.performance.contractor${index}@example.invalid`]
+      `insert into contractors(organization_id,legal_name,email,status,activated_at,synthetic)
+       values($1,$2,$3,'active',$4,true)
+       on conflict(organization_id,legal_name) do update set email=excluded.email,status='active',activated_at=excluded.activated_at returning id`,
+      [organizationId, `Synthetic Performance Contractor ${String(index).padStart(2, '0')} LLC`, `synthetic.performance.contractor${index}@example.invalid`, tenureStart]
     );
     contractorIds.push(contractor.rows[0]!.id);
     for (const unitType of ['tractor', 'trailer'] as const) {
       const prefix = unitType === 'tractor' ? 'TR-P10' : 'TL-P10';
-      await db.query(
+      const unit = await db.query<{ id: string }>(
         `insert into equipment_units(organization_id,unit_type,unit_number,vin,model_year,make,model,status,synthetic)
          values($1,$2,$3,$4,2022,'Synthetic Performance','Flatbed Fleet','assigned',true)
          on conflict(organization_id,unit_number) do update set status='assigned' returning id`,
         [organizationId, unitType, `${prefix}-${String(index).padStart(2, '0')}`, `SYNP10${unitType === 'tractor' ? 'TR' : 'TL'}${String(index).padStart(8, '0')}`]
+      );
+      await db.query(
+        `insert into equipment_assignments(organization_id,equipment_unit_id,contractor_id,status,assigned_at,assignment_reason)
+         select $1,$2,$3,'active',timestamptz '2025-12-01 00:00:00+00','synthetic performance fleet assignment'
+         where not exists(select 1 from equipment_assignments where organization_id=$1 and equipment_unit_id=$2 and contractor_id=$3 and status='active')`,
+        [organizationId, unit.rows[0]!.id, contractor.rows[0]!.id]
       );
     }
   }
@@ -267,6 +276,7 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
   const availabilityRows: unknown[][] = [];
   const complianceRecordRows: unknown[][] = [];
   const complaintRows: unknown[][] = [];
+  const settlementRows: unknown[][] = [];
 
   const pushObservation = (
     subjectType: 'driver' | 'contractor',
@@ -279,13 +289,14 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
     confidence = 'complete',
     applicable = true,
     derivationMethod: string,
-    exclusionReason: string | null = null
+    exclusionReason: string | null = null,
+    sourceReferences: unknown[] | null = null
   ) => {
     const derivationHash = sha256({ subjectType, contractorId, driverId, metricCode, period, numerator, denominator, confidence, applicable, derivationMethod });
     observationRows.push([
       organizationId, contractorId, driverId, subjectType, metricCode, 'calendar_month', period.start, period.end,
       numerator, denominator, confidence, applicable, exclusionReason,
-      JSON.stringify([{ source: 'synthetic_performance_fixture', method: derivationMethod }]), derivationMethod, derivationHash, true
+      JSON.stringify(sourceReferences ?? [{ source: 'synthetic_performance_fixture', method: derivationMethod }]), derivationMethod, derivationHash, true
     ]);
   };
 
@@ -303,6 +314,8 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
       const activeWeeks = inactiveNew ? 0 : contractorIndexNumber === 5 && monthIndex === 7 ? 2.2 : 4.2;
       const paymentObligations = inactiveNew ? 0 : 4;
       const missingTelematics = Boolean(profile.telematicsOutage);
+      const verifiedMaterialBreachCount = contractorIndexNumber === 21 && [2,7].includes(monthIndex) ? 1 : 0;
+      const verifiedDishonestyCount = contractorIndexNumber === 22 && [3,8].includes(monthIndex) ? 1 : 0;
 
       const valuesFor = (subjectType: 'driver' | 'contractor', driverId: string | null, driverSequence = 1) => {
         const driverVariation = driverSequence === 1 ? 0 : driverSequence === 2 ? 0.4 : -0.2;
@@ -329,14 +342,20 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
           controllable_deadhead_rate: { numerator: profile.deadheadRate * monitoredMiles / 100, denominator: monitoredMiles, applicable: applicableBusinessMetrics },
           payment_timeliness_rate: { numerator: profile.paymentTimeliness * paymentObligations / 100, denominator: paymentObligations, applicable: applicableBusinessMetrics },
           material_overdue_balance_rate: { numerator: profile.overdueRate * paymentObligations / 100, denominator: paymentObligations, applicable: applicableBusinessMetrics },
-          material_contract_breach_weighted: { numerator: profile.breachRate * completedLoads / 100, denominator: completedLoads },
-          dishonesty_unauthorized_conduct_weighted: { numerator: profile.dishonestyRate * completedLoads / 100, denominator: completedLoads }
+          material_contract_breach_weighted: { numerator: subjectType === 'contractor' ? verifiedMaterialBreachCount : 0, denominator: completedLoads },
+          dishonesty_unauthorized_conduct_weighted: { numerator: subjectType === 'contractor' ? verifiedDishonestyCount : 0, denominator: completedLoads }
         };
         for (const code of metricCodes) {
           const value = metricValues[code];
           if (!value) continue;
           const notApplicable = value.applicable === false || inactiveNew;
-          pushObservation(subjectType, contractorId, driverId, code, period, value.numerator, value.denominator, notApplicable ? 'not_applicable' : value.confidence ?? 'complete', !notApplicable, `synthetic_fixture_${suffix}`, notApplicable ? 'not active/applicable in this synthetic period' : value.exclusion ?? null);
+          const objectiveConductKey = code === 'material_contract_breach_weighted' && subjectType === 'contractor' && verifiedMaterialBreachCount > 0
+            ? `SYN-P10-CONDUCT-BREACH-${contractorIndexNumber}-${period.label}`
+            : code === 'dishonesty_unauthorized_conduct_weighted' && subjectType === 'contractor' && verifiedDishonestyCount > 0
+              ? `SYN-P10-CONDUCT-DISHONESTY-${contractorIndexNumber}-${period.label}`
+              : null;
+          const sourceReferences = objectiveConductKey ? [{ source: 'performance_canonical_events', canonicalKey: objectiveConductKey, method: 'verified_objective_incident_count' }] : null;
+          pushObservation(subjectType, contractorId, driverId, code, period, value.numerator, value.denominator, notApplicable ? 'not_applicable' : value.confidence ?? 'complete', !notApplicable, `synthetic_fixture_${suffix}`, notApplicable ? 'not active/applicable in this synthetic period' : value.exclusion ?? null, sourceReferences);
         }
       };
 
@@ -362,6 +381,13 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
         obligationRows.push([organizationId, contractorId, null, null, 'equipment_installment', `${period.start.slice(0, 8)}${String(dueDay).padStart(2, '0')}`, 65000, status === 'paid_on_time' ? 65000 : 0, status === 'paid_on_time' ? `${period.start}T12:00:00Z` : null, 0, status, status === 'deferred_approved' ? 'approved synthetic deferral excluded' : status === 'carrier_error' ? 'incorrect settlement deduction excluded' : null, status !== 'carrier_error', status !== 'deferred_approved' && status !== 'carrier_error' && status !== 'not_contractually_due', true]);
       }
 
+      if (!inactiveNew && !profile.companyDriver) {
+        const grossCents = Math.round(12000 * activeWeeks * (profile.revenueAttainment / 100) * 100);
+        const compensationCents = Math.round(grossCents * 0.8);
+        const deductionsCents = Math.round(compensationCents * 0.12);
+        settlementRows.push([organizationId, contractorId, null, period.start, period.end, 'posted', grossCents, 0, compensationCents, deductionsCents, compensationCents - deductionsCents, 'synthetic_performance_fixture', `SYN-P10-SETTLEMENT-${contractorIndexNumber}-${period.label}`, true]);
+      }
+
       for (let load = 1; load <= 2; load += 1) {
         const response = contractorIndexNumber === 6 && load === 2 ? 'declined' : contractorIndexNumber === 7 && load === 2 ? 'safety_refusal' : 'accepted';
         const outcome = response === 'accepted' ? 'completed' : response === 'safety_refusal' ? 'excluded' : 'pending';
@@ -384,6 +410,12 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
       }
       if (contractorIndexNumber === 7 && monthIndex === 4) {
         canonicalRows.push([organizationId, contractorId, drivers[0]?.driverId ?? null, null, `SYN-P10-PROTECTED-${contractorIndexNumber}-${period.label}`, 'unsafe_load_refusal', 'protected', `${period.start}T09:00:00Z`, null, null, 'minor', 1, 'protected_or_excluded', 0, 'not_applicable', 'not_applicable', 'none', false, 'PROTECTED_SAFETY_REFUSAL', 'Synthetic protected unsafe-load refusal; no adverse scoring', '{}', true]);
+      }
+      if (contractorIndexNumber === 21 && [2,7].includes(monthIndex)) {
+        canonicalRows.push([organizationId, contractorId, null, null, `SYN-P10-CONDUCT-BREACH-${contractorIndexNumber}-${period.label}`, 'material_contract_breach', 'conduct', `${period.start}T13:00:00Z`, null, null, 'serious', 6, 'verified_attributable', 100, 'contractor', 'preventable', 'none', true, 'PERF_MATERIAL_CONTRACT_BREACH', 'Synthetic verified material contract breach supported by documented review evidence', JSON.stringify({ objectiveEvidenceRequired: true, evidenceType: 'documented_contract_review' }), true]);
+      }
+      if (contractorIndexNumber === 22 && [3,8].includes(monthIndex)) {
+        canonicalRows.push([organizationId, contractorId, null, null, `SYN-P10-CONDUCT-DISHONESTY-${contractorIndexNumber}-${period.label}`, 'dishonesty_unauthorized_conduct', 'conduct', `${period.start}T13:30:00Z`, null, null, 'critical', 10, 'verified_attributable', 100, 'contractor', 'preventable', 'none', true, 'PERF_VERIFIED_DISHONESTY_UNAUTHORIZED_CONDUCT', 'Synthetic verified dishonesty or unauthorized conduct supported by documented investigation evidence', JSON.stringify({ objectiveEvidenceRequired: true, evidenceType: 'documented_investigation' }), true]);
       }
       if (!inactiveNew) {
         if ((contractorIndexNumber + monthIndex) % 3 === 0) {
@@ -424,12 +456,35 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
     return [org, contractor, driver, requirementIdByCode.get(String(requirementCode)), null, dueAt, completedAt, status, exemption ? `synthetic evidence for ${requirementCode}` : 'synthetic verified evidence', exemption, systemAvailability, verification, scoringIncluded, synthetic];
   }).filter((row) => row[3]);
 
+  await batchInsert(db, 'performance_alert_rules', ['organization_id','code','name','rule_type','threshold','comparison','severity','enabled','population_type','configuration','synthetic'], [
+    [organizationId,'P10-SAFETY-GATE','Verified safety gate review','safety_gate',1,'gte','critical',true,'independent_contractor',JSON.stringify({ syntheticOnly: true, noAutomaticAdverseAction: true }),true],
+    [organizationId,'P10-LOW-COVERAGE','Reduced score data coverage','data_quality',85,'lte','warning',true,'independent_contractor',JSON.stringify({ syntheticOnly: true }),true],
+    [organizationId,'P10-OVERDUE-OBLIGATION','Material overdue obligation evidence','overdue_obligation',1,'gte','warning',true,'independent_contractor',JSON.stringify({ syntheticOnly: true, manualReviewRequired: true }),true],
+    [organizationId,'P10-REPEAT-EQUIPMENT','Repeat attributable equipment incidents','equipment_repeat',2,'gte','warning',true,'independent_contractor',JSON.stringify({ syntheticOnly: true }),true]
+  ], 10);
+
   await batchInsert(db, 'performance_metric_observations', ['organization_id','contractor_id','driver_id','subject_type','metric_code','period_type','period_start','period_end','numerator','denominator','confidence_status','applicable','exclusion_reason','source_references','derivation_method','derivation_hash','synthetic'], observationRows, 200);
   await batchInsert(db, 'performance_exposure_records', ['organization_id','contractor_id','driver_id','period_start','period_end','exposure_type','exposure_value','eligible_exposure_value','source_type','confidence_status','outage_or_exclusion_reason','synthetic'], exposureRows, 250);
   await batchInsert(db, 'performance_availability_records', ['organization_id','contractor_id','driver_id','availability_date','status','accepted_commitment_reference','scoring_treatment','notes','synthetic'], availabilityRows, 200);
+  await db.query(
+    `update settlement_statements set status='void'
+     where organization_id=$1 and synthetic=true and source_type='synthetic_performance_fixture' and source_reference like 'SYN-P10-SETTLEMENT-CORRECTED-%' and status='posted'`
+  , [organizationId]);
+  await batchInsert(db, 'settlement_statements', ['organization_id','contractor_id','contract_instance_id','period_start','period_end','status','gross_linehaul_cents','accessorial_pass_through_cents','contractor_compensation_cents','total_deductions_cents','net_settlement_cents','source_type','source_reference','synthetic'], settlementRows, 200);
+  for (const row of settlementRows) {
+    await db.query(
+      `update settlement_statements
+       set status='posted',gross_linehaul_cents=$4,accessorial_pass_through_cents=$5,contractor_compensation_cents=$6,total_deductions_cents=$7,net_settlement_cents=$8
+       where organization_id=$1 and contractor_id=$2 and period_start=$3::date and source_type='synthetic_performance_fixture' and source_reference=$9 and synthetic=true`,
+      [row[0], row[1], row[3], row[6], row[7], row[8], row[9], row[10], row[12]]
+    );
+  }
   await batchInsert(db, 'performance_financial_obligations', ['organization_id','contractor_id','purchase_schedule_installment_id','settlement_statement_id','obligation_type','due_date','amount_due_cents','amount_paid_cents','paid_at','grace_period_days','status','exclusion_reason','attributable_to_contractor','scoring_included','synthetic'], obligationRows, 250);
   await batchInsert(db, 'performance_load_offers', ['organization_id','contractor_id','driver_id','canonical_event_id','external_load_reference','offered_at','response_at','offer_expires_at','freight_rate_cents','loaded_miles','estimated_deadhead_miles','commodity','pickup_window_start','pickup_window_end','delivery_window_start','delivery_window_end','equipment_requirements','tarping_required','permits_required','response_status','outcome_status','responsibility_type','noncompletion_reason','protected_reason','synthetic'], loadRows, 200);
   await batchInsert(db, 'performance_canonical_events', ['organization_id','contractor_id','driver_id','equipment_unit_id','canonical_key','event_type','event_category','occurred_at','generalized_location','shipment_reference','severity','severity_weight','attribution_status','attribution_percent','responsible_party_type','preventability_status','safety_gate_level','scoring_included','primary_reason_code','description','metadata','synthetic'], canonicalRows, 100);
+  const conductEvents = await db.query<{ id: string; contractor_id: string; canonical_key: string; occurred_at: string }>(`select id,contractor_id,canonical_key,occurred_at::text from performance_canonical_events where organization_id=$1 and canonical_key like 'SYN-P10-CONDUCT-%'`, [organizationId]);
+  await batchInsert(db, 'performance_event_source_records', ['organization_id','contractor_id','canonical_event_id','source_type','source_identifier','occurred_at','provider','payload_hash','data_quality_status','permissible_use_status','payload_summary','synthetic'],
+    conductEvents.rows.map((event) => [organizationId,event.contractor_id,event.id,'manual_review',`${event.canonical_key}-REVIEW`,event.occurred_at,'synthetic-compliance-review',sha256(`${event.canonical_key}-objective-evidence`),'complete','approved_operational_synthetic',JSON.stringify({ objectiveEvidence: 'documented synthetic investigation; unverified allegations excluded' }),true]), 20);
   await batchInsert(db, 'performance_telematics_events', ['organization_id','contractor_id','driver_id','equipment_unit_id','canonical_event_id','provider','source_identifier','occurred_at','event_type','severity','magnitude','duration_seconds','posted_speed_mph','observed_speed_mph','speed_limit_confidence','gps_accuracy_meters','operational_status','generalized_location','data_quality_status','metadata','synthetic'], telematicsRows, 100);
   await batchInsert(db, 'performance_compliance_records', ['organization_id','contractor_id','driver_id','requirement_id','canonical_event_id','due_at','completed_at','status','evidence_summary','exemption_reason','system_availability_status','verification_status','scoring_included','synthetic'], complianceInsertRows, 200);
   await batchInsert(db, 'performance_complaints', ['organization_id','contractor_id','driver_id','canonical_event_id','complaint_direction','complaint_source','shipment_reference','complaint_date','category','allegation','supporting_evidence','contractor_response','responsible_party_type','investigation_status','severity','resolution','corrective_action','appeal_status','scoring_included','synthetic'], complaintRows, 100);
@@ -503,6 +558,41 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
   }
 
   const calculation = await calculatePerformanceSnapshots(db, organizationId, { periodType: 'calendar_month' });
+  const safetyRule = await db.query<{ id: string }>(`select id from performance_alert_rules where organization_id=$1 and code='P10-SAFETY-GATE'`, [organizationId]);
+  const coverageRule = await db.query<{ id: string }>(`select id from performance_alert_rules where organization_id=$1 and code='P10-LOW-COVERAGE'`, [organizationId]);
+  const overdueRule = await db.query<{ id: string }>(`select id from performance_alert_rules where organization_id=$1 and code='P10-OVERDUE-OBLIGATION'`, [organizationId]);
+  const equipmentRule = await db.query<{ id: string }>(`select id from performance_alert_rules where organization_id=$1 and code='P10-REPEAT-EQUIPMENT'`, [organizationId]);
+  const latestPeriod = await db.query<{ period_end: string }>(`select max(period_end)::text period_end from performance_score_snapshots where organization_id=$1 and subject_type='contractor'`, [organizationId]);
+  if (safetyRule.rows[0] && coverageRule.rows[0] && overdueRule.rows[0] && equipmentRule.rows[0] && latestPeriod.rows[0]?.period_end) {
+    await db.query(
+      `insert into performance_alert_events(organization_id,alert_rule_id,contractor_id,driver_id,dedupe_key,severity,title,detail,status,synthetic)
+       select ss.organization_id,$2,ss.contractor_id,null,'safety-' || ss.id::text,'critical','Verified safety gate review required','Synthetic immutable snapshot is capped by verified safety evidence. Human investigation and protected-process review are mandatory; no automatic adverse action is authorized.','open',true
+       from performance_score_snapshots ss where ss.organization_id=$1 and ss.subject_type='contractor' and ss.period_end=$3::date and ss.rating_status='safety_review_required'
+       on conflict do nothing`,
+      [organizationId, safetyRule.rows[0].id, latestPeriod.rows[0].period_end]
+    );
+    await db.query(
+      `insert into performance_alert_events(organization_id,alert_rule_id,contractor_id,driver_id,dedupe_key,severity,title,detail,status,synthetic)
+       select ss.organization_id,$2,ss.contractor_id,null,'coverage-' || ss.id::text,'warning','Reduced performance-data confidence','Synthetic metric-level coverage is below the configured 85 percent warning threshold; missing evidence must not be treated as clean performance or violation-free performance.','open',true
+       from performance_score_snapshots ss where ss.organization_id=$1 and ss.subject_type='contractor' and ss.period_end=$3::date and ss.coverage_percent < 85
+       on conflict do nothing`,
+      [organizationId, coverageRule.rows[0].id, latestPeriod.rows[0].period_end]
+    );
+    await db.query(
+      `insert into performance_alert_events(organization_id,alert_rule_id,contractor_id,driver_id,dedupe_key,severity,title,detail,status,synthetic)
+       select organization_id,$2,contractor_id,null,'overdue-' || contractor_id::text || '-' || max(due_date)::text,'warning','Material overdue obligation evidence','Synthetic overdue obligation evidence requires reconciliation, dispute/deferral review and independent human evaluation. Negative settlement or overdue status is not an automatic adverse action.','open',true
+       from performance_financial_obligations where organization_id=$1 and status='overdue' and attributable_to_contractor=true and scoring_included=true group by organization_id,contractor_id
+       on conflict do nothing`,
+      [organizationId, overdueRule.rows[0].id]
+    );
+    await db.query(
+      `insert into performance_alert_events(organization_id,alert_rule_id,contractor_id,driver_id,dedupe_key,severity,title,detail,status,synthetic)
+       select organization_id,$2,contractor_id,null,'equipment-repeat-' || contractor_id::text,'warning','Repeat attributable equipment incident pattern','Two or more verified attributable synthetic equipment incidents exist. Review preventability, maintenance responsibility and evidence before any business decision.','open',true
+       from performance_equipment_incidents where organization_id=$1 and scoring_excluded=false and investigation_status in ('verified_attributable','verified_partially_attributable') group by organization_id,contractor_id having count(*) >= 2
+       on conflict do nothing`,
+      [organizationId, equipmentRule.rows[0].id]
+    );
+  }
   const ingestionHash = sha256({ fixture: 'synthetic-performance-fleet-v1', observations: observationRows.length, exposures: exposureRows.length, loads: loadRows.length });
   const existingRun = await db.query(`select id from performance_ingestion_runs where organization_id=$1 and provider='synthetic-performance-fixture' and source_hash=$2 limit 1`, [organizationId, ingestionHash]);
   if (!existingRun.rows[0]) {

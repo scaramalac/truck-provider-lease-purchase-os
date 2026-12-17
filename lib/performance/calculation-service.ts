@@ -11,7 +11,6 @@ import {
   type PerformanceCategory,
   type PerformanceMetricDefinition
 } from './scoring';
-import { activeSafetyCeiling } from './engine';
 
 type DbMetricDefinition = PerformanceMetricDefinition & { id: string };
 
@@ -63,8 +62,8 @@ export async function calculatePerformanceSnapshots(
   options: { periodType?: string; periodEnd?: string; subjectType?: 'driver' | 'contractor' } = {}
 ): Promise<PerformanceCalculationSummary> {
   const periodType = options.periodType ?? 'calendar_month';
-  const policy = await db.query<{ id: string; policy_id: string }>(
-    `select id,policy_id from performance_scorecard_policy_versions
+  const policy = await db.query<{ id: string; policy_id: string; category_weights: Record<string, number>; safety_ceilings: Record<string, number> }>(
+    `select id,policy_id,category_weights,safety_ceilings from performance_scorecard_policy_versions
       where organization_id=$1 and status in ('approved_for_synthetic_modeling','approved_for_shadow','active')
         and exists(select 1 from performance_metric_definitions md where md.organization_id=performance_scorecard_policy_versions.organization_id and md.policy_version_id=performance_scorecard_policy_versions.id and md.enabled=true)
       order by effective_from desc, version_number desc limit 1`,
@@ -141,9 +140,10 @@ export async function calculatePerformanceSnapshots(
       return calculateMetric(definition, input);
     });
 
-    const categories = (Object.keys(performanceCategoryWeights) as PerformanceCategory[]).map((category) =>
-      calculateCategoryScore(category, metricCalculations)
-    ) satisfies CategoryAssessment[];
+    const categories = (Object.keys(performanceCategoryWeights) as PerformanceCategory[]).map((category) => {
+      const assessment = calculateCategoryScore(category, metricCalculations);
+      return { ...assessment, weight: Number(policyVersion.category_weights?.[category] ?? performanceCategoryWeights[category]) };
+    }) satisfies CategoryAssessment[];
 
     const gateParams = [organizationId, first.period_end, first.period_start];
     let subjectFilter = '';
@@ -154,14 +154,21 @@ export async function calculatePerformanceSnapshots(
       gateParams.push(first.contractor_id ?? '');
       subjectFilter = 'and contractor_id=$4';
     }
-    const gates = await db.query<{ ceiling_score: number; status: 'review_required' | 'active' | 'temporarily_restricted' | 'resolved' | 'expired' | 'dismissed' }>(
-      `select ceiling_score,status from performance_safety_gates
+    const gates = await db.query<{ gate_level: string; status: 'review_required' | 'active' | 'temporarily_restricted' | 'resolved' | 'expired' | 'dismissed' }>(
+      `select gate_level,status from performance_safety_gates
         where organization_id=$1 and activated_at <= $2::date + interval '1 day'
           and (resolved_at is null or resolved_at >= $3::date)
           ${subjectFilter}`,
       gateParams
     );
-    const ceiling = activeSafetyCeiling(gates.rows.map((row) => ({ status: row.status, ceilingScore: row.ceiling_score as 39 | 59 | 79 })));
+    const configuredCeilings = gates.rows
+      .filter((row) => ['review_required', 'active', 'temporarily_restricted'].includes(row.status))
+      .map((row) => {
+        const fallback = { serious: 79, major: 59, critical: 39 }[row.gate_level as 'serious' | 'major' | 'critical'] ?? 100;
+        const configured = Number(policyVersion.safety_ceilings?.[row.gate_level] ?? fallback);
+        return Number.isFinite(configured) ? Math.max(0, Math.min(100, configured)) : fallback;
+      });
+    const ceiling = configuredCeilings.length ? Math.min(...configuredCeilings) : 100;
     const composite = calculateComposite({ categories, activeSafetyCeiling: ceiling });
     const calculationHash = stableCalculationHash({
       policyVersionId: policyVersion.id,
@@ -171,6 +178,8 @@ export async function calculatePerformanceSnapshots(
       periodType,
       periodStart: first.period_start,
       periodEnd: first.period_end,
+      categoryWeights: policyVersion.category_weights,
+      safetyCeilings: policyVersion.safety_ceilings,
       definitions: definitions.map((definition) => ({ code: definition.code, maxPoints: definition.maxPoints, targetRate: definition.targetRate, zeroThreshold: definition.zeroThreshold })),
       observations: rows.map((row) => ({ metric: row.metric_code, numerator: row.numerator, denominator: row.denominator, confidence: row.confidence_status, applicable: row.applicable })),
       composite

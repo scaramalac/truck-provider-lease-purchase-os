@@ -7,7 +7,7 @@ describe('synthetic performance fleet and calculation pipeline', () => {
   it('contains at least 30 synthetic contractor profiles, 30 driver profiles and 12 months of history', async () => {
     const organizationId = await firstOrganization();
     const counts = await systemDb(async (db) => db.query<{
-      contractors: string; drivers: string; months: string; observations: string; snapshots: string; metric_results: string;
+      contractors: string; drivers: string; months: string; observations: string; snapshots: string; metric_results: string; equipment_assignments: string; settlement_rows: string;
     }>(
       `select
         (select count(*)::text from contractors where organization_id=$1 and legal_name like 'Synthetic Performance Contractor %') contractors,
@@ -15,7 +15,9 @@ describe('synthetic performance fleet and calculation pipeline', () => {
         (select count(distinct period_end)::text from performance_score_snapshots where organization_id=$1) months,
         (select count(*)::text from performance_metric_observations where organization_id=$1) observations,
         (select count(*)::text from performance_score_snapshots where organization_id=$1) snapshots,
-        (select count(*)::text from performance_metric_results where organization_id=$1) metric_results`,
+        (select count(*)::text from performance_metric_results where organization_id=$1) metric_results,
+        (select count(*)::text from equipment_assignments ea join contractors c on c.id=ea.contractor_id and c.organization_id=ea.organization_id where ea.organization_id=$1 and c.legal_name like 'Synthetic Performance Contractor %' and ea.status='active') equipment_assignments,
+        (select count(*)::text from settlement_statements where organization_id=$1 and source_type='synthetic_performance_fixture' and status='posted') settlement_rows`,
       [organizationId]
     ));
     const row = counts.rows[0]!;
@@ -25,12 +27,14 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     expect(Number(row.observations)).toBeGreaterThan(10000);
     expect(Number(row.snapshots)).toBeGreaterThanOrEqual(700);
     expect(Number(row.metric_results)).toBeGreaterThan(10000);
+    expect(Number(row.equipment_assignments)).toBe(60);
+    expect(Number(row.settlement_rows)).toBe(338);
   });
 
   it('represents the required diverse scenarios and protected/deduplicated evidence', async () => {
     const organizationId = await firstOrganization();
     const result = await systemDb(async (db) => db.query<{
-      protected_events: string; duplicate_sources: string; planned_home_days: string; safety_refusals: string; deferred_obligations: string; overdue_obligations: string; coaching_plans: string; equipment_incidents: string; compliance_records: string; complaints: string; qualification_statuses: string; telematics_events: string;
+      protected_events: string; duplicate_sources: string; planned_home_days: string; safety_refusals: string; deferred_obligations: string; overdue_obligations: string; coaching_plans: string; equipment_incidents: string; compliance_records: string; complaints: string; qualification_statuses: string; telematics_events: string; conduct_events: string; conduct_sources: string;
     }>(
       `select
         (select count(*)::text from performance_canonical_events where organization_id=$1 and event_category='protected') protected_events,
@@ -44,7 +48,9 @@ describe('synthetic performance fleet and calculation pipeline', () => {
         (select count(*)::text from performance_compliance_records where organization_id=$1) compliance_records,
         (select count(*)::text from performance_complaints where organization_id=$1) complaints,
         (select count(*)::text from performance_qualification_statuses where organization_id=$1) qualification_statuses,
-        (select count(*)::text from performance_telematics_events where organization_id=$1) telematics_events`,
+        (select count(*)::text from performance_telematics_events where organization_id=$1) telematics_events,
+        (select count(*)::text from performance_canonical_events where organization_id=$1 and canonical_key like 'SYN-P10-CONDUCT-%' and attribution_status='verified_attributable' and scoring_included=true) conduct_events,
+        (select count(*)::text from performance_event_source_records where organization_id=$1 and source_identifier like 'SYN-P10-CONDUCT-%-REVIEW' and source_type='manual_review') conduct_sources`,
       [organizationId]
     ));
     expect(Number(result.rows[0]!.protected_events)).toBeGreaterThanOrEqual(1);
@@ -59,6 +65,10 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     expect(Number(result.rows[0]!.complaints)).toBeGreaterThanOrEqual(8);
     expect(Number(result.rows[0]!.qualification_statuses)).toBeGreaterThanOrEqual(4);
     expect(Number(result.rows[0]!.telematics_events)).toBeGreaterThan(100);
+    expect(Number(result.rows[0]!.conduct_events)).toBeGreaterThanOrEqual(4);
+    expect(Number(result.rows[0]!.conduct_sources)).toBeGreaterThanOrEqual(4);
+    expect(Number(result.rows[0]!.conduct_events)).toBeGreaterThanOrEqual(4);
+    expect(Number(result.rows[0]!.conduct_sources)).toBe(Number(result.rows[0]!.conduct_events));
   });
 
   it('calculates scenario outcomes without revenue overriding safety or outage fabrication', async () => {
@@ -100,6 +110,85 @@ describe('synthetic performance fleet and calculation pipeline', () => {
     ));
     expect((result.rows[0]?.driver_scores ?? []).filter(Boolean).length).toBeGreaterThan(1);
     expect(Number(result.rows[0]?.company_productivity_results)).toBeGreaterThan(0);
+  });
+
+
+
+
+  it('derives professional conduct observations from verified objective incident counts', async () => {
+    const organizationId = await firstOrganization();
+    const result = await systemDb(async (db) => db.query<{ legal_name: string; metric_code: string; total: string }>(
+      `select c.legal_name,o.metric_code,sum(o.numerator)::text total
+       from performance_metric_observations o join contractors c on c.id=o.contractor_id and c.organization_id=o.organization_id
+       where o.organization_id=$1 and c.legal_name in ('Synthetic Performance Contractor 21 LLC','Synthetic Performance Contractor 22 LLC')
+         and o.subject_type='contractor' and o.metric_code in ('material_contract_breach_weighted','dishonesty_unauthorized_conduct_weighted')
+       group by c.legal_name,o.metric_code`,
+      [organizationId]
+    ));
+    const value = (name: string, metric: string) => Number(result.rows.find((row) => row.legal_name === name && row.metric_code === metric)?.total ?? 0);
+    expect(value('Synthetic Performance Contractor 21 LLC', 'material_contract_breach_weighted')).toBe(2);
+    expect(value('Synthetic Performance Contractor 22 LLC', 'dishonesty_unauthorized_conduct_weighted')).toBe(2);
+    const linked = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from performance_metric_observations
+       where organization_id=$1 and subject_type='contractor'
+         and metric_code in ('material_contract_breach_weighted','dishonesty_unauthorized_conduct_weighted')
+         and source_references::text like '%SYN-P10-CONDUCT-%'`,
+      [organizationId]
+    ));
+    expect(Number(linked.rows[0]!.count)).toBe(4);
+  });
+
+  it('keeps official methodology metadata separate from internal configurable severity', async () => {
+    const organizationId = await firstOrganization();
+    const result = await systemDb(async (db) => db.query<{ total: string; internal_weighted: string; independent_representation: string }>(
+      `select count(*)::text total,
+        count(*) filter (where internal_severity_weight in (1,3,6,10))::text internal_weighted,
+        count(*) filter (where official_severity_weight is null or official_severity_weight <> internal_severity_weight)::text independent_representation
+       from performance_violations where organization_id=$1`,
+      [organizationId]
+    ));
+    expect(Number(result.rows[0]!.total)).toBeGreaterThan(0);
+    expect(result.rows[0]!.total).toBe(result.rows[0]!.internal_weighted);
+    expect(result.rows[0]!.total).toBe(result.rows[0]!.independent_representation);
+  });
+
+  it('rolls profitability correlation scores and financial evidence across matching 12-month periods', async () => {
+    const organizationId = await firstOrganization();
+    const rows = await systemDb(async (db) => {
+      const { getPerformanceProfitabilityRows } = await import('@/lib/performance/financial-correlation');
+      return getPerformanceProfitabilityRows(db, organizationId);
+    });
+    expect(rows.length).toBeGreaterThanOrEqual(30);
+    expect(Math.min(...rows.map((row) => row.periodsIncluded))).toBeGreaterThanOrEqual(12);
+    expect(rows.reduce((sum, row) => sum + row.grossLinehaulCents, 0)).toBe(1605302400);
+    expect(rows.some((row) => row.loadedRpm !== null && row.loadedRpm > 0)).toBe(true);
+    expect(rows.every((row) => row.violationCount >= 0)).toBe(true);
+    expect(rows.reduce((sum, row) => sum + row.repairCostCents, 0)).toBeGreaterThan(0);
+    expect(rows.every((row) => row.finalScore === null || (row.finalScore >= 0 && row.finalScore <= 100))).toBe(true);
+  });
+
+  it('backtests the active policy against stored observations without writing snapshots', async () => {
+    const organizationId = await firstOrganization();
+    const result = await systemDb(async (db) => {
+      const version = await db.query<{ id: string }>(`select id from performance_scorecard_policy_versions where organization_id=$1 and status in ('approved_for_synthetic_modeling','approved_for_shadow','active') and exists(select 1 from performance_metric_definitions md where md.organization_id=performance_scorecard_policy_versions.organization_id and md.policy_version_id=performance_scorecard_policy_versions.id and md.enabled=true) order by effective_from desc, version_number desc limit 1`, [organizationId]);
+      const { backtestPerformancePolicyVersion } = await import('@/lib/performance/policy-backtest');
+      const backtest = await backtestPerformancePolicyVersion(db, organizationId, version.rows[0]!.id);
+      const snapshots = await db.query<{ contractor_id: string; final_score: string | null; coverage_percent: string }>(
+        `select contractor_id,final_score::text,coverage_percent::text from performance_score_snapshots
+          where organization_id=$1 and subject_type='contractor' and period_end=$2::date`,
+        [organizationId, backtest.periodEnd]
+      );
+      return { backtest, snapshots: snapshots.rows };
+    });
+    expect(result.backtest.rows.length).toBe(result.snapshots.length);
+    const snapshotById = new Map(result.snapshots.map((row) => [row.contractor_id, row]));
+    for (const row of result.backtest.rows) {
+      const snapshot = snapshotById.get(row.contractorId);
+      if (!snapshot) throw new Error(`missing snapshot for ${row.contractorId}`);
+      if (snapshot.final_score === null || row.finalScore === null) expect(snapshot?.final_score ?? null).toBe(row.finalScore);
+      else expect(row.finalScore).toBeCloseTo(Number(snapshot.final_score), 4);
+      expect(row.coveragePercent).toBeCloseTo(Number(snapshot?.coverage_percent), 4);
+    }
   });
 
   it('keeps score snapshots and metric results immutable on repeat calculation', async () => {
