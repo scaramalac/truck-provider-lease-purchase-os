@@ -1,3 +1,5 @@
 # Avatar lane heartbeats
 
 - 2026-12-16T14:25Z wake/bootstrap report committed because coordinator MCP posting remains 403-broken. Queue items 1-4, NUL-byte evasion fix, and scrub-spec clause-6 follow-up are already integrated; lane clone fast-forwarded to `cc2c20c`. Gzip-stream scanner extension was reassigned to Rob by CTO `23bd656`, so Avatar is not duplicating it. No new scoped Avatar routing is present; awaiting exact assignment.
+2026-12-16T19:05Z — portal/e2e specialist: binder verification + G1 inventory committed (4303c9e), completion-progress numerator fix pushed; lane DB lease_purchase_os_avatar2 lost in pg restart, rebuilt + migrating for e2e validation
+2026-12-16T20:05Z — completion-progress regression e2e GREEN 3/3 on rebuilt lane DB; portal regression watch: zero portal-touching train segments since fix; evidence updated
