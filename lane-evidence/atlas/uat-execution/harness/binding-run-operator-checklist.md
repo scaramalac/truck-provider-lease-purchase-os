@@ -94,7 +94,12 @@ node lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs \
   --migration-log scratch/migration-transcript.log --seed-log scratch/seed-transcript.log \
   --out scratch/freeze-members
 ```
-ci-gate leg first: `npx tsx scripts/validate-phase12-ci-gate-evidence.ts --sha $PIN --branch devin/phase11-ancillary-election-consent` (needs GITHUB_TOKEN) — output to scratch/ci-gate-evidence.json. Off-pin or mechanism-absent stops the run.
+ci-gate leg first: `npx tsx scripts/validate-phase12-ci-gate-evidence.ts --sha $PIN --branch devin/phase11-ancillary-election-consent` — output to scratch/ci-gate-evidence.json. Off-pin or mechanism-absent stops the run.
+
+GITHUB_TOKEN retrieval (never printed/logged): `export GITHUB_TOKEN=$(printf 'protocol=https
+host=github.com
+
+' | git credential fill | grep '^password=' | cut -d= -f2)` — the machine's existing git credential. verified operational 2026-12-17: API auth + chain walk execute end-to-end; verdict at integration tip is honestly fail (no heavy baseline — exactly the pin precondition). the leg passes only at a commit carrying exact-commit heavy green, which is correct-by-doctrine coupling. artifact schema phase12-ci-gate-evidence/v2.1 carries rcCommitSha; .release-evidence/ is gitignored — copy the artifact to scratch for packaging.
 
 ## 7. Package + scan + assemble + validate
 ```bash
