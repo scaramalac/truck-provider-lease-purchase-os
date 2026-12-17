@@ -9,3 +9,4 @@
 2026-12-16T07:32:16Z item2+perf in-progress - P1 snapshot batching landed (8958662): identical rolling_365 output (md5 225d8950) in 42.9s vs 107.2s; P2 backtest N+1 next
 2026-12-16T07:57:41Z fixes complete - all ranked findings landed: P2 backtest gate batch (778b3d1), P4 bounded trend queries (4e0550d), H1 deprecated dead recency (fdcfced), H2 batched kpi writes (b7fc31a); P5 fixture gap deferred to seed lane
 2026-12-16T17:49:43Z check-in - all ranked findings landed and reviewed (viktor sweep-35 amended H2 dedupe); mission file unchanged since Dec15, no items appended; idle awaiting coordinator direction; requesting next assignment
+2026-12-17T00:26:03Z daily-report machinery landed - scripts/daily-report.mjs compiles 8 owner fields mechanically (commits/commit/verification/gates/CO/utilization/blockers/readiness); first report 2026-12-17: 830 changesets/24h, G0 posture, 9/20 lanes active; design note committed

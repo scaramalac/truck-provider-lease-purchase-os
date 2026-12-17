@@ -1,0 +1,289 @@
+#!/usr/bin/env node
+// CTO daily-report backbone — mechanically compiles the owner-required daily
+// status fields from git + lane-evidence (never self-reported).
+//
+// Usage: node scripts/daily-report.mjs [--repo DIR] [--branch NAME]
+//   [--hours N] [--v5-docs DIR] [--out DIR] [--no-fetch] [--stdout]
+//
+// Inputs: git history of the integration branch, lane-evidence/* artifacts,
+// V5 planning docs on the fleet host (v5-docs is confidential — only CO
+// numbers/titles/phase-lists are emitted, never doc bodies).
+
+import { execFileSync } from 'node:child_process';
+import { readdirSync, readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
+const args = new Map();
+for (let i = 2; i < process.argv.length; i += 1) {
+  const a = process.argv[i];
+  if (a.startsWith('--')) {
+    const key = a.slice(2);
+    if (['no-fetch', 'stdout'].includes(key)) args.set(key, true);
+    else args.set(key, process.argv[++i]);
+  }
+}
+const REPO = resolve(args.get('repo') ?? process.cwd());
+const BRANCH = args.get('branch') ?? 'devin/phase11-ancillary-election-consent';
+const HOURS = Number(args.get('hours') ?? 24);
+const V5_DOCS = resolve(args.get('v5-docs') ?? process.env.V5_DOCS_DIR ?? 'C:/Users/scara/v5-docs');
+const OUT_DIR = args.get('out') ? resolve(args.get('out')) : join(REPO, 'lane-evidence/metric/daily-reports');
+const STDOUT = args.has('stdout');
+const NO_FETCH = args.has('no-fetch');
+
+const VERIFICATION_PATTERNS = /verdict|verif|validat|sweep|uat|certif|adversarial|probe|regression-evidence/i;
+// Blocker lines: real stall signals — excludes `blocked=none` and lines that
+// report a blocker being closed/resolved.
+const BLOCKER_PATTERNS = /block|escalat|adjudication required|freeze-critical|co-block|paused? until|cannot proceed|stall/i;
+const BLOCKER_EXCLUDE = /blocked\s*=\s*["']?none|blocker.{0,40}(closed|resolved|cleared)|CLOSED.*blocker/i;
+const GATE_PATTERNS = [
+  { gate: 'G0', re: /\bG0\b|consolidat/i },
+  { gate: 'G1', re: /\bG1\b|golden.fixture|shared contract/i },
+  { gate: 'G2', re: /\bG2\b|narrow pilot|recipe pack|RC-G24/i },
+  { gate: 'G3', re: /\bG3\b|commercial readiness|entitlement|marketplace/i },
+  { gate: 'G4', re: /\bG4\b|release gate|qualified signoff/i },
+  { gate: 'G5', re: /\bG5\b|scale\b|unit economics/i }
+];
+const GATE_TABLE = [
+  { gate: 'G0', name: 'Consolidate', deliverable: 'Inventory submissions/PRs/migrations; freeze cross-cutting writes; one integrated baseline', exit: 'base+candidate SHA, dependency graph, migration replay, independent CI, blocker register' },
+  { gate: 'G1', name: 'Shared contracts', deliverable: 'Freeze six engine boundaries, hybrid models, financial interfaces, recipe/event/approval schema, source authority; draft IL legal changes', exit: 'golden regressions, clean upgrade, signed-off internal architecture' },
+  { gate: 'G2', name: 'Narrow pilot', deliverable: 'First 20 recipes + reusable execution engine; read-only first and synthetic authorized actions', exit: 'end-to-end synthetic load→recon→opportunity→approval→verified action→measured outcome; replay/kill-switch tests' },
+  { gate: 'G3', name: 'Commercial readiness', deliverable: 'Entitlements, usage, onboarding, remaining standard recipes, curated marketplace', exit: 'accurate pricing/tier coverage; no mandatory control gated' },
+  { gate: 'G4', name: 'Release', deliverable: 'Exact candidate security/finance/legal review + approved pilot', exit: 'qualified signoffs; no sensitive data in public repo; no live execution before authorization' },
+  { gate: 'G5', name: 'Scale', deliverable: 'Remaining advanced recipes, predictive and enterprise workflows', exit: 'real measured outcome, unit economics, independent performance evidence' }
+];
+
+function git(...gitArgs) {
+  return execFileSync('git', ['-C', REPO, ...gitArgs], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+}
+function tryGit(...gitArgs) {
+  try { return git(...gitArgs); } catch { return ''; }
+}
+function relTime(ms) {
+  const h = Math.floor(ms / 3600000);
+  return h < 1 ? `${Math.floor(ms / 60000)}m` : h < 48 ? `${h}h` : `${Math.floor(h / 24)}d`;
+}
+function firstTimestamp(line) {
+  const m = line.match(/(\d{4}-\d{2}-\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?Z?/) ?? line.match(/(\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2}) PST/);
+  if (!m) return null;
+  const iso = `${m[1]}T${m[2]}:${m[3]}:${m[4] ?? '00'}Z`;
+  const t = Date.parse(iso);
+  return Number.isFinite(t) ? t : null;
+}
+
+if (!NO_FETCH) tryGit('fetch', 'origin', BRANCH);
+const tip = git('rev-parse', `origin/${BRANCH}`).trim();
+const tipInfo = git('show', '-s', '--format=%H%n%ci%n%s', tip).trim().split('\n');
+const sinceIso = new Date(Date.now() - HOURS * 3600000).toISOString();
+
+// --- Section: integration activity (commits = merged work under direct-push doctrine)
+const windowLog = git('log', `origin/${BRANCH}`, `--since=${sinceIso}`, '--format=%H%x09%s').trim().split('\n').filter(Boolean);
+const windowFiles = git('log', `origin/${BRANCH}`, `--since=${sinceIso}`, '--name-only', '--format=COMMIT %H').trim();
+const laneCounts = new Map();
+for (const line of windowFiles.split('\n')) {
+  const m = line.match(/^lane-evidence\/([^/]+)\//);
+  if (m) laneCounts.set(m[1], (laneCounts.get(m[1]) ?? 0) + 1);
+}
+const laneCommits = new Map();
+for (const line of windowLog) {
+  const m = line.match(/lane-evidence\(([^)]+)\)|\b(alva|angel|arsen|atlas|avatar|code-health|compliance|cto|data-analyst|devin-coach|gino|metric|noe|pat|pluto|product-engineer|qa-engineer|release-tester|rob|viktor)\b/i);
+  const lane = (m?.[1] ?? m?.[2] ?? 'shared/unknown').toLowerCase();
+  laneCommits.set(lane, (laneCommits.get(lane) ?? 0) + 1);
+}
+
+// --- Section: independent verification artifacts added in window
+const addedFiles = git('log', `origin/${BRANCH}`, `--since=${sinceIso}`, '--name-only', '--format=COMMIT %H', '--diff-filter=A', '--', 'lane-evidence').trim();
+const verifyArtifacts = [];
+let currentCommit = '';
+for (const line of addedFiles.split('\n')) {
+  if (line.startsWith('COMMIT ')) { currentCommit = line.slice(7).slice(0, 7); continue; }
+  const m = line.match(/^lane-evidence\/([^/]+)\/(.+)$/);
+  if (m && VERIFICATION_PATTERNS.test(m[2])) verifyArtifacts.push({ lane: m[1], file: m[2], commit: currentCommit });
+}
+
+// --- Section: agent utilization — last heartbeat per lane
+const evidenceRoot = join(REPO, 'lane-evidence');
+const lanes = existsSync(evidenceRoot) ? readdirSync(evidenceRoot, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name) : [];
+const now = Date.now();
+const laneStatus = lanes.map((lane) => {
+  const hbPath = join(evidenceRoot, lane, 'heartbeats.md');
+  let last = null;
+  let source = 'none';
+  if (existsSync(hbPath)) {
+    const lines = readFileSync(hbPath, 'utf8').split('\n').filter((l) => l.trim());
+    const lastLine = [...lines].reverse().find((l) => firstTimestamp(l) !== null);
+    last = lastLine ? firstTimestamp(lastLine) : null;
+    source = 'heartbeat';
+    if (last === null) source = 'unparseable';
+  }
+  if (last === null) {
+    // No heartbeat file / unparseable — fall back to last evidence commit time.
+    const ci = tryGit('log', `origin/${BRANCH}`, '-1', '--format=%cI', '--', `lane-evidence/${lane}`).trim();
+    last = ci ? Date.parse(ci) : null;
+    if (last !== null) source = 'evidence-commit';
+  }
+  const age = last === null ? null : now - last;
+  const bucket = age === null ? 'no-signal' : age < 6 * 3600000 ? 'active' : age < 24 * 3600000 ? 'stale' : 'silent';
+  return { lane, last, age, bucket, source };
+});
+
+// --- Section: blockers — matching lines from heartbeats + CTO evidence changed in window
+const blockers = [];
+for (const ls of laneStatus) {
+  const hbPath = join(evidenceRoot, ls.lane, 'heartbeats.md');
+  if (!existsSync(hbPath)) continue;
+  for (const line of readFileSync(hbPath, 'utf8').split('\n').filter(Boolean).slice(-8)) {
+    const ts = firstTimestamp(line);
+    if (ts !== null && now - ts <= HOURS * 3600000 && BLOCKER_PATTERNS.test(line) && !BLOCKER_EXCLUDE.test(line)) {
+      blockers.push({ lane: ls.lane, line: line.trim().slice(0, 280) });
+    }
+  }
+}
+
+// --- Section: gate progress — evidence mentions per gate in window
+const gateEvidence = GATE_PATTERNS.map((g) => {
+  const matches = verifyArtifacts.filter((a) => g.re.test(a.file));
+  const commits = windowLog.filter((l) => g.re.test(l)).length;
+  return { ...g, artifacts: matches.slice(0, 4), mentions: matches.length + commits };
+});
+// Current gate: declared in the newest CTO posture/directive file that names one.
+let currentGate = 'G0';
+const ctoDirPath = join(evidenceRoot, 'cto');
+const ctoRecent = tryGit('log', `origin/${BRANCH}`, '-n', '300', '--name-only', '--format=', '--', 'lane-evidence/cto')
+  .split('\n').map((l) => l.trim()).filter((l) => l.endsWith('.md'));
+if (existsSync(ctoDirPath)) {
+  for (const rel of ctoRecent) {
+    const abs = join(REPO, rel);
+    if (!existsSync(abs)) continue;
+    const m = readFileSync(abs, 'utf8').match(/posture under (G\d)|currently at (G\d)|current gate[:\s]+(G\d)|fleet posture[^\n]*\b(G\d)\b/i);
+    if (m) { currentGate = m[1] ?? m[2] ?? m[3] ?? m[4]; break; }
+  }
+}
+
+// --- Section: CO register — titles + phases from v5-docs (titles/numbers only)
+// README carries the authoritative "- CO NN: Title — phases ..." lines for
+// CO01-10; files CO11-20 declare "Affected ... phases:" in their headers.
+const coDir = join(V5_DOCS, 'change-orders');
+const readmeMeta = new Map();
+const readmePath = join(coDir, 'README.md');
+if (existsSync(readmePath)) {
+  for (const line of readFileSync(readmePath, 'utf8').split('\n')) {
+    const m = line.match(/CO\s*0*(\d+):\s*(.+?)\s*[—-]\s*phases?\s+([\d,\s–-]+)/i);
+    if (m) readmeMeta.set(`CO${m[1].padStart(2, '0')}`, { title: m[2].trim(), phases: m[3].trim().replace(/\s+/g, ' ') });
+  }
+}
+const coRows = [];
+if (existsSync(coDir)) {
+  for (const f of readdirSync(coDir).filter((f) => /^CO_\d+\.md$/i.test(f)).sort()) {
+    const text = readFileSync(join(coDir, f), 'utf8');
+    const num = `CO${f.match(/\d+/)[0].padStart(2, '0')}`;
+    const title = readmeMeta.get(num)?.title
+      ?? (text.match(/^#\s*(?:Change Order|CO)\s*\d+\s*[—-]\s*(.+)$/m) ?? [])[1]?.trim()
+      ?? '(untitled)';
+    const phases = readmeMeta.get(num)?.phases
+      ?? (text.match(/Affected[^\n]*phases?[: ]+([\d,\s–-]+)/i) ?? text.match(/Phases affected[^\n:]*[: ]+([\d,\s–-]+)/i) ?? [])[1]?.trim().replace(/\s+/g, ' ')
+      ?? '';
+    const mentions = windowLog.filter((l) => new RegExp(`CO[\\s_-]?0*${num.slice(2)}\\b`, 'i').test(l)).length;
+    coRows.push({ num, title, phases, mentions });
+  }
+}
+
+const report = {
+  generatedAt: new Date().toISOString(),
+  window: { hours: HOURS, since: sinceIso },
+  branch: BRANCH,
+  integratedCommit: { sha: tip, date: tipInfo[1], subject: tipInfo[2] },
+  integration: {
+    commitsInWindow: windowLog.length,
+    byLane: Object.fromEntries([...laneCommits.entries()].sort((a, b) => b[1] - a[1])),
+    evidenceFilesByLane: Object.fromEntries([...laneCounts.entries()].sort((a, b) => b[1] - a[1])),
+    openPrs: 'n/a — direct-push doctrine; no PR channel observable from clone'
+  },
+  verification: {
+    artifactsInWindow: verifyArtifacts.length,
+    artifacts: verifyArtifacts.slice(0, 20)
+  },
+  gates: { current: currentGate, rows: gateEvidence },
+  changeOrders: coRows,
+  utilization: {
+    lanes: laneStatus.length,
+    active: laneStatus.filter((l) => l.bucket === 'active').length,
+    stale: laneStatus.filter((l) => l.bucket === 'stale').length,
+    silent: laneStatus.filter((l) => l.bucket === 'silent' || l.bucket === 'no-signal').length,
+    detail: laneStatus.map((l) => ({ lane: l.lane, lastActivityUtc: l.last === null ? null : new Date(l.last).toISOString(), age: l.age === null ? null : relTime(l.age), bucket: l.bucket, source: l.source }))
+  },
+  blockers
+};
+
+// --- markdown rendering
+const md = [];
+md.push(`# FLEET DAILY REPORT — ${report.generatedAt.slice(0, 10)} (generated ${report.generatedAt.slice(11, 19)}Z)`);
+md.push('');
+md.push('> Compiled mechanically from `origin/' + BRANCH + '` + `lane-evidence/*` — no lane self-report claims. Statuses are measured signals, not completion assertions.');
+md.push('');
+md.push('## 1. Integrated commit (exact)');
+md.push(`- Tip: \`${tip.slice(0, 12)}\` — ${tipInfo[2]}`);
+md.push(`- Committed: ${tipInfo[1]}`);
+md.push('');
+md.push('## 2. Integration activity (PRs merged/remaining)');
+md.push(`- Changesets integrated in last ${HOURS}h: **${windowLog.length}** (direct-push doctrine: each landed commit ≈ merged work)`);
+md.push(`- Open PRs: **not observable** — no PR channel; unmerged work is lane-local`);
+if (windowLog.length) {
+  md.push('| Lane | Commits | Evidence files |');
+  md.push('|---|---|---|');
+  for (const [lane, n] of [...laneCommits.entries()].sort((a, b) => b[1] - a[1])) {
+    md.push(`| ${lane} | ${n} | ${laneCounts.get(lane) ?? 0} |`);
+  }
+}
+md.push('');
+md.push('## 3. Independently verified functionality');
+md.push(`- Verification artifacts landed in window: **${verifyArtifacts.length}**`);
+if (verifyArtifacts.length) {
+  md.push('| Lane | Artifact | Commit |');
+  md.push('|---|---|---|');
+  for (const a of verifyArtifacts.slice(0, 20)) md.push(`| ${a.lane} | ${a.file} | ${a.commit} |`);
+}
+md.push('');
+md.push('## 4. Gate progress (G0–G5)');
+md.push(`- Current posture (CTO-declared): **${currentGate}**`);
+md.push('| Gate | Deliverable | Exit evidence | Window mentions | Latest artifacts |');
+md.push('|---|---|---|---|---|');
+for (const g of GATE_TABLE) {
+  const e = gateEvidence.find((x) => x.gate === g.gate);
+  md.push(`| ${g.gate} ${g.name} | ${g.deliverable} | ${g.exit} | ${e?.mentions ?? 0} | ${e?.artifacts.map((a) => `${a.lane}/${a.file}`).join('<br>') || '—'} |`);
+}
+md.push('');
+md.push('## 5. Change orders (CO01–20)');
+md.push(`- Register source: \`${join(V5_DOCS, 'change-orders')}\` (${coRows.length} orders found)`);
+md.push('- *No authoritative CO status register exists yet — mentions are commit-evidence signals, not completion claims.*');
+md.push('| CO | Title | Affected phases | Window mentions |');
+md.push('|---|---|---|---|');
+for (const c of coRows) md.push(`| ${c.num} | ${c.title} | ${c.phases} | ${c.mentions} |`);
+md.push('');
+md.push('## 6. Agent utilization');
+md.push(`- Lanes: ${report.utilization.lanes} total — **${report.utilization.active} active (<6h)** / ${report.utilization.stale} stale (6–24h) / ${report.utilization.silent} silent/no-signal`);
+md.push('| Lane | Last activity (UTC) | Age | Status | Source |');
+md.push('|---|---|---|---|---|');
+for (const l of report.utilization.detail.sort((a, b) => (a.lastActivityUtc ?? '').localeCompare(b.lastActivityUtc ?? '')).reverse()) {
+  md.push(`| ${l.lane} | ${l.lastActivityUtc ?? '—'} | ${l.age ?? '—'} | ${l.bucket} | ${l.source} |`);
+}
+md.push('');
+md.push('## 7. Critical blockers');
+if (blockers.length) for (const b of blockers.slice(0, 15)) md.push(`- **${b.lane}:** ${b.line}`);
+else md.push('- none detected in window heartbeats');
+md.push('');
+md.push('## 8. Launch readiness');
+md.push(`- Gates: currently at **${currentGate}** of G0–G5 (${GATE_TABLE.indexOf(GATE_TABLE.find((g) => g.gate === currentGate)) + 1}/6 in sequence)`);
+md.push(`- Fleet activity: ${report.integration.commitsInWindow} changesets/${HOURS}h; ${report.utilization.active}/${report.utilization.lanes} lanes heartbeating in <6h`);
+md.push(`- Blockers detected: ${blockers.length}; verification artifacts landed: ${verifyArtifacts.length}`);
+md.push('- Caveat: readiness is a measured-signal summary; launch authorization remains a CTO/owner decision, not a computed one.');
+md.push('');
+
+const mdText = md.join('\n');
+if (STDOUT) { console.log(mdText); process.exit(0); }
+mkdirSync(OUT_DIR, { recursive: true });
+const stamp = report.generatedAt.slice(0, 10);
+writeFileSync(join(OUT_DIR, `daily-report-${stamp}.md`), mdText);
+writeFileSync(join(OUT_DIR, `daily-report-${stamp}.json`), JSON.stringify(report, null, 2));
+writeFileSync(join(OUT_DIR, 'daily-report-latest.md'), mdText);
+writeFileSync(join(OUT_DIR, 'daily-report-latest.json'), JSON.stringify(report, null, 2));
+console.log(`daily report written to ${OUT_DIR}/daily-report-${stamp}.md (+latest)`);
