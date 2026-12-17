@@ -14,7 +14,7 @@ The heavy CI workflow has two jobs:
 
 The `validate` job performs, in one serial runner/job chain: dependency install and scans (`.github/workflows/ci.yml:53-66`), database/role setup (`.github/workflows/ci.yml:67-102`), seed and backup/runtime conformance checks (`.github/workflows/ci.yml:103-156`), static validation and tests (`.github/workflows/ci.yml:157-176`), production build and frontend performance (`.github/workflows/ci.yml:175-190`), request-server checks (`.github/workflows/ci.yml:191-207`), Playwright E2E (`.github/workflows/ci.yml:208-213`), lifecycle simulation plus replay (`.github/workflows/ci.yml:223-225`), performance smoke (`.github/workflows/ci.yml:233-235`), audit-chain and integration-contract checks (`.github/workflows/ci.yml:243-248`), and release-candidate audit/evidence capture (`.github/workflows/ci.yml:249-274`).
 
-Playwright is explicitly serial: `workers: 1`, `retries: 0`, 45s per-test timeout (`playwright.config.ts:5-7`). The suite currently has **21 spec files** and approximately **57 top-level tests** under `tests/e2e`.
+Playwright is explicitly serial: `workers: 1`, `retries: 0`, 45s per-test timeout (`playwright.config.ts:5-7`). The suite currently has **21 spec files** and **59 runtime tests** under `tests/e2e` (`npx playwright test --list`; 57 declarations plus loop expansion in the accessibility spec).
 
 The separate evidence-scan workflow runs on documentation/evidence pushes (`.github/workflows/evidence-scan.yml:3-9`), does not cancel superseded runs (`.github/workflows/evidence-scan.yml:10-12`), and repeats `npm ci` plus the same five scan commands that the heavy validate job runs (`.github/workflows/evidence-scan.yml:23-28`; compare `.github/workflows/ci.yml:57-66`).
 
@@ -51,9 +51,9 @@ Evidence-scan runs are much shorter but frequent. Three sampled runs (`499923397
 
 ### 3.1 Dominant bottleneck: serial Playwright E2E
 
-Playwright is about half of validate wall clock. The cause is explicit configuration (`workers: 1`) rather than a lack of test granularity: 57 tests across 21 files are serialized through one browser-worker lane.
+Playwright is about half of validate wall clock. The cause is explicit configuration (`workers: 1`) rather than a lack of test granularity: 59 runtime tests across 21 files are serialized through one browser-worker lane.
 
-This does **not** mean `workers` can simply be raised. The tests share one seeded database and many exercise mutations, fixed seeded actors, financial state, document lifecycle state, or exact count assertions. Naive parallelism risks order dependence, cross-test interference, deadlocks, and flaky assertions. Any parallelization must preserve test isolation before it preserves speed.
+This does **not** mean `workers` can simply be raised. The tests share one seeded database and many exercise mutations, fixed seeded actors, financial state, document lifecycle state, or exact count assertions. Naive parallelism risks order dependence, cross-test interference, deadlocks, and flaky assertions. Any parallelization must preserve test isolation before it preserves speed. The follow-up static census in `e2e-parallel-safety-census.md` strengthens this conclusion: **zero current spec files are parallel-safe as written**, primarily because fixed-owner MFA arrangement mutates shared auth state before tests even reach their target pages.
 
 ### 3.2 Second-order serial chain: independent validation is serialized
 
