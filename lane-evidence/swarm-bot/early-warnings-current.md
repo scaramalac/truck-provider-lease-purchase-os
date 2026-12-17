@@ -1,12 +1,16 @@
-# SWARM BOT early warnings — current (2026-12-17T11:42:37.618Z)
+# SWARM BOT early warnings — current (2026-12-17T11:48:11.014Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **7**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | noe | idle | 47m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-17T10:55:12.000Z |
-| warning | pluto | idle | 44m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T10:58:04.000Z |
-| critical | security-reviewer | no-signal | 5h 7m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | angel | idle | 23m | mildly-darkness | CI-truth corroboration | 2026-12-17T11:25:00.000Z |
+| info | arsen | idle | 22m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-17T11:25:40.000Z |
+| warning | atlas | idle | 22m | healthy-minnow | Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun | 2026-12-17T11:25:25.000Z |
+| warning | pablo | idle | 21m | repeated-petalite | — | 2026-12-17T11:26:47.000Z |
+| warning | pluto | idle | 50m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T10:58:04.000Z |
+| warning | rob | idle | 20m | cumbersome-fluorine | Compact verification relay; stale relative to current freeze-critical path | 2026-12-17T11:27:17.000Z |
+| critical | security-reviewer | no-signal | 5h 13m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
