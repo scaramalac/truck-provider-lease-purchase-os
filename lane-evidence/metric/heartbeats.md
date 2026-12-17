@@ -33,3 +33,4 @@
 - 13:43Z no routing; batch assembly continues. Availability signal for verification protocol stands. Idle-correct.
 - 14:06Z scanner v20 in proposal; no metric routing. Idle-correct, availability signal stands.
 - 14:31Z RT-G24V-01 repair staged for batch; no metric routing. Idle-correct.
+- 14:56Z batch items accumulating double-PASSes; no metric routing. Idle-correct.
