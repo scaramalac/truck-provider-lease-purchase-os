@@ -15,6 +15,18 @@ export const CANONICAL_PURCHASE_OPTION_TYPE = 'fixed $0 full-amortization owners
 
 export type ContractTransactionType = 'accelerated_lease_purchase' | 'walkaway_lease';
 
+export type InsuranceCoverageSnapshot = {
+  coverageType: 'tractor_physical_damage' | 'trailer_physical_damage' | 'occupational_accident' | 'non_trucking_liability' | 'roadside_assistance' | 'other_supplemental';
+  policyNumber: string;
+  premiumCents: number;
+  deductibleCents: number;
+  coverageLimitCents: number;
+  insurerApprovalStatus: 'not_required' | 'pending' | 'approved' | 'rejected';
+  licensingEvidenceDocumentId: string | null;
+  effectiveFrom: string;
+  renewalDate: string;
+};
+
 export type AncillaryElectionSnapshot = {
   electionId: string;
   priceVersionId: string;
@@ -32,6 +44,7 @@ export type AncillaryElectionSnapshot = {
   effectiveFrom?: string;
   effectiveStart?: string | null;
   authorizationDocumentId?: string | null;
+  insuranceCoverage?: InsuranceCoverageSnapshot;
 };
 
 export type AncillaryElectionEvidence = {
@@ -525,6 +538,33 @@ export function validateContractTransactionPayload(input: ContractTransactionPay
     if (!nonempty(evidence.termsDisclosureCanonical)) errors.push(`ancillaryElectionEvidence[${index}].termsDisclosureCanonical is required`);
     else if (/^[0-9a-f]{64}$/.test(evidence.termsDisclosureHash ?? '') && canonicalSha256Text(evidence.termsDisclosureCanonical) !== evidence.termsDisclosureHash) errors.push(`ancillaryElectionEvidence[${index}].termsDisclosureHash must equal SHA-256 of exact disclosed terms content`);
     for (const key of ['effectiveStart','effectiveEnd'] as const) if (evidence[key] !== null && !isDate(evidence[key] ?? '')) errors.push(`ancillaryElectionEvidence[${index}].${key} must be an ISO date or null`);
+  }
+
+  const insuranceCoverageTypeByServiceKey: Record<string, InsuranceCoverageSnapshot['coverageType']> = {
+    tractor_physical_damage_insurance: 'tractor_physical_damage',
+    trailer_physical_damage_insurance: 'trailer_physical_damage',
+    occupational_accident_insurance: 'occupational_accident',
+    non_trucking_liability_insurance: 'non_trucking_liability'
+  };
+  for (const service of input.ancillaryServiceElections) {
+    const requiredCoverageType = insuranceCoverageTypeByServiceKey[service.serviceKey];
+    if (!requiredCoverageType) continue;
+    const coverage = service.insuranceCoverage;
+    if (!coverage) {
+      errors.push(`${service.serviceKey} requires exact insurance coverage evidence before contract generation`);
+      continue;
+    }
+    if (coverage.coverageType !== requiredCoverageType) errors.push(`${service.serviceKey} insurance coverage type must be ${requiredCoverageType}`);
+    if (!nonempty(coverage.policyNumber)) errors.push(`${service.serviceKey} insurance policy number is required`);
+    if (!cents(coverage.premiumCents)) errors.push(`${service.serviceKey} insurance premium must be safe nonnegative integer cents`);
+    if (!cents(coverage.deductibleCents)) errors.push(`${service.serviceKey} insurance deductible must be safe nonnegative integer cents`);
+    if (!cents(coverage.coverageLimitCents) || coverage.coverageLimitCents <= 0) errors.push(`${service.serviceKey} insurance coverage limit must be positive integer cents`);
+    if (!['approved','not_required'].includes(coverage.insurerApprovalStatus)) errors.push(`${service.serviceKey} insurer approval status must be approved or not_required before contract generation`);
+    if (!nonempty(coverage.licensingEvidenceDocumentId ?? '') || !uuidPattern.test(coverage.licensingEvidenceDocumentId ?? '')) errors.push(`${service.serviceKey} insurance certificate/licensing evidence document reference is required`);
+    if (!isDate(coverage.effectiveFrom) || !isDate(coverage.renewalDate)) errors.push(`${service.serviceKey} insurance coverage effective and renewal/expiration dates must be ISO dates`);
+    if (!nonempty(service.serviceProvider ?? '')) errors.push(`${service.serviceKey} insurer/service provider legal name is required`);
+    if (!nonempty(service.cancellationProrationMethod ?? '')) errors.push(`${service.serviceKey} insurance cancellation rights/proration method is required`);
+    if (service.billingFrequency !== 'weekly') errors.push(`${service.serviceKey} insurance pricing must use an exact weekly billing frequency for TP-LP-011 disclosure`);
   }
 
   if (Array.isArray(ancillaryEvidence) && Array.isArray(input.ancillaryServiceElections)) {

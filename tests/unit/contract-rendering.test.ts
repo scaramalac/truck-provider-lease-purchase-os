@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildAcceleratedOwnershipEconomics, buildWalkawayLeaseTerms, type ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
 import { populateTemplateSections, scanUnresolvedContractFields, validateCrossDocumentConsistency } from '@/lib/contracts/rendering';
 import { createSimpleDocx } from '@/lib/contracts/docx-writer';
-import { ancillaryEvidenceFromSnapshots, canonicalApplicabilityFactsForTest, canonicalArtifactReferences } from './canonical-artifact-fixture';
+import { ancillaryEvidenceFromSnapshots, canonicalApplicabilityFactsForTest, canonicalArtifactReferences, insuranceElectionSnapshot } from './canonical-artifact-fixture';
 
 function payload(overrides: Partial<ContractTransactionPayload> = {}): ContractTransactionPayload {
   const result: ContractTransactionPayload = {
@@ -88,6 +88,44 @@ describe('structured transaction-specific contract rendering', () => {
   });
 
 
+
+  it('classifies targeted canonical blanks as pre-signing material rather than future events or generic blockers', () => {
+    const report = scanUnresolvedContractFields('test-document', [{ heading: 'Targets', body: [
+      'The initial term is [____].',
+      '- Physical damage: [elected / declined / independently provided]. Weekly cost: $[____]. Deductible: $[____].',
+      'pricing-version reference — exact version identifier and content hash of the effective pricing version: [____]',
+      'Related-party ownership/control matrix reference: TP-LP-048 Related-Party Disclosure Attachment, completed version and artifact hash: [____]',
+      'Controlling agreement: [TP-LP-003 Accelerated Lease-Purchase Agreement / TP-LP-004 Walk-Away Lease Option Addendum], version and hash: [____].'
+    ].join('\n') }]);
+    for (const fragment of ['initial term', 'Physical damage', 'pricing-version reference', 'completed version and artifact hash', 'Controlling agreement']) {
+      expect(report.find((entry) => entry.line.includes(fragment))?.classification, fragment).toBe('pre_signing_material');
+    }
+  });
+
+  it('renders TP-LP-011 elections, costs, deductibles, and certificate evidence without material blanks', () => {
+    const source = [
+      '- Physical damage: [elected / declined / independently provided]. Weekly cost: $[____]. Deductible: $[____].',
+      '- Bobtail / non-trucking liability: [elected / declined / independently provided]. Weekly cost: $[____].',
+      '- Occupational accident: [elected / declined]. Weekly cost: $[____].',
+      '- Other coverage: [____].',
+      'Contractor or Carrier shall attach certificates showing insurer, policy number, coverage type, limits, deductibles, effective dates, loss payee, and cancellation notice requirements.'
+    ].join('\n');
+    const declinedSections = populateTemplateSections([{ heading: 'Elections', body: source }], payload(), 'insurance-elections-certificates');
+    const declinedBody = declinedSections.map((section) => section.body).join('\n');
+    expect(declinedBody).toContain('Physical damage: declined — no affirmative signed election exists. Weekly cost: $0.00. Deductible: not applicable.');
+    expect(declinedBody).toContain('Occupational accident: declined — no affirmative signed election exists. Weekly cost: $0.00.');
+    expect(scanUnresolvedContractFields('insurance-elections-certificates', declinedSections).filter((entry) => entry.classification === 'pre_signing_material')).toEqual([]);
+
+    const electedPayload = payload({ ancillaryServiceElections: [insuranceElectionSnapshot()] });
+    const electedSections = populateTemplateSections([{ heading: 'Elections', body: source }], electedPayload, 'insurance-elections-certificates');
+    const electedBody = electedSections.map((section) => section.body).join('\n');
+    expect(electedBody).toContain('Occupational accident: elected.');
+    expect(electedBody).toContain('policy/certificate SYN-OCC-001');
+    expect(electedBody).toContain('exact contractor cost $100.00 weekly');
+    expect(electedBody).toContain('deductible $250.00');
+    expect(electedBody).toContain('certificate/licensing evidence document');
+    expect(scanUnresolvedContractFields('insurance-elections-certificates', electedSections).filter((entry) => entry.classification === 'pre_signing_material')).toEqual([]);
+  });
 
   it('treats replacement values literally when transaction text contains dollar substitution metacharacters', () => {
     const hostileName = ['2026', '$&', '$1', '$`', "$'", 'Freightliner'].join(' ');

@@ -69,6 +69,15 @@ export type AuthoritativeAncillaryServiceElection = {
   terms_disclosure_hash: string | null;
   terms_disclosure_canonical: string | null;
   election_request_key: string | null;
+  insurance_coverage_type: 'tractor_physical_damage' | 'trailer_physical_damage' | 'occupational_accident' | 'non_trucking_liability' | 'roadside_assistance' | 'other_supplemental' | null;
+  insurance_policy_number: string | null;
+  insurance_premium_cents: string | null;
+  insurance_deductible_cents: string | null;
+  insurance_coverage_limit_cents: string | null;
+  insurer_approval_status: 'not_required' | 'pending' | 'approved' | 'rejected' | null;
+  licensing_evidence_document_id: string | null;
+  insurance_effective_from: string | null;
+  insurance_renewal_date: string | null;
 };
 
 export async function loadAuthoritativeContractApplicabilityEvidence(db: Db, organizationId: string, contractorId: string) {
@@ -76,11 +85,14 @@ export async function loadAuthoritativeContractApplicabilityEvidence(db: Db, org
     `select cse.id election_id,cse.service_catalog_id,cse.price_version_id,ascat.service_key,ascat.name,ascat.category,aspv.contractor_price_cents::text,aspv.billing_frequency,
             aspv.version price_version,aspv.version_hash,coalesce(ascat.third_party_provider,le.legal_name) service_provider,le.legal_name responsible_legal_entity,
             aspv.cancellation_proration_method,aspv.terms_summary,aspv.effective_from::text,cse.effective_start::text,cse.effective_end::text,cse.authorization_document_id,
-            cse.affirmative_election,cse.elected_at::text,cse.consent_evidence_reference_id,cse.terms_disclosure_hash,cse.terms_disclosure_canonical,cse.election_request_key
+            cse.affirmative_election,cse.elected_at::text,cse.consent_evidence_reference_id,cse.terms_disclosure_hash,cse.terms_disclosure_canonical,cse.election_request_key,
+            aicd.coverage_type insurance_coverage_type,aicd.policy_number insurance_policy_number,aicd.premium_cents::text insurance_premium_cents,aicd.deductible_cents::text insurance_deductible_cents,
+            aicd.coverage_limit_cents::text insurance_coverage_limit_cents,aicd.insurer_approval_status,aicd.licensing_evidence_document_id,aicd.effective_from::text insurance_effective_from,aicd.renewal_date::text insurance_renewal_date
        from contractor_service_elections cse
        join ancillary_service_catalog ascat on ascat.id=cse.service_catalog_id and ascat.organization_id=cse.organization_id
        join ancillary_service_price_versions aspv on aspv.id=cse.price_version_id and aspv.organization_id=cse.organization_id
        join legal_entities le on le.id=ascat.responsible_legal_entity_id and le.organization_id=ascat.organization_id
+       left join ancillary_insurance_coverage_details aicd on aicd.organization_id=cse.organization_id and aicd.contractor_service_election_id=cse.id and aicd.cancelled_at is null
       where cse.organization_id=$1 and cse.contractor_id=$2 and cse.status in ('elected_pending_activation','active') and cse.affirmative_election=true
       order by ascat.service_key`,
     [organizationId, contractorId]

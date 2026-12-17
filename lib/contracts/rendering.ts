@@ -125,6 +125,30 @@ function ancillaryElectionLine(service: ContractTransactionPayload['ancillarySer
   return `${service.name} (${service.serviceKey}), ${money(service.contractorPriceCents)} ${service.billingFrequency}; affirmative election ${service.electionId}; exact pricing ${version}, price-version id ${service.priceVersionId}${hash}; provider/recipient ${provider}/${recipient}; cancellation ${cancellation}; effective ${effective}`;
 }
 
+
+type InsuranceCoverageType = NonNullable<ContractTransactionPayload['ancillaryServiceElections'][number]['insuranceCoverage']>['coverageType'];
+
+function insuranceServices(payload: ContractTransactionPayload, coverageTypes: InsuranceCoverageType[]) {
+  return payload.ancillaryServiceElections.filter((service) => service.insuranceCoverage && coverageTypes.includes(service.insuranceCoverage.coverageType));
+}
+
+function insuranceCoverageDescription(service: ContractTransactionPayload['ancillaryServiceElections'][number], payload: ContractTransactionPayload) {
+  const coverage = service.insuranceCoverage!;
+  return `${coverage.coverageType.replaceAll('_', ' ')} elected by affirmative election ${service.electionId}; insurer/service provider ${service.serviceProvider}; named insured ${payload.contractorLegalName}; policy/certificate ${coverage.policyNumber}; coverage limit ${money(coverage.coverageLimitCents)}; exact contractor cost ${money(service.contractorPriceCents)} weekly; insurer premium ${money(coverage.premiumCents)}; deductible ${money(coverage.deductibleCents)}; coverage effective ${coverage.effectiveFrom} through renewal/expiration ${coverage.renewalDate}; loss payee ${payload.lessorLegalName}; cancellation/proration rights ${service.cancellationProrationMethod}; certificate/licensing evidence document ${coverage.licensingEvidenceDocumentId}; pricing version ${service.priceVersion} hash ${service.versionHash}`;
+}
+
+function insuranceElectionLine(payload: ContractTransactionPayload, coverageTypes: InsuranceCoverageType[], label: string, declineText: string) {
+  const services = insuranceServices(payload, coverageTypes);
+  if (!services.length) return `${label}: declined — no affirmative signed election exists. Weekly cost: $0.00. Deductible: not applicable. ${declineText}`;
+  return `${label}: elected. ${services.map((service) => insuranceCoverageDescription(service, payload)).join(' ')}`;
+}
+
+function insuranceExactCostSummary(payload: ContractTransactionPayload) {
+  const elected = payload.ancillaryServiceElections.filter((service) => service.insuranceCoverage);
+  if (!elected.length) return 'No contractor-elected physical damage, bobtail/non-trucking liability, occupational accident, or other supplemental coverage; exact contractor insurance cost $0.00 weekly, deductible not applicable, and cargo/auto liability included in Carrier margin is not duplicated as a contractor deduction.';
+  return elected.map((service) => insuranceCoverageDescription(service, payload)).join(' ');
+}
+
 export function transactionControlSection(payload: ContractTransactionPayload): ContractSection {
   const serviceKeys = affirmativeServiceKeys(payload);
   const insuranceElections = {
@@ -359,7 +383,7 @@ function populateDocumentSpecificFinancialLine(line: string, payload: ContractTr
   }
   if (documentSlug === 'walk-away-lease-option-addendum') {
     const terms = walkawayTermsOrThrow(payload);
-    result = result.replace('this Addendum is marked not applicable: [applicable / not applicable].', () => 'this Addendum is marked applicable � Contractor selected the walk-away lease track, and the accelerated ownership track is not applicable.');
+    result = result.replace('this Addendum is marked not applicable: [applicable / not applicable].', () => 'this Addendum is marked applicable — Contractor selected the walk-away lease track, and the accelerated ownership track is not applicable.');
     if (/^Equipment:/i.test(result)) {
       result = result
         .replace('Maximum lease term: [3 / 4 / 5] years', () => `Maximum lease term: ${terms.maximumLeaseTermYears} years (${terms.maximumLeaseTermWeeks} weeks), ending no later than ${terms.maximumLeaseEndDate}`)
@@ -382,6 +406,27 @@ function populateDocumentSpecificFinancialLine(line: string, payload: ContractTr
         .replace('Truck payment: $[____]', () => economics.accelerated ? `Truck payment: ${money(payloadWeeklyPaymentCents(payload))}` : `Truck lease payment: ${money(payloadWeeklyPaymentCents(payload))}`)
         .replace('Trailer program selection: [A contractor-owned, no rent / B standard rental $350/week / C newer-model rental $400/week / D all-inclusive trailer program at 70% contractor share]', () => `Trailer program selection: ${payload.compensationProgramCode} — ${payload.businessConfigurationSnapshot.programLabel}, weekly trailer rent ${money(payload.weeklyTrailerRentCents)}, rental ${formatBoolean(payload.trailerRentalElection)}`);
     }
+  }
+  if (documentSlug === 'insurance-elections-certificates') {
+    if (/^- Physical damage:/i.test(result)) return `- ${insuranceElectionLine(payload, ['tractor_physical_damage','trailer_physical_damage'], 'Physical damage', 'Declining optional physical-damage coverage does not create a Carrier deduction.')}`;
+    if (/^- Bobtail \/ non-trucking liability:/i.test(result)) return `- ${insuranceElectionLine(payload, ['non_trucking_liability'], 'Bobtail / non-trucking liability', 'Declining optional non-trucking liability coverage does not create a Carrier deduction.')}`;
+    if (/^- Occupational accident:/i.test(result)) return `- ${insuranceElectionLine(payload, ['occupational_accident'], 'Occupational accident', 'Declining optional occupational-accident coverage does not create a Carrier deduction.')}`;
+    if (/^- Other coverage:/i.test(result)) {
+      const other = insuranceServices(payload, ['roadside_assistance','other_supplemental']);
+      return other.length ? `- Other coverage: elected. ${other.map((service) => insuranceCoverageDescription(service, payload)).join(' ')}` : '- Other coverage: none elected; no other coverage charge is authorized.';
+    }
+    if (/^Contractor or Carrier shall attach certificates/i.test(result)) {
+      const elected = payload.ancillaryServiceElections.filter((service) => service.insuranceCoverage);
+      return elected.length
+        ? `Contractor or Carrier shall attach certificates showing insurer, policy number, coverage type, limits, deductibles, effective dates, loss payee, and cancellation notice requirements. Transaction-specific certificate evidence: ${elected.map((service) => insuranceCoverageDescription(service, payload)).join(' ')}`
+        : 'Contractor or Carrier shall attach certificates showing insurer, policy number, coverage type, limits, deductibles, effective dates, loss payee, and cancellation notice requirements. No contractor-elected supplemental coverage exists in this transaction, so no contractor-paid certificate is applicable; Carrier cargo/auto liability remains included in Carrier margin and is not duplicated as a contractor deduction.';
+    }
+  }
+  if (documentSlug === 'equipment-purchase-financial-disclosure' && /^Contractor maintenance obligations:/i.test(result)) {
+    result = result.replace('Required insurance coverages and exact disclosed cost: [____].', () => `Required insurance coverages and exact disclosed cost: ${insuranceExactCostSummary(payload)}`);
+  }
+  if (documentSlug === 'settlement-deduction-chargeback-authorization' && /^- Contractor-elected physical damage/i.test(result)) {
+    return `- Contractor-elected physical damage / bobtail / occupational accident package: ${insuranceExactCostSummary(payload)} Documentation: signed affirmative election, exact pricing version, policy, invoice, and certificate/licensing evidence. Cargo and auto liability are included in Carrier margin and must not be duplicated as a weekly deduction.`;
   }
   if (documentSlug === 'optional-services-election-disclosure' && /Per-service election artifact/i.test(result)) {
     const rows = payload.ancillaryServiceElections.length
@@ -509,18 +554,37 @@ export function scanUnresolvedContractFields(documentSlug: string, sections: Con
       const line = rawLine.trim();
       if (!line) continue;
       const hasUnresolvedToken = /BUSINESS INPUT REQUIRED|\[____\]|\[____________\]|\[________________________________\]|\[[^\]\n]*(?:____|\/)[^\]\n]*\]|\$\[[^\]\n]*\]/i.test(line);
-      if (!hasUnresolvedToken || /^\[[ xX]?\]/.test(line)) continue;
+      const checkboxOnlyElectionMarker = /^\[[ xX]?\]/.test(line) && !/\[____\]|BUSINESS INPUT REQUIRED/i.test(line);
+      if (!hasUnresolvedToken || checkboxOnlyElectionMarker) continue;
       const futureEvent = /signature|printed name|\bdate:\s*\[|initials|inspection|observation|approval:\s*\[name\/date\]|GO \/ NO GO|payoff quote good through|training on \[date\]|possession-transfer|receipt exchange|delivery and condition report date|first evidence submission due date|artifact hash:\s*\[____\]/i.test(line);
-      const missingTransactionInput = /\$\[(?:30,000–70,000|500–750|500–850[^\]]*|750–850[^\]]*)\]|\[(?:12 months \/ 18 months \/ 24 months \/ 30 months|12 \/ 18 \/ 24 \/ 30|12\/18\/24\/30)\]|\[CONTRACTOR LEGAL NAME\]|\[year\/make\/model\]/i.test(line);
+      const missingTransactionInput = [
+        /\$\[(?:30,000–70,000|500–750|500–850[^\]]*|750–850[^\]]*)\]/i,
+        /\[(?:12 months \/ 18 months \/ 24 months \/ 30 months|12 \/ 18 \/ 24 \/ 30|12\/18\/24\/30)\]/i,
+        /\[CONTRACTOR LEGAL NAME\]/i,
+        /\[year\/make\/model\]/i,
+        /^The initial term is \[____\]\./i,
+        /Physical damage: \[elected \/ declined \/ independently provided\]/i,
+        /Bobtail \/ non-trucking liability: \[elected \/ declined \/ independently provided\]/i,
+        /Occupational accident: \[elected \/ declined\]/i,
+        /^- Other coverage: \[____\]/i,
+        /pricing-version reference — exact version identifier and content hash of the effective pricing version: \[____\]/i,
+        /completed version and artifact hash: \[____\]/i,
+        /^Controlling agreement: \[TP-LP-003 Accelerated Lease-Purchase Agreement \/ TP-LP-004 Walk-Away Lease Option Addendum\], version and hash: \[____\]/i,
+        /^\[[ xX]?\] OPTION [ABC] —/i,
+        /^Row: entity or person legal name: \[____\]/i,
+        /^Equipment owner legal name: \[____\]/i,
+        /^Equipment lessor or financing provider legal name: \[____\]/i,
+        /^Equipment Group LLC legal name: \[____\]/i
+      ].some((pattern) => pattern.test(line));
       entries.push({
         documentSlug,
         heading: section.heading,
         line: line.slice(0, 500),
-        classification: futureEvent ? 'future_event_or_signature_completion' : missingTransactionInput ? 'pre_signing_material' : 'counsel_or_business_decision_blocker',
-        reason: futureEvent
-          ? 'Future event, signature, approval, observation, or event date remains blank until the event actually occurs.'
-          : missingTransactionInput
-            ? 'A material structured transaction field remained unpopulated and requires correction or an explicit inapplicability decision.'
+        classification: missingTransactionInput ? 'pre_signing_material' : futureEvent ? 'future_event_or_signature_completion' : 'counsel_or_business_decision_blocker',
+        reason: missingTransactionInput
+          ? 'A material structured transaction field remained unpopulated and requires correction or an explicit inapplicability decision.'
+          : futureEvent
+            ? 'Future event, signature, approval, observation, or event date remains blank until the event actually occurs.'
             : 'Unresolved legal, business, or transaction-specific decision was not inferred from unrelated fields.'
       });
     }

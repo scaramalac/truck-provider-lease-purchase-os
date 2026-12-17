@@ -6,7 +6,7 @@ import { systemDb } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { readDocumentBytes } from '@/lib/storage';
 import { validateContractTransactionPayload } from '@/lib/contracts/field-dictionary';
-import { baseCanonicalContractPayload as basePayload, persistCanonicalArtifactReferences } from './canonical-artifact-fixture';
+import { baseCanonicalContractPayload as basePayload, insuranceElectionSnapshot, persistCanonicalArtifactReferences } from './canonical-artifact-fixture';
 import { selectApplicableContractDocuments } from '@/lib/contracts/document-selection';
 
 const inventoryDocumentCount = (JSON.parse(fs.readFileSync('legal-package/document-inventory.json', 'utf8')) as unknown[]).length;
@@ -35,6 +35,11 @@ describe('transaction-specific contract generation', () => {
     expect(validateContractTransactionPayload(basePayload({ weeklyPaymentCents: 65_001 })).join('\n')).toContain('financed principal must be exactly divisible by the level weekly payment');
     expect(validateContractTransactionPayload(basePayload({ purchasePriceCents: 6_760_100 })).join('\n')).toContain('purchasePriceCents must equal the canonical acquisition-derived cash price');
     expect(validateContractTransactionPayload(basePayload({ financingProviderType: 'equipment_group_in_house', lessorLegalName: 'Equipment Group LLC', lessorIndependenceConfirmed: false, relatedPartyRelationshipSummary: 'Synthetic common ownership/control matrix incomplete; execution blocked pending counsel.' }))).toEqual([]);
+    expect(validateContractTransactionPayload(basePayload({ ancillaryServiceElections: [insuranceElectionSnapshot()], insuranceElections: { tractorPhysicalDamage: false, trailerPhysicalDamage: false, occupationalAccident: true, nonTruckingLiability: false } }))).toEqual([]);
+    const missingInsuranceCoverage = insuranceElectionSnapshot();
+    delete missingInsuranceCoverage.insuranceCoverage;
+    expect(validateContractTransactionPayload(basePayload({ ancillaryServiceElections: [missingInsuranceCoverage], insuranceElections: { tractorPhysicalDamage: false, trailerPhysicalDamage: false, occupationalAccident: true, nonTruckingLiability: false } })).join('\n')).toContain('occupational_accident_insurance requires exact insurance coverage evidence before contract generation');
+    expect(validateContractTransactionPayload(basePayload({ ancillaryServiceElections: [insuranceElectionSnapshot({ billingFrequency: 'monthly' })], insuranceElections: { tractorPhysicalDamage: false, trailerPhysicalDamage: false, occupationalAccident: true, nonTruckingLiability: false } })).join('\n')).toContain('insurance pricing must use an exact weekly billing frequency');
   });
 
   it('selects only transaction-applicable documents and omits internal policies', () => {

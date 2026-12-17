@@ -266,7 +266,20 @@ async function buildTransactionPayload(db: PoolClient, organizationId: string, c
       termsSummary: row.terms_summary ?? '',
       effectiveFrom: row.effective_from,
       effectiveStart: row.effective_start,
-      authorizationDocumentId: row.authorization_document_id
+      authorizationDocumentId: row.authorization_document_id,
+      ...(row.insurance_coverage_type ? {
+        insuranceCoverage: {
+          coverageType: row.insurance_coverage_type,
+          policyNumber: row.insurance_policy_number ?? '',
+          premiumCents: Number(row.insurance_premium_cents ?? 0),
+          deductibleCents: Number(row.insurance_deductible_cents ?? 0),
+          coverageLimitCents: Number(row.insurance_coverage_limit_cents ?? 0),
+          insurerApprovalStatus: row.insurer_approval_status ?? 'pending',
+          licensingEvidenceDocumentId: row.licensing_evidence_document_id,
+          effectiveFrom: row.insurance_effective_from ?? '',
+          renewalDate: row.insurance_renewal_date ?? ''
+        }
+      } : {})
     })),
     applicableFees: parseFeeLines(textField(formData, 'applicableFees')),
     noAdditionalFeesAttested: booleanField(formData, 'noAdditionalFeesAttested'),

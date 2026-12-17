@@ -122,6 +122,38 @@ function fixtureUuid(seed: number) {
   return `00000000-0000-4000-8000-${String(seed).padStart(12, '0')}`.slice(0, 36);
 }
 
+export function insuranceElectionSnapshot(overrides: Partial<AncillaryElectionSnapshot> = {}): AncillaryElectionSnapshot {
+  return {
+    electionId: fixtureUuid(301),
+    priceVersionId: fixtureUuid(201),
+    serviceKey: 'occupational_accident_insurance',
+    name: 'Occupational accident insurance',
+    category: 'insurance',
+    contractorPriceCents: 10_000,
+    billingFrequency: 'weekly',
+    priceVersion: 1,
+    versionHash: '1'.repeat(64),
+    serviceProvider: 'Synthetic Insurance Services LLC',
+    responsibleLegalEntity: 'Truck Provider LLC',
+    cancellationProrationMethod: 'pro_rata_daily',
+    termsSummary: 'Synthetic occupational-accident coverage terms disclosed before election.',
+    effectiveFrom: '2026-04-01',
+    effectiveStart: '2026-04-01',
+    insuranceCoverage: {
+      coverageType: 'occupational_accident',
+      policyNumber: 'SYN-OCC-001',
+      premiumCents: 8_000,
+      deductibleCents: 25_000,
+      coverageLimitCents: 10_000_000,
+      insurerApprovalStatus: 'approved',
+      licensingEvidenceDocumentId: fixtureUuid(501),
+      effectiveFrom: '2026-04-01',
+      renewalDate: '2027-04-01'
+    },
+    ...overrides
+  };
+}
+
 export function ancillaryEvidenceFromSnapshots(rows: AncillaryElectionSnapshot[]): AncillaryElectionEvidence[] {
   return rows.map((row, index) => {
     const termsDisclosureCanonical = JSON.stringify({ serviceKey: row.serviceKey, priceVersionId: row.priceVersionId, contractorPriceCents: row.contractorPriceCents, billingFrequency: row.billingFrequency, cancellationProrationMethod: row.cancellationProrationMethod ?? 'pro_rata_daily', termsSummary: row.termsSummary ?? '' });
