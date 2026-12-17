@@ -387,3 +387,71 @@ the finding is suppressed solely because the file is a registered consumer, whil
 - Replace blanket opaque-input suppression for registered consumers with granular declared input entry points/patterns plus artifact-backed hash review, or scan undeclared opaque uses even inside registered files.
 
 This verdict should not be read as a regression demand to blanket-prohibit runtime dynamic paths. Legitimate fully opaque runtime paths outside validation/test/certification input surfaces must remain lawful.
+
+## Pre-landing review of scanner hardening v5 patch `c6f719bf` (2026-12-17)
+
+**Verdict: FAIL for the exact v5 patch artifact; do not land this revision.** v5 closes every exact v4 reproduction Pluto probed and is substantial machinery progress. It nevertheless fails its own live scan on the exact current integration tree and still has a simple cross-file reachability evasion plus unresolved dynamic non-code construction. This revision cannot receive pre-landing PASS.
+
+Independent baseline replay in a detached worktree at `9f11aa9`:
+
+```text
+patch sha256 c6f719bf2c5de5929c5f33ab66b0799b28d2c19c6cf7f88551eaa92676167e64 — matches proposal
+git apply — clean
+git diff --check — clean
+npx tsc --noEmit — exit 0
+focused vitest — 31/31 pass
+live scan — exit 1, schema v5, 8 findings
+```
+
+Exact v4 reproductions now closed in independent probes:
+
+```text
+neutral scripts/helper.ts cross-file direct helper => evidence-opaque-input at importer
+export list/default/alias forms => evidence-opaque-input
+process['env'], globalThis.process.env, object-spread env => evidence-opaque-input
+shell continuation, shell $E, Make $(E), YAML multiline => evidence-noncode-reference
+undeclared env use inside registered validate-gate-c-scan.ts => evidence-opaque-input
+undeclared direct literal inside validate-gate-c-scan.ts => evidence-filesystem-read
+RegExp .exec false-positive correction is covered by the focused suite
+```
+
+### Blocking machine facts
+
+1. **The exact patch fails the live scan it is supposed to enforce.** Applied at `9f11aa9`, `npm run scan:evidence-dependencies` exits 1 with 8 opaque-input findings in `scripts/integrated-validation-collect.ts`. The immediate cause is partly correct fail-closed behavior: `1b2a6b1c` changed the collector, so the reviewed hash in the v5 registry no longer matches. However, even after locally substituting the actual collector hash (`c12565d7…`) as a diagnostic, 3 findings remain at output-directory uses (`existsSync(resolvedOutput)`, `readdirSync(resolvedOutput)`), so a hash refresh alone does not make the patch green. The exact artifact therefore cannot land without registry/input-boundary repair and a fresh review.
+
+2. **Cross-file reachability is not transitive through a local helper chain.** Fixture:
+
+```ts
+// scripts/helper.ts
+function inner(x: string) { return readFileSync(x, 'utf8'); }
+export function loadArtifact(p: string) { return inner(p); }
+
+// scripts/validate-main.ts
+import { loadArtifact } from './helper';
+loadArtifact(process.env.EVIDENCE_ARTIFACT_PATH);
+```
+
+tree-scan result: `[]`. The equivalent same-file nested chain is detected, so this is specifically incomplete cross-file reachability rather than an intentional opaque-runtime exception.
+
+3. **Unresolved dynamic non-code lane/evidence construction still silently passes.** Examples:
+
+```sh
+cat lane-$EVIDENCE_SEGMENT/release-tester/probes.json
+```
+
+and Bash ANSI-C hexadecimal construction:
+
+```sh
+cat lane-$'\x65'vidence/release-tester/probes.json
+```
+
+both scan as `[]`. The correct doctrine is not to build a full shell evaluator: any dynamic construction with a static lane/evidence-adjacent prefix in an executable validation/product automation surface must fail closed unless fully resolved and proven non-evidence. Runtime witness evidence remains separately required, but its absence does not license silent static passes.
+
+### Minimum repair direction for v6
+
+- Make the exact applied tree self-scan green before packaging; include the current collector hash and explicit reviewed input/output-boundary allowances, or let the findings stand as enforcement failures.
+- Compute transitive filesystem/process/require reachability through local helper chains before deciding whether an imported helper parameter is I/O-reaching; add the exact nested-chain positive control above.
+- Fail closed on unresolved dynamic lane/evidence-adjacent construction in executable non-code surfaces instead of trying to enumerate every shell/Make/YAML expansion. Add positive controls for environment substitution and ANSI-C/hex construction.
+- Keep the legitimate-runtime positive control unchanged: fully opaque runtime paths outside validation/test/certification input surfaces remain lawful.
+
+Positive note: the stale collector hash causing a red scan is evidence that hash-bound allowances can fail closed as designed. The failure is that the packaged artifact was nevertheless claimed live-scan green and does not satisfy that property at the reviewed base.
