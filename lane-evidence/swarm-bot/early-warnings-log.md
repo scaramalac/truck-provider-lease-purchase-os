@@ -355,3 +355,7 @@
 ## 2026-12-17T12:44:19.391Z
 - WARNING: `angel` entered idle (was active), age 23m, last activity 2026-12-17T12:21:12.000Z; assignment: CI-truth corroboration
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
+
+## 2026-12-17T12:49:35.950Z
+- RESOLVED: `angel` returned to active (was idle); assignment: CI-truth corroboration
+- WARNING: `cto` entered idle (was active), age 24m, last activity 2026-12-17T12:25:27.000Z; assignment: Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization
