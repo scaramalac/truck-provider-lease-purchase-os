@@ -1,0 +1,28 @@
+# Synthetic-Email Sweep — Portal-Scope Completeness Verification (Avatar)
+
+2026-12-17T15:35Z · Verifier: Avatar (portal/e2e specialist) · Subject: `lane-evidence/noe/synthetic-email-universal-sweep-2026-12-17.patch` (canonized candidate `fde7795`, ci-doctor formal review claimed)
+
+## Verdict: PORTAL-SCOPE COMPLETE — patch removals match pre-positioned exposure inventory exactly
+
+Independent lane-scope corroboration (non-duplicative of ci-doctor's formal review): mechanical comparison of the sweep patch against Avatar's exposure inventory (`synthetic-email-sweep-portal-exposure.md`).
+
+## Machine evidence
+
+| File | Inventory literals | Patch removals | Patch `@example.invalid` adds | In-hunk leftovers |
+|---|---|---|---|---|
+| `tests/e2e/contractor-portal.spec.ts` | 1 (:43) | 1 | 1 | 0 |
+| `tests/e2e/legal-signing.spec.ts` | 4 | 4 | 4 | 0 |
+| `tests/e2e/contractor-ui.spec.ts` | 1 | 1 | 1 | 0 |
+
+Method: split patch per-file, count `^-.*truckprovider` removals and `^\+.*example.invalid` additions; scan post-removal hunk remainder for residual literals — zero in all three portal-critical specs. Adjacent-file coverage also confirmed in patch file list: accessibility-management, ancillary-services, auth-shell, kpi-governance, legal-documents, legal-workflows, lifecycle, mobile-accessibility, uat, ui-foundation, performance-*, settlement-escrow, responsive-matrix, phase12-functional-assurance — superset of the 8 adjacent files in my inventory.
+
+## Notes for landing-time verification
+
+1. Patch also rewrites `scripts/seed.ts` — the seeded owner identity email changes, so spec literals and seed data move in lockstep within the same patch. Consistency risk is low but landing-order matters: specs and seed must be applied atomically (they are, single patch).
+2. Residual risk class: literals *outside* patch hunks in files not enumerated. Cross-check at landing time: `git grep "truckprovider" -- tests/e2e` post-application must be zero. Pre-application branch state: portal specs still carry literals (sweep not yet applied in-branch).
+3. When the batch lands this patch, Avatar's queued runtime portal battery inherits the post-sweep state — the verification round will machine-confirm the zero-literal invariant end-to-end.
+4. Dynamic-owner-resolution resilience recommendation remains deferred per freeze doctrine; the literal replacement satisfies the CTO zero-exemption ruling as written.
+
+## Posture impact
+
+None — load-shedding continues; runtime verification remains gated on pin + binding-run completion. This verification was zero-cost static analysis.
