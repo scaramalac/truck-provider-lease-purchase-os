@@ -111,7 +111,9 @@ test('owner can manage synthetic contractor application, equipment history, and 
   const paymentIdempotencyKey = await page.locator('input[name="idempotencyKey"]').first().inputValue();
   expect(paymentIdempotencyKey.length).toBeGreaterThanOrEqual(16);
   await page.getByRole('button', { name: 'Record payment' }).click();
-  await expect(page.getByText('Append-only payment events')).toBeVisible();
+  await expect(page.getByText('Payment recorded and preserved as append-only evidence.')).toBeVisible();
+  await expect(page.getByText(paymentSourceReference).first()).toBeVisible();
+  await expect(page.getByText(/Payment rejected:/)).toHaveCount(0);
   const persistedPayment = await systemDb(async (db) => db.query<{ count: string }>(
     `select count(*)::text count from purchase_payment_events where idempotency_key=$1 and source_reference=$2`,
     [paymentIdempotencyKey, paymentSourceReference]

@@ -104,6 +104,8 @@ Electronic execution requires separate consent and affirmative document/package-
 
 Identity assurance levels are configurable: authenticated account plus secure invitation at standard assurance; OTP/MFA/representative verification at enhanced assurance; government/certificate/notary-level verification only where legally required or approved. Sensitive identity evidence is minimized.
 
+Identity tenancy model: user identity is global by email, while pending invitations are organization-scoped. Invitation issuance may revoke only a prior unresolved invitation in the same organization and must not mutate another tenant's invitation or global profile fields. Acceptance atomically activates only an account still in `invited` status; active, suspended, or disabled accounts require controlled organization linking, role assignment, or account recovery rather than another password-setting invitation. Because user status is global, status changes must not silently revoke another tenant's pending invitation; unused invitations remain subject to expiration and explicit same-organization revocation. Exact issuance retries return the original outcome while the credential is unresolved and unexpired; terminal retries return explicit expired/used/revoked outcomes, and deliberate reissuance requires a new one-time key.
+
 ## Transaction-specific generation and field validation
 
 Generated documents must reuse the existing authoritative transaction input/template snapshot/generated-document engine. Cross-document validation compares legal entity names, contractor/entity names, VIN/unit identifiers, pricing, financing terms, compensation percentages, trailer charges, escrow/reserve obligations, service elections and effective dates.
