@@ -178,3 +178,31 @@ objectDestructuredPath 1 evidence-filesystem-read
 This closes the specific PB1/PB2 reproduction set. Scanner certification is still not complete because Noe's explicitly open classes remain: unresolved/opaque input fail-closed doctrine, non-code/config/workflow surface semantics, artifact-backed allowlist review, and exact final-candidate execution. The scanner remains positive-detection rather than a general prohibition machine for unsupported filesystem/process input shapes.
 
 Procedural note: `277f153` landed after CTO `5faea29` opened the product-code freeze window and before any visible canon exception. It is substantively necessary certification-machinery repair, but the freeze requires explicit CTO disposition/ratification; see `lane-evidence/pluto/urgent-repin-heavy-validation-staleness-2026-12-17.md`.
+
+## Follow-up: non-code surface and opaque-input residuals machine-reproduced
+
+The scanner remains positive-detection over TS/JS-like files only. Independent fixture proof:
+
+```text
+deploy/scripts/read-evidence.sh containing `cat lane-evidence/release-tester/probes.json`
+.github/workflows/ci.yml containing a run step with the same command
+package.json containing a test script with the same command
+scanTreeForEvidenceDependencies(...) => []
+```
+
+Thus workflow YAML, shell scripts, and package/config semantics are outside enforcement even when they literally read lane evidence. No such current live dependency was found in the integration tree, but certification machinery must prevent the class, not merely observe its present absence.
+
+Opaque TS inputs also remain zero-finding:
+
+```ts
+const artifactPath = process.env.ARTIFACT_PATH;
+if (artifactPath) readFileSync(artifactPath, 'utf8');
+const shellPath = process.argv[2];
+if (shellPath) readFileSync(shellPath, 'utf8');
+```
+
+result: `[]`. This is not automatically a product defect because opaque paths have legitimate uses; it is an unresolved certification doctrine gap. Closure requires an explicit policy for which filesystem/process inputs must be statically resolvable, which are legitimate runtime data paths, and how environment/CLI inputs are constrained or audited in certification execution.
+
+The hardcoded allowlist also remains unreviewed as artifact-backed doctrine. In particular `scripts/daily-report.mjs` is fleet reporting rather than certification machinery, while `scripts/uat-harness-scan.ts` and `scripts/evidence-artifact-size-scan.ts` intentionally consume mutable evidence-tree inputs. Under product-only-main doctrine, each allowlisted consumer needs an explicit immutable-input/externalization/main-exclusion rationale, hash/scoped artifact backing, and positive control proving it cannot silently pass vacuously when `lane-evidence` is absent.
+
+These findings leave the previously stated non-code/config/workflow, opaque-input, and artifact-backed-allowlist classes open even though `277f153` remains real progress on TS/JS evasions.
