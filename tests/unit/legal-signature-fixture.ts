@@ -56,7 +56,7 @@ export function signatureFixturePayload(input: {
     paymentTermMonths: 24,
     paymentTermWeeks: 104,
     startupDeferralWeeks: 2,
-    purchaseOptionType: 'ownership completion purchase option',
+    purchaseOptionType: 'fixed $0 full-amortization ownership completion',
     residualAmountCents: 100,
     businessConfigurationSnapshot: {
       configVersionId: input.configVersionId,
