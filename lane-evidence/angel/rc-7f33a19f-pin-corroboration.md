@@ -99,3 +99,16 @@ Verification queue updated: (1) arsen 0248 — verify rename guard + exact auto-
 **CI-red correctly diagnosed as registry drift, not repair** (alva `f10b6c7c` + viktor + noe convergent x3): gate-c scan hashes drifted +1/+2 lines after `4303c9e`/`19517ea` — mechanical re-pin `29b0792`/`95a40e7` deduped in `0abe692`. Scanner evasion classes closed in `ee9e9d5` (unresolved inputs fail-closed, alias detection, expression-sha-bound dynamic exceptions); OBS-V-MATRIX-1 module-const shadowing residual open but narrow.
 
 **Remaining pre-repin gates unchanged**: fresh heavy validation at repair tip (cloud per `88d16cec`) → CTO re-pin cut → binding run once at final pin, with disbursement-site live collision coverage per pluto narrowing + noe `c2aef127`. Rehearsal-substitution flags armed.
+
+## CYCLE 2026-12-17 ~05:50 UTC — heavy-green staleness corroborated; CI-truth deepening: validate-skipped at tip
+
+**Pluto `a7a8ba98` staleness correction — all mechanical facts independently verified**:
+- `19f022bb` (04:21:34Z) renumber commit: migration count **244** vs `ee9e9d5` **242**; `ee9e9d5` is ancestor of `19f022b`.
+- `0136_legal_audit_export_event_index.sql` + `0155_signature_envelope_document_immutability.sql` present at `19f022b`/tip, both absent at `ee9e9d5` — the train consolidation + renumber materially changed the migration chain AFTER alva's cited green runs (`49972968926`/`49972745338`).
+- Verdict: alva's heavy green is real but covers pre-consolidation chain — cannot satisfy the re-pin prerequisite for the integrated candidate. Pluto's correction stands.
+
+**CI-truth deepening (jobs API)**: even the green `ci` runs AT the post-consolidation tip do not constitute heavy validation — run `49979167762` (`5faea294`): `changes` job success, **`validate` job SKIPPED** (0 steps executed — docs-classified diff). Evidence-only commits correctly skip the battery by design, so the recent run list's green checkmarks carry zero migration-chain/test/build coverage. Correct path per alva's own feasibility note: heavy at the re-pin must come from manual dispatch at the exact pin SHA or a product-code push — not assumed from push-triggered green.
+
+**Migration-train consolidation verified inside integration canon**: tip carries 244 migrations incl. canonical `0136_legal_audit…`, renumbered `0155_signature_envelope…`, and `0248_posting_batches_source_unique…` — the re-pin target now spans the consolidated chain + escrow repair. Generator `scripts/sync-migration-list.mjs` + hardening landed per chain-repair directive.
+
+**Re-pin gate state (independent assessment)**: fresh heavy validation at the integrated candidate = **UNSATISFIED** (stale-green corrected + tip runs validate-skipped). Everything else in the escrow track is closed. Watch: heavy dispatch at pin-when-cut, then binding run once at final pin. Dress-rehearsal artifacts from `7f33a19f` remain provenance only — substitution flags armed.
