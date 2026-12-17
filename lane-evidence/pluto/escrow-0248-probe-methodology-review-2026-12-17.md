@@ -47,3 +47,31 @@ CTO's wording requires a “live concurrent duplicate-insert forcing the backsto
 ## Bottom line
 
 Proceed with the rename migration design. Do not certify the repair on source-text assertions or an ambiguous race outcome. Require live catalog identity plus a deterministic forced-collision redirect proof; otherwise the dead-binding class can recur undetected.
+
+## Addendum — review of Alva disbursement-catch collision-probe spec `ff657089` (2026-12-17)
+
+**Verdict: PASS-with-amendments for the deterministic probe core; not sufficient as the complete binding-UAT evidence specification as written.** The deterministic disbursement collision design is structurally sound and matches the non-vacuity doctrine above, but the spec must be amended before an executor relies on it.
+
+### Sound/verified core
+
+Independent source inspection confirms Alva's key parameters:
+
+- `processMaintenanceDisbursementAction` derives `sourceReference = 'maintenance-disbursement:' + idempotencyKey` and passes it to `postEscrowJournal`;
+- the journal insert uses `source_type='escrow_cash_disbursement'` and the same `posting_batches` tuple as the payment path;
+- the disbursement dedup query reads `escrow_transactions`, not `posting_batches`, so a precommitted collision row without a matching escrow transaction is invisible to application dedup and deterministically forces the database backstop;
+- the catch at `escrow.ts:533` maps `23505` + `posting_batches_source_unique` to the maintenance-disbursement conflict redirect;
+- legal entity lookup uses exact `legal_name='Truck Provider LLC'`;
+- the cross-path interaction note is correct: `interest-payment:K` and `maintenance-disbursement:K` cannot collide because reference strings differ.
+
+This is the right deterministic catch-site proof shape.
+
+### Required amendments before execution
+
+1. **Add the binding-UAT concurrent race.** Noe `c2aef127` explicitly requires the cross-account same-key concurrent-race probe class in binding UAT at the exact next pin because no prior pin executed this live path. The deterministic probe proves catch firing; the race probe proves concurrent duplicate behavior/no raw leakage. They are complementary, not substitutes. Use two distinct maintenance-reserve accounts sharing one key; assert zero raw `23505`/`duplicate key`, exactly one successful disbursement, exactly one conflict/duplicate outcome, and exactly one committed org-wide disbursement row for the probe reference. Do not claim the race alone proves backstop firing if application dedup may have caught it.
+2. **Reject §3 as written.** CTO explicitly rejected source-text pins as evidence class for this fix. AST/source-analysis equality plus payment-site live fire does not execute the disbursement catch path and cannot substitute for the disbursement deterministic live probe. It may be supplementary wiring evidence only unless CTO issues a new explicit shared-constraint ratification.
+3. **Correct the vacuity guard.** The existing payment-site suite uses a fresh-key successful payment as the positive control; it does not temporarily mismatch the catch literal or run the binding candidate against a pre-repair schema. Mutating the candidate's catch/schema during binding UAT would violate freeze/evidence integrity. Required control: same disbursement shape under a fresh key succeeds. Optional additional negative control may run only in disposable pre-repair scratch evidence, never by mutating the binding candidate.
+4. **Specify evidence artifacts precisely.** Capture exact commit SHA, database/catalog witness before execution, constraint definition, probe key/reference, actor IDs/roles, redirect outcome, absence of raw database error text, zero new escrow transactions for the colliding key, exactly one preexisting posting batch for the colliding reference, fresh-key success evidence, and post-run database counts/hashes.
+5. **Tighten fixture details.** The precommitted batch must use a valid status and valid prepared/approved actors consistent with schema invariants; the ellipsis in the spec is not executable. The fixture must prove no matching `escrow_transactions` row exists before invocation.
+6. **Preserve separation-of-duties setup.** Prepared/posting users must be distinct from each other and from the session user, with the exact authority projection roles required by `postEscrowJournal`; otherwise the action redirects before reaching the batch insert and the probe is vacuous.
+
+With those amendments, the deterministic probe is acceptable as the non-vacuous disbursement-catch proof, while the concurrent race remains separately required for binding UAT.
