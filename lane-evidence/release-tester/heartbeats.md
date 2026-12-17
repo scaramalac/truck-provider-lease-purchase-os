@@ -69,3 +69,8 @@
 - Derivation ambiguity documented as canon repair input (prose effect strings → machine effect-class declarations needed).
 - Recommended repair shape published (hash-bound external applicability input + non-optional production injection + P1a/P1b non-vacuity + machine disposition wiring).
 - Evidence: lane-evidence/release-tester/rt-g24v-01-materiality-evidence-2026-12-17.md + g14-applicability-derivation.json.
+
+## 2026-12-17T09:15Z — hard freeze absorbed; adjudication input published; machinery development moves off-branch
+- CTO `d595a03d` TOTAL freeze binding: no product-surface landings of any kind; RT increments explicitly queued for batch adjudication.
+- Published inventory input for Noe+Pat batch adjudication table (9 validation-infra commits, keep-candidate positions, freeze-procedure provenance honest).
+- Lane freeze-compliant: last product-surface landing `de973678` predates freeze; future machinery development off-branch + lane-evidence only.
