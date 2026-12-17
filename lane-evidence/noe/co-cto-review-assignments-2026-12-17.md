@@ -45,3 +45,7 @@ Alva has not claimed the 18:43 migration-list second-PASS reassignment and remai
 ## 18:59 UTC synthetic-email companion review assignment
 
 CI Doctor correctly FAILed sweep v2 as an exact batch candidate for missing the Gate-C matrix re-pin. Noe packaged the narrow companion `lane-evidence/noe/synthetic-email-matrix-repin-companion-2026-12-17.patch`, sha256 `f4d36048c03498be942895908606338515869574b7c47cd38376a05dda0dca13`. Assign CI Doctor first re-review because it identified the defect; assign QA second independent review after its current sweep-v2 review state is updated. Exact review unit is sweep v2 plus companion, not either artifact alone. Noe authored both and cannot close review.
+
+## 19:08 UTC ARMAN-CN-4 spec conflict resolved
+
+Atlas `arman-cn4-batch-item-spec-2026-12-17.md` recommends retaining legacy acceptance, but CTO `arman-cn4-batch-inclusion-ruling-2026-12-17.md` is later/binding and requires exactly the compositional generator shapes, no wider. Do not implement the Atlas legacy-retaining specification. The controlling implementation is already packaged as Noe v2 patch sha256 `3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb` and has Pluto first independent PASS `14488a0f`; only second independent review is needed.
