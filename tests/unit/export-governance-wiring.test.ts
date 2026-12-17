@@ -165,6 +165,19 @@ describe('controlled-export route wiring pins', () => {
     expect(markerCoverage, 'generation-marker coverage must span the serialization routes — a vacuous marker table cannot pin ordering').toBeGreaterThanOrEqual(8);
   });
 
+  it('audit evidence export includes actor, state hash, and chain-sequence evidence fields', () => {
+    const source = routeSource('app/api/audit/export/route.ts');
+    for (const field of ['actor_user_id', 'before_hash', 'after_hash', 'chain_sequence', 'previous_chain_hash', 'chain_hash']) {
+      expect(source, `audit export SQL must select ${field}`).toContain(field);
+      expect(source, `audit export CSV header must include ${field}`).toContain(field);
+    }
+    const headerMatch = source.match(/const header = '([^']+)'/);
+    const headerColumns = (headerMatch?.[1] ?? '').replaceAll(String.fromCharCode(92, 110), '').split(',');
+    expect(headerColumns).toEqual([
+      'event_time','actor_type','actor_user_id','action','entity_type','entity_id','before_hash','after_hash','approval_reference','application_version','business_config_version_id','contract_instance_id','request_id','chain_sequence','previous_chain_hash','chain_hash'
+    ]);
+  });
+
   it('vacuity control: mutation of a controlled route source breaks the wiring assertion', () => {
     const source = routeSource(controlledExportRoutes[0]!.file);
     const mutated = source.replaceAll('enforceControlledExportGuard', 'voidControlledExportGuard');

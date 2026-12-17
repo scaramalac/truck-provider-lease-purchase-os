@@ -23,7 +23,7 @@ export async function GET(request: Request) {
   const dateFrom = validDateInput(url.searchParams.get('dateFrom') ?? '');
   const dateTo = validDateInput(url.searchParams.get('dateTo') ?? '');
   const rows = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => db.query(
-    `select created_at event_time,actor_type,action,entity_type,entity_id,approval_reference,application_version,business_config_version_id,contract_instance_id,request_id,previous_chain_hash,chain_hash
+    `select created_at event_time,actor_type,actor_user_id,action,entity_type,entity_id,before_hash,after_hash,approval_reference,application_version,business_config_version_id,contract_instance_id,request_id,chain_sequence,previous_chain_hash,chain_hash
      from audit_events where organization_id=$3 and ($1='' or action ilike '%'||$1||'%') and ($2='' or entity_type=$2)
        and ($4='' or created_at::date >= nullif($4,'')::date) and ($5='' or created_at::date <= nullif($5,'')::date)
      order by created_at desc limit 1000`,
@@ -32,8 +32,8 @@ export async function GET(request: Request) {
   // The guard runs before byte generation so a rejected export is never generated.
   const guard = await enforceControlledExportGuard({ organizationId: context.organizationId, actorUserId: session.userId, actorType: 'management', grain: 'organization', rowCount: rows.rows.length });
   if (!guard.allowed) return new NextResponse(guard.detail ?? 'export rejected by controlled-export governance', { status: guard.status ?? 403 });
-  const header = 'event_time,actor_type,action,entity_type,entity_id,approval_reference,application_version,business_config_version_id,contract_instance_id,request_id,previous_chain_hash,chain_hash\n';
-  const body = rows.rows.map((row) => [row.event_time,row.actor_type,row.action,row.entity_type,row.entity_id,row.approval_reference,row.application_version,row.business_config_version_id,row.contract_instance_id,row.request_id,row.previous_chain_hash,row.chain_hash].map(csvEscape).join(',')).join('\n');
+  const header = 'event_time,actor_type,actor_user_id,action,entity_type,entity_id,before_hash,after_hash,approval_reference,application_version,business_config_version_id,contract_instance_id,request_id,chain_sequence,previous_chain_hash,chain_hash\n';
+  const body = rows.rows.map((row) => [row.event_time,row.actor_type,row.actor_user_id,row.action,row.entity_type,row.entity_id,row.before_hash,row.after_hash,row.approval_reference,row.application_version,row.business_config_version_id,row.contract_instance_id,row.request_id,row.chain_sequence,row.previous_chain_hash,row.chain_hash].map(csvEscape).join(',')).join('\n');
   const content = header + body + '\n';
   await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
     await recordExportEvidence(db, { organizationId: context.organizationId!, actorUserId: session.userId, artifact: 'audit_evidence', format: 'csv', purpose: exportPurpose(url.searchParams.get('purpose')), grain: 'organization', rowCount: rows.rows.length, byteLength: Buffer.byteLength(content, 'utf8'), artifactHash: fingerprintExportContent(content) });

@@ -8,13 +8,14 @@ import { auditLog, objectHash } from '@/lib/audit';
 import { withDbContext } from '@/lib/db';
 import { requireWritableContractorStatus } from '@/lib/contractor-write-gate';
 import { postPurchaseCreditResolution } from '@/lib/lifecycle/purchase-credit';
-import { allocateLevelPayment } from '@/lib/lifecycle';
-import { financingRateEquivalentPercent } from '@/lib/finance/equipment-group';
+import { allocateLevelPayment, requiredLevelPaymentCount } from '@/lib/lifecycle';
 import { postEquipmentFinancingOriginationJournal } from '@/lib/finance/equipment-group-accounting';
 import { isIsoDateString, MAX_PURCHASE_PAYMENT_CENTS, recordPurchasePayment } from '@/lib/lifecycle/purchase-payments';
+import { validateContractTransactionPayload, type ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
+import { loadActiveCanonicalTransactionArtifacts } from '@/lib/contracts/canonical-artifact-store';
+import { generateLifecycleTriggeredDocumentsForContractor } from '@/lib/contracts/generation';
 
 const uuid = z.string().uuid();
-const optionalUuid = z.preprocess((value) => value === '' || value === null ? undefined : value, z.string().uuid().optional());
 
 export async function submitContractorApplicationAction(formData: FormData) {
   const context = await requirePermission('contractor.onboarding.manage');
@@ -224,7 +225,8 @@ export async function recordContractorLifecycleTransitionAction(formData: FormDa
       `insert into contractor_lifecycle_events(organization_id,contractor_id,actor_user_id,event_type,payload) values($1,$2,$3,$4,$5)`,
       [context.organizationId, parsed.contractorId, context.session.userId, parsed.transition, JSON.stringify({ notes: parsed.notes, manualReviewRequired: true })]
     );
-    await auditLog({ organizationId: context.organizationId, contractorId: parsed.contractorId, actorUserId: context.session.userId, actorType: 'management', action: `contractor.${parsed.transition}`, entityType: 'contractor', entityId: parsed.contractorId, afterHash: objectHash(parsed) }, db);
+    const lifecycleDocumentGeneration = await generateLifecycleTriggeredDocumentsForContractor(db, { organizationId: context.organizationId, contractorId: parsed.contractorId, userId: context.session.userId });
+    await auditLog({ organizationId: context.organizationId, contractorId: parsed.contractorId, actorUserId: context.session.userId, actorType: 'management', action: `contractor.${parsed.transition}`, entityType: 'contractor', entityId: parsed.contractorId, afterHash: objectHash({ ...parsed, lifecycleDocumentGeneration }) }, db);
   });
   redirect('/contractors');
 }
@@ -270,47 +272,108 @@ export async function endEquipmentAssignmentAction(formData: FormData) {
 
 export async function createPurchaseScheduleAction(formData: FormData) {
   const context = await requirePermission('purchase.manage');
-  const parsed = z.object({ contractInstanceId: uuid, equipmentUnitId: uuid, agreedEquipmentValueCents: z.coerce.number().int().min(0), initialPaymentCents: z.coerce.number().int().min(0).default(0), weeklyPaymentCents: z.coerce.number().int().min(0), termWeeks: z.coerce.number().int().min(1).max(260), deferredPaymentWeeks: z.coerce.number().int().min(0).default(0), financingChargeCents: z.coerce.number().int().min(0).default(0), purchaseOptionCents: z.coerce.number().int().min(0).default(0), residualObligationCents: z.coerce.number().int().min(0).default(0), transactionStructure: z.enum(['counsel_unresolved','true_lease','purchase_option_lease','secured_financing']).default('counsel_unresolved'), equipmentAcquisitionRecordId: optionalUuid, inHouseFinancing: z.preprocess((value) => value === 'on' || value === 'true' || value === true, z.boolean()).default(false) }).parse(Object.fromEntries(formData));
-  if (parsed.financingChargeCents !== 0) redirect('/ownership-progress?error=nonzero-finance-charge-legacy-only');
-  try {
-    allocateLevelPayment(parsed);
-  } catch {
-    redirect('/ownership-progress?error=inconsistent-schedule');
-  }
+  const reference = z.object({
+    canonicalEconomicsReference: z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}:[0-9a-f]{64}$/i)
+  }).parse(Object.fromEntries(formData)).canonicalEconomicsReference;
+  const [contractInstanceId, canonicalEconomicsSha256] = reference.split(':');
+  const parsed = { contractInstanceId: uuid.parse(contractInstanceId), canonicalEconomicsSha256: canonicalEconomicsSha256!.toLowerCase() };
   const sessionTokenHash = await getSessionTokenHash();
   if (!sessionTokenHash) throw new Error('Authenticated session token is required');
   let result: string | undefined;
   try {
     result = await withDbContext({ actorType: 'management', organizationId: context.organizationId }, async (db) => {
-    const maturity = await db.query<{ maturity: string }>(`select (current_date + (($1)::text || ' weeks')::interval)::date::text maturity`, [parsed.termWeeks + parsed.deferredPaymentWeeks]);
-    const financedPrincipal = Math.max(0, parsed.agreedEquipmentValueCents - parsed.initialPaymentCents);
-    const rate = financingRateEquivalentPercent({ financedBalanceCents: financedPrincipal, weeklyPaymentCents: parsed.weeklyPaymentCents, termWeeks: parsed.termWeeks, startupDeferralWeeks: parsed.deferredPaymentWeeks });
-    const equipmentGroup = parsed.inHouseFinancing ? await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Equipment Group LLC' limit 1`, [context.organizationId]) : { rows: [] as { id: string }[] };
-    if (parsed.inHouseFinancing && !equipmentGroup.rows[0]) throw new Error('Equipment Group LLC legal entity is required for in-house financing');
-    if (parsed.inHouseFinancing && !parsed.equipmentAcquisitionRecordId) throw new Error('documented equipment acquisition record is required for in-house financing');
-    if (parsed.inHouseFinancing && ![52, 78, 104, 130, 156].includes(parsed.termWeeks)) throw new Error('in-house financing term must correspond to 12, 18, 24, 30, or 36 months');
-    const schedule = await db.query<{ id: string }>(
-      `insert into purchase_schedules(organization_id,contract_instance_id,equipment_unit_id,agreed_equipment_value_cents,initial_payment_cents,weekly_payment_cents,term_weeks,deferred_payment_weeks,financing_charge_cents,purchase_option_cents,residual_obligation_cents,prepayment_penalty_cents,status,transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,title_transfer_status,equipment_acquisition_record_id,financing_provider_entity_id,effective_annual_rate_equivalent_bps,financing_disclosure_status,contractor_payment_continuation_permitted,related_party_disclosure_required,in_house_financing)
-       values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,0,'draft',$12,'counsel_review_required',$13,$13,'blocked_legal_review',$14,$15,$16,'counsel_review_required',true,true,$17) returning id`,
-      [context.organizationId, parsed.contractInstanceId, parsed.equipmentUnitId, parsed.agreedEquipmentValueCents, parsed.initialPaymentCents, parsed.weeklyPaymentCents, parsed.termWeeks, parsed.deferredPaymentWeeks, parsed.financingChargeCents, parsed.purchaseOptionCents, parsed.residualObligationCents, parsed.transactionStructure, maturity.rows[0]!.maturity, parsed.equipmentAcquisitionRecordId ?? null, equipmentGroup.rows[0]?.id ?? null, Math.round(rate.effectiveAnnualRateEquivalentPercent * 100), parsed.inHouseFinancing]
-    );
-    const scheduleId = schedule.rows[0]!.id;
-    if (parsed.inHouseFinancing) {
-      const acquisition = await db.query<{ total_landed_cost_cents: string }>(`select total_landed_cost_cents::text from equipment_acquisition_records where organization_id=$1 and id=$2`, [context.organizationId, parsed.equipmentAcquisitionRecordId]);
-      const contract = await db.query<{ contractor_id: string }>(`select contractor_id from contract_instances where organization_id=$1 and id=$2`, [context.organizationId, parsed.contractInstanceId]);
-      if (!acquisition.rows[0]) throw new Error('equipment acquisition record not found in organization');
-      await postEquipmentFinancingOriginationJournal(db, { organizationId: context.organizationId, actorUserId: context.session.userId, sessionTokenHash, entryDate: new Date().toISOString().slice(0, 10), purchaseScheduleId: scheduleId, contractorId: contract.rows[0]?.contractor_id ?? null, salePriceCents: parsed.agreedEquipmentValueCents, initialPaymentCents: parsed.initialPaymentCents, landedCostCents: Number(acquisition.rows[0]!.total_landed_cost_cents) });
-    }
-    const allocation = allocateLevelPayment(parsed);
-    for (const row of allocation) {
-      await db.query(
-        `insert into purchase_schedule_installments(organization_id,purchase_schedule_id,installment_number,due_date,scheduled_amount_cents,principal_cents,financing_charge_cents,fee_cents)
-         values($1,$2,$3,(current_date + (($4)::text || ' weeks')::interval)::date,$5,$6,$7,0)`,
-        [context.organizationId, scheduleId, row.installmentNumber, row.installmentNumber, row.scheduledAmountCents, row.principalCents, row.financingChargeCents]
+      const transaction = await db.query<{
+        contractor_id: string;
+        tractor_equipment_unit_id: string;
+        payload: ContractTransactionPayload;
+        locked_at: Date | null;
+      }>(
+        `select cti.contractor_id,cti.tractor_equipment_unit_id,cti.payload,cti.locked_at
+           from contract_transaction_inputs cti
+           join contract_instances ci on ci.id=cti.contract_instance_id and ci.organization_id=cti.organization_id
+          where cti.organization_id=$1 and cti.contract_instance_id=$2 and ci.synthetic=true
+          for update of cti`,
+        [context.organizationId, parsed.contractInstanceId]
       );
-    }
-    await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'purchase.schedule_created', entityType: 'purchase_schedule', entityId: scheduleId, afterHash: objectHash({ parsed, installments: allocation.length }) }, db);
-    return scheduleId;
+      const row = transaction.rows[0];
+      if (!row?.locked_at) throw new Error('locked canonical transaction input is required before purchase-schedule creation');
+      const payload = row.payload;
+      if (payload.transactionType !== 'accelerated_lease_purchase') throw new Error('purchase schedules may exist only for canonical accelerated ownership transactions');
+      const economics = payload.acceleratedOwnershipEconomics;
+      if (!economics || economics.canonicalJsonSha256 !== parsed.canonicalEconomicsSha256) throw new Error('canonical economics hash does not match the locked transaction input');
+      const validationErrors = validateContractTransactionPayload(payload);
+      if (validationErrors.length) throw new Error(`canonical transaction input is invalid and cannot source a purchase schedule: ${validationErrors.join('; ')}`);
+      if (!payload.equipmentAcquisition) throw new Error('evidence-bound equipment acquisition snapshot is required for canonical schedule creation');
+
+      const artifacts = await loadActiveCanonicalTransactionArtifacts(db, {
+        organizationId: context.organizationId,
+        contractInstanceId: parsed.contractInstanceId,
+        contractorId: row.contractor_id,
+        tractorEquipmentUnitId: row.tractor_equipment_unit_id
+      });
+      if (payload.financingElection.artifactId !== artifacts.financingElection.artifactId || payload.financingElection.canonicalJsonSha256 !== artifacts.financingElection.canonicalJsonSha256) throw new Error('purchase schedule canonical economics do not match the active contractor financing-election artifact');
+      if (payload.relatedPartyMatrix.artifactId !== artifacts.relatedPartyMatrix.artifactId || payload.relatedPartyMatrix.canonicalJsonSha256 !== artifacts.relatedPartyMatrix.canonicalJsonSha256) throw new Error('purchase schedule canonical economics do not match the active related-party matrix artifact');
+
+      const equipmentUnitId = row.tractor_equipment_unit_id;
+      const scheduleInput = {
+        agreedEquipmentValueCents: economics.cashPriceCents,
+        initialPaymentCents: economics.downPaymentCents,
+        weeklyPaymentCents: economics.weeklyPaymentCents,
+        termWeeks: economics.paymentCount,
+        deferredPaymentWeeks: economics.startupDeferralWeeks,
+        financingChargeCents: economics.financingChargeCents,
+        purchaseOptionCents: economics.purchaseOptionAmountCents,
+        residualObligationCents: economics.residualAmountCents
+      };
+      if (scheduleInput.financingChargeCents !== 0 || scheduleInput.purchaseOptionCents !== 0 || scheduleInput.residualObligationCents !== 0) throw new Error('canonical purchase schedule financing charge, purchase option, and residual obligation must be exactly zero');
+      if (scheduleInput.deferredPaymentWeeks !== 2) throw new Error('canonical purchase schedule startup deferral must be exactly two weeks');
+      if (scheduleInput.agreedEquipmentValueCents < 3_000_000 || scheduleInput.agreedEquipmentValueCents > 7_000_000) throw new Error('canonical cash price is outside the program range');
+      if (scheduleInput.weeklyPaymentCents < 50_000 || scheduleInput.weeklyPaymentCents > 75_000) throw new Error('canonical weekly payment is outside the accelerated ownership range');
+      const financedPrincipal = scheduleInput.agreedEquipmentValueCents - scheduleInput.initialPaymentCents;
+      if (financedPrincipal <= 0) throw new Error('canonical accelerated ownership schedule requires positive financed principal');
+      if (scheduleInput.termWeeks !== requiredLevelPaymentCount(financedPrincipal, scheduleInput.weeklyPaymentCents)) throw new Error('canonical economics payment count does not exactly amortize the cash price');
+      const allocation = allocateLevelPayment(scheduleInput);
+      const allocatedPrincipal = allocation.reduce((sum, installment) => sum + installment.principalCents, 0);
+      const allocatedScheduled = allocation.reduce((sum, installment) => sum + installment.scheduledAmountCents, 0);
+      if (allocation.length !== economics.paymentCount || allocatedPrincipal !== financedPrincipal || allocatedScheduled !== economics.scheduledPaymentTotalCents) throw new Error('canonical purchase-schedule installments do not sum exactly to the economics object');
+
+      const maturity = await db.query<{ maturity: string }>(`select (current_date + (($1)::text || ' weeks')::interval)::date::text maturity`, [scheduleInput.termWeeks + scheduleInput.deferredPaymentWeeks]);
+      const acquisitionEvidence = await db.query<{ equipment_unit_id: string | null; auction_purchase_price_cents: string; reconditioning_repairs_cents: string; total_landed_cost_cents: string }>(
+        `select equipment_unit_id,auction_purchase_price_cents::text,reconditioning_repairs_cents::text,total_landed_cost_cents::text
+           from equipment_acquisition_records
+          where organization_id=$1 and id=$2 and status in ('inventory','inspection','reconditioning','ready_for_placement','placed')`,
+        [context.organizationId, payload.equipmentAcquisition.equipmentAcquisitionRecordId]
+      );
+      const acquisitionRow = acquisitionEvidence.rows[0];
+      if (!acquisitionRow) throw new Error('documented equipment acquisition record is required for canonical zero-charge schedule creation');
+      if (acquisitionRow.equipment_unit_id !== equipmentUnitId) throw new Error('equipment acquisition record must evidence the same equipment unit as the canonical transaction input');
+      if (Number(acquisitionRow.auction_purchase_price_cents) !== economics.documentedVehiclePurchaseCostCents || Number(acquisitionRow.reconditioning_repairs_cents) !== economics.documentedReconditioningCostCents) throw new Error('canonical economics evidence costs do not exactly match the acquisition record');
+      const documentedAcquisitionCostBasisCents = Number(acquisitionRow.auction_purchase_price_cents) + Number(acquisitionRow.reconditioning_repairs_cents);
+      if (documentedAcquisitionCostBasisCents !== economics.acquisitionCostBasisCents || documentedAcquisitionCostBasisCents % 4 !== 0) throw new Error('canonical acquisition-cost basis is not exactly supported by the acquisition record');
+      const canonicalCashPriceCents = documentedAcquisitionCostBasisCents + documentedAcquisitionCostBasisCents / 4;
+      if (scheduleInput.agreedEquipmentValueCents !== canonicalCashPriceCents || economics.markupAmountCents !== documentedAcquisitionCostBasisCents / 4) throw new Error('canonical cash price must equal documented cost plus exactly 25 percent markup');
+
+      const inHouseFinancing = payload.financingProviderType === 'equipment_group_in_house';
+      const equipmentGroup = inHouseFinancing ? await db.query<{ id: string }>(`select id from legal_entities where organization_id=$1 and legal_name='Equipment Group LLC' limit 1`, [context.organizationId]) : { rows: [] as { id: string }[] };
+      if (inHouseFinancing && !equipmentGroup.rows[0]) throw new Error('Equipment Group LLC legal entity is required for in-house financing');
+      const schedule = await db.query<{ id: string }>(
+        `insert into purchase_schedules(organization_id,contract_instance_id,equipment_unit_id,agreed_equipment_value_cents,initial_payment_cents,weekly_payment_cents,term_weeks,deferred_payment_weeks,financing_charge_cents,purchase_option_cents,residual_obligation_cents,prepayment_penalty_cents,status,transaction_structure,legal_characterization_status,contractual_maturity_date,projected_ownership_date,title_transfer_status,equipment_acquisition_record_id,financing_provider_entity_id,effective_annual_rate_equivalent_bps,financing_disclosure_status,contractor_payment_continuation_permitted,related_party_disclosure_required,in_house_financing)
+         values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,0,'draft','counsel_unresolved','counsel_review_required',$12,$12,'blocked_legal_review',$13,$14,$15,'counsel_review_required',true,true,$16) returning id`,
+        [context.organizationId, parsed.contractInstanceId, equipmentUnitId, scheduleInput.agreedEquipmentValueCents, scheduleInput.initialPaymentCents, scheduleInput.weeklyPaymentCents, scheduleInput.termWeeks, scheduleInput.deferredPaymentWeeks, scheduleInput.financingChargeCents, scheduleInput.purchaseOptionCents, scheduleInput.residualObligationCents, maturity.rows[0]!.maturity, payload.equipmentAcquisition.equipmentAcquisitionRecordId, equipmentGroup.rows[0]?.id ?? null, 0, inHouseFinancing]
+      );
+      const scheduleId = schedule.rows[0]!.id;
+      if (inHouseFinancing) {
+        await postEquipmentFinancingOriginationJournal(db, { organizationId: context.organizationId, actorUserId: context.session.userId, sessionTokenHash, entryDate: new Date().toISOString().slice(0, 10), purchaseScheduleId: scheduleId, contractorId: row.contractor_id, salePriceCents: scheduleInput.agreedEquipmentValueCents, initialPaymentCents: scheduleInput.initialPaymentCents, landedCostCents: Number(acquisitionRow.total_landed_cost_cents) });
+      }
+      for (const installment of allocation) {
+        await db.query(
+          `insert into purchase_schedule_installments(organization_id,purchase_schedule_id,installment_number,due_date,scheduled_amount_cents,principal_cents,financing_charge_cents,fee_cents)
+           values($1,$2,$3,(current_date + (($4)::text || ' weeks')::interval)::date,$5,$6,$7,0)`,
+          [context.organizationId, scheduleId, installment.installmentNumber, installment.installmentNumber, installment.scheduledAmountCents, installment.principalCents, installment.financingChargeCents]
+        );
+      }
+      await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'purchase.schedule_created', entityType: 'purchase_schedule', entityId: scheduleId, afterHash: objectHash({ contractInstanceId: parsed.contractInstanceId, canonicalEconomicsSha256: parsed.canonicalEconomicsSha256, equipmentUnitId, scheduleInput, installments: allocation.length }) }, db);
+      return scheduleId;
     });
   } catch (error) {
     const message = String(error instanceof Error ? error.message : error);

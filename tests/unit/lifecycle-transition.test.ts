@@ -6,6 +6,9 @@ import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { hashToken, randomToken } from '@/lib/crypto';
 import { firstOrganization, suffix } from './helpers';
 import { recordContractorLifecycleTransitionAction, createPurchaseScheduleAction } from '@/lib/actions/lifecycle';
+import { saveTransactionInput } from '@/lib/contracts/generation';
+import type { EquipmentAcquisitionSnapshot } from '@/lib/contracts/field-dictionary';
+import { baseCanonicalContractPayload, persistCanonicalArtifactReferences } from './canonical-artifact-fixture';
 
 const sessionState = vi.hoisted(() => ({ token: null as string | null }));
 
@@ -103,74 +106,139 @@ describe('recordContractorLifecycleTransitionAction', () => {
 });
 
 describe('createPurchaseScheduleAction', () => {
-  it('creates a schedule and installments without unbound parameter errors', async () => {
-    const tag = suffix();
+  async function canonicalScheduleFixture(tag: string) {
     const organizationId = await firstOrganization();
-    const seeds = await systemDb(async (db) => {
-      const contract = await db.query<{ id: string }>(
-        `select id from contract_instances where organization_id=$1 and synthetic=true order by created_at desc limit 1`,
+    const seeded = await systemDb(async (db) => {
+      const contractor = await db.query<{ id: string; legal_name: string }>(`select id,legal_name from contractors where organization_id=$1 and status='active' order by created_at limit 1`, [organizationId]);
+      const program = await db.query<{ id: string; config_version_id: string }>(
+        `select po.id,po.config_version_id from program_options po join business_config_versions bcv on bcv.id=po.config_version_id and bcv.organization_id=po.organization_id where po.organization_id=$1 and po.code='B_STANDARD' limit 1`,
         [organizationId]
       );
-      // fresh unit per run: purchase_schedules is unique on (org, contract_instance, equipment_unit)
-      const unit = await db.query<{ id: string }>(
-        `insert into equipment_units(organization_id,unit_type,unit_number,model_year,status,synthetic)
-         values($1,'tractor',$2,2020,'available',true) returning id`,
-        [organizationId, `LTS-${tag}`]
+      const contract = await db.query<{ id: string }>(
+        `insert into contract_instances(organization_id,contractor_id,program_option_id,config_version_id,contract_package_version,transaction_type,status,input_hash,executable,synthetic)
+         values($1,$2,$3,$4,'canonical-purchase-schedule-test','counsel_unresolved','draft',repeat('d',64),false,true) returning id`,
+        [organizationId, contractor.rows[0]!.id, program.rows[0]!.id, program.rows[0]!.config_version_id]
       );
-      return { contractInstanceId: contract.rows[0]!.id, equipmentUnitId: unit.rows[0]!.id };
+      const tractor = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(
+        `insert into equipment_units(organization_id,unit_type,unit_number,vin,model_year,make,model,status,synthetic)
+         values($1,'tractor',$2,$3,2021,'Freightliner','Cascadia','available',true) returning id,unit_number,vin,model_year,make,model`,
+        [organizationId, `LTC-${tag}`, `LTCTRACTOR${tag.replaceAll('-', '').slice(0, 8)}`]
+      );
+      const trailer = await db.query<{ id: string; unit_number: string; vin: string; model_year: number; make: string; model: string }>(
+        `insert into equipment_units(organization_id,unit_type,unit_number,vin,model_year,make,model,status,synthetic)
+         values($1,'trailer',$2,$3,2020,'Utility','Flatbed','available',true) returning id,unit_number,vin,model_year,make,model`,
+        [organizationId, `LTR-${tag}`, `LTRTRAILER${tag.replaceAll('-', '').slice(0, 8)}`]
+      );
+      return { organizationId, contractorId: contractor.rows[0]!.id, contractorLegalName: contractor.rows[0]!.legal_name, programOptionId: program.rows[0]!.id, contractInstanceId: contract.rows[0]!.id, tractor: tractor.rows[0]!, trailer: trailer.rows[0]! };
     });
     const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId, tag, roleCode: 'company_owner' }));
+    const persisted = await systemDb(async (db) => {
+      const valuation = await db.query<{ id: string }>(
+        `insert into equipment_market_valuations(organization_id,equipment_unit_id,valuation_date,fair_market_value_cents,comparable_equipment_description,mileage,condition_summary,specifications_summary,valuation_source,synthetic)
+         values($1,$2,date '2026-03-02',5500000,'synthetic comparable tractor valuation',325000,'serviceable synthetic condition','synthetic tractor specifications','synthetic independent appraisal',true) returning id`,
+        [organizationId, seeded.tractor.id]
+      );
+      const acquisition = await db.query<{ id: string }>(
+        `insert into equipment_acquisition_records(organization_id,equipment_unit_id,market_valuation_id,acquisition_date,auction_source,fair_market_value_cents,auction_discount_percent,auction_purchase_price_cents,auction_buyer_fees_cents,transportation_cents,inspection_certification_cents,reconditioning_repairs_cents,taxes_title_cents,inventory_holding_cents,depreciation_before_placement_cents,total_landed_cost_cents,status,synthetic)
+         values($1,$2,$3,date '2026-03-01','synthetic auction invoice',5500000,0,5108000,0,0,0,300000,0,0,0,5408000,'ready_for_placement',true) returning id`,
+        [organizationId, seeded.tractor.id, valuation.rows[0]!.id]
+      );
+      const artifacts = await persistCanonicalArtifactReferences(db, {
+        organizationId,
+        contractInstanceId: seeded.contractInstanceId,
+        contractorId: seeded.contractorId,
+        tractorEquipmentUnitId: seeded.tractor.id,
+        submittedBy: manager.userId,
+        contractorLegalName: seeded.contractorLegalName
+      });
+      const acquisitionSnapshot: EquipmentAcquisitionSnapshot = {
+        equipmentAcquisitionRecordId: acquisition.rows[0]!.id,
+        equipmentUnitId: seeded.tractor.id,
+        marketValuationId: valuation.rows[0]!.id,
+        acquisitionDate: '2026-03-01',
+        acquisitionStatus: 'ready_for_placement',
+        auctionSource: 'synthetic auction invoice',
+        documentedVehiclePurchaseCostCents: 5_108_000,
+        documentedPreSaleReconditioningCostCents: 300_000,
+        documentedAcquisitionCostBasisCents: 5_408_000,
+        fixedProgramMarkupPercent: 25,
+        fixedProgramMarkupCents: 1_352_000,
+        cashPriceCents: 6_760_000,
+        fairMarketValueCents: 5_500_000,
+        valuationSource: 'synthetic independent appraisal',
+        valuationDate: '2026-03-02',
+        valuationEvidenceSummary: 'synthetic comparable tractor valuation; condition: serviceable synthetic condition; specifications: synthetic tractor specifications'
+      };
+      const payload = baseCanonicalContractPayload({
+        contractorLegalName: seeded.contractorLegalName,
+        tractorUnitId: seeded.tractor.id,
+        tractorUnitNumber: seeded.tractor.unit_number,
+        tractorVin: seeded.tractor.vin,
+        tractorYearMakeModel: `${seeded.tractor.model_year} ${seeded.tractor.make} ${seeded.tractor.model}`,
+        trailerUnitId: seeded.trailer.id,
+        trailerUnitNumber: seeded.trailer.unit_number,
+        trailerVin: seeded.trailer.vin,
+        trailerYearMakeModel: `${seeded.trailer.model_year} ${seeded.trailer.make} ${seeded.trailer.model}`,
+        equipmentAcquisition: acquisitionSnapshot,
+        financingElection: artifacts.financingElection,
+        relatedPartyMatrix: artifacts.relatedPartyMatrix
+      });
+      await saveTransactionInput(db, {
+        organizationId,
+        contractInstanceId: seeded.contractInstanceId,
+        contractorId: seeded.contractorId,
+        programOptionId: seeded.programOptionId,
+        tractorEquipmentUnitId: seeded.tractor.id,
+        trailerEquipmentUnitId: seeded.trailer.id,
+        payload,
+        userId: manager.userId
+      });
+      await db.query(`update contract_transaction_inputs set locked_at=now() where organization_id=$1 and contract_instance_id=$2`, [organizationId, seeded.contractInstanceId]);
+      return { payload };
+    });
+    return { ...seeded, manager, payload: persisted.payload, canonicalEconomicsReference: `${seeded.contractInstanceId}:${persisted.payload.acceleratedOwnershipEconomics!.canonicalJsonSha256}` };
+  }
 
-    sessionState.token = manager.token;
-    await expect(createPurchaseScheduleAction(form({
-      contractInstanceId: seeds.contractInstanceId,
-      equipmentUnitId: seeds.equipmentUnitId,
-      agreedEquipmentValueCents: '5200000',
-      initialPaymentCents: '0',
-      weeklyPaymentCents: '100000',
-      termWeeks: '52',
-      financingChargeCents: '0'
-    }))).rejects.toThrow('redirect:/ownership-progress');
-    sessionState.token = null;
-
-    const schedule = await systemDb(async (db) => db.query<{ id: string; status: string; installments: string; maturity: string | null }>(
-      `select ps.id,ps.status,
-         (select count(*) from purchase_schedule_installments i where i.purchase_schedule_id=ps.id and i.organization_id=ps.organization_id)::text installments,
-         ps.contractual_maturity_date::text maturity
-       from purchase_schedules ps where ps.organization_id=$1 and ps.equipment_unit_id=$2 order by ps.created_at desc limit 1`,
-      [organizationId, seeds.equipmentUnitId]
-    ));
-    expect(schedule.rows[0]!.status).toBe('draft');
-    expect(schedule.rows[0]!.installments).toBe('52');
-    expect(schedule.rows[0]!.maturity).toBeTruthy();
-  });
-
-
-  it('rejects nonzero finance charges from canonical program schedule creation', async () => {
+  it('creates a canonical zero-charge schedule only from the locked economics object and exact acquisition evidence', async () => {
     const tag = suffix();
-    const organizationId = await firstOrganization();
-    const seeds = await systemDb(async (db) => {
-      const contract = await db.query<{ id: string }>(`select id from contract_instances where organization_id=$1 and synthetic=true order by created_at desc limit 1`, [organizationId]);
-      const unit = await db.query<{ id: string }>(
-        `insert into equipment_units(organization_id,unit_type,unit_number,model_year,status,synthetic)
-         values($1,'tractor',$2,2020,'available',true) returning id`,
-        [organizationId, `LTL-${tag}`]
-      );
-      return { contractInstanceId: contract.rows[0]!.id, equipmentUnitId: unit.rows[0]!.id };
-    });
-    const manager = await migrationFixtureDb(async (db) => createSessionUser(db, { organizationId, tag, roleCode: 'company_owner' }));
-    sessionState.token = manager.token;
-    await expect(createPurchaseScheduleAction(form({
-      contractInstanceId: seeds.contractInstanceId,
-      equipmentUnitId: seeds.equipmentUnitId,
-      agreedEquipmentValueCents: '5200000',
-      initialPaymentCents: '0',
-      weeklyPaymentCents: '100000',
-      termWeeks: '52',
-      financingChargeCents: '1'
-    }))).rejects.toThrow('redirect:/ownership-progress?error=nonzero-finance-charge-legacy-only');
+    const fixture = await canonicalScheduleFixture(tag);
+    sessionState.token = fixture.manager.token;
+    await expect(createPurchaseScheduleAction(form({ canonicalEconomicsReference: fixture.canonicalEconomicsReference }))).rejects.toThrow('redirect:/ownership-progress');
     sessionState.token = null;
-    const count = await systemDb(async (db) => db.query<{ count: string }>(`select count(*)::text count from purchase_schedules where organization_id=$1 and contract_instance_id=$2 and equipment_unit_id=$3`, [organizationId, seeds.contractInstanceId, seeds.equipmentUnitId]));
-    expect(count.rows[0]!.count).toBe('0');
-  });
+
+    const schedule = await systemDb(async (db) => db.query<{ id: string; status: string; agreed: string; weekly: string; term: string; financing: string; option: string; residual: string; installments: string; scheduled: string; principal: string; installment_financing: string; maturity: string | null }>(
+      `select ps.id,ps.status,ps.agreed_equipment_value_cents::text agreed,ps.weekly_payment_cents::text weekly,ps.term_weeks::text term,ps.financing_charge_cents::text financing,ps.purchase_option_cents::text option,ps.residual_obligation_cents::text residual,
+         (select count(*) from purchase_schedule_installments i where i.purchase_schedule_id=ps.id and i.organization_id=ps.organization_id)::text installments,
+         (select coalesce(sum(i.scheduled_amount_cents),0) from purchase_schedule_installments i where i.purchase_schedule_id=ps.id and i.organization_id=ps.organization_id)::text scheduled,
+         (select coalesce(sum(i.principal_cents),0) from purchase_schedule_installments i where i.purchase_schedule_id=ps.id and i.organization_id=ps.organization_id)::text principal,
+         (select coalesce(sum(i.financing_charge_cents),0) from purchase_schedule_installments i where i.purchase_schedule_id=ps.id and i.organization_id=ps.organization_id)::text installment_financing,
+         ps.contractual_maturity_date::text maturity
+       from purchase_schedules ps where ps.organization_id=$1 and ps.contract_instance_id=$2`,
+      [fixture.organizationId, fixture.contractInstanceId]
+    ));
+    expect(schedule.rows[0]).toMatchObject({ status: 'draft', agreed: '6760000', weekly: '65000', term: '104', financing: '0', option: '0', residual: '0', installments: '104', scheduled: '6760000', principal: '6760000', installment_financing: '0' });
+    expect(schedule.rows[0]!.maturity).toBeTruthy();
+  }, 60_000);
+
+  it('rejects raw legacy economics and hash-mismatched canonical references without schedule or installment rows', async () => {
+    const tag = suffix();
+    const fixture = await canonicalScheduleFixture(tag);
+    sessionState.token = fixture.manager.token;
+    await expect(createPurchaseScheduleAction(form({
+      contractInstanceId: fixture.contractInstanceId,
+      equipmentUnitId: fixture.tractor.id,
+      agreedEquipmentValueCents: '6760000',
+      initialPaymentCents: '0',
+      weeklyPaymentCents: '65000',
+      termWeeks: '104',
+      financingChargeCents: '1'
+    }))).rejects.toThrow('canonicalEconomicsReference');
+    await expect(createPurchaseScheduleAction(form({ canonicalEconomicsReference: `${fixture.contractInstanceId}:${'0'.repeat(64)}` }))).rejects.toThrow('canonical economics hash does not match');
+    sessionState.token = null;
+    const count = await systemDb(async (db) => db.query<{ schedules: string; installments: string }>(
+      `select count(*)::text schedules,coalesce((select count(*) from purchase_schedule_installments i join purchase_schedules ps on ps.id=i.purchase_schedule_id and ps.organization_id=i.organization_id where ps.contract_instance_id=$2),0)::text installments from purchase_schedules ps where ps.organization_id=$1 and ps.contract_instance_id=$2`,
+      [fixture.organizationId, fixture.contractInstanceId]
+    ));
+    expect(count.rows[0]).toEqual({ schedules: '0', installments: '0' });
+  }, 60_000);
 });
