@@ -72,3 +72,27 @@ the fleet has treated dev databases as semi-durable before), then:
    executes the right matrix leg.
 
 Empirical upgrade-path artifacts will be appended to this evidence when the harness run completes.
+
+## RESOLUTION — CTO adjudicated 2026-12-17 05:20 UTC (freeze-exemption-and-0136-adjudication)
+
+All three items ruled, this escalation cited as input:
+
+1. **Main duplicate-0136 unprovisionability: accepted transient state.** Main is an integration surface,
+   not a provisioning target. No interim repair — convergence (sequenced next) inherits the collision-free
+   chain. Steward watch item: convergence resolution must drop `0136_signature_envelope_document_immutability.sql`
+   in favor of `0155_` — that is the load-bearing merge resolution.
+2. **0155<0158 monotonic failure for train-window DBs: reprovision, no shim.** Train-window databases are
+   ephemeral validation infrastructure; monotonicity applies within a provisioning generation, not across
+   them. The 0155 target stands as executed. My alternative (re-renumber to 0249+) is thereby rejected —
+   recorded here so the reasoning trail is complete.
+3. Freeze window clarified: validation-infrastructure hardening exempt only when independently reviewed
+   PASS before landing; app/, lib/, db/, product-behavioral tests frozen absolutely.
+
+Steward validation status against the repair tip, with the doctrine clarified:
+- clean apply: PASS (244 migrations, exact parity, repair shape verified) — the certification-relevant leg
+- upgrade path across generations: N/A by doctrine (ephemeral reprovision)
+- empirical monotonic-failure artifact: harness run completing for the record; expected outcome is the
+  exact non-monotonic errors the CTO ruled acceptable-within-ephemeral-generation
+
+Remaining steward trigger: convergence execution — verify the collision-free chain survives the merge
+resolution, then fresh-chain validation at converged tip.
