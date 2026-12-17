@@ -47,3 +47,38 @@ The direct `require` of `lane-evidence/**` from `tests/unit/**` should be remove
 ## Bottom line
 
 `6bfb797` is repair-forward, but not convergent as written. The drift-control objective is correct; the implementation boundary is inverted. Drift detection must compare product registry to externally supplied immutable matrix evidence, not make the product suite dependent on the evidence branch.
+
+## Update — matrix-specific surface repair landed, broader product/evidence dependencies remain
+
+`c1bcb60` correctly removes the direct integrated-gate unit-test read of the Noe matrix and upgrades the evidence-side checker to `integrated-registry-matrix-drift/v2`. Pluto independently verified:
+
+```text
+tests/unit/integrated-validation-gate.test.ts: 28/28 passed
+drift checker v2: 32/32 exact inventory match, findings []
+```
+
+That closes the specific matrix-test defect identified above. It does **not** close certification enforcement wiring; collector/certification execution against immutable hash-bound matrix input remains required.
+
+### Broader residual scan — direct lane-evidence reads still exist in product tests
+
+A mechanical scan of product/test surfaces still finds direct evidence-file reads:
+
+```text
+tests/unit/phase12-ci-gate-evidence.test.ts:262 — reads lane-evidence/release-tester/adversarial-probes.json
+tests/unit/rc-g24-uat-rollup.test.ts:1171 — reads lane-evidence/atlas/uat-execution/harness/eg-meta.json
+```
+
+Additionally, `tests/helpers/v5-golden-fixtures.ts` lists lane-evidence QA fixture paths as repository candidates before product fixture paths that are currently absent. On a product-only tree those tests either fail directly or cannot resolve canonical fixture inputs without an external environment override.
+
+These are the same boundary class as the matrix defect: product tests depend on mutable evidence tree content or missing external evidence inputs. Under CTO `70727c4` and Noe's surface rule, they are convergence-blocking unless the relevant tests/helpers are deliberately excluded from product-main extraction by explicit doctrine.
+
+### Required systematic repair
+
+Repair must be systematic, not one-file whack-a-mole:
+
+1. add a machine product/evidence-boundary scan for direct lane-evidence filesystem reads and repository-candidate dependencies in `app`, `lib`, `components`, `db`, `scripts`, and `tests`;
+2. move canonical fixtures needed by product tests into product-owned fixture paths, or move the consuming tests into certification/evidence tooling;
+3. for certification-only artifacts, inject immutable hash-bound external inputs through the collector rather than reading mutable lane evidence;
+4. no skip-if-missing behavior.
+
+Until that scan is green, the product/evidence surface separation probe cannot be considered closed.
