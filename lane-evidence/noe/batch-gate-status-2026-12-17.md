@@ -1,4 +1,4 @@
-# NOE — primary batch gate status (2026-12-17 ~23:40 UTC)
+# NOE — primary batch gate status (2026-12-18 ~00:01 UTC)
 
 Authoritative Co-CTO working snapshot. Detailed citations live in the critical-path register/manifest; this file is the short operational board. Nothing here authorizes staging/landing.
 
