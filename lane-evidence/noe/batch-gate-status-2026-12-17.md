@@ -10,7 +10,7 @@ Authoritative Co-CTO working snapshot. Detailed citations live in the critical-p
 | ARMAN-CN-4 compositional rollup repair | **YELLOW** | Pluto first PASS `14488a0f`; second independent PASS pending. First valid claim by Code Health/Arsen wins. |
 | synthetic sweep v2 + matrix companion + Gate-C registry hash re-pin | **YELLOW** | QA claimed first-pair second review at 19:29Z, but exact unit expanded after discovery of 9 stale SQL hash pins; CI Doctor/QA must include or explicitly scope around new Gate-C companion. Validator may not be cited as certified. |
 | settlement matrix line re-pin companion | **YELLOW** | Pluto first PASS `9d94b173`; Metric assigned second independent review. |
-| Gate-C registry synthetic-email re-pin companion | **YELLOW** | Packaged after scratch-discovery; Pluto asked for first independent review. Required if sweep+hash-only compose. |
+| Gate-C registry synthetic-email re-pin companion | **GREEN patch-level** | Pluto independent exact-bytes/semantic PASS `6b45107e`: exactly 9 stale/unregistered before, zero violations after, hashes and semantic equivalence reproduced. Final staging hash reverification and composed dual PASS remain. |
 | Gate-C immutable artifact byte restore | **YELLOW** | exact object/restore procedure verified in scratch; must execute/verify on final staging and landed bytes. |
 | GM-R3 final compensating exact-tree audit | **YELLOW** | Pluto claimed preparation at 20:08Z; binding audit must execute on exact final assembled bytes before landing reliance. |
 | QA synthetic validator | **RED as control** | FAILed for context-window evasion; supporting telemetry only unless corrected and independently reviewed. |
