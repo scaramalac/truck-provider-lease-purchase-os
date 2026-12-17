@@ -271,7 +271,7 @@ The following remain external dependencies or approval gates, not implemented pr
 13. edge/WAF/rate-limit infrastructure;
 14. final management go/no-go authorization.
 
-Until those exist, activation controls must remain closed for production contractor activation, binding execution, real settlement posting, escrow movement, bank payments, title transfer, ancillary charges, filings/permits/insurance, and external write-back.
+Until those exist, activation controls must remain closed for production contractor activation, binding execution, real settlement posting, escrow movement, bank payments, title transfer, ancillary charges, filings/permits/insurance, and external write-back. At the current schema level, legal workflow production authorization is hard-disabled (`operational_activation_status <> 'production_authorized'` and `activation_blocked=true`); artifact-backed launch gates protect consequential non-synthetic writes, but they are not a complete provider-approval or production-deployment activation workflow.
 
 ## Known transitional limitations
 
