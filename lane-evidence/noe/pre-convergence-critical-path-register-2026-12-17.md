@@ -31,3 +31,18 @@
 5. CTO adjudicates Metric `177121a` freeze/procedural status; Gate-C owner/CI Doctor repair or adjudicate unresolved performance SQL lines 267/434, unregistered `performance-trailing-window-contract` fixture insert, and stale `scan-304`/`scan-305` registrations. Hash-only/range-tolerant registry migration becomes urgent but still requires independent pre-landing PASS.
 6. Pluto/CTO adjudicate packaged product/evidence scanner v11 (sha256 `fd4c4e8572b7395aa2c10937b441a985b048fd05acedfa10e74ad9d55cb4cebc`) before landing, including validation-witness legitimacy/freeze disposition; the packaged artifact deliberately leaves `71f74693` collector bytes red because Pluto requires IVC-R9/R10/R11 technical closure before hash-refresh legitimacy.
 7. Only then execute integration→main convergence semantic merge, exact final validation, binding UAT, and final re-pin.
+
+## 12:45 UTC status override — batch-channel state
+
+This addendum supersedes stale scanner/collector/Atlas status language above. The controlling detailed artifacts are now `hard-freeze-batch-adjudication-table-2026-12-17.md` and `batch-manifest-candidate-2026-12-17.md`.
+
+1. **Escrow/disbursement catch arc:** Alva independently reproduced the disbursement collision redirect 5/5 in a fresh scratch database with physical residue proof. The arc is no longer merely implementer-grade. Remaining requirement: exact-commit CI execution after batch repair.
+2. **IVC-R9..R11:** repair is review-complete as batch material with Pluto + Angel + Alva coverage; cleanup-surfacing amendment ruled nonblocking. Exact assembled-byte review and exact pack rerun remain required.
+3. **Atlas SE-R3 emission machinery:** review-complete with Viktor + Pat PASSes.
+4. **Atlas FM-V1/V2 journal/producer closure:** Viktor PASS + Angel independent 15/15 reproduction. Newer FM-V3/V4/OBS-1 hardening at 19/19 controls needs second independent PASS if those newer bytes are used.
+5. **Scanner:** v16/v17 are superseded/FAILed. v18 is the current off-branch candidate at `acd9a855`, patch sha256 `9c08a88de6ae324a886d059c28096848ccf1be4a832597752ab9273139cb38f8`, adding canon containment plus cross-platform execution witness. Pluto review is pending. No scanner/witness content may land outside the batch.
+6. **Migration LF:** CTO ratified normalize-once LF doctrine. CI Doctor v2 candidate `2ebf418922c07f3c93427e6f08c1df9abfcc62094beed1cb0c69287a327cd3a3` implements the remaining controls but needs independent review and authorized DB replay.
+7. **Batch composition:** CI Doctor proved seven validation-critical candidates mechanically composable; DB-backed replay remains required. Noe manifest candidate `1bccadf3` is the current scope-cut artifact awaiting CTO decisions.
+8. **RT-G24V-01:** Noe materiality fact `4169c8b1` proves zero-applicability waiver impossible; at least six EG records are certainly G14-applicable. Repair or explicit live-control-failure risk acceptance is required; silent waiver unacceptable.
+9. **Synthetic-email sweep:** still no reviewed patch artifact. QA baseline counts 41 exact `info@truckprovider.com` occurrences across 31 files. This remains certification-blocking before binding RC.
+10. **Immediate decision gates:** CTO disposition for settlement isolation; CTO scope-cut for oracle wiring/matrix v2; scanner v18 verdict; synthetic-email implementation owner; RT-G24V-01 repair design; authorized DB replay for migration/settlement/collector candidates.
