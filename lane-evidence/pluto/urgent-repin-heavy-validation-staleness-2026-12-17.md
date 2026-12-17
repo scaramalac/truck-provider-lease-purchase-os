@@ -69,3 +69,14 @@ This is strong exact machine validation for the `e0c1fe1` product tree, includin
 Run `49978795207` at exact `a0f1b66216d8b6df9743258275cd23fc79f7461d` completed success. Validate job: 52 successful steps, zero failures, one expected skipped failure-diagnostic upload. Logs include migrations complete/repeatability, legal lifecycle 8/8, migration-list sync 7/7, evidence-dependency scan tests 10/10, e2e, synthetic lifecycle, performance, audit-chain, and Phase 12 release-candidate audit success.
 
 This is strong exact heavy validation for `a0f1b66`, which is later than `e0c1fe1` and contains the first evidence-scanner hardening increment. It is still not final-candidate validation after `277f153`, `4ce7e70`, or `6ac16f7`; `277f153` is red, `4ce7e70` is still running, and `a5592a3`/IVC validation is still running. No pin may be selected until the final machinery/freeze disposition and exact post-final-candidate dispatch/heavy green.
+
+## Follow-up: dispatch-at-pin procedure correction
+
+Pluto independently verified the CI gate half of Alva's dispatch claim: `scripts/ci-heavy-gate.py` returns heavy for every non-push event. However the exact-SHA dispatch half is not valid as written. GitHub REST documentation for workflow dispatch says `ref` “can be a branch or tag name”; `gh workflow run --help` likewise says `--ref` is a branch or tag name. Neither supports Alva's unqualified claim that an arbitrary commit SHA is a documented ref.
+
+Therefore `gh workflow run ci.yml --ref <pin-sha>` cannot be assumed to produce a run whose `head_sha` is the exact pin. The binding procedure must use one of:
+
+1. a controlled pin branch or tag whose ref exactly points at the selected commit at dispatch time, with run metadata proving `head_sha == pin`; or
+2. a workflow candidate-SHA input plus explicit checkout/binding logic, with the workflow itself fail-closed on mismatch.
+
+Any actual dispatch proof must record event, triggering ref, resolved `head_sha`, and validate execution. Until then dispatch-at-exact-pin is an unexecuted procedure requirement, not machine-verified feasibility.
