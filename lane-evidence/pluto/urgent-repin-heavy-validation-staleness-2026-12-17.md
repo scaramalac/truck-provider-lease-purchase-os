@@ -99,3 +99,9 @@ Of the two corrected dispatch options, a unique immutable tag is lower-risk than
 6. fail closed if resolved `head_sha` differs from the candidate or the tag target cannot be independently recomputed from a fresh fetch.
 
 This uses documented branch-or-tag dispatch behavior and requires no workflow/product edit. It is still a controlled certification ref mutation and must be explicitly authorized; Pluto is not implementing it.
+
+## Follow-up: exact `a5592a3` heavy validation independently confirmed green
+
+Run `49981124005` at exact `a5592a36c7782fe2bca287cbae93f147272d461d` completed success. The gate correctly ran heavy because the push contained non-documentation validation machinery changes since baseline `de44087`. Validate job: 53 successful steps, zero failures, one expected skipped failure-diagnostics upload. Logs include migrations complete/repeatability, unit suite 1507 passed/13 todo/zero failed, legal lifecycle 8/8, migration-list sync 7/7, evidence-dependency controls 14/14, and integrated-validation collector tests 14/14.
+
+This is strong exact heavy validation for the IVC repair tree. It is not certification closure because Pluto's IVC residuals remain reproduced at machinery level (pre-refusal output emission, self-attested authority legitimacy, semantic matrix drift), CTO retroactive freeze disposition for `6ac16f7`/`a5592a3` is still absent, the settlement-isolation patch is not yet landed/ratified, SE-R3 and Gate-C alias/eval residuals remain open, and final pin selection/dispatch has not occurred.
