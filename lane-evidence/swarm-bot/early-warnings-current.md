@@ -1,12 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-17T13:41:38.899Z)
+# SWARM BOT early warnings — current (2026-12-17T13:46:47.751Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | metric | idle | 22m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-17T13:19:20.000Z |
-| warning | pablo | idle | 20m | repeated-petalite | — | 2026-12-17T13:21:20.000Z |
-| critical | security-reviewer | no-signal | 7h 6m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | compliance | idle | 23m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-17T13:23:29.000Z |
+| warning | noe | idle | 23m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-17T13:23:32.000Z |
+| critical | security-reviewer | no-signal | 7h 11m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | technical-writer | idle | 20m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-17T13:25:56.000Z |
+| warning | viktor | idle | 21m | deeply-mantis | Independent wave verification; note stale heavy-green caveat | 2026-12-17T13:25:17.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
