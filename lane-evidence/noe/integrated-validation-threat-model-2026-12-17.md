@@ -160,3 +160,7 @@ Implement this as a distinct integrated-validation input to the release-candidat
 This input is intended to be implementation-neutral: Release Tester owns exact machinery shape, but the threat model and minimum acceptance controls above should be treated as binding unless CTO explicitly amends them.
 
 Machine-readable probe-matrix companion: `lane-evidence/noe/integrated-validation-probe-matrix-2026-12-17.json`.
+
+## Pluto doctrine hardening incorporated (01:00 UTC)
+
+Pluto approved the design direction but correctly ruled it not certification-complete until hardened. The probe matrix now incorporates the required additions: explicit machine-recorded non-goals; upgrade-path migration replay in addition to fresh-empty migration; explicit escrow/reserve integrity probes including `posting_batches_source_unique` live catalog identity and deterministic collision proof after migration 0248; explicit ancillary consent/activation probes; machine-enforced non-vacuity evidence with positive/negative pairing, reachability witnesses, reason-code allowlists, pre/post state hashes or counts, and rollback/isolation semantics; exact git tree hash identity; completeness reconciliation; and machine-checkable waiver scope/expiry/owner/applicability. These are design inputs for Release Tester, not implemented machinery.

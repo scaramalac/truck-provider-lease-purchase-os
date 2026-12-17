@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T00:50:00Z",
+  "generatedAt": "2026-12-17T01:00:00Z",
   "purpose": "Machine-readable design input for Release Tester integrated exact-commit validation machinery; probe IDs and acceptance controls are proposed, not yet implemented.",
   "bindingDoctrine": {
     "exactCandidateOnly": true,
@@ -23,8 +23,19 @@
       "required": true,
       "positiveControl": "fresh empty database migrates and immediate repeat migrate is idempotent",
       "negativeControl": "duplicate canonical migration ID, missing applied file, mutated hash, lower-after-higher migration, or undocumented z-suffix fails closed",
-      "existingCoverage": ["tests/unit/migration-runner.test.ts", "tests/unit/database-foundation.test.ts"],
+      "existingCoverage": [
+        "tests/unit/migration-runner.test.ts",
+        "tests/unit/database-foundation.test.ts"
+      ],
       "artifactKey": "migrationChainIntegrity"
+    },
+    {
+      "id": "migration-upgrade-path-replay",
+      "class": "migration",
+      "required": true,
+      "positiveControl": "database provisioned at CTO-designated pre-G0 baseline upgrades to exact candidate and final catalog-critical object identities/migration ledger match fresh-provisioned candidate",
+      "negativeControl": "hash mutation, missing applied file, duplicate canonical ID, undocumented z-suffix behavior, lower-after-higher application, or divergent final object identity fails closed",
+      "artifactKey": "migrationUpgradePathReplay"
     },
     {
       "id": "database-object-live-catalog",
@@ -48,7 +59,10 @@
       "required": true,
       "positiveControl": "synthetic posted settlement produces balanced journal entries and exact cent control totals",
       "negativeControl": "unbalanced batch, orphan line, or non-integer/floating-point total mutation is detected",
-      "existingCoverage": ["tests/unit/settlement-escrow.test.ts", "tests/unit/tms-settlement-import-reconciliation.test.ts"],
+      "existingCoverage": [
+        "tests/unit/settlement-escrow.test.ts",
+        "tests/unit/tms-settlement-import-reconciliation.test.ts"
+      ],
       "artifactKey": "settlementDoubleEntryIntegrity"
     },
     {
@@ -57,7 +71,11 @@
       "required": true,
       "positiveControl": "qualifying week yields minimum cash settlement distribution of 10 percent of documented linehaul gross and lawful recoupment within cap",
       "negativeControl": "same-week/backdated recoupment, overlapping active periods, over-cap aggregate, voided-week capacity, or post-finalization fact is rejected for the correct reason",
-      "existingCoverage": ["tests/unit/settlement-floor-lifecycle-repair-db.test.ts", "tests/unit/settlement-protected-floor-waterfall-db.test.ts", "tests/unit/settlement-floor-lifecycle-actions.test.ts"],
+      "existingCoverage": [
+        "tests/unit/settlement-floor-lifecycle-repair-db.test.ts",
+        "tests/unit/settlement-protected-floor-waterfall-db.test.ts",
+        "tests/unit/settlement-floor-lifecycle-actions.test.ts"
+      ],
       "artifactKey": "settlementProtectedFloorRecoupment"
     },
     {
@@ -66,8 +84,28 @@
       "required": true,
       "positiveControl": "lawful reversal pair restores exact balances and is inert in economic-event counting",
       "negativeControl": "amount mismatch, over-reversal, double reversal, missing lineage, or orphan counting drift is rejected",
-      "existingCoverage": ["tests/unit/settlement-floor-lifecycle-repair-db.test.ts", "tests/unit/settlement-reconciliation-approval.test.ts"],
+      "existingCoverage": [
+        "tests/unit/settlement-floor-lifecycle-repair-db.test.ts",
+        "tests/unit/settlement-reconciliation-approval.test.ts"
+      ],
       "artifactKey": "settlementReversalLineage"
+    },
+    {
+      "id": "escrow-reserve-integrity",
+      "class": "finance-invariant",
+      "required": true,
+      "positiveControl": "contractor-owned reserve/escrow funds remain liabilities; lawful payment/disbursement and interest exact-retry serialize without overpayment or overdraft",
+      "negativeControl": "carrier-revenue/equipment-funding misuse, overpayment/overdraft, changed-parameter idempotency conflict, refund deadline violation, or reserve-account type confusion fails closed; deterministic posting_batches collision must prove the database-backstop catch actually fires after migration 0248",
+      "liveCatalogRequirement": "posting_batches_source_unique exists with expected columns after migration 0248 and deterministic collision observes the application catch firing",
+      "artifactKey": "escrowReserveIntegrity"
+    },
+    {
+      "id": "ancillary-consent-activation-integrity",
+      "class": "finance-legal-invariant",
+      "required": true,
+      "positiveControl": "approved contractor-visible terms payload canonicalization/hash lineage and active legal service state permit one durable election and lawful activation",
+      "negativeControl": "inactive/suspended/cancelled/unreconciled/mismatched consent, changed election-request-key conflict, cross-contractor or management-unverified evidence reuse, or new charge after improper state fails closed; already-invoiced historical settlement completion is distinguished from new-effect blocking",
+      "artifactKey": "ancillaryConsentActivationIntegrity"
     },
     {
       "id": "rls-cross-tenant-isolation",
@@ -75,7 +113,13 @@
       "required": true,
       "positiveControl": "runtime actor can read permitted own-tenant rows before negative probes",
       "negativeControl": "cross-organization or cross-contractor reads/writes of settlements, escrow, legal, signature, and auth objects return zero rows or fail closed",
-      "existingCoverage": ["tests/unit/signature-rls.test.ts", "tests/unit/contractor-signing-isolation.test.ts", "tests/unit/legal-workflow-rls.test.ts", "tests/unit/legal-management-rls.test.ts", "tests/unit/auth-production-isolation.test.ts"],
+      "existingCoverage": [
+        "tests/unit/signature-rls.test.ts",
+        "tests/unit/contractor-signing-isolation.test.ts",
+        "tests/unit/legal-workflow-rls.test.ts",
+        "tests/unit/legal-management-rls.test.ts",
+        "tests/unit/auth-production-isolation.test.ts"
+      ],
       "artifactKey": "rlsCrossTenantIsolation"
     },
     {
@@ -84,7 +128,11 @@
       "required": true,
       "positiveControl": "migration-owner and management reference policies exist and governed access works",
       "negativeControl": "runtime role bypass, privileged role without required MFA/control, or wrong object ownership fails closed",
-      "existingCoverage": ["tests/unit/auth-control-plane-forced-rls-migration.test.ts", "tests/unit/auth-security.test.ts", "tests/unit/rob-permission-resolvers-rls.test.ts"],
+      "existingCoverage": [
+        "tests/unit/auth-control-plane-forced-rls-migration.test.ts",
+        "tests/unit/auth-security.test.ts",
+        "tests/unit/rob-permission-resolvers-rls.test.ts"
+      ],
       "artifactKey": "authControlPlaneForcedRls"
     },
     {
@@ -93,7 +141,10 @@
       "required": true,
       "positiveControl": "approved synthetic configuration accepts one correctly signed endpoint-bound webhook and deduplicates exact replay",
       "negativeControl": "wrong endpoint, wrong organization-derived secret, oversized body, rate-limit overflow, malformed provider, or non-synthetic provider writes no improper intake evidence",
-      "existingCoverage": ["tests/unit/signature-webhook-hardening.test.ts", "tests/unit/signature-rls.test.ts"],
+      "existingCoverage": [
+        "tests/unit/signature-webhook-hardening.test.ts",
+        "tests/unit/signature-rls.test.ts"
+      ],
       "artifactKey": "signatureWebhookIntakeIsolation"
     },
     {
@@ -102,7 +153,10 @@
       "required": true,
       "positiveControl": "synthetic lifecycle can reach nonbinding completion only after required signature/reconciliation evidence",
       "negativeControl": "execution before reconciliation, expired embedded session, terminal lockout bypass, or real provider activation fails closed",
-      "existingCoverage": ["tests/e2e/legal-signing.spec.ts", "tests/unit/signature-lifecycle.test.ts"],
+      "existingCoverage": [
+        "tests/e2e/legal-signing.spec.ts",
+        "tests/unit/signature-lifecycle.test.ts"
+      ],
       "artifactKey": "signatureExecutionBoundary"
     },
     {
@@ -118,6 +172,55 @@
     "any required probe failure halts certification",
     "absent positive control makes related negative evidence vacuous",
     "waivers require explicit CTO decision recorded in machine-readable artifact",
-    "patch-equivalence may reduce review scope but never replaces exact-candidate execution"
-  ]
+    "patch-equivalence may reduce review scope but never replaces exact-candidate execution",
+    "explicit non-goals are machine-recorded so green engineering validation cannot be misread as legal, production, provider, or customer-data authorization",
+    "upgrade-path replay from the CTO-designated baseline is mandatory in addition to fresh-empty migration",
+    "bare positiveControl/negativeControl pass strings are insufficient; reachability, correct-reason, state-hash, and rollback evidence are machine-required"
+  ],
+  "doctrineReview": "hardened from Pluto lane-evidence/pluto/integrated-validation-doctrine-review-2026-12-17.md; still design input, not certification-complete until Release Tester implements machine enforcement",
+  "explicitNonGoals": {
+    "certifies": "integrated engineering composition and control execution at the exact candidate only",
+    "doesNotCertify": [
+      "legal/canon compliance of generated documents or economics",
+      "legal approval or contract enforceability",
+      "production readiness, deployment authorization, or live external transactions",
+      "external provider compatibility",
+      "customer-data readiness or operational security approval"
+    ]
+  },
+  "machineNonVacuityEvidence": {
+    "requiredForEveryNegativeProbe": [
+      "probe ID and control-pairing ID",
+      "pre-state row counts/hashes proving target object or route exists",
+      "positive-control witness proving same actor/query/route shape can reach protected surface",
+      "negative observed status/error class/reason code against allowlist",
+      "post-state row counts/hashes proving no improper effect",
+      "transaction isolation or rollback semantics for destructive negative fixtures",
+      "artifact hashes for raw machine output"
+    ],
+    "vacuityRule": "negative result failing because route, table, actor, or fixture was absent is non-evidence and fails closed"
+  },
+  "artifactIdentityHardening": {
+    "candidateTreeHash": "exact git tree hash from git rev-parse <sha>^{tree}",
+    "requiredFields": [
+      "artifact schema version",
+      "canonicalization/hash algorithm",
+      "generator version",
+      "validator version",
+      "collector version",
+      "execution environment fingerprint",
+      "exact command inventory",
+      "start/end timestamps",
+      "workflow/run provenance where applicable"
+    ],
+    "completenessRule": "required probes enumerated equals probes passed plus probes failed plus probes explicitly waived; omitted probes are invisible failures",
+    "waiverFields": [
+      "scope",
+      "expiry",
+      "owner",
+      "exact probe IDs",
+      "machine-checkable applicability"
+    ],
+    "knownDefectRule": "known certification-machinery defects fail closed until explicitly dispositioned, including RT-G24V-01 G14 cross-reference production-path defect"
+  }
 }
