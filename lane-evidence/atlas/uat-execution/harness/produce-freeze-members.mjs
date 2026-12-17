@@ -79,6 +79,9 @@ if (!(Date.parse(journal.migrationStartedAt) <= Date.parse(journal.migrationFini
   refuse('journal provisioning timestamps out of order — migration start <= migration finish <= seed finish is required');
 }
 
+if (!args.migrationLog) refuse('--migration-log required — the complete migration transcript is certification evidence per CTO binding-rc-blocker adjudication; provisioning output that was never captured cannot be reconstructed');
+if (!args.seedLog) refuse('--seed-log required — same doctrine');
+
 // ---------- migration truth ----------
 const migDir = path.join(REPO, 'db', 'migrations');
 const files = fs.readdirSync(migDir).filter((f) => /^\d{4,}z?_[a-z0-9_]+\.sql$/.test(f)).sort();
@@ -149,6 +152,28 @@ if (!canaries.zeroNonSyntheticContractors || !canaries.syntheticEmailDomainOnly)
 }
 
 // ---------- provisioning transcript ----------
+// CTO binding-rc-blocker adjudication 2026-12-17: the complete migration
+// transcript is certification evidence, never assumed. the producer embeds the
+// verbatim command output (bounded) plus content hashes when the operator
+// captures them — absence of the capture files fails closed at binding time,
+// because provisioning output that was never captured cannot be reconstructed.
+const transcriptCapture = (flagValue, label) => {
+  if (!flagValue) return null;
+  if (!fs.existsSync(flagValue)) refuse(`${label} capture '${flagValue}' missing — transcript capture is certification evidence per CTO adjudication, not optional`);
+  const bytes = fs.readFileSync(flagValue);
+  const text = bytes.toString('utf8');
+  return {
+    captureRef: path.basename(flagValue),
+    sha256: sha256(bytes),
+    byteLength: bytes.length,
+    lineCount: text.split('\n').length,
+    verbatimBounded: text.length <= 200000 ? text : text.slice(-200000),
+    truncatedToTail: text.length > 200000
+  };
+};
+const migrationTranscript = transcriptCapture(args.migrationLog, 'migration transcript');
+const seedTranscript = transcriptCapture(args.seedLog, 'seed transcript');
+
 const provisioningTranscript = {
   generatedAt: new Date().toISOString(),
   startedAt: journal.startedAt,
@@ -160,6 +185,8 @@ const provisioningTranscript = {
   migrationStartedAt: journal.migrationStartedAt,
   migrationFinishedAt: journal.migrationFinishedAt,
   seedFinishedAt: journal.seedFinishedAt,
+  migrationTranscript,
+  seedTranscript,
   canaries,
   disposal: journal.disposal && typeof journal.disposal.quarantinedForReview === 'boolean'
     ? journal.disposal

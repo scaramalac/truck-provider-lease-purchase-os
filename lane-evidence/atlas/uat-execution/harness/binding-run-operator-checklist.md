@@ -29,12 +29,15 @@ node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs fact \
 
 ## 2. Fresh provisioning + migration truth
 ```bash
-# drop/create $UAT_DB_NAME fresh (never reuse); journal each boundary:
+# drop/create $UAT_DB_NAME fresh (never reuse — CTO binding-rc-blocker ruling:
+# provision or migrate-forward AT the pin, complete transcript preserved).
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs mark --file scratch/freeze-journal.json --key started
-npm run db:migrate   # against $UAT_DB_NAME
+node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs mark --file scratch/freeze-journal.json --key migrationStarted
+npm run db:migrate 2>&1 | tee scratch/migration-transcript.log   # verbatim capture is certification evidence — never uncaptured
+node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs mark --file scratch/freeze-journal.json --key migrationFinished
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs fact --file scratch/freeze-journal.json --key migrationCommandFamily --value db:migrate
-# journal migrationStarted/migrationFinished around the actual migrate invocation
-npm run db:seed
+npm run db:seed 2>&1 | tee scratch/seed-transcript.log
+node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs mark --file scratch/freeze-journal.json --key seedFinished
 node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs fact --file scratch/freeze-journal.json --key seedCommandFamily --value db:seed
 ```
 Verify: migration count == repo file count (producer does this exactly; any mismatch stops the run).
@@ -68,6 +71,7 @@ node lane-evidence/atlas/uat-execution/harness/freeze-journal.mjs fact \
 node lane-evidence/atlas/uat-execution/harness/produce-freeze-members.mjs \
   --pin $PIN --db $UAT_DB_NAME --journal scratch/freeze-journal.json \
   --attestation <attestation-artifact> --ci-gate scratch/ci-gate-evidence.json \
+  --migration-log scratch/migration-transcript.log --seed-log scratch/seed-transcript.log \
   --out scratch/freeze-members
 ```
 ci-gate leg first: `npx tsx scripts/validate-phase12-ci-gate-evidence.ts --sha $PIN --branch devin/phase11-ancillary-election-consent` (needs GITHUB_TOKEN) — output to scratch/ci-gate-evidence.json. Off-pin or mechanism-absent stops the run.
