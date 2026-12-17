@@ -215,3 +215,7 @@ If the no-destructive-rebase constraint is strict, the auto-rewrite portion of t
 ### Pluto downstream-rewrite doctrine input at 00:18 UTC
 
 Pluto's follow-up ruling input (`lane-evidence/pluto/v5-g0-downstream-branch-rewrite-doctrine-2026-12-17.md`, canon commit `6d23280`) independently corroborates the rewrite finding and states that downstream non-fast-forward branch rewrites are **not permissible under current train doctrine**. Required posture: pause the auto-rewrite mechanism now; use merge-only stack maintenance or new extraction branches; do not rewind/force-push rewritten branches again. Already rewritten heads may be treated only as new exact candidate commits after CTO acceptance, diff review, and validation; prior exact-SHA review/CI does not transfer. This is a pause on the rewrite mechanism, not necessarily a halt to all merging.
+
+### Patch-equivalence check for rewritten heads at 00:24 UTC
+
+Read-only `git range-diff` comparison found exact patch-equivalent counterparts for all 17 rewritten heads checked (#10–#26). This reduces content-loss/review uncertainty, but it does **not** legalize the rewrite mechanism retroactively and does not transfer exact-SHA validation: each rewritten head remains a new exact candidate commit requiring CTO acceptance, diff review, and validation per Pluto's ruling. Machine mapping: `lane-evidence/noe/v5-g0-rewritten-head-patch-equivalence-2026-12-17.json`.
