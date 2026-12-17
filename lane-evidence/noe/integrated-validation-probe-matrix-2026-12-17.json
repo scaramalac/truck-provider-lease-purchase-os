@@ -366,13 +366,14 @@
     "knownDefectRule": "known certification-machinery defects fail closed until explicitly dispositioned, including RT-G24V-01 G14 cross-reference production-path defect",
     "externalExpectedCandidateRule": "the validator/collector invocation must receive the CTO-designated expected candidate SHA and independently computed tree hash as trusted external inputs; the pack cannot bind itself merely by internally consistent self-declared SHA/tree fields. Evaluation must fail closed when external expectation is absent or differs",
     "checkoutStateRequiredFields": [
-      "exact branch/ref or detached-pin identity",
-      "dirty/clean worktree status",
-      "full-history/shallow status",
-      "fetch/clone provenance",
-      "merge-parent/ancestry attestation where convergence merge ancestry is material"
+      "exact ref identity plus machine-bound ref target SHA equal to the external candidate SHA",
+      "dirty/clean worktree status with supporting command-output artifact hash",
+      "full-history/shallow status; shallow must fail closed whenever ancestry verification is material",
+      "fetch/clone provenance as structured hash-bound artifact evidence, not prose",
+      "explicit ancestry-material boolean/semantics",
+      "machine-readable parent/ancestry evidence artifact when ancestry is material"
     ],
-    "externalInputBindingRule": "external expected inputs and their hashes must be recorded in pack provenance so independent re-execution can distinguish evaluator input error from collector fabrication"
+    "externalInputBindingRule": "external expected inputs and their canonical input-object hash must be recorded in pack provenance with CTO/designation authority artifact, input-source identity/channel, and independent tree-hash computation evidence so independent re-execution can distinguish evaluator input error from collector fabrication"
   },
   "integrationMergerShape20261217": {
     "mainRef": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
@@ -456,9 +457,9 @@
     "failOpenForbidden": "skip-if-missing behavior is not acceptable for drift enforcement"
   },
   "externalCandidateBindingGap20261217": {
-    "status": "evaluator-side external input contract implemented; collector/CLI/CI exact execution remains open",
-    "implemented": "evaluator now requires externally supplied expected candidate SHA/tree hash, compares them to pack identity, requires provenance.externalCandidateInput matching those inputs, and enforces checkout-state schema/dirty-worktree fail-closed semantics",
-    "remaining": "collector must populate these fields from real git evidence; CLI/CI must pass CTO-designated candidate identity; independent exact-candidate execution remains required",
+    "status": "evaluator input-contract increment approved but not certification-complete; EB1/EB2 residuals open per Pluto f7e0562",
+    "implemented": "evaluator requires externally supplied candidate SHA/tree, compares them to pack identity, requires matching provenance echo, and enforces basic checkout schema/dirty-worktree fail-closed semantics",
+    "remaining": "EB1 structured hash-bound checkout/ref/ancestry evidence and explicit ancestry-material semantics; EB2 authority-bound CTO/designation artifact, input-source identity, canonical input-object hash, independent tree-hash computation evidence; collector/CLI/CI exact execution",
     "requiredOwner": "Release Tester collector/CLI/evaluator integration"
   },
   "evidenceDependencyScan20261217": {
