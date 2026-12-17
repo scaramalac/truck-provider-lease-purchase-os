@@ -44,8 +44,8 @@ export interface IntegratedProbeDefinition {
   existingCoverage: readonly string[];
 }
 
-// Canonical probe inventory — exactly the 31 probes of the noe matrix at
-// integrated-validation-probe-matrix-2026-12-17.json (commit 8ce1c72 series).
+// Canonical probe inventory — exactly the 32 probes of the noe matrix at
+// integrated-validation-probe-matrix-2026-12-17.json (8ce1c72 series plus migration hash-lineage probe).
 // Negative-control requirement is derived from the matrix negativeControl
 // field semantics: probes whose negative control is an isolation/refusal/
 // rejection shape that could pass vacuously require the full non-vacuity
@@ -69,6 +69,7 @@ export const INTEGRATED_PROBES: readonly IntegratedProbeDefinition[] = Object.fr
   { id: 'integration-merge-composition-reconciliation', class: 'provenance/composition', required: true, requiresNegativeControl: false, artifactKey: 'integrationMergeCompositionReconciliation', existingCoverage: Object.freeze([]) },
   { id: 'migration-dynamic-manifest-governance', class: 'migration', required: true, requiresNegativeControl: true, artifactKey: 'migrationDynamicManifestGovernance', existingCoverage: Object.freeze([]) },
   { id: 'migration-renumber-preservation', class: 'migration', required: true, requiresNegativeControl: true, artifactKey: 'migrationRenumberPreservation', existingCoverage: Object.freeze([]) },
+  { id: 'migration-immutability-hash-lineage', class: 'migration', required: true, requiresNegativeControl: true, artifactKey: 'migrationImmutabilityHashLineage', existingCoverage: Object.freeze(['tests/unit/migration-runner.test.ts', 'tests/unit/database-foundation.test.ts']) },
   { id: 'product-evidence-surface-separation', class: 'provenance/surface', required: true, requiresNegativeControl: false, artifactKey: 'productEvidenceSurfaceSeparation', existingCoverage: Object.freeze([]) },
   { id: 'identity-token-invitation-integrity', class: 'auth-security', required: true, requiresNegativeControl: true, artifactKey: 'identityTokenInvitationIntegrity', existingCoverage: Object.freeze([]) },
   { id: 'purchase-payment-idempotency-integrity', class: 'finance-invariant', required: true, requiresNegativeControl: true, artifactKey: 'purchasePaymentIdempotencyIntegrity', existingCoverage: Object.freeze([]) },
