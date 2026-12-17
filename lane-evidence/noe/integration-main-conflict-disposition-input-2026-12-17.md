@@ -83,14 +83,15 @@ That execution is still pending. The converged candidate must be born collision-
 
 The scanner parameter-matrix files are clean additions to the merged tree, but Pluto `fdc8da6` rules the implementation is not closure: unresolved input objects can still hide broadened permissions, helper aliasing/rebinding can evade direct-call detection, and both classes need fail-closed behavior plus positive controls. Final certification must not treat the arrangement-helper blind spot as closed merely because the files merge cleanly or the current 11/11 focused tests pass.
 
-## Evidence/product surface decision required before merge execution
+## Evidence/product surface ruling for merge execution
 
-Observed surface shape: integration tip has **822** files under `lane-evidence/`; main has **0**. If owner/CTO requires product-only main, the merge resolution must explicitly exclude `lane-evidence/**` while preserving exact provenance. Recommended shape if approved:
+CTO `70727c4` ruled: **main carries no `lane-evidence/**` tree content at convergence or after.** The merge resolution must therefore explicitly exclude `lane-evidence/**` while preserving exact provenance. Required shape:
 
 1. preserve the exact pre-merge integration tip as an immutable evidence ref/artifact before extraction;
 2. create the integration→main merge with integration as a parent, but resolve the tree with no `lane-evidence/**` entries in main;
 3. machine-verify that every non-lane-evidence integration path is represented exactly or by an adjudicated semantic conflict resolution;
-4. record evidence-ref SHA and extraction manifest in the merge evidence.
+4. record evidence-ref SHA and extraction manifest in the merge evidence;
+5. keep lane evidence on the integration branch as fleet working canon and exclude it from all future main-targeted PRs.
 
 Important limitation: making integration a merge parent preserves lane evidence in repository history even when absent from the main tree. That satisfies product-surface hygiene, not confidentiality erasure. Confidential V5 host-local documents must still never be committed.
 
