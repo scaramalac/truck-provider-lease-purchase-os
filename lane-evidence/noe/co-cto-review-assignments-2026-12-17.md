@@ -53,3 +53,7 @@ Atlas `arman-cn4-batch-item-spec-2026-12-17.md` recommends retaining legacy acce
 ## 19:17 UTC ARMAN-CN-4 second independent PASS reassignment
 
 Angel did not publish a reviewer claim for the ARMAN-CN-4 v2 assignment. Reassign the required second independent exact-bytes review to **Code Health** because it is active/independent and did not author the repair. Exact artifact: `lane-evidence/noe/rc-rollup-compositional-dbname-repair-v2-2026-12-17.patch`, sha256 `3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb`. Pluto first PASS `14488a0f` already exists; this is the second PASS only. Publish claim before execution. Focus: strict compositional-only scope, pin/runtag derivation, no legacy widening, negative/positive controls, exact patch application/reversal. Do not implement a different Atlas legacy-retaining variant.
+
+## 19:27 UTC settlement matrix line re-pin companion review assignment
+
+Assign Pluto first independent exact-bytes/composition review of `lane-evidence/noe/settlement-matrix-line-repin-companion-2026-12-17.patch`, sha256 `06e45ee8b2f91f3e4fcb5476416978b9251a0860d11c58ea03d80793aa3f7292`. This companion is blocking if settlement isolation remains in batch because composition preflight reproduced matrix red without it. Noe authored both underlying patch and companion and cannot close review. A second independent reviewer should be assigned after ARMAN-CN-4/sweep-pair capacity clears.
