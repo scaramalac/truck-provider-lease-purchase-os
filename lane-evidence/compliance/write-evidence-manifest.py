@@ -58,6 +58,10 @@ lines = [
     f"v5 source-ready addenda validation observed exit code: {read_exit('v5-addenda-source-ready-validation-exit.txt')}",
     'v5 source-ready currentness command series: recorded with exact commands in lane-evidence/compliance/v5-addenda-source-ready-currentness-2026-12-17.txt',
     f"v5 source-ready currentness observed exit code: {read_exit('v5-addenda-source-ready-currentness-exit.txt')}",
+    'hybrid-domain canon scan command series: recorded with exact commands in lane-evidence/compliance/hybrid-domain-canon-scan-2026-12-17.txt',
+    f"hybrid-domain canon scan observed exit code: {read_exit('hybrid-domain-canon-scan-exit.txt')}",
+    'hybrid operating-model canon review validation command: python lane-evidence/compliance/validate-hybrid-operating-model-canon-review.py > lane-evidence/compliance/hybrid-operating-model-canon-review-validation.txt 2> lane-evidence/compliance/hybrid-operating-model-canon-review-validation-stderr.txt',
+    f"hybrid operating-model canon review validation observed exit code: {read_exit('hybrid-operating-model-canon-review-validation-exit.txt')}",
     'note: database-backed protected-floor/reconciliation suites are excerpted as source evidence but were not executed by this audit-only lane because they require fixture database mutation.',
     '',
 ]
