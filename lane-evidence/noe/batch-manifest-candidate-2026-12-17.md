@@ -51,9 +51,9 @@ The isolation proof is constructive: every fixture invocation mints a fresh cont
 |---|---|---|---|
 | v5 oracle-manifest wiring | `lane-evidence/qa-engineer/v5-oracle-manifest-product-wiring-2026-12-17.patch` | `462937847ae7eee8e9275269c63211945b498e35f2ef6d7c10a1ea6a1470c8cb` | CTO final ruling ratifies defer as one paired fast-follow item; no primary-pin V5 oracle-derived claims |
 | v5 oracle/money machinery hardening | `lane-evidence/qa-engineer/v5-golden-fixture-oracle-money-hardening-2026-12-17.patch` | `1674963678e2d04964c8a874b54080dd9f6a8c461923798b4b2b46ffaac33bef` | CTO final ruling ratifies paired defer with wiring; lands together or not at all |
-| GM-R3 matrix v4 | `lane-evidence/code-health/matrix-gmr3-v4.patch` | `6bcc81616e92ba4736b369f958165a1f76872f632074fae6fec4e688a1aa93a2` | v3 correctly FAILed; CI Doctor independent exact-bytes review now FAILs v4 because simple-identifier computed keys can synthesize `constructor` through unbounded string derivation. Do not batch v4; requires v5 bounded-computed-access repair or CTO defer decision |
+| GM-R3 matrix hardening | no primary-batch artifact | v4/v5/v7 all FAILed | **CTO final ruling: defer** with pin restrictions + Pluto final exact-tree compensating audit before landing; not in primary batch |
 | synthetic-email universal `@example.invalid` sweep + matrix re-pin | `lane-evidence/noe/synthetic-email-universal-sweep-v2-2026-12-17.patch` then `lane-evidence/noe/synthetic-email-matrix-repin-companion-2026-12-17.patch` | sweep v2 `cf9ab0dc27b51a816938cf16c3e48f0faaf44c2574489172e9f4905620937431`; companion `f4d36048c03498be942895908606338515869574b7c47cd38376a05dda0dca13` | CI Doctor semantic scope PASS but exact v2 FAILed for missing matrix re-pin; companion repairs exactly that omission and exact combined matrix/static-estate validation is green | certification-blocking before binding RC; requires CI Doctor/QA independent re-review of the pair plus QA exact-candidate seed/canary/portal/harness verification. Composition interaction: scanner e2e allowance hashes must be adjudicated on final assembled bytes |
-| RT-G24V-01 dead `g14_cross_reference` production-path control | no repair artifact yet | **CTO ruling `92b0dc2b`: repair required, waiver rejected** | Release Tester assigned off-branch staging. Canon/hash-bound applicability derivation plus production-path positive controls required; prefer current-batch inclusion if composition has not frozen, otherwise next batch while binding run remains gated |
+| RT-G24V-01 dead `g14_cross_reference` production-path control | `lane-evidence/release-tester/rt-g24v-01-repair-staged.patch` | `26d65d1d389a5cfb88d0391be219368992ebbdcd0b867e035193ff0c71e2eefb` | repair artifact exists and is recommended batch item 10 after machinery+semantic PASS; binding run still needs exact transaction-local probe/trigger evidence |
 
 ## 3. Review-complete readiness inputs, not product patch-chain items
 
@@ -76,7 +76,7 @@ CI Doctor chained items migration-list CI wiring, migration-EOL v2, Gate-C hash-
 
 ## 6. Required batch assembly controls
 
-1. Publish final included/deferred scope after CTO decisions on oracle wiring, oracle/money machinery, GM-R3 defer/v4, synthetic-email sweep sequencing, and RT-G24V-01 batch timing. Settlement and RT-G24V-01 disposition questions are already ruled.
+1. Publish final included/deferred scope after the three remaining review gates (ARMAN-CN-4 second PASS, sweep+companion re-review, settlement matrix companion second PASS). CTO scope rulings for GM-R3/V5 oracle are final; scanner is decoupled/deferred.
 2. Verify every patch artifact by blob sha256, not working-tree bytes (Windows CRLF hazard).
 3. Apply in the final manifest order on a staging branch at exact base; run `git diff --check`, typecheck, focused positive controls, migration-list validation, scanner scans, Gate-C scan-core to scratch output only.
 4. Never overwrite or regenerate the grandfathered Gate-C artifact; byte-restore it and verify exact post-landing sha256.
@@ -92,17 +92,17 @@ CI Doctor chained items migration-list CI wiring, migration-EOL v2, Gate-C hash-
 | second independent PASS for migration-list CI wiring | Angel assigned reviewer | claim-before-execute |
 | scan-373 semantic adjudication | complete: Noe independent PASS `691af0c8` | no duplicate review needed |
 | scanner v24 review | Pluto claim active/running; second reviewer only after Pluto verdict | pair-claim allowed because batch PASS requirement |
-| synthetic-email sweep review/verification | independent semantic reviewer TBD; QA exact-candidate verification after batch inclusion | Noe implementation artifact exists; do not duplicate implementation |
+| synthetic-email sweep+companion review/verification | QA claimed pair second review; CI Doctor re-review/update or substitute still required | exact review unit is sweep v2 plus matrix re-pin companion; validator is supporting telemetry only because current validator is FAILed |
 | RT-G24V-01 semantic-primary adjudication | complete: Pluto PASS `68a90dd1` | exact binding-run transaction-local probe/trigger evidence remains a post-landing certification execution requirement |
 | Atlas CI-CN-1/2 repair re-review | Viktor PASS complete; second-lane emission delta verification remains | small additive delta only; do not duplicate full CI-CN review |
 | GM-R3 disposition | v4/v5/v7 FAILed; CTO final ruling ratifies **defer** with pin restrictions + Pluto final exact-tree compensating audit before landing; no current-batch v8 | deferred/fast-follow; not in primary batch |
-| combined scan-365/366/373 justification correction | CI Doctor assigned implementer; independent reviewer after exact v2 artifact | Security relay requires one combined correction sweep |
+| combined scan-365/366/373 justification correction | complete patch-level: Noe independent PASS on exact v2 | composed exact-tree review remains |
 
 ## CTO disposition update — 13:20 UTC
 
 CTO `92b0dc2b` disposes RT-G24V-01: waiver is rejected and repair is required before the binding RC run. Repair must use canon/hash-bound applicability derivation from the same eg-meta bytes consumed by the binding run, include production-path fail/pass positive controls, and make compound-effect mapping part of the hash-bound applicability input. Prefer current-batch inclusion if composition has not frozen; otherwise next batch with binding execution gated.
 
-Scanner note: v18-v23 were superseded before approval. v24 (`da941f8baa7c5205216c53e826f2450d110afa0cfb78487c7036c1a26f88c4d4`, evidence commit `b22dd97d`) is the current scanner/witness batch candidate pending Pluto/independent review. If synthetic-email sweep joins the same batch, scanner e2e allowance hashes must be adjudicated on final assembled bytes rather than refreshed prematurely.
+Scanner note: v24-v27 are not primary-batch material. Scanner hardening is decoupled/deferred fast-follow; no scanner/witness patch enters the primary batch. If synthetic-email sweep joins the batch, final composed-byte reviewers must verify scanner-allowance interactions on exact assembled bytes even though scanner completeness itself is deferred.
 
 ## 18:57 UTC ARMAN-CN-4 first PASS / migration-list reviewer update
 
