@@ -63,3 +63,9 @@ tests/unit/migration-list-sync.test.ts 7 tests passed
 This is strong exact machine validation for the `e0c1fe1` product tree, including the 244-migration chain and renumbered immutability probe. It does not close final-candidate validation because subsequent product/test machinery changed at `a0f1b66` and `277f153`; those exact runs remain separate evidence requirements.
 
 `277f153` landed after the freeze window opened. Pluto does not allege bad faith—the commit is needed scanner enforcement repair—but the procedural freeze state is unresolved until CTO explicitly ratifies a validation-machinery exception, resets the freeze window, or orders another disposition.
+
+## Follow-up: exact `a0f1b66` heavy validation independently confirmed green
+
+Run `49978795207` at exact `a0f1b66216d8b6df9743258275cd23fc79f7461d` completed success. Validate job: 52 successful steps, zero failures, one expected skipped failure-diagnostic upload. Logs include migrations complete/repeatability, legal lifecycle 8/8, migration-list sync 7/7, evidence-dependency scan tests 10/10, e2e, synthetic lifecycle, performance, audit-chain, and Phase 12 release-candidate audit success.
+
+This is strong exact heavy validation for `a0f1b66`, which is later than `e0c1fe1` and contains the first evidence-scanner hardening increment. It is still not final-candidate validation after `277f153`, `4ce7e70`, or `6ac16f7`; `277f153` is red, `4ce7e70` is still running, and `a5592a3`/IVC validation is still running. No pin may be selected until the final machinery/freeze disposition and exact post-final-candidate dispatch/heavy green.
