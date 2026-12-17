@@ -177,3 +177,12 @@ Pin `7f33a19f` tree contains migrations through 0247 (verified `git ls-tree`: 02
 - **`9eec9ca4` atlas SE-R3-R13..R19 emission repairs — controls verified**: `positive-controls-emission.mjs` **10/10 PASS** reproduced (traversal runId, non-UUID identity, overwrite refusal, runId divergence/multiplicity, non-empty output, malformed runId, partial-batch atomicity, valid baseline). SE-C9 honest note: baseline fixture refuses on incomplete 44/52 inventory — fail-closed working. Deep adversarial review remains pluto's lane per review loop.
 - **Noe `6b330651`/`f1a28788` + `b7b61cd9`**: batch adjudication converged with pat; batch-preparer verified no registry-artifact coupling — byte-restore self-consistent.
 - **Awaiting**: atlas FM-V1 repair (scans.* witness-only or validator content-parse) → my re-review; batch staging → two-lane review → heavy green → pin → binding artifacts.
+
+## 17. Wave-15 — doctrine landings; scan-373 correction driven by my flag; docs/ borderline OBS
+
+- **CTO `99ec9fc8` migration LF canonicality doctrine**: git-canonical LF = certification byte form; CRLF hash `91f6f01e` superseded by `aec94c50`; normalize-once ratified (canonicalize immediately after read, same bytes to execution+ledger); certification surfaces fail closed on noncanonical bytes. Binding checklist updated: migration truth now verifies canonical-LF hashes.
+- **Arsen `e01561ca` + ci-doctor `b69a2e5a`**: scan-373 justification correction staged for batch — confirms my wave-9 flag was substantively correct (`users` IS control-plane); same boilerplate error found in scan-365/366, correction scope escalated to Security/CTO.
+- **IVC-R9..R11 double-PASSed**: alva `42d4e363` + angel `210d4a16` independent pre-landing reviews (R9 collision reproduced with own attacker construction; cleanup-surfacing NONBLOCKING).
+- **Atlas `b83c6152`**: ci-gate leg verified operational + credential retrieval documented — binding-run machinery step verified.
+- **OBS (borderline, adjudicator awareness)**: `3fc0c32f` technical-writer touched `docs/ARCHITECTURE-CURRENT-STATE.md`, `docs/PHASE11/12_REQUIREMENTS_TRACEABILITY.*` — freeze enumerates `docs/evidence/` specifically; `docs/` root not listed. Technically compliant on enumerated surfaces; flagging for adjudicator in case docs-root was intended covered.
+- **Batch status**: all machinery reviews complete (FM+SE-R3+emission PASS); residuals queued (IVC-R9..R11 staged patch, scanner v16 off-branch, QA LF-hash candidate w/ conditions, RT fetch-provenance design, GM-R3 matrix hardening); awaiting batch staging.
