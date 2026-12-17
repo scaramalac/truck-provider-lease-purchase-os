@@ -40,3 +40,13 @@ Inventory method: product-surface commits after freeze epoch 2026-12-17 05:00 UT
 4. Noe prepares scanner v14 bounded-syntax candidate off-branch.
 5. Witness hardening, Gate-C artifact byte-restore/scan-373 text correction, settlement patch disposition, Atlas freeze-producer repair, migration LF canon enforcement, and synthetic-email sweep enter the same batch queue unless CTO explicitly sequences otherwise.
 6. Exactly one staging batch is assembled, receives two independent pre-landing PASS reviews, lands once, then exact heavy validation runs at that commit.
+
+## PAT convergence addendum (09:45 UTC)
+
+Pat's independent half is now canonized at `lane-evidence/pat/batch-adjudication-table-2026-12-17.md`: **12 KEEP / 1 SPLIT / 0 full REVERT** across 13 freeze-window product-surface commits. The tables converge on the controlling dispositions:
+
+1. `59150cb4` is the only split/repair-required landing: keep test+registry content, byte-restore `docs/evidence/gate-c-final-zero-count-scan.json` to immutable sha256 `dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5`, then verify registry↔artifact hash consistency.
+2. No commit currently warrants wholesale revert; the failure was procedural freeze discipline, not universally bad content.
+3. Pat includes `277f1530` as freeze-window commit #1; this Noe table initially started at the later undisposed subset. Treat Pat's 13-commit enumeration as authoritative for scope.
+4. Harness-side commits `7bf995b5`/`7c19d36d`/`0d4e370e` are outside Pat's enumerated product-surface scope, but Pluto `1c4cc5b5` still makes freeze-producer/journal machinery a binding-evidence repair dependency before reliance.
+5. Remaining post-batch watch items: final-state IVC reprobe/repair, scanner bounded-syntax candidate review, disbursement-site independent live-fire reproduction, witness batch hardening, scan-373 text correction, migration LF canonicality enforcement, synthetic-email sweep/canary, settlement disposition.
