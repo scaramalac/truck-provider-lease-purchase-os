@@ -39,6 +39,7 @@ const navigation: ShellNavSection[] = [
     title: 'Legal and Compliance',
     items: [
       { label: 'Legal Documents', href: '/legal-documents', description: 'Controlled templates and approvals' },
+      { label: 'Legal Workflows', href: '/legal-workflows', description: 'Contractor signing lifecycle and document matrix' },
       { label: 'Compliance', href: '/compliance', description: 'Launch gates, controls and workflows' },
       { label: 'Management Decisions', href: '/administration/decisions', description: 'Unresolved legal and business decisions' }
     ]
@@ -70,6 +71,7 @@ const permissions: Record<string, string> = {
   '/compliance': 'launch_gate.read',
   '/disputes': 'dispute.read',
   '/legal-documents': 'documents.read',
+  '/legal-workflows': 'legal.workflow.read',
   '/reports': 'audit.read_scoped',
   '/integrations': 'integrations.manage',
   '/administration': 'users.manage',
