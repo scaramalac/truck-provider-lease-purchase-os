@@ -30,6 +30,7 @@ Preloaded mechanical facts: Node/npm present; PostgreSQL 16.16 client/server acc
 
 | ID | Check | Mechanical command / evidence required | Status |
 |---|---|---|---|
+| T1.0 | Scanner-decoupling assurance precondition (management-directive amendment) | if scanner is decoupled, require published hash-bound Pluto primary + Viktor independent assurance before assembly: affected security/financial claims determined, compensating assurance evaluated, restricted/deferred claims explicitly named for pin record, fast-follow non-regression path assessed. Absence = assembly blocker | armed |
 | T1.1 | Identify exact staging commit/tree | `git fetch origin`; `git rev-parse "$STAGING" "$STAGING^{tree}"`; record both | armed |
 | T1.2 | Diff composition vs frozen manifest | `git diff --name-status "$INTEGRATION...$STAGING"` and `git diff --stat "$INTEGRATION...$STAGING"`; itemize every file against final manifest, nothing extra/dropped silently | armed |
 | T1.3 | Verify every patch artifact hash as blob bytes | for in-git artifacts: `git show <ref>:<artifact-path> | sha256sum`; compare exact manifest sha256; never use Windows working-copy bytes | armed |
@@ -100,6 +101,7 @@ Required output: run/job matrix with exact URLs, run ids, step conclusions, evid
 | T5.5 | Zero open undisposed freeze violations | review anomaly-watcher/CTO/pat canon at pin; any unresolved product-surface landing after freeze = blocker | armed |
 | T5.6 | Migration count/head | `git ls-tree -r --name-only "$PIN" db/migrations | grep '\.sql$' | wc -l`; compare migration manifest/head and transcript later at provisioning | armed |
 | T5.7 | LF canonicality | migration SQL blob bytes must be canonical LF; certification surfaces fail closed on lone-CR/mixed endings per CTO migration-LF doctrine | armed |
+| T5.8 | Pin-record claim restrictions | independently corroborate assurance-analysis completeness and verify every restricted/deferred certification claim is honestly named in the pin record; unresolved scanner/security capability must never be represented as fully certified | armed |
 
 ## TRIGGER 6 — binding run artifacts
 
@@ -128,4 +130,4 @@ Requires coordinator routing and valid pin/quiet window or cloud execution: prov
 
 ## Pre-committed escalation conditions
 
-Escalate through lane-evidence immediately if any of these are observed: reviewed-tree hash differs from landed tree; CI green conclusion with validate skipped; scanner output empty; artifact hash mismatch; canonical db identity rejected by live harness; output root inside repo accepted in any spelling; migration transcript absent; synthetic estate contains non-`example.invalid`; any waiver lacks CTO adjudication; rehearsal artifact appears in binding chain.
+Escalate through lane-evidence immediately if any of these are observed: reviewed-tree hash differs from landed tree; CI green conclusion with validate skipped; scanner output empty; artifact hash mismatch; canonical db identity rejected by live harness; output root inside repo accepted in any spelling; migration transcript absent; synthetic estate contains non-`example.invalid`; any waiver lacks CTO adjudication; rehearsal artifact appears in binding chain; scanner decoupling proceeds without Pluto/Viktor assurance evidence; pin record omits a required claim restriction or represents a residually weak security capability as fully certified.

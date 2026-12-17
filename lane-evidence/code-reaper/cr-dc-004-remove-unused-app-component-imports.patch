@@ -1,0 +1,45 @@
+--- a/app/(authenticated)/ancillary-revenue/page.tsx
++++ b/app/(authenticated)/ancillary-revenue/page.tsx
+@@ -1,7 +1,7 @@
+ import { randomUUID } from 'node:crypto';
+ import { requireManagementContext } from '@/lib/auth/guard';
+ import { withDbContext } from '@/lib/db';
+-import { advanceAncillaryConsentVerificationAction, assignRentalEquipmentAction, authorizeAncillaryChargeAction, cancelContractorServiceElectionAction, createAncillaryChargeEventAction, createAncillaryPriceVersionAction, recordAncillaryConsentEvidenceAction, recordAncillaryConsentReconciliationAction, recordAncillaryFinancialEventAction, recordContractorServiceElectionAction, recordTaxComplianceFilingAction, returnRentalEquipmentAction, updateTaxComplianceFilingAction, upsertAncillaryServiceAction, upsertInsuranceCoverageDetailAction, upsertMaintenanceServiceOrderAction, upsertRentalEquipmentItemAction } from '@/lib/actions/ancillary';
++import { advanceAncillaryConsentVerificationAction, assignRentalEquipmentAction, authorizeAncillaryChargeAction, cancelContractorServiceElectionAction, createAncillaryChargeEventAction, createAncillaryPriceVersionAction, recordAncillaryConsentEvidenceAction, recordAncillaryConsentReconciliationAction, recordAncillaryFinancialEventAction, recordContractorServiceElectionAction, recordTaxComplianceFilingAction, returnRentalEquipmentAction, updateTaxComplianceFilingAction, upsertAncillaryServiceAction, upsertInsuranceCoverageDetailAction, upsertMaintenanceServiceOrderAction } from '@/lib/actions/ancillary';
+ import { buttonClass, Card, DataTable, Field, inputClass, MetricCard, PageHeader, Pill, secondaryButtonClass } from '@/components/ui/primitives';
+ import { BadgeDollarSign, CircleDollarSign, Landmark, ReceiptText, ShieldCheck, UsersRound, WalletCards } from 'lucide-react';
+ import { AncillaryCalculator } from '@/components/ancillary/ancillary-calculator';
+--- a/app/(authenticated)/contractors/[id]/page.tsx
++++ b/app/(authenticated)/contractors/[id]/page.tsx
+@@ -4,7 +4,7 @@
+ import { withDbContext } from '@/lib/db';
+ import { formatCents, purchaseScheduleSummary } from '@/lib/lifecycle';
+ import { Card, DataTable, MetricCard, PageHeader, Pill, secondaryButtonClass } from '@/components/ui/primitives';
+-import { AlertTriangle, Banknote, ClipboardCheck, FileText, ShieldCheck, Truck, UserRound, Wrench } from 'lucide-react';
++import { AlertTriangle, Banknote, ClipboardCheck, ShieldCheck, Truck, UserRound } from 'lucide-react';
+ 
+ function dateText(value: unknown) {
+   if (!value) return '—';
+--- a/app/(authenticated)/performance/operations/page.tsx
++++ b/app/(authenticated)/performance/operations/page.tsx
+@@ -1,6 +1,6 @@
+ import Link from 'next/link';
+ import type { ReactNode } from 'react';
+-import { AlertTriangle, ArrowLeft, ClipboardCheck, FileWarning, GaugeCircle, ShieldAlert, Truck, Wrench } from 'lucide-react';
++import { AlertTriangle, ArrowLeft, FileWarning, GaugeCircle, ShieldAlert } from 'lucide-react';
+ import { requireManagementContext } from '@/lib/auth/guard';
+ import { withDbContext } from '@/lib/db';
+ import { buttonClass, Card, DataTable, MetricCard, PageHeader, Pill, secondaryButtonClass } from '@/components/ui/primitives';
+--- a/components/shell/app-shell.tsx
++++ b/components/shell/app-shell.tsx
+@@ -4,8 +4,8 @@
+ import { usePathname } from 'next/navigation';
+ import { useEffect, useId, useMemo, useState } from 'react';
+ import {
+-  Bell, BriefcaseBusiness, Calculator, ChevronDown, ChevronLeft, ChevronRight, ClipboardCheck, Command, FileText,
+-  Gauge, HandCoins, Home, Landmark, LayoutDashboard, Menu, PackageSearch, PieChart, Scale, Search, Settings,
++  Bell, BriefcaseBusiness, ChevronDown, ChevronLeft, ChevronRight, ClipboardCheck, Command, FileText,
++  Gauge, HandCoins, Home, Landmark, LayoutDashboard, Menu, PieChart, Scale, Search, Settings,
+   ShieldCheck, Star, Truck, UserRound, UsersRound, WalletCards, X
+ } from 'lucide-react';
+ import { clsx } from 'clsx';

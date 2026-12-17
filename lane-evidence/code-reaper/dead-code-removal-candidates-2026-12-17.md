@@ -1,0 +1,170 @@
+# Code Reaper — ranked dead-code and duplication removal candidates
+
+Date: 2026-12-17  
+Lane: `code-reaper`  
+Validation tip: `ca62e137308f77c625a00182858d94fcb5d0054c` (`origin/devin/phase11-ancillary-election-consent` at execution time)  
+Original analysis base: `5017389b1038633aa5c62f63918d9d350e3af872` local lane base  
+Freeze posture: lane-evidence only. All removal candidates are staged `.patch` files; none is landed.
+
+## Source-tree equivalence control
+
+The integration branch advanced 128 evidence commits while this lane was working. Before validating, Code Reaper compared the original local base with the fetched origin tip over `app/`, `components/`, `lib/`, `scripts/`, `tests/`, `db/`, `deploy/`, `infra/`, `package.json`, and `package-lock.json`:
+
+```bash
+git diff --quiet HEAD origin/devin/phase11-ancillary-election-consent -- app components lib scripts tests db deploy infra package.json package-lock.json
+# observed exit 0 — no source/config drift between analysis base and validation tip
+```
+
+Therefore the stale-local-analysis/raw-scan inputs and the origin-tip validation inputs are the same product source tree, even though lane-evidence advanced.
+
+## Validation evidence actually executed
+
+In detached throwaway worktree `C:\Users\scara\lane-work\code-reaper-tip-verify` at `ca62e137308f77c625a00182858d94fcb5d0054c`, all five patches were applied in sequence CR-DC-001 through CR-DC-005:
+
+| check | exact result |
+|---|---|
+| individual sequential `git apply --check` then `git apply` for CR-DC-001..005 | OK for all five |
+| reverse `git apply -R --check` for CR-DC-005..001 after composition | OK for all five |
+| `git diff --check` | OK |
+| focused ESLint over exactly the 10 patched files | exit 0, empty output |
+| `node node_modules/typescript/bin/tsc --noEmit --pretty false` | **exit 0**, empty output |
+| `node node_modules/typescript/bin/tsc --noEmit --noUnusedLocals --pretty false` | exit 2, 21 TS6133 diagnostics remaining |
+
+Machine validation artifacts:
+
+| artifact | sha256 |
+|---|---|
+| `raw/cr-dc-tip-tsc-normal.txt` (empty) | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `raw/cr-dc-tip-eslint.txt` (empty) | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `raw/cr-dc-tip-tsc-no-unused-after.txt` | `046eb283875d89c3e943a7473b54e27bd4189158c400e8f6569f37f10279d2c3` |
+| `raw/cr-dc-tip-validation-exits.json` | `a653650c79b9ac933231f1e2d987582ccc536a4806b08fbbd19713f969b4d60a` |
+
+The `--noUnusedLocals` exit 2 is not a patch failure: this repo does not enable `noUnusedLocals`, and the diagnostic run intentionally exposes pre-existing dead locals. Set comparison against the baseline diagnostic file `raw/tsc-no-unused-locals.txt` showed:
+
+- baseline diagnostics: 32
+- after-patch diagnostics: 21
+- removed diagnostics: exactly the 11 diagnostics targeted by CR-DC-004/005
+- added diagnostics: 0
+- after-patch output is a strict subset of baseline output
+
+No unit test, database-backed test, build, or runtime UAT was executed for these candidates. The validation claim is exactly the apply/reverse/diff-check/focused-eslint/typecheck evidence above.
+
+## Ranked staged removal candidates
+
+### Rank 1 — CR-DC-004: remove compiler-proven unused app/component imports
+
+Patch: `cr-dc-004-remove-unused-app-component-imports.patch`  
+SHA-256: `160d2b1fb51908cef54d5557e05fcd1020dd72430246bc310b7a6a04addf019a`  
+Shape: 4 files, 5 insertions, 5 deletions (import-list-only changes)
+
+Removes these TS6133-proven unused imports:
+
+- `upsertRentalEquipmentItemAction` — `app/(authenticated)/ancillary-revenue/page.tsx`
+- `FileText`, `Wrench` — `app/(authenticated)/contractors/[id]/page.tsx`
+- `ClipboardCheck`, `Truck`, `Wrench` — `app/(authenticated)/performance/operations/page.tsx`
+- `Calculator`, `PackageSearch` — `components/shell/app-shell.tsx`
+
+Why first: no exported API is removed; only dead import specifiers are removed. TypeScript proves non-use, the normal typecheck passes after application, and no runtime behavior is expected to change.
+
+### Rank 2 — CR-DC-005: remove compiler-proven dead private/type-only lib definitions
+
+Patch: `cr-dc-005-remove-unused-lib-definitions.patch`  
+SHA-256: `4fc65b36a05d2919259390af6ffb901a4a491465e3d1f5567266bfe4794db3f8`  
+Shape: 3 files, 14 deletions
+
+Removes:
+
+- private unused `canonicalJson` — `lib/finance/scenario-validation.ts`
+- unused type import `MetricObservation` — `lib/performance/policy-backtest.ts`
+- private unused integer-cents helper `cents` — `lib/settlements.ts`
+
+Why second: all three are compiler-proven unused and none is exported. The `canonicalJson` removal also eliminates a 9-line exact clone of the live canonicalization implementation in `lib/finance/scenario-store.ts` without touching the live implementation.
+
+### Rank 3 — CR-DC-001: remove unused exported `isoDatesOrdered`
+
+Patch: `cr-dc-001-remove-unused-isoDatesOrdered.patch`  
+SHA-256: `a978ff969ab62602d787508bf8dbb424d065e7eed578283928915e942605d005`  
+Shape: 1 file, 4 deletions
+
+Mechanical non-use evidence:
+
+```bash
+grep -RIn --exclude-dir=node_modules --exclude-dir=.next --exclude-dir=lane-evidence --exclude-dir=.git '\bisoDatesOrdered\b' app components lib scripts tests
+# observed only:
+# lib/validation-guards.ts:28:export function isoDatesOrdered(...)
+```
+
+Why third: tiny pure helper, but unlike ranks 1–2 it is exported API surface. Static export removal carries a small dynamic-consumption caveat even though repository-wide textual non-use is exact.
+
+### Rank 4 — CR-DC-002: remove unused exported UI primitives `EmptyModule` and `NavLink`
+
+Patch: `cr-dc-002-remove-unused-ui-primitives.patch`  
+SHA-256: `c67742471f8d6ef0d1dbec4361a9c8a5c7423245a613081767ec06587e77e95d`  
+Shape: 1 file, 9 deletions
+
+Mechanical non-use evidence: repository-wide exact-name searches for `EmptyModule` and `NavLink` found only their definitions in `components/ui/primitives.tsx`. Removing `NavLink` also makes the now-unused `next/link` import removable; the patch includes that import removal.
+
+Why fourth: zero-reference UI API surface, still exported and therefore slightly broader blast radius than private/compiler-only dead code.
+
+### Rank 5 — CR-DC-003: remove unused exported contract-validation loader
+
+Patch: `cr-dc-003-remove-unused-loadPayloadForValidation.patch`  
+SHA-256: `16e261bdc65c58ac336e210660d23fcdd02cf3344702de377aa793deb43115c0`  
+Shape: 1 file, 8 deletions
+
+Mechanical non-use evidence: repository-wide exact-name search for `loadPayloadForValidation` found only its definition in `lib/contracts/generation.ts`.
+
+Why last of the staged set: although mechanically dead, this is a database-reading helper in the contract workflow. Its existence may indicate an intended validation path rather than mere scaffolding. Removal is still behaviorally safe under static evidence, but semantic/product adjudication should confirm that the validation path is not an uncompleted requirement before landing.
+
+## Composition note
+
+The five patches are intentionally independent, one-safe-pull-request-at-a-time candidates. They are also composition-compatible in the order CR-DC-001 → CR-DC-005: exact apply, reverse-apply, diff-check, focused ESLint, and typecheck evidence above was produced for that composition. This is not a recommendation to land them as one batch item; independent sequencing remains preferable.
+
+## Deferred compiler-visible dead locals — do not blindly reap
+
+The remaining four `app/`/`lib/` TS6133 diagnostics are inventoried but deliberately **not** patched:
+
+| location | symbol | reason deferred |
+|---|---|---|
+| `app/(authenticated)/performance/analytics/page.tsx:62` | `averageScore` | pure unused calculation, but likely indicates missing UI surfacing rather than accidental residue |
+| `app/(authenticated)/performance/operations/page.tsx:11` | `percent` | unused formatting helper; may indicate incomplete operational UI |
+| `lib/finance/equipment-group.ts:657` | `terminalOutstandingPrincipal` | financial semantics: computed terminal principal is unused while receivables/portfolio value are used; deletion could hide a reconciliation-defect signal |
+| `lib/legal-workflow/signature-provider.ts:117` | `envelopes` | instance store unused while module-level `syntheticEnvelopeStore` is used; deletion could conceal an isolation/design defect |
+
+These should route to performance/finance/signature owners as semantic findings. Seventeen additional TS6133 residuals exist in `scripts/` and `tests/`; they were outside this pass's `app/`/`lib` emphasis.
+
+## Duplication analysis and disposition
+
+Mechanical inputs:
+
+| artifact | sha256 | result |
+|---|---|---|
+| `raw/scan-summary.json` | `f5c6d564df564746fc0497937430263211bf6c961a5b6b5c94b80b43fa08e7b7` | scanner inventory summary |
+| `raw/clone-summary.json` | `86d7f872e0a4c2942281ad8402a595a340520fa318eeaf25c465e47014300871` | 705 raw exact-block clusters, 180 merged, 49 production-only |
+| `raw/clone-blocks.tsv` | `54beb18eb084051e804b1223d11b5077781fcd4a57694946cfa3e662c926cb20` | exact clone inventory |
+| `raw/dead-export-internal-uses.tsv` | `6fe1b50eab7f3866b046b59960abe7c1f236684c19a36fb556367610271e76d0` | export/internal-use inventory |
+
+High-value duplication clusters:
+
+1. **Performance calculation/backtest overlap** — `lib/performance/calculation-service.ts` vs `lib/performance/policy-backtest.ts`: exact clusters of 12, 11, 8, and 7 lines, confirming code-health R1.1's scoring/backtest drift concern. Not patched: semantic consolidation needs performance-domain adjudication and dedicated tests.
+2. **Canonical JSON duplication** — `lib/finance/scenario-store.ts` vs `lib/finance/scenario-validation.ts`: 9-line exact clone. CR-DC-005 removes the unused validation-side copy, resolving this instance without touching live scenario-store behavior.
+3. **Settlement management/portal duplication** — 15-line exact cluster across settlement pages. Not patched: management/portal surfaces cross authorization-visible UI boundaries and may intentionally diverge.
+4. **Audit evidence/cut-call inventory duplication** — 15- and 11-line clusters. Not patched: scanner/security inventory semantics require scanner-owner review.
+5. **DOCX/PDF route parallelism** — 10-, 7-, and 6-line clusters. Not patched: format-specific routes may intentionally remain parallel.
+6. **Test scaffolding dominates raw clone volume** — longest overall exact cluster is 45 lines in performance e2e specs. Test-tier deduplication is lowest priority because some duplication is oracle independence and arrangement clarity.
+
+The prior code-health inventory concluded migration SQL dominates jscpd duplication but is immutable structural boilerplate; meaningful production hotspots are performance calculation/backtest and action validation helpers. This scan agrees and chooses small dead-code removals before semantic consolidation.
+
+## Reproduction commands
+
+```bash
+sha256sum lane-evidence/code-reaper/cr-dc-00{1,2,3,4,5}*.patch
+sha256sum lane-evidence/code-reaper/raw/cr-dc-tip-*
+cat lane-evidence/code-reaper/raw/cr-dc-tip-validation-exits.json
+```
+
+Apply/reverse checks were executed in `C:\Users\scara\lane-work\code-reaper-tip-verify` at `ca62e137308f77c625a00182858d94fcb5d0054c` as described above.
+
+## Boundary
+
+These candidates are not landed and must enter only through the CTO-controlled batch channel. The typecheck PASS is compiler validation of the detached patched tree, not certification evidence and not permission to land.
