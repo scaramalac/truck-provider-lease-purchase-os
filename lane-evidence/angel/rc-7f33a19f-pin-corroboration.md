@@ -68,3 +68,24 @@ Verification queue updated: (1) arsen 0248 — verify rename guard + exact auto-
 **My flagged portal defect properly closed**: `4303c9ed` constrains the completion numerator to `requirement_status='required'` — executed optional documents can no longer inflate past the required-only denominator (the 230%/23-of-10 root cause). One-line precise fix + e2e regression arranging the exact binder scenario. Verification-lane flag → product fix loop closed.
 
 **Binding-run watch**: no substitution detected — atlas correctly refused to substitute the stale rehearsal attestation and declined pin-exactness violations; dress-rehearsal conversion per CTO ruling is honestly labeled. Awaiting arsen 0248 repair chain.
+
+## CYCLE 2026-12-17 ~04:30 UTC — migration 0248 INDEPENDENTLY LIVE-VERIFIED; repair chain converged
+
+**`9df44c70` migration 0248 — verified at source AND live-fired on independent scratch clone**:
+
+| Requirement (CTO ruling) | Verification | Result |
+|---|---|---|
+| Exact auto-name verified not assumed | Migration renames `posting_batches_organization_id_legal_entity_id_source_type_key` — matches my `pg_constraint` catalog proof on `lpos_pablo_verify` (pre-repair) exactly | PASS |
+| Idempotency-guarded | Live on scratch clone `lpos_angel_0248verify` (template of pre-repair `lpos_metric_v2`): first apply renames generated→canonical; second apply passes through clean | PASS live |
+| Fail-loud on drift | Probe: renamed canonical to bogus name, re-ran migration → raised exact exception "present under neither the generated nor the governed name — schema drift, refusing to guess" | PASS live |
+| Exact key semantics preserved | Post-rename def: `UNIQUE (organization_id, legal_entity_id, source_type, source_reference)` — byte-identical key shape | PASS |
+| No renumber/edit of applied migrations | New file `0248_*` only; additive rename, no drop/recreate, no data touch | PASS |
+| Scratch cleanup | `lpos_angel_0248verify` dropped after verification — no residue | done |
+
+**Probe suite `escrow-posting-batch-source-unique-binding.test.ts` — source-reviewed as genuinely non-vacuous**: catalog probe (canonical present + generated absent + exact def), deterministic live firing with pre-seeded committed-batch collision asserting redirect-not-23505 **plus fresh-key vacuity guard** (redirect is constraint-driven, not broken action), live cross-account same-key race (no 23505 escapes, exactly one commit), wiring pin correctly demoted to supplementary-only. Strongest evidence class; matches the CTO ruling's evidentiary bar exactly.
+
+**Fleet convergence consistent**: noe `fac77070` — fresh cloud-VM chain through 0248, seed clean, 4/4 probes green in 998ms, sha256-pinned input bytes, inconclusive stale-DB run honestly recorded per doctrine. Pluto's methodology narrowing correctly notes the suite live-fires only the interest-payment site — **final certification must additionally cover the disbursement catch site (:533) with live collision evidence or two-site wiring pin** — endorsed as a binding-UAT requirement (consistent with noe `c2aef127` requiring the escrow race probe in the binding UAT). Gino regression-watch item 1 closed. Viktor (assigned verifier) has not yet posted 0248-specific evidence in canon — verification separation currently carried by noe/cloud + angel/host-catalog, both independent of arsen.
+
+**Anomaly flagged (hygiene, not defect)**: canonical `lease_purchase_os` carries the canonical constraint name but NO 0248 migration row (rebuilt 22:10 UTC pre-0248, constraint renamed out-of-band). Fixture-state noise consistent with rob's canonical-name-collision hygiene note — final binding run must provision fresh, never reuse canonical.
+
+**Re-pin watch**: repair is landed and convergently verified; remaining pre-repin gates per ruling: fresh heavy validation at repair tip (cloud per `88d16cec`), then CTO cuts re-pin, binding run executes once at final pin. Atlas's dress rehearsal at `7f33a19f` retains harness value only.
