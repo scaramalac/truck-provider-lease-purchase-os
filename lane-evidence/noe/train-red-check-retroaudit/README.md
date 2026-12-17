@@ -33,3 +33,7 @@
 Machine artifact: `audit-2026-12-17.json` in this directory contains exact full SHAs, merge commits, check URLs, and per-check timestamps.
 
 Calibration: this audit answers only the CTO-specified red-check question. It does not certify that all merged heads were green before merge; several were pending/queued at merge time and later completed green or remain pending. Actual product corruption, if found, remains separately escalation-worthy.
+
+## Extension through #26 at 00:47 UTC
+
+No red-merge found in the #22–#26 extension either. Their rewritten-head validations were queued at merge time, so no completed failed check could have existed before merge under the CTO-specified definition. Machine artifact: `audit-22-26-extension-2026-12-17.json`.
