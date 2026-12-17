@@ -24,7 +24,7 @@ for (let i = 2; i < process.argv.length; i += 1) {
 const need = ['host', 'port', 'user', 'logfile', 'start', 'end', 'run-label', 'hygiene-scope', 'out'];
 for (const k of need) if (!args.get(k)) { console.error(`missing --${k}`); process.exit(2); }
 
-const psql = process.env.PSQL_BIN || 'C:/Users/scara/lane-work/pgsql16/extracted/pgsql/bin/psql.exe';
+const psql = args.get('psql-bin') || process.env.PSQL_BIN || 'psql';
 function sql(db, q) {
   return execFileSync(psql, ['-h', args.get('host'), '-p', args.get('port'), '-U', args.get('user'), '-d', db, '-tAc', q], { encoding: 'utf8', env: { ...process.env, PGPASSWORD: process.env.PGPASSWORD || 'lpos' } }).trim();
 }
