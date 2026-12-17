@@ -14,3 +14,4 @@
 2026-12-17T03:42:22Z interim-assignment - seed at snapshot-calculation phase (44min in); EDGE-1 untested-path confirmed via test read: pipeline tests call calculatePerformanceSnapshots without periodEnd, synthesis path uncovered; daily-report future-ts clamp fix pushed 554cb41
 - 03:55Z EDGE-1 verdict committed: trailing-window synthesis CONFIRMED via mechanical repro on lpos_metric_v2 (verify-edge1.ts). Full-scale seed restarting for re-measurement.
 - 04:08Z EDGE-1 verdict + coverage-gap analysis pushed (77a19050, 91d13702). Full-scale v2 seed running (settlement/journal stage); scale re-measure harness verify-edge1-scale.ts ready.
+- 05:42Z EDGE-1 COMPLETE: verdict (trailing-window synthesis confirmed) + coverage gap + scale re-measure (4.3x speedup, bit-identical, 525.6s->121.5s) all pushed. Interference workaround: private PG on 5433. Awaiting next routing.
