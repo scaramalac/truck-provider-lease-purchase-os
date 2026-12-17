@@ -1,0 +1,13 @@
+PASS CN-E1: command substitution in output root never executes
+PASS CN-E2: backtick injection never executes
+PASS CN-E3: space-carrying paths round-trip byte-exactly
+PASS CN-E4: newline in output root refuses
+PASS CN-E5: inside-repo output root refuses — outside-repo doctrine enforced
+PASS CN-E6: missing UAT_RUN_ID refuses
+PASS CN-E7: semicolon injection never executes
+PASS CN-E8: canonical db name composition correct
+PASS CN-E9: drive-letter inside-repo spelling refuses — spelling-independent containment
+PASS CN-E10: relative root emitted canonical-absolute, never cwd-dependent
+PASS CN-E11: drive-letter root emitted in normalized posix spelling
+
+11/11 controls pass

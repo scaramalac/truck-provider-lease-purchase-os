@@ -1,0 +1,13 @@
+PASS DB-1: canonical compositional name accepted
+PASS DB-2: wrong runtag refuses — not the same execution
+PASS DB-3: wrong pin component refuses — not this commit
+PASS DB-4: missing UAT_RUN_ID refuses — runtag unverifiable
+PASS DB-5: malformed UAT_RUN_ID refuses
+PASS DB-6: uppercase runtag refuses — composition is exact
+PASS DB-7: legacy sha-prefix name accepted (rehearsal continuity)
+PASS DB-8: legacy non-prefix refuses — never belonged to this commit
+PASS DB-9: legacy name against different sha refuses
+PASS DB-10: arbitrary name refuses
+PASS DB-11: empty name refuses
+
+11/11 controls pass
