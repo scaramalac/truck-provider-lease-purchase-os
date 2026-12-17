@@ -38,3 +38,4 @@
 2026-12-17T02:00Z continuous-role: REGRESSION-WATCH ITEM 1 CLOSED — 0248 constraint rename verified correct (guarded three-way, additive, chain-safe); my vacuity erratum formally integrated; merge-train propagation watch armed
 2026-12-16T20:30Z continuous-role: G1 harness (6005bce) verified PASS — non-vacuous by construction (missing-handler never green, exact equality, coverage-pinned); observations O1/O2 + provenance probes P1-P3 armed; main unchanged f1ee133
 2026-12-17T05:00Z continuous-role: G1 addendum filed — compliance 36/36 corroborates my fixture arithmetic independently; P1 amended for host-local confidentiality doctrine; GFI-R2 concurrence (runner-level integer-cent enforcement); 0248 arc quintuple-verified
+2026-12-17T07:00Z continuous-role: PF-RES commits ancestry-verified inside Q6 window (no new debt); probe-matrix stem-identity rule adopted for 0136->0155 renumbering; main unchanged f1ee133
