@@ -372,3 +372,10 @@
 ## 2026-12-17T13:05:16.490Z
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
 - RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-17T13:10:25.311Z
+- WARNING: `angel` entered idle (was active), age 21m, last activity 2026-12-17T12:48:45.000Z; assignment: CI-truth corroboration
+- WARNING: `compliance` entered idle (was active), age 22m, last activity 2026-12-17T12:48:23.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `pat` entered idle (was active), age 20m, last activity 2026-12-17T12:50:08.000Z; assignment: V5 conformance review
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-17T12:49:17.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-17T12:48:08.000Z; assignment: Traceability union repair plus architecture current-state documentation

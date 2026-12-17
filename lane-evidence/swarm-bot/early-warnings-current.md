@@ -1,12 +1,17 @@
-# SWARM BOT early warnings — current (2026-12-17T13:05:16.490Z)
+# SWARM BOT early warnings — current (2026-12-17T13:10:25.311Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **8**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | noe | idle | 26m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-17T12:38:26.000Z |
-| warning | pluto | idle | 26m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T12:39:03.000Z |
-| critical | security-reviewer | no-signal | 6h 30m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | angel | idle | 21m | mildly-darkness | CI-truth corroboration | 2026-12-17T12:48:45.000Z |
+| warning | compliance | idle | 22m | shimmering-bait | SEM-R1..R3 canon-fit findings registered; no legal regeneration | 2026-12-17T12:48:23.000Z |
+| warning | noe | idle | 31m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-17T12:38:26.000Z |
+| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-17T12:50:08.000Z |
+| warning | pluto | idle | 31m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T12:39:03.000Z |
+| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-17T12:49:17.000Z |
+| critical | security-reviewer | no-signal | 6h 35m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | technical-writer | idle | 22m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-17T12:48:08.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
