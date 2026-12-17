@@ -101,3 +101,7 @@ Status: active. Synthetic-email sweep candidate canonized - the sole remaining b
 ## 2026-12-17T17:10:57Z — RT-G24V-01 dual-PASS complete; scanner v24 prohibition-by-class directive
 
 Status: active. RT-G24V-01 binding-run blocker CLOSED (dual-PASS complete, batch-ready). CTO directed scanner v24 prohibition-by-class design ending form enumeration. Synthetic-email sweep completeness under review. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-17T17:39:55Z — scanner v24 packaged; email sweep FAIL_AS_UNIVERSAL_CLOSURE; CI-CN new FAILs
+
+Status: active. Scanner v24 prohibition-by-class package published, Pluto claimed review. CI Doctor FAILed email sweep as universal closure - blocking gap remains open. Arman probes found CI-CN containment FAILs (drive-letter, relative-root, canonical-name). Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T17:10:57Z",
+  "generatedAt": "2026-12-17T17:39:55Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "16a6b790d8b8a03be77cb0a3031a3d1500175606",
+    "originIntegration": "e07867c847580eb672a3e507a0ecf12dfb48d9c1",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -72,7 +72,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
-      "batchAdjudication": "RT-G24V-01 DUAL-PASS COMPLETE, BATCH-READY - binding-run blocker closed. CTO c581f5de scanner v24 directive: prohibition-by-class not form enumeration (builtin-namespace-yielding primitives valid only as direct objects of static member access recursively; any copy/destructure/rebind/argument/spread/embed/return invalidates provenance file-wide; reacquisition equivalence; unclassifiable fails closed). Convergence test: Pluto can no longer construct a zero-finding mutation probe. Synthetic-email sweep completeness under CI Doctor review, avatar verified portal completeness. GM-R3-v5 published. New dana lane initialized for CO verification."
+      "batchAdjudication": "RT-G24V-01 batch-ready. Scanner v24 prohibition-by-class boundary hardening PACKAGED by Noe (b22dd97d); Pluto claimed adversarial review. Synthetic-email sweep review by CI Doctor: FAIL_AS_UNIVERSAL_CLOSURE - the sole blocking gap remains OPEN pending sweep completion/iteration. CI-CN emission machinery STILL NOT end-to-end closed: arman independent probes 5/8 with FAILs - Windows drive-letter containment bypass, relative output-root cwd-dependent, live driver canonical-name rejection. GM-R3 v6 published (destructuring + enumeration-primitive acquisition closures). Release-tester verified patches apply-clean at tip. New lanes arman/gino active."
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -112,7 +112,7 @@
       },
       {
         "item": "product/evidence scanner v24 prohibition-by-class implementation",
-        "status": "CTO c581f5de directive after v21/v22/v23 residual chain (recursive self-alias, named export, array-copy reacquisition, node:vm, data:) proved form enumeration non-convergent: v24 must implement prohibition-by-class containment invariant statable as one-paragraph grammar; any non-direct-member-access occurrence invalidates provenance file-wide; unclassifiable fails closed. v23 capability-constructor review by Pluto in flight; v24 design directed",
+        "status": "CTO c581f5de prohibition-by-class directive implemented in v24 boundary hardening package (b22dd97d); Pluto claimed adversarial review - convergence test: Pluto can no longer construct a zero-finding mutation probe",
         "blocks": "evidence extraction certification awaits a scanner candidate passing independent review within the batch landing"
       },
       {
@@ -137,7 +137,7 @@
       }
     ],
     "requiredFinalSequence": [
-      "Synthetic-email sweep candidate CANONIZED and in review - completes final blocking gap if approved; QA canary verification end-to-end post-repair.",
+      "Synthetic-email sweep INCOMPLETE - CI Doctor review FAIL_AS_UNIVERSAL_CLOSURE; iteration/completion required before batch composition finalizes.",
       "RT-G24V-01 repair DUAL-PASS COMPLETE and batch-ready (hash-bound applicability derivation + CLI wiring) - binding-run blocker closed.",
       "Scanner v18/v19 candidate passes Pluto review; FM-V3/V4 hardening second PASS if included; migration-EOL v2 independent review + authorized DB replay; scan-373 semantic adjudication.",
       "Exactly ONE batch landing: staged branch, two independent pre-landing PASS reviews, single commit; Gate-C artifact byte-restore to dbd82d88 executed and verified post-landing.",
@@ -192,21 +192,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-17T17:10:57Z",
+      "generatedAt": "2026-12-17T17:39:55Z",
       "allNineObservedOpen": true,
       "states": {
         "105": "OPEN",
+        "72": "OPEN",
         "136": "OPEN",
-        "132": "OPEN",
         "77": "OPEN",
+        "44": "OPEN",
+        "55": "OPEN",
         "114": "OPEN",
         "42": "OPEN",
-        "72": "OPEN",
-        "55": "OPEN",
-        "44": "OPEN"
+        "132": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "New CTO scanner-v24 directive contains no orphan-close authorization. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
+      "note": "No new CTO ruling since scanner-v24 directive. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {
