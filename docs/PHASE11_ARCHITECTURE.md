@@ -1,6 +1,6 @@
 # Phase 11 Architecture — Legal Lifecycle and Electronic Signature Platform
 
-Status: architecture and discovery foundation. This document does not represent attorney approval, production readiness, executable contracts, or a commitment to any electronic-signature vendor.
+Status: architecture and discovery foundation. This document does not represent attorney approval, production readiness, executable contracts, or a commitment to any electronic-signature vendor. Several sections are design intent or required end-state rather than implemented fact; for the implemented integration-branch snapshot use `docs/ARCHITECTURE-CURRENT-STATE.md`, and for requirement-by-requirement implementation status use `docs/PHASE11_REQUIREMENTS_TRACEABILITY.md`.
 
 ## Objective
 

@@ -26,10 +26,10 @@ At the reviewed snapshot the repository contains approximately:
 | Area | Current inventory |
 |---|---|
 | Application routes | 47 page routes and 17 route handlers under `app/` |
-| Library/domain modules | 120 files under `lib/`; major module directories include `actions`, `ancillary`, `auth`, `contracts`, `documents`, `evidence`, `finance`, `integrations`, `legal-workflow`, `lifecycle`, `operations`, and `performance` |
+| Library/domain modules | 121 TypeScript files under `lib/`; major module directories include `actions`, `ancillary`, `auth`, `contracts`, `documents`, `evidence`, `finance`, `integrations`, `legal-workflow`, `lifecycle`, `operations`, and `performance` |
 | Database migrations | 244 SQL migration files |
-| Tests | 164 unit-test files and 22 Playwright end-to-end files |
-| Operational/product scripts | 56 files under `scripts/` plus deployment scripts under `deploy/scripts/` |
+| Tests | 161 unit-test files (165 total files under `tests/unit/`, including 4 helpers) and 21 Playwright end-to-end specifications (22 total files under `tests/e2e/`, including 1 helper) |
+| Operational/product scripts | 56 total files under `scripts/` (52 TypeScript/MJS automation files plus Python/fixture/configuration files) and 12 files under `deploy/scripts/` |
 | Infrastructure skeleton | provider-neutral Terraform module/staging example under `infra/terraform/`; no deployed infrastructure |
 
 Migration filenames span numeric identifiers 1 through 248. Numeric gaps currently are `210`, `216`, `217`, `218`, `219`, `220`, and `232`; documented z-suffix exceptions are `0158z`, `0181z`, and `0204z`. The current chain ends at `0248_posting_batches_source_unique_constraint_rename.sql`. The migration-list control is dynamic rather than a handwritten static array: `node scripts/sync-migration-list.mjs --check` reports `dynamic reconciliation conformant (244 migrations)` with canonical manifest SHA-256 `91f6f01e0b59e9e311dc38b7db63ab522af7701f9f7bbf700939bcf942dd324b` at this snapshot.
@@ -302,6 +302,8 @@ npm run validate
 ```
 
 `npm run validate` currently chains lint, typecheck, unit tests, migration-list validation, evidence-dependency scanning, and build. Heavy database-dependent tests require the documented separated local/CI database roles and synthetic environment. Passing tests in a reused local database is not the same as final exact-candidate certification.
+
+The repository also contains synthetic certification machinery in `lib/integrated-validation-collector.ts`, `lib/integrated-validation-executors.ts`, and `scripts/integrated-validation-collect.ts` for exact-commit provenance, product/evidence surface separation, harness-input presence, and related release-candidate probes. That machinery is coordination/validation infrastructure, not a production runtime feature, and its presence does not certify the current branch.
 
 ## Relationship to other architecture documents
 
