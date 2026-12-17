@@ -1,0 +1,1093 @@
+diff --git a/.gitattributes b/.gitattributes
+index 3368dd07..9ea3406a 100644
+--- a/.gitattributes
++++ b/.gitattributes
+@@ -1,2 +1,3 @@
+ scripts/fixtures/synthetic-datatruck-lifecycle.csv text eol=lf
+ db/migrations/*.sql text eol=lf
++tests/fixtures/certification/*.json text eol=lf
+diff --git a/lib/rc-g24-g14-applicability.ts b/lib/rc-g24-g14-applicability.ts
+new file mode 100644
+index 00000000..d507b2a6
+--- /dev/null
++++ b/lib/rc-g24-g14-applicability.ts
+@@ -0,0 +1,133 @@
++// G14 applicability derivation core — RT-G24V-01 repair component.
++//
++// Derives the immutable, hash-bound g14-applicability artifact from the
++// canonical eg-meta.json bytes and the explicit per-EG effect-class canon.
++// The artifact is DETERMINISTIC (no wallclock, no host state): anyone can
++// re-derive from the same inputs and verify byte/hash equality — applicability
++// is reproducible machine evidence, never caller improvisation.
++//
++// Synthetic certification machinery only; authorizes nothing.
++
++import { createHash } from 'node:crypto';
++
++export const DERIVATION_ALGORITHM = 'g14-applicability-derivation/v1' as const;
++
++interface CanonEntry {
++  id: string;
++  effect: string;
++  g14Classes: string[];
++  rationale: string;
++}
++
++export function sha256HexBuffer(bytes: Buffer): string {
++  return createHash('sha256').update(bytes).digest('hex');
++}
++
++export function deriveG14Applicability(input: {
++  egMetaBytes: Buffer;
++  canonBytes: Buffer;
++}): { artifact: Record<string, unknown>; errors: string[] } {
++  const errors: string[] = [];
++  let egMetaRaw: unknown;
++  let canonRaw: unknown;
++  try {
++    egMetaRaw = JSON.parse(input.egMetaBytes.toString('utf8'));
++  } catch {
++    errors.push('eg-meta input is not parseable JSON');
++  }
++  try {
++    canonRaw = JSON.parse(input.canonBytes.toString('utf8'));
++  } catch {
++    errors.push('canon input is not parseable JSON');
++  }
++  if (errors.length > 0) return { artifact: {}, errors };
++
++  const egRecords = (Array.isArray(egMetaRaw) ? egMetaRaw : null) as
++    | { id?: unknown; effect?: unknown }[]
++    | null;
++  if (!egRecords) {
++    return { artifact: {}, errors: ['eg-meta input is not a JSON array of records'] };
++  }
++  const canon = canonRaw as {
++    schema?: unknown;
++    canonVersion?: unknown;
++    knownClasses?: unknown;
++    entries?: unknown;
++  };
++  if (canon.schema !== 'g14-effect-class-canon/v1') {
++    errors.push('canon schema is not g14-effect-class-canon/v1');
++  }
++  if (typeof canon.canonVersion !== 'string' || canon.canonVersion.length === 0) {
++    errors.push('canonVersion missing or empty');
++  }
++  if (!Array.isArray(canon.knownClasses) || canon.knownClasses.some((entry) => typeof entry !== 'string')) {
++    errors.push('knownClasses missing or malformed');
++  }
++  if (!Array.isArray(canon.entries)) {
++    errors.push('canon entries missing or not an array');
++  }
++  if (errors.length > 0) return { artifact: {}, errors };
++
++  const knownClasses = new Set(canon.knownClasses as string[]);
++  const entries = canon.entries as CanonEntry[];
++  const canonById = new Map<string, CanonEntry>();
++  for (const entry of entries) {
++    if (typeof entry.id !== 'string' || typeof entry.effect !== 'string' || !Array.isArray(entry.g14Classes)) {
++      errors.push(`canon entry malformed: ${JSON.stringify(entry).slice(0, 120)}`);
++      continue;
++    }
++    if (canonById.has(entry.id)) {
++      errors.push(`duplicate canon entry for ${entry.id}`);
++    }
++    canonById.set(entry.id, entry);
++    for (const cls of entry.g14Classes) {
++      if (!knownClasses.has(cls)) {
++        errors.push(`canon entry ${entry.id} declares unknown class ${cls}`);
++      }
++    }
++  }
++
++  const perEgMapping: { id: string; effect: string; g14Classes: string[] }[] = [];
++  const applicable: string[] = [];
++  for (const record of egRecords) {
++    if (typeof record.id !== 'string' || typeof record.effect !== 'string') {
++      errors.push('eg-meta record missing id/effect strings');
++      continue;
++    }
++    const canonEntry = canonById.get(record.id);
++    if (!canonEntry) {
++      errors.push(`eg-meta record ${record.id} has no canon entry — coverage incomplete, fail closed`);
++      continue;
++    }
++    // Exact effect-string equality: the canon must describe the SAME bytes the
++    // binding run consumes. Drift here means the canon is stale — fail closed.
++    if (canonEntry.effect !== record.effect) {
++      errors.push(
++        `effect drift for ${record.id}: canon declares '${canonEntry.effect}' but eg-meta carries '${record.effect}' — stale canon, fail closed`
++      );
++      continue;
++    }
++    canonById.delete(record.id);
++    perEgMapping.push({ id: record.id, effect: record.effect, g14Classes: [...canonEntry.g14Classes].sort() });
++    if (canonEntry.g14Classes.length > 0) applicable.push(record.id);
++  }
++  for (const orphanId of canonById.keys()) {
++    errors.push(`canon entry ${orphanId} has no eg-meta record — canon covers unknown ids, fail closed`);
++  }
++  if (errors.length > 0) return { artifact: {}, errors };
++
++  applicable.sort();
++  const artifact = {
++    schema: 'g14-applicability/v1',
++    derivationAlgorithm: DERIVATION_ALGORITHM,
++    canonVersion: (canon as { canonVersion: string }).canonVersion,
++    sourceEgMetaSha256: sha256HexBuffer(input.egMetaBytes),
++    canonSha256: sha256HexBuffer(input.canonBytes),
++    perEgMapping,
++    g14ApplicableScriptIds: applicable,
++    syntheticDevelopmentOnly: true,
++    nonProductionWording:
++      'synthetic development certification machinery only — this artifact authorizes nothing and carries no production weight'
++  };
++  return { artifact, errors: [] };
++}
+diff --git a/scripts/derive-g14-applicability.ts b/scripts/derive-g14-applicability.ts
+new file mode 100644
+index 00000000..db4c9737
+--- /dev/null
++++ b/scripts/derive-g14-applicability.ts
+@@ -0,0 +1,56 @@
++// G14 applicability derivation CLI — RT-G24V-01 repair component.
++//
++// Thin CLI over lib/rc-g24-g14-applicability.ts. Emits the deterministic
++// hash-bound applicability artifact; refuses emission (exit 2) on any
++// canon/eg-meta inconsistency — a stale or drifted canon can never silently
++// produce applicability evidence.
++//
++// Usage:
++//   npx tsx scripts/derive-g14-applicability.ts --eg-meta <path> --canon <path> --out <path>
++//
++// Synthetic certification machinery only; authorizes nothing.
++
++import { readFileSync, writeFileSync } from 'node:fs';
++import { deriveG14Applicability } from '../lib/rc-g24-g14-applicability';
++
++function parseArgs(argv: string[]): Record<string, string> {
++  const args: Record<string, string> = {};
++  for (let index = 0; index < argv.length; index += 1) {
++    const token = argv[index];
++    if (token !== undefined && token.startsWith('--')) {
++      args[token.slice(2)] = argv[index + 1] ?? '';
++      index += 1;
++    }
++  }
++  return args;
++}
++
++export function canonicalArtifactBytes(artifact: Record<string, unknown>): string {
++  return `${JSON.stringify(artifact, null, 2)}\n`;
++}
++
++function main(): number {
++  const args = parseArgs(process.argv.slice(2));
++  if (!args['eg-meta'] || !args.canon || !args.out) {
++    console.error('usage: --eg-meta <path> --canon <path> --out <path>');
++    return 2;
++  }
++  const egMetaBytes = readFileSync(args['eg-meta']);
++  const canonBytes = readFileSync(args.canon);
++  const { artifact, errors } = deriveG14Applicability({ egMetaBytes, canonBytes });
++  if (errors.length > 0) {
++    console.error(JSON.stringify({ refusal: 'g14-applicability-derivation-failed', errors }, null, 2));
++    return 2;
++  }
++  writeFileSync(args.out, canonicalArtifactBytes(artifact));
++  console.log(
++    JSON.stringify({
++      emitted: args.out,
++      applicableCount: (artifact.g14ApplicableScriptIds as string[]).length,
++      sourceEgMetaSha256: artifact.sourceEgMetaSha256
++    })
++  );
++  return 0;
++}
++
++process.exit(main());
+diff --git a/scripts/validate-rc-g24-uat-rollup.ts b/scripts/validate-rc-g24-uat-rollup.ts
+index 3b0eac15..bfffd8aa 100644
+--- a/scripts/validate-rc-g24-uat-rollup.ts
++++ b/scripts/validate-rc-g24-uat-rollup.ts
+@@ -26,36 +26,85 @@ import {
+   validateRcG24Rollup,
+   type ArtifactProbe
+ } from '../lib/rc-g24-uat-rollup';
++import { deriveG14Applicability } from '../lib/rc-g24-g14-applicability';
+ 
+ interface Args {
+   packageDir: string;
+   outPath: string | null;
+   expectedBranch: string;
++  egMetaPath: string;
++  g14CanonPath: string;
++  g14ApplicabilityPath: string;
+ }
+ 
+ function parseArgs(argv: string[]): Args {
+-  const args: { packageDir?: string; outPath?: string; expectedBranch?: string } = {};
++  const args: { packageDir?: string; outPath?: string; expectedBranch?: string; egMetaPath?: string; g14CanonPath?: string; g14ApplicabilityPath?: string } = {};
+   for (let index = 0; index < argv.length; index += 1) {
+     const arg = argv[index];
+     const value = argv[index + 1];
+     if (arg === '--package' && value) { args.packageDir = value; index += 1; }
+     else if (arg === '--out' && value) { args.outPath = value; index += 1; }
+     else if (arg === '--expected-branch' && value) { args.expectedBranch = value; index += 1; }
++    else if (arg === '--eg-meta' && value) { args.egMetaPath = value; index += 1; }
++    else if (arg === '--g14-canon' && value) { args.g14CanonPath = value; index += 1; }
++    else if (arg === '--g14-applicability' && value) { args.g14ApplicabilityPath = value; index += 1; }
+   }
+-  if (!args.packageDir || !args.expectedBranch) {
+-    // BRANCH-AUTH-2: the authoritative release ref is a required external
+-    // input — the operator-supplied branch inside the package can never
+-    // prove itself, and validating without the external reference is circular.
+-    console.error('usage: --package <freeze-package-dir> --expected-branch <authoritative-release-ref> [--out <validation-output-path>]');
++  // RT-G24V-01 repair: the G14 applicability input is NON-OPTIONAL. The
++  // pre-repair defect was a dead control — applicability was only ever
++  // injected in tests. Validation without the applicability input is
++  // non-evidence for the g14_cross_reference control and fails closed.
++  if (!args.packageDir || !args.expectedBranch || !args.egMetaPath || !args.g14CanonPath || !args.g14ApplicabilityPath) {
++    console.error('usage: --package <freeze-package-dir> --expected-branch <authoritative-release-ref> --eg-meta <canonical-eg-meta.json> --g14-canon <g14-effect-class-canon.json> --g14-applicability <g14-applicability.json> [--out <validation-output-path>]');
+     process.exit(2);
+   }
+   return {
+     packageDir: args.packageDir,
+     outPath: args.outPath ?? null,
+-    expectedBranch: args.expectedBranch
++    expectedBranch: args.expectedBranch,
++    egMetaPath: args.egMetaPath,
++    g14CanonPath: args.g14CanonPath,
++    g14ApplicabilityPath: args.g14ApplicabilityPath
+   };
+ }
+ 
++// RT-G24V-01 repair: load and validate the applicability input fail-closed.
++// The artifact is never trusted as-authored — the validator RE-DERIVES it
++// from the canonical eg-meta bytes and the effect-class canon, and requires
++// byte-exact equality with the committed artifact. Absent, malformed, stale,
++// hash-mismatched, or inconsistent input refuses validation entirely.
++function loadG14Applicability(args: Args): Set<string> {
++  const fail = (reason: string): never => {
++    console.error(`g14 applicability input refuses validation: ${reason}`);
++    process.exit(2);
++  };
++  if (!existsSync(args.egMetaPath)) fail(`eg-meta canon absent at ${args.egMetaPath}`);
++  if (!existsSync(args.g14CanonPath)) fail(`effect-class canon absent at ${args.g14CanonPath}`);
++  if (!existsSync(args.g14ApplicabilityPath)) fail(`applicability artifact absent at ${args.g14ApplicabilityPath}`);
++  const egMetaBytes = readFileSync(args.egMetaPath);
++  const canonBytes = readFileSync(args.g14CanonPath);
++  const artifactBytes = readFileSync(args.g14ApplicabilityPath);
++  let parsed: unknown;
++  try {
++    parsed = JSON.parse(artifactBytes.toString('utf8'));
++  } catch {
++    fail('applicability artifact is not parseable JSON — malformed input');
++  }
++  if ((parsed as { schema?: unknown }).schema !== 'g14-applicability/v1') {
++    fail('applicability artifact schema is not g14-applicability/v1');
++  }
++  const { artifact: rederived, errors } = deriveG14Applicability({ egMetaBytes, canonBytes });
++  if (errors.length > 0) {
++    fail(`canon/eg-meta inconsistency — derivation fails closed: ${errors.join('; ')}`);
++  }
++  const canonicalBytes = `${JSON.stringify(rederived, null, 2)}
++`;
++  if (artifactBytes.toString('utf8') !== canonicalBytes) {
++    fail('applicability artifact is not byte-exact with a fresh derivation from the canonical eg-meta/canon bytes — stale, drifted, or substituted input');
++  }
++  const ids = (rederived.g14ApplicableScriptIds as string[] | undefined) ?? [];
++  return new Set(ids);
++}
++
+ function sha256File(filePath: string): string {
+   return createHash('sha256').update(readFileSync(filePath)).digest('hex');
+ }
+@@ -95,8 +144,9 @@ function main(): void {
+     process.exit(2);
+   }
+ 
++  const g14ApplicableScriptIds = loadG14Applicability(args);
+   const probe = filesystemProbe(args.packageDir);
+-  const result = validateRcG24Rollup(rollup, probe, { expectedBranch: args.expectedBranch });
++  const result = validateRcG24Rollup(rollup, probe, { expectedBranch: args.expectedBranch, g14ApplicableScriptIds });
+ 
+   // Validator self-provenance: implementation file hashes pinned in the
+   // validation artifact so the validating code itself is hash-bound.
+@@ -120,6 +170,16 @@ function main(): void {
+     findings: result.findings,
+     artifactsRecomputed: result.artifactsRecomputed,
+     validatorSelfProvenance: selfProvenance,
++    g14ApplicabilityProvenance: {
++      egMetaPath: args.egMetaPath,
++      egMetaSha256: sha256File(args.egMetaPath),
++      canonPath: args.g14CanonPath,
++      canonSha256: sha256File(args.g14CanonPath),
++      applicabilityPath: args.g14ApplicabilityPath,
++      applicabilitySha256: sha256File(args.g14ApplicabilityPath),
++      applicableScriptCount: g14ApplicableScriptIds.size,
++      rederivationByteExactVerified: true
++    },
+     rollupSha256: createHash('sha256').update(readFileSync(rollupPath)).digest('hex')
+   };
+ 
+diff --git a/tests/fixtures/certification/g14-applicability.json b/tests/fixtures/certification/g14-applicability.json
+new file mode 100644
+index 00000000..584fb181
+--- /dev/null
++++ b/tests/fixtures/certification/g14-applicability.json
+@@ -0,0 +1,260 @@
++{
++  "schema": "g14-applicability/v1",
++  "derivationAlgorithm": "g14-applicability-derivation/v1",
++  "canonVersion": "2026-12-17.initial",
++  "sourceEgMetaSha256": "cef6bc660d57fcc42270cd22c966b98464dccd1cfdf1bb51e368c2680778ce5d",
++  "canonSha256": "2b31db84aee20b555b0fba0f98c6f8126fcb99bc35f3875e57e559fa9b8b64d8",
++  "perEgMapping": [
++    {
++      "id": "EG-01",
++      "effect": "contract_execution_equipment_delivery_dispatch_and_activation",
++      "g14Classes": [
++        "contract_execution",
++        "equipment_assignment_activation"
++      ]
++    },
++    {
++      "id": "EG-02",
++      "effect": "contract_execution_settlement_compensation_and_activation",
++      "g14Classes": [
++        "contract_execution",
++        "settlement_posting"
++      ]
++    },
++    {
++      "id": "EG-03",
++      "effect": "progression_to_binding_execution",
++      "g14Classes": []
++    },
++    {
++      "id": "EG-04",
++      "effect": "truth_in_leasing_completion_contract_execution_and_activation",
++      "g14Classes": [
++        "contract_execution"
++      ]
++    },
++    {
++      "id": "EG-05",
++      "effect": "qualification_completion",
++      "g14Classes": []
++    },
++    {
++      "id": "EG-06",
++      "effect": "program_selection_completion",
++      "g14Classes": []
++    },
++    {
++      "id": "EG-07",
++      "effect": "equipment_delivery_dispatch_and_activation",
++      "g14Classes": [
++        "equipment_assignment_activation"
++      ]
++    },
++    {
++      "id": "EG-08",
++      "effect": "financing_activation_equipment_delivery_and_activation",
++      "g14Classes": [
++        "equipment_assignment_activation"
++      ]
++    },
++    {
++      "id": "EG-09",
++      "effect": "progression_to_equipment_financing_execution",
++      "g14Classes": []
++    },
++    {
++      "id": "EG-10",
++      "effect": "equipment_financing_execution_and_activation",
++      "g14Classes": [
++        "contract_execution"
++      ]
++    },
++    {
++      "id": "EG-11",
++      "effect": "equipment_purchase_execution_and_activation",
++      "g14Classes": [
++        "contract_execution"
++      ]
++    },
++    {
++      "id": "EG-12",
++      "effect": "financing_activation",
++      "g14Classes": []
++    },
++    {
++      "id": "EG-13",
++      "effect": "financing_approval_and_activation",
++      "g14Classes": []
++    },
++    {
++      "id": "EG-14",
++      "effect": "walkaway_option_availability_and_activation",
++      "g14Classes": []
++    },
++    {
++      "id": "EG-15",
++      "effect": "illinois_contract_execution_and_activation",
++      "g14Classes": [
++        "contract_execution"
++      ]
++    },
++    {
++      "id": "EG-16",
++      "effect": "settlement_deduction_authorization_and_activation",
++      "g14Classes": [
++        "settlement_deduction"
++      ]
++    },
++    {
++      "id": "EG-17",
++      "effect": "maintenance_reserve_deduction_authorization",
++      "g14Classes": [
++        "settlement_deduction"
++      ]
++    },
++    {
++      "id": "EG-18",
++      "effect": "tire_reserve_deduction_authorization",
++      "g14Classes": [
++        "settlement_deduction"
++      ]
++    },
++    {
++      "id": "EG-19",
++      "effect": "security_escrow_deduction_authorization",
++      "g14Classes": [
++        "settlement_deduction"
++      ]
++    },
++    {
++      "id": "EG-20",
++      "effect": "dispatch_eligibility_and_activation",
++      "g14Classes": []
++    },
++    {
++      "id": "EG-21",
++      "effect": "optional_fuel_toll_or_advance_service_activation",
++      "g14Classes": [
++        "ancillary_authorization"
++      ]
++    },
++    {
++      "id": "EG-22",
++      "effect": "optional_service_selection_completion",
++      "g14Classes": []
++    },
++    {
++      "id": "EG-23",
++      "effect": "elected_ancillary_service_activation",
++      "g14Classes": [
++        "ancillary_authorization"
++      ]
++    },
++    {
++      "id": "EG-24",
++      "effect": "ifta_service_activation",
++      "g14Classes": [
++        "ancillary_authorization"
++      ]
++    },
++    {
++      "id": "EG-25",
++      "effect": "supplemental_insurance_activation",
++      "g14Classes": [
++        "ancillary_authorization"
++      ]
++    },
++    {
++      "id": "EG-26",
++      "effect": "trailer_assignment_and_activation",
++      "g14Classes": [
++        "equipment_assignment_activation"
++      ]
++    },
++    {
++      "id": "EG-27",
++      "effect": "equipment_possession_activation",
++      "g14Classes": [
++        "equipment_assignment_activation"
++      ]
++    },
++    {
++      "id": "EG-28",
++      "effect": "maintenance_compliance_evidence",
++      "g14Classes": []
++    },
++    {
++      "id": "EG-29",
++      "effect": "chargeback_processing",
++      "g14Classes": [
++        "settlement_deduction"
++      ]
++    },
++    {
++      "id": "EG-30",
++      "effect": "termination_closeout",
++      "g14Classes": []
++    },
++    {
++      "id": "EG-31",
++      "effect": "equipment_return_closeout",
++      "g14Classes": []
++    },
++    {
++      "id": "EG-32",
++      "effect": "final_administrative_closeout_not_payment",
++      "g14Classes": []
++    },
++    {
++      "id": "EG-33",
++      "effect": "title_transfer",
++      "g14Classes": [
++        "title_transfer"
++      ]
++    },
++    {
++      "id": "EG-34",
++      "effect": "production_launch_authorization",
++      "g14Classes": []
++    },
++    {
++      "id": "EG-35",
++      "effect": "internal_policy_governance",
++      "g14Classes": []
++    },
++    {
++      "id": "EG-36",
++      "effect": "none_informational_workflow_form",
++      "g14Classes": []
++    },
++    {
++      "id": "EG-37",
++      "effect": "none_not_used",
++      "g14Classes": []
++    }
++  ],
++  "g14ApplicableScriptIds": [
++    "EG-01",
++    "EG-02",
++    "EG-04",
++    "EG-07",
++    "EG-08",
++    "EG-10",
++    "EG-11",
++    "EG-15",
++    "EG-16",
++    "EG-17",
++    "EG-18",
++    "EG-19",
++    "EG-21",
++    "EG-23",
++    "EG-24",
++    "EG-25",
++    "EG-26",
++    "EG-27",
++    "EG-29",
++    "EG-33"
++  ],
++  "syntheticDevelopmentOnly": true,
++  "nonProductionWording": "synthetic development certification machinery only — this artifact authorizes nothing and carries no production weight"
++}
+diff --git a/tests/fixtures/certification/g14-effect-class-canon.json b/tests/fixtures/certification/g14-effect-class-canon.json
+new file mode 100644
+index 00000000..72408701
+--- /dev/null
++++ b/tests/fixtures/certification/g14-effect-class-canon.json
+@@ -0,0 +1,281 @@
++{
++  "schema": "g14-effect-class-canon/v1",
++  "canonVersion": "2026-12-17.initial",
++  "syntheticDevelopmentOnly": true,
++  "semantics": "Explicit per-EG declaration of applicable G14 cross-reference effect classes. Fail-safe direction is over-inclusion. Entries must exactly match the canonical eg-meta.json effect strings; the derivation tool validates consistency fail-closed.",
++  "knownClasses": [
++    "contract_execution",
++    "contractor_activation",
++    "equipment_assignment_activation",
++    "settlement_posting",
++    "settlement_deduction",
++    "ancillary_authorization",
++    "title_transfer"
++  ],
++  "entries": [
++    {
++      "id": "EG-01",
++      "effect": "contract_execution_equipment_delivery_dispatch_and_activation",
++      "g14Classes": [
++        "contract_execution",
++        "equipment_assignment_activation"
++      ],
++      "rationale": "explicit contract execution; equipment delivery/dispatch/activation IS the assignment-activation mutation"
++    },
++    {
++      "id": "EG-02",
++      "effect": "contract_execution_settlement_compensation_and_activation",
++      "g14Classes": [
++        "contract_execution",
++        "settlement_posting"
++      ],
++      "rationale": "explicit contract execution; settlement compensation activation posts compensation entries to the contractor settlement"
++    },
++    {
++      "id": "EG-03",
++      "effect": "progression_to_binding_execution",
++      "g14Classes": [],
++      "rationale": "progression gate only; execution mutation occurs at EG-01/04/15"
++    },
++    {
++      "id": "EG-04",
++      "effect": "truth_in_leasing_completion_contract_execution_and_activation",
++      "g14Classes": [
++        "contract_execution"
++      ],
++      "rationale": "explicit contract execution"
++    },
++    {
++      "id": "EG-05",
++      "effect": "qualification_completion",
++      "g14Classes": [],
++      "rationale": "qualification completion is not one of the seven consequential classes"
++    },
++    {
++      "id": "EG-06",
++      "effect": "program_selection_completion",
++      "g14Classes": [],
++      "rationale": "selection completion, no consequential mutation class"
++    },
++    {
++      "id": "EG-07",
++      "effect": "equipment_delivery_dispatch_and_activation",
++      "g14Classes": [
++        "equipment_assignment_activation"
++      ],
++      "rationale": "equipment delivery/dispatch/activation is the assignment-activation mutation"
++    },
++    {
++      "id": "EG-08",
++      "effect": "financing_activation_equipment_delivery_and_activation",
++      "g14Classes": [
++        "equipment_assignment_activation"
++      ],
++      "rationale": "equipment delivery/activation component; financing activation alone is not a G14 class"
++    },
++    {
++      "id": "EG-09",
++      "effect": "progression_to_equipment_financing_execution",
++      "g14Classes": [],
++      "rationale": "progression gate only"
++    },
++    {
++      "id": "EG-10",
++      "effect": "equipment_financing_execution_and_activation",
++      "g14Classes": [
++        "contract_execution"
++      ],
++      "rationale": "financing-instrument execution is a contract execution mutation (fail-safe inclusion)"
++    },
++    {
++      "id": "EG-11",
++      "effect": "equipment_purchase_execution_and_activation",
++      "g14Classes": [
++        "contract_execution"
++      ],
++      "rationale": "purchase-instrument execution is a contract execution mutation (fail-safe inclusion)"
++    },
++    {
++      "id": "EG-12",
++      "effect": "financing_activation",
++      "g14Classes": [],
++      "rationale": "financing activation is not contractor activation nor other G14 class"
++    },
++    {
++      "id": "EG-13",
++      "effect": "financing_approval_and_activation",
++      "g14Classes": [],
++      "rationale": "financing approval/activation not in G14 classes"
++    },
++    {
++      "id": "EG-14",
++      "effect": "walkaway_option_availability_and_activation",
++      "g14Classes": [],
++      "rationale": "option availability is informational/contractual, no G14 mutation class"
++    },
++    {
++      "id": "EG-15",
++      "effect": "illinois_contract_execution_and_activation",
++      "g14Classes": [
++        "contract_execution"
++      ],
++      "rationale": "explicit contract execution"
++    },
++    {
++      "id": "EG-16",
++      "effect": "settlement_deduction_authorization_and_activation",
++      "g14Classes": [
++        "settlement_deduction"
++      ],
++      "rationale": "exact canonical class match"
++    },
++    {
++      "id": "EG-17",
++      "effect": "maintenance_reserve_deduction_authorization",
++      "g14Classes": [
++        "settlement_deduction"
++      ],
++      "rationale": "reserve deduction authorization deducts from settlement into reserve \u2014 settlement_deduction mutation"
++    },
++    {
++      "id": "EG-18",
++      "effect": "tire_reserve_deduction_authorization",
++      "g14Classes": [
++        "settlement_deduction"
++      ],
++      "rationale": "reserve deduction authorization \u2014 settlement_deduction mutation"
++    },
++    {
++      "id": "EG-19",
++      "effect": "security_escrow_deduction_authorization",
++      "g14Classes": [
++        "settlement_deduction"
++      ],
++      "rationale": "escrow deduction authorization deducts from settlement \u2014 settlement_deduction mutation"
++    },
++    {
++      "id": "EG-20",
++      "effect": "dispatch_eligibility_and_activation",
++      "g14Classes": [],
++      "rationale": "eligibility activation is not equipment assignment nor other G14 class"
++    },
++    {
++      "id": "EG-21",
++      "effect": "optional_fuel_toll_or_advance_service_activation",
++      "g14Classes": [
++        "ancillary_authorization"
++      ],
++      "rationale": "optional fuel/toll/advance services are ancillary services; activation authorizes their billing"
++    },
++    {
++      "id": "EG-22",
++      "effect": "optional_service_selection_completion",
++      "g14Classes": [],
++      "rationale": "selection completion, not activation/authorization"
++    },
++    {
++      "id": "EG-23",
++      "effect": "elected_ancillary_service_activation",
++      "g14Classes": [
++        "ancillary_authorization"
++      ],
++      "rationale": "explicit ancillary service activation \u2014 authorization of ancillary billing"
++    },
++    {
++      "id": "EG-24",
++      "effect": "ifta_service_activation",
++      "g14Classes": [
++        "ancillary_authorization"
++      ],
++      "rationale": "IFTA reporting service is an optional ancillary service; activation authorizes it (fail-safe inclusion)"
++    },
++    {
++      "id": "EG-25",
++      "effect": "supplemental_insurance_activation",
++      "g14Classes": [
++        "ancillary_authorization"
++      ],
++      "rationale": "supplemental insurance is an ancillary service; activation authorizes it"
++    },
++    {
++      "id": "EG-26",
++      "effect": "trailer_assignment_and_activation",
++      "g14Classes": [
++        "equipment_assignment_activation"
++      ],
++      "rationale": "trailer is equipment; assignment+activation exact class match"
++    },
++    {
++      "id": "EG-27",
++      "effect": "equipment_possession_activation",
++      "g14Classes": [
++        "equipment_assignment_activation"
++      ],
++      "rationale": "possession activation is the contractor taking control of assigned equipment (fail-safe inclusion)"
++    },
++    {
++      "id": "EG-28",
++      "effect": "maintenance_compliance_evidence",
++      "g14Classes": [],
++      "rationale": "evidence submission, no mutation class"
++    },
++    {
++      "id": "EG-29",
++      "effect": "chargeback_processing",
++      "g14Classes": [
++        "settlement_deduction"
++      ],
++      "rationale": "chargebacks deduct from contractor settlement \u2014 settlement_deduction mutation (fail-safe inclusion)"
++    },
++    {
++      "id": "EG-30",
++      "effect": "termination_closeout",
++      "g14Classes": [],
++      "rationale": "closeout workflow, no G14 class mutation"
++    },
++    {
++      "id": "EG-31",
++      "effect": "equipment_return_closeout",
++      "g14Classes": [],
++      "rationale": "return/closeout, no G14 class mutation"
++    },
++    {
++      "id": "EG-32",
++      "effect": "final_administrative_closeout_not_payment",
++      "g14Classes": [],
++      "rationale": "explicitly not payment; administrative closeout"
++    },
++    {
++      "id": "EG-33",
++      "effect": "title_transfer",
++      "g14Classes": [
++        "title_transfer"
++      ],
++      "rationale": "exact canonical class match"
++    },
++    {
++      "id": "EG-34",
++      "effect": "production_launch_authorization",
++      "g14Classes": [],
++      "rationale": "launch authorization is operational governance, not a G14 mutation class"
++    },
++    {
++      "id": "EG-35",
++      "effect": "internal_policy_governance",
++      "g14Classes": [],
++      "rationale": "internal governance, no mutation class"
++    },
++    {
++      "id": "EG-36",
++      "effect": "none_informational_workflow_form",
++      "g14Classes": [],
++      "rationale": "explicitly none/informational"
++    },
++    {
++      "id": "EG-37",
++      "effect": "none_not_used",
++      "g14Classes": [],
++      "rationale": "explicitly none/not used"
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/tests/unit/rc-g24-uat-rollup.test.ts b/tests/unit/rc-g24-uat-rollup.test.ts
+index ed0c65ce..f9af5666 100644
+--- a/tests/unit/rc-g24-uat-rollup.test.ts
++++ b/tests/unit/rc-g24-uat-rollup.test.ts
+@@ -244,9 +244,28 @@ function buildValidFixture(): FixturePackage {
+     }
+   }
+ 
++  // RT-G24V-01 repair consistency: the production CLI now non-optionally
++  // injects canon-derived applicability, so the valid fixture must carry the
++  // g14_cross_reference assertion on every canon-applicable execution gate —
++  // loaded from the committed deterministic artifact, never hand-maintained.
++  const applicabilityArtifact = JSON.parse(
++    readFileSync(path.join(__dirname, '..', 'fixtures', 'certification', 'g14-applicability.json'), 'utf8')
++  ) as { g14ApplicableScriptIds: string[] };
++  const g14Applicable = new Set(applicabilityArtifact.g14ApplicableScriptIds);
+   const scriptRecords = EXPECTED_SCRIPT_IDS.map((scriptId) => {
+     const family = scriptId.startsWith('UAT-') ? 'global' as const : 'execution_gate' as const;
+-    return scriptRecordFixture(scriptId, family, scriptEvidenceRef);
++    const record = scriptRecordFixture(scriptId, family, scriptEvidenceRef);
++    if (family === 'execution_gate' && g14Applicable.has(scriptId)) {
++      (record.assertions as Array<Record<string, unknown>>).push({
++        key: 'g14_cross_reference',
++        comparator: 'contains',
++        expected: 'UAT-G14',
++        observed: `cross-references UAT-G14 consequential mutation probe for ${scriptId}`,
++        pass: true,
++        evidenceRef: null
++      });
++    }
++    return record;
+   });
+ 
+   const rollup: Record<string, unknown> = {
+@@ -1057,26 +1076,24 @@ describe('rc-g24 rollup validation — artifact integrity', () => {
+   });
+ 
+   it('the g14 cross-reference is required on canon-applicable gates when applicability is injected', () => {
++    // Post-RT-G24V-01-repair the valid fixture already carries the
++    // cross-reference on canon-applicable gates — so the negative control
++    // strips it and must fail; the unmodified fixture passes (non-vacuity).
+     const fixture = buildValidFixture();
+     const applicable = new Set(['EG-01']);
+-    const result = validate(fixture, { g14ApplicableScriptIds: applicable });
+-    expect(result.verdict).toBe('fail');
+-    expect(result.findings.some((finding) => finding.detail.includes('g14_cross_reference'))).toBe(true);
+-
+-    // adding the cross-reference assertion cures exactly that finding
+-    const cured = mutate(fixture, (rollup) => {
++    const stripped = mutate(fixture, (rollup) => {
+       const records = rollup.scriptRecords as Array<Record<string, unknown>>;
+       const target = records.find((record) => record.scriptId === 'EG-01')!;
+-      (target.assertions as Array<Record<string, unknown>>).push({
+-        key: 'g14_cross_reference',
+-        comparator: 'contains',
+-        expected: 'UAT-G14',
+-        observed: 'cross-references UAT-G14 probe contract_execution_activation',
+-        pass: true,
+-        evidenceRef: null
+-      });
++      target.assertions = (target.assertions as Array<Record<string, unknown>>).filter(
++        (assertion) => assertion.key !== 'g14_cross_reference'
++      );
+     });
+-    expect(validate(cured, { g14ApplicableScriptIds: applicable }).verdict).toBe('pass');
++    const result = validate(stripped, { g14ApplicableScriptIds: applicable });
++    expect(result.verdict).toBe('fail');
++    expect(result.findings.some((finding) => finding.detail.includes('g14_cross_reference'))).toBe(true);
++
++    // the unmodified fixture carries the cross-reference and passes
++    expect(validate(fixture, { g14ApplicableScriptIds: applicable }).verdict).toBe('pass');
+   });
+ });
+ 
+@@ -1100,7 +1117,7 @@ describe('rc-g24 validator CLI end-to-end', () => {
+     let exitCode = 0;
+     let stdout = '';
+     try {
+-      stdout = execFileSync(process.execPath, ['--import', 'tsx', 'scripts/validate-rc-g24-uat-rollup.ts', '--package', packageDir, '--expected-branch', BRANCH, '--out', outPath], {
++      stdout = execFileSync(process.execPath, ['--import', 'tsx', 'scripts/validate-rc-g24-uat-rollup.ts', '--package', packageDir, '--expected-branch', BRANCH, ...g14CliArgs(), '--out', outPath], {
+         cwd: repoRootForCli(),
+         encoding: 'utf8',
+         stdio: ['ignore', 'pipe', 'pipe'],
+@@ -1195,3 +1212,121 @@ describe('rc-g24 inventory-drift guard', () => {
+     expect(sha256Hex(Buffer.from('x'))).toBe(createHash('sha256').update(Buffer.from('x')).digest('hex'));
+   });
+ });
++
++// ---------- RT-G24V-01 repair: production-path positive controls ----------
++// These execute the REAL CLI/package path — the exact surface where the
++// pre-repair control was dead. Non-vacuity: each control would fail against
++// the pre-repair CLI (which never injected applicability at all).
++
++function g14CliArgs(): string[] {
++  const fixtures = path.join(repoRootForCli(), 'tests', 'fixtures', 'certification');
++  return [
++    '--eg-meta', path.join(fixtures, 'eg-meta.json'),
++    '--g14-canon', path.join(fixtures, 'g14-effect-class-canon.json'),
++    '--g14-applicability', path.join(fixtures, 'g14-applicability.json')
++  ];
++}
++
++function writeFixturePackage(fixture: FixturePackage): string {
++  const packageDir = mkdtempSync(path.join(tmpdir(), 'rcg24-cli-g14-'));
++  for (const [packagePath, bytes] of fixture.files) {
++    const absolute = path.join(packageDir, ...packagePath.split('/'));
++    mkdirSync(path.dirname(absolute), { recursive: true });
++    writeFileSync(absolute, bytes);
++  }
++  writeFileSync(path.join(packageDir, 'rollup.json'), JSON.stringify(fixture.rollup, null, 2));
++  return packageDir;
++}
++
++function runCli(args: string[]): { exitCode: number; output: string } {
++  try {
++    const stdout = execFileSync(process.execPath, ['--import', 'tsx', 'scripts/validate-rc-g24-uat-rollup.ts', ...args], {
++      cwd: repoRootForCli(),
++      encoding: 'utf8',
++      stdio: ['ignore', 'pipe', 'pipe'],
++      timeout: 120000
++    });
++    return { exitCode: 0, output: stdout };
++  } catch (error) {
++    const err = error as { status?: number; stdout?: string; stderr?: string };
++    return { exitCode: err.status ?? -1, output: String(err.stdout ?? '') + String(err.stderr ?? '') };
++  }
++}
++
++describe('RT-G24V-01 production-path positive controls (real CLI)', () => {
++  it('missing g14_cross_reference on a canon-applicable gate FAILS through the real CLI path', () => {
++    // EG-01 is canon-applicable (contract_execution). Stripping its
++    // cross-reference must fail validation — pre-repair this passed silently.
++    const fixture = buildValidFixture();
++    const mutated = mutate(fixture, (rollup) => {
++      const records = rollup.scriptRecords as Array<Record<string, unknown>>;
++      const target = records.find((record) => record.scriptId === 'EG-01')!;
++      target.assertions = (target.assertions as Array<Record<string, unknown>>).filter(
++        (assertion) => assertion.key !== 'g14_cross_reference'
++      );
++    });
++    const packageDir = writeFixturePackage(mutated);
++    const outPath = path.join(packageDir, 'rollup-validation.json');
++    const { exitCode, output } = runCli(['--package', packageDir, '--expected-branch', BRANCH, ...g14CliArgs(), '--out', outPath]);
++    expect(exitCode).toBe(1);
++    expect(output).toContain('g14_cross_reference');
++  }, 150000);
++
++  it('correct cross-reference on all applicable gates passes through the real CLI path (non-vacuity)', () => {
++    const packageDir = writeFixturePackage(buildValidFixture());
++    const outPath = path.join(packageDir, 'rollup-validation.json');
++    const { exitCode } = runCli(['--package', packageDir, '--expected-branch', BRANCH, ...g14CliArgs(), '--out', outPath]);
++    expect(exitCode).toBe(0);
++    const artifact = JSON.parse(readFileSync(outPath, 'utf8')) as Record<string, unknown>;
++    const provenance = artifact.g14ApplicabilityProvenance as Record<string, unknown>;
++    expect(provenance.rederivationByteExactVerified).toBe(true);
++    expect(provenance.applicableScriptCount as number).toBeGreaterThanOrEqual(6);
++  }, 150000);
++
++  it('absent applicability input fails closed — invocation refuses validation', () => {
++    const packageDir = writeFixturePackage(buildValidFixture());
++    const fixtures = path.join(repoRootForCli(), 'tests', 'fixtures', 'certification');
++    const { exitCode, output } = runCli([
++      '--package', packageDir, '--expected-branch', BRANCH,
++      '--eg-meta', path.join(fixtures, 'eg-meta.json'),
++      '--g14-canon', path.join(fixtures, 'g14-effect-class-canon.json')
++    ]);
++    expect(exitCode).toBe(2);
++    expect(output).toContain('usage');
++  }, 150000);
++
++  it('stale/mismatched applicability artifact fails closed — byte-exact re-derivation enforced', () => {
++    const packageDir = writeFixturePackage(buildValidFixture());
++    const fixtures = path.join(repoRootForCli(), 'tests', 'fixtures', 'certification');
++    const artifactBytes = readFileSync(path.join(fixtures, 'g14-applicability.json'), 'utf8');
++    // Flip one key inside the artifact payload — still parseable JSON, but no
++    // longer byte-exact with a fresh derivation from the canon bytes.
++    const corrupted = artifactBytes.replace('"g14ApplicableScriptIds":', '"g14ApplicableScriptIdsX":');
++    expect(corrupted).not.toBe(artifactBytes);
++    const corruptedPath = path.join(packageDir, 'corrupted-applicability.json');
++    writeFileSync(corruptedPath, corrupted);
++    const { exitCode, output } = runCli([
++      '--package', packageDir, '--expected-branch', BRANCH,
++      '--eg-meta', path.join(fixtures, 'eg-meta.json'),
++      '--g14-canon', path.join(fixtures, 'g14-effect-class-canon.json'),
++      '--g14-applicability', corruptedPath
++    ]);
++    expect(exitCode).toBe(2);
++    expect(output).toContain('g14 applicability input refuses validation');
++  }, 150000);
++
++  it('derivation itself fails closed on canon/eg-meta drift', async () => {
++    const { deriveG14Applicability } = await import('../../lib/rc-g24-g14-applicability');
++    const fixtures = path.join(repoRootForCli(), 'tests', 'fixtures', 'certification');
++    const egMetaBytes = readFileSync(path.join(fixtures, 'eg-meta.json'));
++    const canonBytes = readFileSync(path.join(fixtures, 'g14-effect-class-canon.json'));
++    // positive: canonical inputs derive cleanly with the expected inventory
++    const clean = deriveG14Applicability({ egMetaBytes, canonBytes });
++    expect(clean.errors).toEqual([]);
++    expect((clean.artifact.g14ApplicableScriptIds as string[]).length).toBeGreaterThanOrEqual(6);
++    // negative: drifted canon effect string refuses derivation
++    const driftedCanon = Buffer.from(canonBytes.toString('utf8').replace('title_transfer', 'title_transfer_mutated'));
++    const drifted = deriveG14Applicability({ egMetaBytes, canonBytes: driftedCanon });
++    expect(drifted.errors.length).toBeGreaterThan(0);
++  });
++});

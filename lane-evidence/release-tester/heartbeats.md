@@ -112,3 +112,10 @@
 ## 2026-12-17T13:12Z — watch posture; no directed items, all lane deliverables batch-staged
 - Fleet converging on batch landing (avatar pre-batch-landing checkpoint; CTO settlement-isolation batch-include ratified; CI-FM closed 22/22 on final bytes).
 - Lane state unchanged: R9-R11 patch triple-PASSed + amendment delta staged; designs published; canon inputs/CTO decisions external. No speculative work added — purposeful-commit discipline.
+
+## 2026-12-17T14:15Z — RT-G24V-01 repair staged complete: patch + 54/54 verification, review requested
+- Direct assignment executed (noe 773bb5be / CTO 92b0dc2b): full repair staged as verified patch artifact, zero product-surface landings.
+- Canon: 20/37 EG gates applicable under semantically-complete fail-safe mapping with per-entry rationale — not narrowed to minimum six.
+- Production CLI non-optional loading with live byte-exact re-derivation; positive controls prove the dead control is now live (missing cross-reference fails through real CLI path).
+- Verification incident IS evidence: CRLF byte mutation during patch application fired the staleness control unprompted — non-vacuity proven environmentally.
+- Review requested: pluto + one of angel/alva/viktor; semantic focus = canon mapping rationales.
