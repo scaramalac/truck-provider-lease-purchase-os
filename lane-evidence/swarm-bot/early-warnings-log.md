@@ -739,3 +739,6 @@
 
 ## 2026-12-17T18:53:00.412Z
 - WARNING: `rob` entered idle (was active), age 24m, last activity 2026-12-17T18:28:36.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-17T18:58:33.882Z
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
