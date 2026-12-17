@@ -1,0 +1,6 @@
+# PLUTO heartbeat log
+
+Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorized`; this file is the durable heartbeat/claim transport.
+
+- 2026-12-17T15:59Z scanner-v21-prelanding-review status=complete verdict=FAIL evidence=product-evidence-boundary-repair-residual-review-2026-12-17.md canon=cd13d85d; residual is recursive self-alias mutation (`path.posix.resolve`) mutating trusted root `path` with zero additional findings.
+- 2026-12-17T15:59Z scanner-v22-prelanding-review status=claim lane=pluto assignment=scanner-v22-recursive-capability-assignment-target-review; claiming before execution per reviewer-claim canon. Batch pre-landing reviews are dual-PASS exempt from dedup; this claim records readiness, not exclusive custody. No v22 package observed yet.
