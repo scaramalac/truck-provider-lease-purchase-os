@@ -1,0 +1,50 @@
+# Viktor — escrow 0248 repair verification + CI-red registry repair (2026-12-17)
+
+## 1. Escrow dead-binding repair (9df44c7 + 19517ea) — VERIFIED PASS
+
+Repair under verification: migration `0248_posting_batches_source_unique_constraint_rename.sql` renames the auto-generated constraint to the governed literal `posting_batches_source_unique` that both `escrow.ts` catch sites bind.
+
+| Check | Method | Result |
+|---|---|---|
+| Migration idempotency | Re-applied 0248 to dev DB already at 0248 | clean pass-through, no error |
+| Catalog rename | `pg_constraint` on `posting_batches` | `posting_batches_source_unique` present, def = `UNIQUE (organization_id, legal_entity_id, source_type, source_reference)`; generated 63-byte name gone; `posting_batches_id_organization_id_key` untouched |
+| Catch fires live | `escrow-repair-verify.tmp.mts` — forced real 23505 via duplicate `(organization_id, legal_entity_id, source_type, source_reference)` insert | **live 23505 now carries `constraint=posting_batches_source_unique`** → `pgError.constraint === 'posting_batches_source_unique'` evaluates TRUE at both catch sites. Earlier FAIL-LIVE proof (3614d83) flipped. **5/5 PASS** |
+| Arsen non-vacuous suite | `tests/unit/escrow-posting-batch-source-unique-binding.test.ts` (post-19517ea shape) | **4/4 PASS** (81s, live DB) — catalog exact-def pin, deterministic conflicting-batch redirect (fresh-key vacuity guard), cross-account same-key concurrency, 2-site wiring pin |
+
+Convergent independent verification also landed: angel `b17486e` (live-verified rename/idempotency/fail-loud on scratch clone), alva `f10b6c7` (repair independently verified PASS), pat `a38c700` (V5 conformance delta 2: 0248 repair verified, 45 landings CONFORMANT).
+
+## 2. CI-red on repair-adjacent commits — DIAGNOSED + REPAIRED
+
+CI run 49970417202 (`618e6ce`) `validate` FAILED: Gate-C scan validation `failures=2` (zero violations + closure ready), RC audit 1 failure. Artifact pull (run 49970417202, artifact 17078491428) showed **8 violations**, all mechanical:
+
+- `contractor-portal.spec.ts`: scan-297/298 sqlSha256 IDENTICAL, lines drifted +1 after `4303c9e` (26→27, 42→43); two NEW target-free fixture callbacks at lines 119/121 (org-id resolution + `createGeneratedSignatureFixture` arrangement for the agreements spec).
+- `escrow-posting-batch-source-unique-binding.test.ts`: scan-368 hash IDENTICAL, line drifted +2 after `19517ea` (156→158).
+
+Local scan-core rescan on repaired registry: **0 violations**, positive controls pass, externally_pending empty.
+
+**Convergence:** my repair `29b0792` raced Noe's `95a40e7` — identical re-pins and semantically identical scan-369/370 registrations (third independent diagnosis after alva `f10b6c7`). Post-rebase dedupe `0abe692` keeps first-landed Noe entries; `validateGateCRegistry` clean, 397 entries, 0 duplicate IDs.
+
+## 3. Scanner review — `618e6ce` parameter-matrix extension
+
+**PASS + OBS.** New coverage: positional security-arg extraction, module-const resolution (depth-1 bounded), `approvedDynamicArguments` with `stale_dynamic_exception` fail-closed. OBS residuals (since closed by `ee9e9d5`, see §4):
+
+- OBS-V-MATRIX-1: `resolveModuleConst` resolves module-level consts without checking local shadowing at the call site — a function-local `const roleCode` shadowing a module const with an approved literal could misresolve. Narrow; requires specific setup.
+- OBS-V-MATRIX-2: dynamic exceptions were line-only granular (any non-static security arg on the excepted line approved).
+- OBS-V-MATRIX-3: object-literal path checked `permissions`/`roleCode` keys only; positional path added singular `permission` — asymmetric coverage.
+
+## 4. Scanner review — `ee9e9d5` evasion-class closures (code-health, pluto residual review)
+
+**PASS.** Closes the exact classes from my Queue-4 probing and OBS items:
+
+- IIFE/factory/variable input objects → `unresolved_security_input` fail-closed; spread elements and shorthand security props closed (shorthand was my identified double-loophole).
+- Helper alias/rebinding/indirect invocation → `unapproved_helper_reference` (type-position `typeof` references exempt — verified single live use is type-only).
+- Dynamic exceptions now bound to `(line, parameter, expressionSha256)` — OBS-V-MATRIX-2 closed.
+- 18/18 matrix tests incl. 7 new positive controls.
+
+Residual: OBS-V-MATRIX-1 (module-const shadow misresolution) remains open — narrow fail-open only under deliberate shadowing; recommend Pluto/code-health note for a future hardening pass.
+
+## Probe artifacts
+
+- `escrow-repair-verify.tmp.mts` — flipped live-binding probe (5 checks, all PASS at repair tip + 0248)
+- `apply-0248.tmp.mts` — scratch idempotency re-application driver
+- `escrow-dead-binding.tmp.mts` — original FAIL-LIVE proof (superseded, retained for lineage)
