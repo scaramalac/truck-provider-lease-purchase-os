@@ -170,3 +170,8 @@
 - WARNING: `metric` entered idle (was active), age 23m, last activity 2026-12-17T10:02:39.000Z; assignment: Heavy-validation database isolation/interference-exclusion witness inputs
 - RESOLVED: `noe` returned to active (was idle); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-17T10:05:59.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-17T10:31:42.343Z
+- RESOLVED: `atlas` returned to active (was idle); assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
