@@ -33,7 +33,7 @@ describe('provider-neutral synthetic signature adapter', () => {
   it('verifies exact-body HMAC webhook evidence and rejects tampering', async () => {
     const adapter = createSignatureProviderAdapter('synthetic');
     const secret = 'synthetic-webhook-secret';
-    const body = JSON.stringify({ eventId: 'evt-1', envelopeId: 'synthetic-envelope-1', eventType: 'sent', occurredAt: '2026-12-12T09:00:00.000Z' });
+    const body = JSON.stringify({ eventId: 'evt-1', envelopeId: 'synthetic-envelope-1', eventType: 'sent', occurredAt: new Date().toISOString() });
     const signature = createHmac('sha256', secret).update(body).digest('hex');
     const event = adapter.validateWebhook({ headers: { 'x-synthetic-signature': signature }, rawBody: body, secret });
     expect(event.providerEventIdentifier).toBe('evt-1');

@@ -2,7 +2,7 @@ import '../load-env-helper';
 import { describe, expect, it } from 'vitest';
 import { systemDb } from '@/lib/db';
 import { cancelSyntheticSignatureEnvelope, declineSyntheticEnvelopeRecipient, expireEmbeddedSigningSessions, recordManualExecution, verifyManualExecution } from '@/lib/legal-workflow/lifecycle-operations';
-import { createEmbeddedSigningSession, createNonproductionSignatureEnvelope, recordAffirmativeElectronicConsent, recordPackageIntent } from '@/lib/legal-workflow/signature-service';
+import { completeSyntheticEmbeddedSession, createEmbeddedSigningSession, createNonproductionSignatureEnvelope, recordAffirmativeElectronicConsent, recordPackageIntent } from '@/lib/legal-workflow/signature-service';
 import { sha256Hex } from '@/lib/legal-workflow/signature-provider';
 import { firstOrganization, firstUser } from './helpers';
 import { createGeneratedSignatureFixture } from './legal-signature-fixture';
@@ -66,6 +66,12 @@ describe('Phase 11 lifecycle exception operations', () => {
         [organizationId,envelope.signatureEnvelopeId,contractorRecipient.id]
       );
       expect(state.rows[0]).toMatchObject({ envelope_status: 'declined', request_status: 'declined', recipient_status: 'declined', document_state: 'declined', events: '1' });
+      await expect(createEmbeddedSigningSession(db, { organizationId, signatureEnvelopeId: envelope.signatureEnvelopeId, signatureEnvelopeRecipientId: contractorRecipient.id, contractorId: fixture.contractor_id })).rejects.toThrow(/terminal/);
+      await expect(db.query(
+        `insert into embedded_signing_sessions(organization_id,signature_envelope_id,signature_envelope_recipient_id,signatory_id,provider_session_identifier,status,expires_at,evidence)
+         values($1,$2,$3,$4,$5,'created',now()+interval '10 minutes','{}'::jsonb)`,
+        [organizationId,envelope.signatureEnvelopeId,contractorRecipient.id,contractorRecipient.signatory_id,`direct-terminal-${Date.now()}`]
+      )).rejects.toThrow(/terminal/);
     });
   });
 
@@ -84,6 +90,8 @@ describe('Phase 11 lifecycle exception operations', () => {
         [organizationId,envelope.signatureEnvelopeId]
       );
       expect(state.rows[0]).toMatchObject({ envelope_status: 'cancelled', request_status: 'cancelled', document_state: 'voided' });
+      const contractorRecipient = await recipient(db, organizationId, envelope.signatureEnvelopeId, 'contractor');
+      await expect(createEmbeddedSigningSession(db, { organizationId, signatureEnvelopeId: envelope.signatureEnvelopeId, signatureEnvelopeRecipientId: contractorRecipient.id, contractorId: fixture.contractor_id })).rejects.toThrow(/terminal/);
     });
   });
 
@@ -119,6 +127,7 @@ describe('Phase 11 lifecycle exception operations', () => {
         [organizationId,envelope.signatureEnvelopeId]
       );
       expect(state.rows[0]).toMatchObject({ envelope_status: 'expired', document_state: 'expired' });
+      await expect(createEmbeddedSigningSession(db, { organizationId, signatureEnvelopeId: envelope.signatureEnvelopeId, signatureEnvelopeRecipientId: contractorRecipient.id, contractorId: fixture.contractor_id })).rejects.toThrow(/terminal/);
     });
   });
 
@@ -134,6 +143,7 @@ describe('Phase 11 lifecycle exception operations', () => {
         [organizationId,fixture.contractor_id,`manual-${hash}`,hash]
       );
       const submitter = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Manual Submitter','active',true) returning id`, [`synthetic.manual.submitter.${hash.slice(0,12)}@example.invalid`]);
+      await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active')`, [organizationId, submitter.rows[0]!.id]);
       const manualId = await recordManualExecution(db, {
         organizationId,
         workflowInstanceId: fixture.workflow_instance_id,
@@ -158,4 +168,39 @@ describe('Phase 11 lifecycle exception operations', () => {
       expect(evidence.rows[0]).toMatchObject({ state: 'executed_copy_delivered', execution_method: 'wet_signature', validated: 'validated', delivered: '2', immutable: true });
     });
   });
+
+  it('blocks completion when an envelope becomes terminal after a session was issued', async () => {
+    const organizationId = await firstOrganization();
+    await systemDb(async (db) => {
+      const fixture = await createGeneratedSignatureFixture(db, organizationId);
+      const envelope = await envelopeForFixture(db, organizationId, fixture);
+      const contractorRecipient = await recipient(db, organizationId, envelope.signatureEnvelopeId, 'contractor');
+      await recordPackageIntent(db, {
+        organizationId,
+        signatureRequestId: envelope.signatureRequestId,
+        signatoryId: contractorRecipient.signatory_id,
+        documentInstanceIds: [fixture.required_document_instance_id],
+        typedLegalName: 'Synthetic Contractor Signer',
+        affirmativePackageIntent: true,
+        identityAssertion: true,
+        intentTextVersion: 'synthetic-package-intent-v1',
+        authenticationMethod: 'contractor_portal_authenticated_session',
+        actorType: 'contractor'
+      });
+      const session = await createEmbeddedSigningSession(db, { organizationId, signatureEnvelopeId: envelope.signatureEnvelopeId, signatureEnvelopeRecipientId: contractorRecipient.id, contractorId: fixture.contractor_id });
+      await db.query(`update signature_envelopes set status='declined',updated_at=now() where organization_id=$1 and id=$2`, [organizationId,envelope.signatureEnvelopeId]);
+      await expect(completeSyntheticEmbeddedSession(db, {
+        organizationId,
+        embeddedSigningSessionId: session.embeddedSigningSessionId,
+        typedLegalName: 'Synthetic Contractor Signer',
+        affirmativeSignatureIntent: true,
+        identityAssertion: true,
+        contractorId: fixture.contractor_id,
+        actorType: 'contractor'
+      })).rejects.toThrow(/terminal envelope/);
+      const recipientState = await db.query<{ status: string }>(`select status from signature_envelope_recipients where organization_id=$1 and id=$2`, [organizationId,contractorRecipient.id]);
+      expect(recipientState.rows[0]!.status).not.toBe('signed');
+    });
+  });
+
 });

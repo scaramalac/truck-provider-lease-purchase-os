@@ -161,6 +161,29 @@ describe('authentication and authorization controls', () => {
     expect(matches.filter(Boolean)).toHaveLength(1);
   });
 
+
+
+  it('does not let a stale invitation reactivate a suspended account', async () => {
+    const { acceptInvitationAction } = await import('@/lib/actions/admin-users');
+    const email = `synthetic-invite-suspended-${Date.now()}@example.invalid`;
+    const token = randomToken(32);
+    await systemDb(async (db) => {
+      const organization = await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`);
+      const user = await db.query<{ id: string }>(`insert into users(email,full_name,status,mfa_required) values($1,'Synthetic Suspended Invite','invited',true) returning id`, [email]);
+      await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'invited')`, [organization.rows[0]!.id, user.rows[0]!.id]);
+      await db.query(`insert into auth_invitations(organization_id,email,role_code,token_hash,expires_at) values($1,$2,'dispatcher',$3,now()+interval '1 hour')`, [organization.rows[0]!.id, email, hashToken(token)]);
+      await db.query(`update users set status='suspended' where id=$1`, [user.rows[0]!.id]);
+    });
+    const form = new FormData();
+    form.set('token', token);
+    form.set('password', 'SuspendedPassphrase123!');
+    await expect(acceptInvitationAction(form)).rejects.toThrow(/invalid or expired/);
+    const status = await systemDb(async (db) => (await db.query<{ status: string }>(`select status from users where email=$1`, [email])).rows[0]!.status);
+    expect(status).toBe('suspended');
+    const revoked = await systemDb(async (db) => (await db.query<{ revoked_at: string | null }>(`select revoked_at from auth_invitations where email=$1`, [email])).rows[0]!.revoked_at);
+    expect(revoked).toBeTruthy();
+  });
+
   it('dispatcher role lacks sensitive financial, complaint, escrow, litigation, and profitability permissions', async () => {
     await systemDb(async (db) => {
       const result = await db.query<{ permission_code: string }>(

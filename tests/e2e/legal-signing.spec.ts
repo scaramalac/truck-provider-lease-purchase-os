@@ -3,6 +3,7 @@ import '../load-env-helper';
 import { systemDb } from '../../lib/db';
 import { decryptSecret } from '../../lib/crypto';
 import { generateTotpCode } from '../../lib/mfa';
+import bcrypt from 'bcryptjs';
 import { createGeneratedSignatureFixture } from '../unit/legal-signature-fixture';
 
 function password() {
@@ -21,12 +22,14 @@ async function signIn(page: Page, email: string, destination: RegExp) {
   await page.locator('input[name="password"]').fill(password());
   if (enrollment.rows[0]) await page.locator('input[name="otp"]').fill(generateTotpCode(decryptSecret(enrollment.rows[0].secret_ciphertext)));
   await page.getByRole('button', { name: 'Sign in' }).click();
-  if (!enrollment.rows[0] && email === 'info@truckprovider.com') {
-    await page.waitForURL(/mfa-setup/);
-    const uri = await page.locator('textarea').inputValue();
-    const secret = new URL(uri).searchParams.get('secret');
-    await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
-    await page.getByRole('button', { name: 'Confirm MFA' }).click();
+  if (!enrollment.rows[0]) {
+    await Promise.race([page.waitForURL(/mfa-setup/), page.waitForURL(destination)]);
+    if (new URL(page.url()).pathname.includes('mfa-setup')) {
+      const uri = await page.locator('textarea').inputValue();
+      const secret = new URL(uri).searchParams.get('secret');
+      await page.locator('input[name="code"]').fill(generateTotpCode(secret!));
+      await page.getByRole('button', { name: 'Confirm MFA' }).click();
+    }
   }
   await page.waitForURL(destination);
 }
@@ -193,17 +196,32 @@ test('manual wet-signature evidence requires review before lifecycle completion 
   await page.getByRole('button', { name: 'Submit manual evidence' }).click();
   await expect(page).toHaveURL(new RegExp(`/legal-workflows/${fixture.workflow_instance_id}`));
   await expect(page.getByText('pending review').first()).toBeVisible();
+  const reviewerEmail = `synthetic.independent.reviewer.${fixture.workflow_instance_id.slice(0, 8)}@example.invalid`;
   await systemDb(async (db) => {
-    const independentReviewerSimulatedSubmitter = await db.query<{ id: string }>(`select id from users where email='synthetic.controller@example.invalid' limit 1`);
+    const organization = await db.query<{ organization_id: string }>(`select organization_id from legal_workflow_instances where id=$1`, [fixture.workflow_instance_id]);
+    const organizationId = organization.rows[0]!.organization_id;
+    const reviewer = await db.query<{ id: string }>(
+      `insert into users(email,full_name,status,mfa_required,password_hash)
+       values($1,'Synthetic Independent Manual Reviewer','active',true,$2)
+       on conflict(email) do update set password_hash=excluded.password_hash,status='active'
+       returning id`,
+      [reviewerEmail, bcrypt.hashSync(password(), 10)]
+    );
+    await db.query(`insert into organization_memberships(organization_id,user_id,membership_status) values($1,$2,'active') on conflict(organization_id,user_id) do update set membership_status='active'`, [organizationId, reviewer.rows[0]!.id]);
     await db.query(
-      `update manual_execution_records set submitted_by_user_id=$1
-        where workflow_instance_id=$2 and verification_status='pending_review'`,
-      [independentReviewerSimulatedSubmitter.rows[0]!.id, fixture.workflow_instance_id]
+      `insert into user_roles(organization_id,user_id,role_code,scope_type,scope_id)
+       values($1,$2,'company_owner','organization',$1)
+       on conflict(organization_id,user_id,role_code,scope_type,scope_id) do update set revoked_at=null`,
+      [organizationId, reviewer.rows[0]!.id]
     );
   });
-  await page.locator('input[name="verificationNotes"]').fill('Rendered synthetic hash and scan evidence verified.');
-  await page.getByRole('button', { name: 'Verify manual execution' }).click();
-  await expect(page.getByText('verified').first()).toBeVisible();
+  const reviewerContext = await browser.newContext();
+  const reviewerPage = await reviewerContext.newPage();
+  await signIn(reviewerPage, reviewerEmail, /dashboard/);
+  await reviewerPage.goto(`/legal-workflows/${fixture.workflow_instance_id}`);
+  await reviewerPage.locator('input[name="verificationNotes"]').fill('Rendered synthetic hash and scan evidence verified.');
+  await reviewerPage.getByRole('button', { name: 'Verify manual execution' }).click();
+  await expect(reviewerPage.getByText('verified').first()).toBeVisible();
   const evidence = await systemDb(async (db) => db.query<{ state: string; execution_method: string; delivered: string }>(
     `select rdi.state,eld.execution_method,
       (select count(*)::text from legal_document_delivery_records d where d.organization_id=eld.organization_id and d.executed_legal_document_id=eld.id and d.status='delivered') delivered
@@ -213,4 +231,5 @@ test('manual wet-signature evidence requires review before lifecycle completion 
   ));
   expect(evidence.rows[0]).toMatchObject({ state: 'executed_copy_delivered', execution_method: 'wet_signature', delivered: '2' });
   await context.close();
+  await reviewerContext.close();
 });

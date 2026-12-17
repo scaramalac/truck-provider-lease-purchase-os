@@ -5,7 +5,7 @@ import {
   consumeSignatureWebhookRateLimit,
   getSignatureWebhookConfiguration,
   ingestSignatureWebhook,
-  resolveWebhookSecretReference,
+  resolveWebhookSecretReferences,
   SIGNATURE_WEBHOOK_MAX_BODY_BYTES
 } from '@/lib/legal-workflow/signature-service';
 
@@ -37,9 +37,9 @@ async function readBoundedBody(request: Request) {
   return { rawBody: new TextDecoder().decode(merged), tooLarge: false as const };
 }
 
-function rateLimitKey(request: Request) {
-  const forwarded = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
-  return `signature-webhook:${forwarded || request.headers.get('x-real-ip') || 'unknown-client'}`;
+export function signatureWebhookRateLimitKey(request: Request) {
+  const forwarded = process.env.TRUST_X_FORWARDED_FOR === 'true' ? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() : null;
+  return `signature-webhook:${forwarded || 'untrusted-client'}`;
 }
 
 export async function POST(request: Request, { params }: { params: Promise<{ provider: string; organizationId: string }> }) {
@@ -50,7 +50,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ pro
     return NextResponse.json({ accepted: false, error: 'provider is not activated; sandbox credentials, management authorization and vendor/security review are required' }, { status: 403 });
   }
 
-  const rateLimited = await systemDb(async (db) => consumeSignatureWebhookRateLimit(db, rateLimitKey(request)));
+  const rateLimited = await systemDb(async (db) => consumeSignatureWebhookRateLimit(db, signatureWebhookRateLimitKey(request)));
   if (!rateLimited) return NextResponse.json({ accepted: false, error: 'webhook rate limit exceeded' }, { status: 429 });
 
   const body = await readBoundedBody(request);
@@ -58,15 +58,15 @@ export async function POST(request: Request, { params }: { params: Promise<{ pro
 
   const configuration = await systemDb(async (db) => getSignatureWebhookConfiguration(db, { organizationId, provider }));
   const endpoint = request.headers.get('x-lpos-webhook-endpoint');
-  if (!configuration || ['disabled','rejected'].includes(configuration.status) || !configuration.webhook_endpoint_identifier || endpoint !== configuration.webhook_endpoint_identifier) {
+  if (!configuration || configuration.status !== 'approved_for_sandbox' || !configuration.webhook_endpoint_identifier || endpoint !== configuration.webhook_endpoint_identifier) {
     return NextResponse.json({ accepted: false, error: 'webhook endpoint is not configured' }, { status: 401 });
   }
-  const secret = resolveWebhookSecretReference(configuration.webhook_secret_ref, { organizationId, provider, endpointIdentifier: configuration.webhook_endpoint_identifier });
-  if (!secret) return NextResponse.json({ accepted: false, error: 'webhook secret reference cannot be resolved server-side' }, { status: 503 });
+  const secrets = resolveWebhookSecretReferences(configuration.webhook_secret_ref, { organizationId, provider, endpointIdentifier: configuration.webhook_endpoint_identifier });
+  if (!secrets.length) return NextResponse.json({ accepted: false, error: 'webhook secret reference cannot be resolved server-side' }, { status: 503 });
 
   const headers: Record<string, string> = {};
   request.headers.forEach((value, key) => { headers[key] = value; });
-  const result = await systemDb(async (db) => ingestSignatureWebhook(db, { organizationId, provider, headers, rawBody: body.rawBody, secret }));
+  const result = await systemDb(async (db) => ingestSignatureWebhook(db, { organizationId, provider, headers, rawBody: body.rawBody, secrets }));
   const status = result.accepted ? 202 : result.duplicate ? 200 : 401;
   return NextResponse.json({ accepted: result.accepted, duplicate: result.duplicate, requiresDirectProviderReconciliation: 'requiresDirectProviderReconciliation' in result ? result.requiresDirectProviderReconciliation : false }, { status });
 }

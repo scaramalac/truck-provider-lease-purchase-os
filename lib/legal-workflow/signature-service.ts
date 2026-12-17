@@ -240,8 +240,8 @@ export async function createEmbeddedSigningSession(db: Db, input: {
   authenticatedUserId?: string | null;
   expiresMinutes?: number;
 }) {
-  const recipient = await db.query<{ id: string; signature_envelope_id: string; signatory_id: string; status: string; signature_request_id: string; workflow_instance_id: string; provider: string }>(
-    `select ser.id,ser.signature_envelope_id,ser.signatory_id,ser.status,se.signature_request_id,se.workflow_instance_id,se.provider
+  const recipient = await db.query<{ id: string; signature_envelope_id: string; signatory_id: string; status: string; signature_request_id: string; workflow_instance_id: string; provider: string; envelope_status: string }>(
+    `select ser.id,ser.signature_envelope_id,ser.signatory_id,ser.status,se.signature_request_id,se.workflow_instance_id,se.provider,se.status envelope_status
        from signature_envelope_recipients ser
        join signature_envelopes se on se.id=ser.signature_envelope_id and se.organization_id=ser.organization_id
       where ser.organization_id=$1 and ser.id=$2 and ser.signature_envelope_id=$3`,
@@ -249,6 +249,8 @@ export async function createEmbeddedSigningSession(db: Db, input: {
   );
   const row = recipient.rows[0];
   if (!row) throw new Error('signature recipient does not belong to envelope');
+  if (!['created','invited','viewed'].includes(row.status)) throw new Error('embedded signing session cannot be created for a terminal or signed recipient');
+  if (!['draft','created','sent','delivered','partially_signed'].includes(row.envelope_status)) throw new Error('embedded signing session cannot be created for a terminal envelope');
   if (row.provider !== 'synthetic') throw new Error('embedded sessions are implemented only for the nonproduction synthetic provider until a real sandbox is authorized');
   const documents = await db.query<{ required_document_instance_id: string }>(
     `select required_document_instance_id from signature_envelope_documents where organization_id=$1 and signature_envelope_id=$2`,
@@ -369,16 +371,19 @@ export async function completeSyntheticEmbeddedSession(db: Db, input: {
   if (!input.affirmativeSignatureIntent || !input.identityAssertion) throw new Error('signature intent and identity assertion must be separate affirmative acts at completion');
   const session = await db.query<{
     id: string; status: string; expires_at: string; signatory_id: string; contractor_id: string | null; authenticated_user_id: string | null;
-    signature_envelope_recipient_id: string; signature_envelope_id: string; signature_request_id: string; evidence: { packageIntentRecordId?: string };
+    signature_envelope_recipient_id: string; signature_envelope_id: string; signature_request_id: string; envelope_status: string; recipient_status: string; evidence: { packageIntentRecordId?: string };
   }>(
-    `select ess.id,ess.status,ess.expires_at,ess.signatory_id,ess.contractor_id,ess.authenticated_user_id,ess.signature_envelope_recipient_id,ess.signature_envelope_id,se.signature_request_id,ess.evidence
+    `select ess.id,ess.status,ess.expires_at,ess.signatory_id,ess.contractor_id,ess.authenticated_user_id,ess.signature_envelope_recipient_id,ess.signature_envelope_id,se.signature_request_id,se.status envelope_status,ser.status recipient_status,ess.evidence
        from embedded_signing_sessions ess join signature_envelopes se on se.id=ess.signature_envelope_id and se.organization_id=ess.organization_id
+       join signature_envelope_recipients ser on ser.id=ess.signature_envelope_recipient_id and ser.organization_id=ess.organization_id
       where ess.organization_id=$1 and ess.id=$2`,
     [input.organizationId,input.embeddedSigningSessionId]
   );
   const row = session.rows[0];
   if (!row) throw new Error('embedded signing session not found');
   if (!['created','opened'].includes(row.status)) throw new Error('embedded signing session is not active');
+  if (!['created','invited','viewed'].includes(row.recipient_status)) throw new Error('embedded signing session cannot be completed for a terminal or signed recipient');
+  if (!['draft','created','sent','delivered','partially_signed'].includes(row.envelope_status)) throw new Error('embedded signing session cannot be completed for a terminal envelope');
   if (new Date(row.expires_at).getTime() <= Date.now()) throw new Error('embedded signing session expired');
   if (input.contractorId && row.contractor_id !== input.contractorId) throw new Error('embedded signing session does not belong to this contractor');
   if (input.authenticatedUserId && row.authenticated_user_id !== input.authenticatedUserId) throw new Error('embedded signing session does not belong to this authenticated user');
@@ -418,12 +423,14 @@ const envelopeStatusRank: Record<string, number> = {
 };
 
 function redactHeaders(headers: ProviderWebhookInput['headers']) {
-  return Object.fromEntries(Object.entries(headers).filter(([key]) => !/authorization|cookie|secret|token|api[-_]?key/i.test(key)).map(([key, value]) => [key.toLowerCase(), Array.isArray(value) ? value.join(',') : value ?? null]));
+  return Object.fromEntries(Object.entries(headers).filter(([key]) => !/authorization|cookie|secret|token|api[-_]?key|signature|webhook[-_]?endpoint/i.test(key)).map(([key, value]) => [key.toLowerCase(), Array.isArray(value) ? value.join(',') : value ?? null]));
 }
 
 export const SIGNATURE_WEBHOOK_MAX_BODY_BYTES = 64 * 1024;
 
 export async function consumeSignatureWebhookRateLimit(db: Db, rateKey: string, limit = 60) {
+  await db.query(`delete from signature_webhook_rate_limits where updated_at < now() - interval '10 minutes'`);
+  const hashedRateKey = sha256Hex(rateKey);
   const result = await db.query<{ request_count: string }>(
     `insert into signature_webhook_rate_limits(rate_key,window_started_at,request_count,updated_at)
      values($1,now(),1,now())
@@ -432,7 +439,7 @@ export async function consumeSignatureWebhookRateLimit(db: Db, rateKey: string, 
        window_started_at=case when signature_webhook_rate_limits.window_started_at <= now() - interval '60 seconds' then now() else signature_webhook_rate_limits.window_started_at end,
        updated_at=now()
      returning request_count`,
-    [rateKey]
+    [hashedRateKey]
   );
   return Number(result.rows[0]!.request_count) <= limit;
 }
@@ -447,15 +454,39 @@ export async function getSignatureWebhookConfiguration(db: Db, input: { organiza
   return result.rows[0] ?? null;
 }
 
-export function resolveWebhookSecretReference(secretRef: string | null | undefined, context: { organizationId: string; provider: SignatureProviderName; endpointIdentifier: string }) {
-  if (!secretRef?.startsWith('secret:env:')) return null;
-  const variableName = secretRef.slice('secret:env:'.length);
-  if (!/^[A-Z][A-Z0-9_]*$/.test(variableName)) return null;
-  const masterSecret = process.env[variableName];
-  if (!masterSecret) return null;
+const allowedWebhookSecretEnvironmentVariables: Record<SignatureProviderName, string> = {
+  synthetic: 'SYNTHETIC_SIGNATURE_WEBHOOK_MASTER_SECRET',
+  boldsign: 'BOLDSIGN_WEBHOOK_MASTER_SECRET',
+  dropbox_sign: 'DROPBOX_SIGN_WEBHOOK_MASTER_SECRET',
+  signnow: 'SIGNNOW_WEBHOOK_MASTER_SECRET',
+  pandadoc: 'PANDADOC_WEBHOOK_MASTER_SECRET',
+  docusign: 'DOCUSIGN_WEBHOOK_MASTER_SECRET',
+  adobe_acrobat_sign: 'ADOBE_ACROBAT_SIGN_WEBHOOK_MASTER_SECRET'
+};
+
+function deriveWebhookSecret(masterSecret: string, context: { organizationId: string; provider: SignatureProviderName; endpointIdentifier: string }) {
   return createHmac('sha256', masterSecret)
     .update(`${context.organizationId}:${context.provider}:${context.endpointIdentifier}`)
     .digest('hex');
+}
+
+export function resolveWebhookSecretReferences(secretRef: string | null | undefined, context: { organizationId: string; provider: SignatureProviderName; endpointIdentifier: string }) {
+  if (!secretRef?.startsWith('secret:env:')) return [];
+  const variableName = secretRef.slice('secret:env:'.length);
+  if (variableName !== allowedWebhookSecretEnvironmentVariables[context.provider]) return [];
+  return [process.env[variableName], process.env[`${variableName}_PREVIOUS`]]
+    .filter((secret): secret is string => Boolean(secret))
+    .map((secret) => deriveWebhookSecret(secret, context));
+}
+
+export function resolveWebhookSecretReference(secretRef: string | null | undefined, context: { organizationId: string; provider: SignatureProviderName; endpointIdentifier: string }) {
+  return resolveWebhookSecretReferences(secretRef, context)[0] ?? null;
+}
+
+export const SIGNATURE_WEBHOOK_QUARANTINE_HOURLY_LIMIT = 200;
+
+export async function purgeExpiredSignatureWebhookQuarantine(db: Db) {
+  await db.query(`delete from signature_webhook_intake where processing_status='quarantined' and verification_status <> 'verified' and retention_expires_at is not null and retention_expires_at < now()`);
 }
 
 export async function ingestSignatureWebhook(db: Db, input: {
@@ -464,6 +495,7 @@ export async function ingestSignatureWebhook(db: Db, input: {
   headers: ProviderWebhookInput['headers'];
   rawBody: string;
   secret?: string;
+  secrets?: string[];
 }) {
   const rawBodySha256 = sha256Hex(input.rawBody);
   const rawBodyBytes = Buffer.byteLength(input.rawBody, 'utf8');
@@ -477,12 +509,21 @@ export async function ingestSignatureWebhook(db: Db, input: {
     try { parsedBody = JSON.parse(input.rawBody) as Record<string, unknown>; } catch { validationError = 'webhook body is invalid JSON'; }
   }
   if (!validationError) {
-    try {
-      event = validateProviderWebhook(input.provider, { headers: input.headers, rawBody: input.rawBody, secret: input.secret });
-      verificationStatus = 'verified';
-    } catch (error) {
-      validationError = error instanceof Error ? error.message : 'webhook validation failed';
-      verificationStatus = /signature/i.test(validationError) ? 'invalid_signature' : 'malformed';
+    const candidateSecrets = input.secrets?.length ? input.secrets : input.secret ? [input.secret] : [];
+    for (const candidateSecret of candidateSecrets) {
+      try {
+        event = validateProviderWebhook(input.provider, { headers: input.headers, rawBody: input.rawBody, secret: candidateSecret });
+        verificationStatus = 'verified';
+        validationError = null;
+        break;
+      } catch (error) {
+        validationError = error instanceof Error ? error.message : 'webhook validation failed';
+        verificationStatus = /signature/i.test(validationError) ? 'invalid_signature' : 'malformed';
+      }
+    }
+    if (!candidateSecrets.length) {
+      validationError = 'webhook secret reference cannot be resolved server-side';
+      verificationStatus = 'invalid_signature';
     }
   }
 
@@ -494,6 +535,18 @@ export async function ingestSignatureWebhook(db: Db, input: {
   const processingStatus = verificationStatus !== 'verified' ? 'quarantined' : envelopeRow ? 'pending' : 'quarantined';
   const deadLetterReason = verificationStatus !== 'verified' ? validationError : envelopeRow ? null : 'unknown provider envelope';
 
+  await purgeExpiredSignatureWebhookQuarantine(db);
+  if (processingStatus === 'quarantined') {
+    const quarantineCount = await db.query<{ count: string }>(
+      `select count(*)::text count from signature_webhook_intake
+        where organization_id=$1 and provider=$2 and processing_status='quarantined' and received_at > now() - interval '1 hour'`,
+      [input.organizationId,input.provider]
+    );
+    if (Number(quarantineCount.rows[0]!.count) >= SIGNATURE_WEBHOOK_QUARANTINE_HOURLY_LIMIT) {
+      return { duplicate: false, accepted: false, reason: 'quarantined webhook evidence limit exceeded', evidenceDropped: true };
+    }
+  }
+
   const persistFullPayload = verificationStatus === 'verified' && Boolean(envelopeRow);
   const persistedBody = persistFullPayload ? parsedBody : {
     redacted: true,
@@ -502,11 +555,14 @@ export async function ingestSignatureWebhook(db: Db, input: {
     rawBodyBytes,
     boundary: 'quarantined webhook payload bytes are not retained; verified matching-envelope payloads are retained for nonproduction audit evidence only'
   };
+  const persistedEventIdentifier = event ? (persistFullPayload ? event.providerEventIdentifier : `sha256:${sha256Hex(event.providerEventIdentifier)}`) : null;
+  const parsedEnvelopeIdentifier = typeof parsedBody.envelopeId === 'string' ? parsedBody.envelopeId : null;
+  const persistedClaimedEnvelopeIdentifier = parsedEnvelopeIdentifier ? (persistFullPayload ? parsedEnvelopeIdentifier : `sha256:${sha256Hex(parsedEnvelopeIdentifier)}`) : null;
   const intake = await db.query<{ id: string }>(
-    `insert into signature_webhook_intake(organization_id,provider,provider_event_identifier,signature_envelope_id,headers_redacted,raw_body,raw_body_sha256,verification_status,processing_status,dead_letter_reason,claimed_provider_envelope_id)
-     values($1,$2,$3,$4,$5::jsonb,$6::jsonb,$7,$8,$9,$10,$11)
+    `insert into signature_webhook_intake(organization_id,provider,provider_event_identifier,signature_envelope_id,headers_redacted,raw_body,raw_body_sha256,verification_status,processing_status,dead_letter_reason,claimed_provider_envelope_id,retention_expires_at)
+     values($1,$2,$3,$4,$5::jsonb,$6::jsonb,$7,$8,$9,$10,$11,case when $9='quarantined' then now() + interval '30 days' else null end)
      on conflict(organization_id,provider,provider_event_identifier) do nothing returning id`,
-    [input.organizationId,input.provider,event?.providerEventIdentifier ?? null,envelopeRow?.id ?? null,JSON.stringify(redactHeaders(input.headers)),JSON.stringify(persistedBody),rawBodySha256,verificationStatus,processingStatus,deadLetterReason,typeof parsedBody.envelopeId === 'string' ? parsedBody.envelopeId : null]
+    [input.organizationId,input.provider,persistedEventIdentifier,envelopeRow?.id ?? null,JSON.stringify(redactHeaders(input.headers)),JSON.stringify(persistedBody),rawBodySha256,verificationStatus,processingStatus,deadLetterReason,persistedClaimedEnvelopeIdentifier]
   );
   if (!intake.rows[0]) return { duplicate: true, accepted: false, reason: 'duplicate provider event identifier' };
   const intakeId = intake.rows[0].id;
