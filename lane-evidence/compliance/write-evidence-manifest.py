@@ -80,6 +80,10 @@ lines = [
     f"v5 oracle-manifest wiring probe observed exit code: {read_exit('v5-oracle-manifest-wiring-probe-exit.txt')}",
     'v5 oracle-manifest wiring review validation command: python lane-evidence/compliance/validate-v5-oracle-manifest-wiring-review.py > lane-evidence/compliance/v5-oracle-manifest-wiring-review-validation-run.txt 2> lane-evidence/compliance/v5-oracle-manifest-wiring-review-validation-stderr-run.txt',
     f"v5 oracle-manifest wiring review validation observed exit code: {read_exit('v5-oracle-manifest-wiring-review-validation-exit.txt')}",
+    'g1 snapshot-resolver probe command: python lane-evidence/compliance/probe-g1-snapshot-resolver-canon.py > lane-evidence/compliance/g1-snapshot-resolver-probe-run.txt 2> lane-evidence/compliance/g1-snapshot-resolver-probe-stderr-run.txt',
+    f"g1 snapshot-resolver probe observed exit code: {read_exit('g1-snapshot-resolver-probe-exit.txt')}",
+    'g1 snapshot-resolver review validation command: python lane-evidence/compliance/validate-g1-snapshot-resolver-canon-review.py > lane-evidence/compliance/g1-snapshot-resolver-review-validation-run.txt 2> lane-evidence/compliance/g1-snapshot-resolver-review-validation-stderr-run.txt',
+    f"g1 snapshot-resolver review validation observed exit code: {read_exit('g1-snapshot-resolver-review-validation-exit.txt')}",
     'note: database-backed protected-floor/reconciliation suites are excerpted as source evidence but were not executed by this audit-only lane because they require fixture database mutation.',
     '',
 ]
