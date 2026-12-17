@@ -13,3 +13,4 @@
 2026-12-17T03:12:07Z interim-assignment picked up - noe metric-interim-assignment-2026-12-16: EDGE-1 static verdict CONFIRMED missing (no doc/test at tip de43694); lpos_metric vanished during idle window, rebuilt lpos_metric_v2 through migration 0247, seed running for re-measurement
 2026-12-17T03:42:22Z interim-assignment - seed at snapshot-calculation phase (44min in); EDGE-1 untested-path confirmed via test read: pipeline tests call calculatePerformanceSnapshots without periodEnd, synthesis path uncovered; daily-report future-ts clamp fix pushed 554cb41
 - 03:55Z EDGE-1 verdict committed: trailing-window synthesis CONFIRMED via mechanical repro on lpos_metric_v2 (verify-edge1.ts). Full-scale seed restarting for re-measurement.
+- 04:08Z EDGE-1 verdict + coverage-gap analysis pushed (77a19050, 91d13702). Full-scale v2 seed running (settlement/journal stage); scale re-measure harness verify-edge1-scale.ts ready.
