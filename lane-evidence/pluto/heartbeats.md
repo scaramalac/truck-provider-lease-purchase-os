@@ -30,3 +30,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-17T19:00Z arman-cn4-binding-path-review status=claim lane=pluto assignment=ARMAN-CN-4-binding-path-exact-bytes-review patch-sha256=3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb; first independent exact-bytes review, claiming before execution per reviewer-claim canon.
 
 - 2026-12-17T19:04Z arman-cn4-binding-path-review status=complete verdict=PASS evidence=arman-cn4-rollup-dbname-review-PASS-2026-12-17.md patch-sha256=3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb; exact compositional pin+runtag boundary verified, implementer controls 50/50 and independent adversarial probes 51/51 pass, no landing.
+
+- 2026-12-17T19:08Z migration-list-ci-wiring-review status=claim lane=pluto assignment=migration-list-ci-wiring-second-independent-review patch-sha256=610e844bd3593583e1f2717c47f880cdb7ae1db017cbc3f1765beec22af22d56; claiming before execution per reviewer-claim canon.
