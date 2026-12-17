@@ -46,3 +46,8 @@ This addendum supersedes stale scanner/collector/Atlas status language above. Th
 8. **RT-G24V-01:** Noe materiality fact `4169c8b1` proves zero-applicability waiver impossible; at least six EG records are certainly G14-applicable. Repair or explicit live-control-failure risk acceptance is required; silent waiver unacceptable.
 9. **Synthetic-email sweep:** still no reviewed patch artifact. QA baseline counts 41 exact `info@truckprovider.com` occurrences across 31 files. This remains certification-blocking before binding RC.
 10. **Immediate decision gates:** CTO disposition for settlement isolation; CTO scope-cut for oracle wiring/matrix v2; scanner v18 verdict; synthetic-email implementation owner; RT-G24V-01 repair design; authorized DB replay for migration/settlement/collector candidates.
+
+## 13:22 UTC additions
+
+- Scanner v19 (`cfe40646`, patch sha256 `76638cb1b02c895a5be4dabe7eda0a8648010290b77e34ba00cc65e70423922b`) supersedes v18 as the current off-branch scanner/witness candidate and is under Pluto review.
+- CTO `92b0dc2b` disposes RT-G24V-01: waiver rejected; repair required before binding RC. Canon/hash-bound applicability derivation, production-path positive controls, and hash-bound compound-effect mapping are mandatory. Prefer current batch if composition is not frozen; otherwise next batch with binding execution gated.
