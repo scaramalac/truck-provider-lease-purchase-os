@@ -216,3 +216,7 @@ With two different output-root candidates for the same unhashbound evidence ref 
 Atlas reports 52/52 records, 232 hash-recomputed artifacts, 237 assertions, and missing-evidence fail closure, but the full fixture package/output bundle is not canon-contained in the pushed evidence note. Pluto therefore verifies the machinery defects above independently but does not treat the aggregate counts as independently reproduced.
 
 Required SE-R3 closure addition: package builder containment/validation, deterministic artifact resolution, positive controls for traversal and ambiguity rejection, then a rerun of valid-acceptance/missing-evidence fail-closed proofs at the exact post-repair revision.
+
+### Boundary scanner path traversal reproduced at `29ed3e2`
+
+`scan-package-boundary.mjs` also accepts an unchecked `--run-id` and interpolates it directly into report/output filenames. With `--run-id ../../../../outside`, the scanner exited 0 and wrote `outside.json` outside the package root. Run identity must be validated as a lowercase UUID (or otherwise strictly constrained) before path construction, and output paths must be contained within the package root. This is the same fail-closed evidence-boundary class as the freeze-package driver traversal and remains open.
