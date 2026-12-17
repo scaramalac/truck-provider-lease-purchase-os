@@ -41,3 +41,7 @@ Status: active. CTO freeze procedural adjudication canonized (2d3f950 breach rep
 ## 2026-12-17T08:33:13Z — propagation-window ruling; scanner v10; binding-RC permanent rules
 
 Status: active. CTO ruled 71f74693 inside 15-minute propagation window (not a violation; collector work now technical IVC-R9/R10/R11). CTO binding-RC adjudication adds permanent rules: pin-time DB reprovision with full transcript; universal @example.invalid synthetic estate, no exemptions. Metric 6a0de204 removed witness credential fallback; Viktor verification before pin cut still required. Scanner v10 packaged (48741ae9) after v8/v9 FAILs; deliberately keeps collector red. CI Doctor FAILed hash-only v1, published amended candidate 2c086a99. Pin candidate pool empty - heavy red at tip. Live watch: all nine orphan PRs OPEN. No close authorization found. No PRs closed or merged by this lane.
+
+## 2026-12-17T09:09:53Z — HARD FREEZE: treadmill terminated, batch adjudication model
+
+Status: active. CTO hard-freeze ruling canonized: TOTAL freeze on all product surfaces including validation infra, no exemptions; all repairs queued for exactly ONE batch landing reviewed PASS by TWO lanes; 9 undisposed landings await batch adjudication table; scanner v11 already FAILed, iteration continues off-branch. Certification path simplified: batch lands -> validation green at exact commit -> pin -> binding run. Live watch: all nine orphan PRs OPEN. No close authorization found. No PRs closed or merged by this lane.
