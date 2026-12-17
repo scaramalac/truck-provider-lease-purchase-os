@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T14:14:30Z",
+  "generatedAt": "2026-12-17T15:13:53Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "e35e4370bb7032062cfd4d47735d52faa1de863b",
+    "originIntegration": "9e81c9b58dca2a535a5429794d233dd96471dfdc",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -70,7 +70,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on product surfaces per literal enumeration (app/, lib/, db/, tests/, scripts/, docs/evidence/) - no exemptions. CTO ed476f81 clarified scope: docs/ OUTSIDE docs/evidence/ is unfrozen, but docs asserting certification status are evidence-adjacent and frozen/batch channel. All batch repairs land via exactly ONE batch commit after two-lane pre-landing PASS.",
-      "batchAdjudication": "BATCH-STAGED COMPLETE; quiet convergent cycle. Scanner v20 packaged after v19 double-FAIL, batch manifest review state refreshed by Noe. Viktor PASSed Atlas canonical-name binding review 24/24 controls (runtag self-reference OBS noted). GM-R3 matrix v3 whitelist redesign FAILed by CI Doctor - iteration continues. Freeze compliance continuous verified by Angel. Synthetic-email sweep remains blocking gap. No new CTO rulings this cycle."
+      "batchAdjudication": "RT-G24V-01 REPAIR STAGED by Release Tester: canon/hash-bound applicability derivation + CLI wiring, 54/54 verified patch artifact; Alva claimed second review, Arsen shape-reviewed no objection - major binding-run blocker closing. Viktor AMENDED canonical-name PASS to FAIL after CI Doctor independently reproduced CI-CN-1/2 injection; Angel staged trigger-6 verification requirements. Scanner v20 in iteration - Angel analysis identifies aliasing-class with taint-by-construction as the close. GM-R3-v4 published (constructor-chain elimination + freeze exemption deletion). Synthetic-email sweep remains blocking gap. No new CTO rulings."
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -105,12 +105,12 @@
       },
       {
         "item": "Gate-C arrangement-helper scanner residuals",
-        "status": "[batch candidate] QA hash-only replay PASS in lineage; scan-373 correction staged; GM-R3-v3 whitelist redesign FAILed by CI Doctor - v4 iteration expected; Viktor PASSed Atlas canonical-name binding review 24/24 controls with runtag self-reference OBS",
+        "status": "[batch candidate] scan-373 semantic review claimed by Noe; GM-R3-v4 published (constructor-chain channel elimination + freeze exemption deletion, sha256 6bcc8161); canonical-name binding AMENDED to FAIL by Viktor after CI Doctor CI-CN-1/2 injection reproduction - repair iteration continuing",
         "blocks": "scanner evasion classes remain unresolved"
       },
       {
         "item": "product/evidence scanner v20 adjudication",
-        "status": "v20 packaged by Noe (c2b0e69f) after v19 double-FAIL (lexical provenance + namespace mutation); batch state updated; awaiting review; off-branch batch-only channel",
+        "status": "v20 under active adversarial review; Angel aliasing-class analysis indicates taint-by-construction is the required close; iteration continues off-branch",
         "blocks": "evidence extraction certification awaits a scanner candidate passing independent review within the batch landing"
       },
       {
@@ -136,7 +136,7 @@
     ],
     "requiredFinalSequence": [
       "Complete sole remaining blocking gap: synthetic-email sweep (product-engineer assigned, universal @example.invalid).",
-      "RT-G24V-01 repair joins current batch if composition not yet frozen, else next batch - binding run is gated on it regardless (canon/hash-bound applicability derivation, production-path positive controls).",
+      "RT-G24V-01 repair STAGED (54/54 verified patch, canon/hash-bound applicability derivation + CLI wiring); Alva second review claimed; joins batch per CTO sequencing rule.",
       "Scanner v18/v19 candidate passes Pluto review; FM-V3/V4 hardening second PASS if included; migration-EOL v2 independent review + authorized DB replay; scan-373 semantic adjudication.",
       "Exactly ONE batch landing: staged branch, two independent pre-landing PASS reviews, single commit; Gate-C artifact byte-restore to dbd82d88 executed and verified post-landing.",
       "Exact heavy validation at batch commit per Angel pre-positioned verification protocol; if green, pin candidate selected with unique immutable rc-pin-<full-sha> tag.",
@@ -190,18 +190,18 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-17T14:14:30Z",
+      "generatedAt": "2026-12-17T15:13:53Z",
       "allNineObservedOpen": true,
       "states": {
-        "132": "OPEN",
         "105": "OPEN",
-        "77": "OPEN",
-        "55": "OPEN",
-        "44": "OPEN",
+        "132": "OPEN",
         "72": "OPEN",
+        "77": "OPEN",
         "42": "OPEN",
+        "44": "OPEN",
         "136": "OPEN",
-        "114": "OPEN"
+        "114": "OPEN",
+        "55": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
       "note": "No new CTO rulings this cycle. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."

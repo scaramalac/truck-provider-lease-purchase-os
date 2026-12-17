@@ -81,3 +81,7 @@ Status: active. QA published Gate-C hash-only replay PASS; scanner v19 FAILed by
 ## 2026-12-17T14:14:30Z — scanner v20 packaged; quiet convergent cycle
 
 Status: active. Scanner v20 packaged after v19 double-FAIL; GM-R3-v3 FAILed by CI Doctor; Viktor PASSed Atlas canonical-name binding 24/24; freeze compliance continuous verified. No new CTO rulings. Synthetic-email sweep remains blocking gap. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-17T15:13:53Z — RT-G24V-01 repair staged; canonical-name amended to FAIL
+
+Status: active. Release Tester staged RT-G24V-01 repair (54/54 verified patch, hash-bound applicability derivation); Alva claimed second review. Viktor amended canonical-name PASS to FAIL after CI Doctor CI-CN-1/2 reproduction. Scanner v20 aliasing analysis points to taint-by-construction. GM-R3-v4 published. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
