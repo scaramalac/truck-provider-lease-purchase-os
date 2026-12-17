@@ -190,3 +190,29 @@ g14_cross_reference observed='G14-P7-contract-execution|rejected=true|exactError
 ## Current bottom line
 
 The emitter now satisfies Pluto's transformer-level E1–E6/SE-R1/SE-R2 concerns in synthetic re-probe. Remaining acceptance gate is external, not transformer-internal: run the assembler/validator path at the exact post-repair pin and prove both valid evidence acceptance and missing-evidence fail-closed behavior before any re-pin or certification claim.
+
+## Follow-up: Atlas SE-R3 machinery proof at `4136a7d`/`4e3626f`
+
+Atlas's proof is substantial and correctly repairs several real defects: shared run identity derivation is fail-closed, emitter dispositions now use the validator domain, export artifact byte resolution is hash-verified, and fixture members are honestly labeled nonbinding.
+
+SE-R3 is still not fully closed because independent positive controls against the new freeze package builder reproduced evidence-boundary defects.
+
+### Packaging path traversal reproduced
+
+A malformed evidence record with:
+
+```json
+{"driver":"../../outside","scriptEvidence":{"evidenceFiles":[]}}
+```
+
+caused `assemble-freeze-package.mjs` to exit 0 and write `se-x.json` outside the package root (`$tmp/outside/se-x.json`). The package builder does not normalize/contain driver names or package-relative paths. Even if downstream validation would fail missing evidence, packaging machinery must not write outside its artifact root; it must reject malformed driver/path input fail-closed.
+
+### Ambiguous unhashbound artifact selection reproduced
+
+With two different output-root candidates for the same unhashbound evidence ref `a.txt`, the package builder exited 0 and silently selected the newer file by mtime (`content:new`). Artifact bytes therefore can be bound by mutable filesystem ordering rather than evidence identity. Only export artifacts are hash-verified. Machinery must fail closed on ambiguity or require hash-bound refs for every copied artifact; binding execution cannot depend on the accident of exactly one candidate existing.
+
+### Evidence limitation
+
+Atlas reports 52/52 records, 232 hash-recomputed artifacts, 237 assertions, and missing-evidence fail closure, but the full fixture package/output bundle is not canon-contained in the pushed evidence note. Pluto therefore verifies the machinery defects above independently but does not treat the aggregate counts as independently reproduced.
+
+Required SE-R3 closure addition: package builder containment/validation, deterministic artifact resolution, positive controls for traversal and ambiguity rejection, then a rerun of valid-acceptance/missing-evidence fail-closed proofs at the exact post-repair revision.
