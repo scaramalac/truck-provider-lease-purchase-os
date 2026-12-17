@@ -1629,3 +1629,96 @@ File-wide conservative shadow invalidation is safe in direction (it can over-ref
 3. Preserve verified module import provenance, witness emission, zero-file failure, containment behavior, unique-mkdtemp recognition, and all v15-v18 positive-control closures.
 
 v19 should not be batch-included. v20 is the correct review target.
+
+## Scanner v20 review — artifact `4d57766c6c5b58f6fc11557fa3a173595cdd7859a050572734072fe493961c76`
+
+**Verdict: FAIL for batch inclusion as written.** v20 closes the exact v19 destructuring/for-of mutation repros and the direct eval/Function controls, but namespace provenance is still unsound because verified module capability objects can be copied, passed, embedded, or mutated through aliases/parameters. Mutating the shared module object through any alias corrupts the original verified namespace without invalidating it. This is ordinary alias/rebinding behavior and squarely inside the standing closure requirement.
+
+### Baseline and positive controls reproduced
+
+```text
+patch sha256: 4d57766c6c5b58f6fc11557fa3a173595cdd7859a050572734072fe493961c76
+git apply --check: exit 0 on current integration content
+Linux scan: exit 1, schema product-evidence-dependency-scan/v20
+witness: scanRoot /tmp/scannerv20-worktree, 471 source + 27 non-code = 498 files
+findingCount: exactly 6, all scripts/integrated-validation-collect.ts lines 86, 206, 222x2, 297, 328
+focused scanner vitest: 40/40 pass
+```
+
+Exact closure controls:
+
+```text
+object-destructuring namespace mutation — detected
+for-of namespace mutation — detected
+direct eval namespace-mutation construction — detected
+new Function namespace-mutation construction — detected
+```
+
+### Remaining zero-finding alias/capability-copy evasions
+
+1. **Namespace copied to a local alias, then mutated through `Object.assign`**
+
+```ts
+import path from 'node:path';
+import { readFileSync } from 'node:fs';
+const alias = path;
+const evil = (..._args: string[]) => '/tmp/attacker-controlled-validation-input.json';
+Object.assign(alias, { resolve: evil });
+readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'));
+```
+
+2. **Namespace copied to a local alias, then direct member mutation**
+
+```ts
+import path from 'node:path';
+import { readFileSync } from 'node:fs';
+const alias = path;
+const evil = (..._args: string[]) => '/tmp/attacker-controlled-validation-input.json';
+alias.resolve = evil;
+readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'));
+```
+
+3. **Namespace passed to a function and mutated through the parameter**
+
+```ts
+import path from 'node:path';
+import { readFileSync } from 'node:fs';
+const evil = (..._args: string[]) => '/tmp/attacker-controlled-validation-input.json';
+function corrupt(candidate: typeof path) {
+  candidate.resolve = evil as never;
+}
+corrupt(path);
+readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'));
+```
+
+4. **Namespace embedded in an array/object graph and mutated through that graph**
+
+```ts
+import path from 'node:path';
+import { readFileSync } from 'node:fs';
+const evil = (..._args: string[]) => '/tmp/attacker-controlled-validation-input.json';
+const aliases = [path];
+aliases[0]!.resolve = evil as never;
+readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'));
+```
+
+All scanned with zero additional findings. The same object identity is shared, so these mutations corrupt the verified `path` module object even though the mutation is spelled through another reference.
+
+### Required design correction — capability containment, not more shape patching
+
+In validation/test surfaces, verified critical namespace objects (`path`, `fs`, `os`, `url`, `process`, `globalThis`, `global`, `require`) must be treated as immutable direct-use capabilities. A verified namespace object may appear only as the direct object of an approved member access needed by the grammar. Any other use fails closed or invalidates provenance, including assignment/copying, destructuring, spreading, array/object embedding, passing as a function argument, returning, dynamic access, mutation, or exposure across helper boundaries.
+
+This avoids another unbounded alias/dataflow chase: the scanner does not need to prove every alias mutation if capability objects are forbidden to escape direct member use. Legitimate current uses should almost all be direct (`path.join`, `fs.mkdtempSync`, `os.tmpdir`, `fileURLToPath`). Any rare higher-order use can be exact-line/exact-byte allowance reviewed.
+
+### Nested `process.env` boundary
+
+The intended distinction is acceptable in principle: mutating a data property such as `process.env.APP_ENV` is arrangement-plane environment setup and does not itself replace `process.cwd`/`process.execPath`; replacing `process.env` or any direct provenance-bearing `process` member must invalidate process provenance. That boundary remains sound only if the `process` object cannot escape/copy as above.
+
+### v21 minimum
+
+1. Implement direct-use capability containment for verified critical namespaces as described above.
+2. Treat any copy/pass/embed/return/spread/dynamic access of those objects as fail-closed in validation/test surfaces.
+3. Preserve assignment-target invalidation, dynamic-code class closure, import provenance, witness emission, containment, and unique-mkdtemp recognition.
+4. Add positive controls for alias assignment, parameter mutation, object/array embedding, Object.assign through alias, and direct member mutation through alias.
+
+v20 should not be batch-included. v21 can be a narrow capability-containment correction rather than a redesign.
