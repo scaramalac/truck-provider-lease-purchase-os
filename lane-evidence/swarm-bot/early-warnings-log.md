@@ -206,3 +206,12 @@
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
 - WARNING: `avatar` entered idle (was active), age 22m, last activity 2026-12-17T10:40:50.000Z; assignment: Merge-train regression watch
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-17T10:41:29.000Z; assignment: V5 conformance review
+
+## 2026-12-17T11:08:15.846Z
+- WARNING: `alva` entered idle (was active), age 20m, last activity 2026-12-17T10:48:05.000Z; assignment: CI-truth matrix/pin procedure verification
+- WARNING: `atlas` entered idle (was active), age 20m, last activity 2026-12-17T10:48:03.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 20m, last activity 2026-12-17T10:47:57.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-17T10:47:52.000Z; assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 20m, last activity 2026-12-17T10:47:55.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
