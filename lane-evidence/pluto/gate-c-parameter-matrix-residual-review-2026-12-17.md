@@ -172,3 +172,14 @@ The first two zero-violation results mean `(0,eval)(...)` and `globalThis.eval(.
 The alias mutation result shows `const PERMISSIONS_ALIAS = PERMISSIONS; PERMISSIONS_ALIAS.push(...)` is not recognized as mutation of the resolved permission array. Line drift is detected in that particular insertion, but the mutation itself is not; a no-line-shift variant can therefore hide broadening. Closure requires alias/dataflow-aware mutation tracking or machine prohibition of aliasing security arrays.
 
 This does not reverse the verified progress: original direct mutation, index mutation, splice/escape controls, local shadowing, direct eval, and direct `new Function` are closed. Procedural freeze note: `4ce7e70` is another post-freeze product/validation-machinery commit and requires the same explicit CTO freeze exception/ratification as `277f153`.
+
+## Repair-design input for GM-R1/GM-R2 closure
+
+Minimum acceptable closure may use prohibition rather than full dataflow analysis because pinned arrangement-helper files have no legitimate dynamic-eval or security-array aliasing use:
+
+1. **Dynamic-code prohibition:** reject identifier `eval`, indirect sequence forms such as `(0,eval)`, property forms such as `globalThis.eval`/`globalThis['eval']`, and aliases/rebinding of eval-like values in pinned arrangement-helper files. Positive controls must cover direct, indirect-sequence, global-property, and aliased forms. If any form is intentionally unanalyzable, fail closed rather than silently permit.
+2. **Security-array aliasing:** either implement sound fixpoint dataflow mutation tracking or prohibit direct object-identity aliases of resolved security arrays (`const alias = PERMISSIONS`, destructuring/rebinding equivalents). Positive controls must include no-line-shift alias mutation so line drift cannot mask the missing mutation finding. Copy construction (`[...PERMISSIONS]`) is semantically distinct and may remain lawful if mutation of the copy cannot mutate the resolved source.
+3. **Scope correctness:** positive controls must distinguish mutation of the exact resolved module-level array from mutation of an inner lexical shadow. Inner-shadow arrays remain independently unlawful when they are unapproved literals, but the scanner must not confuse scopes or certify the wrong runtime object.
+4. **No weakening:** existing direct mutation, index mutation, splice/escape, direct eval, and `new Function` controls must continue failing closed after any repair.
+
+This does not require implementing a general-purpose JavaScript analyzer. A narrow prohibition is acceptable because these are pinned certification/security arrangement surfaces.
