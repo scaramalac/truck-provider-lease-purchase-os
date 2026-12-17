@@ -29,7 +29,7 @@
 
 Do **not** edit or renumber already-merged `0136_legal_audit_export_event_index.sql`. Repair the unmerged downstream lineage instead: rename PR #35's `0136_signature_envelope_document_immutability.sql` to a free canonical migration identifier and update every static migration-list/test/reference accordingly.
 
-Recommended candidate: `0155_signature_envelope_document_immutability.sql`, because `0155` is absent from the active inventory, absent from integration canon, and sits in the existing gap between #40's `0154` and `0156` migrations. This is a recommendation, not an implementer order; Arsen as migration-queue steward should confirm queue semantics. The immutability migration appears independent of `0137`'s parent-lock replacement, so the higher number should not invert a dependency, but Viktor/Arsen must verify before executing.
+Pluto doctrine refinement (`7628165`) controls: do **not** resurrect or rename the signature-envelope migration merely to preserve numeric chain completeness. Arsen/migration steward must first decide whether `0136_signature_envelope_document_immutability.sql` is still canonically required. If superseded/redundant, omission plus explicit closeout is correct. If affirmatively required, only then renumber the unmerged file through an ordinary non-rewrite commit after dependency ordering against `0137` is verified. `0155` is one observed free ID, but it is not a recommendation unless canonical necessity is first affirmed.
 
 ## Timing
 
