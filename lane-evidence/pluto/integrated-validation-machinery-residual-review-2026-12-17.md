@@ -72,17 +72,17 @@ The evaluator detects a non-object ref, but if the value is an object it only re
 
 Required repair: malformed decision artifact references must fail schema/artifact validation. Require path + sha256 + independent recomputation. Add a positive control for `{}` and for unreadable/mismatched decision artifacts.
 
-### R5 — registry is already stale against the canonical matrix
+### R5 — registry was stale against the canonical matrix at `51df60b`; content synchronization repaired at `8b3182b`
 
-Observed from machine inspection:
+Observed from machine inspection of `51df60b`:
 
 ```text
 probeCount 31 hasHashLineage false
 ```
 
-Noe's canonical matrix is now 32 probes and includes `migration-immutability-hash-lineage` for the exact migration byte/hash divergence class identified by code-health. The implementation comments bind the registry to the earlier 31-probe series.
+Noe's canonical matrix is now 32 probes and includes `migration-immutability-hash-lineage` for the exact migration byte/hash divergence class identified by code-health. Commit `8b3182b` has since added that probe, closing the immediate inventory mismatch.
 
-Required repair: synchronize the registry to 32 probes and add a machine drift check comparing registry IDs/classes/artifact keys against the canonical matrix so future matrix amendments cannot silently diverge.
+Residual repair still required: add a machine drift check comparing registry IDs/classes/artifact keys against the canonical matrix so future matrix amendments cannot silently diverge again.
 
 ## Additional hardening requirement
 
@@ -90,4 +90,4 @@ Machinery-defect dispositions currently require `resolution`, `authority`, and `
 
 ## Bottom line
 
-Do not treat increment 1 as the completed integrated exact-commit validation gate. It is a strong evaluator skeleton, but closure requires the five repairs above plus positive controls proving each fail-closed behavior. These defects are machinery-class, not product defects, and are repair-forward without re-opening the overall design.
+Do not treat increment 1 as the completed integrated exact-commit validation gate. It is a strong evaluator skeleton, but closure requires the witness/non-vacuity artifact repairs, positive-control invalidation semantics, waiver-decision artifact validation, registry/matrix drift checking, and positive controls proving each fail-closed behavior. These defects are machinery-class, not product defects, and are repair-forward without re-opening the overall design.
