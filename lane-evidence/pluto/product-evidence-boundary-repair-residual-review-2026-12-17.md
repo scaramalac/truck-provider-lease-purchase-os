@@ -1318,3 +1318,92 @@ This is the acceptance boundary for the next scanner candidate. A candidate that
 ### Witness note
 
 No new witness regression was probed in this round because scanner evasion failure already determines the v15 verdict. Prior witness positive controls remain batch evidence but still require the formal two-independent-PASS review path.
+
+## Scanner v16 review — artifact `95940e832517b2b8d35a9e3d574859ce7259a8a0db2995ef6f7bc4841124be2f`
+
+**Verdict: FAIL for batch inclusion as written — but this is no longer dataflow shape whack-a-mole.** v16 implements the requested fail-closed bounded-grammar direction and closes the exact v15 capability/dynamic-code repros. The remaining defect is semantic grammar correctness: the implementation treats every literal and deterministic transform as valid without enforcing canon containment or unique arrangement-root provenance. Validation/test surfaces can therefore read fixed shared `/tmp` inputs or paths outside the repository with zero findings.
+
+### Baseline reproduction
+
+```text
+patch sha256: 95940e832517b2b8d35a9e3d574859ce7259a8a0db2995ef6f7bc4841124be2f
+git apply --check: exit 0 on current integration content
+npm run scan:evidence-dependencies: exit 1, schema product-evidence-dependency-scan/v16, exactly 6 findings
+all 6 findings: scripts/integrated-validation-collect.ts lines 86, 206, 222x2, 297, 328
+focused scanner vitest: 35/35 pass
+```
+
+The deliberate collector red state remains correct and is not counted as an evasion failure.
+
+### Positive controls independently reproduced
+
+All exact v15 repros now produce `evidence-opaque-input`:
+
+```text
+require('node:process') + Reflect.get — detected
+createRequire(import.meta.url)('node:process') + Reflect.get — detected
+eval('process') + Reflect.get — detected
+new Function('return process')() + Reflect.get — detected
+```
+
+This is material progress: the scanner now fails closed for capability roots and dynamic-code construction instead of recognizing only dataflow shapes.
+
+### Zero-finding grammar-containment failures
+
+1. **Relative canon escape**
+
+```ts
+import { readFileSync } from 'node:fs';
+readFileSync('../outside-validation-input.json');
+```
+
+2. **Absolute-path-independent canon escape through an approved runtime root**
+
+```ts
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+readFileSync(path.resolve(process.cwd(), '../outside-validation-input.json'));
+```
+
+3. **Fixed shared mutable `/tmp` evidence input**
+
+```ts
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+readFileSync(path.join(os.tmpdir(), 'fixed-shared-validation-input.json'));
+```
+
+Each scanned with zero additional findings. A unique `mkdtempSync` arrangement root also scans clean, which is desirable for test arrangement; the defect is that fixed shared `/tmp` paths are indistinguishable from unique arrangement outputs under the current grammar.
+
+These are not new JavaScript dataflow shapes. They are violations of the certification-input semantics the grammar is supposed to enforce: validation evidence inputs must be canon-contained, explicitly registered, or provenance-constrained arrangement-plane temporaries. `../` escape segments, absolute replacement roots, and fixed shared temporary paths cannot satisfy that boundary by construction.
+
+### Allowance review
+
+The exact-line/exact-byte allowance mechanism is mechanically strong in the reviewed artifact:
+
+```text
+VALIDATION_GRAMMAR_INPUT_ALLOWANCES files checked: 25
+reviewedSha256 matches current exact file bytes: 25/25
+allowance line numbers matching a filesystem/process primitive: all checked entries match
+```
+
+That hash binding is the right transparency primitive: post-review byte drift expires the allowance. The scanner-input-domain allowances for repository scanners (secret/host/scrub/UAT/legal-package machinery) are legitimate in principle because the scanned inventory is the declared input being classified, not certification authority. Reviewed CLI parser/output allowances such as the witness logfile are also legitimate in principle.
+
+Required narrowing before batch reliance:
+
+1. distinguish scanner/audit input-domain allowances from certification-evidence-consumer allowances in the emitted machine-readable summary;
+2. do not use broad filesystem primitive regexes as the semantic justification by themselves — each allowance entry should name the declared input domain class (`repo-inventory`, `canonical-generated-artifact`, `cli-selected-audit-input`, `arrangement-plane-output`) so reviewers can adjudicate the trust class mechanically;
+3. certification-consuming dynamic artifact inputs must not gain legitimacy merely from a scanner allowance; they still need canonical-path containment plus external hash/pinning or explicit artifact-legitimacy evidence downstream.
+
+### v17 minimum — semantic correction, not another shape patch
+
+1. Reject absolute literal paths and any literal/static path containing `..` escape segments in validation/test evidence-input positions unless covered by an exact-line/exact-byte allowance.
+2. Preserve containment through path construction: `path.resolve`/`path.join`/normalizing transforms rooted at `process.cwd()` or canon-local script locations must fail closed when static segments can escape the repository. Do not treat `path.dirname(process.cwd())` or parent traversal as ordinary valid evidence input.
+3. Remove bare `os.tmpdir()`/`tmpdir()` as a general approved evidence-input root. Permit temporary paths only when derived from a locally unique `mkdtempSync` arrangement root or covered by exact arrangement-plane allowances; fixed shared `/tmp` paths must fail closed.
+4. Narrow `process.argv[1]` approval to entrypoint/self-identity use; it must not become a general evidence-input root.
+5. Keep the v16 fail-closed posture for capability roots, reflection, descriptors, copies, unresolved computed access, `require`/`createRequire`, unresolved dynamic import, `eval`, and `new Function` — that part is correct.
+
+### Batch conclusion
+
+Do not include v16 in the batch as written. v17 can be a narrow semantic-containment correction over v16 rather than a redesign. If v17 closes the three containment repros with positive controls while preserving the exact v15 closures and the 6-collector-only baseline, it will be a credible batch candidate subject to the required second independent PASS.
