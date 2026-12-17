@@ -283,7 +283,7 @@ export async function recordPurchasePaymentAction(formData: FormData) {
   }
   if (outcome.status === 'duplicate') redirect('/ownership-progress?duplicate=payment');
   if (outcome.status === 'conflict') redirect('/ownership-progress?error=payment-idempotency-conflict');
-  redirect('/ownership-progress');
+  redirect('/ownership-progress?recorded=payment');
 }
 
 export async function recordTitleTransferEventAction(formData: FormData) {

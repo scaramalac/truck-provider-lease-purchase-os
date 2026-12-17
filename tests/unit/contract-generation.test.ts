@@ -1,4 +1,5 @@
 import '../load-env-helper';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import JSZip from 'jszip';
 import { systemDb } from '@/lib/db';
@@ -250,6 +251,17 @@ describe('transaction-specific contract generation', () => {
     await expect(systemDb(async (db) => db.query(`update contract_transaction_inputs set payload='{}'::jsonb where organization_id=$1 and contract_instance_id=$2`, [generatedResult.organizationId, generatedResult.contractId]))).rejects.toThrow('immutable');
     await expect(systemDb(async (db) => db.query(`update contract_transaction_inputs set locked_at=null where organization_id=$1 and contract_instance_id=$2`, [generatedResult.organizationId, generatedResult.contractId]))).rejects.toThrow('immutable');
     await expect(systemDb(async (db) => db.query(`delete from contract_transaction_inputs where organization_id=$1 and contract_instance_id=$2`, [generatedResult.organizationId, generatedResult.contractId]))).rejects.toThrow('cannot be deleted');
+    await expect(systemDb(async (db) => db.query(`update contract_package_assemblies set manifest='{}'::jsonb where organization_id=$1 and id=$2`, [generatedResult.organizationId, generatedResult.generated.assemblyId]))).rejects.toThrow(/append-only|cannot be UPDATE/);
+    await expect(systemDb(async (db) => db.query(`delete from contract_package_assemblies where organization_id=$1 and id=$2`, [generatedResult.organizationId, generatedResult.generated.assemblyId]))).rejects.toThrow(/append-only|cannot be DELETE/);
+    await systemDb(async (db) => db.query(
+      `insert into contract_generated_documents(organization_id,contract_instance_id,transaction_input_id,template_snapshot_id,package_assembly_id,document_identifier,slug,title,applicability_reason,populated_sections,html_content,html_sha256,docx_bytes,docx_sha256,pdf_bytes,pdf_sha256,generated_by,unresolved_fields)
+       select organization_id,contract_instance_id,transaction_input_id,template_snapshot_id,package_assembly_id,document_identifier || '-evidence-extra',slug || '-evidence-extra',title,applicability_reason,populated_sections,html_content,html_sha256,docx_bytes,docx_sha256,pdf_bytes,pdf_sha256,generated_by,unresolved_fields
+         from contract_generated_documents
+        where organization_id=$1 and contract_instance_id=$2 and package_assembly_id=$3
+        limit 1`,
+      [generatedResult.organizationId, generatedResult.contractId, generatedResult.generated.assemblyId]
+    ));
+    await expect(systemDb(async (db) => generatePopulatedContractPackage(db, { organizationId: generatedResult.organizationId, contractInstanceId: generatedResult.contractId, userId: generatedResult.userId }))).rejects.toThrow('generated package evidence integrity mismatch');
   }, 120_000);
 
   it('serializes concurrent package generation and returns the original assembly exactly once', async () => {
@@ -347,6 +359,28 @@ describe('transaction-specific contract generation', () => {
     }
     await expect(systemDb(async (db) => db.query(`update legal_document_approvals set decision_text='mutated' where organization_id=$1 and id=$2`, [fixture.organizationId,fixture.approvalId]))).rejects.toThrow(/append-only|cannot be UPDATE/);
     await expect(systemDb(async (db) => db.query(`delete from legal_document_approvals where organization_id=$1 and id=$2`, [fixture.organizationId,fixture.approvalId]))).rejects.toThrow(/append-only|cannot be DELETE/);
+    const migrationEvidence = await systemDb(async (db) => db.query<{ count: string }>(
+      `select count(*)::text count from migration_data_evidence where migration_name='0140_legal_generation_immutability' and table_name='contract_package_assemblies'`
+    ));
+    expect(Number(migrationEvidence.rows[0]!.count)).toBeGreaterThanOrEqual(1);
+    let deletionDenied = false;
+    try {
+      const deleted = await systemDb(async (db) => db.query(`delete from migration_data_evidence where migration_name='0140_legal_generation_immutability'`));
+      deletionDenied = deleted.rowCount === 0;
+    } catch (error) {
+      deletionDenied = /append-only|update or delete|violates row-level security/.test((error as Error).message);
+    }
+    expect(deletionDenied).toBe(true);
+  });
+
+  it('uses fixed operator-safe generation error categories instead of reflected exception text', () => {
+    const actions = readFileSync('lib/actions/contracts.ts', 'utf8');
+    const page = readFileSync('app/(authenticated)/lease-agreements/[contractId]/prepare/page.tsx', 'utf8');
+    expect(actions).toContain("failure = 'invalid-transaction-input'");
+    expect(actions).toContain("failure = 'generation-failed'");
+    expect(actions).not.toContain('error.message.slice');
+    expect(page).toContain('errorMessage');
+    expect(page).not.toContain('{query.error}</div>');
   });
 
   it('generates representative rendered packages for all four programs and the walk-away financing structure', async () => {

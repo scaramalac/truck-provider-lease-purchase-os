@@ -17,6 +17,10 @@ function encryptionKey() {
   return crypto.createHash('sha256').update(getEnv().AUTH_SECRET).digest();
 }
 
+export function pseudonymizeEmail(email: string) {
+  return crypto.createHmac('sha256', encryptionKey()).update(`audit-email-pseudonym-v1:${email.trim().toLowerCase()}`).digest('hex');
+}
+
 export function encryptSecret(plainText: string) {
   const iv = crypto.randomBytes(12);
   const cipher = crypto.createCipheriv('aes-256-gcm', encryptionKey(), iv);

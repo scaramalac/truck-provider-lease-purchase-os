@@ -212,7 +212,7 @@ export async function saveContractTransactionInputAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'contract.transaction_input_saved', entityType: 'contract_instance', entityId: contractInstanceId, afterHash: saved.hash, afterReference: { transactionInputId: saved.id, synthetic: true } }, db);
     return saved;
   }).catch((error) => {
-    failure = error instanceof Error ? error.message.slice(0, 500) : 'invalid transaction input';
+    failure = 'invalid-transaction-input';
     return null;
   });
   if (!result) redirect(`/lease-agreements/${contractInstanceId}/prepare?error=${encodeURIComponent(failure || 'invalid transaction input')}`);
@@ -229,7 +229,7 @@ export async function assembleContractPackageAction(formData: FormData) {
     await auditLog({ organizationId: context.organizationId, actorUserId: context.session.userId, actorType: 'management', action: 'contract.transaction_package_generated', entityType: 'contract_instance', entityId: contractInstanceId, afterHash: generated.zipHash, afterReference: { assemblyId: generated.assemblyId, documentObjectId: generated.documentObjectId, documentCount: generated.documentCount, transactionInputHash: generated.transactionInputHash, duplicate: generated.duplicate, synthetic: true } }, db);
     return generated;
   }).catch((error) => {
-    failure = error instanceof Error ? error.message.slice(0, 500) : 'unable to generate transaction package';
+    failure = 'generation-failed';
     return null;
   });
   if (!result) redirect(`/lease-agreements/${contractInstanceId}/prepare?error=${encodeURIComponent(failure || 'unable to generate transaction package')}`);

@@ -15,8 +15,10 @@ export default async function MfaSetupPage({ searchParams }: { searchParams: Pro
   let row = existing.rows[0];
   if (!row) {
     const secret = generateTotpSecret();
-    await query('insert into mfa_enrollments(user_id,secret_ciphertext) values($1,$2) on conflict(user_id) do update set secret_ciphertext=excluded.secret_ciphertext,confirmed_at=null', [session.userId, encryptSecret(secret)]);
-    row = { secret_ciphertext: encryptSecret(secret), confirmed_at: null };
+    await query('insert into mfa_enrollments(user_id,secret_ciphertext) values($1,$2) on conflict(user_id) do nothing', [session.userId, encryptSecret(secret)]);
+    const created = await query<{ secret_ciphertext: string; confirmed_at: string | null }>('select secret_ciphertext,confirmed_at from mfa_enrollments where user_id=$1 and disabled_at is null order by created_at desc limit 1', [session.userId]);
+    if (!created.rows[0]) throw new Error('MFA enrollment could not be initialized');
+    row = created.rows[0];
   }
   const secret = row.confirmed_at ? null : decryptSecret(row.secret_ciphertext);
   const uri = secret ? totpUri(secret, session.email) : null;
