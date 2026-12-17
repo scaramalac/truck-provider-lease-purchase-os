@@ -564,3 +564,107 @@ The v6 patch adds a hash-bound opaque-input allowance for `execFileSync(psql)`, 
 ## Separate urgent integration residual — `2d3f950e` validation-witness landing
 
 Independent of scanner v6, `2d3f950e` is a freeze/procedure violation candidate: it added executable validation machinery under a `lane-evidence(metric)` commit after the freeze clarification. It also makes current integration fail `scan:host-paths`. CTO disposition is required before further scanner machinery can be meaningfully certified. Pluto did not repair or mutate the implementation.
+
+## Scanner hardening v7 pre-landing review — artifact `87efadae` (2026-12-17)
+
+**Verdict: FAIL for the exact v7 patch artifact; do not land this revision.** v7 is substantial progress and closes several exact v6 repros, but simple cross-file/environment/evidence-path evasions still scan as zero findings. The validation-witness legitimacy repair removes the specific host/credential fallback defects but is not yet sufficient artifact legitimacy or freeze disposition.
+
+Patch/base verified independently:
+
+```text
+patch sha256: 87efadae6ecaaf3a3f4ab7cde257b4c27ceabd6a54f6ba5d7f8723df3cb69d17
+reviewed base: 591d57c^ / cb87607b
+git apply: clean
+schema after patch: product-evidence-dependency-scan/v7
+npm run scan:evidence-dependencies: exit 0, zero findings on exact patched tree
+npm run scan:host-paths: exit 0, 2173 tracked files
+npm run scan:secrets: exit 0, 2173 tracked files
+npx tsc --noEmit: exit 0
+focused scanner vitest: 35/35 pass
+```
+
+### v6 repro status
+
+Closed in independent reproduction:
+
+- statically assigned dynamic import namespace: `const helper = await import('./zzv6helper'); helper.loadArtifact(process.env.X)` => finding;
+- process namespace alias: `const proc=process; const env=proc.env` => finding;
+- nested env destructuring: `const { env: { X } } = process` => finding;
+- direct split literal: `readFileSync('lane-' + 'evidence/...')` => filesystem finding;
+- env spread copy and `globalThis['process']` alias are also detected;
+- child-process options object `{ env: process.env }` no longer causes a false path-input finding in the baseline.
+
+Still open:
+
+### v7 blocker SCN-V7-1 — variable-split static evidence construction remains zero
+
+Machine reproduction:
+
+```ts
+import { readFileSync } from 'node:fs';
+const a = 'lane-';
+const b = 'evidence/release-tester/probes.json';
+readFileSync(a + b, 'utf8');
+```
+
+Observed: `splitvar exit:0 count:0`. v7 folds only direct adjacent literals, not statically known variable concatenation. This was the exact v6 split-construction shape and remains an evasion.
+
+### v7 blocker SCN-V7-2 — inline dynamic-import member call bypass
+
+Machine reproduction:
+
+```ts
+async function run() {
+  (await import('./zzv7helper')).loadArtifact(process.env.EVIDENCE_ARTIFACT_PATH);
+}
+void run;
+```
+
+Observed: `dyninline exit:0 count:0`. The local helper contains `readFileSync(p)` and is statically resolvable, but because the import is not assigned to a namespace variable no cross-file reachability occurs.
+
+### v7 blocker SCN-V7-3 — computed dynamic-import specifier does not fail closed
+
+Machine reproduction:
+
+```ts
+const specifier = './zzv7helper';
+const helper = await import(specifier);
+helper.loadArtifact(process.env.EVIDENCE_ARTIFACT_PATH);
+```
+
+Observed: `dyncomputed exit:0 count:0`. Even when the specifier is locally constant, it is unresolved; more importantly, truly unresolved dynamic imports in validation/test surfaces must fail closed rather than silently escape cross-file validation-input analysis.
+
+### v7 blocker SCN-V7-4 — process capability passed as a function parameter bypass
+
+Machine reproduction:
+
+```ts
+import { readFileSync } from 'node:fs';
+function consume(p: NodeJS.Process) {
+  const env = p.env;
+  readFileSync(env.EVIDENCE_ARTIFACT_PATH);
+}
+consume(process);
+```
+
+Observed: `processparam exit:0 count:0`. This is ordinary same-file dataflow, not an exotic proxy/reflection shape.
+
+### v7 blocker SCN-V7-5 — validation-witness repair is improved but not yet legitimate certification machinery
+
+The patch correctly removes the host-specific psql fallback and hard-coded credential fallback; host-path scan passes. Remaining legitimacy gaps:
+
+1. unqualified `psql` resolution is PATH-dependent and the witness does not record the resolved executable identity/hash/version;
+2. the tool writes caller-selected output paths directly, with no output containment/provenance contract or atomic emission behavior;
+3. the witness passes the entire process environment to the child process rather than a minimal explicit environment;
+4. it landed originally as `2d3f950e` without independent pre-landing PASS, so CTO freeze disposition remains mandatory regardless of forward repair quality.
+
+These gaps do not mean the witness concept is wrong; they mean the combined artifact cannot yet receive PASS as certified validation machinery.
+
+### Minimum v8 closure requirements
+
+1. Constant-fold statically known variable concatenation/template segments sufficient to detect `'lane-'` + `'evidence/...'`; unresolved lane/evidence-adjacent concatenation must fail closed in validation/test surfaces.
+2. Resolve inline dynamic-import member calls or fail closed when a dynamic import in a validation/test surface cannot be resolved to a static local module.
+3. Resolve constant/computed dynamic-import specifiers when possible and fail closed on unresolved specifiers.
+4. Treat `process` passed as a function parameter as an environment-capability flow in validation/test surfaces, or fail closed on unresolved process-capability parameters.
+5. Either split validation-witness repair into its own pre-landing package or complete artifact legitimacy: executable identity witness, minimal explicit environment, output containment/atomic emission/provenance, and CTO freeze disposition.
+6. Add positive controls for every exact zero-finding repro above and rerun exact patched-tree scan/typecheck/tests/host/secret scans.
