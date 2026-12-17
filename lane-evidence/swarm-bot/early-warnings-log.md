@@ -466,3 +466,18 @@
 - WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-17T13:48:25.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-17T13:49:37.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-17T14:15:36.422Z
+- WARNING: `atlas` entered idle (was active), age 22m, last activity 2026-12-17T13:53:35.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `avatar` entered idle (was active), age 21m, last activity 2026-12-17T13:53:43.000Z; assignment: Merge-train regression watch
+- WARNING: `ci-doctor` entered idle (was active), age 22m, last activity 2026-12-17T13:53:19.000Z; assignment: Migration-list generator and Gate-C registry hash-only/range-tolerant migration under current doctrine
+- WARNING: `data-analyst` entered idle (was active), age 21m, last activity 2026-12-17T13:53:40.000Z; assignment: CO baseline/provisional report corrections
+- WARNING: `devin-coach` entered idle (was active), age 21m, last activity 2026-12-17T13:53:43.000Z; assignment: unknown
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-17T13:53:06.000Z; assignment: Index-gap and CI runtime analysis, design first
+- RESOLVED: `pluto` returned to active (was idle); assignment: Independent review/probing; relay path to CTO while direct writes 403
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `product-engineer` entered idle (was active), age 21m, last activity 2026-12-17T13:53:37.000Z; assignment: Product freeze makes idle state expected unless CTO assigns design-only work
+- INFO: `qa-engineer` entered idle (was active), age 22m, last activity 2026-12-17T13:53:11.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `release-tester` entered idle (was active), age 22m, last activity 2026-12-17T13:53:06.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+- WARNING: `technical-writer` entered idle (was active), age 22m, last activity 2026-12-17T13:53:31.000Z; assignment: Traceability union repair plus architecture current-state documentation
