@@ -179,3 +179,10 @@
 ## 2026-12-17T10:36:57.133Z
 - WARNING: `avatar` entered idle (was active), age 20m, last activity 2026-12-17T10:16:21.000Z; assignment: Merge-train regression watch
 - WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-17T10:15:23.000Z; assignment: V5 conformance review
+
+## 2026-12-17T10:42:11.163Z
+- RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+- RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
+- WARNING: `pr-shepherd` entered idle (was active), age 23m, last activity 2026-12-17T10:18:34.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- INFO: `qa-engineer` entered idle (was active), age 20m, last activity 2026-12-17T10:21:34.000Z; assignment: Seed/V5 fixture validation complete; await next assignment
+- WARNING: `software-factory` entered idle (was active), age 21m, last activity 2026-12-17T10:21:04.000Z; assignment: G1 hybrid-operating-model domain contracts, design first

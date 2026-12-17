@@ -1,13 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-17T10:36:57.133Z)
+# SWARM BOT early warnings — current (2026-12-17T10:42:11.163Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **5**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | avatar | idle | 20m | young-peace | Merge-train regression watch | 2026-12-17T10:16:21.000Z |
-| warning | cto | idle | 1h 40m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T08:56:24.000Z |
-| warning | pat | idle | 21m | foremost-balance | V5 conformance review | 2026-12-17T10:15:23.000Z |
-| critical | security-reviewer | no-signal | 4h 1m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | cto | idle | 1h 45m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T08:56:24.000Z |
+| warning | pr-shepherd | idle | 23m | pitch-cost | Orphan-PR close-comment preparation and convergence tracking, no direct closes | 2026-12-17T10:18:34.000Z |
+| info | qa-engineer | idle | 20m | tarry-whip | Seed/V5 fixture validation complete; await next assignment | 2026-12-17T10:21:34.000Z |
+| critical | security-reviewer | no-signal | 4h 7m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | software-factory | idle | 21m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-17T10:21:04.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
