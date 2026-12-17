@@ -56,3 +56,14 @@ This addendum supersedes stale scanner/collector/Atlas status language above. Th
 ## 14:05 UTC scanner update
 
 Scanner v20 (`c2b0e69f`, patch sha256 `4d57766c6c5b58f6fc11557fa3a173595cdd7859a050572734072fe493961c76`) supersedes v19 as the current off-branch scanner/witness candidate. It closes Pluto `b3eb5add` assignment-target namespace mutation and the dynamic-code module-corruption class, passes 40/40 focused tests, and is under Pluto review. Nothing is landed.
+
+## 17:45 UTC status override — scanner v24 and batch-review state
+
+This addendum supersedes stale scanner/RT/synthetic-email status language above. The controlling detailed artifacts remain `batch-manifest-candidate-2026-12-17.md` and `co-cto-review-assignments-2026-12-17.md`.
+
+1. **Scanner:** v24 is the current evidence-only candidate, commit `b22dd97d`, patch sha256 `da941f8baa7c5205216c53e826f2450d110afa0cfb78487c7036c1a26f88c4d4`. It closes Pluto's constructor-primitive, reflective/descriptor, dynamic-module, whole-file namespace-mutation, and first-party cross-module propagation canons. Exact patched archive scan remains at the six deliberate collector findings. Pluto review is active; nothing is landed.
+2. **RT-G24V-01:** patch-level batch-ready after Alva machinery PASS and Pluto semantic-primary PASS `68a90dd1`. Remaining caveat is exact binding-run evidence for the class-applicable transaction-local probe and trigger error, plus composed exact-tree review.
+3. **GM-R3:** v4 is FAILed by CI Doctor and must not batch. Code Health v5 bounded-computed-access repair or CTO defer/scope decision is required.
+4. **Synthetic-email sweep:** artifact exists and is certification-blocking. Alva assigned independent semantic review; Rob assigned mechanical replay second check; QA exact-candidate seed/canary/portal/harness verification remains required after batch composition.
+5. **Emission delta:** Pablo assigned the small second-lane additive verification of Atlas emission-orchestrator bytes through `25576e2d`; full CI-CN review must not be duplicated.
+6. **Still open before batch freeze:** scanner v24 verdict plus second/composed review; migration-list Angel second PASS; combined scan-365/366/373 correction artifact and independent review; Gate-C immutable artifact byte-restore; final assembled collector bytes/exact pack rerun; CTO scope decisions for oracle wiring/oracle machinery/GM-R3 defer-or-v5; authorized DB replay.
