@@ -87,12 +87,27 @@ control('FM-C5', 'journal refuses malformed RFC3339 timestamps', () => {
 
 // ---------- producer-level controls (fixture journal, no live db needed for refusals) ----------
 
+// FM-V4 note: marks are bounded to the journal's lifetime (createdAt..now+skew),
+// so fixtures generate run-shaped timestamps relative to NOW — mirroring real
+// execution where init precedes provisioning by minutes.
+function fixtureTimestamps() {
+  const now = Date.now();
+  const iso = (ms) => new Date(ms).toISOString();
+  return {
+    startedAt: iso(now - 4 * 60 * 1000),
+    migrationStartedAt: iso(now - 3 * 60 * 1000),
+    migrationFinishedAt: iso(now - 2 * 60 * 1000),
+    seedFinishedAt: iso(now - 1 * 60 * 1000)
+  };
+}
+
 function buildValidJournal(file, pin) {
+  const ts = fixtureTimestamps();
   run(JOURNAL, ['init', '--file', file, '--pin', pin, '--db', 'ctrl_db']);
-  run(JOURNAL, ['mark', '--file', file, '--key', 'startedAt', '--value', '2026-12-17T10:00:00Z']);
-  run(JOURNAL, ['mark', '--file', file, '--key', 'migrationStartedAt', '--value', '2026-12-17T10:01:00Z']);
-  run(JOURNAL, ['mark', '--file', file, '--key', 'migrationFinishedAt', '--value', '2026-12-17T10:20:00Z']);
-  run(JOURNAL, ['mark', '--file', file, '--key', 'seedFinishedAt', '--value', '2026-12-17T10:25:00Z']);
+  run(JOURNAL, ['mark', '--file', file, '--key', 'startedAt', '--value', ts.startedAt]);
+  run(JOURNAL, ['mark', '--file', file, '--key', 'migrationStartedAt', '--value', ts.migrationStartedAt]);
+  run(JOURNAL, ['mark', '--file', file, '--key', 'migrationFinishedAt', '--value', ts.migrationFinishedAt]);
+  run(JOURNAL, ['mark', '--file', file, '--key', 'seedFinishedAt', '--value', ts.seedFinishedAt]);
   run(JOURNAL, ['fact', '--file', file, '--key', 'migrationCommandFamily', '--value', 'x']);
   run(JOURNAL, ['fact', '--file', file, '--key', 'seedCommandFamily', '--value', 'y']);
 }
@@ -158,13 +173,14 @@ function buildWitnessedJournal(file, pin) {
     entries.push(entry);
   };
   const machine = (kind) => ({ type: 'machine', kind, command: 'fixture', observed: {} });
-  add('startedAt', '2026-12-17T10:00:00Z', { type: 'operator-annotation' });
-  add('migrationStartedAt', '2026-12-17T10:01:00Z', { type: 'operator-annotation' });
-  add('migrationFinishedAt', '2026-12-17T10:20:00Z', { type: 'operator-annotation' });
-  add('seedFinishedAt', '2026-12-17T10:25:00Z', { type: 'operator-annotation' });
+  const ts = fixtureTimestamps();
+  add('startedAt', ts.startedAt, { type: 'operator-annotation' });
+  add('migrationStartedAt', ts.migrationStartedAt, { type: 'operator-annotation' });
+  add('migrationFinishedAt', ts.migrationFinishedAt, { type: 'operator-annotation' });
+  add('seedFinishedAt', ts.seedFinishedAt, { type: 'operator-annotation' });
   add('migrationCommandFamily', 'x', { type: 'operator-annotation' });
   add('seedCommandFamily', 'y', { type: 'operator-annotation' });
-  add('checkoutCleanAtStart', true, machine('checkout-clean'));
+  add('checkoutCleanAtStart', true, { type: 'machine', kind: 'checkout-clean', command: 'fixture', observed: { headSha: pin } });
   add('dbAbsentAtInit', true, machine('db-absent'));
   add('dbPresentAfterProvisioning', true, machine('db-present'));
   add('serverAppEnv', 'staging', machine('server-app-env'));
@@ -265,6 +281,85 @@ control('FM-C15', 'producer refuses prototype-pollution keys even in chain-valid
   assert(r.status !== 0, 'pollution key consumed by producer');
   assert(/prototype-pollution/.test(r.stderr), 'refusal does not name the pollution doctrine');
   assert({}.polluted === undefined, 'Object.prototype polluted during test');
+});
+
+// ---------- FM-V3/V4 + OBS-1 hardening controls ----------
+
+// rehash helper — after mutating entries, repair the chain so ONLY the
+// inspected behavior (not chain breakage) is under test
+function rehashChain(j) {
+  let prev = 'genesis';
+  for (const entry of j.entries) {
+    entry.prevEntryHash = prev;
+    entry.entryHash = crypto.createHash('sha256').update(JSON.stringify({
+      seq: entry.seq, key: entry.key, value: entry.value, recordedAt: entry.recordedAt,
+      prevEntryHash: entry.prevEntryHash, witness: entry.witness
+    })).digest('hex');
+    prev = entry.entryHash;
+  }
+}
+
+control('FM-C16', 'producer refuses checkout-clean witness bound to a different commit (FM-V3)', () => {
+  const f = path.join(scratch, 'c16.json');
+  buildWitnessedJournal(f, PIN_A);
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  for (const entry of j.entries) {
+    if (entry.key === 'checkoutCleanAtStart') entry.witness.observed = { headSha: PIN_B };
+  }
+  rehashChain(j);
+  fs.writeFileSync(f, JSON.stringify(j));
+  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c16-out')));
+  assert(r.status !== 0, 'cross-commit checkout witness accepted');
+  assert(/not the freeze pin/.test(r.stderr), `refusal does not name the pin binding: ${r.stderr.slice(0, 200)}`);
+});
+
+control('FM-C17', 'producer refuses fabrication-class timestamps — predating journal creation (FM-V4)', () => {
+  const f = path.join(scratch, 'c17.json');
+  buildWitnessedJournal(f, PIN_A);
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  for (const entry of j.entries) {
+    if (entry.key === 'startedAt') entry.value = '2020-01-01T00:00:00Z';
+  }
+  rehashChain(j);
+  fs.writeFileSync(f, JSON.stringify(j));
+  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c17-out')));
+  assert(r.status !== 0, 'ancient timestamp accepted');
+  assert(/fabrication/.test(r.stderr), 'refusal does not name the fabrication doctrine');
+});
+
+control('FM-C18', 'producer refuses fabrication-class future timestamps (FM-V4)', () => {
+  const f = path.join(scratch, 'c18.json');
+  buildWitnessedJournal(f, PIN_A);
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  for (const entry of j.entries) {
+    if (entry.key === 'seedFinishedAt') entry.value = new Date(Date.now() + 86400000).toISOString();
+  }
+  rehashChain(j);
+  fs.writeFileSync(f, JSON.stringify(j));
+  const r = run(PRODUCER, producerArgs(f, path.join(scratch, 'c18-out')));
+  assert(r.status !== 0, 'future timestamp accepted');
+  assert(/future/.test(r.stderr), 'refusal does not name the future-timestamp doctrine');
+});
+
+control('FM-C19', 'producer refuses scalar/artifact divergence — hash-equal but meaning-divergent (OBS-1)', () => {
+  const dir = path.join(scratch, 'c19');
+  fs.mkdirSync(dir, { recursive: true });
+  const f = path.join(dir, 'journal.json');
+  // real scan artifact reporting FAIL, journal witnessing PASS at its correct hash —
+  // bytes corroborate, meaning diverges: forgery class the hash alone cannot catch
+  const artifact = { schema: 'uat-harness-scan-evidence/1', result: 'fail', v1ImportCount: 3, forbiddenLiteralCount: 1, checksRun: [] };
+  fs.writeFileSync(path.join(dir, 'scan.json'), JSON.stringify(artifact));
+  const artifactSha = crypto.createHash('sha256').update(fs.readFileSync(path.join(dir, 'scan.json'))).digest('hex');
+  buildWitnessedJournal(f, PIN_A);
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  for (const entry of j.entries) {
+    if (entry.key === 'scans.harnessScanRef') entry.value = { path: 'scan.json', sha256: artifactSha };
+  }
+  rehashChain(j);
+  fs.writeFileSync(f, JSON.stringify(j));
+  const r = run(PRODUCER, producerArgs(f, path.join(dir, 'out')));
+  assert(r.status !== 0, 'divergent scalar/artifact pair accepted — forgery channel open');
+  assert(/diverges|forgery/.test(r.stderr), `refusal does not name the divergence doctrine: ${r.stderr.slice(0, 200)}`);
 });
 
 // ---------- summary ----------

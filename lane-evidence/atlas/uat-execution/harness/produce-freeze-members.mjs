@@ -150,8 +150,27 @@ if (journalRaw.dbName && journalRaw.dbName !== args.db) refuse(`journal dbName '
 for (const [ts, label] of [['startedAt', 'started'], ['migrationStartedAt', 'migration start'], ['migrationFinishedAt', 'migration finish'], ['seedFinishedAt', 'seed finish']]) {
   if (Number.isNaN(Date.parse(journal[ts]))) refuse(`journal.${ts} is not a parseable timestamp (${label})`);
 }
-if (!(Date.parse(journal.migrationStartedAt) <= Date.parse(journal.migrationFinishedAt) && Date.parse(journal.migrationFinishedAt) <= Date.parse(journal.seedFinishedAt))) {
-  refuse('journal provisioning timestamps out of order — migration start <= migration finish <= seed finish is required');
+if (!(Date.parse(journal.startedAt) <= Date.parse(journal.migrationStartedAt) && Date.parse(journal.migrationStartedAt) <= Date.parse(journal.migrationFinishedAt) && Date.parse(journal.migrationFinishedAt) <= Date.parse(journal.seedFinishedAt))) {
+  refuse('journal provisioning timestamps out of order — startedAt <= migration start <= migration finish <= seed finish is required (FM-V4: full ordering chain)');
+}
+// FM-V4: marks are operator-asserted; the cheap bound is the journal's own
+// lifetime — a timestamp outside the createdAt..production window is not a
+// mistake, it is fabrication. production-time bound is approximate (marks can
+// legitimately predate production by the run duration, bounded generously).
+if (journalRaw.createdAt && !Number.isNaN(Date.parse(journalRaw.createdAt))) {
+  const journalStart = Date.parse(journalRaw.createdAt);
+  for (const key of ['startedAt', 'migrationStartedAt', 'migrationFinishedAt', 'seedFinishedAt']) {
+    const ts = Date.parse(journal[key]);
+    // marks may precede createdAt only if the journal was initialized mid-run —
+    // the checklist inits before provisioning, so any mark predating journal
+    // creation at all is fabrication-class.
+    if (ts < journalStart - 5 * 60 * 1000) {
+      refuse(`journal.${key} predates journal creation by more than 5 minutes — timestamp outside the journal's lifetime is fabrication-class, not operator error (FM-V4)`);
+    }
+    if (ts > Date.now() + 5 * 60 * 1000) {
+      refuse(`journal.${key} is in the future — fabrication-class timestamp (FM-V4)`);
+    }
+  }
 }
 
 // FM-R2: certification-shaping facts must be machine-witnessed entries, never
@@ -164,6 +183,12 @@ function requireMachineWitness(key) {
   return journal[key];
 }
 const checkoutCleanWitnessed = requireMachineWitness('checkoutCleanAtStart');
+// FM-V3: the checkout-clean witness must bind the pin it observed — a clean
+// witness recorded on a different commit never certifies this run's start state.
+const checkoutWitnessObserved = journalWitness.checkoutCleanAtStart.observed || {};
+if (checkoutWitnessObserved.headSha && checkoutWitnessObserved.headSha !== args.pin) {
+  refuse(`checkout-clean witness observed headSha ${checkoutWitnessObserved.headSha} — not the freeze pin ${args.pin}: the witness belongs to a different commit and never certifies this run`);
+}
 const dbAbsentAtInit = requireMachineWitness('dbAbsentAtInit');
 const dbPresentAfterProvisioning = requireMachineWitness('dbPresentAfterProvisioning');
 const serverAppEnv = requireMachineWitness('serverAppEnv');
@@ -362,6 +387,22 @@ function buildWitnessedScans() {
       const actual = sha256(fs.readFileSync(found));
       if (actual !== ref.sha256) {
         refuse(`harness scan artifact hash mismatch — journal ref sha256 ${ref.sha256.slice(0, 12)} vs file ${actual.slice(0, 12)}: scan evidence does not corroborate the witnessed ref; forgery or substitution`);
+      }
+      // viktor OBS-1 hardening: hash agreement binds bytes but not meaning —
+      // parse the artifact and require scalar/artifact agreement, so a
+      // fabricated journal cannot pair a real artifact with divergent scalars.
+      try {
+        const artifactParsed = JSON.parse(fs.readFileSync(found, 'utf8'));
+        const mismatches = [];
+        if (artifactParsed.result !== scans.result) mismatches.push(`result artifact=${artifactParsed.result} journal=${scans.result}`);
+        if (artifactParsed.v1ImportCount !== scans.v1ImportCount) mismatches.push(`v1ImportCount artifact=${artifactParsed.v1ImportCount} journal=${scans.v1ImportCount}`);
+        if (artifactParsed.forbiddenLiteralCount !== scans.forbiddenLiteralCount) mismatches.push(`forbiddenLiteralCount artifact=${artifactParsed.forbiddenLiteralCount} journal=${scans.forbiddenLiteralCount}`);
+        if (mismatches.length) {
+          refuse(`harness scan artifact content diverges from witnessed scalars (${mismatches[0]}) — scalar/artifact disagreement is forgery-class`);
+        }
+      } catch (e) {
+        if (e.message && e.message.includes('diverges')) throw e;
+        refuse(`harness scan artifact does not parse as scan evidence — corroboration impossible, fail closed`);
       }
     } else {
       console.error(`WARNING: harness scan artifact '${ref.path}' not resolvable at member production — hash corroboration deferred to the validator's artifact recompute`);
