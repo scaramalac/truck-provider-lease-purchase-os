@@ -22,3 +22,13 @@ Requested corrective on the disposable synthetic preview host only:
 Boundary: this is disposable synthetic preview remediation only. It is not a product patch, not production authorization, and not batch/freeze-scope evasion.
 
 Direct cloud messaging to CTO remains HTTP 403 from Noe/Pluto/Security; this file is the durable injection path.
+
+## 22:18 UTC Noe live recheck / schema-drift discriminator sharpened
+
+Authenticated live recheck still fails exactly:
+
+- `/operating-kpis`: hard error, reference `276377625`
+- `/settlements`: hard error, reference `3272371285`
+- `/dashboard`, `/profitability`, `/contractors`, `/escrow-reserves`, `/reports`: render
+
+Additional discriminator: `/dashboard` successfully queries base `settlement_statements`, `contractor_disputes`, `escrow_accounts`, and `kpi_snapshots`. The failing pages query newer columns introduced later in migration lineage, including `kpi_snapshots.cohort_key` and `contractor_disputes.non_retaliation_status` from `0050_kpi_governance_workflow_notifications.sql`, `kpi_alert_events.row_version` from `0241_admin_row_version_optimistic_concurrency.sql`, and `settlement_lines.floor_deferral_id`/`waterfall_tier` from `0242_protected_floor_waterfall.sql`. This strengthens preview-DB transcript drift as the leading diagnosis and makes manual column patching inappropriate: run the canonical migration chain or reset/recreate the disposable synthetic DB.
