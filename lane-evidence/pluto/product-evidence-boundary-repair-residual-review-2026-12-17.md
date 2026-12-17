@@ -1407,3 +1407,55 @@ Required narrowing before batch reliance:
 ### Batch conclusion
 
 Do not include v16 in the batch as written. v17 can be a narrow semantic-containment correction over v16 rather than a redesign. If v17 closes the three containment repros with positive controls while preserving the exact v15 closures and the 6-collector-only baseline, it will be a credible batch candidate subject to the required second independent PASS.
+
+## Scanner v17 scoped review — artifact `3e5d62e4c04fc757265af39d18ce16f990fbc63d6c568e468863e2323d2721cd`
+
+**Verdict: FAIL for batch inclusion because scanner execution can fail open on Windows/entrypoint mismatch; grammar containment probes otherwise pass.** This is a scoped review, not a full v17 cycle, because Noe disclosed the independent execution-shape defect while review was in progress and is preparing v18.
+
+### Baseline and grammar controls reproduced
+
+```text
+patch sha256: 3e5d62e4c04fc757265af39d18ce16f990fbc63d6c568e468863e2323d2721cd
+git apply --check: exit 0 on current integration content
+npm run scan:evidence-dependencies on Linux: exit 1, schema product-evidence-dependency-scan/v17, exactly 6 findings
+all 6 findings: scripts/integrated-validation-collect.ts lines 86, 206, 222x2, 297, 328
+focused scanner vitest: 37/37 pass
+```
+
+Independent controls:
+
+```text
+readFileSync('../outside-validation-input.json') — detected
+readFileSync(path.resolve(process.cwd(), '../outside-validation-input.json')) — detected
+readFileSync(path.join(os.tmpdir(), 'fixed-shared-validation-input.json')) — detected
+require('node:process') + Reflect.get — detected
+eval('process') + Reflect.get — detected
+unique mkdtempSync arrangement-root read — clean, as intended
+```
+
+The v16 semantic-containment residuals therefore appear closed at grammar level in this Linux probe set.
+
+### Independent execution-shape defect confirmed statically
+
+v17 still uses:
+
+```ts
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+  main();
+}
+```
+
+`new URL(import.meta.url).pathname` is not a cross-platform file path. For example, Node evaluates `new URL('file:///C:/repo/scripts/x.ts').pathname` as `/C:/repo/scripts/x.ts`; a Windows `process.argv[1]` is `C:\...`-shaped and will not resolve equal. URL percent-encoding can also mismatch on paths containing spaces or non-ASCII characters. If the comparison fails, `main()` never runs: no scan, no schema output, no nonzero exit. That is a fail-open scanner execution shape independent of grammar correctness.
+
+The scanner also lacks an execution witness proving scan root, source-file count, and schema emission on every invocation. A green/successful scanner step therefore does not yet prove the scanner actually scanned the intended tree on every platform.
+
+### v18 minimum
+
+v18 must preserve the v17 grammar closures and:
+
+1. use `fileURLToPath(import.meta.url)` for entrypoint identity;
+2. emit schema/scan-root/files-scanned/finding-count on every execution;
+3. fail nonzero if zero source files are scanned;
+4. include positive controls that entrypoint mismatch cannot silently succeed and that percent-encoded paths resolve to real filesystem paths.
+
+v17 should not be batch-included; v18 is the correct review target.
