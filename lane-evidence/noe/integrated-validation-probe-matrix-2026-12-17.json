@@ -95,8 +95,8 @@
       "class": "finance-invariant",
       "required": true,
       "positiveControl": "contractor-owned reserve/escrow funds remain liabilities; lawful payment/disbursement and interest exact-retry serialize without overpayment or overdraft",
-      "negativeControl": "carrier-revenue/equipment-funding misuse, overpayment/overdraft, changed-parameter idempotency conflict, refund deadline violation, or reserve-account type confusion fails closed; deterministic posting_batches collision must prove the database-backstop catch actually fires after migration 0248",
-      "liveCatalogRequirement": "posting_batches_source_unique exists with expected columns after migration 0248 and deterministic collision observes the application catch firing",
+      "negativeControl": "carrier-revenue/equipment-funding misuse, overpayment/overdraft, changed-parameter idempotency conflict, refund deadline violation, or reserve-account type confusion fails closed; deterministic posting_batches collision must prove the database-backstop catch actually fires after migration 0248 renames the real auto-generated constraint to canonical posting_batches_source_unique",
+      "liveCatalogRequirement": "migration 0248 must rename the actual PostgreSQL-generated constraint to canonical posting_batches_source_unique without changing key semantics; live catalog must prove that canonical name/columns and deterministic collision must observe the existing application catch firing. The catch must not be rewritten to the auto-generated PostgreSQL name",
       "artifactKey": "escrowReserveIntegrity"
     },
     {
