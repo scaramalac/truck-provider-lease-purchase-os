@@ -25,7 +25,8 @@ for (let i = 2; i < process.argv.length; i += 1) {
 const REPO = resolve(args.get('repo') ?? process.cwd());
 const BRANCH = args.get('branch') ?? 'devin/phase11-ancillary-election-consent';
 const HOURS = Number(args.get('hours') ?? 24);
-const V5_DOCS = resolve(args.get('v5-docs') ?? process.env.V5_DOCS_DIR ?? 'C:/Users/scara/v5-docs');
+const v5DocsInput = args.get('v5-docs') ?? process.env.V5_DOCS_DIR ?? null;
+const V5_DOCS = v5DocsInput ? resolve(v5DocsInput) : null;
 const OUT_DIR = args.get('out') ? resolve(args.get('out')) : join(REPO, 'lane-evidence/metric/daily-reports');
 const STDOUT = args.has('stdout');
 const NO_FETCH = args.has('no-fetch');
@@ -162,17 +163,17 @@ if (existsSync(ctoDirPath)) {
 // --- Section: CO register — titles + phases from v5-docs (titles/numbers only)
 // README carries the authoritative "- CO NN: Title — phases ..." lines for
 // CO01-10; files CO11-20 declare "Affected ... phases:" in their headers.
-const coDir = join(V5_DOCS, 'change-orders');
+const coDir = V5_DOCS ? join(V5_DOCS, 'change-orders') : null;
 const readmeMeta = new Map();
-const readmePath = join(coDir, 'README.md');
-if (existsSync(readmePath)) {
+const readmePath = coDir ? join(coDir, 'README.md') : null;
+if (readmePath && existsSync(readmePath)) {
   for (const line of readFileSync(readmePath, 'utf8').split('\n')) {
     const m = line.match(/CO\s*0*(\d+):\s*(.+?)\s*[—-]\s*phases?\s+([\d,\s–-]+)/i);
     if (m) readmeMeta.set(`CO${m[1].padStart(2, '0')}`, { title: m[2].trim(), phases: m[3].trim().replace(/\s+/g, ' ') });
   }
 }
 const coRows = [];
-if (existsSync(coDir)) {
+if (coDir && existsSync(coDir)) {
   for (const f of readdirSync(coDir).filter((f) => /^CO_\d+\.md$/i.test(f)).sort()) {
     const text = readFileSync(join(coDir, f), 'utf8');
     const num = `CO${f.match(/\d+/)[0].padStart(2, '0')}`;
@@ -253,7 +254,7 @@ for (const g of GATE_TABLE) {
 }
 md.push('');
 md.push('## 5. Change orders (CO01–20)');
-md.push(`- Register source: \`${join(V5_DOCS, 'change-orders')}\` (${coRows.length} orders found)`);
+md.push(`- Register source: \`${coDir ?? 'not configured'}\` (${coRows.length} orders found)`);
 md.push('- *No authoritative CO status register exists yet — mentions are commit-evidence signals, not completion claims.*');
 md.push('| CO | Title | Affected phases | Window mentions |');
 md.push('|---|---|---|---|');
