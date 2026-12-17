@@ -1,11 +1,10 @@
-# SWARM BOT early warnings — current (2026-12-17T08:12:13.029Z)
+# SWARM BOT early warnings — current (2026-12-17T08:17:49.171Z)
 
-Fleet alerts: **0**; lane alerts: **2**; freeze alerts: **9**.
+Fleet alerts: **0**; lane alerts: **1**; freeze alerts: **9**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | gino | idle | 20m | showy-viola | Probe-matrix/stem-identity corroboration | 2026-12-17T07:52:06.000Z |
-| critical | security-reviewer | no-signal | 1h 37m | cloud/evidence-only | Security review/verdict relay | never observed |
+| critical | security-reviewer | no-signal | 1h 42m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **critical** de97367 touched product-runtime-touch during active freeze without detected ratification: release-tester: first real probe executors — provenance, surface separation, harness input presence

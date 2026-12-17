@@ -37,3 +37,6 @@
 
 ## 2026-12-17T08:12:13.029Z
 - WARNING: `gino` entered idle (was active), age 20m, last activity 2026-12-17T07:52:06.000Z; assignment: Probe-matrix/stem-identity corroboration
+
+## 2026-12-17T08:17:49.171Z
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
