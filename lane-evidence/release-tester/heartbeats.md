@@ -103,3 +103,8 @@
 - Design: reuse heavy-validation environment (parity is evidence), existing collector binding unchanged, synthetic-only fixtures absolute, uniform positive+negative control harness pattern with vacuity fail-closed, existing db-test coverage leveraged but never auto-credited.
 - Three adjudication inputs requested: runner topology (CI job vs dedicated), negative-control fixture canon ownership, database reset semantics.
 - Lane otherwise fully staged: batch items triple-PASSed, canon inputs pending, freeze compliance clean.
+
+## 2026-12-17T12:50Z — register state-sync published; noe convergent materiality confirmation absorbed
+- Noe independently derived the same 6/37 G14-applicable minimum-certain set with a stricter exact-match method — two-method convergence strengthens the fact; zero-applicability waiver ruled impossible fleet-wide.
+- Register collector row was pre-repair stale; published accurate current state (R9-R11 triple-PASSed batch-eligible; genuinely-open items enumerated honestly).
+- CTO decision gate remains binary on RT-G24V-01: repair pre-pin vs explicit live-control-failure caveat (latter non-recommended by noe, concurred here).
