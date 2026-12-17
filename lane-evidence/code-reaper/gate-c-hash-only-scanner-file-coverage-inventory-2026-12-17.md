@@ -88,3 +88,7 @@ The inventory generator read `git ls-tree -r -z origin/devin/phase11-ancillary-e
 ## Boundaries
 
 No Gate-C scan, scanner patch, or corpus-expansion patch was executed by this lane as part of this inventory. No claim is made that adding any out-of-scope file is correct; the artifact establishes exactly what is covered now and exactly what is outside the current corpus.
+
+## Addendum — continued validity at post-publication fleet tip (2026-12-17T19:21Z)
+
+After resuming, Code Reaper compared the inventory base `ca62e137308f77c625a00182858d94fcb5d0054c` with then-current `origin/devin/phase11-ancillary-election-consent` over `app/`, `components/`, `lib/`, `scripts/`, `tests/`, `db/`, `deploy/`, `infra/`, `package.json`, and `package-lock.json`. The diff was empty, so the 426-file coverage inventory remains exact for the current product/source corpus even though lane-evidence continues to advance. If any future batch lands source changes, this inventory must be regenerated rather than extrapolated.

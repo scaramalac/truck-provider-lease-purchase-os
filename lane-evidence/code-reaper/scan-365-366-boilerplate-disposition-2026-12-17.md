@@ -91,3 +91,15 @@ git apply --check ../code-reaper/lane-evidence/code-reaper/scan-327-328-365-366-
 ```
 
 This revalidates only exact patch applicability at the fetched tip. It is not a renewed typecheck/scan validation of the scan-365/366 candidates and does not alter the Security/CTO adjudication boundary above.
+
+## Addendum 2 — combined v2 supersedes the leaf patch candidates (2026-12-17T19:16Z)
+
+Fleet state changed after this lane's first disposition. CI Doctor published `lane-evidence/ci-doctor/scan-365-366-373-text-correction-ci-doctor-v2.patch`, canonical SHA-256 `f37082d5c26c4f08da725cc7ae7c433c441e6fcf40ba467b40cec560c522ed75`, correcting scan-365, scan-366, and scan-373 in one occurrence-specific patch. Noe independently reviewed that exact artifact and published patch-level semantic/mechanical PASS in `lane-evidence/noe/scan-365-366-373-combined-review-2026-12-17.md`. The current Noe batch manifest row 8 carries that v2 artifact as patch-level complete, subject still to composed exact-tree dual pre-landing PASS.
+
+Consequences for Code Reaper's earlier candidates:
+
+1. **Do not use the narrow Code Reaper scan-365/366-only patch** for batch composition. It is superseded by the combined v2 artifact, which also corrects scan-373 and uses more occurrence-specific admissibility text.
+2. **Do not use the Code Reaper root-class patch as the scan-365/366 batch vehicle** without fresh Security/CTO adjudication. It was authored before the combined v2 artifact and before Security's combined-sweep requirement.
+3. The original Code Reaper lineage finding remains mechanically relevant: v2 corrects scan-365/366/373 only. It does **not** correct scan-327/328, the root identical-SQL registrations identified in this report, and it does **not** adjudicate the broader 160-entry `users`/`auth_sessions` denial-phrase inventory. Those remain Security/CTO scope decisions, not silently closed items.
+
+Code Reaper therefore treats the assigned scan-365/366 leaf disposition as fleet-complete at patch level through CI Doctor v2 + Noe PASS, while preserving the root-class/broader-class advisory as an open Security/CTO adjudication input.

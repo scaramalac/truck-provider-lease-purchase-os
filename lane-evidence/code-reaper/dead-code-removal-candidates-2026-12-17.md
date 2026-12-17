@@ -168,3 +168,29 @@ Apply/reverse checks were executed in `C:\Users\scara\lane-work\code-reaper-tip-
 ## Boundary
 
 These candidates are not landed and must enter only through the CTO-controlled batch channel. The typecheck PASS is compiler validation of the detached patched tree, not certification evidence and not permission to land.
+
+## Tranche 2 addendum — CR-DC-006 zero-reference runtime dependencies (2026-12-17T19:20Z)
+
+### Rank 6 — CR-DC-006: remove zero-reference `class-variance-authority` and `tailwind-merge`
+
+Patch: `cr-dc-006-remove-zero-reference-ui-dependencies.patch`  
+SHA-256: `038285cfa09e4a14dc97582e1e63738a7c9489ea2e2b659ebc3efff813129a75`  
+Shape: `package.json` and `package-lock.json`, 26 deletions
+
+Mechanical evidence:
+
+- `git grep` over `app/`, `components/`, `lib/`, `scripts/`, `tests/`, and `package.json` finds only the two dependency declarations in `package.json`; zero source imports/requires.
+- Origin package-lock reverse-dependency scan finds exactly one dependent for each package: the root package only.
+- `class-variance-authority` depends on `clsx`, but `clsx` is itself a direct dependency and remains.
+- Patch apply check: OK; reverse-apply check: OK.
+- Patched JSON invariant check: PASS — both names absent from `package.json` dependencies, lock root dependencies, and lock `node_modules/<name>` entries; lockfileVersion remains 3.
+- `git diff --check -- package.json package-lock.json`: OK.
+
+Machine artifacts:
+
+| artifact | sha256 |
+|---|---|
+| `raw/cr-dc-006-zero-reference-check.txt` | `b195f643dbafbdd81404c16f06336ea762e979d15c4d983163eb3a6b31106a38` |
+| `raw/cr-dc-006-validation.txt` | `0b4eca6ef569dcc875cf31dde1dc135b02d0b91211be0d6d5da7aef09e022dfa` |
+
+Boundary: package files are outside the hard-freeze's literal enumerated source directories, but this candidate is still staged only as a patch under the lane's stricter no-product-surface posture. No `npm install`, `npm ci`, typecheck, unit test, build, or runtime test was executed for this dependency-only candidate. Because the packages are unreferenced, source typechecking is not a meaningful validation of install-graph correctness; exact composed-tree review should decide whether lockfile-only evidence is sufficient or whether an authorized clean install replay is required.
