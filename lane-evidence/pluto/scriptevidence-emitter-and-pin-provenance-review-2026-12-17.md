@@ -220,3 +220,15 @@ Required SE-R3 closure addition: package builder containment/validation, determi
 ### Boundary scanner path traversal reproduced at `29ed3e2`
 
 `scan-package-boundary.mjs` also accepts an unchecked `--run-id` and interpolates it directly into report/output filenames. With `--run-id ../../../../outside`, the scanner exited 0 and wrote `outside.json` outside the package root. Run identity must be validated as a lowercase UUID (or otherwise strictly constrained) before path construction, and output paths must be contained within the package root. This is the same fail-closed evidence-boundary class as the freeze-package driver traversal and remains open.
+
+## Repair-design input for SE-R3 closure
+
+Minimum closure shape for the next Atlas batch:
+
+1. **Identity validation before path construction:** validate `--run-id` as lowercase UUID (or the exact canonical run-id grammar) and validate driver/evidence identifiers as names, never paths. Reject `.`/dot-segments, separators, absolute paths, drive/UNC forms, backslashes, and empty names before constructing any output path.
+2. **Contained atomic emission:** normalize every package/report output path, prove containment under the package root, write to a run-unique staging directory, and rename into place only after complete assembly. Refusal/crash must leave zero certification-looking bytes at the final output location; preexisting nonempty output must fail closed.
+3. **Artifact identity resolution:** prefer hash-bound refs for every copied artifact. If compatibility requires unhashbound refs, resolution must fail closed on zero or multiple candidates; it must never choose by mutable mtime. The selected candidate's canonical relative path, size, and recomputed hash must be recorded, and post-copy hashes must match.
+4. **Canon-verifiable aggregate proof:** the evidence note must include or reference a bundle-contained machine manifest sufficient to recompute the claimed record/artifact/assertion counts; aggregate counts are not independent evidence when only described in prose.
+5. **Positive controls at the exact repair revision:** traversal driver, traversal run-id, ambiguous artifact, missing evidence, malformed evidence-file path, and preexisting output must fail closed; a valid baseline must pass; both acceptance and failure proofs must be canon-contained and hash-bound.
+
+These requirements are evidence-packaging integrity controls, not product behavior changes.
