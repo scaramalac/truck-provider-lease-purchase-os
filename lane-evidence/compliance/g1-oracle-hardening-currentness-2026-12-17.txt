@@ -1,0 +1,31 @@
+# Compliance G1/oracle hardening currentness evidence
+generated_utc: 2026-12-17T10:34:43Z
+reviewed_head: ea74ed56710fc738efc3c25a7426c741d7aec591
+
+## command 1: contract-generation controlled scope diff from remediation-spec baseline
+git diff --name-status 6d23280f225b8438ed6e386be75b93fcd85ecf16..ea74ed56710fc738efc3c25a7426c741d7aec591 -- lib/contracts lib/actions/legal-workflow.ts app/(authenticated)/lease-agreements legal-package lib/legal-workflow lib/finance/equipment-group.ts lib/actions/lifecycle.ts
+
+# end command 1 output; no path lines means no controlled scope changes
+
+## command 2: controlled legal-package scope diff from Illinois/V5 baseline
+git diff --name-status dff7e6a8d86a0cbadf34e51e8a36033f222a3533..ea74ed56710fc738efc3c25a7426c741d7aec591 -- legal-package scripts/generate-legal-package-documents.ts scripts/validate-legal-package.ts lib/legal-package.ts tests/unit/legal-parity.test.ts
+
+# end command 2 output; no path lines means no controlled scope changes
+
+## command 3: C-1/C-2/C-2A/H-0 implementation-code surface scan
+git diff --name-status 6d23280f225b8438ed6e386be75b93fcd85ecf16..ea74ed56710fc738efc3c25a7426c741d7aec591 -- lib/contracts lib/actions/contracts.ts lib/actions/legal-workflow.ts app/(authenticated)/lease-agreements tests/unit/contract-generation.test.ts
+
+# end command 3 output; no path lines means no controlled scope changes
+
+## command 4: hybrid docs diff since compliance canon-review head on integration
+git diff --name-status 489bf1d5c299299bc5efb02e413ccd1f6cef7038..ea74ed56710fc738efc3c25a7426c741d7aec591 -- docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md docs/HYBRID_OPERATING_MODEL_IMPLEMENTATION_PLAN.md
+
+# end command 4 output; no path lines means no controlled scope changes
+
+## command 5: V5 fixture harness/helper diff since fixture canon-review head
+git diff --name-status 29b0792397e0fca6358b0bea9079cf65dec1d89a..ea74ed56710fc738efc3c25a7426c741d7aec591 -- tests/helpers/v5-golden-fixtures.ts tests/unit/v5-golden-fixture-harness.test.ts scripts/validate-v5-reference-fixtures.ts
+
+# end command 5 output; no path lines means no controlled scope changes
+
+note: v0.3 hybrid docs exist only on off-integration candidate branch devin/g1-domain-contract-v02-hardening at a888272018ffe7f72ad741db603ed6e5ac4e1070; integration docs remain unchanged.
+mechanical_scan_exit: 0

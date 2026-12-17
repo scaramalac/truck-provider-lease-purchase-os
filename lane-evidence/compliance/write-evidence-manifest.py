@@ -62,6 +62,12 @@ lines = [
     f"hybrid-domain canon scan observed exit code: {read_exit('hybrid-domain-canon-scan-exit.txt')}",
     'hybrid operating-model canon review validation command: python lane-evidence/compliance/validate-hybrid-operating-model-canon-review.py > lane-evidence/compliance/hybrid-operating-model-canon-review-validation.txt 2> lane-evidence/compliance/hybrid-operating-model-canon-review-validation-stderr.txt',
     f"hybrid operating-model canon review validation observed exit code: {read_exit('hybrid-operating-model-canon-review-validation-exit.txt')}",
+    'g1/oracle hardening currentness command series: recorded with exact commands in lane-evidence/compliance/g1-oracle-hardening-currentness-2026-12-17.txt',
+    f"g1/oracle hardening currentness observed exit code: {read_exit('g1-oracle-hardening-currentness-exit.txt')}",
+    'g1/oracle hardening canon probe command: python lane-evidence/compliance/probe-g1-oracle-hardening-canon.py > lane-evidence/compliance/g1-oracle-hardening-canon-probe-run.txt 2> lane-evidence/compliance/g1-oracle-hardening-canon-probe-stderr.txt',
+    f"g1/oracle hardening canon probe observed exit code: {read_exit('g1-oracle-hardening-canon-probe-exit.txt')}",
+    'g1/oracle hardening review validation command: python lane-evidence/compliance/validate-g1-dom00-oracle-hardening-review.py > lane-evidence/compliance/g1-dom00-oracle-hardening-review-validation-run.txt 2> lane-evidence/compliance/g1-dom00-oracle-hardening-review-validation-stderr-run.txt',
+    f"g1/oracle hardening review validation observed exit code: {read_exit('g1-dom00-oracle-hardening-review-validation-exit.txt')}",
     'note: database-backed protected-floor/reconciliation suites are excerpted as source evidence but were not executed by this audit-only lane because they require fixture database mutation.',
     '',
 ]
