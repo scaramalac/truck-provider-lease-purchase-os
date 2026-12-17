@@ -337,3 +337,11 @@
 - RESOLVED: `pat` returned to active (was idle); assignment: V5 conformance review
 - RESOLVED: `pluto` returned to active (was idle); assignment: Independent review/probing; relay path to CTO while direct writes 403
 - WARNING: `pr-shepherd` entered idle (was active), age 22m, last activity 2026-12-17T12:05:31.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+
+## 2026-12-17T12:33:37.740Z
+- WARNING: `devin-coach` entered idle (was active), age 20m, last activity 2026-12-17T12:13:14.000Z; assignment: unknown
+- RESOLVED: `gino` returned to active (was idle); assignment: Probe-matrix/stem-identity corroboration
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- WARNING: `pablo` entered idle (was active), age 21m, last activity 2026-12-17T12:12:04.000Z; assignment: unknown
+- RESOLVED: `pr-shepherd` returned to active (was idle); assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `rob` entered idle (was active), age 20m, last activity 2026-12-17T12:12:42.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
