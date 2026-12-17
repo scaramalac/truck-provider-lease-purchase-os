@@ -12,21 +12,21 @@ Status: living traceability baseline. “Planned” items are not represented as
 | Configurable deterministic 0–100 scoring | `lib/performance/scoring.ts`, policy versions, metric definitions | exact unit tests A/B/boundaries passing | foundation implemented |
 | Seven categories and detailed metric allocations | `defaultPerformanceMetricDefinitions` and policy-version schema | unit tests passing | foundation implemented |
 | Exposure normalization and thresholds | exposure records and `calculateMetric`/`weightedEventTotal` | unit tests passing | foundation implemented |
-| FMCSA roadside inspection/violation intelligence | inspection/violation tables and workflows | database/browser tests | planned |
+| FMCSA roadside inspection/violation intelligence | `/performance/operations` inspection/violation register, DataQs/disposition/corrective-action workflow, deduplicated canonical evidence | browser workflow regression passing | implemented in synthetic UI |
 | Official/internal methodology separation | methodology source/version fields and labels | unit/text tests | planned |
 | Safety ceilings/qualification gates | safety-gate table, exact DB ceiling mapping and score cap logic | unit/database tests passing | foundation implemented |
 | ELD/GPS/telematics normalization architecture | telematics source/event tables, ingestion logs, CSV validation helpers | duplicate/outage/privacy tests passing | foundation implemented |
 | No off-duty unnecessary location collection | schema avoids precise off-duty coordinates; ingestion rejects prohibited location detail | ingestion unit test passing | foundation implemented |
 | Flatbed cargo securement and protected defect reporting | compliance requirements/events and protected exclusions | regression example G unit/schema tests passing | foundation implemented |
-| Availability/time-off separation | availability records, excluded statuses | regression example C unit/pipeline tests passing | implemented in synthetic pipeline |
-| Load offers/commitments/refusals | load-offer table and outcome attribution | regression example D unit/pipeline tests passing | implemented in synthetic pipeline |
-| Complaint investigation | complaint table with substantiation/attribution constraints | unverified-allegation database test passing | foundation implemented; management workflow pending |
-| Equipment stewardship/preventability | equipment incident workflow/exclusions | regression example G unit/schema/pipeline tests passing | foundation implemented |
+| Availability/time-off separation | availability records plus operations utilization summary/exclusion visibility | pipeline/browser tests passing | implemented in synthetic UI |
+| Load offers/commitments/refusals | load-offer table plus operations outcome/responsibility workflow; protected refusals cannot become attributable failures | pipeline/browser tests passing | implemented in synthetic UI |
+| Complaint investigation | complaint table plus `/performance/operations` investigation/resolution workflow | database/browser tests passing | implemented in synthetic UI |
+| Equipment stewardship/preventability | `/performance/operations` adjudication workflow with mandatory exclusion categories | schema/browser tests passing | implemented in synthetic UI |
 | Revenue/productivity integration | existing freight/settlement data plus opportunity-adjusted targets | financial reconciliation tests | planned |
 | Financial obligation analytics | obligation records and scoring exclusions; authoritative settlement linkage pending | deferral/dispute/exclusion schema tests passing | foundation implemented |
 | No automated credit underwriting/financial punishment | hard product rule, schema exclusions, UI warnings | schema/unit/browser text regression passing | implemented as restriction; adversarial expansion pending |
-| Mobile application compliance | compliance requirement/record tables and portal obligations | mobile browser tests | planned |
-| Restricted PSP/MVR/qualification workspace | management-only restricted tables/permissions/access logs | security/RLS tests | planned |
+| Mobile application compliance | compliance requirement/record tables plus operations verification workflow | seed/browser tests passing | implemented in synthetic UI |
+| Restricted PSP/MVR/qualification workspace | `/performance/screening`, `performance.screening.review`, management-only RLS, purpose-limited access logs, no raw PSP/MVR storage | browser/schema tests passing | implemented in synthetic UI |
 | Professional conduct objective evidence | canonical event/adjudication provisions | vague-label/authorization tests | planned |
 | Rolling periods, recency and immutable snapshots | snapshot/policy schema, immutable triggers, recency engine | mutation/immutability tests passing | foundation implemented |
 | Data confidence, coverage and bounds | data-quality fields, metric-level coverage and metric results | outage/missing-data tests passing | implemented in synthetic pipeline |

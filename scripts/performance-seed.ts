@@ -265,6 +265,8 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
   const canonicalRows: unknown[][] = [];
   const telematicsRows: unknown[][] = [];
   const availabilityRows: unknown[][] = [];
+  const complianceRecordRows: unknown[][] = [];
+  const complaintRows: unknown[][] = [];
 
   const pushObservation = (
     subjectType: 'driver' | 'contractor',
@@ -383,11 +385,44 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
       if (contractorIndexNumber === 7 && monthIndex === 4) {
         canonicalRows.push([organizationId, contractorId, drivers[0]?.driverId ?? null, null, `SYN-P10-PROTECTED-${contractorIndexNumber}-${period.label}`, 'unsafe_load_refusal', 'protected', `${period.start}T09:00:00Z`, null, null, 'minor', 1, 'protected_or_excluded', 0, 'not_applicable', 'not_applicable', 'none', false, 'PROTECTED_SAFETY_REFUSAL', 'Synthetic protected unsafe-load refusal; no adverse scoring', '{}', true]);
       }
-      if ((contractorIndexNumber === 1 || contractorIndexNumber === 2) && monthIndex === 10) {
-        telematicsRows.push([organizationId, contractorId, drivers[0]?.driverId ?? null, null, null, 'synthetic-telematics', `SYN-TEL-SPEED-${contractorIndexNumber}`, `${period.start}T15:30:00Z`, 'speeding', 'moderate', 8, 300, 65, 73, 'verified', 12, 'driving', 'synthetic highway segment', 'complete', '{}', true]);
+      if (!inactiveNew) {
+        if ((contractorIndexNumber + monthIndex) % 3 === 0) {
+          telematicsRows.push([organizationId, contractorId, drivers[0]?.driverId ?? null, null, null, 'synthetic-telematics', `SYN-TEL-HB-${contractorIndexNumber}-${period.label}`, `${period.start}T11:20:00Z`, 'harsh_braking', profile.telematicsRate > 4 ? 'serious' : 'minor', profile.telematicsRate, 4, null, null, 'unverified', 18, 'driving', 'synthetic highway segment', missingTelematics ? 'outage' : 'complete', JSON.stringify({ providerThreshold: 'synthetic fixture threshold; not a provider-certified threshold' }), true]);
+        }
+        if (profile.speedingRate > 1 || (contractorIndexNumber === 1 && monthIndex === 10)) {
+          telematicsRows.push([organizationId, contractorId, drivers[0]?.driverId ?? null, null, null, 'synthetic-telematics', `SYN-TEL-SP-${contractorIndexNumber}-${period.label}`, `${period.start}T15:30:00Z`, 'speeding', profile.speedingRate > 4 ? 'serious' : 'moderate', Math.min(16, Math.max(5, profile.speedingRate + 5)), 180, 65, 65 + Math.min(16, Math.max(5, profile.speedingRate + 5)), 'verified', 12, 'driving', 'synthetic highway segment', missingTelematics ? 'outage' : 'complete', '{}', true]);
+        }
+        for (const requirement of [
+          ['REQ-DAILY-TRACTOR', 8],
+          ['REQ-DAILY-TRAILER', 8],
+          ['REQ-CARGO-SECUREMENT', 16],
+          ['REQ-LOAD-DOCUMENTS', 40]
+        ] as const) {
+          const miss = contractorIndexNumber === 2 || contractorIndexNumber === 16 ? (monthIndex + requirement[0].length) % 7 === 0 : false;
+          const late = !miss && (contractorIndexNumber + monthIndex + requirement[0].length) % 11 === 0;
+          const outage = missingTelematics && requirement[0] === 'REQ-DAILY-TRACTOR';
+          complianceRecordRows.push([organizationId, contractorId, drivers[0]?.driverId ?? null, requirement[0], `${period.end}T18:00:00Z`, outage || miss ? null : `${period.end}T16:00:00Z`, outage ? 'system_outage' : miss ? 'missed' : late ? 'completed_late' : 'completed_on_time', outage ? 'synthetic mobile/provider outage; excluded' : null, outage ? 'outage' : 'available', outage ? 'unverified' : 'verified', miss || late, true]);
+        }
+        if ([2,9,15,16].includes(contractorIndexNumber) && monthIndex % 3 === 0) {
+          const byContractor = contractorIndexNumber === 9;
+          complaintRows.push([organizationId, contractorId, drivers[0]?.driverId ?? null, null, byContractor ? 'by_contractor' : 'against_contractor', byContractor ? 'contractor' : 'synthetic broker', `SYN-SHIP-${contractorIndexNumber}-${period.label}`, period.end, byContractor ? 'protected_payment_dispute' : 'communication', byContractor ? 'synthetic contractor complaint about settlement deduction evidence' : 'synthetic service communication allegation requiring investigation', 'synthetic allegation details; not automatic proof', null, byContractor ? 'not_applicable' : 'unresolved', byContractor ? 'open' : contractorIndexNumber === 2 ? 'substantiated' : 'disputed', contractorIndexNumber === 2 ? 'moderate' : 'minor', null, null, 'none', !byContractor && contractorIndexNumber === 2, true]);
+        }
       }
     }
   }
+
+  await batchInsert(db, 'performance_compliance_requirements', ['organization_id','requirement_code','title','category','applicable_population','policy_reference','effective_from','required'], [
+    [organizationId,'REQ-DAILY-TRACTOR','Daily tractor inspection','tractor_inspection','all','synthetic flatbed compliance policy','2025-12-01',true],
+    [organizationId,'REQ-DAILY-TRAILER','Daily trailer inspection','trailer_inspection','all','synthetic flatbed compliance policy','2025-12-01',true],
+    [organizationId,'REQ-CARGO-SECUREMENT','Cargo securement verification','cargo_securement','all','49 CFR 392.9 / Part 393 informed synthetic policy','2025-12-01',true],
+    [organizationId,'REQ-LOAD-DOCUMENTS','Required load documentation','shipment_documentation','all','synthetic documentation policy','2025-12-01',true]
+  ], 10);
+  const requirementRows = await db.query<{ id: string; requirement_code: string }>(`select id,requirement_code from performance_compliance_requirements where organization_id=$1`, [organizationId]);
+  const requirementIdByCode = new Map(requirementRows.rows.map((row) => [row.requirement_code, row.id]));
+  const complianceInsertRows = complianceRecordRows.map((row) => {
+    const [org, contractor, driver, requirementCode, dueAt, completedAt, status, exemption, systemAvailability, verification, scoringIncluded, synthetic] = row;
+    return [org, contractor, driver, requirementIdByCode.get(String(requirementCode)), null, dueAt, completedAt, status, exemption ? `synthetic evidence for ${requirementCode}` : 'synthetic verified evidence', exemption, systemAvailability, verification, scoringIncluded, synthetic];
+  }).filter((row) => row[3]);
 
   await batchInsert(db, 'performance_metric_observations', ['organization_id','contractor_id','driver_id','subject_type','metric_code','period_type','period_start','period_end','numerator','denominator','confidence_status','applicable','exclusion_reason','source_references','derivation_method','derivation_hash','synthetic'], observationRows, 200);
   await batchInsert(db, 'performance_exposure_records', ['organization_id','contractor_id','driver_id','period_start','period_end','exposure_type','exposure_value','eligible_exposure_value','source_type','confidence_status','outage_or_exclusion_reason','synthetic'], exposureRows, 250);
@@ -396,6 +431,8 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
   await batchInsert(db, 'performance_load_offers', ['organization_id','contractor_id','driver_id','canonical_event_id','external_load_reference','offered_at','response_at','offer_expires_at','freight_rate_cents','loaded_miles','estimated_deadhead_miles','commodity','pickup_window_start','pickup_window_end','delivery_window_start','delivery_window_end','equipment_requirements','tarping_required','permits_required','response_status','outcome_status','responsibility_type','noncompletion_reason','protected_reason','synthetic'], loadRows, 200);
   await batchInsert(db, 'performance_canonical_events', ['organization_id','contractor_id','driver_id','equipment_unit_id','canonical_key','event_type','event_category','occurred_at','generalized_location','shipment_reference','severity','severity_weight','attribution_status','attribution_percent','responsible_party_type','preventability_status','safety_gate_level','scoring_included','primary_reason_code','description','metadata','synthetic'], canonicalRows, 100);
   await batchInsert(db, 'performance_telematics_events', ['organization_id','contractor_id','driver_id','equipment_unit_id','canonical_event_id','provider','source_identifier','occurred_at','event_type','severity','magnitude','duration_seconds','posted_speed_mph','observed_speed_mph','speed_limit_confidence','gps_accuracy_meters','operational_status','generalized_location','data_quality_status','metadata','synthetic'], telematicsRows, 100);
+  await batchInsert(db, 'performance_compliance_records', ['organization_id','contractor_id','driver_id','requirement_id','canonical_event_id','due_at','completed_at','status','evidence_summary','exemption_reason','system_availability_status','verification_status','scoring_included','synthetic'], complianceInsertRows, 200);
+  await batchInsert(db, 'performance_complaints', ['organization_id','contractor_id','driver_id','canonical_event_id','complaint_direction','complaint_source','shipment_reference','complaint_date','category','allegation','supporting_evidence','contractor_response','responsible_party_type','investigation_status','severity','resolution','corrective_action','appeal_status','scoring_included','synthetic'], complaintRows, 100);
 
   // Regression Example E fixture: one physical speeding episode is represented by
   // telematics, roadside-inspection and citation source records but one canonical incident.
@@ -429,6 +466,12 @@ export async function seedPerformanceFleet(db: PoolClient, organizationId: strin
   const majorEvents = await db.query<{ id: string; contractor_id: string; driver_id: string }>(`select id,contractor_id,driver_id from performance_canonical_events where organization_id=$1 and canonical_key like 'SYN-P10-MAJOR-%'`, [organizationId]);
   await batchInsert(db, 'performance_safety_gates', ['organization_id','contractor_id','driver_id','canonical_event_id','gate_level','ceiling_score','activation_criteria','evidence_summary','status','activated_at','synthetic'],
     majorEvents.rows.map((event) => [organizationId, event.contractor_id, event.driver_id, event.id, 'major', 59, 'verified major preventable synthetic incident', 'synthetic verified evidence; production activation blocked', 'active', '2026-08-15T00:00:00Z', true]), 100);
+
+  await batchInsert(db, 'performance_qualification_statuses', ['organization_id','driver_id','status','effective_from','reason','license_expiration','medical_qualification_status','clearinghouse_status','restricted_screening_reference','access_purpose','synthetic'],
+    driverRows.filter((row) => [1,2,17,19].includes(row.contractorIndex) && row.sequence === 1).map((row) => {
+      const status = row.contractorIndex === 2 ? 'qualification_review_required' : row.contractorIndex === 17 ? 'qualified' : row.contractorIndex === 19 ? 'qualified' : 'qualified';
+      return [organizationId,row.driverId,status,'2025-12-01',row.contractorIndex === 2 ? 'synthetic safety-gate qualification review; not a legal eligibility determination' : 'synthetic qualification status current','2027-06-30','current',row.contractorIndex === 19 ? 'not_applicable' : 'clear',null,'synthetic qualification status review only; no raw MVR/PSP stored',true];
+    }), 20);
 
   const contractor10 = contractorIds[9]!;
   const contractor11 = contractorIds[10]!;
