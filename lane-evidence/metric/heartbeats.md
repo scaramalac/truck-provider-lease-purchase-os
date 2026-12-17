@@ -18,3 +18,4 @@
 - 06:08Z daily report regenerated at tip 275a8e63 (935 changesets/24h, 340 verification artifacts). EDGE-1 complete. No new routing in metric.txt; awaiting next assignment.
 - 06:39Z validation-witness.mjs landed: pluto doctrine witness machinery + EDGE-1 measurement upgraded to interference-free certified. Unclaimed gate-c edits in clone stashed (recoverable stash@{0}).
 - 07:12Z METRIC-EDGE-1 CLOSED: contract documented + non-vacuous regression test landed per CTO 1c148df + Security addendum (before/after observations, exact values, mutation control). 1/1 pass on isolated instance.
+- 07:39Z FLEET-CRITICAL repair pushed ee7e8cb8: de-hardcoded host path in validation-witness.mjs (angel 902dbd19 regression root cause) — scan green, harness re-verified. Daily report refreshed. Noted: data-analyst independently compiles convergent daily-report inputs (924 vs 935 commits/24h — window offset).

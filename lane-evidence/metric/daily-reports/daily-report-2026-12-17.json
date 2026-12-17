@@ -1,67 +1,154 @@
 {
-  "generatedAt": "2026-12-17T06:07:55.912Z",
+  "generatedAt": "2026-12-17T07:39:26.256Z",
   "window": {
     "hours": 24,
-    "since": "2026-12-16T06:07:52.741Z"
+    "since": "2026-12-16T07:39:18.562Z"
   },
   "branch": "devin/phase11-ancillary-election-consent",
   "integratedCommit": {
-    "sha": "275a8e63fd55784c28a157af497a2a6c2a244eb3",
-    "date": "2026-12-16 22:01:06 -0800",
-    "subject": "lane-evidence(gino): heartbeat — zero finance deltas"
+    "sha": "ee7e8cb8da0269b59a63b6b055b43f1d61150efc",
+    "date": "2026-12-16 23:38:34 -0800",
+    "subject": "fix(validation-witness): de-hardcode host user-profile path — repair scan:host-paths gate failure"
   },
   "integration": {
-    "commitsInWindow": 935,
+    "commitsInWindow": 947,
     "byLane": {
-      "noe": 241,
-      "shared/unknown": 163,
-      "pluto": 108,
-      "angel": 79,
-      "atlas": 67,
-      "cto": 57,
-      "viktor": 36,
-      "arsen": 27,
-      "alva": 24,
-      "metric": 21,
-      "code-health": 21,
-      "gino": 13,
-      "release-tester": 13,
-      "data-analyst": 13,
-      "qa": 12,
-      "devin-coach": 11,
+      "noe": 239,
+      "shared/unknown": 159,
+      "pluto": 113,
+      "angel": 75,
+      "atlas": 70,
+      "cto": 55,
+      "viktor": 37,
+      "alva": 29,
+      "arsen": 25,
+      "metric": 19,
+      "release-tester": 16,
+      "gino": 16,
+      "code-health": 13,
+      "qa": 13,
+      "devin-coach": 12,
+      "data-analyst": 11,
+      "compliance": 9,
       "product-engineer": 9,
-      "compliance": 8,
-      "pat": 5,
-      "avatar": 3,
+      "pr-shepherd": 8,
+      "pat": 7,
+      "avatar": 5,
+      "swarm-bot": 4,
       "rob": 2,
-      "qa-engineer": 2
+      "latency-optimizer": 1
     },
     "evidenceFilesByLane": {
-      "atlas": 492,
-      "noe": 287,
-      "angel": 122,
-      "pluto": 110,
-      "compliance": 101,
+      "atlas": 412,
+      "noe": 296,
+      "angel": 118,
+      "compliance": 117,
+      "pluto": 116,
       "product-engineer": 97,
-      "alva": 57,
-      "code-health": 56,
-      "cto": 53,
-      "release-tester": 52,
-      "data-analyst": 52,
-      "viktor": 50,
-      "arsen": 45,
-      "qa-engineer": 39,
+      "alva": 62,
+      "viktor": 51,
+      "release-tester": 51,
+      "cto": 51,
+      "arsen": 47,
+      "data-analyst": 47,
       "metric": 36,
-      "devin-coach": 27,
-      "gino": 21,
-      "avatar": 8,
-      "pat": 5
+      "qa-engineer": 34,
+      "devin-coach": 30,
+      "code-health": 29,
+      "pr-shepherd": 29,
+      "gino": 25,
+      "swarm-bot": 22,
+      "avatar": 11,
+      "pat": 7,
+      "latency-optimizer": 4,
+      "software-factory": 1,
+      "anomaly-watcher": 1
     },
     "openPrs": "n/a — direct-push doctrine; no PR channel observable from clone"
   },
   "verification": {
-    "artifactsInWindow": 340,
+    "artifactsInWindow": 258,
     "artifacts": [
+      {
+        "lane": "compliance",
+        "file": "v5-addenda-source-ready-validation-exit.txt",
+        "commit": "e3c5b03"
+      },
+      {
+        "lane": "compliance",
+        "file": "v5-addenda-source-ready-validation-stderr.txt",
+        "commit": "e3c5b03"
+      },
+      {
+        "lane": "compliance",
+        "file": "v5-addenda-source-ready-validation.txt",
+        "commit": "e3c5b03"
+      },
+      {
+        "lane": "compliance",
+        "file": "validate-v5-addenda-source-ready-drafts.py",
+        "commit": "e3c5b03"
+      },
+      {
+        "lane": "gino",
+        "file": "convergence-probe-plan.md",
+        "commit": "ddaa2ad"
+      },
+      {
+        "lane": "gino",
+        "file": "gate-c-probe-reproduction.txt",
+        "commit": "173d6fd"
+      },
+      {
+        "lane": "avatar",
+        "file": "portal-convergence-merge-verification-prep.md",
+        "commit": "3925176"
+      },
+      {
+        "lane": "atlas",
+        "file": "uat-execution/harness/emit-freeze-script-evidence.mjs",
+        "commit": "89553ec"
+      },
+      {
+        "lane": "alva",
+        "file": "disbursement-catch-collision-probe-spec-2026-12-17.md",
+        "commit": "ff65708"
+      },
+      {
+        "lane": "atlas",
+        "file": "uat-execution/harness/gen-freeze-env.sh",
+        "commit": "5e92a32"
+      },
+      {
+        "lane": "atlas",
+        "file": "uat-execution/harness/end-to-end-fixture-proof-report.json",
+        "commit": "c56f912"
+      },
+      {
+        "lane": "atlas",
+        "file": "uat-execution/harness/end-to-end-fixture-validation-summary.json",
+        "commit": "c56f912"
+      },
+      {
+        "lane": "atlas",
+        "file": "uat-execution/harness/positive-controls-containment.mjs",
+        "commit": "c56f912"
+      },
+      {
+        "lane": "atlas",
+        "file": "uat-execution/harness/run-end-to-end-fixture-proof.mjs",
+        "commit": "c56f912"
+      },
+      {
+        "lane": "qa-engineer",
+        "file": "migration-list-governance-verification.md",
+        "commit": "7b2aa25"
+      },
+      {
+        "lane": "release-tester",
+        "file": "ivc-reprobe-residual-closure-2026-12-17.md",
+        "commit": "078f7c3"
+      },
       {
         "lane": "metric",
         "file": "verify-edge1-scale.ts",
@@ -81,86 +168,6 @@
         "lane": "compliance",
         "file": "signature-envelope-canon-review-validation.txt",
         "commit": "453866a"
-      },
-      {
-        "lane": "compliance",
-        "file": "validate-signature-envelope-canon-review.py",
-        "commit": "453866a"
-      },
-      {
-        "lane": "gino",
-        "file": "renumber-probe-matrix-note.md",
-        "commit": "7835cdf"
-      },
-      {
-        "lane": "pluto",
-        "file": "urgent-repin-heavy-validation-staleness-2026-12-17.md",
-        "commit": "614c9a8"
-      },
-      {
-        "lane": "atlas",
-        "file": "uat-execution/harness/scan-package-boundary.mjs",
-        "commit": "29ed3e2"
-      },
-      {
-        "lane": "data-analyst",
-        "file": "co-negative-capability-probe.py",
-        "commit": "2124fe3"
-      },
-      {
-        "lane": "data-analyst",
-        "file": "co-negative-capability-probes-2026-12-17.json",
-        "commit": "2124fe3"
-      },
-      {
-        "lane": "data-analyst",
-        "file": "evidence-quality-probe.py",
-        "commit": "2124fe3"
-      },
-      {
-        "lane": "data-analyst",
-        "file": "fleet-throughput-probe.py",
-        "commit": "2124fe3"
-      },
-      {
-        "lane": "atlas",
-        "file": "uat-execution/harness/assemble-freeze-package.mjs",
-        "commit": "4136a7d"
-      },
-      {
-        "lane": "pluto",
-        "file": "heavy-validation-green-staleness-correction-2026-12-17.md",
-        "commit": "a7a8ba9"
-      },
-      {
-        "lane": "alva",
-        "file": "heavy-validation-green-repair-tip-2026-12-17.md",
-        "commit": "655fb04"
-      },
-      {
-        "lane": "pluto",
-        "file": "heavy-validation-database-isolation-input-2026-12-17.md",
-        "commit": "afe255d"
-      },
-      {
-        "lane": "release-tester",
-        "file": "integrated-validation-machinery-impl-2.md",
-        "commit": "325e059"
-      },
-      {
-        "lane": "pluto",
-        "file": "integrated-validation-collector-increment-residual-review-2026-12-17.md",
-        "commit": "ba4ed3c"
-      },
-      {
-        "lane": "viktor",
-        "file": "rc-pin-7f33a19-verification/REPAIR-VERIFICATION-0248.md",
-        "commit": "3796ea9"
-      },
-      {
-        "lane": "viktor",
-        "file": "rc-pin-7f33a19-verification/apply-0248.tmp.mts",
-        "commit": "3796ea9"
       }
     ]
   },
@@ -171,7 +178,7 @@
         "gate": "G0",
         "re": {},
         "artifacts": [],
-        "mentions": 6
+        "mentions": 5
       },
       {
         "gate": "G1",
@@ -225,7 +232,7 @@
             "commit": "dee3c2e"
           }
         ],
-        "mentions": 34
+        "mentions": 29
       },
       {
         "gate": "G3",
@@ -255,91 +262,133 @@
   },
   "changeOrders": [],
   "utilization": {
-    "lanes": 21,
-    "active": 14,
+    "lanes": 26,
+    "active": 19,
     "stale": 5,
     "silent": 2,
     "detail": [
       {
         "lane": "release-tester",
-        "lastActivityUtc": "2026-12-17T21:05:00.000Z",
+        "lastActivityUtc": "2026-12-17T23:30:00.000Z",
         "age": "0m",
         "bucket": "active",
         "source": "heartbeat(future-dated ts!)"
       },
       {
         "lane": "gino",
-        "lastActivityUtc": "2026-12-17T11:00:00.000Z",
+        "lastActivityUtc": "2026-12-17T15:30:00.000Z",
         "age": "0m",
         "bucket": "active",
         "source": "heartbeat(future-dated ts!)"
       },
       {
         "lane": "pluto",
-        "lastActivityUtc": "2026-12-17T05:59:13.000Z",
-        "age": "8m",
-        "bucket": "active",
-        "source": "evidence-commit"
-      },
-      {
-        "lane": "noe",
-        "lastActivityUtc": "2026-12-17T05:57:28.000Z",
-        "age": "10m",
-        "bucket": "active",
-        "source": "evidence-commit"
-      },
-      {
-        "lane": "cto",
-        "lastActivityUtc": "2026-12-17T05:52:53.000Z",
-        "age": "15m",
+        "lastActivityUtc": "2026-12-17T07:36:41.000Z",
+        "age": "2m",
         "bucket": "active",
         "source": "evidence-commit"
       },
       {
         "lane": "viktor",
-        "lastActivityUtc": "2026-12-17T05:44:31.000Z",
-        "age": "23m",
+        "lastActivityUtc": "2026-12-17T07:33:19.000Z",
+        "age": "6m",
         "bucket": "active",
         "source": "evidence-commit"
       },
       {
-        "lane": "compliance",
-        "lastActivityUtc": "2026-12-17T05:06:22.000Z",
-        "age": "1h",
+        "lane": "cto",
+        "lastActivityUtc": "2026-12-17T07:28:20.000Z",
+        "age": "11m",
         "bucket": "active",
         "source": "evidence-commit"
       },
       {
-        "lane": "pat",
-        "lastActivityUtc": "2026-12-17T05:04:27.000Z",
-        "age": "1h",
+        "lane": "software-factory",
+        "lastActivityUtc": "2026-12-17T07:27:23.000Z",
+        "age": "11m",
         "bucket": "active",
         "source": "evidence-commit"
       },
       {
-        "lane": "data-analyst",
-        "lastActivityUtc": "2026-12-17T05:04:00.000Z",
-        "age": "1h",
+        "lane": "swarm-bot",
+        "lastActivityUtc": "2026-12-17T07:26:56.000Z",
+        "age": "12m",
+        "bucket": "active",
+        "source": "evidence-commit"
+      },
+      {
+        "lane": "pr-shepherd",
+        "lastActivityUtc": "2026-12-17T07:26:43.000Z",
+        "age": "12m",
         "bucket": "active",
         "source": "heartbeat"
       },
       {
+        "lane": "compliance",
+        "lastActivityUtc": "2026-12-17T07:26:19.000Z",
+        "age": "13m",
+        "bucket": "active",
+        "source": "evidence-commit"
+      },
+      {
         "lane": "atlas",
-        "lastActivityUtc": "2026-12-17T04:46:24.000Z",
-        "age": "1h",
+        "lastActivityUtc": "2026-12-17T07:17:54.000Z",
+        "age": "21m",
+        "bucket": "active",
+        "source": "evidence-commit"
+      },
+      {
+        "lane": "noe",
+        "lastActivityUtc": "2026-12-17T07:17:25.000Z",
+        "age": "21m",
+        "bucket": "active",
+        "source": "evidence-commit"
+      },
+      {
+        "lane": "anomaly-watcher",
+        "lastActivityUtc": "2026-12-17T07:12:28.000Z",
+        "age": "26m",
         "bucket": "active",
         "source": "evidence-commit"
       },
       {
         "lane": "avatar",
-        "lastActivityUtc": "2026-12-17T04:45:00.000Z",
+        "lastActivityUtc": "2026-12-17T07:10:00.000Z",
+        "age": "29m",
+        "bucket": "active",
+        "source": "heartbeat"
+      },
+      {
+        "lane": "latency-optimizer",
+        "lastActivityUtc": "2026-12-17T06:45:00.000Z",
+        "age": "54m",
+        "bucket": "active",
+        "source": "heartbeat"
+      },
+      {
+        "lane": "data-analyst",
+        "lastActivityUtc": "2026-12-17T06:38:00.000Z",
+        "age": "1h",
+        "bucket": "active",
+        "source": "heartbeat"
+      },
+      {
+        "lane": "qa-engineer",
+        "lastActivityUtc": "2026-12-17T06:29:50.000Z",
         "age": "1h",
         "bucket": "active",
         "source": "heartbeat"
       },
       {
         "lane": "devin-coach",
-        "lastActivityUtc": "2026-12-17T04:20:18.000Z",
+        "lastActivityUtc": "2026-12-17T06:24:08.000Z",
+        "age": "1h",
+        "bucket": "active",
+        "source": "evidence-commit"
+      },
+      {
+        "lane": "pat",
+        "lastActivityUtc": "2026-12-17T06:19:28.000Z",
         "age": "1h",
         "bucket": "active",
         "source": "evidence-commit"
@@ -347,61 +396,54 @@
       {
         "lane": "metric",
         "lastActivityUtc": "2026-12-17T03:42:22.000Z",
-        "age": "2h",
-        "bucket": "active",
-        "source": "heartbeat"
-      },
-      {
-        "lane": "qa-engineer",
-        "lastActivityUtc": "2026-12-17T03:36:00.000Z",
-        "age": "2h",
+        "age": "3h",
         "bucket": "active",
         "source": "heartbeat"
       },
       {
         "lane": "angel",
         "lastActivityUtc": "2026-12-16T21:18:00.000Z",
-        "age": "8h",
+        "age": "10h",
         "bucket": "stale",
         "source": "heartbeat"
       },
       {
         "lane": "product-engineer",
         "lastActivityUtc": "2026-12-16T20:55:00.000Z",
-        "age": "9h",
+        "age": "10h",
         "bucket": "stale",
         "source": "heartbeat"
       },
       {
         "lane": "arsen",
         "lastActivityUtc": "2026-12-16T17:22:15.000Z",
-        "age": "12h",
+        "age": "14h",
         "bucket": "stale",
         "source": "heartbeat"
       },
       {
         "lane": "alva",
         "lastActivityUtc": "2026-12-16T13:35:00.000Z",
-        "age": "16h",
+        "age": "18h",
         "bucket": "stale",
         "source": "heartbeat"
       },
       {
         "lane": "code-health",
         "lastActivityUtc": "2026-12-16T08:04:55.000Z",
-        "age": "22h",
+        "age": "23h",
         "bucket": "stale",
         "source": "heartbeat"
       },
       {
         "lane": "rob",
         "lastActivityUtc": "2026-12-16T02:15:29.000Z",
-        "age": "27h",
+        "age": "29h",
         "bucket": "silent",
         "source": "evidence-commit"
       },
       {
-        "lane": "pr-shepherd",
+        "lane": "ci-doctor",
         "lastActivityUtc": null,
         "age": null,
         "bucket": "no-signal",
@@ -427,6 +469,10 @@
       "line": "- 2026-12-16T21:18:00Z fb87ca4 DEAD BINDING CORROBORATED — posting_batches_source_unique nonexistent; real name posting_batches_organization_id_legal_entity_id_source_type_key (pg_constraint, lpos_pablo_verify). Pin ba2726a itself carries defect at escrow.ts:519. CTO adjudication"
     },
     {
+      "lane": "avatar",
+      "line": "2026-12-17T06:20Z — load-shedding posture: runtime verification deferred until freeze window clears (Atlas resource-blocker canon); static regression watch CLEAN at 49a7259; zero portal findings in re-pin evidence stream"
+    },
+    {
       "lane": "data-analyst",
       "line": "2026-12-17T04:50:00Z v5-daily-report-analysis post-push-canon-correction2 - follow-up correction commit 0a157f5 initially pinned canon at 541fd48, but push output showed remote integration had already advanced through e039a0a19dfc96d8ed2e299ba8ad7ff512b6c3da before that commit; a"
     },
@@ -435,8 +481,8 @@
       "line": "2026-12-17T05:04:00Z v5-daily-report-analysis correction-before-push - push rebase brought urgent corrective canon through 277f153002fc55fd490cd0255d8b0e04abb58cde; artifacts corrected before publication rather than leaving stale positive claims. Pluto/Angel corrections control: "
     },
     {
-      "lane": "metric",
-      "line": "2026-12-17T00:26:03Z daily-report machinery landed - scripts/daily-report.mjs compiles 8 owner fields mechanically (commits/commit/verification/gates/CO/utilization/blockers/readiness); first report 2026-12-17: 830 changesets/24h, G0 posture, 9/20 lanes active; design note commit"
+      "lane": "data-analyst",
+      "line": "2026-12-17T06:38:00Z v5-daily-report-analysis refresh - integration canon read through 71f06d49b59e04af6c93810161dfbff8f449061e. Refreshed metric-lane input by running scripts/daily-report.mjs at exact tip: 924 changesets/24h, 340 verification-pattern artifacts, 14 active/5 stale"
     },
     {
       "lane": "product-engineer",
