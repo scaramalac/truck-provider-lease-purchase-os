@@ -40,7 +40,7 @@ export default async function ContractorAgreementsPage({ searchParams }: { searc
     );
     const counts = await db.query<{ required: string; completed: string; optional: string; notApplicable: string; notYetApplicable: string; awaiting: string }>(
       `select count(*) filter(where rdi.requirement_status='required' and me.required_status <> 'internal_only')::text required,
-        count(*) filter(where rdi.state in ('fully_executed','executed_copy_delivered') and me.required_status <> 'internal_only')::text completed,
+        count(*) filter(where rdi.requirement_status='required' and rdi.state in ('fully_executed','executed_copy_delivered') and me.required_status <> 'internal_only')::text completed,
         count(*) filter(where rdi.requirement_status='optional' and me.required_status <> 'internal_only')::text optional,
         count(*) filter(where rdi.requirement_status='not_applicable' and me.required_status <> 'internal_only')::text "notApplicable",
         count(*) filter(where rdi.requirement_status='not_yet_applicable' and me.required_status <> 'internal_only')::text "notYetApplicable",

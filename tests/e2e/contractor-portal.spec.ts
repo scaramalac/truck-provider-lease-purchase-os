@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import '../load-env-helper';
 import { migrationFixtureDb } from '../../scripts/fixture-db';
 import { suffix } from '../unit/helpers';
+import { createGeneratedSignatureFixture } from '../unit/legal-signature-fixture';
 
 const contractorEmail = 'synthetic.contractor1@example.invalid';
 const contractorLegalName = 'Synthetic Contractor 1 LLC';
@@ -112,4 +113,30 @@ test('contractor portal settlement statement fails closed for foreign and malfor
 
   await page.goto(`/portal/settlements/${crypto.randomUUID()}`);
   await expect(page.getByText(/404|not found/i).first()).toBeVisible();
+});
+
+test('agreements completion progress counts executed optional documents in neither numerator nor percent overflow', async ({ page }) => {
+  const organizationId = await migrationFixtureDb(async (db) => (await db.query<{ id: string }>(`select id from organizations order by created_at limit 1`)).rows[0]!.id);
+  const fixture = await migrationFixtureDb(async (db) => createGeneratedSignatureFixture(db, organizationId, { contractorEmail }));
+  const counts = await migrationFixtureDb(async (db) => {
+    await db.query(
+      `update legal_required_document_instances set requirement_status='optional',state='fully_executed',updated_at=now()
+        where organization_id=$1 and id=(select rdi.id from legal_required_document_instances rdi join legal_document_manifest_entries me on me.id=rdi.manifest_entry_id and me.organization_id=rdi.organization_id
+          where rdi.organization_id=$1 and rdi.workflow_instance_id=$2 and me.required_status <> 'internal_only' and rdi.state not in ('fully_executed','executed_copy_delivered') order by rdi.id limit 1)`,
+      [organizationId, fixture.workflow_instance_id]
+    );
+    const result = await db.query<{ required: string; completed: string }>(
+      `select count(*) filter(where rdi.requirement_status='required' and me.required_status <> 'internal_only')::text required,
+        count(*) filter(where rdi.requirement_status='required' and rdi.state in ('fully_executed','executed_copy_delivered') and me.required_status <> 'internal_only')::text completed
+       from legal_required_document_instances rdi join legal_document_manifest_entries me on me.id=rdi.manifest_entry_id and me.organization_id=rdi.organization_id
+       where rdi.organization_id=$1 and rdi.workflow_instance_id=$2`,
+      [organizationId, fixture.workflow_instance_id]
+    );
+    return result.rows[0]!;
+  });
+  expect(Number(counts.completed)).toBeLessThanOrEqual(Number(counts.required));
+  await arrangeContractorPortalPassword(contractorEmail);
+  await signInContractor(page, contractorEmail);
+  await page.goto('/portal/agreements');
+  await expect(page.getByText(`${counts.completed} of ${counts.required} required documents completed`)).toBeVisible();
 });
