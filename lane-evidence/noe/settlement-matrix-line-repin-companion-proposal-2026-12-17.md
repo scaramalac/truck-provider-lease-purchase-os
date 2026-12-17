@@ -35,6 +35,7 @@ In `/tmp/batchpreflight2`, after applying the 11 current candidate artifacts and
 - `npm run typecheck`: PASS, exit 0;
 - `npm run validate:migration-list`: PASS, dynamic reconciliation conformant, 244 migrations, canonical manifest sha256 `aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81`;
 - `npm run scan:evidence-dependencies`: exit 0, schema v2, `findingCount: 0`;
+- broader non-DB validation-focused suite (`integrated-validation-*`, migration-list, phase12 traceability, Gate-C scan validation): 128/130 pass; the only two failures are `nonproduction-fixture-db` setup failures for missing migration-owner database authority/environment and are inconclusive host-surface non-evidence, not product adjudication;
 - exact active-surface scan in the prior composed tree: zero `truckprovider.com`, zero `@synthetic.test`.
 
 Scanner interpretation boundary: the scan result is only the current v2 narrow scanner signal. Under scanner-decoupling restrictions it is not evidence of adversarial scanner completeness.
