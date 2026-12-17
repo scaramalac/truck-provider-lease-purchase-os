@@ -98,8 +98,12 @@ async function main(): Promise<number> {
   const surface = (args.surface === 'cloud' ? 'cloud' : 'host') as 'host' | 'cloud';
   const startedAt = new Date().toISOString();
 
-  if (!candidateSha || !authorityPath || !matrixPath || !outputDir) {
-    console.error('usage: --candidate-sha --authority-designation --matrix --output-dir are required');
+  const expectedAuthoritySha256 = args['expected-authority-sha256'];
+  const expectedMatrixSha256 = args['expected-matrix-sha256'];
+  if (!candidateSha || !authorityPath || !matrixPath || !outputDir || !expectedAuthoritySha256 || !expectedMatrixSha256) {
+    console.error(
+      'usage: --candidate-sha --authority-designation --matrix --output-dir --expected-authority-sha256 --expected-matrix-sha256 are required'
+    );
     return 1;
   }
 
@@ -118,17 +122,6 @@ async function main(): Promise<number> {
     probeCount: Array.isArray(matrixRawObj.probes) ? matrixRawObj.probes.length : null
   };
 
-  // IVC-R2 closure shape: authority/matrix input bytes are copied INTO the
-  // artifact bundle so provenance paths are bundle-contained and the
-  // independent validator recomputes them uniformly with probe artifacts.
-  const bundleInputsDir = path.join(outputDir, 'artifacts', '_inputs');
-  fs.mkdirSync(bundleInputsDir, { recursive: true });
-  const authorityBundlePath = 'artifacts/_inputs/authority-designation.json';
-  const matrixBundlePath = 'artifacts/_inputs/matrix.json';
-  fs.writeFileSync(path.join(outputDir, authorityBundlePath), fs.readFileSync(authorityPath));
-  fs.writeFileSync(path.join(outputDir, matrixBundlePath), fs.readFileSync(matrixPath));
-  authority.path = authorityBundlePath;
-  matrix.path = matrixBundlePath;
 
   // Fail-closed drift reconciliation against the hash-bound matrix input —
   // no skip-if-missing, no manual-only enforcement.
@@ -150,7 +143,9 @@ async function main(): Promise<number> {
     expectedCandidateSha: candidateSha,
     gitEvidence,
     authority,
-    matrix
+    matrix,
+    expectedAuthoritySha256,
+    expectedMatrixSha256
   });
   if (!binding.ok) {
     console.error(JSON.stringify({ refusal: 'exact-commit-binding-failed', failures: binding.failures }, null, 2));
@@ -205,11 +200,44 @@ async function main(): Promise<number> {
     }
   }
 
-  fs.mkdirSync(outputDir, { recursive: true });
-  for (const artifact of artifactFiles) {
-    const target = path.join(outputDir, artifact.path);
-    fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, artifact.bytes);
+  // Atomic staged emission (residual closure): zero bytes are written before
+  // binding/boundary acceptance; a pre-existing nonempty output directory is
+  // refused so evidence can never merge or overwrite; all bytes are staged in
+  // a sibling staging directory and renamed into place exactly once. Any
+  // failure before the rename leaves no output evidence behind.
+  if (fs.existsSync(resolvedOutput) && fs.readdirSync(resolvedOutput).length > 0) {
+    console.error(`refusal: output-dir ${resolvedOutput} already exists and is nonempty — evidence merging/overwrite prohibited`);
+    return 2;
+  }
+  const stagingDir = `${resolvedOutput}.staging-${process.pid}`;
+  const cleanupStaging = () => {
+    try {
+      fs.rmSync(stagingDir, { recursive: true, force: true });
+    } catch {
+      // best-effort cleanup; failure recorded in stderr by caller path
+    }
+  };
+  try {
+    // IVC-R2 closure shape: authority/matrix input bytes are copied INTO the
+    // artifact bundle so provenance paths are bundle-contained and the
+    // independent validator recomputes them uniformly with probe artifacts.
+    const authorityBundlePath = 'artifacts/_inputs/authority-designation.json';
+    const matrixBundlePath = 'artifacts/_inputs/matrix.json';
+    fs.mkdirSync(path.join(stagingDir, 'artifacts', '_inputs'), { recursive: true });
+    fs.writeFileSync(path.join(stagingDir, authorityBundlePath), fs.readFileSync(authorityPath));
+    fs.writeFileSync(path.join(stagingDir, matrixBundlePath), fs.readFileSync(matrixPath));
+    authority.path = authorityBundlePath;
+    matrix.path = matrixBundlePath;
+
+    for (const artifact of artifactFiles) {
+      const target = path.join(stagingDir, artifact.path);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, artifact.bytes);
+    }
+  } catch (error) {
+    cleanupStaging();
+    console.error(`staging emission failed: ${error instanceof Error ? error.message : 'unknown'}`);
+    return 1;
   }
 
   const pack = assemblePack({
@@ -226,10 +254,36 @@ async function main(): Promise<number> {
     environmentFingerprint: `${process.platform}-${process.arch}-node${process.version}-surface:${surface}`
   });
 
-  const packPath = path.join(outputDir, 'integrated-validation-pack.json');
-  fs.writeFileSync(packPath, JSON.stringify(pack, null, 2));
-  // Post-emission cleanliness verification — the checkout must still be clean
-  // after writing the bundle; contamination is recorded and fails the run.
+  const packRelPath = 'integrated-validation-pack.json';
+  const stagedPackPath = path.join(stagingDir, packRelPath);
+  try {
+    fs.writeFileSync(stagedPackPath, JSON.stringify(pack, null, 2));
+  } catch (error) {
+    cleanupStaging();
+    console.error(`pack staging failed: ${error instanceof Error ? error.message : 'unknown'}`);
+    return 1;
+  }
+
+  // Pre-commit cleanliness verification on the staging state, then exactly
+  // one rename commits the bundle. Post-rename verification is recorded in
+  // the emission evidence.
+  const preCommitDirty = git(['status', '--porcelain']).length > 0;
+  if (preCommitDirty) {
+    cleanupStaging();
+    console.error('refusal: worktree contaminated before emission commit — output boundary violated');
+    return 2;
+  }
+  try {
+    if (fs.existsSync(resolvedOutput)) {
+      fs.rmdirSync(resolvedOutput);
+    }
+    fs.renameSync(stagingDir, resolvedOutput);
+  } catch (error) {
+    cleanupStaging();
+    console.error(`emission commit failed: ${error instanceof Error ? error.message : 'unknown'}`);
+    return 1;
+  }
+  const packPath = path.join(resolvedOutput, packRelPath);
   const postEmissionDirty = git(['status', '--porcelain']).length > 0;
   if (postEmissionDirty) {
     console.error('refusal: worktree contaminated after emission — output boundary violated');

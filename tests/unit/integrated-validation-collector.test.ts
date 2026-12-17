@@ -48,7 +48,14 @@ function authorityInput(designatedSha: string | null = CANDIDATE_SHA) {
 
 function matrixInput() {
   const raw = {
-    probes: INTEGRATED_PROBES.map((probe) => ({ id: probe.id, class: probe.class, artifactKey: probe.artifactKey, required: true }))
+    probes: INTEGRATED_PROBES.map((probe) => ({
+      id: probe.id,
+      class: probe.class,
+      artifactKey: probe.artifactKey,
+      required: true,
+      positiveControl: 'synthetic positive control text',
+      negativeControl: 'synthetic negative control text'
+    }))
   };
   const bytes = Buffer.from(JSON.stringify(raw));
   return {
@@ -60,13 +67,23 @@ function matrixInput() {
   };
 }
 
+function authorityPin() {
+  return authorityInput().sha256;
+}
+
+function matrixPin() {
+  return matrixInput().sha256;
+}
+
 describe('collector exact-commit binding verification', () => {
   it('positive control: lawful exact binding passes', () => {
     const result = verifyCollectorBinding({
       expectedCandidateSha: CANDIDATE_SHA,
       gitEvidence: gitEvidence(),
       authority: authorityInput(),
-      matrix: matrixInput()
+      matrix: matrixInput(),
+      expectedAuthoritySha256: authorityPin(),
+      expectedMatrixSha256: matrixPin()
     });
     expect(result.ok).toBe(true);
     expect(result.failures).toEqual([]);
@@ -77,7 +94,9 @@ describe('collector exact-commit binding verification', () => {
       expectedCandidateSha: CANDIDATE_SHA,
       gitEvidence: gitEvidence({ headSha: 'f'.repeat(40) }),
       authority: authorityInput(),
-      matrix: matrixInput()
+      matrix: matrixInput(),
+      expectedAuthoritySha256: authorityPin(),
+      expectedMatrixSha256: matrixPin()
     });
     expect(result.ok).toBe(false);
     expect(result.failures.some((failure) => failure.includes('not the designated candidate'))).toBe(true);
@@ -88,7 +107,9 @@ describe('collector exact-commit binding verification', () => {
       expectedCandidateSha: CANDIDATE_SHA,
       gitEvidence: gitEvidence({ worktreeDirty: true }),
       authority: authorityInput(),
-      matrix: matrixInput()
+      matrix: matrixInput(),
+      expectedAuthoritySha256: authorityPin(),
+      expectedMatrixSha256: matrixPin()
     });
     expect(result.ok).toBe(false);
   });
@@ -98,7 +119,9 @@ describe('collector exact-commit binding verification', () => {
       expectedCandidateSha: CANDIDATE_SHA,
       gitEvidence: gitEvidence(),
       authority: authorityInput('e'.repeat(40)),
-      matrix: matrixInput()
+      matrix: matrixInput(),
+      expectedAuthoritySha256: authorityPin(),
+      expectedMatrixSha256: matrixPin()
     });
     expect(result.ok).toBe(false);
     expect(result.failures.some((failure) => failure.includes('authority designation'))).toBe(true);
@@ -109,7 +132,9 @@ describe('collector exact-commit binding verification', () => {
       expectedCandidateSha: CANDIDATE_SHA,
       gitEvidence: gitEvidence({ shallowHistory: true }),
       authority: authorityInput(),
-      matrix: matrixInput()
+      matrix: matrixInput(),
+      expectedAuthoritySha256: authorityPin(),
+      expectedMatrixSha256: matrixPin()
     });
     expect(result.ok).toBe(false);
     expect(result.failures.some((failure) => failure.includes('shallow'))).toBe(true);
@@ -122,7 +147,9 @@ describe('collector exact-commit binding verification', () => {
       expectedCandidateSha: CANDIDATE_SHA,
       gitEvidence: gitEvidence(),
       authority: authorityInput(),
-      matrix
+      matrix,
+      expectedAuthoritySha256: authorityPin(),
+      expectedMatrixSha256: matrix.sha256
     });
     expect(result.ok).toBe(false);
   });
@@ -135,7 +162,7 @@ describe('registry/matrix drift reconciliation', () => {
 
   it('negative: matrix probe missing from registry detected', () => {
     const raw = matrixInput().raw;
-    raw.probes.push({ id: 'invented-matrix-probe', class: 'migration', artifactKey: 'x', required: true });
+    raw.probes.push({ id: 'invented-matrix-probe', class: 'migration', artifactKey: 'x', required: true, positiveControl: 'x', negativeControl: 'x' });
     const findings = reconcileRegistryMatrix(raw);
     expect(findings.some((finding) => finding.includes('invented-matrix-probe'))).toBe(true);
   });
@@ -260,5 +287,47 @@ describe('collector/evaluator roundtrip — non-evidence fails closed end-to-end
     expect(
       evaluation.findings.some((finding) => finding.checkId === 'IV-COMPLETENESS' && finding.severity === 'fail')
     ).toBe(true);
+  });
+});
+
+describe('collector trust pins and semantic matrix reconciliation (pluto reprobe residuals)', () => {
+  it('forged/self-attested authority bytes mismatching the trust pin refuse emission', () => {
+    const result = verifyCollectorBinding({
+      expectedCandidateSha: CANDIDATE_SHA,
+      gitEvidence: gitEvidence(),
+      authority: authorityInput(),
+      matrix: matrixInput(),
+      expectedAuthoritySha256: 'f'.repeat(64),
+      expectedMatrixSha256: matrixPin()
+    });
+    expect(result.ok).toBe(false);
+    expect(result.failures.some((failure) => failure.includes('trust hash'))).toBe(true);
+  });
+
+  it('substituted matrix mismatching the trust pin refuses emission', () => {
+    const result = verifyCollectorBinding({
+      expectedCandidateSha: CANDIDATE_SHA,
+      gitEvidence: gitEvidence(),
+      authority: authorityInput(),
+      matrix: matrixInput(),
+      expectedAuthoritySha256: authorityPin(),
+      expectedMatrixSha256: 'f'.repeat(64)
+    });
+    expect(result.ok).toBe(false);
+    expect(result.failures.some((failure) => failure.includes('matrix input hash'))).toBe(true);
+  });
+
+  it('weakened matrix (artifactKey omitted) fails closed in reconciliation', () => {
+    const raw = matrixInput().raw as { probes: Record<string, unknown>[] };
+    delete raw.probes[0]!.artifactKey;
+    const findings = reconcileRegistryMatrix(raw);
+    expect(findings.some((finding) => finding.includes('artifactKey omitted'))).toBe(true);
+  });
+
+  it('weakened matrix (vacuous control text) fails closed in reconciliation', () => {
+    const raw = matrixInput().raw as { probes: Record<string, unknown>[] };
+    raw.probes[0]!.positiveControl = '   ';
+    const findings = reconcileRegistryMatrix(raw);
+    expect(findings.some((finding) => finding.includes('positiveControl missing/vacuous'))).toBe(true);
   });
 });
