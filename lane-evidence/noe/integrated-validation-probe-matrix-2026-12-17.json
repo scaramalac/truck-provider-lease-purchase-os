@@ -1,0 +1,123 @@
+{
+  "generatedAt": "2026-12-17T00:50:00Z",
+  "purpose": "Machine-readable design input for Release Tester integrated exact-commit validation machinery; probe IDs and acceptance controls are proposed, not yet implemented.",
+  "bindingDoctrine": {
+    "exactCandidateOnly": true,
+    "markdownIsNotEvidence": true,
+    "positiveControlRequiredForNegativeProbe": true,
+    "liveCatalogRequiredForDatabaseObjectIdentity": true,
+    "inheritedIntermediateTrainValidationInsufficient": true
+  },
+  "probes": [
+    {
+      "id": "exact-commit-provenance",
+      "class": "provenance",
+      "required": true,
+      "positiveControl": "candidate SHA/tree hash matches checkout and workflow metadata",
+      "negativeControl": "mismatched SHA, dirty checkout, stale artifact, or missing workflow provenance fails closed",
+      "artifactKey": "exactCommitProvenance"
+    },
+    {
+      "id": "migration-chain-integrity",
+      "class": "migration",
+      "required": true,
+      "positiveControl": "fresh empty database migrates and immediate repeat migrate is idempotent",
+      "negativeControl": "duplicate canonical migration ID, missing applied file, mutated hash, lower-after-higher migration, or undocumented z-suffix fails closed",
+      "existingCoverage": ["tests/unit/migration-runner.test.ts", "tests/unit/database-foundation.test.ts"],
+      "artifactKey": "migrationChainIntegrity"
+    },
+    {
+      "id": "database-object-live-catalog",
+      "class": "migration/catalog",
+      "required": true,
+      "positiveControl": "critical constraints/triggers/functions exist in pg_catalog information_schema with expected names and definitions",
+      "negativeControl": "source-text-only or wrong generated constraint/function name fails closed",
+      "artifactKey": "databaseObjectLiveCatalog"
+    },
+    {
+      "id": "seed-readiness-premutation",
+      "class": "fixture",
+      "required": true,
+      "positiveControl": "canonical seed completes idempotently and fixture counts/hashes are captured before mutation",
+      "negativeControl": "missing canonical organizations/contractors/accounts or non-idempotent reseed fails closed",
+      "artifactKey": "seedReadinessPremutation"
+    },
+    {
+      "id": "settlement-double-entry-integrity",
+      "class": "finance-invariant",
+      "required": true,
+      "positiveControl": "synthetic posted settlement produces balanced journal entries and exact cent control totals",
+      "negativeControl": "unbalanced batch, orphan line, or non-integer/floating-point total mutation is detected",
+      "existingCoverage": ["tests/unit/settlement-escrow.test.ts", "tests/unit/tms-settlement-import-reconciliation.test.ts"],
+      "artifactKey": "settlementDoubleEntryIntegrity"
+    },
+    {
+      "id": "settlement-protected-floor-recoupment",
+      "class": "finance-invariant",
+      "required": true,
+      "positiveControl": "qualifying week yields minimum cash settlement distribution of 10 percent of documented linehaul gross and lawful recoupment within cap",
+      "negativeControl": "same-week/backdated recoupment, overlapping active periods, over-cap aggregate, voided-week capacity, or post-finalization fact is rejected for the correct reason",
+      "existingCoverage": ["tests/unit/settlement-floor-lifecycle-repair-db.test.ts", "tests/unit/settlement-protected-floor-waterfall-db.test.ts", "tests/unit/settlement-floor-lifecycle-actions.test.ts"],
+      "artifactKey": "settlementProtectedFloorRecoupment"
+    },
+    {
+      "id": "settlement-reversal-lineage",
+      "class": "finance-invariant",
+      "required": true,
+      "positiveControl": "lawful reversal pair restores exact balances and is inert in economic-event counting",
+      "negativeControl": "amount mismatch, over-reversal, double reversal, missing lineage, or orphan counting drift is rejected",
+      "existingCoverage": ["tests/unit/settlement-floor-lifecycle-repair-db.test.ts", "tests/unit/settlement-reconciliation-approval.test.ts"],
+      "artifactKey": "settlementReversalLineage"
+    },
+    {
+      "id": "rls-cross-tenant-isolation",
+      "class": "security-isolation",
+      "required": true,
+      "positiveControl": "runtime actor can read permitted own-tenant rows before negative probes",
+      "negativeControl": "cross-organization or cross-contractor reads/writes of settlements, escrow, legal, signature, and auth objects return zero rows or fail closed",
+      "existingCoverage": ["tests/unit/signature-rls.test.ts", "tests/unit/contractor-signing-isolation.test.ts", "tests/unit/legal-workflow-rls.test.ts", "tests/unit/legal-management-rls.test.ts", "tests/unit/auth-production-isolation.test.ts"],
+      "artifactKey": "rlsCrossTenantIsolation"
+    },
+    {
+      "id": "auth-control-plane-forced-rls",
+      "class": "security-isolation",
+      "required": true,
+      "positiveControl": "migration-owner and management reference policies exist and governed access works",
+      "negativeControl": "runtime role bypass, privileged role without required MFA/control, or wrong object ownership fails closed",
+      "existingCoverage": ["tests/unit/auth-control-plane-forced-rls-migration.test.ts", "tests/unit/auth-security.test.ts", "tests/unit/rob-permission-resolvers-rls.test.ts"],
+      "artifactKey": "authControlPlaneForcedRls"
+    },
+    {
+      "id": "signature-webhook-intake-isolation",
+      "class": "legal-signature-security",
+      "required": true,
+      "positiveControl": "approved synthetic configuration accepts one correctly signed endpoint-bound webhook and deduplicates exact replay",
+      "negativeControl": "wrong endpoint, wrong organization-derived secret, oversized body, rate-limit overflow, malformed provider, or non-synthetic provider writes no improper intake evidence",
+      "existingCoverage": ["tests/unit/signature-webhook-hardening.test.ts", "tests/unit/signature-rls.test.ts"],
+      "artifactKey": "signatureWebhookIntakeIsolation"
+    },
+    {
+      "id": "signature-execution-boundary",
+      "class": "legal-signature-security",
+      "required": true,
+      "positiveControl": "synthetic lifecycle can reach nonbinding completion only after required signature/reconciliation evidence",
+      "negativeControl": "execution before reconciliation, expired embedded session, terminal lockout bypass, or real provider activation fails closed",
+      "existingCoverage": ["tests/e2e/legal-signing.spec.ts", "tests/unit/signature-lifecycle.test.ts"],
+      "artifactKey": "signatureExecutionBoundary"
+    },
+    {
+      "id": "uat-harness-machine-input-presence",
+      "class": "validation-infrastructure",
+      "required": true,
+      "positiveControl": "scan:uat-harness finds canonical active harness/canon input files at the exact candidate",
+      "negativeControl": "missing harness directory/input, stale schema, or evidence-only exclusion that removes machine-read validation infrastructure fails closed",
+      "artifactKey": "uatHarnessMachineInputPresence"
+    }
+  ],
+  "acceptanceRules": [
+    "any required probe failure halts certification",
+    "absent positive control makes related negative evidence vacuous",
+    "waivers require explicit CTO decision recorded in machine-readable artifact",
+    "patch-equivalence may reduce review scope but never replaces exact-candidate execution"
+  ]
+}

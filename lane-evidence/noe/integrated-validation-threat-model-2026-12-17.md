@@ -158,3 +158,5 @@ Implement this as a distinct integrated-validation input to the release-candidat
 5. include artifact hashes in the final acceptance register.
 
 This input is intended to be implementation-neutral: Release Tester owns exact machinery shape, but the threat model and minimum acceptance controls above should be treated as binding unless CTO explicitly amends them.
+
+Machine-readable probe-matrix companion: `lane-evidence/noe/integrated-validation-probe-matrix-2026-12-17.json`.
