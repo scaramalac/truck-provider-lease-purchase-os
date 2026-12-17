@@ -181,8 +181,8 @@
       "id": "migration-renumber-preservation",
       "class": "migration",
       "required": true,
-      "positiveControl": "any 0136/0248+ renumber repair preserves migration content semantics, updates all references, preserves strict ordering, and reconciles schema_migrations on both fresh and upgrade paths",
-      "negativeControl": "semantic mutation hidden inside rename, orphan filename reference, incorrect dependency order, edited already-applied content, or unreconciled long-lived migration row fails closed",
+      "positiveControl": "signature-envelope immutability renumber is byte-identical unless separately adjudicated, target slot is machine-verified free and dependency-safe, legal 0136 remains unchanged, strict ordering/schema_migrations reconcile on fresh and upgrade paths, canonical seed passes with trigger active, and the ported legal-lifecycle immutability probe fires non-vacuously",
+      "negativeControl": "semantic mutation hidden inside rename, target slot collision or dependency inversion, missing companion immutability probe, seed migration-chain breakage, orphan filename reference, edited already-applied content, or unreconciled long-lived migration row fails closed",
       "artifactKey": "migrationRenumberPreservation"
     },
     {
