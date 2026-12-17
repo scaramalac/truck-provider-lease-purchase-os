@@ -95,10 +95,11 @@
       "class": "finance-invariant",
       "required": true,
       "positiveControl": "contractor-owned reserve/escrow funds remain liabilities; lawful payment/disbursement and interest exact-retry serialize without overpayment or overdraft; fresh-key positive-control payment succeeds in the same binding UAT shape used for collision evidence",
-      "negativeControl": "carrier-revenue/equipment-funding misuse, overpayment/overdraft, changed-parameter idempotency conflict, refund deadline violation, or reserve-account type confusion fails closed; deterministic posting_batches collision and cross-account same-key concurrent race must prove the database-backstop catch actually fires after migration 0248 renames the real auto-generated constraint to canonical posting_batches_source_unique",
-      "liveCatalogRequirement": "migration 0248 must rename the actual PostgreSQL-generated constraint to canonical posting_batches_source_unique without changing key semantics; live catalog must prove canonical name/columns. Deterministic collision and live concurrent-race evidence must observe the existing application catch firing; the catch must not be rewritten to the auto-generated PostgreSQL name",
+      "negativeControl": "carrier-revenue/equipment-funding misuse, overpayment/overdraft, changed-parameter idempotency conflict, refund deadline violation, or reserve-account type confusion fails closed; deterministic posting_batches collision must prove the database-backstop catch actually fires after migration 0248 renames the real auto-generated constraint to canonical posting_batches_source_unique; cross-account same-key concurrent race must independently prove no raw 23505 escape and exactly-one commit",
+      "liveCatalogRequirement": "migration 0248 must rename the actual PostgreSQL-generated constraint to canonical posting_batches_source_unique without changing key semantics; live catalog must bind canonical name plus exact columns/definition. Deterministic collision must observe the existing application catch firing; the catch must not be rewritten to the auto-generated PostgreSQL name",
       "artifactKey": "escrowReserveIntegrity",
-      "bindingUatRequirement": "because the next pin is the first tree where this catch path is live, concurrent-race probe execution belongs inside binding UAT scope at that exact pin, not only unit-test scope (Security relay 2026-12-17)"
+      "bindingUatRequirement": "because the next pin is the first tree where this catch path is live, concurrent-race execution belongs inside binding UAT scope at that exact pin as concurrent-behavior/no-raw-23505/exactly-one evidence; it is not catch-binding proof unless a machine witness shows both lanes passed application dedup before either committed",
+      "disbursementCatchRequirement": "the disbursement catch site requires either deterministic live collision evidence or a distinct machine wiring pin proving both escrow catch sites bind the same catalog-governed constraint literal"
     },
     {
       "id": "ancillary-consent-activation-integrity",
@@ -426,5 +427,13 @@
     "source": "Security relayed review of 0248 repair, 2026-12-17",
     "rule": "the next pin candidate is the first tree where the escrow idempotency-conflict path is actually live; binding validation must include the cross-account same-key concurrent-race probe class, not only deterministic/unit evidence",
     "reason": "no prior pin ever executed this code path"
+  },
+  "escrowCatchMethodologyNarrowing20261217": {
+    "source": "Pluto escrow-0248 repair methodology review 8fac227",
+    "decisiveCatchProof": "deterministic pre-seeded posting_batches collision with fresh-key vacuity guard",
+    "raceScope": "concurrent behavior, no raw 23505, and exactly-one commit only unless both-lanes-passed-dedup witness exists",
+    "finalCatalogRequirement": "bind exact constraint columns/definition, not name alone",
+    "disbursementRequirement": "live collision evidence or distinct two-site machine wiring pin",
+    "freshChainOutputRule": "final-candidate fresh-chain evidence must be unambiguous machine-green, not prose around nonzero cleanup exits"
   }
 }
