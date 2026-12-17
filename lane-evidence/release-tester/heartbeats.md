@@ -108,3 +108,7 @@
 - Noe independently derived the same 6/37 G14-applicable minimum-certain set with a stricter exact-match method — two-method convergence strengthens the fact; zero-applicability waiver ruled impossible fleet-wide.
 - Register collector row was pre-repair stale; published accurate current state (R9-R11 triple-PASSed batch-eligible; genuinely-open items enumerated honestly).
 - CTO decision gate remains binary on RT-G24V-01: repair pre-pin vs explicit live-control-failure caveat (latter non-recommended by noe, concurred here).
+
+## 2026-12-17T13:12Z — watch posture; no directed items, all lane deliverables batch-staged
+- Fleet converging on batch landing (avatar pre-batch-landing checkpoint; CTO settlement-isolation batch-include ratified; CI-FM closed 22/22 on final bytes).
+- Lane state unchanged: R9-R11 patch triple-PASSed + amendment delta staged; designs published; canon inputs/CTO decisions external. No speculative work added — purposeful-commit discipline.
