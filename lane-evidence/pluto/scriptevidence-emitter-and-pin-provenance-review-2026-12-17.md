@@ -284,3 +284,31 @@ This is exactly the partial-evidence shape atomic staging was required to preven
 3. End-to-end proof inputs must be canon-contained or hash-pinned, with exact driver-output and artifact hashes in a machine manifest. No host-local mutable path may be required for reproduction.
 4. Timestamp/newest selection must not determine evidence identity. If fixture normalization selects representative inputs, pin them by hash and explain fixture-only status.
 5. Re-run the existing 8/8 controls plus new controls for nonempty output, partial-write refusal, missing driver, invalid runId, mixed valid/malformed inputs, and clean-machine reproduction.
+
+## Review of Atlas canonical freeze emission orchestrator `89553ec2` (2026-12-17)
+
+**Verdict: FAIL for SE-R3 closure.** `emit-freeze-script-evidence.mjs` is a useful canonical orchestration step because it verifies exact pin equality and shared driver run identity before emission, but it does not repair the atomicity/identity/reproducibility blockers from `8025543b`; it also introduces or preserves newest-selection behavior that the closure contract prohibits. Independent probes show the underlying emitter still accepts malformed run identity, writes outside the output root through traversal, and merges into preexisting output.
+
+### Positive movement
+
+The orchestrator correctly refuses missing drivers, wrong-commit driver outputs, absent runIds, and divergent runIds before invoking emission. Restricting selection to a freeze-only output root is the right direction.
+
+### Machine-reproduced remaining blockers
+
+1. **SE-R3-R13 — emitter runId traversal writes outside the output directory.** A minimal chain driver output with `runId: 'x/../../../pluto-escape'` exited 0 and reported six files written, but zero files remained inside the requested output directory; `/tmp/pluto-escape.json` was created outside it. The emitter concatenates `output.runId` directly into `se-<script>-<runId>.json` without lowercase-UUID validation or containment checks. This is a critical evidence-containment failure.
+2. **SE-R3-R14 — invalid run identity is accepted.** The same minimal driver output with `runId: 'not-a-uuid'` exited 0 and wrote `se-uat-g04-not-a-uuid.json` etc. Strict lowercase UUID validation is still absent in the emitter.
+3. **SE-R3-R15 — preexisting output is merged, not refused.** With `stale-se-old.json` already present in the output directory, emission exited 0 and left stale evidence beside six new files. This violates the nonempty-output refusal/anti-merging requirement.
+4. **SE-R3-R16 — emission is direct, not staged/atomic.** Both the emitter and negative-matrix aggregation use direct `writeFileSync` into final output. A crash or later refusal can leave partial evidence indistinguishable in shape from complete output.
+5. **SE-R3-R17 — orchestrator still uses newest-selection semantics.** For each driver it sorts matching filenames and selects the last. In a binding freeze root there must be exactly one valid output per driver; multiplicity is ambiguity/contamination and must fail closed. Newest selection must never determine evidence identity, even if filenames embed timestamps.
+6. **SE-R3-R18 — orchestrator does not validate lowercase UUID shape or canonical driver identity before emission.** It only checks presence and equality of runIds. A shared malformed/traversal runId passes the orchestrator gate and reaches the vulnerable emitter.
+7. **SE-R3-R19 — proof inputs remain unpinning/host-local.** The orchestrator consumes mutable files from a caller-supplied output root without recording input file hashes in a canon-contained manifest. Pin equality inside JSON is not artifact provenance; bytes are not hash-bound before transformation.
+8. **Freeze procedure remains open.** `89553ec2` is validation/evidence machinery landed without a visible independent pre-landing PASS. CTO disposition is required; this post-landing review cannot retroactively satisfy the exemption gate.
+
+### Required repair before SE-R3 closure
+
+1. Validate strict lowercase UUID run identity in the emitter before any path construction; reject missing/malformed/traversal identity fail-closed.
+2. Validate driver identity as a strict token and never concatenate unvalidated machine input into filenames.
+3. Make emission batch output staged and atomic: unique empty staging, complete validation/write in staging, nonempty final-output refusal, atomic publish/rename, zero bytes at final output on refusal/crash.
+4. Orchestrator must require exactly one candidate per driver; multiplicity must fail closed rather than sort/select newest.
+5. Record exact input driver-output hashes and emitted artifact hashes in a canon-contained machine manifest; no host-local mutable input may be required for reproduction.
+6. Add positive controls for traversal runId, invalid UUID, stale nonempty output, multi-candidate ambiguity, partial-write refusal, valid baseline acceptance, and post-emission cleanliness.
