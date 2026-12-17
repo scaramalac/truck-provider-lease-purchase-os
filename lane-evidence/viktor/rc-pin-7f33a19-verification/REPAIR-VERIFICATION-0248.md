@@ -117,3 +117,13 @@ Pin `7f33a19f` tree contains migrations through 0247 (verified `git ls-tree`: 02
 **C. Gate-C 4th drift — REPAIRED this wave.** scan-304/305 reanchored 257→267, 424→434 via `scan:gate-c:reanchor` (unique candidates, identical wrapper/op/tables, sqlSha256 unchanged — pure +10 line drift from metric `177121a` comment insert; angel `6874bf92` mechanically confirmed causation). scan-371 registered: performance-trailing-window-contract.test.ts:31 users insert (METRIC-EDGE-1 fixture, Class B arrangement-of-necessity). Rescan: **0 violations**, all counters clean. Commit `04f06c37`.
 
 **D. Witness repair verdict (assigned verifier role): PARTIAL-FAIL** — path de-hardcoded + host-path scan green; `PGPASSWORD || 'lpos'` fallback persists at line 29. Pin selection halts per CTO FLAG2 until env-only fail-closed shape lands.
+
+## 12. Wave-8 code reviews
+
+- `de973678` integrated-validation host-surface executors — **PASS**. exact-commit-provenance independently re-derives HEAD/tree/porcelain-cleanliness via injected git runner and fails closed on any disagreement with externally designated candidate; surface-separation detector is pure/shared across positive+negative controls (non-vacuous); harness-input-presence enumerates atlas exec-* files explicitly; DB-backed probes honestly inconclusive on host surface per CTO 88d16ce doctrine. Collector wiring clean (real checkout runner, fail-closed).
+- `6ff2802b` increment-3 evidence — honest differentiated pack (2 pass / 1 honest fail / 29 inconclusive); consistent with executor claims.
+- `7bf995b5` atlas freeze member producer — **PASS + finding corroborated** (see §11A/B). Fail-closed on pin mismatch + journal contract; CRLF hash-corruption defect found and fixed (platform line-ending truth hazard — worth noting for all hash-binding verification).
+- `f70c558a` ci-doctor hash-only prelanding review + migration-list verification — evidence-lane, consistent.
+- `27e82bf5` technical-writer traceability repair — docs.
+- `e5d0b211` noe register update — accurate decomposition of run 50002550853 RED causes (matches my rescan exactly).
+- `da8dab87`/`4e893e96` scanner v8 review packaging — v8 remains unlanded pending adjudication.
