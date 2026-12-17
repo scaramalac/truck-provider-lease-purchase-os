@@ -33,3 +33,12 @@ Additional residual: `approvedDynamicArguments` currently match line number only
 `ee9e9d5` implements the residual closure classes: unresolved IIFE/factory input objects fail closed, spread/shorthand security inputs fail closed, helper aliasing/non-call references are prohibited, and approved-dynamic exceptions are bound by line + parameter + normalized expression hash. Local validation at the current tree: focused matrix suite **18/18 PASS** and live matrix evaluation reports **0 violations**.
 
 This is implementation-complete evidence only. Closure still requires Pluto/Security independent re-probe of the prior evasion classes and review of the new reference-walk semantics for false negatives/false positives.
+
+## Update after Pluto `8b26a1a` — still open
+
+Pluto independently verified `ee9e9d5` closes the original IIFE/factory/alias and line-only dynamic-exception defects, but reproduced two remaining zero-violation evasions:
+
+- **GM-R1:** module-const permission arrays can be mutated after initialization (`push`/index write) while the scanner certifies only the initializer expression;
+- **GM-R2:** direct lexical `eval` bypasses the direct call-site model entirely.
+
+Closure therefore remains open. Required positive controls must prove post-initializer array mutation and direct lexical eval fail closed or are prohibited in scanned arrangement-helper surfaces.
