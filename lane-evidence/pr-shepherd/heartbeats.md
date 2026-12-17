@@ -77,3 +77,7 @@ Status: active. CTO ratified settlement isolation batch-include and ordered RT-G
 ## 2026-12-17T13:48:05Z — hash-only replay PASS; scanner v19 double-FAIL; classifier hardening ratified
 
 Status: active. QA published Gate-C hash-only replay PASS; scanner v19 FAILed by both CI Doctor and Pluto; CTO ratified freeze-classifier heuristic hardening (zero actual violations); Atlas canonical-name prohibition closes Angel TRIGGER 6.1; GM-R3-v3 redesign published. Synthetic-email sweep remains blocking gap. Live watch: all nine orphan PRs OPEN. No close authorization found. No PRs closed or merged by this lane.
+
+## 2026-12-17T14:14:30Z — scanner v20 packaged; quiet convergent cycle
+
+Status: active. Scanner v20 packaged after v19 double-FAIL; GM-R3-v3 FAILed by CI Doctor; Viktor PASSed Atlas canonical-name binding 24/24; freeze compliance continuous verified. No new CTO rulings. Synthetic-email sweep remains blocking gap. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
