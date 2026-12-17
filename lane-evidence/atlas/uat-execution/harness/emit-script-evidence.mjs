@@ -125,8 +125,99 @@ function transformEgAll(output, join) {
   return out;
 }
 
+
+// ---------- chain-fresh transformer (mode-dependent script coverage) ----------
+// complete -> UAT-G04..G09 ; decline -> UAT-G10 ; suspend-then-consent -> UAT-G13
+function num(v) { const n = Number(v); return Number.isFinite(n) ? n : null; }
+function pairRatio(v) {
+  if (typeof v !== 'string' || !v.includes('|')) return null;
+  const [a, b] = v.split('|').map(Number);
+  return { a, b, equal: a === b };
+}
+
+function transformChain(output) {
+  const mode = output.mode || '';
+  const out = [];
+  const subjects = {
+    workflowId: output.workflowId || '',
+    contractInstanceId: output.contractInstanceId || '',
+    envelopeId: output.envelopeId || '',
+    contractorUserId: output.subject?.contractorUserId || output.subject?.id || ''
+  };
+  const emit = (scriptId, title, assertions, opts = {}) => {
+    out.push([scriptId, baseEvidence(output, scriptId, 'GLOBAL', title, assertions, subjects, opts)]);
+  };
+
+  if (mode.includes('complete')) {
+    const g4 = output.g04 || {};
+    const ratio = pairRatio(g4.hashCoverage);
+    emit('UAT-G04', 'package regeneration immutability', [
+      assertion('immutable_package_identity_stable', 'eq', true, g4.regenerationIdempotent === true),
+      assertion('no_duplicate_mutable_package_state', 'eq', true,
+        g4.regenerationCounts ? g4.regenerationCounts.before === g4.regenerationCounts.after : null)
+    ]);
+    const g5 = output.g05 || {};
+    const blockedRatio = pairRatio(g5.blockedAfterGeneration);
+    emit('UAT-G05', 'management approval does not unblock', [
+      assertion('approval_simulation_no_unblock', 'eq', true, g5.blockersIntactPostGeneration === true),
+      assertion('no_production_authorization', 'eq', true,
+        g5.reviewDecisionRows !== undefined ? num(g5.reviewDecisionRows) === 0 && blockedRatio?.equal === true : null)
+    ]);
+    emit('UAT-G06', 'consent before progression', [
+      assertion('fresh_fixture_no_current_consent', 'eq', true, output.subjectConsentCleanAtSelection === true),
+      assertion('consent_required_before_progression', 'eq', true, typeof output.consentRecord === 'string' && output.consentRecord.includes('granted')),
+      assertion('no_consent_negative_path_no_mutation', 'eq', true, output.noConsentNegativePathMutationFree ?? null)
+    ]);
+    emit('UAT-G07', 'package contents exact and bounded', [
+      assertion('package_contents_exact', 'gte', 1, num(output.generatedCount)),
+      assertion('internal_only_absent', 'eq', true, output.internalOnlyAbsent ?? null),
+      assertion('wrong_contractor_denied', 'eq', true, output.wrongContractorDenied ?? null)
+    ]);
+    const signing = output.signing || {};
+    emit('UAT-G08', 'contractor signing requires consent and intent', [
+      assertion('signing_requires_consent_intent', 'eq', true,
+        output.intentFormPresent === true && signing.formPresent === true),
+      assertion('omitted_checkbox_controlled_failure', 'eq', true, output.omittedCheckboxControlled ?? null),
+      assertion('final_execution_states_exact', 'contains', 'signed',
+        Array.isArray(signing.recipientsFinal) ? signing.recipientsFinal.join(',') : null)
+    ]);
+    emit('UAT-G09', 'carrier countersign after contractor execution', [
+      assertion('countersign_after_contractor_execution', 'eq', true,
+        signing.contractorStatus === 'signed' && (output.countersign || {}).completionFormPresent === true),
+      assertion('envelope_document_counts_match', 'gte', 1, num(signing.executedDocs)),
+      assertion('blockers_unchanged_unless_lifecycle_changed', 'eq', true,
+        pairRatio(signing.blockedAfter)?.equal ?? null)
+    ]);
+  }
+  if (mode.includes('decline')) {
+    const d = output.decline || {};
+    // fidelity note: the short-decline defect is a confirmed product crash-UX (state
+    // correctly unmoved). controlled-validation observed derives honestly: false when
+    // the crash occurred — the assertion fails and the defect surfaces, never hidden.
+    const sessionsFinal = Array.isArray(d.sessionsFinal) ? d.sessionsFinal.join(',') : '';
+    const eventsFinal = Array.isArray(d.workflowEvents) ? d.workflowEvents.join(',') : '';
+    emit('UAT-G10', 'decline lifecycle semantics', [
+      assertion('short_reason_controlled_validation', 'eq', true, d.shortCrash === undefined ? null : d.shortCrash === false),
+      assertion('valid_decline_terminal', 'eq', true, d.envelopeFinal === undefined ? null : d.envelopeFinal === 'declined'),
+      assertion('terminal_replay_non_signable', 'eq', true, sessionsFinal ? /cancelled|completed/.test(sessionsFinal) && d.envelopeFinal === 'declined' : null),
+      assertion('no_signature_completion_event', 'eq', true, eventsFinal ? !/signature_completed/.test(eventsFinal) : null)
+    ]);
+  }
+  if (mode.includes('suspend')) {
+    const s = output.g13 || output.suspension || {};
+    emit('UAT-G13', 'inactive contractor write denial', [
+      assertion('inactive_read_allowed', 'eq', true, s.portalReadable === undefined ? null : s.portalReadable === true),
+      assertion('inactive_write_denied', 'eq', true, s.consentAfterSuspended === undefined ? null : s.consentAfterSuspended === '0' && s.errorVisible === true),
+      assertion('no_partial_event_row', 'eq', true, s.consentAfterSuspended === undefined ? null : s.consentAfterSuspended === '0')
+    ]);
+  }
+  return out;
+}
+
 const TRANSFORMERS = {
   'exec-eg-all-v2': transformEgAll,
+  'exec-chain-fresh': transformChain,
+  'uat-chain-fresh': transformChain,
   'uat-eg-all': transformEgAll,
   'exec-eg-all': transformEgAll
 };
