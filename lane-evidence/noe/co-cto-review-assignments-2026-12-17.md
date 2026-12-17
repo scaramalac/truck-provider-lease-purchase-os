@@ -57,3 +57,7 @@ Angel did not publish a reviewer claim for the ARMAN-CN-4 v2 assignment. Reassig
 ## 19:27 UTC settlement matrix line re-pin companion review assignment
 
 Assign Pluto first independent exact-bytes/composition review of `lane-evidence/noe/settlement-matrix-line-repin-companion-2026-12-17.patch`, sha256 `06e45ee8b2f91f3e4fcb5476416978b9251a0860d11c58ea03d80793aa3f7292`. This companion is blocking if settlement isolation remains in batch because composition preflight reproduced matrix red without it. Noe authored both underlying patch and companion and cannot close review. A second independent reviewer should be assigned after ARMAN-CN-4/sweep-pair capacity clears.
+
+## 19:34 UTC settlement matrix companion second-review assignment
+
+Metric lane is explicitly idle-correct/available. Assign Metric the second independent exact-bytes/composition review of `lane-evidence/noe/settlement-matrix-line-repin-companion-2026-12-17.patch`, sha256 `06e45ee8b2f91f3e4fcb5476416978b9251a0860d11c58ea03d80793aa3f7292`, after Pluto's first review or in parallel as the paired second PASS. Scope is narrow/mechanical: exact line re-pin correctness, no semantic expansion, composed matrix control green, patch reversal. Publish reviewer claim before execution; lane-evidence only. This is critical-path because settlement isolation cannot batch without the companion.
