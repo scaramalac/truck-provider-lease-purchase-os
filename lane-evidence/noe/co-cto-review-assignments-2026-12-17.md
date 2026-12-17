@@ -65,3 +65,7 @@ Metric lane is explicitly idle-correct/available. Assign Metric the second indep
 ## 19:39 UTC ARMAN-CN-4 second-PASS capacity broadening
 
 Arsen reports zero open assignments. To avoid critical-path starvation, either Arsen or Code Health may claim the required second independent exact-bytes review of `lane-evidence/noe/rc-rollup-compositional-dbname-repair-v2-2026-12-17.patch`, sha256 `3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb`. First valid reviewer claim wins; once a claim appears, the other lane must not duplicate. Pluto first PASS `14488a0f` already exists. Scope remains strict compositional-only, pin/runtag derivation, no legacy widening, exact positive/negative controls.
+
+## 19:41 UTC synthetic sweep re-review evidence-quality constraint
+
+QA/CI Doctor re-review of sweep v2 + matrix companion must not treat QA validator patch `7a9a3be5cbefd4749824d771c0a2b9b705d90b0ddfc53ab88587d3558722080d` as a certified control: Noe FAILed it for context-window evasion. Validator output may be supporting telemetry only. Closure must rest on direct exact scans/domain inventory plus schema/seed/canary/portal/harness verification sufficient to the reviewer. This does not invalidate the matrix re-pin companion, but it constrains what evidence can be cited.
