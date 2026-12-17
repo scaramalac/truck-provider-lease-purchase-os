@@ -1,0 +1,86 @@
+{
+ "schema": "rc-g24-uat-rollup-validation/v1",
+ "validatedAt": "2026-12-17T06:34:48.513Z",
+ "verdict": "fail",
+ "syntheticDevelopmentEvidenceOnly": true,
+ "families": [
+  {
+   "family": "R24-SCHEMA",
+   "status": "pass",
+   "findingCount": 0
+  },
+  {
+   "family": "R24-FREEZE",
+   "status": "fail",
+   "findingCount": 1
+  },
+  {
+   "family": "R24-DB",
+   "status": "fail",
+   "findingCount": 19
+  },
+  {
+   "family": "R24-HARNESS",
+   "status": "fail",
+   "findingCount": 12
+  },
+  {
+   "family": "R24-SERVER",
+   "status": "fail",
+   "findingCount": 4
+  },
+  {
+   "family": "R24-SUBJECTS",
+   "status": "fail",
+   "findingCount": 2
+  },
+  {
+   "family": "R24-INVENTORY",
+   "status": "pass",
+   "findingCount": 0
+  },
+  {
+   "family": "R24-RECORDS",
+   "status": "fail",
+   "findingCount": 53
+  },
+  {
+   "family": "R24-ASSERTIONS",
+   "status": "fail",
+   "findingCount": 4
+  },
+  {
+   "family": "R24-NEGATIVES",
+   "status": "pass",
+   "findingCount": 0
+  },
+  {
+   "family": "R24-G12",
+   "status": "fail",
+   "findingCount": 23
+  },
+  {
+   "family": "R24-BOUNDARY",
+   "status": "pass",
+   "findingCount": 0
+  },
+  {
+   "family": "R24-CI-GATE",
+   "status": "fail",
+   "findingCount": 13
+  },
+  {
+   "family": "R24-WAIVERS",
+   "status": "pass",
+   "findingCount": 0
+  },
+  {
+   "family": "R24-MANIFEST",
+   "status": "pass",
+   "findingCount": 0
+  }
+ ],
+ "artifactsRecomputed": 242,
+ "rollupSha256": "96010d33ee5efaf84e9631cf26f9ba4cf83b4bc9839e4fbdfd92c758c8c944ad",
+ "fixtureDoctrine": "machinery proof only \u2014 rehearsal-pinned driver outputs + FIXTURE member stubs; verdict MUST fail on fixture-inherent families (wrong-commit records, fixture members). never binding evidence."
+}

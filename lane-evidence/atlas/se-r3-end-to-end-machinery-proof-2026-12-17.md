@@ -39,3 +39,18 @@ R24-BOUNDARY now validates clean end-to-end: scan-package-boundary.mjs produces 
 
 ## Bottom line
 The machinery path is proven end-to-end including boundary scanning: valid evidence is accepted, missing evidence fails closed, nothing manufactures passes. Binding execution at the re-pin supplies the real member records and fresh driver capture.
+
+## Update 2 — pluto containment/determinism residuals repaired and reproven (follow-up commit)
+
+Pluto reproduced three defects at 29ed3e2 (scriptevidence-emitter-and-pin-provenance-review): package-builder driver-name path traversal, mtime-ordered ambiguous artifact selection, boundary-scanner run-id traversal. All repaired fail-closed:
+
+1. **Containment**: `assertContained` rejects absolute/traversal write targets; driver names must be strict lowercase tokens `[a-z0-9][a-z0-9-]{0,63}`; evidence refs with absolute shapes, drive letters, backslashes or `..` segments abort packaging exit 2.
+2. **Determinism**: ambiguous unhashbound refs (multiple distinct-byte candidates) abort exit 2 — never mtime-selected. Byte-identical duplicates are the same evidence and not ambiguous.
+3. **Scanner run-id**: `--run-id` validated as lowercase UUID before any path construction.
+4. **New defect class found and repaired during reproof**: location-aware artifact binding. Hash-equal flat-location candidates stole export refs into `runs/<driver>/artifacts/` (dependency_matrix.csv/inventory.csv misclassified) — export refs now resolve only within export-artifacts locations and vice versa; location class is part of evidence identity.
+
+Positive controls: 8/8 in positive-controls-containment.mjs (PC-C1 traversal driver rejected with zero outside writes; PC-C2 traversal ref rejected; PC-C3 ambiguity aborts; PC-C4 byte-identical duplicates accepted; PC-C5 scanner run-id rejected; PC-C7/C7b export/flat location binding; PC-C6 no regression).
+
+End-to-end reproof at the post-repair revision is now one command — `run-end-to-end-fixture-proof.mjs` — encoding the full chain deterministically: fixture-normalized shared run identity → emission (52/52) → negative-matrix aggregation → packaging → boundary scan → canon rollup assembly → independent validation → artifact-tamper negative control. Result 5/5 controls pass: R24-SCHEMA/INVENTORY/NEGATIVES/BOUNDARY/WAIVERS/**MANIFEST** clean on fixture data (6 families), tampered-artifact negative control detected as sha256 mismatch naming the exact corrupted artifact. Machine-readable outputs canon-contained: harness/end-to-end-fixture-proof-report.json + harness/end-to-end-fixture-validation-summary.json.
+
+Fixture doctrine unchanged: rehearsal-pinned driver outputs + FIXTURE member stubs can never produce a binding pass; verdict=fail with findings exactly in the fixture-inherent families (wrong-commit records, fixture members) is the correct honest outcome.

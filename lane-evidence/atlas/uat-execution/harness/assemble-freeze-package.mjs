@@ -44,8 +44,24 @@ function parseArgs(argv) {
   return args;
 }
 
+const DRIVER_TOKEN_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
+
+function assertContained(root, rel) {
+  // fail-closed containment: every written path must resolve strictly inside
+  // the package root — no absolute segments, no traversal, no escape.
+  if (path.isAbsolute(rel) || /^[a-zA-Z]:/.test(rel) || rel.includes('\\') || rel.split('/').includes('..')) {
+    throw new Error(`packaging containment violation: path '${rel}' is absolute or traverses`);
+  }
+  const resolved = path.resolve(root, ...rel.split('/'));
+  const rootResolved = path.resolve(root);
+  if (resolved !== rootResolved && !resolved.startsWith(rootResolved + path.sep)) {
+    throw new Error(`packaging containment violation: path '${rel}' escapes the package root`);
+  }
+  return resolved;
+}
+
 function copyIn(root, rel, bytes) {
-  const target = path.join(root, ...rel.split('/'));
+  const target = assertContained(root, rel);
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, bytes);
   return target;
@@ -67,6 +83,10 @@ function main() {
   for (const f of seFiles) {
     const parsed = JSON.parse(fs.readFileSync(path.join(args.seDir, f), 'utf8'));
     const driver = parsed.driver || 'unknown-driver';
+    if (!DRIVER_TOKEN_RE.test(driver)) {
+      console.error(`packaging fails closed: driver name '${driver}' is not a strict lowercase token — malformed run output rejected`);
+      process.exit(2);
+    }
     driverDirs.add(driver);
     copyIn(pkg, `runs/${driver}/${f}`, fs.readFileSync(path.join(args.seDir, f)));
     copied += 1;
@@ -104,6 +124,13 @@ function main() {
         }
       }
       for (const ref of refs) {
+        // fail-closed ref validation: evidence refs are machine input. absolute
+        // shapes or traversal segments mean corrupted or hostile run output —
+        // reject the package rather than silently resolving or dropping bytes.
+        if (typeof ref !== 'string' || path.isAbsolute(ref) || /^[a-zA-Z]:/.test(ref) || ref.includes('\\') || ref.split('/').includes('..')) {
+          console.error(`packaging fails closed: malformed evidence ref '${ref}' in driver '${driver}' — absolute or traversal refs are never valid evidence identity`);
+          process.exit(2);
+        }
         // locate bytes: exact output-root-relative path first; otherwise search
         // run dirs for the basename. export artifacts are hash-verified against the
         // combo responseSha256 — rehearsal roots accumulate same-named artifacts
@@ -114,19 +141,36 @@ function main() {
           source = direct;
         } else {
           const base = ref.split('/').pop();
+          // location-aware candidacy: an export-artifacts ref may only resolve
+          // from export-artifacts locations, a plain artifact ref only from
+          // non-export locations. hash equality alone never crosses the
+          // boundary — the ref's path class is part of evidence identity.
+          const refIsExport = ref.split('/').includes('export-artifacts');
           const candidates = [];
           for (const runDir of fs.readdirSync(outputRoot)) {
-            for (const candidate of [path.join(outputRoot, runDir, base), path.join(outputRoot, runDir, 'export-artifacts', base)]) {
+            const locations = refIsExport
+              ? [path.join(outputRoot, runDir, 'export-artifacts', base)]
+              : [path.join(outputRoot, runDir, base)];
+            for (const candidate of locations) {
               if (fs.existsSync(candidate)) candidates.push(candidate);
             }
           }
           const wantSha = exportShaByName[`${driver}:${base}`];
           if (wantSha) {
             source = candidates.find((cand) => sha256File(cand) === wantSha) || null;
-          } else if (candidates.length > 0) {
-            // newest-first ordering for unhashbound refs (freeze-time roots have exactly one)
-            candidates.sort((a, b2) => fs.statSync(b2).mtimeMs - fs.statSync(a).mtimeMs);
+          } else if (candidates.length === 1) {
             source = candidates[0];
+          } else if (candidates.length > 1) {
+            // fail-closed determinism: unhashbound refs with multiple candidates can
+            // never be disambiguated by mutable filesystem ordering (pluto residual).
+            // byte-identical candidates are not ambiguous — any copy is the same evidence.
+            const distinctHashes = new Set(candidates.map((cand) => sha256File(cand)));
+            if (distinctHashes.size === 1) {
+              source = candidates[0];
+            } else {
+              console.error(`packaging fails closed: ambiguous unhashbound artifact ref '${ref}' — ${candidates.length} distinct-byte candidates exist; hash-bind the ref or prune the output root`);
+              process.exit(2);
+            }
           }
         }
         if (!source) { missingArtifacts.push(ref); continue; }

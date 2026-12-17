@@ -88,6 +88,13 @@ function main() {
   if (pkgIdx === -1 || runIdx === -1) { console.error('usage: --package <pkg> --run-id <uuid>'); process.exit(2); }
   const pkg = path.resolve(args[pkgIdx + 1]);
   const runId = args[runIdx + 1];
+  // fail-closed run-identity validation: run ids are lowercase UUIDs only.
+  // unvalidated interpolation into report/output filenames is a path-traversal
+  // channel (pluto residual at 29ed3e2) — reject anything else before use.
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(runId)) {
+    console.error(`boundary scanner fails closed: --run-id '${runId}' is not a lowercase UUID`);
+    process.exit(2);
+  }
   const scansDir = path.join(pkg, 'scans');
   fs.mkdirSync(scansDir, { recursive: true });
 
