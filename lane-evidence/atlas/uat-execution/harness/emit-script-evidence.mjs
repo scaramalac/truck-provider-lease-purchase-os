@@ -260,15 +260,19 @@ function transformChain(output) {
       assertion('fresh_fixture_no_current_consent', 'eq', 'clean',
         output.subjectConsentCleanAtSelection === undefined ? null : output.subjectConsentCleanAtSelection === true ? 'clean' : 'contaminated'),
       assertion('consent_required_before_progression', 'contains', 'granted', consentRecord),
-      assertion('no_consent_negative_path_no_mutation', 'eq', 0,
-        output.noConsentNegativePathMutationFree === undefined ? null : output.noConsentNegativePathMutationFree === true ? 0 : 1)
+      assertion('no_consent_negative_path_no_mutation', 'regex', '^envelopesBefore=(\\d+);envelopesAfter=\\1;sessions=0',
+        output.g06negative && output.g06negative.envelopesBefore !== undefined
+          ? `envelopesBefore=${output.g06negative.envelopesBefore};envelopesAfter=${output.g06negative.envelopesAfter};sessions=${output.g06negative.sessionsAfterPreConsent ?? 'uncaptured'}`
+          : null)
     ]);
     emit('UAT-G07', 'package contents exact and bounded', [
       assertion('package_contents_exact', 'gte', 1, num(output.generatedCount)),
       assertion('internal_only_absent', 'eq', 0,
-        output.internalOnlyAbsent === undefined ? null : output.internalOnlyAbsent === true ? 0 : 1),
-      assertion('wrong_contractor_denied', 'eq', 0,
-        output.wrongContractorDenied === undefined ? null : output.wrongContractorDenied === true ? 0 : 1)
+        output.internalOnlyEnvelopeRows !== undefined ? num(output.internalOnlyEnvelopeRows) : (output.internalOnlyAbsent === undefined ? null : output.internalOnlyAbsent === true ? 0 : 1)),
+      assertion('wrong_contractor_denied', 'regex', '^deniedVisible=true;signingSurface=false;recipientRows=0$',
+        output.wrongContractorProbe && output.wrongContractorProbe.attempted === true
+          ? `deniedVisible=${output.wrongContractorProbe.deniedVisible};signingSurface=${output.wrongContractorProbe.signingSurfacePresent};recipientRows=${output.wrongContractorProbe.recipientRowsForWrongContractor}`
+          : null)
     ]);
     const signing = output.signing || {};
     const recipientsFinal = Array.isArray(signing.recipientsFinal) ? signing.recipientsFinal.join(',') : null;
@@ -276,8 +280,10 @@ function transformChain(output) {
       ? `intentForm=${output.intentFormPresent};signingForm=${signing.formPresent}` : null;
     emit('UAT-G08', 'contractor signing requires consent and intent', [
       assertion('signing_requires_consent_intent', 'eq', 'intentForm=true;signingForm=true', intentObserved),
-      assertion('omitted_checkbox_controlled_failure', 'eq', 0,
-        output.omittedCheckboxControlled === undefined ? null : output.omittedCheckboxControlled === true ? 0 : 1),
+      assertion('omitted_checkbox_controlled_failure', 'regex', '^crash=false;validationVisible=true;statusBefore=(\\w+);statusAfter=\\1$',
+        output.omittedCheckboxProbe && output.omittedCheckboxProbe.crash !== undefined
+          ? `crash=${output.omittedCheckboxProbe.crash};validationVisible=${output.omittedCheckboxProbe.validationVisible};statusBefore=${output.omittedCheckboxProbe.recipientStatusBefore};statusAfter=${output.omittedCheckboxProbe.recipientStatusAfter}`
+          : null),
       assertion('final_execution_states_exact', 'contains', 'signed', recipientsFinal)
     ]);
     const blockedAfterSign = pairRatio(signing.blockedAfter);

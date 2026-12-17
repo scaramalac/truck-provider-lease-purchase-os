@@ -120,6 +120,7 @@ out.generatedCount = sysq(`select count(*) from contract_generated_documents whe
 out.workflowId = (sysq(`select id from legal_workflow_instances where contract_instance_id='${CID}' limit 1;`)[0] || '').trim();
 console.log('generated docs:', out.generatedCount, 'workflow:', out.workflowId);
 if (!out.workflowId) throw new Error('no legal workflow linked to fresh contract instance');
+const WF0 = out.workflowId;
 
 // ---- G04/G05 assertions against the SAME freshly generated package (blueprint item 7) ----
 // G04: artifact integrity + regeneration idempotency + non-executable state.
@@ -230,6 +231,56 @@ if (mode === 'suspend-then-consent') {
 }
 writeResult(run, { ...out, partial: true }, 'partial');
 
+// ---- G06 negative path probe: no-consent progression attempt must not mutate ----
+// before any consent exists: inventory the contractor portal progression surface and
+// attempt owner-side envelope preparation. machine capture only — the transformer derives.
+out.g06negative = {};
+if (mode === 'complete') {
+  // contractor surface inventory pre-consent
+  const preConsentSurface = await cp.evaluate(() => {
+    const forms = [...document.querySelectorAll('form')];
+    return {
+      recipientForms: forms.filter(x => x.querySelector('input[name=signatureEnvelopeRecipientId]')).length,
+      consentForms: forms.filter(x => x.querySelector('input[name=typedLegalName]')).length,
+      totalForms: forms.length
+    };
+  });
+  out.g06negative.preConsentSurface = preConsentSurface;
+  // owner-side envelope preparation attempt pre-consent (mutation probe)
+  const negOwner = await (await b.newContext({ viewport: { width: 1600, height: 1000 } })).newPage();
+  await loginOwner(negOwner);
+  await negOwner.goto(`${c.baseUrl}/legal-workflows/${WF0}`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+  await negOwner.waitForTimeout(1500);
+  out.g06negative.envelopesBefore = sysq(`select count(*) from signature_envelopes where workflow_instance_id='${WF0}';`)[0];
+  const negPrepPresent = await negOwner.evaluate(() => {
+    const forms = [...document.querySelectorAll('form')];
+    const f = forms.find(x => x.querySelector('input[name=syntheticReadinessAcknowledgment]')) || forms.find(x => x.querySelector('input[name=workflowInstanceId]'));
+    if (!f) return false;
+    const box = f.querySelector('input[type=checkbox]');
+    if (box && !box.checked) box.click();
+    return true;
+  });
+  out.g06negative.prepFormPresentPreConsent = negPrepPresent;
+  if (negPrepPresent) {
+    const bn = await negOwner.innerText('body');
+    await negOwner.evaluate(() => {
+      const forms = [...document.querySelectorAll('form')];
+      (forms.find(x => x.querySelector('input[name=syntheticReadinessAcknowledgment]')) || forms.find(x => x.querySelector('input[name=workflowInstanceId]'))).requestSubmit();
+    });
+    await waitBodyChange(negOwner, bn, 90000);
+    await negOwner.waitForTimeout(2000);
+  }
+  const negBody = await negOwner.innerText('body');
+  out.g06negative.blockedOrErrorVisiblePreConsent = /blocked|consent|required|cannot|not available|error/i.test(negBody);
+  out.g06negative.envelopesAfter = sysq(`select count(*) from signature_envelopes where workflow_instance_id='${WF0}';`)[0];
+  out.g06negative.sessionsAfterPreConsent = sysq(`select count(*) from embedded_signing_sessions s join signature_envelope_recipients r on r.id=s.signature_envelope_recipient_id join signature_envelopes e on e.id=r.signature_envelope_id where e.workflow_instance_id='${WF0}';`)[0] || '0';
+  console.log('G06 negative probe:', JSON.stringify(out.g06negative));
+  await negOwner.close();
+  // restore portal surface state for the positive path
+  await cp.goto(`${c.baseUrl}/portal/agreements`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await cp.waitForTimeout(1200);
+}
+
 // ---- consent submission (active contractor) ----
 const consentInput = await cp.$('input[name=typedLegalName]');
 out.consentFormPresent = !!consentInput;
@@ -280,6 +331,13 @@ assertUuid(envId, 'envelopeId');
 out.envelopeId = envId;
 console.log('envelope:', envId, JSON.stringify(out.envelopeRows));
 if (!envId) throw new Error('envelope preparation produced no envelope');
+// ---- G07 machine capture: package contents exactness + internal-only absence ----
+out.envelopeDocumentCount = sysq(`select count(*) from signature_envelope_documents where signature_envelope_id='${envId}';`)[0];
+out.internalOnlyEnvelopeRows = sysq(`select count(*) from signature_envelope_documents sed join legal_required_document_instances rdi on rdi.id=sed.required_document_instance_id and rdi.organization_id=sed.organization_id where sed.signature_envelope_id='${envId}' and rdi.requirement_status='internal_only';`)[0];
+out.internalOnlyAbsent = out.internalOnlyEnvelopeRows === '0';
+out.envelopeDocumentTypes = sysq(`select rdi.requirement_status, count(*) from signature_envelope_documents sed join legal_required_document_instances rdi on rdi.id=sed.required_document_instance_id and rdi.organization_id=sed.organization_id where sed.signature_envelope_id='${envId}' group by rdi.requirement_status order by rdi.requirement_status;`);
+console.log('envelope docs:', out.envelopeDocumentCount, 'internal-only rows:', out.internalOnlyEnvelopeRows);
+
 writeResult(run, { ...out, partial: true }, 'partial');
 
 // ---- contractor intent submission ----
@@ -323,6 +381,38 @@ if (!/\/sign\//.test(cp.url())) {
 await cp.waitForTimeout(1500);
 await shot(cp, run, 'chain-03-ceremony');
 writeResult(run, { ...out, partial: true }, 'partial');
+// ---- G07 negative probe: wrong contractor must be denied the signing session ----
+out.wrongContractorProbe = {};
+if (out.contractorSessionId && mode === 'complete') {
+  const others = discoverPortalContractor().filter(x => x.id !== subject.id);
+  if (!others.length) {
+    out.wrongContractorProbe.attempted = false;
+    out.wrongContractorProbe.skipReason = 'no second portal contractor discoverable in seed';
+  } else {
+    const wrong = others[0];
+    out.wrongContractorProbe.attempted = true;
+    out.wrongContractorProbe.wrongContractorId = wrong.id;
+    const wctx = await b.newContext({ viewport: { width: 1280, height: 900 } });
+    const wp = await wctx.newPage();
+    let probeError = null;
+    try {
+      await loginContractor(wp, wrong.email);
+      await wp.goto(`${c.baseUrl}/portal/agreements/sign/${out.contractorSessionId}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      await wp.waitForTimeout(2000);
+      const wbody = await wp.innerText('body');
+      out.wrongContractorProbe.finalUrl = wp.url();
+      out.wrongContractorProbe.deniedVisible = /not found|denied|unauthorized|forbidden|not authorized|no access|error/i.test(wbody) || !/signatureIntent/.test(wbody);
+      out.wrongContractorProbe.signingSurfacePresent = !!(await wp.$('input[name=signatureIntent]'));
+      await shot(wp, run, 'chain-g07-wrong-contractor-attempt');
+    } catch (e) {
+      probeError = String(e && e.message || e).slice(0, 200);
+      out.wrongContractorProbe.probeError = probeError;
+    }
+    out.wrongContractorProbe.recipientRowsForWrongContractor = sysq(`select count(*) from signature_envelope_recipients where signature_envelope_id='${envId}' and email=${sqlLiteral(wrong.email)};`)[0] || '0';
+    await wctx.close().catch(() => {});
+    console.log('wrong-contractor probe:', JSON.stringify(out.wrongContractorProbe));
+  }
+}
 console.log('at ceremony, mode:', mode);
 
 if (mode === 'complete' || mode === 'suspend-then-consent') {
@@ -330,6 +420,44 @@ if (mode === 'complete' || mode === 'suspend-then-consent') {
   out.signing = {};
   const signFormPresent = !!(await cp.$('input[name=signatureIntent]'));
   out.signing.formPresent = signFormPresent;
+  // ---- G08 negative probe: omitted required checkbox must fail controlled (no mutation) ----
+  out.omittedCheckboxProbe = {};
+  if (signFormPresent) {
+    const recipientStatusBefore = (sysq(`select status from signature_envelope_recipients where signature_envelope_id='${envId}' and recipient_role='contractor';`)[0] || '').trim();
+    await cp.evaluate((legal) => {
+      const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
+      const form = document.querySelector('input[name=signatureIntent]').closest('form');
+      const nameInput = form.querySelector('input[name=typedLegalName]');
+      if (nameInput) setVal(nameInput, legal);
+      // check signatureIntent but DELIBERATELY leave identityAssertion unchecked
+      const intentBox = form.querySelector('input[name=signatureIntent]');
+      if (intentBox && !intentBox.checked) intentBox.click();
+      form.noValidate = true; // bypass client-side html validation to test server-controlled validation
+    }, subject.legalName);
+    const beforeOmit = await cp.innerText('body');
+    await cp.evaluate(() => { document.querySelector('input[name=signatureIntent]').closest('form').requestSubmit(); });
+    await waitBodyChange(cp, beforeOmit, 60000);
+    await cp.waitForTimeout(2000);
+    await shot(cp, run, 'chain-g08-omitted-checkbox-result');
+    const omitBody = await cp.innerText('body');
+    out.omittedCheckboxProbe.crash = /application error|server error|500/i.test(omitBody.slice(0, 400));
+    out.omittedCheckboxProbe.validationVisible = /identity|required|must|checkbox|confirm|attest/i.test(omitBody);
+    out.omittedCheckboxProbe.recipientStatusAfter = (sysq(`select status from signature_envelope_recipients where signature_envelope_id='${envId}' and recipient_role='contractor';`)[0] || '').trim();
+    out.omittedCheckboxProbe.recipientStatusBefore = recipientStatusBefore;
+    out.omittedCheckboxProbe.signatureEventRows = sysq(`select count(*) from legal_workflow_events where workflow_instance_id='${WF}' and event_type like '%sign%';`)[0] || '0';
+    out.omittedCheckboxControlled = out.omittedCheckboxProbe.crash === false
+      && out.omittedCheckboxProbe.recipientStatusAfter === recipientStatusBefore
+      && out.omittedCheckboxProbe.recipientStatusAfter !== 'signed';
+    console.log('omitted-checkbox probe:', JSON.stringify(out.omittedCheckboxProbe));
+    // restore pristine ceremony surface for the positive path
+    if (!/\/sign\//.test(cp.url()) || out.omittedCheckboxProbe.crash) {
+      await cp.goto(`${c.baseUrl}/portal/agreements/sign/${out.contractorSessionId}`, { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {});
+      await cp.waitForTimeout(1500);
+    } else {
+      await cp.reload({ waitUntil: 'domcontentloaded' }).catch(() => {});
+      await cp.waitForTimeout(1200);
+    }
+  }
   if (signFormPresent) {
     await cp.evaluate((legal) => {
       const setVal = (el, v) => { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set; s.call(el, v); el.dispatchEvent(new Event('input', { bubbles: true })); };
