@@ -520,3 +520,10 @@
 - WARNING: `noe` entered idle (was active), age 24m, last activity 2026-12-17T14:32:02.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
 - RESOLVED: `pablo` returned to active (was idle); assignment: unknown
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-17T15:02:14.752Z
+- WARNING: `angel` entered idle (was active), age 22m, last activity 2026-12-17T14:39:45.000Z; assignment: CI-truth corroboration
+- INFO: `arsen` entered idle (was active), age 22m, last activity 2026-12-17T14:40:14.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `compliance` returned to active (was idle); assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `latency-optimizer` entered idle (was active), age 22m, last activity 2026-12-17T14:39:47.000Z; assignment: Index-gap and CI runtime analysis, design first
+- WARNING: `viktor` entered idle (was active), age 22m, last activity 2026-12-17T14:39:38.000Z; assignment: Independent wave verification; note stale heavy-green caveat
