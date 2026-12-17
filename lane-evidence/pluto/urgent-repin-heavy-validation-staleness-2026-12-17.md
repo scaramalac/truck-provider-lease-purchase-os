@@ -80,3 +80,9 @@ Therefore `gh workflow run ci.yml --ref <pin-sha>` cannot be assumed to produce 
 2. a workflow candidate-SHA input plus explicit checkout/binding logic, with the workflow itself fail-closed on mismatch.
 
 Any actual dispatch proof must record event, triggering ref, resolved `head_sha`, and validate execution. Until then dispatch-at-exact-pin is an unexecuted procedure requirement, not machine-verified feasibility.
+
+## Follow-up: exact `4ce7e70` heavy validation independently confirmed green
+
+Run `49980175392` at exact `4ce7e7021b0e96a8127376a4a41d26ec6506fb6e` completed success. Validate job: 53 successful steps, zero failures, one expected skipped failure-diagnostics upload. Logs include migrations complete/repeatability, unit suite 1499 passed/13 todo/zero failed, legal lifecycle 8/8, migration-list sync 7/7, and evidence-dependency controls 14/14.
+
+This is strong exact heavy validation for the tree containing scanner enforcement `277f153` plus Gate-C repair `4ce7e70`. It is still not final-candidate validation because the later IVC batch `6ac16f7`/`a5592a3` changed validation machinery, IVC residuals remain open, the batch lacks CTO retroactive freeze disposition, and exact validation for `a5592a3` was still in progress at the time of this note.
