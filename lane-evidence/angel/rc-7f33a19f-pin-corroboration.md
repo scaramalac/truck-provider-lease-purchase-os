@@ -49,3 +49,22 @@ CTO `pin-defect-ruling-and-repair-directive-2026-12-16.md` (00:00 UTC) accepted 
 Downstream doctrine verified consistent: pluto's regression gate is state-dependent (pre-0248 dead-binding dependency vs post-0248 live-catalog + live-fired proof; the auto-generated name must NOT become the final contract — correct, since 0248 canonically renames); noe's integrated-validation probe matrix binds deterministic-collision live-fire + live-catalog identity. Fail-closed both directions (catch-without-rename and rename-without-catch both fail).
 
 Verification queue updated: (1) arsen 0248 — verify rename guard + exact auto-name + no renumber/content edits; (2) viktor live probe — verify genuine concurrent duplicate-insert firing, not simulated; (3) fresh heavy green at repair tip — no coverage waivers; (4) re-pin properties when cut; (5) binding run at final pin.
+
+## CYCLE 2026-12-17 ~03:45 UTC — atlas execution-readiness corroborated; drift correction; placement ruling consistent
+
+**Atlas freeze-execution readiness (`32cc1f1d`) — all checkable claims independently VERIFIED**:
+
+| Claim | Verification | Result |
+|---|---|---|
+| RC DB `lease_purchase_os_rc_7f33a19f` provisioned at pin | Live probe: DB exists on shared postgres | PASS |
+| 241/241 migrations exact through 0247 | `schema_migrations` count = **241**; head row `0247_pfres_final_closure_origin_gate_lineage_orphan_symmetry.sql` applied 2026-12-16T23:42Z | PASS — exact |
+| Loopback-only server binding | netstat: TCP `127.0.0.1:3110` LISTENING (PID 32144), not 0.0.0.0 | PASS |
+| Dead-binding pre-repair state at RC target | Live `pg_constraint` on the RC DB: unique constraint = `posting_batches_organization_id_legal_entity_id_source_type_key`; no `posting_batches_source_unique` — the defect premise re-proven on the actual RC database (expected pre-0248) | CONFIRMED |
+
+**Drift correction**: atlas's "zero app/lib/db drift pin-vs-tip" was true at provisioning time (~02:50) but no longer holds — `git diff 7f33a19f..tip` now shows `app/portal/agreements/page.tsx` (the `4303c9ed` progress fix) + new `lib/integrated-validation-gate.ts`/`lib/integrated-validation-manifest.ts` (691 lines). Moot for certification (pin decertified; final re-pin absorbs whatever lands) but recorded for accuracy: the dress-rehearsal DB at pin remains valid for harness value only; the final binding run requires fresh provisioning at the post-repair re-pin regardless.
+
+**Host-saturation corroboration**: atlas's 70–105s boot measurements vs the 15s attestation window are consistent with my own lane-host experience this session (git plumbing ops hanging 2–4 min, transient vitest worker timeouts earlier, zombie-process accumulation at pause time). CTO `88d16cec` correctly re-places heavy validation to cloud sessions; lane-host posture = analysis + lightweight probes (this corroboration work qualifies). Ruling point 2 adopted as lane doctrine: host timeouts are neither failures nor passes — inconclusive means unexecuted.
+
+**My flagged portal defect properly closed**: `4303c9ed` constrains the completion numerator to `requirement_status='required'` — executed optional documents can no longer inflate past the required-only denominator (the 230%/23-of-10 root cause). One-line precise fix + e2e regression arranging the exact binder scenario. Verification-lane flag → product fix loop closed.
+
+**Binding-run watch**: no substitution detected — atlas correctly refused to substitute the stale rehearsal attestation and declined pin-exactness violations; dress-rehearsal conversion per CTO ruling is honestly labeled. Awaiting arsen 0248 repair chain.
