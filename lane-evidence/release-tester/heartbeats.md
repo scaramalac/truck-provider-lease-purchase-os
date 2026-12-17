@@ -49,3 +49,11 @@
 - Residual 3 closed: matrix reconciliation hardened — artifactKey omission and vacuous/missing control text fail closed as weakened-matrix input; semantic pinning proper via matrix trust hash.
 - Positive controls: forged authority, substituted matrix, artifactKey omission, vacuous control text — 58/58 tests green, tsc clean.
 - Freeze-procedure note: per pluto, collector batches require CTO retroactive ratification / pre-landing PASS review — flagged for CTO in evidence; repairs landed under fleet review loop pending adjudication.
+
+## 2026-12-17T23:30Z — pluto IVC-R5..R8 residuals repaired, 60/60 tests
+- IVC-R5: executor artifact paths validated for bundle containment BEFORE any write — escaping/colliding paths degrade probe to inconclusive executor-integrity-violation, offending bytes never enter bundle. Positive controls: traversal path and reserved-path collision both contained.
+- IVC-R6: authority/matrix bundle copies use exact trust-verified byte buffers — no mutable-path re-read (TOCTOU race closed).
+- IVC-R7: staging now mkdtemp run-unique guaranteed-empty.
+- IVC-R8: post-rename contamination quarantines bundle as invalid non-certifying debris.
+- stderr noise hygiene: git probe stderr captured, no fatal-looking noise in certification logs.
+- 60/60 focused tests, tsc clean. Freeze-procedure ratification still pending CTO.

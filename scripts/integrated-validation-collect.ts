@@ -44,7 +44,9 @@ function parseArgs(argv: string[]): Record<string, string> {
 }
 
 function git(args: string[]): string {
-  return execFileSync('git', args, { encoding: 'utf8' }).trim();
+  // stderr captured/ignored so non-fatal probe noise (e.g. detached HEAD
+  // symbolic-ref failure) never masquerades as a fatal certification log line.
+  return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
 }
 
 function collectGitEvidence(): CollectorGitEvidence {
@@ -79,13 +81,14 @@ function collectGitEvidence(): CollectorGitEvidence {
   return evidence;
 }
 
-function loadHashBoundInput(inputPath: string): { path: string; sha256: string; byteLength: number; raw: unknown } {
+function loadHashBoundInput(inputPath: string): { path: string; sha256: string; byteLength: number; raw: unknown; bytes: Buffer } {
   const bytes = fs.readFileSync(inputPath);
   return {
     path: inputPath,
     sha256: sha256Hex(bytes),
     byteLength: bytes.byteLength,
-    raw: JSON.parse(bytes.toString('utf8'))
+    raw: JSON.parse(bytes.toString('utf8')),
+    bytes
   };
 }
 
@@ -209,7 +212,11 @@ async function main(): Promise<number> {
     console.error(`refusal: output-dir ${resolvedOutput} already exists and is nonempty — evidence merging/overwrite prohibited`);
     return 2;
   }
-  const stagingDir = `${resolvedOutput}.staging-${process.pid}`;
+  // IVC-R7: run-unique, guaranteed-empty staging — mkdtemp fails rather than
+  // colliding with preexisting debris or reused-PID residue.
+  const stagingParent = path.dirname(resolvedOutput);
+  fs.mkdirSync(stagingParent, { recursive: true });
+  const stagingDir = fs.mkdtempSync(path.join(stagingParent, `.ivc-staging-${process.pid}-`));
   const cleanupStaging = () => {
     try {
       fs.rmSync(stagingDir, { recursive: true, force: true });
@@ -224,8 +231,10 @@ async function main(): Promise<number> {
     const authorityBundlePath = 'artifacts/_inputs/authority-designation.json';
     const matrixBundlePath = 'artifacts/_inputs/matrix.json';
     fs.mkdirSync(path.join(stagingDir, 'artifacts', '_inputs'), { recursive: true });
-    fs.writeFileSync(path.join(stagingDir, authorityBundlePath), fs.readFileSync(authorityPath));
-    fs.writeFileSync(path.join(stagingDir, matrixBundlePath), fs.readFileSync(matrixPath));
+    // IVC-R6: copy the exact byte buffers already trust-verified at load time —
+    // re-reading the mutable source paths here would be a TOCTOU input race.
+    fs.writeFileSync(path.join(stagingDir, authorityBundlePath), authorityLoaded.bytes);
+    fs.writeFileSync(path.join(stagingDir, matrixBundlePath), matrixLoaded.bytes);
     authority.path = authorityBundlePath;
     matrix.path = matrixBundlePath;
 
@@ -286,7 +295,18 @@ async function main(): Promise<number> {
   const packPath = path.join(resolvedOutput, packRelPath);
   const postEmissionDirty = git(['status', '--porcelain']).length > 0;
   if (postEmissionDirty) {
-    console.error('refusal: worktree contaminated after emission — output boundary violated');
+    // IVC-R8: post-rename contamination should be impossible after boundary
+    // checks. If it occurs, the emitted bundle is invalid non-certifying
+    // debris and is quarantined aside — it must never be consumed as evidence.
+    try {
+      const quarantine = `${resolvedOutput}.invalid-noncertifying-debris-${process.pid}`;
+      fs.renameSync(resolvedOutput, quarantine);
+      console.error(
+        `refusal: worktree contaminated after emission — bundle quarantined as invalid non-certifying debris at ${quarantine}`
+      );
+    } catch {
+      console.error('refusal: worktree contaminated after emission — quarantine failed, bundle at output-dir is INVALID non-certifying debris');
+    }
     return 2;
   }
   const emission = {

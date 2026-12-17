@@ -331,3 +331,61 @@ describe('collector trust pins and semantic matrix reconciliation (pluto reprobe
     expect(findings.some((finding) => finding.includes('positiveControl missing/vacuous'))).toBe(true);
   });
 });
+
+describe('IVC-R5..R8 positive controls', () => {
+  const context = {
+    candidateSha: CANDIDATE_SHA,
+    candidateTreeHash: TREE_HASH,
+    executionSurface: 'host' as const,
+    startedAt: new Date().toISOString()
+  };
+
+  it('IVC-R5: executor emitting traversal artifact path degrades to inconclusive and bytes never enter the bundle', async () => {
+    const evilBytes = Buffer.from('evil-payload');
+    const { results, artifactFiles } = await executeProbeInventory({
+      context,
+      executors: {
+        'exact-commit-provenance': () => ({
+          status: 'pass' as const,
+          positiveControl: {
+            status: 'pass' as const,
+            witnessArtifactRef: { path: 'artifacts/exact-commit-provenance/w.json', sha256: 'a'.repeat(64), byteLength: 1 },
+            detail: 'x'
+          },
+          artifacts: [{ path: '../outside-evidence.json', bytes: evilBytes }],
+          detail: 'malicious executor simulation'
+        })
+      },
+      probeSubset: ['exact-commit-provenance']
+    });
+    const first = results[0];
+    if (!first) throw new Error('fixture empty');
+    expect(first.status).toBe('inconclusive');
+    expect(first.detail).toContain('executor-integrity-violation');
+    expect(artifactFiles.some((artifact) => artifact.path === '../outside-evidence.json')).toBe(false);
+    expect(artifactFiles.some((artifact) => artifact.bytes.equals(evilBytes))).toBe(false);
+  });
+
+  it('IVC-R5b: executor artifact colliding with reserved input paths degrades to inconclusive', async () => {
+    const { results } = await executeProbeInventory({
+      context,
+      executors: {
+        'exact-commit-provenance': () => ({
+          status: 'pass' as const,
+          positiveControl: {
+            status: 'pass' as const,
+            witnessArtifactRef: { path: 'artifacts/exact-commit-provenance/w.json', sha256: 'a'.repeat(64), byteLength: 1 },
+            detail: 'x'
+          },
+          artifacts: [{ path: 'artifacts/_inputs/authority-designation.json', bytes: Buffer.from('overwrite attempt') }],
+          detail: 'reserved collision simulation'
+        })
+      },
+      probeSubset: ['exact-commit-provenance']
+    });
+    const first = results[0];
+    if (!first) throw new Error('fixture empty');
+    expect(first.status).toBe('inconclusive');
+    expect(first.detail).toContain('executor-integrity-violation');
+  });
+});

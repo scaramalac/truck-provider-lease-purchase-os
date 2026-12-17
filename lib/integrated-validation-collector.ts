@@ -26,6 +26,7 @@ import {
   INTEGRATED_VALIDATION_DOES_NOT_CERTIFY,
   type IntegratedProbeDefinition
 } from './integrated-validation-manifest';
+import { isBundleContainedArtifactPath } from './integrated-validation-gate';
 
 export const COLLECTOR_VERSION = 'integrated-validation-collector/0.2.0' as const;
 
@@ -267,6 +268,24 @@ export async function executeProbeInventory(input: {
       }
     }
     const finishedAt = new Date().toISOString();
+    // IVC-R5: containment is enforced BEFORE any byte can be written. An
+    // executor emitting escaping/colliding artifact paths is a machinery
+    // integrity violation — the probe degrades to inconclusive and the
+    // offending bytes are dropped entirely, never reaching the bundle.
+    const RESERVED_PREFIXES = ['artifacts/_inputs/', 'artifacts/_reserved/'];
+    const offending = executed.artifacts.find(
+      (artifact) =>
+        !isBundleContainedArtifactPath(artifact.path) ||
+        RESERVED_PREFIXES.some((prefix) => artifact.path.startsWith(prefix)) ||
+        artifact.path === 'integrated-validation-pack.json'
+    );
+    if (offending) {
+      executed = inconclusiveResult(
+        probe,
+        `executor-integrity-violation: artifact path escapes bundle containment or collides with reserved path: ${offending.path}`,
+        input.context
+      );
+    }
     artifactFiles.push(...executed.artifacts);
     results.push({
       schema: 'integrated-validation-probe/v1',
