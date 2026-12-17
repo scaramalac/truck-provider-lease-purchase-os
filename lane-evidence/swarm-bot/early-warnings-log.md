@@ -140,3 +140,8 @@
 - RESOLVED: `pluto` returned to active (was idle); assignment: Independent review/probing; relay path to CTO while direct writes 403
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
 - WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-17T09:38:43.000Z; assignment: Independent wave verification; note stale heavy-green caveat
+
+## 2026-12-17T10:04:50.235Z
+- INFO: `arsen` entered idle (was active), age 20m, last activity 2026-12-17T09:44:24.000Z; assignment: Migration reprovision doctrine empirical support; await next assignment
+- RESOLVED: `metric` returned to active (was idle); assignment: Heavy-validation database isolation/interference-exclusion witness inputs
+- RESOLVED: `viktor` returned to active (was idle); assignment: Independent wave verification; note stale heavy-green caveat
