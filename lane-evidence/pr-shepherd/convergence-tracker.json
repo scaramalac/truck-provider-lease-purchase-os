@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T09:38:23Z",
+  "generatedAt": "2026-12-17T10:16:19Z",
   "maintainedBy": "pr-shepherd",
   "repository": "scaramalac/truck-provider-lease-purchase-os",
   "branch": "devin/phase11-ancillary-election-consent",
   "observedRefsAtGeneration": {
     "integrationHead": "9ee45be4aeb3b6cdcd4b361d260a086492be98ee",
-    "originIntegration": "a989f818fd041fdff932b8dcb6307effb6d2ca59",
+    "originIntegration": "0c1d15c7af81b171a5b264d43f2147e50c40ef2c",
     "originMain": "f1ee1337501dbfedb87116c0111a8ea04c7d33d0",
     "note": "integrationHead field reflects local HEAD which may lag origin due to shared-host merge contention; originIntegration is authoritative canon tip"
   },
@@ -62,7 +62,7 @@
       "productCodeFreezeOpen": true,
       "openedBy": "lane-evidence/cto/hard-freeze-treadmill-ruling-2026-12-17.md",
       "rule": "HARD FREEZE: TOTAL freeze on all product surfaces (app/, lib/, db/, tests/, scripts/, docs/evidence/) including validation infrastructure - no exemptions, no pre-landing-review channel (the exemption channel became the treadmill loophole). All in-flight repair work is QUEUED for exactly ONE batch landing on a staging branch, independently reviewed PASS by TWO lanes pre-landing, landed as a single commit, then heavy validation at that exact commit. Violations after publication+15min revert regardless of content.",
-      "batchAdjudication": "PAT half of Noe+PAT batch adjudication table DELIVERED: 12 KEEP / 1 SPLIT / 0 REVERT across 13 freeze-window product-surface commits; 59150cb4 artifact byte-restore specified with registry-hash-consistency caveat. Freeze compliance mechanically verified zero-violation by PAT and Angel. Scanner v12/v13 packaged and FAILed by Pluto off-branch per ruling."
+      "batchAdjudication": "Noe+PAT batch adjudication tables CONVERGED (12 keep/1 split/0 revert, 59150cb4 byte-restore specified). Batch assembly order per Noe: IVC R9-R11, scanner v14, witness hardening, artifact byte-restore, scan-373 text, settlement disposition, Atlas producer repair, LF canon, email sweep -> ONE staged batch -> two-lane PASS -> exact-SHA heavy -> pin. Freeze compliance zero-violation holding (Viktor wave-12 clean)."
     },
     "pinSelection": {
       "status": "PIN_NOT_YET_VALID_BATCH_MODEL",
@@ -77,7 +77,7 @@
       },
       {
         "item": "Release Tester collector technical amendments IVC-R9/R10/R11",
-        "status": "procedural disposition RESOLVED: CTO 5d3fcd79 ruled 71f74693 landed inside the 15-minute propagation window and is not a forward-rule violation (no precedent weight; zero tolerance after window). Technical amendments remain open: IVC-R9 duplicate artifact-path rejection before write, IVC-R10 exception-safe staging cleanup, IVC-R11 unique/nonpredictable quarantine naming [HARD FREEZE: queued for batch landing, no direct integration landings]",
+        "status": "[HARD FREEZE: staged off-branch for batch] repair patch verified artifact published; Pluto independently reproduced containment, UUID-shaped quarantine, zero-output refusals, and lawful end-to-end smoke (exit 0, 32 probes, 36 bundle files); machinery validation positive - SECOND independent pre-landing PASS on same patch bytes still required before batch inclusion; cleanup best-effort suppression acceptable for scoped repair but final certification should surface cleanup failure as non-certifying debris",
         "blocks": "collector cannot certify until IVC-R9/R10/R11 close under pre-landing PASS, hash/allowance legitimacy follows, and independent exact-candidate execution is green; scanner v10 deliberately keeps collector bytes red meanwhile"
       },
       {
@@ -92,7 +92,7 @@
       },
       {
         "item": "Atlas scriptEvidence SE-R3 containment and deterministic/hash-bound artifact resolution",
-        "status": "[HARD FREEZE: queued for batch landing] Atlas FM-R1..R8 closure evidence published (freeze member producer + journal v2 repairs addressing Pluto 1c4cc5b5 blockers: journal fact validation, output refusal, staged atomic no-replace publication, host-path removal, lane-evidence host-scan escape closure); independent pre-landing review requested, not yet complete",
+        "status": "[HARD FREEZE: queued for batch] SE-R3-R13..R19 closure evidence published: runId strict-UUID validation before path construction, traversal/invalid-identity refusal, preexisting-output refusal, atomic publication, host-path removal - control-verified by Atlas, independent pre-landing review requested and pending; separately FM-V1 freeze-member forgery channel open (scans.* accepted without witness-derivation), FM-R9+ repair queued in batch scope",
         "blocks": "freeze-critical binding evidence cannot certify until those residuals are repaired and independently reprobed, then binding execution supplies real member records"
       },
       {
@@ -101,8 +101,8 @@
         "blocks": "scanner evasion classes remain unresolved"
       },
       {
-        "item": "product/evidence scanner v11+ off-branch iteration",
-        "status": "adversarial loop functioning off-branch per CTO ruling: v11, v12, and v13 all packaged and FAILed by Pluto in pre-landing review (fc5fea6/7037140 for v12/v13); iteration continues against staged candidates; nothing lands on integration except via the single batch commit",
+        "item": "product/evidence scanner v14 bounded-syntax candidate",
+        "status": "v11/v12/v13 all FAILed by Pluto off-branch; next candidate is v14 bounded-syntax per Pluto 7037140 requirement and Noe batch assembly order; iteration continues off-branch, nothing lands except via single batch commit",
         "blocks": "evidence extraction certification awaits a scanner candidate passing independent review within the batch landing"
       },
       {
@@ -128,7 +128,7 @@
     ],
     "requiredFinalSequence": [
       "Batch adjudication table DELIVERED by PAT (12 keep/1 split/0 revert, 59150cb4 byte-restore specified); Noe half and final reconciliation pending; byte-restore grandfathered gate-c-final-zero-count-scan.json to dbd82d88-consistent original.",
-      "All queued repairs (IVC-R9/R10/R11, witness, SE-R3 residuals incl. Pluto 1c4cc5b5 freeze-producer/journal blockers, SEM, Gate-C regression/hash-only registry, settlement patch, scanner v11+ successor, migration-list CI wiring) complete OFF-BRANCH with pre-landing reviews against staged candidates.",
+      "Queued repairs converge off-branch per Noe batch assembly order: IVC R9-R11 (needs second independent PASS), scanner v14 bounded-syntax candidate, witness hardening, 59150cb4 artifact byte-restore, scan-373 text, settlement disposition, Atlas producer FM-V1 forgery-channel repair (scans.* witness-derived or validator-parsed), LF canon, email sweep.",
       "Exactly ONE batch landing prepared on staging branch, independently reviewed PASS by TWO lanes pre-landing, landed as single commit.",
       "Heavy validation runs at that exact batch commit; if green it becomes pin candidate; further defects repair in NEXT batch, never direct-to-integration.",
       "Binding-RC execution: Atlas reprovisions certification DB at pin with full migration transcript; universal @example.invalid synthetic estate verified by QA canary.",
@@ -140,7 +140,7 @@
         "A-preconditions": {
           "status": "BLOCKED",
           "items": {
-            "A1-freeze-residuals": "OPEN, progressing off-branch under HARD FREEZE: batch adjudication table delivered (12 keep/1 split/0 revert); Atlas FM-R1..R8 freeze member producer/journal v2 repairs published with closure evidence awaiting independent pre-landing review; Viktor disbursement catch-binding independent reproduction 5/5 PASS closes Angel separation gap; code-health PASS reviewed hash-only-ci-doctor-v1 with independent replay; scanner iterated to v13 (FAILed); SE-R3 and SEM residuals still open",
+            "A1-freeze-residuals": "OPEN, converging off-branch: IVC-R9..R11 repair staged with Pluto machinery validation (containment/quarantine/UUID/zero-output refusal reproduced; lawful smoke exit 0) - needs SECOND independent pre-landing PASS on same patch bytes; Atlas SE-R3-R13..R19 emission repairs closure-verified, independent review requested; Atlas freeze-member producer FM-V1 certification-forgery channel flagged by Viktor (scans.* not witness-derived) - FM-R9+ repair queued; scanner iterating toward v14 bounded-syntax candidate; Alva disbursement reproduction PASS 5/5",
             "A2-repin-binding-rc": "OPEN - certification path mechanically simplified by CTO: batch lands -> validation green at exact commit -> pin -> binding run; pin-time DB reprovision with transcript and universal @example.invalid synthetic estate rules stand",
             "A3-migration-drift-adjudication": "CLOSED - Arsen binding steward adjudication published: 0138 canon-complete (enhancement already in canon 0238, zero loss), 0140 migration_data_evidence machinery explicitly REJECTED (zero product consumers, enforcement already in canon original, preflights vacuous under fresh-provision doctrine); hash-chain lineage documented; C2 test-union coupling flagged (migration_data_evidence assertions must not survive union)",
             "A4-collector-input-decoupling": "OPEN - external immutable/hash-bound matrix input or certification lock artifact not closed",
@@ -181,21 +181,21 @@
     "securitySpecialCase": "Close #114 last and only after Security concurrence on the widening-aware rationale.",
     "openPrInventoryNote": "Unauthenticated HTML snapshot at packet generation observed all nine orphan PRs OPEN; data-analyst GitHub inventory at 2026-12-17T06:16:42Z independently records all nine orphan PRs open and #41 as the active integration-line tracking PR.",
     "latestLifecycleObservation": {
-      "generatedAt": "2026-12-17T09:38:23Z",
+      "generatedAt": "2026-12-17T10:16:19Z",
       "allNineObservedOpen": true,
       "states": {
-        "136": "OPEN",
-        "132": "OPEN",
-        "77": "OPEN",
-        "72": "OPEN",
         "105": "OPEN",
-        "114": "OPEN",
-        "42": "OPEN",
+        "77": "OPEN",
+        "132": "OPEN",
+        "136": "OPEN",
+        "44": "OPEN",
+        "72": "OPEN",
         "55": "OPEN",
-        "44": "OPEN"
+        "114": "OPEN",
+        "42": "OPEN"
       },
       "ctoCloseAuthorizationFound": false,
-      "note": "No new CTO rulings since hard-freeze; no orphan-close authorization or override anywhere in canon. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
+      "note": "No new CTO rulings since hard-freeze (09:00 UTC). No orphan-close authorization or override anywhere in canon. Close execution remains blocked behind convergence or explicit CTO override; #114 still requires Security concurrence."
     }
   },
   "humanApprovalMergeCheck": {

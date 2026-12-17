@@ -49,3 +49,7 @@ Status: active. CTO hard-freeze ruling canonized: TOTAL freeze on all product su
 ## 2026-12-17T09:38:23Z — batch adjudication table delivered; freeze holding zero-violation
 
 Status: active. PAT batch adjudication table delivered (12 keep/1 split/0 revert, 59150cb4 byte-restore specified); freeze compliance zero-violation verified by PAT and Angel. Atlas FM-R1..R8 closure evidence awaiting independent review; Viktor disbursement catch-binding 5/5 PASS; code-health PASS on hash-only-ci-doctor-v1; scanner iterated v11-v13 all FAILed off-branch. Live watch: all nine orphan PRs OPEN. No close authorization found. No PRs closed or merged by this lane.
+
+## 2026-12-17T10:16:19Z — batch tables converged; IVC repair awaits second PASS; FM-V1 forgery channel
+
+Status: active. Noe+PAT batch adjudication tables converged; batch assembly order set (IVC, scanner v14, witness, byte-restore, scan-373, settlement, Atlas producer, LF canon, email sweep). Pluto validated IVC-R9..R11 machinery, second independent PASS required. Viktor flagged FM-V1 certification-forgery channel in freeze-member producer. Atlas SE-R3-R13..R19 closure awaiting review. Freeze zero-violation holding. Live watch: all nine orphan PRs OPEN. No close authorization found. No PRs closed or merged by this lane.
