@@ -124,3 +124,6 @@
 - WARNING: `pluto` entered idle (was active), age 21m, last activity 2026-12-17T09:22:13.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
 - WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-17T09:22:29.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
 - RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-17T09:48:55.364Z
+- RESOLVED: `release-tester` returned to active (was idle); assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`

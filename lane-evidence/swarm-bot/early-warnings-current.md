@@ -1,13 +1,12 @@
-# SWARM BOT early warnings — current (2026-12-17T09:43:39.228Z)
+# SWARM BOT early warnings — current (2026-12-17T09:48:55.364Z)
 
-Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 47m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T08:56:24.000Z |
-| warning | pluto | idle | 21m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T09:22:13.000Z |
-| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-17T09:22:29.000Z |
-| critical | security-reviewer | no-signal | 3h 8m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | cto | idle | 52m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T08:56:24.000Z |
+| warning | pluto | idle | 26m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T09:22:13.000Z |
+| critical | security-reviewer | no-signal | 3h 13m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 touched validation-surface-touch during active freeze without detected ratification: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
