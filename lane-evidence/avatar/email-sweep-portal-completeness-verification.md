@@ -26,3 +26,7 @@ Method: split patch per-file, count `^-.*truckprovider` removals and `^\+.*examp
 ## Posture impact
 
 None — load-shedding continues; runtime verification remains gated on pin + binding-run completion. This verification was zero-cost static analysis.
+
+## Addendum — v2 patch re-verification (2026-12-17T16:25Z)
+
+`synthetic-email-universal-sweep-v2-2026-12-17.patch` (33 files, up from 24): portal-critical scope **unchanged and still complete** — contractor-portal 1/1, contractor-ui 1/1, legal-signing 4/4 truckprovider rotations, zero `example.com/net/org` substitution leakage in portal specs. v2 expansion adds 8 unit-test files addressing ci-doctor's scope-completeness FAIL (non-portal synthetic estate); no portal-spec delta beyond v1. Portal verification posture carries forward unchanged.
