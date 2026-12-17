@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { buildAcceleratedOwnershipEconomics, buildWalkawayLeaseTerms, type ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
-import { populateTemplateSections, scanUnresolvedContractFields, validateCrossDocumentConsistency } from '@/lib/contracts/rendering';
+import { populateTemplateSections, scanUnresolvedContractFields, sha256, validateCrossDocumentConsistency } from '@/lib/contracts/rendering';
+import { selectApplicableContractDocuments } from '@/lib/contracts/document-selection';
+import documentsData from '../../legal-package/documents-data.json';
 import { createSimpleDocx } from '@/lib/contracts/docx-writer';
-import { ancillaryEvidenceFromSnapshots, canonicalApplicabilityFactsForTest, canonicalArtifactReferences, insuranceElectionSnapshot } from './canonical-artifact-fixture';
+import { ancillaryEvidenceFromSnapshots, canonicalApplicabilityFactsForTest, canonicalArtifactReferences, insuranceElectionSnapshot, transactionCompletionFactsForTest } from './canonical-artifact-fixture';
 
 function payload(overrides: Partial<ContractTransactionPayload> = {}): ContractTransactionPayload {
   const result: ContractTransactionPayload = {
@@ -28,6 +30,7 @@ function payload(overrides: Partial<ContractTransactionPayload> = {}): ContractT
     operationalElections: { fuelCardTollAdvances: false }, ancillaryServiceElections: [], applicableFees: [], noAdditionalFeesAttested: true,
     governingLaw: 'Illinois', jurisdiction: 'Illinois', contractualDeadlines: [{ key: 'payment_due', date: '2026-04-15', description: 'payment' },{ key: 'title_submission_deadline', date: '2028-04-15', description: 'title' },{ key: 'escrow_refund_deadline', date: '2028-05-15', description: 'refund' }],
     ...canonicalArtifactReferences(),
+    transactionCompletionFacts: transactionCompletionFactsForTest(),
     applicabilityFacts: canonicalApplicabilityFactsForTest({ transactionType: 'accelerated_lease_purchase', ancillaryServiceElections: [] }),
     ancillaryElectionEvidence: [],
     equipmentPurchaseCharacterization: 'counsel_unresolved', ...overrides
@@ -159,6 +162,20 @@ describe('structured transaction-specific contract rendering', () => {
     expect(report.find((entry) => entry.line.includes('Signature'))?.classification).toBe('future_event_or_signature_completion');
   });
 
+  it('populates evidence-bound dispute terms and accelerated early-termination timing', () => {
+    const source = [
+      'Forum, arbitration, jury-waiver, class-action, attorney-fee, and cost-allocation terms are transaction-specific legal terms and must be completed here before signature: [DISPUTE FORUM/ARBITRATION/FEE TERMS — BUSINESS AND LEGAL DECISION REQUIRED].',
+      'After [____] months, Contractor may terminate this lease on [30] days written notice by paying amounts already due.'
+    ].join('\n');
+    const sections = populateTemplateSections([{ heading: 'Legal decisions', body: source }], payload(), 'lease-purchase-agreement');
+    const body = sections.map((section) => section.body).join('\n');
+    expect(body).toContain('Illinois state or federal courts serving Grundy County, Illinois');
+    expect(body).toContain('After 12 months, Contractor may terminate this lease');
+    expect(body).toContain('termination/dispute decision evidence SYN-LEGAL-BUSINESS-DECISION-001');
+    const report = scanUnresolvedContractFields('lease-purchase-agreement', sections);
+    expect(report.filter((entry) => entry.classification === 'counsel_or_business_decision_blocker')).toEqual([]);
+  });
+
   it('populates the dual-track weekly payment line transaction-type-aware without injecting into the wrong track label', () => {
     const line = 'Weekly truck payment: accelerated ownership track $[500–750] or walk-away lease track $[500–850].';
     const accelerated = populateTemplateSections([{ heading: 'Test', body: line }], payload({ weeklyPaymentCents: 65000 }), 'driver-facing-total-cost-disclosure');
@@ -234,6 +251,30 @@ describe('structured transaction-specific contract rendering', () => {
       const unresolved = scanUnresolvedContractFields('settlement-deduction-chargeback-authorization', sections);
       expect(unresolved.filter((entry) => entry.classification === 'pre_signing_material')).toEqual([]);
     }
+  });
+
+  it('uses evidence-bound completion facts across the applicable package without inventing counsel decisions', () => {
+    const input = payload();
+    const applicableSlugs = new Set(selectApplicableContractDocuments(input).map((document) => document.slug));
+    const sourceDocuments = (documentsData.documents as Array<{ document_id: string; slug: string; sections: { heading: string; body: string }[] }>).filter((document) => applicableSlugs.has(document.slug));
+    const templateEvidenceBySlug = Object.fromEntries(sourceDocuments.map((document) => [document.slug, { version: 'source-scan-version', htmlSha256: sha256(JSON.stringify(document.sections)) }]));
+    const renderedSectionsBySlug = new Map(sourceDocuments.map((document) => [document.slug, populateTemplateSections(document.sections, input, document.slug, { templateEvidenceBySlug })] as const));
+    const unresolved = sourceDocuments.flatMap((document) => scanUnresolvedContractFields(document.slug, renderedSectionsBySlug.get(document.slug)!));
+    expect(unresolved.filter((entry) => entry.classification === 'pre_signing_material')).toEqual([]);
+    const blockers = unresolved.filter((entry) => entry.classification === 'counsel_or_business_decision_blocker');
+    expect(blockers).toEqual([]);
+
+    const renderedBySlug = Object.fromEntries(sourceDocuments.map((document) => [document.slug, renderedSectionsBySlug.get(document.slug)!.map((section) => section.body).join('\n')]));
+    expect(renderedBySlug['independent-contractor-operating-agreement']).toContain('Illinois state or federal courts serving Grundy County, Illinois');
+    expect(renderedBySlug['lease-purchase-agreement']).toContain('After 12 months, Contractor may terminate this lease');
+    expect(renderedBySlug['equipment-schedule']).toContain('SYN-CONDITION-001');
+    expect(renderedBySlug['equipment-schedule']).toContain('Mileage limitation: none.');
+    expect(renderedBySlug['part-376-schedule-a-operating-cost-allocation']).toContain('SYN-ALLOCATION-ELECTION-001');
+    expect(renderedBySlug['preventive-maintenance-schedule']).toContain('SYN-PM-SCHEDULE-001');
+    expect(renderedBySlug['trailer-interchange-lease-addendum']).toContain('SYN-TRAILER-OWNER-001');
+    expect(renderedBySlug['security-interest-ucc-authorization']).toContain('Lessor files and pays the UCC-1 filing fee');
+    expect(renderedBySlug['driver-facing-total-cost-disclosure']).toContain('illustrative signing-date model only');
+    expect(renderedBySlug['equipment-group-tri-party-lease-consent']).toContain('Payment method selected: direct payment');
   });
 
   it('detects cross-document controlled-term inconsistency', () => {

@@ -4,6 +4,7 @@ import { captureTemplateSnapshots, generatePopulatedContractPackage, saveTransac
 import type { ContractTransactionPayload } from '@/lib/contracts/field-dictionary';
 import { systemDb } from '@/lib/db';
 import { createNonproductionSignatureEnvelope, recordAffirmativeElectronicConsent } from '@/lib/legal-workflow/signature-service';
+import { baseCanonicalContractPayload, persistCanonicalArtifactReferences } from './canonical-artifact-fixture';
 
 export function signatureFixturePayload(input: {
   contractorLegalName: string;
@@ -18,46 +19,17 @@ export function signatureFixturePayload(input: {
   tractor: { id: string; unit_number: string; vin: string; model_year: number; make: string; model: string };
   trailer: { id: string; unit_number: string; vin: string; model_year: number; make: string; model: string };
 }): ContractTransactionPayload {
-  return {
-    transactionType: 'accelerated_lease_purchase',
-    effectiveDate: '2026-04-01',
-    commencementDate: '2026-04-01',
-    endDate: '2028-03-31',
+  return baseCanonicalContractPayload({
     contractorLegalName: input.contractorLegalName,
     contractorEmail: input.contractorEmail,
-    contractorPhone: '(555) 010-0100',
-    contractorStatus: 'active',
-    carrierLegalName: 'Truck Provider LLC',
-    carrierAddress: '601 N East St, Gardner, IL 60424',
-    carrierEmail: 'info@truckprovider.com',
-    carrierUsdot: 'SYNTHETIC-USDOT-000',
-    carrierMc: 'SYNTHETIC-MC-000',
-    lessorLegalName: 'Synthetic Independent Equipment Lessor LLC',
-    lessorAddress: '100 Synthetic Lease Way, Joliet, IL 60435',
-    lessorEmail: 'lessor@example.invalid',
-    lessorIndependenceConfirmed: true,
-    financingProviderType: 'independent_financing_provider',
-    relatedPartyRelationshipSummary: 'Independent third-party financing provider; no Equipment Group affiliation represented in this synthetic input.',
-    financingChargeCents: 2260100,
-    nominalAnnualFinancingRatePercent: 43.5789,
-    paymentContinuationIndependentOfCarrier: true,
     tractorUnitId: input.tractor.id,
     tractorUnitNumber: input.tractor.unit_number,
     tractorVin: input.tractor.vin,
     tractorYearMakeModel: `${input.tractor.model_year} ${input.tractor.make} ${input.tractor.model}`,
-    tractorOdometerMiles: 325000,
     trailerUnitId: input.trailer.id,
     trailerUnitNumber: input.trailer.unit_number,
     trailerVin: input.trailer.vin,
     trailerYearMakeModel: `${input.trailer.model_year} ${input.trailer.make} ${input.trailer.model}`,
-    purchasePriceCents: 4_500_000,
-    downPaymentCents: 0,
-    weeklyPaymentCents: 65_000,
-    paymentTermMonths: 24,
-    paymentTermWeeks: 104,
-    startupDeferralWeeks: 2,
-    purchaseOptionType: 'fixed $0 full-amortization ownership completion',
-    residualAmountCents: 100,
     businessConfigurationSnapshot: {
       configVersionId: input.configVersionId,
       configVersion: input.configVersion,
@@ -73,23 +45,8 @@ export function signatureFixturePayload(input: {
     compensationProgramCode: input.programCode,
     contractorPercent: input.contractorPercent,
     carrierPercent: input.carrierPercent,
-    weeklyTrailerRentCents: input.weeklyTrailerRentCents,
-    trailerRentalElection: true,
-    insuranceElections: { tractorPhysicalDamage: true, trailerPhysicalDamage: true, occupationalAccident: true, nonTruckingLiability: true },
-    escrowReserveElections: { maintenanceReserve: true, tireReserve: false, securityEscrow: true },
-    operationalElections: { fuelCardTollAdvances: false },
-    ancillaryServiceElections: [],
-    applicableFees: [],
-    noAdditionalFeesAttested: true,
-    governingLaw: 'Illinois law, subject to mandatory federal law and non-waivable protections',
-    jurisdiction: 'Illinois jurisdiction input pending counsel review',
-    contractualDeadlines: [
-      { key: 'payment_due', date: '2026-04-15', description: 'First regular weekly payment due after startup deferral' },
-      { key: 'title_submission_deadline', date: '2028-04-15', description: 'Lessor-controlled title submission after cleared final payment' },
-      { key: 'escrow_refund_deadline', date: '2028-05-15', description: 'Final escrow/refund accounting completion deadline' }
-    ],
-    equipmentPurchaseCharacterization: 'counsel_unresolved'
-  };
+    weeklyTrailerRentCents: input.weeklyTrailerRentCents
+  });
 }
 
 export const migrationOwnerFixtureLane: unique symbol = Symbol('migration-owner-fixture-lane');
@@ -142,6 +99,16 @@ async function createGeneratedSignatureFixtureWithClient(db: PoolClient, organiz
     tractor: tractor.rows[0]!,
     trailer: trailer.rows[0]!
   });
+  const persistedArtifacts = await persistCanonicalArtifactReferences(db, {
+    organizationId,
+    contractInstanceId,
+    contractorId: contractor.rows[0]!.id,
+    tractorEquipmentUnitId: tractor.rows[0]!.id,
+    submittedBy: user.rows[0]!.id,
+    contractorLegalName: contractor.rows[0]!.legal_name
+  });
+  payload.financingElection = persistedArtifacts.financingElection;
+  payload.relatedPartyMatrix = persistedArtifacts.relatedPartyMatrix;
   await saveTransactionInput(db, { organizationId, contractInstanceId, contractorId: contractor.rows[0]!.id, programOptionId: program.rows[0]!.id, tractorEquipmentUnitId: tractor.rows[0]!.id, trailerEquipmentUnitId: trailer.rows[0]!.id, payload, userId: user.rows[0]!.id });
   await generatePopulatedContractPackage(db, { organizationId, contractInstanceId, userId: user.rows[0]!.id });
   const fixture = await db.query<{ workflow_instance_id: string; contractor_id: string; required_document_instance_id: string; generated_document_id: string }>(

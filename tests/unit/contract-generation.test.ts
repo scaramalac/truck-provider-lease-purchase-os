@@ -184,7 +184,9 @@ describe('transaction-specific contract generation', () => {
         `select html_content from contract_generated_documents where organization_id=$1 and contract_instance_id=$2 and slug='trailer-interchange-lease-addendum'`,
         [org.rows[0]!.id, contractId]
       );
-      expect(trailerAddendum.rows[0]!.html_content).toContain('Rental term: [week-to-week / fixed term ending ____]');
+      expect(trailerAddendum.rows[0]!.html_content).toContain('Rental term: week-to-week');
+      expect(trailerAddendum.rows[0]!.html_content).toContain('payable to the independent trailer owner/lessor by direct payment');
+      expect(trailerAddendum.rows[0]!.html_content).toContain('owner evidence SYN-TRAILER-OWNER-001');
       await db.query(`update legal_document_templates set current_version_id=$1 where organization_id=$2 and id=$3`, [firstTemplate.rows[0]!.version_id, org.rows[0]!.id, firstTemplate.rows[0]!.template_id]);
 
       const object = await db.query<{ storage_key: string; sha256: string }>(
@@ -208,7 +210,7 @@ describe('transaction-specific contract generation', () => {
       expect(manifest.source_record_references.programOptionId).toBeTruthy();
       expect(manifest.source_record_references.equipmentAcquisitionRecordId).toBeTruthy();
       expect(manifest.source_record_references.equipmentMarketValuationId).toBeTruthy();
-      expect(manifest.unresolved_field_summary.executionBlockers).toBeGreaterThan(0);
+      expect(manifest.unresolved_field_summary.executionBlockers).toBe(0);
       expect(manifest.unresolved_field_summary.intentionalFutureEventBlanks).toBeGreaterThan(0);
       expect(manifest.documents.every((document: { approval_status?: string }) => /pending independent attorney and business approval/.test(document.approval_status ?? '') && /non-executable/.test(document.approval_status ?? ''))).toBe(true);
       expect(Object.keys(zip.files).filter((name) => name.endsWith('.html')).length).toBe(generated.documentCount);

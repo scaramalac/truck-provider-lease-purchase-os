@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { requiredLevelPaymentCount } from '@/lib/lifecycle';
 import { canonicalContentSha256, canonicalJson } from './canonical-json';
+import { validateTransactionCompletionFacts, type TransactionCompletionFacts } from './completion-facts';
 import {
   financingElectionContentFromArtifact,
   relatedPartyMatrixContentFromArtifact,
@@ -301,6 +302,7 @@ export type ContractTransactionPayload = {
   financingElection: ContractorFinancingElectionArtifact;
   relatedPartyMatrix: RelatedPartyMatrixArtifact;
   applicabilityFacts: CanonicalApplicabilityFacts;
+  transactionCompletionFacts: TransactionCompletionFacts;
   ancillaryElectionEvidence: AncillaryElectionEvidence[];
   acceleratedOwnershipEconomics?: AcceleratedOwnershipEconomics;
   walkawayLeaseTerms?: WalkawayLeaseTerms;
@@ -371,7 +373,7 @@ export type ContractFieldDefinition = {
   label: string;
   type: 'string' | 'boolean' | 'integer_cents' | 'integer' | 'decimal_percent' | 'date' | 'array' | 'object';
   required: boolean;
-  source: 'contractor_record' | 'equipment_record' | 'program_configuration' | 'ancillary_election' | 'management_input' | 'derived' | 'canonical_artifact' | 'lifecycle_event';
+  source: 'contractor_record' | 'equipment_record' | 'program_configuration' | 'ancillary_election' | 'management_input' | 'evidence_input' | 'derived' | 'canonical_artifact' | 'lifecycle_event';
   validation: string;
   crossDocumentDependencies: string[];
 };
@@ -414,6 +416,7 @@ export const CONTRACT_FIELD_DICTIONARY: ContractFieldDefinition[] = [
   { key: 'relatedPartyMatrix', label: 'Immutable related-party matrix artifact reference', type: 'object', required: true, source: 'canonical_artifact', validation: 'transaction-scoped TP-LP-048 artifact identity/version/canonical SHA-256 with complete evidenced ownership/control/support/guarantee/family-proxy/decision-independence rows', crossDocumentDependencies: ['related-party-conflict-independence-matrix', 'contractor-equipment-financing-election-acknowledgment'] },
   { key: 'applicabilityFacts', label: 'Canonical applicability fact object', type: 'object', required: true, source: 'derived', validation: 'deterministic canonical facts derived from contractor election evidence, program canon, ancillary consent lineage, and persisted lifecycle events; never management checkbox copies', crossDocumentDependencies: ['all applicable transaction documents'] },
   { key: 'ancillaryElectionEvidence', label: 'Ancillary signed-election evidence lineage', type: 'array', required: true, source: 'ancillary_election', validation: 'exact affirmative election/service/price-version/consent/request-key/terms-hash lineage for every optional service document', crossDocumentDependencies: ['optional-services-election-disclosure', 'ancillary-tax-permit-maintenance-rental-terms', 'insurance-elections-certificates'] },
+  { key: 'transactionCompletionFacts', label: 'Evidence-bound pre-signing completion facts', type: 'object', required: true, source: 'evidence_input', validation: 'canonical transaction-completion-facts-v1 object; controlled enums/dates/evidence references required, including written termination/dispute decisions; deterministic SHA-256 must match content', crossDocumentDependencies: ['independent-contractor-operating-agreement', 'lease-purchase-agreement', 'equipment-schedule', 'trailer-interchange-lease-addendum', 'security-interest-ucc-authorization', 'preventive-maintenance-schedule', 'part-376-schedule-a-operating-cost-allocation', 'equipment-group-tri-party-lease-consent', 'driver-facing-total-cost-disclosure'] },
   { key: 'lifecycleTriggerEvents', label: 'Authoritative lifecycle trigger keys', type: 'array', required: false, source: 'lifecycle_event', validation: 'sorted mapped keys from persisted contractor lifecycle events only; never desired applicability', crossDocumentDependencies: ['incident-report-corrective-action-form', 'voluntary-walkaway-exit-form', 'equipment-return-condition-disposition-form'] },
   { key: 'weeklyTrailerRentCents', label: 'Weekly trailer rent', type: 'integer_cents', required: true, source: 'program_configuration', validation: moneyValidation, crossDocumentDependencies: ['trailer-interchange-lease-addendum', 'compensation-accessorial-addendum'] },
   { key: 'insuranceElections', label: 'Insurance elections', type: 'object', required: true, source: 'ancillary_election', validation: 'derived booleans reflecting active affirmative service-election rows only', crossDocumentDependencies: ['insurance-elections-certificates', 'supplemental-insurance-participation-disclosure'] },
@@ -456,6 +459,7 @@ export function validateContractTransactionPayload(input: ContractTransactionPay
     const textProblem = controlledTextProblem('relatedPartyRelationshipSummary', input.relatedPartyRelationshipSummary, 1000);
     if (textProblem) errors.push(textProblem);
   }
+  for (const key of ['governingLaw','jurisdiction'] as const) if (nonempty(input[key]) && /\bpending\b|\bunresolved\b|\bTBD\b|\bunknown\b|\[____\]|BUSINESS INPUT REQUIRED/i.test(input[key])) errors.push(`${key} must be a completed written transaction decision, not a pending or unresolved placeholder`);
   for (const key of ['effectiveDate','commencementDate','endDate'] as const) if (nonempty(input[key]) && !isDate(input[key])) errors.push(`${key} must be an ISO date`);
   if (isDate(input.commencementDate) && isDate(input.endDate) && input.endDate <= input.commencementDate) errors.push('endDate must be after commencementDate');
   if (!['accelerated_lease_purchase','walkaway_lease'].includes(input.transactionType)) errors.push('transactionType is unsupported');
@@ -574,6 +578,20 @@ export function validateContractTransactionPayload(input: ContractTransactionPay
       else if (snapshot.serviceKey !== evidence.serviceKey || snapshot.priceVersionId !== evidence.priceVersionId || snapshot.priceVersion !== evidence.priceVersionNumber || snapshot.versionHash !== evidence.priceVersionHash) errors.push(`ancillaryElectionEvidence[${index}] must exactly match the election/service/price-version snapshot lineage`);
     }
     for (const [index, snapshot] of input.ancillaryServiceElections.entries()) if (!ancillaryEvidence.some((evidence) => evidence.electionId === snapshot.electionId)) errors.push(`ancillaryServiceElections[${index}] lacks exact signed consent evidence lineage`);
+  }
+
+  const completionFacts = input.transactionCompletionFacts;
+  if (!completionFacts || typeof completionFacts !== 'object') errors.push('transactionCompletionFacts canonical object is required');
+  else {
+    errors.push(...validateTransactionCompletionFacts(completionFacts));
+    const maximumWeeks = input.transactionType === 'accelerated_lease_purchase' ? input.paymentTermWeeks : input.walkawayLeaseTerms?.maximumLeaseTermWeeks;
+    if (Number.isSafeInteger(maximumWeeks) && completionFacts.driverCostDisclosureScenario.assumedEarlyExitWeek > (maximumWeeks ?? 0)) errors.push('transactionCompletionFacts.driverCostDisclosureScenario.assumedEarlyExitWeek must not exceed the transaction maximum/payment week count');
+    const terminationMonths = completionFacts.terminationAndDisputeDecisions?.acceleratedEarlyTerminationNoticeMonths;
+    if (nonempty(input.jurisdiction) && nonempty(completionFacts.terminationAndDisputeDecisions?.disputeForumArbitrationFeeTerms) && !completionFacts.terminationAndDisputeDecisions.disputeForumArbitrationFeeTerms.includes(input.jurisdiction)) errors.push('jurisdiction must exactly appear in the evidence-bound disputeForumArbitrationFeeTerms decision text');
+    if (input.transactionType === 'accelerated_lease_purchase') {
+      if (!Number.isSafeInteger(terminationMonths)) errors.push('transactionCompletionFacts.terminationAndDisputeDecisions.acceleratedEarlyTerminationNoticeMonths is required for accelerated lease-purchase generation');
+      else if ((terminationMonths ?? 0) > input.paymentTermMonths) errors.push('transactionCompletionFacts.terminationAndDisputeDecisions.acceleratedEarlyTerminationNoticeMonths must not exceed paymentTermMonths');
+    } else if (terminationMonths !== null) errors.push('transactionCompletionFacts.terminationAndDisputeDecisions.acceleratedEarlyTerminationNoticeMonths must be null for walk-away generation');
   }
 
   const facts = input.applicabilityFacts;

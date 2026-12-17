@@ -11,6 +11,7 @@ import { loadActiveCanonicalTransactionArtifacts } from '@/lib/contracts/canonic
 import { buildAcceleratedOwnershipEconomics, buildCanonicalApplicabilityFacts, buildWalkawayLeaseTerms, type AncillaryElectionEvidence, type ContractTransactionPayload, type ContractTransactionType, type EquipmentAcquisitionSnapshot } from '@/lib/contracts/field-dictionary';
 import { loadAuthoritativeContractApplicabilityEvidence } from '@/lib/legal-workflow/fact-derivation';
 import { requiredLevelPaymentCount } from '@/lib/lifecycle';
+import { parseTransactionCompletionFactsJson, validateTransactionCompletionFacts } from '@/lib/contracts/completion-facts';
 
 function sha256(value: string) {
   return crypto.createHash('sha256').update(value).digest('hex');
@@ -162,6 +163,13 @@ async function buildTransactionPayload(db: PoolClient, organizationId: string, c
     optionalServiceElectionEvidence: ancillaryElectionEvidence,
     lifecycleEventKeys: lifecycleTriggerEvents
   });
+  const transactionCompletionFacts = parseTransactionCompletionFactsJson(textField(formData, 'transactionCompletionFactsJson'));
+  const completionFactErrors = validateTransactionCompletionFacts(transactionCompletionFacts);
+  if (completionFactErrors.length) throw new Error(`transaction completion facts validation failed: ${completionFactErrors.join('; ')}`);
+  if (transactionCompletionFacts.driverCostDisclosureScenario.assumedEarlyExitWeek > paymentTermWeeks) throw new Error('driver cost disclosure assumed early-exit week must not exceed the exact payment count');
+  const terminationMonths = transactionCompletionFacts.terminationAndDisputeDecisions.acceleratedEarlyTerminationNoticeMonths;
+  if (transactionType === 'accelerated_lease_purchase' && terminationMonths === null) throw new Error('accelerated lease-purchase completion facts require evidence-bound early-termination notice months');
+  if (transactionType === 'walkaway_lease' && terminationMonths !== null) throw new Error('walk-away completion facts must not carry accelerated-only early-termination notice months');
 
   const acceleratedOwnershipEconomics = transactionType === 'accelerated_lease_purchase'
     ? buildAcceleratedOwnershipEconomics({ acquisition: acquisitionSnapshot, downPaymentCents, weeklyPaymentCents, paymentCount: paymentTermWeeks })
@@ -209,6 +217,7 @@ async function buildTransactionPayload(db: PoolClient, organizationId: string, c
     relatedPartyMatrix,
     applicabilityFacts,
     ancillaryElectionEvidence,
+    transactionCompletionFacts,
     ...transactionSpecificPayloadFields,
     paymentContinuationIndependentOfCarrier: financingElection.paymentContinuationAcknowledged,
     tractorUnitId: tractor.id,

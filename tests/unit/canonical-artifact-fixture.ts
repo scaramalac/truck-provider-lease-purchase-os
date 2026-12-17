@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { canonicalContentSha256 } from '@/lib/contracts/canonical-json';
 import { buildAcceleratedOwnershipEconomics, buildCanonicalApplicabilityFacts, buildWalkawayLeaseTerms, type AncillaryElectionEvidence, type AncillaryElectionSnapshot, type ContractTransactionPayload, type ContractTransactionType } from '@/lib/contracts/field-dictionary';
+import { buildTransactionCompletionFacts, type TransactionCompletionFacts } from '@/lib/contracts/completion-facts';
 import type { ContractorFinancingElectionArtifact, ContractorFinancingElectionArtifactContent, RelatedPartyMatrixArtifact, RelatedPartyMatrixArtifactContent, RelatedPartyMatrixRow } from '@/lib/contracts/canonical-artifacts';
 import { createFinancingElectionArtifact, createRelatedPartyMatrixArtifact, loadFinancingElectionArtifact, loadRelatedPartyMatrixArtifact } from '@/lib/contracts/canonical-artifact-store';
 
@@ -185,6 +186,109 @@ export function canonicalApplicabilityFactsForTest(input: { transactionType: Con
   });
 }
 
+export function transactionCompletionFactsForTest(overrides: Partial<TransactionCompletionFacts> = {}): TransactionCompletionFacts {
+  const facts = buildTransactionCompletionFacts({
+    completionFactsVersion: 'transaction-completion-facts-v1',
+    equipmentCondition: {
+      evidenceDocumentReference: 'SYN-CONDITION-001',
+      evidenceDate: '2026-03-15',
+      engineHours: '8,450 engine hours recorded in the delivery-baseline evidence',
+      color: 'white',
+      plateNumber: 'IL P123456',
+      factoryWarrantyStatus: 'active',
+      factoryWarrantyDetails: 'factory powertrain warranty active through 2027-03-01 or 500,000 miles, whichever occurs first',
+      extendedWarrantyCoverage: 'none — no extended warranty or separate maintenance plan is included in the truck payment',
+      lastPreventiveMaintenanceDate: '2026-03-10',
+      lastPreventiveMaintenanceOdometerMiles: 324500,
+      knownDefectsOrDeferredMaintenance: 'No defects or deferred maintenance are documented in delivery-baseline evidence SYN-CONDITION-001.'
+    },
+    mileageLimitation: { type: 'none', terms: null },
+    operatingCostAllocations: {
+      evidenceArtifactReference: 'SYN-ALLOCATION-ELECTION-001',
+      revenueDefinition: 'linehaul_gross_plus_100pct_documented_accessorials',
+      loadingUnloadingLumper: 'contractor_actual_documented_cost_with_advance_approval',
+      fuel: 'contractor',
+      fuelTaxesIfta: 'contractor_actual_documented_cost',
+      permitsLicensesBasePlates: 'contractor_actual_documented_cost',
+      ferriesScales: 'contractor_actual_documented_cost',
+      salesUseTax: 'contractor',
+      titleRegistrationFees: 'contractor',
+      periodicInspection: 'contractor',
+      irpPlateTreatment: 'carrier_apportioned_fixed_65_weekly',
+      heavyVehicleUseTax: 'contractor'
+    },
+    paymentRouting: {
+      equipmentPaymentMethod: 'direct_payment',
+      equipmentPassThroughEvidenceReference: null,
+      trailerPaymentMethod: 'direct_payment',
+      trailerPassThroughEvidenceReference: null
+    },
+    preventiveMaintenanceSchedule: {
+      sourceEvidenceReference: 'SYN-PM-SCHEDULE-001',
+      pmAInterval: 'every 10,000 miles or 30 days, whichever occurs first',
+      pmBInterval: 'every 25,000 miles or 90 days, whichever occurs first',
+      pmCInterval: 'every 100,000 miles or 12 months, whichever occurs first',
+      federalPeriodicInspectionInterval: 'at least once every 12 months under 49 CFR 396.17',
+      brakes: 'inspect at every PM-A and service as needed at PM-B/PM-C',
+      tires: 'inspect at every PM-A; tire expense is payable only from the separate TP-LP-009 tire reserve',
+      alignment: 'inspect annually and after documented suspension, tire-wear, or impact events',
+      aftertreatmentDef: 'inspect aftertreatment and DEF systems at every PM-B and service at PM-C',
+      coolingSystem: 'inspect at every PM-A and pressure-test/service at PM-C',
+      fifthWheel: 'inspect, clean, and lubricate at every PM-B',
+      lights: 'inspect at every PM-A and correct defects before dispatch when safety-required',
+      mudflaps: 'inspect at every PM-A and replace when missing or unsafe',
+      maintenanceAccountFundsMayBeUsed: true,
+      maintenanceAccountUseTerms: 'yes — maintenance-account funds may be used only for eligible maintenance services in this schedule under TP-LP-008; tire expenses are never charged to it',
+      servicesIncludedInLeasePayment: false,
+      inclusionTerms: 'no — no portion of the schedule services is included in the lease payment except maintenance expressly included in a selected trailer-rental program'
+    },
+    trailerProgram: {
+      ownerEvidenceReference: 'SYN-TRAILER-OWNER-001',
+      ownerLessorLegalName: 'Synthetic Independent Trailer Leasing LLC',
+      ownerLessorAddress: '200 Synthetic Trailer Way, Joliet, IL 60435',
+      ownerLessorEmail: 'trailerlessor@example.invalid',
+      trailerType: 'flatbed',
+      trailerTypeOtherDescription: null,
+      rentalTerm: 'week_to_week',
+      fixedTermEndDate: null,
+      inspectionCostAllocation: 'included',
+      inspectionCostAllocationDetails: 'routine inspection cost is included in the selected trailer rental; extraordinary contractor-caused repair is separately documented',
+      substitutionAndBreakdownProcedure: 'If the trailer breaks down or is unsafe, Contractor notifies Carrier and the trailer owner, preserves inspection evidence, and the owner provides a substitute lawful trailer when reasonably available; substitute possession is documented by interchange receipt before use.'
+    },
+    securityInterest: {
+      evidenceReference: 'SYN-UCC-TITLE-001',
+      scopeCrossReference: 'security interest limited to the tractor, accessories, replacement parts, title documents, insurance proceeds, and sale/lease proceeds described in TP-LP-003 sec.16; no carrier security interest is created',
+      uccFilingResponsibilityAndEstimatedCost: 'Lessor files and pays the UCC-1 filing fee, estimated at $20.00, with no markup or deduction to Contractor',
+      titleHoldingAndLienNotation: 'title is held by Lessor with lien noted until payoff; Lessor must submit lien release/title transfer documents within ten business days after final payment clears'
+    },
+    taxCharacterization: {
+      illinoisTrailerTaxClassification: 'synthetic tax-adviser classification: the trailer is treated as a semitrailer required to be registered in Illinois for lease-tax purposes; rolling-stock exemption and local sourcing conclusions are documented in adviser memo SYN-TAX-001 before first invoice',
+      taxAdviserEvidenceReference: 'SYN-TAX-001',
+      taxAdviserReviewDate: '2026-03-20'
+    },
+    maintenanceObligations: {
+      contractorMaintenanceObligations: 'Contractor maintains both units in safe, lawful, inspection-current condition; completes the TP-LP-043 schedule; corrects contractor-caused damage; preserves evidence; and may use any qualified vendor.',
+      lessorWarrantyObligations: 'Lessor remains responsible only for preexisting defects expressly documented in the delivery evidence and warranty obligations not lawfully transferred; routine maintenance and contractor-caused damage remain allocated as stated in this package.'
+    },
+    terminationAndDisputeDecisions: {
+      decisionEvidenceReference: 'SYN-LEGAL-BUSINESS-DECISION-001',
+      decisionDate: '2026-03-21',
+      disputeForumArbitrationFeeTerms: 'disputes not resolved through the Settlement Dispute Form are filed exclusively in the Illinois state or federal courts serving Grundy County, Illinois; no mandatory arbitration, no jury waiver, no class-action waiver, and each party bears its own attorney fees and costs unless a statute or final nonappealable judgment provides otherwise',
+      acceleratedEarlyTerminationNoticeMonths: 12
+    },
+    driverCostDisclosureScenario: {
+      assumedEarlyExitWeek: 16,
+      assumedReserveEscrowBalanceCents: 0,
+      scenarioExplanation: 'illustrative signing-date model only: assumes exit after week 16 and zero reserve/escrow balance because future mileage and reserve contributions cannot be known before operations; the actual contractor-owned reserve ledger balance remains refundable at exit'
+    }
+  });
+  if (!Object.keys(overrides).length) return facts;
+  const merged = { ...facts, ...overrides } as TransactionCompletionFacts;
+  const { canonicalJsonSha256: priorHash, ...input } = merged;
+  void priorHash;
+  return buildTransactionCompletionFacts(input);
+}
+
 export function baseCanonicalContractPayload(overrides: Partial<ContractTransactionPayload> = {}): ContractTransactionPayload {
   const base: ContractTransactionPayload = {
     transactionType: 'accelerated_lease_purchase',
@@ -264,13 +368,14 @@ export function baseCanonicalContractPayload(overrides: Partial<ContractTransact
     applicableFees: [],
     noAdditionalFeesAttested: true,
     governingLaw: 'Illinois law, subject to mandatory federal law and non-waivable protections',
-    jurisdiction: 'Illinois jurisdiction input pending counsel review',
+    jurisdiction: 'Illinois state or federal courts serving Grundy County, Illinois',
     contractualDeadlines: [
       { key: 'payment_due', date: '2026-04-15', description: 'First regular weekly payment due after startup deferral' },
       { key: 'title_submission_deadline', date: '2028-04-15', description: 'Lessor-controlled title submission after cleared final payment' },
       { key: 'escrow_refund_deadline', date: '2028-05-15', description: 'Final escrow/refund accounting completion deadline' }
     ],
     ...canonicalArtifactReferences(),
+    transactionCompletionFacts: transactionCompletionFactsForTest(),
     applicabilityFacts: canonicalApplicabilityFactsForTest({ transactionType: 'accelerated_lease_purchase', ancillaryServiceElections: [] }),
     ancillaryElectionEvidence: [],
     equipmentPurchaseCharacterization: 'counsel_unresolved'
@@ -295,6 +400,14 @@ export function baseCanonicalContractPayload(overrides: Partial<ContractTransact
     const weeklyWalkawayPaymentCents = merged.weeklyPaymentCents ?? base.weeklyPaymentCents!;
     const walkawayDownPaymentCents = merged.downPaymentCents ?? 0;
     merged.walkawayLeaseTerms = overrides.walkawayLeaseTerms ?? buildWalkawayLeaseTerms({ weeklyWalkawayPaymentCents, maximumLeaseTermYears: merged.paymentTermMonths / 12, maximumLeaseEndDate: merged.endDate, downPaymentCents: walkawayDownPaymentCents });
+    if (!overrides.transactionCompletionFacts) {
+      merged.transactionCompletionFacts = transactionCompletionFactsForTest({
+        terminationAndDisputeDecisions: {
+          ...merged.transactionCompletionFacts.terminationAndDisputeDecisions,
+          acceleratedEarlyTerminationNoticeMonths: null
+        }
+      });
+    }
     delete merged.acceleratedOwnershipEconomics;
     delete merged.equipmentAcquisition;
     delete merged.purchasePriceCents;

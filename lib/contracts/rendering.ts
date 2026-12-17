@@ -153,6 +153,59 @@ function insuranceExactCostSummary(payload: ContractTransactionPayload) {
   return elected.map((service) => insuranceCoverageDescription(service, payload)).join(' ');
 }
 
+
+function completionFactsOrThrow(payload: ContractTransactionPayload) {
+  const facts = payload.transactionCompletionFacts;
+  if (!facts) throw new Error('evidence-bound transaction completion facts are required for rendering');
+  return facts;
+}
+
+function costBearerLabel(value: 'contractor' | 'carrier' | 'not_applicable') {
+  if (value === 'contractor') return 'Contractor';
+  if (value === 'carrier') return 'Carrier';
+  return 'not applicable — no such tax is imposed in the documented transaction structure';
+}
+
+function documentedCostAllocationLabel(value: 'contractor_actual_documented_cost' | 'contractor_actual_documented_cost_with_advance_approval' | 'carrier_absorbed') {
+  if (value === 'carrier_absorbed') return 'Carrier-absorbed';
+  return value === 'contractor_actual_documented_cost_with_advance_approval' ? 'Contractor actual documented cost with advance approval' : 'Contractor actual documented cost';
+}
+
+function paymentRoutingLabel(value: 'direct_payment' | 'authorized_settlement_pass_through') {
+  return value === 'direct_payment' ? 'direct payment' : 'authorized settlement pass-through';
+}
+
+function revenueDefinitionLabel(value: 'linehaul_gross_plus_100pct_documented_accessorials' | 'linehaul_gross_only') {
+  return value === 'linehaul_gross_plus_100pct_documented_accessorials' ? 'linehaul gross plus 100% documented accessorials' : 'linehaul gross only';
+}
+
+function trailerTypeLabel(facts: ContractTransactionPayload['transactionCompletionFacts']) {
+  const trailer = facts.trailerProgram;
+  return trailer.trailerType === 'other' ? trailer.trailerTypeOtherDescription ?? 'other' : trailer.trailerType.replaceAll('_', '-');
+}
+
+function trailerRentalTermLabel(facts: ContractTransactionPayload['transactionCompletionFacts']) {
+  const trailer = facts.trailerProgram;
+  return trailer.rentalTerm === 'week_to_week' ? 'week-to-week' : `fixed term ending ${trailer.fixedTermEndDate}`;
+}
+
+function insuranceWeeklyCostCents(payload: ContractTransactionPayload) {
+  return payload.ancillaryServiceElections
+    .filter((service) => service.insuranceCoverage && service.billingFrequency === 'weekly')
+    .reduce((sum, service) => sum + service.contractorPriceCents, 0);
+}
+
+function selectedTrailerOption(payload: ContractTransactionPayload) {
+  if (payload.compensationProgramCode === 'D_INCLUSIVE') return 'D';
+  if (payload.compensationProgramCode === 'C_NEWER') return 'C';
+  if (payload.compensationProgramCode === 'B_STANDARD') return 'B';
+  return 'A';
+}
+
+function matrixEvidence(rows: ContractTransactionPayload['relatedPartyMatrix']['matrixRows'], key: keyof ContractTransactionPayload['relatedPartyMatrix']['matrixRows'][number]) {
+  return rows.map((row) => `${row.entityOrPersonLegalName}: ${row[key]} Evidence: ${row.evidenceSource}, ${row.evidenceDate}, reference ${row.evidenceDocumentReference}`).join(' | ');
+}
+
 export function transactionControlSection(payload: ContractTransactionPayload): ContractSection {
   const serviceKeys = affirmativeServiceKeys(payload);
   const insuranceElections = {
@@ -203,12 +256,13 @@ export function transactionControlSection(payload: ContractTransactionPayload): 
         ? `Controlled arithmetic disclosure: exact total scheduled amortization payments ${money(economics.totalScheduledPaymentsCents)}; itemized applicable fees ${money(economics.disclosedFeesCents)}; total cost to own before tax/registration or later-event charges ${money(economics.totalCostToOwnCents)}; arithmetic excess over stated cash price before itemized fees ${signedMoney(economics.arithmeticExcessOverCashPriceCents)}. The final payment is the same level amount of ${money(economics.finalPaymentCents)}; no final-payment adjustment, hidden residual, balloon, finance charge, or remainder is created.`
         : `Controlled arithmetic disclosure: total scheduled walk-away lease payments ${money(economics.totalScheduledPaymentsCents)}; itemized applicable fees ${money(economics.disclosedFeesCents)}; no ownership amortization, purchase credit, finance charge, residual, or balloon is created by this rental-only payment stream.`,
       `Canonical applicability facts: version ${payload.applicabilityFacts.canonicalFactVersion}; SHA-256 ${payload.applicabilityFacts.canonicalJsonSha256}; optional-service evidence rows ${payload.applicabilityFacts.optionalServiceElectionEvidence.length}; lifecycle trigger events ${payload.applicabilityFacts.lifecycleEventKeys.length ? payload.applicabilityFacts.lifecycleEventKeys.join(',') : 'none'}.`,
+      `Evidence-bound transaction completion facts: version ${payload.transactionCompletionFacts.completionFactsVersion}; SHA-256 ${payload.transactionCompletionFacts.canonicalJsonSha256}; condition evidence ${payload.transactionCompletionFacts.equipmentCondition.evidenceDocumentReference}; allocation evidence ${payload.transactionCompletionFacts.operatingCostAllocations.evidenceArtifactReference}; preventive-maintenance evidence ${payload.transactionCompletionFacts.preventiveMaintenanceSchedule.sourceEvidenceReference}; termination/dispute decision evidence ${payload.transactionCompletionFacts.terminationAndDisputeDecisions.decisionEvidenceReference} dated ${payload.transactionCompletionFacts.terminationAndDisputeDecisions.decisionDate}.`,
       `Compensation program: ${payload.compensationProgramCode}; contractor share ${payload.contractorPercent}%; carrier share ${payload.carrierPercent}%. Weekly trailer rent: ${money(payload.weeklyTrailerRentCents)}; trailer rental election: ${formatBoolean(payload.trailerRentalElection)}. Exact business configuration snapshot: ${payload.businessConfigurationSnapshot.programLabel} (${payload.businessConfigurationSnapshot.programCode}), configuration version ${payload.businessConfigurationSnapshot.configVersion}, hash ${payload.businessConfigurationSnapshot.configHash}, ordinary trailer tires included: ${formatBoolean(payload.businessConfigurationSnapshot.ordinaryTrailerTiresIncluded)}, tractor tires included: ${formatBoolean(payload.businessConfigurationSnapshot.tractorTiresIncluded)}.`,
       `Insurance elections derived only from affirmative service-election rows: tractor physical damage ${formatBoolean(insuranceElections.tractorPhysicalDamage)}; trailer physical damage ${formatBoolean(insuranceElections.trailerPhysicalDamage)}; occupational accident ${formatBoolean(insuranceElections.occupationalAccident)}; non-trucking liability ${formatBoolean(insuranceElections.nonTruckingLiability)}.`,
       `Canonical reserve applicability: maintenance reserve always-on at $0.12 per total mile; tire reserve always-on at $0.018 per total mile; security escrow NOT USED. Fuel-card/toll advances derived only from affirmative service-election rows: ${formatBoolean(fuelElected)}.`,
       `Ancillary service elections: ${ancillary}.`,
       `Applicable fees: ${fees}.`,
-      `Governing law input: ${payload.governingLaw}. Jurisdiction/forum input: ${payload.jurisdiction}. Equipment transaction characterization: COUNSEL_UNRESOLVED. Choice-of-law, forum, worker-classification, tax, financing, and enforceability decisions remain unresolved for counsel.`,
+      `Governing law input: ${payload.governingLaw}. Jurisdiction/forum input: ${payload.jurisdiction}. Completed dispute-resolution terms are rendered only from the evidence-bound termination/dispute decision object. Equipment transaction characterization: COUNSEL_UNRESOLVED. Worker-classification, tax, financing-characterization, and enforceability decisions remain counsel-reviewed.`,
       `Contractual deadlines: ${deadlines}.`,
       'All blanks used for original signatures, initials, actual notices, actual delivery condition observations, or facts unavailable at preparation remain intentionally blank and must be completed only through a legally approved execution process.'
     ].join('\n')
@@ -222,20 +276,23 @@ export const DOCUMENT_FIELD_MAPPINGS: Record<string, string[]> = {
   'equipment-lease-part-376-addendum': [...COMMON_TRANSACTION_FIELD_KEYS,'lessorLegalName','lessorAddress','lessorEmail'],
   'lease-purchase-agreement': [...COMMON_TRANSACTION_FIELD_KEYS,'financingProviderType','relatedPartyRelationshipSummary','paymentContinuationIndependentOfCarrier','lessorLegalName','lessorAddress','lessorEmail','tractorYearMakeModel','tractorOdometerMiles','purchasePriceCents','downPaymentCents','weeklyPaymentCents','paymentTermWeeks','startupDeferralWeeks','residualAmountCents','financingChargeCents','nominalAnnualFinancingRatePercent','equipmentAcquisition','acceleratedOwnershipEconomics','paymentTermMonths','governingLaw','applicabilityFacts'],
   'walk-away-lease-option-addendum': [...COMMON_TRANSACTION_FIELD_KEYS,'lessorLegalName','walkawayLeaseTerms','weeklyTrailerRentCents','tractorYearMakeModel','tractorOdometerMiles','applicabilityFacts'],
-  'equipment-schedule': [...COMMON_TRANSACTION_FIELD_KEYS,'equipmentAcquisition','acceleratedOwnershipEconomics','walkawayLeaseTerms','paymentTermMonths','applicabilityFacts'],
-  'equipment-purchase-financial-disclosure': [...COMMON_TRANSACTION_FIELD_KEYS,'financingProviderType','purchasePriceCents','downPaymentCents','weeklyPaymentCents','paymentTermWeeks','startupDeferralWeeks','residualAmountCents','financingChargeCents','nominalAnnualFinancingRatePercent','equipmentAcquisition','acceleratedOwnershipEconomics','paymentTermMonths','contractualDeadlines','applicabilityFacts'],
+  'equipment-schedule': [...COMMON_TRANSACTION_FIELD_KEYS,'transactionCompletionFacts','equipmentAcquisition','acceleratedOwnershipEconomics','walkawayLeaseTerms','paymentTermMonths','applicabilityFacts'],
+  'equipment-purchase-financial-disclosure': [...COMMON_TRANSACTION_FIELD_KEYS,'transactionCompletionFacts','financingProviderType','purchasePriceCents','downPaymentCents','weeklyPaymentCents','paymentTermWeeks','startupDeferralWeeks','residualAmountCents','financingChargeCents','nominalAnnualFinancingRatePercent','equipmentAcquisition','acceleratedOwnershipEconomics','paymentTermMonths','contractualDeadlines','applicabilityFacts'],
   'equipment-purchase-agreement': [...COMMON_TRANSACTION_FIELD_KEYS,'lessorLegalName','financingProviderType','relatedPartyRelationshipSummary','equipmentAcquisition','acceleratedOwnershipEconomics','paymentTermMonths','paymentContinuationIndependentOfCarrier','applicabilityFacts'],
   'equipment-financing-cost-payment-disclosure': [...COMMON_TRANSACTION_FIELD_KEYS,'lessorLegalName','financingProviderType','equipmentAcquisition','acceleratedOwnershipEconomics','paymentTermMonths','applicabilityFacts'],
   'contractor-equipment-financing-election-acknowledgment': [...COMMON_TRANSACTION_FIELD_KEYS,'lessorLegalName','financingProviderType','relatedPartyRelationshipSummary','financingElection','relatedPartyMatrix','paymentContinuationIndependentOfCarrier'],
   'equipment-default-cure-repossession-disposition-procedure': [...COMMON_TRANSACTION_FIELD_KEYS,'lessorLegalName','financingProviderType','acceleratedOwnershipEconomics','contractualDeadlines'],
-  'driver-facing-total-cost-disclosure': [...COMMON_TRANSACTION_FIELD_KEYS,'acceleratedOwnershipEconomics','walkawayLeaseTerms','paymentTermMonths','applicabilityFacts'],
-  'trailer-interchange-lease-addendum': [...COMMON_TRANSACTION_FIELD_KEYS,'weeklyTrailerRentCents','trailerRentalElection'],
+  'driver-facing-total-cost-disclosure': [...COMMON_TRANSACTION_FIELD_KEYS,'transactionCompletionFacts','acceleratedOwnershipEconomics','walkawayLeaseTerms','paymentTermMonths','applicabilityFacts'],
+  'trailer-interchange-lease-addendum': [...COMMON_TRANSACTION_FIELD_KEYS,'transactionCompletionFacts','weeklyTrailerRentCents','trailerRentalElection'],
   'trailer-program-selection-cost-disclosure': [...COMMON_TRANSACTION_FIELD_KEYS,'compensationProgramCode','contractorPercent','weeklyTrailerRentCents','trailerRentalElection'],
-  'compensation-accessorial-addendum': [...COMMON_TRANSACTION_FIELD_KEYS,'compensationProgramCode','contractorPercent','carrierPercent'],
-  'settlement-deduction-chargeback-authorization': [...COMMON_TRANSACTION_FIELD_KEYS,'acceleratedOwnershipEconomics','walkawayLeaseTerms','weeklyTrailerRentCents'],
-  'security-interest-ucc-authorization': [...COMMON_TRANSACTION_FIELD_KEYS,'lessorLegalName','lessorAddress','lessorEmail','acceleratedOwnershipEconomics'],
+  'compensation-accessorial-addendum': [...COMMON_TRANSACTION_FIELD_KEYS,'transactionCompletionFacts','compensationProgramCode','contractorPercent','carrierPercent'],
+  'settlement-deduction-chargeback-authorization': [...COMMON_TRANSACTION_FIELD_KEYS,'transactionCompletionFacts','acceleratedOwnershipEconomics','walkawayLeaseTerms','weeklyTrailerRentCents'],
+  'security-interest-ucc-authorization': [...COMMON_TRANSACTION_FIELD_KEYS,'transactionCompletionFacts','lessorLegalName','lessorAddress','lessorEmail','acceleratedOwnershipEconomics'],
   'title-transfer-bill-sale-lien-release': [...COMMON_TRANSACTION_FIELD_KEYS,'lessorLegalName','acceleratedOwnershipEconomics','contractualDeadlines'],
-  'equipment-group-tri-party-lease-consent': [...COMMON_TRANSACTION_FIELD_KEYS,'lessorLegalName','lessorAddress','lessorEmail','carrierLegalName','relatedPartyMatrix'],
+  'illinois-compliance-structural-addendum': [...COMMON_TRANSACTION_FIELD_KEYS,'transactionCompletionFacts'],
+  'preventive-maintenance-schedule': [...COMMON_TRANSACTION_FIELD_KEYS,'transactionCompletionFacts'],
+  'part-376-schedule-a-operating-cost-allocation': [...COMMON_TRANSACTION_FIELD_KEYS,'transactionCompletionFacts','compensationProgramCode','contractorPercent'],
+  'equipment-group-tri-party-lease-consent': [...COMMON_TRANSACTION_FIELD_KEYS,'transactionCompletionFacts','lessorLegalName','lessorAddress','lessorEmail','carrierLegalName','relatedPartyMatrix'],
   'related-party-disclosure-attachment': [...COMMON_TRANSACTION_FIELD_KEYS,'lessorLegalName','financingProviderType','relatedPartyMatrix','financingElection'],
   'insurance-elections-certificates': [...COMMON_TRANSACTION_FIELD_KEYS,'ancillaryElectionEvidence','applicabilityFacts'],
   'supplemental-insurance-participation-disclosure': [...COMMON_TRANSACTION_FIELD_KEYS,'ancillaryElectionEvidence','applicabilityFacts'],
@@ -353,7 +410,185 @@ function populateDocumentSpecificFinancialLine(line: string, payload: ContractTr
     }
     if (/^Opening remaining purchase balance:/i.test(result)) result = result.replace('Balance as of disclosure date: $[____]', () => `Balance as of disclosure date: ${money(canonicalCashPriceCents(payload) - canonicalInitialPaymentCents(payload))} at synthetic preparation before payment events`);
   }
+  if (documentSlug === 'compensation-accessorial-addendum') {
+    const facts = completionFactsOrThrow(payload);
+    if (/^Linehaul gross revenue means/i.test(result)) {
+      result = result.replace('The exact revenue definition must be initialed here: [linehaul gross plus 100% documented accessorials / linehaul gross only].', () => `The exact revenue definition is recorded in allocation evidence ${facts.operatingCostAllocations.evidenceArtifactReference}: ${revenueDefinitionLabel(facts.operatingCostAllocations.revenueDefinition)}.`);
+      const selected = selectedTrailerOption(payload);
+      for (const option of ['A', 'B', 'C', 'D']) result = result.replace(`[__] Option ${option}`, () => `${option === selected ? '[X]' : '[ ]'} Option ${option}`);
+    }
+  }
+  if (documentSlug === 'part-376-schedule-a-operating-cost-allocation') {
+    const facts = completionFactsOrThrow(payload);
+    if (/^- Linehaul\/all-in gross revenue:/i.test(result)) return `- Linehaul/all-in gross revenue: Contractor percentage ${payload.contractorPercent}% under selected program ${payload.compensationProgramCode} as stated in the Compensation and Accessorial Addendum. Exact revenue definition recorded in allocation evidence ${facts.operatingCostAllocations.evidenceArtifactReference}: ${revenueDefinitionLabel(facts.operatingCostAllocations.revenueDefinition)}. No compensation percentage escalation applies.`;
+    if (/^- Loading\/unloading\/lumper reimbursement:/i.test(result)) return result.replace('[Contractor actual documented cost with advance approval / Carrier-absorbed]', () => documentedCostAllocationLabel(facts.operatingCostAllocations.loadingUnloadingLumper)).replace('election recorded in the election artifact', () => `election recorded in allocation evidence ${facts.operatingCostAllocations.evidenceArtifactReference}`);
+    if (/^- Fuel:/i.test(result)) return result.replace('[Contractor / Carrier-absorbed]', () => facts.operatingCostAllocations.fuel === 'contractor' ? 'Contractor' : 'Carrier-absorbed');
+    if (/^- Fuel taxes\/IFTA:/i.test(result)) return result.replace('[Contractor actual documented cost / Carrier-absorbed]', () => documentedCostAllocationLabel(facts.operatingCostAllocations.fuelTaxesIfta)).replace('election recorded in the election artifact', () => `election recorded in allocation evidence ${facts.operatingCostAllocations.evidenceArtifactReference}`);
+    if (/^- Permits\/licenses\/base plates:/i.test(result)) return result.replace('[Contractor actual documented cost / Carrier-absorbed]', () => documentedCostAllocationLabel(facts.operatingCostAllocations.permitsLicensesBasePlates)).replace('election recorded in the election artifact', () => `election recorded in allocation evidence ${facts.operatingCostAllocations.evidenceArtifactReference}`);
+    if (/^- Ferries\/scales:/i.test(result)) return result.replace('[Contractor actual documented cost / Carrier-absorbed]', () => documentedCostAllocationLabel(facts.operatingCostAllocations.ferriesScales)).replace('election recorded in the election artifact', () => `election recorded in allocation evidence ${facts.operatingCostAllocations.evidenceArtifactReference}`);
+  }
+  if (documentSlug === 'preventive-maintenance-schedule') {
+    const facts = completionFactsOrThrow(payload);
+    const pm = facts.preventiveMaintenanceSchedule;
+    if (/^PM-A safety inspection interval:/i.test(result)) return `PM-A safety inspection interval: ${pm.pmAInterval}. Source evidence: ${pm.sourceEvidenceReference}.`;
+    if (/^PM-B oil\/filter and chassis service interval:/i.test(result)) return `PM-B oil/filter and chassis service interval: ${pm.pmBInterval}. Source evidence: ${pm.sourceEvidenceReference}.`;
+    if (/^PM-C annual or deep inspection interval:/i.test(result)) return `PM-C annual or deep inspection interval: ${pm.pmCInterval}. Source evidence: ${pm.sourceEvidenceReference}.`;
+    if (/^Federally required periodic inspection interval:/i.test(result)) return `Federally required periodic inspection interval: ${pm.federalPeriodicInspectionInterval}.`;
+    if (/^Brakes:/i.test(result)) return `Brakes: ${pm.brakes}.`;
+    if (/^Tires:/i.test(result)) return `Tires: ${pm.tires}.`;
+    if (/^Alignment:/i.test(result)) return `Alignment: ${pm.alignment}.`;
+    if (/^Aftertreatment\/DEF:/i.test(result)) return `Aftertreatment/DEF: ${pm.aftertreatmentDef}.`;
+    if (/^Cooling system:/i.test(result)) return `Cooling system: ${pm.coolingSystem}.`;
+    if (/^Fifth wheel:/i.test(result)) return `Fifth wheel: ${pm.fifthWheel}.`;
+    if (/^Lights:/i.test(result)) return `Lights: ${pm.lights}.`;
+    if (/^Mudflaps:/i.test(result)) return `Mudflaps: ${pm.mudflaps}.`;
+    if (/^Whether maintenance-account funds may be used/i.test(result)) return `Whether maintenance-account funds may be used for services in this schedule: ${pm.maintenanceAccountUseTerms}`;
+    if (/^Whether any portion of the services in this schedule is included/i.test(result)) return `Whether any portion of the services in this schedule is included in the lease payment: ${pm.inclusionTerms}`;
+    if (/^This schedule is the written preventive-maintenance schedule/i.test(result)) return result.replace('Equipment VIN: [____].', () => `Equipment VIN: ${payload.tractorVin}.`).replace('Equipment unit number: [____].', () => `Equipment unit number: ${payload.tractorUnitNumber}.`);
+  }
+  if (documentSlug === 'equipment-purchase-financial-disclosure') {
+    const facts = completionFactsOrThrow(payload);
+    if (/^Contractor maintenance obligations:/i.test(result)) {
+      result = result
+        .replace('Contractor maintenance obligations: [____].', () => `Contractor maintenance obligations: ${facts.maintenanceObligations.contractorMaintenanceObligations}`)
+        .replace('Lessor\/warranty obligations: [____].', () => `Lessor/warranty obligations: ${facts.maintenanceObligations.lessorWarrantyObligations}`)
+        .replace('Required insurance coverages and exact disclosed cost: [____].', () => `Required insurance coverages and exact disclosed cost: ${insuranceExactCostSummary(payload)}`)
+        .replace('Escrow\/reserve contributions, legal owner, permitted uses, interest, accounting, and refund rights: [____].', () => 'Escrow/reserve contributions, legal owner, permitted uses, interest, accounting, and refund rights: maintenance reserve $0.12 per total mile and tire reserve $0.018 per total mile are contractor-owned funds held in segregated subaccounts, used only for their controlled eligible expenses, never charged interest or program fees, ledgered in every settlement, and refundable at final accounting; security escrow is never operative in this transaction.');
+    }
+  }
+  if (documentSlug === 'lease-purchase-agreement') {
+    if (/^Contractor selected Lessor independently/i.test(result)) {
+      const disclosure = `immutable TP-LP-048 related-party matrix artifact ${payload.relatedPartyMatrix.artifactId}, SHA-256 ${payload.relatedPartyMatrix.canonicalJsonSha256}; decision-independence facts — ${matrixEvidence(payload.relatedPartyMatrix.matrixRows, 'decisionIndependenceFacts')}; family/proxy/nominee facts — ${matrixEvidence(payload.relatedPartyMatrix.matrixRows, 'familyProxyNomineeFacts')}`;
+      result = result.replace('before signing: [____].', () => `before signing: ${disclosure}.`);
+    }
+  }
+  if (documentSlug === 'settlement-deduction-chargeback-authorization') {
+    const facts = completionFactsOrThrow(payload);
+    if (/^- (Accelerated ownership truck payment|Walk-away lease payment)/i.test(result)) {
+      result = result.replace('[direct pay / settlement pass-through]', () => paymentRoutingLabel(facts.paymentRouting.equipmentPaymentMethod));
+    }
+  }
+  if (documentSlug === 'trailer-interchange-lease-addendum') {
+    const facts = completionFactsOrThrow(payload);
+    const trailerFacts = facts.trailerProgram;
+    if (/^Trailer number:/i.test(result)) return `Trailer number: ${payload.trailerUnitNumber}. Type: ${trailerTypeLabel(facts)}. VIN: ${payload.trailerVin}. Independent trailer owner/lessor legal name, address, and email: ${trailerFacts.ownerLessorLegalName}, ${trailerFacts.ownerLessorAddress}, ${trailerFacts.ownerLessorEmail}; owner evidence ${trailerFacts.ownerEvidenceReference}. Contractor takes possession under the attached TP-LP-046 Trailer Inspection Report and returns the trailer in the condition required by the return checklist, ordinary wear excepted.`;
+    if (/^\[__\] Option B standard rental-only trailer:/i.test(result)) {
+      const selected = selectedTrailerOption(payload);
+      for (const option of ['A', 'B', 'C', 'D']) result = result.replace(`[__] Option ${option}`, () => `${option === selected ? '[X]' : '[ ]'} Option ${option}`);
+      result = result
+        .replace('[direct payment / settlement pass-through]', () => paymentRoutingLabel(facts.paymentRouting.trailerPaymentMethod))
+        .replace('[week-to-week / fixed term ending ____]', () => trailerRentalTermLabel(facts));
+    }
+    if (/^Contractor may use any qualified repair\/inspection vendor/i.test(result)) {
+      const allocation = trailerFacts.inspectionCostAllocation === 'included'
+        ? 'included'
+        : trailerFacts.inspectionCostAllocation === 'carrier_paid'
+          ? 'carrier-paid'
+          : trailerFacts.inspectionCostAllocation === 'exact_actual_disclosed_cost'
+            ? 'exact actual disclosed cost'
+            : 'maintenance-reserve eligible';
+      result = result.replace('Inspection cost allocation, if any: [carrier-paid / included / exact actual disclosed cost / maintenance-reserve eligible — transaction-specific input].', () => `Inspection cost allocation, if any: ${allocation} — ${trailerFacts.inspectionCostAllocationDetails}.`);
+    }
+    if (/^If trailers are interchanged/i.test(result)) return result.replace('Substitute trailer availability and breakdown procedures are described here: [____].', () => `Substitute trailer availability and breakdown procedures are described here: ${trailerFacts.substitutionAndBreakdownProcedure}`);
+    if (/^Trailer owner\/lessor address:/i.test(result)) return `Trailer owner/lessor address: ${trailerFacts.ownerLessorAddress}`;
+    if (/^Trailer owner\/lessor email:/i.test(result)) return `Trailer owner/lessor email: ${trailerFacts.ownerLessorEmail}`;
+  }
+  if (documentSlug === 'driver-facing-total-cost-disclosure') {
+    const facts = completionFactsOrThrow(payload);
+    if (/^Truck payment:/i.test(result)) {
+      const insuranceWeekly = insuranceWeeklyCostCents(payload);
+      const trailerWeekly = payload.trailerRentalElection ? payload.weeklyTrailerRentCents : 0;
+      const eldWeekly = 4_615;
+      const irpWeekly = 6_500;
+      const fixedTotal = payloadWeeklyPaymentCents(payload) + trailerWeekly + insuranceWeekly + eldWeekly + irpWeekly;
+      result = result
+        .replace('Contractor-elected insurance package: $[250 modeling baseline].', () => `Contractor-elected insurance package: ${money(insuranceWeekly)} weekly exact signed-election cost.`)
+        .replace('Other fixed items: $[____].', () => 'Other fixed items: $0.00 — no other fixed weekly item is elected or disclosed in this transaction.')
+        .replace('Total fixed weekly cost before fuel and variable expenses: $[____].', () => `Total fixed weekly cost before fuel and variable expenses: ${money(fixedTotal)}.`);
+    }
+    if (/^You may walk away after/i.test(result)) {
+      const scenario = facts.driverCostDisclosureScenario;
+      const completedWeeklyPayments = Math.max(0, Math.min(payloadPaymentTermWeeks(payload), scenario.assumedEarlyExitWeek - payloadStartupDeferralWeeks(payload)));
+      const weeklyPaidCents = completedWeeklyPayments * payloadWeeklyPaymentCents(payload);
+      const accruedCreditCents = payload.transactionType === 'accelerated_lease_purchase' ? canonicalInitialPaymentCents(payload) + weeklyPaidCents : 0;
+      result = result
+        .replace('You may walk away after [____] under', () => `You may walk away after week ${scenario.assumedEarlyExitWeek} in this illustrative scenario under`)
+        .replace('if you exit early after paying $[____] in weekly payments, your accrued purchase credit of $[____] is forfeited in full; your escrow and reserve balances of $[____] remain your funds', () => `if you exit early after paying ${money(weeklyPaidCents)} in weekly payments, your accrued purchase credit of ${money(accruedCreditCents)} is forfeited in full; your assumed escrow and reserve balances of ${money(scenario.assumedReserveEscrowBalanceCents)} remain your funds`)
+        + ` Scenario basis: ${scenario.scenarioExplanation}.`;
+    }
+  }
+  if (documentSlug === 'security-interest-ucc-authorization') {
+    const facts = completionFactsOrThrow(payload);
+    if (/^Debtor\/Contractor:/i.test(result)) {
+      result = result
+        .replace('Debtor/Contractor: [____].', () => `Debtor/Contractor: ${payload.contractorLegalName}.`)
+        .replace('Secured party/Lessor: BUSINESS INPUT REQUIRED — transaction-specific secured party, lessor or financing provider.', () => `Secured party/Lessor: ${payload.lessorLegalName}, ${payload.lessorAddress}, ${payload.lessorEmail}.`)
+        .replace('Equipment: [year/make/model], VIN [____], odometer [____]', () => `Equipment: ${payload.tractorYearMakeModel}, VIN ${payload.tractorVin}, odometer ${payload.tractorOdometerMiles.toLocaleString('en-US')}`);
+    }
+    if (/UCC filing responsibility and estimated filing cost:/i.test(result)) result = result.replace('UCC filing responsibility and estimated filing cost: [____].', () => `UCC filing responsibility and estimated filing cost: ${facts.securityInterest.uccFilingResponsibilityAndEstimatedCost}.`);
+    if (/Title shall be held or lien-noted as follows:/i.test(result)) result = result.replace('Title shall be held or lien-noted as follows: [____].', () => `Title shall be held or lien-noted as follows: ${facts.securityInterest.titleHoldingAndLienNotation}.`);
+  }
+  if (documentSlug === 'illinois-compliance-structural-addendum') {
+    const facts = completionFactsOrThrow(payload);
+    if (/^Effective January 1, 2025/i.test(result)) result = result.replace('[ILLINOIS TAX CLASSIFICATION — BUSINESS/TAX-ADVISER INPUT REQUIRED]', () => `${facts.taxCharacterization.illinoisTrailerTaxClassification}; evidence ${facts.taxCharacterization.taxAdviserEvidenceReference}, reviewed ${facts.taxCharacterization.taxAdviserReviewDate}`);
+  }
+  if (documentSlug === 'equipment-group-tri-party-lease-consent') {
+    const facts = completionFactsOrThrow(payload);
+    const rows = payload.relatedPartyMatrix.matrixRows;
+    const equipmentGroup = rows.find((row) => row.entityOrPersonLegalName === 'Equipment Group LLC');
+    const ownershipEvidence = equipmentGroup ? `${equipmentGroup.ownershipInterestFacts} Evidence: ${equipmentGroup.evidenceSource}, ${equipmentGroup.evidenceDate}, reference ${equipmentGroup.evidenceDocumentReference}.` : 'No Equipment Group LLC matrix row exists; selected provider independence must be re-reviewed before signing.';
+    if (/^\(b\) Shared members or owners/i.test(result)) return `(b) Shared members or owners between Equipment Lessor and Truck Provider LLC: matrix facts — ${matrixEvidence(rows, 'ownershipInterestFacts')}`;
+    if (/^\(c\) Shared officers or managers/i.test(result)) return `(c) Shared officers or managers: matrix facts — ${matrixEvidence(rows, 'managementControlFacts')}`;
+    if (/^\(d\) Shared directors or equivalent control persons/i.test(result)) return `(d) Shared directors or equivalent control persons: matrix facts — ${matrixEvidence(rows, 'managementControlFacts')}`;
+    if (/^\(e\) Family, proxy, nominee, trust, or power-of-attorney relationships/i.test(result)) return `(e) Family, proxy, nominee, trust, or power-of-attorney relationships affecting control: matrix facts — ${matrixEvidence(rows, 'familyProxyNomineeFacts')}`;
+    if (/^\(f\) Financing support, guarantees, or cross-collateralization/i.test(result)) return `(f) Financing support, guarantees, or cross-collateralization between the entities: financing facts — ${matrixEvidence(rows, 'financingSupportFacts')} guarantee facts — ${matrixEvidence(rows, 'guaranteeFacts')}`;
+    if (/^\(g\) Common-control statement/i.test(result)) return `(g) Common-control statement: the entities are evaluated in the immutable related-party matrix as a matter of fact: ${matrixEvidence(rows, 'decisionIndependenceFacts')}`;
+    if (/^\(h\) Arms-length pricing representation/i.test(result)) {
+      const acquisitionSupport = payload.equipmentAcquisition ? `documented acquisition cost ${money(payload.equipmentAcquisition.documentedAcquisitionCostBasisCents)}, independent valuation ${money(payload.equipmentAcquisition.fairMarketValueCents)} from ${payload.equipmentAcquisition.valuationSource} dated ${payload.equipmentAcquisition.valuationDate}, fixed markup exactly 25%, and zero-charge amortization` : 'walk-away rental-only economics with no ownership amortization, plus the related-party matrix evidence';
+      return `(h) Arms-length pricing representation: equipment pricing, financing charges, and lease economics charged to Contractor are consistent with arms-length market terms, supported by: ${acquisitionSupport}; related-party matrix artifact ${payload.relatedPartyMatrix.artifactId}, SHA-256 ${payload.relatedPartyMatrix.canonicalJsonSha256}.`;
+    }
+    if (/^\(a\) Equipment Group LLC ownership chain/i.test(result)) {
+      const selectedIsEquipmentGroup = payload.lessorLegalName === 'Equipment Group LLC';
+      const acquisitionSupport = payload.equipmentAcquisition ? `arms-length pricing support: documented acquisition cost ${money(payload.equipmentAcquisition.documentedAcquisitionCostBasisCents)}, independent valuation ${money(payload.equipmentAcquisition.fairMarketValueCents)} from ${payload.equipmentAcquisition.valuationSource} dated ${payload.equipmentAcquisition.valuationDate}, fixed markup exactly 25%, and zero-charge amortization` : 'arms-length pricing support: walk-away rental-only economics with no ownership amortization, plus the related-party matrix evidence';
+      result = result
+        .replace('[____], or state not applicable because the equipment lessor is not Equipment Group LLC.', () => `${selectedIsEquipmentGroup ? ownershipEvidence : `not applicable because the equipment lessor is not Equipment Group LLC; matrix evidence remains: ${ownershipEvidence}`}`)
+        .replace('Shared members or owners between Equipment Lessor and Truck Provider LLC: [yes / no] — if yes, identify each: [____].', () => `Shared members or owners between Equipment Lessor and Truck Provider LLC: matrix facts — ${matrixEvidence(rows, 'ownershipInterestFacts')}`)
+        .replace('Shared officers or managers: [yes / no] — if yes, identify each: [____].', () => `Shared officers or managers: matrix facts — ${matrixEvidence(rows, 'managementControlFacts')}`)
+        .replace('Shared directors or equivalent control persons: [yes / no] — if yes, identify each: [____].', () => `Shared directors or equivalent control persons: matrix facts — ${matrixEvidence(rows, 'managementControlFacts')}`)
+        .replace('Family, proxy, nominee, trust, or power-of-attorney relationships affecting control: [yes / no] — if yes, identify each: [____].', () => `Family, proxy, nominee, trust, or power-of-attorney relationships affecting control: matrix facts — ${matrixEvidence(rows, 'familyProxyNomineeFacts')}`)
+        .replace('Financing support, guarantees, or cross-collateralization between the entities: [yes / no] — if yes, describe: [____].', () => `Financing support, guarantees, or cross-collateralization between the entities: matrix facts — financing: ${matrixEvidence(rows, 'financingSupportFacts')} guarantees: ${matrixEvidence(rows, 'guaranteeFacts')}`)
+        .replace('the entities are [commonly controlled / not commonly controlled] as a matter of fact: [____].', () => `the entities are evaluated in the immutable related-party matrix as a matter of fact: ${matrixEvidence(rows, 'decisionIndependenceFacts')}`)
+        .replace('supported by: [____], or state not consistent and explain: [____].', () => `supported by: ${acquisitionSupport}; related-party matrix artifact ${payload.relatedPartyMatrix.artifactId}, SHA-256 ${payload.relatedPartyMatrix.canonicalJsonSha256}`);
+    }
+    if (/^Preferred payment method:/i.test(result)) result = result.replace('Payment method selected: [direct payment / authorized settlement pass-through].', () => `Payment method selected: ${paymentRoutingLabel(facts.paymentRouting.equipmentPaymentMethod)}${facts.paymentRouting.equipmentPassThroughEvidenceReference ? `; pass-through evidence ${facts.paymentRouting.equipmentPassThroughEvidenceReference}` : ''}.`);
+  }
   if (documentSlug === 'equipment-schedule') {
+    const facts = completionFactsOrThrow(payload);
+    if (/^Engine hours, if applicable:/i.test(result)) return `Engine hours, if applicable: ${facts.equipmentCondition.engineHours}.`;
+    if (/^Color and plate:/i.test(result)) return `Color and plate: ${facts.equipmentCondition.color}; plate ${facts.equipmentCondition.plateNumber}.`;
+    if (/^Mileage limitation:/i.test(result)) return facts.mileageLimitation.type === 'none'
+      ? 'Mileage limitation: none.'
+      : `Mileage limitation: terms — ${facts.mileageLimitation.terms}.`;
+    if (/^Factory warranty status:/i.test(result)) return `Factory warranty status: ${facts.equipmentCondition.factoryWarrantyStatus} — ${facts.equipmentCondition.factoryWarrantyDetails}.`;
+    if (/^Extended warranty or maintenance plan:/i.test(result)) return `Extended warranty or maintenance plan: ${facts.equipmentCondition.extendedWarrantyCoverage}.`;
+    if (/^Last PM date and mileage:/i.test(result)) return `Last PM date and mileage: ${facts.equipmentCondition.lastPreventiveMaintenanceDate} at ${facts.equipmentCondition.lastPreventiveMaintenanceOdometerMiles.toLocaleString('en-US')} miles.`;
+    if (/^Known defects or deferred maintenance:/i.test(result)) return `Known defects or deferred maintenance: ${facts.equipmentCondition.knownDefectsOrDeferredMaintenance}`;
+    if (/^Sales\/use tax, if applicable:/i.test(result)) {
+      const allocation = facts.operatingCostAllocations.salesUseTax === 'not_applicable'
+        ? costBearerLabel('not_applicable')
+        : `${costBearerLabel(facts.operatingCostAllocations.salesUseTax)} at actual documented tax cost with no markup`;
+      return `Sales/use tax, if applicable: ${allocation}, election recorded in allocation evidence ${facts.operatingCostAllocations.evidenceArtifactReference}.`;
+    }
+    if (/^Title and registration fees:/i.test(result)) return `Title and registration fees: ${costBearerLabel(facts.operatingCostAllocations.titleRegistrationFees)} at actual documented government-fee cost with no markup, election recorded in allocation evidence ${facts.operatingCostAllocations.evidenceArtifactReference}.`;
+    if (/^Periodic inspection responsibility:/i.test(result)) return `Periodic inspection responsibility: ${costBearerLabel(facts.operatingCostAllocations.periodicInspection)}, election recorded in allocation evidence ${facts.operatingCostAllocations.evidenceArtifactReference}; the responsible party maintains proof of current periodic inspection at all times as required by 49 CFR 396.17, and inspection costs are allocated per the TP-LP-045 vendor documentation.`;
+    if (/^IRP\/plate treatment:/i.test(result)) {
+      const treatment = facts.operatingCostAllocations.irpPlateTreatment === 'carrier_apportioned_fixed_65_weekly'
+        ? 'Carrier-apportioned plates under the Carrier IRP account at the fixed $65/week program charge'
+        : 'Contractor-owned plates maintained by Contractor at Contractor documented cost';
+      return `IRP/plate treatment: ${treatment}, election recorded in allocation evidence ${facts.operatingCostAllocations.evidenceArtifactReference}; plate surrender or transfer on termination follows the recorded election, and no plate-related charge exceeds documented cost with no markup.`;
+    }
+    if (/^2290 responsibility/i.test(result)) return `2290 responsibility (heavy vehicle use tax): ${costBearerLabel(facts.operatingCostAllocations.heavyVehicleUseTax)} at actual documented tax cost with no markup, election recorded in allocation evidence ${facts.operatingCostAllocations.evidenceArtifactReference}.`;
+    if (/^Security-interest scope cross-reference/i.test(result)) return `Security-interest scope cross-reference (TP-LP-003 sec.16): ${facts.securityInterest.scopeCrossReference}.`;
     if (/^Tractor year\/make\/model:/i.test(result)) return `Tractor year/make/model: ${payload.tractorYearMakeModel}`;
     if (/^VIN:/i.test(result)) return `VIN: ${payload.tractorVin}`;
     if (/^Unit number:/i.test(result)) return `Unit number: ${payload.tractorUnitNumber}`;
@@ -374,13 +609,26 @@ function populateDocumentSpecificFinancialLine(line: string, payload: ContractTr
     if (/^Startup deferral:/i.test(result)) return `Startup deferral: the first two weekly truck payments of ${money(payloadWeeklyPaymentCents(payload))} each, totaling ${money(payloadWeeklyPaymentCents(payload) * 2)}, are deferred without interest or penalty and added to the end of the payment schedule before purchase-option/final payoff. These are deferred, not waived. Lessor approval initials: [____].`;
     if (/^Purchase-option amount at completion:/i.test(result)) return result;
     if (/^Projected date or week when at least \$10,000/i.test(result)) result = result.replace('[____]', () => `week ${economics.weeksToTenThousandPrincipal} under the scheduled-payment arithmetic`);
+    if (/^- \$70,000 truck:/i.test(result)) {
+      const deferredWeekOne = economics.levelPaymentCount + 1;
+      const deferredWeekTwo = economics.levelPaymentCount + 2;
+      result = result
+        .replace('Startup-deferred payment 1 amount: $[____], rescheduled to week: [____].', () => `Startup-deferred payment 1 amount: ${money(payloadWeeklyPaymentCents(payload))}, rescheduled to week: ${deferredWeekOne}.`)
+        .replace('Startup-deferred payment 2 amount: $[____], rescheduled to week: [____].', () => `Startup-deferred payment 2 amount: ${money(payloadWeeklyPaymentCents(payload))}, rescheduled to week: ${deferredWeekTwo}.`)
+        .replace('Running total of deferred amounts: $[____].', () => `Running total of deferred amounts: ${money(payloadWeeklyPaymentCents(payload) * 2)}.`);
+    }
     if (/^Calculation: weekly payments/i.test(result)) {
+      const scenario = facts.driverCostDisclosureScenario;
+      const completedWeeklyPayments = Math.max(0, Math.min(economics.levelPaymentCount, scenario.assumedEarlyExitWeek - payloadStartupDeferralWeeks(payload)));
+      const paymentsMadeCents = canonicalInitialPaymentCents(payload) + completedWeeklyPayments * payloadWeeklyPaymentCents(payload);
       result = result
         .replace('weekly payments of $[____]', () => `weekly payments of ${money(payloadWeeklyPaymentCents(payload))}`)
         .replace('for [____] weeks', () => `for ${economics.weeksToTenThousandPrincipal} weeks`)
         .replace('voluntary additional principal of $[____]', () => `voluntary additional principal of ${money(canonicalInitialPaymentCents(payload))}`)
-        .replace('equals $[____] paid', () => `equals ${money(canonicalInitialPaymentCents(payload) + economics.weeksToTenThousandPrincipal * payloadWeeklyPaymentCents(payload))} paid`);
+        .replace('equals $[____] paid', () => `equals ${money(canonicalInitialPaymentCents(payload) + economics.weeksToTenThousandPrincipal * payloadWeeklyPaymentCents(payload))} paid`)
+        .replace('payments made of $[____] accrue purchase credit of $[____]', () => `payments made of ${money(paymentsMadeCents)} accrue purchase credit of ${money(paymentsMadeCents)}`);
     }
+    if (/^Mileage limitation:/i.test(result)) result = result.replace('Excess mileage charge: [$0 or exact formula and refund treatment — transaction-specific input].', () => facts.mileageLimitation.type === 'none' ? 'Excess mileage charge: $0.' : `Excess mileage charge: exact terms — ${facts.mileageLimitation.terms}.`);
     if (/^Total of scheduled payments:/i.test(result)) return `Total of scheduled payments: ${money(economics.totalScheduledPaymentsCents)} — ${economics.levelPaymentCount} equal level payment(s) of ${money(payloadWeeklyPaymentCents(payload))}; the final payment is the same cent-exact level amount.`;
     if (/^Total cost to own/i.test(result)) return `Total cost to own, including purchase option and $0 prepayment penalty: ${money(economics.totalCostToOwnCents)}.`;
     if (/^Finance-charge equivalent/i.test(result)) return 'Finance-charge equivalent: $0 — fixed program term. The program uses zero-charge pure amortization for the accelerated ownership track: no interest, finance charge, rent, or time-price differential accrues at any time.';
@@ -545,6 +793,17 @@ function populateGoverningLaw(body: string, payload: ContractTransactionPayload)
   return body.replace(/Governing law: Illinois law\./g, () => `Governing law input: ${payload.governingLaw}. Mandatory federal leasing rules, safety law, worker-classification law, tax law, equipment-finance law, and non-waivable state protections control over conflicting language; final choice-of-law validity remains counsel-reviewed.`);
 }
 
+function populateTerminationAndDisputeDecisions(body: string, payload: ContractTransactionPayload) {
+  const facts = completionFactsOrThrow(payload).terminationAndDisputeDecisions;
+  let result = body.replace(/\[DISPUTE FORUM\/ARBITRATION\/FEE TERMS[^\]]*BUSINESS AND LEGAL DECISION REQUIRED\]/gi, () => facts.disputeForumArbitrationFeeTerms);
+  if (/After \[____\] months, Contractor may terminate this lease/i.test(result)) {
+    const months = facts.acceleratedEarlyTerminationNoticeMonths;
+    if (!Number.isSafeInteger(months) || (months ?? 0) <= 0) throw new Error('evidence-bound accelerated early-termination notice months are required before rendering TP-LP-003');
+    result = result.replace(/After \[____\] months, Contractor may terminate this lease/gi, () => `After ${months} months, Contractor may terminate this lease`);
+  }
+  return result.replace(/on \[30\] days written notice/g, () => 'on 30 days written notice');
+}
+
 export function scanUnresolvedContractFields(documentSlug: string, sections: ContractSection[]): UnresolvedFieldReportEntry[] {
   const entries: UnresolvedFieldReportEntry[] = [];
   if (documentSlug === 'security-escrow-agreement') {
@@ -568,6 +827,7 @@ export function scanUnresolvedContractFields(documentSlug: string, sections: Con
       const hasUnresolvedToken = /BUSINESS INPUT REQUIRED|\[____\]|\[____________\]|\[________________________________\]|\[[^\]\n]*(?:____|\/)[^\]\n]*\]|\$\[[^\]\n]*\]/i.test(line);
       const checkboxOnlyElectionMarker = /^\[[ xX]?\]/.test(line) && !/\[____\]|BUSINESS INPUT REQUIRED/i.test(line);
       if (!hasUnresolvedToken || checkboxOnlyElectionMarker) continue;
+      const counselDecision = /DISPUTE FORUM\/ARBITRATION\/FEE TERMS — BUSINESS AND LEGAL DECISION REQUIRED|^After \[____\] months, Contractor may terminate this lease/i.test(line);
       const futureEvent = /signature|printed name|\bdate:\s*\[|initials|inspection|observation|approval:\s*\[name\/date\]|GO \/ NO GO|payoff quote good through|training on \[date\]|possession-transfer|receipt exchange|delivery and condition report date|first evidence submission due date|artifact hash:\s*\[____\]/i.test(line);
       const missingTransactionInput = [
         /\$\[(?:30,000–70,000|500–750|500–850[^\]]*|750–850[^\]]*)\]/i,
@@ -592,10 +852,12 @@ export function scanUnresolvedContractFields(documentSlug: string, sections: Con
         documentSlug,
         heading: section.heading,
         line: line.slice(0, 500),
-        classification: missingTransactionInput ? 'pre_signing_material' : futureEvent ? 'future_event_or_signature_completion' : 'counsel_or_business_decision_blocker',
+        classification: missingTransactionInput ? 'pre_signing_material' : counselDecision ? 'counsel_or_business_decision_blocker' : futureEvent ? 'future_event_or_signature_completion' : 'counsel_or_business_decision_blocker',
         reason: missingTransactionInput
           ? 'A material structured transaction field remained unpopulated and requires correction or an explicit inapplicability decision.'
-          : futureEvent
+          : counselDecision
+            ? 'Unresolved legal or business decision requires counsel/business completion before signing.'
+            : futureEvent
             ? 'Future event, signature, approval, observation, or event date remains blank until the event actually occurs.'
             : 'Unresolved legal, business, or transaction-specific decision was not inferred from unrelated fields.'
       });
@@ -617,6 +879,7 @@ function populateSourceSection(section: ContractSection, payload: ContractTransa
   }).join('\n');
   body = populateStartupDeferral(body, payload);
   body = populateGoverningLaw(body, payload);
+  body = populateTerminationAndDisputeDecisions(body, payload);
   return { heading: section.heading, body };
 }
 
