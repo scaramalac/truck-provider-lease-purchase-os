@@ -514,3 +514,9 @@
 - WARNING: `pablo` entered idle (was active), age 22m, last activity 2026-12-17T14:29:02.000Z; assignment: unknown
 - WARNING: `rob` entered idle (was active), age 21m, last activity 2026-12-17T14:29:30.000Z; assignment: Compact verification relay; stale relative to current freeze-critical path
 - RESOLVED: `technical-writer` returned to active (was idle); assignment: Traceability union repair plus architecture current-state documentation
+
+## 2026-12-17T14:56:51.141Z
+- WARNING: `compliance` entered idle (was active), age 20m, last activity 2026-12-17T14:36:40.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `noe` entered idle (was active), age 24m, last activity 2026-12-17T14:32:02.000Z; assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- RESOLVED: `pablo` returned to active (was idle); assignment: unknown
+- RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
