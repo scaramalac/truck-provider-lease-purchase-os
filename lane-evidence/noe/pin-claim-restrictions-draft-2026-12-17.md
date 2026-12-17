@@ -25,10 +25,21 @@ Viktor corroboration `DECOUPLING-CORROBORATION.md` adds a mandatory evidence-qua
 
 ## 3. Open/pending sections not yet safe to finalize
 
-1. v5 oracle machinery/wiring restrictions: pending Pluto decision-support assignment.
-2. Synthetic-email estate verification: sweep v2 plus matrix re-pin companion is under independent re-review; validator artifact itself is FAILed and cannot be cited as a certified control unless corrected/re-reviewed or replaced by explicit direct-scan/database evidence.
-3. ARMAN-CN-4 compositional rollup repair: Pluto first PASS exists; second independent PASS and composed exact-tree review remain required.
-4. Exact final candidate SHA/tree hash, exact assembled collector bytes, exact pack rerun, exact heavy validation, witness interference exclusions, and binding-run evidence are not yet present and must not be preclaimed.
+1. Synthetic-email estate verification: sweep v2 plus matrix re-pin companion is under independent re-review; validator artifact itself is FAILed and cannot be cited as a certified control unless corrected/re-reviewed or replaced by explicit direct-scan/database evidence.
+2. ARMAN-CN-4 compositional rollup repair: Pluto first PASS exists; second independent PASS and composed exact-tree review remain required.
+3. Exact final candidate SHA/tree hash, exact assembled collector bytes, exact pack rerun, exact heavy validation, witness interference exclusions, and binding-run evidence are not yet present and must not be preclaimed.
+
+## 3a. V5 oracle machinery/wiring restrictions required if CTO accepts Pluto defer recommendation `da4d4b1b`
+
+1. `FIXTURE-ORACLE-PIN` remains operationally open.
+2. `FIXTURE-MONEY-UNITS` remains operationally open.
+3. V5 golden-fixture harness results are exploratory/infrastructure evidence only and are not binding oracle-pinned certification evidence.
+4. No certification claim is made for V5-F01..V5-F12 domain correctness.
+5. No certification claim is made for V4-G01..V4-G12 doctrine oracle closure.
+6. No claim is made that exact USD-cent oracle comparison is operationally enforced for binding V5 validation.
+7. No claim is made that the Compliance oracle pin approves commercial terms, legal terms, customer pricing, production behavior, activation, deployment, generated legal documents, or domain-handler completeness.
+8. Hybrid operating-model financial validation must not cite V5 oracle-pinned harness output as acceptance evidence until the machinery+wiring pair lands and required-mode validation passes at the exact final candidate.
+9. Any future binding V5 use is blocked until machinery+wiring land together, exact canonical manifest bytes are verified, negative controls fail closed, required-mode validation passes at exact SHA, and independent exact-bytes/composed-tree review is complete.
 
 ## 4. Drafting rule
 

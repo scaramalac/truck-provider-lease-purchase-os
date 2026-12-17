@@ -94,3 +94,7 @@ This addendum supersedes stale scanner/RT/synthetic-email status language above.
 - Viktor independently corroborated Pluto primary scanner-decoupling assurance: CONDITIONAL PASS stands, with hash-bound verification of the compensating machinery and the living-manifest hash difference correctly explained. Management-canon assurance precondition for decoupled batch assembly is therefore satisfied.
 - This is **not** batch assembly/landing authorization. Non-scanner gates remain open: ARMAN-CN-4 second independent PASS, sweep+companion re-review, oracle scope decision inputs, exact final assembled bytes, exact pack rerun, exact heavy validation, final pin restrictions, byte restore, and binding-run evidence.
 - Viktor added one scanner evidence-quality observation: Windows-local scanner CLI green is vacuous because the entrypoint guard can silently exit 0 there; Ubuntu CI scanner execution remains real. Pin/fast-follow tracking must carry this restriction.
+
+## 19:18 UTC v5 oracle scope decision input complete
+
+Pluto `da4d4b1b` recommends deferring v5 oracle machinery+wiring as one paired fast-follow item because no current binding RC certification path consumes oracle-pinned V5 golden-fixture evidence. This is decision support only. CTO scope ruling remains required; if CTO declares binding reliance on V5 oracle results, both artifacts become jointly certification-blocking.
