@@ -101,3 +101,5 @@ users|8|0|0|0|0
 Columns are `table|total|non_example_invalid|truckprovider|synthetic_test|example_com`. Thus every seeded user/contractor email present is `@example.invalid`; production-shaped/test-domain occurrences are zero in seeded rows. Machine output: `lane-evidence/noe/synthetic-seed-email-domain-scratch13-2026-12-17.txt`, sha256 `299c53830d94f4bf732c2ab32c9a77e05f9e84cb016952aef37f543979c07f87`.
 
 Boundary: this is seed-only scratch evidence, not runtime mutation evidence, not validator certification, and not final exact-SHA authorization. The FAILed QA validator remains non-certifying telemetry.
+
+Additional fresh-DB authentication control validation on the seed-only scratch database: `auth-production-isolation`, `auth-security`, and `auth-control-plane-foundation` passed **33/33** with `--maxWorkers=1`. This includes the synthetic/production-shaped isolation controls on exact composed bytes, but remains scratch evidence rather than final exact-SHA validation.
