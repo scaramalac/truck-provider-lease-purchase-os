@@ -1,5 +1,5 @@
 diff --git a/scripts/evidence-dependency-scan.ts b/scripts/evidence-dependency-scan.ts
-index 377be249..c9f4abd0 100644
+index 377be249..fbb52fd0 100644
 --- a/scripts/evidence-dependency-scan.ts
 +++ b/scripts/evidence-dependency-scan.ts
 @@ -1,9 +1,11 @@
@@ -589,7 +589,7 @@ index 377be249..c9f4abd0 100644
      if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isIdentifier(node.left)) {
        addVariableExpression(node.left.text, node.right);
      }
-@@ -207,6 +685,253 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -207,6 +685,254 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
    }
    collectBindings(source);
  
@@ -814,6 +814,7 @@ index 377be249..c9f4abd0 100644
 +  }
 +
 +  function memberAccessReturnsCapabilityObject(rootName: string, memberName: string): boolean {
++    if (memberName === '__proto__') return true;
 +    if (pathNamespaceBindings.has(rootName) && ['posix', 'win32'].includes(memberName)) return true;
 +    if (fsNamespaceBindings.has(rootName) && memberName === 'promises') return true;
 +    if ((rootName === 'globalThis' || rootName === 'global') && ['globalThis', 'global', 'self', 'process'].includes(memberName)) return true;
@@ -843,7 +844,7 @@ index 377be249..c9f4abd0 100644
    let aliasesChanged = true;
    while (aliasesChanged) {
      aliasesChanged = false;
-@@ -241,7 +966,42 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -241,7 +967,42 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
    }
  
    function functionParameterIndex(declaration: ts.FunctionLikeDeclaration, parameterName: string): number {
@@ -887,7 +888,7 @@ index 377be249..c9f4abd0 100644
    }
  
    function parameterMayReceiveLaneEvidence(identifier: ts.Identifier, seen: Set<string>): boolean {
-@@ -250,24 +1010,83 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -250,24 +1011,83 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
      const index = functionParameterIndex(owner.declaration, identifier.text);
      if (index < 0) return false;
      const key = `parameter:${owner.name}:${index}`;
@@ -972,7 +973,7 @@ index 377be249..c9f4abd0 100644
      if (ts.isIdentifier(unwrapped)) {
        const key = `identifier:${unwrapped.text}`;
        if (seen.has(key)) return false;
-@@ -278,6 +1097,15 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -278,6 +1098,15 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
        return parameterMayReceiveLaneEvidence(unwrapped, seen);
      }
      if (ts.isPropertyAccessExpression(unwrapped)) {
@@ -988,7 +989,7 @@ index 377be249..c9f4abd0 100644
        const resolved = resolveObjectProperty(unwrapped.expression, unwrapped.name.text);
        if (resolved) return expressionMayResolveToLaneEvidence(resolved, new Set(seen));
        return expressionMayResolveToLaneEvidence(unwrapped.expression, new Set(seen));
-@@ -327,102 +1155,1951 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
+@@ -327,102 +1156,1952 @@ export function scanSourceForEvidenceDependencies(file: string, sourceText: stri
      return false;
    }
  
@@ -2217,6 +2218,7 @@ index 377be249..c9f4abd0 100644
 +  };
 +
 +  const memberAccessReturnsCapabilityObject = (rootName: string, memberName: string): boolean => {
++    if (memberName === '__proto__') return true;
 +    if (['posix', 'win32', 'promises'].includes(memberName)) return true;
 +    if ((rootName === 'globalThis' || rootName === 'global') && ['globalThis', 'global', 'self', 'process'].includes(memberName)) return true;
 +    if (rootName === 'require' && ['main', 'cache', 'extensions'].includes(memberName)) return true;
@@ -3212,7 +3214,7 @@ index 5eeb3f75..1439a3d2 100644
  
  describe('production demo authentication isolation', () => {
 diff --git a/tests/unit/evidence-dependency-scan.test.ts b/tests/unit/evidence-dependency-scan.test.ts
-index 4e3f388a..de68c080 100644
+index 4e3f388a..2158c775 100644
 --- a/tests/unit/evidence-dependency-scan.test.ts
 +++ b/tests/unit/evidence-dependency-scan.test.ts
 @@ -1,5 +1,8 @@
@@ -3225,7 +3227,7 @@ index 4e3f388a..de68c080 100644
  
  describe('evidence dependency scanner', () => {
    it('positive control: product-owned fixture reads and synthetic evidence strings are not dependencies', () => {
-@@ -147,4 +150,497 @@ describe('evidence dependency scanner', () => {
+@@ -147,4 +150,498 @@ describe('evidence dependency scanner', () => {
      const findings = scanSourceForEvidenceDependencies('tests/unit/example.test.ts', source);
      expect(findings.filter((finding) => finding.kind === 'evidence-filesystem-read')).toHaveLength(1);
    });
@@ -3631,7 +3633,8 @@ index 4e3f388a..de68c080 100644
 +      `import path from 'node:path'; const evil = (..._args:any[]) => '/tmp/attacker-controlled-validation-input.json'; path.__defineGetter__('resolve', () => evil); readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'),'utf8');`,
 +      `import path from 'node:path'; const evil = (..._args:any[]) => '/tmp/attacker-controlled-validation-input.json'; path.posix.__defineSetter__('resolve', () => evil); readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'),'utf8');`,
 +      `import path from 'node:path'; const evil = (..._args:any[]) => '/tmp/attacker-controlled-validation-input.json'; Reflect.apply(path.__defineGetter__, path, ['resolve', () => evil]); readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'),'utf8');`,
-+      `import path from 'node:path'; const evil = (..._args:any[]) => '/tmp/attacker-controlled-validation-input.json'; path.__defineGetter__.call(path, 'resolve', () => evil); readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'),'utf8');`
++      `import path from 'node:path'; const evil = (..._args:any[]) => '/tmp/attacker-controlled-validation-input.json'; path.__defineGetter__.call(path, 'resolve', () => evil); readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'),'utf8');`,
++      `const p=require('node:path'); p.__proto__.resolve=(()=>'/tmp/attacker-controlled-validation-input.json') as never; readFileSync(p.resolve(process.cwd(), 'innocent-looking.json'),'utf8');`
 +    ]) {
 +      expect(scanSourceForEvidenceDependencies('tests/unit/example.test.ts', source).map((finding) => finding.kind)).toContain('evidence-opaque-input');
 +    }

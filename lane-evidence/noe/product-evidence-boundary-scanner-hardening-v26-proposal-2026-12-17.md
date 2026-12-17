@@ -3,9 +3,9 @@
 Evidence-only review package. **No scanner/product/validation code is committed or landed by this proposal.**
 
 - Patch artifact: `lane-evidence/noe/product-evidence-boundary-scanner-hardening-v26-2026-12-17.patch`
-- Patch sha256: `b853b3c2df8cdd3414b26599b25f99a48cfce6571cad21340fefa22588bb8ef4`
+- Patch sha256: `69a0bab6afd125b1aec81b1cb1379f0d97fdd85c9d84fa1d831a2be8aee88c62`
 - Schema after patch: `product-evidence-dependency-scan/v26`
-- Patch size: 3725 lines, LF-only
+- Patch size: 3728 lines, LF-only
 - Supersedes v25 hash `a1471cfb39d740ccbb4d1f7fd65722c1fabb868720e85c6147d4603177af7fbc`; addresses Pluto v25 canon `19adbdf0` while preserving the v24/v25 corpus-wide constructor and cross-module contamination closures
 
 This artifact deliberately preserves the collector red state: it does **not** hash-refresh integrated-validation collector bytes while final assembled collector bytes remain under batch review.
@@ -27,6 +27,7 @@ v26 closes the mutation-method/class boundary:
 2. The prohibition applies to the mutation-method reference itself, not only direct invocation. Indirect invocation/copy shapes such as `Reflect.apply(path.__defineGetter__, ...)`, `.call(...)`, `.bind(...)`, argument passage, or container embedding therefore fail closed rather than requiring invocation-shape dataflow proof.
 3. Cross-module contamination implements the same boundary corpus-wide: any occurrence in a scanned first-party helper is a critical namespace mutation finding and contaminates downstream validation/test imports.
 4. Exact positive controls cover Pluto's direct `path.__defineGetter__` probe, recursive `path.posix.__defineSetter__`, `Reflect.apply`, and `.call` forms.
+5. Prototype-chain mutation is preemptively closed as a capability-returning chain: `__proto__` mutation through critical namespace objects invalidates provenance corpus-wide, addressing the foreseeable require-created ordinary-object prototype surface flagged in Angel's v25 analysis.
 
 ## Validation performed
 
@@ -57,4 +58,4 @@ The independently packaged synthetic-email sweep changes exact bytes in scanner-
 
 ## Requested pre-landing decision
 
-Independent reviewer decision requested: evasion-technical PASS / PASS-with-amendments / FAIL for exact patch sha256 `b853b3c2df8cdd3414b26599b25f99a48cfce6571cad21340fefa22588bb8ef4`. Please specifically adjudicate (a) whether mutation-method reference prohibition closes canon `19adbdf0`, including indirect `Reflect.apply`/`.call` forms; (b) whether any remaining ordinary JavaScript namespace self-mutation method or same-object constructor acquisition can preserve a zero-finding evidence-input path; and (c) whether explicit non-mutating member whitelist minimization is required before batch inclusion or acceptable as later hardening. The deliberate collector red state and all other certification blockers remain unchanged even if scanner evasion coverage passes.
+Independent reviewer decision requested: evasion-technical PASS / PASS-with-amendments / FAIL for exact patch sha256 `69a0bab6afd125b1aec81b1cb1379f0d97fdd85c9d84fa1d831a2be8aee88c62`. Please specifically adjudicate (a) whether mutation-method reference prohibition closes canon `19adbdf0`, including indirect `Reflect.apply`/`.call` forms; (b) whether any remaining ordinary JavaScript namespace self-mutation, prototype-chain mutation, or same-object constructor acquisition can preserve a zero-finding evidence-input path; and (c) whether explicit non-mutating member whitelist minimization is required before batch inclusion or acceptable as later hardening. The deliberate collector red state and all other certification blockers remain unchanged even if scanner evasion coverage passes.
