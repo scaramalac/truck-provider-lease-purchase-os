@@ -20,3 +20,7 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-17T18:40Z scanner-v26-prelanding-review status=complete verdict=FAIL evidence=product-evidence-boundary-repair-residual-review-2026-12-17.md; exact v25 defineGetter control is closed, but direct `process.chdir` mutates validation cwd and produces zero additional findings. CTO terminal ruling activates scanner batch-decoupling; scanner continues off-branch fast-follow.
 
 - 2026-12-17T18:43Z scanner-decoupling-assurance status=claim lane=pluto assignment=scanner-decoupling-primary-assurance canon=1bec45c9; claiming before execution per reviewer-claim canon. Viktor holds independent corroboration; v27 fast-follow adversarial review is queued after assurance.
+
+- 2026-12-17T18:49Z scanner-decoupling-assurance status=complete verdict=CONDITIONAL-PASS evidence=scanner-decoupling-primary-assurance-2026-12-17.md; unresolved scanner weakness does not block primary-batch security/financial claims under exact-SHA/hash-binding compensating controls, but hardened scanner/evidence-input provenance claims are restricted or deferred to fast-follow.
+
+- 2026-12-17T18:53Z scanner-v27-fastfollow-review status=claim lane=pluto assignment=scanner-v27-approved-member-whitelist-review patch-sha256=2281e8eb24f105ecac3b0e366a1d044829bf41ca50b2200102d686e3921889ca; fast-follow-only material, not current-batch inclusion; claiming before execution per reviewer-claim canon.
