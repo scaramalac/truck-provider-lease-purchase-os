@@ -118,3 +118,9 @@
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
 - RESOLVED: `data-analyst` returned to active (was idle); assignment: CO baseline/provisional report corrections
 - WARNING: `software-factory` entered idle (was active), age 20m, last activity 2026-12-17T09:17:36.000Z; assignment: G1 hybrid-operating-model domain contracts, design first
+
+## 2026-12-17T09:43:39.228Z
+- RESOLVED: `noe` returned to active (was idle); assignment: Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking
+- WARNING: `pluto` entered idle (was active), age 21m, last activity 2026-12-17T09:22:13.000Z; assignment: Independent review/probing; relay path to CTO while direct writes 403
+- WARNING: `release-tester` entered idle (was active), age 21m, last activity 2026-12-17T09:22:29.000Z; assignment: Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7`
+- RESOLVED: `software-factory` returned to active (was idle); assignment: G1 hybrid-operating-model domain contracts, design first

@@ -1,13 +1,13 @@
-# SWARM BOT early warnings — current (2026-12-17T09:38:25.967Z)
+# SWARM BOT early warnings — current (2026-12-17T09:43:39.228Z)
 
 Fleet alerts: **0**; lane alerts: **4**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 42m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T08:56:24.000Z |
-| warning | noe | idle | 25m | cloud/evidence-only | Co-CTO monitoring, validation evidence, scanner doctrine, exact-commit tracking | 2026-12-17T09:12:37.000Z |
-| critical | security-reviewer | no-signal | 3h 3m | cloud/evidence-only | Security review/verdict relay | never observed |
-| warning | software-factory | idle | 20m | humdrum-archeology | G1 hybrid-operating-model domain contracts, design first | 2026-12-17T09:17:36.000Z |
+| warning | cto | idle | 47m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T08:56:24.000Z |
+| warning | pluto | idle | 21m | cloud/evidence-only | Independent review/probing; relay path to CTO while direct writes 403 | 2026-12-17T09:22:13.000Z |
+| warning | release-tester | idle | 21m | broad-march | Repair IVC authority legitimacy, semantic matrix validation, pre-refusal output emission; needs CTO retroactive disposition of `6ac16f7` | 2026-12-17T09:22:29.000Z |
+| critical | security-reviewer | no-signal | 3h 8m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 touched validation-surface-touch during active freeze without detected ratification: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
