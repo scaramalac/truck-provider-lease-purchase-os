@@ -1,11 +1,12 @@
 # Hybrid Operating Model Source-Envelope and Import Contract
 
-**Status:** G1 design contract, v0.1 — queued off-integration design candidate.
+**Status:** G1 design contract, v0.2 — queued off-integration hardening candidate responsive to Compliance GSE-R1 through GSE-R5.
 **Date:** 2026-12-17 UTC
 **Lane:** software-factory / domain architecture
 **Controlling domain contract:** `docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md`
 **Binding posture:** design-only. This document authorizes no schema migration, product-code implementation, production connector, activation, payroll execution, settlement posting, contract generation, worker classification, money movement, or live external write-back.
 **Candidate relationship:** additive companion candidate. It does not amend the exact Compliance-reviewed v0.3 domain-contract/implementation-plan artifacts; adoption requires its own CTO/architecture and Compliance review under the current freeze/batch posture.
+**Shared grammar:** this v0.2 candidate composes `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` for canonical serialization/hash, time, source-key normalization, controlled vocabularies, provenance, access/audit/retention, exact units, artifact requirements, and relationship-derivation grammar.
 
 ## 0. Purpose
 
@@ -32,7 +33,25 @@ The contract is designed around the existing integration foundation rather than 
 7. **Corrections are forward-only.** Corrections use new source revisions and lineage. They never mutate prior source observations, signed artifacts, posted records, or historical snapshot lineage.
 8. **Ambiguity is visible.** Name similarity, VIN similarity, or single weak identifiers must not silently join parties, workers, equipment, or arrangements.
 9. **No confidential oracle ingestion.** Confidential V4/V5 oracle files remain host-local. Repository tests use synthetic non-conflicting shapes or hash/provenance checks only.
-10. **No production activation by adapter capability.** `unavailable`, `csv`, `mock`, `sandbox`, and `live_read_only` describe evidence capability only. Even a future live read-only adapter does not activate anything.
+10. **No production activation by adapter capability.** `unavailable`, `manual_csv`, `synthetic_mock`, `sandbox_read_only`, and `live_read_only` describe evidence capability only. Even a future live read-only adapter does not activate anything.
+
+## 1.1 Shared grammar composition
+
+Implementation-grade interpretation of this contract uses the shared grammar contract:
+
+- `HS-CANON-JSON-1` for canonical JSON bytes, SHA-256 payload hashes, and control totals;
+- `HS-TIME-1` for canonical UTC timestamps, inclusive-start/exclusive-end valid intervals, and null-bound semantics;
+- `HS-SRCKEY-NORM-1` for external ID/revision normalization, provider key rotation/reuse/retirement, and normalization-version lineage;
+- `HS-VOCAB-1` for controlled source/entity/artifact/relationship/vocabulary values;
+- `HS-PROVENANCE-1` for provenance, sensitivity, access, audit, retention, and synthetic-evidence handling;
+- `HS-UNITS-1` for exact money and measurements;
+- `HS-ARTIFACT-MATRIX-1` for artifact/review applicability.
+
+The pinned shared-grammar candidate for this v0.2 source contract is canonical LF SHA-256 `46104081ed3ddf7dbe36182c680bd19543f9f23ae5453f2d2476008592423a6e`.
+
+Unsupported or mismatched grammar versions fail closed. Producer-supplied hashes, normalized keys, controlled-vocabulary labels, or grammar-version claims are verified inputs, never proof by themselves.
+
+External IDs, display names, reconciliation keys, and source-specific free-text evidence remain raw evidence strings; they are never controlled-vocabulary labels or canonical identity. Enumerated operational values must use the controlled logical types above. Unknown/unregistered controlled values fail closed or map to explicit `unknown` only when the vocabulary contract permits that exact fallback.
 
 ## 2. Canonical source envelope
 
@@ -66,43 +85,59 @@ type HybridMappingDisposition =
   | 'rejected'
   | 'conflicted';
 
+
+interface UnresolvedIdentityKey {
+  subjectKind: ControlledIdentitySubjectKind;
+  externalKey: string;
+  normalizationProfile: SourceKeyNormalizationProfile;
+  normalizationVersion: 'HS-SRCKEY-NORM-1';
+  reasonCodes: ControlledReasonCode[];
+}
+
 interface HybridSourceEnvelope {
   organizationId: string;
-  provider: string;
-  environment: string;
-  sourceSystem: string;
-  sourceObjectType: string;
+  provider: ControlledProviderKey;
+  environment: ControlledEnvironmentKey;
+  sourceSystem: ControlledSourceSystemKey;
+  sourceObjectType: ControlledSourceObjectTypeKey;
   sourceObjectId: string;
   sourceRevision: string;
+  normalizationProfile: SourceKeyNormalizationProfile;
+  normalizationVersion: 'HS-SRCKEY-NORM-1';
+  sourceRevisionSemantics: SourceRevisionSemantics;
   entityKind: HybridSourceEntityKind;
   capabilityClass: HybridSourceCapabilityClass;
+  provenanceClass: EvidenceProvenanceClass;
   sourceEventAt: string | null;
   ingestedAt: string;
   validFrom: string | null;
   validThrough: string | null;
   payloadHash: string;
   hashAlgorithm: 'sha256';
-  canonicalSerialization: string;
+  canonicalSerialization: 'HS-CANON-JSON-1';
   rawPayloadRef: SourceObjectRef | null;
   evidenceDocumentRef: ImmutableArtifactRef | null;
   correctionOf: SourceObjectRef | null;
   mappingDisposition: HybridMappingDisposition;
-  mappingConfidenceReasonCodes: string[];
-  unresolvedIdentityKeys: string[];
+  mappingConfidenceReasonCodes: ControlledReasonCode[];
+  unresolvedIdentityKeys: UnresolvedIdentityKey[];
   controlGroupId: string | null;
   synthetic: boolean;
 }
 ```
 
+Types not defined inline in this document — including `SourceObjectRef`, `ImmutableArtifactRef`, `ReviewArtifactRef`, relationship vocabularies, artifact vocabularies, actor/provenance types, and grammar types — are controlled by the v0.3 domain contract and `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md`. They are logical type references, not permission to create a parallel vocabulary.
+
 Rules:
 
-- `payloadHash` is SHA-256 over the named canonical serialization of the source payload, not over presentation formatting or database JSON ordering.
+- `payloadHash` is lowercase SHA-256 over the exact `HS-CANON-JSON-1` canonical bytes of the schema-valid source payload, not over presentation formatting, database JSON ordering, or producer-selected serialization. Unsupported/mismatched canonicalization versions or independently recomputed hash disagreement fail closed.
+- `normalizationProfile`, `normalizationVersion`, and `sourceRevisionSemantics` are mandatory for implementation-grade key comparison. Unknown normalization or unordered/unknown revision semantics cannot order corrections automatically.
 - `sourceEventAt` is when the source system recorded/emitted the event; `ingestedAt` is when HaulStrata observed it; `validFrom`/`validThrough` are the operational validity interval when known. They are never conflated.
 - `rawPayloadRef` may reference restricted raw evidence storage. Raw payload access does not weaken tenant isolation, malware/document controls, or audit lineage.
 - `evidenceDocumentRef` is required when the fact depends on a document artifact rather than a structured source row alone.
 - `correctionOf` links a correction revision to the exact prior source observation. A correction does not erase the prior row.
 - `mappingDisposition` is explicit. `resolved` requires the governing mapping rules in section 6; all other states block silent canonical projection of dependent facts.
-- `synthetic=true` is mandatory for mock/fixture/manual synthetic records. Synthetic evidence may support internal analysis only and must not be represented as external production evidence.
+- `synthetic=true` is mandatory for mock/fixture/manual synthetic records, and `provenanceClass` must independently distinguish live external, sandbox, manual internal, imported CSV, synthetic mock, shadow replay, derived internal, restatement, and unknown provenance. Synthetic evidence may support internal analysis only and must not be represented as external production evidence.
 
 ### 2.1 Mapping from existing integration rows
 
@@ -133,7 +168,7 @@ If a future physical implementation extends existing tables rather than adding p
 | Asset title/lease/finance/UCC/equipment document | title owner, possession/control, lessee/lessor/lienholder, equipment arrangement evidence | worker classification or ownership inference from possession |
 | Authority/credentials evidence | operating authority party and scope | contract/legal readiness or activation |
 | Related-party evidence/review artifact | party relationship/control/independence facts within exact scope | independence where evidence is absent, contract execution, activation |
-| Contract/review artifact registry | exact immutable artifact references, scope, reviewer/approval lineage where applicable | downstream gate eligibility by artifact existence alone |
+| Contract/review artifact registry | exact immutable artifact references and structured scope; reviewer/authority/validity lineage exactly when the artifact kind is review/approval under the artifact matrix | downstream gate eligibility by artifact existence alone |
 | Financial cost coverage source | material cost/payroll/settlement/fuel/maintenance coverage and reconciliation inputs | complete margin when material coverage is missing |
 | Manual management intake | evidence-submission fact and provenance | contractor/worker affirmative consent, independence, or legal approval |
 
@@ -147,7 +182,7 @@ Payloads are versioned by source type. The following logical shapes are canonica
 interface PartyIdentityEvidencePayload {
   partyExternalKey: string;
   partyDisplayName: string | null;
-  partyTypeHint: string | null;
+  partyTypeHint: ControlledPartyTypeHint | null;
   legalEntityExternalKey: string | null;
   taxIdentifierRef: string | null;
   addressEvidenceRef: ImmutableArtifactRef | null;
@@ -171,9 +206,9 @@ interface WorkerEngagementEvidencePayload {
   engagingPartyExternalKey: string;
   observedRelationshipEvidence: 'w2' | 'observed_1099' | 'unknown' | 'not_applicable';
   evidenceDocumentRefs: ImmutableArtifactRef[];
-  compensationMethodHint: string | null;
+  compensationMethodHint: ControlledCompensationMethod | null;
   payerExternalKey: string | null;
-  workJurisdictionHints: string[];
+  workJurisdictionHints: ControlledJurisdictionKey[];
   arrangementExternalKey: string | null;
   validFrom: string | null;
   validThrough: string | null;
@@ -190,6 +225,8 @@ Rules:
 ### 4.3 Payroll record evidence
 
 ```ts
+type ExactDecimalString = string;
+
 interface PayrollRecordEvidencePayload {
   payrollProviderBatchKey: string;
   payrollRecordExternalKey: string;
@@ -197,11 +234,11 @@ interface PayrollRecordEvidencePayload {
   payerLegalEntityExternalKey: string;
   payPeriodStart: string;
   payPeriodEnd: string;
-  compensationMethod: string | null;
+  compensationMethod: ControlledCompensationMethod | null;
   wageAmountMinorUnits: number | null;
-  currency: string | null;
-  hours: number | null;
-  miles: number | null;
+  currency: ControlledCurrencyCode | null;
+  hours: ExactDecimalString | null;
+  miles: ExactDecimalString | null;
   percentBaseEvidenceRef: ImmutableArtifactRef | null;
   payrollRegisterRef: ImmutableArtifactRef | null;
   correctionOfPayrollRecordExternalKey: string | null;
@@ -213,7 +250,8 @@ Rules:
 - Payroll records are wage/payroll evidence and must never project as contractor settlement facts.
 - Amounts use integer minor units and explicit currency. Null amount is unknown, not zero.
 - Hours/miles/percent base evidence remain separate measurements; none may be inferred from another unless the source explicitly states the relationship.
-- Corrections reference the exact prior payroll record and create new valid/observation lineage.
+- Non-null monetary amounts require explicit controlled ISO-4217 currency. Unitless money, missing currency, floating-point money, exponent notation, or ambiguous precision fails closed. Hours and miles use exact decimal strings plus controlled units/scale under `HS-UNITS-1`; missing measurements are unknown, not zero.
+- Corrections reference the exact prior payroll record and create new valid/observation lineage. `correctionOfPayrollRecordExternalKey` must be congruent with envelope-level `correctionOf` whenever both are present; disagreement, dangling references, cross-tenant references, wrong-entity references, cycles, duplicates, or conflicting correction lineage fail closed/quarantine.
 
 ### 4.4 Pay-plan/terms evidence
 
@@ -224,7 +262,7 @@ interface PayPlanTermsEvidencePayload {
   termsArtifactRef: ImmutableArtifactRef | null;
   appliesToPartyExternalKeys: string[];
   appliesToArrangementExternalKeys: string[];
-  compensationMethod: string | null;
+  compensationMethod: ControlledCompensationMethod | null;
   effectiveFrom: string | null;
   effectiveThrough: string | null;
   approvalEvidenceRefs: ImmutableArtifactRef[];
@@ -242,7 +280,7 @@ Rules:
 ```ts
 interface AssetArrangementEvidencePayload {
   equipmentExternalKey: string;
-  equipmentUseModelHint: string | null;
+  equipmentUseModelHint: ControlledEquipmentUseModelHint | null;
   titleOwnerPartyExternalKey: string | null;
   possessionControlPartyExternalKey: string | null;
   lesseePartyExternalKey: string | null;
@@ -266,9 +304,9 @@ Rules:
 ```ts
 interface OperatingAuthorityEvidencePayload {
   authorityPartyExternalKey: string;
-  authorityScope: string | null;
+  authorityScope: ControlledScopeRef | null;
   authorityEvidenceRefs: ImmutableArtifactRef[];
-  jurisdictionHints: string[];
+  jurisdictionHints: ControlledJurisdictionKey[];
   validFrom: string | null;
   validThrough: string | null;
 }
@@ -285,22 +323,22 @@ Rules:
 interface PartyRelationshipEvidencePayload {
   subjectPartyExternalKey: string;
   relatedPartyExternalKey: string;
-  relationshipType: string;
-  relationshipDirection: string;
+  relationshipType: PartyRelationshipType;
+  relationshipDirection: RelationshipDirection;
   factValue: 'true' | 'false' | 'unknown' | 'not_applicable';
-  ownershipType: string | null;
+  ownershipType: OwnershipType | null;
   ownershipBasisPoints: number | null;
   throughPartyExternalKey: string | null;
-  overlapRoles: string[];
+  overlapRoles: OverlapRole[];
   decisionIndependenceFacts: Array<{
     scope: 'leasing' | 'pricing' | 'credit' | 'disposition';
     independentDecisionMaking: 'true' | 'false' | 'unknown' | 'not_applicable';
     factText: string | null;
   }>;
-  evidenceSource: string | null;
+  evidenceSource: ControlledEvidenceSourceClass | null;
   evidenceDate: string | null;
   evidenceDocumentRef: ImmutableArtifactRef | null;
-  reviewArtifactRef: ImmutableArtifactRef | null;
+  reviewArtifactRef: ReviewArtifactRef | null;
   validFrom: string | null;
   validThrough: string | null;
 }
@@ -310,7 +348,8 @@ Rules:
 
 - Explicit false/zero/empty facts require evidence source/date/document lineage. Missing lineage makes them unknown.
 - Omission of a required fact class is unknown, never evidenced absence.
-- Raw evidence document and qualified review artifact references remain distinct.
+- Raw evidence document and qualified review artifact references remain distinct. `reviewArtifactRef` is typed as `ReviewArtifactRef | null` or the exact physical/schema equivalent; wrong-kind, reviewerless, unknown-authority, wrong-scope, stale, or hash-mismatched artifacts fail closed.
+- Relationship type, direction, ownership type, overlap roles, decision-independence scopes, and tri-state values use `HS-VOCAB-1` controlled vocabularies or fail-closed unknown mappings.
 - This payload may inform the domain `PartyRelationshipEvidence` object; it does not create a transaction-scoped TP-LP-048 artifact or related-party execution permission by itself.
 
 ### 4.8 Contract/review artifact evidence
@@ -318,16 +357,16 @@ Rules:
 ```ts
 interface ArtifactEvidencePayload {
   artifactExternalKey: string;
-  artifactKind: string;
+  artifactKind: ArtifactKind;
   artifactVersion: string;
   artifactHash: string;
   hashAlgorithm: 'sha256';
-  canonicalSerialization: string;
+  canonicalSerialization: 'HS-CANON-JSON-1';
   reviewerPartyExternalKey: string | null;
-  reviewerAuthorityClass: string | null;
-  factualScope: string | null;
-  arrangementScope: string | null;
-  jurisdictionScope: string | null;
+  reviewerAuthorityClass: ReviewAuthorityClass | null;
+  factualScope: ControlledScopeRef | null;
+  arrangementScope: ControlledScopeRef | null;
+  jurisdictionScope: ControlledJurisdictionKey | null;
   validFrom: string | null;
   validThrough: string | null;
   supersedesArtifactExternalKey: string | null;
@@ -336,8 +375,8 @@ interface ArtifactEvidencePayload {
 
 Rules:
 
-- Artifact kind must be preserved. A signed election, generated document, financing election, related-party matrix, approval artifact, and classification review artifact are not interchangeable.
-- Review/approval use requires reviewer identity, authority, scope, valid time, and supersession lineage.
+- Artifact kind must be preserved and controlled under `HS-VOCAB-1`. A signed election, generated document, financing election, related-party matrix, approval artifact, and classification review artifact are not interchangeable.
+- Review/approval use requires reviewer identity, non-unknown authority, scope, valid time, and supersession lineage. The versioned `HS-ARTIFACT-MATRIX-1` controls which facts require raw evidence, qualified review artifacts, approvals, gates, and readiness projections; unknown applicability fails closed.
 - Artifact existence never crosses activation gates by itself.
 
 ### 4.9 Financial cost coverage evidence
@@ -351,7 +390,7 @@ interface FinancialCostCoverageEvidencePayload {
   coveragePeriodStart: string | null;
   coveragePeriodEnd: string | null;
   amountMinorUnits: number | null;
-  currency: string | null;
+  currency: ControlledCurrencyCode | null;
   sourceDocumentRef: ImmutableArtifactRef | null;
   reconciliationKeys: string[];
 }
@@ -361,6 +400,7 @@ Rules:
 
 - Missing material coverage produces materially incomplete financial truth, not zero cost.
 - Payroll coverage and contractor settlement coverage remain separate channels.
+- Non-null coverage amounts require integer minor units and explicit controlled ISO-4217 currency under `HS-UNITS-1`; unitless, floating-point, or ambiguous money fails closed and missing amounts remain unknown.
 - AR/collection evidence is not new revenue.
 
 ## 5. Batch and control-total contract
@@ -370,7 +410,7 @@ Every import batch must carry:
 1. tenant/provider/environment/source class;
 2. batch reference and immutable source batch hash;
 3. capability class and synthetic marker;
-4. record count and control-total hash over `(entity kind, source object ID, source revision, payload hash)` tuples in deterministic order;
+4. record count and control-total hash constructed under `HS-CANON-JSON-1` over batch metadata plus canonical tuple objects for `(entity kind, source object type, source object ID, source revision, payload hash)`, sorted by the exact shared control-total grammar;
 5. ingestion actor/system, ingestion time, source extraction window, and cursor/window identity when applicable;
 6. validation status and machine-readable validation errors;
 7. approval/review lineage where existing import workflows require it.
@@ -381,7 +421,7 @@ Replay rules:
 - Same identity with a different payload hash is a conflict or correction candidate; it must not silently overwrite.
 - Same external ID in different tenants is independent.
 - Same external ID across different providers is independent unless governed mapping evidence links them.
-- Batch control totals must be recomputed before reliance. A count/hash mismatch blocks canonical projection for the affected scope.
+- Batch control totals must be independently recomputed before reliance. Unsupported serialization versions, malformed tuples, wrong ordering, missing batch metadata, count/hash mismatch, or cross-implementation hash disagreement blocks canonical projection for the affected scope.
 
 ## 6. Identity mapping and quarantine contract
 
@@ -406,10 +446,16 @@ Rules:
 ## 7. Correction and supersession contract
 
 1. Source corrections are new revisions linked to the exact prior source row/artifact.
-2. A correction may change current derived understanding while preserving prior observation-time snapshots.
-3. Artifact substitutions require new artifact ID/version/hash lineage. Mutating artifact bytes while retaining the same reference is tamper evidence and fails closed.
-4. Restatement of historical analytics requires separate authorized projection lineage; operational correction alone does not rewrite historical reports.
-5. Termination, suspension, and correction transitions are separate activation gates and are not implied by receipt of a correction source row.
+2. Envelope-level `correctionOf` and payload-specific correction references must be congruent when both exist. The payload-specific reference must resolve to exactly one prior source envelope in the same tenant/source/entity scope.
+3. Dangling, cross-tenant, wrong-entity, cyclic, duplicate, or conflicting correction references fail closed/quarantine. Unknown or unordered revision semantics cannot establish correction precedence by themselves.
+4. Correction acceptance must preserve both source revision lineage and derived snapshot/artifact supersession lineage. A correction may change current derived understanding while preserving prior observation-time snapshots.
+5. Artifact substitutions require new artifact ID/version/hash lineage. Mutating artifact bytes while retaining the same reference is tamper evidence and fails closed.
+6. Restatement of historical analytics requires separate authorized projection lineage; operational correction alone does not rewrite historical reports.
+7. Termination, suspension, and correction transitions are separate activation gates and are not implied by receipt of a correction source row.
+
+## 7.1 Temporal scope enforcement
+
+All time handling uses `HS-TIME-1`: canonical UTC timestamps, inclusive-start/exclusive-end valid intervals, and the central null-bound registry. Source evidence outside the requested valid time must not satisfy dependent domain facts or gates. Stale/expired review, artifact, terms, authority, payroll, or relationship evidence remains visible for history but must not satisfy current readiness. Null valid bounds mean only what the fact-kind registry permits; unknown/unresolved nulls never satisfy dependent use. Valid-time, source-event-time, and ingestion-time mismatches must be independently probed.
 
 ## 8. Capability classes
 
@@ -463,6 +509,12 @@ Source envelopes are inputs to canonical domain facts. The `DimensionSnapshotRes
 12. No production write-back path is created or enabled.
 13. No confidential V4/V5 fixture values or production-shaped sensitive identifiers enter repository fixtures.
 14. Domain snapshots preserve unknown/conflicted states rather than defaulting them.
+15. `G1-SRC-REVIEW-ARTIFACT-TYPE-SEPARATION`: typed review/immutable artifact separation, controlled vocabularies, reviewer authority/scope/validity, and wrong-kind/reviewerless/hash-mismatch fail-closed behavior are proven.
+16. `G1-SRC-CANONICAL-HASH-GRAMMAR`: payload and batch control-total hashes are independently recomputed under `HS-CANON-JSON-1`; malformed, unsupported, mismatched, wrongly ordered, or metadata-incomplete forms fail closed.
+17. `G1-SRC-VALID-TIME-SCOPE`: null, stale, out-of-range, wrong-scope, source-event/ingestion mismatch, and open-ended-vs-unknown cases remain unresolved or blocked and never satisfy dependent facts or gates.
+18. `G1-SRC-EXACT-UNITS`: exact integer-minor-unit money with explicit controlled currency, no floating/unitless money, exact measurement units/scale, and null-as-unknown behavior are proven across payroll, cost coverage, correction, and replay paths.
+19. `G1-SRC-CORRECTION-CONGRUENCE`: envelope/payload correction references agree, resolve exactly once, preserve lineage, and fail closed on dangling, cross-tenant, wrong-entity, cyclic, duplicate, or conflicting references.
+20. Source-key normalization version/profile, provider key rotation/reuse/retirement, and cross-key identity-resolution separation conform to `HS-SRCKEY-NORM-1`.
 
 ## 12. Open decisions requiring disposition
 
@@ -474,7 +526,8 @@ Before implementation, the CTO/architecture owner must disposition:
 4. how raw payload/evidence document references interoperate with existing document-object malware/quarantine controls;
 5. exact mapping-approval authority and whether existing integration review queues can carry hybrid unresolved states;
 6. which control-total windows are required for payroll and cost-coverage reconciliation;
-7. migration numbering/order after the freeze, assigned only by the migration steward.
+7. migration numbering/order after the freeze, assigned only by the migration steward;
+8. ownership and final storage/versioning mechanism for controlled vocabularies, normalization profiles, valid-time null-bound registry extensions, and exact-unit registries.
 
 ## 13. Explicit non-goals
 

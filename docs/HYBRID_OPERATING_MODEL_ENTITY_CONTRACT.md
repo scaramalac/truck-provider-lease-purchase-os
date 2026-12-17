@@ -1,10 +1,11 @@
 # Hybrid Operating Model Canonical Entity Contract
 
-**Status:** G1 design contract, v0.1 — queued off-integration design candidate.
+**Status:** G1 design contract, v0.2 — queued off-integration hardening candidate responsive to Compliance ENT-R1 through ENT-R6.
 **Date:** 2026-12-17 UTC
 **Lane:** software-factory / domain architecture
 **Controlling domain contract:** `docs/HYBRID_OPERATING_MODEL_DOMAIN_CONTRACT.md` v0.3 candidate
-**Related companion contracts:** `docs/HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md` v0.1 candidate; `docs/HYBRID_OPERATING_MODEL_SNAPSHOT_RESOLVER_CONTRACT.md` v0.1 candidate
+**Related companion contracts:** `docs/HYBRID_OPERATING_MODEL_SOURCE_CONTRACT.md` v0.2 hardening candidate; `docs/HYBRID_OPERATING_MODEL_SNAPSHOT_RESOLVER_CONTRACT.md` v0.2 hardening candidate
+**Shared grammar:** this v0.2 candidate composes `docs/HYBRID_OPERATING_MODEL_CANONICAL_GRAMMAR_CONTRACT.md` for canonical serialization/hash, time/overlap, canonical identity/source-key normalization, controlled vocabularies, provenance/access/audit/retention, exact units, artifact necessity, and asserted-vs-derived relationship grammar.
 **Binding posture:** design-only. This document authorizes no schema migration, database DDL, product-code implementation, resolver implementation, production activation, payroll execution, settlement posting, contract generation, worker classification, employment decision, money movement, or live external adapter write.
 **Candidate relationship:** additive companion candidate. It does not amend the exact Compliance-reviewed v0.3 domain-contract/implementation-plan artifacts; adoption requires its own CTO/architecture and Compliance review under the current freeze/batch posture.
 
@@ -20,11 +21,11 @@ The purpose is not to choose final table names or migration ordering. It is to p
 2. **Existing systems of record remain authoritative.** Existing `legal_entities`, `contractors`, `performance_drivers`, `equipment_units`, `program_options`, contract, settlement, evidence, and integration tables are not rewritten by this contract. Canonical entities may reference or adapt them only through reviewed compatibility paths.
 3. **No unsafe polymorphic identity.** A party reference must be typed and tenant-aware. Contractor businesses and human workers are not interchangeable merely because both are “parties.”
 4. **Every cross-reference carries tenant discipline.** Composite tenant-aware foreign keys or equivalent structural controls are required when physically implemented. Cross-tenant references fail closed.
-5. **Evidence and facts are versioned.** Evidence-bearing facts carry valid time, observation time, source lineage, revision, correction/supersession lineage, and exact artifact identity where applicable.
+5. **Evidence and facts are versioned.** Evidence-bearing facts carry valid time, observation time, source lineage, revision, correction/supersession lineage, provenance/sensitivity, controlled vocabulary versions, and exact artifact identity determined by the artifact-requirement matrix.
 6. **Forward-only correction.** Corrections add new revisions/facts linked to exact predecessors. They never mutate signed artifacts, posted financial records, historical observations, or prior snapshot lineage.
 7. **Unknown is first-class.** Missing relationship, classification, payer, jurisdiction, compensation, ownership/control, authority, or artifact facts remain unknown/materially incomplete. They are not false, zero, independent, approved, or ready.
 8. **No activation boolean.** Source observation, synthetic analysis, contract generation, signing, payroll, settlement posting, external operations, termination, suspension, and correction transitions are separate gate decisions owned by separate control planes.
-9. **Artifact identity is exact.** Artifact references require kind, ID, version, lowercase SHA-256 hash, canonical serialization, scope where applicable, valid time where applicable, and supersession lineage. Mutable labels and untyped IDs are insufficient.
+9. **Artifact identity and necessity are exact.** Artifact references require kind, ID, version, lowercase SHA-256 hash, canonical serialization, structured scope, valid time, and supersession lineage. Whether an artifact is required, optional, or forbidden is determined by the versioned `HS-ARTIFACT-MATRIX-1`/entity necessity matrix for the exact fact/edge/use — never by vague “where applicable” wording. Mutable labels and untyped IDs are insufficient.
 10. **No blanket backfill.** Existing rows must not be backfilled into observed-1099, independent-contractor, W-2, related-party independence, or classification-review states without row-level scoped evidence.
 
 ## 2. Logical topology
@@ -54,17 +55,66 @@ OperatingArrangement / WorkerEngagement / AssetArrangement
 
 This is logical topology, not physical join-table design. `DimensionSnapshot` is a derivation/projection, not the system of record for arrangement facts.
 
+## 2.1 Hardened composition and overlap grammar
+
+This v0.2 contract is implementable only as part of the mutually dependent hardened candidate set: source envelope v0.2, snapshot resolver v0.2, and shared canonical grammar. Exact reviewed candidate SHAs must be pinned in adoption lane evidence; implementation must not use floating branch state or mix v0.1/v0.2 semantics.
+
+Pinned upstream companion candidates for this v0.2 entity contract: shared grammar canonical LF SHA-256 `46104081ed3ddf7dbe36182c680bd19543f9f23ae5453f2d2476008592423a6e`; source-envelope v0.2 canonical LF SHA-256 `b1b94ebee37bdda25e7fb9d0eceb2093b36ab31d6812a36a94ef5780c0a7af7d`. The snapshot resolver is downstream of this entity contract and must pin this entity revision rather than the reverse.
+
+Temporal/overlap evaluation uses `HS-TIME-1`: canonical UTC timestamps, inclusive start/exclusive end, exact null-bound registry entries, no implicit session-local ordering, and deterministic layer/scope keys. The controlled layer vocabulary includes at least `business_arrangement`, `worker_engagement`, `asset_title`, `asset_possession_control`, `asset_lease`, `asset_lien`, `operating_authority`, `program_enrollment`, `party_relationship`, `capacity_assignment`, `gate_decision`, and `derived_relationship_projection`. Overlap comparison uses the exact tuple `(organizationId, layer, scopeRef, validInterval)` plus any fact-specific discriminating keys declared by the matrix. Different layers may overlap truthfully; same layer/scope overlaps conflict unless exact supersession resolves them. Layer/scope values are controlled, not free text.
+
 ## 3. Party identity contract
 
 ### 3.1 Canonical party
 
-A canonical party represents one real-world person, business, legal entity, or external organization within one tenant. Required logical identity:
+A canonical party represents one intrinsic real-world person, business organization, legal entity, or external organization within one tenant. Required logical identity:
 
-- tenant-scoped `partyId`;
-- explicit `partyType` consistent with the v0.3 contract;
+- tenant-scoped opaque `partyId`;
+- intrinsic `partyKind` (`person`, `business_organization`, `legal_entity`, or `external_organization`) that does not collapse a human worker into a contractor business;
+- one or more governed `PartyCapacityAssignment` records describing the capacities in which the party participates (`carrier_legal_entity`, `equipment_owner_legal_entity`, `contractor_business_principal`, `worker_person`, `external_provider`, `reviewer_or_authority`, or unresolved);
+- compatibility projection to the v0.3 `PartyType` only where a single dominant capacity is unambiguous; this projection is never the sole authority for role/capacity reasoning;
 - display/reference metadata clearly separated from identity evidence;
 - optional typed links to existing system-of-record rows;
 - source identity lineage for externally sourced parties.
+
+```ts
+interface PartyCapacityAssignment {
+  organizationId: string;
+  partyId: string;
+  capacity: ControlledPartyCapacity;
+  scopeRef: ControlledScopeRef | null;
+  validFrom: string | null;
+  validThrough: string | null;
+  provenanceClass: EvidenceProvenanceClass;
+  sensitivityClass: EvidenceSensitivityClass;
+  evidenceDocumentRef: ImmutableArtifactRef | null;
+  sourceLineage: SourceObjectRef[];
+  correctionChainId: string;
+}
+
+interface PartyRoleOccupancy {
+  organizationId: string;
+  partyId: string;
+  capacity: ControlledPartyCapacity;
+  organizationContextPartyId: string;
+  overlapRole: ControlledOverlapRole;
+  scopeRef: ControlledScopeRef | null;
+  validFrom: string | null;
+  validThrough: string | null;
+  evidenceDocumentRef: ImmutableArtifactRef | null;
+  sensitivityClass: EvidenceSensitivityClass;
+  sourceLineage: SourceObjectRef[];
+}
+```
+
+Capacity rules:
+
+1. One canonical party may simultaneously hold multiple capacities. Capacity multiplicity is represented by multiple capacity assignments, never by duplicate pseudo-parties.
+2. A human worker remains intrinsically a person even when employed by, owning, controlling, or guaranteeing a contractor business. A contractor business remains an organization even when its principal personally performs work.
+3. Role overlap is evidenced through `PartyRoleOccupancy` rows referencing canonical parties and controlled overlap-role values. It is not flattened into party type, classification, independence, or operating model.
+4. The same principal serving multiple capacities in one arrangement is represented by one canonical party plus multiple capacity/role occupancy rows. Direct subject/related relationship edges still require distinct parties; implementation must not manufacture duplicate parties to express self-dealing.
+5. Self-dealing/common-principal risk is represented through explicit role occupancy and relationship evidence among the distinct legal organizations involved. It remains independent evidence and never becomes automatic approval/disapproval.
+6. Party type/capacity compatibility is a validation constraint for specific topology rows, not a substitute for worker classification, payer, independence, or control evidence.
 
 ### 3.2 Existing-row adaptation
 
@@ -84,7 +134,7 @@ Typed links may reference existing rows as follows:
 1. One canonical party should represent one real-world party per tenant, but duplicate prevention must use governed evidence, not name similarity.
 2. A source-key mapping may resolve to at most one active canonical party for its exact tenant/source/entity/external-ID/revision scope.
 3. One canonical party may have multiple external source identities only through explicit mapping evidence.
-4. Party merges/splits are governed corrections with lineage, never silent edits.
+4. Party merges/splits are governed corrections with exact before/after canonical IDs, effective/observation time, actor/authority, reason codes, evidence/artifact lineage, audit-event reference, digest-relevant source lineage, and forward-only supersession. They are never silent edits. Merge/split evidence is itself sensitive relationship/identity evidence and must preserve both predecessor and successor visibility for replay.
 5. Cross-tenant parties are independent even if they represent the same real-world organization or share external IDs.
 6. No implementation may infer party identity from display name, email domain, phone, address, VIN, or tax-identifier fragments alone.
 
@@ -114,7 +164,7 @@ An `OperatingArrangement` links exactly one carrier legal entity and exactly one
 
 ### 4.3 Arrangement overlap
 
-Overlapping effective ranges are permitted only when they represent distinct explicitly labeled layers, such as a business arrangement and a separate worker engagement layer. Overlaps in the same layer are conflict/ambiguous unless supported by explicit scope evidence. The resolver must not choose the newest or most-specific row by implicit ordering.
+Overlapping effective ranges are evaluated only through the controlled `(layer, scopeRef, validInterval)` tuple under `HS-TIME-1`. Distinct layers may overlap truthfully. Same-layer/same-scope overlaps conflict unless exact correction/supersession lineage resolves them or the overlap matrix expressly permits multiplicity for that layer. Boundary touching uses inclusive-start/exclusive-end semantics. Null/open-ended bounds use only the central registry semantics. The resolver must not choose the newest or most-specific row by implicit ordering, creation order, array position, or display specificity.
 
 ## 5. Worker engagement topology
 
@@ -135,7 +185,7 @@ A `WorkerEngagement` links exactly one worker party and exactly one engaging par
 
 ### 5.2 Engagement overlap
 
-A worker may have multiple simultaneous engagements in reality. Implementation must represent them distinctly. Overlapping engagements are conflict only when they assert incompatible facts for the same scope; otherwise they are separate layers and must remain separately labeled. Contractor-business employees are not carrier employees merely because they operate in the carrier network.
+A worker may have multiple simultaneous engagements in reality. Implementation must represent them distinctly with canonical worker/engaging parties and controlled scope/layer keys. Overlapping engagements are conflict only when they assert incompatible facts for the same controlled layer/scope/valid interval; otherwise they remain separately labeled rows. Contractor-business employees are not carrier employees merely because they operate in the carrier network.
 
 ### 5.3 Classification review binding
 
@@ -171,7 +221,7 @@ An `AssetArrangement` links exactly one equipment unit to effective-dated owners
 
 ### 6.2 Asset overlap and layering
 
-Title, lease, possession/control, lien, and operating-authority facts may legitimately overlap across parties and time. Overlapping assertions within the same fact layer and scope conflict unless exact correction/supersession lineage resolves them. Existing equipment-assignment overlap protections must not be weakened.
+Title, lease, possession/control, lien, and operating-authority facts are distinct controlled layers and may legitimately overlap across parties and time. Overlapping assertions within the same fact layer and structured scope conflict unless exact correction/supersession lineage resolves them or the controlled overlap matrix expressly permits multiple lienholders/authority holders for that scope. Existing equipment-assignment overlap protections must not be weakened.
 
 ### 6.3 Prohibited derivations
 
@@ -190,12 +240,12 @@ Rules:
 1. LP enrollments reference existing LP program configuration/version lineage by exact key/reference rather than replacing legacy enums or terms.
 2. Managed owner-operator modeled economics use explicitly approved versioned terms only.
 3. Terms versions are immutable. Corrections create new versions and forward-only enrollment lineage.
-4. Enrollment overlap in the same arrangement/terms scope is conflict unless one version explicitly supersedes the other with valid-time boundaries.
+4. Enrollment overlap in the same controlled arrangement/terms layer/scope is conflict unless one version explicitly supersedes the other with exact valid-time boundaries under `HS-TIME-1`.
 5. Approval status is terms approval only; it is not worker classification, contract generation, payroll, settlement, or activation approval.
 
 ## 8. Party relationship evidence topology
 
-`PartyRelationshipEvidence` is a directional scoped evidence edge between exactly one subject party and exactly one related party, with optional intermediary/through party and chain parent.
+`PartyRelationshipEvidence` is a directional scoped asserted-evidence edge between exactly one distinct subject party and exactly one distinct related party, with optional intermediary/through party and chain parent. It records only what the underlying evidence asserts. Derived control/independence conclusions are separate `DerivedRelationshipFact` projections under `HS-REL-DERIVE-1` and must never be written back as asserted evidence.
 
 ### 8.1 Required relationships
 
@@ -207,7 +257,7 @@ Rules:
 | through party | zero or one | Required when the evidence represents an indirect/intermediary chain segment that names one |
 | chain parent evidence | zero or one | Must be same tenant and exact prior chain segment |
 | evidence document | zero or one logically, required for explicit negative facts | Exact immutable artifact reference |
-| review artifact | zero or one current scoped artifact | Required for verified/approved use where review is semantically required |
+| review artifact | zero or one current scoped artifact | Required exactly when representing review-dependent `verified_within_scope`/approved use; otherwise not required and never substitutable |
 
 ### 8.2 Relationship invariants
 
@@ -218,7 +268,29 @@ Rules:
 5. Decision-independence facts remain separate for leasing, pricing, credit, and disposition.
 6. Indirect chains must terminate, become unknown, or be marked conflicted. Circular/unresolvable chains fail closed rather than recurse indefinitely.
 7. Missing required matrix party classes fail closed for dependent readiness.
-8. `verified_within_scope` requires exact artifact/scope/valid-time/reviewer authority where applicable.
+8. `verified_within_scope` requires exact artifact/scope/valid-time/reviewer authority under the versioned artifact-requirement matrix; there is no discretionary applicability escape.
+9. Asserted edges and derived relationship facts must remain physically/logically distinguishable. A derived fact carries derivation rule/version/input edge hashes/provenance and cannot satisfy artifact requirements for asserted evidence.
+10. Sensitive relationship facts carry provenance/sensitivity classes and purpose-limited access treatment.
+
+## 8.3 Entity artifact requirement matrix
+
+For implementation review, the entity layer must carry a versioned artifact necessity matrix keyed by exact row/fact class. Minimum canonical requirements:
+
+| Row/fact class | Artifact posture |
+|---|---|
+| arrangement foundation evidence | immutable artifact required when externally sourced or review-dependent; manual/synthetic provenance must be explicit |
+| worker-engagement foundation evidence | immutable artifact or governed manual-entry evidence required according to source authority; omission leaves facts unknown |
+| compensation/version terms | exact immutable/versioned terms reference required when compensation resolution depends on terms |
+| asset title/lease/possession/control/lien/authority affirmative fact | evidence/artifact lineage required by the fact matrix for dependent readiness |
+| relationship affirmative fact | immutable evidence artifact or governed source evidence required; no inference from overlap alone |
+| relationship explicit negative/zero/empty fact | evidence source, evidence date, and immutable document reference required |
+| capacity/role occupancy fact | evidence artifact required for sensitive overlap or independence-dependent use |
+| party merge/split correction | evidence artifact, actor/authority, audit, exact before/after lineage required |
+| review-dependent verified/approved state | exact review artifact with reviewer identity/authority/scope/valid time/hash/supersession required |
+| governed not-applicable state | controlled reason/authority/scope/time plus evidence artifact where the matrix requires it |
+| classification review | exact review artifact; signed elections/generated/financing/matrix/template/gate/payroll/intake artifacts are forbidden substitutes |
+
+Any use not listed must be added explicitly to the matrix before implementation. “Where applicable” is not an implementation-valid necessity rule.
 
 ## 9. Artifact and evidence reference topology
 
@@ -227,7 +299,7 @@ Artifact references are logical references, not artifact storage. Artifact bytes
 Rules:
 
 1. Every reference carries artifact kind, artifact ID, artifact version, lowercase SHA-256 hash, hash algorithm, canonical serialization, supersession lineage, and source references.
-2. `ReviewArtifactRef` may be used only for review/approval artifact kinds and must carry reviewer/authority/scope/validity fields.
+2. `ReviewArtifactRef` may be used only for controlled review/approval artifact kinds and must carry reviewer/authority/scope/validity fields. It is never a generic artifact reference type.
 3. Signed elections, generated documents, financing elections, related-party matrices, templates, gate evidence, payroll records, and management intake documents are not interchangeable with classification review artifacts.
 4. Artifact substitution or canonical serialization change creates a new artifact version/hash and visible lineage. Mutating bytes under an existing reference is tamper evidence and fails closed.
 5. Artifact references are tenant-scoped. Cross-tenant artifact references are invalid even if artifact IDs match.
@@ -249,16 +321,18 @@ Topology rules:
 
 Every externally sourced canonical object requires source-key lineage:
 
-`(organization_id, source_system, source_object_type, external_object_id, source_revision)`
+`(organization_id, source_system, source_object_type, normalizationProfile, normalizationVersion, normalized_external_object_id, source_revision, sourceRevisionSemantics)`
 
 Rules:
 
-1. One active mapping per exact source key scope.
-2. Replay of the same key/hash reconciles the same canonical object without duplicate economic/legal effects.
-3. Same key with changed payload hash is correction/conflict, not silent overwrite.
-4. Mapping approval is not contractor consent, worker classification, legal review, or activation approval.
-5. Unresolved/proposed/rejected/conflicted mappings remain visible and quarantined from dependent canonical truth.
-6. Cross-provider identity links require explicit evidence even when external IDs or names match.
+1. One active mapping per exact normalized source key scope.
+2. Normalization uses the declared field-level profile/version under `HS-SRCKEY-NORM-1`; raw and normalized forms both remain visible where they differ. Unicode/case/whitespace treatment is never implicit.
+3. Provider key-reuse/rotation/retirement semantics come from `SourceRevisionSemantics`; retired keys remain in lineage and reuse is conflict unless authoritative evidence establishes intended reuse.
+4. Replay of the same normalized key/hash reconciles the same canonical object without duplicate economic/legal effects.
+5. Same normalized key with changed payload hash is correction/conflict according to source-revision semantics, not silent overwrite.
+6. Mapping approval is not contractor consent, worker classification, legal review, or activation approval.
+7. Unresolved/proposed/rejected/conflicted mappings remain visible and quarantined from dependent canonical truth.
+8. Cross-provider identity links require explicit evidence even when external IDs, normalized keys, names, or contact details match. Exact source-key idempotency is not cross-key real-world identity resolution.
 
 ## 12. Lifecycle and state-transition contract
 
@@ -269,8 +343,16 @@ Lifecycle states must remain evidence-bound and forward-only. Exact physical sta
 3. `observed_external` means source evidence exists; it does not imply activation.
 4. `blocked_pending_review` is fail-closed and cannot be bypassed by domain completeness.
 5. `suspended` and `terminated` are independent scoped lifecycle states; correction does not erase them.
-6. Terminal/correction transitions require the owning termination/suspension/correction gate lineage where applicable.
+6. Terminal/correction transitions require the owning termination/suspension/correction gate lineage for the exact transition scope; there is no discretionary applicability escape.
 7. Status regression that would rewrite history is prohibited; use new effective-dated lineage.
+
+## 12.1 Sensitive evidence access, audit, retention, and privacy lifecycle
+
+Party identity, relationship, overlap-role, independence, classification-review, artifact, merge/split, and gate-lineage data are sensitive evidence classes under `HS-PROVENANCE-1`. Implementation must enforce tenant isolation plus actor/role/purpose authorization, minimum-necessary access, sensitive-field redaction/suppression where appropriate, and prevention of cross-purpose reuse. Decision/AI access is non-authoritative and cannot make legal, employment, payroll, settlement, contract, activation, or independence decisions.
+
+Audit lineage is required for sensitive reads and all mutation/correction/merge/split/mapping-approval/lifecycle transitions. Audit records actor, authority, purpose, tenant, exact entity/edge/fact identity, lineage before/after references, evidence references, policy/grammar versions, and timestamp without logging secrets or unnecessary sensitive payload content.
+
+Retention/legal hold/archive/deletion/privacy pressure/backup/restore/export follow `HS-PROVENANCE-1`. Immutable evidence under legal hold cannot be deleted or falsified; deletion/privacy pressure must not break required lineage or rewrite history. Synthetic/mock data remains visibly synthetic and cannot masquerade as live/reviewed evidence.
 
 ## 13. Physical implementation controls required later
 
@@ -286,6 +368,13 @@ If CTO/architecture approves implementation, physical design must preserve these
 - explicit negative/zero/empty relationship facts require evidence source/date/document lineage;
 - constraints preventing payroll facts from being marked contractor settlement and vice versa;
 - constraints preventing company-fleet observed-1099 activation without exact scoped qualified review and owning gate evidence;
+- capacity/role occupancy separation that prevents party-type conflation and duplicate pseudo-parties;
+- asserted relationship edges physically/logically separated from derived relationship projections;
+- controlled layer/scope/temporal overlap uniqueness constraints under the central grammar;
+- normalized source-key uniqueness including profile/version/revision semantics and key-reuse conflict controls;
+- provenance/sensitivity/access purpose metadata preserved for sensitive evidence;
+- immutable audit lineage for sensitive reads, corrections, merges/splits, mapping approvals, and lifecycle transitions;
+- retention/legal-hold/privacy lifecycle controls consistent with immutable lineage;
 - no alteration of settlement, escrow, ledger posting, purchase, legal-generation, or ancillary consent internals.
 
 These are design constraints only. They do not authorize migration DDL or assign migration numbers.
@@ -310,6 +399,12 @@ Canonical entity implementation is not acceptable unless all of the following ar
 14. `domain_complete` cannot be represented as contract, signing, payroll, settlement, external activation, or correction/termination readiness.
 15. No blanket classification/relationship backfill is present.
 16. Legacy LP rows and behavior remain unchanged except through reviewed read-only adapters.
+17. `ENT-PARTY-ROLE-CAPACITY`: overlapping actor/entity roles are represented through canonical party identity plus capacity/role occupancy evidence; the same principal can hold multiple capacities without duplicate pseudo-parties, type conflation, or false independence/dependence inference.
+18. `ENT-IDENTITY-SOURCEKEY-GRAMMAR`: canonical IDs, source-key normalization profiles/versions, key rotation/reuse, mapping correction, and merge/split evidence are exact and replay-safe.
+19. `ENT-TEMPORAL-OVERLAP-GRAMMAR`: controlled layer/scope keys, boundary semantics, null/open-ended bounds, UTC normalization, overlap/conflict matrices, and evidence scope produce reproducible results.
+20. `ENT-RELATIONSHIP-DERIVATION-LINEAGE`: asserted relationship evidence remains separate from derived control/independence projections; derivation versions/input lineage are visible and cannot masquerade as evidence.
+21. `ENT-ARTIFACT-REQUIREMENT-MATRIX`: artifact/review necessity is determined by the exact versioned matrix for each fact/edge/use; vague applicability wording is absent and substitutions fail closed.
+22. `ENT-EVIDENCE-ACCESS-RETENTION`: sensitive evidence access/audit/retention/legal-hold/privacy lifecycle is explicit, purpose-limited, and does not rewrite immutable lineage.
 
 ## 15. Open decisions requiring disposition
 
