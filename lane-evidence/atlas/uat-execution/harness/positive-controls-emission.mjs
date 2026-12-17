@@ -143,10 +143,19 @@ function buildFreezeRoot(dir, { runId = UUID, duplicateG11 = false } = {}) {
   }
 }
 
+function writeJournalFixture(dir, runId) {
+  const jf = path.join(dir, 'journal.json');
+  fs.writeFileSync(jf, JSON.stringify({
+    schema: 'freeze-execution-journal/2', pin: PIN, runUuid: runId,
+    dbName: 'lease_purchase_os_rc_fixture_fixture', createdAt: new Date().toISOString(), entries: []
+  }));
+  return jf;
+}
+
 control('SE-C6', 'orchestrator refuses multiple candidates per driver — multiplicity is contamination (SE-R3-R17)', () => {
   const dir = path.join(scratch, 'c6');
   buildFreezeRoot(path.join(dir, 'root'), { duplicateG11: true });
-  const r = run(ORCH, ['--pin', PIN, '--output-root', path.join(dir, 'root'), '--out-dir', path.join(dir, 'se')]);
+  const r = run(ORCH, ['--pin', PIN, '--output-root', path.join(dir, 'root'), '--out-dir', path.join(dir, 'se'), '--journal', writeJournalFixture(dir, UUID)]);
   assert(r.status !== 0, 'multi-candidate root accepted — newest-selection still live');
   assert(/multiplicity|exactly one|contamination/.test(r.stderr), `refusal does not name the doctrine: ${r.stderr.slice(0, 250)}`);
 });
@@ -157,7 +166,7 @@ control('SE-C7', 'orchestrator refuses non-empty output directory — never merg
   const outDir = path.join(dir, 'se');
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'stale-se-old.json'), '{"stale":true}');
-  const r = run(ORCH, ['--pin', PIN, '--output-root', path.join(dir, 'root'), '--out-dir', outDir]);
+  const r = run(ORCH, ['--pin', PIN, '--output-root', path.join(dir, 'root'), '--out-dir', outDir, '--journal', writeJournalFixture(dir, UUID)]);
   assert(r.status !== 0, 'merged into non-empty output');
   assert(/non-empty/.test(r.stderr), 'refusal does not name non-empty doctrine');
   assert(fs.readFileSync(path.join(outDir, 'stale-se-old.json'), 'utf8') === '{"stale":true}', 'stale bytes modified');
@@ -167,7 +176,7 @@ control('SE-C8', 'orchestrator refuses malformed shared run identity before any 
   const dir = path.join(scratch, 'c8');
   buildFreezeRoot(path.join(dir, 'root'), { runId: 'shared-malformed' });
   const outDir = path.join(dir, 'se');
-  const r = run(ORCH, ['--pin', PIN, '--output-root', path.join(dir, 'root'), '--out-dir', outDir]);
+  const r = run(ORCH, ['--pin', PIN, '--output-root', path.join(dir, 'root'), '--out-dir', outDir, '--journal', writeJournalFixture(dir, UUID)]);
   assert(r.status !== 0, 'malformed shared identity passed the orchestrator gate');
   assert(!fs.existsSync(outDir) || fs.readdirSync(outDir).filter((f) => !f.startsWith('.staging')).length === 0, 'bytes at final output despite refusal');
 });
@@ -181,7 +190,7 @@ control('SE-C9', 'orchestrator refusal leaves zero bytes at final output — no 
   parsed.commitSha = 'f'.repeat(40);
   fs.writeFileSync(g12, JSON.stringify(parsed));
   const outDir = path.join(dir, 'se');
-  const r = run(ORCH, ['--pin', PIN, '--output-root', path.join(dir, 'root'), '--out-dir', outDir]);
+  const r = run(ORCH, ['--pin', PIN, '--output-root', path.join(dir, 'root'), '--out-dir', outDir, '--journal', writeJournalFixture(dir, UUID)]);
   assert(r.status !== 0, 'wrong-commit input accepted');
   const finalBytes = fs.existsSync(outDir)
     ? fs.readdirSync(outDir, { recursive: true }).filter((f) => String(f).endsWith('.json')).length
@@ -193,7 +202,7 @@ control('SE-C10', 'valid baseline: emission publishes complete batch with hash m
   const dir = path.join(scratch, 'c10');
   buildFreezeRoot(path.join(dir, 'root'));
   const outDir = path.join(dir, 'se');
-  const r = run(ORCH, ['--pin', PIN, '--output-root', path.join(dir, 'root'), '--out-dir', outDir]);
+  const r = run(ORCH, ['--pin', PIN, '--output-root', path.join(dir, 'root'), '--out-dir', outDir, '--journal', writeJournalFixture(dir, UUID)]);
   // fixture transformer-incompleteness may refuse honestly — the control
   // verifies manifest presence/absence coherently with outcome, and full-chain
   // verification runs against rehearsal data separately
@@ -237,6 +246,15 @@ control('SE-C12', 'orchestrator accepts matching journal identity — positive b
   // fixture transformer-incompleteness may refuse downstream — the control
   // verifies the identity gate itself did NOT fire
   assert(!/does not equal journal runUuid/.test(r.stderr), `identity gate fired on matching identities: ${r.stderr.slice(0, 200)}`);
+});
+
+control('SE-C13', 'orchestrator refuses omitted --journal — corroboration mandatory, never presence-optional (viktor CI-CN OBS)', () => {
+  const dir = path.join(scratch, 'c13');
+  buildFreezeRoot(path.join(dir, 'root'));
+  const r = run(ORCH, ['--pin', PIN, '--output-root', path.join(dir, 'root'), '--out-dir', path.join(dir, 'se')]);
+  assert(r.status !== 0, 'emission without journal corroboration accepted');
+  assert(/journal.*required|never certifies/.test(r.stderr + r.stdout), `refusal does not name the corroboration doctrine: ${(r.stderr + r.stdout).slice(0, 200)}`);
+  assert(!fs.existsSync(path.join(dir, 'se')) || fs.readdirSync(path.join(dir, 'se')).length === 0, 'bytes emitted despite missing journal');
 });
 
 const passed = results.filter((r) => r.pass).length;

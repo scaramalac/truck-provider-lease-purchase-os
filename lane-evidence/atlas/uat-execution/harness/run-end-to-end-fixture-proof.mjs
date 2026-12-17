@@ -178,7 +178,15 @@ step('fixture-output-root', true, `${seen.size} artifact basenames, exactly-once
 // orchestrator (the true binding path: exactly-one-candidate enforcement,
 // shared-identity validation, staged batch publication, hash manifest) ----------
 const ORCHESTRATOR = path.join(HARNESS, 'emit-freeze-script-evidence.mjs');
-const orchRun = sh(process.execPath, [ORCHESTRATOR, '--pin', fixturePin, '--output-root', fixtureInputDir, '--out-dir', seDir]);
+// journal corroboration is mandatory at the emission gate (viktor CI-CN OBS
+// closure) — the fixture journal binds the shared fixture run identity exactly
+// as the binding execution's real journal would.
+const fixtureJournal = path.join(SCRATCH, 'fixture-journal.json');
+fs.writeFileSync(fixtureJournal, JSON.stringify({
+  schema: 'freeze-execution-journal/2', pin: fixturePin, runUuid: runId,
+  dbName: 'lease_purchase_os_rc_fixture_fixture', createdAt: new Date().toISOString(), entries: []
+}));
+const orchRun = sh(process.execPath, [ORCHESTRATOR, '--pin', fixturePin, '--output-root', fixtureInputDir, '--out-dir', seDir, '--journal', fixtureJournal]);
 if (orchRun.status !== 0) fail(`freeze orchestrator exit=${orchRun.status}: ${(orchRun.stderr || orchRun.stdout).slice(0, 400)}`);
 const seCount = fs.readdirSync(seDir).filter((f) => f.startsWith('se-')).length;
 const manifestPresent = fs.existsSync(path.join(seDir, 'emission-manifest.json'));

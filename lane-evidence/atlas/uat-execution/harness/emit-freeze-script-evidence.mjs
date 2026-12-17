@@ -36,6 +36,11 @@ function parseArgs(argv) {
   if (!args.pin || !/^[0-9a-f]{40}$/.test(args.pin)) { console.error('usage: --pin <full lowercase 40-hex> required'); process.exit(2); }
   if (!args.outputRoot) { console.error('usage: --output-root <freeze-driver-output-root> required'); process.exit(2); }
   if (!args.outDir) { console.error('usage: --out-dir <se-output-dir> required'); process.exit(2); }
+  // viktor CI-CN OBS closure: journal corroboration is MANDATORY, never
+  // presence-optional — the FM-V3/CI-FM-1 lesson. without the journal the
+  // driver run identity binds to nothing; an emission without identity
+  // corroboration can never certify, so omission refuses rather than skips.
+  if (!args.journal) { console.error('usage: --journal <freeze-journal.json> required — emission without execution-identity corroboration never certifies'); process.exit(2); }
   return args;
 }
 
