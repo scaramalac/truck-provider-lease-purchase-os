@@ -22,3 +22,4 @@
 2026-12-17T19:28Z batch-composition-preflight status=scratch-green-nonauthoritative byte-restore=dbd82d886bed0afb9b505b7ac61d5a56f3bb95c1683a92aa26d6945287ab85f5 12-patch-apply-chain=pass matrix-rollup=81/81 gatec=30/30 typecheck=pass migration-list=244-pass evidence-scan-v2-zero; final exact-tree validation still required
 2026-12-17T19:31Z batch-assembly-runbook status=published preparer=release-tester hard-gates=arman-cn4-second-pass+sweep-pair-pass+matrix-companion-second-pass staging=single-branch exact-order+byte-restore dual-prelanding-pass-required no-deferred-items
 2026-12-17T19:33Z batch-gate-board status=published evidence=batch-gate-status-2026-12-17.md critical=arman-second-pass+sweep-pair-review+matrix-companion-second-review then staging
+2026-12-17T19:33Z timestamp-erratum status=corrected several manual headings had future estimates (runbook/gate-board/companion-audit); content unchanged; use actual date -u going forward

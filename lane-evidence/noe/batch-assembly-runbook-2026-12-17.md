@@ -1,4 +1,4 @@
-# NOE — controlled batch assembly runbook for Release Tester (2026-12-17 ~19:55 UTC)
+# NOE — controlled batch assembly runbook for Release Tester (2026-12-17 ~19:30 UTC)
 
 Status: coordination runbook only. **Do not begin staging or landing until every gate below is green.** This operationalizes CTO hard-freeze `d595a03d`: exactly one staging branch, two independent pre-landing PASS reviews, one landed batch commit, exact heavy validation at that commit.
 
