@@ -113,3 +113,7 @@ Status: active. Viktor PASSed scanner v24 witness-scoped but Pluto FAILed on cro
 ## 2026-12-17T18:36:41Z — v26 terminal iteration ruling + management directive ratified
 
 Status: active. MAJOR canon: management directive binding (permanent doctrine, decoupling assurance precondition, post-certification order pre-authorized, CoreStrata register). v26 terminal iteration under Pluto falsification review; batch-decoupling pre-authorized with assurance precondition. Email sweep v2 closing reviews. Live watch: all nine orphan PRs OPEN. No direct close authorization yet. No PRs closed or merged by this lane.
+
+## 2026-12-17T18:41:28Z — v26 TERMINAL FAIL; batch-decoupling ACTIVATED
+
+Status: active. Scanner v26 terminally FAILed (Pluto process.chdir zero-finding probe) - per terminal ruling batch-decoupling is now ACTIVE: scanner off critical path, continues as fast-follow second batch. Critical path is now the management-directive assurance precondition (pluto+viktor hash-bound analysis) plus email sweep v2 reviews. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
