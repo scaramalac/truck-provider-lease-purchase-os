@@ -206,3 +206,16 @@ result: `[]`. This is not automatically a product defect because opaque paths ha
 The hardcoded allowlist also remains unreviewed as artifact-backed doctrine. In particular `scripts/daily-report.mjs` is fleet reporting rather than certification machinery, while `scripts/uat-harness-scan.ts` and `scripts/evidence-artifact-size-scan.ts` intentionally consume mutable evidence-tree inputs. Under product-only-main doctrine, each allowlisted consumer needs an explicit immutable-input/externalization/main-exclusion rationale, hash/scoped artifact backing, and positive control proving it cannot silently pass vacuously when `lane-evidence` is absent.
 
 These findings leave the previously stated non-code/config/workflow, opaque-input, and artifact-backed-allowlist classes open even though `277f153` remains real progress on TS/JS evasions.
+
+## Repair-design input for scanner surface closure
+
+Minimum closure shape for the next product/evidence scanner batch:
+
+1. **Executable non-code surfaces:** scan shell scripts, GitHub workflow YAML, package scripts/config, and other executable automation surfaces for literal or statically resolvable `lane-evidence` references. It is acceptable to use format-aware parsing where available plus a conservative literal fallback; silent nonparseability in an executable surface must fail closed or be explicitly unsupported rather than pass vacuously.
+2. **Dynamic static segments:** dynamic construction containing a static `lane-evidence` segment remains a violation across all scanned surfaces.
+3. **Opaque runtime paths:** fully opaque runtime data paths are not automatic violations; the scanner must classify rather than blanket-prohibit legitimate dynamic data flow.
+4. **Opaque certification inputs:** opaque paths controlling build/test/certification evidence inputs fail closed unless artifact-backed/allowlisted or constrained to product-owned roots. Positive controls must distinguish legitimate opaque temp/database/config inputs from evidence-file selection inputs.
+5. **Runtime witness:** certification execution should record and scrub relevant argv/environment evidence so a lane-evidence path injected at runtime is visible/fail-closed even when static analysis cannot resolve it.
+6. **Positive controls:** shell literal, workflow YAML literal, package-script literal, dynamic static segment, opaque evidence-selection input, legitimate opaque runtime input, and allowlisted certification consumer cases must all produce their declared outcomes.
+
+This is a certification-boundary scanner requirement. It should not become a general prohibition on dynamic runtime data paths.
