@@ -1,0 +1,66 @@
+{
+  "schema": "ci-doctor-atlas-canonical-name-review/v1",
+  "date": "2026-12-17",
+  "reviewer": "ci-doctor",
+  "canonReviewed": "6e270037",
+  "scope": [
+    "Atlas gen-freeze-env host-independence repair 85f84648",
+    "Atlas canonical-name reuse prohibition 44fcf76c/31c65f52",
+    "current harness bytes listed in fileHashesWorkingTree"
+  ],
+  "verdict": "FAIL-closure-amendments-required-before-binding-use",
+  "positiveVerification": {
+    "journalProducerControls": "24/24 PASS including FM-C23 non-canonical db refusal and FM-C24 wrong-pin refusal",
+    "emissionControls": "10/10 PASS",
+    "containmentControls": "8/8 PASS",
+    "generatorHostLiterals": "no C:/Users, /c/Users, scara, or lane-work literals remain in gen-freeze-env.sh",
+    "generatorRunIdValidation": "missing UAT_RUN_ID refuses exit 2; uppercase/noncanonical UUID refuses exit 2; valid lowercase UUID emits lease_purchase_os_rc_<pin8>_<runtag12>"
+  },
+  "fileHashesWorkingTree": {
+    "gen-freeze-env.sh": "6e7c2496fd053df2f73ff0a1dd5bbdf744232c1709b4b938e90e3fda098568dd",
+    "produce-freeze-members.mjs": "52ffdb21ff5034f4bf51bfcfe6a62ee866ea822608f17bc7114a654cb7a05603",
+    "freeze-journal.mjs": "4747aa58563742ef412b397ab15864ebcc22f40d2b7ed66fc90e9e5d0ef54433",
+    "binding-run-operator-checklist.md": "7551db96945fbe9ecd25dc643781b983564b77fe1824776f49181724fbd4948f",
+    "positive-controls-journal-producer.mjs": "fd96a2eb3f4f246c477be178784f98776bb29949e69a4eb65a3727cae09dac25"
+  },
+  "blockingFindings": [
+    {
+      "id": "CI-CN-1",
+      "severity": "blocking",
+      "title": "gen-freeze-env emits shell code without shell-quoting operator/machine paths",
+      "evidence": "A valid output root containing a space generates export UAT_OUTPUT_DIR=/tmp/uat output root/...; sourcing truncates UAT_OUTPUT_DIR to /tmp/uat and emits an export error. A root containing $(touch /tmp/atlas-env-injection-marker) is emitted into shell code and the marker is created when the generated env is sourced.",
+      "impact": "The host-independence repair removes baked-in host literals but does not produce robust portable shell for legitimate paths with spaces/metacharacters. Certification environment generation is therefore not fail-closed machine machinery."
+    },
+    {
+      "id": "CI-CN-2",
+      "severity": "blocking",
+      "title": "canonical runtag is not bound to journal or driver execution identity",
+      "evidence": "gen-freeze-env error text says to mint the freeze journal first and pass its runUuid, but freeze-execution-journal/2 has no runUuid field and init accepts only --pin/--db. The checklist mints UAT_RUN_ID in step 0 for canonical names, then mints a fresh different UAT_RUN_ID again in step 4 for drivers. emit-freeze-script-evidence verifies one shared driver runId, but produce-freeze-members receives no runId input and cannot compare that driver identity with the database runtag.",
+      "impact": "The implemented database name composition proves only syntactic pin8+runtag12 shape. It does not yet bind the pin to the same witnessed journal/driver execution identity claimed by the design."
+    }
+  ],
+  "nonBlockingObservations": [
+    "UAT_HOST_OUTPUT_ROOT/UAT_HOST_STORAGE_ROOT are presence-checked but not themselves validated as outside the repository; downstream harness/G11 checks catch important cases, but the generator comments promise stronger input discipline.",
+    "The DATABASE_URL_CONTRACTOR placeholder is intentionally rewritten by databaseUrlForTarget in exec-g14-v2 and was not treated as a defect."
+  ],
+  "requiredRepairs": [
+    "Emit shell assignments with robust shell quoting for every variable value; add positive controls for spaces and command substitution metacharacters.",
+    "Validate machine roots as explicit absolute paths outside the repository or narrow the comments/documentation to the downstream enforcement actually provided.",
+    "Use one execution identity end-to-end: mint once, record it in the freeze journal header or an immutable witnessed fact, never remint in the driver step, and make emission/member production verify the driver shared runId equals the identity embedded in canonical database/output names.",
+    "Add a positive control proving a mismatched driver runId versus db runtag refuses before member production/package validation can pass."
+  ],
+  "supportingArtifacts": [
+    {
+      "file": "lane-evidence/ci-doctor/atlas-canonical-name-targeted-probes-2026-12-17.sh",
+      "sha256": "b51f5b6f3840e2621e1457d561ac9b8a5d5cf13aeec50537c2cb5fc2c3017b84"
+    },
+    {
+      "file": "lane-evidence/ci-doctor/atlas-canonical-name-targeted-probes-2026-12-17.out",
+      "sha256": "6e1a530f92537e1c2c362a9ba0f6cb75cd38184fcb3fb5bb5bbafbe4f5e2fa0c"
+    },
+    {
+      "file": "lane-evidence/ci-doctor/atlas-canonical-name-validation-2026-12-17.txt",
+      "sha256": "1681f906ab254df742c52144e52369e24fccf76c9ad7eb4294383138555f7da4"
+    }
+  ]
+}
