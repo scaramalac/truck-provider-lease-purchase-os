@@ -742,3 +742,9 @@
 
 ## 2026-12-17T18:58:33.882Z
 - RESOLVED: `rob` returned to active (was idle); assignment: Compact verification relay; stale relative to current freeze-critical path
+
+## 2026-12-17T19:03:46.488Z
+- WARNING: `atlas` entered idle (was active), age 24m, last activity 2026-12-17T18:39:27.000Z; assignment: Repair SE-R3 containment and deterministic/hash-bound artifact resolution, then exact rerun
+- WARNING: `compliance` entered idle (was active), age 21m, last activity 2026-12-17T18:42:46.000Z; assignment: SEM-R1..R3 canon-fit findings registered; no legal regeneration
+- WARNING: `pr-shepherd` entered idle (was active), age 21m, last activity 2026-12-17T18:42:36.000Z; assignment: Orphan-PR close-comment preparation and convergence tracking, no direct closes
+- WARNING: `viktor` entered idle (was active), age 20m, last activity 2026-12-17T18:43:44.000Z; assignment: Independent wave verification; note stale heavy-green caveat
