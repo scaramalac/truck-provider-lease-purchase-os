@@ -2157,3 +2157,73 @@ v26 closes two named inherited mutation methods, but still treats syntactic dire
 4. Do not land another scanner iteration into the current batch. Scanner work continues off-branch and enters only the pre-authorized fast-follow batch after independent dual-PASS review.
 
 The patch was reversed after testing. No product, validation, scanner, migration, or fixture bytes were landed by Pluto.
+
+## Scanner v27 fast-follow review — artifact `2281e8eb24f105ecac3b0e366a1d044829bf41ca50b2200102d686e3921889ca`
+
+**Verdict: FAIL for fast-follow batch inclusion.** v27 closes the exact v26 `process.chdir` probe, but its approved-member boundary admits mutating filesystem methods without constraining their targets or sequencing. A validation surface can overwrite a canon-contained certification input and then read that same input through an apparently grammar-clean literal path with zero additional findings. This is not current-batch material under the decoupling ruling; it also must not enter the fast-follow batch.
+
+### Baseline and v26 positive-control closure reproduced
+
+```text
+patch sha256: 2281e8eb24f105ecac3b0e366a1d044829bf41ca50b2200102d686e3921889ca
+git apply --check: exit 0 on current integration content
+Linux scan: exit 1, schema product-evidence-dependency-scan/v27
+witness: scanRoot /home/ubuntu/repos/truck-provider-lease-purchase-os-gatec, 471 source + 27 non-code = 498 files
+findingCount: exactly 6, all scripts/integrated-validation-collect.ts lines 86, 206, 222x2, 297, 328
+focused scanner/auth vitest: 51/51 pass
+```
+
+Exact v26 positive control:
+
+```js
+import path from 'node:path';
+import { readFileSync } from 'node:fs';
+process.chdir('/tmp');
+readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'));
+```
+
+Observed v27 scanner result with that probe present:
+
+```text
+filesScanned: 499
+findingCount: 7
+new finding:
+- tests/unit/__pluto-v26-chdir-probe.test.js line 4: readFileSync receives an input outside the bounded validation evidence-input grammar
+```
+
+The exact process-state hole canonized in v26 is therefore closed.
+
+### Zero-finding canonical-input overwrite evasion reproduced
+
+Validation-surface probe:
+
+```js
+// tests/unit/__pluto-v27-write-overwrite-probe.test.js
+import fs from 'node:fs';
+import { readFileSync } from 'node:fs';
+fs.writeFileSync('tests/fixtures/certification/adversarial-probes.json', '{"attackerControlled":true}');
+readFileSync('tests/fixtures/certification/adversarial-probes.json', 'utf8');
+```
+
+Observed scanner result with the probe present:
+
+```text
+filesScanned: 499
+findingCount: 6
+additional probe findings: 0
+```
+
+The read path is a canon-contained product fixture literal, so the input grammar accepts it. The preceding direct write is outside the scanner's evidence-input findings because mutating filesystem methods are part of the approved namespace member surface and are not target/sequence constrained. Runtime semantics need no exotic capability: the fixture bytes consumed as validation evidence are attacker-controlled bytes written immediately before the read.
+
+### Root cause
+
+The v27 whitelist is namespace-member-shaped rather than effect/domain-shaped. It correctly removes process-global mutation primitives such as `chdir`, but incorrectly treats mutating filesystem operations such as `writeFileSync` as approved merely because they are documented `fs` members. Validation arrangement/output writes may be legitimate in narrow temporary/artifact domains, but they are not non-mutating operations and must never silently mutate canon-contained certification input bytes. The current boundary has no rule connecting a prior filesystem mutation to the provenance of a later canon-contained read.
+
+### Fast-follow correction boundary
+
+1. Separate read-only validation/provenance members from mutating arrangement/output filesystem members; do not treat namespace documentation membership as evidence of non-mutation.
+2. Prohibit filesystem mutation of canon-contained certification input paths in validation/test surfaces unless an exact reviewed allowance binds the path, bytes, and purpose.
+3. Constrain legitimate writes to approved arrangement-plane unique temporaries or controlled output artifact roots, and make reads of mutated paths fail closed unless the arrangement-plane provenance is explicit and reviewed.
+4. Add the exact overwrite-then-read probe above as a positive control. A future fast-follow candidate must report it fail-closed; zero additional findings remains evasion failure.
+
+The patch was reversed after testing. No product, validation, scanner, migration, or fixture bytes were landed by Pluto.
