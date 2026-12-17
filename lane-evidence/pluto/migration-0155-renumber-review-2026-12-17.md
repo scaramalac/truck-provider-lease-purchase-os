@@ -107,3 +107,9 @@ current canon 0027_backup_search_path_hardening.sql sha256 6a9e710da3eb87f128abe
 The diff confirms the current file adds `p.prokind = 'f'` plus explanatory text to avoid altering extension aggregates/procedures/window functions. Therefore Noe's strict historical replay failure mode is structurally credible: a database that applied the historical bytes will fail current immutable-hash validation before reaching the `0136`/`0155` question.
 
 This is a pre-existing migration-immutability divergence, not caused by the renumber. The canon-normalized replay is useful ordering evidence but is explicitly not strict historical upgrade proof. Upgrade-path closure requires CTO/migration-steward baseline disposition exactly as Noe states. Pluto did not execute the DB-backed replay; this verification is static/hash-lineage only.
+
+## Follow-up: Compliance SEM residual review independently corroborated
+
+Pluto independently verified the structural basis for Compliance's SEM findings. `signature_envelope_documents.generated_document_id` is nullable and `document_hash` is constrained only by hex shape; no database trigger requires the hash to match the referenced generated artifact. `signature_envelope_recipients` retains mutable identity/order/authentication/provider binding columns, and `signature_fields` retains mutable type/page/geometry/required/binding columns. Migration `0155` protects only document rows. This is not a defect in the renumber mechanism and does not weaken the byte-identical renumber verdict, but it means the migration is not signature-package evidence-completeness closure.
+
+CTO's latest freeze ruling ratifies scanner-validation machinery only; `db/` and product-behavioral tests remain frozen. SEM-R1/R2 hardening must therefore be queued for explicit post-freeze/pre-approved validation-infra disposition, not implemented silently.
