@@ -1,12 +1,15 @@
-# SWARM BOT early warnings — current (2026-12-17T19:42:02.406Z)
+# SWARM BOT early warnings — current (2026-12-17T19:47:24.745Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **6**; freeze alerts: **11**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 20m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T19:21:23.000Z |
-| warning | latency-optimizer | idle | 21m | precious-durian | Index-gap and CI runtime analysis, design first | 2026-12-17T19:20:04.000Z |
-| critical | security-reviewer | no-signal | 13h 7m | cloud/evidence-only | Security review/verdict relay | never observed |
+| info | arsen | idle | 21m | cyan-check | Migration reprovision doctrine empirical support; await next assignment | 2026-12-17T19:26:17.000Z |
+| warning | cto | idle | 26m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T19:21:23.000Z |
+| warning | metric | idle | 24m | crocus-scallop | Heavy-validation database isolation/interference-exclusion witness inputs | 2026-12-17T19:23:22.000Z |
+| warning | pat | idle | 20m | foremost-balance | V5 conformance review | 2026-12-17T19:27:07.000Z |
+| critical | security-reviewer | no-signal | 13h 12m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | technical-writer | idle | 22m | achieved-apple | Traceability union repair plus architecture current-state documentation | 2026-12-17T19:24:51.000Z |
 
 ## Freeze-window warnings
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
