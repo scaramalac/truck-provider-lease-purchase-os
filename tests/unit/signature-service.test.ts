@@ -1,0 +1,113 @@
+import '../load-env-helper';
+import { createHmac } from 'node:crypto';
+import { describe, expect, it } from 'vitest';
+import { systemDb } from '@/lib/db';
+import { createNonproductionSignatureEnvelope, ingestSignatureWebhook, recordAffirmativeElectronicConsent } from '@/lib/legal-workflow/signature-service';
+import { firstOrganization } from './helpers';
+import { createGeneratedSignatureFixture } from './legal-signature-fixture';
+
+async function signatureReadyDocument(organizationId: string) {
+  return systemDb(async (db) => createGeneratedSignatureFixture(db, organizationId));
+}
+
+describe('Phase 11 nonproduction signature service', () => {
+  it('requires affirmative consent/intent/identity before creating an envelope, then creates only a blocked draft', async () => {
+    const organizationId = await firstOrganization();
+    const fixture = await signatureReadyDocument(organizationId);
+    const recipients = [{ key: 'contractor', role: 'contractor', fullName: 'Synthetic Contractor Signer', email: 'signer@example.invalid', signingOrder: 1, authenticationLevel: 'enhanced' as const }];
+    const fields = [{ documentKey: fixture.required_document_instance_id, recipientKey: 'contractor', fieldType: 'signature' as const, pageNumber: 1, xPosition: 72, yPosition: 72, width: 144, height: 36, required: true }];
+
+    await systemDb(async (db) => db.query(`insert into electronic_consent_records(organization_id,contractor_id,consent_type,consent_document_version,action,consent_method,intent_confirmed,evidence) values($1,$2,'electronic_signatures','synthetic-consent-v1','withdrawn','test_setup_withdrawal',false,'{}'::jsonb)`, [organizationId, fixture.contractor_id]));
+    await expect(systemDb(async (db) => createNonproductionSignatureEnvelope(db, {
+      organizationId,
+      workflowInstanceId: fixture.workflow_instance_id,
+      requestType: 'synthetic_preview',
+      provider: 'synthetic',
+      signingMode: 'embedded',
+      documentInstanceIds: [fixture.required_document_instance_id],
+      recipients,
+      fields
+    }))).rejects.toThrow(/consent and intent/);
+
+    await expect(systemDb(async (db) => recordAffirmativeElectronicConsent(db, {
+      organizationId,
+      contractorId: fixture.contractor_id,
+      consentDocumentVersion: 'synthetic-consent-v1',
+      typedLegalName: 'Synthetic Contractor Signer',
+      affirmativeConsent: true,
+      affirmativeIntent: false,
+      identityAssertion: true
+    }))).rejects.toThrow(/separate affirmative acts/);
+
+    const consentId = await systemDb(async (db) => recordAffirmativeElectronicConsent(db, {
+      organizationId,
+      contractorId: fixture.contractor_id,
+      consentDocumentVersion: 'synthetic-consent-v1',
+      typedLegalName: 'Synthetic Contractor Signer',
+      affirmativeConsent: true,
+      affirmativeIntent: true,
+      identityAssertion: true,
+      userAgent: 'vitest-synthetic-agent'
+    }));
+    expect(consentId).toBeTruthy();
+
+    const created = await systemDb(async (db) => createNonproductionSignatureEnvelope(db, {
+      organizationId,
+      workflowInstanceId: fixture.workflow_instance_id,
+      requestType: 'synthetic_preview',
+      provider: 'synthetic',
+      signingMode: 'embedded',
+      documentInstanceIds: [fixture.required_document_instance_id],
+      recipients,
+      fields
+    }));
+    expect(created.providerEnvelope.status).toBe('created');
+
+    const persisted = await systemDb(async (db) => db.query<{ request_status: string; nonbinding: boolean; envelope_status: string; workflow_instance_id: string; document_count: string; recipient_count: string; field_count: string }>(
+      `select sr.status request_status,sr.nonbinding_synthetic::text nonbinding,se.status envelope_status,se.workflow_instance_id::text,
+        (select count(*)::text from signature_envelope_documents where signature_envelope_id=se.id) document_count,
+        (select count(*)::text from signature_envelope_recipients where signature_envelope_id=se.id) recipient_count,
+        (select count(*)::text from signature_fields sf join signature_envelope_documents sed on sed.id=sf.signature_envelope_document_id where sed.signature_envelope_id=se.id) field_count
+       from signature_requests sr join signature_envelopes se on se.signature_request_id=sr.id and se.organization_id=sr.organization_id
+       where sr.organization_id=$1 and sr.id=$2`,
+      [organizationId, created.signatureRequestId]
+    ));
+    expect(persisted.rows[0]).toMatchObject({ request_status: 'draft', envelope_status: 'created', workflow_instance_id: fixture.workflow_instance_id, document_count: '1', recipient_count: '1', field_count: '1' });
+    expect(persisted.rows[0]!.nonbinding).toBe('true');
+  });
+
+  it('accepts verified webhooks without treating completion as execution, quarantines tampering, and deduplicates events', async () => {
+    const organizationId = await firstOrganization();
+    const envelope = await systemDb(async (db) => db.query<{ id: string; provider_envelope_id: string }>(
+      `select id,provider_envelope_id from signature_envelopes where organization_id=$1 and provider='synthetic' order by created_at desc limit 1`,
+      [organizationId]
+    ));
+    const row = envelope.rows[0];
+    if (!row?.provider_envelope_id) throw new Error('synthetic envelope fixture missing');
+    const secret = 'synthetic-webhook-secret';
+    const body = JSON.stringify({ eventId: `evt-${row.id}-completed`, envelopeId: row.provider_envelope_id, eventType: 'completed', occurredAt: '2026-12-12T09:12:00.000Z' });
+    const signature = createHmac('sha256', secret).update(body).digest('hex');
+
+    const accepted = await systemDb(async (db) => ingestSignatureWebhook(db, { organizationId, provider: 'synthetic', headers: { 'x-synthetic-signature': signature }, rawBody: body, secret }));
+    expect(accepted.accepted).toBe(true);
+    expect(accepted.requiresDirectProviderReconciliation).toBe(true);
+    const duplicate = await systemDb(async (db) => ingestSignatureWebhook(db, { organizationId, provider: 'synthetic', headers: { 'x-synthetic-signature': signature }, rawBody: body, secret }));
+    expect(duplicate.duplicate).toBe(true);
+
+    const tampered = await systemDb(async (db) => ingestSignatureWebhook(db, { organizationId, provider: 'synthetic', headers: { 'x-synthetic-signature': signature }, rawBody: body.replace('completed', 'declined'), secret }));
+    expect(tampered.accepted).toBe(false);
+
+    const evidence = await systemDb(async (db) => db.query<{ envelope_status: string; executed_count: string; reconciliation_count: string; quarantined_count: string }>(
+      `select se.status envelope_status,
+        (select count(*)::text from executed_legal_documents eld join signature_envelope_documents sed on sed.id=eld.signature_envelope_document_id where sed.signature_envelope_id=se.id) executed_count,
+        (select count(*)::text from signature_reconciliation_runs where signature_envelope_id=se.id) reconciliation_count,
+        (select count(*)::text from signature_webhook_intake where claimed_provider_envelope_id=se.provider_envelope_id and processing_status='quarantined') quarantined_count
+       from signature_envelopes se where se.organization_id=$1 and se.id=$2`,
+      [organizationId,row.id]
+    ));
+    expect(evidence.rows[0]!.envelope_status).toBe('completed');
+    expect(evidence.rows[0]!.executed_count).toBe('0');
+    expect(Number(evidence.rows[0]!.reconciliation_count)).toBeGreaterThan(0);
+    expect(Number(evidence.rows[0]!.quarantined_count)).toBeGreaterThan(0);
+  });
+});

@@ -48,6 +48,7 @@ test('management legal command center and workflow detail render deterministic b
   await expect(page.getByRole('heading', { name: 'Required document checklist' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Dependency matrix evidence' })).toBeVisible();
   await expect(page.getByText('TP-LP-001').first()).toBeVisible();
+  await expect(page.getByText('not yet applicable').first()).toBeVisible();
   await expect(page.getByText(/licensed counsel review required/i).first()).toBeVisible();
 
   await page.getByRole('button', { name: 'Recalculate checklist' }).click();
@@ -63,8 +64,13 @@ test('contractor agreement portal hides internal-only records and blocks signing
   await expect(page.getByText('Your document checklist')).toBeVisible();
   await expect(page.getByText('Agreement lifecycle progress')).toBeVisible();
   await expect(page.getByText('TP-LP-001').first()).toBeVisible();
-  await expect(page.getByText('Internal control matrix')).toHaveCount(0);
-  await expect(page.getByText('management decision register')).toHaveCount(0);
+  await expect(page.getByText('TP-LP-025')).toHaveCount(0);
+  await expect(page.getByText('TP-LP-029')).toHaveCount(0);
+  await expect(page.getByText('TP-LP-035')).toHaveCount(0);
+  await expect(page.getByText('Same-Day Launch Readiness Checklist')).toHaveCount(0);
+  await expect(page.getByText('Downtime, Repair, and Market-Hardship Policy')).toHaveCount(0);
+  await expect(page.getByText('Indiana Relocation Governance and Compliance Checklist')).toHaveCount(0);
+  await expect(page.getByText('not required yet — becomes applicable only after the documented lifecycle event occurs').first()).toBeVisible();
   await page.goto('/portal');
   await expect(page.getByRole('link', { name: /Agreements/ })).toBeVisible();
 });

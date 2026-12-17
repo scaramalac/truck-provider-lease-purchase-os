@@ -43,8 +43,9 @@ describe('Phase 11 deterministic legal rules engine', () => {
     const contractorOwned = resolveLegalChecklist(manifest, {
       ...completeFacts,
       programCode: 'A_OWNER',
+      equipmentTransactionPresent: false,
       equipmentOwnershipStructure: 'contractor_owned_tractor',
-      equipmentTransactionType: 'purchase',
+      equipmentTransactionType: undefined,
       ownershipPath: 'none'
     });
     expect(item(contractorOwned, 'TP-LP-003').requiredStatus).toBe('not_applicable');
@@ -79,12 +80,36 @@ describe('Phase 11 deterministic legal rules engine', () => {
   it('keeps internal policies internal and incident/exit forms event-driven', () => {
     const resolution = resolveLegalChecklist(manifest, completeFacts);
     expect(item(resolution, 'TP-LP-025').requiredStatus).toBe('internal_only');
-    expect(item(resolution, 'TP-LP-016').requiredStatus).toBe('not_applicable');
-    expect(item(resolution, 'TP-LP-017').requiredStatus).toBe('not_applicable');
+    expect(item(resolution, 'TP-LP-016').requiredStatus).toBe('not_yet_applicable');
+    expect(item(resolution, 'TP-LP-017').requiredStatus).toBe('not_yet_applicable');
 
     const withEvents = resolveLegalChecklist(manifest, { ...completeFacts, triggerEvents: ['cargo_or_property_damage_claim', 'voluntary_or_walkaway_exit'] });
     expect(item(withEvents, 'TP-LP-016').requiredStatus).toBe('conditionally_required');
     expect(item(withEvents, 'TP-LP-017').requiredStatus).toBe('conditionally_required');
+  });
+
+
+  it('blocks contradictory equipment facts instead of bypassing population restrictions', () => {
+    const contradictory = resolveLegalChecklist(manifest, {
+      ...completeFacts,
+      programCode: 'A_OWNER',
+      equipmentTransactionPresent: false,
+      equipmentOwnershipStructure: 'contractor_owned_tractor',
+      equipmentTransactionType: 'purchase',
+      ownershipPath: 'none'
+    });
+    expect(item(contradictory, 'TP-LP-038').requiredStatus).toBe('awaiting_information');
+    expect(item(contradictory, 'TP-LP-038').applicabilityReason).toContain('contradictory authoritative facts');
+
+    const contractorOwnedPurchase = resolveLegalChecklist(manifest, {
+      ...completeFacts,
+      programCode: 'A_OWNER',
+      equipmentOwnershipStructure: 'contractor_owned_tractor',
+      equipmentTransactionType: 'purchase',
+      ownershipPath: 'equipment_purchase'
+    });
+    expect(item(contractorOwnedPurchase, 'TP-LP-038').requiredStatus).toBe('not_applicable');
+    expect(item(contractorOwnedPurchase, 'TP-LP-038').applicabilityReason).toContain('outside the rule population');
   });
 
   it('preserves execution blockers and missing workflow document gaps', () => {
