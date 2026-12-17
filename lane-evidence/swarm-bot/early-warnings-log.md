@@ -423,3 +423,7 @@
 ## 2026-12-17T13:31:12.847Z
 - RESOLVED: `arsen` returned to active (was idle); assignment: Migration reprovision doctrine empirical support; await next assignment
 - RESOLVED: `avatar` returned to active (was idle); assignment: Merge-train regression watch
+
+## 2026-12-17T13:36:28.150Z
+- WARNING: `pat` entered idle (was active), age 21m, last activity 2026-12-17T13:15:24.000Z; assignment: V5 conformance review
+- RESOLVED: `pluto` returned to active (was idle); assignment: Independent review/probing; relay path to CTO while direct writes 403
