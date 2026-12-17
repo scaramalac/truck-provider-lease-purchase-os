@@ -6,6 +6,7 @@ import { systemDb } from '@/lib/db';
 import { getEnv } from '@/lib/env';
 import { importLegalPackage } from '@/lib/legal-package';
 import { seedPerformanceFleet } from './performance-seed';
+import { syncLegalWorkflowChecklist } from '@/lib/legal-workflow/persistence';
 
 const roles = [
   ['company_owner', 'Company owner'],
@@ -34,21 +35,22 @@ const permissions = [
   'litigation_hold.manage', 'users.manage', 'users.assign_privileged', 'integrations.manage', 'audit.read_scoped', 'reports.export_scoped',
   'documents.read', 'documents.write', 'documents.download', 'decisions.manage', 'decisions.legal_resolve', 'launch_gate.read', 'launch_gate.approve_business',
   'launch_gate.approve_financial', 'launch_gate.approve_legal', 'launch_gate.approve_technical',
-  'ledger.prepare', 'ledger.approve', 'ledger.post', 'ancillary.read', 'ancillary.manage', 'performance.read', 'performance.analytics.read', 'performance.manage', 'performance.coach', 'performance.dispute.review', 'performance.read_self', 'performance.screening.review'
+  'ledger.prepare', 'ledger.approve', 'ledger.post', 'ancillary.read', 'ancillary.manage', 'performance.read', 'performance.analytics.read', 'performance.manage', 'performance.coach', 'performance.dispute.review', 'performance.read_self', 'performance.screening.review',
+  'legal.workflow.read', 'legal.workflow.manage', 'legal.signature.manage', 'legal.evidence.read', 'legal.contractor.read_self'
 ] as const;
 
 const rolePermissionMap: Record<string, string[]> = {
   company_owner: [...permissions],
-  executive_management: ['decisions.manage','ancillary.read','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','operations.kpi.read','operations.kpi.manage','performance.read','performance.analytics.read','performance.manage','performance.coach','performance.dispute.review','performance.screening.review','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','title.read','dispute.read','governance.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
+  executive_management: ['decisions.manage','ancillary.read','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','operations.kpi.read','operations.kpi.manage','performance.read','performance.analytics.read','performance.manage','performance.coach','performance.dispute.review','performance.screening.review','legal.workflow.read','legal.workflow.manage','legal.signature.manage','legal.evidence.read','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','title.read','dispute.read','governance.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
   financial_controller: ['performance.analytics.read','ancillary.read','ledger.prepare','ledger.approve','ledger.post','dashboard.executive.read','finance.profitability.read','finance.scenario.create','finance.scenario.update','finance.scenario.approve','finance.scenario.archive','contractor.read','config.read','settlement.read','settlement.approve','settlement.correct','escrow.read','escrow.approve_disbursement','escrow.verify_interest','escrow.reconcile','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read','launch_gate.approve_financial'],
   accounting: ['ancillary.read','ancillary.manage','ledger.prepare','ledger.post','contractor.read','settlement.read','settlement.import','settlement.draft','settlement.post','escrow.read','escrow.post_draft','purchase.read','documents.read','documents.write','launch_gate.read'],
-  compliance: ['ancillary.read','ancillary.manage','decisions.manage','operations.kpi.manage','performance.read','performance.analytics.read','performance.manage','performance.coach','performance.dispute.review','performance.screening.review','contractor.read','contractor.write','contractor.onboarding.manage','config.read','equipment.read','dispute.read','dispute.manage','governance.read','governance.manage','risk.manage','audit.read_scoped','documents.read','launch_gate.read'],
-  legal_counsel: ['decisions.manage','decisions.legal_resolve','contracts.read','contracts.draft','contracts.counsel_approve','governance.read','litigation_hold.manage','documents.read','documents.download','launch_gate.read','launch_gate.approve_legal'],
+  compliance: ['ancillary.read','ancillary.manage','decisions.manage','operations.kpi.manage','performance.read','performance.analytics.read','performance.manage','performance.coach','performance.dispute.review','performance.screening.review','legal.workflow.read','legal.workflow.manage','legal.signature.manage','legal.evidence.read','contractor.read','contractor.write','contractor.onboarding.manage','config.read','equipment.read','dispute.read','dispute.manage','governance.read','governance.manage','risk.manage','audit.read_scoped','documents.read','launch_gate.read'],
+  legal_counsel: ['decisions.manage','decisions.legal_resolve','contracts.read','contracts.draft','contracts.counsel_approve','governance.read','litigation_hold.manage','legal.workflow.read','legal.evidence.read','documents.read','documents.download','launch_gate.read','launch_gate.approve_legal'],
   dispatcher: ['contractor.read','equipment.read','performance.read'],
   maintenance_personnel: ['equipment.read','equipment.maintenance.write'],
   equipment_management: ['performance.read','ancillary.read','ancillary.manage','contractor.read','equipment.read','equipment.write','equipment.assign','purchase.read','title.read','title.manage','documents.read','launch_gate.read'],
-  independent_auditor: ['performance.read','performance.analytics.read','dashboard.executive.read','finance.profitability.read','operations.kpi.read','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
-  contractor: ['performance.read_self','contractor.read','settlement.read','escrow.read','purchase.read','dispute.create_self','documents.read','documents.download'],
+  independent_auditor: ['performance.read','performance.analytics.read','legal.workflow.read','legal.evidence.read','dashboard.executive.read','finance.profitability.read','operations.kpi.read','contractor.read','config.read','contracts.read','equipment.read','settlement.read','escrow.read','purchase.read','audit.read_scoped','reports.export_scoped','documents.read','launch_gate.read'],
+  contractor: ['performance.read_self','legal.contractor.read_self','contractor.read','settlement.read','escrow.read','purchase.read','dispute.create_self','documents.read','documents.download'],
   system_administrator: ['users.manage','integrations.manage','launch_gate.read','launch_gate.approve_technical']
 };
 
@@ -961,6 +963,51 @@ async function main() {
       await db.query(`insert into contractor_users(organization_id,contractor_id,user_id,portal_status) values($1,$2,$3,'active') on conflict do nothing`, [organizationId, performancePortalContractor.rows[0]!.id, performancePortalUserId]);
     }
     console.log(`synthetic performance fleet complete: ${performanceSeed.contractors} contractors, ${performanceSeed.drivers} drivers, ${performanceSeed.calculation.snapshotsInserted} new score snapshots`);
+
+    const legalDemoContractors = await db.query<{ id: string; legal_name: string }>(
+      `select id,legal_name from contractors where organization_id=$1 and legal_name like 'Synthetic Performance Contractor %' order by legal_name limit 8`,
+      [organizationId]
+    );
+    let legalWorkflowCount = 0;
+    for (const [index, contractor] of legalDemoContractors.rows.entries()) {
+      const programCode = (['A_OWNER', 'B_STANDARD', 'C_NEWER', 'D_INCLUSIVE'] as const)[index % 4]!;
+      const financedEquipment = programCode !== 'A_OWNER';
+      const triggerEvents = [
+        ...(index === 4 ? ['cargo_or_property_damage_claim'] : []),
+        ...(index === 5 ? ['voluntary_or_walkaway_exit', 'equipment_return'] : []),
+        ...(index === 6 ? ['equipment_delivery'] : []),
+        ...(index === 7 ? ['payoff_or_title_transfer', 'final_settlement'] : [])
+      ];
+      await syncLegalWorkflowChecklist(db, {
+        organizationId,
+        contractorId: contractor.id,
+        contractInstanceId: null,
+        createdBy: ownerId,
+        facts: {
+          contractorType: 'independent_contractor',
+          contractorEntityType: index % 3 === 0 ? 'individual' : 'business_entity',
+          driverStructure: index % 5 === 0 ? 'multi_driver' : 'single_driver',
+          programCode,
+          jurisdiction: index === 5 ? 'Indiana' : 'Illinois',
+          equipmentTransactionPresent: financedEquipment,
+          equipmentOwnershipStructure: financedEquipment ? (index % 2 === 0 ? 'equipment_group_financed_tractor' : 'third_party_financed_tractor') : 'contractor_owned_tractor',
+          ...(financedEquipment ? { equipmentTransactionType: 'financed_purchase' as const } : {}),
+          ownershipPath: financedEquipment ? (index % 4 === 3 ? 'walkaway_lease' : 'accelerated_lease_purchase') : 'none',
+          walkawaySelected: financedEquipment && index % 4 === 3,
+          maintenanceReserveRequired: financedEquipment,
+          tireReserveRequired: programCode !== 'D_INCLUSIVE',
+          securityEscrowRequired: financedEquipment,
+          optionalServiceSlugs: [
+            ...(index % 3 === 0 ? ['ifta_administration'] : []),
+            ...(index % 4 === 1 ? ['tractor_physical_damage_insurance'] : []),
+            ...(index % 4 === 2 ? ['fuel_administration'] : [])
+          ],
+          triggerEvents
+        }
+      });
+      legalWorkflowCount += 1;
+    }
+    console.log(`synthetic legal workflow foundation complete: ${legalWorkflowCount} contractor checklist workflows`);
 
     const integrationConnections = [
       ['datatruck', 'csv_import', 'inbound', ['contractor','truck','trailer','equipment_assignment','freight_transaction','settlement_line','delivery_document'], { mode: 'versioned_csv_foundation', writeback: false, liveApiDocumentationAvailable: false, syntheticFixtures: true }],
