@@ -30,6 +30,7 @@ import {
   COLLECTOR_VERSION,
   type CollectorGitEvidence
 } from '../lib/integrated-validation-collector';
+import { createHostSurfaceExecutors, type ExecutorGitRunner } from '../lib/integrated-validation-executors';
 
 function parseArgs(argv: string[]): Record<string, string> {
   const args: Record<string, string> = {};
@@ -176,8 +177,18 @@ async function main(): Promise<number> {
     return 2;
   }
   const probeSubset = args.probes ? args.probes.split(',').map((entry) => entry.trim()) : undefined;
+  // Host-surface executors wired to the real checkout; DB-backed cross-domain
+  // probes have no host executor and emit honest inconclusive (cloud surface).
+  const gitRunner: ExecutorGitRunner = {
+    lsTreePaths: () => git(['ls-tree', '-r', '--name-only', 'HEAD']).split('\n').filter((entry) => entry.length > 0),
+    revParseHead: () => git(['rev-parse', 'HEAD']),
+    revParseTreeHash: () => git(['rev-parse', 'HEAD^{tree}']),
+    statusPorcelainEmpty: () => git(['status', '--porcelain']).length === 0
+  };
+  const executors = createHostSurfaceExecutors(gitRunner);
   const { results, artifactFiles } = await executeProbeInventory({
     context,
+    executors,
     ...(probeSubset ? { probeSubset } : {})
   });
 

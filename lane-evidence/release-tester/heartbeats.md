@@ -57,3 +57,9 @@
 - IVC-R8: post-rename contamination quarantines bundle as invalid non-certifying debris.
 - stderr noise hygiene: git probe stderr captured, no fatal-looking noise in certification logs.
 - 60/60 focused tests, tsc clean. Freeze-procedure ratification still pending CTO.
+
+## 2026-12-18T00:10Z — increment 3: first real probe executors landed
+- lib/integrated-validation-executors.ts: host-surface executors for exact-commit-provenance (independent re-derivation), product-evidence-surface-separation (lane-evidence tree scan, honest fail without machine-recorded acceptance), uat-harness-machine-input-presence (canonical input detection + non-vacuous corrupted-listing negative control).
+- Non-vacuous self-probe pattern: pure detectors shared between positive and negative control — negative control proves the detector fires when the protected shape is removed.
+- CLI wired with real git runner; DB-backed probes remain honest inconclusive on host surface per CTO 88d16ce.
+- Verification: 10/10 executor tests green; tsc clean. Fixture-coherence lesson recorded: harness inputs are themselves lane-evidence paths — detector correctly fired on incoherent fixture (test failure was the machinery working).
