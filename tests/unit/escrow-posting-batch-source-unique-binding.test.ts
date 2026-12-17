@@ -1,12 +1,13 @@
 import '../load-env-helper';
 import { readFileSync } from 'node:fs';
+import { createHash, randomUUID } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 import type { PoolClient } from 'pg';
 import { systemDb } from '@/lib/db';
 import { migrationFixtureDb } from '@/scripts/fixture-db';
 import { randomToken, hashToken } from '@/lib/crypto';
 import { firstOrganization, suffix } from './helpers';
-import { calculateEscrowInterestAction, payEscrowInterestAction } from '@/lib/actions/escrow';
+import { calculateEscrowInterestAction, payEscrowInterestAction, processMaintenanceDisbursementAction } from '@/lib/actions/escrow';
 
 // Migration 0248 catch-binding proof (CTO ruling
 // lane-evidence/cto/pin-defect-ruling-and-repair-directive-2026-12-16.md):
@@ -239,6 +240,79 @@ describe('posting_batches_source_unique catch binding (migration 0248)', () => {
       [fixture.organizationId, `interest-payment:${key}`]
     ));
     expect(committed.rows[0]!.count).toBe('1');
+  }, 90_000);
+
+  it('deterministic live firing: disbursement-site collision redirects idempotency-conflict, never raw 23505', async () => {
+    // Noe c2aef12 requirement: the maintenance-disbursement catch site needs
+    // the same deterministic collision evidence the payment site carries —
+    // the constraint is shared, but the catch mapping is site-local code and
+    // must be proven live for THIS site, not inferred from the other.
+    const tag = suffix();
+    const fixture = await createFixture(tag);
+    const actors = await createActors(fixture.organizationId, tag);
+    const key = `disbprobe${tag}aaaaaaaaaaaaaaaaaa`;
+    const supportingDocumentId = await migrationFixtureDb(async (db) => {
+      const document = await db.query<{ id: string }>(
+        `insert into document_objects(organization_id,contractor_id,owner_type,owner_id,storage_key,original_filename,content_type,size_bytes,sha256,classification,malware_scan_status,malware_scan_completed_at,scan_evidence_reference)
+         values($1,$2,'contractor',$2,$3,$4,'text/plain',128,$5,'restricted','clean',now(),$6) returning id`,
+        [
+          fixture.organizationId,
+          fixture.contractorId,
+          `test/escrow-binding/${tag}/support-${randomUUID()}.txt`,
+          'support.txt',
+          createHash('sha256').update(`${tag}-support-${randomUUID()}`).digest('hex'),
+          `synthetic-scan-${tag}`
+        ]
+      );
+      return document.rows[0]!.id;
+    });
+    // Arrange the exact residue a committed disbursement leaves in the ledger:
+    // a posting batch carrying the disbursement source reference with no
+    // visible escrow transaction in the dedup surface. The action's own
+    // journal insert must hit posting_batches_source_unique live.
+    await migrationFixtureDb(async (db) => {
+      const legalEntity = await db.query<{ id: string }>(
+        `select id from legal_entities where organization_id=$1 order by created_at limit 1`,
+        [fixture.organizationId]
+      );
+      await db.query(
+        `insert into posting_batches(organization_id,legal_entity_id,source_type,source_reference,status,prepared_by,approved_by,synthetic)
+         values($1,$2,'escrow_cash_disbursement',$3,'posted',$4,$5,true)`,
+        [fixture.organizationId, legalEntity.rows[0]!.id, `maintenance-disbursement:${key}`, actors.poster.userId, actors.approver.userId]
+      );
+    });
+    setSession(actors.approver.token);
+    let outcome = 'fulfilled';
+    try {
+      await processMaintenanceDisbursementAction(form({
+        escrowAccountId: fixture.accountA,
+        amountCents: '25000',
+        disbursementDate: '2026-02-10',
+        supportingDocumentId,
+        description: 'Synthetic binding probe disbursement; no real funds moved',
+        preparedByUserId: actors.approver2.userId,
+        postingUserId: actors.poster.userId,
+        idempotencyKey: key
+      }));
+    } catch (error) {
+      outcome = String(error);
+    }
+    expect(outcome).toContain('redirect:/escrow-reserves?error=maintenance-disbursement-idempotency-conflict');
+    expect(outcome).not.toContain('23505');
+    expect(outcome).not.toContain('duplicate key value');
+    // Vacuity guard: the redirect is constraint-driven, not a broken action —
+    // the identical disbursement under a fresh key succeeds.
+    setSession(actors.approver.token);
+    await expect(processMaintenanceDisbursementAction(form({
+      escrowAccountId: fixture.accountA,
+      amountCents: '25000',
+      disbursementDate: '2026-02-10',
+      supportingDocumentId,
+      description: 'Synthetic binding probe disbursement; no real funds moved',
+      preparedByUserId: actors.approver2.userId,
+      postingUserId: actors.poster.userId,
+      idempotencyKey: `freshdisb${tag}aaaaaaaaaaaaaaaaaa`
+    }))).rejects.toThrow('redirect:/escrow-reserves?maintenance-disbursement=recorded');
   }, 90_000);
 
   it('wiring: the catch literal matches the constraint the catalog actually carries', () => {
