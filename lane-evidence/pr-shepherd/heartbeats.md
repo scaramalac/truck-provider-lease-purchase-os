@@ -117,3 +117,7 @@ Status: active. MAJOR canon: management directive binding (permanent doctrine, d
 ## 2026-12-17T18:41:28Z — v26 TERMINAL FAIL; batch-decoupling ACTIVATED
 
 Status: active. Scanner v26 terminally FAILed (Pluto process.chdir zero-finding probe) - per terminal ruling batch-decoupling is now ACTIVE: scanner off critical path, continues as fast-follow second batch. Critical path is now the management-directive assurance precondition (pluto+viktor hash-bound analysis) plus email sweep v2 reviews. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
+
+## 2026-12-17T19:07:57Z — decoupling executed; ARMAN-CN-4 batch-included; viktor corroboration is assembly gate
+
+Status: active. Batch-decoupling executed; viktor independent corroboration is now the assembly gate. CTO batch-included ARMAN-CN-4 binding-path regex repair. Migration list CI wiring dual-PASS complete. Scanner v27 fast-follow under review off-batch. Live watch: all nine orphan PRs OPEN. No close authorization. No PRs closed or merged by this lane.
