@@ -52,6 +52,12 @@ lines = [
     f"signature-envelope currentness observed exit code: {read_exit('signature-envelope-review-currentness-exit.txt')}",
     'signature-envelope canon review validation command: python lane-evidence/compliance/validate-signature-envelope-canon-review.py > lane-evidence/compliance/signature-envelope-canon-review-validation.txt 2> lane-evidence/compliance/signature-envelope-canon-review-validation-stderr.txt',
     f"signature-envelope canon review validation observed exit code: {read_exit('signature-envelope-canon-review-validation-exit.txt')}",
+    'v5 source-ready addenda generation command: python lane-evidence/compliance/generate-v5-addenda-source-ready-drafts.py > lane-evidence/compliance/v5-addenda-source-ready-generator-output.txt 2> lane-evidence/compliance/v5-addenda-source-ready-generator-stderr.txt',
+    f"v5 source-ready addenda generation observed exit code: {read_exit('v5-addenda-source-ready-generator-exit.txt')}",
+    'v5 source-ready addenda validation command: python lane-evidence/compliance/validate-v5-addenda-source-ready-drafts.py > lane-evidence/compliance/v5-addenda-source-ready-validation.txt 2> lane-evidence/compliance/v5-addenda-source-ready-validation-stderr.txt',
+    f"v5 source-ready addenda validation observed exit code: {read_exit('v5-addenda-source-ready-validation-exit.txt')}",
+    'v5 source-ready currentness command series: recorded with exact commands in lane-evidence/compliance/v5-addenda-source-ready-currentness-2026-12-17.txt',
+    f"v5 source-ready currentness observed exit code: {read_exit('v5-addenda-source-ready-currentness-exit.txt')}",
     'note: database-backed protected-floor/reconciliation suites are excerpted as source evidence but were not executed by this audit-only lane because they require fixture database mutation.',
     '',
 ]
