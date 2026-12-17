@@ -31,3 +31,4 @@
 - 12:52Z verified latency-optimizer cc839cab reconciliation correctly consumes metric EXPLAIN/scale canon (P1 batching priority over index replacement — matches measured evidence). Cross-lane evidence flow healthy. No new routing.
 - 13:18Z read angel bc7275b5 batch-landing verification protocol — acceptance-measurement adjacent, trigger 4.5 cites interference-exclusion witnesses (metric machinery). LANE AVAILABILITY SIGNAL: metric is lightly loaded and can execute protocol triggers mechanically when they fire, subject to CTO routing/claim-order doctrine. No claim made unilaterally.
 - 13:43Z no routing; batch assembly continues. Availability signal for verification protocol stands. Idle-correct.
+- 14:06Z scanner v20 in proposal; no metric routing. Idle-correct, availability signal stands.
