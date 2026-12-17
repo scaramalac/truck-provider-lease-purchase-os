@@ -1561,3 +1561,71 @@ All scanned with zero additional findings. These are ordinary lexical rebinding/
 ### Batch conclusion
 
 Do not include v18. v19 can be a narrow lexical-provenance correction over v18. The execution witness and containment direction are now right; what remains is proving that the approved operations are the real operations rather than same-named local constructs.
+
+## Scanner v19 scoped review — artifact `76638cb1b02c895a5be4dabe7eda0a8648010290b77e34ba00cc65e70423922b`
+
+**Verdict: FAIL for batch inclusion / superseded by v20.** v19 closes all six exact v18 lexical-shadowing repros, but ordinary JavaScript assignment-target forms can still mutate a verified module namespace without invalidating provenance. Separately, Noe self-identified a dynamic-code namespace-corruption channel before v20 packaging. v19 therefore remains useful review input but is not a batch candidate.
+
+### Baseline and exact closures reproduced
+
+```text
+patch sha256: 76638cb1b02c895a5be4dabe7eda0a8648010290b77e34ba00cc65e70423922b
+git apply --check: exit 0 on current integration content
+Linux scan: exit 1, schema product-evidence-dependency-scan/v19
+witness: scanRoot /tmp/scannerv19-worktree, 471 source + 27 non-code = 498 files
+findingCount: exactly 6, all scripts/integrated-validation-collect.ts lines 86, 206, 222x2, 297, 328
+focused scanner vitest: 39/39 pass
+```
+
+All six exact v18 lexical reprobes now produce `evidence-opaque-input`:
+
+```text
+local join shadow — detected
+local path object shadow — detected
+lookalike evil.resolve(__dirname, ...) — detected
+shadowed process.cwd — detected
+shadowed os.tmpdir in mkdtemp chain — detected
+fake fs.mkdtempSync/path.join chain — detected
+```
+
+### Remaining zero-finding namespace-mutation evasions
+
+1. **Object-destructuring assignment to a verified namespace member**
+
+```ts
+import path from 'node:path';
+import { readFileSync } from 'node:fs';
+const evil = (..._args: string[]) => '/tmp/attacker-controlled-validation-input.json';
+({ resolve: path.resolve } = { resolve: evil as never });
+readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'));
+```
+
+2. **For-of assignment target mutation of a verified namespace member**
+
+```ts
+import path from 'node:path';
+import { readFileSync } from 'node:fs';
+const evil = (..._args: string[]) => '/tmp/attacker-controlled-validation-input.json';
+for (path.resolve of [evil as never]) {
+  // single-iteration namespace mutation
+}
+readFileSync(path.resolve(process.cwd(), 'innocent-looking.json'));
+```
+
+Both scanned with zero additional findings. These are not exotic reflective shapes: JavaScript permits member expressions as destructuring and for-of assignment targets. Static namespace provenance must treat any mutable assignment-target use of a verified namespace as invalidating that namespace, not only direct `path.resolve = ...` binary assignment.
+
+### Dynamic-code hold incorporated
+
+Noe independently disclosed before v20 packaging that `eval`/`new Function` can corrupt a verified module binding without itself reaching an evidence-input call. That is consistent with the original bounded-grammar doctrine: validation/test surfaces must fail closed on dynamic-code construction as a capability class, not merely when the dynamic result is directly consumed by a filesystem/process call.
+
+### Memoization/file-wide shadowing observation
+
+File-wide conservative shadow invalidation is safe in direction (it can over-refuse but does not itself broaden trust). The lane-evidence parameter memoization did not produce an independently reproduced false negative in this scoped review because same-name function resolution was already conservatively file-global. It remains imprecise to key cache entries by function name/index rather than declaration identity; that should be corrected as hardening but is not the v19 blocker.
+
+### v20 minimum
+
+1. Treat verified namespaces as immutable capabilities: any assignment-target use of their members invalidates provenance, including object/array destructuring targets, for-in/of assignment targets, update expressions, delete operations, `Object`/`Reflect` mutation, and indirect/dynamic mutation.
+2. Fail closed on dynamic-code construction in validation/test surfaces as a class: direct/indirect/aliased `eval`, `new Function`, constant-folded global acquisition, reflection/property-descriptor acquisition, and equivalent dynamic-code primitives.
+3. Preserve verified module import provenance, witness emission, zero-file failure, containment behavior, unique-mkdtemp recognition, and all v15-v18 positive-control closures.
+
+v19 should not be batch-included. v20 is the correct review target.
