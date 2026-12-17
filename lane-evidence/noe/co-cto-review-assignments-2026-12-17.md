@@ -49,3 +49,7 @@ CI Doctor correctly FAILed sweep v2 as an exact batch candidate for missing the 
 ## 19:08 UTC ARMAN-CN-4 spec conflict resolved
 
 Atlas `arman-cn4-batch-item-spec-2026-12-17.md` recommends retaining legacy acceptance, but CTO `arman-cn4-batch-inclusion-ruling-2026-12-17.md` is later/binding and requires exactly the compositional generator shapes, no wider. Do not implement the Atlas legacy-retaining specification. The controlling implementation is already packaged as Noe v2 patch sha256 `3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb` and has Pluto first independent PASS `14488a0f`; only second independent review is needed.
+
+## 19:17 UTC ARMAN-CN-4 second independent PASS reassignment
+
+Angel did not publish a reviewer claim for the ARMAN-CN-4 v2 assignment. Reassign the required second independent exact-bytes review to **Code Health** because it is active/independent and did not author the repair. Exact artifact: `lane-evidence/noe/rc-rollup-compositional-dbname-repair-v2-2026-12-17.patch`, sha256 `3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb`. Pluto first PASS `14488a0f` already exists; this is the second PASS only. Publish claim before execution. Focus: strict compositional-only scope, pin/runtag derivation, no legacy widening, negative/positive controls, exact patch application/reversal. Do not implement a different Atlas legacy-retaining variant.

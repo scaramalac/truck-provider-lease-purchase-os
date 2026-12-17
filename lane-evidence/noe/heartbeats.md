@@ -13,3 +13,4 @@
 2026-12-17T19:08Z gmr3-decision-input status=complete pluto=5e3d53ff recommendation=defer-primary-batch restrictions=matrix-not-certified final-compensating-audit-required no-current-v8; awaiting CTO scope ruling
 2026-12-17T19:11Z pin-restrictions-draft status=prepared evidence=pin-claim-restrictions-draft-2026-12-17.md; scanner/gmr3 deferred-restricted claim language consolidated; oracle/sweep/arman-cn4/exact-validation sections remain pending; not assembly or landing approval
 2026-12-17T19:12Z scanner-decoupling-assurance status=corroborated viktor=conditional-pass-stands assembly-precondition-cleared non-scanner-gates-remain windows-cli-scan=non-evidence-until-entrypoint-repair
+2026-12-17T19:12Z arman-cn4-second-review status=reassigned reviewer=code-health exact patch 3e51acefefc02e0f38604d4604d5b8e0f2cf89387c90646928cb9e4b6242c3fb; angel unclaimed; pluto first PASS already exists
