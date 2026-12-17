@@ -116,6 +116,11 @@ export function verifyCollectorBinding(input: {
   if (input.gitEvidence.worktreeDirty) {
     failures.push('worktree is dirty — exact-commit evidence impossible');
   }
+  // IVC-R3: shallow history is non-evidence for certification — ancestry is
+  // always material for a merge-train integrated candidate. Fail closed.
+  if (input.gitEvidence.shallowHistory) {
+    failures.push('checkout is shallow — ancestry evidence material to certification is absent; shallow history is non-evidence');
+  }
   if (input.authority.designatedSha !== input.expectedCandidateSha) {
     failures.push(
       `authority designation artifact does not designate the expected candidate (found: ${input.authority.designatedSha ?? 'none'})`
@@ -302,7 +307,8 @@ export function assemblePack(input: {
         path: input.authority.path,
         sha256: input.authority.sha256,
         byteLength: input.authority.byteLength,
-        authority: input.authority.authority
+        authority: input.authority.authority,
+        designatedSha: input.authority.designatedSha
       },
       matrixInput: {
         path: input.matrix.path,

@@ -72,6 +72,19 @@ function buildValidPack(overrides: Record<string, unknown> = {}) {
         shallowHistory: false,
         fetchProvenance: 'synthetic immutable object-store fetch',
         mergeParentAncestryAttestation: 'not-applicable-unit-fixture'
+      },
+      authorityDesignation: {
+        path: 'artifacts/_inputs/authority-designation.json',
+        sha256: HASH_A,
+        byteLength: 128,
+        authority: 'CTO',
+        designatedSha: CANDIDATE_SHA
+      },
+      matrixInput: {
+        path: 'artifacts/_inputs/matrix.json',
+        sha256: HASH_A,
+        byteLength: 128,
+        probeCount: INTEGRATED_PROBES.length
       }
     },
     nonGoals: {
@@ -481,5 +494,70 @@ describe('integrated probe registry integrity', () => {
 
   it('registry count matches canonical matrix canon (32 probes)', () => {
     expect(INTEGRATED_PROBES.length).toBe(32);
+  });
+});
+
+describe('pluto collector-increment residuals IVC-R1/R2 — positive controls', () => {
+  it('IVC-R1: artifact reference escaping bundle containment (../ traversal) fails closed', () => {
+    const probe = buildProbeResult('exact-commit-provenance');
+    (probe.artifactRefs as Record<string, unknown>[]).push({ path: '../outside.json', sha256: HASH_A, byteLength: 128 });
+    const pack = mutateProbe(buildValidPack(), 'exact-commit-provenance', { artifactRefs: probe.artifactRefs });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
+    expect(evaluation.verdict).toBe('fail');
+    expect(failingCheckIds(evaluation)).toContain('IV-ARTIFACTS');
+  });
+
+  it('IVC-R1b: absolute/drive-letter artifact reference fails closed', () => {
+    const probe = buildProbeResult('exact-commit-provenance');
+    (probe.artifactRefs as unknown[]).push({ path: 'C:/evil/outside.json', sha256: HASH_A, byteLength: 128 });
+    const pack = mutateProbe(buildValidPack(), 'exact-commit-provenance', { artifactRefs: probe.artifactRefs });
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
+    expect(evaluation.verdict).toBe('fail');
+    expect(failingCheckIds(evaluation)).toContain('IV-ARTIFACTS');
+  });
+
+  it('IVC-R2: pack omitting authorityDesignation provenance fails closed', () => {
+    const pack = buildValidPack();
+    delete (pack.provenance as Record<string, unknown>).authorityDesignation;
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
+    expect(evaluation.verdict).toBe('fail');
+    expect(failingCheckIds(evaluation)).toContain('IV-PROVENANCE');
+  });
+
+  it('IVC-R2b: pack omitting matrixInput provenance fails closed', () => {
+    const pack = buildValidPack();
+    delete (pack.provenance as Record<string, unknown>).matrixInput;
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
+    expect(evaluation.verdict).toBe('fail');
+    expect(failingCheckIds(evaluation)).toContain('IV-PROVENANCE');
+  });
+
+  it('IVC-R2c: authority artifact hash mismatch fails closed (forged input)', () => {
+    const evaluation = evaluateIntegratedValidationPack({
+      packRaw: buildValidPack(),
+      artifactHashProbe: (path) =>
+        path === 'artifacts/_inputs/authority-designation.json' ? { path, sha256: 'd'.repeat(64), byteLength: 128 } : hashProbe(path),
+      expectedCandidateSha: CANDIDATE_SHA,
+      expectedCandidateTreeHash: TREE_HASH,
+      validatedAt: VALIDATED_AT
+    });
+    expect(evaluation.verdict).toBe('fail');
+    expect(failingCheckIds(evaluation)).toContain('IV-PROVENANCE');
+  });
+
+  it('IVC-R2d: authority designating wrong SHA fails closed', () => {
+    const pack = buildValidPack();
+    ((pack.provenance as Record<string, unknown>).authorityDesignation as Record<string, unknown>).designatedSha = 'f'.repeat(40);
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
+    expect(evaluation.verdict).toBe('fail');
+    expect(failingCheckIds(evaluation)).toContain('IV-PROVENANCE');
+  });
+
+  it('IVC-R2e: matrix probe-count drift fails closed', () => {
+    const pack = buildValidPack();
+    ((pack.provenance as Record<string, unknown>).matrixInput as Record<string, unknown>).probeCount = 31;
+    const evaluation = evaluateIntegratedValidationPack({ packRaw: pack, artifactHashProbe: hashProbe, expectedCandidateSha: CANDIDATE_SHA, expectedCandidateTreeHash: TREE_HASH, validatedAt: VALIDATED_AT });
+    expect(evaluation.verdict).toBe('fail');
+    expect(failingCheckIds(evaluation)).toContain('IV-PROVENANCE');
   });
 });

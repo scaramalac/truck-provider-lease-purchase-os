@@ -53,7 +53,16 @@ function main(): number {
     packRaw,
     artifactHashProbe: (artifactRefPath) => {
       // Real recomputation over artifact bytes — never echo recorded values.
-      const target = path.join(artifactRoot, artifactRefPath);
+      // IVC-R1: containment enforced at the resolution layer too — any path
+      // escaping the artifact root resolves as unreadable (fail closed).
+      const root = path.resolve(artifactRoot);
+      const target = path.resolve(root, artifactRefPath);
+      if (target !== root && !target.startsWith(root + path.sep)) {
+        return null;
+      }
+      if (path.isAbsolute(artifactRefPath) || artifactRefPath.split('/').includes('..') || artifactRefPath.includes('\\')) {
+        return null;
+      }
       try {
         const bytes = fs.readFileSync(target);
         return { path: artifactRefPath, sha256: sha256Hex(bytes), byteLength: bytes.byteLength };

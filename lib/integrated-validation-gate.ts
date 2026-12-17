@@ -99,6 +99,17 @@ function addFinding(
   state.findings.push({ checkId, severity, message, ...(context ? { context } : {}) });
 }
 
+// Canonical bundle containment rule: `artifacts/` prefix, forward slashes,
+// no traversal, no absolute/drive/UNC forms, no empty or dot segments.
+export function isBundleContainedArtifactPath(candidate: string): boolean {
+  if (typeof candidate !== 'string' || candidate.length === 0) return false;
+  if (candidate.includes('\\')) return false;
+  if (candidate.startsWith('/') || /^[A-Za-z]:/.test(candidate) || candidate.startsWith('//')) return false;
+  const segments = candidate.split('/');
+  if (segments.some((segment) => segment === '' || segment === '.' || segment === '..')) return false;
+  return segments[0] === 'artifacts' && segments.length >= 2;
+}
+
 interface ProbeControlShape {
   status: unknown;
   witnessArtifactRef?: unknown;
@@ -198,6 +209,61 @@ export function evaluateIntegratedValidationPack(input: {
     if (!Array.isArray(provenance.commandInventory) || provenance.commandInventory.length === 0) {
       addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance.commandInventory missing or empty');
     }
+    // IVC-R2: authority designation and matrix input provenance are REQUIRED
+    // and evaluator-enforced — a forged pack omitting them fails closed.
+    const authorityProv = isRecord(provenance.authorityDesignation) ? provenance.authorityDesignation : null;
+    if (!authorityProv) {
+      addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance.authorityDesignation missing — authority input not evaluator-enforced');
+    } else {
+      if (!isNonEmptyString(authorityProv.path) || !isHex(authorityProv.sha256, 64) || typeof authorityProv.byteLength !== 'number') {
+        addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance.authorityDesignation malformed (requires path + 64-hex sha256 + byteLength)');
+      }
+      if (!isNonEmptyString(authorityProv.authority)) {
+        addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance.authorityDesignation lacks authority identity');
+      }
+      if (!isNonEmptyString(authorityProv.designatedSha) || authorityProv.designatedSha !== candidateSha) {
+        addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance.authorityDesignation does not designate the pack candidate SHA', {
+          designatedSha: authorityProv.designatedSha
+        });
+      }
+      // Independent recomputation of the authority artifact bytes — the hash
+      // must verify against real input bytes, not pack-recorded prose.
+      if (isNonEmptyString(authorityProv.path) && isHex(authorityProv.sha256, 64)) {
+        const recomputed = input.artifactHashProbe(authorityProv.path as string);
+        if (!recomputed) {
+          addFinding(state, 'IV-PROVENANCE', 'fail', 'authority designation artifact unreadable for independent recomputation', {
+            path: authorityProv.path
+          });
+        } else if (recomputed.sha256 !== authorityProv.sha256) {
+          addFinding(state, 'IV-PROVENANCE', 'fail', 'authority designation artifact hash mismatch — recorded input is not the real input bytes');
+        }
+      }
+    }
+    const matrixProv = isRecord(provenance.matrixInput) ? provenance.matrixInput : null;
+    if (!matrixProv) {
+      addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance.matrixInput missing — matrix input not evaluator-enforced');
+    } else {
+      if (!isNonEmptyString(matrixProv.path) || !isHex(matrixProv.sha256, 64) || typeof matrixProv.byteLength !== 'number') {
+        addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance.matrixInput malformed (requires path + 64-hex sha256 + byteLength)');
+      }
+      if (matrixProv.probeCount !== INTEGRATED_PROBES.length) {
+        addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance.matrixInput probe count does not match registry canon', {
+          probeCount: matrixProv.probeCount,
+          canon: INTEGRATED_PROBES.length
+        });
+      }
+      if (isNonEmptyString(matrixProv.path) && isHex(matrixProv.sha256, 64)) {
+        const recomputed = input.artifactHashProbe(matrixProv.path as string);
+        if (!recomputed) {
+          addFinding(state, 'IV-PROVENANCE', 'fail', 'matrix input artifact unreadable for independent recomputation', {
+            path: matrixProv.path
+          });
+        } else if (recomputed.sha256 !== matrixProv.sha256) {
+          addFinding(state, 'IV-PROVENANCE', 'fail', 'matrix input artifact hash mismatch — recorded input is not the real input bytes');
+        }
+      }
+    }
+
     const externalCandidateInput = isRecord(provenance.externalCandidateInput) ? provenance.externalCandidateInput : null;
     if (!externalCandidateInput) {
       addFinding(state, 'IV-PROVENANCE', 'fail', 'pack provenance.externalCandidateInput missing — collector did not record trusted candidate input');
@@ -481,6 +547,17 @@ export function evaluateIntegratedValidationPack(input: {
         if (!isRecord(ref) || !isNonEmptyString(ref.path) || !isHex(ref.sha256, 64)) {
           addFinding(state, 'IV-ARTIFACTS', 'fail', `probe ${probeId} artifact reference malformed (requires path + 64-hex sha256)`, {
             probeId
+          });
+          continue;
+        }
+        // IVC-R1: bundle containment — artifact paths must be canonical
+        // bundle-relative `artifacts/...` paths. Absolute paths, parent
+        // traversal, drive-letter/UNC forms, and backslash tricks are rejected
+        // so evidence cannot bind bytes outside the artifact bundle.
+        if (!isBundleContainedArtifactPath(ref.path as string)) {
+          addFinding(state, 'IV-ARTIFACTS', 'fail', `probe ${probeId} artifact reference escapes bundle containment: ${ref.path}`, {
+            probeId,
+            path: ref.path
           });
           continue;
         }

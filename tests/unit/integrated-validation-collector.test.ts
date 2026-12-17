@@ -104,6 +104,17 @@ describe('collector exact-commit binding verification', () => {
     expect(result.failures.some((failure) => failure.includes('authority designation'))).toBe(true);
   });
 
+  it('IVC-R3: shallow checkout refuses emission — ancestry material to certification', () => {
+    const result = verifyCollectorBinding({
+      expectedCandidateSha: CANDIDATE_SHA,
+      gitEvidence: gitEvidence({ shallowHistory: true }),
+      authority: authorityInput(),
+      matrix: matrixInput()
+    });
+    expect(result.ok).toBe(false);
+    expect(result.failures.some((failure) => failure.includes('shallow'))).toBe(true);
+  });
+
   it('negative: matrix probe-count mismatch refuses emission', () => {
     const matrix = matrixInput();
     matrix.probeCount = 31;
@@ -228,6 +239,11 @@ describe('collector/evaluator roundtrip — non-evidence fails closed end-to-end
       }
     }
     artifactMap.set('artifacts/disposition.json', { sha256: 'c'.repeat(64), byteLength: 10 });
+    const packProv = pack.provenance as Record<string, unknown>;
+    const authProv = packProv.authorityDesignation as { path: string; sha256: string; byteLength: number };
+    const matProv = packProv.matrixInput as { path: string; sha256: string; byteLength: number };
+    artifactMap.set(authProv.path, { sha256: authProv.sha256, byteLength: authProv.byteLength });
+    artifactMap.set(matProv.path, { sha256: matProv.sha256, byteLength: matProv.byteLength });
     const evaluation = evaluateIntegratedValidationPack({
       packRaw: pack,
       artifactHashProbe: (path) => {

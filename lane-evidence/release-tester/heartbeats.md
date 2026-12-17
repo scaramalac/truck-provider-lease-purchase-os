@@ -34,3 +34,11 @@
 - Live smoke at exact HEAD 095270f: collector emitted 32-probe all-inconclusive pack (exit 0); wrong-SHA refusal exit 2 no emission; validator roundtrip verdict FAIL exit 2 / 93 findings — doctrinal core proven: unexecuted evidence never certifies.
 - Evidence: lane-evidence/release-tester/integrated-validation-machinery-impl-2.md.
 - Next: probe executors (machine-verifiable first), CI workflow binding.
+
+## 2026-12-17T21:05Z — pluto IVC-R1..R4 collector residuals repaired, 54/54 tests
+- IVC-R1: bundle containment enforced — canonical artifacts/ relative paths only; traversal/absolute/drive/UNC rejected in evaluator + validator resolution layer double-enforcement.
+- IVC-R2: authorityDesignation/matrixInput now REQUIRED evaluator-enforced provenance — shape, designatedSha==candidate, probeCount==canon, independent hash recomputation; collector copies input bytes into bundle at artifacts/_inputs/ so recompute is uniform.
+- IVC-R3: shallow checkout refuses emission (ancestry always material for merge-train candidates).
+- IVC-R4: output inside checkout refused unless git-ignored; post-emission cleanliness verified, contamination fails run.
+- Certification-mode guard: --probes subset requires --development-mode true.
+- Positive controls added per residual; 54/54 tests pass; tsc clean.

@@ -118,6 +118,18 @@ async function main(): Promise<number> {
     probeCount: Array.isArray(matrixRawObj.probes) ? matrixRawObj.probes.length : null
   };
 
+  // IVC-R2 closure shape: authority/matrix input bytes are copied INTO the
+  // artifact bundle so provenance paths are bundle-contained and the
+  // independent validator recomputes them uniformly with probe artifacts.
+  const bundleInputsDir = path.join(outputDir, 'artifacts', '_inputs');
+  fs.mkdirSync(bundleInputsDir, { recursive: true });
+  const authorityBundlePath = 'artifacts/_inputs/authority-designation.json';
+  const matrixBundlePath = 'artifacts/_inputs/matrix.json';
+  fs.writeFileSync(path.join(outputDir, authorityBundlePath), fs.readFileSync(authorityPath));
+  fs.writeFileSync(path.join(outputDir, matrixBundlePath), fs.readFileSync(matrixPath));
+  authority.path = authorityBundlePath;
+  matrix.path = matrixBundlePath;
+
   // Fail-closed drift reconciliation against the hash-bound matrix input —
   // no skip-if-missing, no manual-only enforcement.
   const driftFindings = reconcileRegistryMatrix(matrixLoaded.raw);
@@ -158,11 +170,40 @@ async function main(): Promise<number> {
     executionSurface: surface,
     startedAt
   };
+  // Certification mode refuses subset execution — incomplete inventory is
+  // non-evidence. Subset execution exists only for machinery development and
+  // requires the explicit development-mode flag.
+  if (args.probes && args['development-mode'] !== 'true') {
+    console.error('refusal: --probes subset execution requires --development-mode true; certification mode requires the full canonical inventory');
+    return 2;
+  }
   const probeSubset = args.probes ? args.probes.split(',').map((entry) => entry.trim()) : undefined;
   const { results, artifactFiles } = await executeProbeInventory({
     context,
     ...(probeSubset ? { probeSubset } : {})
   });
+
+  // IVC-R4: output contamination boundary — emission must not dirty the
+  // attested-clean checkout. Output inside the repository is refused unless
+  // every emitted path is git-ignored (controlled artifact area).
+  const repoRoot = git(['rev-parse', '--show-toplevel']);
+  const resolvedOutput = path.resolve(outputDir);
+  const insideRepo = resolvedOutput === repoRoot || resolvedOutput.startsWith(repoRoot + path.sep);
+  if (insideRepo) {
+    const probeFile = path.join(resolvedOutput, 'artifacts', '_boundary-probe');
+    const relProbe = path.relative(repoRoot, probeFile).split(path.sep).join('/');
+    let ignored = false;
+    try {
+      execFileSync('git', ['check-ignore', relProbe], { encoding: 'utf8' });
+      ignored = true;
+    } catch {
+      ignored = false;
+    }
+    if (!ignored) {
+      console.error(`refusal: output-dir ${resolvedOutput} is inside the checkout and not git-ignored — emission would contaminate the attested-clean worktree`);
+      return 2;
+    }
+  }
 
   fs.mkdirSync(outputDir, { recursive: true });
   for (const artifact of artifactFiles) {
@@ -187,9 +228,17 @@ async function main(): Promise<number> {
 
   const packPath = path.join(outputDir, 'integrated-validation-pack.json');
   fs.writeFileSync(packPath, JSON.stringify(pack, null, 2));
+  // Post-emission cleanliness verification — the checkout must still be clean
+  // after writing the bundle; contamination is recorded and fails the run.
+  const postEmissionDirty = git(['status', '--porcelain']).length > 0;
+  if (postEmissionDirty) {
+    console.error('refusal: worktree contaminated after emission — output boundary violated');
+    return 2;
+  }
   const emission = {
     schema: 'integrated-validation-emission/v1',
     collectorVersion: COLLECTOR_VERSION,
+    postEmissionWorktreeClean: true,
     packPath,
     packSha256: sha256Hex(fs.readFileSync(packPath)),
     probeCount: results.length,
