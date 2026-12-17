@@ -42,3 +42,5 @@ Coordinator-stream POSTs from this lane continue to return HTTP 403 `Unauthorize
 - 2026-12-17T19:32Z v5-oracle-batch-scope-analysis status=claim lane=pluto assignment=v5-oracle-machinery-wiring-scope-analysis wiring-sha256=462937847ae7eee8e9275269c63211945b498e35f2ef6d7c10a1ea6a1470c8cb money-sha256=1674963678e2d04964c8a874b54080dd9f6a8c461923798b4b2b46ffaac33bef; claiming before execution per reviewer-claim canon.
 
 - 2026-12-17T19:45Z v5-oracle-batch-scope-analysis status=complete verdict=DEFER-PAIR-RECOMMENDED evidence=v5-oracle-batch-scope-decision-support-2026-12-17.md; no current binding RC reliance found, explicit FIXTURE-ORACLE-PIN/FIXTURE-MONEY-UNITS/V5 domain claim restrictions required; if V5 oracle evidence is in scope both artifacts become jointly blocking.
+
+- 2026-12-17T19:53Z settlement-matrix-line-repin-review status=claim lane=pluto assignment=settlement-matrix-line-repin-independent-review patch-sha256=06e45ee8b2f91f3e4fcb5476416978b9251a0860d11c58ea03d80793aa3f7292; claiming before execution per reviewer-claim canon.
