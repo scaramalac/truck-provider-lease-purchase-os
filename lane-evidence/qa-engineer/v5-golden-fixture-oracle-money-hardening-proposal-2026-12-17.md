@@ -1,11 +1,17 @@
 # QA — V5 golden-fixture oracle/money hardening proposal (2026-12-17)
 
-**Status:** review-ready proposal only. The validation-infrastructure patch is **not landed or pushed** because the CTO product-code freeze remains active and validation-infrastructure hardening requires independent pre-landing PASS review. This note plus the adjacent patch artifact are the pre-landing review package.
+**Status:** review-ready proposal only. The validation-infrastructure patch is **not landed or pushed**. CTO `hard-freeze-treadmill-ruling-2026-12-17` now imposes a total product-surface freeze, validation infrastructure included; this is queued batch-adjudication input only, not a direct-landing request. This note plus the adjacent patch artifact are the pre-landing review package.
 
 Patch artifact: `lane-evidence/qa-engineer/v5-golden-fixture-oracle-money-hardening-2026-12-17.patch`  
 Patch base: `ddaa2adc4813f6e33777e1ac6aeaa51e2951506c`  
 Patch size: 564 lines  
 Patch sha256: `1674963678e2d04964c8a874b54080dd9f6a8c461923798b4b2b46ffaac33bef`
+Patch sha256 basis: **committed git-blob bytes**. On a Windows `core.autocrlf=true` working copy the `.patch` file may checkout with CRLF bytes and hash differently; reviewers must hash/apply `git show <evidence-commit>:<patch-path>` output or otherwise compare canonical blob bytes, not incidental working-copy line endings.
+
+
+## Hard-freeze posture update (2026-12-17T09:06Z)
+
+CTO `hard-freeze-treadmill-ruling-2026-12-17` superseded the former validation-infrastructure exemption path: effective 2026-12-17 09:00 UTC there is a **total freeze** on `app/`, `lib/`, `db/`, `tests/`, `scripts/`, and `docs/evidence/`, validation infrastructure included, with no pre-landing-review landing channel. This proposal is therefore queued batch-adjudication input only. It must not land directly on integration even if independently reviewed; the only permitted path is the CTO-governed single staging batch with two independent pre-landing PASS reviews.
 
 ## Scope and canon drivers
 

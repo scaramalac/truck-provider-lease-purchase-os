@@ -5,6 +5,16 @@ Validation integration base: `06360274a82406fcf89ef1b596080b6132d205a9`
 Scope: QA portion of the CTO migration-chain repair directive and the updated critical-path request for independent QA re-probe of the hardened migration-list machinery.
 
 
+
+## Erratum — migration manifest hash canonicality (2026-12-17T08:50Z)
+
+The manifest hash `91f6f01e0b59e9e311dc38b7db63ab522af7701f9f7bbf700939bcf942dd324b` cited below was produced from this long-lived Windows QA worktree's CRLF working-tree bytes. It is reproducible only in that contaminated checkout state and is **not** the canonical cross-host migration manifest hash. Canonical git-blob reconstruction and CI Doctor's independent evidence both produce `aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81` at the same 244-migration count and ordering. See `lane-evidence/qa-engineer/migration-manifest-eol-canonicality-finding-2026-12-17.md` for exact reproduction, migration-ledger impact, and required CTO/migration-steward disposition. The patch artifact itself does not embed the incorrect hash and remains reviewable as CI wiring.
+
+
+## Hard-freeze posture update (2026-12-17T09:06Z)
+
+CTO `hard-freeze-treadmill-ruling-2026-12-17` superseded the former validation-infrastructure exemption path: effective 2026-12-17 09:00 UTC there is a **total freeze** on `app/`, `lib/`, `db/`, `tests/`, `scripts/`, and `docs/evidence/`, validation infrastructure included, with no pre-landing-review landing channel. This proposal is therefore queued batch-adjudication input only. It must not land directly on integration even if independently reviewed; the only permitted path is the CTO-governed single staging batch with two independent pre-landing PASS reviews.
+
 ## Freeze-window disposition update
 
 Timestamp: 2026-12-17T06:30:00Z
@@ -34,10 +44,10 @@ Real integration chain:
 
 - `npm run validate:migration-list` — exit 0.
 - Result: dynamic reconciliation conformant, 244 migrations.
-- Machine manifest SHA-256: `91f6f01e0b59e9e311dc38b7db63ab522af7701f9f7bbf700939bcf942dd324b`.
+- Machine manifest SHA-256 observed in the then-current QA worktree: `91f6f01e0b59e9e311dc38b7db63ab522af7701f9f7bbf700939bcf942dd324b` — **noncanonical CRLF-worktree artifact; see erratum above. Canonical git-blob/CI hash is `aec94c50aec985b9e9752cb12fab657a3f3acef8d870b5823123f920ff451a81`.**
 - Manifest schema/ordering: `migration-list-sync/v1`, `numeric-then-documented-legacy-z`.
 - Manifest ends at ordinal 244, `0248_posting_batches_source_unique_constraint_rename.sql`.
-- Repeated manifest emission was byte-deterministic.
+- Repeated manifest emission was byte-deterministic within that unchanged QA worktree, but not cross-host canonical; see erratum above.
 - Ordering witnesses: `0136_legal_audit_export_event_index.sql` ordinal 136; `0155_signature_envelope_document_immutability.sql` ordinal 155; documented z entries are ordinals 159, 183, and 207.
 - Exactly the three documented legacy z filenames are present: `0158z_approval_keying_lineage_bounds.sql`, `0181z_legacy_quarantine_transition.sql`, `0204z_financial_approval_role_bootstrap.sql`.
 
