@@ -44,3 +44,4 @@
 2026-12-17T13:00Z continuous-role: zero finance-surface deltas; conformance deltas 5/6 CONFORMANT fleet-wide; freeze-window posture active; main unchanged f1ee133
 2026-12-17T15:30Z continuous-role: convergence runbook adopted — probe matrix restructured for single-merge shape; extraction-manifest silent-drop watch + Phase-D full invariant re-probe armed; Q5 probe-reproduction raw output recovered and committed; zero finance deltas in 40+ commit catch-up
 2026-12-17T17:30Z continuous-role: hybrid domain contract reviewed — canon points W1-W6 registered as armed probes; no-fork rule (canon 7) protects verified finance lineage; zero finance deltas; main unchanged f1ee133
+2026-12-17T19:30Z continuous-role: P1 provenance VERIFIED — oracle hashes match authoritative sources exactly (706187.../535b98...); money-hardening patch static-review PASS (float-free parse, tagged-cents enforcement); GFI-R1 correctly open pending authoritative approval metadata
