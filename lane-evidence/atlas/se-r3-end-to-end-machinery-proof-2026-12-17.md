@@ -33,5 +33,9 @@ driver outputs -> emit-script-evidence -> assemble-freeze-package -> assemble-rc
 - EG probe-surface applicability adjudication (7 gates show honest failures on rehearsal data).
 - subjectsObserved org/owner capture added to chain driver (unexecuted).
 
+## Update — boundary scan machinery landed (follow-up commit)
+
+R24-BOUNDARY now validates clean end-to-end: scan-package-boundary.mjs produces the hash-bound scan reports (secrets/hostnames/production-claims/credentials/exact-verdict-wording) and the boundary machine block; emitter embeds canonical scope wording for byte-presence verification. 6/15 families clean on the fixture package; every remaining finding traces to fixture-member absence, documented capture gaps, or correct wrong-commit rejection of rehearsal-pinned records.
+
 ## Bottom line
-The machinery path is proven end-to-end: valid evidence is accepted, missing evidence fails closed, nothing manufactures passes. Binding execution at the re-pin supplies the real member records, fresh driver capture, and boundary scans.
+The machinery path is proven end-to-end including boundary scanning: valid evidence is accepted, missing evidence fails closed, nothing manufactures passes. Binding execution at the re-pin supplies the real member records and fresh driver capture.
