@@ -1,14 +1,14 @@
-# SWARM BOT early warnings — current (2026-12-17T14:21:00.187Z)
+# SWARM BOT early warnings — current (2026-12-17T14:26:10.634Z)
 
-Fleet alerts: **0**; lane alerts: **3**; freeze alerts: **11**.
+Fleet alerts: **0**; lane alerts: **2**; freeze alerts: **12**.
 
 | Severity | Lane | State | Age | Session | Assignment | Last activity |
 |---|---|---|---:|---|---|---|
-| warning | cto | idle | 42m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T13:38:25.000Z |
-| warning | pat | idle | 21m | foremost-balance | V5 conformance review | 2026-12-17T13:59:53.000Z |
-| critical | security-reviewer | no-signal | 7h 46m | cloud/evidence-only | Security review/verdict relay | never observed |
+| warning | cto | idle | 47m | cloud/evidence-only | Must adjudicate freeze dispositions, settlement-test exception, final candidate/pin-tag authorization | 2026-12-17T13:38:25.000Z |
+| critical | security-reviewer | no-signal | 7h 51m | cloud/evidence-only | Security review/verdict relay | never observed |
 
 ## Freeze-window warnings
+- **critical** 3a01c23 landed on a frozen product surface after HARD FREEZE with no exemption channel: docs(technical-writer): correct executed-copy delivery semantics
 - **warning** 6c00fa1 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: fix(gate-c): dedupe concurrent scan-371 registration — remove duplicate performance-trailing-window users-insert entry (covered by arsen scan-373)
 - **critical** 59150cb is batch-adjudicated as batch-adjudicated-split-artifact-restore; action/review must flow through the single pre-reviewed batch: disbursement-site catch-binding deterministic evidence + Gate-C zero-count closure
 - **warning** de97367 is batch-adjudicated as batch-adjudicated-keep; action/review must flow through the single pre-reviewed batch: release-tester: first real probe executors — provenance, surface separation, harness input presence
