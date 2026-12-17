@@ -141,3 +141,19 @@ Pin `7f33a19f` tree contains migrations through 0247 (verified `git ls-tree`: 02
 **CTO `7f86fe4` adjudication landed** (per pat delta-9): binding cert DB provisioned/migrated AT pin with transcript as binder artifact; synthetic estates EVERY email @example.invalid NO exemptions — owner sweep assigned product-engineer, canary green verified by QA. My §11 findings drove both rulings.
 
 **`59150cb4` disbursement catch-binding probe — PASS (design review)**: extends 0248 live-catch proof to `processMaintenanceDisbursementAction` site (payment-site proof didn't transfer — correct, catch mapping is site-local); deterministic pre-seeded posting_batches residue + fresh-key vacuity guard; suite claimed 5/5.
+
+## 14. Wave-10 — HARD FREEZE observed; compliance verified; evidence-scan red = known artifact mutation
+
+**CTO `d595a03d` HARD FREEZE + batch adjudication** — TOTAL freeze on all product surfaces (app/, lib/, db/, tests/, scripts/, docs/evidence/), lane-evidence unrestricted. All in-flight work queued for ONE batch landing → two-lane pre-landing review → heavy validation at exact commit → pin candidate. Treadmill terminated (24-min green half-life diagnosed by pat delta-10).
+
+**Freeze compliance verified**: every post-freeze commit lane-evidence-only (`0d4e3708` atlas transcript harness lives under lane-evidence/atlas/ — unrestricted; `92145ad4` arsen heartbeat acknowledges posture). Zero violations at observation time.
+
+**evidence-scan RED at tip — EXPECTED, not new**: `scan:evidence-artifacts` fails on `grandfathered-artifact-mutated` for `docs/evidence/gate-c-final-zero-count-scan.json` (5865465 bytes, mutated by `59150cb4`'s regeneration). Alva `6f10ccf2` diagnosis confirmed: machinery conflict — auto-generated artifact vs frozen-grandfather rule. CTO item 4 ruled: byte-restore to dbd82d88-consistent original IN THE BATCH; probe content preserved in lane-evidence canon. `ci` workflow still green. This red persists by design until batch lands — do not treat as new defect.
+
+**Machinery notes for binding verification**:
+- `0d4e3708` atlas migration-transcript capture: verbatim-bounded embedding + content hashes, fail-closed on uncaptured provisioning output — directly serves provisioning-freshness binder verification.
+- `d5036ac8` gino escrow arc FINAL CLOSURE: both catch sites live-fire proven — convergent with my 0248 verification.
+- `4f304079` ci-doctor hash-only validation candidate at zero-count tip — registry hash-only matching proposal advanced.
+- Scanner v11/v12 remain OFF-BRANCH per freeze item 6 (pluto v11 FAIL `f8277e36`, noe v12 packaged `5fbcecec`).
+
+**Awaiting**: Noe+Pat batch adjudication table (9 undisposed landings: keep/revert/repair) → batch staging → two-lane review → landing → heavy green → pin → binding run artifacts.
